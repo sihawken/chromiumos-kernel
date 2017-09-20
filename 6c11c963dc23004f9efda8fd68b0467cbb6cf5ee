@@ -168,6 +168,52 @@
     },
     {
       "key": {
+        "uuid": "ea2a1a73_a4f070b6",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This is actually not true. It\u0027s 8 for Y plane and 16 for CbCr plane. Similarly for all 2-plane formats.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 12
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22b534d_4933d351",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This is not true. It is 8 bpp for each plane, just the number of pixels in planes varies (and you have it expressed with xsubs and ysubs fields).",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 12
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "817b665d_39e5cb7b",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
@@ -214,6 +260,356 @@
     },
     {
       "key": {
+        "uuid": "1141823d_4a01e0bc",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "If we just store the v4l2_pix_fmt_mplane from last S_FMT in stream, this function can be removed, together with stream-\u003eops-\u003ecalc_size.",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 1
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de1c2a4_c57bfd72",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I think I might have mentioned this before, but it would be convenient to have per-plane bpp specified in rkisp1_fmt struct. It would reduce all this code nicely to:\n\n\tif (plane_idx !\u003d 0) {\n\t    width /\u003d fmt-\u003exsubs;\n\t    height /\u003d fmt-\u003eysubs;\n\t}\n\n\tbytesperline \u003d width * fmt-\u003ebpp[plane_idx] / 8;\n\timage_size \u003d height * bytesperline;\n\nAlso, is_mplane argument doesn\u0027t seem to change anything, the same value would be returned regardless of its value, despite being calculated at different places (789-790 vs 794,797).",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 807,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2091e59b_49160ef8",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "nit: No need for wrapping the line.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec25c607_00f19122",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "nit: No need for wrapping the line.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c756b4_0e69cbec",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "nit: Duplicate space.",
+      "range": {
+        "startLine": 843,
+        "startChar": 37,
+        "endLine": 843,
+        "endChar": 39
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b20146_4bbc9cf9",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "nit: You can just use stream-\u003edcrop.width/height directly without this assignment.",
+      "range": {
+        "startLine": 849,
+        "startChar": 0,
+        "endLine": 850,
+        "endChar": 46
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e6a811c_0df6d528",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be possible to have input_fmt.mbus.width !\u003d output_fmt.mbus.width or input_fmt.mbus.height !\u003d output_fmt.mbus.height with non-YUV format, if the driver always keeps the state sane, as we discussed on hangouts. Then the only condition needed here is for fmt_type.\n\nShouldn\u0027t we also disable RSZ if scaling or subsampling conversion is not needed for YUV input? e.g. YUV422-\u003eYUV422 or YUV422-\u003eRGB with output resolution \u003d input resolution.\n\nAlso, mbus doesn\u0027t make sense for output into memory.",
+      "range": {
+        "startLine": 852,
+        "startChar": 0,
+        "endLine": 854,
+        "endChar": 42
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2163d6ad_1321639c",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen.",
+      "range": {
+        "startLine": 859,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 0
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793c96cd_84ba45df",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Is this even possible? I thought the input can be either YUV or RAW.\n\nAnyway, this check shouldn\u0027t be necessary, as the driver should always maintain a valid state, correcting things on the fly when userspace changes some parameters.",
+      "range": {
+        "startLine": 891,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7211e2eb_2fe85385",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I see this function being called only with async\u003dtrue. Do we need to consider !async case?",
+      "range": {
+        "startLine": 904,
+        "startChar": 1,
+        "endLine": 904,
+        "endChar": 11
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39283aab_97484585",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Why not use v4l2_plane_pix_format::sizeimage, which the driver has to calculate at S_FMT time anyway?",
+      "range": {
+        "startLine": 919,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 49
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71fc74d_a2a5647d",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we set some width, height and line length here too, as for SP?",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10dcf1d3_8413c566",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This should be taken from v4l2_pix_fmt_mplane from last S_FMT. Also, output line length is not necessarily equal width. Typically it\u0027s width aligned to some power of two, such as CPU and/or GPU cache line sizes. It\u0027s given by userspace in v4l2_plane_pix_format::bytesperline field.",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 53
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a349c6_7b145919",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Hmm, mp_check_against() prevents MP from streaming regardless of mp-\u003emp_config.raw_enable. Either we don\u0027t need this condition here and just always deny SP if MP is active, or we need a similar check for raw_enable in mp_check_against().",
+      "range": {
+        "startLine": 991,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0897055c_e9f11864",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Rather than having rkisp1_mp_streams_regs struct be limited to registers only, how about making it just a general stream descriptor? I\u0027d rename it to rkisp1_mp_stream_config and add fmts and fmt_size fields there.\n\nWith this change, you could remove mp/sp_stream_init() functions completely (raw_enable would be initialized correctly when the driver sets the default output format, when initializing internal state of MP capture queue).",
+      "range": {
+        "startLine": 1005,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 40
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab50ddfb_c963b45f",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Isn\u0027t this effectively stream-\u003eops-\u003edisable_mi()? With this, the same code could work for sp_stop_mi() too.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 1,
+        "endLine": 1091,
+        "endChar": 26
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60d3ad38_6fb5dc1e",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
@@ -230,6 +626,99 @@
         "startChar": 10,
         "endLine": 1129,
         "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8d8af7_fa6b5870",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I think this is actually worth removing. The driver already calculates sizeimage for each plane when userspace calls S_FMT ioctl. Resulting v4l2_pix_fmt_mplane struct can be stored for the driver to use later.\n\nAs for num_mplanes vs num_cplanes problem, I think the driver could always calculate v4l2_plane_pix_format for num_planes \u003d num_cplanes and only special case num_cplanes \u003d\u003d 1 when returning v4l2_pix_fmt_mplane to userspace, by adding sizeimage of remaining cplanes to v4l2_plane_pix_format[0]. (If we decide to support formats with num_cplanes !\u003d num_mplanes at all.)",
+      "parentUuid": "60d3ad38_6fb5dc1e",
+      "range": {
+        "startLine": 1114,
+        "startChar": 10,
+        "endLine": 1129,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9397b502_f383a090",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen.",
+      "range": {
+        "startLine": 1140,
+        "startChar": 0,
+        "endLine": 1142,
+        "endChar": 17
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5268d6b_369c9b88",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Can be merged with mp_calc_size, as both functions seem to be essentially doing the same.",
+      "range": {
+        "startLine": 1156,
+        "startChar": 0,
+        "endLine": 1156,
+        "endChar": 53
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bfc589a_7617ca75",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen.",
+      "range": {
+        "startLine": 1164,
+        "startChar": 0,
+        "endLine": 1166,
+        "endChar": 17
       },
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -276,6 +765,317 @@
         "startChar": 2,
         "endLine": 1237,
         "endChar": 13
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6256738_22b45c1a",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This function is stopping, so we probably should just make it void. Note that it seems to be actually force-stopping the hardware on timeout, which should leave the hardware in the state expected by the caller, so could be considered a success.",
+      "parentUuid": "407f29be_9b8858ad",
+      "range": {
+        "startLine": 1237,
+        "startChar": 2,
+        "endLine": 1237,
+        "endChar": 13
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdfb1914_7d3f10a9",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Instead of storing next_buf in stream struct, it should be enough to just operate on the buffer list directly, e.g. list_empty(\u0026stream-\u003ebuf_queue).",
+      "range": {
+        "startLine": 1251,
+        "startChar": 6,
+        "endLine": 1251,
+        "endChar": 23
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43433a0_c2ba343f",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Can this really happen? Would we even get this interrupt in such case?",
+      "range": {
+        "startLine": 1253,
+        "startChar": 0,
+        "endLine": 1264,
+        "endChar": 23
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f34ffe1_4ca24348",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Do we need these two different types of queue underflow handling here?\n\nCould we never stall and always keep one buffer for underflow case, as described in the comment below?",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1278a12_f7181d6a",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Is it possible that stream-\u003ecurr_buf is NULL?",
+      "range": {
+        "startLine": 1274,
+        "startChar": 6,
+        "endLine": 1274,
+        "endChar": 23
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9919a95a_19acac82",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "As mentioned before, this should be taken from the v4l2_pix_fmt_mplane struct calculated at S_FMT time.",
+      "range": {
+        "startLine": 1278,
+        "startChar": 0,
+        "endLine": 1282,
+        "endChar": 16
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8da812_ea19c8fa",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I think you can just assign it to stream-\u003enext_buf (or rather list_first_entry(\u0026stream-\u003ebuf_queue, struct rkisp1_buffer, queue) and delete the buffer from the list).",
+      "range": {
+        "startLine": 1291,
+        "startChar": 22,
+        "endLine": 1291,
+        "endChar": 26
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b97184c2_0e50bf20",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I don\u0027t see when this would be necessary, with my comment above.",
+      "range": {
+        "startLine": 1293,
+        "startChar": 0,
+        "endLine": 1297,
+        "endChar": 3
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c7d14a5_438d23a2",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I think this shouldn\u0027t be necessary with my other comments above.",
+      "range": {
+        "startLine": 1300,
+        "startChar": 0,
+        "endLine": 1319,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e455628_f3ce9443",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Instead of doing this check, you could just move to block below to the only case when the buffer is changed, i.e. below line 1291.",
+      "range": {
+        "startLine": 1320,
+        "startChar": 0,
+        "endLine": 1321,
+        "endChar": 44
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1889849e_d9ac81bb",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need this if we change the code to never stall.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 0,
+        "endLine": 1329,
+        "endChar": 4
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7aa11fb_f9b5a9ce",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "nit: My subjective opinion is that this has very little aesthetic value. How about the following?\n\n/*\n * Videobuf2 operations.\n */",
+      "range": {
+        "startLine": 1338,
+        "startChar": 0,
+        "endLine": 1338,
+        "endChar": 77
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "824c3e54_5778c21e",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be possible to fail at this point, if we make the driver maintain a valid state all the time.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e3a2a9_c466a27c",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "mi_frame_end() should be only called from interrupt handler on frame end. I think we should take a buffer off the stream-\u003ebuf_queue list directly here, save it to stream-\u003ecurr_buff and call stream-\u003eops-\u003eupdate_mi(stream);.",
+      "range": {
+        "startLine": 1349,
+        "startChar": 0,
+        "endLine": 1359,
+        "endChar": 32
       },
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -352,6 +1152,229 @@
     },
     {
       "key": {
+        "uuid": "350d6d9b_feb023e6",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Doesn\u0027t vb2 already guard you from having this function called twice?",
+      "range": {
+        "startLine": 1550,
+        "startChar": 0,
+        "endLine": 1551,
+        "endChar": 11
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09eca5cd_55ca80b7",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "What is this check for? Generally the driver should ensure that, when streaming is starting, all the state is valid. Streamon failure should only happen if something unpredictable by the driver happens, e.g. hardware error, allocation error or remote subdev misconfiguration (controlled by separate driver).",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ceec344_be59afe6",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "nit: Typically constant would be on the right.",
+      "range": {
+        "startLine": 1559,
+        "startChar": 5,
+        "endLine": 1559,
+        "endChar": 19
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b391062_fab074d6",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Why do we need to restart the other stream? Wouldn\u0027t it introduce some unwanted delay (frame drop)?",
+      "range": {
+        "startLine": 1563,
+        "startChar": 0,
+        "endLine": 1564,
+        "endChar": 25
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be305d5_3310a676",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "nit: Constant should be on the right.\nnit2: All if branches should be consistent regarding braces, either all or none have them.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a310bbe_ad16cc94",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This seems to be only called with V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE. Actually it seems to be only called once, so maybe it would just make sense to put contents of this function inside the caller?",
+      "range": {
+        "startLine": 1602,
+        "startChar": 27,
+        "endLine": 1602,
+        "endChar": 35
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c0f0ae_0f2fd4db",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t q be already zeroed, since the struct containing it was zeroed too?",
+      "range": {
+        "startLine": 1606,
+        "startChar": 0,
+        "endLine": 1606,
+        "endChar": 26
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc6d778_5ee7a80b",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Missing VB2_DMABUF.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c01da7_2eaf7b36",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Why 4?",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d77ebb85_30a3ed09",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "We set this to RKISP1_STATE_READY just few lines below. Do we need to set it to RKISP1_STATE_DISABLED here?",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54397570_5cc11d8d",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "If we already have stream point to dev and dev contain base_addr, do we need to duplicate base_addr in stream? In other words, how much does having base_addr in stream simplify the code over just using dev-\u003ebase_addr directly?",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc829fb8_bf6141c1",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
@@ -375,6 +1398,178 @@
     },
     {
       "key": {
+        "uuid": "5ceb7ad8_a85e94b4",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This function shouldn\u0027t be needed. See below.",
+      "range": {
+        "startLine": 1657,
+        "startChar": 0,
+        "endLine": 1673,
+        "endChar": 1
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45843b79_90a76153",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Actually, do we need to do this on open? I can see part of what this function does is also done in rkisp1_register_stream_vdev(). Could we just initialize everything there?",
+      "range": {
+        "startLine": 1692,
+        "startChar": 0,
+        "endLine": 1698,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5834e26_66d31a9f",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "The call to vb2_fop_release() should already take care of this. It calls _vb2_fop_release(), which calls vb2_queue_release(), which would stop streaming if necessary, when the owner FD is closed.",
+      "range": {
+        "startLine": 1707,
+        "startChar": 0,
+        "endLine": 1708,
+        "endChar": 32
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48a56f2_bf842e21",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This function seems to return int, so you probably should propagate it. (Even though release can\u0027t fail...)",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7d8cd9_77ff6369",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Please remove this. It\u0027s not only unnecessary, but also incorrect. The correct handler is used, when the field is left at 0.",
+      "range": {
+        "startLine": 1718,
+        "startChar": 0,
+        "endLine": 1720,
+        "endChar": 6
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f85ad5_c3727d8c",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "MP/SP are not connected to sensors directly.\n\nFor selection between DMA and ISP in case of SP, the userspace should be able to do it by MEDIA_IOC_SETUP_LINK, i.e. turn off one and turn on other of the links.",
+      "range": {
+        "startLine": 1726,
+        "startChar": 0,
+        "endLine": 1754,
+        "endChar": 0
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe5afcb_62bf7f11",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Perhaps set to 0 for now?",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f957b040_84aeae1d",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I think we might need to complicate this a bit for MP. We need to advertise only formats compatible with current pipeline setup.That would probably mean reporting all YUV formats + single RAW format matching ISP input.\n\nPerhaps to make it easier to achieve, it would be worth to split raw formats into separate array, i.e. stream-\u003eraw_fmt/raw_fmt_size.\n\nSP doesn\u0027t have RAW support, so we can support any format from the array on output, right?",
+      "range": {
+        "startLine": 1793,
+        "startChar": 0,
+        "endLine": 1796,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de5ff1b6_ff5f62f6",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
@@ -391,6 +1586,99 @@
         "startChar": 0,
         "endLine": 1815,
         "endChar": 30
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f78e99_a80b80e2",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Moreover, rkisp1_try_fmt_vid_cap_mplane() is guaranteed to return a correct format.",
+      "parentUuid": "de5ff1b6_ff5f62f6",
+      "range": {
+        "startLine": 1814,
+        "startChar": 0,
+        "endLine": 1815,
+        "endChar": 30
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70efa7cb_b29c0b0f",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Rather than mbus, we should store f-\u003efmt.pix_mp inside stream struct. Since we don\u0027t need to store input format per stream (it\u0027s a property of ISP or DMA node), this would actually allow completely removing the cif_frm_fmt struct.",
+      "range": {
+        "startLine": 1819,
+        "startChar": 0,
+        "endLine": 1820,
+        "endChar": 45
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12414b7_990b9f3d",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "If we store the v4l2_pix_fmt_mplane struct from last S_FMT, all we need to do here would be\n\n    f-\u003efmt.pix_mp \u003d stream-\u003epix_fmt;",
+      "range": {
+        "startLine": 1841,
+        "startChar": 0,
+        "endLine": 1853,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a01a75f_aa2b5644",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Perhaps sel-\u003er \u003d *dcrop?",
+      "range": {
+        "startLine": 1877,
+        "startChar": 0,
+        "endLine": 1880,
+        "endChar": 26
       },
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -484,6 +1772,29 @@
     },
     {
       "key": {
+        "uuid": "e505f470_8213ef12",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "No need to set this here. You can just set video_device::device_caps before registering it and v4l_querycap() will just use it for both cap-\u003edevice_caps and cap-\u003ecapabilities.",
+      "range": {
+        "startLine": 1947,
+        "startChar": 0,
+        "endLine": 1949,
+        "endChar": 61
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94eaca4f_9e7600dd",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
@@ -523,6 +1834,161 @@
         "startChar": 0,
         "endLine": 1988,
         "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c49afe2_7213285c",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "As I mentioned above, you can fold all these per-stream data in to the struct you use for register addresses, making it a more general stream descriptor.",
+      "range": {
+        "startLine": 2175,
+        "startChar": 0,
+        "endLine": 2179,
+        "endChar": 39
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db589ad8_e6b71e61",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "For the capabilities comment above, you can set vdev-\u003edevice_caps here.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230d9f75_dc464767",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "The order here introduces a race condition with userspace. Calling media_entity_init() makes the entity visible to userspace, but video device is not registered yet. Moreover, calling video_register_device() makes the video device visible to userspace, but vb2 queue is not set up yet.\n\nThis should follow the dependency order, i.e.\n1) init vb2 queue,\n2) register video device,\n3) register entity.",
+      "range": {
+        "startLine": 2201,
+        "startChar": 0,
+        "endLine": 2216,
+        "endChar": 32
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeebb243_36ed83e8",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "You could use a loop here.",
+      "range": {
+        "startLine": 2227,
+        "startChar": 0,
+        "endLine": 2235,
+        "endChar": 11
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0205a9d1_0bb5ce86",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen. Please ensure that it\u0027s impossible to have this interrupt received when not streaming, i.e. by synchronizing stop_streaming operation with hardware properly, so that it\u0027s guaranteed to be idle.",
+      "range": {
+        "startLine": 2256,
+        "startChar": 0,
+        "endLine": 2257,
+        "endChar": 9
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b295d27_b111f1d0",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be at the end of the handler? Otherwise, we would wake up the thread waiting for stop, but then run mi_frame_end() below and process more buffers.\n\nAlso, instead of doing all the stuff in an interrupt handler, we could just do the minimal work to pause the hardware and wake up the stop_streaming function, which would fully shut down the hardware.",
+      "range": {
+        "startLine": 2258,
+        "startChar": 0,
+        "endLine": 2266,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8acb4b73_94e675da",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "I\u0027d rather make this a bit more fine granular and take the spin_lock only when vb2 data are accessed (e.g. the buffer list). Generally spin locks should protect data, not operations.\n\nAlso, for consistency, it would be better to use the full spin_lock_irqsave() variant, even if this is running from a hard IRQ handler.",
+      "range": {
+        "startLine": 2268,
+        "startChar": 0,
+        "endLine": 2270,
+        "endChar": 32
       },
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -915,6 +2381,23 @@
     },
     {
       "key": {
+        "uuid": "8ead2887_3a30e7b6",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "This file only has a bit more than 200 lines and includes only 3 functions that do something useful.\n\nPerhaps you could move the hardware-specific code from capture.c here and leave only V4L2 code (including format arrays and some higher level helper functions) there?",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c894e35_892d0b39",
         "filename": "drivers/media/platform/rockchip-isp1/regs.c",
         "patchSetId": 124
@@ -955,6 +2438,69 @@
         "endLine": 207,
         "endChar": 0
       },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3741413b_fc5d940c",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 124
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Could you put rsz_ctrl_addr into the stream descriptor struct instead and unify the disable?\n\nActually, it looks like all the MRSZ_ and SRSZ_ registers have the same offsets, just different base. You could probably put the base into .rsz_base into stream descriptor and use offsets for particular registers.",
+      "range": {
+        "startLine": 1296,
+        "startChar": 0,
+        "endLine": 1304,
+        "endChar": 1
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a72e7e_ce8fe5d8",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 124
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Looks like these all can be unified for both streams, as per my suggestion above.\n\nPerhaps the same would be possible for other functions below.",
+      "range": {
+        "startLine": 1306,
+        "startChar": 0,
+        "endLine": 1358,
+        "endChar": 1
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d00c9b2_b9b366b6",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 124
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T10:00:10Z",
+      "side": 1,
+      "message": "Making these functions inline doesn\u0027t seem to make much sense. They seem to be used as ops for struct stream_ops. Also, they seem to be only used in one file, so just move them there and remove \"inline\" keyword to let the compiler decide what\u0027s the best.\n\nI\u0027d suggest moving this to regs.c together with the code that calls these function from capture.c, so that capture.c only contains high level code.\n\nAlso, most of the 1-line functions don\u0027t really add too much value (but add 5 lines of extra code instead), so I\u0027d suggest just doing respective writel()s directly whenever necessary in the code.",
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
