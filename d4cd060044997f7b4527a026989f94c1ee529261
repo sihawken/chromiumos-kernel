@@ -2233,6 +2233,30 @@
     },
     {
       "key": {
+        "uuid": "611ee853_b2595c15",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-09-20T05:55:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b4872a_0956df47",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 47
+      },
+      "revId": "d4cd060044997f7b4527a026989f94c1ee529261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36ad22f0_cddad866",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 95
