@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e32d2515_58ffc35a",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2017-09-20T12:31:49Z",
+      "side": 1,
+      "message": "Probably shouldn\u0027t try to use a governor that doesn\u0027t exist yet. Does it support using no governor? I\u0027ll take a look later.",
+      "revId": "0d3cef7de0aec41e8491bbd6620db6002e2f42aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
