@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "970895ae_0ef90769",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T13:03:28Z",
+      "side": 1,
+      "message": "Don\u0027t we race here with next frame capture start? Shouldn\u0027t we be programming one buffer set ahead? I think I saw some shadow registers for these values.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 0,
+        "endLine": 1072,
+        "endChar": 1
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f19810d0_72520ae0",
         "filename": "drivers/media/platform/rockchip-isp1/common.h",
         "patchSetId": 127
@@ -379,6 +402,29 @@
       "writtenOn": "2017-09-20T12:53:26Z",
       "side": 1,
       "message": "No need for #ifdef if you add __maybe_unused to the functions.",
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b5f965_434590f0",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T13:03:28Z",
+      "side": 1,
+      "message": "Just out of curiosity, what are these registers for?",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 62
+      },
       "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
