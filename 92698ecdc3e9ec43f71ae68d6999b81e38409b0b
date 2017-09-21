@@ -793,6 +793,30 @@
     },
     {
       "key": {
+        "uuid": "cb93b288_fdb52718",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T11:18:32Z",
+      "side": 1,
+      "message": "Backported necessary patches:\nhttps://chromium-review.googlesource.com/c/676767/\nhttps://chromium-review.googlesource.com/c/676768/",
+      "parentUuid": "130343c5_9665af9f",
+      "range": {
+        "startLine": 2211,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 62
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b32b6546_8ac925a2",
         "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
         "patchSetId": 127
