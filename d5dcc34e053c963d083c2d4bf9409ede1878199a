@@ -22,6 +22,30 @@
       "revId": "d5dcc34e053c963d083c2d4bf9409ede1878199a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473d7149_f60029ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-09-21T23:30:55Z",
+      "side": 1,
+      "message": "hi brian,\n\nactually the new patch would not care about who sets it, because the dfi would only started at the end of dmc\u0027s probe(so all resources it needed would already prepared)\n\nwe were doing:\n1/ add governor\n2/ add devfreq\n3/ bind devfreq to governor and active them(and start dfi)\n4/ some required setups(devfreq\u0027s min/max freq, pm domain\u0027s dmc notifier, edev\u0027s drvdata)\n\n\nand this new version trying to reorder them to:\n1/ add devfreq\n2/ some required setups(devfreq\u0027s min/max freq, pm domain\u0027s dmc notifier, edev\u0027s drvdata)\n3/ add governor\n4/ bind devfreq to governor and active them(and start dfi)\n\ni think it make sense to start things after we setup them:)",
+      "parentUuid": "189f3d2d_87c4facd",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "d5dcc34e053c963d083c2d4bf9409ede1878199a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
