@@ -16,6 +16,24 @@
       "revId": "0d3cef7de0aec41e8491bbd6620db6002e2f42aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bf78e8_af11f7a4",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-09-21T01:47:23Z",
+      "side": 1,
+      "message": "in devfreq_add_device, it would delay DEVFREQ_GOV_START when couldn\u0027t find the matched governor:\n\n        governor \u003d find_devfreq_governor(devfreq-\u003egovernor_name);\n        if (!IS_ERR(governor))\n                devfreq-\u003egovernor \u003d governor;\n        if (devfreq-\u003egovernor)\n                err \u003d devfreq-\u003egovernor-\u003eevent_handler(devfreq,\n                                        DEVFREQ_GOV_START, NULL);\n\n\nand call it in devfreq_add_governor:\n\n        list_for_each_entry(devfreq, \u0026devfreq_list, node) {\n...\n                if (!strncmp(devfreq-\u003egovernor_name, governor-\u003ename,\n                             DEVFREQ_NAME_LEN)) {\n...\n                        devfreq-\u003egovernor \u003d governor;\n                        ret \u003d devfreq-\u003egovernor-\u003eevent_handler(devfreq,\n                                                DEVFREQ_GOV_START, NULL);",
+      "parentUuid": "e32d2515_58ffc35a",
+      "revId": "0d3cef7de0aec41e8491bbd6620db6002e2f42aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
