@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "189f3d2d_87c4facd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-21T20:28:05Z",
+      "side": 1,
+      "message": "C\u0027mon, seriously? You\u0027re still fighting over who sets drvdata. This is a massive hack and should be fixed. I\u0027m tempted to revert, and send you back to the drawing board...\n\nPlease address this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "d5dcc34e053c963d083c2d4bf9409ede1878199a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
