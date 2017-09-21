@@ -408,6 +408,529 @@
     },
     {
       "key": {
+        "uuid": "c924c1c0_86e5dbde",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "This is just arg-\u003ex_size_tbl[i]. Similarly for other similar constructs below.",
+      "range": {
+        "startLine": 490,
+        "startChar": 7,
+        "endLine": 490,
+        "endChar": 29
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5268f3e_eaa8e446",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "nit: Please use braces consistently in both if/else branches.",
+      "range": {
+        "startLine": 1068,
+        "startChar": 7,
+        "endLine": 1070,
+        "endChar": 38
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea4bb62_cac4eae1",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "nit: For this, a switch (arg-\u003eeffect) with cases listing supported values and default failing would be preferred.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 0,
+        "endLine": 1137,
+        "endChar": 44
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d6981b_ddfd87a3",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "The only difference between full_range and !full_range is the array used and set/clear bits. You could assign a local pointer with desired array based on full_range and use it instead of duplicating the code.",
+      "range": {
+        "startLine": 1233,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 2
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d46b6b_374a3190",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "For clarity, you could merge this with default and also explicitly set isp_dpf_mode to 0, instead of the assignment above.",
+      "range": {
+        "startLine": 1359,
+        "startChar": 0,
+        "endLine": 1360,
+        "endChar": 8
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e84913_80d29e1f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "You could just assign instead of |\u003d, since it started from 0.",
+      "range": {
+        "startLine": 1362,
+        "startChar": 0,
+        "endLine": 1379,
+        "endChar": 37
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04c936a5_daca4792",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "This hurts readability and is not shorter than a regular if:\n\n\tif (arg-\u003enll.scale_mode \u003d\u003d CIFISP_NLL_SCALE_LOGARITHMIC)\n\t\tisp_dpf_mode |\u003d CIF_ISP_DPF_MODE_NLL_SEGMENTATION;",
+      "range": {
+        "startLine": 1384,
+        "startChar": 0,
+        "endLine": 1387,
+        "endChar": 39
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b65431_885d7749",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "Are these casts necessary?",
+      "range": {
+        "startLine": 1414,
+        "startChar": 0,
+        "endLine": 1430,
+        "endChar": 55
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e14dc1_8ee813df",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "You can apply similar refactor with bit mask and ffs() loop as mentioned below.",
+      "range": {
+        "startLine": 1453,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 2
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28808b88_43555abf",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "You can apply the same ffs() loop with callback array here, as mentioned in my comment below.\n\nMoreover, for enable status, instead of keeping module_en_update, you can just keep last enable mask in driver data, e.g. params_vdev-\u003elast_module_ens and do a XOR, i.e.\n\n\tunsigned long new_module_ens;\n\n\tnew_module_ens \u003d module_ens ^ params_vdev-\u003elast_module_ens;\n\twhile (new_module_ens) {\n\t\ten \u003d ffs(new_module_ens);\n\t\tenable_callbacks[en](..., module_ens \u0026 BIT(en));\n\t\tnew_module_ens \u0026\u003d ~BIT(en);\n\t}\n\nAlso, you don\u0027t need to do !! if you make the enable argument to awb_meas_enable() bool. (non-zero values are automatically converted to 1 when type casted to bool)",
+      "range": {
+        "startLine": 1681,
+        "startChar": 0,
+        "endLine": 1692,
+        "endChar": 2
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3881c003_ef8510ee",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "This would make us miss the interrupt. Instead of checking for streamon, we should make sure the hardware can\u0027t generate further interrupts at stop_streaming time.",
+      "range": {
+        "startLine": 1750,
+        "startChar": 0,
+        "endLine": 1754,
+        "endChar": 2
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa44fc29_8d4a2753",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "Since configs-\u003emodule_cfg_update is a bit mask, you could have an array of function pointers, one for each bit, and iterate over the bits in a loop like this:\n\nstatic int (*cfg_update_callbacks[[)(...) \u003d {\n\t[CIFISP_MODULE_DPCC] \u003d dpcc_param_check,\n\t...\n};\n\n[...]\n\n\twhile (configs-\u003emodule_cfg_update) {\n\t\tint updated_cfg \u003d ffs(configs-\u003emodule_cfg_update);\n\n\t\tret \u003d cfg_update_callbacks[updated_cfg](...);\n\t\t[...]\n\n\t\tconfigs-\u003emodule_cfg_update \u0026\u003d ~BIT(updated_cfg);\n\t}",
+      "range": {
+        "startLine": 1854,
+        "startChar": 6,
+        "endLine": 1855,
+        "endChar": 25
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9dea6c_4399c512",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "Couldn\u0027t you just unconditionally do this assignment at the end of the function?\n\n    news-\u003econfigs.others \u003d configs-\u003eothers;",
+      "range": {
+        "startLine": 1860,
+        "startChar": 3,
+        "endLine": 1861,
+        "endChar": 32
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0651ce58_bd8cc01d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "Is there any value in doing this conditionally? The operation below looks like a single bit assignment, so we could just do it every time. Actually, it could be moved outside of the outer if and turned into a simple assignment\n\n news-\u003emodule_enables \u003d configs-\u003emodule_ens;\n\nAll we need to do is just keep a valid value of configs-\u003emodule_ens all the time.",
+      "range": {
+        "startLine": 1864,
+        "startChar": 15,
+        "endLine": 1864,
+        "endChar": 31
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f822ad9e_58d6405d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "With my comment above, this would be removed anyway, but for completeness:\n\nShouldn\u0027t this be CIFISP_MODULE_DPCC?",
+      "range": {
+        "startLine": 1865,
+        "startChar": 28,
+        "endLine": 1865,
+        "endChar": 48
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b37824_31c129e5",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "Yes, a format should be added and properly handled in ENUM_FMT, G_FMT, S_FMT and TRY_FMT ioctls.",
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130343c5_9665af9f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "Similarly to capture.c, you can just set video_dev-\u003edevice_caps at registration time and core will use it for querycap automatically.\n\nAlso, you should be using metadata queue type [1]. Let me cherry pick needed patches to 4.4 kernel.\n\n[1] https://www.kernel.org/doc/html/v4.13/media/uapi/v4l/dev-meta.html#metadata (V4L2_BUF_TYPE_META_OUTPUT is added by a FROMLIST patch)",
+      "range": {
+        "startLine": 2211,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 62
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32b6546_8ac925a2",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "vb2_streamon() already handles this.",
+      "range": {
+        "startLine": 2225,
+        "startChar": 0,
+        "endLine": 2230,
+        "endChar": 58
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0217af_9155a94c",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "v4l2_dbg",
+      "range": {
+        "startLine": 2232,
+        "startChar": 1,
+        "endLine": 2232,
+        "endChar": 10
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f65d0a_d6c51f9d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "vb2_streamoff() already handles this.",
+      "range": {
+        "startLine": 2247,
+        "startChar": 0,
+        "endLine": 2252,
+        "endChar": 58
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e4efd1_696ff993",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2254,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "v4l2_dbg",
+      "range": {
+        "startLine": 2254,
+        "startChar": 1,
+        "endLine": 2254,
+        "endChar": 10
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35ee38e_03fd2adc",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "Why would userspace queue a buffer with less bytes than sizeof(struct cifisp_isp_params_cfg)?\n\nAlso, this should be done in .buf_prepare callback, which can actually return an error.",
+      "range": {
+        "startLine": 2301,
+        "startChar": 0,
+        "endLine": 2302,
+        "endChar": 59
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddead33_65a1d8c9",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-21T09:56:32Z",
+      "side": 1,
+      "message": "This is incorrect, please remove.",
+      "range": {
+        "startLine": 2344,
+        "startChar": 0,
+        "endLine": 2346,
+        "endChar": 6
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63b5f965_434590f0",
         "filename": "drivers/media/platform/rockchip-isp1/regs.h",
         "patchSetId": 127
