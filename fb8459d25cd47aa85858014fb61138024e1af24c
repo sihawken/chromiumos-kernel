@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "419e9bfa_3144d311",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-09-21T23:19:07Z",
+      "side": 1,
+      "message": "Please do not generate new Change-Id for cross-branch cherry-picks. If you retain the same Change-ID then all CLs are tied nicely together in gerrit UI.",
+      "revId": "fb8459d25cd47aa85858014fb61138024e1af24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
