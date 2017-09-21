@@ -3218,11 +3218,26 @@ static void ath10k_pci_remove(struct pci_dev *pdev)
 
 MODULE_DEVICE_TABLE(pci, ath10k_pci_id_table);
 
+static __maybe_unused int ath10k_pci_suspend(struct device *dev)
+{
+	struct pci_dev *pdev = to_pci_dev(dev);
+	struct ath10k *ar = pci_get_drvdata(pdev);
+
+	ath10k_pci_sleep_sync(ar);
+
+	return 0;
+}
+
+static SIMPLE_DEV_PM_OPS(ath10k_pci_pm_ops, ath10k_pci_suspend, NULL);
+
 static struct pci_driver ath10k_pci_driver = {
 	.name = "ath10k_pci",
 	.id_table = ath10k_pci_id_table,
 	.probe = ath10k_pci_probe,
 	.remove = ath10k_pci_remove,
+	.driver = {
+		.pm = &ath10k_pci_pm_ops,
+	},
 };
 
 static int __init ath10k_pci_init(void)
