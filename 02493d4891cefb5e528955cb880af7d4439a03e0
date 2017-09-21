@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf8e3be9_d10cf29e",
+        "filename": "fs/ext4/super.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3338,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-09-21T03:49:52Z",
+      "side": 1,
+      "message": "Nitpicking: stray added empty line.",
+      "revId": "02493d4891cefb5e528955cb880af7d4439a03e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
