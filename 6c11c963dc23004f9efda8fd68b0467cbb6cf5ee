@@ -186,6 +186,24 @@
     },
     {
       "key": {
+        "uuid": "8d8be45f_796ec6e3",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T06:44:08Z",
+      "side": 1,
+      "message": "Sounds reasonable. As an alternative to multiplying bytesperline and height everytime, you could store pixm into stream-\u003eout_fmt before replacing pixm-\u003eplane_fmt[0].sizeimage with imagsize in rkisp1_set_fmt(), so that only the structure returned to userspace is seen as non-M format. G_FMT would do something similar, i.e. copy stream-\u003eout_fmt into ioctl output, replace the number of planes and update sizeimage.\n\nAs for stride, I think bytesperline * height is actually the right equation if we use stride, because bytesperline is the stride in bytes. (But with my suggestion above, we wouldn\u0027t have to care about it anywhere besides rkisp1_set_fmt() and G_FMT ioctl.)",
+      "parentUuid": "fc06b2a8_2d1245cd",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea2a1a73_a4f070b6",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
