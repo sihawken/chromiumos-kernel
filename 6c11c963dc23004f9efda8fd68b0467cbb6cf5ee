@@ -168,6 +168,24 @@
     },
     {
       "key": {
+        "uuid": "fc06b2a8_2d1245cd",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-09-25T03:19:52Z",
+      "side": 1,
+      "message": "We still like to keep non-M variants to have a better userspace compatibility. For ChromeOS, it might not matter, but for GNU/Linux, which doesn\u0027t have a userspace buffer management system, it will increase the difficulty to userspace.\n\nI have replace cif_frm_fmt with:\n\tconst struct rkisp1_fmt *out_isp_fmt;\n\tstruct v4l2_pix_format_mplane out_fmt;\nNow M and non-M variants are handled in the same way, just a few differences:\n\nyuv addr:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/455596/128..129/drivers/media/platform/rockchip-isp1/capture.c#1339\nsizeimage for the first plane :\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/455596/128..129/drivers/media/platform/rockchip-isp1/capture.c#1541\n\n\nand since sizeimage for the first plane is different bewteen M and non-M variants, i use plane_bytesperline * height instead of plane_sizeimage  in some places .\n\tsp_mi_set_cb_size(base, stream-\u003eout_fmt.plane_fmt[1].bytesperline *\n\t\t\t stream-\u003eout_fmt.height);\n\tsp_mi_set_cb_size(base, stream-\u003eout_fmt.plane_fmt[1].bytesperline *\n\t\t\t stream-\u003eout_fmt.height);\nmight replace it with plane_bpp * height * width if we are going to support stride.",
+      "parentUuid": "62452308_a0d7e526",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea2a1a73_a4f070b6",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
@@ -280,6 +298,30 @@
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f15b19_160361d2",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-09-25T03:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1141823d_4a01e0bc",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 1
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
