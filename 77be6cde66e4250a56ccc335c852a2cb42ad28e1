@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c993403_94084972",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T07:03:02Z",
+      "side": 1,
+      "message": "nit: Wouldn\u0027t\n\n    .bpp \u003d { 8, 4, 4 },\n\nlook more elegant?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "77be6cde66e4250a56ccc335c852a2cb42ad28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d2741a_d973f474",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T07:03:02Z",
+      "side": 1,
+      "message": "Why not just make pixm point to \u0026stream-\u003eout_fmt in the else block at 1300-1302?",
+      "range": {
+        "startLine": 1311,
+        "startChar": 2,
+        "endLine": 1311,
+        "endChar": 11
+      },
+      "revId": "77be6cde66e4250a56ccc335c852a2cb42ad28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7730a858_a0464cde",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T07:03:02Z",
+      "side": 1,
+      "message": "This variable is not being read anywhere in this function.",
+      "range": {
+        "startLine": 1317,
+        "startChar": 2,
+        "endLine": 1317,
+        "endChar": 23
+      },
+      "revId": "77be6cde66e4250a56ccc335c852a2cb42ad28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0884123d_ccf3ba63",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T07:03:02Z",
+      "side": 1,
+      "message": "Wouldn\u0027t DIV_ROUND_UP() work for both bayer and YUV?",
+      "range": {
+        "startLine": 1529,
+        "startChar": 0,
+        "endLine": 1534,
+        "endChar": 20
+      },
+      "revId": "77be6cde66e4250a56ccc335c852a2cb42ad28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70564fd2_eef50a70",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T07:03:02Z",
+      "side": 1,
+      "message": "nit: Is the line wrap necessary here? I think the line would stay within 80 characters.",
+      "range": {
+        "startLine": 1535,
+        "startChar": 50,
+        "endLine": 1536,
+        "endChar": 17
+      },
+      "revId": "77be6cde66e4250a56ccc335c852a2cb42ad28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e7d2d7_b423ddac",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T07:03:02Z",
+      "side": 1,
+      "message": "Unnecessary white space.",
+      "revId": "77be6cde66e4250a56ccc335c852a2cb42ad28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72cabde5_13f19d09",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 130
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-25T07:03:02Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t think V4L2_PIX_FMT_YUYV is a sensible width or height.",
+      "range": {
+        "startLine": 1577,
+        "startChar": 0,
+        "endLine": 1578,
+        "endChar": 33
+      },
+      "revId": "77be6cde66e4250a56ccc335c852a2cb42ad28e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
