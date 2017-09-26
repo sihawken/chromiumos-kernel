@@ -330,8 +330,8 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 		else if (dr == DR_HOST)
 			host_connected = true;
 
-		extcon_set_state(info->edev, EXTCON_USB, device_connected);
-		extcon_set_state(info->edev, EXTCON_USB_HOST, host_connected);
+		extcon_set_state(info->edev, EXTCON_USB, device_connected | host_connected);
+		extcon_set_state(info->edev, EXTCON_USB_HOST, 0);
 		extcon_set_state(info->edev, EXTCON_DISP_DP, dp);
 		extcon_set_property(info->edev, EXTCON_USB,
 				    EXTCON_PROP_USB_VBUS,
