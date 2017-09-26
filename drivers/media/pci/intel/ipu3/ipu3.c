@@ -30,7 +30,7 @@
 #define IMGU_DMA_BUS_NAME		"ipu3-imgu-bus"
 #define IMGU_PCI_ID			0x1919
 #define IMGU_PCI_BAR			0
-#define IMGU_DMA_MASK			DMA_BIT_MASK(32)
+#define IMGU_DMA_MASK			DMA_BIT_MASK(39)
 #define IMGU_MAX_QUEUE_DEPTH		(2 + 2)
 
 static struct imgu_node_mapping const imgu_node_map[IMGU_NODE_NUM] = {
@@ -690,7 +690,7 @@ static int imgu_dma_dev_init(struct imgu_device *imgu)
 	if (r)
 		goto fail_bus;
 
-	r = dma_coerce_mask_and_coherent(&imgu->dma_dev, IMGU_DMA_MASK);
+	r = dma_coerce_mask_and_coherent(&imgu->pci_dev->dev, IMGU_DMA_MASK);
 	if (r)
 		goto fail_device;
 
@@ -786,13 +786,6 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 		goto failed_mmu;
 	}
 
-	r = ipu3_dmamap_init(&imgu->dma_dev, 0, IMGU_DMA_MASK + 1);
-	if (r) {
-		dev_err(&pci_dev->dev,
-			"failed to initialize DMA mapping (%d)\n", r);
-		goto failed_dmamap;
-	}
-
 	/* ISP programming */
 	r = ipu3_css_init(&pci_dev->dev, &imgu->css, imgu->base, phys_len,
 			  &imgu->dma_dev);
@@ -825,8 +818,6 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 failed_mem2mem2:
 	ipu3_css_cleanup(&imgu->css);
 failed_css:
-	ipu3_dmamap_cleanup(&imgu->dma_dev);
-failed_dmamap:
 failed_mmu:
 	ipu3_css_set_powerdown(&pci_dev->dev, imgu->base);
 failed_powerup:
@@ -852,7 +843,6 @@ static void imgu_pci_remove(struct pci_dev *pci_dev)
 
 	imgu_mem2mem2_exit(imgu);
 	ipu3_css_cleanup(&imgu->css);
-	ipu3_dmamap_cleanup(&imgu->dma_dev);
 	ipu3_css_set_powerdown(&pci_dev->dev, imgu->base);
 	imgu_dma_dev_exit(imgu);
 	ipu3_mmu_exit(imgu->mmu);
