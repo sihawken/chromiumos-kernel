@@ -1024,7 +1024,7 @@ ap_i2c_audio: &i2c8 {
 
 &usbdrd_dwc3_0 {
 	status = "okay";
-	dr_mode = "host";
+	dr_mode = "otg";
 };
 
 &usbdrd3_1 {
@@ -1034,7 +1034,7 @@ ap_i2c_audio: &i2c8 {
 
 &usbdrd_dwc3_1 {
 	status = "okay";
-	dr_mode = "host";
+	dr_mode = "otg";
 };
 
 &vopb {
