@@ -94,6 +94,30 @@
       "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f042d9ff_afb5c795",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-27T20:44:53Z",
+      "side": 0,
+      "message": "Ah, right.",
+      "parentUuid": "4b3153d5_65841c3b",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 40
+      },
+      "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
