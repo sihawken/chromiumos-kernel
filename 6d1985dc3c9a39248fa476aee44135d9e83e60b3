@@ -70,6 +70,30 @@
       "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3153d5_65841c3b",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2017-09-27T20:39:49Z",
+      "side": 0,
+      "message": "It\u0027s not exactly the same as this case, but in cros_ec_pkt_xfer_i2c() when we legitimately see EC_RES_IN_PROGRESS (no transport error), we return -EAGAIN rather than EC_RES_SUCCESS. If we\u0027re going to enforce  \"\u0027-\u003eresult\u0027 should have any validity unless ret \u003d\u003d EC_SUCCESS\" then I\u0027ll need to change that.",
+      "parentUuid": "f16c4d98_43cf41f2",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 40
+      },
+      "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
