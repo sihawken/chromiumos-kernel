@@ -260,9 +260,6 @@ struct cifisp_ie_config {
 } __attribute__ ((packed));
 
 struct cifisp_cproc_config {
-	unsigned char c_out_range;
-	unsigned char y_in_range;
-	unsigned char y_out_range;
 	unsigned char contrast;
 	unsigned char brightness;
 	unsigned char sat;
