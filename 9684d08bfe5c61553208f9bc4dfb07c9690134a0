@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "04f4068d_c068feb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177309
+      },
+      "writtenOn": "2017-09-27T05:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb3adbf4_5d7c9f4f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "9684d08bfe5c61553208f9bc4dfb07c9690134a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66e8bc5f_4823aa87",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-27T05:31:25Z",
       "side": 1,
       "message": "wasnt configuring dyn ltr enough for this? Is there any hardware specification explaining this reduction in LTR?",
+      "range": {
+        "startLine": 274,
+        "startChar": 26,
+        "endLine": 274,
+        "endChar": 29
+      },
+      "revId": "9684d08bfe5c61553208f9bc4dfb07c9690134a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad20722_2cd0261e",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1177309
+      },
+      "writtenOn": "2017-09-27T05:44:54Z",
+      "side": 1,
+      "message": "From platform perspective, this value is the one w/ minimum platform PnP impact so I don\u0027t think there is HW spec to explain the value itself.",
+      "parentUuid": "66e8bc5f_4823aa87",
       "range": {
         "startLine": 274,
         "startChar": 26,
