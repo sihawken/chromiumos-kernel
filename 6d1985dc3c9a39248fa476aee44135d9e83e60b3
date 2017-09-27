@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8269d5d9_3a58632e",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-27T18:23:42Z",
+      "side": 0,
+      "message": "So the semantics are usually that callers should check \u0027ret\u0027 before they examine the message -\u003eresult, but that\u0027s not universally true. (See, e.g., cros_ec_proto.c send_command().) So, hopefully this is at least initialized to something reasonable? I guess it\u0027s fine to say \u0027ret \u003d -XXXX\u0027, but -\u003eresult \u003d\u003d EC_RES_SUCCESS?",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 40
+      },
+      "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
