@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "08ba37b1_2a06731f",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-27T20:10:29Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "9ada68da_a3d1cf03",
+      "range": {
+        "startLine": 428,
+        "startChar": 3,
+        "endLine": 428,
+        "endChar": 5
+      },
+      "revId": "cb1d964ff0a058b10de9b53852fbf195dcd6d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8cf04d9_dc4a73d3",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 1

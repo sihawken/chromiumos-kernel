@@ -46,6 +46,30 @@
       "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16c4d98_43cf41f2",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-27T20:10:29Z",
+      "side": 0,
+      "message": "\u003e I don\u0027t think \u0027-\u003eresult\u0027 should have any validity unless ret \u003d\u003d EC_SUCCESS.\n\nSounds right. It\u0027s just that with our fragile codebase, sometimes you still have to go audit to make sure \"reasonable\" things are actually true :)\n\n\u003e Also see cros_ec_pkt_xfer_i2c(), which needs to be fixed in a similar way.\n\nDoes it? You mean, it looks at msg-\u003eresult without first looking at the transfer return code? I don\u0027t see that. It does this, before any -\u003eresult checks:\n\n       ret \u003d i2c_transfer(client-\u003eadapter, i2c_msg, 2);\n        if (ret \u003c 0) {\n                dev_dbg(ec_dev-\u003edev, \"i2c transfer failed: %d\\n\", ret);\n                goto done;",
+      "parentUuid": "6d957192_9f2e4417",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 40
+      },
+      "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
