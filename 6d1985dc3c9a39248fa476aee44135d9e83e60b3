@@ -22,6 +22,30 @@
       "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d957192_9f2e4417",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2017-09-27T18:35:40Z",
+      "side": 0,
+      "message": "Thanks for pointing that out, we need to clean it up in another CL. I don\u0027t think \u0027-\u003eresult\u0027 should have any validity unless ret \u003d\u003d EC_SUCCESS. Also see cros_ec_pkt_xfer_i2c(), which needs to be fixed in a similar way.",
+      "parentUuid": "8269d5d9_3a58632e",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 40
+      },
+      "revId": "6d1985dc3c9a39248fa476aee44135d9e83e60b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

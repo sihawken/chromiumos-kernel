@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ada68da_a3d1cf03",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2017-09-27T18:35:40Z",
+      "side": 1,
+      "message": "Right, there is no logical change other than to change ret / ec_msg-\u003eresult. I changed to \u0027if\u0027 because I think the code is easier to read this way.",
+      "parentUuid": "cc5b011c_fedb116e",
+      "range": {
+        "startLine": 428,
+        "startChar": 3,
+        "endLine": 428,
+        "endChar": 5
+      },
+      "revId": "cb1d964ff0a058b10de9b53852fbf195dcd6d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8cf04d9_dc4a73d3",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-27T18:23:42Z",
       "side": 1,
       "message": "Same logic here?",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 10
+      },
+      "revId": "cb1d964ff0a058b10de9b53852fbf195dcd6d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d835e426_532e2195",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2017-09-27T18:35:40Z",
+      "side": 1,
+      "message": "Yes, I will change it here also.",
+      "parentUuid": "c8cf04d9_dc4a73d3",
       "range": {
         "startLine": 547,
         "startChar": 0,
