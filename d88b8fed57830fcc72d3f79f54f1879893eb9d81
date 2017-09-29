@@ -22,6 +22,30 @@
       "revId": "d88b8fed57830fcc72d3f79f54f1879893eb9d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f603de24_f8c91367",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-09-29T16:24:04Z",
+      "side": 1,
+      "message": "If all the platforms set up interrupt trigger then we would not have to to any of this, however, as stated in the comment above, not all of them do. Notably older Chromebooks that do not have I2C devices enumerated in ACPI would not have interrupt trigger set up for us.\n\nNow I could have written:\n\nirqflags \u003d irq_get_trigger_type(client-\u003eirq) ? 0 : IRQF_TRIGGER_FALLING;\n\nbut the result should really be exactly the same.",
+      "parentUuid": "a0aa5e09_4a38a906",
+      "range": {
+        "startLine": 1197,
+        "startChar": 46,
+        "endLine": 1197,
+        "endChar": 0
+      },
+      "revId": "d88b8fed57830fcc72d3f79f54f1879893eb9d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
