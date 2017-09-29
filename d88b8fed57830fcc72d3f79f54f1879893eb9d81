@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0aa5e09_4a38a906",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1224094
+      },
+      "writtenOn": "2017-09-29T05:07:56Z",
+      "side": 1,
+      "message": "I think an easier way to accomplish the same thing that you\u0027re doing here is to just not specify any trigger flags.  Take a look at kernel/irq/manager.c:1141-1142, which is invoked from this function via:\n\nelan_probe() -\u003e\ndevm_request_threaded_irq() -\u003e\nrequest_threaded_irq() -\u003e\n__setup_irq()\n\nParaphrasing those lines, \"if no trigger flag are set, call irq_get_trigger_type to get the flags.\"",
+      "range": {
+        "startLine": 1197,
+        "startChar": 46,
+        "endLine": 1197,
+        "endChar": 0
+      },
+      "revId": "d88b8fed57830fcc72d3f79f54f1879893eb9d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
