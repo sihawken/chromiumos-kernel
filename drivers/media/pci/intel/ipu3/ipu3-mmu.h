@@ -16,12 +16,11 @@
 #ifndef __IPU3_MMU_H
 #define __IPU3_MMU_H
 
-struct ipu3_mmu;
+struct device;
 
-struct ipu3_mmu *ipu3_mmu_init(struct device *parent, void __iomem *base,
-			       struct bus_type *bus);
-void ipu3_mmu_exit(struct ipu3_mmu *mmu);
-void ipu3_mmu_suspend(struct ipu3_mmu *mmu);
-void ipu3_mmu_resume(struct ipu3_mmu *mmu);
+struct device *ipu3_mmu_init(struct device *parent, void __iomem *base);
+void ipu3_mmu_exit(struct device *dev);
+void ipu3_mmu_suspend(struct device *dev);
+void ipu3_mmu_resume(struct device *dev);
 
 #endif

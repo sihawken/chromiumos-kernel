@@ -15,6 +15,7 @@
 #ifndef __IPU3_H
 #define __IPU3_H
 
+#include <linux/iova.h>
 #include <linux/pci.h>
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
@@ -63,6 +64,7 @@ struct ipu3_mem2mem2_buffer {
 struct imgu_buffer {
 	struct ipu3_mem2mem2_buffer m2m2_buf;	/* Must be the first field */
 	struct ipu3_css_buffer css_buf;
+	struct ipu3_css_map map;
 };
 
 struct imgu_node_mapping {
@@ -152,11 +154,10 @@ struct imgu_device {
 
 	/* Delegate v4l2 support */
 	struct ipu3_mem2mem2_device mem2mem2;
-	/* DMA device */
-	struct bus_type dma_bus;
-	struct device dma_dev;
 	/* MMU driver for css */
-	struct ipu3_mmu *mmu;
+	struct device *mmu;
+	struct iommu_domain *domain;
+	struct iova_domain iova_domain;
 	/* css - Camera Sub-System */
 	struct ipu3_css css;
 

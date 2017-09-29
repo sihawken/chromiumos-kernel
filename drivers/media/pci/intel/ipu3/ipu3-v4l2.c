@@ -121,23 +121,35 @@ static int ipu3_vb2_buf_init(struct vb2_buffer *vb)
 	struct ipu3_mem2mem2_device *m2m2 = vb2_get_drv_priv(vb->vb2_queue);
 	struct imgu_device *imgu =
 		container_of(m2m2, struct imgu_device, mem2mem2);
+	struct imgu_buffer *buf = container_of(vb,
+		struct imgu_buffer, m2m2_buf.vbb.vb2_buf);
+	struct imgu_video_device *node =
+		container_of(vb->vb2_queue, struct imgu_video_device, vbq);
+	int queue = imgu_node_to_queue(node - m2m2->nodes);
 
-	if (ipu3_dmamap_map_sg(&imgu->dma_dev, sg->sgl, sg->nents,
-				vb->vb2_queue->dma_dir) != sg->nents)
-		return -ENOMEM;
+	if (queue == IPU3_CSS_QUEUE_PARAMS)
+		return 0;
 
-	return 0;
+	return ipu3_dmamap_map_sg(&imgu->pci_dev->dev, sg->sgl, sg->nents,
+				  vb->vb2_queue->dma_dir, &buf->map);
 }
 
 /* Called when each buffer is freed */
 static void ipu3_vb2_buf_cleanup(struct vb2_buffer *vb)
 {
-	struct sg_table *sg = vb2_dma_sg_plane_desc(vb, 0);
 	struct ipu3_mem2mem2_device *m2m2 = vb2_get_drv_priv(vb->vb2_queue);
 	struct imgu_device *imgu =
 		container_of(m2m2, struct imgu_device, mem2mem2);
+	struct imgu_buffer *buf = container_of(vb,
+		struct imgu_buffer, m2m2_buf.vbb.vb2_buf);
+	struct imgu_video_device *node =
+		container_of(vb->vb2_queue, struct imgu_video_device, vbq);
+	int queue = imgu_node_to_queue(node - m2m2->nodes);
 
-	ipu3_dmamap_unmap_sg(&imgu->dma_dev, sg->sgl, sg->nents);
+	if (queue == IPU3_CSS_QUEUE_PARAMS)
+		return;
+
+	ipu3_dmamap_unmap(&imgu->pci_dev->dev, &buf->map);
 }
 
 /* Transfer buffer ownership to me */
@@ -174,11 +186,9 @@ static void ipu3_vb2_buf_queue(struct vb2_buffer *vb)
 	} else {
 		struct imgu_buffer *buf = container_of(vb,
 				struct imgu_buffer, m2m2_buf.vbb.vb2_buf);
-		struct sg_table *sg = vb2_dma_sg_plane_desc(vb, 0);
 
 		mutex_lock(&imgu->lock);
-		ipu3_css_buf_init(&buf->css_buf, queue,
-				sg_dma_address(sg->sgl));
+		ipu3_css_buf_init(&buf->css_buf, queue, buf->map.daddr);
 		list_add_tail(&buf->m2m2_buf.list,
 			&m2m2->nodes[node - m2m2->nodes].buffers);
 		mutex_unlock(&imgu->lock);

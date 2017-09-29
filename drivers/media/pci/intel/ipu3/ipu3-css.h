@@ -135,7 +135,6 @@ struct ipu3_css_queue {
 struct ipu3_css {
 	struct device *dev;
 	void __iomem *base;
-	struct device *dma_dev;
 	const struct firmware *fw;
 	struct imgu_fw_header *fwp;
 	int iomem_length;
@@ -192,7 +191,7 @@ struct ipu3_css {
 
 /******************* css v4l *******************/
 int ipu3_css_init(struct device *dev, struct ipu3_css *css,
-		  void __iomem *base, int length, struct device *dma_dev);
+		  void __iomem *base, int length);
 void ipu3_css_cleanup(struct ipu3_css *css);
 int ipu3_css_fmt_try(struct ipu3_css *css,
 		     struct v4l2_pix_format *fmts[IPU3_CSS_QUEUES],

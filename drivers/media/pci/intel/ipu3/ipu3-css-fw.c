@@ -104,7 +104,7 @@ void ipu3_css_fw_cleanup(struct ipu3_css *css)
 		int i;
 
 		for (i = 0; i < css->fwp->file_header.binary_nr; i++)
-			ipu3_css_dma_free(css->dma_dev, &css->binary[i]);
+			ipu3_css_dma_free(css->dev, &css->binary[i]);
 		kfree(css->binary);
 	}
 	if (css->fw)
@@ -252,7 +252,7 @@ int ipu3_css_fw_init(struct ipu3_css *css)
 		void *blob = (void *)css->fwp + bi->blob.offset;
 		size_t size = bi->blob.size;
 
-		if (ipu3_css_dma_alloc(css->dma_dev, &css->binary[i], size)) {
+		if (ipu3_css_dma_alloc(css->dev, &css->binary[i], size)) {
 			r = -ENOMEM;
 			goto error_out;
 		}

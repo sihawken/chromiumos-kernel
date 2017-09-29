@@ -51,7 +51,7 @@ config INTEL_IPU3_MMU
 	  Say N if un-sure.
 
 config INTEL_IPU3_DMAMAP
-	bool
+	tristate
 	default n
 	select IOMMU_IOVA
 	---help---
