@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e48c55_1c030b16",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-29T01:08:08Z",
+      "side": 1,
+      "message": "nit: No brackets for single line blocks. (More details in Documentation/CodingStyle.).",
+      "revId": "f15ed2a6576b059485f2d02771aa6dee486dc88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
