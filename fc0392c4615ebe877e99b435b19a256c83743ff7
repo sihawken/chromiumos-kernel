@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbcc02d7_9aff957d",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-09-30T00:56:17Z",
+      "side": 1,
+      "message": "Comparing this stuff to dwc3-omap, this is maybe the place where we want to add hacks for id and vbus pins.\n\nAlso: In order to get autodetect working, we need to inform the dwc3 if we have a device or host connected. We definatelly know the correct state in here with my patches, but it doesn\u0027t go to the dwc block.\n\nIf we throw in dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE) lines in here, I believe it\u0027ll work, but it\u0027s rather ugly.\n\nOmap seems to be faking the ID pin (grep for USBOTGSS_UTMI_OTG_CTRL_IDDIG), do we have something similar?",
+      "revId": "fc0392c4615ebe877e99b435b19a256c83743ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
