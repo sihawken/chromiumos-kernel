@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1087d9ae_59b5f1a1",
+        "filename": "include/linux/sched/mm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1130769
+      },
+      "writtenOn": "2017-10-02T20:03:42Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to touch this.",
+      "revId": "5bfab5641cc2f12eb689316e6368dba865d4925a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0792b0e1_f8cb65f9",
+        "filename": "kernel/fork.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1130769
+      },
+      "writtenOn": "2017-10-02T20:03:42Z",
+      "side": 1,
+      "message": "...",
+      "revId": "5bfab5641cc2f12eb689316e6368dba865d4925a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
