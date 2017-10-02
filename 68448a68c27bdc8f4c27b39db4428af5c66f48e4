@@ -34,6 +34,24 @@
       "revId": "68448a68c27bdc8f4c27b39db4428af5c66f48e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4159c47e_981cf481",
+        "filename": "drivers/media/pci/intel/ipu3/intel-acpi-camera.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2017-10-02T05:58:18Z",
+      "side": 1,
+      "message": "I thought the same initially, too. But tracing though the code it shows that the whole buffer was allocated in acpi_evaluate_object(), so freeing obj also frees the space that obj-\u003ebuffer.pointer points to.\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/drivers/acpi/acpica/nsxfeval.c#407\n\u003d\u003e\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/drivers/acpi/acpica/utcopy.c#412\n\u003d\u003e\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/drivers/acpi/acpica/utcopy.c#157\n\nThis is confusing.",
+      "parentUuid": "b5224f7e_d4a68bdb",
+      "revId": "68448a68c27bdc8f4c27b39db4428af5c66f48e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
