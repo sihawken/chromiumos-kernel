@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5224f7e_d4a68bdb",
+        "filename": "drivers/media/pci/intel/ipu3/intel-acpi-camera.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-02T05:28:44Z",
+      "side": 1,
+      "message": "I am a bit confused. \"obj\" contains pointer to the data, not the data itself, so it should be OK to free the obj while still using data pointed to obj-\u003ebuffer.pointer...",
+      "revId": "68448a68c27bdc8f4c27b39db4428af5c66f48e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
