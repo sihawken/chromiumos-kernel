@@ -16,6 +16,24 @@
       "revId": "68448a68c27bdc8f4c27b39db4428af5c66f48e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b40535_7fd40960",
+        "filename": "drivers/media/pci/intel/ipu3/intel-acpi-camera.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-02T05:43:30Z",
+      "side": 1,
+      "message": "That\u0027s a bit more complicated. As far as I understood from the ACPI code (drivers/acpi/utils.c), all the objects in the hierarchy are put inside the same buffer, pointed to by buf.pointer, when acpi_evaluate_object() is called.",
+      "parentUuid": "b5224f7e_d4a68bdb",
+      "revId": "68448a68c27bdc8f4c27b39db4428af5c66f48e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
