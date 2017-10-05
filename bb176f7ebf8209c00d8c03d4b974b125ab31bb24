@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510aa2eb_2cf00e53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-05T14:02:27Z",
+      "side": 1,
+      "message": "Hmm, I didn\u0027t notice any code duplication. Would you be able to provide more details? I noticed missing acpi_alloc_fwnode_static() in 4.4 kernel and thus respective hunk skipped (correctly), though.",
+      "revId": "bb176f7ebf8209c00d8c03d4b974b125ab31bb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
