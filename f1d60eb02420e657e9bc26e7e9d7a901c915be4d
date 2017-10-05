@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64b50892_9ea2096a",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-05T14:54:14Z",
+      "side": 1,
+      "message": "Made the changes following the given example, only problem is that split_huge_page_to_list() is not exported, so have to use bool build option for ipu3-dmamap.c.",
+      "parentUuid": "9b436665_ce2dfac0",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bd8e1ce_c40643fe",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6afde460_162a224c",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-05T14:54:14Z",
+      "side": 1,
+      "message": "Changed to void *ipu3_dmamap_alloc(struct device *dev, struct * ipu3_css_map) in the new version.",
+      "parentUuid": "4bd8e1ce_c40643fe",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "080080ab_2038838b",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-10-05T10:02:45Z",
       "side": 1,
       "message": "As pointed before, iommu_map_sg() can be used.\n\nMoreover, there is no reason for this function to modify the sglist. In fact it must not modify it, because it was already mapped by DMA API called by vb2-dma-sg.\n\nThis function should just return a single DMA address, based on iova-\u003epfn_lo.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd1a4d9_1db8eecf",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-05T14:54:14Z",
+      "side": 1,
+      "message": "Changed to use iommu_map_sg(), but it will return error for alignment issue within iommu_map if I do not modify the sglist to enforce PAGE alignment.",
+      "parentUuid": "080080ab_2038838b",
       "range": {
         "startLine": 262,
         "startChar": 0,
