@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b20cfda3_c52d1328",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-pool.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-10T20:46:36Z",
+      "side": 1,
+      "message": "With ipu3_css_dma_alloc(), size 0 is valid,so it helped to simply the code with avoding checks at various places.",
+      "parentUuid": "93f6e23b_0fa4b53a",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dc9a4c1_ebc98287",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css-pool.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7dc8b5_3b7b1561",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-10T20:46:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0dc9a4c1_ebc98287",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "6319d6d6_5193f327",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-10T20:46:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0fb7dab_7f3f9f8a",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 14
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c653ca74_9909f377",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
         "patchSetId": 2
@@ -222,6 +294,30 @@
       "writtenOn": "2017-10-10T07:36:01Z",
       "side": 1,
       "message": "Since ipu3_dmamap_*() is supposed to own the ipu3_css_map structs, we should pass the size as an argument and make the function store the size in the struct for its own use only.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b060e05c_724c4033",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-10T20:46:36Z",
+      "side": 1,
+      "message": "do you mean to add function parameter size_t to ipu3_dmamap_alloc()?",
+      "parentUuid": "8d10b627_b1447da3",
       "range": {
         "startLine": 107,
         "startChar": 0,
