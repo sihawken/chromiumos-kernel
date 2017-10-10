@@ -188,6 +188,30 @@
       "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d634c1_bc2b68e8",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-10T17:54:32Z",
+      "side": 1,
+      "message": "I still have to add sg-\u003elength \u003d PAGE_ALIGN(sg-\u003elength) in CL:708176 to get video mode working.",
+      "parentUuid": "138f91d0_03477032",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
