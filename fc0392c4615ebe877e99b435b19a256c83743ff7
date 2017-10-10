@@ -16,6 +16,24 @@
       "revId": "fc0392c4615ebe877e99b435b19a256c83743ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013dddaf_edb2808b",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2017-10-10T06:46:52Z",
+      "side": 1,
+      "message": "Refer to omap platform, it use USBOTGSS_UTMI_OTG_CTRL_VBUSVALID to control vbus, and its omap-\u003ebase a little like rockchip grf base, and Jeffy set B_sessionvalid in grf is similar as the omap vbus control.\n\nBut I think it\u0027s better to controller the grf B_sessionvalid in usb2 phy driver (drivers/phy/phy-rockchip-inno-usb2.c), register a EXTCON_USB in the phy driver,\nand controller the grf B_sessionvalid  in the notifier_call.",
+      "parentUuid": "dbcc02d7_9aff957d",
+      "revId": "fc0392c4615ebe877e99b435b19a256c83743ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
