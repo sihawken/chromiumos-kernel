@@ -126,11 +126,17 @@ static void hid_reset(struct work_struct *work)
 	}
 
 	else if (test_bit(HID_RESET_PENDING, &usbhid->iofl)) {
-		dev_dbg(&usbhid->intf->dev, "resetting device\n");
-		rc = usb_lock_device_for_reset(hid_to_usb_dev(hid), usbhid->intf);
+		struct usb_device *udev = hid_to_usb_dev(hid);
+		struct usb_interface *intf = usbhid->intf;
+		if (hid->quirks & HID_QUIRK_RESET_MIMO) {
+			udev = udev->parent;
+			intf = NULL;
+		}
+		dev_dbg(&udev->dev, "resetting device\n");
+		rc = usb_lock_device_for_reset(udev, intf);
 		if (rc == 0) {
-			rc = usb_reset_device(hid_to_usb_dev(hid));
-			usb_unlock_device(hid_to_usb_dev(hid));
+			rc = usb_reset_device(udev);
+			usb_unlock_device(udev);
 		}
 		clear_bit(HID_RESET_PENDING, &usbhid->iofl);
 	}
@@ -294,9 +300,15 @@ static void hid_irq_in(struct urb *urb)
 		usbhid->retry_delay = 0;
 		if ((hid->quirks & HID_QUIRK_ALWAYS_POLL) && !hid->open)
 			break;
-		hid_input_report(urb->context, HID_INPUT_REPORT,
-				 urb->transfer_buffer,
-				 urb->actual_length, 1);
+		status = hid_input_report(urb->context, HID_INPUT_REPORT,
+					  urb->transfer_buffer,
+					  urb->actual_length, 1);
+
+		if (status && (hid->quirks & HID_QUIRK_RESET_MIMO)) {
+			hid_warn(hid, "MIMO has wedged; issuing hub reset\n");
+			if (!test_and_set_bit(HID_RESET_PENDING, &usbhid->iofl))
+				schedule_work(&usbhid->reset_work);
+		}
 		/*
 		 * autosuspend refused while keys are pressed
 		 * because most keyboards don't wake up when
