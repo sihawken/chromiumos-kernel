@@ -164,6 +164,30 @@
       "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138f91d0_03477032",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T08:57:19Z",
+      "side": 1,
+      "message": "Fixed in CL:708176.",
+      "parentUuid": "b1e050a1_e70d14bf",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

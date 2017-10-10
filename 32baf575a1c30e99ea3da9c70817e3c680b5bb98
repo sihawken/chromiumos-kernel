@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "43c36a6c_442304e5",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T08:57:19Z",
+      "side": 1,
+      "message": "Fixed in CL:708176.",
+      "parentUuid": "7896a163_38232c3c",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 4
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0fb7dab_7f3f9f8a",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
         "patchSetId": 2
@@ -128,6 +152,30 @@
       "writtenOn": "2017-10-10T07:36:01Z",
       "side": 1,
       "message": "This is not only ugly, but also completely broken. The sglist at this point MUST be considered read-only, because it will have been already mapped by PCI DMA ops on behalf of vb2-dma-sg. The driver needs to store IOVA address, size or whatever necessary in its own private structures (ipu3_css_map struct looks useful for this purpose).",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 2
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "facc653c_80ca7451",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T08:57:19Z",
+      "side": 1,
+      "message": "Fixed in CL:708176.",
+      "parentUuid": "c653ca74_9909f377",
       "range": {
         "startLine": 271,
         "startChar": 0,
