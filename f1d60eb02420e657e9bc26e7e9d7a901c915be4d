@@ -140,6 +140,30 @@
       "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e050a1_e70d14bf",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "I\u0027ll repeat myself: sglist MUST NOT be modified by vb2 callbacks. sg_dma_address(sg) is already filled in for VB2 by dma_map_sg() of PCI DMA ops and MUST be left untouched, because dma_unmap_sg() expects so.\n\nThe problem you\u0027re mentioning is not due to \"not modifying\" the sglist, but rather due to brokenness of the design. The sglist shall be considered read only and the driver needs to store resulting DMA address and length in private structures.",
+      "parentUuid": "2dd1a4d9_1db8eecf",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "f1d60eb02420e657e9bc26e7e9d7a901c915be4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

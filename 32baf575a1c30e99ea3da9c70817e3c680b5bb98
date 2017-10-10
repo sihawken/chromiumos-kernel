@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f6e23b_0fa4b53a",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-pool.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "We don\u0027t need these functions anymore. Corresponding ipu3_dmamap_*() can be called directly.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc9a4c1_ebc98287",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-pool.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "I don\u0027t see anything from these headers being used in this file. Please include headers in directly in .c files in which they are actually needed.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1431f172_2ced31b2",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "__GFP_NOWARN should be only set for order \u003e 0 allocations, because order 0 allocations are critical and must generate some logs.",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7896a163_38232c3c",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "This case will never hit, because we never allocate anything with GFP_TRANSHUGE. You can remove it and make the dmamap a module again.",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 4
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0fb7dab_7f3f9f8a",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "We don\u0027t create anything for any devices anymore. Actually we should replace the struct device argument with something more local to this driver. struct imgu_device would be a good candidate.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 14
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c653ca74_9909f377",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-dmamap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "This is not only ugly, but also completely broken. The sglist at this point MUST be considered read-only, because it will have been already mapped by PCI DMA ops on behalf of vb2-dma-sg. The driver needs to store IOVA address, size or whatever necessary in its own private structures (ipu3_css_map struct looks useful for this purpose).",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 2
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f82c220_affa6181",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "Since ipu3_dmamap_*() already owns other fields of the struct, we should do the same with .vaddr to make the API consistent.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 59
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d10b627_b1447da3",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-10T07:36:01Z",
+      "side": 1,
+      "message": "Since ipu3_dmamap_*() is supposed to own the ipu3_css_map structs, we should pass the size as an argument and make the function store the size in the struct for its own use only.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
