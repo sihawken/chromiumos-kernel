@@ -270,6 +270,7 @@ void skl_get_ssp_clks(struct skl *skl, struct skl_ssp_clk *ssp_clks,
 {
 	struct nhlt_fmt_cfg *fmt_cfg;
 	struct skl_i2s_config_blob_legacy *i2s_config;
+	struct skl_i2s_config_blob_ext *i2s_config_ext;
 	struct wav_fmt_ext *wav_fmt;
 	struct skl_clk_parent_src *parent;
 	struct skl_ssp_clk *sclk, *sclkfs;
@@ -332,12 +333,20 @@ void skl_get_ssp_clks(struct skl *skl, struct skl_ssp_clk *ssp_clks,
 		/* Fill rate and parent for sclk/sclkfs */
 		if (!present) {
 
-			/* MCLK Divider Source Select */
-			i2s_config = (struct skl_i2s_config_blob_legacy *)
+			i2s_config_ext = (struct skl_i2s_config_blob_ext *)
 						fmt->fmt_config[0].config.caps;
-			clk_src = ((i2s_config->mclk.mdivctrl)
-					& SKL_MNDSS_DIV_CLK_SRC_MASK) >>
-					SKL_MNDSS_DIV_CLK_SRC_SHIFT;
+
+			/* MCLK Divider Source Select */
+			if (is_legacy_blob(i2s_config_ext->hdr.sig)) {
+				i2s_config = ext_to_legacy_blob(i2s_config_ext);
+				clk_src = (i2s_config->mclk.mdivctrl
+						& SKL_MNDSS_DIV_CLK_SRC_MASK) >>
+						SKL_MNDSS_DIV_CLK_SRC_SHIFT;
+			} else {
+				clk_src = (i2s_config_ext->mclk.mdivctrl
+						& SKL_MNDSS_DIV_CLK_SRC_MASK) >>
+						SKL_MNDSS_DIV_CLK_SRC_SHIFT;
+			}
 
 			parent = skl_get_parent_clk(clk_src);
 
@@ -365,19 +374,30 @@ void skl_get_mclk(struct skl *skl, struct skl_ssp_clk *mclk,
 {
 	struct nhlt_specific_cfg *fmt_cfg;
 	struct skl_i2s_config_blob_legacy *i2s_config;
+	struct skl_i2s_config_blob_ext *i2s_config_ext;
 	struct skl_clk_parent_src *parent;
 	u32 clkdiv, div_ratio;
 	u8 clk_src;
 
 	fmt_cfg = &fmt->fmt_config[0].config;
-	i2s_config = (struct skl_i2s_config_blob_legacy *)fmt_cfg->caps;
 
-	/* MCLK Divider Source Select */
-	clk_src = ((i2s_config->mclk.mdivctrl) & SKL_MCLK_DIV_CLK_SRC_MASK) >>
-						SKL_MCLK_DIV_CLK_SRC_SHIFT;
+	i2s_config_ext = (struct skl_i2s_config_blob_ext *)
+				fmt_cfg->caps;
 
-
-	clkdiv = i2s_config->mclk.mdivr & SKL_MCLK_DIV_RATIO_MASK;
+	/* MCLK Divider Source Select and divider */
+	if (is_legacy_blob(i2s_config_ext->hdr.sig)) {
+		i2s_config = ext_to_legacy_blob(i2s_config_ext);
+		clk_src = (i2s_config->mclk.mdivctrl
+				& SKL_MNDSS_DIV_CLK_SRC_MASK) >>
+				SKL_MNDSS_DIV_CLK_SRC_SHIFT;
+		clkdiv = i2s_config->mclk.mdivr & SKL_MCLK_DIV_RATIO_MASK;
+	} else {
+		clk_src = (i2s_config_ext->mclk.mdivctrl
+				& SKL_MNDSS_DIV_CLK_SRC_MASK) >>
+				SKL_MNDSS_DIV_CLK_SRC_SHIFT;
+		clkdiv = i2s_config_ext->mclk.mdivr[0] &
+				SKL_MCLK_DIV_RATIO_MASK;
+	}
 
 	if (clkdiv == 0xfff) /* bypass divider */
 		div_ratio = 1;
