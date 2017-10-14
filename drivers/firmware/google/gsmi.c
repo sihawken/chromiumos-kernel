@@ -29,6 +29,7 @@
 #include <linux/efi.h>
 #include <linux/module.h>
 #include <linux/ucs2_string.h>
+#include <linux/suspend.h>
 #include <linux/thermal.h>
 
 #define GSMI_SHUTDOWN_CLEAN	0	/* Clean Shutdown */
@@ -72,6 +73,7 @@
 #define GSMI_CMD_SET_NVRAM_VAR		0x03
 #define GSMI_CMD_SET_EVENT_LOG		0x08
 #define GSMI_CMD_CLEAR_EVENT_LOG	0x09
+#define GSMI_CMD_LOG_SLEEP_INFO	0x0a
 #define GSMI_CMD_CLEAR_CONFIG		0x20
 #define GSMI_CMD_HANDSHAKE_TYPE		0xC1
 
@@ -124,6 +126,19 @@ struct gsmi_log_entry_type_1 {
 	u32	instance;
 } __packed;
 
+/*
+ * Sleep info flags:
+ * Bit 0     - Suspend(0) / Resume(1)
+ * Bit 1     - Suspend via firmware(1)
+ * Bits 2:15 - Reserved
+ */
+#define GSMI_LOG_SLEEP_INFO_SUSPEND		(0 << 0)
+#define GSMI_LOG_SLEEP_INFO_RESUME		(1 << 0)
+#define GSMI_LOG_SLEEP_INFO_SUSPEND_VIA_FW	(1 << 1)
+
+struct gsmi_log_sleep_info_param {
+	u16	flags;
+} __packed;
 
 /*
  * Some platforms don't have explicit SMI handshake
@@ -795,6 +810,58 @@ static const struct platform_device_info gsmi_dev_info = {
 	.dma_mask	= DMA_BIT_MASK(32),
 };
 
+static int gsmi_log_sleep_info(u16 sleep_flags)
+{
+	int rc;
+	unsigned long flags;
+	struct gsmi_log_sleep_info_param param;
+
+	param.flags = sleep_flags;
+	param.flags |= pm_suspend_via_firmware()
+		? GSMI_LOG_SLEEP_INFO_SUSPEND_VIA_FW : 0;
+
+	spin_lock_irqsave(&gsmi_dev.lock, flags);
+
+	/* Parameter buffer */
+	memset(gsmi_dev.param_buf->start, 0, gsmi_dev.param_buf->length);
+	memcpy(gsmi_dev.param_buf->start, &param, sizeof(param));
+
+	rc = gsmi_exec(GSMI_CALLBACK, GSMI_CMD_LOG_SLEEP_INFO);
+
+	spin_unlock_irqrestore(&gsmi_dev.lock, flags);
+
+	return rc;
+}
+
+static int __maybe_unused gsmi_log_suspend(struct device *dev)
+{
+	return gsmi_log_sleep_info(GSMI_LOG_SLEEP_INFO_SUSPEND);
+}
+
+static int __maybe_unused gsmi_log_resume(struct device *dev)
+{
+	return gsmi_log_sleep_info(GSMI_LOG_SLEEP_INFO_RESUME);
+}
+
+static const struct dev_pm_ops gsmi_pm_ops = {
+	.suspend_late = gsmi_log_suspend,
+	.resume_early = gsmi_log_resume,
+};
+
+static int gsmi_platform_driver_probe(struct platform_device *dev)
+{
+	return 0;
+}
+
+static struct platform_driver gsmi_driver_info = {
+	.driver = {
+		.name = "gsmi",
+		.owner = THIS_MODULE,
+		.pm = &gsmi_pm_ops,
+	},
+	.probe = gsmi_platform_driver_probe,
+};
+
 static __init int gsmi_init(void)
 {
 	unsigned long flags;
@@ -805,6 +872,12 @@ static __init int gsmi_init(void)
 		return ret;
 
 	gsmi_dev.smi_cmd = acpi_gbl_FADT.smi_command;
+
+	ret = platform_driver_register(&gsmi_driver_info);
+	if (unlikely(ret)) {
+		printk(KERN_ERR "gsmi: unable to register platform driver\n");
+		return ret;
+	}
 
 	/* register device */
 	gsmi_dev.pdev = platform_device_register_full(&gsmi_dev_info);
