@@ -7,7 +7,7 @@
 
 /dts-v1/;
 
-#include "sdm845.dtsi"
+#include "sdm845-mtp.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. SDM845 MTP";
