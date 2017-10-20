@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8cb05ae_273d3ce9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-10-20T06:30:28Z",
+      "side": 1,
+      "message": "not necessary, next CL automatically depends on previous one.\nif you need all of them to go through CQ atomically, make first patch in the series CQ-DEPEND the last patch in the series. Also, you can use Change-Id in CQ depend so you do not need to know CL number in advance before you upload your CLs.",
+      "revId": "11325227fc71a8e5f5c14193c8a3fd56310c511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
