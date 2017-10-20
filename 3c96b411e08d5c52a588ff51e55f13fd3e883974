@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c20d8137_2b3ac6b7",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-20T18:14:59Z",
+      "side": 1,
+      "message": "Maybe we also want to print the event count and combined event count?",
+      "revId": "3c96b411e08d5c52a588ff51e55f13fd3e883974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
