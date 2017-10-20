@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "652a2f4f_02451b4c",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-10-20T06:40:15Z",
+      "side": 1,
+      "message": "You have to undo platform_device_register() here for proper cleanup. This will require rearranging the out_ statements.",
+      "revId": "6a4bf286b475afafccfe5df7fcaebf288f11818a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
