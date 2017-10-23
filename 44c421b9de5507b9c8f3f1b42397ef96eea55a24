@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "37431523_10438004",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-23T17:59:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we want a multi-millisecond busy loop here. usleep_range()?",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 8
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2516d44a_29ad18e6",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 1
@@ -36,6 +59,30 @@
       "writtenOn": "2017-10-23T17:31:40Z",
       "side": 1,
       "message": "I few problems here:\n* You need to check for -EPROBE_DEFER.\n* An \"optional\" property shouldn\u0027t cause a \"warn\" level log message.  I\u0027d just kill this warning, at least for -ENODEV (I think that\u0027s the right code).\n* You default to \"OUT_LOW\".  Does that mean you want reset asserted or not?  I would have thought that you\u0027d want to assert reset here and that the reset would be \"active low\" in the device tree.  Thus I\u0027d expect that you\u0027d want to set \"OUT_HIGH\" here to get the reset asserted, right?\n\n\nNOTE: the way you\u0027ve got it coded right now, I think you\u0027ll end up leaking current into the device before you\u0027ve powered it up.  You\u0027re strongly driving the reset like to the high level voltage _before_ powering it up.",
+      "range": {
+        "startLine": 1018,
+        "startChar": 1,
+        "endLine": 1023,
+        "endChar": 2
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d88b9ff_23f46c32",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-23T17:59:45Z",
+      "side": 1,
+      "message": "\u003e * You default to \"OUT_LOW\".  Does that mean you want reset asserted or not?  I would have thought that you\u0027d want to assert reset here and that the reset would be \"active low\" in the device tree.  Thus I\u0027d expect that you\u0027d want to set \"OUT_HIGH\" here to get the reset asserted, right?\n\nOr just \u00270\u0027 (or \u0027GPIOD_ASIS\u0027) and only explicitly set the reset levels in the \u0027power_on\u0027 function, after we\u0027ve powered the device. That would match the datasheet better, where the reset diagram has a note at power-on saying \"pull-up by VDD1 at digitizer controller.\"\n\nAlso, it doesn\u0027t really make this CL more correct, but Scarlet doesn\u0027t actually provide a regulator for this (or, its supplies are \"always on\"). So the leakage wouldn\u0027t actually happen.",
+      "parentUuid": "7e1c910a_ac34ffef",
       "range": {
         "startLine": 1018,
         "startChar": 1,
