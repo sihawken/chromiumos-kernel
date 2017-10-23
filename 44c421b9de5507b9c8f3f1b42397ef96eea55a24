@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2516d44a_29ad18e6",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-23T17:31:40Z",
+      "side": 1,
+      "message": "These are two different delay values in the code.  No reason you should keep them the same.  I think one of them is 1 ms and the other 30 ms?",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 812,
+        "endChar": 31
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1c910a_ac34ffef",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-23T17:31:40Z",
+      "side": 1,
+      "message": "I few problems here:\n* You need to check for -EPROBE_DEFER.\n* An \"optional\" property shouldn\u0027t cause a \"warn\" level log message.  I\u0027d just kill this warning, at least for -ENODEV (I think that\u0027s the right code).\n* You default to \"OUT_LOW\".  Does that mean you want reset asserted or not?  I would have thought that you\u0027d want to assert reset here and that the reset would be \"active low\" in the device tree.  Thus I\u0027d expect that you\u0027d want to set \"OUT_HIGH\" here to get the reset asserted, right?\n\n\nNOTE: the way you\u0027ve got it coded right now, I think you\u0027ll end up leaking current into the device before you\u0027ve powered it up.  You\u0027re strongly driving the reset like to the high level voltage _before_ powering it up.",
+      "range": {
+        "startLine": 1018,
+        "startChar": 1,
+        "endLine": 1023,
+        "endChar": 2
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7b30ce_0b6de985",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-23T17:31:40Z",
+      "side": 1,
+      "message": "Where did the error checking go?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 2,
+        "endLine": 1222,
+        "endChar": 29
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
