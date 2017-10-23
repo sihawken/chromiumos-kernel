@@ -82,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "04b00031_67e9dd30",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-23T18:18:30Z",
+      "side": 1,
+      "message": "Ah nice.  That gets rid of many error checks, but ...\n\nHow can you get out of checking for deferral?  That makes no real sense to me unless it somehow blocks this function until the other device is probed.",
+      "parentUuid": "3b6c1fd6_7bf00f0a",
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e1c910a_ac34ffef",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 1
