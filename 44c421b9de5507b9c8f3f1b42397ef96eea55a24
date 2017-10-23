@@ -118,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "540901ae_b7c8a607",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-10-23T18:38:26Z",
+      "side": 1,
+      "message": "Got it.  Yup, very nice.  :)  Sorry for not getting that the first time...",
+      "parentUuid": "ba1c8a42_18bde766",
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e1c910a_ac34ffef",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 1
