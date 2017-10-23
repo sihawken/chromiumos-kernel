@@ -100,6 +100,24 @@
     },
     {
       "key": {
+        "uuid": "ba1c8a42_18bde766",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-23T18:28:40Z",
+      "side": 1,
+      "message": "I was trying to say that we do not need any special checks for deferrals. I.e.\n\nihid-\u003ereset_gpio \u003d devm_gpiod_get_optional(\u0026client-\u003edev, \"reset\", GPIOD_ASIS);\nif (IS_ERR(ihid-\u003ereset_gpio))\n        return PTR_ERR(ihid-\u003ereset_gpio);\n\nso all errors are fatal as far as probe is concerned. If there is no gpio then the API will not fail but return NULL and the execution will continue, deferral will  abort probe and driver core will reschedule it for later, and any other error will fail the probe for good.",
+      "parentUuid": "04b00031_67e9dd30",
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e1c910a_ac34ffef",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 1
