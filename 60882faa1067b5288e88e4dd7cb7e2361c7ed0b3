@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9af0f5ed_39ab66a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-23T16:13:23Z",
+      "side": 1,
+      "message": "Please make sure that your commits are properly tagged as UPSTREAM/FROMLIST/FROMGIT/CHROMIUM.",
+      "revId": "60882faa1067b5288e88e4dd7cb7e2361c7ed0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dffb783_0432a827",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-23T16:13:23Z",
+      "side": 1,
+      "message": "Huh? If there is no specific bug then please use \"BUG\u003dNone\"",
+      "revId": "60882faa1067b5288e88e4dd7cb7e2361c7ed0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
