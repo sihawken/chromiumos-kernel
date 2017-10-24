@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9176ecf_613a1e5f",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-24T16:15:36Z",
+      "side": 1,
+      "message": "Need error handling, what if GPIO refuses to be configured as output? Realistically, why did we decide not to use GPIOD_OUT_HIGH flag in devm_gpiod_get()? Then we\u0027d be using gpiod_set_value_cancleep() everywhere else.",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2feecca5_8471a974",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-24T16:15:36Z",
+      "side": 1,
+      "message": "I can potentially see reset control wired in ACPI world as well (although it is most likely be hidden in ACPI midlayer code and its power methods), so maybe device_property_read_u32() here and below?\n\nAlternatively, this all should go into i2c_hid_of_probe().",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
