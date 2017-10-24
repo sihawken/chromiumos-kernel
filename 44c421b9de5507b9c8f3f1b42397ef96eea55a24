@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ba148443_17a54860",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-24T07:37:09Z",
+      "side": 1,
+      "message": "okay, will fix it.",
+      "parentUuid": "37431523_10438004",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 8
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2516d44a_29ad18e6",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2017-10-23T17:31:40Z",
       "side": 1,
       "message": "These are two different delay values in the code.  No reason you should keep them the same.  I think one of them is 1 ms and the other 30 ms?",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 812,
+        "endChar": 31
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ae07cc_6d32b1cb",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-24T07:37:09Z",
+      "side": 1,
+      "message": "okay, so it should define two property like \"assert_reset_delay\" and \"deassert_reset_delay\"in dts.",
+      "parentUuid": "2516d44a_29ad18e6",
       "range": {
         "startLine": 810,
         "startChar": 2,
@@ -136,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "029f74de_4b1a46bd",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-24T07:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6c1fd6_7bf00f0a",
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e1c910a_ac34ffef",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 1
@@ -183,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "b8faa2c4_a1bb2f2c",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-24T07:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d88b9ff_23f46c32",
+      "range": {
+        "startLine": 1018,
+        "startChar": 1,
+        "endLine": 1023,
+        "endChar": 2
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd7b30ce_0b6de985",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 1
@@ -194,6 +284,30 @@
       "writtenOn": "2017-10-23T17:31:40Z",
       "side": 1,
       "message": "Where did the error checking go?",
+      "range": {
+        "startLine": 1222,
+        "startChar": 2,
+        "endLine": 1222,
+        "endChar": 29
+      },
+      "revId": "44c421b9de5507b9c8f3f1b42397ef96eea55a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce530a6_267a98c8",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-24T07:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7b30ce_0b6de985",
       "range": {
         "startLine": 1222,
         "startChar": 2,
