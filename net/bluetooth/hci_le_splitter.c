@@ -338,8 +338,8 @@ static int hci_le_splitter_open(struct inode *inode, struct file *file)
 
 	mutex_lock(&usr_msg_q_lock);
 	hci_le_splitter_usr_purge_rx_q();
-	hci_le_splitter_usr_queue_reset_message(atomic_read(&chip_ready_for_second_stack) != 0);
 	mutex_unlock(&usr_msg_q_lock);
+	hci_le_splitter_usr_queue_reset_message(atomic_read(&chip_ready_for_second_stack) != 0);
 
 	return ret;
 }
