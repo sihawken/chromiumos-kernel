@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b601d9f4_045eae0e",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-25T05:04:03Z",
+      "side": 1,
+      "message": "If you request the GPIO with GPIOD_OUT_HIGH the line will be driven low and then we power up the device and release the line. I do not see why it would cause any issues. GPIOD_OUT_LOW would indeed cause leakage for a few milliseconds between gpiod_get() call and enabling the regulator.",
+      "parentUuid": "5860fc91_42813901",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2feecca5_8471a974",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Okay, i will use device_property_read_u32() later, but in the i2c_hid_of_probe(), it will handle the i2c_smbus_xfer(), and it should be call after the power on, so if i move read reset property into i2c_hid_of_probe(), we should also call i2c_hid_hw_power_on() in it, it seem not make sense.",
       "parentUuid": "2feecca5_8471a974",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c7a496_fe7da2d2",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-10-25T05:04:03Z",
+      "side": 1,
+      "message": "You can pull the basic communication test out of i2c_hid_of_probe(); it can be useful on ACPI as well.",
+      "parentUuid": "fdcfc39a_e9a36bbf",
       "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
