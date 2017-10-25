@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5860fc91_42813901",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-25T01:54:20Z",
+      "side": 1,
+      "message": "As Brain suggest before, set the reset gpio level behind the power enable will match the power secquence better, and that\u0027s make sense.",
+      "parentUuid": "e9176ecf_613a1e5f",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2feecca5_8471a974",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-24T16:15:36Z",
       "side": 1,
       "message": "I can potentially see reset control wired in ACPI world as well (although it is most likely be hidden in ACPI midlayer code and its power methods), so maybe device_property_read_u32() here and below?\n\nAlternatively, this all should go into i2c_hid_of_probe().",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcfc39a_e9a36bbf",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-25T01:54:20Z",
+      "side": 1,
+      "message": "Okay, i will use device_property_read_u32() later, but in the i2c_hid_of_probe(), it will handle the i2c_smbus_xfer(), and it should be call after the power on, so if i move read reset property into i2c_hid_of_probe(), we should also call i2c_hid_hw_power_on() in it, it seem not make sense.",
+      "parentUuid": "2feecca5_8471a974",
       "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
