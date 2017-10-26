@@ -105,6 +105,24 @@
       "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af962e7_56ac3cfd",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-26T18:35:41Z",
+      "side": 1,
+      "message": "FWIW, I don\u0027t think the upstream maintainer was super keen on making all of these DT properties available for ACPI systems. It seemed his position was that existing ACPI methods (e.g., stick everything in the ACPI firmware \"power on\" routine) should be good enough, and especially would retain compatibility with the Windows spec this driver is allegedly compatible with.\n\nI\u0027m not leaning strongly one way or the other, though it seems like new properties should be orthogonal to the question of \"should we support ACPI device properties\".",
+      "parentUuid": "49c7a496_fe7da2d2",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
