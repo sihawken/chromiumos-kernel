@@ -22,6 +22,30 @@
       "revId": "2a98114dfbef99a94dfed419d74db2bf1f8a3b2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3989fd88_817017d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-10-27T00:14:13Z",
+      "side": 1,
+      "message": "Agreed, I\u0027ll change the subject to UPSTREAM: and change this sentence since there was only a minor contextual conflict caused by the addition in property.h of this one-line prototype:\n\n   struct fwnode_handle *dev_fwnode(struct device *dev);\n\n(It was added by I41bf4db9d04eeb91)",
+      "parentUuid": "80697a7e_92b9a9e1",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "2a98114dfbef99a94dfed419d74db2bf1f8a3b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
