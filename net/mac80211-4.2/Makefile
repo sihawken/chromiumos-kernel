@@ -63,3 +63,4 @@ mac80211-$(CONFIG_MAC80211_RC_MINSTREL_HT) += $(rc80211_minstrel_ht-y)
 mac80211-$(CONFIG_MAC80211_WIFI_DIAG) += wifi_diag.o
 
 ccflags-y += -D__CHECK_ENDIAN__ -DDEBUG
+ccflags-y += -DEWMA_FOR_DATA_FRAMES

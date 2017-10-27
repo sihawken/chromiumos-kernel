@@ -1386,15 +1386,23 @@ ieee80211_rx_h_sta_process(struct ieee80211_rx_data *rx)
 			ieee80211_rx_h_sta_stats(sta, skb);
 		}
 	}
-
 	if (rx->sdata->vif.type == NL80211_IFTYPE_STATION)
 		ieee80211_sta_rx_notify(rx->sdata, hdr);
 
 	sta->rx_fragments++;
 	sta->rx_bytes += rx->skb->len;
 	if (!(status->flag & RX_FLAG_NO_SIGNAL_VAL)) {
-		sta->last_signal = status->signal;
-		ewma_add(&sta->avg_signal, -status->signal);
+#ifdef EWMA_FOR_DATA_FRAMES
+	/* Calculating EWMA for data frame excluding the management
+	 * and EAPOL frames.
+	 */
+		if (ieee80211_is_data(hdr->frame_control) &&
+		    test_sta_flag(sta, WLAN_STA_AUTHORIZED))
+#endif
+		{
+			sta->last_signal = status->signal;
+			ewma_add(&sta->avg_signal, -status->signal);
+		}
 	}
 
 	if (status->chains) {
