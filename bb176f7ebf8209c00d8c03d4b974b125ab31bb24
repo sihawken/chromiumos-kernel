@@ -16,6 +16,24 @@
       "revId": "bb176f7ebf8209c00d8c03d4b974b125ab31bb24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600eeada_07c52416",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-10-27T00:47:12Z",
+      "side": 1,
+      "message": "Yes, changing the commit message like this:\n\n   Drop update to include/linux/acpi.h#acpi_alloc_fwnode_static() which is neither present nor used anywhere in this kernel version.",
+      "parentUuid": "510aa2eb_2cf00e53",
+      "revId": "bb176f7ebf8209c00d8c03d4b974b125ab31bb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
