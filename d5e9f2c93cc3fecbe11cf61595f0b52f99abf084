@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "a67ba51a_41f6007f",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-27T07:30:12Z",
+      "side": 1,
+      "message": "okay, that\u0027s make sense, will fix it.",
+      "parentUuid": "b601d9f4_045eae0e",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2feecca5_8471a974",
         "filename": "drivers/hid/i2c-hid/i2c-hid.c",
         "patchSetId": 2
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Right, but it is a matter of where to put the code fetching the properties. If they only applicable to OF systems, then they should be kept as of_property_*() and moved into i2c_hid_of_probe(). And if they are generic, then we should be using device_property_*() API.\n\nAs it is I wonder if we will simply bomb on X86 with OF enabled because client-\u003edev.of_node will be NULL there.",
       "parentUuid": "9af962e7_56ac3cfd",
+      "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a15c81_0f7bf1c9",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-10-27T07:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2feecca5_8471a974",
       "revId": "d5e9f2c93cc3fecbe11cf61595f0b52f99abf084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
