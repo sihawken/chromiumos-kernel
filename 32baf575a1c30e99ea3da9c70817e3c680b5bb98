@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8ba65c0f_82237596",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-pool.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-10-30T18:30:27Z",
+      "side": 1,
+      "message": "Thanks, I was told by R\u0026D that size 0 is valid in the past, will get more details.",
+      "parentUuid": "161653a4_db3ae601",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "32baf575a1c30e99ea3da9c70817e3c680b5bb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dc9a4c1_ebc98287",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css-pool.h",
         "patchSetId": 2
