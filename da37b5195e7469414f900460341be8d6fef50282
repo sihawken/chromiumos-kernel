@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9932f09c_1532d76e",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-10-30T23:24:54Z",
+      "side": 1,
+      "message": "nit: order includes by alphabetical order, so this probably goes towards the top, before dmi.h",
+      "revId": "da37b5195e7469414f900460341be8d6fef50282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
