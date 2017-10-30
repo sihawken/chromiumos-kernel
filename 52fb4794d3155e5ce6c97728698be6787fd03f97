@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2769b5c5_e1d46ef2",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-30T16:48:10Z",
+      "side": 1,
+      "message": "Wait, what\u0027s the point of using the same value for both ends of the range? Not that usleep_range() ends up doing much useful anyway (it usually just sleeps for the upper bound, I believe), but if we\u0027re using it, we should use it as intended.\n\nIs it reasonable to have an arbitrary percent range, for instance?",
+      "range": {
+        "startLine": 810,
+        "startChar": 14,
+        "endLine": 810,
+        "endChar": 58
+      },
+      "revId": "52fb4794d3155e5ce6c97728698be6787fd03f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
