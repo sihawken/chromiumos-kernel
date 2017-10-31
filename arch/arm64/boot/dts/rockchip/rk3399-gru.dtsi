@@ -782,6 +782,9 @@ ap_i2c_audio: &i2c8 {
 
 	max-link-speed = <1>;
 
+	/* PERST# asserted in S3 */
+	pcie-reset-suspend = <1>;
+
 	vpcie3v3-supply = <&pp3300_wifi_bt>;
 	vpcie1v8-supply = <&wlan_pd_n>; /* HACK: see &wlan_pd_n */
 	vpcie0v9-supply = <&pp900_pcie>;
