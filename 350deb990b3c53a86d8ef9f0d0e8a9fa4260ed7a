@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee1b71bd_0750e2be",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-10-31T01:24:38Z",
+      "side": 1,
+      "message": "Remember this gets called for all systems, whether or not they\u0027re using the corresponding DT prop. While usleep_range() *does* still optimize out the \"range(0, 10)\" to just mean \"don\u0027t sleep\", this still doesn\u0027t feel right and is probably a bit fragile.\n\nI think this should be gated on:\n\n    if (ihid-\u003eassert_reset_us)\n\nto be more clear.\n\nSame below.",
+      "range": {
+        "startLine": 810,
+        "startChar": 1,
+        "endLine": 810,
+        "endChar": 65
+      },
+      "revId": "350deb990b3c53a86d8ef9f0d0e8a9fa4260ed7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
