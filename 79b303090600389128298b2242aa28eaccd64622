@@ -1,0 +1,928 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0822bda7_88786c32",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "I think we can just use v4l2_rect instead. (That would waste 8 bytes, but I don\u0027t think anyone would care, if the struct is not instantiated thousands of times.)",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf89371_c7838789",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: You could just return directly from case statements to remove few lines.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 1
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4c9486_6f192305",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: Could loop over the streams.",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 55
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "010531ae_4657d047",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Do we need this pool in the end? I thought we discussed this and concluded that we don\u0027t need it, since VB2 gives us enough functionality.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 0
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922d8d24_a4132322",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "We should have a macro defined for this, e.g.\n\n\t#define CIF_ISP_DPCC_LINE_THRESH(n) \\\n\t\t(CIF_ISP_DPCC_LINE_THRESH_1 + 0x14 * (n))",
+      "range": {
+        "startLine": 249,
+        "startChar": 5,
+        "endLine": 249,
+        "endChar": 42
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e89740_13c6dc8e",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: Stray blank line.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ea4fd90_0dd9f1ea",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: BIT(1)",
+      "range": {
+        "startLine": 355,
+        "startChar": 24,
+        "endLine": 355,
+        "endChar": 25
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b47616_44af0aa5",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: BIT(0)",
+      "range": {
+        "startLine": 367,
+        "startChar": 24,
+        "endLine": 367,
+        "endChar": 25
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9312d9e_3a2b8d57",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: Technically this (and line 353) can be put outside of the if.",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 384,
+        "endChar": 63
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b6e5c8_911cedf3",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: No need for __ prefix.",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b151e0_d5aecb9c",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: Missing space.",
+      "range": {
+        "startLine": 642,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 4
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00da985_f5ddb613",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Stray blank lines.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1eb8b21_406270c4",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "No need for the suffix here.",
+      "range": {
+        "startLine": 981,
+        "startChar": 31,
+        "endLine": 981,
+        "endChar": 32
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dd8f692_18690708",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Please follow kernel coding style for naming variables.",
+      "range": {
+        "startLine": 981,
+        "startChar": 14,
+        "endLine": 981,
+        "endChar": 27
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a40fda_a48323ab",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "CodingStyle: Space around binary operators.",
+      "range": {
+        "startLine": 984,
+        "startChar": 39,
+        "endLine": 984,
+        "endChar": 40
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eadf5431_46ae658d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "max_num_of_pixel *\u003d blk_w * blk_h;",
+      "range": {
+        "startLine": 989,
+        "startChar": 1,
+        "endLine": 989,
+        "endChar": 49
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e038bcdf_6e775a40",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Could you explain how this computation works? Maybe we can find something simpler.",
+      "range": {
+        "startLine": 993,
+        "startChar": 49,
+        "endLine": 993,
+        "endChar": 59
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb14aba9_8c414ae4",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Why? square is unsigned int.",
+      "range": {
+        "startLine": 993,
+        "startChar": 11,
+        "endLine": 993,
+        "endChar": 26
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5be4176_263f6e3d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7bd82f_af523386",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t hst_param_check() disallow this?",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 8
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91238611_18257dc9",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Why this cast?",
+      "range": {
+        "startLine": 1009,
+        "startChar": 37,
+        "endLine": 1009,
+        "endChar": 52
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa6c3e1_bbbecdff",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Incorrect indentation.",
+      "range": {
+        "startLine": 1009,
+        "startChar": 1,
+        "endLine": 1009,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2b62fd_3bc81747",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Incorrect indentation.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1eedfb_741f007f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Please let the compiler decide what to inline.",
+      "range": {
+        "startLine": 1110,
+        "startChar": 7,
+        "endLine": 1110,
+        "endChar": 13
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5671aaad_fc3d90f3",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Why don\u0027t just call this lgrad. Also why const?",
+      "range": {
+        "startLine": 1111,
+        "startChar": 7,
+        "endLine": 1111,
+        "endChar": 18
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de51dcae_216fd27e",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "No need for suffix.",
+      "range": {
+        "startLine": 1114,
+        "startChar": 24,
+        "endLine": 1114,
+        "endChar": 25
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d4dc343_4254c686",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "What\u0027s this magic number?",
+      "range": {
+        "startLine": 1116,
+        "startChar": 16,
+        "endLine": 1116,
+        "endChar": 21
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33bdd283_d8eec118",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 1124,
+        "startChar": 7,
+        "endLine": 1124,
+        "endChar": 13
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217a49b1_f4c8bdba",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Why not just call this tgrad? Also why const?",
+      "range": {
+        "startLine": 1125,
+        "startChar": 7,
+        "endLine": 1125,
+        "endChar": 18
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f07b65_ae98114f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "No need for suffix.",
+      "range": {
+        "startLine": 1128,
+        "startChar": 24,
+        "endLine": 1128,
+        "endChar": 25
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e618c21_84b23942",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Why this cast? Perhaps CIF_ISP_AFM_ENA should be defined using the U suffix?",
+      "range": {
+        "startLine": 1174,
+        "startChar": 32,
+        "endLine": 1174,
+        "endChar": 37
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78459c5f_f38fe63f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Is it really the correct value to write? This would end up with bits 31 to 1 all set, i.e. 0xfffffffe. Shouldn\u0027t this rather be just plain 0?",
+      "range": {
+        "startLine": 1174,
+        "startChar": 31,
+        "endLine": 1174,
+        "endChar": 32
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab7ea8c9_27e3a4be",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "nit: This is the same as lines 1305-1307. Could be moved out of the if.",
+      "range": {
+        "startLine": 1316,
+        "startChar": 0,
+        "endLine": 1318,
+        "endChar": 34
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87354c9b_4fb43c0f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Why not just return -EINVAL? (+ the same for other error cases below.)",
+      "range": {
+        "startLine": 1342,
+        "startChar": 0,
+        "endLine": 1343,
+        "endChar": 11
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d7c8fe_22e99e99",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "I think I already commented on this, but there is a lot of code duplication here:\n - duplicated checks for module_en_update and module_cfg_update,\n - the logic seems to be the same for all the \"configurations\".\n\nWe could just have an array with bits constants and function pointers and iterate over them in an array.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479ccc67_2404d83f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Exactly the same comment as for the function above.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf6fb0c_e336d4e6",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Is this possible? If yes, we should probably make the other code in a way that doesn\u0027t allow it.",
+      "range": {
+        "startLine": 1790,
+        "startChar": 5,
+        "endLine": 1790,
+        "endChar": 27
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9cf9ed4_d8ee0e3a",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "What are these magic numbers?",
+      "range": {
+        "startLine": 1832,
+        "startChar": 0,
+        "endLine": 1835,
+        "endChar": 46
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ef268e_a067b428",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Stray blank lines.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee79849_60d0bdaf",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Something wrong with indentation here.",
+      "range": {
+        "startLine": 1855,
+        "startChar": 0,
+        "endLine": 1861,
+        "endChar": 27
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a7c72f_6386dd90",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "Are you sure this is the correct value? It\u0027s going to end up as 0xfffffff8",
+      "range": {
+        "startLine": 1866,
+        "startChar": 4,
+        "endLine": 1866,
+        "endChar": 32
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9711c9a_3aeebcf5",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-10-31T09:50:39Z",
+      "side": 1,
+      "message": "We should rather do the validation in buf_prepare callback. Note that you need to copy the data to kernel-only memory first, before validating them. Otherwise userspace could overwrite the buffer after validation passes.",
+      "range": {
+        "startLine": 2390,
+        "startChar": 2,
+        "endLine": 2390,
+        "endChar": 3
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
