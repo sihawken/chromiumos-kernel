@@ -1227,6 +1227,356 @@
       "revId": "79b303090600389128298b2242aa28eaccd64622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc949ea_f8992f56",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "I think it\u0027s a reasonably safe assumption that the control is provided. We can just fail if it\u0027s not.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a47853de_7028a8cf",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Double space.",
+      "range": {
+        "startLine": 574,
+        "startChar": 6,
+        "endLine": 574,
+        "endChar": 7
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6808dc1d_731029f3",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "Does this need to be located in the header? I think you could just use pad type sink/source to determine the right pad.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2468497_86435172",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Please use tabs to align values. (Also make sure your tab width is set to 8.)",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286750e7_7d11303b",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "Should rather define a macro for this particular bitfield.",
+      "range": {
+        "startLine": 1484,
+        "startChar": 25,
+        "endLine": 1484,
+        "endChar": 41
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "556705b3_291b9cf9",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 1492,
+        "startChar": 25,
+        "endLine": 1492,
+        "endChar": 41
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf97490c_6acd7f9d",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Line longer than 80 characters.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a91934a_502a4521",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Line longer than 80 characters.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad70da4_8ec2a39c",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Missing space before the operator.",
+      "range": {
+        "startLine": 206,
+        "startChar": 57,
+        "endLine": 206,
+        "endChar": 58
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def0225e_89b121b1",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Line longer than 80 characters.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a73a04_ef351eff",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Something wrong with indentation here.",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 1
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59278ea2_0b57eea2",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "nit: Something wrong with indentation here.",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 1
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25965cb1_9f834661",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "I still think this doesn\u0027t work as it should. The principle is that when which \u003d\u003d V4L2_SUBDEV_FORMAT_TRY, both selection and format callbacks should operate on the \"try\" format/selection settings, not on active settings. So:\n\n - if try/set_selection is called with which \u003d\u003d V4L2_SUBDEV_FORMAT_TRY, it must validate with current \"try\" format,\n - if try/set_format is called with which \u003d\u003d V4L2_SUBDEV_FORMAT_TRY, it must validate with current \"try\" selection,\n\n - if try/set_selection is called with which \u003d\u003d V4L2_SUBDEV_FORMAT_ACTIVE, it must validate with current \"active\" (aka programmed to hardware) format,\n - if try/set_format is called with which \u003d\u003d V4L2_SUBDEV_FORMAT_ACTIVE, it must validate with current \"active\" (aka programmed to hardware) selection,",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 816,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ad1395_de55ea6d",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "It\u0027s a driver-specific field. Is there any use case for this in RKISP case?",
+      "range": {
+        "startLine": 937,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 25
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309f548d_05a5df5a",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "Hmm, isn\u0027t it possible to have CIF_MIPI_FRAME_END set in \"mis\" together with other bits? Shouldn\u0027t we rather check for (mis \u0026 CIF_MIPI_FRAME_END)?",
+      "range": {
+        "startLine": 1019,
+        "startChar": 5,
+        "endLine": 1019,
+        "endChar": 30
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46f637b_1769cdbf",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T08:40:19Z",
+      "side": 1,
+      "message": "I think we decided to use a dummy buffer to never run out of buffers. In such case this code wouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 1098,
+        "startChar": 0,
+        "endLine": 1111,
+        "endChar": 3
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
