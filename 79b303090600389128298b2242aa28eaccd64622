@@ -903,6 +903,52 @@
     },
     {
       "key": {
+        "uuid": "9d66efdd_b2080fec",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "We need to add a format for params and implement these 3 ioctls correctly, i.e. just return the static format data without changing any driver state. Please also see my comments to the same code in isp_stats.c.",
+      "range": {
+        "startLine": 2285,
+        "startChar": 0,
+        "endLine": 2314,
+        "endChar": 1
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0067d2_39c3a46c",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "We can set this video_device directly at registration time, as in capture.c and then framework will take care of filling it for querycap.",
+      "range": {
+        "startLine": 2324,
+        "startChar": 0,
+        "endLine": 2326,
+        "endChar": 62
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9711c9a_3aeebcf5",
         "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
         "patchSetId": 159
@@ -918,6 +964,264 @@
         "startLine": 2390,
         "startChar": 2,
         "endLine": 2390,
+        "endChar": 3
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e402956a_10e7bc7d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t see any call to vb2_buffer_done() besides stop streaming. How does this work?",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebfc4e65_6bc38e42",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "This code seems to be modifying current format stored in stats_vdev, but VIDIOC_TRY_FMT shouldn\u0027t modify driver state, only validate userspace request.\n\nActually, the implementation of all G_FMT, TRY_FMT and S_FMT should be the same in case of metadata queue, because the format can\u0027t be changed. The function should just always return the same static format information, without changing any driver state.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00229019_2687cb0b",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "This isn\u0027t correct behavior for VIDIOC_S_FMT. It must not fail, but rather fall back to some reasonable settings.\n\nHowever, please see my comment to TRY_FMT, since we don\u0027t need to do too much with format handling.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa1e433_fca5c570",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "As mentioned in my other comments (and actually already fixed in capture.c), we can just set the right capabilities at video_device registration and have the core fill them in for querycap.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c658c064_5c3ba249",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "Please see my comments for similar code in capture.c for the proper way of doing this.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28dd6e4_20c7db18",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "Lines longer than 80 characters.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 87
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04b63df7_a81cfab1",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "Stray blank lines.",
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8018d111_5a998519",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "Lines longer than 80 characters.",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b009f274_4cb026d9",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "Something wrong with indentation here.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22bd10e_ed9dd01a",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "Hmm, this would suggest that we should consider another design for this.\n\nHow many registers have to be read to retrieve measurement data? Maybe we could just read them from the interrupt handler directly?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 49
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f55c455_cf87a8aa",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "The label \"end\" doesn\u0027t do anything, so maybe just return?",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 12
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408a6256_9ab26534",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-01T07:05:39Z",
+      "side": 1,
+      "message": "I think we might not need all this indirection, because we seem to be only reading a not so big number of hardware registers in the work handler.",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 463,
         "endChar": 3
       },
       "revId": "79b303090600389128298b2242aa28eaccd64622",
