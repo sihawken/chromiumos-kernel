@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f36ee08b_b551afa4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-11-02T19:51:11Z",
+      "side": 1,
+      "message": "Please re-use the same Change-Id I7ded154b4ae6003d3 and abandon this CL:",
+      "revId": "9e30de6df6377520ac0c37bfc6c81ff7dca4d312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
