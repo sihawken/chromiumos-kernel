@@ -835,6 +835,34 @@ static const struct file_operations fops_peer_ps_state = {
 	.llseek = default_llseek,
 };
 
+static ssize_t ath10k_dbg_tim_update(struct file *file,
+				     const char __user *user_buf,
+				     size_t count, loff_t *ppos)
+{
+	struct ieee80211_sta *sta = file->private_data;
+	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
+	u8 disable_ps;
+
+	if (kstrtou8_from_user(user_buf, count, 0, &disable_ps))
+		return -EINVAL;
+
+	if (disable_ps)
+		arsta->arvif->force_tim_bitmap[((sta->aid) / 8)] |=
+						(1 << ((sta->aid) % 8));
+	else
+		arsta->arvif->force_tim_bitmap[((sta->aid) / 8)] &=
+						~(1 << ((sta->aid) % 8));
+
+	return count;
+}
+
+static const struct file_operations fops_tim_update = {
+	.write = ath10k_dbg_tim_update,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 void ath10k_sta_add_debugfs(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 			    struct ieee80211_sta *sta, struct dentry *dir)
 {
@@ -852,4 +880,6 @@ void ath10k_sta_add_debugfs(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 			    &fops_tx_success_bytes);
 	debugfs_create_file("peer_ps_state", S_IRUSR, dir, sta,
 			    &fops_peer_ps_state);
+	debugfs_create_file("tim_update", 0600, dir, sta,
+			    &fops_tim_update);
 }
