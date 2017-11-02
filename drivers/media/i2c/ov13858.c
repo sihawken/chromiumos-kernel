@@ -13,6 +13,7 @@
  */
 
 #include <linux/acpi.h>
+#include <linux/delay.h>
 #include <linux/i2c.h>
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
@@ -79,6 +80,13 @@
 #define OV13858_ANA_GAIN_STEP		1
 #define OV13858_ANA_GAIN_DEFAULT	0x80
 
+/* OTP control registers */
+#define OV13858_REG_OTP_LOAD_CTRL	0x3d81
+#define OV13858_OTP_LOAD_ENABLE		BIT(0)
+#define OV13858_REG_OTP_MODE_CTRL	0x3d84
+#define OV13858_OTP_PROGRAM_DISABLE	BIT(7)
+#define OV13858_OTP_MANUAL_MODE		BIT(6)
+
 /* Digital gain control */
 #define OV13858_REG_B_MWB_GAIN		0x5100
 #define OV13858_REG_G_MWB_GAIN		0x5102
@@ -95,6 +103,10 @@
 
 /* Number of frames to skip */
 #define OV13858_NUM_OF_SKIP_FRAMES	2
+
+/* OTP access for vendor Id */
+#define OV13858_OTP_SRAM                 0x7000
+#define OV13858_VENDOR_ID_OFFSET         0x220
 
 struct ov13858_reg {
 	u16 address;
@@ -1049,6 +1061,9 @@ struct ov13858 {
 
 	/* Streaming on/off */
 	bool streaming;
+
+	/* Vendor Id from OTP */
+	u32 vendor_id;
 };
 
 #define to_ov13858(_sd)	container_of(_sd, struct ov13858, sd)
@@ -1698,10 +1713,71 @@ error:
 	return ret;
 }
 
+static ssize_t vendor_id_read(struct device *dev, struct device_attribute *attr,
+			      char *buf)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct ov13858 *ov13858 = to_ov13858(sd);
+
+	return scnprintf(buf, PAGE_SIZE, "%u\n", ov13858->vendor_id);
+}
+
+static DEVICE_ATTR(vendor_id, 0444, vendor_id_read, NULL);
+
 static void ov13858_free_controls(struct ov13858 *ov13858)
 {
 	v4l2_ctrl_handler_free(ov13858->sd.ctrl_handler);
 	mutex_destroy(&ov13858->mutex);
+}
+
+static int ov13858_read_otp(struct ov13858 *ov13858)
+{
+	u32 otp_mode_ctrl;
+	int ret;
+
+	ret = ov13858_read_reg(ov13858,
+			       OV13858_REG_OTP_MODE_CTRL,
+			       OV13858_REG_VALUE_08BIT, &otp_mode_ctrl);
+	if (ret)
+		return ret;
+
+	otp_mode_ctrl |= OV13858_OTP_PROGRAM_DISABLE;
+	otp_mode_ctrl &= ~OV13858_OTP_MANUAL_MODE;
+
+	ret = ov13858_write_reg(ov13858,
+				OV13858_REG_OTP_MODE_CTRL,
+				OV13858_REG_VALUE_08BIT, otp_mode_ctrl);
+	if (ret)
+		return ret;
+
+	ret = ov13858_write_reg(ov13858,
+				OV13858_REG_MODE_SELECT,
+				OV13858_REG_VALUE_08BIT,
+				OV13858_MODE_STREAMING);
+	if (ret)
+		return ret;
+
+	usleep_range(100, 200);
+
+	ret = ov13858_write_reg(ov13858,
+				OV13858_REG_OTP_LOAD_CTRL,
+				OV13858_REG_VALUE_08BIT,
+				OV13858_OTP_LOAD_ENABLE);
+	if (ret)
+		return ret;
+
+	usleep_range(100, 200);
+
+	ret = ov13858_read_reg(ov13858,
+			       OV13858_OTP_SRAM + OV13858_VENDOR_ID_OFFSET,
+			       OV13858_REG_VALUE_08BIT, &ov13858->vendor_id);
+	if (ret)
+		return ret;
+
+	return ov13858_write_reg(ov13858,
+				 OV13858_REG_MODE_SELECT,
+				 OV13858_REG_VALUE_08BIT, OV13858_MODE_STANDBY);
 }
 
 static int ov13858_probe(struct i2c_client *client,
@@ -1754,6 +1830,16 @@ static int ov13858_probe(struct i2c_client *client,
 	if (ret < 0)
 		goto error_media_entity;
 
+	ret = ov13858_read_otp(ov13858);
+	if (ret)
+		goto error_unregister;
+
+	ret = device_create_file(&client->dev, &dev_attr_vendor_id);
+	if (ret) {
+		dev_err(&client->dev, "sysfs vendor_id creation failed\n");
+		goto error_unregister;
+	}
+
 	/*
 	 * Device is already turned on by i2c-core with ACPI domain PM.
 	 * Enable runtime PM and turn off the device.
@@ -1764,6 +1850,9 @@ static int ov13858_probe(struct i2c_client *client,
 	pm_runtime_put(&client->dev);
 
 	return 0;
+
+error_unregister:
+	v4l2_async_unregister_subdev(&ov13858->sd);
 
 error_media_entity:
 	media_entity_cleanup(&ov13858->sd.entity);
@@ -1780,6 +1869,7 @@ static int ov13858_remove(struct i2c_client *client)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov13858 *ov13858 = to_ov13858(sd);
 
+	device_remove_file(&client->dev, &dev_attr_vendor_id);
 	v4l2_async_unregister_subdev(sd);
 	media_entity_cleanup(&sd->entity);
 	ov13858_free_controls(ov13858);
