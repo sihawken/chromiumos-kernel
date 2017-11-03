@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d0eccc_ccdd23ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-11-03T12:54:12Z",
+      "side": 1,
+      "message": "Can you please add the cherry-picked from line?",
+      "revId": "81bb5a30b532cd0fe8d41dc80591420199bf9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
