@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eff79e6_72b65171",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-11-03T13:09:54Z",
+      "side": 1,
+      "message": "Same comment as the other patch, should be b90c1ee17b9e57a3fef241c2ebb26b5db7cc1937",
+      "revId": "9d26203050aa7a52f058e2863ea9687bb70bd065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
