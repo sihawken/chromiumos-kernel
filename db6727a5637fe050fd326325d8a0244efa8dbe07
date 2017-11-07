@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "84bb55e7_164105b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-11-07T02:17:49Z",
+      "side": 1,
+      "message": "\u003d Ic069de12d27bb8dd8",
+      "revId": "db6727a5637fe050fd326325d8a0244efa8dbe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d1ca6b5_3af2eb61",
         "filename": "drivers/gpu/drm/i915/i915_gem_shrinker.c",
         "patchSetId": 3
@@ -61,6 +78,30 @@
       "side": 1,
       "message": "Hey Justin, \n\nI\u0027ll have around 200 patches (at least 1+ week) to merge before I get to this conflict, so if you think that this could cause bad bugs then you should make the change, otherwise I\u0027ll get it changed in my huge series.",
       "parentUuid": "908e0812_6327f0e4",
+      "range": {
+        "startLine": 267,
+        "startChar": 6,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "db6727a5637fe050fd326325d8a0244efa8dbe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "127cc87d_a30dcdbd",
+        "filename": "drivers/gpu/drm/i915/i915_gem_shrinker.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-11-07T02:17:49Z",
+      "side": 1,
+      "message": "Fixed in I8c0abdb7c05a5",
+      "parentUuid": "1ae0503e_8c4f94a0",
       "range": {
         "startLine": 267,
         "startChar": 6,
