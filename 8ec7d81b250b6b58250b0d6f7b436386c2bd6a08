@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d762bf59_bfc94e07",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 158
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-08T10:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d00ec3c2_b73ed370",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 50
+      },
+      "revId": "8ec7d81b250b6b58250b0d6f7b436386c2bd6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e428090_be808420",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 158
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "8e428090_be808420",
+      "range": {
+        "startLine": 959,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 19
+      },
+      "revId": "8ec7d81b250b6b58250b0d6f7b436386c2bd6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4b8a35e_2d627a38",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 158
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-08T10:15:53Z",
+      "side": 1,
+      "message": "Actually, as per your explanation above, update_mi() doesn\u0027t seem to access buf_queue, so rkisp1_start() doesn\u0027t need to hold vbq_lock when calling it.",
+      "parentUuid": "0cbb1eae_42051d32",
       "range": {
         "startLine": 959,
         "startChar": 0,
@@ -436,6 +484,30 @@
       "side": 1,
       "message": "If we do not remove them after dequeue, unnecessary code is need to know which buffer is being used in the list.",
       "parentUuid": "46f68220_aa2c1735",
+      "range": {
+        "startLine": 1146,
+        "startChar": 0,
+        "endLine": 1158,
+        "endChar": 57
+      },
+      "revId": "8ec7d81b250b6b58250b0d6f7b436386c2bd6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa4e6822_45abab81",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 158
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-08T10:15:53Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m missing something, but with my suggestion:\n\n - buf \u003d list_entry(\u0026stream-\u003ebuf_queue, ...) would be equivalent of stream-\u003ecurr_buf,\n\n - buf2 \u003d list_entry(buf-\u003equeue.next, ...) would be equivalent of stream-\u003enext_buf,\n\n - list_entry(buf2-\u003equeue.next, ...) and next entries in the list would be equivalent to current contents of stream-\u003ebuf_queue.\n\nNote that we wouldn\u0027t need to use buf or buf2 at all, the loop below would automatically handle all the buffers.",
+      "parentUuid": "28c097ba_e74ecfb9",
       "range": {
         "startLine": 1146,
         "startChar": 0,

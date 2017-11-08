@@ -1349,6 +1349,30 @@
     },
     {
       "key": {
+        "uuid": "794e5721_299358d4",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-08T10:15:53Z",
+      "side": 1,
+      "message": "I don\u0027t think those drivers would work correctly with this default rate, they probably have different rates depending on board-specific settings. The V4L2_CID_LINK_FREQ is going to be required in standard drivers upstream and sensor drivers that don\u0027t expose it should be fixed.",
+      "parentUuid": "b5e18730_c980fbb7",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47853de_7028a8cf",
         "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
         "patchSetId": 159
@@ -1431,6 +1455,30 @@
       "side": 1,
       "message": "I think it should be keep to make pads initialization in a same style",
       "parentUuid": "6808dc1d_731029f3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3cbf9d_e677169d",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-08T10:15:53Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not sure what you mean. Same style as what?",
+      "parentUuid": "645ace74_4cd34d71",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -1924,6 +1972,30 @@
     },
     {
       "key": {
+        "uuid": "d2fb149e_c0b5a714",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-08T10:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27e9bd9a_77d7d68b",
+      "range": {
+        "startLine": 937,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 25
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "309f548d_05a5df5a",
         "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
         "patchSetId": 159
@@ -1959,6 +2031,30 @@
       "side": 1,
       "message": "\"the whole frame without any error\"",
       "parentUuid": "309f548d_05a5df5a",
+      "range": {
+        "startLine": 1019,
+        "startChar": 5,
+        "endLine": 1019,
+        "endChar": 30
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9a98a69_923aafb7",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-08T10:15:53Z",
+      "side": 1,
+      "message": "Good point. Still, do all the remaining 31 bits signal errors? Generally the typical way of checking this would be:\n\n    if (mis \u0026 CIF_MIPI_ERR_MASK) {\n        // error handling\n    } else if (mis \u0026 CIF_MIPI_FRAME_END) {\n       // re-enable the error interrupt\n    }",
+      "parentUuid": "3350c7be_8190f5cc",
       "range": {
         "startLine": 1019,
         "startChar": 5,
