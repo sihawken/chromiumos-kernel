@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f859ea97_02d1bc11",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 164
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1143539
+      },
+      "writtenOn": "2017-11-09T00:30:24Z",
+      "side": 1,
+      "message": "*stream",
+      "range": {
+        "startLine": 1355,
+        "startChar": 26,
+        "endLine": 1355,
+        "endChar": 32
+      },
+      "revId": "42c13bf76215c3298c0a4620fb80c0129bff972d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
