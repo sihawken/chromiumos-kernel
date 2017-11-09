@@ -1373,6 +1373,30 @@
     },
     {
       "key": {
+        "uuid": "58a640ea_b2689b75",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-11-09T08:51:44Z",
+      "side": 1,
+      "message": "Actually i have try some usptream sensor drivers in a dev-board, ov5647/tc358743.\nBoth of them work with a higher default link rate, so i\u0027d like to keep it.\n\nAlso, there are some isp driver use default rate.\nhttps://github.com/torvalds/linux/blob/0b49ce5a40702bf78a5f80076312b244785e9a2f/drivers/staging/media/imx/imx6-mipi-csi2.c#L37",
+      "parentUuid": "794e5721_299358d4",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a47853de_7028a8cf",
         "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
         "patchSetId": 159
@@ -1488,6 +1512,30 @@
       "revId": "79b303090600389128298b2242aa28eaccd64622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f651ea3e_6cb04d1b",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-11-09T08:51:44Z",
+      "side": 1,
+      "message": "do you mean move it to mipi_dphy_sy.c?",
+      "parentUuid": "5f3cbf9d_e677169d",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -2064,6 +2112,30 @@
       "revId": "79b303090600389128298b2242aa28eaccd64622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d5ab4f_b6200699",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-11-09T08:51:44Z",
+      "side": 1,
+      "message": "let me think",
+      "parentUuid": "c9a98a69_923aafb7",
+      "range": {
+        "startLine": 1019,
+        "startChar": 5,
+        "endLine": 1019,
+        "endChar": 30
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
