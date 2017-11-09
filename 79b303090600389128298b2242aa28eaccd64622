@@ -1397,6 +1397,30 @@
     },
     {
       "key": {
+        "uuid": "e88e09f6_c68db28f",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-09T09:10:41Z",
+      "side": 1,
+      "message": "That\u0027s a staging driver, so it shouldn\u0027t be used as a reference. The sensor might \"work\" with default link rate, but not \"work correctly\", because correct link rate must be known to calculate frame rate, which is needed in userspace part of the stack, for things including 3A control.\n\nFYI, the Intel IPU3 CIO2 driver that passed multiple upstream reviews (https://patchwork.linuxtv.org/patch/45369/) returns an error if V4L2_CID_LINK_FREQ is not found.",
+      "parentUuid": "58a640ea_b2689b75",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a47853de_7028a8cf",
         "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
         "patchSetId": 159
@@ -1527,6 +1551,30 @@
       "side": 1,
       "message": "do you mean move it to mipi_dphy_sy.c?",
       "parentUuid": "5f3cbf9d_e677169d",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cdc2959_12415620",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-09T09:10:41Z",
+      "side": 1,
+      "message": "Yes, exactly.\n\nI think this values should not be used outside of mipi_dphy_sy.c, because it\u0027s a separate driver. If you need to distinguish between sink and source in other files, generic pad direction (MEDIA_PAD_FL_SOURCE/SINK in pad-\u003eflags) can be just checked.",
+      "parentUuid": "f651ea3e_6cb04d1b",
       "range": {
         "startLine": 40,
         "startChar": 0,
