@@ -1421,6 +1421,30 @@
     },
     {
       "key": {
+        "uuid": "beec3fb9_7cbae68f",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
+        "patchSetId": 159
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-11-10T07:03:31Z",
+      "side": 1,
+      "message": "OK, Removed",
+      "parentUuid": "e88e09f6_c68db28f",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47853de_7028a8cf",
         "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
         "patchSetId": 159
@@ -1584,6 +1608,30 @@
       "revId": "79b303090600389128298b2242aa28eaccd64622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71c1ae2_71a9ce42",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.h",
+        "patchSetId": 159
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-11-10T07:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cdc2959_12415620",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "79b303090600389128298b2242aa28eaccd64622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
