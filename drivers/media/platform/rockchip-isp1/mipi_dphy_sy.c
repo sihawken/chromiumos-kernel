@@ -43,6 +43,7 @@
 #include <linux/mfd/syscon.h>
 #include <media/media-entity.h>
 #include <media/v4l2-ctrls.h>
+#include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
 #include "mipi_dphy_sy.h"
 
@@ -194,6 +195,12 @@ struct dphy_drv_data {
 	const struct dphy_reg *regs;
 };
 
+struct sensor_async_subdev {
+	struct v4l2_async_subdev asd;
+	struct v4l2_mbus_config mbus;
+	int lanes;
+};
+
 #define MAX_DPHY_CLK		8
 struct mipidphy_priv {
 	struct device *dev;
@@ -203,21 +210,17 @@ struct mipidphy_priv {
 	const struct dphy_drv_data *drv_data;
 	int lanes;
 	u64 data_rate_mbps;
+	struct v4l2_async_notifier notifier;
 	struct v4l2_subdev sd;
 	struct media_pad pads[MIPI_DPHY_SY_PADS_NUM];
 	bool is_streaming;
+	struct v4l2_subdev *sensor;
+	struct v4l2_mbus_config mbus;
 };
 
 static inline struct mipidphy_priv *to_dphy_priv(struct v4l2_subdev *subdev)
 {
 	return container_of(subdev, struct mipidphy_priv, sd);
-}
-
-void rkisp1_set_mipi_dphy_sy_lanes(struct v4l2_subdev *dphy, int lanes)
-{
-	struct mipidphy_priv *priv = to_dphy_priv(dphy);
-
-	priv->lanes = lanes;
 }
 
 static inline void write_reg(struct mipidphy_priv *priv, int index, u8 value)
@@ -246,32 +249,13 @@ static void mipidphy_wr_reg(struct mipidphy_priv *priv,
 	write_reg(priv, GRF_DPHY_RX0_TESTCLK, 1);
 }
 
-static struct v4l2_subdev *get_remote_sensor(struct v4l2_subdev *sd)
-{
-	struct media_pad *local, *remote;
-	struct media_entity *sensor_me;
-
-	local = &sd->entity.pads[MIPI_DPHY_SY_PAD_SINK];
-	remote = media_entity_remote_pad(local);
-	if (!remote) {
-		v4l2_warn(sd, "No link between dphy and sensor\n");
-		return NULL;
-	}
-	sensor_me = media_entity_remote_pad(local)->entity;
-	return media_entity_to_v4l2_subdev(sensor_me);
-}
-
 static int mipidphy_get_sensor_data_rate(struct v4l2_subdev *sd)
 {
-	struct v4l2_ctrl *link_freq;
-	struct v4l2_subdev *sensor_sd;
-	struct v4l2_querymenu qm = { .id = V4L2_CID_LINK_FREQ, };
 	struct mipidphy_priv *priv = to_dphy_priv(sd);
+	struct v4l2_subdev *sensor_sd = priv->sensor;
+	struct v4l2_ctrl *link_freq;
+	struct v4l2_querymenu qm = { .id = V4L2_CID_LINK_FREQ, };
 	int ret;
-
-	sensor_sd = get_remote_sensor(sd);
-	if (!sensor_sd)
-		return -EPIPE;
 
 	link_freq = v4l2_ctrl_find(sensor_sd->ctrl_handler, V4L2_CID_LINK_FREQ);
 	if (!link_freq) {
@@ -375,6 +359,16 @@ static int mipidphy_s_stream(struct v4l2_subdev *sd, int on)
 		return mipidphy_s_stream_stop(sd);
 }
 
+static int mipidphy_g_mbus_config(struct v4l2_subdev *sd,
+				  struct v4l2_mbus_config *config)
+{
+	struct mipidphy_priv *priv = to_dphy_priv(sd);
+
+	*config = priv->mbus;
+
+	return 0;
+}
+
 static int mipidphy_s_power(struct v4l2_subdev *sd, int on)
 {
 	struct mipidphy_priv *priv = to_dphy_priv(sd);
@@ -425,18 +419,18 @@ static int mipidphy_set_fmt(struct v4l2_subdev *sd,
 			    struct v4l2_subdev_pad_config *cfg,
 			    struct v4l2_subdev_format *fmt)
 {
-	return 0;
+	struct mipidphy_priv *priv = to_dphy_priv(sd);
+	struct v4l2_subdev *sensor = priv->sensor;
+
+	return v4l2_subdev_call(sensor, pad, set_fmt, NULL, fmt);
 }
 
 static int mipidphy_get_fmt(struct v4l2_subdev *sd,
 			    struct v4l2_subdev_pad_config *cfg,
 			    struct v4l2_subdev_format *fmt)
 {
-	struct v4l2_subdev *sensor;
-
-	sensor = get_remote_sensor(sd);
-	if (!sensor)
-		return -ENODEV;
+	struct mipidphy_priv *priv = to_dphy_priv(sd);
+	struct v4l2_subdev *sensor = priv->sensor;
 
 	return v4l2_subdev_call(sensor, pad, get_fmt, NULL, fmt);
 }
@@ -451,6 +445,7 @@ static const struct v4l2_subdev_core_ops mipidphy_core_ops = {
 };
 
 static const struct v4l2_subdev_video_ops mipidphy_video_ops = {
+	.g_mbus_config = mipidphy_g_mbus_config,
 	.s_stream = mipidphy_s_stream,
 };
 
@@ -525,6 +520,150 @@ static const struct of_device_id rockchip_mipidphy_match_id[] = {
 };
 MODULE_DEVICE_TABLE(of, rockchip_mipidphy_match_id);
 
+/* The .bound() notifier callback when a match is found */
+static int rockchip_mipidphy_notifier_bound(struct v4l2_async_notifier *notifier,
+			       struct v4l2_subdev *sd,
+			       struct v4l2_async_subdev *asd)
+{
+	struct mipidphy_priv *priv = container_of(notifier,
+						  struct mipidphy_priv,
+						  notifier);
+	struct sensor_async_subdev *s_asd = container_of(asd,
+					struct sensor_async_subdev, asd);
+
+	if (priv->sensor)
+		return -EBUSY;
+
+	priv->lanes = s_asd->lanes;
+	priv->mbus = s_asd->mbus;
+	priv->sensor = sd;
+
+	return 0;
+}
+
+/* The .unbind callback */
+static void rockchip_mipidphy_notifier_unbind(struct v4l2_async_notifier *notifier,
+				 struct v4l2_subdev *sd,
+				 struct v4l2_async_subdev *asd)
+{
+	struct mipidphy_priv *priv = container_of(notifier,
+						  struct mipidphy_priv,
+						  notifier);
+	struct sensor_async_subdev *s_asd = container_of(asd,
+					struct sensor_async_subdev, asd);
+
+	priv->sensor = NULL;
+}
+
+/* .complete() is called after all subdevices have been located */
+static int rockchip_mipidphy_notifier_complete(struct v4l2_async_notifier *notifier)
+{
+	struct mipidphy_priv *priv = container_of(notifier,
+						  struct mipidphy_priv,
+						  notifier);
+	unsigned int pad;
+	int ret;
+
+	for (pad = 0; pad < priv->sensor->entity.num_pads; pad++)
+		if (priv->sensor->entity.pads[pad].flags & MEDIA_PAD_FL_SOURCE)
+			break;
+
+	if (pad == priv->sensor->entity.num_pads) {
+		dev_err(priv->dev,
+			"failed to find src pad for %s\n",
+			priv->sensor->name);
+
+		return -ENXIO;
+	}
+
+	ret = media_entity_create_link(
+			&priv->sensor->entity, pad,
+			&priv->sd.entity, MIPI_DPHY_SY_PAD_SINK,
+			0);
+	if (ret) {
+		dev_err(priv->dev,
+			"failed to create link for %s\n",
+			priv->sensor->name);
+		return ret;
+	}
+
+	return 0;
+}
+
+static const struct v4l2_async_notifier_operations rockchip_mipidphy_async_ops = {
+	.bound = rockchip_mipidphy_notifier_bound,
+	.unbind = rockchip_mipidphy_notifier_unbind,
+	.complete = rockchip_mipidphy_notifier_complete,
+};
+
+static int rockchip_mipidphy_fwnode_parse(struct device *dev,
+			     struct v4l2_fwnode_endpoint *vep,
+			     struct v4l2_async_subdev *asd)
+{
+	struct sensor_async_subdev *s_asd =
+			container_of(asd, struct sensor_async_subdev, asd);
+	struct v4l2_mbus_config *config = &s_asd->mbus;
+
+	if (vep->bus_type != V4L2_MBUS_CSI2) {
+		dev_err(dev, "Only CSI2 bus type is currently supported\n");
+		return -EINVAL;
+	}
+
+	if (vep->base.port != 0) {
+		dev_err(dev, "The PHY has only port 0\n");
+		return -EINVAL;
+	}
+
+	config->type = V4L2_MBUS_CSI2;
+	config->flags = vep->bus.mipi_csi2.flags;
+	s_asd->lanes = vep->bus.mipi_csi2.num_data_lanes;
+
+	switch (vep->bus.mipi_csi2.num_data_lanes) {
+	case 1:
+		config->flags |= V4L2_MBUS_CSI2_1_LANE;
+		break;
+	case 2:
+		config->flags |= V4L2_MBUS_CSI2_2_LANE;
+		break;
+	case 3:
+		config->flags |= V4L2_MBUS_CSI2_3_LANE;
+		break;
+	case 4:
+		config->flags |= V4L2_MBUS_CSI2_4_LANE;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int rockchip_mipidphy_media_init(struct mipidphy_priv *priv)
+{
+	int ret;
+
+	ret = v4l2_async_notifier_parse_fwnode_endpoints_by_port(
+		priv->dev, &priv->notifier,
+		sizeof(struct sensor_async_subdev), 0,
+		rockchip_mipidphy_fwnode_parse);
+	if (ret < 0)
+		return ret;
+
+	if (!priv->notifier.num_subdevs)
+		return -ENODEV;	/* no endpoint */
+
+	priv->sd.subdev_notifier = &priv->notifier;
+	priv->notifier.ops = &rockchip_mipidphy_async_ops;
+	ret = v4l2_async_subdev_notifier_register(&priv->sd, &priv->notifier);
+	if (ret) {
+		dev_err(priv->dev,
+			"failed to register async notifier : %d\n", ret);
+		v4l2_async_notifier_cleanup(&priv->notifier);
+	}
+
+	return v4l2_async_register_subdev(&priv->sd);
+}
+
 static int rockchip_mipidphy_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -575,12 +714,14 @@ static int rockchip_mipidphy_probe(struct platform_device *pdev)
 	priv->pads[MIPI_DPHY_SY_PAD_SOURCE].flags = MEDIA_PAD_FL_SOURCE;
 	priv->pads[MIPI_DPHY_SY_PAD_SINK].flags = MEDIA_PAD_FL_SINK;
 
-	ret =  media_entity_init(&sd->entity,
+	ret = media_entity_init(&sd->entity,
 				 MIPI_DPHY_SY_PADS_NUM, priv->pads, 0);
 	if (ret < 0)
 		return ret;
 
 	pm_runtime_enable(&pdev->dev);
+
+	rockchip_mipidphy_media_init(priv);
 
 	return 0;
 }

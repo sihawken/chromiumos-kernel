@@ -71,20 +71,11 @@
  * +---------------------------------------------------------+
  */
 
-struct rkisp1_sensor_info *get_active_sensor_info(struct rkisp1_device *dev)
+static struct rkisp1_sensor_info *
+get_active_sensor_info(struct rkisp1_device *dev)
 {
-	struct v4l2_subdev *sd = dev->subdevs[RKISP1_SD_PHY_CSI];
-	struct media_pad *pad;
-	int i;
-
-	pad = media_entity_remote_pad(&sd->entity.pads[0]);
-	sd = media_entity_to_v4l2_subdev(pad->entity);
-
-	for (i = 0; i < dev->num_sensors; i++)
-		if (dev->sensors[i].sd == sd)
-			return &dev->sensors[i];
-
-	return NULL;
+	/* FIXME: We always use first sensor for now. */
+	return &dev->sensors[0];
 }
 
 /*
@@ -139,7 +130,7 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 	if (in_fmt->fmt_type == FMT_BAYER) {
 		acq_mult = 1;
 		if (out_fmt->fmt_type == FMT_BAYER) {
-			if (sensor->ep.bus_type == V4L2_MBUS_BT656)
+			if (sensor->mbus.type == V4L2_MBUS_BT656)
 				isp_ctrl =
 					CIF_ISP_CTRL_ISP_MODE_RAW_PICT_ITU656;
 			else
@@ -149,17 +140,17 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 			writel(CIF_ISP_DEMOSAIC_TH(0xc),
 			       base + CIF_ISP_DEMOSAIC);
 
-			if (sensor->ep.bus_type == V4L2_MBUS_BT656)
+			if (sensor->mbus.type == V4L2_MBUS_BT656)
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_BAYER_ITU656;
 			else
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_BAYER_ITU601;
 		}
 	} else if (in_fmt->fmt_type == FMT_YUV) {
 		acq_mult = 2;
-		if (sensor->ep.bus_type == V4L2_MBUS_CSI2) {
+		if (sensor->mbus.type == V4L2_MBUS_CSI2) {
 			isp_ctrl = CIF_ISP_CTRL_ISP_MODE_ITU601;
 		} else {
-			if (sensor->ep.bus_type == V4L2_MBUS_BT656)
+			if (sensor->mbus.type == V4L2_MBUS_BT656)
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_ITU656;
 			else
 				isp_ctrl = CIF_ISP_CTRL_ISP_MODE_ITU601;
@@ -170,18 +161,18 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 	}
 
 	/* Set up input acquisition properties */
-	if (sensor->ep.bus_type == V4L2_MBUS_BT656 ||
-	    sensor->ep.bus_type == V4L2_MBUS_PARALLEL) {
-		if (sensor->ep.bus.parallel.flags &
+	if (sensor->mbus.type == V4L2_MBUS_BT656 ||
+	    sensor->mbus.type == V4L2_MBUS_PARALLEL) {
+		if (sensor->mbus.flags &
 			V4L2_MBUS_PCLK_SAMPLE_RISING)
 			signal = CIF_ISP_ACQ_PROP_POS_EDGE;
 	}
 
-	if (sensor->ep.bus_type == V4L2_MBUS_PARALLEL) {
-		if (sensor->ep.bus.parallel.flags & V4L2_MBUS_VSYNC_ACTIVE_LOW)
+	if (sensor->mbus.type == V4L2_MBUS_PARALLEL) {
+		if (sensor->mbus.flags & V4L2_MBUS_VSYNC_ACTIVE_LOW)
 			signal |= CIF_ISP_ACQ_PROP_VSYNC_LOW;
 
-		if (sensor->ep.bus.parallel.flags & V4L2_MBUS_HSYNC_ACTIVE_LOW)
+		if (sensor->mbus.flags & V4L2_MBUS_HSYNC_ACTIVE_LOW)
 			signal |= CIF_ISP_ACQ_PROP_HSYNC_LOW;
 	}
 
@@ -219,11 +210,11 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 
 static int rkisp1_config_dvp(struct rkisp1_device *dev)
 {
-	struct rkisp1_sensor_info *sensor = get_active_sensor_info(dev);
+	struct ispsd_in_fmt *in_fmt = &dev->isp_sdev.in_fmt;
 	void __iomem *base = dev->base_addr;
 	u32 val, input_sel;
 
-	switch (sensor->ep.bus.parallel.bus_width) {
+	switch (in_fmt->bus_width) {
 	case 8:
 		input_sel = CIF_ISP_ACQ_PROP_IN_SEL_8B_ZERO;
 		break;
@@ -250,9 +241,24 @@ static int rkisp1_config_mipi(struct rkisp1_device *dev)
 	void __iomem *base = dev->base_addr;
 	struct ispsd_in_fmt *in_fmt = &dev->isp_sdev.in_fmt;
 	struct rkisp1_sensor_info *sensor = get_active_sensor_info(dev);
-	int lanes = sensor->ep.bus.mipi_csi2.num_data_lanes;
+	int lanes;
 
-	rkisp1_set_mipi_dphy_sy_lanes(dev->subdevs[RKISP1_SD_PHY_CSI], lanes);
+	switch (sensor->mbus.flags & V4L2_MBUS_CSI2_LANES) {
+	case V4L2_MBUS_CSI2_4_LANE:
+		lanes = 4;
+		break;
+	case V4L2_MBUS_CSI2_3_LANE:
+		lanes = 3;
+		break;
+	case V4L2_MBUS_CSI2_2_LANE:
+		lanes = 2;
+		break;
+	case V4L2_MBUS_CSI2_1_LANE:
+		lanes = 1;
+		break;
+	default:
+		return -EINVAL;
+	}
 
 	val = readl(base + CIF_ICCL);
 	writel(val | CIF_ICCL_MIPI_CLK, base + CIF_ICCL);
@@ -296,11 +302,11 @@ static int rkisp1_config_path(struct rkisp1_device *dev)
 	struct rkisp1_sensor_info *sensor = get_active_sensor_info(dev);
 	u32 dpcl = readl(dev->base_addr + CIF_VI_DPCL);
 
-	if (sensor->ep.bus_type == V4L2_MBUS_BT656 ||
-	    sensor->ep.bus_type == V4L2_MBUS_PARALLEL) {
+	if (sensor->mbus.type == V4L2_MBUS_BT656 ||
+	    sensor->mbus.type == V4L2_MBUS_PARALLEL) {
 		ret = rkisp1_config_dvp(dev);
 		dpcl |= CIF_VI_DPCL_IF_SEL_PARALLEL;
-	} else if (sensor->ep.bus_type == V4L2_MBUS_CSI2) {
+	} else if (sensor->mbus.type == V4L2_MBUS_CSI2) {
 		ret = rkisp1_config_mipi(dev);
 		dpcl |= CIF_VI_DPCL_IF_SEL_MIPI;
 	}
@@ -395,7 +401,7 @@ static int rkisp1_isp_start(struct rkisp1_device *dev)
 		 dev->stream[RKISP1_STREAM_MP].state);
 
 	/* Activate MIPI */
-	if (sensor->ep.bus_type == V4L2_MBUS_CSI2) {
+	if (sensor->mbus.type == V4L2_MBUS_CSI2) {
 		val = readl(base + CIF_MIPI_CTRL);
 		writel(val | CIF_MIPI_CTRL_OUTPUT_ENA, base + CIF_MIPI_CTRL);
 	}
@@ -429,81 +435,97 @@ static const struct ispsd_in_fmt rkisp1_isp_input_formats[] = {
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_BGGR,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SRGGB10_1X10,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_RGGB,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGBRG10_1X10,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_GBRG,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGRBG10_1X10,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW10,
 		.bayer_pat	= RAW_GRBG,
+		.bus_width	= 10,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SRGGB12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_RGGB,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SBGGR12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_BGGR,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGBRG12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_GBRG,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGRBG12_1X12,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW12,
 		.bayer_pat	= RAW_GRBG,
+		.bus_width	= 12,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SRGGB8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_RGGB,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SBGGR8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_BGGR,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGBRG8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_GBRG,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_SGRBG8_1X8,
 		.fmt_type	= FMT_BAYER,
 		.mipi_dt	= CIF_CSI2_DT_RAW8,
 		.bayer_pat	= RAW_GRBG,
+		.bus_width	= 8,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_YUYV8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_YCBYCR,
+		.bus_width	= 16,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_YVYU8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_YCRYCB,
+		.bus_width	= 16,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_UYVY8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_CBYCRY,
+		.bus_width	= 16,
 	}, {
 		.mbus_code	= MEDIA_BUS_FMT_VYUY8_1X16,
 		.fmt_type	= FMT_YUV,
 		.mipi_dt	= CIF_CSI2_DT_YUV422_8b,
 		.yuv_seq	= CIF_ISP_ACQ_PROP_CRYCBY,
+		.bus_width	= 16,
 	},
 };
 

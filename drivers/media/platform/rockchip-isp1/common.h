@@ -124,6 +124,7 @@ struct ispsd_in_fmt {
 	u32 mipi_dt;
 	u32 yuv_seq;
 	enum rkisp1_fmt_raw_pat_type bayer_pat;
+	u8 bus_width;
 };
 
 struct ispsd_out_fmt {

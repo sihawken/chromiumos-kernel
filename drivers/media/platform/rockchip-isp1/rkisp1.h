@@ -43,7 +43,7 @@
 #include "capture.h"
 
 #define RKISP1_MAX_BUS_CLK	8
-#define RKISP1_MAX_SENSOR	2
+#define RKISP1_MAX_SENSOR	1
 
 struct rkisp1_ie_config {
 	/* TODO: bit field ? */
@@ -74,8 +74,7 @@ struct rkisp1_isp_subdev {
 
 struct rkisp1_sensor_info {
 	struct v4l2_subdev *sd;
-	struct v4l2_async_subdev asd;
-	struct v4l2_fwnode_endpoint ep;
+	struct v4l2_mbus_config mbus;
 };
 
 struct rkisp1_device {

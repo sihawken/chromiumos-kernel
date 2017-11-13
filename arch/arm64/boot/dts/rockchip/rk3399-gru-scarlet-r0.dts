@@ -187,6 +187,16 @@ ap_i2c_cam: &i2c2 {
 
 &isp0 {
 	status = "okay";
+
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		isp0_mipi_in: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&dphy_rx0_out>;
+		};
+	};
 };
 
 &isp0_mmu {
@@ -196,9 +206,25 @@ ap_i2c_cam: &i2c2 {
 &isp_mipi_dphy_rx0 {
 	status = "okay";
 
-	port {
-		isp_mipi_in: endpoint {
-			remote-endpoint = <&camera_out>;
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			isp_mipi_in: endpoint {
+				remote-endpoint = <&camera_out>;
+				data-lanes = <1 2>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			dphy_rx0_out: endpoint {
+				remote-endpoint = <&isp0_mipi_in>;
+			};
 		};
 	};
 };

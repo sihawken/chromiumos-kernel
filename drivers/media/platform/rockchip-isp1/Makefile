@@ -1,4 +1,4 @@
-
+ccflags-y := -DDEBUG
 obj-$(CONFIG_VIDEO_ROCKCHIP_ISP1) += 	video_rkisp1.o
 video_rkisp1-objs 	   += 	rkisp1.o \
 				dev.o \

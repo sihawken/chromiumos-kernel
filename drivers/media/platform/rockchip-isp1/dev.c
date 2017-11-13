@@ -215,35 +215,35 @@ static int rkisp1_create_links(struct rkisp1_device *dev)
 	int ret, i;
 	unsigned int flags;
 	struct media_entity *source, *sink;
+	unsigned int s, pad;
 
-	/* note: entities source pad link should be
-	 * established prior to sink pad link.
-	 * isp sink links should be established first.
-	 */
-	for (i = 0; i < dev->num_sensors; i++) {
-		flags = i ? 0 : MEDIA_LNK_FL_ENABLED;
-		source = &dev->sensors[i].sd->entity;
-		sink = &dev->subdevs[RKISP1_SD_PHY_CSI]->entity;
-		ret = media_entity_create_link(source, 0, sink, 0, flags);
-		if (ret < 0)
+	for (s = 0; s < dev->num_sensors; ++s) {
+		struct rkisp1_sensor_info *sensor = &dev->sensors[s];
+
+		for (pad = 0; pad < sensor->sd->entity.num_pads; pad++)
+			if (sensor->sd->entity.pads[pad].flags & MEDIA_PAD_FL_SOURCE)
+				break;
+
+		if (pad == sensor->sd->entity.num_pads) {
+			dev_err(dev->dev,
+				"failed to find src pad for %s\n",
+				sensor->sd->name);
+
+			return -ENXIO;
+		}
+
+		ret = media_entity_create_link(
+				&sensor->sd->entity, pad,
+				&dev->isp_sdev.sd.entity,
+				RKISP1_ISP_PAD_SINK + s,
+				0);
+		if (ret) {
+			dev_err(dev->dev,
+				"failed to create link for %s\n",
+				sensor->sd->name);
 			return ret;
+		}
 	}
-	/* Make the first sensor enable as default */
-	dev->subdevs[RKISP1_SD_SENSOR] = dev->sensors[0].sd;
-
-	flags = MEDIA_LNK_FL_ENABLED;
-	source = &dev->subdevs[RKISP1_SD_PHY_CSI]->entity;
-	sink = &dev->isp_sdev.sd.entity;
-	ret = media_entity_create_link(source, 1, sink,
-				       RKISP1_ISP_PAD_SINK, flags);
-	if (ret < 0)
-		return ret;
-
-	ret = media_entity_call(sink, link_setup,
-				&sink->pads[RKISP1_ISP_PAD_SINK],
-				&source->pads[1], flags);
-	if (ret < 0 && ret != -ENOIOCTLCMD)
-		return ret;
 
 	/* params links */
 	source = &dev->params_vdev.vnode.vdev.entity;
@@ -299,17 +299,56 @@ unlock:
 	return ret;
 }
 
+struct rkisp1_async_subdev {
+	struct v4l2_async_subdev asd;
+	struct v4l2_mbus_config mbus;
+};
+
 static int subdev_notifier_bound(struct v4l2_async_notifier *notifier,
 				 struct v4l2_subdev *subdev,
 				 struct v4l2_async_subdev *asd)
 {
-	struct rkisp1_sensor_info *sensor_sd;
+	struct rkisp1_device *isp_dev = container_of(notifier,
+					struct rkisp1_device, notifier);
+	struct v4l2_mbus_config mbus;
+	int ret;
 
-	sensor_sd = container_of(asd, struct rkisp1_sensor_info, asd);
-	sensor_sd->sd = subdev;
-	subdev->grp_id = GRP_ID_SENSOR;
+	if (isp_dev->num_sensors == ARRAY_SIZE(isp_dev->sensors))
+		return -EBUSY;
+
+	/* Try to read the configuration from the PHY. */
+	ret = v4l2_subdev_call(subdev, video, g_mbus_config, &mbus);
+	if (ret || mbus.type != V4L2_MBUS_CSI2) {
+		/* Read directly from parsed data. */
+		struct rkisp1_async_subdev *s_asd = container_of(asd,
+					struct rkisp1_async_subdev, asd);
+
+		mbus = s_asd->mbus;
+	}
+
+	isp_dev->sensors[isp_dev->num_sensors].mbus = mbus;
+	isp_dev->sensors[isp_dev->num_sensors].sd = subdev;
+	++isp_dev->num_sensors;
 
 	v4l2_dbg(1, rkisp1_debug, subdev, "Async registered subdev\n");
+
+	return 0;
+}
+
+static int rkisp1_fwnode_parse(struct device *dev,
+			       struct v4l2_fwnode_endpoint *vep,
+			       struct v4l2_async_subdev *asd)
+{
+	struct rkisp1_async_subdev *rk_asd =
+			container_of(asd, struct rkisp1_async_subdev, asd);
+	struct v4l2_fwnode_bus_parallel *bus = &vep->bus.parallel;
+
+	if (vep->bus_type != V4L2_MBUS_BT656
+	    && vep->bus_type != V4L2_MBUS_PARALLEL)
+		return 0;
+
+	rk_asd->mbus.flags = bus->flags;
+	rk_asd->mbus.type = vep->bus_type;
 
 	return 0;
 }
@@ -319,8 +358,7 @@ static const struct v4l2_async_notifier_operations subdev_notifier_ops = {
 	.complete = subdev_notifier_complete,
 };
 
-static int isp_subdev_notifier(struct rkisp1_device *isp_dev,
-			       struct device_node *parent)
+static int isp_subdev_notifier(struct rkisp1_device *isp_dev)
 {
 	struct v4l2_async_notifier *ntf = &isp_dev->notifier;
 	struct v4l2_async_subdev *asd;
@@ -328,128 +366,20 @@ static int isp_subdev_notifier(struct rkisp1_device *isp_dev,
 	struct device_node *node, *pre_node = NULL;
 	struct device_node *remote_parent = NULL, *remote = NULL;
 	int lanes, i = 0;
+	int ret;
 
-	ntf->subdevs = devm_kzalloc(dev,
-				    RKISP1_MAX_SENSOR * sizeof(*ntf->subdevs),
-				    GFP_KERNEL);
-	if (!ntf->subdevs)
-		return -ENOMEM;
+	ret = v4l2_async_notifier_parse_fwnode_endpoints(
+		dev, ntf, sizeof(struct rkisp1_async_subdev),
+		rkisp1_fwnode_parse);
+	if (ret < 0)
+		return ret;
 
-	while ((node = of_graph_get_next_endpoint(parent, pre_node)) != NULL) {
-		struct rkisp1_sensor_info *sensor = &isp_dev->sensors[i];
+	if (!ntf->num_subdevs)
+		return -ENODEV;	/* no endpoint */
 
-		if (pre_node)
-			of_node_put(pre_node);
-		pre_node = node;
-		remote = of_parse_phandle(node, "remote-endpoint", 0);
-		if (v4l2_fwnode_endpoint_parse(of_fwnode_handle(remote),
-					       &sensor->ep)) {
-			dev_err(dev, "Can't parse endpoint\n");
-			goto put_node;
-		}
-
-		if (sensor->ep.bus_type == V4L2_MBUS_CSI2) {
-			lanes = sensor->ep.bus.mipi_csi2.num_data_lanes;
-			if (lanes < 1 || lanes > 4) {
-				dev_err(dev, "DPHY lanes(%d) out of range[1..4]\n",
-					lanes);
-				goto put_node;
-			}
-		}
-
-		remote_parent = of_graph_get_remote_port_parent(node);
-		if (!remote_parent) {
-			dev_err(dev, "get remote port parent failed\n");
-			goto put_node;
-		}
-
-		asd = &sensor->asd;
-		asd->match_type = V4L2_ASYNC_MATCH_FWNODE;
-		asd->match.fwnode.fwnode = of_fwnode_handle(remote_parent);
-		if (!asd->match.fwnode.fwnode) {
-			dev_err(dev, "Can't get remote endpoint parent\n");
-			goto put_node;
-		}
-		of_node_put(remote);
-		ntf->subdevs[i] = asd;
-		i++;
-	}
-	if (i == 0) {
-		dev_err(dev, "Can't find the sensor endpoint\n");
-		goto put_node;
-	}
-
-	isp_dev->num_sensors = i;
-	ntf->num_subdevs = i;
 	ntf->ops = &subdev_notifier_ops;
 
 	return v4l2_async_notifier_register(&isp_dev->v4l2_dev, ntf);
-
-put_node:
-	if (pre_node)
-		of_node_put(pre_node);
-	return -EINVAL;
-}
-
-static int register_mipidphy_subdev(struct rkisp1_device *isp_dev)
-{
-	struct media_entity *me;
-	struct v4l2_subdev *sd;
-	struct device *dev = isp_dev->dev;
-	struct platform_device *mipi_pdev;
-	struct device_node *of_mipi;
-	int ret;
-
-	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
-	if (ret < 0) {
-		dev_err(dev, "Failed to populate child mipidphy(%d)\n", ret);
-		return ret;
-	}
-
-	of_mipi = of_get_next_available_child(dev->of_node, NULL);
-	if (!of_mipi) {
-		dev_err(dev, "Failed to get mipidphy node\n");
-		return -EINVAL;
-	}
-	mipi_pdev = of_find_device_by_node(of_mipi);
-	if (!mipi_pdev) {
-		dev_err(dev, "Failed to get mipidphy device\n");
-		ret = -EINVAL;
-		goto err_put_node;
-	}
-
-	me = platform_get_drvdata(mipi_pdev);
-	if (!me) {
-		dev_err(dev, "Deferred for mipidphy device is not probed\n");
-		ret = -EPROBE_DEFER;
-		goto err_put_node;
-	}
-
-	sd = media_entity_to_v4l2_subdev(me);
-	ret = v4l2_device_register_subdev(&isp_dev->v4l2_dev, sd);
-	if (ret < 0) {
-		v4l2_err(&isp_dev->v4l2_dev, "Failed to register dphy sd\n");
-		goto err_put_node;
-	}
-
-	isp_dev->subdevs[RKISP1_SD_PHY_CSI] = sd;
-	sd->grp_id = GRP_ID_MIPIPHY;
-
-	ret = isp_subdev_notifier(isp_dev, of_mipi);
-	if (ret < 0) {
-		v4l2_err(&isp_dev->v4l2_dev,
-			 "Failed to register subdev notifier(%d)\n", ret);
-		goto err_unreg_v4l2_subdev;
-	}
-	of_node_put(of_mipi);
-
-	return 0;
-err_unreg_v4l2_subdev:
-	v4l2_device_unregister_subdev(sd);
-err_put_node:
-	of_node_put(of_mipi);
-	isp_dev->subdevs[RKISP1_SD_PHY_CSI] = NULL;
-	return ret;
 }
 
 static int rkisp1_register_platform_subdevs(struct rkisp1_device *dev)
@@ -473,9 +403,12 @@ static int rkisp1_register_platform_subdevs(struct rkisp1_device *dev)
 	if (ret < 0)
 		goto err_unreg_stats_vdev;
 
-	ret = register_mipidphy_subdev(dev);
-	if (ret < 0)
+	ret = isp_subdev_notifier(dev);
+	if (ret < 0) {
+		v4l2_err(&dev->v4l2_dev,
+			 "Failed to register subdev notifier(%d)\n", ret);
 		goto err_unreg_params_vdev;
+	}
 
 	return 0;
 err_unreg_params_vdev:
