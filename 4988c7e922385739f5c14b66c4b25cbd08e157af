@@ -62,6 +62,24 @@
       "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff0abf1_44d4d6cd",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T07:27:22Z",
+      "side": 1,
+      "message": "Discussed offline. The parameters only affect image processing and the worst cast is just bad output frames. We can remove the checks completely to simplify the code.",
+      "parentUuid": "44ad152f_e49c6afe",
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
