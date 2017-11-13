@@ -48,6 +48,184 @@
     },
     {
       "key": {
+        "uuid": "3158575d_301115b3",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "Hmm, could we extend pconfig-\u003e*_data_tbl[] with one more element, make userspace store 0 there and make the loop above do 1 more iteration?",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 2
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca75e05_79508c27",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a read, modify (AND NOT) and write?",
+      "range": {
+        "startLine": 859,
+        "startChar": 0,
+        "endLine": 862,
+        "endChar": 23
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21546b1d_fab173d5",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "I think we can use a loop here.",
+      "range": {
+        "startLine": 923,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 28
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1e6469_f481c64d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "I think we need to protect ourselves from userspace giving out of range value. I guess we can just do\n\n min(arg-\u003enum_afm_win, CIFISP_AFM_MAX_WINDOWS)",
+      "range": {
+        "startLine": 1027,
+        "startChar": 18,
+        "endLine": 1027,
+        "endChar": 34
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f67cc2f_6268825d",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a read, clear bit and write?",
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c65357be_5d82cfae",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "The local variable \"val\" doesn\u0027t help us. We should just use the two arrays directly and use ARRAY_SIZE() macro instead of hardcoded 8.\n\nAlso, the arrays above seem to have 9 elements, is the 8 correct here?",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 34
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18036afb_06a929ff",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "We should make all of these const to avoid overwriting by some bugs.",
+      "range": {
+        "startLine": 1672,
+        "startChar": 0,
+        "endLine": 1704,
+        "endChar": 2
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac425517_1ebcb65f",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T08:26:32Z",
+      "side": 1,
+      "message": "We shouldn\u0027t write to static data. If static data needs to be modified, it should be copied first.",
+      "range": {
+        "startLine": 1720,
+        "startChar": 0,
+        "endLine": 1721,
+        "endChar": 55
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44ad152f_e49c6afe",
         "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
         "patchSetId": 167
