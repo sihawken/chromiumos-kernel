@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "490fdf97_4f4674e4",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T04:00:52Z",
+      "side": 1,
+      "message": "I think we can use the new v4l2_async_notifier_parse_fwnode_endpoints() helper instead. The backport is currently landing to Chrome OS 4.4 kernel[1], but you can find an example of use in upstream branch of Intel IPU3 CIO2 driver[2], see the cio2_notifier_init() function.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/693688/4\n[2] https://git.linuxtv.org/sailus/media_tree.git/commit/?h\u003dipu3\u0026id\u003d285c2025382db52f0ed4b49d13255753c9e6a3b3",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 42
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9cd7909_88bc3db9",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T04:00:52Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t rely on the PHY driver getting probed at this point. It\u0027s an implementation detail of the driver core, not API guarantee.\n\nI\u0027d suggest handling the PHY similarly to sensors. This would mean:\n- moving its DT node outside of the ISP DT node,\n- using graph DT bindings to route the PHY to the ISP,\n- using v4l2_async_notifier_parse_fwnode_endpoints() inside the PHY driver to detect sensor\u003c-\u003ePHY links,\n- using v4l2_async_notifier_parse_fwnode_endpoints() here to detect PHY\u003c-\u003eISP links.",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 0
+      },
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ad152f_e49c6afe",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_params.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-11-13T04:00:52Z",
+      "side": 1,
+      "message": "Note that userspace can still modify buffer contents at this point, from a different thread. Obviously that would be userspace misbehavior, but we might need to consider security aspects.\n\nWhat would be the worst thing happening if the parameters are incorrect? Memory corruption, hardware crash or just incorrect frame processing?",
+      "revId": "4988c7e922385739f5c14b66c4b25cbd08e157af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
