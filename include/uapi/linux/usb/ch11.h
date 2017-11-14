@@ -178,6 +178,7 @@ struct usb_port_status {
 #define USB_PORT_STAT_C_OVERCURRENT	0x0008
 #define USB_PORT_STAT_C_RESET		0x0010
 #define USB_PORT_STAT_C_L1		0x0020
+#define USB_PORT_WAKE_C_EVENT           0x1000
 /*
  * USB 3.0 wPortChange bit fields
  * See USB 3.0 spec Table 10-11

@@ -735,6 +735,10 @@ static u32 xhci_get_port_status(struct usb_hcd *hcd,
 			status |= USB_PORT_STAT_C_CONFIG_ERROR << 16;
 	}
 
+	if (test_bit(wIndex, &bus_state->system_wake_ports)) {
+		status |= USB_PORT_WAKE_C_EVENT << 16;
+		clear_bit(wIndex, &bus_state->system_wake_ports);
+	}
 	if (hcd->speed < HCD_USB3) {
 		if ((raw_port_status & PORT_PLS_MASK) == XDEV_U3
 				&& (raw_port_status & PORT_POWER))

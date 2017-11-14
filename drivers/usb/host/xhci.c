@@ -998,6 +998,9 @@ int xhci_resume(struct xhci_hcd *xhci, bool hibernated)
 	struct usb_hcd		*secondary_hcd;
 	int			retval = 0;
 	bool			comp_timer_running = false;
+	struct xhci_bus_state *bus_state;
+	int max_ports, i;
+	__le32 __iomem **port_array;
 
 	if (!hcd->state)
 		return 0;
@@ -1113,6 +1116,42 @@ int xhci_resume(struct xhci_hcd *xhci, bool hibernated)
 	spin_unlock_irq(&xhci->lock);
 
  done:
+	/* USB 2.0 ports wake detection */
+	bus_state = &xhci->bus_state[hcd_index(hcd)];
+	max_ports = xhci->num_usb2_ports;
+	port_array = xhci->usb2_ports;
+
+	for (i = 0; i < max_ports; i++) {
+		temp = readl(port_array[i]);
+		if (temp == 0xffffffff) {
+			retval = -ENODEV;
+			break;
+		}
+		if (((temp & PORT_CSC)
+			&& (temp & (PORT_WKCONN_E | PORT_WKDISC_E)))
+			|| ((temp & PORT_PLC)
+			&& (temp & PORT_PLS_MASK) == XDEV_RESUME))
+			set_bit(i, &bus_state->system_wake_ports);
+	}
+
+	/* USB 3.0 ports wake detection */
+	bus_state = &xhci->bus_state[hcd_index(xhci->shared_hcd)];
+	max_ports = xhci->num_usb3_ports;
+	port_array = xhci->usb3_ports;
+
+	for (i = 0; i < max_ports; i++) {
+		temp = readl(port_array[i]);
+		if (temp == 0xffffffff) {
+			retval = -ENODEV;
+			break;
+		}
+		if (((temp & PORT_CSC)
+			&& (temp & (PORT_WKCONN_E | PORT_WKDISC_E)))
+			|| ((temp & PORT_PLC)
+			&& (temp & PORT_PLS_MASK) == XDEV_RESUME))
+			set_bit(i, &bus_state->system_wake_ports);
+	}
+
 	if (retval == 0) {
 		/* Resume root hubs only when have pending events. */
 		status = readl(&xhci->op_regs->status);

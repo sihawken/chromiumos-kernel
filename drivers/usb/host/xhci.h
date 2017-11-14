@@ -1478,6 +1478,8 @@ struct xhci_bus_state {
 	unsigned long		resuming_ports;
 	/* Which ports are waiting on RExit to U0 transition. */
 	unsigned long		rexit_ports;
+	/* Which ports caused the wakeup for system. */
+	unsigned long		system_wake_ports;
 	struct completion	rexit_done[USB_MAXCHILDREN];
 };
 

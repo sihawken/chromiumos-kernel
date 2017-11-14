@@ -1079,6 +1079,14 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 			dev_dbg(&port_dev->dev, "status %04x change %04x\n",
 					portstatus, portchange);
 
+		if (portchange & USB_PORT_WAKE_C_EVENT) {
+			dev_info(&hub->hdev->dev,
+				"port %d (%s) caused wakeup from suspend\n",
+				port1, udev ? dev_name(&udev->dev) : "no dev");
+			if (udev)
+				pm_wakeup_event(&udev->dev, 0);
+		}
+
 		/*
 		 * After anything other than HUB_RESUME (i.e., initialization
 		 * or any sort of reset), every port should be disabled.
