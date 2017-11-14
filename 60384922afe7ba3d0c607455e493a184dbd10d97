@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ff55874_c65c4626",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-11-14T00:49:14Z",
+      "side": 1,
+      "message": "oh -- looks like I missed the cherry-picked line below -- this line was in the original commit message, both upstream and in Kevin\u0027s CL.\n\nI will add (cherry picked from 9c03ae5fcad2081cc8ba40629ed9165cb52479c9)",
+      "parentUuid": "ae343fff_54e1b17c",
+      "revId": "60384922afe7ba3d0c607455e493a184dbd10d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1197177_e08cf30b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-11-11T01:00:09Z",
       "side": 1,
       "message": "Add:  \n   Ignore  lustre device driver",
+      "revId": "60384922afe7ba3d0c607455e493a184dbd10d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bf9b65a_4db424f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-11-14T00:49:14Z",
+      "side": 1,
+      "message": "Yeah sorry -- If you look at 9c03ae5fcad2081cc8ba40629ed9165cb52479c9 you\u0027ll see that Kevin already removed the lustre part",
+      "parentUuid": "d1197177_e08cf30b",
       "revId": "60384922afe7ba3d0c607455e493a184dbd10d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8494e739_710086e8",
+        "filename": "fs/dcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-11-14T00:49:14Z",
+      "side": 1,
+      "message": "Kevin didn\u0027t do that in the original CL, but I can do it\nDone",
+      "parentUuid": "28310ac9_35474b46",
+      "revId": "60384922afe7ba3d0c607455e493a184dbd10d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7ba28e7_917ab1d3",
         "filename": "fs/dcache.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9c705da6_027ef604",
+        "filename": "fs/dcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-11-14T00:49:14Z",
+      "side": 1,
+      "message": "Kevin didn\u0027t do that in the original CL, but I can do it\nDone",
+      "parentUuid": "f7ba28e7_917ab1d3",
+      "revId": "60384922afe7ba3d0c607455e493a184dbd10d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2ca9c3_c65c0ac9",
         "filename": "fs/dcache.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2017-11-11T01:00:09Z",
       "side": 1,
       "message": "Isn\u0027t this warning should go in __d_free()?",
+      "revId": "60384922afe7ba3d0c607455e493a184dbd10d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d4d8392_8493700a",
+        "filename": "fs/dcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-11-14T00:49:14Z",
+      "side": 1,
+      "message": "see the note in the commit message",
+      "parentUuid": "2e2ca9c3_c65c0ac9",
       "revId": "60384922afe7ba3d0c607455e493a184dbd10d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
