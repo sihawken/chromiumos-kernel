@@ -97,10 +97,12 @@
 /*
  * The following matches the tuning process,
  * not the max capabilities of the chip.
+ * Last value unused.
  */
-#define	CIFISP_LSC_DATA_TBL_SIZE           289
+#define	CIFISP_LSC_DATA_TBL_SIZE           290
 /* HIST */
-#define CIFISP_HISTOGRAM_WEIGHT_GRIDS_SIZE 25
+/* Last 3 values unused. */
+#define CIFISP_HISTOGRAM_WEIGHT_GRIDS_SIZE 28
 
 /* DPCC */
 #define CIFISP_DPCC_METHODS_MAX       3

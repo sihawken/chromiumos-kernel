@@ -87,50 +87,8 @@ static inline void isp_param_clear_bits(struct rkisp1_isp_params_vdev
 }
 
 /* ISP BP interface function */
-static int dpcc_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			    struct cifisp_dpcc_config *arg)
-{
-	unsigned int i;
-	struct cifisp_dpcc_methods_config *method;
-
-	if (arg->mode > CIF_ISP_DPCC_MODE_MAX ||
-	    arg->output_mode > CIF_ISP_DPCC_OUTPUTMODE_MAX ||
-	    arg->set_use > CIF_ISP_DPCC_SETUSE_MAX) {
-		goto err;
-	}
-
-	if (arg->ro_limits & CIF_ISP_DPCC_RO_LIMIT_RESERVED ||
-	    arg->rnd_offs & CIF_ISP_DPCC_RND_OFFS_RESERVED) {
-		goto err;
-	}
-
-	method = &arg->methods[i];
-	for (i = 0; i < CIFISP_DPCC_METHODS_MAX; i++) {
-		if ((method->method & CIF_ISP_DPCC_METHODS_SET_RESERVED) ||
-		    (method->line_thresh & CIF_ISP_DPCC_LINE_THRESH_RESERVED) ||
-		    (method->line_mad_fac &
-		    CIF_ISP_DPCC_LINE_MAD_FAC_RESERVED)) {
-			goto err;
-		}
-
-		if ((method->pg_fac & CIF_ISP_DPCC_PG_FAC_RESERVED) ||
-		    (method->rnd_thresh & CIF_ISP_DPCC_RND_THRESH_RESERVED) ||
-		    (method->rg_fac & CIF_ISP_DPCC_RG_FAC_RESERVED)) {
-			goto err;
-		}
-		method++;
-	}
-
-	return 0;
-err:
-	v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-		 "incompatible param in function: %s\n",
-		 __func__);
-	return -EINVAL;
-}
-
 static void dpcc_config(struct rkisp1_isp_params_vdev *params_vdev,
-			struct cifisp_dpcc_config *arg)
+			const struct cifisp_dpcc_config *arg)
 {
 	unsigned int i;
 
@@ -163,39 +121,8 @@ static void dpcc_config(struct rkisp1_isp_params_vdev *params_vdev,
 }
 
 /* ISP black level subtraction interface function */
-static int bls_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_bls_config *arg)
-{
-	if (!BLS_START_H_MAX_IS_VALID(arg->bls_window1.h_offs) ||
-	    !BLS_STOP_H_MAX_IS_VALID(arg->bls_window1.h_size)  ||
-	    !BLS_START_V_MAX_IS_VALID(arg->bls_window1.v_offs) ||
-	    !BLS_STOP_V_MAX_IS_VALID(arg->bls_window1.v_size))
-		goto err;
-
-	if (!BLS_START_H_MAX_IS_VALID(arg->bls_window2.h_offs) ||
-	    !BLS_STOP_H_MAX_IS_VALID(arg->bls_window2.h_size) ||
-	    !BLS_START_V_MAX_IS_VALID(arg->bls_window2.v_offs) ||
-	    !BLS_STOP_V_MAX_IS_VALID(arg->bls_window2.v_size))
-		goto err;
-
-	if (!BLS_SAMPLE_MAX_IS_VALID(arg->bls_samples))
-		goto err;
-
-	if (!BLS_FIX_SUB_IS_VALID(arg->fixed_val.r) ||
-	    !BLS_FIX_SUB_IS_VALID(arg->fixed_val.gr) ||
-	    !BLS_FIX_SUB_IS_VALID(arg->fixed_val.gb) ||
-	    !BLS_FIX_SUB_IS_VALID(arg->fixed_val.b))
-		goto err;
-
-	return 0;
-err:
-	v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-		 "incompatible param in function: %s\n", __func__);
-	return -EINVAL;
-}
-
 static void bls_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_bls_config *arg)
+		       const struct cifisp_bls_config *arg)
 {
 	u32 new_control = 0;
 
@@ -287,7 +214,7 @@ static void bls_config(struct rkisp1_isp_params_vdev *params_vdev,
 /* ISP LS correction interface function */
 static void
 __lsc_correct_matrix_config(struct rkisp1_isp_params_vdev *params_vdev,
-			    struct cifisp_lsc_config *pconfig)
+			    const struct cifisp_lsc_config *pconfig)
 {
 	int i, j;
 	unsigned int isp_lsc_status, sram_addr, isp_lsc_table_sel;
@@ -306,13 +233,13 @@ __lsc_correct_matrix_config(struct rkisp1_isp_params_vdev *params_vdev,
 
 	/* program data tables (table size is 9 * 17 = 153) */
 	for (i = 0; i < ((CIF_ISP_LSC_SECTORS_MAX + 1) *
-			 (CIF_ISP_LSC_SECTORS_MAX + 1));
+	     (CIF_ISP_LSC_SECTORS_MAX + 1));
 	     i += CIF_ISP_LSC_SECTORS_MAX + 1) {
 		/*
 		 * 17 sectors with 2 values in one DWORD = 9
-		 * DWORDs (8 steps + 1 outside loop)
+		 * DWORDs (2nd value of last DWORD unused)
 		 */
-		for (j = 0; j < (CIF_ISP_LSC_SECTORS_MAX); j += 2) {
+		for (j = 0; j < (CIF_ISP_LSC_SECTORS_MAX + 1); j += 2) {
 			data = CIF_ISP_LSC_TABLE_DATA(
 					pconfig->r_data_tbl[i + j],
 					pconfig->r_data_tbl[i + j + 1]);
@@ -337,30 +264,6 @@ __lsc_correct_matrix_config(struct rkisp1_isp_params_vdev *params_vdev,
 			rkisp1_iowrite32(params_vdev, data,
 					 CIF_ISP_LSC_B_TABLE_DATA);
 		}
-
-		data = CIF_ISP_LSC_TABLE_DATA(
-			pconfig->r_data_tbl[i + CIF_ISP_LSC_SECTORS_MAX],
-			/* isp_dev->lsc_config.r_data_tbl[n + i] */
-			0);
-		rkisp1_iowrite32(params_vdev, data, CIF_ISP_LSC_R_TABLE_DATA);
-
-		data = CIF_ISP_LSC_TABLE_DATA(
-			pconfig->gr_data_tbl[i + CIF_ISP_LSC_SECTORS_MAX],
-			/* isp_dev->lsc_config.gr_data_tbl[n + i] */
-			0);
-		rkisp1_iowrite32(params_vdev, data, CIF_ISP_LSC_GR_TABLE_DATA);
-
-		data = CIF_ISP_LSC_TABLE_DATA(
-			pconfig->gb_data_tbl[i + CIF_ISP_LSC_SECTORS_MAX],
-			/* isp_dev->lsc_config.gr_data_tbl[n + i] */
-			0);
-		rkisp1_iowrite32(params_vdev, data, CIF_ISP_LSC_GB_TABLE_DATA);
-
-		data = CIF_ISP_LSC_TABLE_DATA(
-			pconfig->b_data_tbl[i + CIF_ISP_LSC_SECTORS_MAX],
-			/* isp_dev->lsc_config.b_data_tbl[n + i] */
-			0);
-		rkisp1_iowrite32(params_vdev, data, CIF_ISP_LSC_B_TABLE_DATA);
 	}
 
 	isp_lsc_table_sel = (isp_lsc_status & CIF_ISP_LSC_ACTIVE_TABLE) ?
@@ -368,67 +271,8 @@ __lsc_correct_matrix_config(struct rkisp1_isp_params_vdev *params_vdev,
 	rkisp1_iowrite32(params_vdev, isp_lsc_table_sel, CIF_ISP_LSC_TABLE_SEL);
 }
 
-static int lsc_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_lsc_config *arg)
-{
-	int i;
-
-	if (arg->config_width != params_vdev->isp_acq_width ||
-	    arg->config_height != params_vdev->isp_acq_height) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "LSC config: lsc_w %d lsc_h %d act_w %d act_h %d\n",
-			 arg->config_width,
-			 arg->config_height,
-			 params_vdev->isp_acq_width,
-			 params_vdev->isp_acq_height);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < CIFISP_LSC_SIZE_TBL_SIZE; i++) {
-		if ((arg->x_size_tbl[i] & CIF_ISP_LSC_SECT_SIZE_RESERVED) ||
-		    (arg->y_size_tbl[i] & CIF_ISP_LSC_SECT_SIZE_RESERVED)) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible sect size x 0x%x y 0x%x in function: %s\n",
-				  arg->x_size_tbl[i],
-				  arg->y_size_tbl[i], __func__);
-			return -EINVAL;
-		}
-	}
-
-	for (i = 0; i < CIFISP_LSC_GRAD_TBL_SIZE; i++) {
-		if ((arg->x_grad_tbl[i] & CIF_ISP_LSC_GRAD_RESERVED) ||
-		    (arg->y_grad_tbl[i] & CIF_ISP_LSC_GRAD_RESERVED)) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				      "incompatible grad x 0x%x y 0x%x in function: %s\n",
-				      arg->x_grad_tbl[i],
-				      arg->y_grad_tbl[i], __func__);
-			return -EINVAL;
-		}
-	}
-
-	for (i = 0; i < CIFISP_LSC_DATA_TBL_SIZE; i++) {
-		if ((arg->r_data_tbl[i] &
-		     CIF_ISP_LSC_SAMPLE_RESERVED) ||
-		    (arg->gr_data_tbl[i] &
-		     CIF_ISP_LSC_SAMPLE_RESERVED) ||
-		    (arg->gb_data_tbl[i] &
-		     CIF_ISP_LSC_SAMPLE_RESERVED) ||
-		    (arg->b_data_tbl[i] & CIF_ISP_LSC_SAMPLE_RESERVED)) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible sample r 0x%x gr 0x%x gb 0x%x b 0x%x in function: %s\n",
-				 arg->r_data_tbl[i],
-				 arg->gr_data_tbl[i],
-				 arg->gb_data_tbl[i],
-				 arg->b_data_tbl[i], __func__);
-			return -EINVAL;
-		}
-	}
-
-	return 0;
-}
-
 static void lsc_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_lsc_config *arg)
+		       const struct cifisp_lsc_config *arg)
 {
 	int i;
 	unsigned int data;
@@ -486,33 +330,8 @@ static void lsc_config(struct rkisp1_isp_params_vdev *params_vdev,
 }
 
 /* ISP Filtering function */
-static int flt_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_flt_config *arg)
-{
-	if (arg->mode > CIF_ISP_FLT_MODE_MAX ||
-	    arg->grn_stage1 > CIF_ISP_FLT_GREEN_STAGE1_MAX ||
-	    arg->chr_v_mode > CIF_ISP_FLT_CHROMA_MODE_MAX ||
-	    arg->chr_h_mode > CIF_ISP_FLT_CHROMA_MODE_MAX ||
-	    arg->thresh_sh0 & CIF_ISP_FLT_THREAD_RESERVED ||
-	    arg->thresh_sh1 & CIF_ISP_FLT_THREAD_RESERVED ||
-	    arg->thresh_bl0 & CIF_ISP_FLT_THREAD_RESERVED ||
-	    arg->thresh_bl1 & CIF_ISP_FLT_THREAD_RESERVED ||
-	    arg->fac_bl0 & CIF_ISP_FLT_FAC_RESERVED ||
-	    arg->fac_bl1 & CIF_ISP_FLT_FAC_RESERVED ||
-	    arg->fac_sh0 & CIF_ISP_FLT_FAC_RESERVED ||
-	    arg->fac_sh1 & CIF_ISP_FLT_FAC_RESERVED ||
-	    arg->fac_mid & CIF_ISP_FLT_FAC_RESERVED ||
-	    arg->lum_weight & CIF_ISP_FLT_LUM_WEIGHT_RESERVED) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
 static void flt_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_flt_config *arg)
+		       const struct cifisp_flt_config *arg)
 {
 	rkisp1_iowrite32(params_vdev, arg->thresh_bl0, CIF_ISP_FILT_THRESH_BL0);
 	rkisp1_iowrite32(params_vdev, arg->thresh_bl1, CIF_ISP_FILT_THRESH_BL1);
@@ -534,7 +353,7 @@ static void flt_config(struct rkisp1_isp_params_vdev *params_vdev,
 
 /* ISP demosaic interface function */
 static int bdm_config(struct rkisp1_isp_params_vdev *params_vdev,
-		      struct cifisp_bdm_config *arg)
+		      const struct cifisp_bdm_config *arg)
 {
 	/*set demosaic threshold */
 	rkisp1_iowrite32(params_vdev, arg->demosaic_th, CIF_ISP_DEMOSAIC);
@@ -542,34 +361,8 @@ static int bdm_config(struct rkisp1_isp_params_vdev *params_vdev,
 }
 
 /* ISP GAMMA correction interface function */
-static int sdg_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_sdg_config *arg)
-{
-	int i;
-
-	if (arg->xa_pnts.gamma_dx0 & CIFISP_DEGAMMA_X_RESERVED ||
-	    arg->xa_pnts.gamma_dx1 & CIFISP_DEGAMMA_X_RESERVED) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < CIFISP_DEGAMMA_CURVE_SIZE; i++) {
-		if ((arg->curve_b.gamma_y[i] & CIFISP_DEGAMMA_Y_RESERVED) ||
-		    (arg->curve_r.gamma_y[i] & CIFISP_DEGAMMA_Y_RESERVED) ||
-		    (arg->curve_g.gamma_y[i] & CIFISP_DEGAMMA_Y_RESERVED)) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible param in function: %s\n",
-				 __func__);
-			return -EINVAL;
-		}
-	}
-
-	return 0;
-}
-
 static void sdg_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_sdg_config *arg)
+		       const struct cifisp_sdg_config *arg)
 {
 	int i;
 
@@ -589,21 +382,8 @@ static void sdg_config(struct rkisp1_isp_params_vdev *params_vdev,
 }
 
 /* ISP GAMMA correction interface function */
-static int goc_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_goc_config *arg)
-{
-	if (arg->mode > CIF_ISP_GOC_MODE_MAX) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param 0x%x in  function: %s\n",
-			 arg->mode, __func__);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
 static void goc_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_goc_config *arg)
+		       const struct cifisp_goc_config *arg)
 {
 	int i;
 
@@ -617,31 +397,8 @@ static void goc_config(struct rkisp1_isp_params_vdev *params_vdev,
 }
 
 /* ISP Cross Talk */
-static int ctk_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_ctk_config *arg)
-{
-	if (arg->coeff0 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff1 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff2 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff3 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff4 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff5 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff6 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff7 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->coeff8 & CIF_ISP_CTK_COEFF_RESERVED ||
-	    arg->ct_offset_r & CIF_ISP_XTALK_OFFSET_RESERVED ||
-	    arg->ct_offset_g & CIF_ISP_XTALK_OFFSET_RESERVED ||
-	    arg->ct_offset_b & CIF_ISP_XTALK_OFFSET_RESERVED) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
 static void ctk_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_ctk_config *arg)
+		       const struct cifisp_ctk_config *arg)
 {
 	rkisp1_iowrite32(params_vdev, arg->coeff0, CIF_ISP_CT_COEFF_0);
 	rkisp1_iowrite32(params_vdev, arg->coeff1, CIF_ISP_CT_COEFF_1);
@@ -679,25 +436,8 @@ static void ctk_enable(struct rkisp1_isp_params_vdev *params_vdev, bool en)
 }
 
 /* ISP White Balance Mode */
-static int awb_meas_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-				struct cifisp_awb_meas_config *arg)
-{
-	if (arg->awb_mode > CIFISP_AWB_MODE_YCBCR ||
-	    arg->awb_wnd.h_offs > CIF_ISP_AWB_WINDOW_OFFSET_MAX ||
-	    arg->awb_wnd.v_offs > CIF_ISP_AWB_WINDOW_OFFSET_MAX ||
-	    arg->awb_wnd.h_size > CIF_ISP_AWB_WINDOW_MAX_SIZE ||
-	    arg->awb_wnd.v_size > CIF_ISP_AWB_WINDOW_MAX_SIZE ||
-	    arg->frames > CIFISP_AWB_MAX_FRAMES) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
 static void awb_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
-			    struct cifisp_awb_meas_config *arg)
+			    const struct cifisp_awb_meas_config *arg)
 {
 	/* based on the mode,configure the awb module */
 	if (arg->awb_mode == CIFISP_AWB_MODE_YCBCR) {
@@ -729,7 +469,7 @@ static void awb_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 }
 
 static void awb_meas_enable(struct rkisp1_isp_params_vdev *params_vdev,
-			    struct cifisp_awb_meas_config *arg, bool en)
+			    const struct cifisp_awb_meas_config *arg, bool en)
 {
 	u32 reg_val = rkisp1_ioread32(params_vdev, CIF_ISP_AWB_PROP);
 
@@ -756,23 +496,8 @@ static void awb_meas_enable(struct rkisp1_isp_params_vdev *params_vdev,
 	}
 }
 
-static int awb_gain_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-				struct cifisp_awb_gain_config *arg)
-{
-	if (arg->gain_red > CIF_ISP_AWB_GAINS_MAX_VAL ||
-	    arg->gain_green_r > CIF_ISP_AWB_GAINS_MAX_VAL ||
-	    arg->gain_green_b > CIF_ISP_AWB_GAINS_MAX_VAL ||
-	    arg->gain_blue > CIF_ISP_AWB_GAINS_MAX_VAL) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
 static void awb_gain_config(struct rkisp1_isp_params_vdev *params_vdev,
-			    struct cifisp_awb_gain_config *arg)
+			    const struct cifisp_awb_gain_config *arg)
 {
 	rkisp1_iowrite32(params_vdev,
 			 CIF_ISP_AWB_GAIN_R_SET(arg->gain_green_r) |
@@ -782,26 +507,8 @@ static void awb_gain_config(struct rkisp1_isp_params_vdev *params_vdev,
 			 arg->gain_blue, CIF_ISP_AWB_GAIN_RB);
 }
 
-static int aec_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_aec_config *arg)
-{
-	if (arg->meas_window.h_offs > CIF_ISP_EXP_MAX_HOFFS ||
-	    arg->meas_window.h_size > CIF_ISP_EXP_MAX_HSIZE ||
-	    arg->meas_window.h_size < CIF_ISP_EXP_MIN_HSIZE ||
-	    arg->meas_window.v_offs > CIF_ISP_EXP_MAX_VOFFS ||
-	    arg->meas_window.v_size > CIF_ISP_EXP_MAX_VSIZE ||
-	    arg->meas_window.v_size < CIF_ISP_EXP_MIN_VSIZE ||
-	    arg->mode > CIFISP_EXP_MEASURING_MODE_1) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
 static void aec_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_aec_config *arg)
+		       const struct cifisp_aec_config *arg)
 {
 	unsigned int block_hsize, block_vsize;
 
@@ -824,26 +531,8 @@ static void aec_config(struct rkisp1_isp_params_vdev *params_vdev,
 			 CIF_ISP_EXP_V_SIZE);
 }
 
-static int cproc_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			     struct cifisp_cproc_config *arg)
-{
-	if (arg->c_out_range & CIF_C_PROC_CTRL_RESERVED ||
-	    arg->y_out_range & CIF_C_PROC_CTRL_RESERVED ||
-	    arg->y_in_range & CIF_C_PROC_CTRL_RESERVED ||
-	    arg->contrast & CIF_C_PROC_CONTRAST_RESERVED ||
-	    arg->brightness & CIF_C_PROC_BRIGHTNESS_RESERVED ||
-	    arg->sat & CIF_C_PROC_SATURATION_RESERVED ||
-	    arg->hue & CIF_C_PROC_HUE_RESERVED) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
 static void cproc_config(struct rkisp1_isp_params_vdev *params_vdev,
-			 struct cifisp_cproc_config *arg)
+			 const struct cifisp_cproc_config *arg)
 {
 	/* TODO: get quantization, ie effect*/
 	u32 quantization = V4L2_QUANTIZATION_FULL_RANGE;
@@ -856,53 +545,30 @@ static void cproc_config(struct rkisp1_isp_params_vdev *params_vdev,
 
 	if (quantization != V4L2_QUANTIZATION_FULL_RANGE ||
 	    effect != V4L2_COLORFX_NONE) {
-		rkisp1_iowrite32(params_vdev, ~(u32)(CIF_C_PROC_YOUT_FULL |
-						CIF_C_PROC_YIN_FULL |
-						CIF_C_PROC_COUT_FULL),
-						CIF_C_PROC_CTRL);
+		isp_param_clear_bits(params_vdev, CIF_C_PROC_CTRL,
+				     CIF_C_PROC_YOUT_FULL |
+				     CIF_C_PROC_YIN_FULL |
+				     CIF_C_PROC_COUT_FULL);
 	} else {
 		isp_param_set_bits(params_vdev, CIF_C_PROC_CTRL,
-				   (CIF_C_PROC_YOUT_FULL |
-				    CIF_C_PROC_YIN_FULL |
-				    CIF_C_PROC_COUT_FULL));
+				   CIF_C_PROC_YOUT_FULL |
+				   CIF_C_PROC_YIN_FULL |
+				   CIF_C_PROC_COUT_FULL);
 	}
-}
-
-static int hst_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_hst_config *arg)
-{
-	int i;
-
-	if (arg->mode > CIFISP_HISTOGRAM_MODE_Y_HISTOGRAM ||
-	    arg->histogram_predivider > CIF_ISP_MAX_HIST_PREDIVIDER ||
-	    arg->meas_window.v_offs & CIF_ISP_HIST_WINDOW_OFFSET_RESERVED ||
-	    arg->meas_window.h_offs & CIF_ISP_HIST_WINDOW_OFFSET_RESERVED ||
-	    (arg->meas_window.v_size / (CIF_ISP_HIST_ROW_NUM - 1)) &
-	    CIF_ISP_HIST_WINDOW_SIZE_RESERVED ||
-	    (arg->meas_window.h_size / (CIF_ISP_HIST_COLUMN_NUM - 1)) &
-	    CIF_ISP_HIST_WINDOW_SIZE_RESERVED) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n",
-			 __func__);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < CIFISP_HISTOGRAM_WEIGHT_GRIDS_SIZE; i++) {
-		if (arg->hist_weight[i] & CIF_ISP_HIST_WEIGHT_RESERVED) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible param in function: %s\n",
-				 __func__);
-			return -EINVAL;
-		}
-	}
-
-	return 0;
 }
 
 static void hst_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_hst_config *arg)
+		       const struct cifisp_hst_config *arg)
 {
 	unsigned int block_hsize, block_vsize;
+	static const u32 hist_weight_regs[] = {
+		CIF_ISP_HIST_WEIGHT_00TO30, CIF_ISP_HIST_WEIGHT_40TO21,
+		CIF_ISP_HIST_WEIGHT_31TO12, CIF_ISP_HIST_WEIGHT_22TO03,
+		CIF_ISP_HIST_WEIGHT_13TO43, CIF_ISP_HIST_WEIGHT_04TO34,
+		CIF_ISP_HIST_WEIGHT_44,
+	};
+	const u8 *weight;
+	int i;
 
 	rkisp1_iowrite32(params_vdev,
 			 CIF_ISP_HIST_PREDIV_SET(arg->histogram_predivider),
@@ -920,37 +586,15 @@ static void hst_config(struct rkisp1_isp_params_vdev *params_vdev,
 	rkisp1_iowrite32(params_vdev, block_hsize, CIF_ISP_HIST_H_SIZE);
 	rkisp1_iowrite32(params_vdev, block_vsize, CIF_ISP_HIST_V_SIZE);
 
-	rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET
-			 (arg->hist_weight[0], arg->hist_weight[1],
-			  arg->hist_weight[2], arg->hist_weight[3]),
-			 CIF_ISP_HIST_WEIGHT_00TO30);
-	rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET
-			 (arg->hist_weight[4], arg->hist_weight[5],
-			  arg->hist_weight[6], arg->hist_weight[7]),
-			 CIF_ISP_HIST_WEIGHT_40TO21);
-	rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET
-			 (arg->hist_weight[8], arg->hist_weight[9],
-			  arg->hist_weight[10], arg->hist_weight[11]),
-			 CIF_ISP_HIST_WEIGHT_31TO12);
-	rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET
-			 (arg->hist_weight[12], arg->hist_weight[13],
-			  arg->hist_weight[14], arg->hist_weight[15]),
-			 CIF_ISP_HIST_WEIGHT_22TO03);
-	rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET
-			 (arg->hist_weight[16], arg->hist_weight[17],
-			  arg->hist_weight[18], arg->hist_weight[19]),
-			 CIF_ISP_HIST_WEIGHT_13TO43);
-	rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET
-			 (arg->hist_weight[20], arg->hist_weight[21],
-			  arg->hist_weight[22], arg->hist_weight[23]),
-			 CIF_ISP_HIST_WEIGHT_04TO34);
-	rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET
-			 (arg->hist_weight[24], 0, 0, 0),
-			 CIF_ISP_HIST_WEIGHT_44);
+	weight = arg->hist_weight;
+	for (i = 0; i < ARRAY_SIZE(hist_weight_regs); ++i, weight += 4)
+		rkisp1_iowrite32(params_vdev, CIF_ISP_HIST_WEIGHT_SET(
+				 weight[0], weight[1], weight[2], weight[3]),
+				 hist_weight_regs[i]);
 }
 
 static void hst_enable(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_hst_config *arg, bool en)
+		       const struct cifisp_hst_config *arg, bool en)
 {
 	if (en)	{
 		u32 hist_prop = rkisp1_ioread32(params_vdev, CIF_ISP_HIST_PROP);
@@ -991,82 +635,33 @@ static inline unsigned int afm_calc_tennenggradshift(const unsigned int
 	return tshift;
 }
 
-static int afm_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_afc_config *arg)
+static void afm_config(struct rkisp1_isp_params_vdev *params_vdev,
+		       const struct cifisp_afc_config *arg)
 {
+	size_t num_of_win = min_t(size_t, ARRAY_SIZE(arg->afm_win), arg->num_afm_win);
 	int i;
 
-	if (arg->num_afm_win > CIFISP_AFM_MAX_WINDOWS ||
-	    arg->thres & CIF_ISP_AFM_THRES_RESERVED ||
-	    arg->var_shift & CIF_ISP_AFM_VAR_SHIFT_RESERVED) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function: %s\n", __func__);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < arg->num_afm_win; i++) {
-		if (arg->afm_win[i].h_offs & CIF_ISP_AFM_WINDOW_X_RESERVED ||
-		    arg->afm_win[i].h_offs < CIF_ISP_AFM_WINDOW_X_MIN ||
-		    arg->afm_win[i].v_offs & CIF_ISP_AFM_WINDOW_Y_RESERVED ||
-		    arg->afm_win[i].v_offs < CIF_ISP_AFM_WINDOW_Y_MIN ||
-		    arg->afm_win[i].h_size & CIF_ISP_AFM_WINDOW_X_RESERVED ||
-		    arg->afm_win[i].v_size & CIF_ISP_AFM_WINDOW_Y_RESERVED) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible param in function: %s\n",
-				 __func__);
-			return -EINVAL;
-		}
-	}
-
-	return 0;
-}
-
-static void afm_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_afc_config *arg)
-{
-	int num_of_win = arg->num_afm_win, i;
-
 	/* Switch off to configure. Enabled during normal flow in frame isr. */
-	rkisp1_iowrite32(params_vdev, ~(u32)CIF_ISP_AFM_ENA, CIF_ISP_AFM_CTRL);
+	isp_param_clear_bits(params_vdev, CIF_ISP_AFM_CTRL, CIF_ISP_AFM_ENA);
 
 	for (i = 0; i < num_of_win; i++) {
 		rkisp1_iowrite32(params_vdev,
-				 CIF_ISP_AFM_WINDOW_X(arg->afm_win[0].h_offs) |
-				 CIF_ISP_AFM_WINDOW_Y(arg->afm_win[0].v_offs),
+				 CIF_ISP_AFM_WINDOW_X(arg->afm_win[i].h_offs) |
+				 CIF_ISP_AFM_WINDOW_Y(arg->afm_win[i].v_offs),
 				 CIF_ISP_AFM_LT_A + i * 8);
 		rkisp1_iowrite32(params_vdev,
-				 CIF_ISP_AFM_WINDOW_X(arg->afm_win[0].h_size +
-						      arg->afm_win[0].h_offs) |
-				 CIF_ISP_AFM_WINDOW_Y(arg->afm_win[0].v_size +
-						      arg->afm_win[0].v_offs),
+				 CIF_ISP_AFM_WINDOW_X(arg->afm_win[i].h_size +
+						      arg->afm_win[i].h_offs) |
+				 CIF_ISP_AFM_WINDOW_Y(arg->afm_win[i].v_size +
+						      arg->afm_win[i].v_offs),
 				 CIF_ISP_AFM_RB_A + i * 8);
 	}
 	rkisp1_iowrite32(params_vdev, arg->thres, CIF_ISP_AFM_THRES);
 	rkisp1_iowrite32(params_vdev, arg->var_shift, CIF_ISP_AFM_VAR_SHIFT);
 }
 
-static int ie_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			  struct cifisp_ie_config *arg)
-{
-	switch (arg->effect) {
-	case V4L2_COLORFX_NONE:
-	case V4L2_COLORFX_BW:
-	case V4L2_COLORFX_SEPIA:
-	case V4L2_COLORFX_NEGATIVE:
-	case V4L2_COLORFX_EMBOSS:
-	case V4L2_COLORFX_SKETCH:
-	case V4L2_COLORFX_AQUA:
-	case V4L2_COLORFX_SET_CBCR:
-		return 0;
-	default:
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible param in function:%s\n", __func__);
-		return -EINVAL;
-	}
-}
-
 static void ie_config(struct rkisp1_isp_params_vdev *params_vdev,
-		      struct cifisp_ie_config *arg)
+		      const struct cifisp_ie_config *arg)
 {
 	u32 eff_ctrl;
 
@@ -1137,116 +732,43 @@ static void ie_enable(struct rkisp1_isp_params_vdev *params_vdev, bool en)
 	}
 }
 
-static const u16 full_range_coeff_array[] = {
-	0x0026, 0x004b, 0x000f,
-	0x01ea, 0x01d6, 0x0040,
-	0x0040, 0x01ca, 0x01f6
-};
-
-static const u16 limited_range_coeff_array[] = {
-	0x0021, 0x0040, 0x000d,
-	0x01ed, 0x01db, 0x0038,
-	0x0038, 0x01d1, 0x01f7,
-};
-
 static void csm_config(struct rkisp1_isp_params_vdev *params_vdev,
 		       bool full_range)
 {
-	u8 i;
-	const u16 *val;
+	static const u16 full_range_coeff[] = {
+		0x0026, 0x004b, 0x000f,
+		0x01ea, 0x01d6, 0x0040,
+		0x0040, 0x01ca, 0x01f6
+	};
+	static const u16 limited_range_coeff[] = {
+		0x0021, 0x0040, 0x000d,
+		0x01ed, 0x01db, 0x0038,
+		0x0038, 0x01d1, 0x01f7,
+	};
+	int i;
 
-	if (!full_range) {
-		val = limited_range_coeff_array;
-
-		for (i = 0; i < 8; i++)
-			rkisp1_iowrite32(params_vdev, val[i],
-					 CIF_ISP_CC_COEFF_0 + i * 4);
-
-		isp_param_clear_bits(params_vdev, CIF_ISP_CTRL,
-				     CIF_ISP_CTRL_ISP_CSM_Y_FULL_ENA |
-				     CIF_ISP_CTRL_ISP_CSM_C_FULL_ENA);
-
-	} else {
-		val = full_range_coeff_array;
-
-		for (i = 0; i < 8; i++)
-			rkisp1_iowrite32(params_vdev, val[i],
+	if (full_range) {
+		for (i = 0; i < ARRAY_SIZE(full_range_coeff); i++)
+			rkisp1_iowrite32(params_vdev, full_range_coeff[i],
 					 CIF_ISP_CC_COEFF_0 + i * 4);
 
 		isp_param_set_bits(params_vdev, CIF_ISP_CTRL,
 				   CIF_ISP_CTRL_ISP_CSM_Y_FULL_ENA |
 				   CIF_ISP_CTRL_ISP_CSM_C_FULL_ENA);
+	} else {
+		for (i = 0; i < ARRAY_SIZE(limited_range_coeff); i++)
+			rkisp1_iowrite32(params_vdev, limited_range_coeff[i],
+					 CIF_ISP_CC_COEFF_0 + i * 4);
+
+		isp_param_clear_bits(params_vdev, CIF_ISP_CTRL,
+				     CIF_ISP_CTRL_ISP_CSM_Y_FULL_ENA |
+				     CIF_ISP_CTRL_ISP_CSM_C_FULL_ENA);
 	}
 }
 
 /* ISP De-noise Pre-Filter(DPF) function */
-static int dpf_param_check(struct rkisp1_isp_params_vdev *params_vdev,
-			   struct cifisp_dpf_config *arg)
-{
-	int retval = 0;
-	int i;
-
-	/* Parameter check */
-	if (arg->gain.mode >= CIFISP_DPF_GAIN_USAGE_MAX ||
-	    arg->gain.mode < CIFISP_DPF_GAIN_USAGE_DISABLED ||
-	    arg->gain.nf_b_gain & CIF_ISP_DPF_NF_GAIN_RESERVED ||
-	    arg->gain.nf_r_gain & CIF_ISP_DPF_NF_GAIN_RESERVED ||
-	    arg->gain.nf_gr_gain & CIF_ISP_DPF_NF_GAIN_RESERVED ||
-	    arg->gain.nf_gb_gain & CIF_ISP_DPF_NF_GAIN_RESERVED) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible DPF GAIN param\n");
-		retval = -EINVAL;
-		goto end;
-	}
-
-	for (i = 0; i < CIFISP_DPF_MAX_SPATIAL_COEFFS; i++) {
-		if (arg->g_flt.spatial_coeff[i] >
-		    CIF_ISP_DPF_SPATIAL_COEFF_MAX) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible DPF G Spatial param\n");
-			retval = -EINVAL;
-			goto end;
-		}
-
-		if (arg->rb_flt.spatial_coeff[i] >
-		    CIF_ISP_DPF_SPATIAL_COEFF_MAX) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible DPF RB Spatial param\n");
-			retval = -EINVAL;
-			goto end;
-		}
-	}
-
-	if (arg->rb_flt.fltsize != CIFISP_DPF_RB_FILTERSIZE_9x9 &&
-	    arg->rb_flt.fltsize != CIFISP_DPF_RB_FILTERSIZE_13x9) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible DPF RB filter size param\n");
-		retval = -EINVAL;
-		goto end;
-	}
-
-	for (i = 0; i < CIFISP_DPF_MAX_NLF_COEFFS; i++) {
-		if (arg->nll.coeff[i] > CIF_ISP_DPF_NLL_COEFF_N_MAX) {
-			v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-				 "incompatible DPF NLL coeff param\n");
-			retval = -EINVAL;
-			goto end;
-		}
-	}
-
-	if (arg->nll.scale_mode != CIFISP_NLL_SCALE_LINEAR &&
-	    arg->nll.scale_mode != CIFISP_NLL_SCALE_LOGARITHMIC) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev,
-			 "incompatible DPF NLL scale mode param\n");
-		retval = -EINVAL;
-		goto end;
-	}
-end:
-	return retval;
-}
-
 static void dpf_config(struct rkisp1_isp_params_vdev *params_vdev,
-		       struct cifisp_dpf_config *arg)
+		       const struct cifisp_dpf_config *arg)
 {
 	unsigned int isp_dpf_mode;
 	unsigned int spatial_coeff;
@@ -1332,7 +854,7 @@ static void dpf_config(struct rkisp1_isp_params_vdev *params_vdev,
 }
 
 static void dpf_strength_config(struct rkisp1_isp_params_vdev *params_vdev,
-				struct cifisp_dpf_strength_config *arg)
+				const struct cifisp_dpf_strength_config *arg)
 {
 	rkisp1_iowrite32(params_vdev, arg->b, CIF_ISP_DPF_STRENGTH_B);
 	rkisp1_iowrite32(params_vdev, arg->g, CIF_ISP_DPF_STRENGTH_G);
@@ -1341,7 +863,7 @@ static void dpf_strength_config(struct rkisp1_isp_params_vdev *params_vdev,
 
 static __maybe_unused
 void __isp_isr_other_config(struct rkisp1_isp_params_vdev *params_vdev,
-			    struct  rkisp1_isp_params_cfg *new_params)
+			    const struct rkisp1_isp_params_cfg *new_params)
 {
 	unsigned int module_en_update, module_cfg_update, module_ens;
 
@@ -1669,30 +1191,35 @@ void rkisp1_params_isr(struct rkisp1_isp_params_vdev *params_vdev, u32 isp_mis)
 	}
 }
 
-static struct cifisp_awb_meas_config awb_params_default_config = {
-		{0, 0, RKISP1_DEFAULT_WIDTH, RKISP1_DEFAULT_HEIGHT},
-		CIFISP_AWB_MODE_YCBCR, 200, 30, 20, 20, 0, 128, 128
+static const struct cifisp_awb_meas_config awb_params_default_config = {
+	{
+		0, 0, RKISP1_DEFAULT_WIDTH, RKISP1_DEFAULT_HEIGHT
+	},
+	CIFISP_AWB_MODE_YCBCR, 200, 30, 20, 20, 0, 128, 128
 };
 
-static struct cifisp_aec_config aec_params_default_config = {
-		CIFISP_EXP_MEASURING_MODE_0,
-		CIFISP_EXP_CTRL_AUTOSTOP_0,
-		{
-			RKISP1_DEFAULT_WIDTH >> 2, RKISP1_DEFAULT_HEIGHT >> 2,
-			RKISP1_DEFAULT_WIDTH >> 1, RKISP1_DEFAULT_HEIGHT >> 1
-		}
+static const struct cifisp_aec_config aec_params_default_config = {
+	CIFISP_EXP_MEASURING_MODE_0,
+	CIFISP_EXP_CTRL_AUTOSTOP_0,
+	{
+		RKISP1_DEFAULT_WIDTH >> 2, RKISP1_DEFAULT_HEIGHT >> 2,
+		RKISP1_DEFAULT_WIDTH >> 1, RKISP1_DEFAULT_HEIGHT >> 1
+	}
 };
 
-static struct cifisp_hst_config hst_params_default_config = {
-		CIFISP_HISTOGRAM_MODE_RGB_COMBINED,
-		3,
-		{
-			RKISP1_DEFAULT_WIDTH >> 2, RKISP1_DEFAULT_HEIGHT >> 2,
-			RKISP1_DEFAULT_WIDTH >> 1, RKISP1_DEFAULT_HEIGHT >> 1
-		}
+static const struct cifisp_hst_config hst_params_default_config = {
+	CIFISP_HISTOGRAM_MODE_RGB_COMBINED,
+	3,
+	{
+		RKISP1_DEFAULT_WIDTH >> 2, RKISP1_DEFAULT_HEIGHT >> 2,
+		RKISP1_DEFAULT_WIDTH >> 1, RKISP1_DEFAULT_HEIGHT >> 1
+	},
+	{
+		0, /* To be filled in with 0x01 at runtime. */
+	}
 };
 
-static struct cifisp_afc_config afc_params_default_config = {
+static const struct cifisp_afc_config afc_params_default_config = {
 	1,
 	{
 		{
@@ -1706,6 +1233,8 @@ static struct cifisp_afc_config afc_params_default_config = {
 static
 void rkisp1_params_config_parameter(struct rkisp1_isp_params_vdev *params_vdev)
 {
+	struct cifisp_hst_config hst = hst_params_default_config;
+
 	spin_lock(&params_vdev->config_lock);
 
 	awb_meas_config(params_vdev, &awb_params_default_config);
@@ -1717,12 +1246,12 @@ void rkisp1_params_config_parameter(struct rkisp1_isp_params_vdev *params_vdev)
 	afm_config(params_vdev, &afc_params_default_config);
 	isp_param_set_bits(params_vdev, CIF_ISP_AFM_CTRL, CIF_ISP_AFM_ENA);
 
-	memset(hst_params_default_config.hist_weight, 0x01,
-	       sizeof(hst_params_default_config.hist_weight));
-	hst_config(params_vdev, &hst_params_default_config);
+	memset(hst.hist_weight, 0x01, sizeof(hst.hist_weight));
+	hst_config(params_vdev, &hst);
 	isp_param_set_bits(params_vdev, CIF_ISP_HIST_PROP,
 			   ~CIF_ISP_HIST_PROP_MODE_MASK |
 			   hst_params_default_config.mode);
+
 	spin_unlock(&params_vdev->config_lock);
 }
 
@@ -1761,120 +1290,6 @@ void rkisp1_disable_isp(struct rkisp1_isp_params_vdev *params_vdev)
 	ie_enable(params_vdev, false);
 	isp_param_clear_bits(params_vdev, CIF_ISP_DPF_MODE,
 			     CIF_ISP_DPF_MODE_EN);
-}
-
-static int
-__check_params(struct rkisp1_isp_params_vdev *params_vdev,
-	       struct rkisp1_isp_params_cfg *configs)
-{
-	int ret;
-
-	if (configs->module_cfg_update & CIFISP_MODULE_DPCC) {
-		ret = dpcc_param_check(params_vdev,
-				       &configs->others.dpcc_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_BLS) {
-		ret = bls_param_check(params_vdev,
-				      &configs->others.bls_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_SDG) {
-		ret = sdg_param_check(params_vdev,
-				      &configs->others.sdg_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_LSC) {
-		ret = lsc_param_check(params_vdev,
-				      &configs->others.lsc_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_AWB_GAIN) {
-		ret = awb_gain_param_check(params_vdev,
-					   &configs->others.awb_gain_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_FLT) {
-		ret = flt_param_check(params_vdev,
-				      &configs->others.flt_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_CTK) {
-		ret = ctk_param_check(params_vdev,
-				      &configs->others.ctk_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_GOC) {
-		ret = goc_param_check(params_vdev,
-				      &configs->others.goc_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_CPROC) {
-		ret = cproc_param_check(params_vdev,
-					&configs->others.cproc_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_IE) {
-		ret = ie_param_check(params_vdev,
-				     &configs->others.ie_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_DPF) {
-		ret = dpf_param_check(params_vdev,
-				      &configs->others.dpf_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_AWB) {
-		ret = awb_meas_param_check(params_vdev,
-					   &configs->meas.awb_meas_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_AFC) {
-		ret = afm_param_check(params_vdev,
-				      &configs->meas.afc_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_HST) {
-		ret = hst_param_check(params_vdev,
-				      &configs->meas.hst_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	if (configs->module_cfg_update & CIFISP_MODULE_AEC) {
-		ret = aec_param_check(params_vdev,
-				      &configs->meas.aec_config);
-		if (ret < 0)
-			return ret;
-	}
-
-	return 0;
 }
 
 /* TODO: should add RKISP1_PARAMS_FMT pixel format  to V4L2 framework ? */
@@ -1970,12 +1385,6 @@ static void rkisp1_params_vb2_buf_queue(struct vb2_buffer *vb)
 	struct rkisp1_isp_params_vdev *params_vdev = vq->drv_priv;
 	struct rkisp1_isp_params_cfg *new_params;
 	unsigned long flags;
-
-	if (__check_params(params_vdev, vb2_plane_vaddr(vb, 0))) {
-		v4l2_err(params_vdev->vnode.vdev.v4l2_dev, "check new param error!\n");
-		vb2_buffer_done(&params_buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
-		return;
-	}
 
 	if (params_vdev->first_params) {
 		new_params = (struct rkisp1_isp_params_cfg *)
