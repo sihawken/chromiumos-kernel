@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71c25482_80b03d1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-11-15T20:37:02Z",
+      "side": 1,
+      "message": "If you just picked commit 81e923ddb829 (\"arm64: dts: rockchip: add rk3399 hdmi nodes\") would that fix it?  You don\u0027t need to pick the HDMI driver but having the device tree snippet in there should be OK...",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "e9f77995d64390de60ffad21cf5cfa25b7fb1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42648aad_4bd67026",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-11-15T20:37:02Z",
+      "side": 1,
+      "message": "I would tend to prefer picking commit bc19b9a81da0 (\"PM / AVS: rockchip-io: make io-domains a child of the GRF\"), then a private patch to move our definitions under the grf, then commit 6d0e3a45de95 (\"arm64: dts: rockchip: add rk3399 io-domain core nodes\"), then a private patch to make our definitions look more like upstream.  That way we get something that looks a lot more like what upstream has.\n\nIf you don\u0027t do that, your patch still looks wrong.  Right now you just delete these definitions.  ...but it seems like you\u0027d still need to define them.",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "e9f77995d64390de60ffad21cf5cfa25b7fb1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
