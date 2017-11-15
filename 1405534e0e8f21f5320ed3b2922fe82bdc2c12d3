@@ -16,6 +16,24 @@
       "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3443371d_4cfea838",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1252321
+      },
+      "writtenOn": "2017-11-15T13:10:01Z",
+      "side": 1,
+      "message": "Firmware notes down the last received frame from the station before it has gone into power save. If the STA wakes up and sends a PS-POLL frame after 150secs,STA will be kicked out.",
+      "parentUuid": "11691254_8cdcc18a",
+      "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
