@@ -16,6 +16,24 @@
       "revId": "5aaa119c6982546a5784aad227b3b2cac1f21025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9345a7_637e556c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2017-11-18T01:53:00Z",
+      "side": 1,
+      "message": "Cool, that means we don\u0027t change mediatek to use the IOMMU api if we ever want to support this feature.  However, as of right now, we\u0027re going to work around the issue.",
+      "parentUuid": "5b868a5e_b0b3ea39",
+      "revId": "5aaa119c6982546a5784aad227b3b2cac1f21025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
