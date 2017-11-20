@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8374fa33_caff422a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:10:34Z",
+      "side": 1,
+      "message": "This is two changes in one patch, isn\u0027t it ?",
+      "revId": "bd7fd39ec7261cfabb1b3b22e5c6d48f8ca311c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c0551ad_9acad74a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
