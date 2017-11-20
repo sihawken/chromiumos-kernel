@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c0551ad_9acad74a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-11-20T22:04:02Z",
+      "side": 1,
+      "message": "Please add following as well (in both patches):\n\n  BUG\u003db:69416387\n  TEST\u003dtrybots (lakitu, soraka, clapper)",
+      "revId": "bd7fd39ec7261cfabb1b3b22e5c6d48f8ca311c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
