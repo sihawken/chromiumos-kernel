@@ -34,6 +34,24 @@
       "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fab858b_cbb1c23a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178651
+      },
+      "writtenOn": "2017-11-20T05:31:35Z",
+      "side": 1,
+      "message": "Assuming the time is \u0027150 micro secs\u0027 here not 150 secs.\n\nWould like to get clarity on the below statement \n\u003e\u003e \u0027If the STA wakes up and sends a PS-POLL frame after 150secs,STA will be kicked out\u0027\n\nWhat do we mean by \"STA wakes up and send PS-POLL after 150usecs\", how does AP decides Station has woke up before receiving an PS-Poll. Is it based on the listen time ?\n\nCould you give some inputs on how to test this.",
+      "parentUuid": "3443371d_4cfea838",
+      "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
