@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f79dfc37_22cbf102",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-11-20T22:11:08Z",
+      "side": 1,
+      "message": "CHROMIUM: tag missing",
+      "revId": "bd7fd39ec7261cfabb1b3b22e5c6d48f8ca311c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8374fa33_caff422a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
