@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbe54266_6a01dc4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1207224
+      },
+      "writtenOn": "2017-11-20T15:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c25482_80b03d1b",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "e9f77995d64390de60ffad21cf5cfa25b7fb1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42648aad_4bd67026",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "e9f77995d64390de60ffad21cf5cfa25b7fb1b01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e52d7d7_eb7d64d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1207224
+      },
+      "writtenOn": "2017-11-20T15:03:38Z",
+      "side": 1,
+      "message": "Sure, that seems much better. I did everything except the final private patch to make our definitions look more like upstream.",
+      "parentUuid": "42648aad_4bd67026",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "e9f77995d64390de60ffad21cf5cfa25b7fb1b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
