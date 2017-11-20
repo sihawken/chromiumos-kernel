@@ -457,8 +457,8 @@ static int __init init_tis(void)
 	int rc;
 
 	rc = tpm_tis_force_device();
-	if (rc)
-		goto err_force;
+	if (rc || force)
+		return rc;
 
 #ifdef CONFIG_X86
 	if (is_bsw())
@@ -487,21 +487,21 @@ err_platform:
 	if (is_bsw())
 		iounmap(ilb_base_addr);
 #endif
-err_force:
 	return rc;
 }
 
 static void __exit cleanup_tis(void)
 {
-	pnp_unregister_driver(&tis_pnp_driver);
-	platform_driver_unregister(&tis_drv);
-
+	if (!force_pdev) {
+		pnp_unregister_driver(&tis_pnp_driver);
+		platform_driver_unregister(&tis_drv);
 #ifdef CONFIG_X86
-	if (is_bsw())
-		iounmap(ilb_base_addr);
+		if (is_bsw())
+			iounmap(ilb_base_addr);
 #endif
-	if (force_pdev)
+	} else {
 		platform_device_unregister(force_pdev);
+	}
 }
 
 module_init(init_tis);
