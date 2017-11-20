@@ -500,8 +500,10 @@ void __init kvm_guest_init(void)
 	if (kvm_para_has_feature(KVM_FEATURE_PV_EOI))
 		apic_set_eoi_write(kvm_guest_apic_eoi_write);
 
+#ifndef CONFIG_KAISER
 	if (kvmclock_vsyscall)
 		kvm_setup_vsyscall_timeinfo();
+#endif
 
 #ifdef CONFIG_SMP
 	smp_ops.smp_prepare_boot_cpu = kvm_smp_prepare_boot_cpu;
