@@ -1253,6 +1253,14 @@ struct wmi_tlv_scan_chan_list_cmd {
 	__le32 num_scan_chans;
 } __packed;
 
+struct wmi_scan_prob_req_oui_cmd {
+/** oui to be used in probe request frame when  random mac addresss is
+* requested part of scan parameters. this is applied to both FW internal scans and
+* host initated scans. host can request for random mac address with
+* WMI_SCAN_ADD_SPOOFED_MAC_IN_PROBE_REQ flag.     */
+	__le32 prob_req_oui;
+}  __packed;
+
 struct wmi_tlv_start_scan_cmd {
 	struct wmi_start_scan_common common;
 	__le32 burst_duration_ms;

@@ -4960,6 +4960,10 @@ static int ath10k_hw_scan(struct ieee80211_hw *hw,
 	} else {
 		arg.scan_ctrl_flags |= WMI_SCAN_FLAG_PASSIVE;
 	}
+	  if (req->flags & NL80211_SCAN_FLAG_RANDOM_ADDR) {
+
+	  arg.scan_ctrl_flags |=  WMI_SCAN_ADD_SPOOFED_MAC_IN_PROBE_REQ;
+	}
 
 	if (req->n_channels) {
 		arg.n_channels = req->n_channels;
@@ -7273,6 +7277,7 @@ int ath10k_mac_register(struct ath10k *ar)
 	struct ieee80211_supported_band *band;
 	void *channels;
 	int ret;
+	u32 oui_from_mac;
 
 	SET_IEEE80211_PERM_ADDR(ar->hw, ar->mac_addr);
 
@@ -7480,6 +7485,14 @@ int ath10k_mac_register(struct ath10k *ar)
 		goto err_dfs_detector_exit;
 	}
 
+	oui_from_mac = ( ((u32)ar->mac_addr[0]) <<16) | ( ((u32) ar->mac_addr[1]) <<8) | ar->mac_addr[2];
+
+	ret = ath10k_wmi_scan_prob_req_oui(ar, oui_from_mac);
+	if (ret) {
+		ath10k_err(ar, "failed to set oui for random mac: %i\n", ret);
+		goto err_dfs_detector_exit;
+	}
+
 	ar->hw->wiphy->cipher_suites = cipher_suites;
 	ar->hw->wiphy->n_cipher_suites = ARRAY_SIZE(cipher_suites);
 
@@ -7489,6 +7502,10 @@ int ath10k_mac_register(struct ath10k *ar)
 	 * scan requests and perform the scan w/o influencing the latencies.
 	 */
 	ar->hw->wiphy->features |= NL80211_FEATURE_LOW_PRIORITY_SCAN;
+	ar->hw->wiphy->features |= NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
+	ar->hw->wiphy->features |= NL80211_FEATURE_SCHED_SCAN_RANDOM_MAC_ADDR;
+	ar->hw->wiphy->features |= NL80211_FEATURE_ND_RANDOM_MAC_ADDR;
+
 
 	ret = ieee80211_register_hw(ar->hw);
 	if (ret) {
