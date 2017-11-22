@@ -70,6 +70,24 @@
       "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e137c50_843fd93b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-11-22T16:57:19Z",
+      "side": 1,
+      "message": "Thanks for the explanation.  can you add this and also add a text describing  in detail the behavior of FW  for each value of flag  ( 1 and 0 )  to the commit message ?",
+      "parentUuid": "13b36796_754b209c",
+      "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
