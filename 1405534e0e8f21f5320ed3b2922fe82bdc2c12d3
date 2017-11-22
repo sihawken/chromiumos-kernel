@@ -52,6 +52,24 @@
       "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b36796_754b209c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1253236
+      },
+      "writtenOn": "2017-11-22T09:43:53Z",
+      "side": 1,
+      "message": "\u003e\u003e Assuming the time is \u0027150 micro secs\u0027 here not 150 secs.\nNo. it is 150 secs only. PS_POLL_KICKOUT_THRESHOLD is defined as 150secs in our code base. \n\n\u003e\u003e What do we mean by \"STA wakes up and send PS-POLL after 150usecs\", how does AP decides Station has woke up before receiving an PS-Poll. Is it based on the listen time ?\n\nIf a station has gone into Power save and comes out of it after 150secs(Ps-poll from sta), sta is kicked out. Only when a PS-poll frame is received(sta exits power save) and processed, this check will go through. Moreover it is applicable only if the client is 2x2. This was basically added for a Samsung IOT issue long time back.\n\nHow to test? \nConnect a 2x2 client to the AP. Run traffic. After sometime, make sure the client has gone to power save and wakes up by sending PS-poll only after 150secs. You should see the PS-poll \ninactivity kickout.\n\nMake sure the client was not communicating to the AP for more than 150secs after the sta went to Power save.",
+      "parentUuid": "3fab858b_cbb1c23a",
+      "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
