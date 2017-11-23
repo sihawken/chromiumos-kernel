@@ -1,0 +1,350 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a745e7b_0b65f8f5",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Why do we need a timeout? The variables the semaphore is protecting will be accessed concurrently if there\u0027s timeout.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a819ed3d_2e4254af",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Is this semaphore only for crosstalk? If yes, we shouldn\u0027t acquire it when crosstalk is enabled.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0df4522_014e7a55",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "What variables is xtalk_sem protecting?",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4620bb_1959d545",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "I don\u0027t think we can reset a semaphore like this. We need to hold the semaphore when changing the count.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b01e7826_34ad7ff6",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "We shouldn\u0027t acquire xtalk_sem if crosstalk is disabled. Or maybe it\u0027s also needed when crosstalk is disabled?",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6492d6_dd3535a4",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "need nau8825_sema_release here",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a705e9_d8623f21",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "need nau8825_sema_release here",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c5d192a_90383ee3",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "need nau8825_sema_release here",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9f17391_356b6b8e",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Move nau8825_sema_acquire to line 1341 so we don\u0027t need nau8825_sema_release here.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d1207e_2ae58f97",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Move nau8825_sema_acquire to line 1341 so we don\u0027t need nau8825_sema_release here.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a683c919_c14a3d4e",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Move nau8825_sema_acquire to line 1341 so we don\u0027t need nau8825_sema_release here.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d396bc_b717b4f1",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "We shouldn\u0027t call any crosstalk function if crosstalk is disabled.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76be1878_518a193b",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "We cannot use semaphore in interrupt handler. No? Only spinlock can be used in interrupt handler?",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e842264_3ff5a08f",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "We should access any crosstalk variable or functions if crosstalk is disabled.",
+      "range": {
+        "startLine": 1699,
+        "startChar": 17,
+        "endLine": 1699,
+        "endChar": 30
+      },
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de70d799_a3f02beb",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Can this be combined with line 1692? If not, when can that happen?",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af27146_aa2f14bd",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "We shouldn\u0027t call any crosstalk function when it is disabled.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309a6a33_fc56528d",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Why we don\u0027t need to acquire semaphore here? What variables do semaphore protect?",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b711eb15_d51bee81",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "Why we needs this timeout? If we fail to acquire semaphore, we shoulnd\u0027t release it in line 2215. Same for 2241 and 2190.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1e4928_52ab96e3",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "We shouldn\u0027t call any crosstalk function if it\u0027s disabled.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57340c3_fb034d0c",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:08:41Z",
+      "side": 1,
+      "message": "We shouldn\u0027t access any crosstalk variables if crosstalk is disabled.",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
