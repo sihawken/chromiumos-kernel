@@ -88,6 +88,24 @@
       "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f50e64_a2624e6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1253236
+      },
+      "writtenOn": "2017-11-23T07:15:34Z",
+      "side": 1,
+      "message": "\u003e Thanks for the explanation.  can you add this and also add a text describing  in detail the behavior of FW  for each value of flag  ( 1 and 0 )  to the commit message ?\n\nflag 0 means - After receiving PSPOLL, disable aggregation.\nflag 1 means - Enable aggregation back after the client exits from power-save.",
+      "parentUuid": "9e137c50_843fd93b",
+      "revId": "1405534e0e8f21f5320ed3b2922fe82bdc2c12d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
