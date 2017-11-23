@@ -3788,18 +3788,48 @@ int intel_freq_opcode(struct drm_i915_private *dev_priv, int val);
 #define POSTING_READ(reg)	(void)I915_READ_NOTRACE(reg)
 #define POSTING_READ16(reg)	(void)I915_READ16_NOTRACE(reg)
 
+#ifndef NARESH_SIZE
+#define NARESH_SIZE 4*1024*1024
+#endif
+/*
+	//printk(KERN_DEBUG "r:%08X , val: %08llX", (uint32_t)reg.reg, tmp); \
+	//printk(KERN_DEBUG "w:%08X , val: %08llX", (uint32_t)reg.reg, (uint64_t)val); \
+*/
 #define __raw_read(x, s) \
 static inline uint##x##_t __raw_i915_read##x(struct drm_i915_private *dev_priv, \
 					     i915_reg_t reg) \
 { \
-	return read##s(dev_priv->regs + i915_mmio_reg_offset(reg)); \
+	extern uint64_t dump[NARESH_SIZE][3]; \
+	extern uint64_t dump_index; \
+	uint64_t tmp; \
+	tmp = read##s(dev_priv->regs + i915_mmio_reg_offset(reg)); \
+	dump[dump_index][0] = 0xA000000000000000 | ( dump_index % 0xFFFFFFFFFFFFFFF ); \
+	dump[dump_index][1] = (uint64_t)reg.reg; \
+	dump[dump_index][2] = (uint64_t)tmp; \
+	dump_index++;\
+	if(unlikely(dump_index > 0xFFFFFFFF || dump_index > NARESH_SIZE )) dump_index=0;\
+	return tmp; \
 }
 
 #define __raw_write(x, s) \
 static inline void __raw_i915_write##x(struct drm_i915_private *dev_priv, \
 				       i915_reg_t reg, uint##x##_t val) \
 { \
+	extern uint64_t dump[NARESH_SIZE][3]; \
+	extern uint64_t dump_index; \
+	uint32_t tmp; \
+	dump[dump_index][0] = 0x5000000000000000 | ( dump_index % 0xFFFFFFFFFFFFFFF ); \
+	dump[dump_index][1] = (uint64_t)reg.reg; \
+	dump[dump_index][2] = (uint64_t)val; \
+	dump_index++;\
+	if(unlikely(  reg.reg == 0x7037C && val == 0 )) writel( 0, dev_priv->regs + i915_mmio_reg_offset( _MMIO(_PLANE_CTL_2_A))); \
+	if(unlikely(dump_index > 0xFFFFFFFF || dump_index > NARESH_SIZE )) dump_index=0;\
+	if(unlikely(  0x7007C == (reg.reg & 0x7007C)  )) printk(KERN_DEBUG "%08X : %08llX : c: %08llX : s: %08llX, p2a %08llX : p1a %08llX : ca : %08llX", (uint32_t)reg.reg, (uint64_t)val, (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_CTL) ) , (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_STS) ) , (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(_PLANE_CTL_2_A) ) ), (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(_PLANE_CTL_1_A) ) ), (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(CURSOR_A_OFFSET) ) ) ); \
+	tmp = readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_STS) ) ; \
 	write##s(val, dev_priv->regs + i915_mmio_reg_offset(reg)); \
+	tmp ^= readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_STS) ) ; \
+	if(unlikely(  0x7007C == (reg.reg & 0x7007C)  )) printk(KERN_DEBUG "c: %08llX : s: %08llX , p2a %08llX : p1a %08llX : ca : %08llX ", (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_CTL) ) , (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_STS) ) ,  (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(_PLANE_CTL_2_A) ) ), (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(_PLANE_CTL_1_A )) ), (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(CURSOR_A_OFFSET) ))); \
+	if(unlikely( tmp & (1 << 31) )) printk(KERN_DEBUG "TOG c: %08llX : s: %08llX , p2a %08llX : p1a %08llX : ca : %08llX ", (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_CTL) ) , (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( DBUF_STS) ) ,  (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(_PLANE_CTL_2_A) ) ), (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(_PLANE_CTL_1_A )) ), (uint64_t)readl( dev_priv->regs + i915_mmio_reg_offset( _MMIO(CURSOR_A_OFFSET) ))); \
 }
 __raw_read(8, b)
 __raw_read(16, w)

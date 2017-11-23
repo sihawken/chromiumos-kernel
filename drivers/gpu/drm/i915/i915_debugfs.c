@@ -30,6 +30,13 @@
 #include <linux/list_sort.h>
 #include "intel_drv.h"
 
+
+uint64_t dump[NARESH_SIZE][3];
+uint64_t dump_index=0;
+EXPORT_SYMBOL_GPL(dump);
+EXPORT_SYMBOL_GPL(dump_index);
+
+
 static inline struct drm_i915_private *node_to_i915(struct drm_info_node *node)
 {
 	return to_i915(node->minor->dev);
@@ -3090,6 +3097,8 @@ static int i915_display_info(struct seq_file *m, void *unused)
 	drm_modeset_lock_all(dev);
 	seq_printf(m, "CRTC info\n");
 	seq_printf(m, "---------\n");
+	seq_printf(m, "GT Log phys addr = 0x%llx, Current index: 0x%016llx",  (uint64_t) virt_to_phys((volatile void *)dump), dump_index);
+	seq_printf(m, "GT Log virtual addr = 0x%llx, Current index: 0x%016llx",  (uint64_t) ((volatile void *)dump), dump_index);
 	for_each_intel_crtc(dev, crtc) {
 		bool active;
 		struct intel_crtc_state *pipe_config;
