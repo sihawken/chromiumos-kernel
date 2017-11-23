@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5ac7af23_d7e98162",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2017-11-23T05:15:54Z",
+      "side": 1,
+      "message": "Typo. We shouldn\u0027t acquire it when crosstalk is disabled.",
+      "parentUuid": "a819ed3d_2e4254af",
+      "revId": "c9f2ff2a5e06a9f2d51dad49311bcae57ee0a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0df4522_014e7a55",
         "filename": "sound/soc/codecs/nau8825.c",
         "patchSetId": 1
