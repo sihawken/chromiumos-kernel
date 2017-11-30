@@ -230,9 +230,9 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 						 struct inode *inode, bool rcu)
 {
 	static char accessed_path[PATH_MAX];
-	enum chromiumos_symlink_traversal_policy policy;
+	enum chromiumos_inode_security_policy policy;
 
-	policy = chromiumos_get_symlink_traversal_policy(dentry);
+	policy = chromiumos_get_inode_security_policy(dentry, CHROMIUMOS_SYMLINK_TRAVERSAL);
 
 	/*
 	 * Emit a warning in cases of blocked symlink traversal attempts. These
@@ -240,12 +240,12 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 	 * reporter, so we have some insight on spurious failures that need
 	 * addressing.
 	 */
-	WARN(policy == CHROMIUMOS_SYMLINK_TRAVERSAL_BLOCK,
+	WARN(policy == CHROMIUMOS_INODE_POLICY_BLOCK,
 	     "Blocked symlink traversal for path %x:%x:%s\n",
 	     MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev),
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 
-	return policy == CHROMIUMOS_SYMLINK_TRAVERSAL_BLOCK ? -EACCES : 0;
+	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
 
 static struct security_hook_list chromiumos_security_hooks[] = {

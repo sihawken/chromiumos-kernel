@@ -29,6 +29,11 @@
 
 #include "inode_mark.h"
 
+struct chromiumos_inode_security_policies {
+	enum chromiumos_inode_security_policy symlink_traversal;
+	enum chromiumos_inode_security_policy fifo_access;
+};
+
 /*
  * This file implements facilities to pin inodes in core and attach some
  * meta data to them. We use fsnotify inode marks as a vehicle to attach the
@@ -37,8 +42,7 @@
 struct chromiumos_inode_mark {
 	struct fsnotify_mark mark;
 	struct inode *inode;
-	enum chromiumos_symlink_traversal_policy traversal_policy;
-	enum chromiumos_fifo_access_policy access_policy;
+	struct chromiumos_inode_security_policies* policies;
 };
 
 static inline struct chromiumos_inode_mark *
@@ -123,6 +127,7 @@ static int chromiumos_handle_fsnotify_event(struct fsnotify_group *group,
 	return 0;
 }
 
+// TODO(mortonm): need to do something additional to free policies struct?
 static void chromiumos_freeing_mark(struct fsnotify_mark *mark,
 				    struct fsnotify_group *group)
 {
@@ -184,15 +189,20 @@ chromiumos_super_block_get(struct super_block *sb)
 static void chromiumos_free_mark(struct fsnotify_mark *mark)
 {
 	iput(chromiumos_to_inode_mark(mark)->inode);
+	// TODO(mortonm): is this right?
+	if (mark)
+		kfree(chromiumos_to_inode_mark(mark)->policies);
 	kfree(mark);
 }
 
 // attach the metadata to an inode for the first time
+// TODO(mortonm): should generalize this so that when someone wants to add
+// a policy they dont have to change the args to this function.
 static int
 chromiumos_inode_mark_create(struct chromiumos_super_block_mark *sbm,
 			     struct inode *inode,
-			     enum chromiumos_symlink_traversal_policy st_policy,
-			     enum chromiumos_fifo_access_policy fa_policy)
+			     enum chromiumos_inode_security_policy st_policy,
+			     enum chromiumos_inode_security_policy fa_policy)
 {
 	struct chromiumos_inode_mark *inode_mark;
 	int ret;
@@ -210,8 +220,13 @@ chromiumos_inode_mark_create(struct chromiumos_super_block_mark *sbm,
 		goto out;
 	}
 
-	inode_mark->traversal_policy = st_policy;
-	inode_mark->access_policy = fa_policy;
+	// TODO(mortonm): is this the right way to allocate or something with RCU?
+	inode_mark->policies = kzalloc(sizeof(*(inode_mark->policies)), GFP_KERNEL);
+	if (!inode_mark->policies)
+		return -ENOMEM;
+
+	inode_mark->policies->symlink_traversal = st_policy;
+	inode_mark->policies->fifo_access = fa_policy;
 	ret = fsnotify_add_mark_locked(&inode_mark->mark, sbm->fsn_group,
 				       inode_mark->inode, NULL, false);
 	if (ret)
@@ -226,54 +241,13 @@ out:
 }
 
 
-// TODO(mortonm): At this point both these next two methods should work, 
-// but there is some code duplication that needs to be cleaned up. Also we 
-// should free the inode marks if both fields are ..._INHERIT
 
-int chromiumos_update_symlink_traversal_policy(
-	struct inode *inode, enum chromiumos_symlink_traversal_policy policy)
+int chromiumos_update_inode_security_policy(
+	struct inode *inode, enum chromiumos_inode_security_policy_type type ,enum chromiumos_inode_security_policy policy)
 {
 	struct chromiumos_super_block_mark *sbm;
 	struct fsnotify_mark *mark;
-	bool free_mark = false;
-	int ret;
-
-	sbm = chromiumos_super_block_get(inode->i_sb);
-	if (IS_ERR(sbm))
-		return PTR_ERR(sbm);
-
-	mutex_lock(&sbm->fsn_group->mark_mutex);
-
-	mark = fsnotify_find_inode_mark(sbm->fsn_group, inode);
-	// WE CANT DROP THE MARK ANYMORE HERE BECAUSE THAT WOULD WIPE OUT OUR
-	// OTHER METADATA FOR FIFOS
-	if (mark) {
-		WRITE_ONCE(chromiumos_to_inode_mark(mark)->traversal_policy,
-			   policy);
-		// TODO(mortonm): At this point maybe free the mark if all
-		// policies are ..._INHERIT
-		ret = 0;
-	} else {
-		ret = chromiumos_inode_mark_create(sbm, inode, policy, CHROMIUMOS_FIFO_ACCESS_INHERIT);
-	}
-
-	mutex_unlock(&sbm->fsn_group->mark_mutex);
-	chromiumos_super_block_put(sbm);
-
-	/* This must happen after dropping the mark mutex. */
-	if (free_mark)
-		fsnotify_free_mark(mark);
-	if (mark)
-		fsnotify_put_mark(mark);
-
-	return ret;
-}
-
-int chromiumos_update_fifo_access_policy(
-	struct inode *inode, enum chromiumos_fifo_access_policy policy)
-{
-	struct chromiumos_super_block_mark *sbm;
-	struct fsnotify_mark *mark;
+	// may or may not need this
 	bool free_mark = false;
 	int ret;
 
@@ -287,15 +261,29 @@ int chromiumos_update_fifo_access_policy(
 	// WE CANT DROP THE MARK ANYMORE HERE BECAUSE THAT WOULD WIPE OUT OUR
 	// OTHER METADATA FOR SYMLINKS
 	if (mark) {
-		WRITE_ONCE(chromiumos_to_inode_mark(mark)->access_policy,
-			   policy);
-		// TODO(mortonm): At this point maybe free the mark if all
+		switch(type) {
+			case CHROMIUMOS_SYMLINK_TRAVERSAL:
+				WRITE_ONCE(chromiumos_to_inode_mark(mark)->policies->symlink_traversal, policy);
+				break;
+			case CHROMIUMOS_FIFO_ACCESS:
+				WRITE_ONCE(chromiumos_to_inode_mark(mark)->policies->fifo_access, policy);
+				break;
+		}	
+		// TODO(mortonm): At this point we should free the mark if all
 		// policies are ..._INHERIT with fsnotify_detach_mark() and 
 		// free_mark = true;
 		ret = 0;
 	} else {
-		ret = chromiumos_inode_mark_create(sbm, inode, CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT, policy);
-	}
+		switch(type) {
+			case CHROMIUMOS_SYMLINK_TRAVERSAL:
+				ret = chromiumos_inode_mark_create(sbm, inode, policy, CHROMIUMOS_INODE_POLICY_INHERIT);
+				break;
+			case CHROMIUMOS_FIFO_ACCESS:
+				ret = chromiumos_inode_mark_create(sbm, inode, CHROMIUMOS_INODE_POLICY_INHERIT, policy);
+				break;
+		}
+
+}
 
 	mutex_unlock(&sbm->fsn_group->mark_mutex);
 	chromiumos_super_block_put(sbm);
@@ -309,8 +297,8 @@ int chromiumos_update_fifo_access_policy(
 	return ret;
 }
 
-// At this point this function will flush both policies...
-int chromiumos_flush_stateful_partition_security_policy(struct super_block *sb)
+// Flushes all inode security policies.
+int chromiumos_flush_inode_security_policies(struct super_block *sb)
 {
 	struct chromiumos_super_block_mark *sbm;
 
@@ -323,27 +311,27 @@ int chromiumos_flush_stateful_partition_security_policy(struct super_block *sb)
 	return 0;
 }
 
-
-// Again, I double up on functions here but should eliminate the duplicate
-// code.
-enum chromiumos_symlink_traversal_policy
-chromiumos_get_symlink_traversal_policy(struct dentry *dentry)
+// TODO(mortonm): Should i be worried about walking dentry path on every file
+// read? Common case is to walk all the way back to root...
+enum chromiumos_inode_security_policy
+chromiumos_get_inode_security_policy(struct dentry *dentry, 
+	enum chromiumos_inode_security_policy_type type)
 {
 	struct chromiumos_super_block_mark *sbm;
-	/* Initializes policy to CHROMIUM_SYMLINK_TRAVERSAL_INHERIT, which is
+	/* Initializes policy to CHROMIUM_INODE_POLICY_INHERIT, which is
 	 * the value that will be returned if neither |dentry| nor any
-	 * directory in its path has been asigned a symlink traversal policy
-	 * value.
+	 * directory in its path has been asigned an inode security policy
+	 * value for the given type.
 	 */
-	enum chromiumos_symlink_traversal_policy policy =
-			CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT;
+	enum chromiumos_inode_security_policy policy =
+			CHROMIUMOS_INODE_POLICY_INHERIT;
 
 	if (!dentry || !dentry->d_inode)
-		return CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT;
+		return CHROMIUMOS_INODE_POLICY_INHERIT;
 
 	sbm = chromiumos_super_block_lookup(dentry->d_inode->i_sb);
 	if (!sbm)
-		return CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT;
+		return CHROMIUMOS_INODE_POLICY_INHERIT;
 
 	/* Walk the dentry path and look for a traversal policy. */
 	rcu_read_lock();
@@ -353,10 +341,16 @@ chromiumos_get_symlink_traversal_policy(struct dentry *dentry)
 		if (mark) {
 			struct chromiumos_inode_mark *inode_mark =
 				chromiumos_to_inode_mark(mark);
-			policy = READ_ONCE(inode_mark->traversal_policy);
+			switch(type) {
+				case CHROMIUMOS_SYMLINK_TRAVERSAL:
+					policy = READ_ONCE(inode_mark->policies->symlink_traversal);
+					break;
+				case CHROMIUMOS_FIFO_ACCESS:
+					policy = READ_ONCE(inode_mark->policies->fifo_access);
+					break;
+			}
 			fsnotify_put_mark(mark);
-
-			if (policy != CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT)
+			if (policy != CHROMIUMOS_INODE_POLICY_INHERIT)
 				break;
 		}
 
@@ -370,49 +364,3 @@ chromiumos_get_symlink_traversal_policy(struct dentry *dentry)
 
 	return policy;
 }
-
-enum chromiumos_fifo_access_policy
-chromiumos_get_fifo_access_policy(struct dentry *dentry)
-{
-	struct chromiumos_super_block_mark *sbm;
-	/* Initializes policy to CHROMIUM_FIFO_ACCESS_INHERIT, which is
-	 * the value that will be returned if neither |dentry| nor any
-	 * directory in its path has been asigned a fifo access policy
-	 * value.
-	 */
-	enum chromiumos_fifo_access_policy policy =
-			CHROMIUMOS_FIFO_ACCESS_INHERIT;
-
-	if (!dentry || !dentry->d_inode)
-		return CHROMIUMOS_FIFO_ACCESS_INHERIT;
-
-	sbm = chromiumos_super_block_lookup(dentry->d_inode->i_sb);
-	if (!sbm)
-		return CHROMIUMOS_FIFO_ACCESS_INHERIT;
-
-	/* Walk the dentry path and look for a traversal policy. */
-	rcu_read_lock();
-	while (1) {
-		struct fsnotify_mark *mark = fsnotify_find_inode_mark(
-			sbm->fsn_group, dentry->d_inode);
-		if (mark) {
-			struct chromiumos_inode_mark *inode_mark =
-				chromiumos_to_inode_mark(mark);
-			policy = READ_ONCE(inode_mark->access_policy);
-			fsnotify_put_mark(mark);
-
-			if (policy != CHROMIUMOS_FIFO_ACCESS_INHERIT)
-				break;
-		}
-
-		if (IS_ROOT(dentry))
-			break;
-		dentry = dentry->d_parent;
-	}
-	rcu_read_unlock();
-
-	chromiumos_super_block_put(sbm);
-
-	return policy;
-}
-
