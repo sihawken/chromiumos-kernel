@@ -16,28 +16,22 @@
  * GNU General Public License for more details.
  */
 
-/* Indicates symlink traversal policy. */
-enum chromiumos_symlink_traversal_policy {
-	CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT, /* Inherit from parent dir */
-	CHROMIUMOS_SYMLINK_TRAVERSAL_ALLOW,
-	CHROMIUMOS_SYMLINK_TRAVERSAL_BLOCK,
+/* Generic values for inode metadata related to security policies. */
+enum chromiumos_inode_security_policy {
+	CHROMIUMOS_INODE_POLICY_INHERIT, /* Inherit policy from parent dir */
+	CHROMIUMOS_INODE_POLICY_ALLOW,
+	CHROMIUMOS_INODE_POLICY_BLOCK,
 };
 
-/* Indicates fifo access policy. */
-enum chromiumos_fifo_access_policy {
-	CHROMIUMOS_FIFO_ACCESS_INHERIT, /* Inherit from parent dir */
-	CHROMIUMOS_FIFO_ACCESS_ALLOW,
-	CHROMIUMOS_FIFO_ACCESS_BLOCK,
+/* Inode security policy types available for use. */
+enum chromiumos_inode_security_policy_type {
+	CHROMIUMOS_SYMLINK_TRAVERSAL,
+	CHROMIUMOS_FIFO_ACCESS,
 };
 
-extern int chromiumos_update_symlink_traversal_policy(
-	struct inode *inode, enum chromiumos_symlink_traversal_policy policy);
-extern int chromiumos_update_fifo_access_policy(
-	struct inode *inode, enum chromiumos_fifo_access_policy policy);
-int chromiumos_flush_stateful_partition_security_policy(struct super_block *sb);
+extern int chromiumos_update_inode_security_policy(
+	struct inode *inode, enum chromiumos_inode_security_policy_type type, enum chromiumos_inode_security_policy policy);
+int chromiumos_flush_inode_security_policies(struct super_block *sb);
 
-extern enum chromiumos_symlink_traversal_policy
-chromiumos_get_symlink_traversal_policy(struct dentry *dentry);
-
-extern enum chromiumos_fifo_access_policy
-chromiumos_get_fifo_access_policy(struct dentry *dentry);
+extern enum chromiumos_inode_security_policy
+chromiumos_get_inode_security_policy(struct dentry *dentry, enum chromiumos_inode_security_policy_type type);
