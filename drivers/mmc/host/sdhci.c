@@ -2675,11 +2675,13 @@ int sdhci_suspend_host(struct sdhci_host *host)
 
 	if (!device_may_wakeup(mmc_dev(host->mmc))) {
 		host->ier = 0;
+		disable_irq_wake(host->mmc->slot.cd_irq);
 		sdhci_writel(host, 0, SDHCI_INT_ENABLE);
 		sdhci_writel(host, 0, SDHCI_SIGNAL_ENABLE);
 		free_irq(host->irq, host);
 	} else {
 		sdhci_enable_irq_wakeups(host);
+		enable_irq_wake(host->mmc->slot.cd_irq);
 		enable_irq_wake(host->irq);
 	}
 	return 0;
@@ -2709,12 +2711,14 @@ int sdhci_resume_host(struct sdhci_host *host)
 	}
 
 	if (!device_may_wakeup(mmc_dev(host->mmc))) {
+		enable_irq_wake(host->mmc->slot.cd_irq);
 		ret = request_threaded_irq(host->irq, sdhci_irq,
 					   sdhci_thread_irq, IRQF_SHARED,
 					   mmc_hostname(host->mmc), host);
 		if (ret)
 			return ret;
 	} else {
+		disable_irq_wake(host->mmc->slot.cd_irq);
 		sdhci_disable_irq_wakeups(host);
 		disable_irq_wake(host->irq);
 	}

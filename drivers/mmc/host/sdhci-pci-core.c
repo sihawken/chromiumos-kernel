@@ -395,11 +395,13 @@ static int byt_sd_probe_slot(struct sdhci_pci_slot *slot)
 	slot->cd_con_id = NULL;
 	slot->cd_idx = 0;
 	slot->cd_override_level = true;
-	slot->cd_wake = true;
+	slot->cd_wake = false;
 	if (slot->chip->pdev->device == PCI_DEVICE_ID_INTEL_BXT_SD ||
 	    slot->chip->pdev->device == PCI_DEVICE_ID_INTEL_BXTM_SD ||
 	    slot->chip->pdev->device == PCI_DEVICE_ID_INTEL_APL_SD)
 		slot->host->mmc_host_ops.get_cd = bxt_get_cd;
+
+	device_init_wakeup(&slot->chip->pdev->dev,true);
 
 	return 0;
 }
@@ -592,6 +594,7 @@ static int jmicron_probe(struct sdhci_pci_chip *chip)
 	if (chip->pdev->device == PCI_DEVICE_ID_JMICRON_JMB388_SD ||
 	    chip->pdev->device == PCI_DEVICE_ID_JMICRON_JMB388_ESD)
 		chip->quirks |= SDHCI_QUIRK_UNSTABLE_RO_DETECT;
+
 
 	return 0;
 }
@@ -1582,18 +1585,19 @@ static int sdhci_pci_suspend(struct device *dev)
 			goto err_pci_suspend;
 
 		slot_pm_flags = slot->host->mmc->pm_flags;
-		if (slot_pm_flags & MMC_PM_WAKE_SDIO_IRQ)
-			sdhci_enable_irq_wakeups(slot->host);
+		//if (slot_pm_flags & MMC_PM_WAKE_SDIO_IRQ)
+			//sdhci_enable_irq_wakeups(slot->host);
 
 		pm_flags |= slot_pm_flags;
 	}
+
 
 	if (chip->fixes && chip->fixes->suspend) {
 		ret = chip->fixes->suspend(chip);
 		if (ret)
 			goto err_pci_suspend;
 	}
-
+#if 0
 	if (pm_flags & MMC_PM_KEEP_POWER) {
 		if (pm_flags & MMC_PM_WAKE_SDIO_IRQ)
 			device_init_wakeup(dev, true);
@@ -1601,7 +1605,7 @@ static int sdhci_pci_suspend(struct device *dev)
 			device_init_wakeup(dev, false);
 	} else
 		device_init_wakeup(dev, false);
-
+#endif
 	return 0;
 
 err_pci_suspend:
@@ -1833,9 +1837,10 @@ static struct sdhci_pci_slot *sdhci_pci_probe_slot(
 				 slot->cd_override_level, 0, NULL)) {
 		dev_warn(&pdev->dev, "failed to setup card detect gpio\n");
 		slot->cd_idx = -1;
-	} else if (slot->cd_wake) {
-		mmc_gpio_cd_enable_wake(host->mmc);
-	}
+	} //else if (slot->cd_wake) {
+		//mmc_gpio_cd_enable_wake(host->mmc);
+	//}
+
 
 	ret = sdhci_add_host(host);
 	if (ret)

@@ -161,8 +161,8 @@ void mmc_gpiod_request_cd_irq(struct mmc_host *host)
 
 	if (irq < 0)
 		host->caps |= MMC_CAP_NEEDS_POLL;
-	else if (ctx->cd_wake && !enable_irq_wake(irq))
-		host->slot.cd_wake_enabled = true;
+	//else if (ctx->cd_wake && !enable_irq_wake(irq))
+	//	host->slot.cd_wake_enabled = true;
 }
 EXPORT_SYMBOL(mmc_gpiod_request_cd_irq);
 
