@@ -175,6 +175,16 @@ u32 cros_ec_get_host_event(struct cros_ec_device *ec_dev)
 }
 EXPORT_SYMBOL(cros_ec_get_host_event);
 
+static irqreturn_t ec_irq_handler(int irq, void *data) {
+	struct cros_ec_device *ec_dev = data;
+	struct timespec ts;
+
+	get_monotonic_boottime(&ts);
+	ec_dev->last_event_time = timespec_to_ns(&ts);
+
+	return IRQ_WAKE_THREAD;
+}
+
 static irqreturn_t ec_irq_thread(int irq, void *data)
 {
 	struct cros_ec_device *ec_dev = data;
@@ -266,7 +276,8 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	}
 
 	if (ec_dev->irq) {
-		err = request_threaded_irq(ec_dev->irq, NULL, ec_irq_thread,
+		err = request_threaded_irq(ec_dev->irq, ec_irq_handler,
+					   ec_irq_thread,
 					   IRQF_TRIGGER_LOW | IRQF_ONESHOT,
 					   "chromeos-ec", ec_dev);
 		if (err) {
