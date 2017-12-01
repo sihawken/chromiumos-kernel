@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3cdc4d67_462d9f53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180379
+      },
+      "writtenOn": "2017-12-01T18:52:42Z",
+      "side": 1,
+      "message": "Apologies, a newbie to this process. Trying to find someone locally to help format this correctly.",
+      "parentUuid": "8ccc1d63_54984d05",
+      "revId": "712bd6cb93a2c82f4025c681a6bb0389d45da3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d345266_874bc7f3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
