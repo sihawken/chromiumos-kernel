@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ccc1d63_54984d05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-12-01T18:49:41Z",
+      "side": 1,
+      "message": "UPSTREAM: ? FROMLIST: ? BACKPORT: ?",
+      "revId": "712bd6cb93a2c82f4025c681a6bb0389d45da3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d345266_874bc7f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-12-01T18:49:41Z",
+      "side": 1,
+      "message": "Picked up from where ?",
+      "revId": "712bd6cb93a2c82f4025c681a6bb0389d45da3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
