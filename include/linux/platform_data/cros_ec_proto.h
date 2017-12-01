@@ -128,6 +128,8 @@ struct cros_ec_command {
  *      main EC.
  * @pd: The platform_device used by the mfd driver to interface with the
  *      PD behind an EC.
+ * @last_event_time: exact time from the hard irq when we got notified of
+ *                   a new event.
  */
 struct cros_ec_device {
 	/* These are used by other drivers that want to talk to the EC */
@@ -165,6 +167,7 @@ struct cros_ec_device {
 	struct ec_response_get_next_event_v1 event_data;
 	int event_size;
 	u32 host_event_wake_mask;
+	s64 last_event_time;
 	u32 last_resume_result;
 
 	/* The platform devices used by the mfd driver */
@@ -322,5 +325,17 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event);
  * Return: 0 on error or non-zero bitmask of one or more EC_HOST_EVENT_*.
  */
 u32 cros_ec_get_host_event(struct cros_ec_device *ec_dev);
+
+/**
+ * cros_ec_get_time_ns - Return time in ns.
+ *
+ * This is the function used to record the time for last_event_time in struct
+ * cros_ec_device during the hard irq.
+ *
+ * This function is probably implemented using ktime_get_boot_ns(), but it's
+ * exposed here to make sure all cros_ec drivers use the same code path to get
+ * the time.
+ */
+s64 cros_ec_get_time_ns(void);
 
 #endif /* __LINUX_CROS_EC_PROTO_H */
