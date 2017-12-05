@@ -1,0 +1,31 @@
+Wacom I2C Controller for Touch Sensor
+
+Required properties:
+- compatible: must be "wacom,wacom_i2c".
+- reg: I2C address of the chip.
+- interrupt-parent: a phandle for the interrupt controller (see interrupt
+  binding[0]).
+- interrupts: interrupt to which the chip is connected (see interrupt
+  binding[0]).
+
+Optional properties:
+- pinctrl-names: should be "default" (see pinctrl binding [1]).
+- pinctrl-0: a phandle pointing to the pin settings for the device (see
+  pinctrl binding [1]).
+
+[0]: Documentation/devicetree/bindings/interrupt-controller/interrupts.txt
+[1]: Documentation/devicetree/bindings/pinctrl/pinctrl-bindings.txt
+
+Example:
+	&i2c1 {
+		/* ... */
+
+		touchscreen@0a {
+			compatible = "wacom,wacom_i2c";
+			reg = <0x0a>;
+			interrupt-parent = <&gpio4>;
+			interrupts = <0 IRQ_TYPE_EDGE_FALLING>;
+		};
+
+		/* ... */
+	};
