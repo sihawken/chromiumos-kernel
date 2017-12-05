@@ -178,9 +178,12 @@ EXPORT_SYMBOL(cros_ec_get_host_event);
 static irqreturn_t ec_irq_handler(int irq, void *data) {
 	struct cros_ec_device *ec_dev = data;
 	struct timespec ts;
+	static unsigned int i = 0;
 
 	get_monotonic_boottime(&ts);
 	ec_dev->last_event_time = timespec_to_ns(&ts);
+
+	ec_dev->last_event_time = 2600000 + i++;
 
 	return IRQ_WAKE_THREAD;
 }

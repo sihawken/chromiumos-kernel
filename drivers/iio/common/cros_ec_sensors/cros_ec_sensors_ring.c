@@ -143,6 +143,7 @@ static bool cros_ec_ring_process_event(
 		new_timestamp = fifo_timestamp -
 			((s64)fifo_info->info.timestamp * 1000) +
 			((s64)in->timestamp * 1000);
+		printk("amstan, process_event, fifo=%lld current=%lld fifoinfo=%lu timestamp=%lu\n", fifo_timestamp, *current_timestamp, fifo_info->info.timestamp, in->timestamp);
 		/*
 		 * The timestamp can be stale if we had to use the fifo
 		 * info timestamp.
