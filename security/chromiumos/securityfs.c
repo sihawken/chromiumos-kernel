@@ -42,8 +42,9 @@ static int chromiumos_inode_policy_file_write(
 	struct chromiumos_inode_policy_file_entry *file_entry,
 	struct dentry *dentry)
 {
-	return chromiumos_update_inode_security_policy(
-		dentry->d_inode, file_entry->type, file_entry->policy);
+	static char accessed_path[PATH_MAX];
+	printk("updating dentry: %s\n", dentry_path(dentry, accessed_path, PATH_MAX));
+	return chromiumos_update_inode_security_policy(dentry->d_inode, file_entry->type, file_entry->policy);
 }
 
 // Causes all marks to be removed from inodes thus removing all inode security

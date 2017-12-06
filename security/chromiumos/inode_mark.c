@@ -315,6 +315,9 @@ chromiumos_get_inode_security_policy(struct dentry *dentry,
 	enum chromiumos_inode_security_policy policy =
 			CHROMIUMOS_INODE_POLICY_INHERIT;
 
+	//static char accessed_path[PATH_MAX];
+	//printk("looking up policy for path: %s\n", dentry_path(dentry, accessed_path, PATH_MAX));
+
 	if (type >= NUMBER_OF_POLICIES)
 		return policy;
 
@@ -348,5 +351,13 @@ chromiumos_get_inode_security_policy(struct dentry *dentry,
 
 	chromiumos_super_block_put(sbm);
 
+/*
+if (policy == CHROMIUMOS_INODE_POLICY_BLOCK)
+	printk("would have blocked\n");
+if (policy == CHROMIUMOS_INODE_POLICY_ALLOW)
+	printk("would have allowed\n");
+
+	return CHROMIUMOS_INODE_POLICY_INHERIT;
+*/
 	return policy;
 }

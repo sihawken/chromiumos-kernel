@@ -234,6 +234,11 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
 
+//printk("in inode_follow_link\n");
+
+	//if (true)
+	//	return 0;
+
 	policy = chromiumos_get_inode_security_policy(dentry,
 						CHROMIUMOS_SYMLINK_TRAVERSAL);
 
@@ -258,6 +263,11 @@ static int chromiumos_security_file_open(struct file *file,
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
 	struct dentry *dentry = file->f_path.dentry;
+
+//printk("in file open\n");
+
+	//if (true)
+	//	return 0;
 
 	// Returns 0 if file is not a FIFO
 	if (!S_ISFIFO(file->f_inode->i_mode)) {
@@ -294,7 +304,7 @@ printk("FIFO error\n");
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 
 if (policy == CHROMIUMOS_INODE_POLICY_BLOCK)
-num_fifo_blocks++;
+	num_fifo_blocks++;
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
