@@ -628,19 +628,23 @@ void i915_gem_object_free(struct drm_i915_gem_object *obj)
 static int
 i915_gem_create(struct drm_file *file,
 		struct drm_i915_private *dev_priv,
-		uint64_t size,
-		uint32_t *handle_p)
+		u64 size,
+		unsigned long flags,
+		u32 *handle_p)
 {
 	struct drm_i915_gem_object *obj;
 	int ret;
 	u32 handle;
 
-	size = roundup(size, PAGE_SIZE);
+	size = round_up(size, PAGE_SIZE);
 	if (size == 0)
 		return -EINVAL;
 
 	/* Allocate the new object */
-	obj = i915_gem_object_create(dev_priv, size);
+	if (flags & I915_GEM_CREATE_SCRATCH)
+		obj = i915_gem_object_create_scratch(dev_priv, size);
+	else
+		obj = i915_gem_object_create(dev_priv, size);
 	if (IS_ERR(obj))
 		return PTR_ERR(obj);
 
@@ -662,8 +666,8 @@ i915_gem_dumb_create(struct drm_file *file,
 	/* have to work out size/pitch and return them */
 	args->pitch = ALIGN(args->width * DIV_ROUND_UP(args->bpp, 8), 64);
 	args->size = args->pitch * args->height;
-	return i915_gem_create(file, to_i915(dev),
-			       args->size, &args->handle);
+	return i915_gem_create(file, to_i915(dev), args->size, 0,
+			       &args->handle);
 }
 
 /**
@@ -677,12 +681,15 @@ i915_gem_create_ioctl(struct drm_device *dev, void *data,
 		      struct drm_file *file)
 {
 	struct drm_i915_private *dev_priv = to_i915(dev);
-	struct drm_i915_gem_create *args = data;
+	struct drm_i915_gem_create_v2 *args = data;
+
+	if (args->flags & ~I915_GEM_CREATE_SCRATCH)
+		return -EINVAL;
 
 	i915_gem_flush_free_objects(dev_priv);
 
-	return i915_gem_create(file, dev_priv,
-			       args->size, &args->handle);
+	return i915_gem_create(file, dev_priv, args->size, args->flags,
+			       &args->handle);
 }
 
 static inline int
@@ -4082,6 +4089,79 @@ i915_gem_madvise_ioctl(struct drm_device *dev, void *data,
 
 out:
 	i915_gem_object_put(obj);
+	return err;
+}
+
+int
+i915_gem_set_pages_ioctl(struct drm_device *dev, void *data,
+			 struct drm_file *file_priv)
+{
+	struct drm_i915_gem_set_pages *arg = data;
+	struct drm_i915_gem_object *dst, *src;
+	u64 length;
+	int err;
+
+	if (!arg->width || !arg->height)
+		return 0;
+
+	if (arg->dst_handle == arg->src_handle)
+		return -EINVAL;
+
+	if (!arg->dst_stride)
+		arg->dst_stride = arg->width;
+	if (arg->width > arg->dst_stride)
+		return -EINVAL;
+
+	if (!arg->src_stride)
+		arg->src_stride = arg->width;
+	if (arg->width > arg->src_stride)
+		return -EINVAL;
+
+	if (arg->dst_stride > U64_MAX / (arg->height - 1))
+		return -EINVAL;
+
+	dst = i915_gem_object_lookup(file_priv, arg->dst_handle);
+	if (!dst)
+		return -ENOENT;
+
+	length = arg->dst_stride * (arg->height - 1);
+	if (add_overflows(length, arg->width))
+		return -EINVAL;
+
+	if (range_overflows_t(u64,
+			      arg->dst_offset, length + arg->width,
+			      dst->base.size >> PAGE_SHIFT)) {
+		err = -EINVAL;
+		goto out_dst;
+	}
+
+	src = i915_gem_object_lookup(file_priv, arg->src_handle);
+	if (!src) {
+		err = -ENOENT;
+		goto out_dst;
+	}
+
+	length = arg->src_stride * (arg->height - 1);
+	if (add_overflows(length, arg->width)) {
+		err = -EINVAL;
+		goto out_src;
+	}
+
+	if (range_overflows_t(u64,
+			      arg->src_offset, length + arg->width,
+			      src->base.size >> PAGE_SHIFT)) {
+		err = -EINVAL;
+		goto out_src;
+	}
+
+	err = i915_gem_scratch_set_pages(dst, arg->dst_offset, arg->dst_stride,
+					 src, arg->src_offset, arg->src_stride,
+					 arg->width, arg->height);
+
+out_src:
+	i915_gem_object_put(src);
+out_dst:
+	i915_gem_object_put(dst);
 	return err;
 }
 

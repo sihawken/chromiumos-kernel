@@ -170,14 +170,23 @@ struct drm_i915_gem_object {
 	/** Record of address bit 17 of each page at last unbind. */
 	unsigned long *bit_17;
 
-	struct i915_gem_userptr {
-		uintptr_t ptr;
-		unsigned read_only :1;
+	union {
+		struct i915_gem_userptr {
+			uintptr_t ptr;
+			unsigned read_only :1;
+			struct i915_mm_struct *mm;
+			struct i915_mmu_object *mmu_object;
+			struct work_struct *work;
+		} userptr;
 
-		struct i915_mm_struct *mm;
-		struct i915_mmu_object *mmu_object;
-		struct work_struct *work;
-	} userptr;
+		struct i915_gem_scratch {
+			struct rb_root links;
+			struct page *page;
+		} scratch;
+
+		unsigned long datum;
+
+	};
 
 	/** for phys allocated objects */
 	struct drm_dma_handle *phys_handle;
@@ -356,6 +365,15 @@ i915_gem_object_last_write_engine(struct drm_i915_gem_object *obj)
 
 	return engine;
 }
+
+struct drm_i915_gem_object *
+i915_gem_object_create_scratch(struct drm_i915_private *i915, u64 size);
+
+int i915_gem_scratch_set_pages(struct drm_i915_gem_object *dst,
+			       u64 dst_offset, u64 dst_stride,
+			       struct drm_i915_gem_object *src,
+			       u64 src_offset, u64 src_stride,
+			       u64 width, u64 height);
 
 #endif
 
