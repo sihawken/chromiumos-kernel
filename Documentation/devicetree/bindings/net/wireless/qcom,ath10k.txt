@@ -4,12 +4,15 @@ For ath10k devices the calibration data can be provided through Device
 Tree. The node is a child node of the PCI controller.
 
 Required properties:
--compatible : Should be "qcom,ath10k"
+- compatible : Should be "qcom,ath10k"
 
 Optional properties:
-- qcom,ath10k-calibration-data : calibration data as an array, the
-				 length can vary between hw versions
-
+- qcom,ath10k-calibration-variant: string to search for in the board-2.bin
+				   variant list with the same bus and device
+				   specific ids
+- qcom,ath10k-calibration-data: calibration data + board specific data
+				as an array, the length can vary between
+				hw versions.
 
 Example:
 
