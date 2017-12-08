@@ -80,6 +80,7 @@ acpi_status acpi_enable(void)
 	if (acpi_gbl_reduced_hardware) {
 		return_ACPI_STATUS(AE_OK);
 	}
+	return_ACPI_STATUS(AE_OK);
 
 	/* Check current mode */
 
