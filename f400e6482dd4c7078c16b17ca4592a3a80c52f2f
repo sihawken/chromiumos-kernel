@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1f43013_47a75223",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1177f82b_db8f861c",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ab57175_49cbba3c",
         "filename": "security/chromiumos/inode_mark.c",
         "patchSetId": 6
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "bf671480_ff353224",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab57175_49cbba3c",
+      "range": {
+        "startLine": 192,
+        "startChar": 29,
+        "endLine": 194,
+        "endChar": 66
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b29b9741_76cbd2e1",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "That\u0027s a great point, and one I thought about for a while. Thanks to your comment, I actually realized the use of the array in the function params is completely unnecessary and have removed this. It should look much cleaner and more natural now. Although I initially considered using a struct as well, there are a few benefits (listed below) of using the array that i don\u0027t think can be done with a struct. I am happy to use a struct if we feel that is best though!\n\n1) With a struct, logic needs to be added to both the creation / query of inode metadata any time a new policy is added to the module. Currently this is not necessary (all thats needed is adding a new value in the chromiumos_inode_security_policy_type enum and associating the new policy files in securityfs.c with this value) since it is easy to map from enum chromiumos_inode_security_policy_type value to offset in the metadata (array) for each inode. Thus, the code can be written generically to simply operate on the enum value (for update or retrieval) instead of implementing switch or if/else statements for the different fields in a struct. With a struct, it will be necessary to make the mapping from the type of policy associated with the file operations in securityfs.c to the field in the struct that holds the policy values -- thus code changes will always have to accompany addition of a new policy. I guess I was willing to sacrifice a bit of code readability to ensure that the next person that wants to add an inode policy doesn\u0027t have to dig through the code to see what if/else statements they have to update.\n\n2) If we are going to return a pointer to the policy struct and let the caller access fields directly, then as you mentioned before, we would need to use RCU to synchronize updates to the metadata struct. Since we already use mutexes to protect the inode mark objects themselves, using an array we can get away with atomic updates to the enum values in the array, so we only need one form of synchronization, not 2.\n\nLet me know what you think :)",
+      "parentUuid": "d46f4fd7_07c141a0",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 66
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5fff6a4_8226986a",
         "filename": "security/chromiumos/inode_mark.c",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82de9921_0e5ab300",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5fff6a4_8226986a",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c18b738c_50643540",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22731947_dd637dbd",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 6
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28974d7b_92937038",
         "filename": "security/chromiumos/inode_mark.h",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e46e5e6_c35754e5",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28974d7b_92937038",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "85761781_eabdb014",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b038624_0c8e838d",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbc2c4b8_a9b4845f",
         "filename": "security/chromiumos/inode_mark.h",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd20924_afe59fc6",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc2c4b8_a9b4845f",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 71
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "684876f9_b550f07f",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b370bc_81a38c54",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb1e5ecd_35590d38",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 6
@@ -229,6 +445,30 @@
       "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8782aa_345038df",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb1e5ecd_35590d38",
+      "range": {
+        "startLine": 234,
+        "startChar": 47,
+        "endLine": 235,
+        "endChar": 34
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "12212445_63f23469",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ecb860e_d2e0ed7f",
+      "range": {
+        "startLine": 252,
+        "startChar": 5,
+        "endLine": 252,
+        "endChar": 6
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "697e358f_e04669b8",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 6
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "cc5c9435_3acfd2ef",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697e358f_e04669b8",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 28
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf7b1f3b_c505f8b9",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 6
@@ -289,6 +577,30 @@
       "writtenOn": "2017-12-11T13:06:20Z",
       "side": 1,
       "message": "indentation, align at opening parenthesis above",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ea3d03_c913d947",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Just doing the params like the other lines in this file that are too long. Hopefully thats what you meant :)",
+      "parentUuid": "cf7b1f3b_c505f8b9",
       "range": {
         "startLine": 290,
         "startChar": 2,
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "2ee4975d_e5ad2c82",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ed4f37_c32c9d95",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 10
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "804c16f1_2c721bdb",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 6
@@ -335,6 +671,30 @@
       "writtenOn": "2017-12-11T13:06:20Z",
       "side": 1,
       "message": "any good reason to not us S_IWUSR? Is that deprecated?",
+      "range": {
+        "startLine": 219,
+        "startChar": 16,
+        "endLine": 219,
+        "endChar": 20
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760227dc_2c20d41a",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-11T18:59:20Z",
+      "side": 1,
+      "message": "The kernel checkpatch script has recently started discouraging the use of the symbolic names and now prefers the raw octal notation. I don\u0027t have a preference, just trying to eliminate one of the warnings.",
+      "parentUuid": "804c16f1_2c721bdb",
       "range": {
         "startLine": 219,
         "startChar": 16,
