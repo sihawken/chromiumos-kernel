@@ -1,0 +1,337 @@
+#!/bin/bash
+
+# Merge upstream tag into chromeos.
+# The command creates a new branch with merge results.
+# If necessary, it also pushes the tag into the remote
+# and creates a branch pointing to it.
+
+tmpfile=/tmp/merge-stable.$$
+
+trap "rm -f ${tmpfile}" EXIT SIGINT SIGTERM
+
+usage()
+{
+    echo "Usage: $0 [-b bug-id] [-c change-id] [-f] [-p] -t tag"
+    exit 1
+}
+
+find_chromeos()
+{
+    local url="https://chromium.googlesource.com/chromiumos/third_party/kernel"
+    local remote
+    local result=""
+
+    for remote in $(git remote 2>/dev/null); do
+	rurl=$(git remote get-url ${remote})
+	if [ "${rurl}" = "${url}" ]; then
+	    result="${remote}"
+	    break
+	fi
+    done
+    echo ${result}
+}
+
+find_stable()
+{
+    local url="git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git"
+    local remote
+    local result=""
+
+    for remote in $(git remote 2>/dev/null); do
+	rurl=$(git remote get-url ${remote})
+	if [ "${rurl}" = "${url}" ]; then
+	    result="${remote}"
+	    break
+	fi
+    done
+    if [ -z "${remote}" ]; then
+	git remote add stable ${url}
+	remote="stable"
+    fi
+
+    echo ${result}
+}
+
+validate()
+{
+	local gerrit
+	local chromeos
+	local jq
+
+	gerrit=$(which gerrit)
+	if [ -z "${gerrit}" ]; then
+		echo "Error: Must have 'gerrit' in path."
+		echo "Run command in chroot or check out https://chromium.googlesource.com/chromiumos/chromite"
+		echo "and add ~chromite/bin to path"
+		exit 1
+	fi
+	chromeos=$(find_chromeos)
+	if [ -z ${chromeos} ]; then
+		echo "Error: $(pwd) is not a ChromeOS kernel repository"
+		exit 1
+	fi
+	jq=$(which jq)
+	if [ -z ${jq} ]; then
+		echo "Error: jq is required. Install or run command from chroot"
+		exit 1
+	fi
+}
+
+changeid=""
+bug=""
+tag=""
+force=0
+push=0
+
+while getopts "b:c:fhpt:" option; do
+    case ${option} in
+    b)
+	bug="BUG=$OPTARG"
+	;;
+    c)
+	changeid="Change-Id: $OPTARG"
+	;;
+    t)
+	tag=$OPTARG
+	;;
+    f)
+	force=1
+	;;
+    p)
+	push=1
+	;;
+    h|?|*)
+	usage
+	;;
+    esac
+done
+
+if [ -z "${tag}" ]; then
+	echo "tag parameter is mandatory"
+	usage
+fi
+
+validate
+
+ctag=$(echo ${tag} | cut -f1,2 -d. | sed -e 's/v//')
+
+chromeos=$(find_chromeos)
+if [ -z "${chromeos}" ]; then
+	echo "ChromeOS repository not found"
+	exit 1
+fi
+stable=$(find_stable)
+
+# cbranch: Chromeos branch name
+# mcbranch: local copy (baseline)
+# ocbranch: remote copy
+cbranch="chromeos-${ctag}"
+mcbranch="merge/${cbranch}"
+ocbranch="${chromeos}/${cbranch}"
+
+# topic to use.
+topic="merge-${tag}"
+
+git rev-parse --verify "${ocbranch}" >/dev/null 2>&1
+if [ $? -ne 0 ]; then
+	echo "Invalid tag '${tag}': No such branch: '${ocbranch}'"
+	usage
+fi
+
+# mbranch: Local branch used to execute the merge.
+mbranch=${mcbranch}-${tag}
+
+# obranch: chromeos branch used as reference. Points to tag.
+# May include local reverts if necessary.
+# Note: A branch with this name will be created locally
+# and in chromeos repository.
+obranch=linux/${tag}
+
+doprepare()
+{
+	local rv
+	local obug
+	local ochangeid
+
+	echo -n "Updating ${mcbranch} ..."
+	git rev-parse --verify "${mcbranch}" >/dev/null 2>&1
+	if [ $? -eq 0 ]; then
+		git checkout ${mcbranch} >/dev/null 2>&1
+		if [ $? -ne 0 ]; then
+			echo "Failed to check out ${mcbranch}"
+			exit 1
+		fi
+		git pull >/dev/null
+	else
+		git fetch ${chromeos} >/dev/null
+		git checkout -b ${mcbranch} ${ocbranch}
+		if [ $? -ne 0 ]; then
+			echo "Failed to create ${mcbranch} from ${ocbranch}"
+			exit 1
+		fi
+	fi
+	echo
+
+	echo -n "Updating ${chromeos}..."; git fetch ${chromeos} > /dev/null; echo
+	echo -n "Updating ${stable}..."; git fetch ${stable} > /dev/null; echo
+
+	vtag=$(git tag | grep ${tag})
+	if [ -z "${vtag}" ]; then
+		echo "Error: No such tag: ${tag}"
+		return 1
+	fi
+
+	ref=$(gerrit --json search "topic:${topic}" | jq ".[].currentPatchSet.ref" | sed -e 's/"//g')
+	if [ -z "${ref}" -a -z "${bug}" ]; then
+		echo "New merge: must specify bug ID"
+		exit 1
+	fi
+	if [ -n "${ref}" ]; then
+		git fetch ${chromeos} ${ref} >/dev/null 2>&1
+		if [ $? -ne 0 ]; then
+			echo "Failed to fetch ${ref} from ${chromeos}"
+			exit 1
+		fi
+		git show -s --format=%B FETCH_HEAD > ${tmpfile}
+		obug=$(grep "^BUG=" ${tmpfile})
+		if [ -n "${bug}" -a -n "${obug}" -a "${bug}" != "${obug}" -a ${force} -eq 0 ]; then
+			echo "Bug mismatch: ${bug} <-> ${obug}. Use -f to override"
+			exit 1
+		fi
+		if [ -z "${bug}" ]; then
+			bug=${obug}
+		fi
+		ochangeid=$(grep "^Change-Id:" ${tmpfile})
+		if [ -n "${changeid}" -a -n "${ochangeid}" -a "${changeid}" != "${ochangeid}" -a ${force} -eq 0 ]; then
+			echo "Change-Id mismatch: ${changeid} <-> ${ochangeid}. Use -f to override"
+			exit 1
+		fi
+		if [ -z "${changeid}" ]; then
+			changeid=${ochangeid}
+		fi
+	fi
+
+	git rev-parse --verify ${chromeos}/${obranch} >/dev/null 2>&1
+	if [ $? -ne 0 ]; then
+		# There is a slight difference between pushing the tag into
+		# a branch and pushing a branch. Let's stick with the branch
+		# for now.
+		git rev-parse --verify ${obranch} >/dev/null 2>&1
+		if [ $? -ne 0 ]; then
+		    git checkout -b ${obranch} ${tag}
+		    if [ $? -ne 0 ]; then
+			echo "Failed to check out ${tag}"
+			return 1
+		    fi
+		fi
+		git push ${chromeos} ${obranch} refs/tags/${tag}
+		rv=$?
+		git checkout ${mcbranch}
+		git branch -D ${obranch}
+		return ${rv}
+	fi
+	return 0
+}
+
+domerge()
+{
+    local branch=$1
+    local opt=""
+
+    git branch -D ${branch} >/dev/null 2>&1
+    git checkout -b ${branch} ${ocbranch}
+    if [ $? -ne 0 ]
+    then
+	echo "Failed to create branch ${branch}"
+	exit 1
+    fi
+
+    # Revert local patches as needed.
+    # git cherry-pick ${cbranch}-${tag}-local
+
+    # apply local patches (temporary, to avoid conflicts)
+    # git cherry-pick chromeos-4.4-net
+
+    # do the merge
+    conflicts=()
+    git merge --no-commit ${opt} ${chromeos}/${obranch} > ${tmpfile}
+    rv=$?
+    if [ ${rv} -ne 0 ]; then
+	files=$(git rerere status)
+	if [ -n "${files}" ]
+	then
+	    echo "Unresolved conflicts: ${files}, please fix"
+	    exit 1
+	fi
+	echo "All conflicts resolved, continuing"
+	conflicts=($(cat ${tmpfile} | grep CONFLICT | sed -e 's/.*Merge conflict in //'))
+    fi
+
+    if [ ${#conflicts[@]} -gt 0 ]; then
+	git add "${conflicts[*]}"
+    fi
+
+    git commit -s --no-edit
+    rv=$?
+    if [ ${rv} -ne 0 ]; then
+	return ${rv}
+    fi
+
+    echo "CHROMIUM: Merge tag '${tag}' into ${cbranch}" > ${tmpfile}
+    echo >> ${tmpfile}
+    echo "Merge of ${tag} into ${cbranch}" >> ${tmpfile}
+    echo >> ${tmpfile}
+
+    # Add conflicts if any
+    if [ ${#conflicts[@]} -gt 0 ]; then
+	echo "Conflicts:" >> ${tmpfile}
+	for conflict in ${conflicts[@]}; do
+	    echo "    ${conflict}" >> ${tmpfile}
+	done
+	echo >> ${tmpfile}
+    fi
+
+    echo "Changelog:" >> ${tmpfile}
+    git request-pull ${ocbranch} . | sed -n '/^--------------/,$p' >> ${tmpfile}
+    echo >> ${tmpfile}
+
+    echo "${bug}" >> ${tmpfile}
+    echo "TEST=Build and test on various affected systems" >> ${tmpfile}
+    echo >> ${tmpfile}
+    if [ -n "${changeid}" ]; then
+	echo "${changeid}" >> ${tmpfile}
+    fi
+
+    # and commit
+    git commit -s --amend -F ${tmpfile}
+    rv=$?
+
+    # local patches needed to fix bugs resulting from the merge
+    # git cherry-pick chromeos-4.4-v4.4.105-local
+    # rv=$?
+
+    return ${rv}
+}
+
+doprepare
+if [ $? -ne 0 ]; then
+	echo "Prepare failed"
+	exit 1
+fi
+
+domerge ${mbranch}
+if [ $? -ne 0 ]
+then
+	echo "Merge failed"
+	exit 1
+fi
+
+if [ ${push} -ne 0 ]; then
+	git push ${chromeos} HEAD:refs/for/${cbranch}/${topic}
+	exit $?
+else
+	echo "Push using the following command:"
+	echo "    git push ${chromeos} HEAD:refs/for/${cbranch}/${topic}"
+fi
+
+exit 0
