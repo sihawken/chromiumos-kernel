@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1177f82b_db8f861c",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "nit: Kernel comments use /* C style */\n\n(also below)",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab57175_49cbba3c",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 192,
+        "startChar": 29,
+        "endLine": 194,
+        "endChar": 66
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46f4fd7_07c141a0",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "Regarding the policies parameter, I\u0027m unsure whether it\u0027s really a good idea to pass an array here and then copy stuff. Creating a struct would make this more obvious (i.e. if you want to see what the parameter means, you check the struct - not so simple for arrays).\n\nAlso, if we had a struct we could just look up that struct on file or symlink access (or whatever other operation) and have the caller evaluate the policy. That may be simpler to understand?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 66
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5fff6a4_8226986a",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "+1 tab indentation",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22731947_dd637dbd",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "nit: goes on previous line",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 6
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28974d7b_92937038",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "nit: Hm, \"generic values\" isn\u0027t very useful. Maybe \"FS feature availability policy\"? That\u0027s arguably somewhat clunky. Maybe you can come up with something better :-)",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b038624_0c8e838d",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "This should have a CHROMIUMOS_ prefix to avoid name collisions with other code.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc2c4b8_a9b4845f",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "nit: Weird indentation here. Should probably break after parenthesis and indent parameters by one tab.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 71
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b370bc_81a38c54",
+        "filename": "security/chromiumos/inode_mark.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1e5ecd_35590d38",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "nit: break after ( and indent by one tab",
+      "range": {
+        "startLine": 234,
+        "startChar": 47,
+        "endLine": 235,
+        "endChar": 34
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ecb860e_d2e0ed7f",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 252,
+        "startChar": 5,
+        "endLine": 252,
+        "endChar": 6
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "697e358f_e04669b8",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 28
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7b1f3b_c505f8b9",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "indentation, align at opening parenthesis above",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ed4f37_c32c9d95",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "fix indentation",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 10
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804c16f1_2c721bdb",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-11T13:06:20Z",
+      "side": 1,
+      "message": "any good reason to not us S_IWUSR? Is that deprecated?",
+      "range": {
+        "startLine": 219,
+        "startChar": 16,
+        "endLine": 219,
+        "endChar": 20
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
