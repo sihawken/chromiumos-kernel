@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbd8e45d_6e0a72a3",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-12T21:13:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d88e38aa_01000fcc",
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed5bea9_80f2fcbb",
         "filename": "security/chromiumos/inode_mark.c",
         "patchSetId": 9
@@ -30,6 +48,30 @@
       "writtenOn": "2017-12-12T20:50:46Z",
       "side": 1,
       "message": "nit: overlong line",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 68
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132faf08_7009411a",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-12T21:13:35Z",
+      "side": 1,
+      "message": "My text editor says 75 characters. Isn\u0027t 80 the limit?",
+      "parentUuid": "5ed5bea9_80f2fcbb",
       "range": {
         "startLine": 262,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "b74035d9_f8db1508",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-12T21:13:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a190f4_2e2e1561",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09296cc8_75cdcf58",
         "filename": "security/chromiumos/inode_mark.c",
         "patchSetId": 9
@@ -85,6 +151,30 @@
       "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210cdb54_6b7cb17f",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-12T21:13:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09296cc8_75cdcf58",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 16
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "334f09b2_f81e306d",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-12T21:13:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa3ead4_e7572923",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "508a4930_4d1caf8f",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 9
@@ -122,6 +236,30 @@
       "writtenOn": "2017-12-12T20:50:46Z",
       "side": 1,
       "message": "nit: overlong line",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 67
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4facb2_4c790fb5",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-12T21:13:35Z",
+      "side": 1,
+      "message": "As in the other file, my text editor says 74 characters. Are you including the preceding line as well? Or is 80 characters not the limit?",
+      "parentUuid": "508a4930_4d1caf8f",
       "range": {
         "startLine": 211,
         "startChar": 0,
