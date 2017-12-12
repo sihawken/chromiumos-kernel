@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d88e38aa_01000fcc",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "nit: indentation (align at opening parenthesis on preceeding line)",
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed5bea9_80f2fcbb",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "nit: overlong line",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 68
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a190f4_2e2e1561",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09296cc8_75cdcf58",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "combine these two conditionals?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 16
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa3ead4_e7572923",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "nit: /* comment style */",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "508a4930_4d1caf8f",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "nit: overlong line",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 67
+      },
+      "revId": "59d9ca4f1326b6471da2affdd7e1942975b27e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

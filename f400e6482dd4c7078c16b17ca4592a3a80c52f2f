@@ -613,6 +613,30 @@
     },
     {
       "key": {
+        "uuid": "c01022fc_415201e4",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8ea3d03_c913d947",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 41
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00ed4f37_c32c9d95",
         "filename": "security/chromiumos/securityfs.c",
         "patchSetId": 6
@@ -704,6 +728,30 @@
       "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c074ba_b74b2e1b",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-12T20:50:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "760227dc_2c20d41a",
+      "range": {
+        "startLine": 219,
+        "startChar": 16,
+        "endLine": 219,
+        "endChar": 20
+      },
+      "revId": "f400e6482dd4c7078c16b17ca4592a3a80c52f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
