@@ -70,6 +70,30 @@
       "revId": "1e6cd2b6cffb12b3d5cc4cc76b8a81153834e3fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea72f87_a540361d",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-13T14:36:57Z",
+      "side": 1,
+      "message": "I just checked it and 0xffffffff cannot be a valid value.  The highest bit we use is bit 27 and some other bits, such as 24, should never be set.",
+      "parentUuid": "02dc7bf3_846d68c5",
+      "range": {
+        "startLine": 2092,
+        "startChar": 7,
+        "endLine": 2092,
+        "endChar": 25
+      },
+      "revId": "1e6cd2b6cffb12b3d5cc4cc76b8a81153834e3fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
