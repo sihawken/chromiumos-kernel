@@ -1932,6 +1932,7 @@ static void cnl_ddi_vswing_program(struct drm_i915_private *dev_priv,
 		DRM_DEBUG_KMS("DDI translation not found for level %d. Using %d instead.", level, n_entries - 1);
 		level = n_entries - 1;
 	}
+	level = 8;
 
 	/* Set PORT_TX_DW5 Scaling Mode Sel to 010b. */
 	val = I915_READ(CNL_PORT_TX_DW5_LN0(port));
