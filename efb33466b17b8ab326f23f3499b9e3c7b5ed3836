@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4f6b409_ce56e29f",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2017-12-14T11:04:27Z",
+      "side": 1,
+      "message": "Can you please collect some numbers on whether this has impact on boot performance? We need to make sure the cost of this is justified by the benefit.\n\nThis page explains how to measure boot performance: https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/measuring-boot-time-performance",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 41
+      },
+      "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
