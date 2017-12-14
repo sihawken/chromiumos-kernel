@@ -49,6 +49,53 @@
     },
     {
       "key": {
+        "uuid": "76fe972b_47502f1a",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-12-14T13:41:05Z",
+      "side": 1,
+      "message": "Ah,could you confirm that the structure \"iwl_trans_pcie\" is allocated only once per device for the life time of the device? I think I got confused by the structure name and assumed that the structure is allocated once for each transaction. If you have ensured that the workqueue item cannot get submitted more than once, then my this concern is taken care of.",
+      "parentUuid": "a7faa05c_797268ac",
+      "range": {
+        "startLine": 2047,
+        "startChar": 12,
+        "endLine": 2047,
+        "endChar": 36
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd65692a_804961d3",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-12-14T13:41:05Z",
+      "side": 1,
+      "message": "I think there is a potential for a race. As I understand it, iwl_trans_pcie_rescan_wk() is scheduled by the driver asynchronously and independently. How does the workqueue function know that the device has not already been removed (for e.g. user may have unbind the PCI device ID, or the kernel may have called remove() due because some platforms may support hot uplug). So pdev may not be a valid pointer by the time workqueue function gets to execute. Do you agree?\n\nMay be:\n - The remove() function can clear the  iwl_trans_pcie_rescan-\u003edevice field if the device is removed.\n- The iwl_trans_pcie_rescan_wk() should check the value of iwl_trans_pcie_rescan-\u003edevice before trying to remove the device.\n- The access to iwl_trans_pcie_rescan-\u003edevice should be protected (can be accessed from workqueue function and the remove())?\n\nThis is only 1 idea, there may be other / better ideas to fix this.",
+      "range": {
+        "startLine": 2054,
+        "startChar": 1,
+        "endLine": 2054,
+        "endChar": 5
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dad20c20_fb20581e",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 3
@@ -131,6 +178,30 @@
       "side": 1,
       "message": "I removed it from the 0xffffffff case because I thought all the dump would be broken.  If you think there is still some value in the dump, I can move it out of the if/else.",
       "parentUuid": "358b8fbf_f4ca7369",
+      "range": {
+        "startLine": 2152,
+        "startChar": 3,
+        "endLine": 2152,
+        "endChar": 35
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11353edd_9a2ebcff",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-12-14T13:41:05Z",
+      "side": 1,
+      "message": "Yes, I think there is some value because that will tell us whether the PCI config space is accessible or not, and may also give some hints such as AER errors etc.",
+      "parentUuid": "451dc920_85ea8fd0",
       "range": {
         "startLine": 2152,
         "startChar": 3,
