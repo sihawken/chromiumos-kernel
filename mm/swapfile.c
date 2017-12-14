@@ -2148,7 +2148,7 @@ static struct swap_info_struct *alloc_swap_info(void)
 }
 
 #ifdef CONFIG_DISK_BASED_SWAP
-int sysctl_disk_based_swap;
+int sysctl_disk_based_swap = 1;
 #endif
 
 static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
