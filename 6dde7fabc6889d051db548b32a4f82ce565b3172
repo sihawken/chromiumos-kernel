@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7faa05c_797268ac",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-14T12:10:15Z",
+      "side": 1,
+      "message": "We only read/write to in_rescan with the trans_pcie-\u003ereg_lock spinlock locked, so the access to it is protected.  My reasoning was that this would prevent the work from being queued twice.\n\nThe in_rescan is only cleared after the actual rescan takes place.  Our trans is freed (so the old in_rescan doesn\u0027t exist anymore) and a new instance is created when the device is found again.\n\nBut to be sure, I\u0027ll reexamine this and try to find any possible corner cases.",
+      "parentUuid": "beae1229_a4cc5216",
+      "range": {
+        "startLine": 2047,
+        "startChar": 12,
+        "endLine": 2047,
+        "endChar": 36
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dad20c20_fb20581e",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a793faab_5a8f38d7",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-14T12:10:15Z",
+      "side": 1,
+      "message": "Right! I should save the parent device before removing pdev.  I should also move the pci_stop_and_remove_bus_device_locked() inside the pci_lock/unlock I have here, so both are protected by the same lock.",
+      "parentUuid": "dad20c20_fb20581e",
+      "range": {
+        "startLine": 2063,
+        "startChar": 16,
+        "endLine": 2063,
+        "endChar": 20
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "358b8fbf_f4ca7369",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-14T09:40:49Z",
       "side": 1,
       "message": "We probably want to take a dump for both the cases whether whether cntrl \u003d\u003d 0xffffffff or not?",
+      "range": {
+        "startLine": 2152,
+        "startChar": 3,
+        "endLine": 2152,
+        "endChar": 35
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451dc920_85ea8fd0",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-14T12:10:15Z",
+      "side": 1,
+      "message": "I removed it from the 0xffffffff case because I thought all the dump would be broken.  If you think there is still some value in the dump, I can move it out of the if/else.",
+      "parentUuid": "358b8fbf_f4ca7369",
       "range": {
         "startLine": 2152,
         "startChar": 3,
