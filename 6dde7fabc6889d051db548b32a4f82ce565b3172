@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beae1229_a4cc5216",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-12-14T09:40:49Z",
+      "side": 1,
+      "message": "If I understand correctly, multiple work items may be submitted for the same device for this function currently, because:\na) Multiple transactions can be in flight, and each failed transaction might submit one work item.\nb) Even for a single transaction, since it different threads / irqs may try to grab NIC at the same time, (and \"in_rescan\" access is not atomic), multiple threads may submit the work item for the same transaction.\n\nThe real problem with multiple workqueue items is that they may remove and add devices intertwined with each other. E.g. \nThread-1: remove a PCI device\nThread-2: tries to remove the same device (problem!). Technically at this point, the driver can\u0027t even assume that the newly found device is an Intel device.",
+      "range": {
+        "startLine": 2047,
+        "startChar": 12,
+        "endLine": 2047,
+        "endChar": 36
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad20c20_fb20581e",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-12-14T09:40:49Z",
+      "side": 1,
+      "message": "Isn\u0027t it invalid to access pdev at this point? (since the PCI device has been removed by pci_stop_and_remove_bus_device_locked() already)",
+      "range": {
+        "startLine": 2063,
+        "startChar": 16,
+        "endLine": 2063,
+        "endChar": 20
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358b8fbf_f4ca7369",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-12-14T09:40:49Z",
+      "side": 1,
+      "message": "We probably want to take a dump for both the cases whether whether cntrl \u003d\u003d 0xffffffff or not?",
+      "range": {
+        "startLine": 2152,
+        "startChar": 3,
+        "endLine": 2152,
+        "endChar": 35
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
