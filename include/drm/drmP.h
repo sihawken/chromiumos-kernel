@@ -216,6 +216,7 @@ void drm_printk(const char *level, unsigned int category,
 #define DRM_ERROR_RATELIMITED(fmt, ...)					\
 	DRM_DEV_ERROR_RATELIMITED(NULL, fmt, ##__VA_ARGS__)
 
+<<<<<<< HEAD   (5f420c CHROMIUM: oom: Report info about the killer in OOM kills)
 #define DRM_DEV_INFO(dev, fmt, ...)					\
 	drm_dev_printk(dev, KERN_INFO, DRM_UT_NONE, __func__, "", fmt,	\
 		       ##__VA_ARGS__)
@@ -229,6 +230,8 @@ void drm_printk(const char *level, unsigned int category,
 	}								\
 })
 
+=======
+>>>>>>> BRANCH (4231b6 Linux 4.4.106)
 /**
  * Debug output.
  *
