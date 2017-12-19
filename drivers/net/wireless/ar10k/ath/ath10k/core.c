@@ -144,6 +144,10 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 			.board_size = QCA6174_BOARD_DATA_SZ,
 			.board_ext_size = QCA6174_BOARD_EXT_DATA_SZ,
 		},
+		.hw_ops = &qca6174_ops,
+		.hw_clk = qca6174_clk,
+		.target_cpu_freq = 176000000,
+ 		.decap_align_bytes = 4,
 	},
 	{
 		.id = QCA99X0_HW_2_0_DEV_VERSION,
@@ -1619,7 +1623,6 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode)
 			goto err;
 		}
 	}
-
 	status = ath10k_download_fw(ar, mode);
 	if (status)
 		goto err;
