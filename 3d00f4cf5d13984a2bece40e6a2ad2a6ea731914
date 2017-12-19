@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f26ede_85106ea2",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-12-19T15:07:45Z",
+      "side": 1,
+      "message": "this should not be in this patch",
+      "range": {
+        "startLine": 698,
+        "startChar": 2,
+        "endLine": 698,
+        "endChar": 29
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e872317_46edbee6",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-12-19T15:07:45Z",
+      "side": 1,
+      "message": "Please check whether this is related for this patch",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 24
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6f06f7f_533db96f",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-12-19T15:07:45Z",
+      "side": 1,
+      "message": "Please check whether this is related for this patch",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 19
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e11b91_40f2df93",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-12-19T15:07:45Z",
+      "side": 1,
+      "message": "Please check whether this is related for this patch",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 58
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16489cf8_8d12031d",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1196339
+      },
+      "writtenOn": "2017-12-19T15:07:45Z",
+      "side": 1,
+      "message": "Please check whether this is related for this patch",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 46
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
