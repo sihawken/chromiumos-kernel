@@ -22,6 +22,30 @@
       "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bedc1e3_eda08dec",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-19T21:50:43Z",
+      "side": 1,
+      "message": "Here are some performance numbers for the seconds_kernel_to_login metric, obtained through the platform_BootPerfServer test (all numbers are an average over 50 reboots):\n\nBaseline: 6.54s\nChange init scripts but no kernel changes: 6.58s\nChange init scripts and include kernel changes in this CL: 6.65s\n\n** change init scripts refers to the changes listed here: https://chromium-review.googlesource.com/c/chromiumos/platform2/+/472908\n\nLet me know if you would like to see raw data or more numbers (standard deviation, etc)",
+      "parentUuid": "d4f6b409_ce56e29f",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 41
+      },
+      "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
