@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a27eb4be_78e1f7bd",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-12-19T16:23:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9f26ede_85106ea2",
+      "range": {
+        "startLine": 698,
+        "startChar": 2,
+        "endLine": 698,
+        "endChar": 29
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e872317_46edbee6",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-19T15:07:45Z",
       "side": 1,
       "message": "Please check whether this is related for this patch",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 24
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b9cf70_8b72f433",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-12-19T16:23:12Z",
+      "side": 1,
+      "message": "both hw_ops and decap_align_bytes related and needed",
+      "parentUuid": "2e872317_46edbee6",
       "range": {
         "startLine": 701,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ff5cbf2f_9250ebf6",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-12-19T16:23:12Z",
+      "side": 1,
+      "message": "not needed - will be deleted",
+      "parentUuid": "b6f06f7f_533db96f",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 19
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30e11b91_40f2df93",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "92b10346_405e2c26",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-12-19T16:23:12Z",
+      "side": 1,
+      "message": "not needed - will be deleted",
+      "parentUuid": "30e11b91_40f2df93",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 58
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16489cf8_8d12031d",
         "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2017-12-19T15:07:45Z",
       "side": 1,
       "message": "Please check whether this is related for this patch",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 46
+      },
+      "revId": "3d00f4cf5d13984a2bece40e6a2ad2a6ea731914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d8f601f_677b0325",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1229845
+      },
+      "writtenOn": "2017-12-19T16:23:12Z",
+      "side": 1,
+      "message": "not needed - will be deleted",
+      "parentUuid": "16489cf8_8d12031d",
       "range": {
         "startLine": 397,
         "startChar": 0,
