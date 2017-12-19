@@ -1813,7 +1813,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
 	 * the device may at times not work immediately. Propagate
 	 * the error.
 	 */
+	printk(KERN_INFO "BC ieee80211_reconfig A2 -%d \n",__LINE__);
 	res = drv_start(local);
+	printk(KERN_INFO "BC ieee80211_reconfig A3 -%d \n",__LINE__);
 	if (res) {
 		if (suspended)
 			WARN(1, "Hardware became unavailable upon resume. This could be a software issue prior to suspend or a hardware issue.\n");
