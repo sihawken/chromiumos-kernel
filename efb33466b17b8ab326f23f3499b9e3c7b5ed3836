@@ -46,6 +46,30 @@
       "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06cea656_5a01afc7",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2017-12-19T21:53:40Z",
+      "side": 1,
+      "message": "Forgot to mention: since the symlink traversal code is already checked in, symlink blocking is enabled under \"Change init scripts but no kernel changes\", just not FIFO blocking.",
+      "parentUuid": "5bedc1e3_eda08dec",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 41
+      },
+      "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
