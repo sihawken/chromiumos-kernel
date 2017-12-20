@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab72f4f7_72a3088d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-12-20T23:58:04Z",
+      "side": 1,
+      "message": "You can have more than one gpio-keys?  I guess it makes sense...  It would add a bit of overhead (probe two devices instead of just having one), but it does seem slightly cleaner.  Funny, I wonder why we never did this before.  It was always such a pain in the A** dealing with the pinctrl in dts vs. dtsi...",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15da1201_c18d503b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-12-20T23:58:04Z",
+      "side": 1,
+      "message": "This is what we use elsewhere on rk3399, but I remember running into trouble with this on veyron and switched to KEY_RESERVED in \u003chttps://chromium-review.googlesource.com/292506\u003e.  I wonder if it\u0027s better to switch rk3399 to reserved too?",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
