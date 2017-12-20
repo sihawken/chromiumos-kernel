@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "af521bf2_8e1ca0a3",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-20T12:49:40Z",
+      "side": 1,
+      "message": "Oops, this comment went to the wrong place.",
+      "parentUuid": "093c0f06_3948482a",
+      "range": {
+        "startLine": 2063,
+        "startChar": 16,
+        "endLine": 2063,
+        "endChar": 20
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "358b8fbf_f4ca7369",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 3
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Yes, I think there is some value because that will tell us whether the PCI config space is accessible or not, and may also give some hints such as AER errors etc.",
       "parentUuid": "451dc920_85ea8fd0",
+      "range": {
+        "startLine": 2152,
+        "startChar": 3,
+        "endLine": 2152,
+        "endChar": 35
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9db725_ebaeede2",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-20T12:49:40Z",
+      "side": 1,
+      "message": "I meant, yes, I\u0027ll add this back :)",
+      "parentUuid": "11353edd_9a2ebcff",
       "range": {
         "startLine": 2152,
         "startChar": 3,
