@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7bebb6f0_19d8d22a",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-20T12:46:19Z",
+      "side": 1,
+      "message": "Yes, I confirm that iwl_trans_pcie is allocated only once per device.  \"trans\" stands for \"transport\", which in this case is the PCI device.",
+      "parentUuid": "76fe972b_47502f1a",
+      "range": {
+        "startLine": 2047,
+        "startChar": 12,
+        "endLine": 2047,
+        "endChar": 36
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd65692a_804961d3",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "writtenOn": "2017-12-14T13:41:05Z",
       "side": 1,
       "message": "I think there is a potential for a race. As I understand it, iwl_trans_pcie_rescan_wk() is scheduled by the driver asynchronously and independently. How does the workqueue function know that the device has not already been removed (for e.g. user may have unbind the PCI device ID, or the kernel may have called remove() due because some platforms may support hot uplug). So pdev may not be a valid pointer by the time workqueue function gets to execute. Do you agree?\n\nMay be:\n - The remove() function can clear the  iwl_trans_pcie_rescan-\u003edevice field if the device is removed.\n- The iwl_trans_pcie_rescan_wk() should check the value of iwl_trans_pcie_rescan-\u003edevice before trying to remove the device.\n- The access to iwl_trans_pcie_rescan-\u003edevice should be protected (can be accessed from workqueue function and the remove())?\n\nThis is only 1 idea, there may be other / better ideas to fix this.",
+      "range": {
+        "startLine": 2054,
+        "startChar": 1,
+        "endLine": 2054,
+        "endChar": 5
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f462ca_dcd2dae8",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-20T12:46:19Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right.  I tried a few things here, including using a devm action that was called on device removal (that Johannes suggested), but that didn\u0027t work well, because flushing the queue wouldn\u0027t work from inside it.\n\nBut I think I may actually be able to use pci_dev_get() to make sure the device can still be referenced when my work is called, and pci_dev_put() when the work is done with it.  What do you think?",
+      "parentUuid": "fd65692a_804961d3",
       "range": {
         "startLine": 2054,
         "startChar": 1,
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "Right! I should save the parent device before removing pdev.  I should also move the pci_stop_and_remove_bus_device_locked() inside the pci_lock/unlock I have here, so both are protected by the same lock.",
       "parentUuid": "dad20c20_fb20581e",
+      "range": {
+        "startLine": 2063,
+        "startChar": 16,
+        "endLine": 2063,
+        "endChar": 20
+      },
+      "revId": "6dde7fabc6889d051db548b32a4f82ce565b3172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093c0f06_3948482a",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2017-12-20T12:46:19Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll add it back. :)",
+      "parentUuid": "a793faab_5a8f38d7",
       "range": {
         "startLine": 2063,
         "startChar": 16,
