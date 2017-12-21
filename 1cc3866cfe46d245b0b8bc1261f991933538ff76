@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52264611_f1584576",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1109649
+      },
+      "writtenOn": "2017-12-21T20:59:26Z",
+      "side": 1,
+      "message": "nit: how about this?\ncheckout the \"denormalized\" (H~1) commit just before it",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "1cc3866cfe46d245b0b8bc1261f991933538ff76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
