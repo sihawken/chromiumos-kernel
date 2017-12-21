@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2bff8715_8786d160",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-21T23:31:38Z",
+      "side": 1,
+      "message": "I kinda dreamed this one up when derat@ was asking about making generic support for the pen-eject wakeup on Kevin, and I realized there was no way to independently control the BT wakeup and pen eject wakeup policies. This method also serves to separate those, so they can be controlled independently. (We don\u0027t end up needing to do that yet, since BT wake is still flaky enough that we never enabled it on Kevin. But we would need to do so if/when we do.)",
+      "parentUuid": "ab72f4f7_72a3088d",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15da1201_c18d503b",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-20T23:58:04Z",
       "side": 1,
       "message": "This is what we use elsewhere on rk3399, but I remember running into trouble with this on veyron and switched to KEY_RESERVED in \u003chttps://chromium-review.googlesource.com/292506\u003e.  I wonder if it\u0027s better to switch rk3399 to reserved too?",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38455a76_f5f104d2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-21T23:31:38Z",
+      "side": 1,
+      "message": "Perhaps. I\u0027m not sure I understand the details of the Chrome issues there yet, but I might read up on it.\n\nAlso (and +Ravi for this?), I\u0027m not sure this is causing problems with dark resume -- so far I\u0027ve only been able to successfully test this manually, but as I\u0027m trying to hack up our lucid-sleep / dark-resume test framework, I see that the tests think I\u0027m getting a \"full\" wakeup when this wakeup \"key\" device gets triggered. I\u0027m wondering whether maybe that\u0027s because the dark-resume implementation is trying to look for input devices to determine if we should be doing a \"dark\" or \"light\" resume? If so, then...I guess I need to not advertise an input device (and therefore an input event at wakeup).\n\nWhich means this approach won\u0027t work at all :(",
+      "parentUuid": "15da1201_c18d503b",
       "range": {
         "startLine": 185,
         "startChar": 16,
