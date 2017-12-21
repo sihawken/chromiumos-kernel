@@ -22,6 +22,30 @@
       "revId": "1cc3866cfe46d245b0b8bc1261f991933538ff76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84bb92b_abe20c32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-12-21T21:57:10Z",
+      "side": 1,
+      "message": "Thanks for catching this typo, however the oldest attempt at this is at least 3 years old (I213192d09f408a6fe), so now that we\u0027re getting so close I don\u0027t want to be begging people for these +2s and +1s again :-)",
+      "parentUuid": "52264611_f1584576",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "1cc3866cfe46d245b0b8bc1261f991933538ff76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
