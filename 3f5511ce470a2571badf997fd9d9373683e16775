@@ -93,6 +93,30 @@
       "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b942b83_862b3a4c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-12-21T23:48:04Z",
+      "side": 1,
+      "message": "Basically the KEY_WAKEUP was being seen by chrome as a real key.  ...and when Chrome sees a key, it hides the cursor.  ...so everytime the BT device had something to send to us the cursor would be hidden (on that machine BT events continued to be asserted even when the device was awake).\n\nIIRC in VT-2 it also was inserting a bogus character because the console was also seeing it as a character to try to insert...",
+      "parentUuid": "38455a76_f5f104d2",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
