@@ -117,6 +117,30 @@
       "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9be9618_102a3ecb",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-22T01:13:13Z",
+      "side": 1,
+      "message": "Thanks for the info.\n\nIt might actually be a feature, not a bug, if Chrome decides to hide the cursor; it\u0027s currently so confused that it decides to SHOW a cursor, even though it obviously shouldn\u0027t ;)\n\nI could test for the VT-2 bogus.\n\nAnyway, I need to see if this is really causing darkresume problems, since that would mean I can\u0027t use this approach at all, I think.",
+      "parentUuid": "8b942b83_862b3a4c",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
