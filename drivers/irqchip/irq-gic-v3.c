@@ -41,6 +41,37 @@ struct redist_region {
 	phys_addr_t		phys_base;
 };
 
+#define GICD_NR_REGS(reg, nr_irq)	(((nr_irq) - 32) >> \
+					 GICD_## reg ##_SHIFT)
+
+struct gic_dist_ctx {
+	u64			*irouter;
+	u32			*igroupr;
+	u32			*isenabler;
+	u32			*ispendr;
+	u32			*isactiver;
+	u32			*ipriorityr;
+	u32			*icfgr;
+	u32			*igrpmodr;
+	u32			*nsacr;
+	u32			ctlr;
+};
+
+struct gic_redist_ctx {
+	u64			propbaser;
+	u64			pendbaser;
+	u32			ipriorityr[8];
+	u32			ctlr;
+	u32			igroupr0;
+	u32			isenabler0;
+	u32			ispendr0;
+	u32			isactiver0;
+	u32			icfgr0;
+	u32			icfgr1;
+	u32			igrpmodr0;
+	u32			nsacr;
+};
+
 struct gic_chip_data {
 	struct fwnode_handle	*fwnode;
 	void __iomem		*dist_base;
@@ -51,6 +82,8 @@ struct gic_chip_data {
 	u32			nr_redist_regions;
 	unsigned int		irq_nr;
 	struct partition_desc	*ppi_descs[16];
+	struct gic_dist_ctx	*gicd_ctx;
+	struct gic_redist_ctx	*gicr_ctx;
 };
 
 static struct gic_chip_data gic_data __read_mostly;
@@ -123,13 +156,10 @@ static u64 __maybe_unused gic_read_iar(void)
 }
 #endif
 
-static void gic_enable_redist(bool enable)
+static void gic_enable_redist_base(void __iomem *rbase, bool enable)
 {
-	void __iomem *rbase;
 	u32 count = 1000000;	/* 1s! */
 	u32 val;
-
-	rbase = gic_data_rdist_rd_base();
 
 	val = readl_relaxed(rbase + GICR_WAKER);
 	if (enable)
@@ -155,6 +185,11 @@ static void gic_enable_redist(bool enable)
 	if (!count)
 		pr_err_ratelimited("redistributor failed to %s...\n",
 				   enable ? "wakeup" : "sleep");
+}
+
+static void gic_enable_redist(bool enable)
+{
+	gic_enable_redist_base(gic_data_rdist_rd_base(), enable);
 }
 
 /*
@@ -667,6 +702,125 @@ static int gic_set_affinity(struct irq_data *d, const struct cpumask *mask_val,
 #define gic_smp_init()		do { } while(0)
 #endif
 
+static int gic_suspend(void)
+{
+	struct gic_dist_ctx *gicd_ctx = gic_data.gicd_ctx;
+	struct gic_redist_ctx *gicr_ctx = gic_data.gicr_ctx;
+	void __iomem *base;
+	int irq_nr = gic_data.irq_nr;
+	u32 val;
+	int i;
+
+	base = gic_data_rdist_rd_base();
+	for (i = 0; i < num_possible_cpus(); i++, base += GIC_V3_REDIST_SIZE,
+			gicr_ctx++) {
+		gic_do_wait_for_rwp(base);
+
+		gicr_ctx->ctlr = readl_relaxed(base + GICR_CTLR);
+		gicr_ctx->propbaser = readq_relaxed(base + GICR_PROPBASER);
+		gicr_ctx->pendbaser = readq_relaxed(base + GICR_PENDBASER);
+		gicr_ctx->igroupr0 = readl_relaxed(base + (1<<16) + GICR_IGROUPR0);
+		gicr_ctx->isenabler0 = readl_relaxed(base + (1<<16) + GICR_ISENABLER0);
+		gicr_ctx->ispendr0 = readl_relaxed(base + (1<<16) + GICR_ISPENDR0);
+		gicr_ctx->isactiver0 = readl_relaxed(base + (1<<16) + GICR_ISACTIVER0);
+		__ioread32_copy(gicr_ctx->ipriorityr, base + (1<<16) + GICR_IPRIORITYR0,
+				8);
+		gicr_ctx->icfgr0 = readl_relaxed(base + (1<<16) + GICR_ICFGR0);
+		gicr_ctx->icfgr1 = readl_relaxed(base + (1<<16) + GICR_ICFGR0 +
+				sizeof(u32));
+		gicr_ctx->igrpmodr0 = readl_relaxed(base + (1<<16) + GICR_IGRPMODR0);
+		gicr_ctx->nsacr = readl_relaxed(base + (1<<16) + GICR_NSACR);
+	}
+
+	its_save_disable();
+
+	base = gic_data.dist_base;
+	__ioread64_copy(gicd_ctx->irouter, base + GICD_IROUTER + (32 >>
+			GICD_IROUTER_SHIFT) * 8,
+			GICD_NR_REGS(IROUTER, irq_nr));
+	__ioread32_copy(gicd_ctx->igroupr, base + GICD_IGROUPR + (32 >>
+				GICD_IGROUPR_SHIFT) * 4,
+			GICD_NR_REGS(IGROUPR, irq_nr));
+	__ioread32_copy(gicd_ctx->isenabler, base + GICD_ISENABLER + (32 >>
+				GICD_ISENABLER_SHIFT) * 4,
+			GICD_NR_REGS(ISENABLER, irq_nr));
+	__ioread32_copy(gicd_ctx->ispendr, base + GICD_ISPENDR + (32 >>
+				GICD_ISPENDR_SHIFT) * 4,
+			GICD_NR_REGS(ISPENDR, irq_nr));
+	__ioread32_copy(gicd_ctx->isactiver, base + GICD_ISACTIVER + (32 >>
+				GICD_ISACTIVER_SHIFT) * 4,
+			GICD_NR_REGS(ISACTIVER, irq_nr));
+	__ioread32_copy(gicd_ctx->icfgr, base + GICD_ICFGR + (32 >>
+				GICD_ICFGR_SHIFT) * 4,
+			GICD_NR_REGS(ICFGR, irq_nr));
+	__ioread32_copy(gicd_ctx->igrpmodr, base + GICD_IGRPMODR + (32 >>
+				GICD_IGRPMODR_SHIFT) * 4,
+			GICD_NR_REGS(IGRPMODR, irq_nr));
+	__ioread32_copy(gicd_ctx->nsacr, base + GICD_NSACR + (32 >>
+				GICD_NSACR_SHIFT) * 4,
+			GICD_NR_REGS(NSACR, irq_nr));
+	gicd_ctx->ctlr = readl_relaxed(base + GICD_CTLR);
+
+	return 0;
+}
+
+static void gic_resume(void)
+{
+	struct gic_dist_ctx *gicd_ctx = gic_data.gicd_ctx;
+	struct gic_redist_ctx *gicr_ctx = gic_data.gicr_ctx;
+	void __iomem *base;
+	int irq_nr = gic_data.irq_nr;
+	u32 val;
+	int i;
+
+	base = gic_data.dist_base;
+	gic_dist_wait_for_rwp();
+
+	__iowrite64_copy(base + GICD_IROUTER + (32 >> GICD_IROUTER_SHIFT) * 8, gicd_ctx->irouter,
+			 GICD_NR_REGS(IROUTER, irq_nr));
+	__iowrite32_copy(base + GICD_IGROUPR + (32 >> GICD_IGROUPR_SHIFT) * 4, gicd_ctx->igroupr,
+			 GICD_NR_REGS(IGROUPR, irq_nr));
+	__iowrite32_copy(base + GICD_ISENABLER + (32 >> GICD_ISENABLER_SHIFT) * 4, gicd_ctx->isenabler,
+			 GICD_NR_REGS(ISENABLER, irq_nr));
+	__iowrite32_copy(base + GICD_ISPENDR + (32 >> GICD_ISPENDR_SHIFT) * 4, gicd_ctx->ispendr,
+			 GICD_NR_REGS(ISPENDR, irq_nr));
+	__iowrite32_copy(base + GICD_ISACTIVER + (32 >> GICD_ISACTIVER_SHIFT) * 4, gicd_ctx->isactiver,
+			 GICD_NR_REGS(ISACTIVER, irq_nr));
+	__iowrite32_copy(base + GICD_ICFGR + (32 >> GICD_ICFGR_SHIFT) * 4, gicd_ctx->icfgr,
+			 GICD_NR_REGS(ICFGR, irq_nr));
+	__iowrite32_copy(base + GICD_IGRPMODR + (32 >> GICD_IGRPMODR_SHIFT) * 4, gicd_ctx->igrpmodr,
+			 GICD_NR_REGS(IGRPMODR, irq_nr));
+	__iowrite32_copy(base + GICD_NSACR + (32 >> GICD_NSACR_SHIFT) * 4, gicd_ctx->nsacr,
+			 GICD_NR_REGS(NSACR, irq_nr));
+	writel_relaxed(gicd_ctx->ctlr, base + GICD_CTLR);
+	gic_dist_wait_for_rwp();
+
+	its_restore_enable();
+
+	base = gic_data_rdist_rd_base();
+	for (i = 0; i < num_possible_cpus(); i++, base += GIC_V3_REDIST_SIZE,
+			gicr_ctx++) {
+		writel_relaxed(gicr_ctx->ctlr & ~(GICR_CTLR_ENABLE_LPIS),
+				base + GICR_CTLR);
+		gic_do_wait_for_rwp(base);
+		writeq_relaxed(gicr_ctx->propbaser, base + GICR_PROPBASER);
+		writeq_relaxed(gicr_ctx->pendbaser, base + GICR_PENDBASER);
+		writel_relaxed(gicr_ctx->igroupr0, base + (1<<16) + GICR_IGROUPR0);
+		writel_relaxed(gicr_ctx->isenabler0, base + (1<<16) + GICR_ISENABLER0);
+		writel_relaxed(gicr_ctx->ispendr0, base + (1<<16) + GICR_ISPENDR0);
+		writel_relaxed(gicr_ctx->isactiver0, base + (1<<16) + GICR_ISACTIVER0);
+		__iowrite32_copy(base + (1<<16) + GICR_IPRIORITYR0, gicr_ctx->ipriorityr,
+				8);
+		writel_relaxed(gicr_ctx->icfgr0, base + (1<<16) + GICR_ICFGR0);
+		writel_relaxed(gicr_ctx->icfgr1, base + (1<<16) + GICR_ICFGR0 +
+				sizeof(u32));
+		writel_relaxed(gicr_ctx->igrpmodr0, base + (1<<16) + GICR_IGRPMODR0);
+		writel_relaxed(gicr_ctx->nsacr, base + (1<<16) + GICR_NSACR);
+		writel_relaxed(gicr_ctx->ctlr, base + GICR_CTLR);
+		gic_do_wait_for_rwp(base);
+	}
+}
+
 #ifdef CONFIG_CPU_PM
 static int gic_cpu_pm_notifier(struct notifier_block *self,
 			       unsigned long cmd, void *v)
@@ -677,6 +831,10 @@ static int gic_cpu_pm_notifier(struct notifier_block *self,
 	} else if (cmd == CPU_PM_ENTER) {
 		gic_write_grpen1(0);
 		gic_enable_redist(false);
+	} else if (cmd == CPU_SYSTEM_PM_EXIT && gic_data.gicd_ctx) {
+		gic_resume();
+	} else if (cmd == CPU_SYSTEM_PM_ENTER && gic_data.gicd_ctx) {
+		gic_suspend();
 	}
 	return NOTIFY_OK;
 }
@@ -889,11 +1047,103 @@ static void gicv3_enable_quirks(void)
 #endif
 }
 
+static int gic_populate_ctx(struct gic_dist_ctx *gicd_ctx, int nr_irqs)
+{
+	u64 *irouter;
+	u32 *igroupr, *isenabler, *ispendr, *isactiver, *ipriorityr, *icfgr,
+	    *igrpmodr, *nsacr;
+	int err = 0;
+
+	irouter = kzalloc(sizeof(*irouter) * GICD_NR_REGS(IROUTER, nr_irqs),
+			  GFP_KERNEL);
+	if (IS_ERR(irouter))
+		return PTR_ERR(irouter);
+	igroupr = kzalloc(sizeof(*igroupr) * GICD_NR_REGS(IGROUPR, nr_irqs),
+			  GFP_KERNEL);
+	if (IS_ERR(igroupr)) {
+		err = PTR_ERR(igroupr);
+		goto out_irouter;
+	}
+	isenabler = kzalloc(sizeof(*isenabler) *
+			    GICD_NR_REGS(ISENABLER, nr_irqs), GFP_KERNEL);
+	if (IS_ERR(isenabler)) {
+		err = PTR_ERR(isenabler);
+		goto out_igroupr;
+	}
+	ispendr = kzalloc(sizeof(*ispendr) * GICD_NR_REGS(ISPENDR, nr_irqs),
+			  GFP_KERNEL);
+	if (IS_ERR(ispendr)) {
+		err = PTR_ERR(ispendr);
+		goto out_isenabler;
+	}
+	isactiver = kzalloc(sizeof(*isactiver) *
+			    GICD_NR_REGS(ISACTIVER, nr_irqs), GFP_KERNEL);
+	if (IS_ERR(isactiver)) {
+		err = PTR_ERR(isactiver);
+		goto out_ispendr;
+	}
+	ipriorityr = kzalloc(sizeof(*ipriorityr) *
+			     GICD_NR_REGS(IPRIORITYR, nr_irqs), GFP_KERNEL);
+	if (IS_ERR(ipriorityr)) {
+		err = PTR_ERR(ipriorityr);
+		goto out_isactiver;
+	}
+	icfgr = kzalloc(sizeof(*icfgr) * GICD_NR_REGS(ICFGR, nr_irqs),
+			GFP_KERNEL);
+	if (IS_ERR(icfgr)) {
+		err = PTR_ERR(icfgr);
+		goto out_ipriorityr;
+	}
+	igrpmodr = kzalloc(sizeof(*igrpmodr) * GICD_NR_REGS(IGRPMODR, nr_irqs),
+			   GFP_KERNEL);
+	if (IS_ERR(igrpmodr)) {
+		err = PTR_ERR(igrpmodr);
+		goto out_icfgr;
+	}
+	nsacr = kzalloc(sizeof(*nsacr) * GICD_NR_REGS(NSACR, nr_irqs),
+			GFP_KERNEL);
+	if (IS_ERR(nsacr)) {
+		err = PTR_ERR(nsacr);
+		goto out_igrpmodr;
+	}
+
+	gicd_ctx->irouter = irouter;
+	gicd_ctx->igroupr = igroupr;
+	gicd_ctx->isenabler = isenabler;
+	gicd_ctx->ispendr = ispendr;
+	gicd_ctx->isactiver = isactiver;
+	gicd_ctx->ipriorityr = ipriorityr;
+	gicd_ctx->icfgr = icfgr;
+	gicd_ctx->igrpmodr = igrpmodr;
+	gicd_ctx->nsacr = nsacr;
+	return 0;
+
+out_irouter:
+	kfree(irouter);
+out_igroupr:
+	kfree(igroupr);
+out_isenabler:
+	kfree(isenabler);
+out_ispendr:
+	kfree(ispendr);
+out_isactiver:
+	kfree(isactiver);
+out_ipriorityr:
+	kfree(ipriorityr);
+out_icfgr:
+	kfree(icfgr);
+out_igrpmodr:
+	kfree(igrpmodr);
+	return err;
+}
+
 static int __init gic_init_bases(void __iomem *dist_base,
 				 struct redist_region *rdist_regs,
 				 u32 nr_redist_regions,
 				 u64 redist_stride,
-				 struct fwnode_handle *handle)
+				 struct fwnode_handle *handle,
+				 struct gic_dist_ctx *gicd_ctx,
+				 struct gic_redist_ctx * gicr_ctx)
 {
 	struct device_node *node;
 	u32 typer;
@@ -911,6 +1161,8 @@ static int __init gic_init_bases(void __iomem *dist_base,
 	gic_data.redist_regions = rdist_regs;
 	gic_data.nr_redist_regions = nr_redist_regions;
 	gic_data.redist_stride = redist_stride;
+	gic_data.gicd_ctx = gicd_ctx;
+	gic_data.gicr_ctx = gicr_ctx;
 
 	gicv3_enable_quirks();
 
@@ -932,6 +1184,12 @@ static int __init gic_init_bases(void __iomem *dist_base,
 	if (WARN_ON(!gic_data.domain) || WARN_ON(!gic_data.rdists.rdist)) {
 		err = -ENOMEM;
 		goto out_free;
+	}
+
+	if (gicd_ctx) {
+		err = gic_populate_ctx(gicd_ctx, gic_irqs);
+		if (err)
+			goto out_free;
 	}
 
 	set_handle_irq(gic_handle_irq);
@@ -1082,6 +1340,8 @@ static int __init gic_of_init(struct device_node *node, struct device_node *pare
 {
 	void __iomem *dist_base;
 	struct redist_region *rdist_regs;
+	struct gic_dist_ctx *gicd_ctx = NULL;
+	struct gic_redist_ctx *gicr_ctx = NULL;
 	u64 redist_stride;
 	u32 nr_redist_regions;
 	int err, i;
@@ -1127,14 +1387,32 @@ static int __init gic_of_init(struct device_node *node, struct device_node *pare
 	if (of_property_read_u64(node, "redistributor-stride", &redist_stride))
 		redist_stride = 0;
 
+	if (of_property_read_bool(node, "save-suspend-state")) {
+		gicd_ctx = kzalloc(sizeof(*gicd_ctx), GFP_KERNEL);
+		if (IS_ERR(gicd_ctx)) {
+			err = PTR_ERR(gicd_ctx);
+			goto out_unmap_rdist;
+		}
+
+		gicr_ctx = kzalloc(sizeof(*gicr_ctx) * num_possible_cpus(),
+				   GFP_KERNEL);
+		if (IS_ERR(gicr_ctx)) {
+			err = PTR_ERR(gicr_ctx);
+			goto out_free_gicd_ctx;
+		}
+	}
+
 	err = gic_init_bases(dist_base, rdist_regs, nr_redist_regions,
-			     redist_stride, &node->fwnode);
+			     redist_stride, &node->fwnode, gicd_ctx, gicr_ctx);
 	if (err)
-		goto out_unmap_rdist;
+		goto out_free_gicr_ctx;
 
 	gic_populate_ppi_partitions(node);
 	return 0;
-
+out_free_gicr_ctx:
+	kfree(gicr_ctx);
+out_free_gicd_ctx:
+	kfree(gicd_ctx);
 out_unmap_rdist:
 	for (i = 0; i < nr_redist_regions; i++)
 		if (rdist_regs[i].redist_base)
