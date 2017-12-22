@@ -12840,6 +12840,7 @@ static void intel_atomic_wait_for_vblanks(struct drm_device *dev,
 					  unsigned crtc_mask)
 {
 	unsigned last_vblank_count[I915_MAX_PIPES];
+	u32 last_hw_count;
 	enum pipe pipe;
 	int ret;
 
@@ -12859,6 +12860,7 @@ static void intel_atomic_wait_for_vblanks(struct drm_device *dev,
 			continue;
 		}
 
+		last_hw_count = I915_READ(PIPE_FRMCOUNT_G4X(pipe));
 		last_vblank_count[pipe] = drm_crtc_vblank_count(&crtc->base);
 	}
 
@@ -12875,7 +12877,13 @@ static void intel_atomic_wait_for_vblanks(struct drm_device *dev,
 					drm_crtc_vblank_count(&crtc->base),
 				msecs_to_jiffies(50));
 
-		WARN(!lret, "pipe %c vblank wait timed out\n", pipe_name(pipe));
+		WARN(!lret, "pipe %c vblank wait timed out. Last_hw_count=%u,"
+			  "current_hw_count=%u,local_sw_count=%u,master_sw_count=%u \n",
+			  pipe_name(pipe),
+			  last_hw_count,
+			  I915_READ(PIPE_FRMCOUNT_G4X(pipe)),
+			  last_vblank_count[pipe],
+			  drm_crtc_vblank_count(&crtc->base));
 
 		drm_crtc_vblank_put(&crtc->base);
 	}
