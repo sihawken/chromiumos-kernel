@@ -141,6 +141,30 @@
       "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015b5d2a_10728a54",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-22T19:47:14Z",
+      "side": 1,
+      "message": "\u003e I could test for the VT-2 bogus.\n\nConfirmed that\u0027s still a problem. Switched to KEY_RESERVED, along with the Wake-on-BT one.\n\nFor WoWLAN, this generally doesn\u0027t actually fire while in S0, but it can fire a time or two immediately after a WoWLAN resume. So still best not to do this.\n\nStill need to figure out darkresume stuff.",
+      "parentUuid": "d9be9618_102a3ecb",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 29
+      },
+      "revId": "3f5511ce470a2571badf997fd9d9373683e16775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
