@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aeae4cb_71e16dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-23T02:07:43Z",
+      "side": 1,
+      "message": "If this is BACKPORT, you need to describe what changed below. (You can put it above the BUG\u003d.) Again, refer to the developer documentation I\u0027ve pointed you at, where it talks about this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8a375bc_2791d7ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-23T02:07:43Z",
+      "side": 1,
+      "message": "You need a \u0027b:\u0027 prefix. Otherwise this points at the public crbug.com tracker, which isn\u0027t correct in this case.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89989b86_c3cd5dd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-23T02:07:43Z",
+      "side": 1,
+      "message": "That\u0027s just a tad optimistic :) see bug",
+      "range": {
+        "startLine": 38,
+        "startChar": 58,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5ea14c_5e58da70",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-23T02:07:43Z",
+      "side": 1,
+      "message": "Where\u0027d this all come from? I don\u0027t see that in the upstream commit.",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 22
+      },
+      "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
