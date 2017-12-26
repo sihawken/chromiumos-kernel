@@ -670,6 +670,9 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 		return ret;
 	}
 
+	/* for rainier panel hack */
+	dp->link_train.link_rate = DP_LINK_BW_2_7;
+
 	if ((dp->link_train.link_rate != DP_LINK_BW_1_62) &&
 	    (dp->link_train.link_rate != DP_LINK_BW_2_7) &&
 	    (dp->link_train.link_rate != DP_LINK_BW_5_4)) {
