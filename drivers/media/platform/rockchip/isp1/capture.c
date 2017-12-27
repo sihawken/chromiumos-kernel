@@ -577,6 +577,7 @@ static struct stream_config rkisp1_mp_stream_config = {
 		.y_offs_cnt_init = CIF_MI_MP_Y_OFFS_CNT_INIT,
 		.cb_offs_cnt_init = CIF_MI_MP_CB_OFFS_CNT_INIT,
 		.cr_offs_cnt_init = CIF_MI_MP_CR_OFFS_CNT_INIT,
+		.y_base_ad_shd = CIF_MI_MP_Y_BASE_AD_SHD,
 	},
 };
 
@@ -632,6 +633,7 @@ static struct stream_config rkisp1_sp_stream_config = {
 		.y_offs_cnt_init = CIF_MI_SP_Y_OFFS_CNT_INIT,
 		.cb_offs_cnt_init = CIF_MI_SP_CB_OFFS_CNT_INIT,
 		.cr_offs_cnt_init = CIF_MI_SP_CR_OFFS_CNT_INIT,
+		.y_base_ad_shd = CIF_MI_SP_Y_BASE_AD_SHD,
 	},
 };
 
@@ -1752,4 +1754,18 @@ void rkisp1_mi_isr(struct rkisp1_stream *stream)
 	} else {
 		mi_frame_end(stream);
 	}
+}
+
+void rkisp1_buffer_flip(struct rkisp1_stream *stream)
+{
+	void __iomem *base = stream->ispdev->base_addr;
+	u32 y_shd = readl(base + stream->config->mi.y_base_ad_shd);
+	u32 y_init = readl(base + stream->config->mi.y_base_ad_init);
+
+	/* the second stream starting */
+	if (y_shd != y_init || !stream->next_buf)
+		return;
+
+	if (stream->next_buf->buff_addr[RKISP1_PLANE_Y] == y_shd)
+		mi_frame_end(stream);
 }

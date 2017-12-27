@@ -1154,6 +1154,9 @@ void rkisp1_isp_isr(unsigned int isp_mis, struct rkisp1_device *dev)
 		if (isp_mis_tmp & CIF_ISP_V_START)
 			v4l2_err(&dev->v4l2_dev, "isp icr v_statr err: 0x%x\n",
 				 isp_mis_tmp);
+
+		rkisp1_buffer_flip(&dev->stream[RKISP1_STREAM_SP]);
+		rkisp1_buffer_flip(&dev->stream[RKISP1_STREAM_MP]);
 	}
 
 	if ((isp_mis & CIF_ISP_PIC_SIZE_ERROR)) {

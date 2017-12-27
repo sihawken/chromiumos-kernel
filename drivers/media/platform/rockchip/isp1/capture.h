@@ -132,6 +132,7 @@ struct stream_config {
 		u32 y_offs_cnt_init;
 		u32 cb_offs_cnt_init;
 		u32 cr_offs_cnt_init;
+		u32 y_base_ad_shd;
 	} mi;
 };
 
@@ -190,5 +191,7 @@ void rkisp1_unregister_stream_vdevs(struct rkisp1_device *dev);
 int rkisp1_register_stream_vdevs(struct rkisp1_device *dev);
 void rkisp1_mi_isr(struct rkisp1_stream *stream);
 void rkisp1_stream_init(struct rkisp1_device *dev, u32 id);
+
+void rkisp1_buffer_flip(struct rkisp1_stream *stream);
 
 #endif /* _RKISP1_PATH_VIDEO_H */
