@@ -229,7 +229,8 @@ static int rkisp1_config_isp(struct rkisp1_device *dev)
 
 	/* interrupt mask */
 	irq_mask |= CIF_ISP_FRAME | CIF_ISP_V_START | CIF_ISP_PIC_SIZE_ERROR |
-		    CIF_ISP_FRAME_IN;
+		    CIF_ISP_FRAME_IN | CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN |
+		    CIF_ISP_EXP_END | CIF_ISP_HIST_MEASURE_RDY ;
 	writel(irq_mask, base + CIF_ISP_IMSC);
 
 	if (out_fmt->fmt_type == FMT_BAYER)
@@ -981,6 +982,7 @@ riksp1_isp_queue_event_sof(struct rkisp1_isp_subdev *isp)
 		.u.frame_sync.frame_sequence =
 			atomic_inc_return(&isp->frm_sync_seq) - 1,
 	};
+
 	v4l2_event_queue(isp->sd.devnode, &event);
 }
 
@@ -1181,20 +1183,15 @@ void rkisp1_isp_isr(unsigned int isp_mis, struct rkisp1_device *dev)
 
 	/* frame was completely put out */
 	if (isp_mis & CIF_ISP_FRAME) {
-		u32 isp_ris = 0;
 		/* Clear Frame In (ISP) */
 		writel(CIF_ISP_FRAME, base + CIF_ISP_ICR);
 		isp_mis_tmp = readl(base + CIF_ISP_MIS);
 		if (isp_mis_tmp & CIF_ISP_FRAME)
 			v4l2_err(&dev->v4l2_dev,
 				 "isp icr frame end err: 0x%x\n", isp_mis_tmp);
-
-		isp_ris = readl(base + CIF_ISP_RIS);
-		if (isp_ris & (CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN |
-				CIF_ISP_EXP_END | CIF_ISP_HIST_MEASURE_RDY))
-			rkisp1_stats_isr(&dev->stats_vdev, isp_ris);
 	}
 
+	rkisp1_stats_isr(&dev->stats_vdev, isp_mis);
 	/*
 	 * Then update changed configs. Some of them involve
 	 * lot of register writes. Do those only one per frame.

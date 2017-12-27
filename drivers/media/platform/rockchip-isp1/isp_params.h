@@ -57,6 +57,8 @@ struct rkisp1_isp_params_vdev {
 
 	enum v4l2_quantization quantization;
 	enum rkisp1_fmt_raw_pat_type raw_type;
+	unsigned int cur_3a_meas_mod;
+	unsigned int cur_3a_meas_mod_tmp;
 };
 
 /* config params before ISP streaming */
@@ -73,4 +75,5 @@ void rkisp1_unregister_params_vdev(struct rkisp1_isp_params_vdev *params_vdev);
 
 void rkisp1_params_isr(struct rkisp1_isp_params_vdev *params_vdev, u32 isp_mis);
 
+unsigned int rkisp1_params_get_cur_3a_module(struct rkisp1_isp_params_vdev *params_vdev);
 #endif /* _RKISP1_ISP_H */

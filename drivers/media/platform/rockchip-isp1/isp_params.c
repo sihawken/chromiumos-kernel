@@ -436,6 +436,8 @@ static void ctk_enable(struct rkisp1_isp_params_vdev *params_vdev, bool en)
 static void awb_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 			    const struct cifisp_awb_meas_config *arg)
 {
+	u32 reg_val = 0;
+
 	/* based on the mode,configure the awb module */
 	if (arg->awb_mode == CIFISP_AWB_MODE_YCBCR) {
 		/* Reference Cb and Cr */
@@ -450,6 +452,13 @@ static void awb_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 				 arg->min_c, CIF_ISP_AWB_THRESH);
 	}
 
+	reg_val = rkisp1_ioread32(params_vdev, CIF_ISP_AWB_PROP);
+	if (arg->enable_ymax_cmp)
+		reg_val |= CIF_ISP_AWB_YMAX_CMP_EN;
+	else
+		reg_val &= ~CIF_ISP_AWB_YMAX_CMP_EN;
+	rkisp1_iowrite32(params_vdev, reg_val, CIF_ISP_AWB_PROP);
+
 	/* window offset */
 	rkisp1_iowrite32(params_vdev,
 			 arg->awb_wnd.v_offs, CIF_ISP_AWB_WND_V_OFFS);
@@ -460,6 +469,7 @@ static void awb_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 			 arg->awb_wnd.v_size, CIF_ISP_AWB_WND_V_SIZE);
 	rkisp1_iowrite32(params_vdev,
 			 arg->awb_wnd.h_size, CIF_ISP_AWB_WND_H_SIZE);
+
 	/* Number of frames */
 	rkisp1_iowrite32(params_vdev,
 			 arg->frames, CIF_ISP_AWB_FRAMES);
@@ -1079,10 +1089,13 @@ void __isp_isr_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 			awb_meas_config(params_vdev,
 					&new_params->meas.awb_meas_config);
 
-		if (module_en_update & CIFISP_MODULE_AWB)
+		if (module_en_update & CIFISP_MODULE_AWB) {
 			awb_meas_enable(params_vdev,
 					&new_params->meas.awb_meas_config,
 					!!(module_ens & CIFISP_MODULE_AWB));
+
+			params_vdev->cur_3a_meas_mod |= (module_ens & CIFISP_MODULE_AWB);
+		}
 	}
 
 	if ((module_en_update & CIFISP_MODULE_AFC) ||
@@ -1100,6 +1113,8 @@ void __isp_isr_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 				isp_param_clear_bits(params_vdev,
 						     CIF_ISP_AFM_CTRL,
 						     CIF_ISP_AFM_ENA);
+
+			params_vdev->cur_3a_meas_mod |= (module_ens & CIFISP_MODULE_AFC);
 		}
 	}
 
@@ -1109,10 +1124,14 @@ void __isp_isr_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 		if ((module_cfg_update & CIFISP_MODULE_HST))
 			hst_config(params_vdev, &new_params->meas.hst_config);
 
-		if (module_en_update & CIFISP_MODULE_HST)
+		if (module_en_update & CIFISP_MODULE_HST) {
 			hst_enable(params_vdev,
 				   &new_params->meas.hst_config,
 				   !!(module_ens & CIFISP_MODULE_HST));
+
+			params_vdev->cur_3a_meas_mod |= (module_ens & CIFISP_MODULE_HST);
+		}
+
 	}
 
 	if ((module_en_update & CIFISP_MODULE_AEC) ||
@@ -1130,6 +1149,8 @@ void __isp_isr_meas_config(struct rkisp1_isp_params_vdev *params_vdev,
 				isp_param_clear_bits(params_vdev,
 						     CIF_ISP_EXP_CTRL,
 						     CIF_ISP_EXP_ENA);
+
+			params_vdev->cur_3a_meas_mod |= (module_ens & CIFISP_MODULE_AEC);
 		}
 	}
 }
@@ -1159,6 +1180,7 @@ void rkisp1_params_isr(struct rkisp1_isp_params_vdev *params_vdev, u32 isp_mis)
 	if (isp_mis & CIF_ISP_FRAME) {
 		__isp_isr_other_config(params_vdev, new_params);
 		__isp_isr_meas_config(params_vdev, new_params);
+		params_vdev->cur_params = *new_params;
 		spin_lock(&params_vdev->config_lock);
 		list_del(&cur_buf->queue);
 		spin_unlock(&params_vdev->config_lock);
@@ -1276,6 +1298,16 @@ void rkisp1_params_disable_isp(struct rkisp1_isp_params_vdev *params_vdev)
 	ie_enable(params_vdev, false);
 	isp_param_clear_bits(params_vdev, CIF_ISP_DPF_MODE,
 			     CIF_ISP_DPF_MODE_EN);
+}
+
+unsigned int rkisp1_params_get_cur_3a_module(struct rkisp1_isp_params_vdev *params_vdev)
+{
+	unsigned int cur_3a_mod = params_vdev->cur_3a_meas_mod;
+
+	return cur_3a_mod & (CIFISP_MODULE_AWB |
+				CIFISP_MODULE_AFC |
+				CIFISP_MODULE_AEC |
+				CIFISP_MODULE_HST);
 }
 
 static int rkisp1_params_enum_fmt_meta_out(struct file *file, void *priv,

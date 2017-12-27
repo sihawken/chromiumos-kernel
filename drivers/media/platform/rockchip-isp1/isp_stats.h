@@ -50,8 +50,9 @@ struct rkisp1_isp_readout_work {
 	struct rkisp1_isp_stats_vdev *stats_vdev;
 
 	unsigned int frame_id;
-	unsigned int isp_ris;
+	unsigned int isp_mis;
 	enum rkisp1_isp_readout_cmd readout;
+	unsigned int cur_readout_meas;
 	struct vb2_buffer *vb;
 };
 

@@ -322,6 +322,9 @@ rkisp1_stats_send_measurement(struct rkisp1_isp_stats_vdev *stats_vdev,
 	unsigned int cur_frame_id = -1;
 	struct rkisp1_stat_buffer *cur_stat_buf;
 	struct rkisp1_buffer *cur_buf = NULL;
+	struct rkisp1_isp_params_vdev *params_vdev = &stats_vdev->dev->params_vdev;
+	unsigned int *module_mask = &params_vdev->cur_3a_meas_mod_tmp;
+	unsigned int reaout_module = meas_work->cur_readout_meas;
 
 	spin_lock_irqsave(&stats_vdev->irq_lock, lock_flags);
 	cur_frame_id = atomic_read(&stats_vdev->dev->isp_sdev.frm_sync_seq) - 1;
@@ -335,7 +338,6 @@ rkisp1_stats_send_measurement(struct rkisp1_isp_stats_vdev *stats_vdev,
 	if (!list_empty(&stats_vdev->stat)) {
 		cur_buf = list_first_entry(&stats_vdev->stat,
 					   struct rkisp1_buffer, queue);
-		list_del(&cur_buf->queue);
 	}
 	spin_unlock_irqrestore(&stats_vdev->irq_lock, lock_flags);
 
@@ -343,34 +345,59 @@ rkisp1_stats_send_measurement(struct rkisp1_isp_stats_vdev *stats_vdev,
 		return;
 
 	cur_stat_buf =
-		(struct rkisp1_stat_buffer *)(cur_buf->vaddr[0]);
+			(struct rkisp1_stat_buffer *)(cur_buf->vaddr[0]);
 
-	if (meas_work->isp_ris & CIF_ISP_AWB_DONE) {
-		rkisp1_stats_get_awb_meas(stats_vdev, cur_stat_buf);
-		cur_stat_buf->meas_type |= CIFISP_STAT_AWB;
+	if (reaout_module & CIFISP_MODULE_AWB) {
+		if (meas_work->isp_mis & CIF_ISP_AWB_DONE) {
+			rkisp1_stats_get_awb_meas(stats_vdev, cur_stat_buf);
+			cur_stat_buf->meas_type |= CIFISP_STAT_AWB;
+			spin_lock_irqsave(&stats_vdev->irq_lock, lock_flags);
+			*module_mask &= ~CIFISP_MODULE_AWB;
+			spin_unlock_irqrestore(&stats_vdev->irq_lock, lock_flags);
+		}
 	}
 
-	if (meas_work->isp_ris & CIF_ISP_AFM_FIN) {
-		rkisp1_stats_get_afc_meas(stats_vdev, cur_stat_buf);
-		cur_stat_buf->meas_type |= CIFISP_STAT_AFM_FIN;
+	if (reaout_module & CIFISP_MODULE_AFC) {
+		if (meas_work->isp_mis & CIF_ISP_AFM_FIN) {
+			rkisp1_stats_get_afc_meas(stats_vdev, cur_stat_buf);
+			cur_stat_buf->meas_type |= CIFISP_STAT_AFM_FIN;
+			spin_lock_irqsave(&stats_vdev->irq_lock, lock_flags);
+			*module_mask &= ~CIFISP_MODULE_AFC;
+			spin_unlock_irqrestore(&stats_vdev->irq_lock, lock_flags);
+		}
 	}
 
-	if (meas_work->isp_ris & CIF_ISP_EXP_END) {
-		rkisp1_stats_get_aec_meas(stats_vdev, cur_stat_buf);
-		rkisp1_stats_get_bls_meas(stats_vdev, cur_stat_buf);
-		cur_stat_buf->meas_type |= CIFISP_STAT_AUTOEXP;
+	if (reaout_module & CIFISP_MODULE_AEC) {
+		if (meas_work->isp_mis & CIF_ISP_EXP_END) {
+			rkisp1_stats_get_aec_meas(stats_vdev, cur_stat_buf);
+			rkisp1_stats_get_bls_meas(stats_vdev, cur_stat_buf);
+			cur_stat_buf->meas_type |= CIFISP_STAT_AUTOEXP;
+			spin_lock_irqsave(&stats_vdev->irq_lock, lock_flags);
+			*module_mask &= ~CIFISP_MODULE_AEC;
+			spin_unlock_irqrestore(&stats_vdev->irq_lock, lock_flags);
+		}
 	}
 
-	if (meas_work->isp_ris & CIF_ISP_HIST_MEASURE_RDY) {
-		rkisp1_stats_get_hst_meas(stats_vdev, cur_stat_buf);
-		cur_stat_buf->meas_type |= CIFISP_STAT_HIST;
+	if (reaout_module & CIFISP_MODULE_HST) {
+		if (meas_work->isp_mis & CIF_ISP_HIST_MEASURE_RDY) {
+			rkisp1_stats_get_hst_meas(stats_vdev, cur_stat_buf);
+			cur_stat_buf->meas_type |= CIFISP_STAT_HIST;
+			spin_lock_irqsave(&stats_vdev->irq_lock, lock_flags);
+			*module_mask &= ~CIFISP_MODULE_HST;
+			spin_unlock_irqrestore(&stats_vdev->irq_lock, lock_flags);
+		}
 	}
 
-	vb2_set_plane_payload(&cur_buf->vb.vb2_buf, 0,
-			      sizeof(struct rkisp1_stat_buffer));
-	cur_buf->vb.sequence = cur_frame_id;
-	cur_buf->vb.timestamp = ns_to_timeval(ktime_get_ns());
-	vb2_buffer_done(&cur_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
+	if (!(*module_mask) ||
+	    ((*module_mask) &&
+	     (meas_work->isp_mis & CIF_ISP_FRAME))) {
+		vb2_set_plane_payload(&cur_buf->vb.vb2_buf, 0,
+					sizeof(struct rkisp1_stat_buffer));
+		cur_buf->vb.sequence = cur_frame_id;
+		cur_buf->vb.timestamp = ns_to_timeval(ktime_get_ns());
+		list_del(&cur_buf->queue);
+		vb2_buffer_done(&cur_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
+	}
 }
 
 static void rkisp1_stats_readout_work(struct work_struct *work)
@@ -386,51 +413,52 @@ static void rkisp1_stats_readout_work(struct work_struct *work)
 	kfree(readout_work);
 }
 
-int rkisp1_stats_isr(struct rkisp1_isp_stats_vdev *stats_vdev, u32 isp_ris)
+int rkisp1_stats_isr(struct rkisp1_isp_stats_vdev *stats_vdev, u32 isp_mis)
 {
 	unsigned int isp_mis_tmp = 0;
-	struct rkisp1_isp_readout_work *work;
 	unsigned int cur_frame_id =
 		atomic_read(&stats_vdev->dev->isp_sdev.frm_sync_seq) - 1;
+	struct rkisp1_isp_params_vdev *params_vdev = &stats_vdev->dev->params_vdev;
+	struct rkisp1_isp_readout_work *work;
+	u32 isp_3a_mis = isp_mis & (CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN |
+				    CIF_ISP_EXP_END | CIF_ISP_HIST_MEASURE_RDY);
 #ifdef LOG_ISR_EXE_TIME
 	ktime_t in_t = ktime_get();
 #endif
 
-	writel((CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN | CIF_ISP_EXP_END |
-		CIF_ISP_HIST_MEASURE_RDY),
-		stats_vdev->dev->base_addr + CIF_ISP_ICR);
+	if (isp_mis & CIF_ISP_V_START)
+		params_vdev->cur_3a_meas_mod_tmp = rkisp1_params_get_cur_3a_module(params_vdev);
 
-	isp_mis_tmp = readl(stats_vdev->dev->base_addr + CIF_ISP_MIS);
-	if (isp_mis_tmp &
-		(CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN |
-		 CIF_ISP_EXP_END | CIF_ISP_HIST_MEASURE_RDY))
-		v4l2_err(stats_vdev->vnode.vdev.v4l2_dev,
-			 "isp icr 3A info err: 0x%x\n",
-			 isp_mis_tmp);
+	if (isp_3a_mis) {
+		writel(isp_3a_mis, stats_vdev->dev->base_addr + CIF_ISP_ICR);
+		isp_mis_tmp = readl(stats_vdev->dev->base_addr + CIF_ISP_MIS);
+		if (isp_mis_tmp &
+				(CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN |
+				 CIF_ISP_EXP_END | CIF_ISP_HIST_MEASURE_RDY))
+			v4l2_err(stats_vdev->vnode.vdev.v4l2_dev,
+					"isp icr 3A info err: 0x%x\n",
+					isp_mis_tmp);
 
-	if (isp_ris & (CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN | CIF_ISP_EXP_END |
-		CIF_ISP_HIST_MEASURE_RDY)) {
 		work = (struct rkisp1_isp_readout_work *)
 			kzalloc(sizeof(struct rkisp1_isp_readout_work),
-				GFP_ATOMIC);
+					GFP_ATOMIC);
 		if (work) {
 			INIT_WORK(&work->work,
-				  rkisp1_stats_readout_work);
+					  rkisp1_stats_readout_work);
 			work->readout = RKISP1_ISP_READOUT_MEAS;
 			work->stats_vdev = stats_vdev;
 			work->frame_id = cur_frame_id;
-			work->isp_ris = isp_ris;
-			if (!queue_work(stats_vdev->readout_wq,
-					&work->work))
+			work->isp_mis = isp_mis;
+			work->cur_readout_meas = params_vdev->cur_3a_meas_mod_tmp;
+			if (!queue_work(stats_vdev->readout_wq, &work->work))
 				kfree(work);
 		} else {
 			v4l2_err(stats_vdev->vnode.vdev.v4l2_dev,
 				 "Could not allocate work\n");
 		}
 	}
-
 #ifdef LOG_ISR_EXE_TIME
-	if (isp_ris & (CIF_ISP_EXP_END | CIF_ISP_AWB_DONE |
+	if (isp_mis & (CIF_ISP_EXP_END | CIF_ISP_AWB_DONE |
 		       CIF_ISP_FRAME | CIF_ISP_HIST_MEASURE_RDY)) {
 		unsigned int diff_us =
 		    ktime_to_us(ktime_sub(ktime_get(), in_t));
@@ -442,7 +470,6 @@ int rkisp1_stats_isr(struct rkisp1_isp_stats_vdev *stats_vdev, u32 isp_ris)
 			  "isp_isr time %d %d\n", diff_us, g_longest_isr_time);
 	}
 #endif
-
 	return 0;
 }
 
