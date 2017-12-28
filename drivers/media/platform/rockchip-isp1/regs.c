@@ -105,12 +105,15 @@ void dump_rsz_regs(struct rkisp1_stream *stream)
 			readl(base + stream->config->rsz.phase_vc_shd));
 }
 
-static void update_rsz_shadow(struct rkisp1_stream *stream)
+static void update_rsz_shadow(struct rkisp1_stream *stream, bool async)
 {
 	void *addr = stream->ispdev->base_addr + stream->config->rsz.ctrl;
 	u32 ctrl_cfg = readl(addr);
 
-	writel(CIF_RSZ_CTRL_CFG_UPD | ctrl_cfg, addr);
+	if (async)
+		writel(CIF_RSZ_CTRL_CFG_UPD_AUTO | ctrl_cfg, addr);
+	else
+		writel(CIF_RSZ_CTRL_CFG_UPD | ctrl_cfg, addr);
 }
 
 static void set_scale(struct rkisp1_stream *stream, struct v4l2_rect *in_y,
@@ -202,8 +205,7 @@ void config_rsz(struct rkisp1_stream *stream, struct v4l2_rect *in_y,
 
 	set_scale(stream, in_y, in_c, out_y, out_c);
 
-	if (!async)
-		update_rsz_shadow(stream);
+	update_rsz_shadow(stream, async);
 }
 
 void disable_rsz(struct rkisp1_stream *stream, bool async)
@@ -211,7 +213,7 @@ void disable_rsz(struct rkisp1_stream *stream, bool async)
 	writel(0, stream->ispdev->base_addr + stream->config->rsz.ctrl);
 
 	if (!async)
-		update_rsz_shadow(stream);
+		update_rsz_shadow(stream, async);
 }
 
 void config_mi_ctrl(struct rkisp1_stream *stream)

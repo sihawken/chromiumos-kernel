@@ -1193,14 +1193,24 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 static int rkisp1_stream_start(struct rkisp1_stream *stream)
 {
 	struct v4l2_device *v4l2_dev = &stream->ispdev->v4l2_dev;
+	struct rkisp1_device *dev = stream->ispdev;
+	struct rkisp1_stream *other = &dev->stream[stream->id ^ 1];
+	bool async = false;
 	int ret;
 
-	ret = rkisp1_config_rsz(stream, false);
+	if (other->state == RKISP1_STATE_STREAMING)
+		async = true;
+
+	ret = rkisp1_config_rsz(stream, async);
 	if (ret < 0) {
 		v4l2_err(v4l2_dev, "config rsz failed with error %d\n", ret);
 		return ret;
 	}
 
+	/* 
+	 * can't be async now, otherwise the latter started stream fails to 
+	 * produce mi interrupt.
+	 */
 	ret = rkisp1_config_dcrop(stream, false);
 	if (ret < 0) {
 		v4l2_err(v4l2_dev, "config dcrop failed with error %d\n", ret);
