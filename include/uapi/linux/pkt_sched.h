@@ -181,6 +181,20 @@ enum {
 #define TCA_TBF_MAX (__TCA_TBF_MAX - 1)
 
 
+/* ARL section */
+enum {
+	TCA_ARL_UNSPEC,
+	TCA_ARL_BUFFER,
+	TCA_ARL_MIN_RATE,
+	TCA_ARL_MAX_BW,
+	TCA_ARL_LIMIT,
+	TCA_ARL_MAX_LATENCY,
+	TCA_ARL_LATENCY_HYSTERESIS,
+	__TCA_ARL_MAX,
+};
+#define TCA_ARL_MAX (__TCA_ARL_MAX - 1)
+
+
 /* TEQL section */
 
 /* TEQL does not require any parameters */

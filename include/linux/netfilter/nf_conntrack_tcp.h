@@ -14,11 +14,11 @@ struct ip_ct_tcp_state {
 };
 
 struct tcp_latency_sample {
-	u64		send_ts;
+	u_int64_t	send_ts;
 	atomic_t	sampling_state;
-	u32		last_seq;
-	u32		last_hrtt;
-	u32		s_hrtt_us;	/* smoothed hrtt in us */
+	u_int32_t	last_seq;
+	u_int32_t	last_hrtt;
+	u_int32_t	s_hrtt_us;	/* smoothed hrtt in us */
 };
 
 struct ip_ct_tcp {
@@ -37,7 +37,7 @@ struct ip_ct_tcp {
 	u_int8_t	last_flags;	/* Last flags set */
 #if IS_ENABLED(CONFIG_NET_SCH_ARL)
 	/* Track TCP stream's latency */
-	struct tcp_latency_sample	latency_sample;
+	struct tcp_latency_sample latency_sample;
 #endif
 };
 
