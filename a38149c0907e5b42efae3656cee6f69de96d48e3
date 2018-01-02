@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1b5108_278637ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 215
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-02T03:19:03Z",
+      "side": 1,
+      "message": "normally we would do this to chromiumos-arm64.flavour.config too.",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "a38149c0907e5b42efae3656cee6f69de96d48e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6ce24b1_098c0bdb",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 215
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-02T03:19:03Z",
+      "side": 1,
+      "message": "normally, we would enable our new drivers config here too.",
+      "range": {
+        "startLine": 676,
+        "startChar": 2,
+        "endLine": 676,
+        "endChar": 28
+      },
+      "revId": "a38149c0907e5b42efae3656cee6f69de96d48e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974a7f71_b0f1dc69",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 215
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-02T03:19:03Z",
+      "side": 1,
+      "message": "normally, we would have a extra cl for these unrelated configs, and explain why need them.\n\nfor example:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/643032",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "a38149c0907e5b42efae3656cee6f69de96d48e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
