@@ -237,6 +237,9 @@ static void cros_ec_sensors_register(struct cros_ec_device *ec_dev)
 		case MOTIONSENSE_TYPE_ACTIVITY:
 			sensor_cells[id].name = "cros-ec-activity";
 			break;
+		case MOTIONSENSE_TYPE_SYNC:
+			sensor_cells[id].name = "cros-ec-sensor-sync";
+			break;
 		default:
 			dev_warn(ec_dev->dev, "unknown type %d\n",
 				 resp->info.type);
