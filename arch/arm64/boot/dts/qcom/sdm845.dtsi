@@ -8,6 +8,7 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/clock/qcom,gcc-sdm845.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/clock/qcom,dispcc-sdm845.h>
 #include <dt-bindings/clock/qcom,gpucc-sdm845.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 
@@ -373,6 +374,7 @@
 		reg-names = "cc_base";
 		#clock-cells = <1>;
 		#reset-cells = <1>;
+		#power-domain-cells = <1>;
 	};
 
 	clock_gpucc: qcom,gpucc@5090000 {
@@ -634,4 +636,6 @@
 	};
 };
 
+#include "sdm845-sde-pll.dtsi"
+#include "sdm845-sde.dtsi"
 #include "sdm845-regulator.dtsi"
