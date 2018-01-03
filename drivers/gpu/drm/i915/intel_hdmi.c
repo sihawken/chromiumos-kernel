@@ -1905,6 +1905,19 @@ intel_hdmi_set_property(struct drm_connector *connector,
 		goto done;
 	}
 
+	if (property == connector->content_protection_property) {
+		switch (val) {
+		case DRM_MODE_CONTENT_PROTECTION_UNDESIRED:
+			intel_hdcp_disable(to_intel_connector(connector));
+			break;
+		case DRM_MODE_CONTENT_PROTECTION_DESIRED:
+			intel_hdcp_enable(to_intel_connector(connector));
+			break;
+		case DRM_MODE_CONTENT_PROTECTION_ENABLED:
+			return -EINVAL;
+		}
+	}
+
 	return -EINVAL;
 
 done:
