@@ -70,6 +70,30 @@
       "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58d967b3_695c085d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2018-01-03T14:32:15Z",
+      "side": 1,
+      "message": "OK, these numbers look sane enough to me. Thanks for collecting them!",
+      "parentUuid": "06cea656_5a01afc7",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 41
+      },
+      "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
