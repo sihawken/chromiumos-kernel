@@ -22,6 +22,29 @@
       "revId": "7b18bfe4a9807deba51ce5c1cb373f39bfc1d64c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfc8fac_de83995f",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-03T22:38:57Z",
+      "side": 1,
+      "message": "this is not part of the upstream commit and doesn\u0027t seem to be needed.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 2
+      },
+      "revId": "7b18bfe4a9807deba51ce5c1cb373f39bfc1d64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

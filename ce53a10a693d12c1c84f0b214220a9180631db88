@@ -211,6 +211,30 @@
       "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9db8193_757918b2",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-03T22:38:57Z",
+      "side": 1,
+      "message": "hw_ops was added by ae02c8719aab (\"ath10k: add provision for Rx descriptor abstraction\"). The commit is fairly trivial, we could probably cherry-pick it instead of adding hw_ops here.\n\nUnless I\u0027m missing something decap_align_bytes is not used (besides the initialization in core.c) and could be removed.\n\nhw_clk and target_cpu_freq were introduced by the upstream commit, but there they are added to struct ath10k_hw_regs in ath10k/hw.h",
+      "parentUuid": "4035b940_74c1454e",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 22
+      },
+      "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
