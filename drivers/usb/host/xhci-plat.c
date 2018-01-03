@@ -306,7 +306,11 @@ MODULE_DEVICE_TABLE(acpi, usb_xhci_acpi_match);
 static struct platform_driver usb_xhci_driver = {
 	.probe	= xhci_plat_probe,
 	.remove	= xhci_plat_remove,
+<<<<<<< HEAD   (611a5c CHROMIUM: config: normalize configs)
 	.shutdown = usb_hcd_platform_shutdown,
+=======
+	.shutdown	= usb_hcd_platform_shutdown,
+>>>>>>> BRANCH (e68d61 Linux 4.4.109)
 	.driver	= {
 		.name = "xhci-hcd",
 		.pm = DEV_PM_OPS,

@@ -188,12 +188,19 @@ static inline void __native_flush_tlb_global(void)
 #else
 	unsigned long flags;
 
+<<<<<<< HEAD   (611a5c CHROMIUM: config: normalize configs)
 	if (this_cpu_has(X86_FEATURE_INVPCID)) {
 		/*
 		 * Using INVPCID is considerably faster than a pair of writes
 		 * to CR4 sandwiched inside an IRQ flag save/restore.
 		 *
 	 	 * Note, this works with CR4.PCIDE=0 or 1.
+=======
+	if (static_cpu_has(X86_FEATURE_INVPCID)) {
+		/*
+		 * Using INVPCID is considerably faster than a pair of writes
+		 * to CR4 sandwiched inside an IRQ flag save/restore.
+>>>>>>> BRANCH (e68d61 Linux 4.4.109)
 		 */
 		invpcid_flush_all();
 		return;

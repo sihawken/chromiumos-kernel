@@ -327,6 +327,7 @@ static void setup_pcid(struct cpuinfo_x86 *c)
 	if (cpu_has(c, X86_FEATURE_PCID)) {
 		if (cpu_has(c, X86_FEATURE_PGE)) {
 			cr4_set_bits(X86_CR4_PCIDE);
+<<<<<<< HEAD   (611a5c CHROMIUM: config: normalize configs)
 			/*
 			 * INVPCID has two "groups" of types:
 			 * 1/2: Invalidate an individual address
@@ -353,6 +354,20 @@ static void setup_pcid(struct cpuinfo_x86 *c)
 		}
 	}
 	kaiser_setup_pcid();
+=======
+		} else {
+			/*
+			 * flush_tlb_all(), as currently implemented, won't
+			 * work if PCID is on but PGE is not.  Since that
+			 * combination doesn't exist on real hardware, there's
+			 * no reason to try to fully support it, but it's
+			 * polite to avoid corrupting data if we're on
+			 * an improperly configured VM.
+			 */
+			clear_cpu_cap(c, X86_FEATURE_PCID);
+		}
+	}
+>>>>>>> BRANCH (e68d61 Linux 4.4.109)
 }
 
 /*
@@ -989,9 +1004,12 @@ static void identify_cpu(struct cpuinfo_x86 *c)
 	/* Set up PCID */
 	setup_pcid(c);
 
+<<<<<<< HEAD   (611a5c CHROMIUM: config: normalize configs)
 	/* Enable or disable virtualization extensions */
 	cpu_control_vmx(c->cpu_index);
 
+=======
+>>>>>>> BRANCH (e68d61 Linux 4.4.109)
 	/*
 	 * The vendor-specific functions might have changed features.
 	 * Now we do "generic changes."
