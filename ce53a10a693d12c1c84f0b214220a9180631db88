@@ -187,6 +187,30 @@
       "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4035b940_74c1454e",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-03T17:17:30Z",
+      "side": 1,
+      "message": "Is there a commit to point at? Would be good to either include it in the commit message, or else provide a separate CL that will BACKPORT the relevant changes. As it is, it\u0027s hard to review where this came from and whether it\u0027s reasonable.",
+      "parentUuid": "e44c0fa8_9866d89f",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 22
+      },
+      "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
