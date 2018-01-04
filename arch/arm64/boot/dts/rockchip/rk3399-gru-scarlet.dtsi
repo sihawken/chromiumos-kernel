@@ -573,6 +573,10 @@ camera: &i2c7 {
 	cd-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
 };
 
+&soc_thermal {
+	sustainable-power = <2000>; /* milliwatts */
+};
+
 &sound {
 	rockchip,codec = <&max98357a &dmic &codec &cdn_dp>;
 };
@@ -592,6 +596,14 @@ camera: &i2c7 {
 		reg = <0>;
 		spi-max-frequency = <800000>;
 	};
+};
+
+&target {
+	temperature = <71000>;
+};
+
+&threshold {
+	temperature = <66000>;
 };
 
 &tcphy1 {
