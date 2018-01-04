@@ -2420,9 +2420,12 @@ gen8_de_irq_handler(struct drm_i915_private *dev_priv, u32 master_ctl)
 		ret = IRQ_HANDLED;
 		I915_WRITE(GEN8_DE_PIPE_IIR(pipe), iir);
 
-		if (iir & GEN8_PIPE_VBLANK &&
-		    intel_pipe_handle_vblank(dev_priv, pipe))
-			intel_check_page_flip(dev_priv, pipe);
+
+		if (iir & GEN8_PIPE_VBLANK) {
+			do_gettimeofday(&dev_priv->last_irq_stamp);
+			if (intel_pipe_handle_vblank(dev_priv, pipe))
+				intel_check_page_flip(dev_priv, pipe);
+		}
 
 		flip_done = iir;
 		if (INTEL_INFO(dev_priv)->gen >= 9)

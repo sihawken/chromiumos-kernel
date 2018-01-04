@@ -12878,12 +12878,15 @@ static void intel_atomic_wait_for_vblanks(struct drm_device *dev,
 				msecs_to_jiffies(50));
 
 		WARN(!lret, "pipe %c vblank wait timed out. Last_hw_count=%u,"
-			  "current_hw_count=%u,local_sw_count=%u,master_sw_count=%u \n",
+			    "current_hw_count=%u,local_sw_count=%u,master_sw_count=%u"
+			    "last_irq_stamp=%lu, de_irq_mask=%x \n",
 			  pipe_name(pipe),
 			  last_hw_count,
 			  I915_READ(PIPE_FRMCOUNT_G4X(pipe)),
 			  last_vblank_count[pipe],
-			  drm_crtc_vblank_count(&crtc->base));
+			  drm_crtc_vblank_count(&crtc->base),
+			  dev_priv->last_irq_stamp.tv_sec * 1000000 + dev_priv->last_irq_stamp.tv_usec,
+			  dev_priv->de_irq_mask[pipe]);
 
 		drm_crtc_vblank_put(&crtc->base);
 	}
