@@ -235,6 +235,30 @@
       "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8bb341_95134343",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-05T01:47:51Z",
+      "side": 1,
+      "message": "Thanks Matthias. Yes, seems like it would be good to backport commit ae02c8719aab too, instead of manually pulling in random bits of the driver.\n\nAs a general rule: it\u0027s good to backport individual commits, and describe what you had to change to get them to apply. If it\u0027s easy and non-intrusive, it\u0027s often good to backport a few more small changes, rather than make significant edits to an existing commit when BACKPORTing it.",
+      "parentUuid": "d9db8193_757918b2",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 22
+      },
+      "revId": "ce53a10a693d12c1c84f0b214220a9180631db88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
