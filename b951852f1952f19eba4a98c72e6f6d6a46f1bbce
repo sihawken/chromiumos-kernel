@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64b0623_3f6b4c29",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-01-05T17:34:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t really make sense. 50 -\u003e 50, but 51 -\u003e 25.\nWhy not scale back to to 50 Hz ? If 50 Hz doesn\u0027t work either, the check would be wrong.",
+      "revId": "b951852f1952f19eba4a98c72e6f6d6a46f1bbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
