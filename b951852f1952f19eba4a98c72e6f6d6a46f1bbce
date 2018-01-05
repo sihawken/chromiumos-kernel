@@ -16,6 +16,24 @@
       "revId": "b951852f1952f19eba4a98c72e6f6d6a46f1bbce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6dd5ae1_9d9ec0f8",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T22:07:33Z",
+      "side": 1,
+      "message": "If the EC reports above 50Hz, it is clearly wrong, so we report the current default 25Hz.\nToday, EC magnetometer reports 25Hz max, but we could imagine they report up to 50Hz in the future, so I leave the door open.",
+      "parentUuid": "a64b0623_3f6b4c29",
+      "revId": "b951852f1952f19eba4a98c72e6f6d6a46f1bbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
