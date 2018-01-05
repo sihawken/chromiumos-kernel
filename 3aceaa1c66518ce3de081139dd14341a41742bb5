@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "557e1b11_cb435ad6",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f43d535_a1ea9ad6",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c619d792_a727b0d4",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-05T17:45:10Z",
       "side": 1,
       "message": "Indentation is neither tab-aligned nor aligned to the preceding \u0027(\u0027. What is the rationale ?",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "883fb1cf_6139430c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c619d792_a727b0d4",
       "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fedc35d0_1332ef49",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12a60852_c7727906",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c60786a_d2c6cd3b",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2018-01-05T17:45:10Z",
       "side": 1,
       "message": "Unnecessary initialization.",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1149a6dc_cdc73714",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c60786a_d2c6cd3b",
       "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "cf987e27_4f7a26cc",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c71c69_29850a33",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98d3d4b9_8dfbfdab",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2018-01-05T17:45:10Z",
       "side": 1,
       "message": "Unnecessary initialization.",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d28d62_df11a8a6",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d3d4b9_8dfbfdab",
       "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "622d7c35_b8aa4dee",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a6a7e54_66c35520",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d5f7ec5_36caccc4",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
         "patchSetId": 4
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "e2c68670_7288945f",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5f7ec5_36caccc4",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcfd284f_96e6fe51",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
         "patchSetId": 4
@@ -149,6 +293,24 @@
       "writtenOn": "2018-01-05T17:45:10Z",
       "side": 1,
       "message": "Does this work if PM is disabled ?",
+      "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c301a303_441ac11b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-05T23:02:27Z",
+      "side": 1,
+      "message": "cros_ec_sensors_pm_ops is defined to {} when CONFIG_PM_SLEEP is not set.",
+      "parentUuid": "bcfd284f_96e6fe51",
       "revId": "3aceaa1c66518ce3de081139dd14341a41742bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
