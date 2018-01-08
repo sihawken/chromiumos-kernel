@@ -126,6 +126,7 @@ void __init kasan_init(void)
 
 	/*
 	 * kasan_zero_page has been used as early shadow memory, thus it may
+<<<<<<< HEAD   (d969b0 Revert "BACKPORT: KAISER: Kernel Address Isolation")
 	 * contain some garbage. Now we can clear and write protect it, since
 	 * after the TLB flush no one should write to it.
 	 */
@@ -136,6 +137,12 @@ void __init kasan_init(void)
 	}
 	/* Flush TLBs again to be sure that write protection applied. */
 	__flush_tlb_all();
+=======
+	 * contain some garbage. Now we can clear it, since after the TLB flush
+	 * no one should write to it.
+	 */
+	memset(kasan_zero_page, 0, PAGE_SIZE);
+>>>>>>> BRANCH (b3e3db Linux 4.4.110)
 
 	init_task.kasan_depth = 0;
 	pr_info("KernelAddressSanitizer initialized\n");
