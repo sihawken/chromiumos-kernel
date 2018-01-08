@@ -1,12 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0
 /*
  * ov5695 driver
  *
  * Copyright (C) 2017 Fuzhou Rockchip Electronics Co., Ltd.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
  */
 
 #include <linux/clk.h>
@@ -107,6 +103,7 @@ struct ov5695 {
 	bool			streaming;
 	const struct ov5695_mode *cur_mode;
 };
+
 #define to_ov5695(sd) container_of(sd, struct ov5695, subdev)
 
 /*
@@ -698,10 +695,9 @@ static const char * const ov5695_test_pattern_menu[] = {
 
 /* Write registers up to 4 at a time */
 static int ov5695_write_reg(struct i2c_client *client, u16 reg,
-			    unsigned int len, u32 val)
+			    u32 len, u32 val)
 {
-	int buf_i;
-	int val_i;
+	u32 buf_i, val_i;
 	u8 buf[6];
 	u8 *val_p;
 	__be32 val_be;
@@ -729,7 +725,8 @@ static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 static int ov5695_write_array(struct i2c_client *client,
 			      const struct regval *regs)
 {
-	int i, ret = 0;
+	u32 i;
+	int ret = 0;
 
 	for (i = 0; ret == 0 && regs[i].addr != REG_NULL; i++)
 		ret = ov5695_write_reg(client, regs[i].addr,
@@ -780,8 +777,8 @@ static int ov5695_get_reso_dist(const struct ov5695_mode *mode,
 	       abs(mode->height - framefmt->height);
 }
 
-static const struct ov5695_mode *ov5695_find_best_fit(
-					struct v4l2_subdev_format *fmt)
+static const struct ov5695_mode *
+ov5695_find_best_fit(struct v4l2_subdev_format *fmt)
 {
 	struct v4l2_mbus_framefmt *framefmt = &fmt->format;
 	int dist;
@@ -834,6 +831,7 @@ static int ov5695_set_fmt(struct v4l2_subdev *sd,
 	}
 
 	mutex_unlock(&ov5695->mutex);
+
 	return 0;
 }
 
@@ -859,6 +857,7 @@ static int ov5695_get_fmt(struct v4l2_subdev *sd,
 		fmt->format.field = V4L2_FIELD_NONE;
 	}
 	mutex_unlock(&ov5695->mutex);
+
 	return 0;
 }
 
@@ -904,36 +903,6 @@ static int ov5695_enable_test_pattern(struct ov5695 *ov5695, u32 pattern)
 				OV5695_REG_VALUE_08BIT, val);
 }
 
-static void ov5695_set_exposure(struct ov5695 *ov5695, s32 val)
-{
-	/* 4 least significant bits of expsoure are fractional part */
-	ov5695_write_reg(ov5695->client, OV5695_REG_EXPOSURE,
-			 OV5695_REG_VALUE_24BIT, val << 4);
-}
-
-static void ov5695_set_analog_gain(struct ov5695 *ov5695, s32 val)
-{
-	ov5695_write_reg(ov5695->client, OV5695_REG_ANALOG_GAIN,
-			 OV5695_REG_VALUE_08BIT, val);
-}
-
-static void ov5695_set_digi_gain(struct ov5695 *ov5695, s32 val)
-{
-	ov5695_write_reg(ov5695->client, OV5695_REG_DIGI_GAIN_L,
-			 OV5695_REG_VALUE_08BIT, val & OV5695_DIGI_GAIN_L_MASK);
-	val >>= OV5695_DIGI_GAIN_H_SHIFT;
-	ov5695_write_reg(ov5695->client, OV5695_REG_DIGI_GAIN_H,
-			 OV5695_REG_VALUE_08BIT, val);
-}
-
-static void ov5695_set_vts(struct ov5695 *ov5695, s32 val)
-{
-	val += ov5695->cur_mode->height;
-
-	ov5695_write_reg(ov5695->client, OV5695_REG_VTS,
-			 OV5695_REG_VALUE_16BIT, val);
-}
-
 static int __ov5695_start_stream(struct ov5695 *ov5695)
 {
 	int ret;
@@ -946,15 +915,12 @@ static int __ov5695_start_stream(struct ov5695 *ov5695)
 		return ret;
 
 	/* In case these controls are set before streaming */
-	ov5695_set_exposure(ov5695, ov5695->exposure->val);
-	ov5695_set_analog_gain(ov5695, ov5695->anal_gain->val);
-	ov5695_set_digi_gain(ov5695, ov5695->digi_gain->val);
-	ov5695_set_vts(ov5695, ov5695->vblank->val);
-	ov5695_enable_test_pattern(ov5695, ov5695->test_pattern->val);
+	ret = __v4l2_ctrl_handler_setup(&ov5695->ctrl_handler);
+	if (ret)
+		return ret;
 
-	ret = ov5695_write_reg(ov5695->client, OV5695_REG_CTRL_MODE,
-			       OV5695_REG_VALUE_08BIT, OV5695_MODE_STREAMING);
-	return ret;
+	return ov5695_write_reg(ov5695->client, OV5695_REG_CTRL_MODE,
+				OV5695_REG_VALUE_08BIT, OV5695_MODE_STREAMING);
 }
 
 static int __ov5695_stop_stream(struct ov5695 *ov5695)
@@ -976,31 +942,40 @@ static int ov5695_s_stream(struct v4l2_subdev *sd, int on)
 
 	if (on) {
 		ret = pm_runtime_get_sync(&client->dev);
-		if (ret)
+		if (ret < 0) {
+			pm_runtime_put_noidle(&client->dev);
 			goto unlock_and_return;
+		}
 
 		ret = __ov5695_start_stream(ov5695);
 		if (ret) {
 			v4l2_err(sd, "start stream failed while write regs\n");
 			pm_runtime_put(&client->dev);
+			goto unlock_and_return;
 		}
 	} else {
-		ret = __ov5695_stop_stream(ov5695);
-		if (ret)
-			goto unlock_and_return;
-		pm_runtime_put(&client->dev);
+		__ov5695_stop_stream(ov5695);
+		ret = pm_runtime_put(&client->dev);
 	}
 
 	ov5695->streaming = on;
 
 unlock_and_return:
 	mutex_unlock(&ov5695->mutex);
+
 	return ret;
+}
+
+/* Calculate the delay in us by clock rate and clock cycles */
+static inline u32 ov5695_cal_delay(struct ov5695 *ov5695, u32 cycles)
+{
+	return DIV_ROUND_UP(cycles, clk_get_rate(ov5695->xvclk) / 1000 / 1000);
 }
 
 static int __ov5695_power_on(struct ov5695 *ov5695)
 {
 	int ret;
+	u32 delay_us;
 	struct device *dev = &ov5695->client->dev;
 
 	ret = clk_prepare_enable(ov5695->xvclk);
@@ -1031,7 +1006,8 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 
 	gpiod_set_value_cansleep(ov5695->reset_gpio, 0);
 	/* 8192 cycles prior to first SCCB transaction */
-	usleep_range(1000, 1500);
+	delay_us = ov5695_cal_delay(ov5695, 8192);
+	usleep_range(delay_us, delay_us * 2);
 
 	return 0;
 
@@ -1059,19 +1035,8 @@ static int ov5695_runtime_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov5695 *ov5695 = to_ov5695(sd);
-	int ret;
 
-	ret = __ov5695_power_on(ov5695);
-	if (ret)
-		return ret;
-
-	if (ov5695->streaming) {
-		ret = __ov5695_start_stream(ov5695);
-		if (ret)
-			__ov5695_power_off(ov5695);
-	}
-
-	return ret;
+	return __ov5695_power_on(ov5695);
 }
 
 static int ov5695_runtime_suspend(struct device *dev)
@@ -1101,6 +1066,7 @@ static int ov5695_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 
 	mutex_unlock(&ov5695->mutex);
 	/* No crop or compose */
+
 	return 0;
 }
 #endif
@@ -1116,18 +1082,18 @@ static const struct v4l2_subdev_internal_ops ov5695_internal_ops = {
 };
 #endif
 
-static struct v4l2_subdev_video_ops ov5695_video_ops = {
+static const struct v4l2_subdev_video_ops ov5695_video_ops = {
 	.s_stream = ov5695_s_stream,
 };
 
-static struct v4l2_subdev_pad_ops ov5695_pad_ops = {
+static const struct v4l2_subdev_pad_ops ov5695_pad_ops = {
 	.enum_mbus_code = ov5695_enum_mbus_code,
 	.enum_frame_size = ov5695_enum_frame_sizes,
 	.get_fmt = ov5695_get_fmt,
 	.set_fmt = ov5695_set_fmt,
 };
 
-static struct v4l2_subdev_ops ov5695_subdev_ops = {
+static const struct v4l2_subdev_ops ov5695_subdev_ops = {
 	.video	= &ov5695_video_ops,
 	.pad	= &ov5695_pad_ops,
 };
@@ -1152,19 +1118,31 @@ static int ov5695_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	}
 
-	pm_runtime_get_sync(&client->dev);
+	if (pm_runtime_get_if_in_use(&client->dev) <= 0)
+		return 0;
+
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
-		ov5695_set_exposure(ov5695, ctrl->val);
+		/* 4 least significant bits of expsoure are fractional part */
+		ret = ov5695_write_reg(ov5695->client, OV5695_REG_EXPOSURE,
+				       OV5695_REG_VALUE_24BIT, ctrl->val << 4);
 		break;
 	case V4L2_CID_ANALOGUE_GAIN:
-		ov5695_set_analog_gain(ov5695, ctrl->val);
+		ret = ov5695_write_reg(ov5695->client, OV5695_REG_ANALOG_GAIN,
+				       OV5695_REG_VALUE_08BIT, ctrl->val);
 		break;
 	case V4L2_CID_DIGITAL_GAIN:
-		ov5695_set_digi_gain(ov5695, ctrl->val);
+		ret = ov5695_write_reg(ov5695->client, OV5695_REG_DIGI_GAIN_L,
+				       OV5695_REG_VALUE_08BIT,
+				       ctrl->val & OV5695_DIGI_GAIN_L_MASK);
+		ret = ov5695_write_reg(ov5695->client, OV5695_REG_DIGI_GAIN_H,
+				       OV5695_REG_VALUE_08BIT,
+				       ctrl->val >> OV5695_DIGI_GAIN_H_SHIFT);
 		break;
 	case V4L2_CID_VBLANK:
-		ov5695_set_vts(ov5695, ctrl->val);
+		ret = ov5695_write_reg(ov5695->client, OV5695_REG_VTS,
+				       OV5695_REG_VALUE_16BIT,
+				       ctrl->val + ov5695->cur_mode->height);
 		break;
 	case V4L2_CID_TEST_PATTERN:
 		ret = ov5695_enable_test_pattern(ov5695, ctrl->val);
@@ -1174,6 +1152,7 @@ static int ov5695_set_ctrl(struct v4l2_ctrl *ctrl)
 			 __func__, ctrl->id, ctrl->val);
 		break;
 	};
+
 	pm_runtime_put(&client->dev);
 
 	return ret;
@@ -1194,7 +1173,7 @@ static int ov5695_initialize_controls(struct ov5695 *ov5695)
 
 	handler = &ov5695->ctrl_handler;
 	mode = ov5695->cur_mode;
-	ret = v4l2_ctrl_handler_init(handler, 1);
+	ret = v4l2_ctrl_handler_init(handler, 8);
 	if (ret)
 		return ret;
 	handler->lock = &ov5695->mutex;
@@ -1242,13 +1221,20 @@ static int ov5695_initialize_controls(struct ov5695 *ov5695)
 				0, 0, ov5695_test_pattern_menu);
 
 	if (handler->error) {
-		v4l2_ctrl_handler_free(handler);
-		return handler->error;
+		ret = handler->error;
+		dev_err(&ov5695->client->dev,
+			"Failed to init controls(%d)\n", ret);
+		goto err_free_handler;
 	}
 
 	ov5695->subdev.ctrl_handler = handler;
 
 	return 0;
+
+err_free_handler:
+	v4l2_ctrl_handler_free(handler);
+
+	return ret;
 }
 
 static int ov5695_check_sensor_id(struct ov5695 *ov5695,
@@ -1261,13 +1247,13 @@ static int ov5695_check_sensor_id(struct ov5695 *ov5695,
 	ret = __ov5695_power_on(ov5695);
 	if (ret)
 		return ret;
-	ov5695_read_reg(client, OV5695_REG_CHIP_ID,
-			OV5695_REG_VALUE_24BIT, &id);
+	ret = ov5695_read_reg(client, OV5695_REG_CHIP_ID,
+			      OV5695_REG_VALUE_24BIT, &id);
 	__ov5695_power_off(ov5695);
 
 	if (id != CHIP_ID) {
-		dev_err(dev, "Wrong camera sensor id(%06x)\n", id);
-		return -EINVAL;
+		dev_err(dev, "Unexpected sensor id(%06x), ret(%d)\n", id, ret);
+		return ret;
 	}
 
 	dev_info(dev, "Detected OV%06x sensor\n", CHIP_ID);
@@ -1329,8 +1315,8 @@ static int ov5695_probe(struct i2c_client *client,
 	v4l2_i2c_subdev_init(sd, client, &ov5695_subdev_ops);
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 	sd->internal_ops = &ov5695_internal_ops;
-#endif
 	sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+#endif
 
 	ret = ov5695_initialize_controls(ov5695);
 	if (ret)
@@ -1368,11 +1354,21 @@ clean_entity:
 
 static int ov5695_remove(struct i2c_client *client)
 {
-	struct ov5695 *ov5695 = i2c_get_clientdata(client);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct ov5695 *ov5695 = to_ov5695(sd);
 
-	v4l2_async_unregister_subdev(&ov5695->subdev);
+	v4l2_async_unregister_subdev(sd);
+#if defined(CONFIG_MEDIA_CONTROLLER)
+	media_entity_cleanup(&sd->entity);
+#endif
+	v4l2_ctrl_handler_free(&ov5695->ctrl_handler);
+	mutex_destroy(&ov5695->mutex);
 
 	pm_runtime_disable(&client->dev);
+	if (!pm_runtime_status_suspended(&client->dev))
+		__ov5695_power_off(ov5695);
+	pm_runtime_set_suspended(&client->dev);
+
 	return 0;
 }
 
