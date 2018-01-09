@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "804c4d3e_6a17e1c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-09T04:55:31Z",
+      "side": 1,
+      "message": "Could we add a link to the kernel.org patchwork for reference?",
+      "revId": "da65738547ab0774c55352aa6f7265488a06a728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
