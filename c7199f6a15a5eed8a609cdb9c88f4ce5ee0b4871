@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e784a84_381f43de",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T21:36:51Z",
+      "side": 1,
+      "message": "upstream version is just unsigned, not unsigned int",
+      "range": {
+        "startLine": 2013,
+        "startChar": 1,
+        "endLine": 2013,
+        "endChar": 13
+      },
+      "revId": "c7199f6a15a5eed8a609cdb9c88f4ce5ee0b4871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
