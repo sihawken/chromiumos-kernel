@@ -1410,18 +1410,20 @@ static struct platform_driver rk_iommu_driver = {
 
 static int __init rk_iommu_init(void)
 {
-	return platform_driver_register(&rk_iommu_driver);
-}
-subsys_initcall(rk_iommu_init);
+	int ret;
 
-static int __init rk_iommu_of_setup(struct device_node *np)
-{
+	ret = platform_driver_register(&rk_iommu_driver);
+	if (ret)
+		return ret;
+
 	if (!platform_bus_type.iommu_ops)
 		bus_set_iommu(&platform_bus_type, &rk_iommu_ops);
 
 	return 0;
 }
-IOMMU_OF_DECLARE(rk_iommu_of, "rockchip,iommu", rk_iommu_of_setup);
+subsys_initcall(rk_iommu_init);
+
+IOMMU_OF_DECLARE(rk_iommu_of, "rockchip,iommu");
 
 MODULE_DESCRIPTION("IOMMU API for Rockchip");
 MODULE_AUTHOR("Simon Xue <xxm@rock-chips.com> and Daniel Kurtz <djkurtz@chromium.org>");
