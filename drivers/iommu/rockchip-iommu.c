@@ -1446,9 +1446,6 @@ subsys_initcall(rk_iommu_init);
 
 static int __init rk_iommu_of_setup(struct device_node *np)
 {
-	if (!of_device_is_available(np))
-		return 0;
-
 	atomic_inc(&rk_iommu_probes_pending);
 
 	return 0;
