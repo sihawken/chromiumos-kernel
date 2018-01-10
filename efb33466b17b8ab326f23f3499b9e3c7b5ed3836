@@ -141,6 +141,30 @@
       "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66f55cf1_ff63b3b2",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-01-10T23:48:11Z",
+      "side": 1,
+      "message": "Actually, cant be const since the \"dentry\" field (not initialized here) gets modified at runtime.",
+      "parentUuid": "e8512519_cafa9923",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 6
+      },
+      "revId": "efb33466b17b8ab326f23f3499b9e3c7b5ed3836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
