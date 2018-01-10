@@ -54,9 +54,9 @@
 #define rhashtable_walk_start __iwl7000_rhashtable_walk_start
 #define rhashtable_walk_next __iwl7000_rhashtable_walk_next
 #define rhashtable_walk_stop __iwl7000_rhashtable_walk_stop
-#define rhashtable_init __iwl7000_rhashtable_init
-#define rhltable_init __iwl7000_rhltable_init
-#define rhashtable_free_and_destroy __iwl7000_rhashtable_free_and_destroy
+//#define rhashtable_init __iwl7000_rhashtable_init
+//#define rhltable_init __iwl7000_rhltable_init
+//#define rhashtable_free_and_destroy __iwl7000_rhashtable_free_and_destroy
 #define rhashtable_destroy __iwl7000_rhashtable_destroy
 #define rht_bucket_nested __iwl7000_rht_bucket_nested
 #define rht_bucket_nested_insert __iwl7000_rht_bucket_nested_insert

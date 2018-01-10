@@ -1007,7 +1007,7 @@ int rhashtable_init(struct rhashtable *ht,
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(rhashtable_init);
+// EXPORT_SYMBOL_GPL(rhashtable_init);
 
 /**
  * rhltable_init - initialize a new hash list table
@@ -1030,7 +1030,7 @@ int rhltable_init(struct rhltable *hlt, const struct rhashtable_params *params)
 	hlt->ht.rhlist = true;
 	return err;
 }
-EXPORT_SYMBOL_GPL(rhltable_init);
+// EXPORT_SYMBOL_GPL(rhltable_init);
 
 static void rhashtable_free_one(struct rhashtable *ht, struct rhash_head *obj,
 				void (*free_fn)(void *ptr, void *arg),
@@ -1095,7 +1095,7 @@ void rhashtable_free_and_destroy(struct rhashtable *ht,
 	bucket_table_free(tbl);
 	mutex_unlock(&ht->mutex);
 }
-EXPORT_SYMBOL_GPL(rhashtable_free_and_destroy);
+// EXPORT_SYMBOL_GPL(rhashtable_free_and_destroy);
 
 void rhashtable_destroy(struct rhashtable *ht)
 {
