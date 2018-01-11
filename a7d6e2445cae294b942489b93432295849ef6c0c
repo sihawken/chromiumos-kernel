@@ -22,6 +22,52 @@
       "revId": "a7d6e2445cae294b942489b93432295849ef6c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc5192e_9a0c7fdf",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/core.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-11T22:16:02Z",
+      "side": 1,
+      "message": "Removed. Not needed.",
+      "range": {
+        "startLine": 700,
+        "startChar": 6,
+        "endLine": 700,
+        "endChar": 23
+      },
+      "revId": "a7d6e2445cae294b942489b93432295849ef6c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222de5d3_39ea93d8",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-11T22:16:02Z",
+      "side": 1,
+      "message": "This was all noise from another patch",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "a7d6e2445cae294b942489b93432295849ef6c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
