@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0066aa17_51936354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-11T16:43:58Z",
+      "side": 1,
+      "message": "Does that mean this CL doesn\u0027t work on its own? (Haven\u0027t tested it yet) Then you normally want to stack the 2 commits on top of each other, and Gerrit will handle the dependency.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 99
+      },
+      "revId": "a7d6e2445cae294b942489b93432295849ef6c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
