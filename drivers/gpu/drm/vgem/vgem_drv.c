@@ -112,6 +112,7 @@ static int vgem_gem_fault(struct vm_fault *vmf)
 				break;
 		}
 
+		drm_clflush_pages(&page, 1);
 	}
 	return ret;
 }
