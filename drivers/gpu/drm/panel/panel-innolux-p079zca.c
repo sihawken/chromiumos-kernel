@@ -25,6 +25,46 @@ struct panel_init_cmd {
 	const char data[10];
 };
 
+struct panel_reg {
+	u8 addr;
+	int len;
+};
+
+static struct panel_reg panel_regs[] = {
+	{ .addr = 0xb0, .len = 5 },
+	{ .addr = 0xb1, .len = 5 },
+	{ .addr = 0xb2, .len = 5 },
+	{ .addr = 0xb3, .len = 5 },
+	{ .addr = 0xb4, .len = 2 },
+	{ .addr = 0xb5, .len = 5 },
+	{ .addr = 0xb6, .len = 5 },
+	{ .addr = 0xb7, .len = 5 },
+	{ .addr = 0xb8, .len = 5 },
+	{ .addr = 0xb9, .len = 2 },
+	{ .addr = 0xba, .len = 3 },
+	{ .addr = 0xbb, .len = 2 },
+	{ .addr = 0xbc, .len = 2 },
+	{ .addr = 0xbd, .len = 2 },
+
+	{ .addr = 0xc0, .len = 5 },
+	{ .addr = 0xc1, .len = 5 },
+	{ .addr = 0xc2, .len = 5 },
+	{ .addr = 0xc3, .len = 5 },
+	{ .addr = 0xc4, .len = 2 },
+	{ .addr = 0xc5, .len = 5 },
+	{ .addr = 0xc6, .len = 5 },
+	{ .addr = 0xc7, .len = 5 },
+	{ .addr = 0xc8, .len = 5 },
+	{ .addr = 0xc9, .len = 2 },
+
+	{ .addr = 0xd0, .len = 5 },
+	{ .addr = 0xd1, .len = 2 },
+
+	{ .addr = 0xf0, .len = 6 },
+
+	{}
+};
+
 #define _INIT_CMD(...) { \
 	.len = sizeof((char[]){__VA_ARGS__}), \
 	.data = {__VA_ARGS__} }
@@ -140,12 +180,12 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 		goto disable_avdd;
 
 	/* T2: 15ms - 1000ms */
-	usleep_range(15000, 16000);
+	usleep_range(50000, 50000);
 
 	gpiod_set_value_cansleep(innolux->enable_gpio, 1);
 
 	/* T4: 15ms - 1000ms */
-	usleep_range(15000, 16000);
+	usleep_range(100000, 100000);
 
 	if (innolux->dsi_desc->init_cmds) {
 		const struct panel_init_cmd *cmds =
@@ -174,6 +214,23 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 					"failed to send DCS nop: %d\n", err);
 				goto poweroff;
 			}
+		}
+	}
+
+	{
+		int i;
+		for (i = 0; panel_regs[i].len != 0; i++) {
+			u8 buf[6];
+			struct panel_reg *reg = &panel_regs[i];
+			int j;
+
+			mipi_dsi_set_maximum_return_packet_size(innolux->link, reg->len);
+			mipi_dsi_dcs_read(innolux->link, reg->addr, buf, reg->len);
+
+			printk("%02x: ", reg->addr);
+			for (j = 0; j < reg->len; j++)
+				printk("%02x ", buf[j]);
+			printk("\n");
 		}
 	}
 
