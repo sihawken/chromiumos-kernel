@@ -157,6 +157,7 @@ intel_dp_link_training_clock_recovery(struct intel_dp *intel_dp)
 
 	intel_dp->DP |= DP_PORT_EN;
 
+	DRM_DEBUG_KMS("\nStarting Clock Recovery");
 	/* clock recovery */
 	if (!intel_dp_reset_link_train(intel_dp,
 				       DP_TRAINING_PATTERN_1 |
@@ -271,10 +272,12 @@ intel_dp_link_training_channel_equalization(struct intel_dp *intel_dp)
 		/* Make sure clock is still ok */
 		if (!drm_dp_clock_recovery_ok(link_status,
 					      intel_dp->lane_count)) {
-			intel_dp_dump_link_status(link_status);
-			DRM_DEBUG_KMS("Clock recovery check failed, cannot "
-				      "continue channel equalization\n");
-			break;
+			if (!intel_dp_link_training_clock_recovery(intel_dp)) {
+				intel_dp_dump_link_status(link_status);
+				DRM_DEBUG_KMS("Clock recovery check failed, cannot "
+					      "continue channel equalization\n");
+				break;
+			}
 		}
 
 		if (drm_dp_channel_eq_ok(link_status,
@@ -316,15 +319,29 @@ intel_dp_start_link_train(struct intel_dp *intel_dp)
 {
 	struct intel_connector *intel_connector = intel_dp->attached_connector;
 
-	if (!intel_dp_link_training_clock_recovery(intel_dp))
-		goto failure_handling;
-	if (!intel_dp_link_training_channel_equalization(intel_dp))
-		goto failure_handling;
+	if (!intel_dp_link_training_clock_recovery(intel_dp)) {
+		if (intel_dp_is_edp(intel_dp))
+			DRM_DEBUG_KMS("[CONNECTOR:%d:%s] Clock Recovery failed",
+				      intel_connector->base.base.id,
+				      intel_connector->base.name);
+		else
+			goto failure_handling;
+	}
+	if (!intel_dp_link_training_channel_equalization(intel_dp)) {
+		if (intel_dp_is_edp(intel_dp))
+			DRM_DEBUG_KMS("[CONNECTOR:%d:%s] Link Training failed at link rate = %d, lane count = %d",
+				      intel_connector->base.base.id,
+				      intel_connector->base.name,
+				      intel_dp->link_rate, intel_dp->lane_count);
+		else
+			goto failure_handling;
+	} else {
 
-	DRM_DEBUG_KMS("[CONNECTOR:%d:%s] Link Training Passed at Link Rate = %d, Lane count = %d",
-		      intel_connector->base.base.id,
-		      intel_connector->base.name,
-		      intel_dp->link_rate, intel_dp->lane_count);
+		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] Link Training Passed at Link Rate = %d, Lane count = %d",
+			      intel_connector->base.base.id,
+			      intel_connector->base.name,
+			      intel_dp->link_rate, intel_dp->lane_count);
+	}
 	return;
 
  failure_handling:
