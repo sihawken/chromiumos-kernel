@@ -1667,6 +1667,8 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 	WARN_ON(common_len <= 0);
 
 	max_clock = common_len - 1;
+	if (intel_dp_is_edp(intel_dp))
+		max_clock = common_len - 2;
 
 	if (HAS_PCH_SPLIT(dev_priv) && !HAS_DDI(dev_priv) && port != PORT_A)
 		pipe_config->has_pch_encoder = true;
