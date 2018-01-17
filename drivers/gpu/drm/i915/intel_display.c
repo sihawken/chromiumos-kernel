@@ -15207,7 +15207,19 @@ intel_modeset_setup_hw_state(struct drm_device *dev,
 	struct intel_encoder *encoder;
 	int i;
 
+<<<<<<< HEAD   (5d084b UPSTREAM: of/resolver: Replace kmalloc + memcpy with kmemdup)
 	intel_early_display_was(dev_priv);
+=======
+	if (IS_HASWELL(dev_priv)) {
+		/*
+		 * WaRsPkgCStateDisplayPMReq:hsw
+		 * System hang if this isn't done before disabling all planes!
+		 */
+		I915_WRITE(CHICKEN_PAR1_1,
+			   I915_READ(CHICKEN_PAR1_1) | FORCE_ARB_IDLE_PLANES);
+	}
+
+>>>>>>> BRANCH (15aaf3 objtool: Fix seg fault caused by missing parameter)
 	intel_modeset_readout_hw_state(dev);
 
 	/* HW state is read out, now we need to sanitize this mess. */

@@ -8086,7 +8086,11 @@ static void g4x_disable_trickle_feed(struct drm_i915_private *dev_priv)
 	}
 }
 
+<<<<<<< HEAD   (5d084b UPSTREAM: of/resolver: Replace kmalloc + memcpy with kmemdup)
 static void ilk_init_clock_gating(struct drm_i915_private *dev_priv)
+=======
+static void ironlake_init_clock_gating(struct drm_i915_private *dev_priv)
+>>>>>>> BRANCH (15aaf3 objtool: Fix seg fault caused by missing parameter)
 {
 	uint32_t dspclk_gate = ILK_VRHUNIT_CLOCK_GATE_DISABLE;
 
