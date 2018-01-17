@@ -166,7 +166,7 @@ struct imgu_device {
 	 */
 	struct mutex lock;
 	/* Forbit streaming and buffer queuing during system suspend. */
-	struct mutex qbuf_lock;
+	atomic_t qbuf_barrier;
 	struct {
 		struct v4l2_rect eff; /* effective resolution */
 		struct v4l2_rect bds; /* bayer-domain scaled resolution*/
@@ -174,8 +174,6 @@ struct imgu_device {
 	} rect;
 	/* Indicate if system suspend take place while imgu is streaming. */
 	bool suspend_in_stream;
-	/* Used to wait for FW buffer queue drain. */
-	wait_queue_head_t buf_drain_wq;
 };
 
 int imgu_node_to_queue(int node);

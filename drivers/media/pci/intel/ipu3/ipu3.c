@@ -338,17 +338,6 @@ failed:
 	return r;
 }
 
-static bool imgu_buffer_drain(struct imgu_device *imgu)
-{
-	bool drain;
-
-	mutex_lock(&imgu->lock);
-	drain = ipu3_css_queue_empty(&imgu->css);
-	mutex_unlock(&imgu->lock);
-
-	return drain;
-}
-
 static int imgu_powerup(struct imgu_device *imgu)
 {
 	int r;
@@ -381,10 +370,10 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		/* Stop streaming */
 		dev_dbg(dev, "stream off\n");
 		/* Block new buffers to be queued to CSS. */
-		mutex_lock(&imgu->qbuf_lock);
+		atomic_set(&imgu->qbuf_barrier, 1);
 		ipu3_css_stop_streaming(&imgu->css);
 		synchronize_irq(imgu->pci_dev->irq);
-		mutex_unlock(&imgu->qbuf_lock);
+		atomic_set(&imgu->qbuf_barrier, 0);
 		imgu_powerdown(imgu);
 		pm_runtime_put(&imgu->pci_dev->dev);
 
@@ -661,23 +650,15 @@ static irqreturn_t imgu_isr_threaded(int irq, void *imgu_ptr)
 				ipu3_css_buf_state(&buf->css_buf) ==
 				IPU3_CSS_BUFFER_DONE ?
 				VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR);
-		mutex_lock(&imgu->lock);
-		if (ipu3_css_queue_empty(&imgu->css))
-			wake_up_all(&imgu->buf_drain_wq);
-		mutex_unlock(&imgu->lock);
 	} while (1);
 
 	/*
 	 * Try to queue more buffers for CSS.
-	 * qbuf_lock is used to disable new buffers
-	 * to be queued to CSS. mutex_trylock is used
-	 * to avoid blocking irq thread processing
-	 * remaining buffers.
+	 * qbuf_barrier is used to disable new buffers
+	 * to be queued to CSS.
 	 */
-	if (mutex_trylock(&imgu->qbuf_lock)) {
+	if (!atomic_read(&imgu->qbuf_barrier))
 		imgu_queue_buffers(imgu, false);
-		mutex_unlock(&imgu->qbuf_lock);
-	}
 
 	return IRQ_HANDLED;
 }
@@ -824,8 +805,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 		return r;
 
 	mutex_init(&imgu->lock);
-	mutex_init(&imgu->qbuf_lock);
-	init_waitqueue_head(&imgu->buf_drain_wq);
+	atomic_set(&imgu->qbuf_barrier, 0);
 
 	r = imgu_dma_dev_init(imgu);
 	if (r) {
@@ -919,28 +899,36 @@ static void imgu_pci_remove(struct pci_dev *pci_dev)
 	imgu_dma_dev_exit(imgu);
 	ipu3_mmu_exit(imgu->mmu);
 	mutex_destroy(&imgu->lock);
-	mutex_destroy(&imgu->qbuf_lock);
 }
 
 static int __maybe_unused imgu_suspend(struct device *dev)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
+	unsigned long expire;
 
 	dev_dbg(dev, "enter imgu_suspend.\n");
 	imgu->suspend_in_stream = ipu3_css_is_streaming(&imgu->css);
 	if (!imgu->suspend_in_stream)
 		goto out;
 	/* Block new buffers to be queued to CSS. */
-	mutex_lock(&imgu->qbuf_lock);
+	atomic_set(&imgu->qbuf_barrier, 1);
+	/*
+	 * Wait for currently running irq handler to be done so that
+	 * no new buffers will be queued to fw later.
+	 */
+	synchronize_irq(pci_dev->irq);
 	/* Wait until all buffers in CSS are done. */
-	if (!wait_event_timeout(imgu->buf_drain_wq,
-		imgu_buffer_drain(imgu), msecs_to_jiffies(1000)))
-		dev_err(dev, "wait buffer drain timeout.\n");
+	expire = jiffies + msecs_to_jiffies(1000);
+	while (!ipu3_css_queue_empty(&imgu->css)) {
+		if (time_is_before_jiffies(expire)) {
+			dev_err(dev, "wait buffer drain timeout.\n");
+			break;
+		}
+	}
 
 	ipu3_css_stop_streaming(&imgu->css);
-	synchronize_irq(pci_dev->irq);
-	mutex_unlock(&imgu->qbuf_lock);
+	atomic_set(&imgu->qbuf_barrier, 0);
 	imgu_powerdown(imgu);
 	pm_runtime_force_suspend(dev);
 out:
