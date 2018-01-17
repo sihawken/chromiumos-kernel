@@ -93,35 +93,6 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 		if (rockchip->populated)
 			goto out;
 
-		/*
-		 * We have to reset the OTG after the USB cable has been
-		 * inserted before we can initialize it.
-		 * Without this reset, USB3 devices connected to various
-		 * docking stations such as Anker Premium USB-C hub
-		 * may not be discovered at all.
-		 *
-		 * Give the port some time to settle before resetting it.
-		 * Non-scientific experiments suggest that this additional
-		 * delay helps to avoid 'port not accepting address' errors
-		 * (error -71). Note that a delay of 50 mS was found to be
-		 * insufficient.
-		 */
-		msleep(100);
-		reset_control_assert(rockchip->otg_rst);
-		udelay(1);
-		reset_control_deassert(rockchip->otg_rst);
-
-		/*
-		 * The following sleep helps to ensure that some special
-		 * USB3 devices are discovered.
-		 * 1. USB3 Ethernet devices which are already inserted
-		 *    when booting need to sleep at least 10ms.
-		 * 2. USB3 Apple USB-C Dock with USB3 Transcend Flash
-		 *    Drive 16GB already inserted need to sleep at least
-		 *    300ms to ensure that it is discovered successfully.
-		 */
-		msleep(300);
-
 		/* Don't abort on errors. Just report it. */
 		err = dwc3_rockchip_of_populate(rockchip);
 		if (err)
