@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bd0ac6c_85c40fa8",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-17T22:00:52Z",
+      "side": 0,
+      "message": "backport was because upstream had:\n\n  6aa7de059173 locking/atomics: COCCINELLE/treewide: Convert trivial ACCESS_ONCE() patterns to READ_ONCE()/WRITE_ONCE()\n\n...and I agree that BACKPORT is the sanest course here.  Your backport seems fine.",
+      "range": {
+        "startLine": 1579,
+        "startChar": 1,
+        "endLine": 1579,
+        "endChar": 86
+      },
+      "revId": "58165e05c736d9d3220561e3696a73914743a400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

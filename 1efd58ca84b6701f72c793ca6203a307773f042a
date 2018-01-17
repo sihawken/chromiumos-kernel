@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "500bf621_6ad18296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-17T22:00:52Z",
+      "side": 1,
+      "message": "Nice to have a Conflicts: line and explain why it was a backport (what was the conflict and why was your resolution correct).",
+      "revId": "1efd58ca84b6701f72c793ca6203a307773f042a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
