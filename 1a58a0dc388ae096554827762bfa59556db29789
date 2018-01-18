@@ -46,6 +46,30 @@
       "revId": "1a58a0dc388ae096554827762bfa59556db29789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b2b26f3_4e48e81e",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-18T23:15:52Z",
+      "side": 1,
+      "message": "As noted in person, I don\u0027t think this matches the dumps you sent out. Might be worth double checking before we commit to this particular blob.",
+      "parentUuid": "f233fba0_b10b53ab",
+      "range": {
+        "startLine": 279,
+        "startChar": 25,
+        "endLine": 280,
+        "endChar": 37
+      },
+      "revId": "1a58a0dc388ae096554827762bfa59556db29789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
