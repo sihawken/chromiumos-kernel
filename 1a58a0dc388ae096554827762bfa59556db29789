@@ -22,6 +22,30 @@
       "revId": "1a58a0dc388ae096554827762bfa59556db29789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f233fba0_b10b53ab",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-18T23:10:53Z",
+      "side": 1,
+      "message": "The dump comes from a panel from the first batch, after having applied the initial init sequence we got from Innolux/Novatek (earlier revisions of parent patch).",
+      "parentUuid": "268dd9fe_9f0b04c0",
+      "range": {
+        "startLine": 279,
+        "startChar": 25,
+        "endLine": 280,
+        "endChar": 37
+      },
+      "revId": "1a58a0dc388ae096554827762bfa59556db29789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
