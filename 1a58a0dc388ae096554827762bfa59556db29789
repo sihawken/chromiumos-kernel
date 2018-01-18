@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "268dd9fe_9f0b04c0",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-18T22:14:59Z",
+      "side": 1,
+      "message": "I\u0027m not actually clear which one you got this from? Anyway, it works OK on my panel (first Google batch).",
+      "range": {
+        "startLine": 279,
+        "startChar": 25,
+        "endLine": 280,
+        "endChar": 37
+      },
+      "revId": "1a58a0dc388ae096554827762bfa59556db29789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
