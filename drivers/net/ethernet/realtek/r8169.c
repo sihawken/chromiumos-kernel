@@ -6098,9 +6098,10 @@ static void rtl_hw_start_8168h_1(struct rtl8169_private *tp)
 		{ 0x01, 0xffff,	0x068b }
 	};
 
-	/* disable aspm and clock request before access ephy */
-	RTL_W8(Config2, RTL_R8(Config2) & ~ClkReqEn);
-	RTL_W8(Config5, RTL_R8(Config5) & ~ASPM_en);
+	/* Enable ASPM and clkReq */
+	RTL_W8(Config2, RTL_R8(Config2) | ClkReqEn);
+	RTL_W8(Config5, RTL_R8(Config5) | ASPM_en);
+	dprintk("Enabled ClkReq & ASPM");
 	rtl_ephy_init(tp, e_info_8168h_1, ARRAY_SIZE(e_info_8168h_1));
 
 	RTL_W32(TxConfig, RTL_R32(TxConfig) | TXCFG_AUTO_FIFO);
