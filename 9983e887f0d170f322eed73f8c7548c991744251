@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a2ab0a6_b48f7cde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-01-19T19:36:32Z",
+      "side": 1,
+      "message": "Please run: test_that -b $BOARD  $IP network_EthernetStressPlug --args num_iterations\u003d10000\n\nThis will bounce the link 10K times and verify the link comes up again at the right speed.",
+      "revId": "9983e887f0d170f322eed73f8c7548c991744251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77ce1e2_0dddebdc",
+        "filename": "drivers/net/ethernet/realtek/r8169.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6101,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-01-19T19:36:32Z",
+      "side": 1,
+      "message": "I\u0027m totally ok with this being enabled - but I want enable/disable \"controlled\" by the driver module parameter \"aspm_disable\" we previously added. Enabling the HW can confuse things if the rest of the driver doesn\u0027t use/enable related features (see other uses of aspm_disable).\n\nThe driver should NOT override the aspm_disable module parameter. A whitelist of mac_version which \"can support ASPM\" seems appropriate so normal user shouldn\u0027t have to specify aspm_disable parameter.",
+      "revId": "9983e887f0d170f322eed73f8c7548c991744251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b36f831_7f1888eb",
+        "filename": "drivers/net/ethernet/realtek/r8169.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8192,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-01-19T19:36:32Z",
+      "side": 1,
+      "message": "In a different CL, I\u0027d like to move this code down to after rtl8169_get_mac_version() is called. Then print module name, driver version, MAC (HW) version, and any features that are enabled or disabled (like ASPM).\n\nHau, is this something you can post upstream?",
+      "range": {
+        "startLine": 8191,
+        "startChar": 0,
+        "endLine": 8192,
+        "endChar": 38
+      },
+      "revId": "9983e887f0d170f322eed73f8c7548c991744251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
