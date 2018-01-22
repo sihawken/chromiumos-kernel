@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6fedea08_69f50196",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2018-01-22T23:05:50Z",
+      "side": 1,
+      "message": "test failed regardless of the patch after just a few iterations w/\n\nFAIL: ERROR: TIMEOUT : eth0 IP is None after setting power on (last_wait \u003d 1.77 seconds)\n\nI\u0027ll file a separate issue to look into that.",
+      "parentUuid": "4a2ab0a6_b48f7cde",
+      "revId": "9983e887f0d170f322eed73f8c7548c991744251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b77ce1e2_0dddebdc",
         "filename": "drivers/net/ethernet/realtek/r8169.c",
         "patchSetId": 1
