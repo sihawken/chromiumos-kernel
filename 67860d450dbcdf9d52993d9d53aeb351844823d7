@@ -16,6 +16,24 @@
       "revId": "67860d450dbcdf9d52993d9d53aeb351844823d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb24eef0_bc228b42",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-23T23:49:18Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "d2260cb5_15109321",
+      "revId": "67860d450dbcdf9d52993d9d53aeb351844823d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
