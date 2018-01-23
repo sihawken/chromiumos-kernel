@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9ba5f63_0152690a",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-23T17:20:13Z",
+      "side": 1,
+      "message": "These are just here since CL:792003 wasn\u0027t properly normalized.",
+      "range": {
+        "startLine": 972,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 25
+      },
+      "revId": "734d4356034d81fee4921b989064dc4f064e2290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97c2335_83766aff",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-23T17:20:13Z",
+      "side": 1,
+      "message": "CL:764829 introduced this option as \"default y\" but nobody bothered normalizing.",
+      "range": {
+        "startLine": 1276,
+        "startChar": 51,
+        "endLine": 1276,
+        "endChar": 0
+      },
+      "revId": "734d4356034d81fee4921b989064dc4f064e2290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfe0a78_dcb9b5fa",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-23T17:20:13Z",
+      "side": 1,
+      "message": "CL:792003 set CONFIG_PPP\u003dy, which made this \u003dy too.",
+      "range": {
+        "startLine": 1416,
+        "startChar": 0,
+        "endLine": 1416,
+        "endChar": 13
+      },
+      "revId": "734d4356034d81fee4921b989064dc4f064e2290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
