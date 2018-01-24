@@ -84,7 +84,7 @@ static const char * const iommu_ports[] = {
  *
  *	This is disabled by default.
  */
-static bool dpucustom;
+static bool dpucustom = true;
 module_param(dpucustom, bool, 0400);
 MODULE_PARM_DESC(dpucustom, "Enable customizations for dpu clients");
 
