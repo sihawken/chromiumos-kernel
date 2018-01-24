@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5fc1dae_868fc314",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-24T08:44:37Z",
+      "side": 1,
+      "message": "This busy wait is quite ugly.\n\nAs I explained in the bug, the problem was not sleeping in suspend handler, it\u0027s perfectly fine to sleep in suspend handler. The problem was sleeping in wait_event() condition, which is not allowed.\n\nHave you considered just changing the locking scheme to avoid sleeping in the wait_event() condition, as I suggested originally?",
+      "revId": "2a8d58c5925c16381d56260180eca98e283303a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
