@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc93ccc_89a9308f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-24T10:10:41Z",
+      "side": 1,
+      "message": "Could you provide some explanation here, please?",
+      "revId": "7e9fc19c5eb25ef8304d28a9bf879ce33a8875f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2ca9be_d99425c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-24T10:10:41Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be a valid link. This patch isn\u0027t a FROMLIST patch either. Please explain the relation between this link and this CL.\n\nAlso, move this above the BUG line.",
+      "revId": "7e9fc19c5eb25ef8304d28a9bf879ce33a8875f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
