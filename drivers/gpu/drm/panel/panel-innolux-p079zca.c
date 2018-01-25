@@ -103,9 +103,18 @@ static int innolux_panel_unprepare(struct drm_panel *panel)
 		return err;
 	}
 
+	/*
+	 * for p097pfg, need 100ms delay between
+	 * sleep and release reset
+	 */
+	msleep(100);
+
 	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
 
-	/* T8: 80ms - 1000ms */
+	/*
+	 * for p079zca, need 80ms delay between
+	 * release reset and shutdown power
+	 */
 	msleep(80);
 
 	regulator_disable(innolux->avee);
@@ -139,13 +148,21 @@ static int _innolux_panel_prepare(struct drm_panel *panel)
 	if (err < 0)
 		goto disable_avdd;
 
-	/* T2: 15ms - 1000ms */
-	usleep_range(15000, 16000);
+	/*
+	 * for p079zca, this typical value is 20ms
+	 * for p097pfg, this minimum value is 15ms,
+	 * so use 20ms here
+	 */
+	usleep_range(20000, 21000);
 
 	gpiod_set_value_cansleep(innolux->enable_gpio, 1);
 
-	/* T4: 15ms - 1000ms */
-	usleep_range(15000, 16000);
+	/*
+	 * for p097pfg, this minimum value is 20ms
+	 * for p079zca, this typical value is 20ms
+	 * so use 20ms here
+	 */
+	usleep_range(20000, 21000);
 
 	if (innolux->dsi_desc->init_cmds) {
 		const struct panel_init_cmd *cmds =
