@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8afb357f_1cef1dd6",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-25T02:53:52Z",
+      "side": 1,
+      "message": "p097pfg: t15",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 27
+      },
+      "revId": "60f43f8a152cc038c8f4b1df789d6f83f51c6239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c93158b7_73a6c927",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-25T02:53:52Z",
+      "side": 1,
+      "message": "p079zca: t8",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 36
+      },
+      "revId": "60f43f8a152cc038c8f4b1df789d6f83f51c6239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "133ca445_1471e7bd",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-25T02:53:52Z",
+      "side": 1,
+      "message": "p079zca: t2 (20ms), p097pfg: t4 (15ms)",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 20
+      },
+      "revId": "60f43f8a152cc038c8f4b1df789d6f83f51c6239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5548386f_f9e44c58",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-25T02:53:52Z",
+      "side": 1,
+      "message": "p097pfg: t5, p079zca: t4",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 20
+      },
+      "revId": "60f43f8a152cc038c8f4b1df789d6f83f51c6239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
