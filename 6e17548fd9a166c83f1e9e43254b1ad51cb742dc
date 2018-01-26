@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "100ae089_4aee932e",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-26T19:38:36Z",
+      "side": 0,
+      "message": "OK.  This just magically get selected by architectures that need it.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 20
+      },
+      "revId": "6e17548fd9a166c83f1e9e43254b1ad51cb742dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ede88b1_093b89a4",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-26T19:38:36Z",
+      "side": 0,
+      "message": "Didn\u0027t dig into why these were always common before but not there now.  It won\u0027t be hard to just enable sound drivers later.",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 23
+      },
+      "revId": "6e17548fd9a166c83f1e9e43254b1ad51cb742dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf0e4b0_d45a0fa3",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-26T19:38:36Z",
+      "side": 0,
+      "message": "In the Qualcomm split config, add:\n\n  CONFIG_TCG_CR50_SPI\u003dy\n\nThat will turn this back on here.  For cheza we will eventually have CR50 connected to SPI so might as well turn the driver on now so we\u0027re ready.",
+      "range": {
+        "startLine": 849,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 17
+      },
+      "revId": "6e17548fd9a166c83f1e9e43254b1ad51cb742dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
