@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29e54e72_8284d38e",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Ah, I did not know that\u0027s what arm64.flavour was. Ok, I\u0027ll make sure it\u0027s got all the goodies from qualcomm.flavour in it.",
+      "parentUuid": "3287e6cf_ebd33f05",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63cf1ecf_85734661",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8673fbdd_da7f8b8d",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Yep, nuked it.",
+      "parentUuid": "63cf1ecf_85734661",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7c9018ca_e9c7c0f5",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Removed it.",
+      "parentUuid": "34490bf1_5d1323b3",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d0f6e6b_998596b6",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5845bcc9_58cb9ca1",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Canned it.",
+      "parentUuid": "4d0f6e6b_998596b6",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 22
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d76eb1ab_b9fdc912",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "633f9dda_21174706",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 33
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0031b114_c7ef641d",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9d5bf7_b6f7d59b",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "If you don\u0027t get all the magic config options right, you just get dead air after the last firmware \"UEFI End\" print. The only way I knew of to hunt this down was bisecting the defconfig until I had narrowed down what I could turn off and still boot.",
+      "parentUuid": "0031b114_c7ef641d",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 21
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ade376d4_bda3ecb8",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Yep, 86\u0027ed it.",
+      "parentUuid": "ba6549ef_a2ba630d",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 12
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e89deea_f5935c36",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "fa792c03_9944e9ab",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e89deea_f5935c36",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 32
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9ce9d40_453aef15",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -197,6 +389,30 @@
       "writtenOn": "2018-01-26T19:38:36Z",
       "side": 1,
       "message": "Weird that these aren\u0027t in base.config.  Optional low-priority task to track down why and maybe try to move CONFIG_THERMAL_XXX to base.config if these can be the same everywhere.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 31
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e4eb3b_8cdcb512",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "DEFAULT_GOV was only set to STEP_WISE in arm64.flavour, so I changed it there. GOV_FAIR_SHARE and WRITABLE_TIPS are disabled in Mediatek.flavour, so I left those alone.",
+      "parentUuid": "e9ce9d40_453aef15",
       "range": {
         "startLine": 481,
         "startChar": 0,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "4b216ee6_c56481d3",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9529080f_91db7ebf",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 31
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "646008a9_b5e5cfdc",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "35bb0d54_52e677b8",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "646008a9_b5e5cfdc",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 37
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc1b8618_226a1b26",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 1
@@ -266,6 +530,30 @@
       "writtenOn": "2018-01-26T19:38:36Z",
       "side": 1,
       "message": "Maybe submit a separate CL to set this to \"\u003dm\" in chromiumos-arm64.flavour.config?  Then this will bubble up to base.config.  No reason that the \"arm64 generic\" should have this builtin where everyone else has it as a module.",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 25
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f5dee3_e8d799d8",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "In order to flip this to \u003dm without kernelconfig flipping it back to \u003dy, I need to change these as well:\nCONFIG_V4L2_MEM2MEM_DEV\u003dm\nCONFIG_VIDEOBUF2_CORE\u003dm\nCONFIG_VIDEOBUF2_DMA_CONTIG\u003dm\nCONFIG_VIDEOBUF2_MEMOPS\u003dm\nCONFIG_VIDEO_MEDIATEK_MDP\u003dm\nCONFIG_VIDEO_MEDIATEK_VCODEC\u003dm\n\nThe mediatek.flavour also has these set to \u003dy, so it would need to be changed to \u003dm as well for this to bubble up to common.config.\n\nIs this still a good idea?",
+      "parentUuid": "fc1b8618_226a1b26",
       "range": {
         "startLine": 500,
         "startChar": 0,
@@ -298,6 +586,30 @@
       "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "393982b7_af26c2e8",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-26T23:29:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2631f3f4_ad8866d1",
+      "range": {
+        "startLine": 679,
+        "startChar": 0,
+        "endLine": 679,
+        "endChar": 32
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
