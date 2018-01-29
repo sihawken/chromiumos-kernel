@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "058f5363_5d10ac11",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-29T18:37:19Z",
+      "side": 0,
+      "message": "I got confused about why this went away, but then I realized that there was nothing to select it anymore since we don\u0027t have the pinctrl driver in our tree yet.\n\n...but then I was confused about why it didn\u0027t move back to arm64/common.config in CL:890162.  That appears to be because that change isn\u0027t normalized...",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "2ca7c818bbc3d8377480a05139d05a1b2eaa721e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4efb71a_b94badaa",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-29T18:37:19Z",
+      "side": 0,
+      "message": "Do:\n\n  echo \u0027CONFIG_TCG_CR50_SPI\u003dy\u0027 \u003e\u003e chromeos/config/arm64/chromiumos-qualcomm.flavour.config\n  ./chromeos/scripts/kernelconfig oldconfig\n\nThat will get rid of this difference",
+      "range": {
+        "startLine": 849,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 17
+      },
+      "revId": "2ca7c818bbc3d8377480a05139d05a1b2eaa721e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

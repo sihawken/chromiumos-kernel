@@ -140,6 +140,30 @@
       "revId": "6e17548fd9a166c83f1e9e43254b1ad51cb742dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7006850_88267b94",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-29T18:37:19Z",
+      "side": 0,
+      "message": "This didn\u0027t get resolved.",
+      "parentUuid": "095f4240_8faee76d",
+      "range": {
+        "startLine": 849,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 17
+      },
+      "revId": "6e17548fd9a166c83f1e9e43254b1ad51cb742dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

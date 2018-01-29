@@ -566,6 +566,30 @@
     },
     {
       "key": {
+        "uuid": "b548a604_7b4919c3",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-29T18:37:19Z",
+      "side": 1,
+      "message": "It does?  \n\n  $ git log --oneline -1 m/master\n  4fecccbede26 (HEAD, m/master, cros/chromeos-4.14) CHROMIUM: bluetooth: fix hci_cs_disconnect with proper cleanup\n\n  $ git grep CONFIG_V4L2_MEM2MEM_DEV -- chromeos\nchromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_V4L2_MEM2MEM_DEV\u003dy\nchromeos/config/arm64/chromiumos-mediatek.flavour.config:CONFIG_V4L2_MEM2MEM_DEV\u003dy\n\nOh, actually though \u0027CONFIG_VIDEOBUF2_CORE\u0027 and \u0027CONFIG_VIDEOBUF2_MEMOPS\u0027 are \u0027\u003dm\u0027 in the rockchip64 config.  Why did I think that it was the arm64 generic config and why did you think it was the mediatek cofig.  Weird.  \n\nLet me just file a bug about this then.  OK.  crbug.com/806927\n\nKeeping it like you have it is fine.",
+      "parentUuid": "40f5dee3_e8d799d8",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 25
+      },
+      "revId": "b98d86316b21cbbe82614991b3785b37a23ea144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2631f3f4_ad8866d1",
         "filename": "chromeos/config/armel/common.config",
         "patchSetId": 1
