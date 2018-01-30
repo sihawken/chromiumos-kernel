@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0503534_e29c1072",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-30T01:28:59Z",
+      "side": 0,
+      "message": "I think I fixed the normalization in CL:890162. These get moved to common.config when CONFIG_PINCTRL_MSM is enabled, which gets enabled when CONFIG_PINCTRL_SDM845 (new config) is enabled. I\u0027m realizing now that I could have flipped on PINCTRL_MSM manually to save this bit of churn.",
+      "parentUuid": "058f5363_5d10ac11",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 24
+      },
+      "revId": "2ca7c818bbc3d8377480a05139d05a1b2eaa721e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4efb71a_b94badaa",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 2
