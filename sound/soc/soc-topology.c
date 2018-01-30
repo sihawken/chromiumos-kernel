@@ -2281,8 +2281,12 @@ static int manifest_new_ver(struct soc_tplg *tplg,
 	*manifest = NULL;
 
 	if (src->size != sizeof(*src_v4)) {
-		dev_err(tplg->dev, "ASoC: invalid manifest size\n");
-		return -EINVAL;
+		dev_warn(tplg->dev, "ASoC: invalid manifest size %d\n", src->size);
+		if (src->size)
+			return -EINVAL;
+		src->size = sizeof(*src_v4);
+		dev_info("Adjusted manifest size to %ld. Private size=%d\n",
+			 src_v4->priv.size);
 	}
 
 	dev_warn(tplg->dev, "ASoC: old version of manifest\n");
