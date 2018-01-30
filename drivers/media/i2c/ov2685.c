@@ -582,6 +582,13 @@ static int ov2685_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
+static int ov2685_get_skip_frames(struct v4l2_subdev *sd, u32 *frames)
+{
+	*frames = 2;
+
+	return 0;
+}
+
 static const struct v4l2_subdev_video_ops ov2685_video_ops = {
 	.s_stream = ov2685_s_stream,
 };
@@ -593,9 +600,14 @@ static const struct v4l2_subdev_pad_ops ov2685_pad_ops = {
 	.set_fmt = ov2685_set_fmt,
 };
 
+static const struct v4l2_subdev_sensor_ops ov2685_sensor_ops = {
+	.g_skip_frames = ov2685_get_skip_frames,
+};
+
 static const struct v4l2_subdev_ops ov2685_subdev_ops = {
 	.video	= &ov2685_video_ops,
 	.pad	= &ov2685_pad_ops,
+	.sensor = &ov2685_sensor_ops,
 };
 
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
