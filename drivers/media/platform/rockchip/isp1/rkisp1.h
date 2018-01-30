@@ -99,6 +99,7 @@ struct rkisp1_isp_subdev {
 	struct v4l2_rect out_crop;
 	bool dphy_errctrl_disabled;
 	atomic_t frm_sync_seq;
+	int frame_skip;
 	enum v4l2_quantization quantization;
 };
 
@@ -127,6 +128,11 @@ static inline
 struct v4l2_rect *rkisp1_get_isp_sd_win(struct rkisp1_isp_subdev *isp_sdev)
 {
 	return &isp_sdev->out_crop;
+}
+
+static inline bool rkisp1_is_frame_skip_on(struct rkisp1_isp_subdev *isp_sdev)
+{
+	return isp_sdev->frame_skip > atomic_read(&isp_sdev->frm_sync_seq) - 1;
 }
 
 #endif /* _RKISP1_H */

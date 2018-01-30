@@ -361,6 +361,7 @@ rkisp1_stats_send_measurement(struct rkisp1_isp_stats_vdev *stats_vdev,
 			      sizeof(struct rkisp1_stat_buffer));
 	cur_buf->vb.sequence = cur_frame_id;
 	cur_buf->vb.timestamp = ns_to_timeval(ktime_get_ns());
+
 	vb2_buffer_done(&cur_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
 }
 
@@ -370,6 +371,10 @@ static void rkisp1_stats_readout_work(struct work_struct *work)
 						struct rkisp1_isp_readout_work,
 						work);
 	struct rkisp1_isp_stats_vdev *stats_vdev = readout_work->stats_vdev;
+
+	/*  skip some frames at stream start */
+	if(rkisp1_is_frame_skip_on(&stats_vdev->dev->isp_sdev))
+		return;
 
 	if (readout_work->readout == RKISP1_ISP_READOUT_MEAS)
 		rkisp1_stats_send_measurement(stats_vdev, readout_work);
