@@ -108,6 +108,37 @@ static struct rkisp1_sensor_info *sd_to_sensor(struct rkisp1_device *dev,
 	return NULL;
 }
 
+static int find_active_sensor(struct v4l2_subdev *sd)
+{
+	struct rkisp1_device *isp_dev = sd_to_isp_dev(sd);
+	struct rkisp1_isp_subdev *isp_sdev = &isp_dev->isp_sdev;
+	struct rkisp1_sensor_info *sensor;
+	struct v4l2_subdev *sensor_sd;
+	int ret;
+
+	sensor_sd = get_remote_sensor(sd);
+	if (!sensor_sd)
+		/* TODO: could be parallel */
+		return -ENODEV;
+
+	sensor = sd_to_sensor(isp_dev, sensor_sd);
+	/*
+	 * Update sensor bus configuration. This is only effective
+	 * for sensors chained off an external CSI2 PHY.
+	 */
+	ret = v4l2_subdev_call(sensor->sd, video, g_mbus_config,
+			       &sensor->mbus);
+	if (ret && ret != -ENOIOCTLCMD)
+		return ret;
+	isp_dev->active_sensor = sensor;
+
+	/* get frame skip info from sensor */
+	isp_sdev->frame_skip = 0;
+	v4l2_subdev_call(sensor->sd, sensor, g_skip_frames, &isp_sdev->frame_skip);
+
+	return 0;
+}
+
 /****************  register operations ****************/
 
 /*
@@ -897,27 +928,10 @@ static int rkisp1_isp_sd_set_selection(struct v4l2_subdev *sd,
 static int rkisp1_isp_sd_s_stream(struct v4l2_subdev *sd, int on)
 {
 	struct rkisp1_device *isp_dev = sd_to_isp_dev(sd);
-	struct rkisp1_sensor_info *sensor;
-	struct v4l2_subdev *sensor_sd;
 	int ret = 0;
 
 	if (!on)
 		return rkisp1_isp_stop(isp_dev);
-
-	sensor_sd = get_remote_sensor(sd);
-	if (!sensor_sd)
-		return -ENODEV;
-
-	sensor = sd_to_sensor(isp_dev, sensor_sd);
-	/*
-	 * Update sensor bus configuration. This is only effective
-	 * for sensors chained off an external CSI2 PHY.
-	 */
-	ret = v4l2_subdev_call(sensor->sd, video, g_mbus_config,
-			       &sensor->mbus);
-	if (ret && ret != -ENOIOCTLCMD)
-		return ret;
-	isp_dev->active_sensor = sensor;
 
 	atomic_set(&isp_dev->isp_sdev.frm_sync_seq, 0);
 	ret = rkisp1_config_cif(isp_dev);
@@ -940,6 +954,10 @@ static int rkisp1_isp_sd_s_power(struct v4l2_subdev *sd, int on)
 			return ret;
 
 		rkisp1_config_clk(isp_dev);
+		/* active sensor info should be ready before starting capture stream */
+		ret = find_active_sensor(sd);
+		if (ret < 0)
+			return ret;
 	} else {
 		ret = pm_runtime_put(isp_dev->dev);
 		if (ret < 0)
