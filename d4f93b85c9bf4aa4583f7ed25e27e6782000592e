@@ -22,6 +22,30 @@
       "revId": "d4f93b85c9bf4aa4583f7ed25e27e6782000592e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2277a6a4_df286165",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-30T00:35:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17b7f24c_712cb218",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "d4f93b85c9bf4aa4583f7ed25e27e6782000592e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

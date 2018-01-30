@@ -164,6 +164,30 @@
       "revId": "6e17548fd9a166c83f1e9e43254b1ad51cb742dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d39d06c_f2093cf0",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-01-30T00:35:35Z",
+      "side": 0,
+      "message": "Oops! Sorry about that, it\u0027s added now and TCG_CR50 should be bubbled up to common.config.",
+      "parentUuid": "b7006850_88267b94",
+      "range": {
+        "startLine": 849,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 17
+      },
+      "revId": "6e17548fd9a166c83f1e9e43254b1ad51cb742dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
