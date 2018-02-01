@@ -399,4 +399,11 @@ void rk3399_vdec_vp9d_run(struct rockchip_vpu_ctx *ctx);
 void rk3399_vdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
 			   enum vb2_buffer_state result);
 
+/* Run ops for rk3399 vdec JPEG encoder */
+int rk3399_vpu_jpege_init(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_jpege_exit(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_jpege_run(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_jpege_done(struct rockchip_vpu_ctx *ctx,
+			  enum vb2_buffer_state result);
+
 #endif /* ROCKCHIP_VPU_HW_H_ */

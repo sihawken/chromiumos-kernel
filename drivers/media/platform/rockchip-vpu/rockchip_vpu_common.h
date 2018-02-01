@@ -95,6 +95,7 @@ struct rockchip_vpu_variant {
  * @RK_VPU_CODEC_VP9D:	VP9 decoder.
  * @RK_VPU_CODEC_H264E:	H264 encoder.
  * @RK_VPU_CODEC_VP8E:	VP8 encoder.
+ * @RK_VPU_CODEC_JPEGE:	JPEG encoder.
  */
 enum rockchip_vpu_codec_mode {
 	RK_VPU_CODEC_NONE = -1,
@@ -102,7 +103,8 @@ enum rockchip_vpu_codec_mode {
 	RK_VPU_CODEC_VP8D,
 	RK_VPU_CODEC_VP9D,
 	RK_VPU_CODEC_H264E,
-	RK_VPU_CODEC_VP8E
+	RK_VPU_CODEC_VP8E,
+	RK_VPU_CODEC_JPEGE
 };
 
 /**
@@ -136,6 +138,10 @@ struct rockchip_vpu_vp8e_buf_data {
 	u8 header[ROCKCHIP_HEADER_SIZE];
 };
 
+struct rockchip_vpn_jpege_buf_data {
+	size_t encoded_size;
+};
+
 /**
  * struct rockchip_vpu_buf - Private data related to each VB2 buffer.
  * @b:			Pointer to related VB2 buffer.
@@ -148,6 +154,7 @@ struct rockchip_vpu_buf {
 	/* Mode-specific data. */
 	union {
 		struct rockchip_vpu_vp8e_buf_data vp8e;
+		struct rockchip_vpn_jpege_buf_data jpege;
 	};
 };
 
@@ -289,6 +296,13 @@ struct rockchip_vpu_h264e_run {
 };
 
 /**
+ * struct rockchip_vpu_jpege_run - per-run data specific to jpeg encoding.
+ */
+struct rockchip_vpu_jpege_run {
+	uint32_t header_bytes;
+};
+
+/**
  * struct rockchip_vpu_vp9d_run - per-run data specific to vp9
  * decoding.
  * @dec_param: Pointer to a buffer containing per-run frame data
@@ -328,6 +342,7 @@ struct rockchip_vpu_run {
 		struct rockchip_vpu_h264d_run h264d;
 		struct rockchip_vpu_h264e_run h264e;
 		struct rockchip_vpu_vp9d_run vp9d;
+		struct rockchip_vpu_jpege_run jpege;
 		/* Other modes will need different data. */
 	};
 };
@@ -411,6 +426,7 @@ struct rockchip_vpu_fmt {
 	u8 depth[VIDEO_MAX_PLANES];
 	enum rk3288_vpu_enc_fmt enc_fmt;
 	struct v4l2_frmsize_stepwise frmsize;
+	u32 chroma_offset;
 };
 
 /**
