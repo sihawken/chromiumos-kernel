@@ -2389,6 +2389,19 @@ ieee80211_rx_h_data(struct ieee80211_rx_data *rx)
 	if (unlikely(err))
 		return RX_DROP_UNUSABLE;
 
+	/* Calculates the no. of multicast and broadcast data packets and bytes */
+	if (is_multicast_ether_addr(
+	    ((struct ethhdr *)rx->skb->data)->h_dest) && rx->sta) {
+		if (is_broadcast_ether_addr(
+		    ((struct ethhdr *)rx->skb->data)->h_dest)) {
+			rx->sta->mc_bc_stat.bc_pkts++;
+			rx->sta->mc_bc_stat.bc_bytes += rx->skb->len;
+		} else {
+			rx->sta->mc_bc_stat.mc_pkts++;
+			rx->sta->mc_bc_stat.mc_bytes += rx->skb->len;
+		}
+	}
+
 	if (!ieee80211_frame_allowed(rx, fc))
 		return RX_DROP_MONITOR;
 
