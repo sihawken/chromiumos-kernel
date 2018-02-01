@@ -2372,6 +2372,22 @@ ieee80211_rx_h_data(struct ieee80211_rx_data *rx)
 		rx->sta->rx_msdu[rx->seqno_idx]++;
 	}
 
+	/* Calculates the no. of multicast and broadcast data packets and bytes */
+	/* if To DS is 0, add1 will be DA */
+	if (!ieee80211_has_tods(hdr->frame_control)) {
+		if (is_multicast_ether_addr(hdr->addr1)) {
+			rx->sta->mc_bc_pkts++;
+			rx->sta->mc_bc_bytes += rx->skb->len;
+		}
+	}
+
+	/* if To DS is 0, add3 will be DA */
+	if (ieee80211_has_tods(hdr->frame_control)) {
+		if (is_multicast_ether_addr(hdr->addr3)) {
+			rx->sta->mc_bc_pkts++;
+			rx->sta->mc_bc_bytes += rx->skb->len;
+		}
+	}
 	/*
 	 * Send unexpected-4addr-frame event to hostapd. For older versions,
 	 * also drop the frame to cooked monitor interfaces.

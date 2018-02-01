@@ -425,6 +425,21 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 }
 STA_OPS(rx_stats);
 
+static ssize_t sta_mc_bc_stats_read(struct file *file, char __user *userbuf,
+				 size_t count, loff_t *ppos)
+{
+	char buf[64], *p = buf;
+	struct sta_info *sta = file->private_data;
+
+	p += scnprintf(p, sizeof(buf) + buf - p, "mc_bc_pkts: %llu\n",
+		sta->mc_bc_pkts);
+	p += scnprintf(p, sizeof(buf) + buf - p, "mc_bc_bytes: %llu\n",
+		sta->mc_bc_bytes);
+
+	return simple_read_from_buffer(userbuf, count, ppos, buf, p - buf);
+}
+STA_OPS(mc_bc_stats);
+
 static ssize_t sta_vht_capa_read(struct file *file, char __user *userbuf,
 				 size_t count, loff_t *ppos)
 {
@@ -746,6 +761,7 @@ void ieee80211_sta_debugfs_add(struct sta_info *sta)
 	DEBUGFS_ADD(vht_capa);
 	DEBUGFS_ADD(rx_stats);
 	DEBUGFS_ADD(last_ack_signal);
+	DEBUGFS_ADD(mc_bc_stats);
 
 	DEBUGFS_ADD_COUNTER(rx_duplicates, num_duplicates);
 	DEBUGFS_ADD_COUNTER(rx_fragments, rx_fragments);
