@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2f57ff2_e4c4685c",
+        "filename": "kernel/sched/cpufreq_sched.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-02-02T23:11:09Z",
+      "side": 0,
+      "message": "I do not think you want to remove this code. As far as I understand we can call into update_fdomain_capacity_request() from several CPUs, so it is possible that more than one of them would decide that the throttling period is over and it is time to switch frequency. I think you still want the kschedfreqd thread to be the final arbiter of whether the request should be throttled or not.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "5b81d145d3719a2167a0bb2475aafd7730c32167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
