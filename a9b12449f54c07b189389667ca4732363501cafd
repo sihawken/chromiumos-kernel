@@ -22,6 +22,30 @@
       "revId": "a9b12449f54c07b189389667ca4732363501cafd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f748115c_f99cf692",
+        "filename": "drivers/irqchip/irq-gic-v3-its.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2018-02-03T02:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72b0b721_f4da32fe",
+      "range": {
+        "startLine": 1534,
+        "startChar": 21,
+        "endLine": 1534,
+        "endChar": 26
+      },
+      "revId": "a9b12449f54c07b189389667ca4732363501cafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
