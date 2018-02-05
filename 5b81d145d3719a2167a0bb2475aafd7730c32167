@@ -22,6 +22,30 @@
       "revId": "5b81d145d3719a2167a0bb2475aafd7730c32167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416b8be4_3a5324fd",
+        "filename": "kernel/sched/cpufreq_sched.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1190714
+      },
+      "writtenOn": "2018-02-05T14:17:49Z",
+      "side": 0,
+      "message": "Yes, you\u0027re right, it would make sense to keep the final check after all. My initial version of this CL only modified update_fdomain_capacity_request to add the throttling there, so I\u0027ll go back to doing that.",
+      "parentUuid": "b2f57ff2_e4c4685c",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "5b81d145d3719a2167a0bb2475aafd7730c32167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
