@@ -3187,6 +3187,15 @@ static void hci_hardware_error_evt(struct hci_dev *hdev, struct sk_buff *skb)
 
 	hdev->hw_error_code = ev->code;
 
+	hci_req_sync_lock(hdev);
+
+	BT_INFO("purge hci tx and cmd queue");
+	flush_work(&hdev->tx_work);
+	flush_work(&hdev->cmd_work);
+	skb_queue_purge(&hdev->cmd_q);
+
+	hci_req_sync_unlock(hdev);
+
 	queue_work(hdev->req_workqueue, &hdev->error_reset);
 }
 
