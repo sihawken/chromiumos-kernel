@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762dc4de_e43a4438",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1169139
+      },
+      "writtenOn": "2018-02-07T23:00:40Z",
+      "side": 1,
+      "message": "rockchip,pins \u003d \u003c7 21 RK_FUNC_GPIO \u0026pcfg_output_low\u003e",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 55
+      },
+      "revId": "e133c088e5c1826d8627a5b5c6acebbed8fe2a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
