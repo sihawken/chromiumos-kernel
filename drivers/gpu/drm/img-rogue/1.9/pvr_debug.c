@@ -190,6 +190,9 @@ static IMG_BOOL BAppend(IMG_CHAR *pszBuf, IMG_UINT32 ui32BufSiz,
 						const IMG_CHAR *pszFormat, ...)
 						__printf(3, 4);
 
+/* Add extern to avoid Linux sparse tool warning */
+extern IMG_UINT32 gPVRDebugLevel;
+
 /* NOTE: Must NOT be static! Used in module.c.. */
 IMG_UINT32 gPVRDebugLevel =
 	(

@@ -52,6 +52,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_heaps.h"
 
 #if defined(DEBUG)
+/*
+ * Add extern to avoid Linux sparse tool warning, better than increasing cross
+ * layer dependencies.
+ */
+extern IMG_UINT32 gPMRAllocFail;
+
 IMG_UINT32 gPMRAllocFail = 0;
 #endif /* defined(DEBUG) */
 
