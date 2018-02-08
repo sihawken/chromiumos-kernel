@@ -3069,6 +3069,12 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->set_bdaddr = btusb_set_bdaddr_ath3012;
 	}
 
+	/* QCA Rome devices lose their updated firmware over suspend,
+	 * but the USB hub doesn't notice any status change.
+	 * Explicitly request a device reset on resume.
+	 */
+	set_bit(BTUSB_RESET_RESUME, &data->flags);
+
 #ifdef CONFIG_BT_HCIBTUSB_RTL
 	if (id->driver_info & BTUSB_REALTEK) {
 		hdev->setup = btrtl_setup_realtek;
