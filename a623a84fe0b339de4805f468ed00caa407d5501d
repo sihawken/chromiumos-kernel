@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a241999_f45aef31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-02-08T20:08:12Z",
+      "side": 1,
+      "message": "CHROMIUM: mac80211:",
+      "revId": "a623a84fe0b339de4805f468ed00caa407d5501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132ccea8_5f99fb7b",
         "filename": "net/mac80211-4.2/debugfs_sta.c",
         "patchSetId": 2
@@ -19,6 +36,23 @@
         "endLine": 428,
         "endChar": 35
       },
+      "revId": "a623a84fe0b339de4805f468ed00caa407d5501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e756e014_d2372ae0",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2384,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-02-08T20:08:12Z",
+      "side": 1,
+      "message": "To DS is 1.\nIts\u0027 better to do it after frame has been convert to 802.3 frame as Srini suggested.",
       "revId": "a623a84fe0b339de4805f468ed00caa407d5501d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
