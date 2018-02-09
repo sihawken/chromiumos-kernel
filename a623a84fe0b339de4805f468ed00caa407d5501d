@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "f7748d53_61491e60",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-02-09T13:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132ccea8_5f99fb7b",
+      "range": {
+        "startLine": 428,
+        "startChar": 15,
+        "endLine": 428,
+        "endChar": 35
+      },
+      "revId": "a623a84fe0b339de4805f468ed00caa407d5501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e756e014_d2372ae0",
         "filename": "net/mac80211-4.2/rx.c",
         "patchSetId": 2
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "154817a4_9e461158",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2384,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-02-09T13:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e756e014_d2372ae0",
+      "revId": "a623a84fe0b339de4805f468ed00caa407d5501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c90c49c5_e926183b",
         "filename": "net/mac80211-4.2/rx.c",
         "patchSetId": 2
@@ -70,6 +112,30 @@
       "writtenOn": "2018-02-08T17:17:02Z",
       "side": 1,
       "message": "you can simplify thew code by moving this logic down to line #2407 (after __ieee80211_data_to_8023()) .\nThe lgic there can be simply \n \n if (is_multicast_ether_addr(\n\t\t    ((struct ethhdr *)rx-\u003eskb-\u003edata)-\u003eh_dest)\n     \u0026\u0026 rx-\u003esta ) ) {\n    rx-\u003esta-\u003emc_bc_pkts++;\n    rx-\u003esta-\u003emc_bc_bytes +\u003d rx-\u003eskb-\u003elen;\n}\n\n\nNot sure if the rx-sta check is required above or not.",
+      "range": {
+        "startLine": 2375,
+        "startChar": 0,
+        "endLine": 2391,
+        "endChar": 3
+      },
+      "revId": "a623a84fe0b339de4805f468ed00caa407d5501d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41c9aaa_104d0a51",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-02-09T13:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c90c49c5_e926183b",
       "range": {
         "startLine": 2375,
         "startChar": 0,
