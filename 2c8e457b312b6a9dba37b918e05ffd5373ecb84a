@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea633cff_3e87eb2b",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-09T16:25:59Z",
+      "side": 1,
+      "message": "nit: sta-\u003emc_bc_pkta \u003d0 ; sta-\u003emc_bc_bytes \u003d 0 woould be much simpler!.",
+      "range": {
+        "startLine": 464,
+        "startChar": 1,
+        "endLine": 465,
+        "endChar": 57
+      },
+      "revId": "2c8e457b312b6a9dba37b918e05ffd5373ecb84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
