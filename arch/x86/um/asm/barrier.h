@@ -29,6 +29,8 @@
 
 #endif /* CONFIG_X86_32 */
 
+#define gmb()		do { } while (0)
+
 #ifdef CONFIG_X86_PPRO_FENCE
 #define dma_rmb()	rmb()
 #else /* CONFIG_X86_PPRO_FENCE */

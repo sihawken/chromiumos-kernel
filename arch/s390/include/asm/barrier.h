@@ -22,6 +22,8 @@
 
 #define mb() do {  asm volatile(__ASM_BARRIER : : : "memory"); } while (0)
 
+#define gmb()				do { } while (0)
+
 #define rmb()				barrier()
 #define wmb()				barrier()
 #define dma_rmb()			mb()

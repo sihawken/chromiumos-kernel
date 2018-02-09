@@ -37,6 +37,8 @@ do {	__asm__ __volatile__("ba,pt	%%xcc, 1f\n\t" \
 #define rmb()	__asm__ __volatile__("":::"memory")
 #define wmb()	__asm__ __volatile__("":::"memory")
 
+#define gmb()		do { } while (0)
+
 #define dma_rmb()	rmb()
 #define dma_wmb()	wmb()
 

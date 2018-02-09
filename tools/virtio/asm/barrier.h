@@ -2,6 +2,8 @@
 #define barrier() asm volatile("" ::: "memory")
 #define mb() __sync_synchronize()
 
+#define gmb()		do { } while (0)
+
 #define smp_mb()	mb()
 # define dma_rmb()	barrier()
 # define dma_wmb()	barrier()

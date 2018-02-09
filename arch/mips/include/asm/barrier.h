@@ -90,6 +90,8 @@
 #define dma_wmb()	fast_wmb()
 #define dma_rmb()	fast_rmb()
 
+#define gmb()		do { } while (0)
+
 #if defined(CONFIG_WEAK_ORDERING) && defined(CONFIG_SMP)
 # ifdef CONFIG_CPU_CAVIUM_OCTEON
 #  define smp_mb()	__sync()
