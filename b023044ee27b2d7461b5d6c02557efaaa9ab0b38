@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ea1d222_c0ceab94",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1169139
+      },
+      "writtenOn": "2018-02-09T23:10:40Z",
+      "side": 1,
+      "message": "Per hangouts chat, let\u0027s call this \"error\": it\u0027s the same symbol and saves us substantial changes in rialtod",
+      "revId": "b023044ee27b2d7461b5d6c02557efaaa9ab0b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
