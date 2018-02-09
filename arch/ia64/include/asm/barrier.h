@@ -39,6 +39,8 @@
 #define rmb()		mb()
 #define wmb()		mb()
 
+#define gmb()		do { } while (0)
+
 #define dma_rmb()	mb()
 #define dma_wmb()	mb()
 

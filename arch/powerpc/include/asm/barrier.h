@@ -42,6 +42,8 @@
 #    define SMPWMB      eieio
 #endif
 
+#define gmb()		do { } while (0)
+
 #define __lwsync()	__asm__ __volatile__ (stringify_in_c(LWSYNC) : : :"memory")
 #define dma_rmb()	__lwsync()
 #define dma_wmb()	__asm__ __volatile__ (stringify_in_c(SMPWMB) : : :"memory")

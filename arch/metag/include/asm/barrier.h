@@ -44,6 +44,8 @@ static inline void wr_fence(void)
 #define rmb()		barrier()
 #define wmb()		mb()
 
+#define gmb()		do { } while (0)
+
 #define dma_rmb()	rmb()
 #define dma_wmb()	wmb()
 
