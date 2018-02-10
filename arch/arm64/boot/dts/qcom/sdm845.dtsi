@@ -478,14 +478,6 @@
 			};
 		};
 
-		clock_rpmh: qcom,rpmhclk {
-			compatible = "qcom,rpmh-clk-sdm845";
-			#clock-cells = <1>;
-			mboxes = <&apps_rsc 0>;
-			mbox-names = "apps";
-			status = "disabled";
-		};
-
 		clock_dispcc: qcom,dispcc@af00000 {
 			compatible = "qcom,dispcc-sdm845", "syscon";
 			reg = <0xaf00000 0x10000>;
@@ -801,6 +793,13 @@
 
 	};
 
+};
+
+&apps_rsc {
+	clock_rpmh: qcom,rpmhclk {
+		compatible = "qcom,rpmh-clk-sdm845";
+		#clock-cells = <1>;
+	};
 };
 
 #include "sdm845-sde-pll.dtsi"
