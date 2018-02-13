@@ -16,6 +16,24 @@
       "revId": "0aa345197402264b2b9330ada23cc26eb6c21ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "077573dd_39a487fb",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-02-13T01:17:02Z",
+      "side": 1,
+      "message": "a more efficientversion:\nif (is_multicast_ether_addr) {\n  if (is_broadcast_ether_addr() {\n   //update broadcast counter;\n  } else {\n   //update multicast counter;\n  }\n}",
+      "parentUuid": "277644e1_402f6574",
+      "revId": "0aa345197402264b2b9330ada23cc26eb6c21ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
