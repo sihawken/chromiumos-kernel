@@ -22,6 +22,30 @@
       "revId": "e133c088e5c1826d8627a5b5c6acebbed8fe2a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ba29669_418c089b",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-14T00:51:31Z",
+      "side": 1,
+      "message": "Done. Thanks for catching it.",
+      "parentUuid": "762dc4de_e43a4438",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 55
+      },
+      "revId": "e133c088e5c1826d8627a5b5c6acebbed8fe2a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
