@@ -1025,11 +1025,13 @@ static long virtwl_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	return virtwl_ioctl_ptr(filp, cmd, (void *__user)arg);
 }
 
+#ifdef CONFIG_COMPAT
 static long virtwl_ioctl_compat(struct file *filp, unsigned int cmd,
 				unsigned long arg)
 {
 	return virtwl_ioctl_ptr(filp, cmd, compat_ptr(arg));
 }
+#endif
 
 static int virtwl_release(struct inode *inodep, struct file *filp)
 {
@@ -1040,7 +1042,9 @@ static struct file_operations virtwl_fops =
 {
 	.open = virtwl_open,
 	.unlocked_ioctl = virtwl_ioctl,
+#ifdef CONFIG_COMPAT
 	.compat_ioctl = virtwl_ioctl_compat,
+#endif
 	.release = virtwl_release,
 };
 
@@ -1049,7 +1053,9 @@ static struct file_operations virtwl_vfd_fops =
 	.mmap = virtwl_vfd_mmap,
 	.poll = virtwl_vfd_poll,
 	.unlocked_ioctl = virtwl_ioctl,
+#ifdef CONFIG_COMPAT
 	.compat_ioctl = virtwl_ioctl_compat,
+#endif
 	.release = virtwl_vfd_release,
 };
 
