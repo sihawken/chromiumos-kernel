@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69dcb9ff_187837e8",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-02-15T18:03:59Z",
+      "side": 1,
+      "message": "The \"void __user *ptr\" is idiomatic, there are no users of \"void *__user\" in kernel:\n\ndtor@dtor-ws:~/kernel/work $ git grep \"void \\* \\?__user \"\ndrivers/media/platform/omap3isp/isppreview.c:                   void __user *from \u003d *(void * __user *)\ndrivers/staging/media/davinci_vpfe/dm365_ipipe.c:                       void __user *from \u003d *(void * __user *)\ndrivers/staging/media/davinci_vpfe/dm365_ipipe.c:                       void __user *to \u003d *(void * __user *)\n\nand I believe it is right. The __user is property of data, not pointer. I.e. you can manipulate the pointer itself all you want (increment it, compare, subtract, whatever) but you can not use the data (i.e. dereference the pointer) directly.",
+      "revId": "1bb128f9a45cf2bdd5f744db670f0311116810f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef27210_fce9294e",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-02-15T18:03:59Z",
+      "side": 1,
+      "message": "This should have been \"void __user *ptr\"",
+      "revId": "1bb128f9a45cf2bdd5f744db670f0311116810f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d215f0ac_0cfbcaa3",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-02-15T18:03:59Z",
+      "side": 1,
+      "message": "\"void __user *\"",
+      "revId": "1bb128f9a45cf2bdd5f744db670f0311116810f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
