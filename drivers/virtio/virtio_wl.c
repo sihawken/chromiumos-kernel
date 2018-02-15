@@ -953,7 +953,7 @@ free_vfds:
 }
 
 static long virtwl_vfd_ioctl(struct file *filp, unsigned int cmd,
-			     void __user *ptr)
+			     void *__user ptr)
 {
 	switch (cmd) {
 	case VIRTWL_IOCTL_SEND:
