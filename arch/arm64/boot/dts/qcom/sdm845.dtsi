@@ -755,7 +755,7 @@
 
 		assigned-clocks = <&clock_gcc GCC_USB30_PRIM_MOCK_UTMI_CLK>,
 				  <&clock_gcc GCC_USB30_PRIM_MASTER_CLK>;
-		assigned-clock-rates = <19200000>, <150000000>;
+		assigned-clock-rates = <19200000>, <133000000>;
 
 		power-domains = <&clock_gcc USB30_PRIM_GDSC>;
 
@@ -798,7 +798,7 @@
 			reg = <0x88eb200 0x128>,
 				<0x88eb400 0x1fc>,
 				<0x88eb800 0x218>,
-				<0x88e9600 0x70>;
+				<0x88eb600 0x70>;
 			reg-names = "tx", "rx", "pcs", "pcs_misc";
 			#phy-cells = <0>;
 			clocks = <&clock_gcc GCC_USB3_SEC_PHY_PIPE_CLK>;
@@ -842,7 +842,7 @@
 
 		assigned-clocks = <&clock_gcc GCC_USB30_SEC_MOCK_UTMI_CLK>,
 				  <&clock_gcc GCC_USB30_SEC_MASTER_CLK>;
-		assigned-clock-rates = <19200000>, <150000000>;
+		assigned-clock-rates = <19200000>, <66000000>;
 
 		power-domains = <&clock_gcc USB30_SEC_GDSC>;
 
