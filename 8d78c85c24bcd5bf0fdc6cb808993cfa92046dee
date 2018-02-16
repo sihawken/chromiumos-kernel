@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0678a695_5d81fda2",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2018-02-16T11:49:12Z",
+      "side": 1,
+      "message": "AFAICT the PCI device resources will not be fully released until the last reference is released, right?\n\nYour solution sounds fine too, but then I\u0027d have to access the parent device\u0027s children list directly from here (I don\u0027t see and \"for each child\" API in pci.h), which doesn\u0027t sound right.  Or do you have some other suggestion on how to iterate the children?",
+      "parentUuid": "4a3572f4_c5b073a8",
+      "range": {
+        "startLine": 2057,
+        "startChar": 0,
+        "endLine": 2061,
+        "endChar": 28
+      },
+      "revId": "8d78c85c24bcd5bf0fdc6cb808993cfa92046dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ca02235f_5a33b555",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-16T00:14:15Z",
       "side": 1,
       "message": "Also better to clear the trans_pcie-\u003ein_rescan here?.",
+      "range": {
+        "startLine": 2146,
+        "startChar": 3,
+        "endLine": 2146,
+        "endChar": 4
+      },
+      "revId": "8d78c85c24bcd5bf0fdc6cb808993cfa92046dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d783030_64299615",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2018-02-16T11:49:12Z",
+      "side": 1,
+      "message": "Right, good catch! I\u0027ll add it.",
+      "parentUuid": "ca02235f_5a33b555",
       "range": {
         "startLine": 2146,
         "startChar": 3,
