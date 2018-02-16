@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a3572f4_c5b073a8",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-02-16T00:14:15Z",
+      "side": 1,
+      "message": "I think there is a problem with retaining the reference to rescan-\u003epdev in the rescan work structure. Note that you are expecting pci_stop_and_remove_bus_device() to remove the old PCI device and release its resources, and the following pci_rescan_bus() to add a new device and be reassigned the same resources, while you are still holding a reference to the old pdev. I think it can give us problems. Please let me know if this sound more reasonable to you:\n\n1) In the work structure, store either pdev-\u003ebus or pdev-\u003ebus-\u003eparent, and hold a reference to either to the parent (because we know that is not going to go away).\n\n2) In the work function:\n    * pci_lock_rescan_remove();\n    * for any existing PCI devices downstream of the parent\n         - remove the child device(s).\n    * rescan at the parent.\n    * pci_unlock_rescan_remove();",
+      "range": {
+        "startLine": 2057,
+        "startChar": 0,
+        "endLine": 2061,
+        "endChar": 28
+      },
+      "revId": "8d78c85c24bcd5bf0fdc6cb808993cfa92046dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca02235f_5a33b555",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-02-16T00:14:15Z",
+      "side": 1,
+      "message": "Also better to clear the trans_pcie-\u003ein_rescan here?.",
+      "range": {
+        "startLine": 2146,
+        "startChar": 3,
+        "endLine": 2146,
+        "endChar": 4
+      },
+      "revId": "8d78c85c24bcd5bf0fdc6cb808993cfa92046dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
