@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae261473_7be85021",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-16T23:33:41Z",
+      "side": 1,
+      "message": "Compilation error for me: use append string (\"\") or \\ to continue the string\nTry to keep the message in 80-charlength",
+      "revId": "82226ebdedf95e554404ccc17815908f0e506aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9a7136_f6892031",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-16T23:33:41Z",
+      "side": 1,
+      "message": "Compilation error for me: use append string (\"\") or \\ to continue the string\nTry to keep the message in 80-char length",
+      "range": {
+        "startLine": 3381,
+        "startChar": 60,
+        "endLine": 3381,
+        "endChar": 0
+      },
+      "revId": "82226ebdedf95e554404ccc17815908f0e506aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
