@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28d2483b_50746443",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-17T02:12:59Z",
+      "side": 1,
+      "message": "Why enable it in just ChromeOS and not ChromiumOS too?",
+      "revId": "51073413f2270b3cf3dc80fc592064afb74f4596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
