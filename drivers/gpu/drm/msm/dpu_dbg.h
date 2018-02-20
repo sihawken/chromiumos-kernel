@@ -324,7 +324,11 @@ void dpu_rsc_debug_dump(u32 mux_sel);
 /**
  * dsi_ctrl_debug_dump - dump dsi debug dump status
  */
+#if defined(CONFIG_DRM_MSM_DSI_STAGING)
+void dsi_ctrl_debug_dump(void);
+#else
 static inline void dsi_ctrl_debug_dump(void) {}
+#endif
 
 #else
 static inline struct dpu_dbg_evtlog *dpu_evtlog_init(void)
