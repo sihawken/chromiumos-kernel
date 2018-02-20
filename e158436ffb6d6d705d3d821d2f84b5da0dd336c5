@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83ea6e86_59cd12c4",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-02-20T19:06:34Z",
+      "side": 1,
+      "message": "While there is a pin for dev_wake_awake now, there isn\u0027t for dev_wake_sleep. What do we actually need these pins for? The previous revs of rialto seem to not care about these. Note: We do not have S3.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "e158436ffb6d6d705d3d821d2f84b5da0dd336c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
