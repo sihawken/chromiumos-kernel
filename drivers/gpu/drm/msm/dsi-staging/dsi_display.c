@@ -1634,11 +1634,9 @@ static ssize_t dsi_host_transfer(struct mipi_dsi_host *host,
 	}
 
 	if (display->tx_cmd_buf == NULL) {
-		mutex_lock(&display->drm_dev->struct_mutex);
 		display->tx_cmd_buf = msm_gem_new(display->drm_dev,
 				SZ_4K,
 				MSM_BO_UNCACHED);
-		mutex_unlock(&display->drm_dev->struct_mutex);
 
 		display->cmd_buffer_size = SZ_4K;
 
