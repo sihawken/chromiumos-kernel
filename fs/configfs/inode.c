@@ -73,8 +73,8 @@ int configfs_setattr(struct dentry * dentry, struct iattr * iattr)
 			return -ENOMEM;
 		/* assign default attributes */
 		sd_iattr->ia_mode = sd->s_mode;
-		sd_iattr->ia_uid = GLOBAL_ROOT_UID;
-		sd_iattr->ia_gid = GLOBAL_ROOT_GID;
+		sd_iattr->ia_uid = current_fsuid();
+		sd_iattr->ia_gid = cturrent_fsgid();
 		sd_iattr->ia_atime = sd_iattr->ia_mtime = sd_iattr->ia_ctime = CURRENT_TIME;
 		sd->s_iattr = sd_iattr;
 	}
@@ -108,9 +108,11 @@ int configfs_setattr(struct dentry * dentry, struct iattr * iattr)
 	return error;
 }
 
-static inline void set_default_inode_attr(struct inode * inode, umode_t mode)
+static inline void set_default_inode_attr(struct inode *inode,
+					  struct inode *p_inode,
+					  umode_t mode)
 {
-	inode->i_mode = mode;
+	inode_init_owner(inode, p_inode, mode);
 	inode->i_atime = inode->i_mtime = inode->i_ctime = CURRENT_TIME;
 }
 
@@ -125,7 +127,7 @@ static inline void set_inode_attr(struct inode * inode, struct iattr * iattr)
 }
 
 struct inode *configfs_new_inode(umode_t mode, struct configfs_dirent *sd,
-				 struct super_block *s)
+				 struct inode *p_inode, struct super_block *s)
 {
 	struct inode * inode = new_inode(s);
 	if (inode) {
@@ -140,7 +142,7 @@ struct inode *configfs_new_inode(umode_t mode, struct configfs_dirent *sd,
 			 */
 			set_inode_attr(inode, sd->s_iattr);
 		} else
-			set_default_inode_attr(inode, mode);
+			set_default_inode_attr(inode, p_inode, mode);
 	}
 	return inode;
 }
@@ -190,11 +192,11 @@ int configfs_create(struct dentry * dentry, umode_t mode, void (*init)(struct in
 		return -EEXIST;
 
 	sd = dentry->d_fsdata;
-	inode = configfs_new_inode(mode, sd, dentry->d_sb);
+	p_inode = d_inode(dentry->d_parent);
+	inode = configfs_new_inode(mode, sd, p_inode, dentry->d_sb);
 	if (!inode)
 		return -ENOMEM;
 
-	p_inode = d_inode(dentry->d_parent);
 	p_inode->i_mtime = p_inode->i_ctime = CURRENT_TIME;
 	configfs_set_inode_lock_class(sd, inode);
 
