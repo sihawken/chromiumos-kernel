@@ -16,6 +16,24 @@
       "revId": "51073413f2270b3cf3dc80fc592064afb74f4596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03e3f3b_8bdcb566",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-20T21:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d2483b_50746443",
+      "revId": "51073413f2270b3cf3dc80fc592064afb74f4596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d29495bf_523f0d28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-02-20T21:50:52Z",
+      "side": 1,
+      "message": "It is really not easy to check the .config file because of the multiple layers of kernel config indirections in the ChromeOS build. I recommend booting the system instead and then:\n\n  TEST\u003dmodprobe configs \u0026\u0026 zgrep EVADE /proc/config.gz",
+      "revId": "c098d68546cc968877e111db910150b77160ae66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
