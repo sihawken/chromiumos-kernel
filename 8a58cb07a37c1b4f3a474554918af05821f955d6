@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc766839_5f950edd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-20T23:53:47Z",
+      "side": 1,
+      "message": "The \u0027*\u0027 should be next to the variable name in kernel style.",
+      "range": {
+        "startLine": 760,
+        "startChar": 22,
+        "endLine": 760,
+        "endChar": 25
+      },
+      "revId": "8a58cb07a37c1b4f3a474554918af05821f955d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc988c6a_24eea2a1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-20T23:53:47Z",
+      "side": 1,
+      "message": "Alternatively, just do a regular range check:\n\n  const s64 s2_10_max \u003d 2ll \u003c\u003c 10;\n  const s64 s2_10_min \u003d -2ll \u003c\u003c 10;\n\n  if (color_ctm-\u003ematrix[i] \u003e\u003d s2_10_max || color_ctm-\u003ematrix[i] \u003c s2_10_min)\n    return -EOVERFLOW",
+      "range": {
+        "startLine": 773,
+        "startChar": 16,
+        "endLine": 773,
+        "endChar": 18
+      },
+      "revId": "8a58cb07a37c1b4f3a474554918af05821f955d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0cc3123_46d414ce",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-20T23:53:47Z",
+      "side": 1,
+      "message": "With the suggested register changes, this if ladder should just become VOP_REG_SET(vop, win_csc, yuv2yuv_r2r_enable, !!state-\u003ectm); ...\n\nbut I would have suggested using win_index \u003d\u003d 0 instead of !win_index here, since we\u0027re testing if win_index is 0, not if win_index is false.",
+      "range": {
+        "startLine": 948,
+        "startChar": 5,
+        "endLine": 948,
+        "endChar": 15
+      },
+      "revId": "8a58cb07a37c1b4f3a474554918af05821f955d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
