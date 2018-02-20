@@ -208,7 +208,7 @@ struct dsi_display {
 	u32 misr_frame_count;
 };
 
-#if 0
+#ifdef CONFIG_DRM_MSM_DSI_STAGING
 
 int dsi_display_dev_probe(struct platform_device *pdev);
 int dsi_display_dev_remove(struct platform_device *pdev);
