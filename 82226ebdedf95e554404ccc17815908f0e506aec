@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fe24922c_df604604",
+        "filename": "include/net/bluetooth/hci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-20T22:23:23Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "62162574_d75974e0",
+      "revId": "82226ebdedf95e554404ccc17815908f0e506aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4055f1e6_d8199e84",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-18T20:05:46Z",
       "side": 1,
       "message": "Event length is part of \ne.g. FatalException Event: ff 05 01 f2 00 02 01\nskb-\u003elen is 5; \nev-\u003eevent_id pointing to 0xf2.",
+      "revId": "82226ebdedf95e554404ccc17815908f0e506aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9768c16_17c78989",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3358,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-20T22:23:23Z",
+      "side": 1,
+      "message": "I was mislead by the PDF file about Intel vendor specific command where the length is presented as a part of parameters. Corrected.",
+      "parentUuid": "4055f1e6_d8199e84",
       "revId": "82226ebdedf95e554404ccc17815908f0e506aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6d0de8d0_d68049a5",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-20T22:23:23Z",
+      "side": 1,
+      "message": "\\ is not preferable. Instead, I removed the explanation texts for each field and print bytes.",
+      "parentUuid": "ae261473_7be85021",
+      "revId": "82226ebdedf95e554404ccc17815908f0e506aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc9a7136_f6892031",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 1
@@ -64,6 +118,30 @@
       "writtenOn": "2018-02-16T23:33:41Z",
       "side": 1,
       "message": "Compilation error for me: use append string (\"\") or \\ to continue the string\nTry to keep the message in 80-char length",
+      "range": {
+        "startLine": 3381,
+        "startChar": 60,
+        "endLine": 3381,
+        "endChar": 0
+      },
+      "revId": "82226ebdedf95e554404ccc17815908f0e506aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1c36fe1_f87a357b",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-20T22:23:23Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "cc9a7136_f6892031",
       "range": {
         "startLine": 3381,
         "startChar": 60,
