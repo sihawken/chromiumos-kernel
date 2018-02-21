@@ -1425,6 +1425,7 @@ static int lpt_setup_backlight(struct intel_connector *connector, enum pipe unus
 		return -ENODEV;
 
 	panel->backlight.min = get_backlight_min_vbt(connector);
+	panel->backlight.min = 100;
 
 	val = lpt_get_backlight(connector);
 	panel->backlight.level = intel_panel_compute_brightness(connector, val);
