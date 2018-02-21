@@ -39,13 +39,6 @@
 #include "dpu_core_perf.h"
 #include "dpu_trace.h"
 
-/* defines for secure channel call */
-#define SEC_SID_CNT               2
-#define SEC_SID_MASK_0            0x80881
-#define SEC_SID_MASK_1            0x80C81
-#define MEM_PROTECT_SD_CTRL_SWITCH 0x18
-#define MDP_DEVICE_ID            0x1A
-
 struct dpu_crtc_irq_info {
 	struct dpu_irq_callback irq;
 	u32 event;
@@ -3994,10 +3987,6 @@ static void dpu_crtc_install_properties(struct drm_crtc *crtc,
 	struct drm_device *dev;
 	struct dpu_kms_info *info;
 	struct dpu_kms *dpu_kms;
-	static const struct drm_prop_enum_list e_secure_level[] = {
-		{DPU_DRM_SEC_NON_SEC, "sec_and_non_sec"},
-		{DPU_DRM_SEC_ONLY, "sec_only"},
-	};
 
 	DPU_DEBUG("\n");
 
@@ -4079,11 +4068,6 @@ static void dpu_crtc_install_properties(struct drm_crtc *crtc,
 
 	msm_property_install_volatile_range(&dpu_crtc->property_info,
 		"dpu_drm_roi_v1", 0x0, 0, ~0, 0, CRTC_PROP_ROI_V1);
-
-	msm_property_install_enum(&dpu_crtc->property_info, "security_level",
-			0x0, 0, e_secure_level,
-			ARRAY_SIZE(e_secure_level),
-			CRTC_PROP_SECURITY_LEVEL);
 
 	dpu_kms_info_reset(info);
 

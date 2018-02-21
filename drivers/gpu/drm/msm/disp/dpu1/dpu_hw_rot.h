@@ -44,7 +44,6 @@ enum dpu_hw_rot_cmd_type {
  * @rot90: true if rotation 90 in counter clockwise is required
  * @hflip: true if horizontal flip is required prior to rotation
  * @vflip: true if vertical flip is required prior to rotation
- * @secure: true if image content is in secure domain
  * @video_mode: true if rotator is feeding into video interface
  * @clkrate : clock rate in Hz
  * @prefill_bw: prefill bandwidth in Bps (video mode only)
@@ -80,7 +79,6 @@ struct dpu_hw_rot_cmd {
 	bool rot90;
 	bool hflip;
 	bool vflip;
-	bool secure;
 	bool video_mode;
 	u64 clkrate;
 	u64 prefill_bw;

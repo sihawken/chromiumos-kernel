@@ -1241,14 +1241,10 @@ struct dpu_kms_fbo *dpu_kms_fbo_alloc(struct drm_device *dev, u32 width,
 	/* allocate backing buffer object */
 	if (dpu_kms->iclient) {
 #ifdef CONFIG_ION
-		u32 heap_id = fbo->flags & DRM_MODE_FB_SECURE ?
-				ION_HEAP(ION_SECURE_HEAP_ID) :
-				ION_HEAP(ION_SYSTEM_HEAP_ID);
-		u32 iflags = fbo->flags & DRM_MODE_FB_SECURE ?
-				(ION_FLAG_SECURE | ION_FLAG_CP_PIXEL) : 0;
+		u32 heap_id = ION_HEAP(ION_SYSTEM_HEAP_ID);
 
 		fbo->ihandle = ion_alloc(dpu_kms->iclient,
-				fbo->layout.total_size, SZ_4K, heap_id, iflags);
+				fbo->layout.total_size, SZ_4K, heap_id, 0);
 		if (IS_ERR_OR_NULL(fbo->ihandle)) {
 			DPU_ERROR("failed to alloc ion memory\n");
 			ret = PTR_ERR(fbo->ihandle);
@@ -1441,70 +1437,6 @@ static void _dpu_kms_hw_destroy(struct dpu_kms *dpu_kms,
 	dpu_kms->mmio = NULL;
 
 	dpu_reg_dma_deinit();
-}
-
-int dpu_kms_mmu_detach(struct dpu_kms *dpu_kms, bool secure_only)
-{
-	int i;
-
-	if (!dpu_kms)
-		return -EINVAL;
-
-	for (i = 0; i < MSM_SMMU_DOMAIN_MAX; i++) {
-		struct msm_mmu *mmu;
-		struct msm_gem_address_space *aspace = dpu_kms->aspace[i];
-
-		if (!aspace)
-			continue;
-
-		mmu = dpu_kms->aspace[i]->mmu;
-
-		if (secure_only &&
-			!aspace->mmu->funcs->is_domain_secure(mmu))
-			continue;
-
-		/* cleanup aspace before detaching */
-		msm_gem_aspace_domain_attach_detach_update(aspace, true);
-
-		DPU_DEBUG("Detaching domain:%d\n", i);
-		aspace->mmu->funcs->detach(mmu, (const char **)iommu_ports,
-			ARRAY_SIZE(iommu_ports));
-
-		aspace->domain_attached = false;
-	}
-
-	return 0;
-}
-
-int dpu_kms_mmu_attach(struct dpu_kms *dpu_kms, bool secure_only)
-{
-	int i;
-
-	if (!dpu_kms)
-		return -EINVAL;
-
-	for (i = 0; i < MSM_SMMU_DOMAIN_MAX; i++) {
-		struct msm_mmu *mmu;
-		struct msm_gem_address_space *aspace = dpu_kms->aspace[i];
-
-		if (!aspace)
-			continue;
-
-		mmu = dpu_kms->aspace[i]->mmu;
-
-		if (secure_only &&
-			!aspace->mmu->funcs->is_domain_secure(mmu))
-			continue;
-
-		DPU_DEBUG("Attaching domain:%d\n", i);
-		aspace->mmu->funcs->attach(mmu, (const char **)iommu_ports,
-			ARRAY_SIZE(iommu_ports));
-
-		msm_gem_aspace_domain_attach_detach_update(aspace, false);
-		aspace->domain_attached = true;
-	}
-
-	return 0;
 }
 
 static void dpu_kms_destroy(struct msm_kms *kms)

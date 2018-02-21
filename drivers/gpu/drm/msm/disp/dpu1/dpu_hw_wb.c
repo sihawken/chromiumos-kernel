@@ -153,9 +153,6 @@ static void dpu_hw_wb_setup_format(struct dpu_hw_wb *ctx,
 					(ctx->mdp->highest_bank_bit << 4));
 	}
 
-	if (data->is_secure)
-		dst_addr_sw |= BIT(0);
-
 	DPU_REG_WRITE(c, WB_ALPHA_X_VALUE, 0xFF);
 	DPU_REG_WRITE(c, WB_DST_FORMAT, dst_format);
 	DPU_REG_WRITE(c, WB_DST_OP_MODE, opmode);

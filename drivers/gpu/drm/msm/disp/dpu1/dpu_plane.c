@@ -839,8 +839,7 @@ int dpu_plane_wait_input_fence(struct drm_plane *plane, uint32_t wait_ms)
 }
 
 /**
- * _dpu_plane_get_aspace: gets the address space based on the
- *            fb_translation mode property
+ * _dpu_plane_get_aspace: gets the address space
  */
 static int _dpu_plane_get_aspace(
 		struct dpu_plane *pdpu,
@@ -1823,13 +1822,6 @@ static int dpu_plane_rot_submit_command(struct drm_plane *plane,
 	rot_cmd->rot90 = rstate->rot90;
 	rot_cmd->hflip = rstate->hflip;
 	rot_cmd->vflip = rstate->vflip;
-	fb_mode = dpu_plane_get_property(pstate,
-			PLANE_PROP_FB_TRANSLATION_MODE);
-	if ((fb_mode == DPU_DRM_FB_SEC) ||
-			(fb_mode == DPU_DRM_FB_SEC_DIR_TRANS))
-		rot_cmd->secure = true;
-	else
-		rot_cmd->secure = false;
 
 	rot_cmd->prefill_bw = dpu_crtc_get_property(dpu_cstate,
 			CRTC_PROP_ROT_PREFILL_BW);
@@ -1910,7 +1902,6 @@ static int dpu_plane_rot_submit_command(struct drm_plane *plane,
 	rstate->out_rotation = rstate->in_rotation;
 	rstate->out_fb_flags = rot_cmd->dst_modifier ?
 			DRM_MODE_FB_MODIFIERS : 0;
-	rstate->out_fb_flags |= rot_cmd->secure ? DRM_MODE_FB_SECURE : 0;
 	rstate->out_fb_format = rot_cmd->dst_format;
 	rstate->out_fb_pixel_format = rot_cmd->dst_pixel_format;
 
@@ -3337,9 +3328,6 @@ static int dpu_plane_sspp_atomic_update(struct drm_plane *plane,
 		case PLANE_PROP_BLEND_OP:
 			/* no special action required */
 			break;
-		case PLANE_PROP_FB_TRANSLATION_MODE:
-			pstate->dirty |= DPU_PLANE_DIRTY_FB_TRANSLATION_MODE;
-			break;
 		case PLANE_PROP_PREFILL_SIZE:
 		case PLANE_PROP_PREFILL_TIME:
 			pstate->dirty |= DPU_PLANE_DIRTY_PERF;
@@ -3386,21 +3374,6 @@ static int dpu_plane_sspp_atomic_update(struct drm_plane *plane,
 
 	pdpu->is_rt_pipe = (dpu_crtc_get_client_type(crtc) != NRT_CLIENT);
 	_dpu_plane_set_qos_ctrl(plane, false, DPU_PLANE_QOS_PANIC_CTRL);
-
-	/* update secure session flag */
-	if (pstate->dirty & DPU_PLANE_DIRTY_FB_TRANSLATION_MODE) {
-		bool enable = false;
-		int mode = dpu_plane_get_property(pstate,
-				PLANE_PROP_FB_TRANSLATION_MODE);
-
-		if ((mode == DPU_DRM_FB_SEC) ||
-				(mode == DPU_DRM_FB_SEC_DIR_TRANS))
-			enable = true;
-		/* update secure session flag */
-		pdpu->pipe_hw->ops.setup_secure_address(pdpu->pipe_hw,
-				pstate->multirect_index,
-				enable);
-	}
 
 	/* update roi config */
 	if (pstate->dirty & DPU_PLANE_DIRTY_RECTS) {
@@ -3683,12 +3656,6 @@ static void _dpu_plane_install_properties(struct drm_plane *plane,
 	static const struct drm_prop_enum_list e_src_config[] = {
 		{DPU_DRM_DEINTERLACE, "deinterlace"}
 	};
-	static const struct drm_prop_enum_list e_fb_translation_mode[] = {
-		{DPU_DRM_FB_NON_SEC, "non_sec"},
-		{DPU_DRM_FB_SEC, "sec"},
-		{DPU_DRM_FB_NON_SEC_DIR_TRANS, "non_sec_direct_translation"},
-		{DPU_DRM_FB_SEC_DIR_TRANS, "sec_direct_translation"},
-	};
 	const struct dpu_format_extended *format_list;
 	struct dpu_kms_info *info;
 	struct dpu_plane *pdpu = to_dpu_plane(plane);
@@ -3890,12 +3857,6 @@ static void _dpu_plane_install_properties(struct drm_plane *plane,
 		msm_property_install_blob(&pdpu->property_info, feature_name, 0,
 			PLANE_PROP_FOLIAGE_COLOR);
 	}
-
-	msm_property_install_enum(&pdpu->property_info, "fb_translation_mode",
-			0x0,
-			0, e_fb_translation_mode,
-			ARRAY_SIZE(e_fb_translation_mode),
-			PLANE_PROP_FB_TRANSLATION_MODE);
 }
 
 static inline void _dpu_plane_set_csc_v1(struct dpu_plane *pdpu, void *usr_ptr)

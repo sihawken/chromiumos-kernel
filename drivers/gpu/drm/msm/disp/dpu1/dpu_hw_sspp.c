@@ -360,35 +360,6 @@ static void dpu_hw_sspp_setup_format(struct dpu_hw_pipe *ctx,
 	DPU_REG_WRITE(c, SSPP_UBWC_ERROR_STATUS + idx, BIT(31));
 }
 
-static void dpu_hw_sspp_setup_secure(struct dpu_hw_pipe *ctx,
-		enum dpu_sspp_multirect_index rect_mode,
-		bool enable)
-{
-	struct dpu_hw_blk_reg_map *c;
-	u32 secure = 0, secure_bit_mask;
-	u32 idx;
-
-	if (_sspp_subblk_offset(ctx, DPU_SSPP_SRC, &idx))
-		return;
-
-	c = &ctx->hw;
-
-	if (enable) {
-		if ((rect_mode == DPU_SSPP_RECT_SOLO)
-				|| (rect_mode == DPU_SSPP_RECT_0))
-			secure_bit_mask =
-				(rect_mode == DPU_SSPP_RECT_SOLO) ? 0xF : 0x5;
-		else
-			secure_bit_mask = 0xA;
-
-		secure = DPU_REG_READ(c, SSPP_SRC_ADDR_SW_STATUS + idx);
-		secure |= secure_bit_mask;
-	}
-
-	DPU_REG_WRITE(c, SSPP_SRC_ADDR_SW_STATUS + idx, secure);
-}
-
-
 static void dpu_hw_sspp_setup_pe_config(struct dpu_hw_pipe *ctx,
 		struct dpu_hw_pixel_ext *pe_ext)
 {
@@ -910,7 +881,6 @@ static void _setup_layer_ops(struct dpu_hw_pipe *c,
 		c->ops.setup_sourceaddress = dpu_hw_sspp_setup_sourceaddress;
 		c->ops.setup_solidfill = dpu_hw_sspp_setup_solidfill;
 		c->ops.setup_pe = dpu_hw_sspp_setup_pe_config;
-		c->ops.setup_secure_address = dpu_hw_sspp_setup_secure;
 	}
 
 	if (test_bit(DPU_SSPP_EXCL_RECT, &features))

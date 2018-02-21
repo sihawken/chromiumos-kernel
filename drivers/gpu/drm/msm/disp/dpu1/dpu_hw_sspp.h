@@ -25,12 +25,11 @@ struct dpu_hw_pipe;
 /**
  * Flags
  */
-#define DPU_SSPP_SECURE_OVERLAY_SESSION 0x1
-#define DPU_SSPP_FLIP_LR	 0x2
-#define DPU_SSPP_FLIP_UD	 0x4
-#define DPU_SSPP_SOURCE_ROTATED_90 0x8
-#define DPU_SSPP_ROT_90  0x10
-#define DPU_SSPP_SOLID_FILL 0x20
+#define DPU_SSPP_FLIP_LR		BIT(0)
+#define DPU_SSPP_FLIP_UD		BIT(1)
+#define DPU_SSPP_SOURCE_ROTATED_90	BIT(2)
+#define DPU_SSPP_ROT_90			BIT(3)
+#define DPU_SSPP_SOLID_FILL		BIT(4)
 
 /**
  * Define all scaler feature bits in catalog
@@ -505,16 +504,6 @@ struct dpu_hw_sspp_ops {
 	 */
 	void (*setup_cdp)(struct dpu_hw_pipe *ctx,
 			struct dpu_hw_pipe_cdp_cfg *cfg);
-
-	/**
-	 * setup_secure_address - setup secureity status of the source address
-	 * @ctx: Pointer to pipe context
-	 * @index: rectangle index in multirect
-	 * @enable: enable content protected buffer state
-	 */
-	void (*setup_secure_address)(struct dpu_hw_pipe *ctx,
-			enum dpu_sspp_multirect_index index,
-		bool enable);
 };
 
 /**

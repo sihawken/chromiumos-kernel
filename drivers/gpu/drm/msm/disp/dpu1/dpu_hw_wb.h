@@ -25,7 +25,6 @@ struct dpu_hw_wb_cfg {
 	enum dpu_intf_mode intf_mode;
 	struct traffic_shaper_cfg ts_cfg;
 	struct dpu_rect roi;
-	bool is_secure;
 };
 
 /**

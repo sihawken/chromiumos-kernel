@@ -93,21 +93,6 @@
 /* timeout in frames waiting for frame done */
 #define DPU_FRAME_DONE_TIMEOUT	60
 
-/* max active secure client counts allowed */
-#define MAX_ALLOWED_SECURE_CLIENT_CNT	1
-
-/* max active crtc when secure client is active */
-#define MAX_ALLOWED_CRTC_CNT_DURING_SECURE	1
-
-/* max virtual encoders per secure crtc */
-#define MAX_ALLOWED_ENCODER_CNT_PER_SECURE_CRTC	1
-
-/* defines the operations required for secure state transition */
-#define DPU_KMS_OPS_CRTC_SECURE_STATE_CHANGE               BIT(0)
-#define DPU_KMS_OPS_WAIT_FOR_TX_DONE                       BIT(1)
-#define DPU_KMS_OPS_CLEANUP_PLANE_FB                       BIT(2)
-#define DPU_KMS_OPS_PREPARE_PLANE_FB                       BIT(3)
-
 /*
  * struct dpu_irq_callback - IRQ callback handlers
  * @list: list to callback
@@ -552,14 +537,5 @@ int dpu_kms_fbo_reference(struct dpu_kms_fbo *fbo);
  * return: 0 on success; error code otherwise
  */
 void dpu_kms_fbo_unreference(struct dpu_kms_fbo *fbo);
-
-/**
- * smmu attach/detach functions
- * @dpu_kms: poiner to dpu_kms structure
- * @secure_only: if true only secure contexts are attached/detached, else
- * all contexts are attached/detached/
- */
-int dpu_kms_mmu_attach(struct dpu_kms *dpu_kms, bool secure_only);
-int dpu_kms_mmu_detach(struct dpu_kms *dpu_kms, bool secure_only);
 
 #endif /* __dpu_kms_H__ */

@@ -279,18 +279,7 @@ static void dpu_encoder_phys_wb_setup_fb(struct dpu_encoder_phys *phys_enc,
 
 	wb_cfg->intf_mode = phys_enc->intf_mode;
 
-	fb_mode = dpu_connector_get_property(phys_enc->connector->state,
-			CONNECTOR_PROP_FB_TRANSLATION_MODE);
-	if (phys_enc->enable_state == DPU_ENC_DISABLING)
-		wb_cfg->is_secure = false;
-	else if (fb_mode == DPU_DRM_FB_SEC)
-		wb_cfg->is_secure = true;
-	else
-		wb_cfg->is_secure = false;
-
 	aspace = phys_enc->dpu_kms->base.aspace;
-
-	DPU_DEBUG("[fb_secure:%d]\n", wb_cfg->is_secure);
 
 	ret = msm_framebuffer_prepare(fb, aspace);
 	if (ret) {

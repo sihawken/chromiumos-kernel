@@ -606,7 +606,6 @@ static int dpu_hw_rot_commit(struct dpu_hw_rot *hw, struct dpu_hw_rot_cmd *data,
 	rot_cmd.hflip = data->rot90 ? !data->hflip : data->hflip;
 	rot_cmd.vflip = data->rot90 ? !data->vflip : data->vflip;
 
-	rot_cmd.secure = data->secure;
 	rot_cmd.clkrate = data->clkrate;
 	rot_cmd.data_bw = 0;
 	rot_cmd.prefill_bw = data->prefill_bw;

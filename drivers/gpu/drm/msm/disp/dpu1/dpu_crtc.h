@@ -51,20 +51,14 @@ enum dpu_crtc_client_type {
  * enum dpu_crtc_smmu_state:	smmu state
  * @ATTACHED:	 all the context banks are attached.
  * @DETACHED:	 all the context banks are detached.
- * @DETACHED_SEC:	 secure context bank is detached.
  * @ATTACH_ALL_REQ:	 transient state of attaching context banks.
  * @DETACH_ALL_REQ:	 transient state of detaching context banks.
- * @DETACH_SEC_REQ:	 tranisent state of secure context bank is detached
- * @ATTACH_SEC_REQ:	 transient state of attaching secure context bank.
  */
 enum dpu_crtc_smmu_state {
 	ATTACHED = 0,
 	DETACHED,
-	DETACHED_SEC,
 	ATTACH_ALL_REQ,
 	DETACH_ALL_REQ,
-	DETACH_SEC_REQ,
-	ATTACH_SEC_REQ,
 };
 
 /**
@@ -620,42 +614,5 @@ void dpu_crtc_res_put(struct drm_crtc_state *state, u32 type, u64 tag);
  */
 void dpu_crtc_get_crtc_roi(struct drm_crtc_state *state,
 		const struct dpu_rect **crtc_roi);
-
-/** dpu_crt_get_secure_level - retrieve the secure level from the give state
- *	object, this is used to determine the secure state of the crtc
- * @crtc : Pointer to drm crtc structure
- * @usr: Pointer to drm crtc state
- * return: secure_level
- */
-static inline int dpu_crtc_get_secure_level(struct drm_crtc *crtc,
-		struct drm_crtc_state *state)
-{
-	if (!crtc || !state)
-		return -EINVAL;
-
-	return dpu_crtc_get_property(to_dpu_crtc_state(state),
-			CRTC_PROP_SECURITY_LEVEL);
-}
-
-/**
- * dpu_crtc_get_secure_transition - determines the operations to be
- * performed before transitioning to secure state
- * This function should be called after swapping the new state
- * @crtc: Pointer to drm crtc structure
- * @old_crtc_state: Poniter to previous CRTC state
- * Returns the bitmask of operations need to be performed, -Error in
- * case of error cases
- */
-int dpu_crtc_get_secure_transition_ops(struct drm_crtc *crtc,
-		struct drm_crtc_state *old_crtc_state,
-		bool old_valid_fb);
-
-/**
- * dpu_crtc_secure_ctrl - Initiates the transition between secure and
- *                          non-secure world
- * @crtc: Pointer to crtc
- * @post_commit: if this operation is triggered after commit
- */
-int dpu_crtc_secure_ctrl(struct drm_crtc *crtc, bool post_commit);
 
 #endif /* _DPU_CRTC_H_ */
