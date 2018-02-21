@@ -11,6 +11,8 @@
 
 #include <linux/init.h>
 #include <linux/syscore_ops.h>
+#include <linux/acpi.h>
+#include <linux/dmi.h>
 
 #include <asm/dma.h>
 
@@ -49,6 +51,23 @@ static struct syscore_ops i8237_syscore_ops = {
 
 static int __init i8237A_init_ops(void)
 {
+#if IS_ENABLED(CONFIG_ACPI)
+	unsigned int year;
+	/*
+	 * It should be OK to not load this driver as newer SoC may not
+	 * support 8237 DMA or bus mastering from LPC. Platform firmware
+	 * must announce the support for such legacy devices via
+	 * ACPI_FADT_LEGACY_DEVICES field in FADT table.
+	 *
+	 * From SKL PCH onwards, the port 0x61 bit 4 would stop toggle and
+	 * the legacy DMA device is removed in which the I/O ports (81h-83h,
+	 * 87h, 89h-8Bh, 8Fh)  related to it are removed as well.
+	 *
+	 */
+	if (!(acpi_gbl_FADT.boot_flags & ACPI_FADT_LEGACY_DEVICES) &&
+	    (dmi_get_date(DMI_BIOS_DATE, &year, NULL, NULL) && year >= 2017))
+		return -ENODEV;
+#endif
 	register_syscore_ops(&i8237_syscore_ops);
 	return 0;
 }
