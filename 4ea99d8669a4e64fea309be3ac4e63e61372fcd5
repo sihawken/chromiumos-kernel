@@ -34,6 +34,24 @@
       "revId": "4ea99d8669a4e64fea309be3ac4e63e61372fcd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684a0222_35a7848e",
+        "filename": "drivers/media/v4l2-core/v4l2-compat-ioctl32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-02-21T03:37:07Z",
+      "side": 1,
+      "message": "Sigh. Yes, you are correct. The original code confused me - it was calling put_user on -\u003etype before checking its value and bailing out if it was unexpected. Oh well. Thanks for having a look.",
+      "parentUuid": "ea77201c_cd88887c",
+      "revId": "4ea99d8669a4e64fea309be3ac4e63e61372fcd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
