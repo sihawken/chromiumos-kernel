@@ -16,6 +16,24 @@
       "revId": "4ea99d8669a4e64fea309be3ac4e63e61372fcd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea77201c_cd88887c",
+        "filename": "drivers/media/v4l2-core/v4l2-compat-ioctl32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-02-21T01:52:36Z",
+      "side": 1,
+      "message": "What? This function is converting from \u0027kp\u0027 to \u0027up\u0027, AIUI.",
+      "parentUuid": "54cfb53b_4a0c5078",
+      "revId": "4ea99d8669a4e64fea309be3ac4e63e61372fcd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
