@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54cfb53b_4a0c5078",
+        "filename": "drivers/media/v4l2-core/v4l2-compat-ioctl32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-02-21T00:18:03Z",
+      "side": 1,
+      "message": "Uuhh .. this is wrong. Can\u0027t check kp-\u003etype before copying data into it.",
+      "revId": "4ea99d8669a4e64fea309be3ac4e63e61372fcd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
