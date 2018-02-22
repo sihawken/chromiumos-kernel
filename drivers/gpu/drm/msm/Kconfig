@@ -100,13 +100,22 @@ config DRM_MSM_DSI_28NM_8960_PHY
 	  Choose this option if the 28nm DSI PHY 8960 variant is used on the
 	  platform.
 
+config DRM_MSM_DPU
+	tristate "MSM DPU DRM driver"
+	depends on DRM_MSM
+	default y
+	help
+	  Choose this option if MSM DPU revision support is
+	  needed in DRM/KMS. DPU supports DSI and DP displays.
+
+
 config DRM_MSM_MDP5
 	tristate "MSM MDP5 DRM driver"
 	depends on DRM_MSM
 	default n
 	help
 	  Choose this option if MSM MDP5 revision support is
-	  needed in DRM/KMS. This is not required if sde/mdp4
+	  needed in DRM/KMS. This is not required if dpu/mdp4
 	  only target enabled. MDP5 supports DSI and HDMI
 	  displays.
 
@@ -131,10 +140,10 @@ config DRM_MSM_HDCP
 	  This should only be enabled if required for platforms supporting HDCP
 	  over the desired interface.
 
-config DRM_SDE_WB
-	bool "Enable Writeback support in SDE DRM"
+config DRM_MSM_WRITEBACK
+	bool "Enable Writeback support in msm DRM"
 	depends on DRM_MSM
-	default y
+	default n
 	help
 	  Choose this option for writeback connector support.
 	  This option enables a virtual writeback connector where
@@ -148,20 +157,20 @@ config DRM_MSM_DSI_14NM_PHY
 	help
 	  Choose this option if DSI PHY on 8996 is used on the platform.
 
-config DRM_SDE_EVTLOG_DEBUG
+config DRM_DPU_EVTLOG_DEBUG
 	bool "Enable event logging in MSM DRM"
 	depends on DRM_MSM
 	help
-	  The SDE DRM debugging provides support to enable display debugging
-	  features to: dump SDE registers during driver errors, panic
+	  The DPU DRM debugging provides support to enable display debugging
+	  features to: dump DPU registers during driver errors, panic
 	  driver during fatal errors and enable some display-driver logging
 	  into an internal buffer (this avoids logging overhead).
 
-config DRM_SDE_RSC
-	bool "Enable sde resource state coordinator(rsc) driver"
+config DRM_DPU_RSC
+	bool "Enable dpu resource state coordinator(rsc) driver"
 	depends on DRM_MSM
 	help
-	  The SDE DRM RSC provides display Resource State Coordinator support
+	  The DPU DRM RSC provides display Resource State Coordinator support
 	  to vote the ab/ib bandwidth for primary display. Each rsc client
 	  can vote their active state. Any active request from any client
 	  avoids the display core power collapse. A client can also register

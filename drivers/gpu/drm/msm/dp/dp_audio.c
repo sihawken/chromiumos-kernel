@@ -480,7 +480,7 @@ static int dp_audio_get_edid_blk(struct platform_device *pdev,
 {
 	int rc = 0;
 	struct dp_audio_private *audio;
-	struct sde_edid_ctrl *edid;
+	struct dpu_edid_ctrl *edid;
 
 	audio = get_audio_get_data(pdev);
 	if (IS_ERR(audio)) {

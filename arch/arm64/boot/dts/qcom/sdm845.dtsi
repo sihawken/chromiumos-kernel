@@ -313,9 +313,9 @@
 	soc: soc { };
 };
 /*#include "msm-gdsc-sdm845.dtsi"*/
-#include "sdm845-sde-pll.dtsi"
+#include "sdm845-dpu-pll.dtsi"
 #include "sdm845-qupv3.dtsi"
-#include "sdm845-sde.dtsi"
+#include "sdm845-dpu.dtsi"
 
 &soc {
 	#address-cells = <1>;

@@ -151,7 +151,7 @@ static int dp_panel_read_edid(struct dp_panel *dp_panel,
 	panel = container_of(dp_panel, struct dp_panel_private, dp_panel);
 
 	do {
-		sde_get_edid(connector, &panel->aux->drm_aux->ddc,
+		dpu_get_edid(connector, &panel->aux->drm_aux->ddc,
 			(void **)&dp_panel->edid_ctrl);
 		if (!dp_panel->edid_ctrl->edid) {
 			pr_err("EDID read failed\n");
@@ -215,7 +215,7 @@ static u32 dp_panel_get_max_pclk(struct dp_panel *dp_panel)
 
 	link_info = &dp_panel->link_info;
 
-	bpc = sde_get_sink_bpc(dp_panel->edid_ctrl);
+	bpc = dpu_get_sink_bpc(dp_panel->edid_ctrl);
 	bpp = bpc * num_components;
 	if (!bpp)
 		bpp = DP_PANEL_DEFAULT_BPP;
@@ -291,7 +291,7 @@ static int dp_panel_get_modes(struct dp_panel *dp_panel,
 		dp_panel_set_test_mode(panel, mode);
 		return 1;
 	} else if (dp_panel->edid_ctrl->edid) {
-		return _sde_edid_update_modes(connector, dp_panel->edid_ctrl);
+		return _dpu_edid_update_modes(connector, dp_panel->edid_ctrl);
 	}
 
 	/* fail-safe mode */
@@ -312,7 +312,7 @@ static void dp_panel_handle_sink_request(struct dp_panel *dp_panel)
 	panel = container_of(dp_panel, struct dp_panel_private, dp_panel);
 
 	if (panel->link->sink_request & DP_TEST_LINK_EDID_READ) {
-		u8 checksum = sde_get_edid_checksum(dp_panel->edid_ctrl);
+		u8 checksum = dpu_get_edid_checksum(dp_panel->edid_ctrl);
 
 		panel->link->send_edid_checksum(panel->link, checksum);
 		panel->link->send_test_response(panel->link);
@@ -392,9 +392,9 @@ static int dp_panel_edid_register(struct dp_panel *dp_panel)
 		goto end;
 	}
 
-	dp_panel->edid_ctrl = sde_edid_init();
+	dp_panel->edid_ctrl = dpu_edid_init();
 	if (!dp_panel->edid_ctrl) {
-		pr_err("sde edid init for DP failed\n");
+		pr_err("dpu edid init for DP failed\n");
 		rc = -ENOMEM;
 		goto end;
 	}
@@ -409,7 +409,7 @@ static void dp_panel_edid_deregister(struct dp_panel *dp_panel)
 		return;
 	}
 
-	sde_edid_deinit((void **)&dp_panel->edid_ctrl);
+	dpu_edid_deinit((void **)&dp_panel->edid_ctrl);
 }
 
 static int dp_panel_init_panel_info(struct dp_panel *dp_panel)
@@ -503,8 +503,8 @@ struct dp_panel *dp_panel_get(struct dp_panel_in *in)
 	dp_panel = &panel->dp_panel;
 	panel->aux_cfg_update_done = false;
 
-	dp_panel->sde_edid_register = dp_panel_edid_register;
-	dp_panel->sde_edid_deregister = dp_panel_edid_deregister;
+	dp_panel->dpu_edid_register = dp_panel_edid_register;
+	dp_panel->dpu_edid_deregister = dp_panel_edid_deregister;
 	dp_panel->init_info = dp_panel_init_panel_info;
 	dp_panel->timing_cfg = dp_panel_timing_cfg;
 	dp_panel->read_sink_caps = dp_panel_read_sink_caps;

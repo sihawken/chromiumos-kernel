@@ -535,7 +535,7 @@ struct dsi_display_mode {
 
 /**
  * struct dsi_rect - dsi rectangle representation
- * Note: sde_rect is also using u16, this must be maintained for memcpy
+ * Note: dpu_rect is also using u16, this must be maintained for memcpy
  */
 struct dsi_rect {
 	u16 x;

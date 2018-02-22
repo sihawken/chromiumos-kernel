@@ -21,7 +21,7 @@
 #include <linux/hdcp_qseecom.h>
 #include <drm/drm_dp_helper.h>
 
-#include "sde_hdcp.h"
+#include "dpu_hdcp.h"
 
 #define DP_INTR_STATUS2				(0x00000024)
 #define DP_INTR_STATUS3				(0x00000028)
@@ -43,11 +43,11 @@ struct dp_hdcp2p2_ctrl {
 	atomic_t auth_state;
 	enum dp_hdcp2p2_sink_status sink_status; /* Is sink connected */
 	struct dp_hdcp2p2_interrupts *intr;
-	struct sde_hdcp_init_data init_data;
+	struct dpu_hdcp_init_data init_data;
 	struct mutex mutex; /* mutex to protect access to ctrl */
 	struct mutex msg_lock; /* mutex to protect access to msg buffer */
 	struct mutex wakeup_mutex; /* mutex to protect access to wakeup call*/
-	struct sde_hdcp_ops *ops;
+	struct dpu_hdcp_ops *ops;
 	void *lib_ctx; /* Handle to HDCP 2.2 Trustzone library */
 	struct hdcp_txmtr_ops *lib; /* Ops for driver to call into TZ */
 	enum hdcp_wakeup_cmd wakeup_cmd;
@@ -772,7 +772,7 @@ end:
 	return rc;
 }
 
-void sde_dp_hdcp2p2_deinit(void *input)
+void dpu_dp_hdcp2p2_deinit(void *input)
 {
 	struct dp_hdcp2p2_ctrl *ctrl = (struct dp_hdcp2p2_ctrl *)input;
 	struct hdcp_lib_wakeup_data cdata = {HDCP_LIB_WKUP_CMD_INVALID};
@@ -795,13 +795,13 @@ void sde_dp_hdcp2p2_deinit(void *input)
 	kfree(ctrl);
 }
 
-void *sde_dp_hdcp2p2_init(struct sde_hdcp_init_data *init_data)
+void *dpu_dp_hdcp2p2_init(struct dpu_hdcp_init_data *init_data)
 {
 	int rc;
 	struct dp_hdcp2p2_ctrl *ctrl;
 	static struct hdcp_txmtr_ops txmtr_ops;
 	struct hdcp_register_data register_data;
-	static struct sde_hdcp_ops ops = {
+	static struct dpu_hdcp_ops ops = {
 		.isr = dp_hdcp2p2_isr,
 		.reauthenticate = dp_hdcp2p2_reauthenticate,
 		.authenticate = dp_hdcp2p2_authenticate,
@@ -914,7 +914,7 @@ error:
 	return false;
 }
 
-struct sde_hdcp_ops *sde_dp_hdcp2p2_start(void *input)
+struct dpu_hdcp_ops *dpu_dp_hdcp2p2_start(void *input)
 {
 	struct dp_hdcp2p2_ctrl *ctrl = input;
 

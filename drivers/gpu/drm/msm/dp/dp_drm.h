@@ -34,7 +34,7 @@ struct dp_bridge {
 /**
  * dp_connector_post_init - callback to perform additional initialization steps
  * @connector: Pointer to drm connector structure
- * @info: Pointer to sde connector info structure
+ * @info: Pointer to dpu connector info structure
  * @display: Pointer to private display handle
  * Returns: Zero on success
  */

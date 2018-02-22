@@ -16,7 +16,7 @@
 
 
 #include "sdm845.dtsi"
-#include "sdm845-sde-display.dtsi"
+#include "sdm845-dpu-display.dtsi"
 #include "sdm845-mtp.dtsi"
 
 / {

@@ -37,6 +37,7 @@
  * OF THIS SOFTWARE.
  */
 
+#include <linux/debugfs.h>
 #include <linux/of_address.h>
 #include <linux/kthread.h>
 #include <uapi/linux/sched/types.h>
@@ -46,8 +47,15 @@
 #include "msm_fence.h"
 #include "msm_gpu.h"
 #include "msm_kms.h"
-#include "sde_wb.h"
+#ifdef CONFIG_DRM_MSM_WRITEBACK
+#include "dpu_wb.h"
+#endif
+#ifdef CONFIG_DRM_MSM_DSI_STAGING
 #include "dsi_display.h"
+#endif
+#ifdef CONFIG_DRM_MSM_DPU
+#include "dpu_dbg.h"
+#endif
 
 /*
  * MSM driver version:
@@ -111,7 +119,7 @@ int msm_atomic_check(struct drm_device *dev,
 static const struct drm_mode_config_funcs mode_config_funcs = {
 	.fb_create = msm_framebuffer_create,
 	.output_poll_changed = msm_fb_output_poll_changed,
-	.atomic_check = drm_atomic_helper_check,
+	.atomic_check = msm_atomic_check,
 	.atomic_commit = msm_atomic_commit,
 	.atomic_state_alloc = msm_atomic_state_alloc,
 	.atomic_state_clear = msm_atomic_state_clear,
@@ -180,7 +188,8 @@ void __iomem *msm_ioremap(struct platform_device *pdev, const char *name,
 		res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 
 	if (!res) {
-		dev_err(&pdev->dev, "failed to get memory resource: %s\n", name);
+		dev_warn(&pdev->dev, "memory resource: %s not available\n",
+				name);
 		return ERR_PTR(-EINVAL);
 	}
 
@@ -371,13 +380,16 @@ static int msm_drm_uninit(struct device *dev)
 
 	component_unbind_all(dev, ddev);
 
-	sde_dbg_destroy();
+#ifdef CONFIG_DRM_MSM_DPU
+	dpu_power_client_destroy(&priv->phandle, priv->pclient);
+	dpu_power_resource_deinit(pdev, &priv->phandle);
+	dpu_dbg_destroy();
+#endif
+
 	debugfs_remove_recursive(priv->debug_root);
 
-	sde_power_client_destroy(&priv->phandle, priv->pclient);
-	sde_power_resource_deinit(pdev, &priv->phandle);
-
 	msm_mdss_destroy(ddev);
+
 
 	ddev->dev_private = NULL;
 	kfree(priv);
@@ -389,28 +401,13 @@ static int msm_drm_uninit(struct device *dev)
 
 #define KMS_MDP4 4
 #define KMS_MDP5 5
-#define KMS_SDE  3
+#define KMS_DPU  3
 
 static int get_mdp_ver(struct platform_device *pdev)
 {
-#ifdef CONFIG_OF
-	static const struct of_device_id match_types[] = { {
-		.compatible = "qcom,mdss_mdp",
-		.data	= (void	*)KMS_MDP5,
-	},
-	{
-		.compatible = "qcom,sde-kms",
-		.data	= (void	*)KMS_SDE,
-	},
-	{} };
 	struct device *dev = &pdev->dev;
-	const struct of_device_id *match;
 
-	match = of_match_node(match_types, dev->of_node);
-	if (match)
-		return (int)(unsigned long)match->data;
-#endif
-	return KMS_MDP4;
+	return (int) (unsigned long) of_device_get_match_data(dev);
 }
 
 static int msm_init_vram(struct drm_device *dev)
@@ -508,10 +505,12 @@ static int msm_component_bind_all(struct device *dev,
 }
 #endif
 
+#ifdef CONFIG_DRM_MSM_DPU
 static int msm_power_enable_wrapper(void *handle, void *client, bool enable)
 {
-	return sde_power_resource_enable(handle, client, enable);
+	return dpu_power_resource_enable(handle, client, enable);
 }
+#endif
 
 static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 {
@@ -519,7 +518,11 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 	struct drm_device *ddev;
 	struct msm_drm_private *priv;
 	struct msm_kms *kms;
-	struct sde_dbg_power_ctrl dbg_power_ctrl = { 0 };
+
+#ifdef CONFIG_DRM_MSM_DPU
+	struct dpu_dbg_power_ctrl dbg_power_ctrl = { 0 };
+#endif
+
 	int ret, i;
 	struct sched_param param;
 
@@ -554,15 +557,16 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 	kthread_init_work(&priv->vblank_ctrl.work, vblank_ctrl_worker);
 	spin_lock_init(&priv->vblank_ctrl.lock);
 
-	ret = sde_power_resource_init(pdev, &priv->phandle);
+#ifdef CONFIG_DRM_MSM_DPU
+	ret = dpu_power_resource_init(pdev, &priv->phandle);
 	if (ret) {
-		pr_err("sde power resource init failed\n");
+		pr_err("dpu power resource init failed\n");
 		goto power_init_fail;
 	}
 
-	priv->pclient = sde_power_client_create(&priv->phandle, "sde");
+	priv->pclient = dpu_power_client_create(&priv->phandle, "dpu");
 	if (IS_ERR_OR_NULL(priv->pclient)) {
-		pr_err("sde power client create failed\n");
+		pr_err("dpu power client create failed\n");
 		ret = -EINVAL;
 		goto power_client_fail;
 	}
@@ -570,11 +574,13 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 	dbg_power_ctrl.handle = &priv->phandle;
 	dbg_power_ctrl.client = priv->pclient;
 	dbg_power_ctrl.enable_fn = msm_power_enable_wrapper;
-	ret = sde_dbg_init(&pdev->dev, &dbg_power_ctrl);
+
+	ret = dpu_dbg_init(&pdev->dev, &dbg_power_ctrl);
 	if (ret) {
-		dev_err(dev, "failed to init sde dbg: %d\n", ret);
+		dev_err(dev, "failed to init dpu dbg: %d\n", ret);
 		goto dbg_init_fail;
 	}
+#endif
 
 	/* Bind all our sub-components: */
 	ret = msm_component_bind_all(dev, ddev);
@@ -585,6 +591,8 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 	if (ret)
 		goto fail;
 
+	msm_gem_shrinker_init(ddev);
+
 	switch (get_mdp_ver(pdev)) {
 	case KMS_MDP4:
 		kms = mdp4_kms_init(ddev);
@@ -592,9 +600,11 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 	case KMS_MDP5:
 		kms = mdp5_kms_init(ddev);
 		break;
-	case KMS_SDE:
-		kms = sde_kms_init(ddev);
+#ifdef CONFIG_DRM_MSM_DPU
+	case KMS_DPU:
+		kms = dpu_kms_init(ddev);
 		break;
+#endif
 	default:
 		kms = ERR_PTR(-ENODEV);
 		break;
@@ -712,7 +722,7 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 
 	if (kms) {
 		pm_runtime_get_sync(dev);
-		ret = drm_irq_install(ddev, platform_get_irq(pdev, 0));
+		ret = drm_irq_install(ddev, kms->irq);
 		pm_runtime_put_sync(dev);
 		if (ret < 0) {
 			dev_err(dev, "failed to install IRQ handler\n");
@@ -745,11 +755,13 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 		goto fail;
 	}
 
-	ret = sde_dbg_debugfs_register(priv->debug_root);
+#ifdef CONFIG_DRM_MSM_DPU
+	ret = dpu_dbg_debugfs_register(priv->debug_root);
 	if (ret) {
-		dev_err(dev, "failed to reg sde dbg debugfs: %d\n", ret);
+		dev_err(dev, "failed to reg dpu dbg debugfs: %d\n", ret);
 		goto fail;
 	}
+#endif
 
 	/* perform subdriver post initialization */
 	if (kms && kms->funcs && kms->funcs->postinit) {
@@ -768,12 +780,14 @@ fail:
 	msm_drm_uninit(dev);
 	return ret;
 bind_fail:
-	sde_dbg_destroy();
+#ifdef CONFIG_DRM_MSM_DPU
+	dpu_dbg_destroy();
 dbg_init_fail:
-	sde_power_client_destroy(&priv->phandle, priv->pclient);
+	dpu_power_client_destroy(&priv->phandle, priv->pclient);
 power_client_fail:
-	sde_power_resource_deinit(pdev, &priv->phandle);
+	dpu_power_resource_deinit(pdev, &priv->phandle);
 power_init_fail:
+#endif
 	msm_mdss_destroy(ddev);
 mdss_init_fail:
 	kfree(priv);
@@ -846,13 +860,12 @@ static void context_close(struct msm_file_private *ctx)
 
 static void msm_preclose(struct drm_device *dev, struct drm_file *file)
 {
-        struct msm_drm_private *priv = dev->dev_private;
-        struct msm_kms *kms = priv->kms;
+	struct msm_drm_private *priv = dev->dev_private;
+	struct msm_kms *kms = priv->kms;
 
-        if (kms && kms->funcs && kms->funcs->preclose)
-                kms->funcs->preclose(kms, file);
+	if (kms && kms->funcs && kms->funcs->preclose)
+		kms->funcs->preclose(kms, file);
 }
-
 static void msm_postclose(struct drm_device *dev, struct drm_file *file)
 {
 	struct msm_drm_private *priv = dev->dev_private;
@@ -870,125 +883,11 @@ static void msm_postclose(struct drm_device *dev, struct drm_file *file)
 	context_close(ctx);
 }
 
-static int msm_disable_all_modes_commit(
-		struct drm_device *dev,
-		struct drm_atomic_state *state)
-{
-	struct drm_plane *plane;
-	struct drm_crtc *crtc;
-	unsigned int plane_mask;
-	int ret;
-
-	plane_mask = 0;
-	drm_for_each_plane(plane, dev) {
-		struct drm_plane_state *plane_state;
-
-		plane_state = drm_atomic_get_plane_state(state, plane);
-		if (IS_ERR(plane_state)) {
-			ret = PTR_ERR(plane_state);
-			goto fail;
-		}
-
-		plane_state->rotation = DRM_MODE_ROTATE_0;
-
-		plane->old_fb = plane->fb;
-		plane_mask |= 1 << drm_plane_index(plane);
-
-		/* disable non-primary: */
-		if (plane->type == DRM_PLANE_TYPE_PRIMARY)
-			continue;
-
-		DRM_DEBUG("disabling plane %d\n", plane->base.id);
-
-		ret = __drm_atomic_helper_disable_plane(plane, plane_state);
-		if (ret != 0)
-			DRM_ERROR("error %d disabling plane %d\n", ret,
-					plane->base.id);
-	}
-
-	drm_for_each_crtc(crtc, dev) {
-		struct drm_mode_set mode_set;
-
-		memset(&mode_set, 0, sizeof(struct drm_mode_set));
-		mode_set.crtc = crtc;
-
-		DRM_DEBUG("disabling crtc %d\n", crtc->base.id);
-
-		ret = __drm_atomic_helper_set_config(&mode_set, state);
-		if (ret != 0)
-			DRM_ERROR("error %d disabling crtc %d\n", ret,
-					crtc->base.id);
-	}
-
-	DRM_DEBUG("committing disables\n");
-	ret = drm_atomic_commit(state);
-
-fail:
-	drm_atomic_clean_old_fb(dev, plane_mask, ret);
-	DRM_DEBUG("disables result %d\n", ret);
-	return ret;
-}
-
-/**
- * msm_clear_all_modes - disables all planes and crtcs via an atomic commit
- *	based on restore_fbdev_mode_atomic in drm_fb_helper.c
- * @dev: device pointer
- * @Return: 0 on success, otherwise -error
- */
-static int msm_disable_all_modes(struct drm_device *dev)
-{
-	struct drm_atomic_state *state;
-	int ret, i;
-
-	state = drm_atomic_state_alloc(dev);
-	if (!state)
-		return -ENOMEM;
-
-	state->acquire_ctx = dev->mode_config.acquire_ctx;
-
-	for (i = 0; i < TEARDOWN_DEADLOCK_RETRY_MAX; i++) {
-		ret = msm_disable_all_modes_commit(dev, state);
-		if (ret != -EDEADLK)
-			break;
-		drm_atomic_state_clear(state);
-	}
-
-	/* on successful atomic commit state ownership transfers to framework */
-	if (ret != 0)
-		drm_atomic_state_put(state);
-
-	return ret;
-}
-
 static void msm_lastclose(struct drm_device *dev)
 {
 	struct msm_drm_private *priv = dev->dev_private;
-	struct msm_kms *kms = priv->kms;
-	int i;
-
-	/*
-	 * clean up vblank disable immediately as this is the last close.
-	 */
-	for (i = 0; i < dev->num_crtcs; i++) {
-		struct drm_vblank_crtc *vblank = &dev->vblank[i];
-		struct timer_list *disable_timer = &vblank->disable_timer;
-
-		if (del_timer_sync(disable_timer))
-			disable_timer->function(disable_timer->data);
-	}
-
-	/* wait for pending vblank requests to be executed by worker thread */
-	flush_workqueue(priv->wq);
-
-	if (priv->fbdev) {
+	if (priv->fbdev)
 		drm_fb_helper_restore_fbdev_mode_unlocked(priv->fbdev);
-	} else {
-		drm_modeset_lock_all(dev);
-		msm_disable_all_modes(dev);
-		drm_modeset_unlock_all(dev);
-		if (kms && kms->funcs && kms->funcs->lastclose)
-			kms->funcs->lastclose(kms);
-	}
 }
 
 static irqreturn_t msm_irq(int irq, void *arg)
@@ -1243,14 +1142,34 @@ unlock:
 	return ret;
 }
 
+static int msm_ioctl_submitqueue_new(struct drm_device *dev, void *data,
+		struct drm_file *file)
+{
+	struct drm_msm_submitqueue *args = data;
+
+	if (args->flags & ~MSM_SUBMITQUEUE_FLAGS)
+		return -EINVAL;
+
+	return msm_submitqueue_create(dev, file->driver_priv, args->prio,
+		args->flags, &args->id);
+}
+
+
+static int msm_ioctl_submitqueue_close(struct drm_device *dev, void *data,
+		struct drm_file *file)
+{
+	u32 id = *(u32 *) data;
+
+	return msm_submitqueue_remove(file->driver_priv, id);
+}
+
 static int msm_drm_object_supports_event(struct drm_device *dev,
-		struct drm_msm_event_req *req)
+		struct drm_msm_event_req *req, struct drm_file *file)
 {
 	int ret = -EINVAL;
 	struct drm_mode_object *arg_obj;
 
-	arg_obj = drm_mode_object_find(dev, NULL, req->object_id,
-				req->object_type);
+	arg_obj = drm_mode_object_find(dev, file, req->object_id, req->object_type);
 	if (!arg_obj)
 		return -ENOENT;
 
@@ -1275,8 +1194,7 @@ static int msm_register_event(struct drm_device *dev,
 	struct msm_kms *kms = priv->kms;
 	struct drm_mode_object *arg_obj;
 
-	arg_obj = drm_mode_object_find(dev, NULL, req->object_id,
-				req->object_type);
+	arg_obj = drm_mode_object_find(dev, file, req->object_id, req->object_type);
 	if (!arg_obj)
 		return -ENOENT;
 
@@ -1315,7 +1233,7 @@ static int msm_ioctl_register_event(struct drm_device *dev, void *data,
 	bool dup_request = false;
 	int ret = 0, count = 0;
 
-	ret = msm_drm_object_supports_event(dev, req_event);
+	ret = msm_drm_object_supports_event(dev, req_event, file);
 	if (ret) {
 		DRM_ERROR("unsupported event %x object %x object id %d\n",
 			req_event->event, req_event->object_type,
@@ -1386,7 +1304,7 @@ static int msm_ioctl_deregister_event(struct drm_device *dev, void *data,
 	bool found = false;
 	int ret = 0;
 
-	ret = msm_drm_object_supports_event(dev, req_event);
+	ret = msm_drm_object_supports_event(dev, req_event, file);
 	if (ret) {
 		DRM_ERROR("unsupported event %x object %x object id %d\n",
 			req_event->event, req_event->object_type,
@@ -1557,7 +1475,7 @@ int msm_ioctl_rmfb2(struct drm_device *dev, void *data,
 	if (!drm_core_check_feature(dev, DRIVER_MODESET))
 		return -EINVAL;
 
-	fb = drm_framebuffer_lookup(dev, NULL, *id);
+	fb = drm_framebuffer_lookup(dev, file_priv, *id);
 	if (!fb)
 		return -ENOENT;
 
@@ -1600,27 +1518,6 @@ int msm_ioctl_rmfb2(struct drm_device *dev, void *data,
 }
 EXPORT_SYMBOL(msm_ioctl_rmfb2);
 
-static int msm_ioctl_submitqueue_new(struct drm_device *dev, void *data,
-		struct drm_file *file)
-{
-	struct drm_msm_submitqueue *args = data;
-
-	if (args->flags & ~MSM_SUBMITQUEUE_FLAGS)
-		return -EINVAL;
-
-	return msm_submitqueue_create(dev, file->driver_priv, args->prio,
-		args->flags, &args->id);
-}
-
-
-static int msm_ioctl_submitqueue_close(struct drm_device *dev, void *data,
-		struct drm_file *file)
-{
-	u32 id = *(u32 *) data;
-
-	return msm_submitqueue_remove(file->driver_priv, id);
-}
-
 static const struct drm_ioctl_desc msm_ioctls[] = {
 	DRM_IOCTL_DEF_DRV(MSM_GET_PARAM,    msm_ioctl_get_param,    DRM_AUTH|DRM_RENDER_ALLOW),
 	DRM_IOCTL_DEF_DRV(MSM_GEM_NEW,      msm_ioctl_gem_new,      DRM_AUTH|DRM_RENDER_ALLOW),
@@ -1630,15 +1527,17 @@ static const struct drm_ioctl_desc msm_ioctls[] = {
 	DRM_IOCTL_DEF_DRV(MSM_GEM_SUBMIT,   msm_ioctl_gem_submit,   DRM_AUTH|DRM_RENDER_ALLOW),
 	DRM_IOCTL_DEF_DRV(MSM_WAIT_FENCE,   msm_ioctl_wait_fence,   DRM_AUTH|DRM_RENDER_ALLOW),
 	DRM_IOCTL_DEF_DRV(MSM_GEM_MADVISE,  msm_ioctl_gem_madvise,  DRM_AUTH|DRM_RENDER_ALLOW),
-	DRM_IOCTL_DEF_DRV(SDE_WB_CONFIG, sde_wb_config, DRM_UNLOCKED|DRM_AUTH),
+	DRM_IOCTL_DEF_DRV(MSM_SUBMITQUEUE_NEW,   msm_ioctl_submitqueue_new,   DRM_AUTH|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(MSM_SUBMITQUEUE_CLOSE, msm_ioctl_submitqueue_close, DRM_AUTH|DRM_RENDER_ALLOW),
+#ifdef CONFIG_DRM_MSM_WRITEBACK
+	DRM_IOCTL_DEF_DRV(DPU_WB_CONFIG, dpu_wb_config, DRM_UNLOCKED|DRM_AUTH),
+#endif
 	DRM_IOCTL_DEF_DRV(MSM_REGISTER_EVENT,  msm_ioctl_register_event,
 			  DRM_UNLOCKED|DRM_CONTROL_ALLOW),
 	DRM_IOCTL_DEF_DRV(MSM_DEREGISTER_EVENT,  msm_ioctl_deregister_event,
 			  DRM_UNLOCKED|DRM_CONTROL_ALLOW),
 	DRM_IOCTL_DEF_DRV(MSM_RMFB2, msm_ioctl_rmfb2,
 			  DRM_CONTROL_ALLOW|DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(MSM_SUBMITQUEUE_NEW,   msm_ioctl_submitqueue_new,   DRM_AUTH|DRM_RENDER_ALLOW),
-	DRM_IOCTL_DEF_DRV(MSM_SUBMITQUEUE_CLOSE, msm_ioctl_submitqueue_close, DRM_AUTH|DRM_RENDER_ALLOW),
 };
 
 static const struct vm_operations_struct vm_ops = {
@@ -1667,9 +1566,9 @@ static struct drm_driver msm_driver = {
 				DRIVER_ATOMIC |
 				DRIVER_MODESET,
 	.open               = msm_open,
+	.lastclose          = msm_lastclose,
 	.preclose           = msm_preclose,
 	.postclose          = msm_postclose,
-	.lastclose          = msm_lastclose,
 	.irq_handler        = msm_irq,
 	.irq_preinstall     = msm_irq_preinstall,
 	.irq_postinstall    = msm_irq_postinstall,
@@ -1869,21 +1768,25 @@ static int add_components_mdp(struct device *mdp_dev,
 
 static int compare_name_mdp(struct device *dev, void *data)
 {
-	return (strnstr(dev_name(dev), "mdp", strlen("mdp")) != NULL);
+	return (strstr(dev_name(dev), "mdp") != NULL);
 }
 
 static int add_display_components(struct device *dev,
 				  struct component_match **matchptr)
 {
 	struct device *mdp_dev = NULL;
-	struct device_node *node;
-	const char *name;
 	int ret;
 
-	if (of_device_is_compatible(dev->of_node, "qcom,sde-kms")) {
+#ifdef CONFIG_DRM_MSM_DPU
+	struct device_node *node;
+	const char *name;
+
+	if (of_device_is_compatible(dev->of_node, "qcom,dpu-kms")) {
 		struct device_node *np = dev->of_node;
 		unsigned int i;
+		bool found = false;
 
+#ifdef CONFIG_DRM_MSM_DSI_STAGING
 		for (i = 0; i < MAX_DSI_ACTIVE_DISPLAY; i++) {
 			node = dsi_display_get_boot_display(i);
 
@@ -1892,8 +1795,12 @@ static int add_display_components(struct device *dev,
 				component_match_add(dev, matchptr, compare_of,
 						node);
 				pr_debug("Added component = %s\n", name);
+				found = true;
 			}
 		}
+		if (!found)
+			return -EPROBE_DEFER;
+#endif
 
 		for (i = 0; ; i++) {
 			node = of_parse_phandle(np, "connectors", i);
@@ -1904,6 +1811,7 @@ static int add_display_components(struct device *dev,
 		}
 		return 0;
 	}
+#endif
 
 	/*
 	 * MDP5 based devices don't have a flat hierarchy. There is a top level
@@ -2050,9 +1958,11 @@ static int msm_pdev_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id dt_match[] = {
-	{ .compatible = "qcom,mdp4", .data = (void *)4 },	/* MDP4 */
-	{ .compatible = "qcom,mdss", .data = (void *)5 },	/* MDP5 MDSS */
-	{ .compatible = "qcom,sde-kms", .data = (void *)3 },	/* sde */
+	{ .compatible = "qcom,mdp4", .data = (void *)KMS_MDP4 },
+	{ .compatible = "qcom,mdss", .data = (void *)KMS_MDP5 },
+#ifdef CONFIG_DRM_MSM_DPU
+	{ .compatible = "qcom,dpu-kms", .data = (void *)KMS_DPU },
+#endif
 	{}
 };
 MODULE_DEVICE_TABLE(of, dt_match);
@@ -2083,9 +1993,7 @@ static int __init msm_drm_register(void)
 		return -EINVAL;
 
 	DBG("init");
-#ifdef CONFIG_CHROME_MSM_SMMU
-	msm_smmu_driver_init();
-#endif
+	msm_mdp_register();
 	msm_dsi_register();
 	msm_edp_register();
 	msm_hdmi_register();
@@ -2101,9 +2009,7 @@ static void __exit msm_drm_unregister(void)
 	adreno_unregister();
 	msm_edp_unregister();
 	msm_dsi_unregister();
-#ifdef CONFIG_CHROME_MSM_SMMU
-	msm_smmu_driver_cleanup();
-#endif
+	msm_mdp_unregister();
 }
 
 module_init(msm_drm_register);

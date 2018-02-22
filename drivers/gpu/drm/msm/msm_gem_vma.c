@@ -105,8 +105,7 @@ msm_gem_address_space_create(struct device *dev, struct iommu_domain *domain,
 	aspace->name = name;
 	aspace->mmu = msm_iommu_new(dev, domain);
 
-	drm_mm_init(&aspace->mm,
-			(domain->geometry.aperture_start >> PAGE_SHIFT),
+	drm_mm_init(&aspace->mm, (domain->geometry.aperture_start >> PAGE_SHIFT),
 			(domain->geometry.aperture_end >> PAGE_SHIFT) - 1);
 
 	kref_init(&aspace->kref);

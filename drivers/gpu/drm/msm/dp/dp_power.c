@@ -26,8 +26,8 @@ struct dp_power_private {
 	struct clk *pixel_parent;
 
 	struct dp_power dp_power;
-	struct sde_power_client *dp_core_client;
-	struct sde_power_handle *phandle;
+	struct dpu_power_client *dp_core_client;
+	struct dpu_power_handle *phandle;
 
 	bool core_clks_on;
 	bool link_clks_on;
@@ -411,7 +411,7 @@ static int dp_power_config_gpios(struct dp_power_private *power, bool flip,
 }
 
 static int dp_power_client_init(struct dp_power *dp_power,
-		struct sde_power_handle *phandle)
+		struct dpu_power_handle *phandle)
 {
 	int rc = 0;
 	struct dp_power_private *power;
@@ -438,7 +438,7 @@ static int dp_power_client_init(struct dp_power *dp_power,
 
 	power->phandle = phandle;
 	snprintf(dp_client_name, DP_CLIENT_NAME_SIZE, "dp_core_client");
-	power->dp_core_client = sde_power_client_create(phandle,
+	power->dp_core_client = dpu_power_client_create(phandle,
 			dp_client_name);
 	if (IS_ERR_OR_NULL(power->dp_core_client)) {
 		pr_err("[%s] client creation failed for DP", dp_client_name);
@@ -466,7 +466,7 @@ static void dp_power_client_deinit(struct dp_power *dp_power)
 
 	power = container_of(dp_power, struct dp_power_private, dp_power);
 
-	sde_power_client_destroy(power->phandle, power->dp_core_client);
+	dpu_power_client_destroy(power->phandle, power->dp_core_client);
 	dp_power_clk_init(power, false);
 	dp_power_regulator_deinit(power);
 }
@@ -521,11 +521,11 @@ static int dp_power_init(struct dp_power *dp_power, bool flip)
 		goto err_gpio;
 	}
 
-	rc = sde_power_resource_enable(power->phandle,
+	rc = dpu_power_resource_enable(power->phandle,
 		power->dp_core_client, true);
 	if (rc) {
 		pr_err("Power resource enable failed\n");
-		goto err_sde_power;
+		goto err_dpu_power;
 	}
 
 	rc = dp_power_clk_enable(dp_power, DP_CORE_PM, true);
@@ -537,8 +537,8 @@ static int dp_power_init(struct dp_power *dp_power, bool flip)
 	return 0;
 
 err_clk:
-	sde_power_resource_enable(power->phandle, power->dp_core_client, false);
-err_sde_power:
+	dpu_power_resource_enable(power->phandle, power->dp_core_client, false);
+err_dpu_power:
 	dp_power_config_gpios(power, flip, false);
 err_gpio:
 	dp_power_pinctrl_set(power, false);
@@ -562,7 +562,7 @@ static int dp_power_deinit(struct dp_power *dp_power)
 	power = container_of(dp_power, struct dp_power_private, dp_power);
 
 	dp_power_clk_enable(dp_power, DP_CORE_PM, false);
-	rc = sde_power_resource_enable(power->phandle,
+	rc = dpu_power_resource_enable(power->phandle,
 			power->dp_core_client, false);
 	if (rc) {
 		pr_err("Power resource enable failed, rc=%d\n", rc);

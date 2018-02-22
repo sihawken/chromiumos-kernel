@@ -21,7 +21,7 @@
 #include "dsi_hw.h"
 #include "dsi_panel.h"
 #include "dsi_catalog.h"
-#include "sde_dbg.h"
+#include "dpu_dbg.h"
 
 #define MMSS_MISC_CLAMP_REG_OFF           0x0014
 #define DSI_CTRL_DYNAMIC_FORCE_ON         (0x23F|BIT(8)|BIT(9)|BIT(11)|BIT(21))
@@ -236,7 +236,7 @@ void dsi_ctrl_hw_cmn_set_timing_db(struct dsi_ctrl_hw *ctrl,
 	wmb(); /* make sure timing db registers are set */
 	pr_debug("[DSI_%d] ctrl timing DB set:%d\n", ctrl->index,
 				enable);
-	SDE_EVT32(ctrl->index, enable);
+	DPU_EVT32(ctrl->index, enable);
 }
 
 /**
@@ -312,7 +312,7 @@ void dsi_ctrl_hw_cmn_set_video_timing(struct dsi_ctrl_hw *ctrl,
 	DSI_W32(ctrl, DSI_MISR_VIDEO_CTRL, 0x10100);
 	DSI_W32(ctrl, DSI_DSI_TIMING_FLUSH, 0x1);
 	pr_debug("[DSI_%d] ctrl video parameters updated\n", ctrl->index);
-	SDE_EVT32(v_total, h_total);
+	DPU_EVT32(v_total, h_total);
 }
 
 /**

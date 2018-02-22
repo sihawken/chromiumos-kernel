@@ -33,7 +33,7 @@
 #include <linux/types.h>
 #include <linux/of_graph.h>
 #include <linux/of_device.h>
-#include <linux/sde_io_util.h>
+#include <linux/dpu_io_util.h>
 #include <asm/sizes.h>
 #include <linux/kthread.h>
 
@@ -46,7 +46,7 @@
 #include <drm/msm_drm.h>
 #include <drm/drm_gem.h>
 
-#include "sde_power_handle.h"
+#include "dpu_power_handle.h"
 
 #define GET_MAJOR_REV(rev)		((rev) >> 28)
 #define GET_MINOR_REV(rev)		(((rev) >> 16) & 0xFFF)
@@ -60,7 +60,6 @@ struct msm_rd_state;
 struct msm_perf_state;
 struct msm_gem_submit;
 struct msm_fence_context;
-struct msm_fence_cb;
 struct msm_gem_address_space;
 struct msm_gem_vma;
 
@@ -117,7 +116,6 @@ enum msm_mdp_plane_property {
 	PLANE_PROP_ROTATION,
 	PLANE_PROP_BLEND_OP,
 	PLANE_PROP_SRC_CONFIG,
-	PLANE_PROP_FB_TRANSLATION_MODE,
 
 	/* total # of properties */
 	PLANE_PROP_COUNT
@@ -147,7 +145,6 @@ enum msm_mdp_crtc_property {
 	CRTC_PROP_ROT_PREFILL_BW,
 	CRTC_PROP_ROT_CLK,
 	CRTC_PROP_ROI_V1,
-	CRTC_PROP_SECURITY_LEVEL,
 	CRTC_PROP_IDLE_TIMEOUT,
 	CRTC_PROP_DEST_SCALER,
 
@@ -157,7 +154,7 @@ enum msm_mdp_crtc_property {
 
 enum msm_mdp_conn_property {
 	/* blob properties, always put these first */
-	CONNECTOR_PROP_SDE_INFO,
+	CONNECTOR_PROP_DPU_INFO,
 	CONNECTOR_PROP_HDR_INFO,
 	CONNECTOR_PROP_PP_DITHER,
 
@@ -180,7 +177,6 @@ enum msm_mdp_conn_property {
 	CONNECTOR_PROP_TOPOLOGY_CONTROL,
 	CONNECTOR_PROP_AUTOREFRESH,
 	CONNECTOR_PROP_LP,
-	CONNECTOR_PROP_FB_TRANSLATION_MODE,
 
 	/* total # of properties */
 	CONNECTOR_PROP_COUNT
@@ -502,8 +498,8 @@ struct msm_drm_private {
 
 	struct msm_kms *kms;
 
-	struct sde_power_handle phandle;
-	struct sde_power_client *pclient;
+	struct dpu_power_handle phandle;
+	struct dpu_power_client *pclient;
 
 	/* subordinate devices, if present: */
 	struct platform_device *gpu_pdev;
@@ -610,20 +606,8 @@ struct msm_format {
 	uint32_t pixel_format;
 };
 
-/* callback from wq once fence has passed: */
-struct msm_fence_cb {
-	struct work_struct work;
-	uint32_t fence;
-	void (*func)(struct msm_fence_cb *cb);
-};
-
-void __msm_fence_worker(struct work_struct *work);
-
-#define INIT_FENCE_CB(_cb, _func)  do {                     \
-		INIT_WORK(&(_cb)->work, __msm_fence_worker); \
-		(_cb)->func = _func;                         \
-	} while (0)
-
+int msm_atomic_check(struct drm_device *dev,
+		struct drm_atomic_state *state);
 int msm_atomic_commit(struct drm_device *dev,
 		struct drm_atomic_state *state, bool nonblock);
 struct drm_atomic_state *msm_atomic_state_alloc(struct drm_device *dev);
@@ -641,7 +625,7 @@ struct msm_gem_address_space *
 msm_gem_address_space_create(struct device *dev, struct iommu_domain *domain,
 		const char *name);
 
-/* For SDE  display */
+/* For DPU  display */
 struct msm_gem_address_space *
 msm_gem_smmu_address_space_create(struct drm_device *dev, struct msm_mmu *mmu,
 		const char *name);
@@ -779,34 +763,16 @@ struct drm_fb_helper *msm_fbdev_init(struct drm_device *dev);
 void msm_fbdev_free(struct drm_device *dev);
 
 struct hdmi;
-#ifdef CONFIG_DRM_MSM_HDMI
 int msm_hdmi_modeset_init(struct hdmi *hdmi, struct drm_device *dev,
 		struct drm_encoder *encoder);
 void __init msm_hdmi_register(void);
 void __exit msm_hdmi_unregister(void);
-#else
-static inline void __init msm_hdmi_register(void)
-{
-}
-static inline void __exit msm_hdmi_unregister(void)
-{
-}
-#endif
 
 struct msm_edp;
-#ifdef CONFIG_DRM_MSM_EDP
 void __init msm_edp_register(void);
 void __exit msm_edp_unregister(void);
 int msm_edp_modeset_init(struct msm_edp *edp, struct drm_device *dev,
 		struct drm_encoder *encoder);
-#else
-static inline void __init msm_edp_register(void)
-{
-}
-static inline void __exit msm_edp_unregister(void)
-{
-}
-#endif
 
 struct msm_dsi;
 

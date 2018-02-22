@@ -66,8 +66,8 @@
 			};
 		};
 
-		pmx_sde: pmx_sde {
-			sde_dsi_active: sde_dsi_active {
+		pmx_dpu: pmx_dpu {
+			dpu_dsi_active: dpu_dsi_active {
 				mux {
 					pins = "gpio6", "gpio52";
 					function = "gpio";
@@ -80,7 +80,7 @@
 					/*bias-disable = <0>;*/
 				};
 			};
-			sde_dsi_suspend: sde_dsi_suspend {
+			dpu_dsi_suspend: dpu_dsi_suspend {
 				mux {
 					pins = "gpio6", "gpio52";
 					function = "gpio";
@@ -94,8 +94,8 @@
 			};
 		};
 
-		pmx_sde_te {
-			sde_te_active: sde_te_active {
+		pmx_dpu_te {
+			dpu_te_active: dpu_te_active {
 				mux {
 					pins = "gpio10";
 					function = "mdp_vsync";
@@ -108,7 +108,7 @@
 				};
 			};
 
-			sde_te_suspend: sde_te_suspend {
+			dpu_te_suspend: dpu_te_suspend {
 				mux {
 					pins = "gpio10";
 					function = "mdp_vsync";
@@ -122,7 +122,7 @@
 			};
 		};
 
-		sde_dp_aux_active: sde_dp_aux_active {
+		dpu_dp_aux_active: dpu_dp_aux_active {
 			mux {
 				pins = "gpio43", "gpio51";
 				function = "gpio";
@@ -135,7 +135,7 @@
 			};
 		};
 
-		sde_dp_aux_suspend: sde_dp_aux_suspend {
+		dpu_dp_aux_suspend: dpu_dp_aux_suspend {
 			mux {
 				pins = "gpio43", "gpio51";
 				function = "gpio";
@@ -148,7 +148,7 @@
 			};
 		};
 
-		sde_dp_usbplug_cc_active: sde_dp_usbplug_cc_active {
+		dpu_dp_usbplug_cc_active: dpu_dp_usbplug_cc_active {
 			mux {
 				pins = "gpio38";
 				function = "gpio";
@@ -161,7 +161,7 @@
 			};
 		};
 
-		sde_dp_usbplug_cc_suspend: sde_dp_usbplug_cc_suspend {
+		dpu_dp_usbplug_cc_suspend: dpu_dp_usbplug_cc_suspend {
 			mux {
 				pins = "gpio38";
 				function = "gpio";

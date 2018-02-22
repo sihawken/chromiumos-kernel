@@ -20,7 +20,7 @@
 
 #include "msm_drv.h"
 #include "msm_kms.h"
-#include "sde_connector.h"
+#include "dpu_connector.h"
 #include "dp_drm.h"
 #include "dp_debug.h"
 

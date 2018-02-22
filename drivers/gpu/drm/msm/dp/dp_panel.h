@@ -18,7 +18,7 @@
 #include "dp_aux.h"
 #include "dp_link.h"
 #include "dp_usbpd.h"
-#include "sde_edid_parser.h"
+#include "dpu_edid_parser.h"
 
 enum dp_lane_count {
 	DP_LANE_COUNT_1	= 1,
@@ -63,7 +63,7 @@ struct dp_panel {
 	u8 ds_ports[DP_MAX_DOWNSTREAM_PORTS];
 
 	struct drm_dp_link link_info;
-	struct sde_edid_ctrl *edid_ctrl;
+	struct dpu_edid_ctrl *edid_ctrl;
 	struct drm_connector *connector;
 	struct dp_panel_info pinfo;
 	bool video_test;
@@ -71,8 +71,8 @@ struct dp_panel {
 	u32 vic;
 	u32 max_pclk_khz;
 
-	int (*sde_edid_register)(struct dp_panel *dp_panel);
-	void (*sde_edid_deregister)(struct dp_panel *dp_panel);
+	int (*dpu_edid_register)(struct dp_panel *dp_panel);
+	void (*dpu_edid_deregister)(struct dp_panel *dp_panel);
 	int (*init_info)(struct dp_panel *dp_panel);
 	int (*timing_cfg)(struct dp_panel *dp_panel);
 	int (*read_sink_caps)(struct dp_panel *dp_panel,

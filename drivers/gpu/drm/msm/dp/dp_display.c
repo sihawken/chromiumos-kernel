@@ -33,7 +33,7 @@
 #include "dp_ctrl.h"
 #include "dp_audio.h"
 #include "dp_display.h"
-#include "sde_hdcp.h"
+#include "dpu_hdcp.h"
 #include "dp_debug.h"
 
 static struct dp_display *g_dp_display;
@@ -41,7 +41,7 @@ static struct dp_display *g_dp_display;
 
 struct dp_hdcp {
 	void *data;
-	struct sde_hdcp_ops *ops;
+	struct dpu_hdcp_ops *ops;
 
 	void *hdcp1;
 	void *hdcp2;
@@ -131,7 +131,7 @@ static void dp_display_hdcp_cb_work(struct work_struct *work)
 {
 	struct dp_display_private *dp;
 	struct delayed_work *dw = to_delayed_work(work);
-	struct sde_hdcp_ops *ops;
+	struct dpu_hdcp_ops *ops;
 	int rc = 0;
 	u32 hdcp_auth_state;
 
@@ -178,7 +178,7 @@ static void dp_display_hdcp_cb_work(struct work_struct *work)
 }
 
 static void dp_display_notify_hdcp_status_cb(void *ptr,
-		enum sde_hdcp_states status)
+		enum dpu_hdcp_states status)
 {
 	struct dp_display_private *dp = ptr;
 
@@ -215,7 +215,7 @@ static void dp_display_destroy_hdcp_workqueue(struct dp_display_private *dp)
 static void dp_display_update_hdcp_info(struct dp_display_private *dp)
 {
 	void *fd = NULL;
-	struct sde_hdcp_ops *ops = NULL;
+	struct dpu_hdcp_ops *ops = NULL;
 
 	if (!dp) {
 		pr_err("invalid input\n");
@@ -229,7 +229,7 @@ static void dp_display_update_hdcp_info(struct dp_display_private *dp)
 
 	fd = dp->hdcp.hdcp2;
 	if (fd)
-		ops = sde_dp_hdcp2p2_start(fd);
+		ops = dpu_dp_hdcp2p2_start(fd);
 
 	if (ops && ops->feature_supported)
 		dp->hdcp.hdcp2_present = ops->feature_supported(fd);
@@ -244,7 +244,7 @@ static void dp_display_update_hdcp_info(struct dp_display_private *dp)
 
 		if (dp->hdcp.hdcp1_present) {
 			fd = dp->hdcp.hdcp1;
-			ops = sde_hdcp_1x_start(fd);
+			ops = dpu_hdcp_1x_start(fd);
 		}
 	}
 
@@ -267,14 +267,14 @@ static void dp_display_deinitialize_hdcp(struct dp_display_private *dp)
 		return;
 	}
 
-	sde_dp_hdcp2p2_deinit(dp->hdcp.data);
+	dpu_dp_hdcp2p2_deinit(dp->hdcp.data);
 	dp_display_destroy_hdcp_workqueue(dp);
 	mutex_destroy(&dp->hdcp_mutex);
 }
 
 static int dp_display_initialize_hdcp(struct dp_display_private *dp)
 {
-	struct sde_hdcp_init_data hdcp_init_data;
+	struct dpu_hdcp_init_data hdcp_init_data;
 	struct resource *res;
 	int rc = 0;
 
@@ -312,7 +312,7 @@ static int dp_display_initialize_hdcp(struct dp_display_private *dp)
 	hdcp_init_data.hdcp_io       = &dp->parser->io.hdcp_io;
 	hdcp_init_data.revision      = &dp->panel->link_info.revision;
 
-	dp->hdcp.hdcp1 = sde_hdcp_1x_init(&hdcp_init_data);
+	dp->hdcp.hdcp1 = dpu_hdcp_1x_init(&hdcp_init_data);
 	if (IS_ERR_OR_NULL(dp->hdcp.hdcp1)) {
 		pr_err("Error initializing HDCP 1.x\n");
 		rc = -EINVAL;
@@ -321,7 +321,7 @@ static int dp_display_initialize_hdcp(struct dp_display_private *dp)
 
 	pr_debug("HDCP 1.3 initialized\n");
 
-	dp->hdcp.hdcp2 = sde_dp_hdcp2p2_init(&hdcp_init_data);
+	dp->hdcp.hdcp2 = dpu_dp_hdcp2p2_init(&hdcp_init_data);
 	if (!IS_ERR_OR_NULL(dp->hdcp.hdcp2))
 		pr_debug("HDCP 2.2 initialized\n");
 
@@ -373,7 +373,7 @@ static int dp_display_bind(struct device *dev, struct device *master,
 		goto end;
 	}
 
-	rc = dp->panel->sde_edid_register(dp->panel);
+	rc = dp->panel->dpu_edid_register(dp->panel);
 	if (rc) {
 		pr_err("DRM DP EDID register failed\n");
 		goto end;
@@ -412,7 +412,7 @@ static void dp_display_unbind(struct device *dev, struct device *master,
 	}
 
 	(void)dp->power->power_client_deinit(dp->power);
-	(void)dp->panel->sde_edid_deregister(dp->panel);
+	(void)dp->panel->dpu_edid_deregister(dp->panel);
 	(void)dp->aux->drm_aux_deregister(dp->aux);
 	dp_display_deinitialize_hdcp(dp);
 }

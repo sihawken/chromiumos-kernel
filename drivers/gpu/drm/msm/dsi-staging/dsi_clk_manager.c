@@ -274,6 +274,7 @@ int dsi_core_clk_stop(struct dsi_core_clks *c_clks)
 		}
 	}
 #endif
+
 	if (c_clks->clks.core_mmss_clk)
 		clk_disable_unprepare(c_clks->clks.core_mmss_clk);
 
@@ -496,7 +497,7 @@ static int dsi_display_core_clk_enable(struct dsi_core_clks *clks,
 	 */
 
 	m_clks = &clks[master_ndx];
-	rc = sde_power_resource_enable(m_clks->clks.phandle,
+	rc = dpu_power_resource_enable(m_clks->clks.phandle,
 			m_clks->clks.dsi_core_client, true);
 
 	if (rc) {
@@ -516,7 +517,7 @@ static int dsi_display_core_clk_enable(struct dsi_core_clks *clks,
 		if (!clk || (clk == m_clks))
 			continue;
 
-		rc = sde_power_resource_enable(clk->clks.phandle,
+		rc = dpu_power_resource_enable(clk->clks.phandle,
 				clk->clks.dsi_core_client, true);
 		if (rc) {
 			pr_err("Power resource enable failed, rc=%d\n", rc);
@@ -526,7 +527,7 @@ static int dsi_display_core_clk_enable(struct dsi_core_clks *clks,
 		rc = dsi_core_clk_start(clk);
 		if (rc) {
 			pr_err("failed to turn on clocks, rc=%d\n", rc);
-			(void)sde_power_resource_enable(clk->clks.phandle,
+			(void)dpu_power_resource_enable(clk->clks.phandle,
 					clk->clks.dsi_core_client, false);
 			goto error_disable_master;
 		}
@@ -536,7 +537,7 @@ error_disable_master:
 	(void)dsi_core_clk_stop(m_clks);
 
 error_disable_master_resource:
-	(void)sde_power_resource_enable(m_clks->clks.phandle,
+	(void)dpu_power_resource_enable(m_clks->clks.phandle,
 				m_clks->clks.dsi_core_client, false);
 error:
 	return rc;
@@ -610,7 +611,7 @@ static int dsi_display_core_clk_disable(struct dsi_core_clks *clks,
 			goto error;
 		}
 
-		rc = sde_power_resource_enable(clk->clks.phandle,
+		rc = dpu_power_resource_enable(clk->clks.phandle,
 				clk->clks.dsi_core_client, false);
 		if (rc) {
 			pr_err("Power resource disable failed: %d\n", rc);
@@ -624,7 +625,7 @@ static int dsi_display_core_clk_disable(struct dsi_core_clks *clks,
 		goto error;
 	}
 
-	rc = sde_power_resource_enable(m_clks->clks.phandle,
+	rc = dpu_power_resource_enable(m_clks->clks.phandle,
 				m_clks->clks.dsi_core_client, false);
 	if (rc)
 		pr_err("Power resource disable failed: %d\n", rc);

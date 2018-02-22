@@ -208,6 +208,8 @@ struct dsi_display {
 	u32 misr_frame_count;
 };
 
+#ifdef CONFIG_DRM_MSM_DSI_STAGING
+
 int dsi_display_dev_probe(struct platform_device *pdev);
 int dsi_display_dev_remove(struct platform_device *pdev);
 
@@ -507,12 +509,12 @@ int dsi_display_soft_reset(void *display);
  * dsi_display_set_power - update power/dpms setting
  * @connector: Pointer to drm connector structure
  * @power_mode: One of the following,
- *              SDE_MODE_DPMS_ON
- *              SDE_MODE_DPMS_LP1
- *              SDE_MODE_DPMS_LP2
- *              SDE_MODE_DPMS_STANDBY
- *              SDE_MODE_DPMS_SUSPEND
- *              SDE_MODE_DPMS_OFF
+ *              DPU_MODE_DPMS_ON
+ *              DPU_MODE_DPMS_LP1
+ *              DPU_MODE_DPMS_LP2
+ *              DPU_MODE_DPMS_STANDBY
+ *              DPU_MODE_DPMS_SUSPEND
+ *              DPU_MODE_DPMS_OFF
  * @display: Pointer to private display structure
  * Returns: Zero on success
  */
@@ -534,5 +536,22 @@ int dsi_display_pre_kickoff(struct dsi_display *display,
  * Return: enum dsi_pixel_format type
  */
 enum dsi_pixel_format dsi_display_get_dst_format(void *display);
+
+#else
+
+static inline int dsi_display_get_num_of_displays(void) { return 0; }
+static inline int dsi_display_get_active_displays(void **display_array, u32 max_display_count) { return 0; }
+static inline int dsi_display_drm_bridge_init(struct dsi_display *display,
+		struct drm_encoder *enc)
+{
+	return -EINVAL;
+}
+static inline int dsi_display_drm_bridge_deinit(struct dsi_display *display) { return 0; }
+static inline int dsi_display_get_info(struct msm_display_info *info, void *disp)
+{
+	return -EINVAL;
+}
+
+#endif
 
 #endif /* _DSI_DISPLAY_H_ */

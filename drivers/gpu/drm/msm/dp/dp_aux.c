@@ -488,7 +488,7 @@ static int dp_aux_register(struct dp_aux *dp_aux)
 
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
-	aux->drm_aux.name = "sde_dp_aux";
+	aux->drm_aux.name = "dpu_dp_aux";
 	aux->drm_aux.dev = aux->dev;
 	aux->drm_aux.transfer = dp_aux_transfer;
 	ret = drm_dp_aux_register(&aux->drm_aux);

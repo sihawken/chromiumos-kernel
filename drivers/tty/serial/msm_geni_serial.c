@@ -391,35 +391,79 @@ static void msm_geni_serial_abort_rx(struct uart_port *uport)
 #ifdef CONFIG_CONSOLE_POLL
 static int msm_geni_serial_get_char(struct uart_port *uport)
 {
-	unsigned int rx_fifo;
-	unsigned int m_irq_status;
-	unsigned int s_irq_status;
+	static u32 rx_fifo;
+	static u32 rx_fifo_bytes;
+	int c;
 
-	if (!(msm_geni_serial_poll_bit(uport, SE_GENI_M_IRQ_STATUS,
-			M_SEC_IRQ_EN, true)))
-		return -ENXIO;
+	/* If we didn't have bytes leftover from the last poll, get more */
+	if (!rx_fifo_bytes) {
+		u32 m_irq_status;
+		u32 s_irq_status;
+		u32 rx_fifo_status;
+		u32 rx_fifo_wc;
+		u32 rx_last_byte_valid;
+		bool rx_last;
 
-	m_irq_status = geni_read_reg_nolog(uport->membase,
-						SE_GENI_M_IRQ_STATUS);
-	s_irq_status = geni_read_reg_nolog(uport->membase,
-						SE_GENI_S_IRQ_STATUS);
-	geni_write_reg_nolog(m_irq_status, uport->membase,
-						SE_GENI_M_IRQ_CLEAR);
-	geni_write_reg_nolog(s_irq_status, uport->membase,
-						SE_GENI_S_IRQ_CLEAR);
+		/*
+		 * Clear all interrupts in main and secondary for some reason
+		 * (maybe to avoid confusing later code once we get out of
+		 * polling mode?).  We don't care what the interrupt status
+		 * says though since we can find all we need from the status.
+		 */
+		m_irq_status = geni_read_reg_nolog(uport->membase,
+						   SE_GENI_M_IRQ_STATUS);
+		s_irq_status = geni_read_reg_nolog(uport->membase,
+						   SE_GENI_S_IRQ_STATUS);
+		geni_write_reg_nolog(m_irq_status, uport->membase,
+				     SE_GENI_M_IRQ_CLEAR);
+		geni_write_reg_nolog(s_irq_status, uport->membase,
+				     SE_GENI_S_IRQ_CLEAR);
 
-	if (!(msm_geni_serial_poll_bit(uport, SE_GENI_RX_FIFO_STATUS,
-			RX_FIFO_WC_MSK, true)))
-		return -ENXIO;
+		/* Read the ever-important status */
+		rx_fifo_status = geni_read_reg_nolog(uport->membase,
+						     SE_GENI_RX_FIFO_STATUS);
 
-	/*
-	 * Read the Rx FIFO only after clearing the interrupt registers and
-	 * getting valid RX fifo status.
-	 */
-	mb();
-	rx_fifo = geni_read_reg_nolog(uport->membase, SE_GENI_RX_FIFOn);
-	rx_fifo &= 0xFF;
-	return rx_fifo;
+		/* Check count of 4-byte words in the FIFO; 0 => done */
+		rx_fifo_wc = rx_fifo_status & RX_FIFO_WC_MSK;
+		if (!rx_fifo_wc)
+			return NO_POLL_CHAR;
+
+		/* Read the first word */
+		rx_fifo = geni_read_reg_nolog(uport->membase, SE_GENI_RX_FIFOn);
+
+		/*
+		 * If the number of bytes in the fifo isn't a multiple of 4
+		 * then possibly the last word in the FIFO might be only partly
+		 * valid.  As per the docs, if the "RX_LAST" bit is set
+		 * _and_ the "RX_LAST_BYTE_VALID" is non-zero then we use
+		 * the contents of the "RX_LAST_BYTE_VALID" field to figure out
+		 * how many bytes (1-4) are valid in the last word.
+		 *
+		 * Note that we read the actual FIFO entry in a separate read
+		 * than the one that told us how many bytes would be valid in
+		 * that FIFO entry.  That seems like it could be racy.  You
+		 * might wonder what happens if more bytes come in between the
+		 * status read and the actual FIFO read.  The answer is: any
+		 * additional bytes that come in after "RX_LAST" is set are
+		 * hidden.  Once you finally read the last byte then they will
+		 * instantly show up in the FIFO for your enjoyment.  This
+		 * effectively avoids the race.
+		 */
+		rx_last = rx_fifo_status & RX_LAST;
+		rx_last_byte_valid =
+			(rx_fifo_status & RX_LAST_BYTE_VALID_MSK) >>
+			RX_LAST_BYTE_VALID_SHFT;
+		if (rx_fifo_wc == 1 && rx_last && rx_last_byte_valid)
+			rx_fifo_bytes = rx_last_byte_valid;
+		else
+			rx_fifo_bytes = 4;
+	}
+
+	c = rx_fifo & 0xff;
+	rx_fifo >>= BITS_PER_BYTE;
+	rx_fifo_bytes--;
+
+	return c;
 }
 
 static void msm_geni_serial_poll_put_char(struct uart_port *uport,

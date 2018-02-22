@@ -561,10 +561,10 @@ static int dsi_panel_led_bl_register(struct dsi_panel *panel,
 
 	led_trigger_register_simple("bkl-trigger", &bl->wled);
 
-	/* LED APIs don't tell us directly whether a classdev has yet
-	 * been registered to service this trigger. Until classdev is
+	/* LED APIs don't tell us directly whether a clasdpuv has yet
+	 * been registered to service this trigger. Until clasdpuv is
 	 * registered, calling led_trigger has no effect, and doesn't
-	 * fail. Classdevs are associated with any registered triggers
+	 * fail. Clasdpuvs are associated with any registered triggers
 	 * when they do register, but that is too late for FBCon.
 	 * Check the cdev list directly and defer if appropriate.
 	 */
@@ -2292,7 +2292,7 @@ static int dsi_panel_parse_topology(
 	};
 
 	if (topology_override >= 0 && topology_override < top_count) {
-		pr_info("override topology: cfg:%d lm:%d comp_enc:%d intf:%d\n",
+		pr_debug("override topology: cfg:%d lm:%d comp_enc:%d intf:%d\n",
 			topology_override,
 			topology[topology_override].num_lm,
 			topology[topology_override].num_enc,
@@ -2315,7 +2315,7 @@ static int dsi_panel_parse_topology(
 		goto parse_fail;
 	}
 
-	pr_info("default topology: lm: %d comp_enc:%d intf: %d\n",
+	pr_debug("default topology: lm: %d comp_enc:%d intf: %d\n",
 		topology[top_sel].num_lm,
 		topology[top_sel].num_enc,
 		topology[top_sel].num_intf);

@@ -31,7 +31,7 @@
 #include "dsi_pwr.h"
 #include "dsi_catalog.h"
 
-#include "sde_dbg.h"
+#include "dpu_dbg.h"
 
 #define DSI_PHY_DEFAULT_LABEL "MDSS PHY CTRL"
 
@@ -554,7 +554,7 @@ int dsi_phy_drv_init(struct msm_dsi_phy *dsi_phy)
 	char dbg_name[DSI_DEBUG_NAME_LEN];
 
 	snprintf(dbg_name, DSI_DEBUG_NAME_LEN, "dsi%d_phy", dsi_phy->index);
-	sde_dbg_reg_register_base(dbg_name, dsi_phy->hw.base,
+	dpu_dbg_reg_register_base(dbg_name, dsi_phy->hw.base,
 				msm_iomap_size(dsi_phy->pdev, "dsi_phy"));
 	return 0;
 }

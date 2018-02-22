@@ -12,7 +12,7 @@
 
 #ifndef __MDSS_PLL_H
 #define __MDSS_PLL_H
-#include <linux/sde_io_util.h>
+#include <linux/dpu_io_util.h>
 #include <linux/clk-provider.h>
 #include <linux/io.h>
 #include <linux/clk.h>

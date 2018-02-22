@@ -19,7 +19,7 @@
 #include <linux/err.h>
 
 #include "msm_drv.h"
-#include "sde_connector.h"
+#include "dpu_connector.h"
 #include "msm_mmu.h"
 #include "dsi_display.h"
 #include "dsi_panel.h"
@@ -28,7 +28,7 @@
 #include "dsi_drm.h"
 #include "dsi_clk.h"
 #include "dsi_pwr.h"
-#include "sde_dbg.h"
+#include "dpu_dbg.h"
 
 #define to_dsi_display(x) container_of(x, struct dsi_display, host)
 #define INT_BASE_10 10
@@ -189,10 +189,10 @@ int dsi_display_set_power(struct drm_connector *connector,
 	}
 
 	switch (power_mode) {
-	case SDE_MODE_DPMS_LP1:
+	case DPU_MODE_DPMS_LP1:
 		rc = dsi_panel_set_lp1(display->panel);
 		break;
-	case SDE_MODE_DPMS_LP2:
+	case DPU_MODE_DPMS_LP2:
 		rc = dsi_panel_set_lp2(display->panel);
 		break;
 	default:
@@ -755,10 +755,10 @@ void dsi_display_enable_event(struct dsi_display *display,
 		event_info->event_idx = event_idx;
 
 	switch (event_idx) {
-	case SDE_CONN_EVENT_VID_DONE:
+	case DPU_CONN_EVENT_VID_DONE:
 		irq_status_idx = DSI_SINT_VIDEO_MODE_FRAME_DONE;
 		break;
-	case SDE_CONN_EVENT_CMD_DONE:
+	case DPU_CONN_EVENT_CMD_DONE:
 		irq_status_idx = DSI_SINT_CMD_FRAME_DONE;
 		break;
 	default:
@@ -955,11 +955,9 @@ static int dsi_display_parse_boot_display_selection(void)
 		boot_displays[i].name[j] = '\0';
 
 		if (i == DSI_PRIMARY) {
-#ifdef CONFIG_CHROME_CONT_SPLASH
 			boot_displays[i].is_primary = true;
 			/* Currently, secondary DSI display is not supported */
 			boot_displays[i].boot_disp_en = true;
-#endif
 		}
 	}
 	return 0;
@@ -1636,11 +1634,9 @@ static ssize_t dsi_host_transfer(struct mipi_dsi_host *host,
 	}
 
 	if (display->tx_cmd_buf == NULL) {
-		mutex_lock(&display->drm_dev->struct_mutex);
 		display->tx_cmd_buf = msm_gem_new(display->drm_dev,
 				SZ_4K,
 				MSM_BO_UNCACHED);
-		mutex_unlock(&display->drm_dev->struct_mutex);
 
 		display->cmd_buffer_size = SZ_4K;
 
@@ -2921,7 +2917,7 @@ static int dsi_display_bind(struct device *dev,
 		info.ctrl_index[i] = display_ctrl->ctrl->cell_index;
 		snprintf(dsi_client_name, DSI_CLIENT_NAME_SIZE,
 						"dsi_core_client%u", i);
-		info.c_clks[i].dsi_core_client = sde_power_client_create(
+		info.c_clks[i].dsi_core_client = dpu_power_client_create(
 				info.c_clks[i].phandle, dsi_client_name);
 		if (IS_ERR_OR_NULL(info.c_clks[i].dsi_core_client)) {
 			pr_err("[%s] client creation failed for ctrl[%d]",
@@ -3643,7 +3639,7 @@ int dsi_display_validate_mode_vrr(struct dsi_display *display,
 
 		pr_debug("Mode switch is seamless variable refresh\n");
 		mode->dsi_mode_flags |= DSI_MODE_FLAG_VRR;
-		SDE_EVT32(curr_refresh_rate, adj_mode.timing.refresh_rate,
+		DPU_EVT32(curr_refresh_rate, adj_mode.timing.refresh_rate,
 				cur_mode.timing.h_front_porch,
 				adj_mode.timing.h_front_porch);
 	}

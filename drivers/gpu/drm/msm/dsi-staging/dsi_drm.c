@@ -18,9 +18,9 @@
 #include <drm/drm_atomic.h>
 
 #include "msm_kms.h"
-#include "sde_connector.h"
+#include "dpu_connector.h"
 #include "dsi_drm.h"
-#include "sde_trace.h"
+#include "dpu_trace.h"
 
 #define to_dsi_bridge(x)     container_of((x), struct dsi_bridge, base)
 #define to_dsi_state(x)      container_of((x), struct dsi_connector_state, base)
@@ -144,24 +144,24 @@ static void dsi_bridge_pre_enable(struct drm_bridge *bridge)
 		return;
 	}
 
-	SDE_ATRACE_BEGIN("dsi_bridge_pre_enable");
+	DPU_ATRACE_BEGIN("dsi_bridge_pre_enable");
 	rc = dsi_display_prepare(c_bridge->display);
 	if (rc) {
 		pr_err("[%d] DSI display prepare failed, rc=%d\n",
 		       c_bridge->id, rc);
-		SDE_ATRACE_END("dsi_bridge_pre_enable");
+		DPU_ATRACE_END("dsi_bridge_pre_enable");
 		return;
 	}
 
-	SDE_ATRACE_BEGIN("dsi_display_enable");
+	DPU_ATRACE_BEGIN("dsi_display_enable");
 	rc = dsi_display_enable(c_bridge->display);
 	if (rc) {
 		pr_err("[%d] DSI display enable failed, rc=%d\n",
 		       c_bridge->id, rc);
 		(void)dsi_display_unprepare(c_bridge->display);
 	}
-	SDE_ATRACE_END("dsi_display_enable");
-	SDE_ATRACE_END("dsi_bridge_pre_enable");
+	DPU_ATRACE_END("dsi_display_enable");
+	DPU_ATRACE_END("dsi_bridge_pre_enable");
 }
 
 static void dsi_bridge_enable(struct drm_bridge *bridge)
@@ -213,25 +213,25 @@ static void dsi_bridge_post_disable(struct drm_bridge *bridge)
 		return;
 	}
 
-	SDE_ATRACE_BEGIN("dsi_bridge_post_disable");
-	SDE_ATRACE_BEGIN("dsi_display_disable");
+	DPU_ATRACE_BEGIN("dsi_bridge_post_disable");
+	DPU_ATRACE_BEGIN("dsi_display_disable");
 	rc = dsi_display_disable(c_bridge->display);
 	if (rc) {
 		pr_err("[%d] DSI display disable failed, rc=%d\n",
 		       c_bridge->id, rc);
-		SDE_ATRACE_END("dsi_display_disable");
+		DPU_ATRACE_END("dsi_display_disable");
 		return;
 	}
-	SDE_ATRACE_END("dsi_display_disable");
+	DPU_ATRACE_END("dsi_display_disable");
 
 	rc = dsi_display_unprepare(c_bridge->display);
 	if (rc) {
 		pr_err("[%d] DSI display unprepare failed, rc=%d\n",
 		       c_bridge->id, rc);
-		SDE_ATRACE_END("dsi_bridge_post_disable");
+		DPU_ATRACE_END("dsi_bridge_post_disable");
 		return;
 	}
-	SDE_ATRACE_END("dsi_bridge_post_disable");
+	DPU_ATRACE_END("dsi_bridge_post_disable");
 }
 
 static void dsi_bridge_mode_set(struct drm_bridge *bridge,
@@ -352,23 +352,23 @@ int dsi_conn_post_init(struct drm_connector *connector,
 	if (!info || !dsi_display)
 		return -EINVAL;
 
-	sde_kms_info_add_keystr(info,
+	dpu_kms_info_add_keystr(info,
 		"display type", dsi_display->display_type);
 
 	switch (dsi_display->type) {
 	case DSI_DISPLAY_SINGLE:
-		sde_kms_info_add_keystr(info, "display config",
+		dpu_kms_info_add_keystr(info, "display config",
 					"single display");
 		break;
 	case DSI_DISPLAY_EXT_BRIDGE:
-		sde_kms_info_add_keystr(info, "display config", "ext bridge");
+		dpu_kms_info_add_keystr(info, "display config", "ext bridge");
 		break;
 	case DSI_DISPLAY_SPLIT:
-		sde_kms_info_add_keystr(info, "display config",
+		dpu_kms_info_add_keystr(info, "display config",
 					"split display");
 		break;
 	case DSI_DISPLAY_SPLIT_EXT_BRIDGE:
-		sde_kms_info_add_keystr(info, "display config",
+		dpu_kms_info_add_keystr(info, "display config",
 					"split ext bridge");
 		break;
 	default:
@@ -382,43 +382,43 @@ int dsi_conn_post_init(struct drm_connector *connector,
 	}
 
 	panel = dsi_display->panel;
-	sde_kms_info_add_keystr(info, "panel name", panel->name);
+	dpu_kms_info_add_keystr(info, "panel name", panel->name);
 
 	switch (panel->panel_mode) {
 	case DSI_OP_VIDEO_MODE:
-		sde_kms_info_add_keystr(info, "panel mode", "video");
+		dpu_kms_info_add_keystr(info, "panel mode", "video");
 		break;
 	case DSI_OP_CMD_MODE:
-		sde_kms_info_add_keystr(info, "panel mode", "command");
-		sde_kms_info_add_keyint(info, "mdp_transfer_time_us",
+		dpu_kms_info_add_keystr(info, "panel mode", "command");
+		dpu_kms_info_add_keyint(info, "mdp_transfer_time_us",
 				panel->cmd_config.mdp_transfer_time_us);
 		break;
 	default:
 		pr_debug("invalid panel type:%d\n", panel->panel_mode);
 		break;
 	}
-	sde_kms_info_add_keystr(info, "dfps support",
+	dpu_kms_info_add_keystr(info, "dfps support",
 			panel->dfps_caps.dfps_support ? "true" : "false");
 
 	if (panel->dfps_caps.dfps_support) {
-		sde_kms_info_add_keyint(info, "min_fps",
+		dpu_kms_info_add_keyint(info, "min_fps",
 			panel->dfps_caps.min_refresh_rate);
-		sde_kms_info_add_keyint(info, "max_fps",
+		dpu_kms_info_add_keyint(info, "max_fps",
 			panel->dfps_caps.max_refresh_rate);
 	}
 
 	switch (panel->phy_props.rotation) {
 	case DSI_PANEL_ROTATE_NONE:
-		sde_kms_info_add_keystr(info, "panel orientation", "none");
+		dpu_kms_info_add_keystr(info, "panel orientation", "none");
 		break;
 	case DSI_PANEL_ROTATE_H_FLIP:
-		sde_kms_info_add_keystr(info, "panel orientation", "horz flip");
+		dpu_kms_info_add_keystr(info, "panel orientation", "horz flip");
 		break;
 	case DSI_PANEL_ROTATE_V_FLIP:
-		sde_kms_info_add_keystr(info, "panel orientation", "vert flip");
+		dpu_kms_info_add_keystr(info, "panel orientation", "vert flip");
 		break;
 	case DSI_PANEL_ROTATE_HV_FLIP:
-		sde_kms_info_add_keystr(info, "panel orientation",
+		dpu_kms_info_add_keystr(info, "panel orientation",
 							"horz & vert flip");
 		break;
 	default:
@@ -429,13 +429,13 @@ int dsi_conn_post_init(struct drm_connector *connector,
 
 	switch (panel->bl_config.type) {
 	case DSI_BACKLIGHT_PWM:
-		sde_kms_info_add_keystr(info, "backlight type", "pwm");
+		dpu_kms_info_add_keystr(info, "backlight type", "pwm");
 		break;
 	case DSI_BACKLIGHT_WLED:
-		sde_kms_info_add_keystr(info, "backlight type", "wled");
+		dpu_kms_info_add_keystr(info, "backlight type", "wled");
 		break;
 	case DSI_BACKLIGHT_DCS:
-		sde_kms_info_add_keystr(info, "backlight type", "dcs");
+		dpu_kms_info_add_keystr(info, "backlight type", "dcs");
 		break;
 	default:
 		pr_debug("invalid panel backlight type:%d\n",
@@ -444,21 +444,21 @@ int dsi_conn_post_init(struct drm_connector *connector,
 	}
 
 	if (panel->roi_caps.enabled) {
-		sde_kms_info_add_keyint(info, "partial_update_num_roi",
+		dpu_kms_info_add_keyint(info, "partial_update_num_roi",
 				panel->roi_caps.num_roi);
-		sde_kms_info_add_keyint(info, "partial_update_xstart",
+		dpu_kms_info_add_keyint(info, "partial_update_xstart",
 				panel->roi_caps.align.xstart_pix_align);
-		sde_kms_info_add_keyint(info, "partial_update_walign",
+		dpu_kms_info_add_keyint(info, "partial_update_walign",
 				panel->roi_caps.align.width_pix_align);
-		sde_kms_info_add_keyint(info, "partial_update_wmin",
+		dpu_kms_info_add_keyint(info, "partial_update_wmin",
 				panel->roi_caps.align.min_width);
-		sde_kms_info_add_keyint(info, "partial_update_ystart",
+		dpu_kms_info_add_keyint(info, "partial_update_ystart",
 				panel->roi_caps.align.ystart_pix_align);
-		sde_kms_info_add_keyint(info, "partial_update_halign",
+		dpu_kms_info_add_keyint(info, "partial_update_halign",
 				panel->roi_caps.align.height_pix_align);
-		sde_kms_info_add_keyint(info, "partial_update_hmin",
+		dpu_kms_info_add_keyint(info, "partial_update_hmin",
 				panel->roi_caps.align.min_height);
-		sde_kms_info_add_keyint(info, "partial_update_roimerge",
+		dpu_kms_info_add_keyint(info, "partial_update_roimerge",
 				panel->roi_caps.merge_rois);
 	}
 
@@ -521,7 +521,7 @@ int dsi_connector_get_modes(struct drm_connector *connector,
 	struct drm_display_mode drm_mode;
 	int rc, i;
 
-	if (sde_connector_get_panel(connector)) {
+	if (dpu_connector_get_panel(connector)) {
 		/*
 		 * TODO: If drm_panel is attached, query modes from the panel.
 		 * This is complicated in split dsi cases because panel is not
@@ -616,7 +616,7 @@ void dsi_conn_enable_event(struct drm_connector *connector,
 
 	memset(&event_info, 0, sizeof(event_info));
 
-	event_info.event_cb = sde_connector_trigger_event;
+	event_info.event_cb = dpu_connector_trigger_event;
 	event_info.event_usr_ptr = connector;
 
 	dsi_display_enable_event(display, event_idx, &event_info, enable);

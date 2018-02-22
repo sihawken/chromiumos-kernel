@@ -350,7 +350,7 @@ static void dp_ctrl_calc_tu_parameters(struct dp_ctrl_private *ctrl,
 
 	for (tu_size = 32; tu_size <= 64; tu_size++) {
 		temp = ratio * tu_size;
-		temp2 = ((temp / multiplier) + 1) * multiplier;
+		temp2 = (div_u64(temp / multiplier) + 1) * multiplier;
 		n_err = roundup_u64(temp, multiplier) - temp;
 
 		if (n_err < err) {
