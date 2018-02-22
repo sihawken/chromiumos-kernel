@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd7f2af_027c6911",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-02-22T09:58:07Z",
+      "side": 1,
+      "message": "skb-\u003edata is still pointing to event code \"0xFF\".\n\nWe need to do skb_pull(skb, 1); to make to point to \"event_id\".",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe74ce6_916188d9",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3357,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-02-22T09:58:07Z",
+      "side": 1,
+      "message": "Don\u0027t we need hci_dev_lock and hci_dev_unlock towards the end of the function",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1dcbefa_713ff65b",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3358,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-02-22T09:58:07Z",
+      "side": 1,
+      "message": "Each of the event id that has common event structure are should have specific handler.\nBootup and System exception events have totally different event structure.",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768160aa_9ff28a99",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3359,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-02-22T09:58:07Z",
+      "side": 1,
+      "message": "Better to define MACRO\u0027s \n#define HCI_EV_INTEL_FATAL_EXCEP 0x01\n#define HCI_EV_INTEL_BOOTUP 0x02\n#define HCI_EV_INTEL_DBG_EXCEP 0x05\n#define HCI_EV_INTEL_SYS_EXCEP 0x29\n\nNeed to handle the \"System Exception\"(defined as 0x29 above) event as well.",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb6a52a_357d36e0",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5486,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-02-22T09:58:07Z",
+      "side": 1,
+      "message": "As 0xFF is for vendor specific, better to define it as HCI_EV_VND",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
