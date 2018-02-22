@@ -1855,9 +1855,17 @@ static int i915_pm_suspend(struct device *kdev)
 	return i915_drm_suspend(dev);
 }
 
+static unsigned int dc5_counter = 0, dc6_counter = 0, rc6_counter = 0;
+
 static int i915_pm_suspend_late(struct device *kdev)
 {
 	struct drm_device *dev = &kdev_to_i915(kdev)->drm;
+
+	/* RSK: TODO: */
+	struct drm_i915_private *dev_priv = to_i915(dev);
+	dc5_counter = I915_READ(SKL_CSR_DC3_DC5_COUNT);
+	dc6_counter = I915_READ(SKL_CSR_DC5_DC6_COUNT);
+	rc6_counter = I915_READ(GEN6_GT_GFX_RC6);
 
 	/*
 	 * We have a suspend ordering issue with the snd-hda driver also
@@ -1887,6 +1895,13 @@ static int i915_pm_poweroff_late(struct device *kdev)
 static int i915_pm_resume_early(struct device *kdev)
 {
 	struct drm_device *dev = &kdev_to_i915(kdev)->drm;
+
+	/* RSK: TODO: */
+	struct drm_i915_private *dev_priv = to_i915(dev);
+	dev_info(kdev, "RSK: PM residency counters DC5=(%08x->%08x) DC6=(%08x->%08x) RC6=(%08x->%08x)\n",
+		dc5_counter, I915_READ(SKL_CSR_DC3_DC5_COUNT),
+		dc6_counter, I915_READ(SKL_CSR_DC5_DC6_COUNT),
+		rc6_counter, I915_READ(GEN6_GT_GFX_RC6));
 
 	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
 		return 0;
