@@ -21,6 +21,7 @@
 #include <linux/etherdevice.h>
 #include <linux/rtnetlink.h>
 #include <linux/sched.h>
+#include <linux/wireless_hack.h>
 #include <net/genetlink.h>
 #include <net/cfg80211.h>
 #include "nl80211.h"
@@ -1432,6 +1433,9 @@ static int __init cfg80211_init(void)
 {
 	int err;
 
+	if (cfg80211_lock_module())
+		return -EBUSY;
+
 	err = register_pernet_device(&cfg80211_pernet_ops);
 	if (err)
 		goto out_fail_pernet;
@@ -1474,6 +1478,7 @@ out_fail_notifier:
 out_fail_sysfs:
 	unregister_pernet_device(&cfg80211_pernet_ops);
 out_fail_pernet:
+	cfg80211_unlock_module();
 	return err;
 }
 subsys_initcall(cfg80211_init);
@@ -1487,5 +1492,6 @@ static void __exit cfg80211_exit(void)
 	regulatory_exit();
 	unregister_pernet_device(&cfg80211_pernet_ops);
 	destroy_workqueue(cfg80211_wq);
+	cfg80211_unlock_module();
 }
 module_exit(cfg80211_exit);

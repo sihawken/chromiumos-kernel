@@ -29,6 +29,11 @@ config CFG80211
 
 	  When built as a module it will be called cfg80211.
 
+config CFG80211_HACK
+	bool
+	depends on CFG80211 && IWL7000
+	default y
+
 config NL80211_TESTMODE
 	bool "nl80211 testmode command"
 	depends on CFG80211
