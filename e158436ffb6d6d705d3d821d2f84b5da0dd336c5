@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "15ec6ef1_027a1768",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-23T00:58:58Z",
+      "side": 1,
+      "message": "No more power button?  Don\u0027t you want to delete the node then?  Otherwise you\u0027ll inherit it from veyron, right?\n\nYou should delete the pwr_key_l pinctrl entry too, right?  ...just to be clean.\n\n\nOr, as discussed over IM, just keep the pwr_key_l pinctrl if it doesn\u0027t hurt.",
+      "revId": "e158436ffb6d6d705d3d821d2f84b5da0dd336c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417d77f7_e58de737",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-23T00:58:58Z",
+      "side": 1,
+      "message": "Do you need to hook something up to this?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "e158436ffb6d6d705d3d821d2f84b5da0dd336c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83ea6e86_59cd12c4",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
         "patchSetId": 6
@@ -13,6 +53,30 @@
       "writtenOn": "2018-02-20T19:06:34Z",
       "side": 1,
       "message": "While there is a pin for dev_wake_awake now, there isn\u0027t for dev_wake_sleep. What do we actually need these pins for? The previous revs of rialto seem to not care about these. Note: We do not have S3.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "e158436ffb6d6d705d3d821d2f84b5da0dd336c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdaf754e_b4f50b3e",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-23T00:58:58Z",
+      "side": 1,
+      "message": "These two are the same pins, though.\n\n                /*\n                 * These pins are only present on very new veyron boards; on\n                 * older boards bt_dev_wake is simply always high.  Note that\n                 * gpio4_26 is a NC on old veyron boards, so it doesn\u0027t hurt\n                 * to map this pin everywhere\n                 */\n                bt_dev_wake_sleep: bt-dev-wake-sleep {\n                        rockchip,pins \u003d \u003c4 26 RK_FUNC_GPIO \u0026pcfg_output_low\u003e;\n                };\n\n                bt_dev_wake_awake: bt-dev-wake-awake {\n                        rockchip,pins \u003d \u003c4 26 RK_FUNC_GPIO \u0026pcfg_output_high\u003e;\n                };\n\nBasically this is a hack because we never implemented all the handshaking for the Broadcom driver.  ...so we basically tell it that it can go to sleep when we\u0027re asleep and it should wake up when we\u0027re awake.\n\nIdeally we wanted a fancier driver that allowed the BT to go to sleep even when the AP was awake, but that never got done.",
+      "parentUuid": "83ea6e86_59cd12c4",
       "range": {
         "startLine": 220,
         "startChar": 0,
