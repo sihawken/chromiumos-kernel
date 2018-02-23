@@ -199,6 +199,30 @@
       "revId": "e158436ffb6d6d705d3d821d2f84b5da0dd336c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306f9f02_ee31e465",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-23T20:49:31Z",
+      "side": 1,
+      "message": "On some devices BT_HOST_WAKE is just setup as a gpio key to wake the system up from suspend.  Right that it\u0027s OK to skip it if you don\u0027t do s3.  The other two are both BT_DEV_WAKE--one just drives high and the other low.  Sure, OK to skip if you don\u0027t do s3.",
+      "parentUuid": "5092cf40_4d191229",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 33
+      },
+      "revId": "e158436ffb6d6d705d3d821d2f84b5da0dd336c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
