@@ -42,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "fe0ec432_f963fa8f",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-23T18:50:41Z",
+      "side": 1,
+      "message": "Nit: why does this have a different comment location compared to i2c5?\n\nAlso: who controls this fan?  Userspace?  Should we be hooking it up to some sort of non-passive thermal driver?",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 23
+      },
+      "revId": "e158436ffb6d6d705d3d821d2f84b5da0dd336c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83ea6e86_59cd12c4",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
         "patchSetId": 6

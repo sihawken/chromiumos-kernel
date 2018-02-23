@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "9d345293_7777413e",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-23T18:50:41Z",
+      "side": 1,
+      "message": "A quick search shows this was CL:291680.  Did you fix the EMI problems?  Maybe mention that in the comments?",
+      "parentUuid": "d113357e_f9511032",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "b303e8676c18d5e55d6705a071dd42a21c96dfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9adee921_9b6c3dfe",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev3.dts",
         "patchSetId": 1
