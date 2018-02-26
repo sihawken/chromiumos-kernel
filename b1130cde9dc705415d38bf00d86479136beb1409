@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a026da_e1a8054a",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:01:44Z",
+      "side": 1,
+      "message": "FYI, the typical abbreviation would be \"LUMA\".",
+      "range": {
+        "startLine": 885,
+        "startChar": 22,
+        "endLine": 885,
+        "endChar": 27
+      },
+      "revId": "b1130cde9dc705415d38bf00d86479136beb1409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

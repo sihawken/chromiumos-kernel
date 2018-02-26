@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f238a3de_186a9610",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-26T10:01:44Z",
+      "side": 0,
+      "message": "I think we should also set the other parameters here, such as dim and step.",
+      "revId": "8a631728b4094a4e3bf204e1cff8bd04ecbc9062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
