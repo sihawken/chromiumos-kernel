@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd9131f9_0c59e8c7",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-02-26T17:31:12Z",
+      "side": 1,
+      "message": "pci_dev_get() returns a value. Shouldn\u0027t this be checked?\n\nI\u0027m thinking this should be acquired immediately after try_module_get() is called - before we allocate the rescan structure. My assumption is pci_dev_get() will usually succeed and the value is returned because under some race conditions the return value is NULL OR for a different PCI dev (parent?).",
+      "revId": "3684fd34009d9d5bac1dc91784fbe985c56b2042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
