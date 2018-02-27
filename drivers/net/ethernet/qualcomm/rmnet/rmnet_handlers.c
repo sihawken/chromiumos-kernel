@@ -162,6 +162,7 @@ static int rmnet_map_egress_handler(struct sk_buff *skb,
 
 	skb->protocol = htons(ETH_P_MAP);
 
+<<<<<<< HEAD   (0272fe Merge commit '04c12d3b4447c0f8ab8d6236f8e9afeeb6906098' into)
 	return 0;
 
 fail:
@@ -176,6 +177,13 @@ rmnet_bridge_handler(struct sk_buff *skb, struct net_device *bridge_dev)
 		skb->dev = bridge_dev;
 		dev_queue_xmit(skb);
 	}
+=======
+	return RMNET_MAP_SUCCESS;
+
+fail:
+	kfree_skb(skb);
+	return RMNET_MAP_CONSUMED;
+>>>>>>> BRANCH (55b195 Linux 4.14.22)
 }
 
 /* Ingress / Egress Entry Points */
