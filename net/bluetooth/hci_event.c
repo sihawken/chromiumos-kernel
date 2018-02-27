@@ -3184,6 +3184,7 @@ static void hci_cmd_status_evt(struct hci_dev *hdev, struct sk_buff *skb,
 static void hci_hardware_error_evt(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_ev_hardware_error *ev = (void *) skb->data;
+	struct adv_info *adv_instance;
 
 	hdev->hw_error_code = ev->code;
 
@@ -3193,6 +3194,12 @@ static void hci_hardware_error_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	flush_work(&hdev->tx_work);
 	flush_work(&hdev->cmd_work);
 	skb_queue_purge(&hdev->cmd_q);
+
+	BT_INFO("clear adv-instances");
+	list_for_each_entry(adv_instance, &hdev->adv_instances, list) {
+		hci_req_clear_adv_instance(hdev, NULL, NULL,
+					   adv_instance->instance, true);
+	}
 
 	hci_req_sync_unlock(hdev);
 
