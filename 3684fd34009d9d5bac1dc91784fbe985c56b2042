@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aab218c4_da70396f",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-02-28T23:31:26Z",
+      "side": 1,
+      "message": "Here is the time line I saw in my testing: If the driver decides at t\u003d0 seconds that the device is gone a rescan is needed, the device removal can take upto 8-10 seconds (because the driver removal flow keeps waiting on commands in pipeline to finish etc). Thus, I\u0027d like this so that we can send metrics at the first confirmed occurence of a problem, rather than later (where n number of things may go wrong in these 8-10 seconds).",
+      "parentUuid": "0520c2d7_f0c48c10",
+      "revId": "3684fd34009d9d5bac1dc91784fbe985c56b2042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd9131f9_0c59e8c7",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "Right... we should probably save the return value into rescan-\u003epdev and, if NULL is returned, abort the whole thing.  I don\u0027t think the latter should happen, because the pci framework should be holding the device until our remove() is called, but better safe than sorry.",
       "parentUuid": "bd9131f9_0c59e8c7",
+      "revId": "3684fd34009d9d5bac1dc91784fbe985c56b2042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad368186_96436e8b",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-02-28T23:31:26Z",
+      "side": 1,
+      "message": "Actually Luca makes a very good point, the kernel would hold the device reference until the driver\u0027s removal method is called so this call can never fail. So I\u0027d like to leave this as-is unless there are objections.",
+      "parentUuid": "4f7c2f1f_82d1d7e4",
       "revId": "3684fd34009d9d5bac1dc91784fbe985c56b2042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
