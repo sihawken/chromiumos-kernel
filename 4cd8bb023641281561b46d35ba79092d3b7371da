@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "661abb86_1e777c0e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-02-28T23:39:53Z",
+      "side": 1,
+      "message": "This still doesn\u0027t look right... we generate a mask of 1-bits in bits 34-63 and \u0026 that with the ctm value, and finally truncate it into a 32 bit uint? That always gives 0...\n\nI\u0027d recommend the simple range check.",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 22
+      },
+      "revId": "4cd8bb023641281561b46d35ba79092d3b7371da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
