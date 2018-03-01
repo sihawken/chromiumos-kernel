@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1b85bf41_f82d392f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T18:41:43Z",
+      "side": 1,
+      "message": "\u003e \"remove/rebind non-responsive device\"\n\nIn this commit, we are not rebinding, only removing.",
+      "parentUuid": "1720b35c_cee8a4e3",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2b9271b_7f0970c6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -280,6 +304,30 @@
       "side": 1,
       "message": "I agree - it should be enabled by default since we know it\u0027s an issue. The flag is \"just in case\" it causes unforeseen problems.\n\nAnd instead of \"remove\" use the term \"unbind\". \"remove\" implies some physical action.  While normal users won\u0027t have a clue what \"driver binding\" is, they won\u0027t have a clue what \"remove\" means here either. But someone who understands \"unbind\" will know exactly what is going on.",
       "parentUuid": "bfd71ec8_12b53778",
+      "range": {
+        "startLine": 2156,
+        "startChar": 68,
+        "endLine": 2156,
+        "endChar": 73
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11eb28a7_2d5abc50",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T18:41:43Z",
+      "side": 1,
+      "message": "I think Grant and I were writing the response at the same time, so he probably did not read my response before writing his :-). I would prefer to enable this carefully on the platforms I really want to, instead of being hit with a regression and then disabling on large number of platforms that did not enable this explicitly. This change is low risk, so I wouldn\u0027t be quite hung on that opinion though - so would be OK if people still think it makes sense (and worth the risk) to have it enabled by default.\n\nNote that however, we\u0027re not merely unbinding the driver from the device (although it *does* happen as a result of device removal). We are actually removing/deleting the device from the bus. Thus, I think removing is a better word here.",
+      "parentUuid": "2c8856b2_c8428029",
       "range": {
         "startLine": 2156,
         "startChar": 68,
