@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "5be8b66b_b216e7e4",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2018-03-01T09:00:53Z",
+      "side": 1,
+      "message": "I meant \"this is a bit long\".",
+      "parentUuid": "6b3c88f1_ebeef63f",
+      "range": {
+        "startLine": 2152,
+        "startChar": 19,
+        "endLine": 2152,
+        "endChar": 42
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfd71ec8_12b53778",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
         "patchSetId": 7
