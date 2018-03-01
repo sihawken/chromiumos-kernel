@@ -34,6 +34,24 @@
       "revId": "8b5cfa7f562ec708471402b2011d767e67f5606b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e66f4c_f8f21f66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-03-01T18:51:04Z",
+      "side": 1,
+      "message": "... as the old saying goes.",
+      "parentUuid": "4e065406_1b6556cf",
+      "revId": "8b5cfa7f562ec708471402b2011d767e67f5606b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
