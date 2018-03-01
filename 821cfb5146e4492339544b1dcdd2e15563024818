@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1720b35c_cee8a4e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-03-01T17:57:21Z",
+      "side": 1,
+      "message": "\"remove/rebind non-responsive device\"",
+      "parentUuid": "6fca7003_509ac55c",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2b9271b_7f0970c6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -77,6 +101,24 @@
       "writtenOn": "2018-03-01T17:56:54Z",
       "side": 1,
       "message": "Ack, will do.",
+      "parentUuid": "a2b9271b_7f0970c6",
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d959c796_8d933296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-03-01T17:57:21Z",
+      "side": 1,
+      "message": "1) only need one S-o-B line for Luca :)\n2) Rajat should add his S-o-B after that since the first one is generally expected/preferred to be the author of the patch (though there are case where this isn\u0027t true)",
       "parentUuid": "a2b9271b_7f0970c6",
       "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -155,6 +197,30 @@
     },
     {
       "key": {
+        "uuid": "6217c648_3bb483dc",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-03-01T17:57:21Z",
+      "side": 1,
+      "message": "Some alternatives:\n\"unbind_nonresponsive_nic\"  (also pretty long)\n\"unbind_on_PCI_MA\" (MA\u003d\u003d Master Abort - this isn\u0027t a common acronym - comments/help should explain)",
+      "parentUuid": "5be8b66b_b216e7e4",
+      "range": {
+        "startLine": 2152,
+        "startChar": 19,
+        "endLine": 2152,
+        "endChar": 42
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfd71ec8_12b53778",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
         "patchSetId": 7
@@ -189,6 +255,30 @@
       "writtenOn": "2018-03-01T17:56:54Z",
       "side": 1,
       "message": "Since this driver is used on all Intel platforms, I want to tread carefully, and would rather keep the behavior unchanged for any platforms that do not see this issue, until this code is successfully rolled out / tested and proved. Essentially I want the new changes to take effect only for the platforms that explicitly \"opt-in\", thus would like to keep this disabled by default.",
+      "parentUuid": "bfd71ec8_12b53778",
+      "range": {
+        "startLine": 2156,
+        "startChar": 68,
+        "endLine": 2156,
+        "endChar": 73
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c8856b2_c8428029",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-03-01T17:57:21Z",
+      "side": 1,
+      "message": "I agree - it should be enabled by default since we know it\u0027s an issue. The flag is \"just in case\" it causes unforeseen problems.\n\nAnd instead of \"remove\" use the term \"unbind\". \"remove\" implies some physical action.  While normal users won\u0027t have a clue what \"driver binding\" is, they won\u0027t have a clue what \"remove\" means here either. But someone who understands \"unbind\" will know exactly what is going on.",
       "parentUuid": "bfd71ec8_12b53778",
       "range": {
         "startLine": 2156,

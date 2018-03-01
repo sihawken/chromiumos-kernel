@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "f744a8cc_76b877f9",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-03-01T17:57:21Z",
+      "side": 1,
+      "message": "the \"CHROMIUM\" tag means  we (Chrome OS kernel team) accept the consequences of owning this patch (which might include reverting once an UPSTREAM patch can replace this one)",
+      "parentUuid": "81460cd6_eb8990f4",
+      "revId": "3684fd34009d9d5bac1dc91784fbe985c56b2042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd9131f9_0c59e8c7",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 5
