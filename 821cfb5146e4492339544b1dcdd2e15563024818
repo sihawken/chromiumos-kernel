@@ -245,6 +245,30 @@
     },
     {
       "key": {
+        "uuid": "e2a3b76e_b7a9a5e0",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-03-01T23:21:03Z",
+      "side": 1,
+      "message": "remove_on_PCI_MA maybe?",
+      "parentUuid": "6217c648_3bb483dc",
+      "range": {
+        "startLine": 2152,
+        "startChar": 19,
+        "endLine": 2152,
+        "endChar": 42
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfd71ec8_12b53778",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
         "patchSetId": 7
@@ -328,6 +352,30 @@
       "side": 1,
       "message": "I think Grant and I were writing the response at the same time, so he probably did not read my response before writing his :-). I would prefer to enable this carefully on the platforms I really want to, instead of being hit with a regression and then disabling on large number of platforms that did not enable this explicitly. This change is low risk, so I wouldn\u0027t be quite hung on that opinion though - so would be OK if people still think it makes sense (and worth the risk) to have it enabled by default.\n\nNote that however, we\u0027re not merely unbinding the driver from the device (although it *does* happen as a result of device removal). We are actually removing/deleting the device from the bus. Thus, I think removing is a better word here.",
       "parentUuid": "2c8856b2_c8428029",
+      "range": {
+        "startLine": 2156,
+        "startChar": 68,
+        "endLine": 2156,
+        "endChar": 73
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7803b0a6_85288e8a",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-03-01T23:21:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11eb28a7_2d5abc50",
       "range": {
         "startLine": 2156,
         "startChar": 68,
