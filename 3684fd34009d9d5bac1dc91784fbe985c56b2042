@@ -37,6 +37,42 @@
     },
     {
       "key": {
+        "uuid": "81460cd6_eb8990f4",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2018-03-01T08:36:43Z",
+      "side": 1,
+      "message": "Okay, makes sense.  I\u0027m just a bit concerned on how we will do this for upstream, though.  I\u0027m really not happy with adding yet another UAPI to the driver...",
+      "parentUuid": "aab218c4_da70396f",
+      "revId": "3684fd34009d9d5bac1dc91784fbe985c56b2042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e1e1043_ab03c3be",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2018-03-01T08:36:43Z",
+      "side": 1,
+      "message": "Okay, makes sense.  I\u0027m just a bit concerned on how we will do this for upstream.  I\u0027m really not happy with adding yet another UAPI to the driver...",
+      "parentUuid": "aab218c4_da70396f",
+      "revId": "3684fd34009d9d5bac1dc91784fbe985c56b2042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd9131f9_0c59e8c7",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 5
