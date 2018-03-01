@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9696857f_7eeca5a8",
+        "filename": "drivers/gpu/drm/drm_plane.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-03-01T16:08:22Z",
+      "side": 1,
+      "message": "I think I mentioned this upstream, but once the property is located in drm_plane, you can do the create here instead of in the mode_config init (since it\u0027s optional and might not need to be created on a lot of systems).",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "612844cefeccab4837d08eb186213ec03cc6a3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
