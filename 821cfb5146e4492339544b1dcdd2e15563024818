@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ec9ab77_04508b3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T17:56:54Z",
+      "side": 1,
+      "message": "\u003e \"if it can\u0027t be accessed\" may be better?\n\nAck, will do.",
+      "parentUuid": "6fca7003_509ac55c",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2b9271b_7f0970c6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2018-03-01T08:51:20Z",
       "side": 1,
       "message": "I guess you should sign it off here as well.",
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4a0c467_2a55d2bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T17:56:54Z",
+      "side": 1,
+      "message": "Ack, will do.",
+      "parentUuid": "a2b9271b_7f0970c6",
       "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "d0ec8dae_cfb34cf0",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T17:56:54Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll make it \"remove_when_gone\" (\"error\" sounds more like a transient error, and \"gone\" sounds more serious permanent one which is what we want to convey).",
+      "parentUuid": "5be8b66b_b216e7e4",
+      "range": {
+        "startLine": 2152,
+        "startChar": 19,
+        "endLine": 2152,
+        "endChar": 42
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfd71ec8_12b53778",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
         "patchSetId": 7
@@ -100,6 +166,30 @@
       "writtenOn": "2018-03-01T08:51:20Z",
       "side": 1,
       "message": "I think it\u0027s better to make it true by default.  If the device is gone, there\u0027s no use to keep it probed.  Removing it automatically will make it cleaner and avoid lots of noise in the kernel messages.\n\nDisabling this feature should only be needed if we want to investigate the problem online.",
+      "range": {
+        "startLine": 2156,
+        "startChar": 68,
+        "endLine": 2156,
+        "endChar": 73
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91eac586_d1d41e0a",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T17:56:54Z",
+      "side": 1,
+      "message": "Since this driver is used on all Intel platforms, I want to tread carefully, and would rather keep the behavior unchanged for any platforms that do not see this issue, until this code is successfully rolled out / tested and proved. Essentially I want the new changes to take effect only for the platforms that explicitly \"opt-in\", thus would like to keep this disabled by default.",
+      "parentUuid": "bfd71ec8_12b53778",
       "range": {
         "startLine": 2156,
         "startChar": 68,
@@ -129,6 +219,24 @@
     },
     {
       "key": {
+        "uuid": "062d302d_3e19acf8",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-modparams.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T17:56:54Z",
+      "side": 1,
+      "message": "Ack, will do.",
+      "parentUuid": "3a244e0c_6c85e153",
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a332711_e390da89",
         "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
         "patchSetId": 7
@@ -140,6 +248,30 @@
       "writtenOn": "2018-03-01T08:51:20Z",
       "side": 1,
       "message": "Do we have something more standard? Or \"INACCESSIBLE\" maybe?",
+      "range": {
+        "startLine": 2049,
+        "startChar": 24,
+        "endLine": 2049,
+        "endChar": 37
+      },
+      "revId": "821cfb5146e4492339544b1dcdd2e15563024818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "727983c1_b364c45c",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-01T17:56:54Z",
+      "side": 1,
+      "message": "\u003e Do we have something more standard? Or \"INACCESSIBLE\" maybe?\n\nWe are creating new standard :-). Sure, I will make it \"EVENT\u003dINACCESSIBLE\"",
+      "parentUuid": "5a332711_e390da89",
       "range": {
         "startLine": 2049,
         "startChar": 24,
