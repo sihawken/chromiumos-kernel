@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d9c31ca_fd1daab5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-03-01T01:05:12Z",
+      "side": 1,
+      "message": "nit: divives.",
+      "revId": "8b5cfa7f562ec708471402b2011d767e67f5606b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
