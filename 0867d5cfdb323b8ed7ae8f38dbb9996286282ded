@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f1997f9_d364693a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-03-02T20:56:53Z",
+      "side": 1,
+      "message": "I couldn\u0027t find that change on drm-next, where did it land?\n\nAdditionally, isn\u0027t it discouraged to change a type in uapi/? We already have tests in userspace using struct drm_color.",
+      "parentUuid": "023fbce0_05ecef13",
+      "range": {
+        "startLine": 778,
+        "startChar": 3,
+        "endLine": 778,
+        "endChar": 57
+      },
+      "revId": "0867d5cfdb323b8ed7ae8f38dbb9996286282ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5468b9b_485e997c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "0867d5cfdb323b8ed7ae8f38dbb9996286282ded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6981f886_42fb1c7a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-03-02T20:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5468b9b_485e997c",
+      "range": {
+        "startLine": 779,
+        "startChar": 15,
+        "endLine": 779,
+        "endChar": 18
+      },
+      "revId": "0867d5cfdb323b8ed7ae8f38dbb9996286282ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
