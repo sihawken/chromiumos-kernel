@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20707721_5aa3624c",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14946,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2018-03-02T23:07:51Z",
+      "side": 1,
+      "message": "We\u0027re using here DRM_DEBUG_KMS like below l.14968, but\nother cases of this switch use DRM_DEBUG(). I understand\nthis is a FROM_LIST patch so can\u0027t be easily changed?",
+      "range": {
+        "startLine": 14946,
+        "startChar": 3,
+        "endLine": 14946,
+        "endChar": 16
+      },
+      "revId": "46a3f40cde4cdaf06aa660e7f26ede1c380305b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
