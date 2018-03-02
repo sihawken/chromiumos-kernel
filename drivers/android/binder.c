@@ -3225,6 +3225,7 @@ static unsigned int binder_poll(struct file *filp,
 
 	binder_lock(__func__);
 
+<<<<<<< HEAD   (7241c3 CHROMIUM: drm/radeon: Increase threshold for stack size warn)
 	thread = binder_get_thread(proc, true);
 	if (thread) {
 		thread->looper &= ~BINDER_LOOPER_STATE_NEED_RETURN;
@@ -3232,6 +3233,16 @@ static unsigned int binder_poll(struct file *filp,
 				     list_empty(&thread->todo) &&
 				     thread->return_error == BR_OK;
 	}
+=======
+	thread = binder_get_thread(proc);
+	if (!thread) {
+		binder_unlock(__func__);
+		return POLLERR;
+	}
+
+	wait_for_proc_work = thread->transaction_stack == NULL &&
+		list_empty(&thread->todo) && thread->return_error == BR_OK;
+>>>>>>> BRANCH (5e0c41 Linux 4.4.119)
 
 	binder_unlock(__func__);
 
