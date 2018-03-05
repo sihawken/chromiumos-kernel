@@ -198,6 +198,7 @@ static const struct ov13858_reg mipi_data_rate_540mbps[] = {
 };
 
 static const struct ov13858_reg mode_4224x3136_regs[] = {
+	{0x3002, 0x61},
 	{0x3013, 0x32},
 	{0x301b, 0xf0},
 	{0x301f, 0xd0},
@@ -389,6 +390,7 @@ static const struct ov13858_reg mode_4224x3136_regs[] = {
 };
 
 static const struct ov13858_reg mode_2112x1568_regs[] = {
+	{0x3002, 0x61},
 	{0x3013, 0x32},
 	{0x301b, 0xf0},
 	{0x301f, 0xd0},
@@ -580,6 +582,7 @@ static const struct ov13858_reg mode_2112x1568_regs[] = {
 };
 
 static const struct ov13858_reg mode_2112x1188_regs[] = {
+	{0x3002, 0x61},
 	{0x3013, 0x32},
 	{0x301b, 0xf0},
 	{0x301f, 0xd0},
@@ -771,6 +774,7 @@ static const struct ov13858_reg mode_2112x1188_regs[] = {
 };
 
 static const struct ov13858_reg mode_1056x784_regs[] = {
+	{0x3002, 0x61},
 	{0x3013, 0x32},
 	{0x301b, 0xf0},
 	{0x301f, 0xd0},
