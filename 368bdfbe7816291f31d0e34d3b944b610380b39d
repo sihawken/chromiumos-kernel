@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adca3942_5205c278",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-03-05T17:54:22Z",
+      "side": 1,
+      "message": "CHROMIUM: bluetooth: ...",
+      "revId": "368bdfbe7816291f31d0e34d3b944b610380b39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1394589a_d680ef79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-03-05T17:54:22Z",
+      "side": 1,
+      "message": "chromium:807486",
+      "revId": "368bdfbe7816291f31d0e34d3b944b610380b39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
