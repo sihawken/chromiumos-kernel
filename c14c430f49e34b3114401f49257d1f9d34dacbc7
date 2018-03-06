@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5a39627_66189f39",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-03-06T20:24:42Z",
+      "side": 1,
+      "message": "Here we may be right shifting a negative value.  We can just shift abs_coeff before the sign change:\n\n  s64 val \u003d (input \u0026 BIT_ULL(63)) ? -(abs_coeff \u003e\u003e 22) : (abs_coeff \u003e\u003e 22);\n\nwhich will sign extend properly.  If we want to clamp, we\u0027ll need something like\n\n  val \u003d clamp(val, -4 \u003c\u003c 10, (4 \u003c\u003c 10) - 1)",
+      "range": {
+        "startLine": 947,
+        "startChar": 7,
+        "endLine": 947,
+        "endChar": 18
+      },
+      "revId": "c14c430f49e34b3114401f49257d1f9d34dacbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
