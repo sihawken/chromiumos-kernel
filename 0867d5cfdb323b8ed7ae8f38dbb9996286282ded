@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "a525367c_19d9f191",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-03-06T17:15:42Z",
+      "side": 1,
+      "message": "It\u0027s a sign bit and an unsigned 31.32 fixed point integer.\n\nAs for the error code, my point was that neither Intel nor Mali throw any error at all.  Intel clamps the value to the valid range, which I think is reasonable, while Mali seems to just mask the higher bits away.  But neither returns any kind of error if the incoming value is out of range.",
+      "parentUuid": "f8524009_55752cd7",
+      "range": {
+        "startLine": 778,
+        "startChar": 3,
+        "endLine": 778,
+        "endChar": 57
+      },
+      "revId": "0867d5cfdb323b8ed7ae8f38dbb9996286282ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5468b9b_485e997c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 9
