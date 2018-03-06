@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "e9180001_9c9c854c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-03-06T20:09:08Z",
+      "side": 1,
+      "message": "Removed the error and just clamping the input value.\nAlso changed the code to always assume sign + abs value fixed point.",
+      "parentUuid": "a525367c_19d9f191",
+      "range": {
+        "startLine": 778,
+        "startChar": 3,
+        "endLine": 778,
+        "endChar": 57
+      },
+      "revId": "0867d5cfdb323b8ed7ae8f38dbb9996286282ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5468b9b_485e997c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 9
