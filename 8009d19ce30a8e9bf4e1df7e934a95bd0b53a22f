@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d144c3c4_b03e1817",
+        "filename": "drivers/gpu/drm/img-rogue/1.9/physmem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-03-06T17:02:48Z",
+      "side": 1,
+      "message": "Initialization of static variables with 0 is unnecessary (and will trigger a checkpatch warning). Just mentioning - I found that the code generates hundreds if not thousands of checkpatch warnings and errors, so style questions are not really that relevant.",
+      "revId": "8009d19ce30a8e9bf4e1df7e934a95bd0b53a22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
