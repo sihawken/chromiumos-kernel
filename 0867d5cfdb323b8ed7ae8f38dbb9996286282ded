@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "a63a562e_e436ae2f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2018-03-06T05:56:21Z",
+      "side": 1,
+      "message": "Sean and I talked about it a bit today and the input format isn\u0027t actually signed fixed point, it\u0027s signed magnitude. That is bit 63 is a sign bit, bits 62-32 are the integer part of the absolute value and bits 31-0 are the fractional part. So the check here and the conversion below isn\u0027t right. It\u0027s worth looking at arm/malidp_crtc.c or i9xx_load_csc_matrix in intel_color.c, though the Intel code converts to some kind of ad-hoc 16 bit floating point-ish format.\n\nAlso note that neither i915 nor mali throws EOVERFLOW - i915 clamps the value while mali appears to just mask out the higher bits.",
+      "parentUuid": "fcc432a2_894020e8",
+      "range": {
+        "startLine": 778,
+        "startChar": 3,
+        "endLine": 778,
+        "endChar": 57
+      },
+      "revId": "0867d5cfdb323b8ed7ae8f38dbb9996286282ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5468b9b_485e997c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 9
