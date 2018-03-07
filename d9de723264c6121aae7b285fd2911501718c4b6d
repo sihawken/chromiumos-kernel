@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b25ee7_addd2f85",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2018-03-07T03:00:59Z",
+      "side": 1,
+      "message": "Removed this unused variable.",
+      "revId": "d9de723264c6121aae7b285fd2911501718c4b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
