@@ -1233,7 +1233,7 @@ unwind_out:
 static void
 free_gen8_temp_bitmaps(unsigned long *new_pds, unsigned long *new_pts)
 {
-	kfree(new_pts);
+	vfree(new_pts);
 	kfree(new_pds);
 }
 
@@ -1252,8 +1252,8 @@ int __must_check alloc_gen8_temp_bitmaps(unsigned long **new_pds,
 	if (!pds)
 		return -ENOMEM;
 
-	pts = kcalloc(pdpes, BITS_TO_LONGS(I915_PDES) * sizeof(unsigned long),
-		      GFP_TEMPORARY);
+	pts = __vmalloc(pdpes * BITS_TO_LONGS(I915_PDES) * sizeof(unsigned long),
+		      GFP_TEMPORARY | __GFP_ZERO, PAGE_KERNEL);
 	if (!pts)
 		goto err_out;
 
