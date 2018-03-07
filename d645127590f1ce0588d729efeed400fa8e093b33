@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "7d5205f4_0d6be4aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-07T20:05:45Z",
+      "side": 1,
+      "message": "CRHOMIUM: bluetooth: disable SC - it is optional anyways \u0026 fixing takes longer",
+      "revId": "d645127590f1ce0588d729efeed400fa8e093b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7751b47d_80674433",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-07T20:05:45Z",
+      "side": 1,
+      "message": "chromium:807486",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "d645127590f1ce0588d729efeed400fa8e093b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cd8f21d_26675656",
         "filename": "include/net/bluetooth/hci_core.h",
         "patchSetId": 3
