@@ -36,7 +36,7 @@ static int esdfs_name_match(struct dir_context *ctx, const char *name, int namel
 }
 
 int esdfs_lookup_nocase(struct path *parent,
-		struct qstr *name,
+		const struct qstr *name,
 		struct path *path) {
 	int err = 0;
 	/* Use vfs_path_lookup to check if the dentry exists or not */
@@ -297,7 +297,7 @@ int esdfs_interpose(struct dentry *dentry, struct super_block *sb,
 static struct dentry *__esdfs_lookup(struct dentry *dentry,
 				     unsigned int flags,
 				     struct path *lower_parent_path,
-				     uint32_t id)
+				     uint32_t id, bool use_dl)
 {
 	int err = 0;
 	struct vfsmount *lower_dir_mnt;
@@ -314,14 +314,19 @@ static struct dentry *__esdfs_lookup(struct dentry *dentry,
 	if (IS_ROOT(dentry))
 		goto out;
 
-	name = dentry->d_name.name;
+	if (use_dl)
+		name = ESDFS_SB(dentry->d_sb)->dl_name.name;
+	else
+		name = dentry->d_name.name;
+
+	dname.name = name;
+	dname.len = strlen(name);
 
 	/* now start the actual lookup procedure */
 	lower_dir_dentry = lower_parent_path->dentry;
 	lower_dir_mnt = lower_parent_path->mnt;
 
-	err = esdfs_lookup_nocase(lower_parent_path,
-			&dentry->d_name, &lower_path);
+	err = esdfs_lookup_nocase(lower_parent_path, &dname, &lower_path);
 
 	/* no error: handle positive dentries */
 	if (!err) {
@@ -345,9 +350,6 @@ static struct dentry *__esdfs_lookup(struct dentry *dentry,
 		goto out;
 
 	/* instatiate a new negative dentry */
-	dname.name = name;
-	dname.len = strlen(name);
-
 	/* See if the low-level filesystem might want
 	 * to use its own hash */
 	lower_dentry = d_hash_and_lookup(lower_dir_dentry, &dname);
@@ -390,6 +392,8 @@ struct dentry *esdfs_lookup(struct inode *dir, struct dentry *dentry,
 	const struct cred *creds =
 			esdfs_override_creds(ESDFS_SB(dir->i_sb),
 					ESDFS_I(dir), NULL);
+	struct esdfs_sb_info *sbi = ESDFS_SB(dir->i_sb);
+
 	if (!creds)
 		return NULL;
 
@@ -402,7 +406,7 @@ struct dentry *esdfs_lookup(struct inode *dir, struct dentry *dentry,
 		goto out;
 	}
 
-	if (ESDFS_DERIVE_PERMS(ESDFS_SB(dir->i_sb))) {
+	if (ESDFS_DERIVE_PERMS(sbi)) {
 		err = esdfs_derived_lookup(dentry, &parent);
 		if (err) {
 			ret = ERR_PTR(err);
@@ -413,7 +417,9 @@ struct dentry *esdfs_lookup(struct inode *dir, struct dentry *dentry,
 	esdfs_get_lower_path(parent, &lower_parent_path);
 
 	ret = __esdfs_lookup(dentry, flags, &lower_parent_path,
-					ESDFS_I(dir)->userid);
+					ESDFS_I(dir)->userid,
+					sbi->dl_parent == parent
+					&& real_parent != parent);
 	if (IS_ERR(ret))
 		goto out_put;
 	if (ret)
