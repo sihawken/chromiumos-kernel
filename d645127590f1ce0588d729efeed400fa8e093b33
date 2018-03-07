@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd8f21d_26675656",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-07T20:04:10Z",
+      "side": 1,
+      "message": "As discussed offline, lmp_sc_capable() and lmp_host_sc_capable are in v3.10+ kernels, but ecdh_helper.c is introduced in v4.4 where ECDH is actually used for key generation. Given that secure connection is optional even in BT4.2, there seems to be no harm of specifying no support.",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1170,
+        "endChar": 39
+      },
+      "revId": "d645127590f1ce0588d729efeed400fa8e093b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
