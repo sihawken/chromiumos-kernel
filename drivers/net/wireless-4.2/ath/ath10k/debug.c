@@ -2184,8 +2184,9 @@ static ssize_t ath10k_read_quiet_period(struct file *file, char __user *ubuf,
 	int len = 0;
 
 	mutex_lock(&ar->conf_mutex);
-	len = scnprintf(buf, sizeof(buf) - len, "%d\n",
-			ar->thermal.quiet_period);
+	len = scnprintf(buf, sizeof(buf) - len, "%d %d\n",
+			ar->thermal.quiet_period,
+			ar->thermal.temperature);
 	mutex_unlock(&ar->conf_mutex);
 
 	return simple_read_from_buffer(ubuf, count, ppos, buf, len);
