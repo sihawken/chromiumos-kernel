@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "280053d5_a7949162",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-03-09T22:58:56Z",
+      "side": 1,
+      "message": "I think we usually guard this by #ifdef CONFIG_COMPAT and also guard virtwl_ioctl_compat() as well.",
+      "revId": "c0d011db71b72d8404d209b59399eaca64df9c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
