@@ -16,6 +16,24 @@
       "revId": "8cb02d3a63b67130dd116d824343d8da1bbe6df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7719d070_90c38503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-03-09T19:41:42Z",
+      "side": 1,
+      "message": "I apologize for misspelling it in my other comment.",
+      "parentUuid": "41cd77d3_add0dabc",
+      "revId": "8cb02d3a63b67130dd116d824343d8da1bbe6df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
