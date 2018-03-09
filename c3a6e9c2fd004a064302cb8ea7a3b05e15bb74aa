@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bea85c1_bde2f477",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-09T01:00:09Z",
+      "side": 1,
+      "message": "Right, so doing the math:\n\n FREF \u003d 24000000\n (_rate, REFDIV, FBDIV, POSTDIV1, POSTDIV2, _dsmpd, _frac) \u003d (1600000000, 3, 200, 1, 1, 1, 0)\n FOUTVCO \u003d FREF / REFDIV * FBDIV \n FOUTPOSTDIV \u003d FOUTVCO / POSTDIV1 / POSTDIV2 \n FOUTVCO\n FOUTPOSTDIV\n\nFOUTVCO \u003d 1.6 GHz\nFOUTPOSTDIV \u003d 1.6 GHz.\n\nSeems fine.  The only way I can find to decrease the REFDIV is:\n\n ( 800000000, 1, 200, 3, 1, 1, 0)\n\nThat gives a FOUTVCO (FVCO) of 4.8 GHz which is too high.\n\n\nFor reference: b/35582290 has some history on tweaking PLL settings.",
+      "range": {
+        "startLine": 60,
+        "startChar": 16,
+        "endLine": 60,
+        "endChar": 49
+      },
+      "revId": "c3a6e9c2fd004a064302cb8ea7a3b05e15bb74aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
