@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f9e1c32_3efcccfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-03-09T21:19:56Z",
+      "side": 1,
+      "message": "It\u0027s historically been optional because the power domains came in a later patch. If they all come together before the dts node lands then I don\u0027t see why it shouldn\u0027t be required in the binding and always there from the start.",
+      "revId": "77b32e9cacb1d12a2b89f02367c0d4effde4b01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
