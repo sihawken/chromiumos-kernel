@@ -42,6 +42,7 @@
 #include <linux/anon_inodes.h>
 #include <linux/cdev.h>
 #include <linux/completion.h>
+#include <linux/debugfs.h>
 #include <linux/err.h>
 #include <linux/fdtable.h>
 #include <linux/file.h>
@@ -59,6 +60,9 @@
 
 #define VFD_ILLEGAL_SIGN_BIT 0x80000000
 #define VFD_HOST_VFD_ID_BIT 0x40000000
+
+#define VIRTWL_VFD_CACHE_SIZE   32
+#define VIRTWL_VFD_CACHE_ALIGN  32
 
 struct virtwl_vfd_qentry {
 	struct list_head list;
@@ -82,6 +86,16 @@ struct virtwl_vfd {
 	wait_queue_head_t in_waitq;
 };
 
+struct virtwl_vfd_cache_entry {
+	uint32_t size;
+	struct virtwl_vfd *vfd;
+};
+
+struct virtwl_vfd_cache {
+	unsigned num;
+	struct virtwl_vfd_cache_entry e[VIRTWL_VFD_CACHE_SIZE];
+};
+
 struct virtwl_info {
 	dev_t dev_num;
 	struct device *dev;
@@ -97,6 +111,8 @@ struct virtwl_info {
 
 	struct mutex vfds_lock;
 	struct idr vfds;
+	struct virtwl_vfd_cache vfd_cache;
+	uint64_t allocs, slow_allocs;
 };
 
 static struct virtwl_vfd *virtwl_vfd_alloc(struct virtwl_info *vi);
@@ -532,8 +548,7 @@ static size_t vfd_out_vfds_locked(struct virtwl_vfd *vfd,
 	return read_count;
 }
 
-/* this can only be called if the caller has unique ownership of the vfd */
-static int do_vfd_close(struct virtwl_vfd *vfd)
+static int do_vfd_close_host(struct virtwl_vfd *vfd)
 {
 	struct virtio_wl_ctrl_vfd *ctrl_close;
 	struct virtwl_info *vi = vfd->vi;
@@ -570,6 +585,50 @@ static int do_vfd_close(struct virtwl_vfd *vfd)
 free_ctrl_close:
 	kfree(ctrl_close);
 	return ret;
+}
+
+/* this can only be called if the caller has unique ownership of the vfd */
+static int do_vfd_close(struct virtwl_vfd *vfd)
+{
+	int ret = 0;
+	if (vfd->flags != VIRTIO_WL_VFD_CONTROL) {
+		struct virtwl_vfd_cache_entry *e;
+		struct virtwl_info *vi = vfd->vi;
+		struct virtwl_vfd_cache *cache = &vi->vfd_cache;
+		struct virtwl_vfd *remove = NULL;
+		mutex_lock(&vi->vfds_lock);
+		if (cache->num < VIRTWL_VFD_CACHE_SIZE) {
+			e = &cache->e[cache->num++];
+		} else {
+			e = &cache->e[VIRTWL_VFD_CACHE_SIZE - 1];
+			remove = cache->e[0].vfd;
+			memmove(&cache->e[0], &cache->e[1],
+					(VIRTWL_VFD_CACHE_SIZE - 1) * sizeof(cache->e[0]));
+		}
+		e->vfd = vfd;
+		e->size = vfd->size;
+		mutex_unlock(&vi->vfds_lock);
+		if (remove != NULL) {
+			ret = do_vfd_close_host(remove);
+		}
+	} else {
+		ret = do_vfd_close_host(vfd);
+	}
+	return ret;
+}
+
+static void virtwl_vfd_cache_init(struct virtwl_vfd_cache *cache)
+{
+	cache->num = 0;
+}
+
+static void virtwl_vfd_cache_release(struct virtwl_vfd_cache *cache)
+{
+	unsigned i;
+	for (i = 0; i < cache->num; ++i) {
+		do_vfd_close_host(cache->e[i].vfd);
+	}
+	cache->num = 0;
 }
 
 static ssize_t virtwl_vfd_recv(struct file *filp, char __user *buffer,
@@ -790,6 +849,29 @@ put_files:
 	return ret;
 }
 
+static struct virtwl_vfd *virtwl_vfd_cache_find_locked(
+	struct virtwl_vfd_cache *cache, uint32_t type, uint32_t size)
+{
+	unsigned i;
+	struct virtwl_vfd *vfd;
+
+	if (type != VIRTWL_IOCTL_NEW_ALLOC) {
+		return NULL;
+	}
+	for (i = 0; i < cache->num; ++i) {
+		if (cache->e[i].size == size) {
+			vfd = cache->e[i].vfd;
+			if (i != cache->num - 1) {
+				memmove(&cache->e[i], &cache->e[i + 1],
+						(cache->num - 1 - i) * sizeof(cache->e[0]));
+			}
+			--cache->num;
+			return vfd;
+		}
+	}
+	return NULL;
+}
+
 static struct virtwl_vfd *do_new(struct virtwl_info *vi, uint32_t type,
 				 uint32_t size, bool nonblock)
 {
@@ -802,6 +884,16 @@ static struct virtwl_vfd *do_new(struct virtwl_info *vi, uint32_t type,
 
 	if (type != VIRTWL_IOCTL_NEW_CTX && type != VIRTWL_IOCTL_NEW_ALLOC)
 		return ERR_PTR(-EINVAL);
+
+	mutex_lock(&vi->vfds_lock);
+	++vi->allocs;
+	vfd = virtwl_vfd_cache_find_locked(&vi->vfd_cache, type, size);
+	if (vfd != NULL) {
+		mutex_unlock(&vi->vfds_lock);
+		return vfd;
+	}
+	++vi->slow_allocs;
+	mutex_unlock(&vi->vfds_lock);
 
 	ctrl_new = kzalloc(sizeof(*ctrl_new), GFP_KERNEL);
 	if (!ctrl_new)
@@ -981,6 +1073,15 @@ static long virtwl_vfd_ioctl(struct file *filp, unsigned int cmd,
 	}
 }
 
+static uint32_t virtwl_ioctl_roundup_size(uint32_t size)
+{
+	if (size <= 2 * PAGE_SIZE) {
+		return PAGE_ALIGN(size);
+	} else {
+		return ALIGN(size, PAGE_SIZE * VIRTWL_VFD_CACHE_ALIGN);
+	}
+}
+
 static long virtwl_ioctl_new(struct file *filp, unsigned long arg)
 {
 	struct virtwl_info *vi = filp->private_data;
@@ -993,7 +1094,7 @@ static long virtwl_ioctl_new(struct file *filp, unsigned long arg)
 	if (ret)
 		return -EFAULT;
 
-	ioctl_new.size = PAGE_ALIGN(ioctl_new.size);
+	ioctl_new.size = virtwl_ioctl_roundup_size(ioctl_new.size);
 
 	vfd = do_new(vi, ioctl_new.type, ioctl_new.size,
 		     filp->f_flags & O_NONBLOCK);
@@ -1083,6 +1184,8 @@ static int probe_common(struct virtio_device *vdev)
 	if (!vi)
 		return -ENOMEM;
 
+	debugfs_create_u64("virtwl_allocs", S_IRUGO, NULL, &vi->allocs);
+	debugfs_create_u64("virtwl_slow_allocs", S_IRUGO, NULL, &vi->slow_allocs);
 	vdev->priv = vi;
 
 	ret = alloc_chrdev_region(&vi->dev_num, 0, 1, "wl");
@@ -1133,6 +1236,7 @@ static int probe_common(struct virtio_device *vdev)
 
 	mutex_init(&vi->vfds_lock);
 	idr_init(&vi->vfds);
+	virtwl_vfd_cache_init(&vi->vfd_cache);
 
 	/* lock is unneeded as we have unique ownership */
 	ret = vq_fill_locked(vi->vqs[VIRTWL_VQ_IN]);
@@ -1168,6 +1272,7 @@ static void remove_common(struct virtio_device *vdev)
 	put_device(vi->dev);
 	class_destroy(vi->class);
 	unregister_chrdev_region(vi->dev_num, 0);
+	virtwl_vfd_cache_release(&vi->vfd_cache);
 	kfree(vi);
 }
 
