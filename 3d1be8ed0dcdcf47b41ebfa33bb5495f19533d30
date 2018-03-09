@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "424b5d4f_4bd6d56a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-03-09T18:46:41Z",
+      "side": 1,
+      "message": "I read this commit text multiple times and I _think_ I might know what\u0027s going on, but it\u0027s really hard to tell.\n\nAre we working around the lack of clk enable state handoff accounting by doing something in recalc_rate() as a sort of custom handoff feature? The whole if (!clk_rcg2_get_parent() thing has me concerned. Is it assumed that when the clk is registered it doesn\u0027t have a parent, so we can set the safe frequency pointer and then overwrite it later when we figure out what the actual frequency is? Why?",
+      "range": {
+        "startLine": 28,
+        "startChar": 46,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
