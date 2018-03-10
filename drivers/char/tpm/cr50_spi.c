@@ -31,6 +31,7 @@
 #define CR50_WAKE_START_DELAY_MSEC		1
 #define CR50_ACCESS_DELAY_MSEC			2
 #define CR50_FLOW_CONTROL_MSEC			TPM2_TIMEOUT_A
+#define CR50_XFER_TIMEOUT_MSEC			TPM2_TIMEOUT_A
 
 #define MAX_SPI_FRAMESIZE			64
 
@@ -176,6 +177,9 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	};
 	struct spi_transfer spi_cs_deassert = {};
 	int ret;
+	unsigned long deadline = jiffies +
+				 msecs_to_jiffies(CR50_XFER_TIMEOUT_MSEC);
+	unsigned int attempt = 0;
 
 	if (len > MAX_SPI_FRAMESIZE)
 		return -EINVAL;
@@ -185,6 +189,7 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	 * only device on that spi bus.
 	 */
 	mutex_lock(&phy->time_track_mutex);
+retry:
 	cr50_ensure_access_delay(phy);
 	cr50_wake_if_needed(phy);
 
@@ -235,7 +240,22 @@ err:
 done:
 	spi_bus_unlock(phy->spi_device->master);
 	phy->last_access_jiffies = jiffies;
+	if (ret < 0 && time_before(jiffies, deadline)) {
+		if (!attempt) {
+			dev_warn(&phy->spi_device->dev,
+				 "xfer attempt failed (%d), retrying\n", ret);
+		}
+		attempt++;
+		goto retry;
+	}
 	mutex_unlock(&phy->time_track_mutex);
+
+	if (ret < 0) {
+		dev_warn(&phy->spi_device->dev, "xfer failed: %d\n", ret);
+	} else if (attempt) {
+		dev_warn(&phy->spi_device->dev,
+			 "xfer succeeded after %u attempts\n", attempt+1);
+	}
 
 	return ret;
 }
