@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e72581a_7ec96756",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2018-03-13T01:04:43Z",
+      "side": 1,
+      "message": "Guenter\u0027s feedback from a cherry-pick of this CL:\n\n\"Doesn\u0027t that need a dependency on CONFIG_ACPI ? Otherwise, if CONFIG_ACPI is disabled, ACPI_PTR() returns NULL, and the compiler might complain about an unused static variable.\"",
+      "revId": "f46de8d933d1dcbd42ddc9a443faa42b1e28c89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
