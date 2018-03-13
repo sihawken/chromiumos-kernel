@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da0e4a09_bcfe8413",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2018-03-13T23:32:26Z",
+      "side": 1,
+      "message": "verify len \u003e\u003d 1 before deref",
+      "range": {
+        "startLine": 3367,
+        "startChar": 2,
+        "endLine": 3367,
+        "endChar": 18
+      },
+      "revId": "332baab777d1d578661605399c56599332142c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626370a2_3442877e",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3392,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2018-03-13T23:32:26Z",
+      "side": 1,
+      "message": "log it anyways - bytewise",
+      "range": {
+        "startLine": 3392,
+        "startChar": 3,
+        "endLine": 3392,
+        "endChar": 21
+      },
+      "revId": "332baab777d1d578661605399c56599332142c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
