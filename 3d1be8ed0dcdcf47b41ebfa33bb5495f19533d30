@@ -22,6 +22,30 @@
       "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f381321b_b0d01dab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1263763
+      },
+      "writtenOn": "2018-03-13T06:24:06Z",
+      "side": 1,
+      "message": "Hi Stephen,\n\nThanks for review the change.\nIn the recent fix(if (!clk_rcg2_get_parent()) in recalc_rate(),  we are just trying to get the correct rate set for the clock pre HLOS. And we are not intending to accommodate any clk handoff state, as we are not relying on the hardware enabled state of the clock.\n\nIn a case for one of the USB clock (using clk_rcg2_shared_ops), we have observed that it was configured at a rate of 60MHz by the non-HLOS entity before bootup.Then during clock registration, get_parent() returned the parent as GPLL0 by reading SRC_VAL from HW registers and recalc_rate() was returning the rate as CXO irrespective of the RCG-HW registers configuration and this was leading to a mismatch between the clock’s rate and its calculated parent and in turn, USB driver failed to set the rate of 19.2MHz during their driver\u0027s probe.",
+      "parentUuid": "424b5d4f_4bd6d56a",
+      "range": {
+        "startLine": 28,
+        "startChar": 46,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
