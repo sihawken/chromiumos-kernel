@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b9b5b6e_e24bdf1f",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-13T23:25:32Z",
+      "side": 1,
+      "message": "No need, please see hci_event_packet() function where the skb_pull() has been done.",
+      "parentUuid": "7cd7f2af_027c6911",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efe74ce6_916188d9",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-02-22T09:58:07Z",
       "side": 1,
       "message": "Don\u0027t we need hci_dev_lock and hci_dev_unlock towards the end of the function",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8784fd9_d4f45a9c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3357,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-13T23:25:32Z",
+      "side": 1,
+      "message": "We don\u0027t need hci_dev_lock, since we simply print the message without setting any field of hdev.",
+      "parentUuid": "efe74ce6_916188d9",
       "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "65f36712_68955ad8",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3358,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-13T23:25:32Z",
+      "side": 1,
+      "message": "The structures have been specified in hci.h.",
+      "parentUuid": "e1dcbefa_713ff65b",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "768160aa_9ff28a99",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb9a732_01fcb860",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3359,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-13T23:25:32Z",
+      "side": 1,
+      "message": "In the PDF shared by Intel (see https://b.corp.google.com/u/0/issues/70901688#comment2), the number are not matched with what you provides here.",
+      "parentUuid": "768160aa_9ff28a99",
+      "revId": "89abdbd91498d859aab9cf852993023a279bf4db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
