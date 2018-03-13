@@ -46,6 +46,29 @@
       "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563f4b2e_7841519e",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-03-13T18:13:23Z",
+      "side": 1,
+      "message": "Would flipping the logic around make things keep working? I mean to say, if the rate has never been set in software (!rcg-\u003ecurrent_freq) then return whatever the hardware has as the rate and then when the rate has been set, or the clk has been enabled then return whatever the cached rate was. This would also mean that we don\u0027t updated current_freq in recalc_rate, but instead move the update to the set_rate path. That way we don\u0027t have to worry about recalc_rate() being called many times (sometimes with a totally bogus \u0027parent_rate\u0027 BTW) and this logic getting overly complicated.",
+      "range": {
+        "startLine": 895,
+        "startChar": 66,
+        "endLine": 896,
+        "endChar": 0
+      },
+      "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
