@@ -16,6 +16,24 @@
       "revId": "f46de8d933d1dcbd42ddc9a443faa42b1e28c89a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a44071_b27622cd",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-03-13T19:12:32Z",
+      "side": 1,
+      "message": "Looking in 4.14, static const struct acpi_device_id is defined 285 times, but is protected by \"#ifdef CONFIG_ACPI only 53 times.\n\nFrom https://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d28901, gcc does not warn of unused CONST variable, for backward compatibility reason.",
+      "parentUuid": "6e72581a_7ec96756",
+      "revId": "f46de8d933d1dcbd42ddc9a443faa42b1e28c89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
