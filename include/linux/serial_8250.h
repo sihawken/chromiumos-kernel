@@ -174,5 +174,6 @@ int serial8250_console_setup(struct uart_port *port, char *options, bool probe);
 extern void serial8250_set_isa_configurator(void (*v)
 					(int port, struct uart_port *up,
 						u32 *capabilities));
+extern bool serial8250_skip_old_ports;
 
 #endif

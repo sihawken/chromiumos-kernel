@@ -74,6 +74,29 @@ static bool xgene_8250_erratum_present(struct acpi_table_spcr *tb)
 }
 
 /*
+ * By default, the 8250 core assumes that all x86 devices have serial ports at
+ * ioport 0x3F8, 0x2F8, 0x3E8, 0x2E8 that are not discoverable by a standard
+ * enumeration mechanism (aka ACPI/PCI/DTS).  Since it can't tell if such ports
+ * exist, the 8250 core will initialize these "old serial" ports early during
+ * boot and redirect the console output to one of these ports.
+ *
+ * AMD Carrizo/Stoneyridge is an x86 chip with 8250 Designware serial ports,
+ * which are accessible via MMIO, not ioports.  These serial ports are probed
+ * after 8250 core has already initialized the "old serial" ports and started
+ * re-directing output to them, leading to some console messages being lost
+ * during boot.
+ *
+ * To avoid this, when an AMDCZ is detected via the SPCR table, this flag is
+ * set to tell the 8250 core not to instantiate the "old serial" ports.
+ */
+static bool amdcz_serial_present;
+bool is_amdcz_serial_present(void)
+{
+	return amdcz_serial_present;
+}
+EXPORT_SYMBOL(is_amdcz_serial_present);
+
+/*
  * AMD Carrizo / Stoneyridge use a DesignWare 8250 UART that uses a special
  * earlycon setup handler to configure its input clock in order to compute
  * baud rate divisor registers.
@@ -208,6 +231,7 @@ int __init acpi_parse_spcr(bool enable_earlycon, bool enable_console)
 	}
 
 	if (amdcz_present(table)) {
+		amdcz_serial_present = true;
 		if (enable_earlycon)
 			uart = "amdcz";
 	}

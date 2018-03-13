@@ -18,6 +18,7 @@
  * (at your option) any later version.
  */
 
+#include <linux/acpi.h>
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/ioport.h>
@@ -69,6 +70,8 @@ static unsigned int skip_txen_test; /* force skip of txen test at init time */
 #ifndef SERIAL_PORT_DFNS
 #define SERIAL_PORT_DFNS
 #endif
+
+bool serial8250_skip_old_ports;
 
 static const struct old_serial_port old_serial_port[] = {
 	SERIAL_PORT_DFNS /* defined in asm/serial.h */
@@ -543,6 +546,9 @@ static void __init serial8250_isa_init_ports(void)
 
 	if (share_irqs)
 		irqflag = IRQF_SHARED;
+
+	if (serial8250_skip_old_ports || is_amdcz_serial_present())
+		return;
 
 	for (i = 0, up = serial8250_ports;
 	     i < ARRAY_SIZE(old_serial_port) && i < nr_uarts;

@@ -1248,8 +1248,14 @@ static inline bool acpi_has_watchdog(void) { return false; }
 
 #ifdef CONFIG_ACPI_SPCR_TABLE
 extern bool qdf2400_e44_present;
+bool is_amdcz_serial_present(void);
 int acpi_parse_spcr(bool enable_earlycon, bool enable_console);
 #else
+static inline bool is_amdcz_serial_present(void)
+{
+	return false;
+}
+
 static inline int acpi_parse_spcr(bool enable_earlycon, bool enable_console)
 {
 	return 0;
