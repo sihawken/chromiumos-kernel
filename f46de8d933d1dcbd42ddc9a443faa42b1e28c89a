@@ -34,6 +34,24 @@
       "revId": "f46de8d933d1dcbd42ddc9a443faa42b1e28c89a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80d608e_a88503f0",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-03-13T19:32:32Z",
+      "side": 1,
+      "message": "I am fine if such potentially unused constructs are marked with __maybe_unused. Otherwise it is up to Benson to decide; I personally don\u0027t approve such code unless it is marked one way or another (with a preference of using __maybe_unused).",
+      "parentUuid": "14a44071_b27622cd",
+      "revId": "f46de8d933d1dcbd42ddc9a443faa42b1e28c89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
