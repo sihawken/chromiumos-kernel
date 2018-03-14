@@ -16,6 +16,24 @@
       "revId": "080b14437ad031d4df8be2c7b7b4c417db45b01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c1faeb_15b0b6fe",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2018-03-14T00:58:48Z",
+      "side": 1,
+      "message": "I see. I didn\u0027t realize that was defined in this entry.",
+      "parentUuid": "4dacc377_1561290f",
+      "revId": "080b14437ad031d4df8be2c7b7b4c417db45b01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
