@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dacc377_1561290f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-03-14T00:33:57Z",
+      "side": 1,
+      "message": "CL:956906 have been merge, so we need to roll \u003c\u0026cru ACLK_VIO\u003e \u003d 400000000 in this patch.",
+      "revId": "080b14437ad031d4df8be2c7b7b4c417db45b01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
