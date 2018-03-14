@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0fd3f4_776236a9",
+        "filename": "include/linux/serial_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-03-14T00:36:24Z",
+      "side": 1,
+      "message": "The thing is it just feels like 128 shouldn\u0027t be needed in practice. \n\n16 + 128 \u003d 144 which is 8 byte aligned for the pointer. 152 byte total size. Does this just increase the sizeof(struct earlycon_id) \u003d\u003d 256 bytes?\n\nHonestly all that\u0027s really needed at a minimum would be 8 byte alignment on LP64 targets. I guess I\u0027ll go re-read the bug a little closer.",
+      "revId": "001bfc3add9b386d065c1d9fbe903bbffd43fcc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
