@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "d3c39881_a7c48395",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-03-14T00:56:22Z",
+      "side": 1,
+      "message": "evt_id is pointing to 0xFF?? and need to check *evt_id \u003d\u003d HCI_EV_VENDOR\nExample of FatalException Event \u003d\u003e ff 05 01 f2 00 02 01\nff: HCI_EV_VENDOR\n05: length\n01: INTEL_EVT_FATAL_EXCEPTION\n..",
+      "revId": "332baab777d1d578661605399c56599332142c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "626370a2_3442877e",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 4
