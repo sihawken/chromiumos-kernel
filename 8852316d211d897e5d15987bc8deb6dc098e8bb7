@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8016ad1d_1b14f4df",
+        "filename": "drivers/mmc/host/sdhci-pci-o2micro.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-03-14T21:08:25Z",
+      "side": 1,
+      "message": "This is an interesting quirk.",
+      "revId": "8852316d211d897e5d15987bc8deb6dc098e8bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
