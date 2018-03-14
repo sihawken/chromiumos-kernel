@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf962844_1ee73df6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-14T01:53:26Z",
+      "side": 1,
+      "message": "Please do more than that.  Try:\n\n  cat /sys/kernel/debug/clk/clk_summary\n\n...both before and after and diff the results.  Confirm that no clocks have changed.  You might want to switch to userspace governor for CPU / DDR first just to reduce diffs.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "5ccc29a879aa081675b69322f522c1cea409f5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
