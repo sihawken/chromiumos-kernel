@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "255fb228_18bc2687",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-14T01:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0e4a09_bcfe8413",
+      "range": {
+        "startLine": 3367,
+        "startChar": 2,
+        "endLine": 3367,
+        "endChar": 18
+      },
+      "revId": "332baab777d1d578661605399c56599332142c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "143d67ca_8485eac2",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-14T01:41:55Z",
+      "side": 1,
+      "message": "Please see my comment on patch set 2, 0xFF has been checked in hci_event_packet() and skb_pull() has been called to exclude the event code. skb-\u003edata will point to the sub event code in hci_vendor_evt.",
+      "parentUuid": "d3c39881_a7c48395",
+      "revId": "332baab777d1d578661605399c56599332142c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "626370a2_3442877e",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 4
@@ -62,6 +104,30 @@
       "revId": "332baab777d1d578661605399c56599332142c47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab043a5_3b25b05b",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3392,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-14T01:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "626370a2_3442877e",
+      "range": {
+        "startLine": 3392,
+        "startChar": 3,
+        "endLine": 3392,
+        "endChar": 21
+      },
+      "revId": "332baab777d1d578661605399c56599332142c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
