@@ -457,13 +457,13 @@ retry_deleg:
 		if (!S_ISDIR(inode->i_mode))
 			newattrs.ia_valid |= ATTR_KILL_SUID | ATTR_KILL_SGID
 						| ATTR_KILL_PRIV;
-		mutex_lock(&inode->i_mutex);
+		inode_lock(inode);
 		error = security_path_chown(&path, newattrs.ia_uid,
 						newattrs.ia_gid);
 		if (!error)
 			error = notify_change(path.dentry, &newattrs,
 						&delegated_inode);
-		mutex_unlock(&inode->i_mutex);
+		inode_unlock(inode);
 		if (delegated_inode) {
 			error = break_deleg_wait(&delegated_inode);
 			if (!error)
@@ -509,7 +509,7 @@ int esdfs_derive_mkdir_contents(struct dentry *dir_dentry)
 
 	nomedia.name = ".nomedia";
 	nomedia.len = strlen(nomedia.name);
-	nomedia.hash = full_name_hash(nomedia.name, nomedia.len);
+	nomedia.hash = full_name_hash(NULL, nomedia.name, nomedia.len);
 
 	esdfs_get_lower_path(dir_dentry, &lower_dir_path);
 
