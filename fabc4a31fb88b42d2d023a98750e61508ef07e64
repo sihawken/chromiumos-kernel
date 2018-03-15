@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "900bd4ef_85a0ad66",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-15T23:29:08Z",
+      "side": 1,
+      "message": "assigned-clock-rates happens magically at probe time.  The drive doesn\u0027t actually need to manage the clock, just probe and the assigned-clock will happen.\n\n...so as long as this clock is actually relevant to that hardware block (and no other hardware blocks) then it\u0027s still the right place to put it.\n\nArguably if this clock is relevant to that hardware block it should technically take it in and enable it, but that\u0027s extra credit.",
+      "parentUuid": "1159885a_76374793",
+      "range": {
+        "startLine": 432,
+        "startChar": 2,
+        "endLine": 432,
+        "endChar": 22
+      },
+      "revId": "fabc4a31fb88b42d2d023a98750e61508ef07e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2904c954_929c1f46",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 5
