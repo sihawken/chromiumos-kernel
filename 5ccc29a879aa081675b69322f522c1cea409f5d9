@@ -46,6 +46,30 @@
       "revId": "5ccc29a879aa081675b69322f522c1cea409f5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f66180_4f5894e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2018-03-15T02:59:32Z",
+      "side": 1,
+      "message": "Here are the clks that at least of a prepare count of \u003e 0 and are direct children of cpll:\naclk_gic_pre\naclk_isp1 (disabled)\naclk_isp0 (disabled)\npclk_edp (disabled)\naclk_hdcp\nhclk_sd\naclk_rga_pre (disabled)\naclk_iep_pre (disabled)\ncpll_aclk_cci_src (properly divided afterwards)\npclk_ddr\nclk_spdif_rec_dptx (disabled)\ncpll_aclk_gmac_src (disabled)\n\nThis means that there are 4 clks that are running and have a different rate. We need to check if these are fine or need to be changes. There are 7 clks that need to be checked for whether we set the rate before enabling them.",
+      "parentUuid": "b35525b6_217d4c6b",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "5ccc29a879aa081675b69322f522c1cea409f5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
