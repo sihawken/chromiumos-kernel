@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "a3ab94a4_db3cecc9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-16T17:00:46Z",
+      "side": 1,
+      "message": "Could be.  I\u0027m OK w/ this being at the top level then.",
+      "parentUuid": "f96da5cb_02fb35c8",
+      "range": {
+        "startLine": 432,
+        "startChar": 2,
+        "endLine": 432,
+        "endChar": 22
+      },
+      "revId": "fabc4a31fb88b42d2d023a98750e61508ef07e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2904c954_929c1f46",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 5
