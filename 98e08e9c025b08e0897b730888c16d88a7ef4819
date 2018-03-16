@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2771e4c_f956e344",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-03-16T01:16:25Z",
+      "side": 1,
+      "message": "Sean: this doesn\u0027t exist. I\u0027m converting it to ERROR since it doesn\u0027t make much sense for the inner scope to error, yet outer to warn.",
+      "range": {
+        "startLine": 1048,
+        "startChar": 3,
+        "endLine": 1048,
+        "endChar": 15
+      },
+      "revId": "98e08e9c025b08e0897b730888c16d88a7ef4819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
