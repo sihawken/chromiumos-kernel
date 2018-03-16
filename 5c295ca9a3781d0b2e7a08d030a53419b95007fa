@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06bd2c86_ced134d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-16T16:52:40Z",
+      "side": 1,
+      "message": "Should have FROMLIST tag before actually landing.",
+      "revId": "5c295ca9a3781d0b2e7a08d030a53419b95007fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
