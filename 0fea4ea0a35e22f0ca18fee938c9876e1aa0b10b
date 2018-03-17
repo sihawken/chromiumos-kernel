@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0545456c_2b888839",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3360,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2018-03-17T04:10:25Z",
+      "side": 1,
+      "message": "this is not enough, due to line 3370 (times 3 is enough for just data printed, but not with that header)",
+      "range": {
+        "startLine": 3360,
+        "startChar": 11,
+        "endLine": 3360,
+        "endChar": 33
+      },
+      "revId": "0fea4ea0a35e22f0ca18fee938c9876e1aa0b10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
