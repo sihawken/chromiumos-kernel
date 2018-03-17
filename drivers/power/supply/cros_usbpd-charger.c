@@ -617,14 +617,10 @@ static void cros_usb_pd_log_check(struct work_struct *work)
 static int cros_usb_pd_ec_event(struct notifier_block *nb,
 	unsigned long queued_during_suspend, void *_notify)
 {
-	struct charger_data *charger;
-	struct device *dev;
-	struct cros_ec_device *ec_device;
+	struct charger_data *charger = container_of(nb, struct charger_data,
+		notifier);
+	struct cros_ec_device *ec_device = charger->ec_device;
 	u32 host_event;
-
-	charger = container_of(nb, struct charger_data, notifier);
-	dev = charger->dev;
-	ec_device = charger->ec_device;
 
 	host_event = cros_ec_get_host_event(ec_device);
 	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU)) {
@@ -871,8 +867,7 @@ static ssize_t set_ec_ext_current_lim(struct device *dev,
 {
 	int ret;
 	uint16_t tmp_val;
-	struct cros_ec_dev *ec = container_of(
-			dev, struct cros_ec_dev, class_dev);
+	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
 
 	if (kstrtou16(buf, 0, &tmp_val) < 0)
 		return -EINVAL;
@@ -904,9 +899,7 @@ static ssize_t set_ec_ext_voltage_lim(struct device *dev,
 {
 	int ret;
 	uint16_t tmp_val;
-
-	struct cros_ec_dev *ec = container_of(
-			dev, struct cros_ec_dev, class_dev);
+	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
 
 	if (kstrtou16(buf, 0, &tmp_val) < 0)
 		return -EINVAL;

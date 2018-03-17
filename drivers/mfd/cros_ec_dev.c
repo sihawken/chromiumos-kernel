@@ -425,8 +425,8 @@ static const struct file_operations fops = {
 
 static void __remove(struct device *dev)
 {
-	struct cros_ec_dev *ec = container_of(dev, struct cros_ec_dev,
-					      class_dev);
+	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
+
 	kfree(ec);
 }
 
