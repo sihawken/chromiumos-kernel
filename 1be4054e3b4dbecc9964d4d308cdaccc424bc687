@@ -45,6 +45,30 @@
       "revId": "1be4054e3b4dbecc9964d4d308cdaccc424bc687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee7eaa8_115d650b",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-03-19T21:51:35Z",
+      "side": 1,
+      "message": "+kirtika@google.com, Kirtika, please let me know is this is OK or if this breaks something? If so, I can remove it from this config manually.",
+      "parentUuid": "bb050a77_7f08b061",
+      "range": {
+        "startLine": 1790,
+        "startChar": 0,
+        "endLine": 1790,
+        "endChar": 20
+      },
+      "revId": "1be4054e3b4dbecc9964d4d308cdaccc424bc687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
