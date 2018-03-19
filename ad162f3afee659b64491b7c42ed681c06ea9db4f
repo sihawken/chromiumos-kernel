@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "351220b7_555bb04e",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3370,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2018-03-19T19:59:56Z",
+      "side": 1,
+      "message": "add line[0] \u003d 0; //here see comment below as to why",
+      "revId": "ad162f3afee659b64491b7c42ed681c06ea9db4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e9bcf7_6c12bd58",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2018-03-19T19:59:56Z",
+      "side": 1,
+      "message": "line is not initialized, so strlen() of it will not return anything meaningful, and might crash. see comment above",
+      "range": {
+        "startLine": 3381,
+        "startChar": 7,
+        "endLine": 3381,
+        "endChar": 21
+      },
+      "revId": "ad162f3afee659b64491b7c42ed681c06ea9db4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
