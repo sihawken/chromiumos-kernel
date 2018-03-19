@@ -22,6 +22,30 @@
       "revId": "0fea4ea0a35e22f0ca18fee938c9876e1aa0b10b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159ae53a_df9cde93",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3360,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-03-19T18:11:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0545456c_2b888839",
+      "range": {
+        "startLine": 3360,
+        "startChar": 11,
+        "endLine": 3360,
+        "endChar": 33
+      },
+      "revId": "0fea4ea0a35e22f0ca18fee938c9876e1aa0b10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
