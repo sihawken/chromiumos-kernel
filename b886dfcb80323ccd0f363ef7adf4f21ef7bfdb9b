@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a7ec82_f0edca98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-03-19T22:07:02Z",
+      "side": 1,
+      "message": "For the record (discussed in person with Rajat), I think this CL series will work a little nicer if we avoid setting an explicit WIFIVERSION, and just update the stub drivers/net/wireless/iwl7000/Kconfig in sync with drivers/net/wireless-3.8/iwl7000/Kconfig. Then the normalization will work out with less churn, and we\u0027ll still get the right effective result.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "b886dfcb80323ccd0f363ef7adf4f21ef7bfdb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
