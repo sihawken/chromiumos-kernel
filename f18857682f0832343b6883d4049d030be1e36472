@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2089063b_9b5e8e06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-03-20T00:01:14Z",
+      "side": 1,
+      "message": "for the future, I was told \"CHROMIUM:\" instead of \"CHROMIUM: config:\" is frowned upon?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "f18857682f0832343b6883d4049d030be1e36472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
