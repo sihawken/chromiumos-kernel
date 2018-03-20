@@ -104,6 +104,7 @@ struct ov2685 {
 
 /* PLL settings bases on 24M xvclk */
 static struct regval ov2685_1600x1200_regs[] = {
+#ifdef OUTPUT_RAW
 	{0x0103, 0x01},
 	{0x0100, 0x00},
 	{0x3002, 0x00},
@@ -205,6 +206,341 @@ static struct regval ov2685_1600x1200_regs[] = {
 	{0x5286, 0x20},
 	{0x5287, 0x10},
 	{REG_NULL, 0x00}
+#else
+	//{0x0103, 0x01}, //software reset																				  
+	{0x3002, 0x00}, //gpio input, vsync input, fsin input															  
+	{0x3016, 0x1c}, //drive strength of low speed = 1x, bypass latch of hs_enable									  
+	{0x3018, 0x40}, //0x44:MIPI 1 lane, 8-bit mode 																	  
+	{0x301d, 0xf0}, //enable clocks																				  
+	{0x3020, 0x20}, //output raw																					  
+	{0x3082, 0x2c}, //PLL																							  
+	{0x3083, 0x03}, //PLL																							  
+	{0x3084, 0x0f}, //PLL																							  
+	{0x3085, 0x03}, //PLL																							  
+	{0x3086, 0x00}, //PLL																							  
+	{0x3087, 0x00}, //PLL																							  
+	{0x3501, 0x26}, //exposure M																					  
+	{0x3502, 0x40}, //exposure L																					  
+	{0x3503, 0x03}, //AGC manual, AEC manual																		  
+	{0x350b, 0x36}, //Gain L																						  
+	{0x3600, 0xb4}, //analog conrtol																				  
+	{0x3603, 0x35}, // 																							  
+	{0x3604, 0x24}, // 																							  
+	{0x3605, 0x00}, // 																							  
+	{0x3620, 0x24}, //26 ; 																						  
+	{0x3621, 0x34}, //37 ; 																						  
+	{0x3622, 0x03}, //04 ; 																						  
+	{0x3628, 0x10}, //analog control																				  
+	{0x3705, 0x3c}, //sensor control																				  
+	{0x370a, 0x23}, // 																							  
+	{0x370c, 0x50}, // 																							  
+	{0x370d, 0x00}, //c0 ; 																						  
+	{0x3717, 0x58}, // 																							  
+	{0x3718, 0x80}, //88 ; 																						  
+	{0x3720, 0x00}, // 																							  
+	{0x3721, 0x09}, //00 ; 																						  
+	{0x3722, 0x0b}, //00 ; 																						  
+	{0x3723, 0x48}, //00 ; 																						  
+	{0x3738, 0x99}, //00 ; sensor control																			  
+	{0x3781, 0x80}, //PSRAM																						  
+	{0x3784, 0x0c}, // 																							  
+	{0x3789, 0x60}, //PSRAM																						  
+	{0x3800, 0x00}, //x start H																					  
+	{0x3801, 0x00}, //x start L																					  
+	{0x3802, 0x00}, //y start H																					  
+	{0x3803, 0x00}, //y start L																					  
+	{0x3804, 0x06}, //x end H																						  
+	{0x3805, 0x4f}, //x end L																						  
+	{0x3806, 0x04}, //y end H																						  
+	{0x3807, 0xbf}, //y end L																						  
+	{0x3808, 0x03}, //x output size H																				  
+	{0x3809, 0x20}, //x output size L																				  
+	{0x380a, 0x02}, //y output size H																				  
+	{0x380b, 0x58}, //y output size L																				  
+	{0x380c, 0x06}, //HTS H																						  
+	{0x380d, 0xac}, //HTS L																						  
+	{0x380e, 0x02}, //VTS H																						  
+	{0x380f, 0x84}, //VTS L																						  
+	{0x3810, 0x00}, //ISP x win H																					  
+	{0x3811, 0x04}, //ISP x win L																					  
+	{0x3812, 0x00}, //ISP y win H																					  
+	{0x3813, 0x04}, //ISP y win L																					  
+	{0x3814, 0x31}, //x inc																						  
+	{0x3815, 0x31}, //y inc																						  
+	{0x3819, 0x04}, //Vsync end row L																				  
+	{0x3820, 0xc2}, //vsub48_blc on, vflip_blc on, vbinf on,														  
+	{0x3821, 0x01}, //hbin on																						  
+	{0x3820, 0xc2}, //vsub48_blc on, vflip_blc on, vbinf on,														  
+	{0x3821, 0x05}, //Mirror on, hbin on																			  
+	{0x3820, 0xc6}, //vsub48_blc on, vflip_blc on, Flip on, vbinf on,												  
+	{0x3821, 0x01}, //hbin on																						  
+	{0x3820, 0xc6}, //vsub48_blc on, vflip_blc on, Flip on, vbinf on,												  
+	{0x3821, 0x05}, //Mirror on, hbin on																			  
+	{0x382a, 0x08}, //auto VTS 																					  
+																																  
+	{0x3a00, 0x41}, //night mode off, band enable																	  
+	{0x3a02, 0x90}, //50Hz 																						  
+	{0x3a03, 0x4e}, //AEC target H 																				  
+	{0x3a04, 0x40}, //AEC target L 																				  
+	{0x3a06, 0x00}, //B50 H																						  
+	{0x3a07, 0xc1}, //B50 L																						  
+	{0x3a08, 0x00}, //B60 H																						  
+	{0x3a09, 0xa1}, //B60 L																						  
+	{0x3a0a, 0x07}, //max exp 50 H 																				  
+	{0x3a0b, 0x8a}, //max exp 50 L, 10 band																		  
+	{0x3a0c, 0x07}, //max exp 60 H 																				  
+	{0x3a0d, 0x8c}, //max exp 60 L, 12 band																		  
+	{0x3a0e, 0x02}, //VTS band 50 H																				  
+	{0x3a0f, 0x43}, //VTS band 50 L																				  
+	{0x3a10, 0x02}, //VTS band 60 H																				  
+	{0x3a11, 0x84}, //VTS band 60 L																				  
+	{0x3a13, 0xf8}, //gain ceiling = 15.5x 																		  
+	{0x4000, 0x81}, //avg_weight = 8, mf_en on 																	  
+	{0x4001, 0x40}, //format_trig_beh on																			  
+	{0x4002, 0x00}, //blc target																					  
+	{0x4003, 0x10}, //blc target																					  
+	{0x4008, 0x00}, //bl_start 																					  
+	{0x4009, 0x03}, //bl_end																						  
+	{0x4300, 0x30}, //YUV 422																						  
+	{0x430e, 0x00}, // 																							  
+	{0x4602, 0x02}, //VFIFO R2, frame reset enable 																  
+	{0x4837, 0x1e}, //MIPI global timing																			  
+	{0x5000, 0xff}, //lenc_en, awb_gain_en, lcd_en, avg_en, bc_en, WC_en, blc_en									  
+	{0x5001, 0x05}, //auto blc offset, avg after LCD																  
+	{0x5002, 0x32}, //dpc_href_s, sof_sel, bias_plus																  
+	{0x5003, 0x10}, //bias_man 																					  
+	{0x5004, 0xff}, //uv_dsn_en, rgb_dns_en, gamma_en, cmx_en, cip_en, raw_dns_en, strech_en, awb_en				  
+	{0x5005, 0x12}, //sde_en, rgb2yuv_en																			  
+	{0x0100, 0x00}, //wake up																						  
+	{0x0101, 0x01}, // 																							  
+	{0x1000, 0x01}, // 																							  
+	{0x0129, 0x10}, // 																							  
+																																  
+	{0x5180, 0xf4}, //AWB																							  
+	{0x5181, 0x11}, // 																							  
+	{0x5182, 0x41}, // 																							  
+	{0x5183, 0x42}, // 																							  
+	{0x5184, 0x82}, //78; cwf_x																					  
+	{0x5185, 0x62}, //cwf_y																						  
+	{0x5186, 0x86}, //kx(cwf 2 a)x2y																				  
+	{0x5187, 0xd0}, //Ky(cwf 2 day)y2x 																			  
+	{0x5188, 0x10}, //cwf range																					  
+	{0x5189, 0x0e}, //a range																						  
+	{0x518a, 0x20}, //day range																					  
+	{0x518b, 0x4f}, //day limit																					  
+	{0x518c, 0x3c}, //a limit																						  
+	{0x518d, 0xf8}, // 																							  
+	{0x518e, 0x04}, // 																							  
+	{0x518f, 0x7f}, // 																							  
+	{0x5190, 0x40}, // 																							  
+	{0x5191, 0x5f}, // 																							  
+	{0x5192, 0x40}, // 																							  
+	{0x5193, 0xff}, // 																							  
+	{0x5194, 0x40}, // 																							  
+	{0x5195, 0x07}, // 																							  
+	{0x5196, 0x99}, // 																							  
+	{0x5197, 0x04}, // 																							  
+	{0x5198, 0x00}, // 																							  
+	{0x5199, 0x06}, // 																							  
+	{0x519a, 0x61}, // 																							  
+	{0x519b, 0x04}, //AWB																							  
+	{0x5200, 0x09}, //stretch minimum = 3096, auto enable															  
+	{0x5201, 0x00}, //stretch min low level																		  
+	{0x5202, 0x06}, //stretch min low level																		  
+	{0x5203, 0x20}, //stretch min high level																		  
+	{0x5204, 0x41}, //stretch step2, step1 																		  
+	{0x5205, 0x16}, //stretch current low level																	  
+	{0x5206, 0x00}, //stretch current high level L 																  
+	{0x5207, 0x05}, //stretch current high level H 																  
+	{0x520b, 0x30}, //stretch_thres1 L 																			  
+	{0x520c, 0x75}, //stretch_thres1 M 																			  
+	{0x520d, 0x00}, //stretch_thres1 H 																			  
+	{0x520e, 0x30}, //stretch_thres2 L 																			  
+	{0x520f, 0x75}, //stretch_thres2 M 																			  
+	{0x5210, 0x00}, //stretch_thres2 H 																			  
+																																  
+	{0x5280, 0x15}, //m_nNoise YSlop = 5, Parameter noise and edgethre calculated by noise list					  
+	{0x5281, 0x06}, //m_nNoiseList[0]																				  
+	{0x5282, 0x06}, //m_nNoiseList[1]																				  
+	{0x5283, 0x08}, //m_nNoiseList[2]																				  
+	{0x5284, 0x1c}, //m_nNoiseList[3]																				  
+	{0x5285, 0x1c}, //m_nNoiseList[4]																				  
+	{0x5286, 0x20}, //m_nNoiseList[5]																				  
+	{0x5287, 0x10}, //m_nMaxEdgeGThre																				  
+																																  
+	{0x5300, 0xc5}, //m_bColorEdgeEnable, m_bAntiAlasing on, m_nNoise YSlop = 5									  
+	{0x5301, 0xa0}, //m_nSharpenSlop = 1																			  
+	{0x5302, 0x06}, //m_nNoiseList[0]																				  
+	{0x5303, 0x08}, //m_nNoiseList[1]																				  
+	{0x5304, 0x10}, //m_nNoiseList[2]																				  
+	{0x5305, 0x20}, //m_nNoiseList[3]																				  
+	{0x5306, 0x30}, //m_nNoiseList[4]																				  
+	{0x5307, 0x60}, //m_nNoiseList[5]																				  
+																																  
+	{0x5308, 0x32}, //m_nMaxSarpenGain, m_nMinSharpenGain															  
+	{0x5309, 0x00}, //m_nMinSharpen																				  
+	{0x530a, 0x2a}, //m_nMaxSharpen																				  
+	{0x530b, 0x02}, //m_nMinDetail 																				  
+	{0x530c, 0x02}, //m_nMaxDetail 																				  
+	{0x530d, 0x00}, //m_nDetailRatioList[0]																		  
+	{0x530e, 0x0c}, //m_nDetailRatioList[1]																		  
+	{0x530f, 0x14}, //m_nDetailRatioList[2]																		  
+	{0x5310, 0x1a}, //m_nSharpenNegEdgeRatio																		  
+	{0x5311, 0x20}, //m_nClrEdgeShT1																				  
+	{0x5312, 0x80}, //m_nClrEdgeShT2																				  
+	{0x5313, 0x4b}, //m_nClrEdgeShpSlop																			  
+																																  
+	{0x5380, 0x01}, //nCCM_D[0][0] H																				  
+	{0x5381, 0x83}, //nCCM_D[0][0] L																				  
+	{0x5382, 0x00}, //nCCM_D[0][1] H																				  
+	{0x5383, 0x1f}, //nCCM_D[0][1] L																				  
+	{0x5384, 0x00}, //nCCM_D[1][0] H																				  
+	{0x5385, 0x88}, //nCCM_D[1][0] L																				  
+	{0x5386, 0x00}, //nCCM_D[1][1] H																				  
+	{0x5387, 0x82}, //nCCM_D[1][1] L																				  
+	{0x5388, 0x00}, //nCCM_D[2][0] H																				  
+	{0x5389, 0x40}, //nCCM_D[2][0] L																				  
+	{0x538a, 0x01}, //nCCM_D[2][1] H																				  
+	{0x538b, 0xb9}, //nCCM_D[2][1] L																				  
+	{0x538c, 0x10}, //Sing bit [2][1], [2][0], [1][1], [1][0], [0][1], [0][0]										  
+																																  
+	{0x5400, 0x0d}, //m_pCurveYList[0] 																			  
+	{0x5401, 0x1a}, //m_pCurveYList[1] 																			  
+	{0x5402, 0x32}, //m_pCurveYList[2] 																			  
+	{0x5403, 0x59}, //m_pCurveYList[3] 																			  
+	{0x5404, 0x68}, //m_pCurveYList[4] 																			  
+	{0x5405, 0x76}, //m_pCurveYList[5] 																			  
+	{0x5406, 0x82}, //m_pCurveYList[6] 																			  
+	{0x5407, 0x8c}, //m_pCurveYList[7] 																			  
+	{0x5408, 0x94}, //m_pCurveYList[8] 																			  
+	{0x5409, 0x9c}, //m_pCurveYList[9] 																			  
+	{0x540a, 0xa9}, //m_pCurveYList[10]																			  
+	{0x540b, 0xb6}, //m_pCurveYList[11]																			  
+	{0x540c, 0xcc}, //m_pCurveYList[12]																			  
+	{0x540d, 0xdd}, //m_pCurveYList[13]																			  
+	{0x540e, 0xeb}, //m_pCurveYList[14]																			  
+	{0x540f, 0xa0}, //m_nMaxShadowHGain																			  
+	{0x5410, 0x6e}, //m_nMidTongHGain																				  
+	{0x5411, 0x06}, //m_nHighLightHGain																			  
+																																  
+	{0x5480, 0x19}, //m_nShadowExtraNoise = 12, m_bSmoothYEnable													  
+	{0x5481, 0x00}, //m_nNoiseYList[1], m_nNoiseYList[0]															  
+	{0x5482, 0x09}, //m_nNoiseYList[3], m_nNoiseYList[2]															  
+	{0x5483, 0x12}, //m_nNoiseYList[5], m_nNoiseYList[4]															  
+	{0x5484, 0x04}, //m_nNoiseUVList[0]																			  
+	{0x5485, 0x06}, //m_nNoiseUVList[1]																			  
+	{0x5486, 0x08}, //m_nNoiseUVList[2]																			  
+	{0x5487, 0x0c}, //m_nNoiseUVList[3]																			  
+	{0x5488, 0x10}, //m_nNoiseUVList[4]																			  
+	{0x5489, 0x18}, //m_nNoiseUVList[5]																			  
+																																  
+	{0x5500, 0x00}, //m_nNoiseList[0]																				  
+	{0x5501, 0x01}, //m_nNoiseList[1]																				  
+	{0x5502, 0x02}, //m_nNoiseList[2]																				  
+	{0x5503, 0x03}, //m_nNoiseList[3]																				  
+	{0x5504, 0x04}, //m_nNoiseList[4]																				  
+	{0x5505, 0x05}, //m_nNoiseList[5]																				  
+	{0x5506, 0x00}, //uuv_dns_psra_man dis, m_nShadowExtraNoise = 0												  
+																																  
+	{0x5600, 0x06}, //fixy off, neg off, gray off, fix_v off, fix_u off, contrast_en, saturation on				  
+	{0x5603, 0x40}, //sat U																						  
+	{0x5604, 0x20}, //sat V																						  
+	{0x5609, 0x10}, //uvadj_th1																					  
+	{0x560a, 0x40}, //uvadj_th2																					  
+	{0x560b, 0x00}, // 																							  
+																																  
+	{0x5800, 0x03}, //red x0 H 																					  
+	{0x5801, 0x10}, //red x0 L 																					  
+	{0x5802, 0x02}, //red y0 H 																					  
+	{0x5803, 0x68}, //red y0 L 																					  
+	{0x5804, 0x2a}, //red a1																						  
+	{0x5805, 0x05}, //red a2																						  
+	{0x5806, 0x12}, //red b1																						  
+	{0x5807, 0x05}, //red b2																						  
+	{0x5808, 0x03}, //green x0 H																					  
+	{0x5809, 0x38}, //green x0 L																					  
+	{0x580a, 0x02}, //green y0 H																					  
+	{0x580b, 0x68}, //green y0 L																					  
+	{0x580c, 0x20}, //green a1 																					  
+	{0x580d, 0x05}, //green a2 																					  
+	{0x580e, 0x52}, //green b1 																					  
+	{0x580f, 0x06}, //green b2 																					  
+	{0x5810, 0x03}, //blue x0 H																					  
+	{0x5811, 0x10}, //blue x0 L																					  
+	{0x5812, 0x02}, //blue y0 H																					  
+	{0x5813, 0x7c}, //blue y0 L																					  
+	{0x5814, 0x1c}, //bule a1																						  
+	{0x5815, 0x05}, //blue a2																						  
+	{0x5816, 0x42}, //blue b1																						  
+	{0x5817, 0x06}, //blue b2																						  
+	{0x5818, 0x0d}, //rst_seed on, md_en, coef_m off, gcoef_en 													  
+	{0x5819, 0x10}, //lenc_coef_th 																				  
+	{0x581a, 0x04}, //lenc_gain_thre1																				  
+	{0x581b, 0x08}, //lenc_gain_thre2																				  
+	{0x3503, 0x00}, //AEC auto, AGC auto																			  
+	// 1600x1200
+	{0x4202, 0x0f}, // stream off											   
+	{0x3503, 0x03}, // AGC manual, AEC manual								   
+	{0x3501, 0x4e}, // exposure M											   
+	{0x3502, 0xe0}, // exposure L											   
+	{0x3620, 0x24}, // analog control										   
+	{0x3621, 0x34}, // 													   
+	{0x3622, 0x03}, // analog control										   
+	{0x370a, 0x21}, // sensor control										   
+	{0x370d, 0xc0}, // 													   
+	{0x3718, 0x80}, // 													   
+	{0x3721, 0x09}, // 													   
+	{0x3722, 0x06}, // 													   
+	{0x3723, 0x59}, // 													   
+	{0x3738, 0x99}, // sensor control										   
+	{0x3801, 0x00}, // x start L											   
+	{0x3803, 0x00}, // y start L											   
+	{0x3804, 0x06}, // x end H 											   
+	{0x3805, 0x4f}, // x end L 											   
+	{0x3806, 0x04}, // y end H 											   
+	{0x3807, 0xbf}, // y end L 											   
+	{0x3808, 0x06}, // x output size H 									   
+	{0x3809, 0x40}, // x output size L 									   
+	{0x380a, 0x04}, // y output size H 									   
+	{0x380b, 0xb0}, // y output size L 									   
+	{0x380c, 0x06}, // HTS H												   
+	{0x380d, 0xa4}, // HTS L												   
+	{0x380e, 0x05}, // VTS H												   
+	{0x380f, 0x0e}, // VTS L												   
+	{0x3811, 0x08}, // ISP x win L 										   
+	{0x3813, 0x08}, // ISP y win L 										   
+	{0x3814, 0x11}, // x inc												   
+	{0x3815, 0x11}, // y inc												   
+	{0x3820, 0xc0}, // vsub48_blc on, vflip_blc on, vbinf off, 			   
+	{0x3821, 0x00}, // hbin off											   
+	{0x3820, 0xc0}, // vsub48_blc on, vflip_blc on, vbinf off, 			   
+	{0x3821, 0x04}, // Mirror on, hbin off 								   
+	{0x3820, 0xc4}, // vsub48_blc on, vflip_blc on, Flip on, vbinf off,	   
+	{0x3821, 0x00}, // hbin off											   
+#if 0
+	{0x3820, 0xc4}, // vsub48_blc on, vflip_blc on, Flip on, vbinf off,	   
+	{0x3821, 0x04}, // Mirror on, hbin off 								   
+#else
+	{0x3820, 0xc0}, // vsub48_blc on, vflip_blc on, Flip off, vbinf off,	   
+	{0x3821, 0x00}, // Mirror off, hbin off 								   
+#endif
+	{0x382a, 0x08}, // auto VTS											   
+	{0x3a00, 0x41}, // night mode off, band on 							   
+	{0x3a07, 0xc2}, // B50 L												   
+	{0x3a09, 0xa1}, // B60 L												   
+	{0x3a0a, 0x09}, // max exp 50 H										   
+	{0x3a0b, 0xda}, // max exp 50 L										   
+	{0x3a0c, 0x0a}, // max exp 60 H										   
+	{0x3a0d, 0x10}, // max exp 60 L										   
+	{0x3a0e, 0x04}, // VTS band 50 H										   
+	{0x3a0f, 0x8c}, // VTS band 50 L										   
+	{0x3a10, 0x05}, // VTS band 60 H										   
+	{0x3a11, 0x08}, // VTS band 60 L										   
+	{0x4008, 0x02}, // bl_start											   
+	{0x4009, 0x09}, // bl_end												   
+	{0x4202, 0x00}, // stream on
+	{REG_NULL, 0x00}
+#endif
 };
 
 #define OV2685_LINK_FREQ_330MHZ		330000000
@@ -321,7 +657,11 @@ static int ov2685_read_reg(struct i2c_client *client, u16 reg,
 static void ov2685_fill_fmt(const struct ov2685_mode *mode,
 			    struct v4l2_mbus_framefmt *fmt)
 {
+#ifdef OUPUT_RAW
 	fmt->code = MEDIA_BUS_FMT_SBGGR10_1X10;
+#else
+	fmt->code = MEDIA_BUS_FMT_YUYV8_1X16;
+#endif
 	fmt->width = mode->width;
 	fmt->height = mode->height;
 	fmt->field = V4L2_FIELD_NONE;
