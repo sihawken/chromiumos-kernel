@@ -230,8 +230,8 @@ static int parse_options(struct super_block *sb, char *options)
 		case Opt_mask:
 			if (match_int(&args[0], &option))
 				return -EINVAL;
-			sbi->upper_perms.dmask = option;
-			sbi->upper_perms.fmask = option;
+			sbi->upper_perms.dmask = ~option & 0775;
+			sbi->upper_perms.fmask = ~option & 0775;;
 			break;
 		case Opt_fsuid:
 			if (match_int(&args[0], &option))
