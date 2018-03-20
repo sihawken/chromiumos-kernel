@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c124c7_8c9b0ae1",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-03-20T00:27:53Z",
+      "side": 1,
+      "message": "Daniel, should this be \u0026\u003d ~option? Since the {d,f}mask is of the form of file perms, should the mask opt be masking out the default perms.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 35
+      },
+      "revId": "e1ac06a69e1d1fad2ca86dfe5b05bea26d1d4432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
