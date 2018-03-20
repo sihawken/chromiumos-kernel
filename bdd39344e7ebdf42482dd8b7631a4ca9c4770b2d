@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fee328df_353c3a2b",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-03-20T16:59:46Z",
+      "side": 1,
+      "message": "nit: extra \u0027;\u0027",
+      "range": {
+        "startLine": 234,
+        "startChar": 43,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "bdd39344e7ebdf42482dd8b7631a4ca9c4770b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0652ff2b_7519da2d",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-03-20T16:59:46Z",
+      "side": 1,
+      "message": "Should this be 0644 (no exec bits for all files)?",
+      "range": {
+        "startLine": 234,
+        "startChar": 38,
+        "endLine": 234,
+        "endChar": 42
+      },
+      "revId": "bdd39344e7ebdf42482dd8b7631a4ca9c4770b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
