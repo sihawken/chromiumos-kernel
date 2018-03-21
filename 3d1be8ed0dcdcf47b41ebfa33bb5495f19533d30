@@ -93,6 +93,30 @@
       "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29c9386c_f6bffa7b",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1263763
+      },
+      "writtenOn": "2018-03-21T11:23:49Z",
+      "side": 1,
+      "message": "Hi Stephen,\n\nThanks for your valuable suggestion. Sorry for the delay in the reply. I was busy with some other internal stuff. I have tried to answer your comments in two parts. Sorry for the long explanation. \n\n\u003c\u003c\u003c\nWould flipping the logic around make things keep working? I mean to say, if the rate has never been set in software (!rcg-\u003ecurrent_freq) then return whatever the hardware has as the rate and then when the rate has been set, or the clk has been enabled then return whatever the cached rate was. \n\u003e\u003e\u003e\nWe tried with logic as suggested by you and it\u0027s working i.e. if the rate has never been set in the SW(!rcg-\u003ecurrent_freq) then return the rate what HW has. Once the rate has been set(update the current_freq value) by set_rate(), then subsequent recalc_rate() will return the cached rate or HW rate depends upon the software enable status of the clock as mentioned below:\n\n1. The clock is disabled in HLOS(enable_count  \u003d  0), and the rate has never been set by the SW:\n     In above scenario, return the rate what HW has(Configured by Boot). This will happen only \n     once per clock using clk_rcg2_shared_ops.\n\n2. The clock is disabled in HLOS(enable_count  \u003d  0), and the rate has been set by the SW through set_rate():\n     In this case, return the cached rate which is updated by set_rate().\n\n3. The clock is enabled in HLOS(enable_count  \u003d  1), and the rate has been set by the SW:\n     In this sequence, return the rate whatever the HW has i.e. after reading from the CFG \n     registers.\n\nBelow is the final code as per Douglas(CL:969743) and our team:\n\nstatic unsigned long\nclk_rcg2_shared_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)\n{\n   ...\n   if (!__clk_is_enabled(hw-\u003eclk) \u0026\u0026 rcg-\u003ecurrent_freq)\n      return rcg-\u003ecurrent_freq;\n  \n   return rcg-\u003ecurrent_freq \u003d clk_rcg2_recalc_rate(hw, parent_rate);\n}\n\n\u003c\u003c\u003c\nThis would also mean that we don\u0027t update current_freq in recalc_rate, but instead move the update to the set_rate path. That way we don\u0027t have to worry about recalc_rate() being called many times (sometimes with a totally bogus \u0027parent_rate\u0027 BTW) and this logic getting overly complicated.\n\u003e\u003e\u003e\nUpdation of current_freq only in the set_rate() path and not in recalc_rate(), would not be possible because in a case where clk_enable() is called before the set_rate()[which actually updates the current_freq] then inside the clk_rcg2_shared_enable(), current_freq value will be 0 and clk_rcg2_shared_force_enable_clear() will configure the RCG with the first frequency entry in the frequency table and RCG will get enable at rate which BOOT has not configured and the previous configuration will be lost. I think it explains the need for updating current_freq in recalc_rate(). I will also address your comments in the next patch series.",
+      "parentUuid": "b23704a4_c2708c81",
+      "range": {
+        "startLine": 895,
+        "startChar": 66,
+        "endLine": 896,
+        "endChar": 0
+      },
+      "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
