@@ -117,6 +117,30 @@
       "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9ba2a6_c175e2aa",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-03-21T17:57:08Z",
+      "side": 1,
+      "message": "\u003e Updation of current_freq only in the set_rate() path and not in recalc_rate(), would not be possible because in a case where clk_enable() is called before the set_rate()[which actually updates the current_freq] then inside the clk_rcg2_shared_enable(), current_freq value will be 0 and clk_rcg2_shared_force_enable_clear() will configure the RCG with the first frequency entry in the frequency table and RCG will get enable at rate which BOOT has not configured and the previous configuration will be lost. I think it explains the need for updating current_freq in recalc_rate(). I will also address your comments in the next patch series.\n\nI\u0027ll say it\u0027s up to Stephen to decide if he\u0027s OK with this, but I\u0027ll say that this would definitely warrant a comment in the code.",
+      "parentUuid": "29c9386c_f6bffa7b",
+      "range": {
+        "startLine": 895,
+        "startChar": 66,
+        "endLine": 896,
+        "endChar": 0
+      },
+      "revId": "3d1be8ed0dcdcf47b41ebfa33bb5495f19533d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
