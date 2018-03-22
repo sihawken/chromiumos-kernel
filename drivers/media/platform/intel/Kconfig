@@ -1,0 +1,5 @@
+config INTEL_IPU4P_CNL_RVP_PDATA
+	bool "Enable built in platform data for ipu4p"
+	---help---
+	Pre-ACPI system platform data is compiled inside kernel
+
