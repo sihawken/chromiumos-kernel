@@ -178,7 +178,7 @@ static bool qcom_geni_serial_poll_bit(struct uart_port *uport,
 	struct qcom_geni_serial_port *port;
 	unsigned int baud;
 	unsigned int fifo_bits;
-	unsigned long timeout_us = 20000;
+	unsigned long timeout_us;
 
 	/*
 	 * Ensure polling is not re-ordered before the prior writes/reads.
@@ -187,18 +187,38 @@ static bool qcom_geni_serial_poll_bit(struct uart_port *uport,
 	 */
 	wmb();
 
-	if (uport->private_data) {
-		port = to_dev_port(uport, uport);
-		baud = port->baud;
-		if (!baud)
-			baud = 115200;
-		fifo_bits = port->tx_fifo_depth * port->tx_fifo_width;
-		/*
-		 * Total polling iterations based on FIFO worth of bytes to be
-		 * sent at current baud. Add a little fluff to the wait.
-		 */
-		timeout_us = ((fifo_bits * USEC_PER_SEC) / baud) + 500;
+	/*
+	 * For early console we need our own polling loop with udelay() in the
+	 * middle since generic timing mechanisms (ktime, jiffies) don't work
+	 * yet.  We also don't have all our usual globals so we hardcode a
+	 * timeout.
+	 */
+	if (!uport->private_data) {
+		timeout_us = 20000;
+
+		while (true) {
+			reg = readl(uport->membase + offset);
+			if ((bool)(reg & field) == set)
+				return true;
+
+			timeout_us -= 10;
+			if (!timeout_us)
+				break;
+			udelay(10);
+		}
+		return false;
 	}
+
+	port = to_dev_port(uport, uport);
+	baud = port->baud;
+	if (!baud)
+		baud = 115200;
+	fifo_bits = port->tx_fifo_depth * port->tx_fifo_width;
+	/*
+	 * Total polling iterations based on FIFO worth of bytes to be
+	 * sent at current baud. Add a little fluff to the wait.
+	 */
+	timeout_us = ((fifo_bits * USEC_PER_SEC) / baud) + 500;
 
 	return !readl_poll_timeout_atomic(uport->membase + offset, reg,
 			 (bool)(reg & field) == set, 10, timeout_us);
@@ -946,6 +966,98 @@ static int __init qcom_geni_console_setup(struct console *co, char *options)
 
 	return uart_set_options(uport, co, baud, parity, bits, flow);
 }
+
+static void
+qcom_geni_serial_early_console_write(struct console *con, const char *s,
+				     unsigned int n)
+{
+	struct earlycon_device *dev = con->data;
+
+	__qcom_geni_serial_console_write(&dev->port, s, n);
+}
+
+static int __init
+qcom_geni_serial_earlycon_setup(struct earlycon_device *dev,
+		const char *opt)
+{
+	struct uart_port *uport = &dev->port;
+	int ret = 0;
+	u32 tx_trans_cfg = 0;
+	u32 tx_parity_cfg = 0;
+	u32 rx_trans_cfg = 0;
+	u32 rx_parity_cfg = 0;
+	u32 stop_bit = 0;
+	u32 rx_stale = 0;
+	u32 bits_per_char = 0;
+	u32 s_clk_cfg = 0;
+	u32 baud = 115200;
+	u32 clk_div;
+	unsigned int clk_rate;
+	struct geni_se fake_se = { .base = uport->membase };
+
+	if (!uport->membase)
+		return -ENOMEM;
+
+	if (geni_se_read_proto(&fake_se) != GENI_SE_UART)
+		return -ENXIO;
+
+	/*
+	 * Ignore Flow control.
+	 * Disable Tx Parity.
+	 * Don't check Parity during Rx.
+	 * Disable Rx Parity.
+	 * n = 8.
+	 * Stop bit = 0.
+	 * Stale timeout in bit-time (3 chars worth).
+	 */
+	tx_trans_cfg |= UART_CTS_MASK;
+	tx_parity_cfg = 0;
+	rx_trans_cfg = 0;
+	rx_parity_cfg = 0;
+	bits_per_char = 0x8;
+	stop_bit = 0;
+	rx_stale = 0x18;
+	clk_rate = get_clk_div_rate(baud, &clk_div);
+	if (clk_rate <= 0) {
+		ret = -EINVAL;
+		goto exit_geni_serial_earlyconsetup;
+	}
+
+	s_clk_cfg |= SER_CLK_EN;
+	s_clk_cfg |= (clk_div << CLK_DIV_SHFT);
+
+	/*
+	 * Make an unconditional cancel on the main sequencer to reset
+	 * it else we could end up in data loss scenarios.
+	 */
+	qcom_geni_serial_poll_tx_done(uport);
+	qcom_geni_serial_abort_rx(uport);
+
+	geni_se_init(&fake_se, (DEF_FIFO_DEPTH_WORDS >> 1),
+					(DEF_FIFO_DEPTH_WORDS - 2));
+	geni_se_select_mode(&fake_se, GENI_SE_FIFO);
+	geni_se_config_packing(&fake_se, BITS_PER_BYTE, 1,
+			       false, true, false);
+	geni_se_config_packing(&fake_se, BITS_PER_BYTE, RX_BYTES_PW,
+			       false, false, true);
+	writel_relaxed(tx_trans_cfg, uport->membase + SE_UART_TX_TRANS_CFG);
+	writel_relaxed(tx_parity_cfg, uport->membase + SE_UART_TX_PARITY_CFG);
+	writel_relaxed(rx_trans_cfg, uport->membase + SE_UART_RX_TRANS_CFG);
+	writel_relaxed(rx_parity_cfg, uport->membase + SE_UART_RX_PARITY_CFG);
+	writel_relaxed(bits_per_char, uport->membase + SE_UART_TX_WORD_LEN);
+	writel_relaxed(bits_per_char, uport->membase + SE_UART_RX_WORD_LEN);
+	writel_relaxed(stop_bit, uport->membase + SE_UART_TX_STOP_BIT_LEN);
+	writel_relaxed(s_clk_cfg, uport->membase + GENI_SER_M_CLK_CFG);
+	writel_relaxed(s_clk_cfg, uport->membase + GENI_SER_S_CLK_CFG);
+
+	dev->con->write = qcom_geni_serial_early_console_write;
+	dev->con->setup = NULL;
+
+exit_geni_serial_earlyconsetup:
+	return ret;
+}
+OF_EARLYCON_DECLARE(qcom_geni_ser, "qcom,geni-debug-uart",
+		qcom_geni_serial_earlycon_setup);
 
 static int __init console_register(struct uart_driver *drv)
 {
