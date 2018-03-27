@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1f64c52_39a14feb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-03-27T03:29:27Z",
+      "side": 1,
+      "message": "Is there a reason you\u0027re referencing patchwork, and not the upstream commit? It\u0027d be nicer to reference this instead, which looks almost (exactly?) the same:\n\ne6f462df9acd cfg80211/mac80211: fix BSS leaks when abandoning assoc attempts",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 68
+      },
+      "revId": "5848416ee659c887e5186be69874c84140d8ccae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
