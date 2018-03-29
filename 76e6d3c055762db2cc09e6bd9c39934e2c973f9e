@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00fd939b_01d40c36",
+        "filename": "drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1260264
+      },
+      "writtenOn": "2018-03-29T14:55:05Z",
+      "side": 1,
+      "message": "Pointing it out so I don,t forget, this should be setting (1 \u003c\u003c ack) because ack is a bit.",
+      "range": {
+        "startLine": 172,
+        "startChar": 16,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "76e6d3c055762db2cc09e6bd9c39934e2c973f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
