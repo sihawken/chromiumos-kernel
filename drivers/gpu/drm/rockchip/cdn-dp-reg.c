@@ -190,7 +190,7 @@ static int cdn_dp_mailbox_send(struct cdn_dp_device *dp, u8 module_id,
 	return 0;
 }
 
-static int cdn_dp_reg_write(struct cdn_dp_device *dp, u16 addr, u32 val)
+int cdn_dp_reg_write(struct cdn_dp_device *dp, u16 addr, u32 val)
 {
 	u8 msg[6];
 
@@ -202,6 +202,35 @@ static int cdn_dp_reg_write(struct cdn_dp_device *dp, u16 addr, u32 val)
 	msg[5] = val & 0xff;
 	return cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_WRITE_REGISTER,
 				   sizeof(msg), msg);
+}
+
+u32 cdn_dp_reg_read(struct cdn_dp_device *dp, u32 addr)
+{
+	u8 msg[2], reg[6];
+	int ret;
+
+	msg[0] = (addr >> 8) & 0xff;
+	msg[1] = addr & 0xff;
+	ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_READ_REGISTER,
+				  sizeof(msg), msg);
+	if (ret)
+		goto err_reg_read;
+
+	ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_DP_TX,
+					      DPTX_READ_REGISTER,
+					      sizeof(reg));
+	if (ret)
+		goto err_reg_read;
+
+	ret = cdn_dp_mailbox_read_receive(dp, reg, sizeof(reg));
+	if (ret)
+		goto err_reg_read;
+
+	return (reg[2] << 24) | (reg[3] << 16) | (reg[4] << 8) | reg[5];
+
+err_reg_read:
+	DRM_DEV_ERROR(dp->dev, "dpcd read failed: %d\n", ret);
+	return ret;
 }
 
 static int cdn_dp_reg_write_bit(struct cdn_dp_device *dp, u16 addr,
@@ -266,8 +295,8 @@ int cdn_dp_dpcd_write(struct cdn_dp_device *dp, u32 addr, u8 *data, u16 len)
 	if (WARN_ON(len > 20) || WARN_ON(len < 1))
 		return -EINVAL;
 
-	msg[0] = (len >> 8) && 0xff;
-	msg[1] = len && 0xff;
+	msg[0] = (len >> 8) & 0xff;
+	msg[1] = len & 0xff;
 	msg[2] = (addr >> 16) & 0xff;
 	msg[3] = (addr >> 8) & 0xff;
 	msg[4] = addr & 0xff;
@@ -583,6 +612,7 @@ static int cdn_dp_get_training_status(struct cdn_dp_device *dp)
 
 	dp->link.rate = status[0];
 	dp->link.num_lanes = status[1];
+	printk("%s swing: %d pre-emp: %d \n", __func__, status[2], status[3]);
 
 err_get_training_status:
 	if (ret)
@@ -590,9 +620,60 @@ err_get_training_status:
 	return ret;
 }
 
+static void cdn_dp_trace(struct cdn_dp_device *dp)
+{
+	int i;
+
+	return;
+
+	printk("-------\n\n");
+	for (i = 0; i < 0x70; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = AUDIO_SRC_CNTL; i < FIFO_STTS; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = SOURCE_PIF_WR_ADDR; i < SOURCE_PIF_SW_RESET; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = SOURCE_HDTX_CAR; i < SOURCE_CRYPTO_CAR; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = CM_CTRL; i < NMVID_MEAS; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = BND_HSYNC2VSYNC; i < HSYNC2VSYNC_POL_CTRL; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = DP_TX_PHY_CONFIG_REG; i < DP_TX_PHY_TRAINING_09_10; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = HPD_IRQ_DET_MIN_TIMER; i < HPD_EVENT_DET; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = DP_FRAMER_GLOBAL_CONFIG; i < DP_BYTE_COUNT; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = MSA_HORIZONTAL_0; i < DP_BLOCK_SDP; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = DPTX_LANE_EN; i < DPTX_INT_STATUS; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	for (i = DP_AUX_HOST_CONTROL; i < DP_AUX_AFE_OUT; i+=4)
+		printk("%x: %x\n",i, cdn_dp_reg_read(dp, i));
+
+	printk("-------\n\n");
+}
+
+int cdn_dp_retrain_link(struct cdn_dp_device *dp);
 int cdn_dp_train_link(struct cdn_dp_device *dp)
 {
 	int ret;
+
+	return cdn_dp_retrain_link(dp);
+
+	cdn_dp_trace(dp);
 
 	ret = cdn_dp_training_start(dp);
 	if (ret) {
