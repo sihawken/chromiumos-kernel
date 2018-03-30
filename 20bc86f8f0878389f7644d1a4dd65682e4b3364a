@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32fa4b95_5b99bbed",
+        "filename": "include/linux/netfilter/xt_qtaguid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2018-03-30T06:16:20Z",
+      "side": 1,
+      "message": "This seems like a lot of indentation",
+      "revId": "20bc86f8f0878389f7644d1a4dd65682e4b3364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1cd5e83_6d9cdcaf",
+        "filename": "net/ipv4/af_inet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2018-03-30T06:16:20Z",
+      "side": 1,
+      "message": "Does this generate warnings/errors if CONFIG_NETFILTER_XT_MATCH_QTAGUID is disabled?",
+      "revId": "20bc86f8f0878389f7644d1a4dd65682e4b3364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
