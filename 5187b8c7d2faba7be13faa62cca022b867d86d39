@@ -16,6 +16,24 @@
       "revId": "5187b8c7d2faba7be13faa62cca022b867d86d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4618fa5e_9020ca0e",
+        "filename": "net/ipv4/af_inet.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-04-02T08:00:09Z",
+      "side": 1,
+      "message": "After discussing offline about this I agree this sounds like a better approach.\n\nI uploaded https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/989380 which implements that using notifier_chain on top of that backport.\n\nI haven\u0027t had time to test yet, but that should give a good idea of how it would look.",
+      "parentUuid": "d6f06b6b_bccc3a7b",
+      "revId": "5187b8c7d2faba7be13faa62cca022b867d86d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
