@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f60c2ea4_3aca9b29",
+        "filename": "include/linux/netfilter/xt_qtaguid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-04-02T04:20:10Z",
+      "side": 1,
+      "message": "Fixed. I did not realized that my tab settings were incorrect.",
+      "parentUuid": "32fa4b95_5b99bbed",
+      "revId": "20bc86f8f0878389f7644d1a4dd65682e4b3364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1cd5e83_6d9cdcaf",
         "filename": "net/ipv4/af_inet.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "20bc86f8f0878389f7644d1a4dd65682e4b3364a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ef48fcd_9719e60d",
+        "filename": "net/ipv4/af_inet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-04-02T04:20:10Z",
+      "side": 1,
+      "message": "That part was in the original patch and I didn\u0027t had to touch it.\n\nNot sure actually. I can try.",
+      "parentUuid": "c1cd5e83_6d9cdcaf",
+      "revId": "20bc86f8f0878389f7644d1a4dd65682e4b3364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
