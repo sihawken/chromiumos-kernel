@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f06b6b_bccc3a7b",
+        "filename": "net/ipv4/af_inet.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2018-04-02T04:31:25Z",
+      "side": 1,
+      "message": "My current line of thinking is that rather than introducing a new af_inet-\u003ext_qtaguid dependency (in which things get weird if qtaguid is disabled, compiled as a module, etc.) we instead allow qtaguid to register a callback that gets invoked from inet_release().\n\nBrian / Guenter - any thoughts?",
+      "revId": "5187b8c7d2faba7be13faa62cca022b867d86d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
