@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37abc84a_4fc7a38f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2018-04-03T07:47:30Z",
+      "side": 1,
+      "message": "with a different uid/gid.",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "a4c8cfac07509fc9e405989a51aadf2007a85bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926184a4_c763bdf5",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2018-04-03T07:47:30Z",
+      "side": 1,
+      "message": "does this location need to be on the same file system ?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "a4c8cfac07509fc9e405989a51aadf2007a85bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
