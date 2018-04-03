@@ -45,6 +45,30 @@
       "revId": "a4c8cfac07509fc9e405989a51aadf2007a85bd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b52afd8_dad39db6",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118346
+      },
+      "writtenOn": "2018-04-03T08:33:00Z",
+      "side": 1,
+      "message": "Good point, the definition of \"the same file system\" is important.\n\nIt\u0027s determined by super_block, does it change by bind-mounting? If so, we can\u0027t directly set dl_loc\u003d/home/chronos/user/Downloads since it\u0027s on a different mount point from /data/media (though they originate from the same ext4 file system).\n\n/home/.shadow/$uid/mount/root/android-data/data/media and /home/.shadow/$uid/mount/user/Downloads are on the same mountpoint, but I heard from hashimoto@ /home/.shadow is private to cryptohome...",
+      "parentUuid": "926184a4_c763bdf5",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "a4c8cfac07509fc9e405989a51aadf2007a85bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
