@@ -69,6 +69,30 @@
       "revId": "a4c8cfac07509fc9e405989a51aadf2007a85bd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f33fede_4f7f7b7d",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-04-03T20:11:12Z",
+      "side": 1,
+      "message": "Currently it expects it to be on the same filesystem that you mount on top of. In a bind mount, the superblock is still the same.",
+      "parentUuid": "8b52afd8_dad39db6",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "a4c8cfac07509fc9e405989a51aadf2007a85bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
