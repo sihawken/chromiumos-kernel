@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2607269e_75752b1b",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-04-03T14:46:23Z",
+      "side": 1,
+      "message": "Ack.\n\n- folding both line together: if we have more Android patches to ports to our kernels, we might want to stay as close as possible to Android\u0027s xt_qtaguid.\n\n- ENOENT: I would do it because that makes a bit more sense but since this comes from the original Android patch changing the errno value could introduce some \"breakage\" w.r.t to Android CTS expectations.\n\nOriginal patch is https://android-review.googlesource.com/c/kernel/common/+/390315\n\nSince that Android patch itself sits on Android vendor code, I think this is why the original author did not do any line folding or refactoring as well.",
+      "parentUuid": "c8fb5853_60734448",
+      "revId": "0d333e2eca0233e7301e23f296587b3287aee5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3993712_1f898ff9",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "0d333e2eca0233e7301e23f296587b3287aee5ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e55620_79b7f919",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-04-03T14:46:23Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e3993712_1f898ff9",
+      "revId": "0d333e2eca0233e7301e23f296587b3287aee5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
