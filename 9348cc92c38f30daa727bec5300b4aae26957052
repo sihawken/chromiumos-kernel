@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3449719c_557e8d2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-04-03T22:36:36Z",
+      "side": 1,
+      "message": "Rename:\nFIXUP: CHROMIUM: esdfs: Add sdcardfs style options\n\nAdd commit id of fixed CL.\nDescribe upload with repo upload --verify",
+      "revId": "9348cc92c38f30daa727bec5300b4aae26957052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6c0b33_1e92648a",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-04-03T22:36:36Z",
+      "side": 1,
+      "message": "given we will use sdcardfs option in the future, remove Opt_upper_perms/lower_perms options.",
+      "revId": "9348cc92c38f30daa727bec5300b4aae26957052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf249a30_fc849c15",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-04-03T22:36:36Z",
+      "side": 1,
+      "message": "nit: you are removing bit to 0775, should be\n0775 \u0026 ~option",
+      "revId": "9348cc92c38f30daa727bec5300b4aae26957052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a8917e5_69dba3fb",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-04-03T22:36:36Z",
+      "side": 1,
+      "message": "remove extra ;",
+      "revId": "9348cc92c38f30daa727bec5300b4aae26957052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
