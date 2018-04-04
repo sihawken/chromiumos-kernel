@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "269d7392_7f1b6b47",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-04T20:14:52Z",
+      "side": 1,
+      "message": "nit: can this be simply \"cfr_enable\" ?",
+      "range": {
+        "startLine": 3587,
+        "startChar": 22,
+        "endLine": 3587,
+        "endChar": 40
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
