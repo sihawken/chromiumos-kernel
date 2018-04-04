@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "76290db7_95e0011b",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-04T20:18:48Z",
+      "side": 1,
+      "message": "I guess these WMI definitions need to be in wmi.h.",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 2
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "269d7392_7f1b6b47",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
@@ -18,6 +41,29 @@
         "startChar": 22,
         "endLine": 3587,
         "endChar": 40
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1469b358_3aef1c82",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-04T20:18:48Z",
+      "side": 1,
+      "message": "I guess even to disable CFR , user program needs to pass all the parameters. correct ? can we ignore the other 3 parameters if peer_cfr_status is WMI_PEER_CFR_CAPTURE_DISABLE ?",
+      "range": {
+        "startLine": 865,
+        "startChar": 5,
+        "endLine": 872,
+        "endChar": 56
       },
       "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
