@@ -22,6 +22,30 @@
       "revId": "5fc22b0ce67998401578d745a91f49cc5ed40c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b168aad8_0392a6e1",
+        "filename": "sound/soc/amd/acp-pcm-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1273626
+      },
+      "writtenOn": "2018-04-05T09:23:48Z",
+      "side": 1,
+      "message": "it is already fixed in latest patch.",
+      "parentUuid": "d8d3081d_acd25590",
+      "range": {
+        "startLine": 729,
+        "startChar": 34,
+        "endLine": 729,
+        "endChar": 78
+      },
+      "revId": "5fc22b0ce67998401578d745a91f49cc5ed40c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
