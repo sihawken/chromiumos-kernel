@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52fef140_7dd3d1b5",
+        "filename": "sound/soc/intel/skylake/skl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2018-04-06T08:56:03Z",
+      "side": 1,
+      "message": "Need to change codec name from MX98373A-\u003eMX98373\nin all the places..machine file, Kconfig, Makefile entries.\nAlso the machine file name.\nShould resubmit entire patchset, post verification of basic audio and related changes",
+      "range": {
+        "startLine": 1026,
+        "startChar": 27,
+        "endLine": 1026,
+        "endChar": 28
+      },
+      "revId": "f8123136caaf0b000752ce418a2257fc13ce7d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
