@@ -116,6 +116,30 @@
       "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e74d8ec_e5bf5808",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1262416
+      },
+      "writtenOn": "2018-04-09T16:05:50Z",
+      "side": 1,
+      "message": "\u003e I guess even to disable CFR , user program needs to pass all the parameters. correct ? can we ignore the other 3 parameters if peer_cfr_status is WMI_PEER_CFR_CAPTURE_DISABLE ?\n\nIts mandatory as of now, Yes we can make it optional.",
+      "parentUuid": "1469b358_3aef1c82",
+      "range": {
+        "startLine": 865,
+        "startChar": 5,
+        "endLine": 872,
+        "endChar": 56
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
