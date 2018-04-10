@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23584bcf_46056e14",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-04-10T07:22:43Z",
+      "side": 1,
+      "message": "This does not match Chenbo\u0027s original patch in ag/390315 which call this with true. I think this is the cause of my crash.",
+      "range": {
+        "startLine": 2631,
+        "startChar": 45,
+        "endLine": 2631,
+        "endChar": 50
+      },
+      "revId": "2afe2fc5018adaf6616e814decd431e778065d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
