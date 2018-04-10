@@ -212,6 +212,30 @@
       "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88369df7_6b9f8bf8",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1262416
+      },
+      "writtenOn": "2018-04-10T01:55:49Z",
+      "side": 1,
+      "message": "\u003e could you make a change to ignore the 3 parameters if peer_cfr_status is WMI_PEER_CFR_CAPTURE_DISABLE ? this way  the user program does not need to worry about setting correct values when disabling CFR.\n\nSure , will do that.",
+      "parentUuid": "07c3e99c_ccfdc248",
+      "range": {
+        "startLine": 865,
+        "startChar": 5,
+        "endLine": 872,
+        "endChar": 56
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
