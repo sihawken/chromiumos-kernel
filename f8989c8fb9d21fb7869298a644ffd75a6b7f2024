@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "bc33b1dd_4d66d6b8",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-04-10T20:44:56Z",
+      "side": 1,
+      "message": "Ashok,\n  can you comment on the WMI definitions ? \n  is is ok to keep them here ?",
+      "parentUuid": "f71225b7_3b9a7408",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 2
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "269d7392_7f1b6b47",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
