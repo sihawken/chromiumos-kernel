@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2458b8d_3e6fa3d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-04-10T02:50:58Z",
+      "side": 1,
+      "message": "This goes bellow (cherry picked from commit xxx). Everything above it should be unchanged original commit message of the commit being cherry-picked. Let me fix it up for you, though.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "381912529fc083182f4638fce3b72381bd376db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
