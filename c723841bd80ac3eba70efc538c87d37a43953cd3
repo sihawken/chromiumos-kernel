@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c244508_863dd590",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-04-11T13:25:25Z",
+      "side": 1,
+      "message": "I assume (hope) you plan to convert this to a merge ?\nNote that it is possible to pass merge CLs to trybot as long as the merge doesn\u0027t have any dependencies.",
+      "revId": "c723841bd80ac3eba70efc538c87d37a43953cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
