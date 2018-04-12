@@ -1536,17 +1536,8 @@ struct cfg80211_msrment_request {
 
 #endif /* CFG80211_VERSION < KERNEL_VERSION(4,12,0) */
 
-#if CFG80211_VERSION < KERNEL_VERSION(4,9,0)
-static inline bool ieee80211_viftype_nan(unsigned int iftype)
-{
-	return false;
-}
 
-static inline bool ieee80211_has_nan_iftype(unsigned int iftype)
-{
-	return false;
-}
-
+#if CFG80211_VERSION < KERNEL_VERSION(4,2,0)
 struct cfg80211_nan_conf {
 	u8 master_pref;
 	u8 bands;
@@ -1574,8 +1565,6 @@ enum nl80211_nan_func_term_reason {
 	NL80211_NAN_FUNC_TERM_REASON_TTL_EXPIRED,
 	NL80211_NAN_FUNC_TERM_REASON_ERROR,
 };
-
-#define NL80211_NAN_FUNC_SERVICE_ID_LEN 6
 
 struct cfg80211_nan_func {
 	enum nl80211_nan_function_type type;
@@ -1608,6 +1597,8 @@ static inline void cfg80211_free_nan_func(struct cfg80211_nan_func *f)
 {
 }
 
+#define NL80211_NAN_FUNC_SERVICE_ID_LEN 6
+
 struct cfg80211_nan_match_params {
 	enum nl80211_nan_function_type type;
 	u8 inst_id;
@@ -1627,6 +1618,18 @@ enum nl80211_nan_publish_type {
 	NL80211_NAN_SOLICITED_PUBLISH = 1 << 0,
 	NL80211_NAN_UNSOLICITED_PUBLISH = 1 << 1,
 };
+#endif /* CFG80211_VERSION < KERNEL_VERSION(4,2,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(4,9,0)
+static inline bool ieee80211_viftype_nan(unsigned int iftype)
+{
+	return false;
+}
+
+static inline bool ieee80211_has_nan_iftype(unsigned int iftype)
+{
+	return false;
+}
 #else
 static inline bool ieee80211_viftype_nan(unsigned int iftype)
 {
@@ -1743,7 +1746,8 @@ ieee80211_operating_class_to_band(u8 operating_class,
 #define NUM_NL80211_BANDS ((enum nl80211_band)IEEE80211_NUM_BANDS)
 #endif
 
-#if CFG80211_VERSION < KERNEL_VERSION(4,8,0)
+
+#if CFG80211_VERSION < KERNEL_VERSION(4,2,0)
 struct cfg80211_scan_info {
 	u64 scan_start_tsf;
 	u8 tsf_bssid[ETH_ALEN] __aligned(2);
@@ -1761,7 +1765,7 @@ backport_cfg80211_scan_done(struct cfg80211_scan_request *request,
 #define NL80211_EXT_FEATURE_SCAN_START_TIME -1
 #define NL80211_EXT_FEATURE_BSS_PARENT_TSF -1
 #define NL80211_EXT_FEATURE_SET_SCAN_DWELL -1
-#endif
+#endif /* CFG80211_VERSION < KERNEL_VERSION(4,2,0) */
 
 #if CFG80211_VERSION < KERNEL_VERSION(4,9,0)
 static inline
@@ -1843,16 +1847,8 @@ static inline void cfg80211_abandon_assoc(struct net_device *dev,
 }
 #endif /* CFG80211_VERSION < KERNEL_VERSION(4,4,0) */
 
-#if CFG80211_VERSION < KERNEL_VERSION(4,10,0)
-#define NL80211_EXT_FEATURE_FILS_STA -1
 
-static inline bool wdev_running(struct wireless_dev *wdev)
-{
-	if (wdev->netdev)
-		return netif_running(wdev->netdev);
-	return wdev->p2p_started;
-}
-
+#if CFG80211_VERSION < KERNEL_VERSION(4,2,0)
 struct iface_combination_params {
 	int num_different_channels;
 	u8 radar_detect;
@@ -1886,6 +1882,17 @@ int iwl7000_iter_combinations(struct wiphy *wiphy,
 }
 
 #define cfg80211_iter_combinations iwl7000_iter_combinations
+#endif /* CFG80211_VERSION < KERNEL_VERSION(4,2,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(4,10,0)
+#define NL80211_EXT_FEATURE_FILS_STA -1
+
+static inline bool wdev_running(struct wireless_dev *wdev)
+{
+	if (wdev->netdev)
+		return netif_running(wdev->netdev);
+	return wdev->p2p_started;
+}
 
 static inline const u8 *cfg80211_find_ext_ie(u8 ext_eid, const u8 *ies, int len)
 {
@@ -2286,7 +2293,7 @@ static inline void __percpu *__alloc_gfp_warn(void)
 #define NL80211_SCAN_FLAG_OCE_PROBE_REQ_DEFERRAL_SUPPRESSION BIT(7)
 #endif
 
-#if CFG80211_VERSION < KERNEL_VERSION(4,17,0)
+#if CFG80211_VERSION < KERNEL_VERSION(4,2,0)
 struct ieee80211_wmm_ac {
 	u16 cw_min;
 	u16 cw_max;
