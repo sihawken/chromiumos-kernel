@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "129465e8_6cd9da3b",
+        "filename": "drivers/platform/chrome/cros_ec_usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-04-12T14:17:41Z",
+      "side": 1,
+      "message": "There\u0027s no file header?",
+      "revId": "4078d97109cd570f1bc7ddd3083c4a03ead64d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
