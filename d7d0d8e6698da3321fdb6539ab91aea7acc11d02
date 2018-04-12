@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c5482a51_6fcdf23f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-12T01:53:03Z",
+      "side": 0,
+      "message": "I\u0027d actually suggest changing the pinctrl to \u0027none\u0027 and still assign it here. (Similar to what Doug did in the previous CL.)\n\nIn general, we expect GPIOs to have a pinctrl reference, even if it effectively just re-sets the default.",
+      "parentUuid": "274f5097_54a4b5da",
+      "range": {
+        "startLine": 175,
+        "startChar": 14,
+        "endLine": 175,
+        "endChar": 25
+      },
+      "revId": "d7d0d8e6698da3321fdb6539ab91aea7acc11d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "627e1e42_446fa508",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 1
