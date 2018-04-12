@@ -45,6 +45,30 @@
       "revId": "ac2f41513c0f48e84caac13a2f571f1e9366983a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cbd4132_2b1cd1d9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-04-12T01:34:02Z",
+      "side": 1,
+      "message": "It was my intention to use this pin, configuring wlan_pd_1v8_l is not needed (see other comment). But I agree with *your* other comment that the pin might better remain with the pinctrl controller hogs.",
+      "parentUuid": "4e42f35f_c94a7327",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 34
+      },
+      "revId": "ac2f41513c0f48e84caac13a2f571f1e9366983a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
