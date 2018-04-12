@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d446c4b_fdf016c7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-12T01:20:15Z",
+      "side": 0,
+      "message": "Shouldn\u0027t you move this pinctrl into bt-3v3 now?",
+      "range": {
+        "startLine": 175,
+        "startChar": 14,
+        "endLine": 175,
+        "endChar": 25
+      },
+      "revId": "d7d0d8e6698da3321fdb6539ab91aea7acc11d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627e1e42_446fa508",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-12T01:20:15Z",
+      "side": 0,
+      "message": "Shouldn\u0027t you move this pinctrl into wlan-3v3 now?",
+      "range": {
+        "startLine": 186,
+        "startChar": 14,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "d7d0d8e6698da3321fdb6539ab91aea7acc11d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bdc0e0c_1d2a21d4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-12T01:20:15Z",
+      "side": 0,
+      "message": "This one is unrelated to the current problem. It should probably stay here, since it doesn\u0027t actually have a true owner.",
+      "range": {
+        "startLine": 730,
+        "startChar": 3,
+        "endLine": 730,
+        "endChar": 21
+      },
+      "revId": "d7d0d8e6698da3321fdb6539ab91aea7acc11d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0199d86_302f0af9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-12T01:20:15Z",
+      "side": 1,
+      "message": "Hehe, nice.",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "ac2f41513c0f48e84caac13a2f571f1e9366983a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e42f35f_c94a7327",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-12T01:20:15Z",
+      "side": 1,
+      "message": "Wrong pin",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 34
+      },
+      "revId": "ac2f41513c0f48e84caac13a2f571f1e9366983a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
