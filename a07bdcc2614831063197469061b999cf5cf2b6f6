@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1838eb91_ac9674a2",
+        "filename": "sound/soc/codecs/rt5663.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2018-04-12T22:12:14Z",
+      "side": 1,
+      "message": "Add bracket here. The statement span across multiple lines",
+      "range": {
+        "startLine": 2915,
+        "startChar": 2,
+        "endLine": 2915,
+        "endChar": 44
+      },
+      "revId": "a07bdcc2614831063197469061b999cf5cf2b6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
