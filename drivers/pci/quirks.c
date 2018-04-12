@@ -3546,9 +3546,52 @@ static int reset_chelsio_generic_dev(struct pci_dev *dev, int probe)
 	return 0;
 }
 
+/*
+ * Some Marvell Wifi devices may utilize FLR for reset/recovery when their
+ * firmware crashes. However, Marvell firmware can have trouble reinitializing
+ * the device correctly after just a single reset, so we instead perform 2
+ * resets, allowing the driver to reinitialize the driver in between.
+ */
+static int reset_marvell_wifi_double_flr(struct pci_dev *dev, int probe)
+{
+	u32 cap;
+	int i;
+
+	pcie_capability_read_dword(dev, PCI_EXP_DEVCAP, &cap);
+	if (!(cap & PCI_EXP_DEVCAP_FLR))
+		return -ENOTTY;
+
+	if (probe)
+		return 0;
+
+	if (!pci_wait_for_pending_transaction(dev))
+		dev_err(&dev->dev,
+			"transaction is not cleared; proceeding with reset anyway\n");
+
+	for (i = 0; i < 2; i++) {
+		/*
+		 * We want to notify any driver in between resets, to give it a
+		 * chance to reload firmware. Without this, the device may not
+		 * come up completely correctly.
+		 */
+		if (i) {
+			pci_dev_restore(dev);
+			pci_dev_save_and_disable(dev);
+		}
+
+		pcie_capability_set_word(dev, PCI_EXP_DEVCTL,
+					 PCI_EXP_DEVCTL_BCR_FLR);
+		msleep(100);
+	}
+
+	return 0;
+}
+
 #define PCI_DEVICE_ID_INTEL_82599_SFP_VF   0x10ed
 #define PCI_DEVICE_ID_INTEL_IVB_M_VGA      0x0156
 #define PCI_DEVICE_ID_INTEL_IVB_M2_VGA     0x0166
+
+#define PCIE_DEVICE_ID_MARVELL_88W8997     0x2b42
 
 static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
 	{ PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82599_SFP_VF,
@@ -3559,6 +3602,10 @@ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
 		reset_ivb_igd },
 	{ PCI_VENDOR_ID_CHELSIO, PCI_ANY_ID,
 		reset_chelsio_generic_dev },
+	{ PCI_VENDOR_ID_MARVELL, PCIE_DEVICE_ID_MARVELL_88W8997,
+		reset_marvell_wifi_double_flr },
+	{ PCI_VENDOR_ID_MARVELL_EXT, PCIE_DEVICE_ID_MARVELL_88W8997,
+		reset_marvell_wifi_double_flr },
 	{ 0 }
 };
 
