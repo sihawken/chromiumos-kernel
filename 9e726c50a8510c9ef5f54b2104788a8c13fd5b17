@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a645325_56e6d09c",
+        "filename": "drivers/soc/qcom/cmd-db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-04-12T20:59:09Z",
+      "side": 1,
+      "message": "Should this live somewhere else, rather than in defineville? Also, I think the value is wrong, shouldn\u0027t the second byte be 0x30? We should probably test this in the latest WIP tree.",
+      "revId": "9e726c50a8510c9ef5f54b2104788a8c13fd5b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5573ae0a_44c5c885",
+        "filename": "drivers/soc/qcom/cmd-db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-04-12T20:59:09Z",
+      "side": 1,
+      "message": "Extra space before loffset.",
+      "revId": "9e726c50a8510c9ef5f54b2104788a8c13fd5b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a77e76_d77e6382",
+        "filename": "drivers/soc/qcom/cmd-db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-04-12T20:59:09Z",
+      "side": 1,
+      "message": "80 characters?",
+      "revId": "9e726c50a8510c9ef5f54b2104788a8c13fd5b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53be657b_d08bca25",
+        "filename": "drivers/soc/qcom/cmd-db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-04-12T20:59:09Z",
+      "side": 1,
+      "message": "checkpatch.pl complains about 80 characters again here.",
+      "revId": "9e726c50a8510c9ef5f54b2104788a8c13fd5b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
