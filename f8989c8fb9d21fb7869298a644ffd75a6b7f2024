@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "40fc0588_105c879b",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1262416
+      },
+      "writtenOn": "2018-04-12T11:34:12Z",
+      "side": 1,
+      "message": "\u003e Ashok,\n\u003e   can you comment on the WMI definitions ? \n\u003e   is is ok to keep them here ?\n\nIt will be moved to wmi.h",
+      "parentUuid": "bc33b1dd_4d66d6b8",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 2
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "269d7392_7f1b6b47",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "I see. how about \"periodic_cfr\" ?",
       "parentUuid": "f27cbd97_6be7a51c",
+      "range": {
+        "startLine": 3587,
+        "startChar": 22,
+        "endLine": 3587,
+        "endChar": 40
+      },
+      "revId": "f8989c8fb9d21fb7869298a644ffd75a6b7f2024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "745a5c9a_d701e637",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1262416
+      },
+      "writtenOn": "2018-04-12T11:34:12Z",
+      "side": 1,
+      "message": "\u003e I see. how about \"periodic_cfr\" ?\n\nits trigger parameter which is going to handle the capture for the all peer. toggling the value will result in start/stop or enable/disable captures. so we need some name along with \"periodic_cfr\" which tells that what this param is doing.just a thought. How about \"periodic_cfr_enable\" .",
+      "parentUuid": "0b9c866f_78a40052",
       "range": {
         "startLine": 3587,
         "startChar": 22,
