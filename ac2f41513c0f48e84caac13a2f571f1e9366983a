@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "38e55102_c8759f42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-04-12T16:58:04Z",
+      "side": 1,
+      "message": "This was actually without console logs.\n\nI considered using one of the regulator delays, but I think non of them is suitable. regulator-enable-ramp-delay is applied after the regulator is enabled, not before, which is what we\u0027d need. There is also off_on_delay, however it takes into account the time when the regulator was last switched off, which doesn\u0027t help us (also it currently isn\u0027t configurable through the DT).\n\nWe could do further hackery involving yet another fake regulator configured as supply that pulls down the pin and has a regulator-enable-ramp-delay, but that would become very ugly and is most likely not really needed.",
+      "parentUuid": "dcbcaaae_da89d4f7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "ac2f41513c0f48e84caac13a2f571f1e9366983a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e42f35f_c94a7327",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 1
