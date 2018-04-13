@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0b8aa25_717d906d",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-13T01:07:11Z",
+      "side": 1,
+      "message": "Using this flag is almost always a bad idea, as its original design was totally racy (for USB). You might be able to get away with this for PCIe, but I\u0027d prefer you pull it out to some place where it\u0027s more clear what exactly you need it for and why it\u0027s not racy.\n\n(Or just remove this entirely if possible.)",
+      "range": {
+        "startLine": 2786,
+        "startChar": 0,
+        "endLine": 2787,
+        "endChar": 9
+      },
+      "revId": "0e95516cfcf07c089e3906fc3e9b58b34be5d3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
