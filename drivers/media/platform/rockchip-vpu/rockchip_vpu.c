@@ -301,6 +301,8 @@ void write_header(u32 value, u32 *buffer, u32 offset, u32 len)
 
 #define IS_VPU_PRIV(x) ((V4L2_CTRL_ID2CLASS(x) == V4L2_CTRL_CLASS_MPEG) && \
 			  V4L2_CTRL_DRIVER_PRIV(x))
+#define IS_CUSTOM_USER_CTRL(x) ((V4L2_CID_CUSTOM_BASE <= (x)) && \
+			  ((x) < V4L2_CID_MPEG_BASE))
 
 int rockchip_vpu_ctrls_setup(struct rockchip_vpu_ctx *ctx,
 			   const struct v4l2_ctrl_ops *ctrl_ops,
@@ -324,7 +326,7 @@ int rockchip_vpu_ctrls_setup(struct rockchip_vpu_ctx *ctx,
 
 	for (i = 0; i < num_ctrls; i++) {
 		if (IS_VPU_PRIV(controls[i].id)
-		    || controls[i].id >= V4L2_CID_CUSTOM_BASE
+		    || IS_CUSTOM_USER_CTRL(controls[i].id)
 		    || controls[i].type == V4L2_CTRL_TYPE_PRIVATE) {
 			memset(&cfg, 0, sizeof(struct v4l2_ctrl_config));
 
