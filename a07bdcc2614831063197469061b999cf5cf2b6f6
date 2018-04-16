@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ddb2d425_c2580c14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-04-16T16:31:16Z",
+      "side": 1,
+      "message": "Can you describe what is going on here better? Why is the jack insertion path changed? Why is the code removed from probe no longer needed?\n\nCan this be posted upstream first? It touches a lot of lines with magic numbers and merge conflicts will be hard to resolve in the future.\n\nThanks,\n\nDylan",
+      "revId": "a07bdcc2614831063197469061b999cf5cf2b6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1838eb91_ac9674a2",
         "filename": "sound/soc/codecs/rt5663.c",
         "patchSetId": 1
