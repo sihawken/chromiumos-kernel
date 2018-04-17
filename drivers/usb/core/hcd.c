@@ -2382,6 +2382,7 @@ void usb_hcd_resume_root_hub (struct usb_hcd *hcd)
 		return;
 	}
 
+	pm_wakeup_event(dev, 0);
 	spin_lock_irqsave (&hcd_root_hub_lock, flags);
 	if (hcd->rh_registered) {
 		set_bit(HCD_FLAG_WAKEUP_PENDING, &hcd->flags);
