@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f21ea05a_8e9be9dd",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-04-17T09:07:53Z",
+      "side": 1,
+      "message": "nit: I think we are no longer putting the (C)",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "a7770825fdaed4891bf7da4eeff9af78ce67ef68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bc7575_cb154554",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-04-17T09:07:53Z",
+      "side": 1,
+      "message": "please check",
+      "range": {
+        "startLine": 6,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "a7770825fdaed4891bf7da4eeff9af78ce67ef68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe673195_bc26474f",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-04-17T09:07:53Z",
+      "side": 1,
+      "message": "while this doesn\u0027t change anything, given it returns 0 on success, should probably be if (ret)",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "a7770825fdaed4891bf7da4eeff9af78ce67ef68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
