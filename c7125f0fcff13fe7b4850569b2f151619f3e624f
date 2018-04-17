@@ -33,6 +33,24 @@
       "revId": "c7125f0fcff13fe7b4850569b2f151619f3e624f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336f35ab_67701535",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1146415
+      },
+      "writtenOn": "2018-04-17T22:40:30Z",
+      "side": 1,
+      "message": "All (2) invocations currently call this with first parent of the device that caused the wake (Can be hub too).  See https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/drivers/usb/host/xhci-ring.c?rcl\u003d5a8db585f0c0300c1aee3288475987c410f9d067\u0026l\u003d1523 for an example invocation. Not sure if that will hold in future.",
+      "parentUuid": "375be9a2_f75a00ca",
+      "revId": "c7125f0fcff13fe7b4850569b2f151619f3e624f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
