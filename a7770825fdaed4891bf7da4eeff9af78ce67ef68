@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "440bf053_dad25a5c",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1207224
+      },
+      "writtenOn": "2018-04-17T09:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f21ea05a_8e9be9dd",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "a7770825fdaed4891bf7da4eeff9af78ce67ef68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87bc7575_cb154554",
         "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1e273c33_45ef8747",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1207224
+      },
+      "writtenOn": "2018-04-17T09:55:19Z",
+      "side": 1,
+      "message": "All files in drivers/platform/chrome seems to be GPLv2 or later, so it\u0027s fine.",
+      "parentUuid": "87bc7575_cb154554",
+      "range": {
+        "startLine": 6,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "a7770825fdaed4891bf7da4eeff9af78ce67ef68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe673195_bc26474f",
         "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a7770825fdaed4891bf7da4eeff9af78ce67ef68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7815acb8_426f01e3",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs_usb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1207224
+      },
+      "writtenOn": "2018-04-17T09:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe673195_bc26474f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "a7770825fdaed4891bf7da4eeff9af78ce67ef68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
