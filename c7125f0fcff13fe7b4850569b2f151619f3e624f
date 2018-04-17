@@ -51,6 +51,23 @@
       "revId": "c7125f0fcff13fe7b4850569b2f151619f3e624f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57adc94a_a6698359",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3451,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2018-04-17T22:48:44Z",
+      "side": 1,
+      "message": "Minor comment style nit.\n\nKernel coding-style guidelines for multi-line comments look like this:\n\n/*\n * This is the preferred style for multi-line\n * comments in the Linux kernel source code.\n * Please use it consistently.\n *\n * Description:  A column of asterisks on the left side,\n * with beginning and ending almost-blank lines.\n */\n\nhttps://www.kernel.org/doc/html/latest/process/coding-style.html#commenting",
+      "revId": "c7125f0fcff13fe7b4850569b2f151619f3e624f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
