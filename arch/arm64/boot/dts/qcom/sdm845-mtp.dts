@@ -7,6 +7,7 @@
 
 /dts-v1/;
 
+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 #include "sdm845.dtsi"
 
 / {
@@ -19,6 +20,13 @@
 
 	chosen {
 		stdout-path = "serial0:115200n8";
+	};
+
+	vph_pwr: vph-pwr-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "vph_pwr";
+		regulator-min-microvolt = <3700000>;
+		regulator-max-microvolt = <3700000>;
 	};
 };
 
@@ -69,6 +77,394 @@
 			pinconf {
 				pins = "gpio4", "gpio5";
 				bias-pull-down;
+			};
+		};
+	};
+
+	rsc@179c0000 {
+		pm8998-rpmh-regulators {
+			compatible = "qcom,pm8998-rpmh-regulators";
+			qcom,pmic-id = "a";
+
+			vdd-s1-supply = <&vph_pwr>;
+			vdd-s2-supply = <&vph_pwr>;
+			vdd-s3-supply = <&vph_pwr>;
+			vdd-s4-supply = <&vph_pwr>;
+			vdd-s5-supply = <&vph_pwr>;
+			vdd-s6-supply = <&vph_pwr>;
+			vdd-s7-supply = <&vph_pwr>;
+			vdd-s8-supply = <&vph_pwr>;
+			vdd-s9-supply = <&vph_pwr>;
+			vdd-s10-supply = <&vph_pwr>;
+			vdd-s11-supply = <&vph_pwr>;
+			vdd-s12-supply = <&vph_pwr>;
+			vdd-s13-supply = <&vph_pwr>;
+			vdd-l1-l27-supply = <&vreg_s7a_1p025>;
+			vdd-l2-l8-l17-supply = <&vreg_s3a_1p35>;
+			vdd-l3-l11-supply = <&vreg_s7a_1p025>;
+			vdd-l4-l5-supply = <&vreg_s7a_1p025>;
+			vdd-l6-supply = <&vph_pwr>;
+			vdd-l7-l12-l14-l15-supply = <&vreg_s5a_2p04>;
+			vdd-l9-supply = <&vreg_bob>;
+			vdd-l10-l23-l25-supply = <&vreg_bob>;
+			vdd-l13-l19-l21-supply = <&vreg_bob>;
+			vdd-l16-l28-supply = <&vreg_bob>;
+			vdd-l18-l22-supply = <&vreg_bob>;
+			vdd-l20-l24-supply = <&vreg_bob>;
+			vdd-l26-supply = <&vreg_s3a_1p35>;
+			/* vin-lvs-1-2-supply = <&vreg_s4a_1p8>; */
+
+			/* TODO: vreg_s1a_0p8: smps1 */
+
+			vreg_s2a_1p125: smps2 {
+				regulator-min-microvolt = <1100000>;
+				regulator-max-microvolt = <1100000>;
+			};
+
+			vreg_s3a_1p35: smps3 {
+				regulator-min-microvolt = <1352000>;
+				regulator-max-microvolt = <1352000>;
+			};
+
+			/* TODO: vreg_s4a_1p8: smps4 */
+
+			vreg_s5a_2p04: smps5 {
+				regulator-min-microvolt = <1904000>;
+				regulator-max-microvolt = <2040000>;
+			};
+
+			/* TODO: vreg_s6a_0p8: smps6 */
+
+			vreg_s7a_1p025: smps7 {
+				regulator-min-microvolt = <900000>;
+				regulator-max-microvolt = <1028000>;
+			};
+
+			/* TODO: vreg_s8a_s9a_0p75_a: smps8 */
+			/* TODO: vreg_s8a_s9a_0p75_b: smps9 */
+			/* TODO: vreg_s10a_s11a_s12a_0p75_a: smps10 */
+			/* TODO: vreg_s10a_s11a_s12a_0p75_b: smps11 */
+			/* TODO: vreg_s10a_s11a_s12a_0p75_c: smps12 */
+			/* TODO: vreg_s13a_0p75: smps13 */
+
+			/* TODO: why is this status disabled? */
+			vreg_l1a_0p875: ldo1 {
+				status = "disabled";
+				regulator-min-microvolt = <880000>;
+				regulator-max-microvolt = <880000>;
+				qcom,regulator-initial-voltage = <880000>;
+				qcom,headroom-voltage = <100000>;
+				regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l2a_1p2: ldo2 {
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <30000 500000>;
+				regulator-always-on;
+			};
+
+			vreg_l3a_1p0: ldo3 {
+				regulator-min-microvolt = <1000000>;
+				regulator-max-microvolt = <1000000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			/* TODO: vreg_l4a_0p8: ldo4 */
+
+			vreg_l5a_0p8: ldo5 {
+				regulator-min-microvolt = <800000>;
+				regulator-max-microvolt = <800000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l6a_1p8: ldo6 {
+				regulator-min-microvolt = <1856000>;
+				regulator-max-microvolt = <1856000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l7a_1p8: ldo7 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l8a_1p2: ldo8 {
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1248000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l9a_1p8: ldo9 {
+				regulator-min-microvolt = <1704000>;
+				regulator-max-microvolt = <2928000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l10a_1p8: ldo10 {
+				regulator-min-microvolt = <1704000>;
+				regulator-max-microvolt = <2928000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l11a_1p0: ldo11 {
+				regulator-min-microvolt = <1000000>;
+				regulator-max-microvolt = <1048000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l12a_1p8: ldo12 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l13a_2p95: ldo13 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			/* TODO: why is this status disabled? */
+			vreg_l14a_1p88: ldo14 {
+				status = "disabled";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1880000>;
+				qcom,regulator-initial-voltage = <1800000>;
+				regulator-initial-mode = <RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l15a_1p8: ldo15 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l16a_2p7: ldo16 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2704000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l17a_1p3: ldo17 {
+				regulator-min-microvolt = <1304000>;
+				regulator-max-microvolt = <1304000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l18a_2p7: ldo18 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l19a_3p0: ldo19 {
+				regulator-min-microvolt = <2856000>;
+				regulator-max-microvolt = <3104000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_l20a_2p95: ldo20 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l21a_2p95: ldo21 {
+				regulator-min-microvolt = <2704000>;
+				regulator-max-microvolt = <2960000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l22a_2p85: ldo22 {
+				regulator-min-microvolt = <2864000>;
+				regulator-max-microvolt = <3312000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l23a_3p3: ldo23 {
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3312000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l24a_3p075: ldo24 {
+				regulator-min-microvolt = <3088000>;
+				regulator-max-microvolt = <3088000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			vreg_l25a_3p3: ldo25 {
+				regulator-min-microvolt = <3000000>;
+				regulator-max-microvolt = <3312000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <10000 500000>;
+			};
+
+			/* TODO: why is this status disabled? */
+			vreg_l26a_1p2: ldo26 {
+				status = "disabled";
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+				qcom,regulator-initial-voltage = <1200000>;
+				regulator-initial-mode = <RPMH_REGULATOR_MODE_LPM>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			/* TODO: vreg_l27a_0p75: ldo27 */
+
+			vreg_l28a_3p0: ldo28 {
+				regulator-min-microvolt = <2856000>;
+				regulator-max-microvolt = <3008000>;
+				regulator-allow-set-load;
+				qcom,allowed-drms-modes =
+					<RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_HPM>;
+				qcom,drms-mode-threshold-currents = <1 500000>;
+			};
+
+			vreg_lvs1a_1p8: lvs1 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+			};
+
+			vreg_lvs2a_1p8: lvs2 {
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+			};
+		};
+
+		pmi8998-rpmh-regulators {
+			compatible = "qcom,pmi8998-rpmh-regulators";
+			qcom,pmic-id = "b";
+
+			vdd-bob-supply = <&vph_pwr>;
+
+			/* TODO: why is this status disabled? */
+			vreg_bob: bob {
+				status = "disabled";
+				regulator-min-microvolt = <3312000>;
+				regulator-max-microvolt = <3600000>;
+				qcom,regulator-initial-voltage = <3312000>;
+				regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
+				regulator-allow-bypass;
+			};
+		};
+
+		pm8005-rpmh-regulators {
+			compatible = "qcom,pm8005-rpmh-regulators";
+			qcom,pmic-id = "c";
+
+			/* TODO: vreg_s1c_s4c_0p75_a: smps1 */
+			/* TODO: vreg_s2c_0p75: smps2 */
+			/* TODO: vreg_s1c_s4c_0p75_b: smps4 */
+
+			vreg_s3c_0p6: smps3 {
+				regulator-min-microvolt = <600000>;
+				regulator-max-microvolt = <600000>;
+				qcom,regulator-initial-voltage = <600000>;
 			};
 		};
 	};
