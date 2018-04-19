@@ -112,6 +112,14 @@
 			wakeup-source;
 		};
 	};
+
+	gpio-restart {
+		compatible = "gpio-restart";
+		gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_rst_req>;
+		priority = <200>;
+	};
 };
 
 &apps_rsc {
@@ -784,6 +792,18 @@
 /* PINCTRL - board-specific pinctrl */
 
 &tlmm {
+	ap_rst_req: ap-rst-req {
+		pinmux {
+			pins = "gpio116";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio116";
+			bias-disable;
+		};
+	};
+
 	ec_ap_int_l: ec-ap-int-l {
 		pinmux {
 		       pins = "gpio122";
