@@ -109,6 +109,10 @@
 		pinctrl-0 = <&ap_rst_req>;
 		priority = <200>;
 	};
+
+	i2c-bb {
+		status = "ok";
+	};
 };
 
 &soc {
@@ -275,6 +279,14 @@
 		ap_rst_req: ap-rst-req {
 			pins = "gpio116";
 			bias-disable;
+		};
+
+		qup-i2c3-default {
+			pinconf {
+				pins = "gpio41", "gpio42";
+				drive-strength = <2>;
+				bias-disable;
+			};
 		};
 
 		qup-uart2-default {
@@ -855,3 +867,8 @@
 		};
 	};
 };
+
+&i2c3 {
+	status = "disabled";
+};
+
