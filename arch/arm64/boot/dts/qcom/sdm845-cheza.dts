@@ -38,6 +38,9 @@
 		priority = <200>;
 	};
 
+	i2c-bb {
+		status = "ok";
+	};
 };
 
 &soc {
@@ -206,6 +209,14 @@
 			bias-disable;
 		};
 
+		qup-i2c3-default {
+			pinconf {
+				pins = "gpio41", "gpio42";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+
 		qup-uart2-default {
 			pinconf-tx {
 				pins = "gpio4";
@@ -228,3 +239,8 @@
 		};
 	};
 };
+
+&i2c3 {
+	status = "disabled";
+};
+
