@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2017, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
  */
 
 #include <linux/clk.h>
@@ -314,6 +314,10 @@ static void qusb2_phy_set_tune2_param(struct qusb2_phy *qphy)
 	struct device *dev = &qphy->phy->dev;
 	const struct qusb2_phy_cfg *cfg = qphy->cfg;
 	u8 *val;
+
+	/* efuse register is optional */
+	if (!qphy->cell)
+		return;
 
 	/*
 	 * Read efuse register having TUNE2/1 parameter's high nibble.
