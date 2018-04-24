@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bed060f_12deb459",
+        "filename": "drivers/clk/x86/clk-st.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-24T05:03:46Z",
+      "side": 1,
+      "message": "can you just leave these all as NULL?",
+      "range": {
+        "startLine": 56,
+        "startChar": 35,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "66bd01a69b21c1d29f3e64ba14eadc66cfede26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c74671c6_44184ae0",
+        "filename": "drivers/clk/x86/clk-st.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-24T05:03:46Z",
+      "side": 1,
+      "message": "Hmm, why not just:\n  clk_register_clkdev(clk_oscout1, \"oscout1\", NULL);",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "66bd01a69b21c1d29f3e64ba14eadc66cfede26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a18cb7a_44878ddc",
+        "filename": "include/linux/platform_data/clk-st.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-24T05:03:46Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "66bd01a69b21c1d29f3e64ba14eadc66cfede26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "184dcc60_d1b14154",
+        "filename": "include/linux/platform_data/clk-st.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-24T05:03:46Z",
+      "side": 1,
+      "message": "Not defined?",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "66bd01a69b21c1d29f3e64ba14eadc66cfede26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
