@@ -148,6 +148,32 @@
 			};
 		};
 
+		sn65dsi86_active: sn65dsi86_active {
+			mux {
+				pins = "gpio43", "gpio102", "gpio37", "gpio9";
+				function = "gpio";
+			};
+
+			config {
+			       pins = "gpio43", "gpio102", "gpio37", "gpio9";
+			       bias-disable = <0>; /* no pull */
+			       drive-strength = <8>;
+			};
+		};
+
+		sn65dsi86_suspend: sn65dsi86_suspend {
+			mux {
+				pins = "gpio43", "gpio102", "gpio37", "gpio9";
+				function = "gpio";
+			};
+
+			config {
+			       pins = "gpio43", "gpio102", "gpio37", "gpio9";
+				bias-pull-down;
+				drive-strength = <2>;
+			};
+		};
+
 		dpu_dp_usbplug_cc_active: dpu_dp_usbplug_cc_active {
 			mux {
 				pins = "gpio38";
