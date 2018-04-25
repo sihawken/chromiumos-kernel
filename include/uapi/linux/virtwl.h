@@ -19,6 +19,8 @@ enum virtwl_ioctl_new_type {
 	VIRTWL_IOCTL_NEW_PIPE_READ,
 	/* create a new virtwl pipe that is writable via the returned fd */
 	VIRTWL_IOCTL_NEW_PIPE_WRITE,
+	/* create a new virtwl dmabuf that is writable via the returned fd */
+	VIRTWL_IOCTL_NEW_DMABUF,
 };
 
 struct virtwl_ioctl_new {
@@ -26,6 +28,11 @@ struct virtwl_ioctl_new {
 	int fd; /* return fd */
 	__u32 flags; /* currently always 0 */
 	__u32 size; /* size of allocation if type == VIRTWL_IOCTL_NEW_ALLOC */
+	__u32 width; /* width in pixels if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 height; /* height in pixels if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 format; /* format if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 stride[3]; /* return strides if type == VIRTWL_IOCTL_NEW_DMABUF */
+	__u32 offset[3]; /* return offsets if type == VIRTWL_IOCTL_NEW_DMABUF */
 };
 
 struct virtwl_ioctl_txn {
