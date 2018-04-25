@@ -149,6 +149,7 @@ static void rt5514_enable_dsp_prepare(struct rt5514_priv *rt5514)
 static bool rt5514_volatile_register(struct device *dev, unsigned int reg)
 {
 	switch (reg) {
+	case RT5514_DUMMY:
 	case RT5514_VAD_CTRL2:
 	case RT5514_VAD_CTRL6:
 	case RT5514_VENDOR_ID1:
@@ -163,6 +164,7 @@ static bool rt5514_volatile_register(struct device *dev, unsigned int reg)
 static bool rt5514_readable_register(struct device *dev, unsigned int reg)
 {
 	switch (reg) {
+	case RT5514_DUMMY:
 	case RT5514_RESET:
 	case RT5514_PWR_ANA1:
 	case RT5514_PWR_ANA2:
@@ -221,6 +223,7 @@ static bool rt5514_i2c_readable_register(struct device *dev,
 	unsigned int reg)
 {
 	switch (reg) {
+	case RT5514_DSP_MAPPING | RT5514_DUMMY:
 	case RT5514_DSP_MAPPING | RT5514_RESET:
 	case RT5514_DSP_MAPPING | RT5514_PWR_ANA1:
 	case RT5514_DSP_MAPPING | RT5514_PWR_ANA2:
@@ -448,8 +451,6 @@ static int rt5514_dsp_voice_wake_up_put(struct snd_kcontrol *kcontrol,
 					0xe0220042);
 			}
 			msleep(20);
-			regmap_write(rt5514->i2c_regmap, 0x18001028,
-				0x000000ff);
 			regmap_write(rt5514->i2c_regmap, 0x18002020,
 				0x50b40065);
 			regmap_write(rt5514->i2c_regmap, 0x180020d0,
