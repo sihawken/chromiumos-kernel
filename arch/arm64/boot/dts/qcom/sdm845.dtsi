@@ -329,7 +329,7 @@
 		#size-cells = <0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&i2c3_bb>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	spi-bb-ec {
@@ -725,6 +725,32 @@
 				pinmux {
 					function = "gpio";
 					pins = "gpio4", "gpio5";
+				};
+			};
+
+			sn65dsi86_active: sn65dsi86_active {
+				mux {
+					pins = "gpio43", "gpio102", "gpio37", "gpio9";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio43", "gpio102", "gpio37", "gpio9";
+					bias-pull-down;
+					drive-strength = <8>;
+				};
+			};
+
+			sn65dsi86_suspend: sn65dsi86_suspend {
+				mux {
+					pins = "gpio43", "gpio102", "gpio37", "gpio9";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio43", "gpio102", "gpio37", "gpio9";
+					bias-pull-down;
+					drive-strength = <2>;
 				};
 			};
 
