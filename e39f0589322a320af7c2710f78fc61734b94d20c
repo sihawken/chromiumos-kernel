@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "593edbc7_a6f74517",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-04-26T03:00:47Z",
+      "side": 1,
+      "message": "nit: No dot here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 60,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "e39f0589322a320af7c2710f78fc61734b94d20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6db7236_c6375c1e",
+        "filename": "drivers/media/platform/rockchip/isp1/isp_params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-04-26T03:00:47Z",
+      "side": 1,
+      "message": "nit: Could rewrite into\n\n\tu32 filt_mode;\n\n\t/* ... */\n\n\tfilt_mode \u003d rkisp1_ioread32(params_vdev, CIF_ISP_FILT_MODE);\n\tfilt_mode \u0026\u003d CIF_ISP_FLT_ENA;\n\tif (arg-\u003emode)\n\t\tfilt_mode |\u003d CIF_ISP_FLT_MODE_DNR;\n\tfilt_mode |\u003d CIF_ISP_FLT_CHROMA_V_MODE(arg-\u003echr_v_mode) |\n\t\t     CIF_ISP_FLT_CHROMA_H_MODE(arg-\u003echr_h_mode) |\n\t\t     CIF_ISP_FLT_GREEN_STAGE1(arg-\u003egrn_stage1;\n\trkisp1_iowrite32(params_vdev, filt_mode, CIF_ISP_FILT_MODE);",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 23
+      },
+      "revId": "e39f0589322a320af7c2710f78fc61734b94d20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
