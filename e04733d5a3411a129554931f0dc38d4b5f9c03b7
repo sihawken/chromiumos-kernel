@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "04c75422_0f273519",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-04-27T16:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331cdf1f_c13fc346",
+      "range": {
+        "startLine": 11,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "e04733d5a3411a129554931f0dc38d4b5f9c03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b367eb0_7b43532d",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "That connector is DNS...",
       "parentUuid": "a5fe5745_9caa1cf6",
+      "range": {
+        "startLine": 674,
+        "startChar": 1,
+        "endLine": 674,
+        "endChar": 15
+      },
+      "revId": "e04733d5a3411a129554931f0dc38d4b5f9c03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc75607_06ae1adc",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-04-27T16:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987ebf27_2266c035",
       "range": {
         "startLine": 674,
         "startChar": 1,
