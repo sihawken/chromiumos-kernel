@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "02fc56ae_fc8844b3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-04-27T01:08:26Z",
+      "side": 1,
+      "message": "check with Walliam, that\u0027s fine only disable ehci and leave ohci enable. But do you really want to put this in *.dtsi, why put it into *.dts, in case other tablet project will reuse this dtsi, and use some usb2.0 device.",
+      "parentUuid": "2b367eb0_7b43532d",
+      "range": {
+        "startLine": 670,
+        "startChar": 1,
+        "endLine": 670,
+        "endChar": 15
+      },
+      "revId": "e04733d5a3411a129554931f0dc38d4b5f9c03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "987ebf27_2266c035",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2018-04-26T19:25:41Z",
       "side": 1,
       "message": "Technically, \u0027_\u0027 and \u00272\u0027 come alphabetically before \u0027d\u0027 (when comparing \u0027usbdrd*\u0027 to \u0027usb_host*\u0027 and \u0027u2phy*\u0027). So all of this should move up a bit I think.",
+      "range": {
+        "startLine": 674,
+        "startChar": 1,
+        "endLine": 674,
+        "endChar": 15
+      },
+      "revId": "e04733d5a3411a129554931f0dc38d4b5f9c03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5fe5745_9caa1cf6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-04-27T01:08:26Z",
+      "side": 1,
+      "message": "check the schematic, usb1 connect to usb_expansion connector, can we confirm that we do not use it in future.",
+      "parentUuid": "987ebf27_2266c035",
       "range": {
         "startLine": 674,
         "startChar": 1,
