@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3d88d2e6_6e9a02a1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-27T01:19:37Z",
+      "side": 1,
+      "message": "Thanks for the confirmation.\n\n-scarlet.dtsi is just Scarlet and Rainier for now. If we\u0027re opening up significant variations to this, we could restructure in the future. But it would be needless copy and paste to put this into these:\n\nrk3399-gru-scarlet-r0.dts\nrk3399-gru-scarlet-r3-sku7.dts\nrk3399-gru-rainier-r0.dts\n\nAnd anyway, changing BT to \u003e\u003dUSB2.0 would require changing the Wifi/BT module, which would likely mean other significant changes too.",
+      "parentUuid": "02fc56ae_fc8844b3",
+      "range": {
+        "startLine": 670,
+        "startChar": 1,
+        "endLine": 670,
+        "endChar": 15
+      },
+      "revId": "e04733d5a3411a129554931f0dc38d4b5f9c03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "987ebf27_2266c035",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
         "patchSetId": 1
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "check the schematic, usb1 connect to usb_expansion connector, can we confirm that we do not use it in future.",
       "parentUuid": "987ebf27_2266c035",
+      "range": {
+        "startLine": 674,
+        "startChar": 1,
+        "endLine": 674,
+        "endChar": 15
+      },
+      "revId": "e04733d5a3411a129554931f0dc38d4b5f9c03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a0c845_04cdce88",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-27T01:19:37Z",
+      "side": 1,
+      "message": "That connector is DNS...",
+      "parentUuid": "a5fe5745_9caa1cf6",
       "range": {
         "startLine": 674,
         "startChar": 1,
