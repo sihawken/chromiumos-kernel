@@ -69,6 +69,30 @@
       "revId": "0fd36fd2100ae404c3ecc0fb1cd9cf5e348f60af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e58cd6_12173d0e",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2018-04-28T08:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3ad279b_df1f9891",
+      "range": {
+        "startLine": 786,
+        "startChar": 30,
+        "endLine": 786,
+        "endChar": 46
+      },
+      "revId": "0fd36fd2100ae404c3ecc0fb1cd9cf5e348f60af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
