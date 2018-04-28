@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8069cbac_562db694",
+        "filename": "sound/soc/intel/skylake/skl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2018-04-28T02:00:36Z",
+      "side": 1,
+      "message": "This entry should go as a separate patch..\nI understand the patch-set is temporary but once we have the upstream commits for these, we can just update and get it merged.",
+      "range": {
+        "startLine": 1031,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 0
+      },
+      "revId": "b8ad6152123111f8eb7e588f7f17ae5f05b9f594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
