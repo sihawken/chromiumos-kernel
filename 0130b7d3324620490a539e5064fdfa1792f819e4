@@ -16,6 +16,24 @@
       "revId": "0130b7d3324620490a539e5064fdfa1792f819e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe8731e_3f98e97a",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-04-30T19:53:25Z",
+      "side": 1,
+      "message": "* Is this somehow different from every other serial driver running at 115200?\n* This seems like an inconsistent and non-obvious way to solve the problem.  You\u0027re saying \"people make the log buffer too big, so let\u0027s sometimes and semi-randomly pretend that the log buffer is smaller than it is\".  Why not just make the log buffer smaller?",
+      "parentUuid": "2d770d03_6bfc0bf6",
+      "revId": "0130b7d3324620490a539e5064fdfa1792f819e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
