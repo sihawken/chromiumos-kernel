@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d770d03_6bfc0bf6",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1261388
+      },
+      "writtenOn": "2018-04-30T18:55:18Z",
+      "side": 1,
+      "message": "Updating the tail regularly frees up the space. But it also introduces a different sort of problem. If the log buffer size is really large(\u003e 128 KB), then draining that completely takes at least 11 s at the baud rate of 115200. If the tail is updated regularly, then the buffer gets constantly replenished with the data. Hence the driver will not yield the CPU for at least 11 s. \n\nThe higher the log buffer size, more time it takes to drain. The main reason the code is in current form is to put some form of flow control between the driver and the console log buffer so that the driver yields the CPU once in a while.\n\nI understand the problem due to flush operation. If the framework has some notification to the driver that the buffer got flushed, then the driver can reset its state and avoid that underflow problem.",
+      "revId": "0130b7d3324620490a539e5064fdfa1792f819e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
