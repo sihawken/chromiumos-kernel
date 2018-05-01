@@ -22,6 +22,30 @@
       "revId": "3449a70b4a136ce52929bc1d96e9c083fe8c4f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d2f0134_356adfae",
+        "filename": "drivers/iio/counter/cros_ec_sensors_sync.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-01T19:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71129799_ca296296",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "3449a70b4a136ce52929bc1d96e9c083fe8c4f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
