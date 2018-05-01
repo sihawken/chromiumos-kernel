@@ -77,7 +77,7 @@ struct rpmh_vreg_hw_data {
 /**
  * struct rpmh_vreg - individual rpmh regulator data structure encapsulating a
  *		single regulator device
- * @rpmh_client:		Handle used for rpmh communications
+ * @dev:			Pointer to our device
  * @addr:			Base address of the regulator resource within
  *				an RPMh accelerator
  * @rdesc:			Regulator descriptor
@@ -107,7 +107,7 @@ struct rpmh_vreg_hw_data {
  *				only used by BOB rpmh-regulator resources.
  */
 struct rpmh_vreg {
-	struct rpmh_client		*rpmh_client;
+	struct device			*dev;
 	u32				addr;
 	struct regulator_desc		rdesc;
 	const struct rpmh_vreg_hw_data	*hw_data;
@@ -158,11 +158,10 @@ static int rpmh_regulator_send_request(struct rpmh_vreg *vreg,
 	int ret;
 
 	if (wait_for_ack || vreg->always_wait_for_ack)
-		ret = rpmh_write(vreg->rpmh_client,
-				RPMH_ACTIVE_ONLY_STATE, cmd, count);
+		ret = rpmh_write(vreg->dev, RPMH_ACTIVE_ONLY_STATE, cmd, count);
 	else
-		ret = rpmh_write_async(vreg->rpmh_client,
-				RPMH_ACTIVE_ONLY_STATE, cmd, count);
+		ret = rpmh_write_async(vreg->dev, RPMH_ACTIVE_ONLY_STATE, cmd,
+				       count);
 
 	return ret;
 }
@@ -816,7 +815,6 @@ static int rpmh_regulator_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	const struct rpmh_vreg_init_data *vreg_data;
-	struct rpmh_client *rpmh_client;
 	struct device_node *node;
 	struct rpmh_vreg *vreg;
 	const char *pmic_id;
@@ -839,42 +837,22 @@ static int rpmh_regulator_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	rpmh_client = rpmh_get_client(pdev);
-	if (IS_ERR(rpmh_client))
-		return PTR_ERR(rpmh_client);
-	platform_set_drvdata(pdev, rpmh_client);
-
 	for_each_available_child_of_node(dev->of_node, node) {
 		vreg = devm_kzalloc(dev, sizeof(*vreg), GFP_KERNEL);
 		if (!vreg) {
-			ret = -ENOMEM;
 			of_node_put(node);
-			goto cleanup;
+			return -ENOMEM;
 		}
 
-		vreg->rpmh_client = rpmh_client;
+		vreg->dev = &pdev->dev;
 
 		ret = rpmh_regulator_init_vreg(vreg, dev, node, pmic_id,
 						vreg_data);
 		if (ret < 0) {
 			of_node_put(node);
-			goto cleanup;
+			return ret;
 		}
 	}
-
-	return 0;
-
-cleanup:
-	rpmh_release(rpmh_client);
-
-	return ret;
-}
-
-static int rpmh_regulator_remove(struct platform_device *pdev)
-{
-	struct rpmh_client *rpmh_client = platform_get_drvdata(pdev);
-
-	rpmh_release(rpmh_client);
 
 	return 0;
 }
@@ -902,7 +880,6 @@ static struct platform_driver rpmh_regulator_driver = {
 		.of_match_table	= of_match_ptr(rpmh_regulator_match_table),
 	},
 	.probe		= rpmh_regulator_probe,
-	.remove		= rpmh_regulator_remove,
 };
 module_platform_driver(rpmh_regulator_driver);
 
