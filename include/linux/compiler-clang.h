@@ -21,3 +21,8 @@
 #ifdef __noretpoline
 #undef __noretpoline
 #endif
+
+#ifdef __nostackprotector
+#undef __nostackprotector
+#endif
+#define __nostackprotector __attribute__((no_stack_protector))
