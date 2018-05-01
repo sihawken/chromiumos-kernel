@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "81c57050_a431bf7d",
+        "filename": "drivers/clk/x86/clk-st.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1110286
+      },
+      "writtenOn": "2018-05-01T07:15:55Z",
+      "side": 1,
+      "message": "I think there is potential that some other driver wants to touch the same registers, as they hold bits for SATA and USB clocks too. Serialization of MMIO register read-modify-write ops is missing as lock\u003d\u003dNULL here?",
+      "revId": "66bd01a69b21c1d29f3e64ba14eadc66cfede26c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c74671c6_44184ae0",
         "filename": "drivers/clk/x86/clk-st.c",
         "patchSetId": 2
