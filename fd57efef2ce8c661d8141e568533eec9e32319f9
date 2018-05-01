@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2618c68_273eae7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "firmware",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35dd4bdd_e433c60f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "no need to call the hardware design \"poor\", please drop this word.",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ebc2a9_c9cc3dc8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "use phy_get_drvdata()",
+      "range": {
+        "startLine": 752,
+        "startChar": 31,
+        "endLine": 752,
+        "endChar": 57
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9023caa_47347611",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "This comment isn\u0027t needed (same as below).",
+      "range": {
+        "startLine": 786,
+        "startChar": 2,
+        "endLine": 786,
+        "endChar": 50
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad558ffa_3a1eef07",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "SPDX License, please",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5685517_6c940bbf",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "same comment re: phy_get_drvdata",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6073ae_09246dbf",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "This can be simplified to:\n\nuint8_t pattern \u003d dp_train_pat \u0026 DP_TRAINING_PATTERN_MASK;\n\n...\n\nif (pattern !\u003d DP_TRAINING_PATTERN_DISABLE) {\n\tglobal_config |\u003d NO_VIDEO;\n\tphy_config |\u003d DP_TX_PHY_TRAINING_ENABLE(1) |\n\t\t      DP_TX_PHY_SCRAMBLER_BYPASS(1) |\n\t\t      DP_TX_PHY_TRAINING_PATTERN(pattern);\n}\n\nwhere DP_TX_PHY_TRAINING_PATTERN is defined in cdn-dp-reg as:\n\n#define DP_TX_PHY_TRAINING_PATTERN(x) (x \u003c\u003c 1)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eecf9ab3_26456169",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "ret isn\u0027t checked here.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 4
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bb5d0e_b37bcb7e",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "This isn\u0027t a useful error message. You should at least print the return.\n\nOverall, I really don\u0027t like the pattern of using a label to avoid log messages. It\u0027s much more useful to have descriptive log messages at the point of failure. ie: if I see \"failed to set pattern (errno)\" in the logs, I have no idea which step of the above function failed. If instead, you print a message for each possible failure and I see \"Failed to set global config (errno)\", I know exactly what failed.\n\nSo for this patch, and the previous ones, please drop the labels and log/return directly when failure is encountered.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf1042a_d3b27f30",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "This isn\u0027t needed, just use VOLTAGE_LEVEL_2 directly.",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08622cfe_6a58ea8a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "v \u003d max(v, drm_dp_get_adjust_request_voltage(link_status, i));\np \u003d max(p, drm_dp_get_adjust_request_pre_emphasis(link_status, i));",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 14
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8376aee0_d8e7f679",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "extra line",
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d13b4330_27400115",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "This name is too generic. Consider cdn_dp_select_chaneq_pattern()",
+      "range": {
+        "startLine": 153,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 38
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ba1347_fbe55681",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "Almost all of this is copied directly from the intel driver. You should move them into drm_dp_helper so they can be shared.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 1
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5a9e58_f85e1e5e",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-link-training.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "If either of the 2 steps above fail, you\u0027re overwriting the failure here and returning success.",
+      "range": {
+        "startLine": 405,
+        "startChar": 1,
+        "endLine": 405,
+        "endChar": 7
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602d7a12_944ab2e9",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "This isn\u0027t used anywhere.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 1
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff70e11_54f38820",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "Oh my. This fix should go back in the other patch where it\u0027s introduced!",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 21
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650e7165_e8f97fc3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "Change this to:\n\n  DP firmware uses fixed phy config values to do training, but some\n  boards need to adjust these values to fit for their unique hardware\n  design. So if the phy is using custom config values, do software\n  link training instead of relying on firmware.",
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef738553_332715a9",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-05-01T18:08:16Z",
+      "side": 1,
+      "message": "out just returns ret, so just return directly instead of the label. Same comment for the 2 cases below.",
+      "range": {
+        "startLine": 643,
+        "startChar": 3,
+        "endLine": 643,
+        "endChar": 12
+      },
+      "revId": "fd57efef2ce8c661d8141e568533eec9e32319f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
