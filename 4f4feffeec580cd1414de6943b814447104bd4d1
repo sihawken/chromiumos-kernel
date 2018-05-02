@@ -1,0 +1,928 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f915ad64_afd67495",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Generally this kind of name macros are not liked too much in the kernel. Considering that this is only used twice and both usages are close to each other, I\u0027d just inline this.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305dd01b_41297492",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "It looks like the registers, not fields, are big-endian, so we should make ak7375_i2c_write() handle the conversion. Please refer to imx258_write_reg() in https://patchwork.linuxtv.org/patch/48736/ for an example implementation of write accessor with variable length support.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94d269b_cd26b7d1",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Some functions in this file use \"rval\" and some \"ret\". IMHO consistent \"ret\", which is the common name in the kernel, would look better.",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 9
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bdcb9c8_80b79230",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: The common convention in the kernel is:\n\n  if (!ak7375_dev)",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135ef231_acc6e350",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Line longer than 80 characters. The common convention is to break after the string, so please break the line here.",
+      "range": {
+        "startLine": 203,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 45
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b11ff5cd_c73cc766",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Line longer than 80 cols.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff30fee_dde5de9d",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Could simply return 0.",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c7345a_51c7385f",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Duplicate space.",
+      "range": {
+        "startLine": 221,
+        "startChar": 10,
+        "endLine": 221,
+        "endChar": 12
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1883be_4eb5ea8f",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Could it be just [val \u003c\u003d ak7375_dev-\u003ecurrent_val]?",
+      "range": {
+        "startLine": 236,
+        "startChar": 6,
+        "endLine": 236,
+        "endChar": 59
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c556fa_52572b83",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0f9511_a15c8a75",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "I think this should be also surrounded with #ifdef CONFIG_OF.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2927c3f1_e5c9daab",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "This should match the \"vendor,model\" pattern, so probably \"asahi-kasei,ak7375\". Also, if we\u0027re adding OF bindings, we need to add respective documentation file to Documentation/devicetree/bindings/media/i2c/ too.\n\nOn the other hand, I don\u0027t see OF case being properly handled here, because it would probably need some explicit reset/power control in the driver. If we\u0027re not going to add such code, we should probably also skip the OF bindings.",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 264,
+        "endChar": 24
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2e1182_dcea2d89",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Typically nothing or just a comment (/* Sentinel */) would be here.",
+      "range": {
+        "startLine": 265,
+        "startChar": 3,
+        "endLine": 265,
+        "endChar": 5
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f019b22e_a75b4bee",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "This should be wrapped by of_match_ptr().",
+      "range": {
+        "startLine": 279,
+        "startChar": 20,
+        "endLine": 279,
+        "endChar": 35
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceeabc8f_cec26260",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae404499_22b0ade3",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "These two are defined to completely different values in upstream kernel. We should agree on one and backport to Chrome OS kernel, if missing.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea2f9173_833fecb5",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "8 bits is 1 byte and 16 bits are 2 bytes. No need to define it.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d270f2ba_4ae18e37",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "CodingStyle: Need spaces inside of braces.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2a0b98_a3fe7384",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "static const",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c065978c_1a93bb2b",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Move before static data.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e17c4e_664fff2a",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Serialized access to what? :)",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1861d642_c676ee83",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Please use a static inline with proper type checking.\n\nAlso move before static data, together with the struct.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d61e3c_4a0ac766",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "static const",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4edb631b_e3eaf993",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: How about arranging |codes| as a 2x2 array indexed by hflip and vflip values? IMHO it would be easier to read.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809e2add_e86696d9",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Please rewrite these as per the imx258 driver recently fixed up by Andy (et al):\nhttps://patchwork.linuxtv.org/patch/48736/",
+      "range": {
+        "startLine": 1740,
+        "startChar": 0,
+        "endLine": 1830,
+        "endChar": 1
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d544c34a_bc4f33b1",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Could just wrap the whole right side to next line.",
+      "range": {
+        "startLine": 1836,
+        "startChar": 38,
+        "endLine": 1838,
+        "endChar": 12
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a086e82_91dfcdf9",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Any relation of this comment to the mutex_unlock() below? :)",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e970b6a_b930388f",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "This can be just folded into respective switch cases directly.",
+      "range": {
+        "startLine": 1854,
+        "startChar": 0,
+        "endLine": 1864,
+        "endChar": 1
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3816c0ee_8342e388",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "We need to skip only in case of 0. The negative case happens only if runtime PM is not compiled in, so power is always on.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63452d2_30b6cf23",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "This only masks any places where assignment was missed. Please assign explicitly whenever the real result is known.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "198279ac_574be597",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "We need to set ret to -EINVAL here.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64257397_fc678421",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "There is a generic helper for this now. Please check imx258_set_pad_format() in https://patchwork.linuxtv.org/patch/48736/ .",
+      "range": {
+        "startLine": 2014,
+        "startChar": 0,
+        "endLine": 2046,
+        "endChar": 0
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96893bde_d017a961",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Do we need to implement this, if the number is always 0?",
+      "range": {
+        "startLine": 2098,
+        "startChar": 0,
+        "endLine": 2103,
+        "endChar": 1
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d779cac4_0fbe5052",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "This mutex seems to be used for operations other than controls as well. I\u0027d move init and destroy to driver probe and remove respectively.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ddcf32_cd074741",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Need to check for NULL here. Please refer to respective function in https://patchwork.linuxtv.org/patch/48736/ for the preferred way of handling errors here.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40fa5609_6f89b285",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d1549a_0cf6fe28",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9313d4a_cf886144",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "We should print an error message here.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8767fa_79e75d06",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "I believe we agreed on following sequence (without comment) eventually:\n\n\tpm_runtime_set_active(\u0026client-\u003edev);\n\tpm_runtime_enable(\u0026client-\u003edev);\n\tpm_runtime_idle(\u0026client-\u003edev);",
+      "range": {
+        "startLine": 2418,
+        "startChar": 0,
+        "endLine": 2425,
+        "endChar": 30
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357158fe_af5c17b2",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2434,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "We should have already printed an error message before we jumped here.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b3d714_f13f7b61",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "This is something we ended up in latest version of https://patchwork.linuxtv.org/patch/48736/\n\n\tpm_runtime_disable(\u0026client-\u003edev);\n\tpm_runtime_set_suspended(\u0026client-\u003edev);",
+      "range": {
+        "startLine": 2448,
+        "startChar": 0,
+        "endLine": 2455,
+        "endChar": 37
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "523e3619_33c2e9df",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Missing spaces inside the braces.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bd54e8_67819927",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741a0047_343aec68",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Missing spaces inside the braces.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18ce483_6086a306",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5278971_82e63d1d",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Why is this commented out?",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388fafa6_5d3c9098",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2491,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19af64df_1381905b",
+        "filename": "drivers/media/i2c/imx355.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-05-02T08:03:17Z",
+      "side": 1,
+      "message": "Looks like the same comments as for imx319.c apply here as well.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
