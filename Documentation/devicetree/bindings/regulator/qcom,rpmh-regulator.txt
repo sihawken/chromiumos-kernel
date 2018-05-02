@@ -70,8 +70,7 @@ First Level Nodes - PMIC
 - vdd-l18-l22-supply
 - vdd-l20-l24-supply
 - vdd-l26-supply
-- vdd-lvs1-lvs2-supply
-- vdd-lvs1-lvs2-supply
+- vin-lvs-1-2-supply
 	Usage:      optional (PM8998 only)
 	Value type: <phandle>
 	Definition: phandle of the parent supply regulator of one or more of the
