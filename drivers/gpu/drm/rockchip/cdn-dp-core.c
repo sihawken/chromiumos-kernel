@@ -34,6 +34,7 @@
 #include <linux/nvmem-consumer.h>
 #include <linux/phy/phy.h>
 
+#include <soc/rockchip/rockchip_phy_typec.h>
 #include <sound/hdmi-codec.h>
 
 #include "cdn-dp-core.h"
@@ -746,6 +747,8 @@ static bool cdn_dp_check_link_status(struct cdn_dp_device *dp)
 static void cdn_dp_encoder_enable(struct drm_encoder *encoder)
 {
 	struct cdn_dp_device *dp = encoder_to_dp(encoder);
+	struct cdn_dp_port *port = dp->port[dp->active_port];
+	struct rockchip_typec_phy *tcphy = phy_get_drvdata(port->phy);
 	int ret, val;
 
 	ret = drm_of_encoder_active_endpoint_id(dp->dev->of_node, encoder);
@@ -779,10 +782,13 @@ static void cdn_dp_encoder_enable(struct drm_encoder *encoder)
 		}
 	}
 
-	ret = cdn_dp_set_video_status(dp, CONTROL_VIDEO_IDLE);
-	if (ret) {
-		DRM_DEV_ERROR(dp->dev, "Failed to idle video %d\n", ret);
-		goto out;
+	if (!tcphy->need_software_training) {
+		ret = cdn_dp_set_video_status(dp, CONTROL_VIDEO_IDLE);
+		if (ret) {
+			DRM_DEV_ERROR(dp->dev,
+				      "Failed to idle video %d\n", ret);
+			goto out;
+		}
 	}
 
 	ret = cdn_dp_config_video(dp);
@@ -791,10 +797,13 @@ static void cdn_dp_encoder_enable(struct drm_encoder *encoder)
 		goto out;
 	}
 
-	ret = cdn_dp_set_video_status(dp, CONTROL_VIDEO_VALID);
-	if (ret) {
-		DRM_DEV_ERROR(dp->dev, "Failed to valid video %d\n", ret);
-		goto out;
+	if (!tcphy->need_software_training) {
+		ret = cdn_dp_set_video_status(dp, CONTROL_VIDEO_VALID);
+		if (ret) {
+			DRM_DEV_ERROR(dp->dev,
+				      "Failed to valid video %d\n", ret);
+			goto out;
+		}
 	}
 out:
 	mutex_unlock(&dp->lock);
