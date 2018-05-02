@@ -44,48 +44,48 @@ First Level Nodes - PMIC
 	Definition: RPMh resource name suffix used for the regulators found on
 		    this PMIC.  Typical values: "a", "b", "c", "d", "e", "f".
 
-- vdd_s1-supply
-- vdd_s2-supply
-- vdd_s3-supply
-- vdd_s4-supply
-- vdd_s5-supply
-- vdd_s6-supply
-- vdd_s7-supply
-- vdd_s8-supply
-- vdd_s9-supply
-- vdd_s10-supply
-- vdd_s11-supply
-- vdd_s12-supply
-- vdd_s13-supply
-- vdd_l1_l27-supply
-- vdd_l2_l8_l17-supply
-- vdd_l3_l11-supply
-- vdd_l4_l5-supply
-- vdd_l6-supply
-- vdd_l7_l12_l14_l15-supply
-- vdd_l9-supply
-- vdd_l10_l23_l25-supply
-- vdd_l13_l19_l21-supply
-- vdd_l16_l28-supply
-- vdd_l18_l22-supply
-- vdd_l20_l24-supply
-- vdd_l26-supply
-- vdd_lvs1_lvs2-supply
-- vdd_lvs1_lvs2-supply
+- vdd-s1-supply
+- vdd-s2-supply
+- vdd-s3-supply
+- vdd-s4-supply
+- vdd-s5-supply
+- vdd-s6-supply
+- vdd-s7-supply
+- vdd-s8-supply
+- vdd-s9-supply
+- vdd-s10-supply
+- vdd-s11-supply
+- vdd-s12-supply
+- vdd-s13-supply
+- vdd-l1-l27-supply
+- vdd-l2-l8-l17-supply
+- vdd-l3-l11-supply
+- vdd-l4-l5-supply
+- vdd-l6-supply
+- vdd-l7-l12-l14-l15-supply
+- vdd-l9-supply
+- vdd-l10-l23-l25-supply
+- vdd-l13-l19-l21-supply
+- vdd-l16-l28-supply
+- vdd-l18-l22-supply
+- vdd-l20-l24-supply
+- vdd-l26-supply
+- vdd-lvs1-lvs2-supply
+- vdd-lvs1-lvs2-supply
 	Usage:      optional (PM8998 only)
 	Value type: <phandle>
 	Definition: phandle of the parent supply regulator of one or more of the
 		    regulators for this PMIC.
 
-- vdd_bob-supply
+- vdd-bob-supply
 	Usage:      optional (PMI8998 only)
 	Value type: <phandle>
 	Definition: BOB regulator parent supply phandle
 
-- vdd_s1-supply
-- vdd_s2-supply
-- vdd_s3-supply
-- vdd_s4-supply
+- vdd-s1-supply
+- vdd-s2-supply
+- vdd-s3-supply
+- vdd-s4-supply
 	Usage:      optional (PM8005 only)
 	Value type: <phandle>
 	Definition: phandle of the parent supply regulator of one or more of the
@@ -105,7 +105,7 @@ Second Level Nodes - Regulators
 	Usage:      optional; VRM regulators only
 	Value type: <u32>
 	Definition: Specifies the initial mode to request for a VRM regulator.
-		    Supported values are RPMH_REGULATOR_MODE_* which are defined
+		    Supported values are RPMH-REGULATOR-MODE-* which are defined
 		    in [1] (i.e. 0 to 3).  This property may be specified even
 		    if the regulator-allow-set-load property is not specified.
 
@@ -115,7 +115,7 @@ Second Level Nodes - Regulators
 	Value type: <prop-encoded-array>
 	Definition: A list of integers specifying the PMIC regulator modes which
 		    can be configured at runtime based upon consumer load needs.
-		    Supported values are RPMH_REGULATOR_MODE_* which are defined
+		    Supported values are RPMH-REGULATOR-MODE-* which are defined
 		    in [1] (i.e. 0 to 3).
 
 - qcom,drms-mode-threshold-currents
@@ -155,12 +155,12 @@ Examples
 
 #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 
-&apps_rsc {
+&apps-rsc {
 	pm8998-rpmh-regulators {
 		compatible = "qcom,pm8998-rpmh-regulators";
 		qcom,pmic-id = "a";
 
-		vdd_l7_l12_l14_l15-supply = <&pm8998_s5>;
+		vdd-l7-l12-l14-l15-supply = <&pm8998-s5>;
 
 		smps2 {
 			regulator-min-microvolt = <1100000>;
@@ -168,7 +168,7 @@ Examples
 			qcom,regulator-initial-voltage = <1100000>;
 		};
 
-		pm8998_s5: smps5 {
+		pm8998-s5: smps5 {
 			regulator-min-microvolt = <1904000>;
 			regulator-max-microvolt = <2040000>;
 			qcom,regulator-initial-voltage = <1904000>;
@@ -179,11 +179,11 @@ Examples
 			regulator-max-microvolt = <1800000>;
 			qcom,regulator-initial-voltage = <1800000>;
 			qcom,headroom-voltage = <56000>;
-			regulator-initial-mode = <RPMH_REGULATOR_MODE_LPM>;
+			regulator-initial-mode = <RPMH-REGULATOR-MODE-LPM>;
 			regulator-allow-set-load;
 			qcom,allowed-drms-modes =
-				<RPMH_REGULATOR_MODE_LPM
-				 RPMH_REGULATOR_MODE_HPM>;
+				<RPMH-REGULATOR-MODE-LPM
+				 RPMH-REGULATOR-MODE-HPM>;
 			qcom,drms-mode-threshold-currents = <10000 1000000>;
 		};
 
@@ -201,7 +201,7 @@ Examples
 			regulator-min-microvolt = <3312000>;
 			regulator-max-microvolt = <3600000>;
 			qcom,regulator-initial-voltage = <3312000>;
-			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
+			regulator-initial-mode = <RPMH-REGULATOR-MODE-AUTO>;
 		};
 	};
 };
