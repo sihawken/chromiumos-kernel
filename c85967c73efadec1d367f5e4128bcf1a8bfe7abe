@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b21486b_6faf8cb6",
+        "filename": "drivers/clk/x86/clk-st.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-05-03T16:55:52Z",
+      "side": 1,
+      "message": "I would have just used a (global) static array.  That would save you from having to checkthat (hws !\u003d NULL), which is missing here.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 55
+      },
+      "revId": "c85967c73efadec1d367f5e4128bcf1a8bfe7abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
