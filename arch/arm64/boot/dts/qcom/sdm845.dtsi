@@ -28,6 +28,7 @@
 		ufshc1 = &ufshc_mem; /* Embedded UFS slot */
 		i2c3 = &i2c3;
 		i2c11 = &i2c11;
+		i2c12 = &i2c12;
 		i2c14 = &i2c14;
 	};
 
@@ -459,6 +460,20 @@
 				};
 			};
 
+			qup_i2c12_default: qup-i2c12-default {
+				pinmux {
+					function = "qup12";
+					pins = "gpio49", "gpio50";
+				};
+			};
+
+			qup_i2c12_sleep: qup-i2c12-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio49", "gpio50";
+				};
+			};
+
 			qup_i2c14_default: qup-i2c14-default {
 				pinmux {
 					function = "qup14";
@@ -749,6 +764,20 @@
 				pinctrl-0 = <&qup_i2c11_default>;
 				pinctrl-1 = <&qup_i2c11_sleep>;
 				interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+
+			i2c12: i2c@a90000 {
+				compatible = "qcom,geni-i2c";
+				reg = <0xa90000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_i2c12_default>;
+				pinctrl-1 = <&qup_i2c12_sleep>;
+				interrupts = <GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH>;
 				#address-cells = <1>;
 				#size-cells = <0>;
 				status = "disabled";

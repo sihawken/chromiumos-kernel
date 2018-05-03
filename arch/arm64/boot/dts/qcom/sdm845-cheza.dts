@@ -106,6 +106,20 @@
 			};
 		};
 
+		qup-i2c12-default {
+			pinconf {
+				pins = "gpio49", "gpio50";
+				drive-strength = <2>;
+			};
+		};
+
+		qup-i2c12-sleep {
+			pinconf {
+				pins = "gpio49", "gpio50";
+				drive-strength = <2>;
+			};
+		};
+
 		ap_rst_req: ap-rst-req {
 			pins = "gpio116";
 			bias-disable;
@@ -159,6 +173,10 @@
 };
 
 &i2c11 {
+	status = "ok";
+};
+
+&i2c12 {
 	status = "ok";
 };
 
