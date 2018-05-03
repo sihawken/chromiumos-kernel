@@ -351,6 +351,30 @@
     },
     {
       "key": {
+        "uuid": "ec547583_98a7c3f9",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea2f9173_833fecb5",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d270f2ba_4ae18e37",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -374,6 +398,30 @@
     },
     {
       "key": {
+        "uuid": "ce556f7f_d820e287",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d270f2ba_4ae18e37",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da2a0b98_a3fe7384",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -388,6 +436,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc42d09_f1198890",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da2a0b98_a3fe7384",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -408,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "2892087d_2300d70d",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c065978c_1a93bb2b",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8e17c4e_664fff2a",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -425,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "9e9abae5_e3de5c8a",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e17c4e_664fff2a",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1861d642_c676ee83",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -436,6 +538,24 @@
       "writtenOn": "2018-05-02T08:03:17Z",
       "side": 1,
       "message": "Please use a static inline with proper type checking.\n\nAlso move before static data, together with the struct.",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734954c8_d197b3de",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "container_of already has type checking. Is it necessary to convert to static inline?\nWill move before static data.",
+      "parentUuid": "1861d642_c676ee83",
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -459,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "0e5e0559_fdbefbd8",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d61e3c_4a0ac766",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4edb631b_e3eaf993",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -476,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "6658940d_4c7bc757",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4edb631b_e3eaf993",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "809e2add_e86696d9",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -487,6 +643,30 @@
       "writtenOn": "2018-05-02T08:03:17Z",
       "side": 1,
       "message": "Please rewrite these as per the imx258 driver recently fixed up by Andy (et al):\nhttps://patchwork.linuxtv.org/patch/48736/",
+      "range": {
+        "startLine": 1740,
+        "startChar": 0,
+        "endLine": 1830,
+        "endChar": 1
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5636ee1b_867312e0",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Hi Tomasz,\nWhy get_unaligned_be32() should be used instead of be32_to_cpu()?",
+      "parentUuid": "809e2add_e86696d9",
       "range": {
         "startLine": 1740,
         "startChar": 0,
@@ -522,6 +702,30 @@
     },
     {
       "key": {
+        "uuid": "5e4f5638_591976b8",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d544c34a_bc4f33b1",
+      "range": {
+        "startLine": 1836,
+        "startChar": 38,
+        "endLine": 1838,
+        "endChar": 12
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a086e82_91dfcdf9",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -536,6 +740,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f385cdf_772aefbf",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a086e82_91dfcdf9",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -562,6 +784,30 @@
     },
     {
       "key": {
+        "uuid": "c5fefef1_adae82fc",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e970b6a_b930388f",
+      "range": {
+        "startLine": 1854,
+        "startChar": 0,
+        "endLine": 1864,
+        "endChar": 1
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3816c0ee_8342e388",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -576,6 +822,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2693a3_3c8fc523",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3816c0ee_8342e388",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -596,6 +860,24 @@
     },
     {
       "key": {
+        "uuid": "ff3c51db_46f94836",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b63452d2_30b6cf23",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "198279ac_574be597",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -610,6 +892,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644eda73_2e3c24f9",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198279ac_574be597",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -659,6 +959,30 @@
     },
     {
       "key": {
+        "uuid": "ffcea849_94748353",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96893bde_d017a961",
+      "range": {
+        "startLine": 2098,
+        "startChar": 0,
+        "endLine": 2103,
+        "endChar": 1
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d779cac4_0fbe5052",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -673,6 +997,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d276c7_aa863659",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d779cac4_0fbe5052",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -693,6 +1035,24 @@
     },
     {
       "key": {
+        "uuid": "c2cf0bec_b87075ef",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ddcf32_cd074741",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40fa5609_6f89b285",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -707,6 +1067,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e6c726_afffd408",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40fa5609_6f89b285",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -727,6 +1105,24 @@
     },
     {
       "key": {
+        "uuid": "3e5cc339_8ccc439d",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d1549a_0cf6fe28",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9313d4a_cf886144",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -741,6 +1137,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac4aac6_f39cfe06",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2415,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9313d4a_cf886144",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -767,6 +1181,30 @@
     },
     {
       "key": {
+        "uuid": "ffd2f1cc_da767a2d",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8767fa_79e75d06",
+      "range": {
+        "startLine": 2418,
+        "startChar": 0,
+        "endLine": 2425,
+        "endChar": 30
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "357158fe_af5c17b2",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -781,6 +1219,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d98018d_e708fa8a",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2434,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357158fe_af5c17b2",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -807,6 +1263,30 @@
     },
     {
       "key": {
+        "uuid": "ae5739f2_52b14828",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b3d714_f13f7b61",
+      "range": {
+        "startLine": 2448,
+        "startChar": 0,
+        "endLine": 2455,
+        "endChar": 37
+      },
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "523e3619_33c2e9df",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -821,6 +1301,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53795687_ce1c5bd3",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523e3619_33c2e9df",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -841,6 +1339,24 @@
     },
     {
       "key": {
+        "uuid": "2eba1424_cf7ff18d",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93bd54e8_67819927",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "741a0047_343aec68",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -855,6 +1371,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02246840_fb7a967b",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741a0047_343aec68",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -875,6 +1409,24 @@
     },
     {
       "key": {
+        "uuid": "24ff3dec_b35860ce",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d18ce483_6086a306",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5278971_82e63d1d",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -892,6 +1444,24 @@
     },
     {
       "key": {
+        "uuid": "dd21daf8_ebf84a94",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5278971_82e63d1d",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "388fafa6_5d3c9098",
         "filename": "drivers/media/i2c/imx319.c",
         "patchSetId": 1
@@ -906,6 +1476,24 @@
       "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3368fc8e_35abcd83",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2491,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2018-05-03T11:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "388fafa6_5d3c9098",
+      "revId": "4f4feffeec580cd1414de6943b814447104bd4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
