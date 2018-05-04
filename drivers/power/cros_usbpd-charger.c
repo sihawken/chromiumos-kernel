@@ -60,6 +60,7 @@ struct port_data {
 	struct power_supply_desc psy_desc;
 	int psy_type;
 	int psy_online;
+	int psy_present;
 	int psy_status;
 	int psy_current_max;
 	int psy_voltage_max_design;
@@ -92,6 +93,7 @@ uint8_t ec_outbuf[EC_MAX_OUT_SIZE];
 
 static enum power_supply_property cros_usb_pd_charger_props[] = {
 	POWER_SUPPLY_PROP_ONLINE,
+	POWER_SUPPLY_PROP_PRESENT,
 	POWER_SUPPLY_PROP_STATUS,
 	POWER_SUPPLY_PROP_CURRENT_MAX,
 	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN,
@@ -103,6 +105,7 @@ static enum power_supply_property cros_usb_pd_charger_props[] = {
 
 static enum power_supply_property cros_bj_charger_props[] = {
 	POWER_SUPPLY_PROP_ONLINE,
+	POWER_SUPPLY_PROP_PRESENT,
 	POWER_SUPPLY_PROP_STATUS,
 	POWER_SUPPLY_PROP_CURRENT_MAX,
 	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN,
@@ -236,21 +239,25 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 		snprintf(role_str, sizeof(role_str), "%s", "DISCONNECTED");
 		port->psy_status = POWER_SUPPLY_STATUS_NOT_CHARGING;
 		port->psy_online = 0;
+		port->psy_present = 0;
 		break;
 	case USB_PD_PORT_POWER_SOURCE:
 		snprintf(role_str, sizeof(role_str), "%s", "SOURCE");
 		port->psy_status = POWER_SUPPLY_STATUS_NOT_CHARGING;
 		port->psy_online = 0;
+		port->psy_present = 1;
 		break;
 	case USB_PD_PORT_POWER_SINK:
 		snprintf(role_str, sizeof(role_str), "%s", "SINK");
 		port->psy_status = POWER_SUPPLY_STATUS_CHARGING;
 		port->psy_online = 1;
+		port->psy_present = 1;
 		break;
 	case USB_PD_PORT_POWER_SINK_NOT_CHARGING:
 		snprintf(role_str, sizeof(role_str), "%s", "NOT CHARGING");
 		port->psy_status = POWER_SUPPLY_STATUS_NOT_CHARGING;
-		port->psy_online = 1;
+		port->psy_online = 0;
+		port->psy_present = 1;
 		break;
 	default:
 		snprintf(role_str, sizeof(role_str), "%s", "UNKNOWN");
@@ -410,6 +417,7 @@ static int cros_usb_pd_charger_get_prop(struct power_supply *psy,
 		 */
 		if (ec_device->mkbp_event_supported || port->psy_online)
 			break;
+	case POWER_SUPPLY_PROP_PRESENT:
 	case POWER_SUPPLY_PROP_CURRENT_MAX:
 	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
@@ -428,6 +436,9 @@ static int cros_usb_pd_charger_get_prop(struct power_supply *psy,
 	switch (psp) {
 	case POWER_SUPPLY_PROP_ONLINE:
 		val->intval = port->psy_online;
+		break;
+	case POWER_SUPPLY_PROP_PRESENT:
+		val->intval = port->psy_present;
 		break;
 	case POWER_SUPPLY_PROP_STATUS:
 		val->intval = port->psy_status;
