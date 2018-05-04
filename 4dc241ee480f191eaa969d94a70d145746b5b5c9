@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "835f203f_b690fd89",
+        "filename": "fs/ext4/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-04T17:43:19Z",
+      "side": 1,
+      "message": "Turns out EFSCORRUPTED doesn\u0027t exist in 3.8. Either use EIO (same as below) or drop the patch.",
+      "revId": "4dc241ee480f191eaa969d94a70d145746b5b5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
