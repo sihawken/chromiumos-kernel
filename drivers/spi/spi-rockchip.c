@@ -271,6 +271,8 @@ static inline u32 rx_max(struct rockchip_spi *rs)
 	return min(rx_left, rx_room);
 }
 
+extern int jeffy;
+#include <linux/delay.h>
 static void rockchip_spi_set_cs(struct spi_device *spi, bool enable)
 {
 	struct spi_master *master = spi->master;
@@ -287,6 +289,10 @@ static void rockchip_spi_set_cs(struct spi_device *spi, bool enable)
 
 		ROCKCHIP_SPI_SET_BITS(rs->regs + ROCKCHIP_SPI_SER,
 				      BIT(spi->chip_select));
+		if (jeffy) {
+			mdelay(90);
+			jeffy = 0;
+		}
 	} else {
 		ROCKCHIP_SPI_CLR_BITS(rs->regs + ROCKCHIP_SPI_SER,
 				      BIT(spi->chip_select));
