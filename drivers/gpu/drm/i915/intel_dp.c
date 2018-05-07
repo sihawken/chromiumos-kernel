@@ -1658,9 +1658,9 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 		 * designed to support only a single clock and lane
 		 * configuration, and typically these values correspond to the
 		 * native resolution of the panel.
-		 */
+		 *
 		min_lane_count = max_lane_count;
-		min_clock = max_clock;
+		min_clock = max_clock;*/
 	}
 
 	for (; bpp >= 6*3; bpp -= 2*3) {
