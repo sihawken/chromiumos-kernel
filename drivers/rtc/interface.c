@@ -445,6 +445,8 @@ int rtc_update_irq_enable(struct rtc_device *rtc, unsigned int enabled)
 		goto out;
 	}
 
+	printk("jeffy, %s, %d, enable:%d\n", __func__, __LINE__, enabled);
+
 	if (enabled) {
 		struct rtc_time tm;
 		ktime_t now, onesec;
@@ -847,8 +849,16 @@ void rtc_timer_do_work(struct work_struct *work)
 
 	mutex_lock(&rtc->ops_lock);
 again:
+
+#define RTC_LOG(...) { static int rtc_log_count=0; \
+	if (rtc_log_count++ < 50) printk(__VA_ARGS__); }
+
 	__rtc_read_time(rtc, &tm);
 	now = rtc_tm_to_ktime(tm);
+
+	RTC_LOG("jeffy, %s, %d, now:%lld\n",
+		__func__, __LINE__, now.tv64);
+
 	while ((next = timerqueue_getnext(&rtc->timerqueue))) {
 		if (next->expires.tv64 > now.tv64)
 			break;
@@ -860,12 +870,18 @@ again:
 		if (timer->task.func)
 			timer->task.func(timer->task.private_data);
 
+		RTC_LOG("jeffy, %s, %d, fired:%pF\n",
+			__func__, __LINE__, timer->task.func);
+
 		/* Re-add/fwd periodic timers */
 		if (ktime_to_ns(timer->period)) {
 			timer->node.expires = ktime_add(timer->node.expires,
 							timer->period);
 			timer->enabled = 1;
 			timerqueue_add(&rtc->timerqueue, &timer->node);
+
+			RTC_LOG("jeffy, %s, %d, re-add:%lld\n",
+				__func__, __LINE__, next->expires.tv64);
 		}
 	}
 

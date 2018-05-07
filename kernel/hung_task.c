@@ -125,7 +125,9 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
 		/* Dump all tasks. */
 		show_state_filter(TASK_UNINTERRUPTIBLE);
 		trigger_all_cpu_backtrace();
-		panic("hung_task: blocked tasks");
+		// panic("hung_task: blocked tasks");
+		show_workqueue_state();
+		did_panic = 1;
 	}
 }
 

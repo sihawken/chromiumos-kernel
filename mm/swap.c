@@ -880,7 +880,7 @@ void lru_add_drain_all(void)
 	for_each_online_cpu(cpu) {
 		struct work_struct *work = &per_cpu(lru_add_drain_work, cpu);
 
-		if (pagevec_count(&per_cpu(lru_add_pvec, cpu)) ||
+		if (1 || pagevec_count(&per_cpu(lru_add_pvec, cpu)) ||
 		    pagevec_count(&per_cpu(lru_rotate_pvecs, cpu)) ||
 		    pagevec_count(&per_cpu(lru_deactivate_file_pvecs, cpu)) ||
 		    need_activate_page_drain(cpu)) {
@@ -890,8 +890,11 @@ void lru_add_drain_all(void)
 		}
 	}
 
-	for_each_cpu(cpu, &has_work)
+	for_each_cpu(cpu, &has_work) {
+		printk("jeffy, %s, %d, flushing on cpu %d\n", __func__, __LINE__, cpu);
 		flush_work(&per_cpu(lru_add_drain_work, cpu));
+		printk("jeffy, %s, %d, flushed on cpu %d\n", __func__, __LINE__, cpu);
+	}
 
 	put_online_cpus();
 	mutex_unlock(&lock);
