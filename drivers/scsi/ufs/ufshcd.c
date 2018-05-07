@@ -1851,6 +1851,8 @@ ufshcd_dispatch_uic_cmd(struct ufs_hba *hba, struct uic_command *uic_cmd)
 	ufshcd_writel(hba, uic_cmd->argument2, REG_UIC_COMMAND_ARG_2);
 	ufshcd_writel(hba, uic_cmd->argument3, REG_UIC_COMMAND_ARG_3);
 
+printk("SEND COMMAND %x\n", uic_cmd->command);
+
 	/* Write UIC Cmd */
 	ufshcd_writel(hba, uic_cmd->command & COMMAND_OPCODE_MASK,
 		      REG_UIC_COMMAND);
@@ -2526,6 +2528,7 @@ static int ufshcd_exec_dev_cmd(struct ufs_hba *hba,
 	struct completion wait;
 	unsigned long flags;
 
+printk("exec_dev_cmd %x\n", cmd_type);
 	down_read(&hba->clk_scaling_lock);
 
 	/*
@@ -2578,6 +2581,7 @@ static inline void ufshcd_init_query(struct ufs_hba *hba,
 	*response = &hba->dev_cmd.query.response;
 	memset(*request, 0, sizeof(struct ufs_query_req));
 	memset(*response, 0, sizeof(struct ufs_query_res));
+printk("INIT_QUERY %x %x %x %x\n", opcode, idn, index, selector);
 	(*request)->upiu_req.opcode = opcode;
 	(*request)->upiu_req.idn = idn;
 	(*request)->upiu_req.index = index;
@@ -2963,22 +2967,24 @@ int ufshcd_map_desc_id_to_length(struct ufs_hba *hba,
 EXPORT_SYMBOL(ufshcd_map_desc_id_to_length);
 
 /**
- * ufshcd_read_desc_param - read the specified descriptor parameter
+ * ufshcd_rw_desc_param - read or write the specified descriptor parameter
  * @hba: Pointer to adapter instance
+ * @opcode: indicates whether to read or write 
  * @desc_id: descriptor idn value
  * @desc_index: descriptor index
- * @param_offset: offset of the parameter to read
- * @param_read_buf: pointer to buffer where parameter would be read
- * @param_size: sizeof(param_read_buf)
+ * @param_offset: offset of the parameter to read or write
+ * @param_buf: pointer to buffer to be read or written
+ * @param_size: sizeof(param_buf)
  *
  * Return 0 in case of success, non-zero otherwise
  */
-int ufshcd_read_desc_param(struct ufs_hba *hba,
-			   enum desc_idn desc_id,
-			   int desc_index,
-			   u8 param_offset,
-			   u8 *param_read_buf,
-			   u8 param_size)
+int ufshcd_rw_desc_param(struct ufs_hba *hba,
+			 enum query_opcode opcode,
+			 enum desc_idn desc_id,
+			 int desc_index,
+			 u8 param_offset,
+			 u8 *param_buf,
+			 u8 param_size)
 {
 	int ret;
 	u8 *desc_buf;
@@ -3001,18 +3007,28 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
 		return ret;
 	}
 
+if (opcode == UPIU_QUERY_OPCODE_WRITE_DESC) {
+	printk("param_size %x buff_len %x\n", param_size, buff_len);
+}
 	/* Check whether we need temp memory */
 	if (param_offset != 0 || param_size < buff_len) {
-		desc_buf = kmalloc(buff_len, GFP_KERNEL);
+		desc_buf = kzalloc(buff_len, GFP_KERNEL);
 		if (!desc_buf)
 			return -ENOMEM;
+
+		if (opcode == UPIU_QUERY_OPCODE_WRITE_DESC) {
+printk("COPYING INTO...\n");
+			memcpy(desc_buf, param_buf, param_size);
+			mmiowb();
+		}
+
 	} else {
-		desc_buf = param_read_buf;
+		desc_buf = param_buf;
 		is_kmalloc = false;
 	}
 
 	/* Request for full descriptor */
-	ret = ufshcd_query_descriptor_retry(hba, UPIU_QUERY_OPCODE_READ_DESC,
+	ret = ufshcd_query_descriptor_retry(hba, opcode,
 					desc_id, desc_index, 0,
 					desc_buf, &buff_len);
 
@@ -3022,6 +3038,9 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
 		goto out;
 	}
 
+if (opcode == UPIU_QUERY_OPCODE_WRITE_DESC) {
+	printk("After write, buff_len is %d\n", buff_len);
+}
 	/* Sanity check */
 	if (desc_buf[QUERY_DESC_DESC_TYPE_OFFSET] != desc_id) {
 		dev_err(hba->dev, "%s: invalid desc_id %d in descriptor header",
@@ -3034,8 +3053,8 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
 	if (is_kmalloc && param_size > buff_len)
 		param_size = buff_len;
 
-	if (is_kmalloc)
-		memcpy(param_read_buf, &desc_buf[param_offset], param_size);
+	if (is_kmalloc && (opcode == UPIU_QUERY_OPCODE_READ_DESC))
+		memcpy(param_buf, &desc_buf[param_offset], param_size);
 out:
 	if (is_kmalloc)
 		kfree(desc_buf);
@@ -3048,7 +3067,8 @@ static inline int ufshcd_read_desc(struct ufs_hba *hba,
 				   u8 *buf,
 				   u32 size)
 {
-	return ufshcd_read_desc_param(hba, desc_id, desc_index, 0, buf, size);
+	return ufshcd_rw_desc_param(hba, UPIU_QUERY_OPCODE_READ_DESC, desc_id, 
+					desc_index, 0, buf, size);
 }
 
 static inline int ufshcd_read_power_desc(struct ufs_hba *hba,
@@ -3155,8 +3175,9 @@ static inline int ufshcd_read_unit_desc_param(struct ufs_hba *hba,
 	if (!ufs_is_valid_unit_desc_lun(lun))
 		return -EOPNOTSUPP;
 
-	return ufshcd_read_desc_param(hba, QUERY_DESC_IDN_UNIT, lun,
-				      param_offset, param_read_buf, param_size);
+	return ufshcd_rw_desc_param(hba, UPIU_QUERY_OPCODE_READ_DESC, 
+				    QUERY_DESC_IDN_UNIT, lun, param_offset, 
+				    param_read_buf, param_size);
 }
 
 /**
@@ -5937,6 +5958,335 @@ static void ufshcd_init_icc_levels(struct ufs_hba *hba)
 
 }
 
+// I'm not actually using the contents here anymore, just using this as an uninitialized buffer now.
+u8 cros_configuration_descriptor[0x90] = {
+	// Header
+	0x90, // 0, bLength
+	0x01, // 1, bDescriptorType (Configuration Descriptor)
+	0x01, // 2, bNumberLU (Number of LUs)
+	0x01, // 3, bBootEnable
+	0x01, // 4, bDescrAccessEn
+	0x01, // 5, bInitPowerMode
+	0x7F, // 6, bHighPriorityLUN
+	0x00, // 7, bSecureRemovalType
+	0x00, // 8, bInitActiveICCLevel
+	0x00, 0x00, // 9, wPeriodicRTCUpdate
+	0x00, 0x00, 0x00, 0x00, 0x00, // B, Reserved
+	
+	// LUN 0
+	0x01, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+
+	// LUN 1
+	0x00, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+
+	// LUN 2
+	0x00, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+
+	// LUN 3
+	0x00, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+
+	// LUN 4
+	0x00, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+
+	// LUN 5
+	0x00, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+
+	// LUN 6
+	0x00, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+
+	// LUN 7
+	0x00, // 0, bLUEnable
+	0x00, // 1, bBootLunID
+	0x00, // 2, bLUWriteProtect
+	0x00, // 3, bMemoryType
+	0x00, 0x00, 0x00, 0x00, // 4, # of Allocation Blocks
+	0x00, // 8, bDataReliability
+	0x0C, // 9, bLogicalBlockSize
+	0x00, // a, bProvisioningType
+	0x00, 0x00, // b wContextCapabilities
+	0x00, 0x00, 0x00, // Reserved
+};
+
+u8 cros_geometry_desc[0x48];
+u8 scratch[QUERY_DESC_MAX_SIZE + 1];
+
+/*
+[    2.026840] Geometry 00000000: 48 07 00 00 00 00 00 00 0e e6 40 00 01 00 00 20
+[    2.026843] Geometry 00000010: 00 01 08 80 80 08 08 40 01 00 05 00 00 09 80 1f
+[    2.026845] Geometry 00000020: 00 00 77 32 03 00 00 00 77 32 03 00 00 00 77 32
+[    2.026847] Geometry 00000030: 03 00 00 00 00 60 03 00 00 00 00 00 00 00 00 00
+[    2.026849] Geometry 00000040: 00 00 00 00
+
+[   16.907666] Configuration 00000000: 90 01 00 00 00 01 7f 00 00 00 00 00 00 00 00 00
+[   16.915558] Configuration 00000010: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.923449] Configuration 00000020: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.931338] Configuration 00000030: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.939228] Configuration 00000040: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.947118] Configuration 00000050: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.955008] Configuration 00000060: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.962898] Configuration 00000070: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.970787] Configuration 00000080: 00 00 00 00 00 00 00 00 00 0c 00 00 00 00 00 00
+[   16.978677] Configuration 00000090: 00 00 00 00 00 00
+*/
+
+int provision_that_puppy(struct ufs_hba *hba) {
+	int rc;
+	uint8_t allocation_unit_size;
+	//uint32_t boot_lun_en;
+	uint64_t raw_capacity;
+	uint32_t segment_size;
+	uint32_t whole_disk_units;
+	//u8 verified_config[0x90];
+
+	rc = ufshcd_read_device_desc(hba, scratch, hba->desc_size.dev_desc);
+	if (rc) {
+		dev_err(hba->dev, "Failed to read configuration descriptor: %d\n", rc);
+		goto out;
+	}
+
+	print_hex_dump(KERN_ERR, "Device ", DUMP_PREFIX_OFFSET, 16, 1, 
+			scratch, hba->desc_size.dev_desc, false);
+
+	rc = ufshcd_read_desc(hba, QUERY_DESC_IDN_UNIT, 0, 
+				scratch, 
+				hba->desc_size.unit_desc);
+
+	if (rc) {
+		dev_err(hba->dev, "Failed to read unit descriptor: %d\n", rc);
+		goto out;
+	}
+
+	print_hex_dump(KERN_ERR, "Unit 0 ", DUMP_PREFIX_OFFSET, 16, 1, 
+			scratch, hba->desc_size.unit_desc, false);
+
+	rc = ufshcd_read_desc(hba, QUERY_DESC_IDN_CONFIGURATION, 0, 
+				cros_configuration_descriptor, 
+				sizeof(cros_configuration_descriptor));
+
+	if (rc) {
+		dev_err(hba->dev, "Failed to read configuration descriptor: %d\n", rc);
+		goto out;
+	}
+
+	rc = ufshcd_read_desc(hba, QUERY_DESC_IDN_GEOMETRY, 0, 
+				cros_geometry_desc, sizeof(cros_geometry_desc));
+
+	if (rc) {
+		dev_err(hba->dev, "Failed to read geometry descriptor: %d\n", rc);
+		goto out;
+	}
+
+	/* Raw capacity in 512B sectors */
+	memcpy(&raw_capacity, &cros_geometry_desc[0x4], sizeof(uint64_t));
+	raw_capacity = be64_to_cpu(raw_capacity);
+
+	/* 512B sectors per segment */
+	memcpy(&segment_size, &cros_geometry_desc[0xD], sizeof(uint32_t));
+	segment_size = be32_to_cpu(segment_size);
+
+	/* Segments per allocation unit */
+	allocation_unit_size = cros_geometry_desc[0x11];
+
+	/* Compute the number of allocation units that convers the whole disk */
+	whole_disk_units = raw_capacity / (segment_size * allocation_unit_size);
+	whole_disk_units /= 4;
+	print_hex_dump(KERN_ERR, "Geometry ", DUMP_PREFIX_OFFSET, 16, 1, 
+			cros_geometry_desc, sizeof(cros_geometry_desc), false);
+
+	print_hex_dump(KERN_ERR, "Old Configuration ", DUMP_PREFIX_OFFSET, 
+			16, 1, cros_configuration_descriptor, 
+			sizeof(cros_configuration_descriptor), false);
+
+	dev_err(hba->dev, 
+		"Segment size: %u Allocation Unit Size: %u Raw Capacity %llu. Total allocation units: 0x%x\n",
+		segment_size,
+		allocation_unit_size,
+		raw_capacity,
+		whole_disk_units);
+
+	if (cros_configuration_descriptor[0x2] != 0) {
+		dev_err(hba->dev, "Device already appears provisioned. Skipping\n");
+		rc = 0;
+		goto out;
+	}
+	
+	/* Set bNumberLU to 1 */
+	cros_configuration_descriptor[0x2] = 0;
+
+	/* Set bBootEnable to 1 */
+	cros_configuration_descriptor[0x3] = 0x1;
+
+	/* Set bDescrAccessEn to 1 */
+	cros_configuration_descriptor[0x4] = 0x1;
+
+	/* Set bInitPowerMode to 1 */
+	cros_configuration_descriptor[0x5] = 0x1;
+
+	/* Set bInitActiveICCLevel */
+	cros_configuration_descriptor[0x8] = 0x1;
+
+	whole_disk_units = cpu_to_be32(whole_disk_units);
+	/* set bLUEnable on LUN 0 */
+	cros_configuration_descriptor[0x10 + 0x0] = 0x1;
+
+	/* set bBootLunID to make this Boot A */
+	cros_configuration_descriptor[0x10 + 0x1] = 0x1;
+
+	/* Copy in the size */
+	memcpy(&cros_configuration_descriptor[0x10 + 0x4], 
+		&whole_disk_units, 
+		sizeof(uint32_t));
+
+	/* set bLUEnable on LUN 1 */
+	cros_configuration_descriptor[0x20 + 0x0] = 0x1;
+
+	/* set bBootLunID to make this Boot B */
+	cros_configuration_descriptor[0x20 + 0x1] = 0x2;
+
+	/* Copy in the size */
+	memcpy(&cros_configuration_descriptor[0x20 + 0x4], 
+		&whole_disk_units, 
+		sizeof(uint32_t));
+	
+	print_hex_dump(KERN_ERR, "New Configuration ", DUMP_PREFIX_OFFSET, 
+			16, 1, cros_configuration_descriptor, 
+			sizeof(cros_configuration_descriptor), false);
+
+	mmiowb();
+
+#if 0
+
+	rc = ufshcd_rw_desc_param(hba, UPIU_QUERY_OPCODE_WRITE_DESC, 
+					QUERY_DESC_IDN_CONFIGURATION, 0, 0,
+					cros_configuration_descriptor, 
+					sizeof(cros_configuration_descriptor));
+
+	if (rc) {
+		dev_err(hba->dev, 
+			"Failed to write configuration descriptor: %d\n", rc);
+
+		goto out;
+	}
+
+	rc = ufshcd_read_desc(hba, QUERY_DESC_IDN_CONFIGURATION, 0, 
+				verified_config, sizeof(verified_config));
+
+	print_hex_dump(KERN_ERR, "Verified Config ", DUMP_PREFIX_OFFSET, 
+			16, 1, verified_config, 
+			sizeof(verified_config), false);
+	if (rc) {
+		dev_err(hba->dev, "Failed to verify configuration descriptor: %d\n", rc);
+		goto out;
+	}
+
+	if (memcmp(verified_config, cros_configuration_descriptor, sizeof(verified_config))) {
+		dev_err(hba->dev, "Provisioning verification failed\n");
+		goto out;
+	}
+
+	rc = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+		QUERY_ATTR_IDN_BOOT_LU_EN, 0, 0,
+		&boot_lun_en);
+
+	if (rc) {
+		dev_err(hba->dev, "Failed to get bBootLunEn: %d\n", rc);
+		goto out;
+	}
+
+	if (boot_lun_en != 1) {
+		boot_lun_en = 1;
+		rc = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_WRITE_ATTR,
+			QUERY_ATTR_IDN_BOOT_LU_EN, 0, 0,
+			&boot_lun_en);
+
+		if (rc) {
+			dev_err(hba->dev, "Failed to set bBootLunEn: %d\n", rc);
+			goto out;
+		}
+
+		rc = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR,
+			QUERY_ATTR_IDN_BOOT_LU_EN, 0, 0,
+			&boot_lun_en);
+
+		if (rc) {
+			dev_err(hba->dev, "Failed to get bBootLunEn: %d\n", rc);
+			goto out;
+		}
+
+		if (boot_lun_en != 1) {
+			dev_err(hba->dev, "bBootLun was %d, expected %d\n", boot_lun_en, 1);
+		}
+	}
+
+#endif
+
+out:
+	return rc;
+}
+
 /**
  * ufshcd_scsi_add_wlus - Adds required W-LUs
  * @hba: per-adapter instance
@@ -5963,19 +6313,39 @@ static void ufshcd_init_icc_levels(struct ufs_hba *hba)
  * Returns zero on success (all required W-LUs are added successfully),
  * non-zero error value on failure (if failed to add any of the required W-LU).
  */
+
+extern int scsi_logging_level;
+
 static int ufshcd_scsi_add_wlus(struct ufs_hba *hba)
 {
 	int ret = 0;
 	struct scsi_device *sdev_rpmb;
 	struct scsi_device *sdev_boot;
 
+scsi_logging_level = 0x3FFFFFFF;
+printk("CALLING __SCSI_ADD_DEVICe\n");
 	hba->sdev_ufs_device = __scsi_add_device(hba->host, 0, 0,
 		ufshcd_upiu_wlun_to_scsi_wlun(UFS_UPIU_UFS_DEVICE_WLUN), NULL);
+scsi_logging_level = 0;
 	if (IS_ERR(hba->sdev_ufs_device)) {
 		ret = PTR_ERR(hba->sdev_ufs_device);
+printk("__scsi_add_device failed with %d\n", ret);
+		if (ret == -ENODEV) {
+			if (!provision_that_puppy(hba)) {
+				hba->sdev_ufs_device = 
+					__scsi_add_device(hba->host, 0, 0,
+						ufshcd_upiu_wlun_to_scsi_wlun(UFS_UPIU_UFS_DEVICE_WLUN), NULL);
+			}
+		}
+	}
+
+	if (IS_ERR(hba->sdev_ufs_device)) {
+		ret = PTR_ERR(hba->sdev_ufs_device);
+printk("__scsi_add_device failed with %d\n", ret);
 		hba->sdev_ufs_device = NULL;
 		goto out;
 	}
+
 	scsi_device_put(hba->sdev_ufs_device);
 
 	sdev_boot = __scsi_add_device(hba->host, 0, 0,
@@ -6330,6 +6700,8 @@ static int ufshcd_probe_hba(struct ufs_hba *hba)
 
 	/* Init check for device descriptor sizes */
 	ufshcd_init_desc_sizes(hba);
+printk("TRY4 Size %x\n", hba->desc_size.conf_desc);
+provision_that_puppy(hba);
 
 	ret = ufs_get_device_desc(hba, &card);
 	if (ret) {
