@@ -22,6 +22,30 @@
       "revId": "9a77d44c4b9adbeddee4a95c78aee8c74949eda9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd6df5e_af3b769a",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-08T03:14:50Z",
+      "side": 1,
+      "message": "I was doing something like that in patchset 4. I wasn\u0027t using a union but a base struct. I changed it to the latest version after discussing it with zach earlier today. either approach is fine with me. If we do this using the union as suggested above, what\u0027s the best way for me to ensure that I don\u0027t break existing user space code?",
+      "parentUuid": "e38048a5_a113e4db",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "9a77d44c4b9adbeddee4a95c78aee8c74949eda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
