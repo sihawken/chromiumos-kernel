@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb8312e7_c2d0ded0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-05-08T17:09:39Z",
+      "side": 1,
+      "message": "nit: I usually like to leave the \"Signed-off-by\" line up here, above the (am from ...); that keeps the upstream parts of the patch (including the X-by: tags) intact.",
+      "revId": "ae81d686b4a80332199c7912561431e48917f00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
