@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "258f1d3d_e86a3741",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-08T22:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8818c234_ea529458",
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae64b7f0_fc9d0147",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd8ffd59_876e15ab",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-08T22:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae64b7f0_fc9d0147",
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d95255cd_cdabe8fd",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-08T22:51:40Z",
+      "side": 1,
+      "message": "Done as discussed.",
+      "parentUuid": "a66dbf41_819f8caa",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3a7803b_b9641fe8",
         "filename": "include/uapi/linux/virtwl.h",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07e88ff_134f5aa3",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000539
+      },
+      "writtenOn": "2018-05-08T22:51:40Z",
+      "side": 1,
+      "message": "good catch. typo on my part. fixed in latest patch.",
+      "parentUuid": "a3a7803b_b9641fe8",
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
