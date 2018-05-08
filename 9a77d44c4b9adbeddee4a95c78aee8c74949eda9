@@ -46,6 +46,30 @@
       "revId": "9a77d44c4b9adbeddee4a95c78aee8c74949eda9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a6d9887_8164ba0f",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T03:31:25Z",
+      "side": 1,
+      "message": "Accept variable-length ioctl argument, make sure you do not copy more than kernel\u0027s size of the structure. That should do it.\n\nI noticed in patch 4 you are still parsing height, width, offsets and strides. But the kernel does not make use of this info, just copies it around. Maybe you should simply stuff/retrieve this data from the file descriptor and not burden kernel to handle it in any way? Then you can leave most (all?) of do_new() alone.",
+      "parentUuid": "ecd6df5e_af3b769a",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "9a77d44c4b9adbeddee4a95c78aee8c74949eda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
