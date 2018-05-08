@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e38048a5_a113e4db",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T03:01:40Z",
+      "side": 1,
+      "message": "Why do we have a separate ioctl structure for dmabuf? Other VIRTWL_IOCTL_NEW_* requests are multiplexed into virtwl_ioctl_new, I think we should do the same for the dmabuf.\n\nMake it something like\n\nstruct virtwl_ioctl_new {\n    __u32 type;\n    __int fd;\n    __u32 flags;\n    union {\n        __u32 size;\n        struct {\n            ...\n        } dmabuf;\n    };\n};\n\nsame for the structure you shuffle to the other side through the file descriptor. You do not even need to parse it, just shuffle it through as is. This will cut on the code duplication that you have right now.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "9a77d44c4b9adbeddee4a95c78aee8c74949eda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
