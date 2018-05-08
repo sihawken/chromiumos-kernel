@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e23c60eb_3f00d4b6",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T17:54:41Z",
+      "side": 1,
+      "message": "You might want to check if you have enough data passed in (even though you have large enough buffer the data might not be valid if userspace did not supply enough data).",
+      "revId": "7b8008df5f6dd99692527b168252f18a16815ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac713def_6d6290ae",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T17:54:41Z",
+      "side": 1,
+      "message": "\u003d { } to make sure the stucture zeroed out and you do not have unplesant surprises.",
+      "revId": "7b8008df5f6dd99692527b168252f18a16815ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5e9391_b7999d7d",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T17:54:41Z",
+      "side": 1,
+      "message": "size_t",
+      "revId": "7b8008df5f6dd99692527b168252f18a16815ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
