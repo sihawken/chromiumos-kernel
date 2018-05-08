@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8818c234_ea529458",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T19:25:33Z",
+      "side": 1,
+      "message": "Make this size_t as well and you will be able to use min() instead of min_t() below.",
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae64b7f0_fc9d0147",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T19:25:33Z",
+      "side": 1,
+      "message": "Can we write \"case __IOC_NR(VIRTWL_IOCTL_NEW):\"?",
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66dbf41_819f8caa",
+        "filename": "include/uapi/linux/virtio_wl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T19:25:33Z",
+      "side": 1,
+      "message": "I think you want to put this into union with \"size\" and dmabuf-related data right away, even if you are not necessarily sharing it with the ioctl request union, because otherwise you will have hard time keeping compatibility with userspace when you do decide to switch to sharing unions.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a7803b_b9641fe8",
+        "filename": "include/uapi/linux/virtwl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-05-08T19:25:33Z",
+      "side": 1,
+      "message": "I do not quite understand the comment.",
+      "revId": "bcfe2265020d9f53518405ac3c6dbd2762004d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
