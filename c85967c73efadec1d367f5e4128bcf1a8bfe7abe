@@ -70,6 +70,30 @@
       "revId": "c85967c73efadec1d367f5e4128bcf1a8bfe7abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f40f28_d5f293ec",
+        "filename": "drivers/clk/x86/clk-st.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-05-09T10:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23f2cef8_2adbdfc6",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 55
+      },
+      "revId": "c85967c73efadec1d367f5e4128bcf1a8bfe7abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
