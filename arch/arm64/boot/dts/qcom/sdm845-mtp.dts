@@ -71,6 +71,87 @@
 				bias-pull-down;
 			};
 		};
+
+		sdc2_clk_on: sdc2-clk-on {
+			config {
+				pins = "sdc2_clk";
+				bias-disable;
+				drive-strength = <16>;
+			};
+		};
+
+		sdc2_clk_off: sdc2-clk-off {
+			config {
+				pins = "sdc2_clk";
+				bias-disable;
+				drive-strength = <2>;
+			};
+		};
+
+		sdc2_cmd_on: sdc2-cmd-on {
+			config {
+				pins = "sdc2_cmd";
+				bias-pull-up;
+				drive-strength = <10>;
+			};
+		};
+
+		sdc2_cmd_off: sdc2-cmd-off {
+			config {
+				pins = "sdc2_cmd";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+
+		sdc2_data_on: sdc2-data-on {
+			config {
+				pins = "sdc2_data";
+				bias-pull-up;
+				drive-strength = <10>;
+			};
+		};
+
+		sdc2_data_off: sdc2-data-off {
+			config {
+				pins = "sdc2_data";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+
+		sd_card_det_n: sd-card-det-n {
+			mux {
+				pins = "gpio126";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio126";
+				bias-pull-up;
+				drive-strength = <2>;
+			};
+		};
+	};
+
+	sdhci@8804000 {
+		status = "okay";
+
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&sdc2_clk_on  &sdc2_cmd_on &sdc2_data_on
+			     &sd_card_det_n>;
+		pinctrl-1 = <&sdc2_clk_off &sdc2_cmd_off &sdc2_data_off
+			     &sd_card_det_n>;
+
+		vdd-supply = <&pm8998_l21>;
+		qcom,vdd-voltage-level = <2950000 2960000>;
+		qcom,vdd-current-level = <200 800000>;
+
+		vdd-io-supply = <&pm8998_l13>;
+		qcom,vdd-io-voltage-level = <1808000 2960000>;
+		qcom,vdd-io-current-level = <200 22000>;
+
+		cd-gpios = <&tlmm 126 GPIO_ACTIVE_LOW>;
 	};
 
 	mdss@ae00000 {
