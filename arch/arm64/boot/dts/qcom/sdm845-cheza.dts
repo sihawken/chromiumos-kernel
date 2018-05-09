@@ -125,7 +125,6 @@
 		};
 	};
 
-
 	pinctrl@3400000 {
 		gpio-line-names = "AP_SPI_FP_MISO",
 				  "AP_SPI_FP_MOSI",
