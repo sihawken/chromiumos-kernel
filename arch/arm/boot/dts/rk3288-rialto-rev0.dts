@@ -24,7 +24,7 @@
 
 / {
 	model = "Google Rialto";
-	compatible = "google,veyron-rialto-rev3", "google,veyron-rialto-rev2",
+	compatible = "google,veyron-rialto-rev2",
 		     "google,veyron-rialto-rev1", "google,veyron-rialto-rev0",
 		     "google,veyron-rialto", "google,veyron", "rockchip,rk3288";
 
