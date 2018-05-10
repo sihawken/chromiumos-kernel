@@ -67,12 +67,12 @@ static struct snd_soc_jack_pin hs_jack_pins[] = {
 
 static struct snd_soc_jack_gpio hs_jack_gpios[] = {
 	{
-		.name		= "hp",
+		.name		= "byt_max98090",
 		.report		= SND_JACK_HEADPHONE | SND_JACK_LINEOUT,
 		.debounce_time	= 200,
 	},
 	{
-		.name		= "mic",
+		.name		= "byt_max98090",
 		.invert		= 1,
 		.report		= SND_JACK_MICROPHONE,
 		.debounce_time	= 200,
@@ -112,9 +112,12 @@ static int byt_max98090_init(struct snd_soc_pcm_runtime *runtime)
 	if (ret)
 		return ret;
 
-	return snd_soc_jack_add_gpiods(card->dev->parent, jack,
+	ret = snd_soc_jack_add_gpiods(card->dev->parent, jack,
 				       ARRAY_SIZE(hs_jack_gpios),
 				       hs_jack_gpios);
+	if (ret)
+		dev_err(card->dev, "Can't add jack gpios %d\n", ret);
+	return 0;
 }
 
 static struct snd_soc_dai_link byt_max98090_dais[] = {
@@ -151,6 +154,8 @@ static int byt_max98090_probe(struct platform_device *pdev)
 	struct byt_max98090_private *priv;
 	int ret_val;
 
+	dev_info(dev, "probe\n");
+
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_ATOMIC);
 	if (!priv) {
 		dev_err(&pdev->dev, "allocation failed\n");
@@ -159,7 +164,7 @@ static int byt_max98090_probe(struct platform_device *pdev)
 
 	ret_val = devm_acpi_dev_add_driver_gpios(dev->parent, acpi_byt_max98090_gpios);
 	if (ret_val)
-		dev_dbg(dev, "Unable to add GPIO mapping table\n");
+		dev_err(dev, "Unable to add ACPI GPIO mapping table\n");
 
 	byt_max98090_card.dev = &pdev->dev;
 	snd_soc_card_set_drvdata(&byt_max98090_card, priv);
