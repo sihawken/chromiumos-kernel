@@ -391,6 +391,8 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
 	int ret_val = 0;
 	struct cht_mc_private *drv;
 
+	dev_info(dev, "probe\n");
+
 	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_ATOMIC);
 	if (!drv)
 		return -ENOMEM;
@@ -404,7 +406,7 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
 		ret_val = devm_acpi_dev_add_driver_gpios(dev->parent,
 							 acpi_max98090_gpios);
 		if (ret_val)
-			dev_dbg(dev, "Unable to add GPIO mapping table\n");
+			dev_info(dev, "Unable to add GPIO mapping table\n");
 	}
 
 	/* register the soc card */
