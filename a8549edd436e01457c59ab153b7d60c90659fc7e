@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0f6a13_8596b0a3",
+        "filename": "drivers/platform/chrome/chromeos_throttling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2018-05-11T01:39:37Z",
+      "side": 1,
+      "message": "Is level 2 (and relevant code) reserved for future use? It looks like level 2 will never be set in the current patch sets.",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "a8549edd436e01457c59ab153b7d60c90659fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
