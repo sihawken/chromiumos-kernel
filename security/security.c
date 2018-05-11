@@ -11,6 +11,7 @@
  *	(at your option) any later version.
  */
 
+#include <asm/syscall.h>
 #include <linux/capability.h>
 #include <linux/dcache.h>
 #include <linux/module.h>
@@ -32,6 +33,14 @@
 /* Boot-time LSM user choice */
 static __initdata char chosen_lsm[SECURITY_NAME_MAX + 1] =
 	CONFIG_DEFAULT_SECURITY;
+
+/*
+ * Bool signifying whether to disable fixups for process management related
+ * routines in the kernel (setuid, setgid, kill). Default value is false. Can
+ * be overridden by 'disable_process_management_policies' flag. Static vars get
+ * initialized to 0/false since in BSS.
+ **/
+static bool disable_process_management_policies;
 
 static struct security_operations *security_ops;
 static struct security_operations default_security_ops = {
@@ -85,6 +94,15 @@ static int __init choose_lsm(char *str)
 	return 1;
 }
 __setup("security=", choose_lsm);
+
+/* Disable process management policies if flag passed */
+static int set_disable_process_management_policies(char *str)
+{
+	disable_process_management_policies = true;
+	return 1;
+}
+__setup("disable_process_management_policies=",
+	set_disable_process_management_policies);
 
 /**
  * security_module_enable - Load given security module on boot ?
@@ -197,6 +215,29 @@ int security_capset(struct cred *new, const struct cred *old,
 int security_capable(const struct cred *cred, struct user_namespace *ns,
 		     int cap)
 {
+	int syscall_num;
+
+	if (!disable_process_management_policies &&
+	    cap == CAP_SETUID && current->mm &&
+	    chromiumos_security_setuid_restriction_exists(__kuid_val
+							  (cred->uid))) {
+		// syscall_get_nr can theoretically return 0 or -1, but that
+		// would signify that the syscall is being aborted due to a
+		// signal, so we don't need to check for this case here.
+		syscall_num = syscall_get_nr(current, current_pt_regs());
+		if (!(syscall_num == __NR_setreuid ||
+		      syscall_num == __NR_setuid ||
+		      syscall_num == __NR_setresuid ||
+		      syscall_num == __NR_setfsuid))
+			// Deny if we're not in a set*uid() syscall to avoid
+			// giving powers gated by CAP_SETUID that are related
+			// to functionality other than calling set*uid() (e.g.
+			// allowing user to set up userns uid mappings).
+			return -1;
+	}
+
+	// Allow for now if task indeed has CAP_SETUID. Will be fixed up by
+	// security_task_fix_setuid if doesn't pass whitelist check.
 	return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
 }
 
@@ -904,6 +945,124 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
+	bool do_check = false;
+	int ret;
+
+	/* Do nothing if disabled. */
+	if (disable_process_management_policies)
+		return security_ops->task_fix_setuid(new, old, flags);
+
+	/* Do nothing if there are no setuid restrictions for this UID. */
+	if (!chromiumos_security_setuid_restriction_exists(old->uid.val))
+		return security_ops->task_fix_setuid(new, old, flags);
+
+	switch (flags) {
+	case LSM_SETID_RE:
+		/*
+		 * Users for which setuid restrictions exist can only set the
+		 * real UID to the real UID or the effective UID, unless an
+		 * explicit whitelist policy allows the transition.
+		 */
+		if (!uid_eq(old->uid, new->uid) &&
+			!uid_eq(old->euid, new->uid))
+			do_check = true;
+		/*
+		 * Users for which setuid restrictions exist can only set the
+		 * effective UID to the real UID, the effective UID, or the
+		 * saved set-UID, unless an explicit whitelist policy allows
+		 * the transition.
+		 */
+		if (!uid_eq(old->uid, new->euid) &&
+			!uid_eq(old->euid, new->euid) &&
+			!uid_eq(old->suid, new->euid))
+			do_check = true;
+		if (do_check)
+			ret = chromiumos_security_task_fix_setuid(new,
+								  old,
+								  flags);
+			if (ret == 0)
+				return security_ops->task_fix_setuid(new,
+								     old,
+								     flags);
+			else
+				return ret;
+		break;
+	case LSM_SETID_ID:
+		/*
+		 * Users for which setuid restrictions exist cannot change the
+		 * real UID or saved set-UID unless an explicit whitelist
+		 * policy allows the transition.
+		 */
+		if (!uid_eq(old->uid, new->uid) ||
+			!uid_eq(old->suid, new->suid))
+			ret = chromiumos_security_task_fix_setuid(new,
+								  old,
+								  flags);
+			if (ret == 0)
+				return security_ops->task_fix_setuid(new,
+								     old,
+								     flags);
+			else
+				return ret;
+		break;
+	case LSM_SETID_RES:
+		/*
+		 * Users for which setuid restrictions exist cannot change the
+		 * real UID, effective UID, or saved set-UID to anything but
+		 * one of: the current real UID, the current effective UID or
+		 * the current saved set-user-ID unless an explicit whitelist
+		 * policy allows the transition.
+		 */
+		if (!uid_eq(new->uid, old->uid) &&
+			!uid_eq(new->uid, old->euid) &&
+			!uid_eq(new->uid, old->suid))
+			do_check = true;
+		if (!uid_eq(new->euid, old->uid) &&
+			!uid_eq(new->euid, old->euid) &&
+			!uid_eq(new->euid, old->suid))
+			do_check = true;
+		if (!uid_eq(new->suid, old->uid) &&
+			!uid_eq(new->suid, old->euid) &&
+			!uid_eq(new->suid, old->suid))
+			do_check = true;
+		if (do_check)
+			ret = chromiumos_security_task_fix_setuid(new,
+								  old,
+								  flags);
+			if (ret == 0)
+				return security_ops->task_fix_setuid(new,
+								     old,
+								     flags);
+			else
+				return ret;
+		break;
+	case LSM_SETID_FS:
+		/*
+		 * Users for which setuid restrictions exist cannot change the
+		 * filesystem UID to anything but one of: the current real UID,
+		 * the current effective UID or the current saved set-UID
+		 * unless an explicit whitelist policy allows the transition.
+		 */
+		if (!uid_eq(new->fsuid, old->uid)  &&
+			!uid_eq(new->fsuid, old->euid)  &&
+			!uid_eq(new->fsuid, old->suid) &&
+			!uid_eq(new->fsuid, old->fsuid)) {
+			ret = chromiumos_security_task_fix_setuid(new,
+								  old,
+								  flags);
+			if (ret == 0)
+				return security_ops->task_fix_setuid(new,
+								     old,
+								     flags);
+			else
+				return ret;
+		}
+		break;
+	}
+	/*
+	 * If we're not gonna block the set*uid syscall from happening, just
+	 * do nothing.
+	 */
 	return security_ops->task_fix_setuid(new, old, flags);
 }
 

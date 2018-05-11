@@ -19,16 +19,35 @@
 
 #define pr_fmt(fmt) "Chromium OS LSM: " fmt
 
-#include <linux/module.h>
-#include <linux/security.h>
-#include <linux/sched.h>	/* current and other task related stuff */
 #include <linux/fs.h>
 #include <linux/fs_struct.h>
+#include <linux/hashtable.h>
+#include <linux/module.h>
 #include <linux/mount.h>
 #include <linux/path.h>
+#include <linux/sched.h>	/* current and other task related stuff */
+#include <linux/security.h>
 
 #include "inode_mark.h"
+#include "process_management.h"
 #include "utils.h"
+
+#define NUM_BITS 8 // 128 buckets in hash table
+
+DEFINE_HASHTABLE(process_setuid_policy_hashtable, NUM_BITS);
+
+/*
+ * Hash table entry to store process management policy signifying that 'parent'
+ * user can use 'child' user for process management (for now that just means
+ * 'parent' can set*uid() to 'child'). Will be adding exceptions for set*gid()
+ * and kill() in the future.
+ */
+struct entry {
+	struct hlist_node next;
+	struct hlist_node dlist; /* for deletion cleanup */
+	uid_t parent;
+	uid_t child;
+};
 
 static void report(const char *origin, struct path *path, char *operation)
 {
@@ -140,6 +159,7 @@ int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
 static int module_locking = 1;
 static struct vfsmount *locked_root;
 static DEFINE_SPINLOCK(locked_root_spinlock);
+static DEFINE_SPINLOCK(process_setuid_policy_hashtable_spinlock);
 
 #ifdef CONFIG_SYSCTL
 static int zero;
@@ -330,6 +350,134 @@ int chromiumos_security_file_open(
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
+}
+
+bool chromiumos_check_process_setuid_policy_hashtable(kuid_t parent,
+						      kuid_t child,
+						      bool check_parent_only)
+{
+	struct entry *entry;
+
+	if (check_parent_only) {
+		rcu_read_lock();
+		hash_for_each_possible_rcu(process_setuid_policy_hashtable,
+					   entry, next, __kuid_val(parent)) {
+			if (entry->parent == __kuid_val(parent)) {
+				rcu_read_unlock();
+				return true;
+			}
+		}
+		rcu_read_unlock();
+	} else {
+		rcu_read_lock();
+		hash_for_each_possible_rcu(process_setuid_policy_hashtable,
+					   entry, next, __kuid_val(parent)) {
+			if (entry->parent == __kuid_val(parent) &&
+			    entry->child == __kuid_val(child)) {
+				rcu_read_unlock();
+				return true;
+			}
+		}
+		rcu_read_unlock();
+	}
+
+	/*
+	 * Using RCU, its possible that a policy gets added in between the time
+	 * we check above and when we return false here. This is fine, since
+	 * policy updates only happen during system startup, well before
+	 * sandboxed system services start running and the policies need to be
+	 * queried.
+	 */
+	return false;
+}
+
+/* Check whether any process management exceptions exist for user 'parent' */
+bool chromiumos_security_setuid_restriction_exists(uid_t parent)
+{
+	kuid_t kparent;
+
+	kparent = make_kuid(current_user_ns(), parent);
+	/*
+	 * Pass kparent twice to avoid compliler error. Second arg will be
+	 * ignored when third arg is 'true'.
+	 */
+	return chromiumos_check_process_setuid_policy_hashtable(kparent,
+								kparent,
+								true);
+}
+
+/*
+ * Check whether there is an exception for user under old cred struct to use
+ * user under new cred struct for process management.
+ */
+int chromiumos_security_task_fix_setuid(struct cred *new,
+					const struct cred *old, int flags)
+{
+	if (chromiumos_check_process_setuid_policy_hashtable(old->uid,
+							     new->uid,
+							     false) == false) {
+		/*
+		 * Emit a warning when no entry found in whitelist. These will
+		 * show up in kernel warning reports collected by the crash
+		 * reporter, so we have some insight regarding failures that
+		 * need addressing.
+		 */
+		WARN(1,
+		     "UID %u is restricted to using certain whitelisted UIDs for process management, and %u is not in the whitelist.\n",
+		     __kuid_val(old->uid),
+		     __kuid_val(new->uid));
+		return -1;
+	}
+
+	return 0;
+}
+
+/* Add process management policy to hash table */
+int chromiumos_add_process_management_entry(kuid_t parent, kuid_t child)
+{
+	struct entry *new;
+
+	/* Return if entry already exists */
+	if (chromiumos_check_process_setuid_policy_hashtable(parent,
+							     child,
+							     false))
+		return 0;
+
+	new = kzalloc(sizeof(struct entry), GFP_KERNEL);
+	if (!new)
+		return -ENOMEM;
+	new->parent = __kuid_val(parent);
+	new->child = __kuid_val(child);
+	spin_lock(&process_setuid_policy_hashtable_spinlock);
+	hash_add_rcu(process_setuid_policy_hashtable,
+		     &(new->next),
+		     __kuid_val(parent));
+	spin_unlock(&process_setuid_policy_hashtable_spinlock);
+	return 0;
+}
+
+void chromiumos_flush_process_management_entries(void)
+{
+	struct entry *entry;
+	struct hlist_node *hlist_node;
+	unsigned int bkt_loop_cursor;
+	HLIST_HEAD(free_list);
+
+	/*
+	 * Could probably use hash_for_each_rcu here instead, but this should
+	 * be fine as well.
+	 */
+	hash_for_each_safe(process_setuid_policy_hashtable, bkt_loop_cursor,
+			   hlist_node, entry, next) {
+		spin_lock(&process_setuid_policy_hashtable_spinlock);
+		hash_del_rcu(&(entry->next));
+		spin_unlock(&process_setuid_policy_hashtable_spinlock);
+		hlist_add_head(&(entry->dlist), &free_list);
+	}
+	synchronize_rcu();
+	hlist_for_each_entry_safe(entry, hlist_node, &free_list, dlist) {
+		kfree(entry);
+	}
 }
 
 static int __init chromiumos_security_init(void)
