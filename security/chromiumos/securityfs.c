@@ -38,6 +38,12 @@ struct chromiumos_inode_policy_file_entry {
 	struct dentry *dentry;
 };
 
+struct chromiumos_process_management_file_entry {
+	const char *name;
+	struct dentry *dentry;
+};
+
+
 static int chromiumos_inode_policy_file_write(
 	struct chromiumos_inode_policy_file_entry *file_entry,
 	struct dentry *dentry)
@@ -85,6 +91,11 @@ static struct chromiumos_inode_policy_file_entry
 	 .policy = CHROMIUMOS_INODE_POLICY_INHERIT},
 	{.name = "flush_policies",
 	 .handle_write = &chromiumos_inode_policy_file_flush_write},
+};
+
+static struct chromiumos_process_management_file_entry
+		process_management_file = {
+	.name = "process_management",
 };
 
 static int chromiumos_resolve_path(const char __user *buf, size_t len,
@@ -176,9 +187,114 @@ static ssize_t chromiumos_inode_file_write(
 	return ret < 0 ? ret : len;
 }
 
+static int chromiumos_parse_process_management_policy(const char __user *buf, size_t len, uid_t* parent, uid_t* child)
+{
+	char* kern_buf = NULL;
+	char* parent_buf = NULL;
+	char* child_buf = NULL;
+	char separator = ':';
+	int ret;
+	size_t first_substring_length = 0;
+	long parsed_parent = 0;
+	long parsed_child = 0;
+
+	/*
+	 * Copy the buf to a kernel buffer. We can't use user_path_at()
+	 * since it expects a zero-terminated path, which we generally don't
+	 * have here.
+	 */
+	kern_buf = kzalloc(len + 1, GFP_KERNEL);
+	if (!kern_buf)
+		return -ENOMEM;
+
+	if (copy_from_user(kern_buf, buf, len)) {
+		ret = -EFAULT;
+		goto out;
+	}
+
+	// find location of ":"
+	printk(KERN_EMERG "MICAH buf: %s", kern_buf);
+	first_substring_length = strcspn(kern_buf, &separator);
+	printk(KERN_EMERG "MICAH first length: %u", (unsigned int) first_substring_length);
+
+	if (first_substring_length == 0 || first_substring_length == len) {
+		ret = -EFAULT;
+		goto out;
+	}
+
+	parent_buf = kzalloc(first_substring_length + 1, GFP_KERNEL);
+	if (!parent_buf)
+		return -ENOMEM;
+
+	strncpy(parent_buf, kern_buf, first_substring_length);
+
+	ret = kstrtol(parent_buf, 0, &parsed_parent);
+	if (ret)
+		return ret;
+
+	printk(KERN_EMERG "MICAH parent string: %s", parent_buf);
+	printk(KERN_EMERG "MICAH parsed parent: %u", (unsigned int) parsed_parent);
+
+	child_buf = kern_buf + first_substring_length + 1;
+	ret = kstrtol(child_buf, 0, &parsed_child);
+	if (ret)
+		return ret;
+
+	printk(KERN_EMERG "MICAH child string: %s", child_buf);
+	printk(KERN_EMERG "MICAH parsed child: %u", (unsigned int) parsed_child);
+
+	*parent = parsed_parent;
+	*child = parsed_child;
+
+out:
+	kfree(kern_buf);
+	kfree(parent_buf);
+	return ret;
+}
+
+
+static ssize_t chromiumos_process_management_file_write(
+	struct file *file,
+	const char __user *buf,
+	size_t len,
+	loff_t *ppos)
+{
+	//uid_t parent = 20104;
+	//uid_t child = 217;
+	uid_t parent = 0;
+	uid_t child = 0;
+
+	if (!capable(CAP_SYS_ADMIN))
+		return -EPERM;
+
+	if (*ppos != 0)
+		return -EINVAL;
+
+	printk(KERN_EMERG "MICAH in process management file write. going to add key/value");
+
+	chromiumos_parse_process_management_policy(buf, len, &parent, &child);
+
+	// figure out which UIDs/GIDs names map to..
+	chromiumos_add_process_management_entry(parent, child);
+	//child = 212;
+	//chromiumos_add_process_management_entry(parent, child);
+	//child = 224;
+	//chromiumos_add_process_management_entry(parent, child);
+
+	// return len if successful or it will just keep trying to write
+	return len;
+
+}
+
+
 static const struct file_operations chromiumos_inode_policy_file_fops = {
 	.write = chromiumos_inode_file_write,
 };
+
+static const struct file_operations chromiumos_process_management_file_fops = {
+	.write = chromiumos_process_management_file_write,
+};
+
 
 static void chromiumos_shutdown_securityfs(void)
 {
@@ -190,6 +306,9 @@ static void chromiumos_shutdown_securityfs(void)
 		securityfs_remove(entry->dentry);
 		entry->dentry = NULL;
 	}
+
+	securityfs_remove(process_management_file.dentry);
+	process_management_file.dentry = NULL;
 
 	securityfs_remove(chromiumos_inode_policy_dir);
 	chromiumos_inode_policy_dir = NULL;
@@ -228,6 +347,15 @@ static int chromiumos_init_securityfs(void)
 			ret = PTR_ERR(entry->dentry);
 			goto error;
 		}
+	}
+
+
+	process_management_file.dentry = securityfs_create_file(
+		process_management_file.name, 0200, chromiumos_dir,
+		&process_management_file, &chromiumos_process_management_file_fops);
+	if (IS_ERR(process_management_file.dentry)) {
+		ret = PTR_ERR(process_management_file.dentry);
+		goto error;
 	}
 
 	return 0;

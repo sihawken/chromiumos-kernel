@@ -197,7 +197,14 @@ int security_capset(struct cred *new, const struct cred *old,
 int security_capable(const struct cred *cred, struct user_namespace *ns,
 		     int cap)
 {
-	return security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	int retval = security_ops->capable(cred, ns, cap, SECURITY_CAP_AUDIT);
+	if (retval == 0)
+		return 0;
+
+	// just give this user CAP_SETUID for now if they're on the list
+	if (cap == CAP_SETUID && cred && chromiumos_security_setuid_exception_exists(cred->uid.val))
+			return 0;
+	return retval;
 }
 
 int security_capable_noaudit(const struct cred *cred, struct user_namespace *ns,
@@ -904,6 +911,23 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
+	// return if called from somewhere other than setuid()
+	if (flags != LSM_SETID_ID)
+		return security_ops->task_fix_setuid(new, old, flags);
+
+	// if task really does have CAP_SETUID, don't even try to step in and prevent call
+	// directly call capable() to avoid hook we put in...
+	// this might not work if we get here through ns_capable_noaudit rather than ns_capable,
+	// but at least setuid() call only calls ns_capable
+	if (security_ops->capable(old, old->user_ns, CAP_SETUID, SECURITY_CAP_AUDIT) == 0) {
+		// this should already be set from the call before
+		//current->flags |= PF_SUPERPRIV;
+		return 0;
+	}
+
+	if (chromiumos_security_task_fix_setuid(new, old, flags) != 0)
+		return -1;
+
 	return security_ops->task_fix_setuid(new, old, flags);
 }
 
@@ -967,6 +991,11 @@ int security_task_movememory(struct task_struct *p)
 int security_task_kill(struct task_struct *p, struct siginfo *info,
 			int sig, u32 secid)
 {
+	int ret;
+	printk(KERN_EMERG "MICAH in task kill hook");
+	ret = chromiumos_security_task_kill(p, info, sig, secid);
+	if (ret)
+		return ret;
 	return security_ops->task_kill(p, info, sig, secid);
 }
 

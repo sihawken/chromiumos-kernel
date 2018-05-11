@@ -19,6 +19,7 @@
 
 #define pr_fmt(fmt) "Chromium OS LSM: " fmt
 
+#include <linux/hashtable.h>
 #include <linux/module.h>
 #include <linux/security.h>
 #include <linux/sched.h>	/* current and other task related stuff */
@@ -29,6 +30,18 @@
 
 #include "inode_mark.h"
 #include "utils.h"
+
+#define NUM_BITS 8 // 128 buckets in hash table
+
+DEFINE_HASHTABLE(ht, NUM_BITS);
+
+struct entry {
+	struct hlist_node next;
+	// child will need to be a list to handle more
+	// than one policy per user
+	uid_t parent;
+	uid_t child;
+};
 
 static void report(const char *origin, struct path *path, char *operation)
 {
@@ -318,6 +331,47 @@ int chromiumos_security_file_open(
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
+
+bool chromiumos_security_setuid_exception_exists(uid_t parent_uid)
+{
+	struct entry *temp;
+	hash_for_each_possible(ht, temp, next, parent_uid)
+		if (temp->parent == parent_uid)
+			return true;
+	return false;
+}
+
+int chromiumos_security_task_fix_setuid(struct cred *new, const struct cred *old, int flags)
+{
+	struct entry *temp;
+	hash_for_each_possible(ht, temp, next, old->uid.val)
+		if (temp->parent == old->uid.val && temp->child == new->uid.val)
+			return 0;
+	return -1;
+}
+
+int chromiumos_security_task_kill(struct task_struct *p, struct siginfo *info, int sig, u32 secid)
+{
+	printk(KERN_EMERG "MICAH chromiumos kill hook");
+	return 0;
+}
+
+void chromiumos_add_process_management_entry(uid_t parent, uid_t child)
+{
+	struct entry *new;
+	struct entry *temp;
+
+	hash_for_each_possible(ht, temp, next, parent)
+		if (temp->parent == parent && temp->child == child)
+			return;
+
+	new = kmalloc(sizeof(struct entry), GFP_KERNEL);
+	new->parent = parent;
+	new->child = child;
+	hash_add(ht, &(new->next), parent);
+	return;
+}
+
 
 static int __init chromiumos_security_init(void)
 {
