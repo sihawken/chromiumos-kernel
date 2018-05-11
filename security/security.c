@@ -904,6 +904,11 @@ int security_kernel_module_from_file(struct file *file)
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {
+	int ret;
+	printk(KERN_EMERG "MICAH in setuid hook");
+	ret = chromiumos_security_task_fix_setuid(new, old, flags);
+	if (ret)
+		return ret;
 	return security_ops->task_fix_setuid(new, old, flags);
 }
 
@@ -967,6 +972,11 @@ int security_task_movememory(struct task_struct *p)
 int security_task_kill(struct task_struct *p, struct siginfo *info,
 			int sig, u32 secid)
 {
+	int ret;
+	printk(KERN_EMERG "MICAH in task kill hook");
+	ret = chromiumos_security_task_kill(p, info, sig, secid);
+	if (ret)
+		return ret;
 	return security_ops->task_kill(p, info, sig, secid);
 }
 

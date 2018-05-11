@@ -497,6 +497,7 @@ SYSCALL_DEFINE2(setreuid, uid_t, ruid, uid_t, euid)
 		new->suid = new->euid;
 	new->fsuid = new->euid;
 
+	printk(KERN_DEBUG "MICAH calling setuid fix hook from setreuid");
 	retval = security_task_fix_setuid(new, old, LSM_SETID_RE);
 	if (retval < 0)
 		goto error;
@@ -538,6 +539,7 @@ SYSCALL_DEFINE1(setuid, uid_t, uid)
 
 	retval = -EPERM;
 	if (ns_capable(old->user_ns, CAP_SETUID)) {
+		printk(KERN_EMERG "MICAH yes CAP_SETUID");
 		new->suid = new->uid = kuid;
 		if (!uid_eq(kuid, old->uid)) {
 			retval = set_user(new);
@@ -545,11 +547,13 @@ SYSCALL_DEFINE1(setuid, uid_t, uid)
 				goto error;
 		}
 	} else if (!uid_eq(kuid, old->uid) && !uid_eq(kuid, new->suid)) {
+		printk(KERN_EMERG "MICAH no CAP_SETUID and diff user");
 		goto error;
 	}
 
 	new->fsuid = new->euid = kuid;
 
+	printk(KERN_DEBUG "MICAH calling setuid fix hook from setuid");
 	retval = security_task_fix_setuid(new, old, LSM_SETID_ID);
 	if (retval < 0)
 		goto error;
@@ -620,6 +624,7 @@ SYSCALL_DEFINE3(setresuid, uid_t, ruid, uid_t, euid, uid_t, suid)
 		new->suid = ksuid;
 	new->fsuid = new->euid;
 
+	printk(KERN_DEBUG "MICAH calling setuid fix hook from setresuid");
 	retval = security_task_fix_setuid(new, old, LSM_SETID_RES);
 	if (retval < 0)
 		goto error;
@@ -750,6 +755,7 @@ SYSCALL_DEFINE1(setfsuid, uid_t, uid)
 	    ns_capable(old->user_ns, CAP_SETUID)) {
 		if (!uid_eq(kuid, old->fsuid)) {
 			new->fsuid = kuid;
+			printk(KERN_DEBUG "MICAH calling setuid fix hook from setfsuid");
 			if (security_task_fix_setuid(new, old, LSM_SETID_FS) == 0)
 				goto change_okay;
 		}

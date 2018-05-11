@@ -774,9 +774,12 @@ static int kill_ok_by_cred(struct task_struct *t)
 	    uid_eq(cred->uid,  tcred->uid))
 		return 1;
 
-	if (ns_capable(tcred->user_ns, CAP_KILL))
+	if (ns_capable(tcred->user_ns, CAP_KILL)) {
+		printk(KERN_EMERG "MICAH yes CAP_KILL");
 		return 1;
+	}
 
+	printk(KERN_EMERG "MICAH no CAP_KILL");
 	return 0;
 }
 
@@ -815,7 +818,7 @@ static int check_kill_permission(int sig, struct siginfo *info,
 			return -EPERM;
 		}
 	}
-
+	printk(KERN_EMERG "MICAH calling task kill hook from check_kill_permission");
 	return security_task_kill(t, info, sig, 0);
 }
 
@@ -1409,6 +1412,7 @@ int kill_pid_info_as_cred(int sig, struct siginfo *info, struct pid *pid,
 		ret = -EPERM;
 		goto out_unlock;
 	}
+	printk(KERN_EMERG "MICAH calling task kill hook from kill_pid_info_as_cred");
 	ret = security_task_kill(p, info, sig, secid);
 	if (ret)
 		goto out_unlock;
