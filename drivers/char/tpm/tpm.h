@@ -187,6 +187,7 @@ struct tpm_chip {
 	const struct tpm_class_ops *ops;
 
 	unsigned int flags;
+	unsigned short rng_quality;
 
 	int dev_num;		/* /dev/tpm# */
 	unsigned long is_open;	/* only one allowed */

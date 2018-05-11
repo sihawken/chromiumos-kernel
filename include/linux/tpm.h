@@ -58,6 +58,7 @@ extern int tpm_pcr_read(u32 chip_num, int pcr_idx, u8 *res_buf);
 extern int tpm_pcr_extend(u32 chip_num, int pcr_idx, const u8 *hash);
 extern int tpm_send(u32 chip_num, void *cmd, size_t buflen);
 extern int tpm_get_random(u32 chip_num, u8 *data, size_t max);
+extern int tpm_get_rng_quality(u32 chip_num, unsigned short *quality);
 extern int tpm_seal_trusted(u32 chip_num,
 			    struct trusted_key_payload *payload,
 			    struct trusted_key_options *options);
@@ -79,6 +80,9 @@ static inline int tpm_send(u32 chip_num, void *cmd, size_t buflen) {
 	return -ENODEV;
 }
 static inline int tpm_get_random(u32 chip_num, u8 *data, size_t max) {
+	return -ENODEV;
+}
+extern inline int tpm_get_rng_quality(u32 chip_num, unsigned short *quality) {
 	return -ENODEV;
 }
 

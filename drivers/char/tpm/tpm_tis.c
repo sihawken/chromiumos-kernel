@@ -64,6 +64,11 @@ module_param(force, bool, 0444);
 MODULE_PARM_DESC(force, "Force device probe rather than using ACPI entry");
 #endif
 
+static unsigned short rng_quality;
+module_param(rng_quality, ushort, 0644);
+MODULE_PARM_DESC(rng_quality,
+		 "Estimation of true entropy, in bits per 1024 bits.");
+
 #if defined(CONFIG_PNP) && defined(CONFIG_ACPI)
 static int has_hid(struct acpi_device *dev, const char *hid)
 {
@@ -158,6 +163,9 @@ static int tpm_tis_init(struct device *dev, struct tpm_info *tpm_info,
 
 	if (itpm)
 		phy->priv.flags |= TPM_TIS_ITPM_POSSIBLE;
+
+	if (rng_quality)
+		phy->priv.rng_quality = rng_quality;
 
 	return tpm_tis_core_init(dev, &phy->priv, irq, &tpm_tcg,
 				 acpi_dev_handle);

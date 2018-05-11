@@ -1158,6 +1158,27 @@ int tpm_get_random(u32 chip_num, u8 *out, size_t max)
 EXPORT_SYMBOL_GPL(tpm_get_random);
 
 /**
+ * tpm_get_rng_quality() - Get quality score for the tpm's RNG.
+ * @chip_num: A specific chip number for the request or TPM_ANY_NUM
+ *
+ * Returns < 0 on error and 0 on success.
+ */
+int tpm_get_rng_quality(u32 chip_num, unsigned short *quality)
+{
+	struct tpm_chip *chip;
+
+	chip = tpm_chip_find_get(chip_num);
+	if (chip == NULL)
+		return -ENODEV;
+
+	*quality = chip->rng_quality;
+
+	tpm_put_ops(chip);
+
+	return 0;
+}
+
+/**
  * tpm_seal_trusted() - seal a trusted key
  * @chip_num: A specific chip number for the request or TPM_ANY_NUM
  * @options: authentication values and other options

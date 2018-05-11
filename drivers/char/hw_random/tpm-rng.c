@@ -55,9 +55,14 @@ static int tpm_rng_probe(struct platform_device *pdev)
 {
 	struct tpm_rng_data *trd;
 	int ret;
+	unsigned short quality;
 	u8 data[4];
 
 	ret = tpm_get_random(TPM_ANY_NUM, data, sizeof(data));
+	if (ret == -ENODEV)
+		return -EPROBE_DEFER;
+
+	ret = tpm_get_rng_quality(TPM_ANY_NUM, &quality);
 	if (ret == -ENODEV)
 		return -EPROBE_DEFER;
 
@@ -68,7 +73,7 @@ static int tpm_rng_probe(struct platform_device *pdev)
 	mutex_init(&trd->access_mutex);
 	trd->rng.name = pdev->name;
 	trd->rng.read = tpm_rng_read;
-	trd->rng.quality = 1000;
+	trd->rng.quality = quality;
 	platform_set_drvdata(pdev, trd);
 	return hwrng_register(&trd->rng);
 }
