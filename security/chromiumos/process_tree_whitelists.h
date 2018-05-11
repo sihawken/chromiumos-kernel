@@ -26,6 +26,16 @@
  */
 
 #include "alt-syscall.h"
+#include "task_tracking.h"
+
+/*
+ * Wrappers around the sys_set*uid() calls to enable tracking of which tasks
+ * are "in" the sys_set*uid() calls at any given time.
+ */
+static asmlinkage long setfsuid_wrapper(uid_t uid);
+static asmlinkage long setresuid_wrapper(uid_t ruid, uid_t euid, uid_t suid);
+static asmlinkage long setreuid_wrapper(uid_t ruid, uid_t euid);
+static asmlinkage long setuid_wrapper(uid_t uid);
 
 static struct syscall_whitelist_entry process_tree_whitelist[] = {
 	/* Syscalls wired up on ARM32/ARM64 and x86_64. */
@@ -220,7 +230,7 @@ static struct syscall_whitelist_entry process_tree_whitelist[] = {
 	SYSCALL_ENTRY(sendto),
 	SYSCALL_ENTRY(setdomainname),
 	SYSCALL_ENTRY(setfsgid),
-	SYSCALL_ENTRY(setfsuid),
+	SYSCALL_ENTRY_ALT(setfsuid, setfsuid_wrapper),
 	SYSCALL_ENTRY(setgid),
 	SYSCALL_ENTRY(setgroups),
 	SYSCALL_ENTRY(sethostname),
@@ -231,15 +241,15 @@ static struct syscall_whitelist_entry process_tree_whitelist[] = {
 	SYSCALL_ENTRY(setpriority),
 	SYSCALL_ENTRY(setregid),
 	SYSCALL_ENTRY(setresgid),
-	SYSCALL_ENTRY(setresuid),
-	SYSCALL_ENTRY(setreuid),
+	SYSCALL_ENTRY_ALT(setresuid, setresuid_wrapper),
+	SYSCALL_ENTRY_ALT(setreuid, setreuid_wrapper),
 	SYSCALL_ENTRY(setrlimit),
 	SYSCALL_ENTRY(set_robust_list),
 	SYSCALL_ENTRY(setsid),
 	SYSCALL_ENTRY(setsockopt),
 	SYSCALL_ENTRY(set_tid_address),
 	SYSCALL_ENTRY(settimeofday),
-	SYSCALL_ENTRY(setuid),
+	SYSCALL_ENTRY_ALT(setuid, setuid_wrapper),
 	SYSCALL_ENTRY(setxattr),
 	SYSCALL_ENTRY(shmat),
 	SYSCALL_ENTRY(shmctl),
