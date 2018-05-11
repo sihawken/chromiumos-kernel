@@ -24,6 +24,7 @@
 #include "android_whitelists.h"
 #include "process_tree_whitelists.h"
 #include "read_write_test_whitelists.h"
+#include "task_tracking.h"
 #include "third_party_whitelists.h"
 
 /* Intercept and log blocked syscalls. */
@@ -276,6 +277,46 @@ android_compat_clock_adjtime(const clockid_t which_clock,
 	return compat_sys_clock_adjtime(which_clock, buf);
 }
 #endif /* CONFIG_COMPAT */
+
+static asmlinkage long setfsuid_wrapper(uid_t uid)
+{
+	long retval;
+
+	chromiumos_task_start_setuid(current);
+	retval = sys_setfsuid(uid);
+	chromiumos_task_end_setuid(current);
+	return retval;
+}
+
+static asmlinkage long setresuid_wrapper(uid_t ruid, uid_t euid, uid_t suid)
+{
+	long retval;
+
+	chromiumos_task_start_setuid(current);
+	retval = sys_setresuid(ruid, euid, suid);
+	chromiumos_task_end_setuid(current);
+	return retval;
+}
+
+static asmlinkage long setreuid_wrapper(uid_t ruid, uid_t euid)
+{
+	long retval;
+
+	chromiumos_task_start_setuid(current);
+	retval = sys_setreuid(ruid, euid);
+	chromiumos_task_end_setuid(current);
+	return retval;
+}
+
+static asmlinkage long setuid_wrapper(uid_t uid)
+{
+	long retval;
+
+	chromiumos_task_start_setuid(current);
+	retval = sys_setuid(uid);
+	chromiumos_task_end_setuid(current);
+	return retval;
+}
 
 static struct syscall_whitelist whitelists[] = {
 	SYSCALL_WHITELIST(read_write_test),
