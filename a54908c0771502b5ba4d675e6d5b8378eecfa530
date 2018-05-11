@@ -50,6 +50,24 @@
       "revId": "a54908c0771502b5ba4d675e6d5b8378eecfa530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee5d002_abfdd389",
+        "filename": "Documentation/ABI/testing/sysfs-bus-iio",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2018-05-11T20:40:39Z",
+      "side": 1,
+      "message": "index does not have raw, only the count.",
+      "parentUuid": "887cb523_09b53cff",
+      "revId": "a54908c0771502b5ba4d675e6d5b8378eecfa530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
