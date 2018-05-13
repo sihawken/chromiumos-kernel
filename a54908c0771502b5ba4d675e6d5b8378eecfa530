@@ -68,6 +68,24 @@
       "revId": "a54908c0771502b5ba4d675e6d5b8378eecfa530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65fc62ad_ca11954a",
+        "filename": "Documentation/ABI/testing/sysfs-bus-iio",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-05-13T22:06:33Z",
+      "side": 1,
+      "message": "you mean in_indexY_scale? There are no scale for index attributes.",
+      "parentUuid": "887cb523_09b53cff",
+      "revId": "a54908c0771502b5ba4d675e6d5b8378eecfa530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
