@@ -492,10 +492,6 @@ struct dpu_wb_sub_blocks {
 	u32 maxlinewidth;
 };
 
-struct dpu_mdss_base_cfg {
-	DPU_HW_BLK_INFO;
-};
-
 /**
  * dpu_clk_ctrl_type - Defines top level clock control signals
  */
@@ -874,9 +870,6 @@ struct dpu_mdss_cfg {
 	u32 hwversion;
 
 	const struct dpu_caps *caps;
-
-	u32 mdss_count;
-	struct dpu_mdss_base_cfg *mdss;
 
 	u32 mdp_count;
 	struct dpu_mdp_cfg *mdp;
