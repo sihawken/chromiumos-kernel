@@ -46,8 +46,6 @@
 #include <drm/msm_drm.h>
 #include <drm/drm_gem.h>
 
-#include "dpu_power_handle.h"
-
 #define GET_MAJOR_REV(rev)		((rev) >> 28)
 #define GET_MINOR_REV(rev)		(((rev) >> 16) & 0xFFF)
 #define GET_STEP_REV(rev)		((rev) & 0xFFFF)
@@ -374,8 +372,6 @@ struct msm_drm_private {
 	struct drm_device *dev;
 
 	struct msm_kms *kms;
-
-	struct dpu_power_handle phandle;
 
 	/* subordinate devices, if present: */
 	struct platform_device *gpu_pdev;
