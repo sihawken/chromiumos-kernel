@@ -136,6 +136,7 @@ struct cros_ec_command {
  * @event_notifier: interrupt event notifier for transport devices.
  * @event_data: raw payload transferred with the MKBP event.
  * @event_size: size in bytes of the event data.
+ * @is_uhepi_supported: true if EC support unified wake masks.
  */
 struct cros_ec_device {
 
@@ -170,7 +171,8 @@ struct cros_ec_device {
 	struct blocking_notifier_head event_notifier;
 	struct ec_response_get_next_event event_data;
 	int event_size;
-	u32 host_event_wake_mask;
+	u64 host_event_wake_mask;
+	bool is_uhepi_supported;
 };
 
 /* struct cros_ec_dev_platform - ChromeOS EC platform information

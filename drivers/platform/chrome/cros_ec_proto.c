@@ -203,21 +203,77 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
  */
 static int cros_ec_get_host_event_wake_mask(struct cros_ec_device *ec_dev,
 					    struct cros_ec_command *msg,
-					    uint32_t *mask)
+					    uint64_t *mask)
 {
-	struct ec_response_host_event_mask *r;
+	struct ec_params_host_event *p;
+	struct ec_response_host_event *uhepi_r;
+	struct ec_response_host_event_mask *host_event_r;
 	int ret;
 
-	msg->command = EC_CMD_HOST_EVENT_GET_WAKE_MASK;
+	if (ec_dev->is_uhepi_supported) {
+		msg->command = EC_CMD_HOST_EVENT;
+		p = (struct ec_params_host_event *)msg->data;
+		p->action = EC_HOST_EVENT_GET;
+		p->mask_type = EC_HOST_EVENT_ACTIVE_WAKE_MASK;
+		msg->outsize = sizeof(*p);
+		msg->insize = sizeof(*uhepi_r);
+		uhepi_r = (struct ec_response_host_event *)msg->data;
+	} else {
+		msg->command = EC_CMD_HOST_EVENT_GET_WAKE_MASK;
+		msg->outsize = 0;
+		msg->insize = sizeof(*host_event_r);
+		host_event_r = (struct ec_response_host_event_mask *)msg->data;
+	}
+
 	msg->version = 0;
-	msg->outsize = 0;
+	ret = send_command(ec_dev, msg);
+	if (ret < 0 || msg->result != EC_RES_SUCCESS) {
+		dev_warn(
+		    ec_dev->dev,
+		    "cannot get EC host event wake mask ret: %d result: %d",
+		    ret, msg->result);
+		if (!(ret < 0))
+			ret = -1;
+		return ret;
+	}
+
+	if (ec_dev->is_uhepi_supported) {
+		*mask = uhepi_r->value;
+		dev_dbg(ec_dev->dev,
+			"EC host event wake mask by uhepi: %llu%\n",
+			*mask);
+	} else {
+		*mask = host_event_r->mask;
+		dev_dbg(
+		    ec_dev->dev,
+		    "EC host event wake mask by normal method: %llu%\n",
+		    *mask);
+	}
+	return ret;
+}
+
+static int cros_ec_check_features(struct cros_ec_device *ec_dev,
+				  struct cros_ec_command *msg, int feature)
+{
+	struct ec_response_get_features *r;
+	int ret;
+	bool is_feature_supported = false;
+
+	msg->command = EC_CMD_GET_FEATURES;
 	msg->insize = sizeof(*r);
 
-	r = (struct ec_response_host_event_mask *)msg->data;
+	r = (struct ec_response_get_features *)msg->data;
 	ret = send_command(ec_dev, msg);
-	if (ret > 0)
-		*mask = r->mask;
-	return ret;
+	if (ret < 0 || msg->result != EC_RES_SUCCESS) {
+		dev_warn(ec_dev->dev, "cannot get EC features: %d/%d\n", ret,
+			 msg->result);
+		return is_feature_supported;
+	}
+
+	is_feature_supported =
+	    r->flags[feature / 32] & EC_FEATURE_MASK_0(feature);
+
+	return is_feature_supported;
 }
 
 static int cros_ec_host_command_proto_query(struct cros_ec_device *ec_dev,
@@ -313,8 +369,8 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	uint32_t ver_mask = 0;
 	int ret;
 
-	proto_msg = kzalloc(sizeof(*proto_msg) + sizeof(*proto_info),
-			    GFP_KERNEL);
+	proto_msg =
+		kzalloc(sizeof(*proto_msg) + sizeof(*proto_info), GFP_KERNEL);
 	if (!proto_msg)
 		return -ENOMEM;
 
@@ -409,6 +465,10 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	else
 		ec_dev->mkbp_event_supported = 1;
 
+	/* Probe if UHEPI is supported */
+	ec_dev->is_uhepi_supported = cros_ec_check_features(
+	    ec_dev, proto_msg, EC_FEATURE_UNIFIED_WAKE_MASKS);
+
 	/*
 	 * Get host event wake mask, assume all events are wake events
 	 * if unavailable.
@@ -416,7 +476,7 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	ret = cros_ec_get_host_event_wake_mask(ec_dev, proto_msg,
 					       &ec_dev->host_event_wake_mask);
 	if (ret < 0)
-		ec_dev->host_event_wake_mask = (u32)-1;
+		ec_dev->host_event_wake_mask = (u64)-1;
 
 	ret = 0;
 
@@ -451,8 +511,7 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 		if (msg->outsize > ec_dev->max_request) {
 			dev_err(ec_dev->dev,
 				"request of size %u is too big (max: %u)\n",
-				msg->outsize,
-				ec_dev->max_request);
+				msg->outsize, ec_dev->max_request);
 			mutex_unlock(&ec_dev->lock);
 			return -EMSGSIZE;
 		}
