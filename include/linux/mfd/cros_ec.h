@@ -324,6 +324,15 @@ int cros_ec_register(struct cros_ec_device *ec_dev);
  */
 int cros_ec_query_all(struct cros_ec_device *ec_dev);
 
+/**
+ * cros_ec_query_all -  Query the protocol version supported by the ChromeOS EC
+ *
+ * @ec_dev: Device to query
+ * @return 0 if ok, -ve on error
+ */
+int cros_ec_set_host_event_wake_mask(struct cros_ec_device *ec_dev,
+				     uint64_t mask);
+
 /* sysfs stuff */
 extern struct attribute_group cros_ec_attr_group;
 extern struct attribute_group cros_ec_pd_attr_group;
