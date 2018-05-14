@@ -253,13 +253,59 @@ static int cros_ec_get_host_event_wake_mask(struct cros_ec_device *ec_dev,
 }
 
 /*
+ * cros_ec_set_host_event_wake_mask
+ *
+ * Set the mask of host events that cause wake from suspend.
+ *
+ * @ec_dev: EC device to call.
+ * @mask: mask to set on EC.
+ */
+int cros_ec_set_host_event_wake_mask(struct cros_ec_device *ec_dev,
+					    uint64_t mask)
+{
+	struct cros_ec_command *msg;
+	struct ec_params_host_event *p;
+	struct ec_response_host_event *uhepi_r;
+	int ret;
+
+	if (!ec_dev->is_uhepi_supported)
+		return -1;
+
+	msg = kzalloc(sizeof(*msg) + sizeof(*p), GFP_KERNEL);
+	if (!msg)
+		return -ENOMEM;
+
+	msg->command = EC_CMD_HOST_EVENT;
+	p = (struct ec_params_host_event *)msg->data;
+	p->action = EC_HOST_EVENT_SET;
+	p->mask_type = EC_HOST_EVENT_ACTIVE_WAKE_MASK;
+	p->value = mask;
+	msg->outsize = sizeof(*p);
+	msg->insize = sizeof(*uhepi_r);
+	uhepi_r = (struct ec_response_host_event *)msg->data;
+	ret = send_command(ec_dev, msg);
+	msg->version = 0;
+	if (ret < 0 || msg->result != EC_RES_SUCCESS) {
+		dev_warn(
+		    ec_dev->dev,
+		    "cannot set EC host event wake mask ret: %d result: %d",
+		    ret, msg->result);
+		if (!(ret < 0))
+			ret = -1;
+	}
+	kfree(msg);
+	return ret;
+}
+EXPORT_SYMBOL(cros_ec_set_host_event_wake_mask);
+
+/*
  * cros_ec_check_features
  *
  * check whether EC supports given feature.
  *
- * @ec_dev: EC device to call
- * @msg: message structure to use
- * @feature: feature to check for
+ * @ec_dev: EC device to call.
+ * @msg: message structure to use.
+ * @feature: feature to check for.
  *
  * LOCKING:
  * the caller has ec_dev->lock mutex, or the caller knows there is
