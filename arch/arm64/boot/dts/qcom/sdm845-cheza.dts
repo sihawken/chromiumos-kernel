@@ -285,6 +285,44 @@
 		};
 	};
 
+	phy@88e2000 {
+		status = "okay";
+
+		vdd-supply = <&vdda_usb1_ss_core>;
+		vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+		vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+	};
+
+	phy@88e3000 {
+		status = "okay";
+
+		vdd-supply = <&vdda_usb2_ss_core>;
+		vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+		vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+	};
+
+	phy@88e8000 {
+		status = "okay";
+
+		vdda-phy-supply = <&vdda_usb1_ss_1p2>;
+		vdda-pll-supply = <&vdda_usb1_ss_core>;
+	};
+
+	phy@88eb000 {
+		status = "okay";
+
+		vdda-phy-supply = <&vdda_usb2_ss_1p2>;
+		vdda-pll-supply = <&vdda_usb2_ss_core>;
+	};
+
+	usb@a600000 {
+		status = "okay";
+	};
+
+	usb@a800000 {
+		status = "okay";
+	};
+
 	rsc@179c0000 {
 		pm8998-rpmh-regulators {
 			compatible = "qcom,pm8998-rpmh-regulators";
