@@ -118,7 +118,7 @@
 			sn,panel-bklt-ctrl = <&tlmm 9 0>;
 			sn,panel-bias-en = <&tlmm 102 0>;
 
-			vcca-supply = <&pm8998_l2>;
+			vcca-supply = <&src_pp1200_l2a>;
 
 			pinctrl-names = "default","sleep";
 			pinctrl-0 = <&sn65dsi86_active>;
@@ -188,20 +188,20 @@
 	ufshc@1d84000 {
 		status = "okay";
 
-		vcc-supply = <&pm8998_l20>;
+		vcc-supply = <&src_pp2950_l20a>;
 		vcc-voltage-level = <2950000 2960000>;
 		vcc-max-microamp = <600000>;
 		vccq2-max-microamp = <600000>;
 
-		qcom,vddp-ref-clk-supply = <&pm8998_l2>;
+		qcom,vddp-ref-clk-supply = <&vddpx_10>;
 		qcom,vddp-ref-clk-max-microamp = <100>;
 	};
 
 	ufsphy_mem@1d87000 {
 		status = "okay";
 
-		vdda-phy-supply = <&pm8998_l1>; /* 0.88v */
-		vdda-pll-supply = <&pm8998_l26>; /* 1.2v */
+		vdda-phy-supply = <&vdda_ufs1_core>;
+		vdda-pll-supply = <&vdda_ufs1_1p2>;
 		vdda-phy-max-microamp = <62900>;
 		vdda-pll-max-microamp = <18300>;
 	};
@@ -463,11 +463,11 @@
 		pinctrl-1 = <&sdc2_clk_off &sdc2_cmd_off &sdc2_data_off
 			     &sd_cd_odl>;
 
-		vdd-supply = <&pm8998_l21>;
+		vdd-supply = <&src_pp2950_l21a>;
 		qcom,vdd-voltage-level = <2950000 2960000>;
 		qcom,vdd-current-level = <200 800000>;
 
-		vdd-io-supply = <&pm8998_l13>;
+		vdd-io-supply = <&vddpx_2>;
 		qcom,vdd-io-voltage-level = <1808000 2960000>;
 		qcom,vdd-io-current-level = <200 22000>;
 
@@ -477,31 +477,31 @@
 	phy@88e2000 {
 		status = "okay";
 
-		vdd-supply = <&pm8998_l1>;
-		vdda-pll-supply = <&pm8998_l12>;
-		vdda-phy-dpdm-supply = <&pm8998_l24>;
+		vdd-supply = <&vdda_usb1_ss_core>;
+		vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+		vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
 	};
 
 	phy@88e3000 {
 		status = "okay";
 
-		vdd-supply = <&pm8998_l1>;
-		vdda-pll-supply = <&pm8998_l12>;
-		vdda-phy-dpdm-supply = <&pm8998_l24>;
+		vdd-supply = <&vdda_usb2_ss_core>;
+		vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+		vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
 	};
 
 	phy@88e8000 {
 		status = "okay";
 
-		vdda-phy-supply = <&pm8998_l26>;
-		vdda-pll-supply = <&pm8998_l1>;
+		vdda-phy-supply = <&vdda_usb1_ss_1p2>;
+		vdda-pll-supply = <&vdda_usb1_ss_core>;
 	};
 
 	phy@88eb000 {
 		status = "okay";
 
-		vdda-phy-supply = <&pm8998_l26>;
-		vdda-pll-supply = <&pm8998_l1>;
+		vdda-phy-supply = <&vdda_usb2_ss_1p2>;
+		vdda-pll-supply = <&vdda_usb2_ss_core>;
 	};
 
 	usb@a600000 {
@@ -521,7 +521,7 @@
 
 			dsi@ae94000 {
 				status = "ok";
-				vdda-supply = <&pm8998_l26>;
+				vdda-supply = <&vdda_mipi_dsi0_1p2>;
 				ports {
 					port@1 {
 						endpoint {
@@ -535,7 +535,7 @@
 			dsi-phy@ae94400 {
 				status = "okay";
 
-				vdds-supply = <&pm8998_l1>;
+				vdds-supply = <&vdda_mipi_dsi0_pll>;
 			};
 
 	};
