@@ -175,6 +175,44 @@
 		cd-gpios = <&tlmm 126 GPIO_ACTIVE_LOW>;
 	};
 
+	phy@88e2000 {
+		status = "okay";
+
+		vdd-supply = <&pm8998_l1>;
+		vdda-pll-supply = <&pm8998_l12>;
+		vdda-phy-dpdm-supply = <&pm8998_l24>;
+	};
+
+	phy@88e3000 {
+		status = "okay";
+
+		vdd-supply = <&pm8998_l1>;
+		vdda-pll-supply = <&pm8998_l12>;
+		vdda-phy-dpdm-supply = <&pm8998_l24>;
+	};
+
+	phy@88e8000 {
+		status = "okay";
+
+		vdda-phy-supply = <&pm8998_l26>;
+		vdda-pll-supply = <&pm8998_l1>;
+	};
+
+	phy@88eb000 {
+		status = "okay";
+
+		vdda-phy-supply = <&pm8998_l26>;
+		vdda-pll-supply = <&pm8998_l1>;
+	};
+
+	usb@a600000 {
+		status = "okay";
+	};
+
+	usb@a800000 {
+		status = "okay";
+	};
+
 	mdss@ae00000 {
 		status = "ok";
 
