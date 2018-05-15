@@ -92,6 +92,7 @@ struct rkisp1_buffer {
 		u32 buff_addr[VIDEO_MAX_PLANES];
 		void *vaddr[VIDEO_MAX_PLANES];
 	};
+	u64 sequence_id;
 };
 
 struct rkisp1_dummy_buffer {
