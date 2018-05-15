@@ -171,11 +171,12 @@ struct rkisp1_stream {
 	struct v4l2_rect dcrop;
 	struct streams_ops *ops;
 	struct stream_config *config;
-	spinlock_t vbq_lock;
-	struct list_head buf_queue;
+	struct list_head bufs_pending;
+	struct list_head bufs_ready;
 	struct rkisp1_dummy_buffer dummy_buf;
 	struct rkisp1_buffer *curr_buf;
 	struct rkisp1_buffer *next_buf;
+	bool enabled;
 	bool streaming;
 	bool stopping;
 	wait_queue_head_t done;

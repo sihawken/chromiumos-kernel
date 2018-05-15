@@ -850,12 +850,18 @@ static void sp_disable_mi(struct rkisp1_stream *stream)
 /* Update buffer info to memory interface, it's called in interrupt */
 static void update_mi(struct rkisp1_stream *stream)
 {
+	struct rkisp1_device *dev = stream->ispdev;
 	struct rkisp1_dummy_buffer *dummy_buf = &stream->dummy_buf;
 
 	/* The dummy space allocated by dma_alloc_coherent is used, we can
 	 * throw data to it if there is no available buffer.
 	 */
 	if (stream->next_buf) {
+		pr_info("%s: stream=%d, index=%d, sequence_id=%llu\n",
+			__func__, stream->id,
+			stream->next_buf->vb.vb2_buf.index,
+			dev->buf_sequence_id);
+
 		mi_set_y_addr(stream,
 			stream->next_buf->buff_addr[RKISP1_PLANE_Y]);
 		mi_set_cb_addr(stream,
@@ -863,6 +869,10 @@ static void update_mi(struct rkisp1_stream *stream)
 		mi_set_cr_addr(stream,
 			stream->next_buf->buff_addr[RKISP1_PLANE_CR]);
 	} else {
+		pr_info("%s: stream=%d, dummy, sequence_id=%llu\n",
+			__func__, stream->id,
+			dev->buf_sequence_id);
+
 		v4l2_dbg(1, rkisp1_debug, &stream->ispdev->v4l2_dev,
 			 "stream %d: to dummy buf\n", stream->id);
 		mi_set_y_addr(stream, dummy_buf->dma_addr);
@@ -922,16 +932,23 @@ static struct streams_ops rkisp1_sp_streams_ops = {
  * is processing and we should set up buffer for next-next frame,
  * otherwise it will overflow.
  */
-static int mi_frame_end(struct rkisp1_stream *stream)
+static void update_mis(struct rkisp1_device *isp_dev)
 {
-	struct rkisp1_device *isp_dev = stream->ispdev;
 	struct rkisp1_isp_subdev *isp_sd = &isp_dev->isp_sdev;
-	struct capture_fmt *isp_fmt = &stream->out_isp_fmt;
-	unsigned long lock_flags = 0;
-	int i = 0;
+	u64 ns = ktime_get_boot_ns();
+	bool have_buffers = false;
+	unsigned long flags;
+	int s;
 
-	if (stream->curr_buf) {
-		u64 ns = ktime_get_boot_ns();
+	for_each_set_bit(s,
+			 &isp_dev->mi_streaming,
+			 ARRAY_SIZE(isp_dev->stream)) {
+		struct rkisp1_stream *stream = &isp_dev->stream[s];
+		struct capture_fmt *isp_fmt = &stream->out_isp_fmt;
+		int i;
+
+		if (!stream->curr_buf)
+			continue;
 
 		/* Dequeue a filled buffer */
 		for (i = 0; i < isp_fmt->mplanes; i++) {
@@ -948,23 +965,44 @@ static int mi_frame_end(struct rkisp1_stream *stream)
 				VB2_BUF_STATE_DONE);
 	}
 
-	/* Next frame is writing to it */
-	stream->curr_buf = stream->next_buf;
-	stream->next_buf = NULL;
-
 	/* Set up an empty buffer for the next-next frame */
-	spin_lock_irqsave(&stream->vbq_lock, lock_flags);
-	if (!list_empty(&stream->buf_queue)) {
-		stream->next_buf = list_first_entry(&stream->buf_queue,
-					struct rkisp1_buffer, queue);
-		list_del(&stream->next_buf->queue);
+	spin_lock_irqsave(&isp_dev->vbq_lock, flags);
+
+	for_each_set_bit(s,
+			 &isp_dev->mi_streaming,
+			 ARRAY_SIZE(isp_dev->stream)) {
+		struct rkisp1_stream *stream = &isp_dev->stream[s];
+
+		/* Next frame is writing to it */
+		stream->curr_buf = stream->next_buf;
+		stream->next_buf = NULL;
+
+		if (!list_empty(&stream->bufs_ready)) {
+			struct rkisp1_buffer *buf;
+
+			buf = list_first_entry(&stream->bufs_ready,
+					       struct rkisp1_buffer, queue);
+			if (buf->sequence_id != isp_dev->buf_sequence_id)
+				continue;
+
+			stream->next_buf = buf;
+			list_del(&stream->next_buf->queue);
+			have_buffers = true;
+		}
 	}
 
-	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
+	if (have_buffers)
+		++isp_dev->buf_sequence_id;
 
-	update_mi(stream);
+	spin_unlock_irqrestore(&isp_dev->vbq_lock, flags);
 
-	return 0;
+	for_each_set_bit(s,
+			 &isp_dev->mi_streaming,
+			 ARRAY_SIZE(isp_dev->stream)) {
+		struct rkisp1_stream *stream = &isp_dev->stream[s];
+
+		update_mi(stream);
+	}
 }
 
 /***************************** vb2 operations*******************************/
@@ -988,6 +1026,7 @@ static void rkisp1_stream_stop(struct rkisp1_stream *stream)
 		stream->ops->stop_mi(stream);
 		stream->stopping = false;
 		stream->streaming = false;
+		dev->mi_streaming &= ~BIT(stream->id);
 	}
 	disable_dcrop(stream, true);
 	disable_rsz(stream, true);
@@ -1003,7 +1042,6 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 {
 	void __iomem *base = stream->ispdev->base_addr;
 	struct rkisp1_device *dev = stream->ispdev;
-	struct rkisp1_stream *other = &dev->stream[stream->id ^ 1];
 	int ret;
 
 	stream->ops->set_data_path(base);
@@ -1012,22 +1050,10 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 		return ret;
 
 	/* Set up an buffer for the next frame */
-	mi_frame_end(stream);
-	stream->ops->enable_mi(stream);
-	/* It's safe to config ACTIVE and SHADOW regs for the
-	 * first stream. While when the second is starting, do NOT
-	 * force_cfg_update() because it also update the first one.
-	 *
-	 * The latter case would drop one more buf(that is 2) since
-	 * there's not buf in shadow when the second FE received. This's
-	 * also required because the sencond FE maybe corrupt especially
-	 * when run at 120fps.
-	 */
-	if (!other->streaming) {
-		force_cfg_update(base);
-		mi_frame_end(stream);
-	}
 	stream->streaming = true;
+	dev->mi_streaming |= BIT(stream->id);
+	update_mi(stream);
+	stream->ops->enable_mi(stream);
 
 	return 0;
 }
@@ -1080,6 +1106,8 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 	struct rkisp1_buffer *ispbuf = to_rkisp1_buffer(vbuf);
 	struct vb2_queue *queue = vb->vb2_queue;
 	struct rkisp1_stream *stream = queue->drv_priv;
+	struct rkisp1_device *dev = stream->ispdev;
+	struct rkisp1_stream *other = &dev->stream[stream->id ^ 1];
 	unsigned long lock_flags = 0;
 	struct v4l2_pix_format_mplane *pixm = &stream->out_fmt;
 	struct capture_fmt *isp_fmt = &stream->out_isp_fmt;
@@ -1098,18 +1126,47 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 		}
 	}
 
-	spin_lock_irqsave(&stream->vbq_lock, lock_flags);
+	spin_lock_irqsave(&dev->vbq_lock, lock_flags);
 
-	/* XXX: replace dummy to speed up  */
-	if (stream->streaming &&
-	    stream->next_buf == NULL &&
-	    atomic_read(&stream->ispdev->isp_sdev.frm_sync_seq) == 0) {
-		stream->next_buf = ispbuf;
-		update_mi(stream);
-	} else {
-		list_add_tail(&ispbuf->queue, &stream->buf_queue);
+	ispbuf->sequence_id = dev->buf_sequence_id_tail;
+	list_add_tail(&ispbuf->queue, &stream->bufs_pending);
+
+#if 1
+	if (!other->enabled || !stream->id) {
+		list_move_tail(&ispbuf->queue, &stream->bufs_ready);
+		++dev->buf_sequence_id_tail;
 	}
-	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
+
+	if (other->enabled && !stream->id &&
+	    !list_empty(&other->bufs_pending)) {
+		ispbuf = list_first_entry(&other->bufs_pending,
+					  struct rkisp1_buffer, queue);
+		list_move_tail(&ispbuf->queue, &other->bufs_ready);
+	}
+#else
+	if (!other->enabled ||
+	    !list_empty(&other->bufs_pending)) {
+		ispbuf = list_first_entry(&stream->bufs_pending,
+					  struct rkisp1_buffer, queue);
+		list_move_tail(&ispbuf->queue, &stream->bufs_ready);
+		if (other->enabled) {
+			ispbuf = list_first_entry(&other->bufs_pending,
+						  struct rkisp1_buffer, queue);
+			list_move_tail(&ispbuf->queue, &other->bufs_ready);
+		}
+
+		++dev->buf_sequence_id_tail;
+	}
+#endif
+
+	pr_info("%s: stream=%d, streaming=%d, other->enabled=%d, has_bufs_ready=%d\n",
+		__func__, stream->id, stream->streaming, other->enabled,
+		!list_empty(&stream->bufs_ready));
+	pr_info("%s: has_bufs_pending=%d, index=%d, sequence_id=%llu\n",
+		__func__, !list_empty(&stream->bufs_pending),
+		vb->index, dev->buf_sequence_id_tail);
+
+	spin_unlock_irqrestore(&dev->vbq_lock, lock_flags);
 }
 
 static int rkisp1_create_dummy_buf(struct rkisp1_stream *stream)
@@ -1151,6 +1208,7 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 	struct rkisp1_device *dev = stream->ispdev;
 	struct v4l2_device *v4l2_dev = &dev->v4l2_dev;
 	struct rkisp1_buffer *buf;
+	LIST_HEAD(buffers);
 	unsigned long lock_flags = 0;
 	int ret;
 
@@ -1163,22 +1221,25 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 			 ret);
 
 	/* release buffers */
-	spin_lock_irqsave(&stream->vbq_lock, lock_flags);
+	spin_lock_irqsave(&dev->vbq_lock, lock_flags);
 	if (stream->curr_buf) {
-		list_add_tail(&stream->curr_buf->queue, &stream->buf_queue);
+		list_add_tail(&stream->curr_buf->queue, &buffers);
 		stream->curr_buf = NULL;
 	}
 	if (stream->next_buf) {
-		list_add_tail(&stream->next_buf->queue, &stream->buf_queue);
+		list_add_tail(&stream->next_buf->queue, &buffers);
 		stream->next_buf = NULL;
 	}
-	while (!list_empty(&stream->buf_queue)) {
-		buf = list_first_entry(&stream->buf_queue,
+	list_splice_tail_init(&stream->bufs_ready, &buffers);
+	list_splice_tail_init(&stream->bufs_pending, &buffers);
+	spin_unlock_irqrestore(&dev->vbq_lock, lock_flags);
+
+	while (!list_empty(&buffers)) {
+		buf = list_first_entry(&buffers,
 				       struct rkisp1_buffer, queue);
 		list_del(&buf->queue);
 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
 	}
-	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 
 	ret = dev->pipe.close(&dev->pipe);
 	if (ret < 0)
@@ -1412,9 +1473,10 @@ void rkisp1_stream_init(struct rkisp1_device *dev, u32 id)
 	stream->id = id;
 	stream->ispdev = dev;
 
-	INIT_LIST_HEAD(&stream->buf_queue);
+	INIT_LIST_HEAD(&stream->bufs_ready);
+	INIT_LIST_HEAD(&stream->bufs_pending);
 	init_waitqueue_head(&stream->done);
-	spin_lock_init(&stream->vbq_lock);
+	spin_lock_init(&dev->vbq_lock);
 	if (stream->id == RKISP1_STREAM_SP) {
 		stream->ops = &rkisp1_sp_streams_ops;
 		stream->config = &rkisp1_sp_stream_config;
@@ -1744,11 +1806,18 @@ void rkisp1_mi_isr(struct rkisp1_stream *stream)
 		if (stream->ops->is_stream_stopped(dev->base_addr)) {
 			stream->stopping = false;
 			stream->streaming = false;
+			dev->mi_streaming &= ~BIT(stream->id);
 			wake_up(&stream->done);
 		} else {
 			stream->ops->stop_mi(stream);
 		}
 	} else {
-		mi_frame_end(stream);
+		dev->mi_ready |= BIT(stream->id);
+		/*
+		 * Update all MIs atomically to maintain synchronization
+		 * between streams.
+		 */
+		if (dev->mi_ready == dev->mi_streaming)
+			update_mis(dev);
 	}
 }

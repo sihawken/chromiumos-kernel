@@ -949,6 +949,32 @@ static int rkisp1_isp_sd_s_power(struct v4l2_subdev *sd, int on)
 	return 0;
 }
 
+static int rkisp1_subdev_link_setup(struct media_entity *entity,
+				     const struct media_pad *local,
+				     const struct media_pad *remote, u32 flags)
+{
+	struct rkisp1_isp_subdev *isp_sdev =
+		container_of(entity, struct rkisp1_isp_subdev, sd.entity);
+	struct rkisp1_device *dev =
+		container_of(isp_sdev, struct rkisp1_device, isp_sdev);
+	u32 pad = local->index;
+	int i;
+
+	WARN_ON(entity->type != MEDIA_ENT_T_V4L2_SUBDEV);
+
+	if (pad != RKISP1_ISP_PAD_SOURCE_PATH)
+		return 0;
+
+	for (i = 0; i < ARRAY_SIZE(dev->stream); ++i) {
+		if (remote == &dev->stream[i].vnode.pad) {
+			dev->stream[i].enabled = flags & MEDIA_LNK_FL_ENABLED;
+			break;
+		}
+	}
+
+	return 0;
+}
+
 static int rkisp1_subdev_link_validate(struct media_link *link)
 {
 	if (link->source->index == RKISP1_ISP_PAD_SINK_PARAMS)
@@ -1007,6 +1033,7 @@ static const struct v4l2_subdev_pad_ops rkisp1_isp_sd_pad_ops = {
 };
 
 static const struct media_entity_operations rkisp1_isp_sd_media_ops = {
+	.link_setup = rkisp1_subdev_link_setup,
 	.link_validate = rkisp1_subdev_link_validate,
 };
 
@@ -1193,6 +1220,8 @@ void rkisp1_isp_isr(unsigned int isp_mis, struct rkisp1_device *dev)
 		if (isp_ris & (CIF_ISP_AWB_DONE | CIF_ISP_AFM_FIN |
 				CIF_ISP_EXP_END | CIF_ISP_HIST_MEASURE_RDY))
 			rkisp1_stats_isr(&dev->stats_vdev, isp_ris);
+
+		dev->mi_ready = 0;
 	}
 
 	/*

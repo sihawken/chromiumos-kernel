@@ -111,12 +111,17 @@ struct rkisp1_device {
 	struct rkisp1_sensor_info *active_sensor;
 	struct rkisp1_sensor_info sensors[RKISP1_MAX_SENSOR];
 	int num_sensors;
+	unsigned long mi_ready;
+	unsigned long mi_streaming;
+	u64 buf_sequence_id;
+	u64 buf_sequence_id_tail;
 	struct rkisp1_isp_subdev isp_sdev;
 	struct rkisp1_stream stream[RKISP1_MAX_STREAM];
 	struct rkisp1_isp_stats_vdev stats_vdev;
 	struct rkisp1_isp_params_vdev params_vdev;
 	struct rkisp1_pipeline pipe;
 	struct vb2_alloc_ctx *alloc_ctx;
+	spinlock_t vbq_lock;
 };
 
 #endif
