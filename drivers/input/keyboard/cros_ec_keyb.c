@@ -451,9 +451,43 @@ static int cros_ec_keyb_query_switches(struct cros_ec_keyb *ckdev)
 }
 
 /**
- * cros_ec_keyb_resume - Resume the keyboard
+ * cros_ec_keyb_resume - Suspend the keyboard
  *
  * We use the resume notification as a chance to query the EC for switches.
+ *
+ * @ckdev: The keyboard device
+ *
+ * Returns 0 if no error or -error upon error.
+ */
+static __maybe_unused int cros_ec_keyb_suspend(struct device *dev)
+{
+	struct cros_ec_keyb *ckdev = dev_get_drvdata(dev);
+	struct cros_ec_device *ec_dev = ckdev->ec;
+
+	if (device_may_wakeup(&ckdev->idev->dev))
+		ec_dev->host_event_wake_mask |=
+		    (1 << EC_HOST_EVENT_KEY_PRESSED);
+	else
+		ec_dev->host_event_wake_mask &=
+		    ~(1 << EC_HOST_EVENT_KEY_PRESSED);
+
+	if (device_may_wakeup(&ckdev->bs_idev->dev))
+		ec_dev->host_event_wake_mask |= (1 << EC_HOST_EVENT_POWER_BUTTON
+						 | 1 << EC_HOST_EVENT_LID_CLOSED
+						 | 1 << EC_HOST_EVENT_LID_OPEN);
+	else
+		ec_dev->host_event_wake_mask &=
+		    ~(1 << EC_HOST_EVENT_POWER_BUTTON
+		      | 1 << EC_HOST_EVENT_LID_CLOSED
+		      | 1 << EC_HOST_EVENT_LID_OPEN);
+
+	return 0;
+}
+
+/**
+ * cros_ec_keyb_resume - Resume the keyboard
+ *
+ * Set wake mask based on whether bs and keyb input devices are wake capable.
  *
  * @ckdev: The keyboard device
  *
@@ -545,6 +579,15 @@ static int cros_ec_keyb_register_bs(struct cros_ec_keyb *ckdev)
 		dev_err(dev, "cannot query switches\n");
 		return ret;
 	}
+
+	device_set_wakeup_capable(&idev->dev, true);
+
+	if (ec_dev->host_event_wake_mask
+	    & (1 << EC_HOST_EVENT_POWER_BUTTON | 1 << EC_HOST_EVENT_LID_CLOSED
+	       | 1 << EC_HOST_EVENT_LID_OPEN)) {
+		device_wakeup_enable(&idev->dev);
+	}
+
 	return 0;
 }
 
@@ -621,6 +664,10 @@ static int cros_ec_keyb_register_matrix(struct cros_ec_keyb *ckdev)
 		return err;
 	}
 
+	device_set_wakeup_capable(&idev->dev, true);
+	if (ec_dev->host_event_wake_mask & (1 << EC_HOST_EVENT_KEY_PRESSED))
+		device_wakeup_enable(&idev->dev);
+
 	return 0;
 }
 
@@ -695,7 +742,8 @@ static const struct of_device_id cros_ec_keyb_of_match[] = {
 MODULE_DEVICE_TABLE(of, cros_ec_keyb_of_match);
 #endif
 
-static const SIMPLE_DEV_PM_OPS(cros_ec_keyb_pm_ops, NULL, cros_ec_keyb_resume);
+static const SIMPLE_DEV_PM_OPS(cros_ec_keyb_pm_ops, cros_ec_keyb_suspend,
+			       cros_ec_keyb_resume);
 
 static struct platform_driver cros_ec_keyb_driver = {
 	.probe = cros_ec_keyb_probe,
