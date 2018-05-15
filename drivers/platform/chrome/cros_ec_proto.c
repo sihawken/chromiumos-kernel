@@ -283,7 +283,7 @@ int cros_ec_set_host_event_wake_mask(struct cros_ec_device *ec_dev,
 	msg->outsize = sizeof(*p);
 	msg->insize = sizeof(*uhepi_r);
 	uhepi_r = (struct ec_response_host_event *)msg->data;
-	ret = send_command(ec_dev, msg);
+	ret = cros_ec_cmd_xfer(ec_dev, msg);
 	msg->version = 0;
 	if (ret < 0 || msg->result != EC_RES_SUCCESS) {
 		dev_warn(

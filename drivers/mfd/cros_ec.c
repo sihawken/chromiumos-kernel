@@ -369,6 +369,10 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 	} else
 		sleep_event = HOST_SLEEP_EVENT_S3_SUSPEND;
 
+	ret = cros_ec_set_host_event_wake_mask(ec_dev,
+					     ec_dev->host_event_wake_mask);
+	if (ret < 0)
+		dev_dbg(ec_dev->dev, "Error %d setting wake mask.\n");
 	ret = cros_ec_sleep_event(ec_dev, sleep_event);
 	if (ret < 0)
 		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec",
