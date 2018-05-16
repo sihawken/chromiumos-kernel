@@ -45,6 +45,30 @@
       "revId": "45383b09c9f790be7a41d161a98d652c0f41e093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6c3f8d6_ca809e8f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1238150
+      },
+      "writtenOn": "2018-05-16T15:45:06Z",
+      "side": 1,
+      "message": "Yes it is. Don\u0027t know why it marked it as Code-review + 1 from me. Was planning on updating this, but will follow your instructions instead.",
+      "parentUuid": "8449a980_fa82a189",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 36
+      },
+      "revId": "45383b09c9f790be7a41d161a98d652c0f41e093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
