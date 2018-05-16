@@ -4,6 +4,7 @@
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/poll.h>
+#include <linux/eventpoll.h>
 #include <linux/skbuff.h>
 #include <linux/uaccess.h>
 
