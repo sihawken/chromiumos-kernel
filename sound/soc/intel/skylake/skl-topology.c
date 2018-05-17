@@ -670,16 +670,25 @@ skl_tplg_init_pipe_modules(struct skl *skl, struct skl_pipe *pipe)
 		if (mconfig->module->loadable && ctx->dsp->fw_ops.load_mod) {
 			ret = ctx->dsp->fw_ops.load_mod(ctx->dsp,
 				mconfig->id.module_id, mconfig->guid);
-			if (ret < 0)
+			if (ret < 0) {
+				dev_err(skl->skl_sst->dev,
+					"Module load id %d uuid %pUL returned %d\n",
+					mconfig->id.module_id,
+					(uuid_le *)mconfig->guid, ret);
 				return ret;
+			}
 
 			mconfig->m_state = SKL_MODULE_LOADED;
 		}
 
 		/* prepare the DMA if the module is gateway cpr */
 		ret = skl_tplg_module_prepare(ctx, pipe, w, mconfig);
-		if (ret < 0)
+		if (ret < 0) {
+			dev_err(ctx->dev,
+				"skl_tplg_module_prepare() returned %d\n",
+				ret);
 			return ret;
+		}
 
 		/* update blob if blob is null for be with default value */
 		skl_tplg_update_be_blob(w, ctx);
@@ -692,8 +701,12 @@ skl_tplg_init_pipe_modules(struct skl *skl, struct skl_pipe *pipe)
 		uuid_mod = (uuid_le *)mconfig->guid;
 		mconfig->id.pvt_id = skl_get_pvt_id(ctx, uuid_mod,
 						mconfig->id.instance_id);
-		if (mconfig->id.pvt_id < 0)
+		if (mconfig->id.pvt_id < 0) {
+			dev_err(ctx->dev,
+				"skl_get_pvt_id() returned %d\n",
+				ret);
 			return ret;
+		}
 		skl_tplg_set_module_init_data(w);
 
 		ret = skl_dsp_get_core(ctx->dsp, mconfig->core_id);
@@ -705,13 +718,19 @@ skl_tplg_init_pipe_modules(struct skl *skl, struct skl_pipe *pipe)
 
 		ret = skl_init_module(ctx, mconfig);
 		if (ret < 0) {
+			dev_err(ctx->dev, "skl_init_module() returned %d\n",
+				ret);
 			skl_put_pvt_id(ctx, uuid_mod, &mconfig->id.pvt_id);
 			goto err;
 		}
 		skl_tplg_alloc_pipe_mcps(skl, mconfig);
 		ret = skl_tplg_set_module_params(w, ctx);
-		if (ret < 0)
+		if (ret < 0) {
+			dev_err(ctx->dev,
+				"skl_tplg_set_module_params() returned %d\n",
+				ret);
 			goto err;
+		}
 	}
 
 	return 0;
