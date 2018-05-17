@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0175f717_d9861ff1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-17T16:35:36Z",
+      "side": 1,
+      "message": "It would be nice to know why we need to force enable the RCG in the GDSC code. Surely it\u0027s a requirement, but why it\u0027s a requirement is not known.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 66
+      },
+      "revId": "8c622475fcfd6ea093b5192ec279ffda703472f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
