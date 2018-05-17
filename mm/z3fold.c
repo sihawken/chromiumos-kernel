@@ -906,7 +906,11 @@ next:
 		} else {
 			z3fold_page_lock(zhdr);
 			clear_bit(UNDER_RECLAIM, &page->private);
+<<<<<<< HEAD   (9fe497 UPSTREAM: bug: define the "cut here" string in a single plac)
 			 if (kref_put(&zhdr->refcount,
+=======
+			if (kref_put(&zhdr->refcount,
+>>>>>>> BRANCH (3f07ec Linux 4.14.41)
 					release_z3fold_page_locked)) {
 				atomic64_dec(&pool->pages_nr);
 				return 0;
