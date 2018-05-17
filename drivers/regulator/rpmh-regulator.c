@@ -1391,6 +1391,7 @@ static int rpmh_regulator_init_vreg(struct rpmh_vreg *vreg)
 
 	init_data->constraints.input_uV = init_data->constraints.max_uV;
 	if (type == RPMH_REGULATOR_TYPE_VRM) {
+		vreg->rdesc.continuous_voltage_range = true;
 		init_data->constraints.min_uV
 			= max(init_data->constraints.min_uV, RPMH_VRM_MIN_UV);
 		init_data->constraints.min_uV

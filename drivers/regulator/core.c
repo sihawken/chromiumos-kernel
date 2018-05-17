@@ -2690,9 +2690,14 @@ int regulator_is_supported_voltage(struct regulator *regulator,
 	}
 
 	/* Any voltage within constrains range is fine? */
-	if (rdev->desc->continuous_voltage_range)
-		return min_uV >= rdev->constraints->min_uV &&
-				max_uV <= rdev->constraints->max_uV;
+	if (rdev->desc->continuous_voltage_range) {
+		pr_err("%s: %s: rdev min_uV: %d max_uV: %d\n",
+				regulator->supply_name, __func__,
+				rdev->constraints->min_uV,
+				rdev->constraints->max_uV);
+		return min_uV <= rdev->constraints->max_uV &&
+				max_uV >= rdev->constraints->min_uV;
+	}
 
 	ret = regulator_count_voltages(regulator);
 	if (ret < 0)
