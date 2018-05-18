@@ -265,6 +265,7 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 	unsigned long sensor_mask = 0;
 	struct ec_response_motion_sensor_data *in;
 	struct cros_ec_sensors_ring_sample *out, *last_out;
+	struct cros_ec_sensors_ring_sample *batch_start, *next_batch_start;
 
 
 	mutex_lock(&state->core.cmd_lock);
@@ -354,34 +355,8 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 			  indio_dev->masklength)))
 		goto ring_handler_end;
 
-	/*
-	 * calculate proper timestamps
-	 *
-	 * If there is a sample with a proper timestamp
-	 *                        timestamp | count
-	 * older_unprocess_out --> TS1      | 1
-	 *                         TS1      | 2
-	 * out -->                 TS1      | 3
-	 * next_out -->            TS2      |
-	 * We spread time for the samples [older_unprocess_out .. out]
-	 * between TS1 and TS2: [TS1+1/4, TS1+2/4, TS1+3/4, TS2].
-	 *
-	 * If we reach the end of the samples, we compare with the
-	 * current timestamp:
-	 *
-	 * older_unprocess_out --> TS1      | 1
-	 *                         TS1      | 2
-	 * out -->                 TS1      | 3
-	 * We know have [TS1+1/3, TS1+2/3, current timestamp]
-	 */
+	/* Warn on lost samples */
 	for_each_set_bit(i, &sensor_mask, BITS_PER_LONG) {
-		s64 older_timestamp;
-		s64 timestamp;
-		struct cros_ec_sensors_ring_sample *older_unprocess_out =
-			state->ring;
-		struct cros_ec_sensors_ring_sample *next_out;
-		int count = 1;
-
 		if (fifo_info->info.total_lost) {
 			int lost = fifo_info->lost[i];
 
@@ -390,49 +365,58 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 					"Sensor %d: lost: %d out of %d\n", i,
 					lost, fifo_info->info.total_lost);
 		}
+	}
 
-		for (out = state->ring; out < last_out; out = next_out) {
-			s64 time_period;
+	/*
+	 * Calculate proper timestamps
+	 *
+	 * Sometimes the EC recieves only one interrupt (hence timestamp) for
+	 * a batch of samples. Only the last sample will have the same
+	 * timestamp as the one recieved during the interrupt. So we must
+	 * interpolate the other samples. We use the previous batch as another
+	 * anchor point then spread the samples evenly.
+	 *
+	 * s0, 0ms
+	 * s1, 10ms
+	 * 20ms point goes by, no interrupt.
+	 * s2, 30ms (incorrect timestamp)
+	 * s3, 30ms
+	 * s4, 40ms
+	 *
+	 * The batches are [(s0), (s1), (s2, s3), (s4)]. Since the 3rd batch
+	 * has 2 samples in them, we adjust the timestamp of s2, putting it
+	 * halfway in between s1 and s3, at 20ms.
+	 *
+	 * Note: we also assume another sensor sample doesn't break up a batch
+	 * in 2 or more partitions. Example, there can't ever be a sync sensor
+	 * in between S2 and S3. This simplifies the following code.
+	 */
+	for (batch_start = state->ring; batch_start < last_out;
+	     batch_start = next_batch_start) {
+		/* for each batch (where all samples have the same timestamp) */
+		int batch_len = 0, sample_idx = 1;
+		struct cros_ec_sensors_ring_sample *batch_end, *s;
 
-			next_out = out + 1;
-			if (out->sensor_id != i)
-				continue;
-
-			/* Timestamp to start with */
-			older_timestamp = out->timestamp;
-
-			/* find next sample */
-			while (next_out < last_out && next_out->sensor_id != i)
-				next_out++;
-
-			if (next_out >= last_out) {
-				timestamp = current_timestamp;
-			} else {
-				timestamp = next_out->timestamp;
-				if (timestamp == older_timestamp) {
-					count++;
-					continue;
-				}
-			}
-
-			/* The next sample has a new timestamp,
-			 * spread the unprocessed samples */
-			if (next_out < last_out)
-				count++;
-			time_period = div_s64(timestamp - older_timestamp,
-					      count);
-
-			for (; older_unprocess_out <= out;
-					older_unprocess_out++) {
-				if (older_unprocess_out->sensor_id != i)
-					continue;
-				older_timestamp += time_period;
-			}
-			count = 1;
-			/* The next_out sample has a valid timestamp, skip. */
-			next_out++;
-			older_unprocess_out = next_out;
+		/* Count how many samples have the same timestamp */
+		for (s = batch_start; s < last_out; s++) {
+			if (s->timestamp != batch_start->timestamp)
+				break; /* we discovered the next batch */
+			if (s->sensor_id != batch_start->sensor_id)
+				break; /* another sensor, surely next batch */
+			batch_len++;
+			batch_end = s;
 		}
+
+		/* Adjust timestamps for samples that aren't the last one */
+		for (s = batch_start; s < batch_end; s++) {
+			s->timestamp = 0;
+			sample_idx++;
+			/*
+			 * TODO: ((batch_start->timestamp - previous_batch_timestamp_for_this_sensor) / batch_len) * sample_idx;
+			 */
+		}
+
+		next_batch_start = batch_end + 1;
 	}
 
 	/* push the event into the kfifo */
