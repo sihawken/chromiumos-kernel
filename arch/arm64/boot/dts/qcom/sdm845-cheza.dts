@@ -375,11 +375,45 @@
 			bias-disable;
 		};
 
+		ec_ap_int_l: ec-ap-int-l {
+			pinmux {
+				function = "gpio";
+				pins = "gpio122";
+				input-enable;
+				bias-pull-up;
+			};
+		};
+
 		qup-i2c3-default {
 			pinconf {
 				pins = "gpio41", "gpio42";
 				drive-strength = <2>;
 				bias-disable;
+			};
+		};
+
+		qup-spi0-default {
+			pinconf {
+				pins = "gpio0", "gpio1", "gpio2", "gpio3";
+				drive-strength = <8>;
+				bias-disable;
+			};
+		};
+
+		qup-spi5-default {
+			pinconf {
+				pins = "gpio85", "gpio86", "gpio87", "gpio88";
+				drive-strength = <6>;
+				bias-disable;
+			};
+		};
+
+		qup_spi10_default: qup-spi10-default {
+			pinmux {
+				function = "gpio";
+				pins = "gpio53", "gpio54", "gpio55", "gpio56";
+				bias-disable;
+				input-enable;
 			};
 		};
 
@@ -1075,3 +1109,29 @@
 	status = "disabled";
 };
 
+&spi0 {
+	status = "ok";
+	spi-max-frequency = <3000000>; /* TODO: Drop this */
+	pinctrl-0 = <&qup_spi0_default>, <&qup_spi10_default>;
+	cros_ec: ec@0 {
+		compatible = "google,cros-ec-spi";
+		reg = <0>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <122 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ec_ap_int_l>;
+		spi-max-frequency = <3000000>;
+	};
+};
+
+&spi5 {
+	status = "ok";
+	spi-max-frequency = <800000>; /* TODO: Drop this */
+	cr50@0 {
+		compatible = "google,cr50";
+		reg = <0>;
+		spi-max-frequency = <800000>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <129 IRQ_TYPE_EDGE_RISING>;
+	};
+};
