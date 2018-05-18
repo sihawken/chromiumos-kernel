@@ -4622,6 +4622,7 @@ static int ath10k_start(struct ieee80211_hw *hw)
 	u32 param;
 	u32 default_antenna_config;
 	int ret = 0;
+	u32 ac, burst_dur[] = {5500, 6000, 2000, 2000};
 
 	/*
 	 * This makes sense only when restarting hw. It is harmless to call
@@ -4758,6 +4759,19 @@ static int ath10k_start(struct ieee80211_hw *hw)
 		}
 	}
 
+	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
+		if (ar->burst_dur[ac] == 0)
+			ar->burst_dur[ac] = burst_dur[ac];
+
+		ret = ath10k_wmi_pdev_set_param(ar,
+						ar->wmi.pdev_param->aggr_burst,
+						(SM(ac, ATH10K_AGGR_BURST_AC) |
+						SM(ar->burst_dur[ac],
+						   ATH10K_AGGR_BURST_DUR)));
+		if (ret)
+			ath10k_warn(ar, "failed to set aggr burst duration for ac %d: %d\n",
+				    ac, ret);
+	}
 	ar->num_started_vdevs = 0;
 	ath10k_regd_update(ar);
 
