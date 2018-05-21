@@ -112,68 +112,6 @@
 
 	i2c-bb {
 		status = "ok";
-		sn65dsi86_bridge: bridge@2d {
-			#address-cells = <2>;
-			#size-cells = <1>;
-
-			status = "okay";
-
-			compatible = "ti,sn65dsi86";
-			reg = <0x2d>;
-
-			interrupt-parent = <&tlmm>;
-			interrupts = <31 2>;
-
-			sn,irq-gpio = <&tlmm 32 0>;
-			sn,enable-gpio = <&tlmm 43 0>;
-			sn,panel-bklt-en = <&tlmm 37 0>;
-			sn,panel-bklt-ctrl = <&tlmm 9 0>;
-			sn,panel-bias-en = <&tlmm 102 0>;
-
-			vcca-supply = <&src_pp1200_l2a>;
-
-			pinctrl-names = "default","sleep";
-			pinctrl-0 = <&sn65dsi86_active>;
-			pinctrl-1 = <&sn65dsi86_suspend>;
-			#sound-dai-cells = <1>;
-
-			sn,custom-modes {
-				sn,customize-mode-id@0 {
-					sn,mode-h-active = <2160>;
-					sn,mode-h-front-porch = <48>;
-					sn,mode-h-pulse-width = <32>;
-					sn,mode-h-back-porch = <80>;
-					sn,mode-h-active-high;
-					sn,mode-v-active = <1440>;
-					sn,mode-v-front-porch = <3>;
-					sn,mode-v-pulse-width = <10>;
-					sn,mode-v-back-porch = <27>;
-					sn,mode-v-active-high;
-					sn,mode-refresh-rate = <60>;
-					sn,mode-clock-in-khz = <128000>;
-
-				};
-			};
-
-			ports {
-				#address-cells = <1>;
-				#size-cells = <0>;
-
-				port@0 {
-					reg = <0>;
-					sn65dsi86_in: endpoint {
-						remote-endpoint = <&dsi0_out>;
-					};
-				};
-
-				port@1 {
-					reg = <1>;
-					sn65dsi86_out: endpoint {
-					remote-endpoint = <&edp_con>;
-					};
-				};
-			};
-		};
 	};
 };
 
@@ -375,11 +313,90 @@
 			bias-disable;
 		};
 
+		cpu1_dig_irq_l: cpu1-dig-irq-l {
+			pinmux {
+				function = "gpio";
+				pins = "gpio24";
+				bias-disable;
+			};
+		};
+
+		cpu1_dig_reset_l: cpu1-dig-reset-l {
+			pinmux  {
+				function = "gpio";
+				pins = "gpio23";
+				output-high;
+			};
+		};
+
+		/* Has external pullup */
+		cpu1_dig_pdct_l: cpu1-dig-pdct-l {
+			pinmux {
+				function = "gpio";
+				pins = "gpio63";
+				bias-disable;
+			};
+		};
+
 		qup-i2c3-default {
 			pinconf {
 				pins = "gpio41", "gpio42";
 				drive-strength = <2>;
 				bias-disable;
+			};
+		};
+
+		qup-i2c3-sleep {
+			pinconf {
+				pins = "gpio41", "gpio42";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+
+		qup-i2c11-default {
+			pinconf {
+				pins = "gpio31", "gpio32";
+				drive-strength = <2>;
+				bias-pull-up;
+			};
+		};
+
+		qup-i2c11-sleep {
+			pinconf {
+				pins = "gpio31", "gpio32";
+				drive-strength = <2>;
+				bias-pull-up;
+			};
+		};
+
+		qup-i2c12-default {
+			pinconf {
+				pins = "gpio49", "gpio50";
+				drive-strength = <2>;
+			};
+		};
+
+		qup-i2c12-sleep {
+			pinconf {
+				pins = "gpio49", "gpio50";
+				drive-strength = <2>;
+			};
+		};
+
+		qup-i2c14-default {
+			pinconf {
+				pins = "gpio33", "gpio34";
+				drive-strength = <2>;
+				bias-pull-up;
+			};
+		};
+
+		qup-i2c14-sleep {
+			pinconf {
+				pins = "gpio33", "gpio34";
+				drive-strength = <2>;
+				bias-pull-up;
 			};
 		};
 
@@ -462,6 +479,22 @@
 				pins = "gpio44";
 				bias-pull-up;
 				drive-strength = <2>;
+			};
+		};
+
+		touch_int_l: touch-int-l {
+			pinmux  {
+				function = "gpio";
+				pins = "gpio125";
+				bias-pull-up;
+			};
+		};
+
+		touch_reset_l: touch-reset-l {
+			pinmux  {
+				function = "gpio";
+				pins = "gpio118";
+				output-high;
 			};
 		};
 	};
@@ -735,6 +768,7 @@
 				qcom,drms-mode-max-microamps = <1 500000>;
 			};
 
+			pp1800_dx_pen:
 			src_pp1800_l9a: ldo9 {
 				regulator-min-microvolt = <1704000>;
 				regulator-max-microvolt = <2928000>;
@@ -1033,6 +1067,7 @@
 				qcom,drms-mode-max-microamps = <1 500000>;
 			};
 
+			pp3300_dx_pen:
 			src_pp3300_l28a: ldo28 {
 				regulator-min-microvolt = <2856000>;
 				regulator-max-microvolt = <3008000>;
@@ -1072,6 +1107,108 @@
 };
 
 &i2c3 {
-	status = "disabled";
+	status = "ok";
+	sn65dsi86_bridge: bridge@2d {
+		#address-cells = <2>;
+		#size-cells = <1>;
+
+		status = "okay";
+
+		compatible = "ti,sn65dsi86";
+		reg = <0x2d>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <31 2>;
+
+		sn,irq-gpio = <&tlmm 32 0>;
+		sn,enable-gpio = <&tlmm 43 0>;
+		sn,panel-bklt-en = <&tlmm 37 0>;
+		sn,panel-bklt-ctrl = <&tlmm 9 0>;
+		sn,panel-bias-en = <&tlmm 102 0>;
+
+		vcca-supply = <&src_pp1200_l2a>;
+
+		pinctrl-names = "default","sleep";
+		pinctrl-0 = <&sn65dsi86_active>;
+		pinctrl-1 = <&sn65dsi86_suspend>;
+		#sound-dai-cells = <1>;
+
+		sn,custom-modes {
+			sn,customize-mode-id@0 {
+				sn,mode-h-active = <2160>;
+				sn,mode-h-front-porch = <48>;
+				sn,mode-h-pulse-width = <32>;
+				sn,mode-h-back-porch = <80>;
+				sn,mode-h-active-high;
+				sn,mode-v-active = <1440>;
+				sn,mode-v-front-porch = <3>;
+				sn,mode-v-pulse-width = <10>;
+				sn,mode-v-back-porch = <27>;
+				sn,mode-v-active-high;
+				sn,mode-refresh-rate = <60>;
+				sn,mode-clock-in-khz = <128000>;
+
+			};
+		};
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				sn65dsi86_in: endpoint {
+					remote-endpoint = <&dsi0_out>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				sn65dsi86_out: endpoint {
+				remote-endpoint = <&edp_con>;
+				};
+			};
+		};
+	};
 };
 
+&i2c11 {
+	status = "ok";
+	digitizer@9 {
+		compatible = "wacom,w9013", "hid-over-i2c";
+		reg = <0x9>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cpu1_dig_irq_l>, <&cpu1_dig_pdct_l>,
+			    <&cpu1_dig_reset_l>;
+
+		vdd-supply = <&pp3300_dx_pen>;
+		vddl-supply = <&pp1800_dx_pen>;
+		post-power-on-delay-ms = <100>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <24 IRQ_TYPE_LEVEL_LOW>;
+
+		hid-descr-addr = <0x1>;
+	};
+};
+
+&i2c12 {
+	status = "ok";
+};
+
+&i2c14 {
+	status = "ok";
+	touchscreen@10 {
+		compatible = "elan,ekth3500";
+		reg = <0x10>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touch_int_l &touch_reset_l>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <125 IRQ_TYPE_LEVEL_LOW>;
+
+		vcc33-supply = <&src_pp3300_l28a>;
+
+		reset-gpios = <&tlmm 118 GPIO_ACTIVE_LOW>;
+	};
+};
