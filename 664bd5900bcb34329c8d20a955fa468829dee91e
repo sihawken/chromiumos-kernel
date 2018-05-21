@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecb68476_bd7b7ac3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:17Z",
+      "side": 1,
+      "message": "Normally for things that I expect to post upstream but haven\u0027t yet I use the WIP prefix.",
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f110501d_89be6093",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:17Z",
+      "side": 1,
+      "message": "b:74201089",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac8b9ebe_8d065ac6",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:17Z",
+      "side": 1,
+      "message": "What do you think about aliases?  I generally prefer to have them, but some folks hate them...  I believe you get much nicer behavior if you add SPI aliases but the practice is controversial.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b7b0aa_5386c4a8",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:17Z",
+      "side": 1,
+      "message": "I believe that the agreement with Bjorn is that bias goes in the board file under a \"config\" sub-node.\n\n...also: for our board we probably _do_ want a bias for for idle, right?  Ideally we don\u0027t want these pins floating, do we?",
+      "range": {
+        "startLine": 757,
+        "startChar": 5,
+        "endLine": 757,
+        "endChar": 18
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14320c09_741afb3d",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-21T20:28:17Z",
+      "side": 1,
+      "message": "This is definitely board-specific, right?  You could have a chip select that\u0027s active high?  There also could plausibly be an external pull...",
+      "range": {
+        "startLine": 762,
+        "startChar": 5,
+        "endLine": 762,
+        "endChar": 18
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
