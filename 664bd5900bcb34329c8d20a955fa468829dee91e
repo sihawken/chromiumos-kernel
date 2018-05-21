@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cafcca7d_b9d0ae2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T23:47:17Z",
+      "side": 1,
+      "message": "Thanks. Will do in the future.",
+      "parentUuid": "ecb68476_bd7b7ac3",
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f110501d_89be6093",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "876c56af_79d524d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T23:47:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f110501d_89be6093",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac8b9ebe_8d065ac6",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2018-05-21T20:28:17Z",
       "side": 1,
       "message": "What do you think about aliases?  I generally prefer to have them, but some folks hate them...  I believe you get much nicer behavior if you add SPI aliases but the practice is controversial.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8796f7bc_667fe005",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T23:47:17Z",
+      "side": 1,
+      "message": "Aliases sound good to me. The question is if we should put them here in the SoC file or in the board file.",
+      "parentUuid": "ac8b9ebe_8d065ac6",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b69a2396_c53bda84",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T23:47:17Z",
+      "side": 1,
+      "message": "Ok. Would the bias be pull down? I imagine it needs to be muxed as an input gpio to ground to keep things low power.",
+      "parentUuid": "60b7b0aa_5386c4a8",
+      "range": {
+        "startLine": 757,
+        "startChar": 5,
+        "endLine": 757,
+        "endChar": 18
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14320c09_741afb3d",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2018-05-21T20:28:17Z",
       "side": 1,
       "message": "This is definitely board-specific, right?  You could have a chip select that\u0027s active high?  There also could plausibly be an external pull...",
+      "range": {
+        "startLine": 762,
+        "startChar": 5,
+        "endLine": 762,
+        "endChar": 18
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e283e45d_74cedec7",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-05-21T23:47:17Z",
+      "side": 1,
+      "message": "Yes it\u0027s board specific. Should go into the board dts file.",
+      "parentUuid": "14320c09_741afb3d",
       "range": {
         "startLine": 762,
         "startChar": 5,
