@@ -188,8 +188,12 @@ int sr_do_ioctl(Scsi_CD *cd, struct packet_command *cgc)
 	struct scsi_sense_hdr sshdr;
 	int result, err = 0, retries = 0;
 	struct request_sense *sense = cgc->sense;
+	unsigned char sense_buffer[SCSI_SENSE_BUFFERSIZE], *senseptr = NULL;
 
 	SDev = cd->device;
+
+	if (cgc->sense)
+		senseptr = sense_buffer;
 
 	if (!sense) {
 		sense = kmalloc(SCSI_SENSE_BUFFERSIZE, GFP_KERNEL);
@@ -207,8 +211,11 @@ int sr_do_ioctl(Scsi_CD *cd, struct packet_command *cgc)
 
 	memset(sense, 0, sizeof(*sense));
 	result = scsi_execute(SDev, cgc->cmd, cgc->data_direction,
-			      cgc->buffer, cgc->buflen, (char *)sense,
+			      cgc->buffer, cgc->buflen, senseptr,
 			      cgc->timeout, IOCTL_RETRIES, 0, NULL);
+
+	if (cgc->sense)
+		memcpy(cgc->sense, sense_buffer, sizeof(*cgc->sense));
 
 	scsi_normalize_sense((char *)sense, sizeof(*sense), &sshdr);
 
