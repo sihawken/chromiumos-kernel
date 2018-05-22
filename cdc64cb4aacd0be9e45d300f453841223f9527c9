@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21fd3b53_8df0ad8e",
+        "filename": "drivers/devfreq/devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-05-22T16:57:29Z",
+      "side": 1,
+      "message": "Seriously? As if we didn\u0027t already have perfectly adequate helpers? Man, what a subsystem...",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "cdc64cb4aacd0be9e45d300f453841223f9527c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
