@@ -75,6 +75,16 @@ static int acpi_sleep_prepare(u32 acpi_state)
 	printk(KERN_INFO PREFIX "Preparing to enter system sleep state S%d\n",
 		acpi_state);
 	acpi_enable_wakeup_devices(acpi_state);
+
+	/*
+	 * When the system in entering S5, it is necessary to ensure that the
+	 * power resources that were enabled by ACPI scan are all put into
+	 * disable state. This is required to meet the power down requirements
+	 * of devices when system is powering off.
+	 */
+	if (acpi_state == ACPI_STATE_S5)
+		acpi_turn_off_unused_power_resources(true);
+
 	acpi_enter_sleep_state_prep(acpi_state);
 	return 0;
 }
@@ -495,7 +505,7 @@ static void acpi_pm_start(u32 acpi_state)
  */
 static void acpi_pm_end(void)
 {
-	acpi_turn_off_unused_power_resources();
+	acpi_turn_off_unused_power_resources(false);
 	acpi_scan_lock_release();
 	/*
 	 * This is necessary in case acpi_pm_finish() is not called during a
