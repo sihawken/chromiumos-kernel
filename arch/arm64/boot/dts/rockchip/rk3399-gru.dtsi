@@ -818,6 +818,7 @@ ap_i2c_audio: &i2c8 {
 
 &dfi {
 	status = "okay";
+	dmcfreq = <&dmc>;
 };
 
 &dmc {
