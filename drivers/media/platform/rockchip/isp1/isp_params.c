@@ -1429,6 +1429,10 @@ static void rkisp1_params_vb2_buf_queue(struct vb2_buffer *vb)
 	spin_lock_irqsave(&params_vdev->config_lock, flags);
 	list_add_tail(&params_buf->queue, &params_vdev->params);
 	spin_unlock_irqrestore(&params_vdev->config_lock, flags);
+
+	pr_info("%s: streaming=%d, has_bufs_ready=%d, index=%d\n",
+		__func__, params_vdev->streamon,
+		!list_empty(&params_vdev->params), vb->index);
 }
 
 static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)

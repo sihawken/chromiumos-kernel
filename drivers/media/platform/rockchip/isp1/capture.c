@@ -849,12 +849,18 @@ static void sp_disable_mi(struct rkisp1_stream *stream)
 /* Update buffer info to memory interface, it's called in interrupt */
 static void update_mi(struct rkisp1_stream *stream)
 {
+	struct rkisp1_device *dev = stream->ispdev;
 	struct rkisp1_dummy_buffer *dummy_buf = &stream->dummy_buf;
 
 	/* The dummy space allocated by dma_alloc_coherent is used, we can
 	 * throw data to it if there is no available buffer.
 	 */
 	if (stream->next_buf) {
+		pr_info("%s: stream=%d, index=%d, sequence_id=%llu\n",
+			__func__, stream->id,
+			stream->next_buf->vb.vb2_buf.index,
+			dev->buf_sequence_id);
+
 		mi_set_y_addr(stream,
 			stream->next_buf->buff_addr[RKISP1_PLANE_Y]);
 		mi_set_cb_addr(stream,
@@ -862,6 +868,10 @@ static void update_mi(struct rkisp1_stream *stream)
 		mi_set_cr_addr(stream,
 			stream->next_buf->buff_addr[RKISP1_PLANE_CR]);
 	} else {
+		pr_info("%s: stream=%d, dummy, sequence_id=%llu\n",
+			__func__, stream->id,
+			dev->buf_sequence_id);
+
 		v4l2_dbg(1, rkisp1_debug, &stream->ispdev->v4l2_dev,
 			 "stream %d: to dummy buf\n", stream->id);
 		mi_set_y_addr(stream, dummy_buf->dma_addr);
@@ -1233,6 +1243,13 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 
 		++dev->buf_sequence_id_tail;
 	}
+
+	pr_info("%s: stream=%d, streaming=%d, other->streaming=%d, has_bufs_ready=%d\n",
+		__func__, stream->id, stream->streaming, other->streaming,
+		!list_empty(&stream->bufs_ready));
+	pr_info("%s: has_bufs_pending=%d, index=%d, sequence_id=%llu\n",
+		__func__, !list_empty(&stream->bufs_pending),
+		vb->index, dev->buf_sequence_id_tail);
 
 	spin_unlock_irqrestore(&dev->vbq_lock, lock_flags);
 }
@@ -1855,6 +1872,9 @@ err:
 void rkisp1_mi_isr(u32 mis_val, struct rkisp1_device *dev)
 {
 	int i;
+
+	pr_info("%s: mis_val=%08x mi_streaming=%02x mi_ready=%02x\n",
+		__func__, mis_val, dev->mi_streaming, dev->mi_ready);
 
 	for (i = 0; i < ARRAY_SIZE(dev->stream); ++i) {
 		struct rkisp1_stream *stream = &dev->stream[i];
