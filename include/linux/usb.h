@@ -426,6 +426,9 @@ enum usb_port_connect_type {
 /* Decrease TRSTRCY to 10ms during device enumeration. */
 #define USB_PORT_QUIRK_FAST_ENUM	BIT(1)
 
+/* Fast debounce (40ms with 10ms steps instead of 100ms with 25ms steps) */
+#define USB_PORT_QUIRK_FAST_DEBOUNCE	BIT(2)
+
 /*
  * USB 2.0 Link Power Management (LPM) parameters.
  */
