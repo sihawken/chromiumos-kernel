@@ -96,7 +96,7 @@ config LOAD_UEFI_KEYS
 	depends on SYSTEM_BLACKLIST_KEYRING
 	depends on SECONDARY_TRUSTED_KEYRING
 	depends on EFI
-	select EFI_SIGNATURE_LIST_PARSER
+	depends on EFI_SIGNATURE_LIST_PARSER
 	help
 	  If the kernel is booted in secure boot mode, this option will cause
 	  the kernel to load the certificates from the UEFI db and MokListRT
