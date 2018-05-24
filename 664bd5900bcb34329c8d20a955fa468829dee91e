@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "434d5692_3a89c70a",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-24T23:19:59Z",
+      "side": 1,
+      "message": "Personally I feel like they belong here as the SoC provides well-known numbers for all these things.  The one thing that makes it a little weird is that it seems to be convention to call \"uart2\" ttyMSM0 on qualcomm.  For now I\u0027ll leave them out and we can add them in later if we want.",
+      "parentUuid": "8796f7bc_667fe005",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60b7b0aa_5386c4a8",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 1
@@ -178,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "49142fa7_40b034a0",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-24T23:19:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure.  In general I think there are two low power modes for SPI and we only seem to be defining one of them.  I say two because:\n* Mode 1 (AKA \"idle\"): Peripheral is still powered.  Since these lines are active low, the best idle state would be a pull up.\n* Mode 2 (AKA \"suspend\"): If the peripheral is powered down in suspend (or if it knows to ignore this bus when the system is in suspend) then it\u0027s best to make all these lines low to eliminate power leaks.\n\n...is that right?  In any case, we can put something there now in the board and then dig further.",
+      "parentUuid": "b69a2396_c53bda84",
+      "range": {
+        "startLine": 757,
+        "startChar": 5,
+        "endLine": 757,
+        "endChar": 18
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14320c09_741afb3d",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 1
@@ -213,6 +261,30 @@
       "side": 1,
       "message": "Yes it\u0027s board specific. Should go into the board dts file.",
       "parentUuid": "14320c09_741afb3d",
+      "range": {
+        "startLine": 762,
+        "startChar": 5,
+        "endLine": 762,
+        "endChar": 18
+      },
+      "revId": "664bd5900bcb34329c8d20a955fa468829dee91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab3db5c0_f6dbc8d4",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-05-24T23:19:59Z",
+      "side": 1,
+      "message": "Done.  This means there\u0027s no \"pinmux\" vs. \"pinmux-cs\"",
+      "parentUuid": "e283e45d_74cedec7",
       "range": {
         "startLine": 762,
         "startChar": 5,
