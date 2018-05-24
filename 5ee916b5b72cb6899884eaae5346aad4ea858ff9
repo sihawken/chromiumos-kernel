@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66ceaf6a_40b3f583",
+        "filename": "fs/esdfs/lookup.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-05-24T17:54:40Z",
+      "side": 1,
+      "message": "Remove tab.",
+      "range": {
+        "startLine": 412,
+        "startChar": 1,
+        "endLine": 412,
+        "endChar": 9
+      },
+      "revId": "5ee916b5b72cb6899884eaae5346aad4ea858ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479ddfa7_8d950c9c",
+        "filename": "fs/esdfs/lookup.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-05-24T17:54:40Z",
+      "side": 1,
+      "message": "sbi",
+      "range": {
+        "startLine": 412,
+        "startChar": 30,
+        "endLine": 412,
+        "endChar": 49
+      },
+      "revId": "5ee916b5b72cb6899884eaae5346aad4ea858ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab20b969_ca07903d",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-05-24T17:54:40Z",
+      "side": 1,
+      "message": "Would it \"cleaner\" to parse the raw uid/gid within interpret perms and remove these from esdfs_sb_info altogether since only dl_k{u,g}id are used later?",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 22
+      },
+      "revId": "5ee916b5b72cb6899884eaae5346aad4ea858ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
