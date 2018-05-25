@@ -22,6 +22,30 @@
       "revId": "d6ccbde6bde025dc827fa97e6a90ac7704f68531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d2bfed6_4021125a",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1184677
+      },
+      "writtenOn": "2018-05-25T17:15:43Z",
+      "side": 1,
+      "message": "Actually, I think we can forget about this comment for now. The original patch applies the WA to cfl as well but we don\u0027t really need to include support for cfl on cros-4.4. I\u0027ll remove this comment on my next version of the series that I am about to upload.",
+      "parentUuid": "76800958_d6a72c21",
+      "range": {
+        "startLine": 3844,
+        "startChar": 0,
+        "endLine": 3844,
+        "endChar": 37
+      },
+      "revId": "d6ccbde6bde025dc827fa97e6a90ac7704f68531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
