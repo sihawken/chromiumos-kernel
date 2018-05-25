@@ -2784,8 +2784,6 @@ static irqreturn_t sdhci_irq(int irq, void *dev_id)
 					sdhci_readw(host, SDHCI_COMMAND),
 					sdhci_readl(host, SDHCI_RESPONSE),
 					host->mmc->ios.clock);
-			if (host->mmc->dflag)
-				sdhci_dumpregs(host);
 		}
 
 		if (host->ops->irq) {
@@ -2891,8 +2889,6 @@ static irqreturn_t sdhci_thread_irq(int irq, void *dev_id)
 		struct mmc_host *mmc = host->mmc;
 
 		mmc->ops->card_event(mmc);
-		pr_err("%s: Received card insert/remove irq. Irq: %d",
-				mmc_hostname(mmc), irq);
 		mmc_detect_change(mmc, msecs_to_jiffies(200));
 	}
 
@@ -3644,10 +3640,8 @@ int sdhci_setup_host(struct sdhci_host *host)
 
 	if ((host->quirks & SDHCI_QUIRK_BROKEN_CARD_DETECTION) &&
 	    mmc_card_is_removable(mmc) &&
-	    mmc_gpio_get_cd(host->mmc) < 0) {
-		pr_err("%s: Setting Polling\n", mmc_hostname(mmc));
+	    mmc_gpio_get_cd(host->mmc) < 0)
 		mmc->caps |= MMC_CAP_NEEDS_POLL;
-	}
 
 	/* If vqmmc regulator and no 1.8V signalling, then there's no UHS */
 	if (!IS_ERR(mmc->supply.vqmmc)) {
