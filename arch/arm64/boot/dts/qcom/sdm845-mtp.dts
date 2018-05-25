@@ -670,14 +670,6 @@
 	vdds-supply = <&vdda_mipi_dsi1_pll>;
 };
 
-&mdss {
-	status = "okay";
-};
-
-&mdss_mdp {
-	status = "okay";
-};
-
 &hsusb_phy0 {
 	status = "okay";
 
@@ -697,6 +689,14 @@
 &i2c10 {
 	status = "okay";
 	clock-frequency = <400000>;
+};
+
+&mdss {
+	status = "okay";
+};
+
+&mdss_mdp {
+	status = "okay";
 };
 
 &qupv3_id_1 {
