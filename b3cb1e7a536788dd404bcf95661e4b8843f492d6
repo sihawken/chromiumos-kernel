@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a53e8b5_f81a8541",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-05-25T20:55:19Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this line since you already have the upstream SHA below, you are not picking this from a mailing list",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "b3cb1e7a536788dd404bcf95661e4b8843f492d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
