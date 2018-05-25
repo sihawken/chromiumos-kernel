@@ -22,6 +22,30 @@
       "revId": "80fc284ca5589381ca6a401c062eccc0f003f9e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1e861f5_70dbe1dd",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1184736
+      },
+      "writtenOn": "2018-05-25T21:41:58Z",
+      "side": 1,
+      "message": "Updated. Thanks.",
+      "parentUuid": "a4de1c89_a1b38f77",
+      "range": {
+        "startLine": 255,
+        "startChar": 46,
+        "endLine": 255,
+        "endChar": 55
+      },
+      "revId": "80fc284ca5589381ca6a401c062eccc0f003f9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
