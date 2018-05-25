@@ -566,17 +566,17 @@
 	vdds-supply = <&vdda_mipi_dsi1_pll>;
 };
 
+&i2c10 {
+	status = "okay";
+	clock-frequency = <400000>;
+};
+
 &mdss {
 	status = "okay";
 };
 
 &mdss_mdp {
 	status = "okay";
-};
-
-&i2c10 {
-	status = "okay";
-	clock-frequency = <400000>;
 };
 
 &qupv3_id_1 {
