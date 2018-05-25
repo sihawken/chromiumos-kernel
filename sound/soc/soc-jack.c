@@ -414,8 +414,14 @@ int snd_soc_jack_add_gpios(struct snd_soc_jack *jack, int count,
 			goto undo;
 		}
 
+		dev_info(jack->card->dev, "Adding gpio index %d name %s\n", i,
+			 gpios[i].name);
+
 		if (gpios[i].desc) {
 			/* Already have a GPIO descriptor. */
+			dev_info(jack->card->dev,
+				 "gpio descriptor already set to %pK\n",
+				 gpios[i].desc);
 			goto got_gpio;
 		} else if (gpios[i].gpiod_dev) {
 			/* Get a GPIO descriptor */
@@ -429,6 +435,10 @@ int snd_soc_jack_add_gpios(struct snd_soc_jack *jack, int count,
 					i, ret);
 				goto undo;
 			}
+			dev_info(jack->card->dev,
+				 "gpiod_get_index %pK %s %d returned %pK\n",
+				 gpios[i].gpiod_dev, gpios[i].name,
+				 gpios[i].idx, gpios[i].desc);
 		} else {
 			/* legacy GPIO number */
 			if (!gpio_is_valid(gpios[i].gpio)) {
@@ -445,6 +455,9 @@ int snd_soc_jack_add_gpios(struct snd_soc_jack *jack, int count,
 				goto undo;
 
 			gpios[i].desc = gpio_to_desc(gpios[i].gpio);
+			dev_info(jack->card->dev,
+				 "Legacy gpio: gpio=%d, desc=%pK\n",
+				 gpios[i].gpio, gpios[i].desc);
 		}
 got_gpio:
 		INIT_DELAYED_WORK(&gpios[i].work, gpio_work);
@@ -456,8 +469,12 @@ got_gpio:
 					      IRQF_TRIGGER_FALLING,
 					      gpios[i].name,
 					      &gpios[i]);
-		if (ret < 0)
+		if (ret < 0) {
+			dev_err(jack->card->dev,
+				"Failed to request irq %d for %s\n",
+				gpiod_to_irq(gpios[i].desc), gpios[i].name);
 			goto err;
+		}
 
 		if (gpios[i].wake) {
 			ret = irq_set_irq_wake(gpiod_to_irq(gpios[i].desc), 1);
@@ -486,8 +503,14 @@ got_gpio:
 	return 0;
 
 err:
+	dev_err(jack->card->dev,
+		"snd_soc_jack_add_gpios failed at index %d, calling free\n",
+		i);
 	gpio_free(gpios[i].gpio);
 undo:
+	dev_err(jack->card->dev,
+		"snd_soc_jack_add_gpios failed at index %d, calling jack_free_gpios\n",
+		i);
 	jack_free_gpios(jack, i, gpios);
 	devres_free(tbl);
 
