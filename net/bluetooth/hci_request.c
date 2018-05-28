@@ -2173,19 +2173,31 @@ bool hci_req_stop_discovery(struct hci_request *req)
 
 	/* No further actions needed for LE-only discovery */
 	if (d->type == DISCOV_TYPE_LE)
-		return ret;
+		goto done;
 
 	if (d->state == DISCOVERY_RESOLVING || d->state == DISCOVERY_STOPPING) {
 		e = hci_inquiry_cache_lookup_resolve(hdev, BDADDR_ANY,
 						     NAME_PENDING);
 		if (!e)
-			return ret;
+			goto done;
 
 		bacpy(&cp.bdaddr, &e->data.bdaddr);
 		hci_req_add(req, HCI_OP_REMOTE_NAME_REQ_CANCEL, sizeof(cp),
 			    &cp);
 		ret = true;
 	}
+
+done:
+	/* It is possible that the only HCI command built into the command queue
+	 * is HCI_OP_LE_SET_SCAN_ENABLE so far. If the only command is skipped
+	 * at run time in hci_core.c:hci_cmd_work(), the corresponding event
+	 * would never be received. This would accidentally cause HCI command
+	 * timeout. Hence, it is important to add this dummy HCI command at the
+	 * end to ensure that the last command in the request is executed which
+	 * in turn triggers the hci_req_sync_complete() callback.
+	 */
+	if (ret)
+		hci_req_add(req, HCI_OP_READ_LOCAL_NAME, 0, NULL);
 
 	return ret;
 }
