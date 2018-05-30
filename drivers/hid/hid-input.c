@@ -64,6 +64,7 @@ static const struct {
 #define map_rel(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_REL, (c))
 #define map_key(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_KEY, (c))
 #define map_led(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_LED, (c))
+#define map_sw(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_SW,  (c))
 
 #define map_abs_clear(c)	hid_map_usage_clear(hidinput, usage, &bit, \
 		&max, EV_ABS, (c))
@@ -1035,6 +1036,18 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 	case HID_UP_LOGIVENDOR:
 		goto ignore;
 
+	case HID_UP_GOOGVENDOR:
+		switch (usage->hid & HID_USAGE) {
+		case 0x018:
+			set_bit(EV_REP, input->evbit);
+			map_key_clear(KEY_ASSISTANT);
+			break;
+		case 0x019:
+			map_sw(SW_TABLET_MODE);
+			break;
+		}
+		break;
+
 	case HID_UP_PID:
 		switch (usage->hid & HID_USAGE) {
 		case 0xa4: map_key_clear(BTN_DEAD);	break;
@@ -1143,6 +1156,9 @@ mapped:
 		set_bit(EV_MSC, input->evbit);
 		set_bit(MSC_SCAN, input->mscbit);
 	}
+
+	if (usage->type == EV_SW)
+		set_bit(EV_SW, input->swbit);
 
 ignore:
 	return;
