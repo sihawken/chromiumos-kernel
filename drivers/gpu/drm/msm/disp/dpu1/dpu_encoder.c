@@ -1405,15 +1405,6 @@ static enum dpu_intf dpu_encoder_get_intf(struct dpu_mdss_cfg *catalog,
 	return INTF_MAX;
 }
 
-static enum dpu_wb dpu_encoder_get_wb(struct dpu_mdss_cfg *catalog,
-		enum dpu_intf_type type, u32 controller_id)
-{
-	if (controller_id < catalog->wb_count)
-		return catalog->wb[controller_id].id;
-
-	return WB_MAX;
-}
-
 static void dpu_encoder_vblank_callback(struct drm_encoder *drm_enc,
 		struct dpu_encoder_phys *phy_enc)
 {
@@ -2144,12 +2135,6 @@ static int _dpu_encoder_status_show(struct seq_file *s, void *data)
 		case INTF_MODE_CMD:
 			seq_puts(s, "mode: command\n");
 			break;
-		case INTF_MODE_WB_BLOCK:
-			seq_puts(s, "mode: wb block\n");
-			break;
-		case INTF_MODE_WB_LINE:
-			seq_puts(s, "mode: wb line\n");
-			break;
 		default:
 			seq_puts(s, "mode: ???\n");
 			break;
@@ -2409,39 +2394,6 @@ static int dpu_encoder_virt_add_phys_encs(
 	return 0;
 }
 
-static int dpu_encoder_virt_add_phys_enc_wb(struct dpu_encoder_virt *dpu_enc,
-		struct dpu_enc_phys_init_params *params)
-{
-#ifdef CONFIG_DRM_MSM_WRITEBACK
-	struct dpu_encoder_phys *enc = NULL;
-
-	if (!dpu_enc) {
-		DPU_ERROR("invalid encoder\n");
-		return -EINVAL;
-	}
-
-	DPU_DEBUG_ENC(dpu_enc, "\n");
-
-	if (dpu_enc->num_phys_encs + 1 >= ARRAY_SIZE(dpu_enc->phys_encs)) {
-		DPU_ERROR_ENC(dpu_enc, "too many physical encoders %d\n",
-			  dpu_enc->num_phys_encs);
-		return -EINVAL;
-	}
-
-	enc = dpu_encoder_phys_wb_init(params);
-
-	if (IS_ERR_OR_NULL(enc)) {
-		DPU_ERROR_ENC(dpu_enc, "failed to init wb enc: %ld\n",
-			PTR_ERR(enc));
-		return enc == 0 ? -EINVAL : PTR_ERR(enc);
-	}
-
-	dpu_enc->phys_encs[dpu_enc->num_phys_encs] = enc;
-	++dpu_enc->num_phys_encs;
-#endif
-	return 0;
-}
-
 static int dpu_encoder_setup_display(struct dpu_encoder_virt *dpu_enc,
 				 struct dpu_kms *dpu_kms,
 				 struct msm_display_info *disp_info,
@@ -2480,9 +2432,6 @@ static int dpu_encoder_setup_display(struct dpu_encoder_virt *dpu_enc,
 	} else if (disp_info->intf_type == DRM_MODE_CONNECTOR_DisplayPort) {
 		*drm_enc_mode = DRM_MODE_ENCODER_TMDS;
 		intf_type = INTF_DP;
-	} else if (disp_info->intf_type == DRM_MODE_CONNECTOR_VIRTUAL) {
-		*drm_enc_mode = DRM_MODE_ENCODER_VIRTUAL;
-		intf_type = INTF_WB;
 	} else {
 		DPU_ERROR_ENC(dpu_enc, "unsupported display interface type\n");
 		return -EINVAL;
@@ -2520,42 +2469,21 @@ static int dpu_encoder_setup_display(struct dpu_encoder_virt *dpu_enc,
 		DPU_DEBUG("h_tile_instance %d = %d, split_role %d\n",
 				i, controller_id, phys_params.split_role);
 
-		if (intf_type == INTF_WB) {
-			phys_params.intf_idx = INTF_MAX;
-			phys_params.wb_idx = dpu_encoder_get_wb(
-					dpu_kms->catalog,
-					intf_type, controller_id);
-			if (phys_params.wb_idx == WB_MAX) {
-				DPU_ERROR_ENC(dpu_enc,
-					"could not get wb: type %d, id %d\n",
-					intf_type, controller_id);
-				ret = -EINVAL;
-			}
-		} else {
-			phys_params.wb_idx = WB_MAX;
-			phys_params.intf_idx = dpu_encoder_get_intf(
-					dpu_kms->catalog, intf_type,
-					controller_id);
-			if (phys_params.intf_idx == INTF_MAX) {
-				DPU_ERROR_ENC(dpu_enc,
-					"could not get wb: type %d, id %d\n",
-					intf_type, controller_id);
-				ret = -EINVAL;
-			}
+		phys_params.intf_idx = dpu_encoder_get_intf(dpu_kms->catalog,
+													intf_type,
+													controller_id);
+		if (phys_params.intf_idx == INTF_MAX) {
+			DPU_ERROR_ENC(dpu_enc, "could not get intf: type %d, id %d\n",
+						  intf_type, controller_id);
+			ret = -EINVAL;
 		}
 
 		if (!ret) {
-			if (intf_type == INTF_WB)
-				ret = dpu_encoder_virt_add_phys_enc_wb(dpu_enc,
-						&phys_params);
-			else
-				ret = dpu_encoder_virt_add_phys_encs(
-						disp_info->capabilities,
-						dpu_enc,
-						&phys_params);
+			ret = dpu_encoder_virt_add_phys_encs(disp_info->capabilities,
+												 dpu_enc,
+												 &phys_params);
 			if (ret)
-				DPU_ERROR_ENC(dpu_enc,
-						"failed to add phys encs\n");
+				DPU_ERROR_ENC(dpu_enc, "failed to add phys encs\n");
 		}
 	}
 

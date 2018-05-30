@@ -440,8 +440,7 @@ static inline enum dpu_crtc_client_type dpu_crtc_get_client_type(
 	if (!cstate)
 		return NRT_CLIENT;
 
-	return dpu_crtc_get_intf_mode(crtc) == INTF_MODE_WB_LINE ? NRT_CLIENT :
-			RT_CLIENT;
+	return RT_CLIENT;
 }
 
 /**

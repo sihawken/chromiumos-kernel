@@ -53,11 +53,9 @@ struct split_pipe_cfg {
 
 /**
  * struct cdm_output_cfg: output configuration for cdm
- * @wb_en     : enable/disable writeback output
  * @intf_en   : enable/disable interface output
  */
 struct cdm_output_cfg {
-	bool wb_en;
 	bool intf_en;
 };
 
@@ -65,12 +63,10 @@ struct cdm_output_cfg {
  * struct dpu_danger_safe_status: danger and safe status signals
  * @mdp: top level status
  * @sspp: source pipe status
- * @wb: writebck output status
  */
 struct dpu_danger_safe_status {
 	u8 mdp;
 	u8 sspp[SSPP_MAX];
-	u8 wb[WB_MAX];
 };
 
 /**

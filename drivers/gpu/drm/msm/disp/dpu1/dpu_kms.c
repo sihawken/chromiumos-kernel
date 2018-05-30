@@ -120,11 +120,6 @@ static int _dpu_danger_signal_status(struct seq_file *s,
 				status.sspp[i]);
 	seq_puts(s, "\n");
 
-	for (i = WB_0; i < WB_MAX; i++)
-		seq_printf(s, "WB%d     :  0x%x  \t", i - WB_0,
-				status.wb[i]);
-	seq_puts(s, "\n");
-
 	return 0;
 }
 

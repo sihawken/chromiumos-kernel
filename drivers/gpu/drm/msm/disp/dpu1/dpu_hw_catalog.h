@@ -179,46 +179,6 @@ enum {
 };
 
 /**
- * WB sub-blocks and features
- * @DPU_WB_LINE_MODE        Writeback module supports line/linear mode
- * @DPU_WB_BLOCK_MODE       Writeback module supports block mode read
- * @DPU_WB_ROTATE           rotation support,this is available if writeback
- *                          supports block mode read
- * @DPU_WB_CSC              Writeback color conversion block support
- * @DPU_WB_CHROMA_DOWN,     Writeback chroma down block,
- * @DPU_WB_DOWNSCALE,       Writeback integer downscaler,
- * @DPU_WB_DITHER,          Dither block
- * @DPU_WB_TRAFFIC_SHAPER,  Writeback traffic shaper bloc
- * @DPU_WB_UBWC,            Writeback Universal bandwidth compression
- * @DPU_WB_YUV_CONFIG       Writeback supports output of YUV colorspace
- * @DPU_WB_PIPE_ALPHA       Writeback supports pipe alpha
- * @DPU_WB_XY_ROI_OFFSET    Writeback supports x/y-offset of out ROI in
- *                          the destination image
- * @DPU_WB_QOS,             Writeback supports QoS control, danger/safe/creq
- * @DPU_WB_QOS_8LVL,        Writeback supports 8-level QoS control
- * @DPU_WB_CDP              Writeback supports client driven prefetch
- * @DPU_WB_MAX              maximum value
- */
-enum {
-	DPU_WB_LINE_MODE = 0x1,
-	DPU_WB_BLOCK_MODE,
-	DPU_WB_ROTATE = DPU_WB_BLOCK_MODE,
-	DPU_WB_CSC,
-	DPU_WB_CHROMA_DOWN,
-	DPU_WB_DOWNSCALE,
-	DPU_WB_DITHER,
-	DPU_WB_TRAFFIC_SHAPER,
-	DPU_WB_UBWC,
-	DPU_WB_YUV_CONFIG,
-	DPU_WB_PIPE_ALPHA,
-	DPU_WB_XY_ROI_OFFSET,
-	DPU_WB_QOS,
-	DPU_WB_QOS_8LVL,
-	DPU_WB_CDP,
-	DPU_WB_MAX
-};
-
-/**
  * VBIF sub-blocks and features
  * @DPU_VBIF_QOS_OTLIM        VBIF supports OT Limit
  * @DPU_VBIF_QOS_REMAP        VBIF supports QoS priority remap
@@ -309,7 +269,6 @@ enum dpu_qos_lut_usage {
 	DPU_QOS_LUT_USAGE_LINEAR,
 	DPU_QOS_LUT_USAGE_MACROTILE,
 	DPU_QOS_LUT_USAGE_NRT,
-	DPU_QOS_LUT_USAGE_CWB,
 	DPU_QOS_LUT_USAGE_MAX,
 };
 
@@ -431,10 +390,6 @@ struct dpu_pingpong_sub_blks {
 	struct dpu_pp_blk dither;
 };
 
-struct dpu_wb_sub_blocks {
-	u32 maxlinewidth;
-};
-
 /**
  * dpu_clk_ctrl_type - Defines top level clock control signals
  */
@@ -453,11 +408,7 @@ enum dpu_clk_ctrl_type {
 	DPU_CLK_CTRL_DMA1,
 	DPU_CLK_CTRL_CURSOR0,
 	DPU_CLK_CTRL_CURSOR1,
-	DPU_CLK_CTRL_WB0,
-	DPU_CLK_CTRL_WB1,
-	DPU_CLK_CTRL_WB2,
 	DPU_CLK_CTRL_INLINE_ROT0_SSPP,
-	DPU_CLK_CTRL_INLINE_ROT0_WB,
 	DPU_CLK_CTRL_MAX,
 };
 
@@ -584,12 +535,10 @@ struct dpu_pingpong_cfg  {
  * @base               register offset of this block
  * @features           bit mask identifying sub-blocks/features
  * @intf_connect       Bitmask of INTF IDs this CDM can connect to
- * @wb_connect:        Bitmask of Writeback IDs this CDM can connect to
  */
 struct dpu_cdm_cfg   {
 	DPU_HW_BLK_INFO;
 	unsigned long intf_connect;
-	unsigned long wb_connect;
 };
 
 /**
@@ -606,26 +555,6 @@ struct dpu_intf_cfg  {
 	u32 type;   /* interface type*/
 	u32 controller_id;
 	u32 prog_fetch_lines_worst_case;
-};
-
-/**
- * struct dpu_wb_cfg - information of writeback blocks
- * @id                 enum identifying this block
- * @base               register offset of this block
- * @features           bit mask identifying sub-blocks/features
- * @sblk               sub-block information
- * @format_list: Pointer to list of supported formats
- * @vbif_idx           vbif identifier
- * @xin_id             client interface identifier
- * @clk_ctrl           clock control identifier
- */
-struct dpu_wb_cfg {
-	DPU_HW_BLK_INFO;
-	const struct dpu_wb_sub_blocks *sblk;
-	const struct dpu_format_extended *format_list;
-	u32 vbif_idx;
-	u32 xin_id;
-	enum dpu_clk_ctrl_type clk_ctrl;
 };
 
 /**
@@ -781,7 +710,6 @@ struct dpu_perf_cfg {
  * @dma_formats        Supported formats for dma pipe
  * @cursor_formats     Supported formats for cursor pipe
  * @vig_formats        Supported formats for vig pipe
- * @wb_formats         Supported formats for wb
  */
 struct dpu_mdss_cfg {
 	u32 hwversion;
@@ -812,9 +740,6 @@ struct dpu_mdss_cfg {
 	u32 intf_count;
 	struct dpu_intf_cfg *intf;
 
-	u32 wb_count;
-	struct dpu_wb_cfg *wb;
-
 	u32 vbif_count;
 	struct dpu_vbif_cfg *vbif;
 
@@ -829,7 +754,6 @@ struct dpu_mdss_cfg {
 	struct dpu_format_extended *dma_formats;
 	struct dpu_format_extended *cursor_formats;
 	struct dpu_format_extended *vig_formats;
-	struct dpu_format_extended *wb_formats;
 };
 
 struct dpu_mdss_hw_cfg_handler {
@@ -851,7 +775,6 @@ struct dpu_mdss_hw_cfg_handler {
 #define BLK_PINGPONG(s) ((s)->pingpong)
 #define BLK_CDM(s) ((s)->cdm)
 #define BLK_INTF(s) ((s)->intf)
-#define BLK_WB(s) ((s)->wb)
 #define BLK_AD(s) ((s)->ad)
 
 /**

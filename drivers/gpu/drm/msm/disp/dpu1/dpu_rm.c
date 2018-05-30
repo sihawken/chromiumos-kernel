@@ -19,7 +19,6 @@
 #include "dpu_hw_cdm.h"
 #include "dpu_hw_pingpong.h"
 #include "dpu_hw_intf.h"
-#include "dpu_hw_wb.h"
 #include "dpu_encoder.h"
 
 #define RESERVED_BY_OTHER(h, r) \
@@ -246,9 +245,6 @@ static void _dpu_rm_hw_destroy(enum dpu_hw_blk_type type, void *hw)
 	case DPU_HW_BLK_INTF:
 		dpu_hw_intf_destroy(hw);
 		break;
-	case DPU_HW_BLK_WB:
-		dpu_hw_wb_destroy(hw);
-		break;
 	case DPU_HW_BLK_SSPP:
 		/* SSPPs are not managed by the resource manager */
 	case DPU_HW_BLK_TOP:
@@ -324,9 +320,6 @@ static int _dpu_rm_hw_blk_create(
 		break;
 	case DPU_HW_BLK_INTF:
 		hw = dpu_hw_intf_init(id, mmio, cat);
-		break;
-	case DPU_HW_BLK_WB:
-		hw = dpu_hw_wb_init(id, mmio, cat, hw_mdp);
 		break;
 	case DPU_HW_BLK_SSPP:
 		/* SSPPs are not managed by the resource manager */
@@ -439,15 +432,6 @@ int dpu_rm_init(struct dpu_rm *rm,
 				cat->intf[i].id, &cat->intf[i]);
 		if (rc) {
 			DPU_ERROR("failed: intf hw not available\n");
-			goto fail;
-		}
-	}
-
-	for (i = 0; i < cat->wb_count; i++) {
-		rc = _dpu_rm_hw_blk_create(rm, cat, mmio, DPU_HW_BLK_WB,
-				cat->wb[i].id, &cat->wb[i]);
-		if (rc) {
-			DPU_ERROR("failed: wb hw not available\n");
 			goto fail;
 		}
 	}
@@ -683,12 +667,9 @@ static int _dpu_rm_reserve_cdm(
 
 		if (type == DPU_HW_BLK_INTF && id != INTF_MAX)
 			match = test_bit(id, &caps->intf_connect);
-		else if (type == DPU_HW_BLK_WB && id != WB_MAX)
-			match = test_bit(id, &caps->wb_connect);
 
-		DPU_DEBUG("type %d id %d, cdm intfs %lu wbs %lu match %d\n",
-				type, id, caps->intf_connect, caps->wb_connect,
-				match);
+		DPU_DEBUG("type %d id %d, cdm intfs %lu match %d\n",
+				type, id, caps->intf_connect, match);
 
 		if (!match)
 			continue;
@@ -706,7 +687,7 @@ static int _dpu_rm_reserve_cdm(
 	return 0;
 }
 
-static int _dpu_rm_reserve_intf_or_wb(
+static int _dpu_rm_reserve_intf(
 		struct dpu_rm *rm,
 		struct dpu_rm_rsvp *rsvp,
 		uint32_t id,
@@ -732,13 +713,12 @@ static int _dpu_rm_reserve_intf_or_wb(
 		break;
 	}
 
-	/* Shouldn't happen since wbs / intfs are fixed at probe */
+	/* Shouldn't happen since intfs are fixed at probe */
 	if (!iter.hw) {
 		DPU_ERROR("couldn't find type %d id %d\n", type, id);
 		return -EINVAL;
 	}
 
-	/* Expected only one intf or wb will request cdm */
 	if (needs_cdm)
 		ret = _dpu_rm_reserve_cdm(rm, rsvp, id, type);
 
@@ -757,18 +737,8 @@ static int _dpu_rm_reserve_intf_related_hw(
 		if (hw_res->intfs[i] == INTF_MODE_NONE)
 			continue;
 		id = i + INTF_0;
-		ret = _dpu_rm_reserve_intf_or_wb(rm, rsvp, id,
+		ret = _dpu_rm_reserve_intf(rm, rsvp, id,
 				DPU_HW_BLK_INTF, hw_res->needs_cdm);
-		if (ret)
-			return ret;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(hw_res->wbs); i++) {
-		if (hw_res->wbs[i] == INTF_MODE_NONE)
-			continue;
-		id = i + WB_0;
-		ret = _dpu_rm_reserve_intf_or_wb(rm, rsvp, id,
-				DPU_HW_BLK_WB, hw_res->needs_cdm);
 		if (ret)
 			return ret;
 	}
@@ -815,7 +785,7 @@ static int _dpu_rm_make_next_rsvp(
 		return ret;
 	}
 
-	/* Assign INTFs, WBs, and blks whose usage is tied to them: CTL & CDM */
+	/* Assign INTFs and blks whose usage is tied to them: CTL & CDM */
 	ret = _dpu_rm_reserve_intf_related_hw(rm, rsvp, &reqs->hw_res);
 	if (ret)
 		return ret;

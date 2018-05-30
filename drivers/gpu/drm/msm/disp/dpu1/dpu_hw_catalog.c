@@ -37,10 +37,6 @@
 #define PINGPONG_SDM845_SPLIT_MASK \
 	(PINGPONG_SDM845_MASK | BIT(DPU_PINGPONG_TE2))
 
-#define WB2_SDM845_MASK \
-	(BIT(DPU_WB_LINE_MODE) | BIT(DPU_WB_TRAFFIC_SHAPER) | BIT(DPU_WB_CDP) |\
-	BIT(DPU_WB_YUV_CONFIG) | BIT(DPU_WB_QOS_8LVL) | BIT(DPU_WB_UBWC))
-
 #define DEFAULT_PIXEL_RAM_SIZE		(50 * 1024)
 #define DEFAULT_DPU_LINE_WIDTH		2048
 #define DEFAULT_DPU_OUTPUT_LINE_WIDTH	2560
@@ -92,8 +88,6 @@ static struct dpu_mdp_cfg sdm845_mdp[] = {
 			.reg_off = 0x2BC, .bit_off = 8},
 	.clk_ctrls[DPU_CLK_CTRL_CURSOR1] = {
 			.reg_off = 0x2C4, .bit_off = 8},
-	.clk_ctrls[DPU_CLK_CTRL_WB2] = {
-			.reg_off = 0x3b8, .bit_off = 24},
 	},
 };
 
@@ -339,33 +333,14 @@ static struct dpu_intf_cfg sdm845_intf[] = {
 };
 
 /*************************************************************
- * WB and CDM sub blocks config
+ * CDM sub blocks config
  *************************************************************/
-/* Writeback 2 capability */
-static const struct dpu_wb_sub_blocks sdm845_wb2_sblk = {
-	.maxlinewidth = 4096,
-};
-
-static struct dpu_wb_cfg sdm845_wb[] = {
-	{
-	.name = "wb_2", .id = WB_2,
-	.base = 0x65000, .len = 0x2c8,
-	.features = WB2_SDM845_MASK,
-	.sblk = &sdm845_wb2_sblk,
-	.format_list = wb2_formats,
-	.vbif_idx = VBIF_NRT,
-	.xin_id = 6,
-	.clk_ctrl = DPU_CLK_CTRL_WB2
-	},
-};
-
 static struct dpu_cdm_cfg sdm845_cdm[] = {
 	{
 	.name = "cdm_0", .id = CDM_0,
 	.base = 0x79200, .len = 0x224,
 	.features = 0,
-	.intf_connect = BIT(INTF_3),
-	.wb_connect = BIT(WB_2)
+	.intf_connect = BIT(INTF_3)
 	},
 };
 
@@ -432,11 +407,6 @@ static struct dpu_qos_lut_entry sdm845_qos_nrt[] = {
 	{.fl = 0, .lut = 0x0},
 };
 
-static struct dpu_qos_lut_entry sdm845_qos_cwb[] = {
-	{.fl = 0, .lut = 0x7530000000000000},
-};
-
-
 static struct dpu_perf_cfg sdm845_perf_data = {
 	.max_bw_low = 6800000,
 	.max_bw_high = 6800000,
@@ -458,7 +428,7 @@ static struct dpu_perf_cfg sdm845_perf_data = {
 	.downscaling_prefill_lines = 1,
 	.amortizable_threshold = 25,
 	.min_prefill_lines = 24,
-	.danger_lut_tbl = {0xf, 0xffff, 0x0, 0x0},
+	.danger_lut_tbl = {0xf, 0xffff, 0x0},
 	.qos_lut_tbl = {
 		{.nentry = ARRAY_SIZE(sdm845_qos_linear),
 		.entries = sdm845_qos_linear
@@ -468,9 +438,6 @@ static struct dpu_perf_cfg sdm845_perf_data = {
 		},
 		{.nentry = ARRAY_SIZE(sdm845_qos_nrt),
 		.entries = sdm845_qos_nrt
-		},
-		{.nentry = ARRAY_SIZE(sdm845_qos_cwb),
-		.entries = sdm845_qos_cwb
 		},
 	},
 	.cdp_cfg = {
@@ -507,8 +474,6 @@ void sdm845_cfg_init(struct dpu_mdss_cfg *dpu_cfg)
 		.cdm = sdm845_cdm,
 		.intf_count = ARRAY_SIZE(sdm845_intf),
 		.intf = sdm845_intf,
-		.wb_count = ARRAY_SIZE(sdm845_wb),
-		.wb = sdm845_wb,
 		.vbif_count = ARRAY_SIZE(sdm845_vbif),
 		.vbif = sdm845_vbif,
 		.reg_dma_count = 1,

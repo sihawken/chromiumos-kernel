@@ -22,7 +22,6 @@
 #include "dpu_hw_pingpong.h"
 #include "dpu_hw_ctl.h"
 #include "dpu_hw_top.h"
-#include "dpu_hw_wb.h"
 #include "dpu_hw_cdm.h"
 #include "dpu_encoder.h"
 
@@ -303,61 +302,12 @@ struct dpu_encoder_phys_cmd {
 };
 
 /**
- * struct dpu_encoder_phys_wb - sub-class of dpu_encoder_phys to handle
- *	writeback specific operations
- * @base:		Baseclass physical encoder structure
- * @hw_wb:		Hardware interface to the wb registers
- * @irq_idx:		IRQ interface lookup index
- * @wbdone_timeout:	Timeout value for writeback done in msec
- * @bypass_irqreg:	Bypass irq register/unregister if non-zero
- * @wbdone_complete:	for wbdone irq synchronization
- * @wb_cfg:		Writeback hardware configuration
- * @cdp_cfg:		Writeback CDP configuration
- * @intf_cfg:		Interface hardware configuration
- * @wb_roi:		Writeback region-of-interest
- * @wb_fmt:		Writeback pixel format
- * @wb_fb:		Pointer to current writeback framebuffer
- * @wb_aspace:		Pointer to current writeback address space
- * @frame_count:	Counter of completed writeback operations
- * @kickoff_count:	Counter of issued writeback operations
- * @aspace:		address space identifier for non-secure/secure domain
- * @wb_dev:		Pointer to writeback device
- * @start_time:		Start time of writeback latest request
- * @end_time:		End time of writeback latest request
- * @bo_disable:		Buffer object(s) to use during the disabling state
- * @fb_disable:		Frame buffer to use during the disabling state
- */
-struct dpu_encoder_phys_wb {
-	struct dpu_encoder_phys base;
-	struct dpu_hw_wb *hw_wb;
-	int irq_idx;
-	struct dpu_irq_callback irq_cb;
-	u32 wbdone_timeout;
-	u32 bypass_irqreg;
-	struct completion wbdone_complete;
-	struct dpu_hw_wb_cfg wb_cfg;
-	struct dpu_hw_wb_cdp_cfg cdp_cfg;
-	struct dpu_hw_intf_cfg intf_cfg;
-	struct dpu_rect wb_roi;
-	const struct dpu_format *wb_fmt;
-	struct drm_framebuffer *wb_fb;
-	u32 frame_count;
-	u32 kickoff_count;
-	struct dpu_wb_device *wb_dev;
-	ktime_t start_time;
-	ktime_t end_time;
-	struct drm_gem_object *bo_disable[DPU_MAX_PLANES];
-	struct drm_framebuffer *fb_disable;
-};
-
-/**
  * struct dpu_enc_phys_init_params - initialization parameters for phys encs
  * @dpu_kms:		Pointer to the dpu_kms top level
  * @parent:		Pointer to the containing virtual encoder
  * @parent_ops:		Callbacks exposed by the parent to the phys_enc
  * @split_role:		Role to play in a split-panel configuration
  * @intf_idx:		Interface index this phys_enc will control
- * @wb_idx:		Writeback index this phys_enc will control
  * @enc_spinlock:	Virtual-Encoder-Wide Spin Lock for IRQ purposes
  */
 struct dpu_enc_phys_init_params {
@@ -366,7 +316,6 @@ struct dpu_enc_phys_init_params {
 	struct dpu_encoder_virt_ops parent_ops;
 	enum dpu_enc_split_role split_role;
 	enum dpu_intf intf_idx;
-	enum dpu_wb wb_idx;
 	spinlock_t *enc_spinlock;
 };
 
@@ -397,18 +346,6 @@ struct dpu_encoder_phys *dpu_encoder_phys_vid_init(
  */
 struct dpu_encoder_phys *dpu_encoder_phys_cmd_init(
 		struct dpu_enc_phys_init_params *p);
-
-/**
- * dpu_encoder_phys_wb_init - Construct a new writeback physical encoder
- * @p:	Pointer to init params structure
- * Return: Error code or newly allocated encoder
- */
-struct dpu_encoder_phys *dpu_encoder_phys_wb_init(
-		struct dpu_enc_phys_init_params *p);
-
-void dpu_encoder_phys_setup_cdm(struct dpu_encoder_phys *phys_enc,
-		struct drm_framebuffer *fb, const struct dpu_format *format,
-		struct dpu_rect *wb_roi);
 
 /**
  * dpu_encoder_helper_trigger_start - control start helper function

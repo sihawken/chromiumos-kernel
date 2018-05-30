@@ -235,9 +235,6 @@ int dpu_hw_cdm_enable(struct dpu_hw_cdm *ctx,
 		opmode = BIT(0);
 		opmode |= (fmt->chroma_sample << 1);
 		cdm_cfg.intf_en = true;
-	} else {
-		opmode = 0;
-		cdm_cfg.wb_en = true;
 	}
 
 	csc |= BIT(2);

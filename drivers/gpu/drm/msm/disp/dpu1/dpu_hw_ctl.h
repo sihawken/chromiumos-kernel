@@ -44,14 +44,12 @@ struct dpu_hw_stage_cfg {
 /**
  * struct dpu_hw_intf_cfg :Describes how the DPU writes data to output interface
  * @intf :                 Interface id
- * @wb:                    Writeback id
  * @mode_3d:               3d mux configuration
  * @intf_mode_sel:         Interface mode, cmd / vid
  * @stream_sel:            Stream selection for multi-stream interfaces
  */
 struct dpu_hw_intf_cfg {
 	enum dpu_intf intf;
-	enum dpu_wb wb;
 	enum dpu_3d_blend_mode mode_3d;
 	enum dpu_ctl_mode_sel intf_mode_sel;
 	int stream_sel;
@@ -147,10 +145,6 @@ struct dpu_hw_ctl_ops {
 	int (*get_bitmask_cdm)(struct dpu_hw_ctl *ctx,
 		u32 *flushbits,
 		enum dpu_cdm blk);
-
-	int (*get_bitmask_wb)(struct dpu_hw_ctl *ctx,
-		u32 *flushbits,
-		enum dpu_wb blk);
 
 	/**
 	 * Set all blend stages to disabled
