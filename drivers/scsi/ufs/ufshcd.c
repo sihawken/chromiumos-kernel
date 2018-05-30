@@ -6134,7 +6134,7 @@ int provision_that_puppy(struct ufs_hba *hba) {
 	 * This is important.
 	 */
 	rc = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_READ_ATTR,
-		QUERY_FLAG_IDN_REF_CLK_FREQ, 0, 0,
+		QUERY_ATTR_IDN_REF_CLK_FREQ, 0, 0,
 		&ref_clk_freq);
 
 	if (rc) {
@@ -6146,7 +6146,7 @@ int provision_that_puppy(struct ufs_hba *hba) {
 	if (ref_clk_freq != 0) {
 		ref_clk_freq = 0;
 		rc = ufshcd_query_attr_retry(hba, UPIU_QUERY_OPCODE_WRITE_ATTR,
-			QUERY_FLAG_IDN_REF_CLK_FREQ, 0, 0,
+			QUERY_ATTR_IDN_REF_CLK_FREQ, 0, 0,
 			&ref_clk_freq);
 
 		if (rc) {
