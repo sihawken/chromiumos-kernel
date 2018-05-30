@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "746658f6_d3673691",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-05-30T20:15:14Z",
+      "side": 1,
+      "message": "Please put a CQ-DEPENDS\u003dCL:1035663 here so that either all of the CLs go in together, or none of these go in.",
+      "revId": "e4a8e3e84877b7782785b6c9da860e6d34e81f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
