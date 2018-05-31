@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91759f7a_36ff4f7a",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98373.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2018-05-31T03:35:24Z",
+      "side": 1,
+      "message": "Description says in I2S mode, but configured in TDM..",
+      "range": {
+        "startLine": 957,
+        "startChar": 59,
+        "endLine": 957,
+        "endChar": 70
+      },
+      "revId": "af66876b47d30c8d4eb4187004a05b801d2f3c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
