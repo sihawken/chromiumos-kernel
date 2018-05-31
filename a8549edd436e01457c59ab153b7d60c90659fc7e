@@ -46,6 +46,30 @@
       "revId": "a8549edd436e01457c59ab153b7d60c90659fc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb526c6_205df9b8",
+        "filename": "drivers/platform/chrome/chromeos_throttling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2018-05-31T16:15:23Z",
+      "side": 1,
+      "message": "If we just use 1 level in the code too, will we be able to get rid of the step-wise governor workaround?",
+      "parentUuid": "5e8640b2_74c9a5bf",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "a8549edd436e01457c59ab153b7d60c90659fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
