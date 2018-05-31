@@ -70,6 +70,30 @@
       "revId": "a8549edd436e01457c59ab153b7d60c90659fc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e403b1_64faa0d3",
+        "filename": "drivers/platform/chrome/chromeos_throttling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-05-31T16:27:22Z",
+      "side": 1,
+      "message": "Nope, we\u0027d still have to make sure the step-wise governor reaches the specified frequency, which might be a multi-step from the governors view.",
+      "parentUuid": "7eb526c6_205df9b8",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "a8549edd436e01457c59ab153b7d60c90659fc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
