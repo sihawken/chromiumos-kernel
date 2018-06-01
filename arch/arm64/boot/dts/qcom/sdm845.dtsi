@@ -438,6 +438,20 @@
 				status = "disabled";
 			};
 
+			spi10: spi@a88000 {
+				compatible = "qcom,geni-spi";
+				reg = <0xa88000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_spi10_default>;
+				pinctrl-1 = <&qup_spi10_sleep>;
+				interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+
 			i2c11: i2c@a8c000 {
 				compatible = "qcom,geni-i2c";
 				reg = <0xa8c000 0x4000>;
@@ -781,6 +795,20 @@
 				pinmux {
 					function = "gpio";
 					pins = "gpio85", "gpio86", "gpio87", "gpio88";
+				};
+			};
+
+			qup_spi10_default: qup-spi10-default {
+				pinmux {
+					function = "qup10";
+					pins = "gpio53", "gpio54", "gpio55", "gpio56";
+				};
+			};
+
+			qup_spi10_sleep: qup-spi10-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio53", "gpio54", "gpio55", "gpio56";
 				};
 			};
 
