@@ -19,6 +19,9 @@
 
 #include "hid-ids.h"
 
+#define HID_USAGE_ASSISTANT 0xffd10018
+#define HID_USAGE_TABLET_MODE 0xffd10019
+
 #define MAX_BRIGHTNESS 100
 
 struct hammer_kbd_leds {
@@ -108,6 +111,28 @@ static int hammer_input_configured(struct hid_device *hdev,
 	return 0;
 }
 
+static int hammer_input_mapping(struct hid_device *hdev,
+			struct hid_input *hidinput, struct hid_field *field,
+			struct hid_usage *usage, unsigned long **bit, int *max)
+{
+	struct input_dev *input = hidinput->input;
+
+	switch (usage->hid) {
+	case HID_USAGE_ASSISTANT:
+		set_bit(EV_REP, input->evbit);
+		hid_map_usage_clear(hidinput, usage, bit, max,
+				EV_KEY, KEY_ASSISTANT);
+		return 1;
+	case HID_USAGE_TABLET_MODE:
+		hid_map_usage(hidinput, usage, bit, max,
+			EV_SW, SW_TABLET_MODE);
+		return 1;
+	}
+
+	return 0;
+}
+
+
 static const struct hid_device_id hammer_devices[] = {
 	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC_OVERRIDE,
 		     USB_VENDOR_ID_GOOGLE, USB_DEVICE_ID_GOOGLE_HAMMER) },
@@ -125,6 +150,7 @@ static struct hid_driver hammer_driver = {
 	.name = "hammer",
 	.id_table = hammer_devices,
 	.input_configured = hammer_input_configured,
+	.input_mapping = hammer_input_mapping,
 };
 module_hid_driver(hammer_driver);
 
