@@ -280,8 +280,10 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, ec_dev);
 	ec_dev->dev = dev;
 	ec_dev->phys_name = dev_name(dev);
+    dev_err(dev, "setting cmd_xfer = %p and pkt_xfer = %p", cros_ec_cmd_xfer_lpc, cros_ec_pkt_xfer_lpc);
 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_lpc;
 	ec_dev->pkt_xfer = cros_ec_pkt_xfer_lpc;
+    ec_dev->xfer_fcn_owner = THIS_MODULE;
 	ec_dev->cmd_readmem = cros_ec_lpc_readmem;
 	ec_dev->din_size = sizeof(struct ec_host_response) +
 			   sizeof(struct ec_response_get_protocol_info);
