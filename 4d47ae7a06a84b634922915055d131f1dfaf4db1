@@ -22,6 +22,30 @@
       "revId": "4d47ae7a06a84b634922915055d131f1dfaf4db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38f47a99_bcb3bcd4",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1190739
+      },
+      "writtenOn": "2018-06-04T06:34:22Z",
+      "side": 1,
+      "message": "AS per upstream patch, this logic (use_acpi_alaram) should be true only after given BIOS date on /after 2015. will check whether acpi_aaram was enabled/not before specified date.",
+      "parentUuid": "5b1ff210_de152c40",
+      "range": {
+        "startLine": 1210,
+        "startChar": 5,
+        "endLine": 1210,
+        "endChar": 67
+      },
+      "revId": "4d47ae7a06a84b634922915055d131f1dfaf4db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
