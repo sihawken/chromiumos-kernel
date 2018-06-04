@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c85cd8_70370561",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-04T19:58:00Z",
+      "side": 1,
+      "message": "What happened to adding .n_cipher_suites for wcn3990? Won\u0027t we hit a driver warning?",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 2
+      },
+      "revId": "b5eaf09984a049d07f023fb7292c4114a7c802b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
