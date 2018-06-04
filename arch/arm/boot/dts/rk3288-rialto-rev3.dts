@@ -39,6 +39,18 @@
 			debounce-interval = <100>;
 			gpio-key,wakeup;
 		};
+
+		pushbutton {
+			/*
+			 * Recovery key coming from servo,
+			 * this way F1 presses can be automated
+			 */
+			label = "PushButton";
+			gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_F1>;
+			debounce-interval = <100>;
+			gpio-key,wakeup;
+		};
 	};
 
 	gpio-leds {
