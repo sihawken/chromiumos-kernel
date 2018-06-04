@@ -182,6 +182,10 @@
 	};
 };
 
+&hdmi {
+	status = "disabled";
+};
+
 &i2c2 {
 	status = "disabled";
 };
@@ -193,6 +197,10 @@
 &i2c5 {
 	/* Temperature sensor */
 	status = "okay";
+
+	clock-frequency = <400000>;
+	i2c-scl-falling-time-ns = <50>;
+	i2c-scl-rising-time-ns = <300>;
 };
 
 &pwm0 {
