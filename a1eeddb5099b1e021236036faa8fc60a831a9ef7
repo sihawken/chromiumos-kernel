@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77eb2016_17ab6450",
+        "filename": "include/sound/soc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-06-05T17:39:55Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right; the patch contents are different from 72c3818411e5418834472e3edadcf04cfacb1274 in my local kernel checkout. Did some other changes get rolled in with this patch?",
+      "revId": "a1eeddb5099b1e021236036faa8fc60a831a9ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
