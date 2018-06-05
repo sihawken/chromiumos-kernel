@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7a86bd8_58179660",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1286371
+      },
+      "writtenOn": "2018-06-05T16:24:04Z",
+      "side": 1,
+      "message": "yes",
+      "revId": "5418a8c9298f2c9ed08872a58764007a06d15b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ade2c79_4ad6b414",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1286371
+      },
+      "writtenOn": "2018-06-05T16:24:04Z",
+      "side": 1,
+      "message": "As you said we don\u0027t need to enable this PHY. We can keep this disabled. \nDP driver has different mechanism of dealing with this PHY in DP mode.",
+      "revId": "5418a8c9298f2c9ed08872a58764007a06d15b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
