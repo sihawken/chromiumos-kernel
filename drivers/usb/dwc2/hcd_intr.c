@@ -1357,6 +1357,8 @@ static void dwc2_hc_ack_intr(struct dwc2_hsotg *hsotg,
 		}
 	}
 
+	qtd->num_naks = 0;
+
 	/*
 	 * If the ACK occurred when _not_ in the PING state, let the channel
 	 * continue transferring data after clearing the error count

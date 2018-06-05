@@ -1477,8 +1477,6 @@ static void dwc2_wait_timer_fn(unsigned long data)
 	if (!qh->wait_timer_cancel) {
 		enum dwc2_transaction_type tr_type;
 
-		qh->want_wait = false;
-
 		list_move(&qh->qh_list_entry,
 			  &hsotg->non_periodic_sched_inactive);
 
@@ -1486,6 +1484,8 @@ static void dwc2_wait_timer_fn(unsigned long data)
 		if (tr_type != DWC2_TRANSACTION_NONE)
 			dwc2_hcd_queue_transactions(hsotg, tr_type);
 	}
+
+	qh->want_wait = false;
 
 	spin_unlock_irqrestore(&hsotg->lock, flags);
 }
