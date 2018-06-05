@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a17e4f0_19395809",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-06-05T18:36:42Z",
+      "side": 1,
+      "message": "Lets use CL:1035585 now because CL:1035663 will likely be abandoned. Please resubmit the patchset and we can get that in.",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "dae34174b0a218b6c9dc69a69cf6237b43b97554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
