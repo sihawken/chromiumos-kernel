@@ -1098,6 +1098,7 @@ static void dwc2_hc_xfercomp_intr(struct dwc2_hsotg *hsotg,
 	}
 
 handle_xfercomp_done:
+	qtd->num_naks = 0;
 	disable_hc_int(hsotg, chnum, HCINTMSK_XFERCOMPL);
 }
 
@@ -1343,6 +1344,7 @@ static void dwc2_hc_ack_intr(struct dwc2_hsotg *hsotg,
 		}
 	} else {
 		qtd->error_count = 0;
+		qtd->num_naks = 0;
 
 		if (chan->qh->ping_state) {
 			chan->qh->ping_state = 0;
