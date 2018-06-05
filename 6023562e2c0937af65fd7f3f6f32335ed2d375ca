@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11cb65db_0c9f9dfe",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1180289
+      },
+      "writtenOn": "2018-06-05T23:19:13Z",
+      "side": 1,
+      "message": "There is variable qh in this scope.\nIs it a component of one of the other variables?",
+      "revId": "6023562e2c0937af65fd7f3f6f32335ed2d375ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
