@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0df2933b_517e6574",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1273932
+      },
+      "writtenOn": "2018-06-06T17:42:07Z",
+      "side": 1,
+      "message": "I\u0027ve seen people using \"usb: gadget:\", is it ok or do you think about some other tags?",
+      "parentUuid": "daf7a8b7_7a504d1e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "20bd0245d80416151af6be1042468ad169d0e577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be460c69_0eebf607",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "20bd0245d80416151af6be1042468ad169d0e577",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb746f1_04915922",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1273932
+      },
+      "writtenOn": "2018-06-06T17:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be460c69_0eebf607",
+      "revId": "20bd0245d80416151af6be1042468ad169d0e577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
