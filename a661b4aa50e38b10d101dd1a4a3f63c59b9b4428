@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3394f269_775b1249",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-06T22:21:57Z",
+      "side": 1,
+      "message": "Are you positive this part of the change is needed?  I guess it doesn\u0027t hurt but I\u0027m curious if it was important...",
+      "range": {
+        "startLine": 1477,
+        "startChar": 1,
+        "endLine": 1489,
+        "endChar": 0
+      },
+      "revId": "a661b4aa50e38b10d101dd1a4a3f63c59b9b4428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
