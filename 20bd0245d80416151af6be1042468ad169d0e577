@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fcea7a2f_0b0f0370",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2018-06-06T18:09:59Z",
+      "side": 1,
+      "message": "Yeah I think that should be OK.",
+      "parentUuid": "0df2933b_517e6574",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "20bd0245d80416151af6be1042468ad169d0e577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be460c69_0eebf607",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
