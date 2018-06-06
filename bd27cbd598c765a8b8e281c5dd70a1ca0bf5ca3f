@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d08ab8d8_0b77bc9d",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-06-06T22:36:48Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 0
+      },
+      "revId": "bd27cbd598c765a8b8e281c5dd70a1ca0bf5ca3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e80c4b_fe91c28f",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-06-06T22:36:48Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 46
+      },
+      "revId": "bd27cbd598c765a8b8e281c5dd70a1ca0bf5ca3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a3d526f_0069f08a",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-06-06T22:36:48Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 29
+      },
+      "revId": "bd27cbd598c765a8b8e281c5dd70a1ca0bf5ca3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
