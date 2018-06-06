@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cdd8d82_b9c51d93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-06T18:20:59Z",
+      "side": 1,
+      "message": "Very good. For future reference (though you might already know now), whenever you\u0027re struggling to come up with the prefixes for this, you can just do a git log on the files you touched(or files nearby) and copy those.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "312f73b8ed09717ac56f984033b969d3532d493f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798b6ac7_a6c0824e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-06T18:20:59Z",
+      "side": 1,
+      "message": "If you\u0027re fixing a bug, your commit message should probably have:\n* Why the bug happens on a low level (high level too if it\u0027s easy enough to reproduce)\n* How this change fixes it",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "312f73b8ed09717ac56f984033b969d3532d493f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42cdc5b5_cc76ab66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-06T18:20:59Z",
+      "side": 1,
+      "message": "All these reproducing steps should be on a bug instead. It should be a high level how it happens (include all those logs in the bug) and why it\u0027s important to fix in terms of chromeos.\n\nShould not have any go links. Those are meaningless for anyone outside google. Upstream won\u0027t like them, and even for chromeos kernel commits (that can be accessed publicly) they\u0027re borderline.\n\nGoogle docs is also rather borderline, if someone is debugging kernel code on a plane and they got to a similar problem (maybe the same problem) they would rather have some info here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "312f73b8ed09717ac56f984033b969d3532d493f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59013d9_8d917379",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-06T18:20:59Z",
+      "side": 1,
+      "message": "On the bug you should also mention the fact that you need to fix this in 4.14 and maybe upstream.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "312f73b8ed09717ac56f984033b969d3532d493f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3704cf_1e3af650",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-06T18:20:59Z",
+      "side": 1,
+      "message": "This should be more descriptive, It can be very short form (could have chromeos specific things in them too). Ideally this line will be all you need to be able to blindly tell if this CL was in a binary or not.\n\n\"build and boot\" is not good, it was building before, it\u0027s building after. It\u0027s implied that\u0027s the case. This CL\u0027s purpose is not to change the building and booting process.\n\nThis is mostly to help our test team connect CLs to problems (though a lot of chromeos kernel engineers will read this too).\n\nKeep in mind the TEST\u003d and BUG\u003d lines (Change-Id as well) won\u0027t be in the upstream commit. So when you\u0027re composing your CL that you eventually want to land upstream you should write it as if one is only reading the rest.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "312f73b8ed09717ac56f984033b969d3532d493f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e613add_6313b33c",
+        "filename": "drivers/usb/gadget/u_f.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2018-06-06T18:20:59Z",
+      "side": 1,
+      "message": "Are you sure the rest of the ep struct is valid if the desc is null? Adding the check seems fine, I\u0027m just wondering if there\u0027s other bad stuff that might be happening when you get to this point. Ex: Is usb_ep_align always going to be happy even with ep-\u003edesc set to null? Does more stuff get set to null and we just didn\u0027t notice yet?",
+      "revId": "312f73b8ed09717ac56f984033b969d3532d493f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
