@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daf7a8b7_7a504d1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2018-06-06T01:01:05Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to use all the relevant commit header tags for this file.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "20bd0245d80416151af6be1042468ad169d0e577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be460c69_0eebf607",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2018-06-06T01:01:05Z",
+      "side": 1,
+      "message": "Can we get a short summary of the issue in the commit text? The doc may not be available to external parties.",
+      "revId": "20bd0245d80416151af6be1042468ad169d0e577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
