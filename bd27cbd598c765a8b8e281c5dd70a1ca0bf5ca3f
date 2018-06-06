@@ -68,6 +68,29 @@
       "revId": "bd27cbd598c765a8b8e281c5dd70a1ca0bf5ca3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7529589a_c9dfaf5a",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-06-06T23:16:56Z",
+      "side": 1,
+      "message": "This is also sbi-\u003edl_path. On a mount failure, we will attempt to clean up this with a path_put, so we need to reset sbi-\u003edl_path to {NULL, NULL} to avoid double decrementing there. It might be a good idea to get rid of lower_dl altogether and just use sbi-\u003edl_path to avoid that sort of thing.",
+      "range": {
+        "startLine": 588,
+        "startChar": 1,
+        "endLine": 588,
+        "endChar": 20
+      },
+      "revId": "bd27cbd598c765a8b8e281c5dd70a1ca0bf5ca3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
