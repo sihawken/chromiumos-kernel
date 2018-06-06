@@ -16,6 +16,24 @@
       "revId": "6023562e2c0937af65fd7f3f6f32335ed2d375ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf42255_95abba02",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-06T19:03:11Z",
+      "side": 1,
+      "message": "Should have been qtd-\u003enum_naks.",
+      "parentUuid": "11cb65db_0c9f9dfe",
+      "revId": "6023562e2c0937af65fd7f3f6f32335ed2d375ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
