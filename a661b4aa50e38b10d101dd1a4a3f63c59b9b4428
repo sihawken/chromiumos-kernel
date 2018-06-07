@@ -22,6 +22,30 @@
       "revId": "a661b4aa50e38b10d101dd1a4a3f63c59b9b4428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9903ee39_adffc890",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-07T01:33:15Z",
+      "side": 1,
+      "message": "No, I am not sure it is needed, but it is weird that we leave the flag on when unlinking qh. I have not traced carefully; can we reuse qh later? If so, can we potentially start with delayed NAKs right away?\n\nI do not have the device, Maik, can you please try commenting this line out and see if the device still works? I expect it will...",
+      "parentUuid": "3394f269_775b1249",
+      "range": {
+        "startLine": 1477,
+        "startChar": 1,
+        "endLine": 1489,
+        "endChar": 0
+      },
+      "revId": "a661b4aa50e38b10d101dd1a4a3f63c59b9b4428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
