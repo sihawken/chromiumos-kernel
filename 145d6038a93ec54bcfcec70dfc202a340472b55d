@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e952e13a_427b7f6d",
+        "filename": "fs/esdfs/lookup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-06-07T22:57:33Z",
+      "side": 1,
+      "message": "I think checkpatch will tell you that you should use brackets here as well, since they\u0027re used in the first half.",
+      "range": {
+        "startLine": 333,
+        "startChar": 1,
+        "endLine": 335,
+        "endChar": 0
+      },
+      "revId": "145d6038a93ec54bcfcec70dfc202a340472b55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882e1dc5_bd9d7b61",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1135353
+      },
+      "writtenOn": "2018-06-07T22:57:33Z",
+      "side": 1,
+      "message": "This isn\u0027t needed. path_put calls put on the mount and dentry, both of which do nothing if they are given NULL.",
+      "range": {
+        "startLine": 639,
+        "startChar": 22,
+        "endLine": 639,
+        "endChar": 71
+      },
+      "revId": "145d6038a93ec54bcfcec70dfc202a340472b55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
