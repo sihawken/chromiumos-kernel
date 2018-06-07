@@ -22,6 +22,30 @@
       "revId": "352207eb1850a87226c7d5a3e4cd810ecc1a4a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff254d2_47061493",
+        "filename": "sound/soc/intel/skylake/skl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2018-06-07T21:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b521523a_61c12535",
+      "range": {
+        "startLine": 1027,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 23
+      },
+      "revId": "352207eb1850a87226c7d5a3e4cd810ecc1a4a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
