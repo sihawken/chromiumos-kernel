@@ -101,7 +101,9 @@ enum {
 	ESDFS_PERMS_LOWER_DEFAULT = 0,
 	ESDFS_PERMS_UPPER_LEGACY,
 	ESDFS_PERMS_UPPER_DERIVED,
+	ESDFS_PERMS_LOWER_DOWNLOAD,
 	ESDFS_PERMS_TABLE_SIZE
+
 };
 
 #define PKG_NAME_MAX		128
@@ -420,12 +422,17 @@ static inline void unlock_dir(struct dentry *dir)
 }
 
 static inline void esdfs_set_lower_mode(struct esdfs_sb_info *sbi,
-		umode_t *mode)
+		bool use_dl, umode_t *mode)
 {
+	struct esdfs_perms *perms = &sbi->lower_perms;
+
+	if (test_opt(sbi, SPECIAL_DOWNLOAD) && use_dl)
+		perms = &esdfs_perms_table[ESDFS_PERMS_LOWER_DOWNLOAD];
+
 	if (S_ISDIR(*mode))
-		*mode = (*mode & S_IFMT) | sbi->lower_perms.dmask;
+		*mode = (*mode & S_IFMT) | perms->dmask;
 	else
-		*mode = (*mode & S_IFMT) | sbi->lower_perms.fmask;
+		*mode = (*mode & S_IFMT) | perms->fmask;
 }
 
 static inline void esdfs_set_perms(struct inode *inode)

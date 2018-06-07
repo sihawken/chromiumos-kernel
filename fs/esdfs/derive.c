@@ -580,7 +580,7 @@ int esdfs_derive_mkdir_contents(struct dentry *dir_dentry)
 	/* Now create the lower file. */
 	mode = S_IFREG;
 	lower_parent_dentry = lock_parent(lower_dentry);
-	esdfs_set_lower_mode(ESDFS_SB(dir_dentry->d_sb), &mode);
+	esdfs_set_lower_mode(ESDFS_SB(dir_dentry->d_sb), inode_i->tree == ESDFS_TREE_DOWNLOAD, &mode);
 	err = vfs_create(lower_dir_path.dentry->d_inode, lower_dentry, mode,
 			 true);
 	unlock_dir(lower_parent_dentry);
