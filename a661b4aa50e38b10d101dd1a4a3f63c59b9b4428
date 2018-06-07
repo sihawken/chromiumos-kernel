@@ -46,6 +46,30 @@
       "revId": "a661b4aa50e38b10d101dd1a4a3f63c59b9b4428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb31005_e1d33766",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-07T05:16:12Z",
+      "side": 1,
+      "message": "Yeah, when I read through the original CL again I\u0027m slightly confused.  I must have had some idea 8 months ago when I coded it, but I\u0027m trying to get back into that frame of mind to see if I was just confused or if I knew what I was doing.\n\n...I\u0027m pretty sure that you\u0027re right and there\u0027s an issue, but my intuition says that it\u0027s slightly better to set \"want_wait\" to false in dwc2_hcd_qh_add() when we schedule the timer.  Even then in the re-use case something seems wrong.  If the timer has already started running and is waiting on the spinlock then it will fire again, right?  That doesn\u0027t seem good...\n\nMaybe the right answer is this:\n* Make dwc2_wait_timer_fn() a no-op if another timer is pending (check after grabbing the spinlock?)\n* Se want_wait to false in dwc2_hcd_qh_add()\n\nDoes that make any sense to you?",
+      "parentUuid": "9903ee39_adffc890",
+      "range": {
+        "startLine": 1477,
+        "startChar": 1,
+        "endLine": 1489,
+        "endChar": 0
+      },
+      "revId": "a661b4aa50e38b10d101dd1a4a3f63c59b9b4428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
