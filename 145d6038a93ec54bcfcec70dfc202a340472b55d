@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "335c0f49_d27828be",
+        "filename": "fs/esdfs/lookup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-06-08T00:20:07Z",
+      "side": 1,
+      "message": "Done. Strangely enough, checkpatch doesnt complain either way :)",
+      "parentUuid": "e952e13a_427b7f6d",
+      "range": {
+        "startLine": 333,
+        "startChar": 1,
+        "endLine": 335,
+        "endChar": 0
+      },
+      "revId": "145d6038a93ec54bcfcec70dfc202a340472b55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "882e1dc5_bd9d7b61",
         "filename": "fs/esdfs/main.c",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "145d6038a93ec54bcfcec70dfc202a340472b55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab03fa6d_b1b92c6d",
+        "filename": "fs/esdfs/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2018-06-08T00:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882e1dc5_bd9d7b61",
+      "range": {
+        "startLine": 639,
+        "startChar": 22,
+        "endLine": 639,
+        "endChar": 71
+      },
+      "revId": "145d6038a93ec54bcfcec70dfc202a340472b55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
