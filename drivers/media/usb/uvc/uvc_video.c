@@ -947,10 +947,30 @@ static void uvc_video_stats_stop(struct uvc_streaming *stream)
  * to be called with a NULL buf parameter. uvc_video_decode_data and
  * uvc_video_decode_end will never be called with a NULL buffer.
  */
+
+static int uvc_video_decode_header_size(const __u8 *data)
+{
+	switch (data[1] & (UVC_STREAM_PTS | UVC_STREAM_SCR)) {
+	case UVC_STREAM_PTS | UVC_STREAM_SCR:
+		return 12;
+	case UVC_STREAM_PTS:
+		return 6;
+	case UVC_STREAM_SCR:
+		return 8;
+	default:
+		return 2;
+	}
+}
+
 static int uvc_video_decode_start(struct uvc_streaming *stream,
-		struct uvc_buffer *buf, const __u8 *data, int len)
+		struct uvc_buffer *buf, const __u8 *urb_data, int len)
 {
 	__u8 fid;
+	__u8 data[12];
+	int header_size;
+
+	/* Cache first 2 bytes of the header */
+	memcpy(data, urb_data, 2);
 
 	/* Sanity checks:
 	 * - packet must be at least 2 bytes long
@@ -972,6 +992,11 @@ static int uvc_video_decode_start(struct uvc_streaming *stream,
 		if (stream->sequence)
 			uvc_video_stats_update(stream);
 	}
+
+	header_size = uvc_video_decode_header_size(data);
+	/* Cache the rest of the header if necessary */
+	if (header_size > 2)
+		memcpy(data + 2, urb_data + 2, header_size - 2);
 
 	uvc_video_clock_decode(stream, buf, data, len);
 	uvc_video_stats_decode(stream, data, len);
