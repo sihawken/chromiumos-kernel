@@ -237,7 +237,7 @@ void cros_ec_ring_ts_filter_update(
 	if (dx == 0)
 		return; /* we already have this irq in the history */
 	dy = (state->y_history[0] + state->y_offset) - y;
-	m = (dy * M_PRECISION) / dx;
+	m = div64_s64(dy * M_PRECISION, dx);
 
 	/* Move everything over, also update offset to all absolute coords .*/
 	for (i = state->history_len - 1; i >= 1; i--) {
@@ -275,7 +275,8 @@ void cros_ec_ring_ts_filter_update(
 	 */
 	for (i = 0; i < state->history_len; i++)
 		error[i] = state->y_history[i] -
-			   state->median_m * state->x_history[i] / M_PRECISION;
+			   div_s64(state->median_m * state->x_history[i],
+				   M_PRECISION);
 	state->median_error = cros_ec_ring_median(error, state->history_len);
 }
 
@@ -301,7 +302,7 @@ void cros_ec_ring_ts_filter_update(
 s64 cros_ec_ring_ts_filter(struct cros_ec_sensors_ts_filter_state *state,
 			   s64 x)
 {
-	return state->median_m * (x - state->x_offset) / M_PRECISION
+	return div_s64(state->median_m * (x - state->x_offset), M_PRECISION)
 	       + state->median_error + state->y_offset + x * 1000;
 }
 
