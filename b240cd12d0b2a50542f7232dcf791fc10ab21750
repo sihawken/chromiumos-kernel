@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51edf8b9_bcdd25e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-11T17:35:45Z",
+      "side": 1,
+      "message": "Isn\u0027t this mainline linux?  Just remove this and tag it UPSTREAM: ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "b240cd12d0b2a50542f7232dcf791fc10ab21750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
