@@ -35,7 +35,6 @@
 #include "dpu_encoder.h"
 #include "dpu_plane.h"
 #include "dpu_crtc.h"
-#include "dpu_reg_dma.h"
 
 #define CREATE_TRACE_POINTS
 #include "dpu_trace.h"
@@ -1077,8 +1076,6 @@ static void _dpu_kms_hw_destroy(struct dpu_kms *dpu_kms)
 	if (dpu_kms->mmio)
 		msm_iounmap(dpu_kms->pdev, dpu_kms->mmio);
 	dpu_kms->mmio = NULL;
-
-	dpu_reg_dma_deinit();
 }
 
 int dpu_kms_mmu_detach(struct dpu_kms *dpu_kms, bool secure_only)
@@ -1659,14 +1656,6 @@ static int dpu_kms_hw_init(struct msm_kms *kms)
 
 	if (dpu_kms->aspace[0])
 		kms->aspace = dpu_kms->aspace[0];
-
-	/* Initialize reg dma block which is a singleton */
-	rc = dpu_reg_dma_init(dpu_kms->reg_dma, dpu_kms->catalog,
-			dpu_kms->dev);
-	if (rc) {
-		DPU_ERROR("failed: reg dma init failed\n");
-		goto power_error;
-	}
 
 	rc = dpu_rm_init(&dpu_kms->rm, dpu_kms->catalog, dpu_kms->mmio,
 			dpu_kms->dev);
