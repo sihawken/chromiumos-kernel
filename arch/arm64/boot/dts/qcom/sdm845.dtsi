@@ -1714,7 +1714,7 @@
 			};
 
 			firmware {
-				compatible = "qcom,venus-pil-no-tz";
+				compatible = "qcom,venus-firmware-no-tz";
 				iommus = <&apps_smmu 0x10b2 0x0>;
 			};
 		};
