@@ -34,6 +34,24 @@
       "revId": "96875f74a76488137f1b441097b2c733d2878066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3dc9ec4_68faa66c",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-06-13T15:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b620ff47_89e9e951",
+      "revId": "96875f74a76488137f1b441097b2c733d2878066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
