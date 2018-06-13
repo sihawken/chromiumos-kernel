@@ -96,15 +96,6 @@
  *	IDLE is expected when IDLE_PC has run, and PRE_OFF did nothing.
  *	PRE_OFF is expected when PRE_STOP was executed during the ON state.
  *	Resource state should be in OFF at the end of the event.
- * @DPU_ENC_RC_EVENT_PRE_MODESET:
- *	This event happens at NORMAL priority from a work item.
- *	Event signals that there is a seamless mode switch is in prgoress. A
- *	client needs to turn of only irq - leave clocks ON to reduce the mode
- *	switch latency.
- * @DPU_ENC_RC_EVENT_POST_MODESET:
- *	This event happens at NORMAL priority from a work item.
- *	Event signals that seamless mode switch is complete and resources are
- *	acquired. Clients wants to turn on the irq again.
  * @DPU_ENC_RC_EVENT_ENTER_IDLE:
  *	This event happens at NORMAL priority from a work item.
  *	Event signals that there were no frame updates for IDLE_TIMEOUT time.
@@ -116,8 +107,6 @@ enum dpu_enc_rc_events {
 	DPU_ENC_RC_EVENT_FRAME_DONE,
 	DPU_ENC_RC_EVENT_PRE_STOP,
 	DPU_ENC_RC_EVENT_STOP,
-	DPU_ENC_RC_EVENT_PRE_MODESET,
-	DPU_ENC_RC_EVENT_POST_MODESET,
 	DPU_ENC_RC_EVENT_ENTER_IDLE
 };
 
@@ -133,7 +122,6 @@ enum dpu_enc_rc_states {
 	DPU_ENC_RC_STATE_OFF,
 	DPU_ENC_RC_STATE_PRE_OFF,
 	DPU_ENC_RC_STATE_ON,
-	DPU_ENC_RC_STATE_MODESET,
 	DPU_ENC_RC_STATE_IDLE
 };
 
@@ -809,7 +797,6 @@ static int dpu_encoder_resource_control(struct drm_encoder *drm_enc,
 	struct dpu_encoder_virt *dpu_enc;
 	struct msm_drm_private *priv;
 	struct msm_drm_thread *disp_thread;
-	int ret;
 	bool is_vid_mode = false;
 
 	if (!drm_enc || !drm_enc->dev || !drm_enc->dev->dev_private ||
@@ -834,8 +821,6 @@ static int dpu_encoder_resource_control(struct drm_encoder *drm_enc,
 	 */
 	if (!dpu_enc->idle_pc_supported &&
 			(sw_event != DPU_ENC_RC_EVENT_KICKOFF &&
-			sw_event != DPU_ENC_RC_EVENT_PRE_MODESET &&
-			sw_event != DPU_ENC_RC_EVENT_POST_MODESET &&
 			sw_event != DPU_ENC_RC_EVENT_STOP &&
 			sw_event != DPU_ENC_RC_EVENT_PRE_STOP))
 		return 0;
@@ -966,8 +951,7 @@ static int dpu_encoder_resource_control(struct drm_encoder *drm_enc,
 				DPU_EVTLOG_FUNC_CASE4);
 			mutex_unlock(&dpu_enc->rc_lock);
 			return 0;
-		} else if (dpu_enc->rc_state == DPU_ENC_RC_STATE_ON ||
-			   dpu_enc->rc_state == DPU_ENC_RC_STATE_MODESET) {
+		} else if (dpu_enc->rc_state == DPU_ENC_RC_STATE_ON) {
 			DPU_ERROR_ENC(dpu_enc, "sw_event:%d, rc in state %d\n",
 					sw_event, dpu_enc->rc_state);
 			DPU_EVT32(DRMID(drm_enc), sw_event, dpu_enc->rc_state,
@@ -987,69 +971,6 @@ static int dpu_encoder_resource_control(struct drm_encoder *drm_enc,
 				DPU_ENC_RC_STATE_OFF, DPU_EVTLOG_FUNC_CASE4);
 
 		dpu_enc->rc_state = DPU_ENC_RC_STATE_OFF;
-
-		mutex_unlock(&dpu_enc->rc_lock);
-		break;
-
-	case DPU_ENC_RC_EVENT_PRE_MODESET:
-		/* cancel delayed off work, if any */
-		if (kthread_cancel_delayed_work_sync(
-				&dpu_enc->delayed_off_work))
-			DPU_DEBUG_ENC(dpu_enc, "sw_event:%d, work cancelled\n",
-					sw_event);
-
-		mutex_lock(&dpu_enc->rc_lock);
-
-		/* return if the resource control is already in ON state */
-		if (dpu_enc->rc_state != DPU_ENC_RC_STATE_ON) {
-			/* enable all the clks and resources */
-			_dpu_encoder_resource_control_helper(drm_enc, true);
-
-			DPU_EVT32(DRMID(drm_enc), sw_event, dpu_enc->rc_state,
-				DPU_ENC_RC_STATE_ON, DPU_EVTLOG_FUNC_CASE5);
-			dpu_enc->rc_state = DPU_ENC_RC_STATE_ON;
-		}
-
-		ret = dpu_encoder_wait_for_event(drm_enc, MSM_ENC_TX_COMPLETE);
-		if (ret && ret != -EWOULDBLOCK) {
-			DPU_ERROR_ENC(dpu_enc,
-					"wait for commit done returned %d\n",
-					ret);
-			DPU_EVT32(DRMID(drm_enc), sw_event, dpu_enc->rc_state,
-					ret, DPU_EVTLOG_ERROR);
-			mutex_unlock(&dpu_enc->rc_lock);
-			return -EINVAL;
-		}
-
-		_dpu_encoder_irq_control(drm_enc, false);
-
-		DPU_EVT32(DRMID(drm_enc), sw_event, dpu_enc->rc_state,
-			DPU_ENC_RC_STATE_MODESET, DPU_EVTLOG_FUNC_CASE5);
-
-		dpu_enc->rc_state = DPU_ENC_RC_STATE_MODESET;
-		mutex_unlock(&dpu_enc->rc_lock);
-		break;
-
-	case DPU_ENC_RC_EVENT_POST_MODESET:
-		mutex_lock(&dpu_enc->rc_lock);
-
-		/* return if the resource control is already in ON state */
-		if (dpu_enc->rc_state != DPU_ENC_RC_STATE_MODESET) {
-			DPU_ERROR_ENC(dpu_enc,
-					"sw_event:%d, rc:%d !MODESET state\n",
-					sw_event, dpu_enc->rc_state);
-			DPU_EVT32(DRMID(drm_enc), sw_event, dpu_enc->rc_state,
-					DPU_EVTLOG_ERROR);
-			mutex_unlock(&dpu_enc->rc_lock);
-			return -EINVAL;
-		}
-
-		_dpu_encoder_irq_control(drm_enc, true);
-
-		DPU_EVT32(DRMID(drm_enc), sw_event, dpu_enc->rc_state,
-				DPU_ENC_RC_STATE_ON, DPU_EVTLOG_FUNC_CASE6);
-
-		dpu_enc->rc_state = DPU_ENC_RC_STATE_ON;
 
 		mutex_unlock(&dpu_enc->rc_lock);
 		break;
@@ -1180,11 +1101,6 @@ static void dpu_encoder_virt_mode_set(struct drm_encoder *drm_enc,
 		}
 	}
 
-	/* update resources after seamless mode change */
-	if (msm_is_mode_seamless_dms(adj_mode))
-		dpu_encoder_resource_control(&dpu_enc->base,
-						DPU_ENC_RC_EVENT_POST_MODESET);
-
 	dpu_enc->mode_set_complete = true;
 }
 
@@ -1297,15 +1213,7 @@ static void dpu_encoder_virt_enable(struct drm_encoder *drm_enc)
 			continue;
 
 		if (phys != dpu_enc->cur_master) {
-			/**
-			 * on DMS request, the encoder will be enabled
-			 * already. Invoke restore to reconfigure the
-			 * new mode.
-			 */
-			if (msm_is_mode_seamless_dms(cur_mode) &&
-					phys->ops.restore)
-				phys->ops.restore(phys);
-			else if (phys->ops.enable)
+			if (phys->ops.enable)
 				phys->ops.enable(phys);
 		}
 
@@ -1315,10 +1223,7 @@ static void dpu_encoder_virt_enable(struct drm_encoder *drm_enc)
 						dpu_enc->misr_frame_count);
 	}
 
-	if (msm_is_mode_seamless_dms(cur_mode) &&
-			dpu_enc->cur_master->ops.restore)
-		dpu_enc->cur_master->ops.restore(dpu_enc->cur_master);
-	else if (dpu_enc->cur_master->ops.enable)
+	if (dpu_enc->cur_master->ops.enable)
 		dpu_enc->cur_master->ops.enable(dpu_enc->cur_master);
 
 	_dpu_encoder_virt_enable_helper(drm_enc);
@@ -1344,11 +1249,6 @@ static void dpu_encoder_virt_disable(struct drm_encoder *drm_enc)
 	}
 
 	mode = &drm_enc->crtc->state->adjusted_mode;
-	if (msm_is_mode_seamless(mode) || msm_is_mode_seamless_vrr(mode) ||
-	    msm_is_mode_seamless_dms(mode)) {
-		DPU_DEBUG("Seamless mode is being applied, skip disable\n");
-		return;
-	}
 
 	dpu_enc = to_dpu_encoder_virt(drm_enc);
 	DPU_DEBUG_ENC(dpu_enc, "\n");
