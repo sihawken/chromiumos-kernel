@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdb73dca_b8818dae",
+        "filename": "arch/arm64/boot/dts/qcom/pm8005.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-06-13T16:17:09Z",
+      "side": 1,
+      "message": "So it\u0027s LSID 0 and USID 4? In general what is LSID local to?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "e82c7210674de0abb850668d73ea30b39b03408e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
