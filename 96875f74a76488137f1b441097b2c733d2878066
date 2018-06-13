@@ -16,6 +16,24 @@
       "revId": "96875f74a76488137f1b441097b2c733d2878066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b620ff47_89e9e951",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-06-13T15:44:02Z",
+      "side": 1,
+      "message": "Oops.. I missed removing it :). Good catch. I will get rid of it.",
+      "parentUuid": "64af06d5_1d060617",
+      "revId": "96875f74a76488137f1b441097b2c733d2878066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
