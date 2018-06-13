@@ -158,7 +158,6 @@ exit:
 	if (rpm_msg->needs_free)
 		kfree(rpm_msg);
 }
-EXPORT_SYMBOL(rpmh_tx_done);
 
 static struct cache_req *__find_req(struct rpmh_ctrlr *ctrlr, u32 addr)
 {
