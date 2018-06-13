@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eec83a9e_8883c535",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-13T23:52:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t hurt, but I\u0027d bet it\u0027s a no-op.  I think a WARN_ON(qtd-\u003enum_naks !\u003d 0) will never fire.  Specifically the only place where we increment num_maks is when chan-\u003edo_split and I\u0027m pretty sure a given qtd is only associated with a given type of transfer (IOW a qtd can\u0027t start out being for a split and then change to not being for a split)",
+      "range": {
+        "startLine": 1347,
+        "startChar": 2,
+        "endLine": 1347,
+        "endChar": 20
+      },
+      "revId": "7d9049ae2ab170821c43da745ed045c8503cda9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
