@@ -46,6 +46,30 @@
       "revId": "e82c7210674de0abb850668d73ea30b39b03408e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3760496b_b8208035",
+        "filename": "arch/arm64/boot/dts/qcom/pm8005.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-06-13T18:26:17Z",
+      "side": 1,
+      "message": "Thanks! The presentation didn\u0027t mention LSIDs at all, but from your explanation and a little grepping it looks like a concept that\u0027s really only used in dt naming. Got it.",
+      "parentUuid": "ac6e561f_ff2b7bc5",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "e82c7210674de0abb850668d73ea30b39b03408e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
