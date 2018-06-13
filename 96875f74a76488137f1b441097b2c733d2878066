@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64af06d5_1d060617",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-06-13T15:00:47Z",
+      "side": 1,
+      "message": "Looks like REQ_FLUSH is in the line above, so you don\u0027t need it again here?",
+      "revId": "96875f74a76488137f1b441097b2c733d2878066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
