@@ -206,7 +206,6 @@ static int vdec_g_fmt(struct file *file, void *fh, struct v4l2_format *f)
 
 		inst->out_width = inst->reconfig_width;
 		inst->out_height = inst->reconfig_height;
-		inst->reconfig = false;
 
 		format.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
 		format.fmt.pix_mp.pixelformat = inst->fmt_cap->pixfmt;
@@ -222,6 +221,10 @@ static int vdec_g_fmt(struct file *file, void *fh, struct v4l2_format *f)
 	pixmp->pixelformat = fmt->pixfmt;
 
 	if (f->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+
+		if (!(inst->reconfig))
+				return -EINVAL;
+
 		pixmp->width = inst->width;
 		pixmp->height = inst->height;
 		pixmp->colorspace = inst->colorspace;
@@ -450,6 +453,8 @@ vdec_try_decoder_cmd(struct file *file, void *fh, struct v4l2_decoder_cmd *cmd)
 		if (cmd->flags & V4L2_DEC_CMD_STOP_TO_BLACK)
 			return -EINVAL;
 		break;
+	case V4L2_DEC_CMD_START:
+		return 0;
 	default:
 		return -EINVAL;
 	}
@@ -463,6 +468,9 @@ vdec_decoder_cmd(struct file *file, void *fh, struct v4l2_decoder_cmd *cmd)
 	struct venus_inst *inst = to_inst(file);
 	struct hfi_frame_data fdata = {0};
 	int ret;
+
+	if (cmd->cmd != V4L2_DEC_CMD_STOP)	// srinu :: TBD
+		return 0;
 
 	ret = vdec_try_decoder_cmd(file, fh, cmd);
 	if (ret)
@@ -689,6 +697,8 @@ static int vdec_num_buffers(struct venus_inst *inst, unsigned int *in_num,
 
 	*out_num = HFI_BUFREQ_COUNT_MIN(&bufreq, ver);
 
+	return 0;
+
 deinit:
 	hfi_session_deinit(inst);
 
@@ -788,22 +798,55 @@ static int vdec_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	struct venus_inst *inst = vb2_get_drv_priv(q);
 	int ret;
+	struct hfi_buffer_requirements bufreq;
+	struct venus_core *core = inst->core;
+	u32 ptype;
 
 	mutex_lock(&inst->lock);
 
-	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-		inst->streamon_out = 1;
-	else
-		inst->streamon_cap = 1;
+	if ((q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE && inst->streamon_cap) ||
+		(q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE && inst->streamon_out)) {
 
-	if (!(inst->streamon_out & inst->streamon_cap)) {
 		mutex_unlock(&inst->lock);
 		return 0;
 	}
 
+	if (inst->streamon_out && !inst->streamon_cap &&
+		(q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)) {
+		if (core->res->hfi_version == HFI_VERSION_3XX ||
+			core->res->hfi_version == HFI_VERSION_4XX) {
+			struct hfi_buffer_size_actual buf_sz;
+
+			ptype = HFI_PROPERTY_PARAM_BUFFER_SIZE_ACTUAL;
+			buf_sz.type = HFI_BUFFER_OUTPUT;
+			buf_sz.size = inst->output_buf_size;
+
+			ret = hfi_session_set_property(inst, ptype, &buf_sz);
+			if (ret)
+				goto deinit_sess;
+
+			buf_sz.type = HFI_BUFFER_OUTPUT2;
+			buf_sz.size = inst->output2_buf_size;
+
+			ret = hfi_session_set_property(inst, ptype, &buf_sz);
+			if (ret)
+				goto deinit_sess;
+
+		}
+
+		venus_helper_set_num_bufs(inst, inst->num_input_bufs, inst->num_output_bufs,
+			inst->num_output_bufs);
+		venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT, &bufreq);
+		venus_helper_alloc_intbufs(inst);
+		venus_helper_alloc_dpb_bufs(inst);
+		if (inst->reconfig) {
+			hfi_session_continue(inst);
+			inst->reconfig = false;
+		}
+		goto enableport;
+		}
 	venus_helper_init_instance(inst);
 
-	inst->reconfig = false;
 	inst->sequence_cap = 0;
 	inst->sequence_out = 0;
 
@@ -828,13 +871,18 @@ static int vdec_start_streaming(struct vb2_queue *q, unsigned int count)
 	if (ret)
 		goto deinit_sess;
 
-	ret = venus_helper_alloc_dpb_bufs(inst);
-	if (ret)
-		goto deinit_sess;
-
 	ret = venus_helper_vb2_start_streaming(inst);
 	if (ret)
 		goto deinit_sess;
+
+enableport:
+
+	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+		inst->streamon_out = 1;
+	else if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+		inst->streamon_cap = 1;
+	}
+	ret = venus_helper_queue_initial_bufs(inst, q->type);
 
 	mutex_unlock(&inst->lock);
 
@@ -843,7 +891,7 @@ static int vdec_start_streaming(struct vb2_queue *q, unsigned int count)
 deinit_sess:
 	hfi_session_deinit(inst);
 bufs_done:
-	venus_helper_buffers_done(inst, VB2_BUF_STATE_QUEUED);
+	venus_helper_buffers_done(inst, q->type, VB2_BUF_STATE_QUEUED);
 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
 		inst->streamon_out = 0;
 	else
@@ -872,8 +920,10 @@ static void vdec_buf_done(struct venus_inst *inst, unsigned int buf_type,
 
 	if (buf_type == HFI_BUFFER_INPUT)
 		type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
-	else
+	else if (buf_type == HFI_BUFFER_OUTPUT2)
 		type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
+	else
+		return;
 
 	vbuf = venus_helper_find_buf(inst, type, tag);
 	if (!vbuf)
@@ -894,7 +944,7 @@ static void vdec_buf_done(struct venus_inst *inst, unsigned int buf_type,
 
 		if (vbuf->flags & V4L2_BUF_FLAG_LAST) {
 			const struct v4l2_event ev = { .type = V4L2_EVENT_EOS };
-
+			vb->planes[0].bytesused = bytesused;
 			v4l2_event_queue_fh(&inst->fh, &ev);
 		}
 	} else {

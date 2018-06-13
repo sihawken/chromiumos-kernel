@@ -306,6 +306,7 @@ struct venus_inst {
 	u32 opb_buftype;
 	u32 opb_fmt;
 	bool reconfig;
+	bool eos_sent;
 	u32 reconfig_width;
 	u32 reconfig_height;
 	u32 hfi_codec;
