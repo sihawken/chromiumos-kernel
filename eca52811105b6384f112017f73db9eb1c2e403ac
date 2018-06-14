@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "789f6ec8_18f63f20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-06-14T22:49:48Z",
+      "side": 1,
+      "message": "yeah, please add BUG\u003d and TEST\u003d",
+      "parentUuid": "7ad96a41_9f6441f6",
+      "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5509427a_fea6290d",
         "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "side": 1,
       "message": "chromiumos-arm64.flavour is supposed to be \"arm64-generic\" and be the superset of all arm64 configs.  Thus when we turn something on in qualcomm64 we should turn it on here too.",
       "parentUuid": "5509427a_fea6290d",
+      "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dcfa947_0efa61bb",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-06-14T22:49:48Z",
+      "side": 1,
+      "message": "sgtm. \n\nout of curiosity, how we choose if there are conflicting kernel options in the superset.",
+      "parentUuid": "9e8fc322_3a55c2ad",
       "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
