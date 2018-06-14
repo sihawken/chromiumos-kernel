@@ -50,6 +50,24 @@
       "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e8fc322_3a55c2ad",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-14T18:07:25Z",
+      "side": 1,
+      "message": "chromiumos-arm64.flavour is supposed to be \"arm64-generic\" and be the superset of all arm64 configs.  Thus when we turn something on in qualcomm64 we should turn it on here too.",
+      "parentUuid": "5509427a_fea6290d",
+      "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
