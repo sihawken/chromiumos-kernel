@@ -104,6 +104,24 @@
       "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d520e869_318deeed",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-14T22:53:45Z",
+      "side": 1,
+      "message": "That\u0027s not supposed to happen in the modern Linux kernel.  Lots of work was done to support the \"multiv7\" ARM config and this work translated over to ARM64 too.  Basically upstream kernel has to allow everything to co-exist.  ...config options just allow you to keep the kernel smaller or choose more \"policy\" related things (like the speed of HZ / what type of memory manager you want / etc).",
+      "parentUuid": "2dcfa947_0efa61bb",
+      "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
