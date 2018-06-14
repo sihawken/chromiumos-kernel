@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be9b555a_ba8ac37c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-14T17:33:10Z",
+      "side": 1,
+      "message": "It\u0027s really nice to include the echo command needed to reproduce this patch.  In this case you\u0027d want to add this to your commit message:\n\nThis is the equivalent of:\n\n  echo \u0027CONFIG_RMNET\u003dy\u0027 | tee -a \\\n    chromeos/config/arm64/chromiumos-qualcomm.flavour.config \\\n    chromeos/config/arm64/chromiumos-arm64.flavour.config\n   ./chromeos/scripts/kernelconfig olddefconfig\n\n...atop a config that was normalized.",
+      "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad96a41_9f6441f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-06-14T17:33:10Z",
+      "side": 1,
+      "message": "Missing BUG\u003d and TEST\u003d",
+      "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
