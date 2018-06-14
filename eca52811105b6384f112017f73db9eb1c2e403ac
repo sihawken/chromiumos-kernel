@@ -33,6 +33,23 @@
       "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5509427a_fea6290d",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-06-14T18:04:35Z",
+      "side": 1,
+      "message": "is there any reason to enable RMNET on arm64 by default?",
+      "revId": "eca52811105b6384f112017f73db9eb1c2e403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
