@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fc2ab89_dd4165b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-15T07:40:40Z",
+      "side": 1,
+      "message": "If the cherry pick comes from 4.4. then it is only  7054579.",
+      "revId": "87c0b660ba7f8b7c13bbd337ccc0812e3c8e843a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
