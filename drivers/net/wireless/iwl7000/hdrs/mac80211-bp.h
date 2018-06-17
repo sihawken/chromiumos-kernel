@@ -2290,7 +2290,9 @@ static inline void __percpu *__alloc_gfp_warn(void)
 #define NL80211_SCAN_FLAG_OCE_PROBE_REQ_DEFERRAL_SUPPRESSION BIT(7)
 #endif
 
-#if CFG80211_VERSION < KERNEL_VERSION(4,4,0)
+#if ((CFG80211_VERSION < KERNEL_VERSION(4,4,0)) || \
+     (CFG80211_VERSION >= KERNEL_VERSION(4,5,0) && \
+      CFG80211_VERSION < KERNEL_VERSION(4,17,0)))
 struct ieee80211_wmm_ac {
 	u16 cw_min;
 	u16 cw_max;
