@@ -1552,6 +1552,13 @@ static inline bool ieee80211_viftype_nan(unsigned int iftype)
 	return iftype == NL80211_IFTYPE_NAN;
 }
 
+static inline
+bool ieee80211_has_nan_iftype(unsigned int iftype)
+{
+	return iftype & BIT(NL80211_IFTYPE_NAN);
+}
+#endif /* CFG80211_VERSION < KERNEL_VERSION(4,9,0) */
+
 #if CFG80211_VERSION < KERNEL_VERSION(4,4,0)
 struct cfg80211_nan_conf {
 	u8 master_pref;
@@ -1634,13 +1641,6 @@ enum nl80211_nan_publish_type {
 	NL80211_NAN_UNSOLICITED_PUBLISH = 1 << 1,
 };
 #endif /* CFG80211_VERSION < KERNEL_VERSION(4,4,0) */
-
-static inline
-bool ieee80211_has_nan_iftype(unsigned int iftype)
-{
-	return iftype & BIT(NL80211_IFTYPE_NAN);
-}
-#endif /* CFG80211_VERSION < KERNEL_VERSION(4,9,0) */
 
 #if CFG80211_VERSION < KERNEL_VERSION(4,99,0)
 #define nan_conf_cdw_2g(conf) 1
