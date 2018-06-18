@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "400680a9_cadd7c7f",
+        "filename": "fs/esdfs/inode.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-18T07:46:26Z",
+      "side": 0,
+      "message": "This function is not part of 3.18. You may want to add an addition to the commit message.",
+      "revId": "03ec1574aa1e93d06e1f688f58420861fd6c1921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
