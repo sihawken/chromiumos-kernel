@@ -37,12 +37,11 @@ int cr50_suspend(struct device *dev)
 {
 	struct tpm_chip *chip = dev_get_drvdata(dev);
 
-	if (pm_suspend_via_firmware()) {
+	if (pm_suspend_via_firmware())
 		return tpm_pm_suspend(dev);
-	} else {
-		set_bit(0, &chip->is_suspended);
-		return 0;
-	}
+
+	set_bit(0, &chip->is_suspended);
+	return 0;
 }
 EXPORT_SYMBOL(cr50_suspend);
 #endif /* CONFIG_PM_SLEEP */
