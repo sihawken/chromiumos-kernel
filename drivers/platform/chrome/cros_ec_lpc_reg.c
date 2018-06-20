@@ -61,16 +61,11 @@ u8 cros_ec_lpc_read_bytes(unsigned int offset, unsigned int length, u8 *dest)
 		return 0;
 
 	/* Access desired range through EMI interface */
-	if (offset >= MEC_EMI_RANGE_START && offset <= MEC_EMI_RANGE_END) {
-		/* Ensure we don't straddle EMI region */
-		BUG_ON(offset + length - 1 > MEC_EMI_RANGE_END);
+	if (cros_ec_lpc_mec_in_range(offset, length))
 		return cros_ec_lpc_io_bytes_mec(
 			MEC_IO_READ, offset, length, dest);
-	}
-
-	BUG_ON(offset + length > MEC_EMI_RANGE_START &&
-	       offset < MEC_EMI_RANGE_START);
-	return lpc_read_bytes(offset, length, dest);
+	else
+		return lpc_read_bytes(offset, length, dest);
 }
 
 u8 cros_ec_lpc_write_bytes(unsigned int offset, unsigned int length, u8 *msg)
@@ -79,21 +74,17 @@ u8 cros_ec_lpc_write_bytes(unsigned int offset, unsigned int length, u8 *msg)
 		return 0;
 
 	/* Access desired range through EMI interface */
-	if (offset >= MEC_EMI_RANGE_START && offset <= MEC_EMI_RANGE_END) {
-		/* Ensure we don't straddle EMI region */
-		BUG_ON(offset + length - 1 > MEC_EMI_RANGE_END);
+	if (cros_ec_lpc_mec_in_range(offset, length))
 		return cros_ec_lpc_io_bytes_mec(
 			MEC_IO_WRITE, offset, length, msg);
-	}
-
-	BUG_ON(offset + length > MEC_EMI_RANGE_START &&
-	       offset < MEC_EMI_RANGE_START);
-	return lpc_write_bytes(offset, length, msg);
+	else
+		return lpc_write_bytes(offset, length, msg);
 }
 
 void cros_ec_lpc_reg_init(void)
 {
-	cros_ec_lpc_mec_init();
+	cros_ec_lpc_mec_init(EC_HOST_CMD_REGION0,
+			     EC_LPC_ADDR_MEMMAP + EC_MEMMAP_SIZE);
 }
 
 void cros_ec_lpc_reg_destroy(void)
