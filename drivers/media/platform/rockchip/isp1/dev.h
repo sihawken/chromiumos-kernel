@@ -99,7 +99,8 @@ struct rkisp1_sensor_info {
  * @buf_sequence_id: Buffer sequence to be used for next capture.
  * @buf_sequence_id_tail: Buffer sequence ID to be assigned to next set of
  *			  queued buffers.
- * @vbq_lock: Spinlock protecting operations on buffer queues of all streams.
+ * @mi_irq_lock: Spinlock protecting operations on data shared with MI
+ *		 interrupt handler.
  */
 struct rkisp1_device {
 	void __iomem *base_addr;
@@ -121,7 +122,7 @@ struct rkisp1_device {
 	unsigned long mi_streaming;
 	u64 buf_sequence_id;
 	u64 buf_sequence_id_tail;
-	spinlock_t vbq_lock;
+	spinlock_t mi_irq_lock;
 	struct rkisp1_isp_subdev isp_sdev;
 	struct rkisp1_stream stream[RKISP1_MAX_STREAM];
 	struct rkisp1_isp_stats_vdev stats_vdev;

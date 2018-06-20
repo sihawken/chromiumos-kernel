@@ -913,7 +913,7 @@ static struct streams_ops rkisp1_sp_streams_ops = {
  * buffer, signal buffer completion, recording time stamp and frame
  * capture sequence.
  */
-static void mi_buffers_done(struct rkisp1_device *isp_dev)
+static void mi_buffers_done_locked(struct rkisp1_device *isp_dev)
 {
 	struct rkisp1_isp_subdev *isp_sd = &isp_dev->isp_sdev;
 	u64 sequence = atomic_read(&isp_sd->frm_sync_seq) - 1;
@@ -1040,7 +1040,7 @@ static int mi_buffers_get_next_locked(struct rkisp1_device *isp_dev)
  * Program buffers addresses to MI shadow registers, be that user buffers
  * or dummy buffers, if no user buffers are in the queue.
  */
-static void mi_buffers_set(struct rkisp1_device *isp_dev)
+static void mi_buffers_set_locked(struct rkisp1_device *isp_dev)
 {
 	int s;
 
@@ -1058,14 +1058,11 @@ static void mi_buffers_set(struct rkisp1_device *isp_dev)
  * Processing of next frame starts and we should set up buffers for next-next
  * frame, otherwise MIs would run out of buffers.
  */
-static void mi_frame_end(struct rkisp1_device *isp_dev)
+static void mi_frame_end_locked(struct rkisp1_device *isp_dev)
 {
-	unsigned long flags;
 	int ret;
 
-	mi_buffers_done(isp_dev);
-
-	spin_lock_irqsave(&isp_dev->vbq_lock, flags);
+	mi_buffers_done_locked(isp_dev);
 
 	mi_buffers_next_to_curr_locked(isp_dev);
 
@@ -1073,9 +1070,7 @@ static void mi_frame_end(struct rkisp1_device *isp_dev)
 	if (ret == -EAGAIN)
 		WARN_ON(mi_buffers_get_next_locked(isp_dev) < 0);
 
-	spin_unlock_irqrestore(&isp_dev->vbq_lock, flags);
-
-	mi_buffers_set(isp_dev);
+	mi_buffers_set_locked(isp_dev);
 }
 
 /***************************** vb2 operations*******************************/
@@ -1088,9 +1083,12 @@ static void rkisp1_stream_stop(struct rkisp1_stream *stream)
 {
 	struct rkisp1_device *dev = stream->ispdev;
 	struct v4l2_device *v4l2_dev = &dev->v4l2_dev;
+	unsigned long flags;
 	int ret = 0;
 
+	spin_lock_irqsave(&dev->mi_irq_lock, flags);
 	stream->stopping = true;
+	spin_unlock_irqrestore(&dev->mi_irq_lock, flags);
 	ret = wait_event_timeout(stream->done,
 				 !stream->streaming,
 				 msecs_to_jiffies(1000));
@@ -1113,7 +1111,9 @@ static void rkisp1_stream_stop(struct rkisp1_stream *stream)
  */
 static int rkisp1_start(struct rkisp1_stream *stream)
 {
+	struct rkisp1_device *dev = stream->ispdev;
 	void __iomem *base = stream->ispdev->base_addr;
+	unsigned long flags;
 	int ret;
 
 	stream->ops->set_data_path(base);
@@ -1123,6 +1123,11 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 
 	/* Set up an buffer for the next frame */
 	stream->streaming = true;
+
+	spin_lock_irqsave(&dev->mi_irq_lock, flags);
+	dev->mi_streaming |= BIT(stream->id);
+	spin_unlock_irqrestore(&dev->mi_irq_lock, flags);
+
 	update_mi(stream);
 	stream->ops->enable_mi(stream);
 
@@ -1197,7 +1202,7 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 		}
 	}
 
-	spin_lock_irqsave(&dev->vbq_lock, lock_flags);
+	spin_lock_irqsave(&dev->mi_irq_lock, lock_flags);
 
 	/*
 	 * Add the buffer to pending list. It will not be used as MI output
@@ -1233,7 +1238,7 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 		++dev->buf_sequence_id_tail;
 	}
 
-	spin_unlock_irqrestore(&dev->vbq_lock, lock_flags);
+	spin_unlock_irqrestore(&dev->mi_irq_lock, lock_flags);
 }
 
 static int rkisp1_create_dummy_buf(struct rkisp1_stream *stream)
@@ -1273,22 +1278,22 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 	struct rkisp1_stream *stream = queue->drv_priv;
 	struct rkisp1_vdev_node *node = &stream->vnode;
 	struct rkisp1_device *dev = stream->ispdev;
+	struct rkisp1_stream *other = &dev->stream[stream->id ^ 1];
 	struct v4l2_device *v4l2_dev = &dev->v4l2_dev;
 	struct rkisp1_buffer *buf;
 	LIST_HEAD(buffers);
 	unsigned long lock_flags = 0;
 	int ret;
 
-	rkisp1_stream_stop(stream);
-	/* call to the other devices */
-	media_entity_pipeline_stop(&node->vdev.entity);
-	ret = dev->pipe.set_stream(&dev->pipe, false);
-	if (ret < 0)
-		v4l2_err(v4l2_dev, "pipeline stream-off failed error:%d\n",
-			 ret);
-
 	/* release buffers */
-	spin_lock_irqsave(&dev->vbq_lock, lock_flags);
+	spin_lock_irqsave(&dev->mi_irq_lock, lock_flags);
+	list_splice_tail_init(&stream->bufs_ready, &buffers);
+	list_splice_tail_init(&stream->bufs_pending, &buffers);
+	spin_unlock_irqrestore(&dev->mi_irq_lock, lock_flags);
+
+	rkisp1_stream_stop(stream);
+
+	spin_lock_irqsave(&dev->mi_irq_lock, lock_flags);
 	if (stream->curr_buf) {
 		list_add_tail(&stream->curr_buf->queue, &buffers);
 		stream->curr_buf = NULL;
@@ -1297,9 +1302,14 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 		list_add_tail(&stream->next_buf->queue, &buffers);
 		stream->next_buf = NULL;
 	}
-	list_splice_tail_init(&stream->bufs_ready, &buffers);
-	list_splice_tail_init(&stream->bufs_pending, &buffers);
-	spin_unlock_irqrestore(&dev->vbq_lock, lock_flags);
+	spin_unlock_irqrestore(&dev->mi_irq_lock, lock_flags);
+
+	/* call to the other devices */
+	media_entity_pipeline_stop(&node->vdev.entity);
+	ret = dev->pipe.set_stream(&dev->pipe, false);
+	if (ret < 0)
+		v4l2_err(v4l2_dev, "pipeline stream-off failed error:%d\n",
+			 ret);
 
 	while (!list_empty(&buffers)) {
 		buf = list_first_entry(&buffers,
@@ -1543,7 +1553,7 @@ void rkisp1_stream_init(struct rkisp1_device *dev, u32 id)
 	INIT_LIST_HEAD(&stream->bufs_ready);
 	INIT_LIST_HEAD(&stream->bufs_pending);
 	init_waitqueue_head(&stream->done);
-	spin_lock_init(&dev->vbq_lock);
+	spin_lock_init(&dev->mi_irq_lock);
 	if (stream->id == RKISP1_STREAM_SP) {
 		stream->ops = &rkisp1_sp_streams_ops;
 		stream->config = &rkisp1_sp_stream_config;
@@ -1853,7 +1863,10 @@ err:
 
 void rkisp1_mi_isr(u32 mis_val, struct rkisp1_device *dev)
 {
+	unsigned long flags;
 	int i;
+
+	spin_lock_irqsave(&dev->mi_irq_lock, flags);
 
 	for (i = 0; i < ARRAY_SIZE(dev->stream); ++i) {
 		struct rkisp1_stream *stream = &dev->stream[i];
@@ -1861,7 +1874,6 @@ void rkisp1_mi_isr(u32 mis_val, struct rkisp1_device *dev)
 		if (!(mis_val & CIF_MI_FRAME(stream)))
 			continue;
 
-		dev->mi_streaming |= BIT(i);
 		dev->mi_ready |= BIT(i);
 		mi_frame_end_int_clear(stream);
 
@@ -1890,8 +1902,8 @@ void rkisp1_mi_isr(u32 mis_val, struct rkisp1_device *dev)
 	 * Update all MIs atomically to maintain synchronization between
 	 * streams.
 	 */
-	if ((dev->mi_ready & dev->mi_streaming) == dev->mi_streaming) {
-		mi_frame_end(dev);
-		dev->mi_ready = 0;
-	}
+	if ((dev->mi_ready & dev->mi_streaming) == dev->mi_streaming)
+		mi_frame_end_locked(dev);
+
+	spin_unlock_irqrestore(&dev->mi_irq_lock, flags);
 }
