@@ -1826,6 +1826,10 @@ int ieee80211_if_add(struct ieee80211_local *local, const char *name,
 
 	sdata->encrypt_headroom = IEEE80211_ENCRYPT_HEADROOM;
 
+	/* multicast and broadcast RX limit logic is disabled by default */
+	sdata->mc_rx_limit_rate = 0;
+	sdata->bc_rx_limit_rate = 0;
+
 	/* setup type-dependent data */
 	ieee80211_setup_sdata(sdata, type);
 
