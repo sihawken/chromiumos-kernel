@@ -972,14 +972,13 @@ static void mi_buffers_next_to_curr_locked(struct rkisp1_device *isp_dev)
  */
 static int mi_buffers_get_next_locked(struct rkisp1_device *isp_dev)
 {
-	bool have_matching_buffers = false, have_buffers = false;
+	unsigned long have_matching_buffers = 0;
+	bool have_buffers = false;
 	u64 min_delta = -1ULL;
 	u64 next_sequence_id = isp_dev->buf_sequence_id;
 	int s;
 
-	for_each_set_bit(s,
-			 &isp_dev->mi_streaming,
-			 ARRAY_SIZE(isp_dev->stream)) {
+	for (s = 0; s < ARRAY_SIZE(isp_dev->stream); ++s) {
 		struct rkisp1_stream *stream = &isp_dev->stream[s];
 		struct rkisp1_buffer *buf;
 		u64 delta;
@@ -1006,32 +1005,55 @@ static int mi_buffers_get_next_locked(struct rkisp1_device *isp_dev)
 			/* Not the next sequence ID, use dummy for this MI. */
 			continue;
 
+		have_matching_buffers |= BIT(s);
+	}
+
+	/* No user buffers. Use dummy. */
+	if (!have_buffers)
+		return 0;
+
+	/* No buffers for next sequence ID */
+	if (!have_matching_buffers) {
+		/*
+		 * This is a tricky case that might show up if we stop
+		 * streaming, while buffers are still in the queue.
+		 * Since VB2 .stop_streaming() removes buffers from the
+		 * queue, we could end up with a gap in sequence ID
+		 * space. Skip to the nearest sequence ID, which we
+		 * found when checking stream queues for buffers.
+		 */
+		v4l2_dbg(1, rkisp1_debug, &isp_dev->v4l2_dev,
+			 "%s: Skipping buffer sequence IDs from %llu to %llu\n",
+			 __func__, isp_dev->buf_sequence_id,
+			 next_sequence_id - 1);
+		isp_dev->buf_sequence_id = next_sequence_id;
+		return -EAGAIN;
+	}
+
+	/*
+	 * Some of the streams have not started yet. Since we need to stay
+	 * in sync, use dummy buffers until they start.
+	 */
+	if ((isp_dev->mi_streaming & have_matching_buffers)
+	    != have_matching_buffers)
+		return 0;
+
+	for_each_set_bit(s,
+			 &have_matching_buffers,
+			 ARRAY_SIZE(isp_dev->stream)) {
+		struct rkisp1_stream *stream = &isp_dev->stream[s];
+		struct rkisp1_buffer *buf;
+
+		buf = list_first_entry(&stream->bufs_ready,
+				       struct rkisp1_buffer, queue);
+
 		/* Found matching buffer, use it. */
 		stream->next_buf = buf;
 		list_del(&stream->next_buf->queue);
-		have_matching_buffers = true;
 	}
 
-	if (have_buffers) {
-		if (!have_matching_buffers) {
-			/*
-			 * This is a tricky case that might show up if we stop
-			 * streaming, while buffers are still in the queue.
-			 * Since VB2 .stop_streaming() removes buffers from the
-			 * queue, we could end up with a gap in sequence ID
-			 * space. Skip to the nearest sequence ID, which we
-			 * found when checking stream queues for buffers.
-			 */
-			v4l2_dbg(1, rkisp1_debug, &isp_dev->v4l2_dev,
-				 "%s: Skipping buffer sequence IDs from %llu to %llu\n",
-				 __func__, isp_dev->buf_sequence_id,
-				 next_sequence_id - 1);
-			isp_dev->buf_sequence_id = next_sequence_id;
-			return -EAGAIN;
-		}
-		/* Increment sequence ID counter only if we had any buffers. */
-		++isp_dev->buf_sequence_id;
-	}
+	/* Increment sequence ID counter only if we had any buffers. */
+	++isp_dev->buf_sequence_id;
 
 	return 0;
 }
@@ -1890,8 +1912,6 @@ void rkisp1_mi_isr(u32 mis_val, struct rkisp1_device *dev)
 	 * Update all MIs atomically to maintain synchronization between
 	 * streams.
 	 */
-	if ((dev->mi_ready & dev->mi_streaming) == dev->mi_streaming) {
+	if ((dev->mi_ready & dev->mi_streaming) == dev->mi_streaming)
 		mi_frame_end(dev);
-		dev->mi_ready = 0;
-	}
 }
