@@ -1289,6 +1289,8 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 	spin_lock_irqsave(&dev->mi_irq_lock, lock_flags);
 	list_splice_tail_init(&stream->bufs_ready, &buffers);
 	list_splice_tail_init(&stream->bufs_pending, &buffers);
+	/* throw out paired buffers from other stream as well */
+	list_splice_tail_init(&other->bufs_pending, &buffers);
 	spin_unlock_irqrestore(&dev->mi_irq_lock, lock_flags);
 
 	rkisp1_stream_stop(stream);
