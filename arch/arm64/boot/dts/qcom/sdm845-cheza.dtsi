@@ -45,6 +45,8 @@
 		vin-supply = <&ppvar_sys>;
 	};
 
+	pp3500_a_alc5662:
+	pp3500_a: /* Enabled by EC "en_pp3300_a" */
 	pp3500_a_vbob: pp3500-a-vbob-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "vreg_bob";
@@ -410,6 +412,7 @@
 				 RPMH_REGULATOR_MODE_HPM>;
 		};
 
+		pp1800_a_alc5662:
 		src_pp1800_l14a: ldo14 {
 			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <1880000>;
@@ -694,8 +697,64 @@ ap_pen_1v8: &i2c11 {
 
 amp_i2c: &i2c12 {
 	status = "okay";
+	clock-frequency = <400000>;
 
 	/* TODO: clock-frequency? */
+
+	/*
+	 * Right speaker. TODO(cychiang): change slot number for vmon and imon.
+	 * TDM slot 2.
+	 */
+	max98927_r: max98927@39 {
+		compatible = "maxim,max98927";
+		vmon-slot-no = <4>;
+		imon-slot-no = <5>;
+		interleave-mode = <1>;
+		reg = <0x39>;
+		#sound-dai-cells = <1>;
+		reset-gpios = <&tlmm 75 GPIO_ACTIVE_LOW>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&amp_irq_l &amp_reset_l>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <40 IRQ_TYPE_LEVEL_LOW>;
+	};
+
+	/*
+	 * Left speaker. TODO(cychiang): change slot number for vmon and imon.
+	 * TDM slot 1.
+	 */
+	max98927_l: max98927@3a {
+		compatible = "maxim,max98927";
+		vmon-slot-no = <6>;
+		imon-slot-no = <7>;
+		interleave-mode = <1>;
+		reg = <0x3a>;
+		#sound-dai-cells = <1>;
+
+		/*
+		 * Note: Can not set pinctrl here because it is
+		 * requested by max98927_r.
+		 */
+
+		reset-gpios = <&tlmm 75 GPIO_ACTIVE_LOW>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <40 IRQ_TYPE_LEVEL_LOW>;
+	};
+
+	/*
+	 * Headset codec.
+	 */
+	alc5662: alc5662@13 {
+		compatible = "realtek,rt5663";
+		reg = <0x13>;
+		interrupts = <117 IRQ_TYPE_EDGE_BOTH>;
+		#sound-dai-cells = <1>;
+		avdd-supply = <&pp1800_a_alc5662>;
+		cpvdd-supply = <&pp3500_a_alc5662>;
+	};
 };
 
 ap_ts_i2c: &i2c14 {
@@ -999,6 +1058,29 @@ ap_ts_i2c: &i2c14 {
 };
 
 &tlmm {
+	amp_irq_l: amp-irq-l {
+		pinmux  {
+			pins = "gpio40";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio40";
+			bias-pull-up;
+		};
+	};
+
+	amp_reset_l: amp-reset-l {
+		pinmux {
+			pins = "gpio75";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio75";
+			bias-pull-up;
+		};
+	};
 	ap_rst_req: ap-rst-req {
 		pinmux {
 			pins = "gpio116";

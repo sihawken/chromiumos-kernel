@@ -781,7 +781,8 @@ config SND_SOC_RT5660
 	tristate
 
 config SND_SOC_RT5663
-	tristate
+	tristate "Realtek ALC5662 CODEC"
+	depends on I2C
 
 config SND_SOC_RT5665
 	tristate
