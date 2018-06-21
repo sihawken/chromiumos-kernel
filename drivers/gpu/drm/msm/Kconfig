@@ -44,7 +44,7 @@ config DRM_MSM_GPU_SUDO
 config DRM_MSM_HDMI_HDCP
 	bool "Enable HDMI HDCP support in MSM DRM driver"
 	depends on DRM_MSM && QCOM_SCM
-	default y
+	default n
 	help
 	  Choose this option to enable HDCP state machine
 
@@ -87,6 +87,35 @@ config DRM_MSM_DSI_28NM_8960_PHY
 	help
 	  Choose this option if the 28nm DSI PHY 8960 variant is used on the
 	  platform.
+
+config DRM_MSM_DPU
+	tristate "MSM DPU DRM driver"
+	depends on DRM_MSM
+	default y
+	help
+	  Choose this option if MSM DPU revision support is
+	  needed in DRM/KMS. DPU supports DSI and DP displays.
+
+
+config DRM_MSM_MDP5
+	tristate "MSM MDP5 DRM driver"
+	depends on DRM_MSM
+	default n
+	help
+	  Choose this option if MSM MDP5 revision support is
+	  needed in DRM/KMS. This is not required if dpu/mdp4
+	  only target enabled. MDP5 supports DSI and HDMI
+	  displays.
+
+config DRM_MSM_MDP4
+	tristate "MSM MDP4 DRM driver"
+	depends on DRM_MSM
+	default n
+	help
+	  Choose this option if MSM MDP4 revision support is needed in DRM/KMS.
+	  MSM MDP4 DRM driver should be disabled for other MDP revisions to
+	  avoid possible conflicts.  Only select this option if the target
+	  MSM platform is MDP4 based.
 
 config DRM_MSM_DSI_14NM_PHY
 	bool "Enable DSI 14nm PHY driver in MSM DRM (used by MSM8996/APQ8096)"
