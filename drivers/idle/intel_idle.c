@@ -68,6 +68,7 @@
 #include <asm/msr.h>
 #include <asm/pmc_core.h>
 #include <asm/intel_pmc_ipc.h>
+#include <asm/intel_telemetry.h>
 
 #define INTEL_IDLE_VERSION "0.4.1"
 
@@ -996,6 +997,7 @@ static int check_slp_s0(u64 slp_s0_saved_count)
 
 	if (slp_s0_saved_count == slp_s0_new_count) {
 		pr_warn("CPU did not enter SLP S0 for suspend-to-idle.\n");
+		telem_soc_states_display();
 		return -EIO; /* Returning error from this function is resulting in weird behavior */
 			     /* System is not waking up as expected. */
 	}
