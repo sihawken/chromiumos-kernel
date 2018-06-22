@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea936815_2c578145",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-06-22T00:35:57Z",
+      "side": 0,
+      "message": "THis is wrong and should be 10 (also use the macro for flags)",
+      "revId": "c43e966937bc8b3f81bacb4837a4f0af53faf741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29e53ed_7f6018ea",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-06-22T00:35:57Z",
+      "side": 0,
+      "message": "I have no idea what this is. Can we remove this!?",
+      "revId": "c43e966937bc8b3f81bacb4837a4f0af53faf741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
