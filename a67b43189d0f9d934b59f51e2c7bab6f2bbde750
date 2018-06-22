@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee9beaa7_83f359ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-06-22T00:45:09Z",
+      "side": 1,
+      "message": "CHROMIUM: mac80211\n\nmulticast instead of multicat",
+      "revId": "a67b43189d0f9d934b59f51e2c7bab6f2bbde750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56be04b_b5690af6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-06-22T00:45:09Z",
+      "side": 1,
+      "message": "to a configurable limit, with default of 2Mbps.",
+      "revId": "a67b43189d0f9d934b59f51e2c7bab6f2bbde750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659dc1a5_2060c56c",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-06-22T00:45:09Z",
+      "side": 1,
+      "message": "I would suggest to change the unit of rate to Kbps instead of Mbps to have more fine grained control.",
+      "revId": "a67b43189d0f9d934b59f51e2c7bab6f2bbde750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
