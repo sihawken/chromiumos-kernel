@@ -76,7 +76,6 @@ msm-y := \
 	disp/dpu1/dpu_power_handle.o \
 	dpu_dbg.o \
 	dpu_dbg_evtlog.o \
-	msm_prop.o \
 	msm_atomic.o \
 	msm_debugfs.o \
 	msm_drv.o \
