@@ -33,6 +33,24 @@
       "revId": "c43e966937bc8b3f81bacb4837a4f0af53faf741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cea2811_389c7efb",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-06-22T17:51:25Z",
+      "side": 0,
+      "message": "I think so, since this has nothing to do with sound.",
+      "parentUuid": "f29e53ed_7f6018ea",
+      "revId": "c43e966937bc8b3f81bacb4837a4f0af53faf741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
