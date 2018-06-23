@@ -22,6 +22,52 @@
       "revId": "253c970e068ee2e7b3b203890e9698ce1e992c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fe4b29_eb5d2c32",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-23T00:00:50Z",
+      "side": 1,
+      "message": "remove this entirely, if you\u0027re not going to use it?",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "253c970e068ee2e7b3b203890e9698ce1e992c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bce89c4_32d34cee",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-23T00:00:50Z",
+      "side": 1,
+      "message": "At most one blank line here",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 694,
+        "endChar": 0
+      },
+      "revId": "253c970e068ee2e7b3b203890e9698ce1e992c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
