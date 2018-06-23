@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "12392f9a_9c19d84e",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-06-23T00:07:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01fe4b29_eb5d2c32",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "253c970e068ee2e7b3b203890e9698ce1e992c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bce89c4_32d34cee",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "253c970e068ee2e7b3b203890e9698ce1e992c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea375b1_def3c478",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-06-23T00:07:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1bce89c4_32d34cee",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 694,
+        "endChar": 0
+      },
+      "revId": "253c970e068ee2e7b3b203890e9698ce1e992c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
