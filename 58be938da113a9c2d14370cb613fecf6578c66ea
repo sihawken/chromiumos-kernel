@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b76d941_e453eefa",
+        "filename": "drivers/hid/hid-google-hammer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "drop (c)",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab81954_d72169fb",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "drop (c)",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c6eecf_9d1dc702",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "alphabetical order.",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a4a82d_5c60bb17",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "This is the same event that cros_ec_keyb use. If both drivers were needed on a given machine, that will double the number of cmd_xfer.\nAssuming we define a new switch instead of EC_MKBP_TABLET_MODE, We could look the field switches in ec-\u003eevent_data to see if we are impacted.\n\ncros_ec_keyb needs to be changed as well.",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201dea14_1acccfef",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "base_folded needs to be check first, if while suspended I move the base from keyboard mode to fold. We need to reseed before making a decision.",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96fd4082_b0f26355",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "I would move that line before input_register_device() and at least blocking_notifier_chain_register(), nothing prevent you to be called once the notify is registered.",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a99982f_1d9f8bb3",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "remove line",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6336df_2ffb2d60",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-06-25T04:41:12Z",
+      "side": 1,
+      "message": "remove line",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
