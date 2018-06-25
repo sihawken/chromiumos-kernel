@@ -980,7 +980,7 @@ static void __intel_fbc_post_update(struct intel_crtc *crtc)
 		return;
 
 	intel_fbc_deactivate(dev_priv);
-	intel_fbc_schedule_activation(crtc);
+	intel_fbc_hw_activate(dev_priv);
 	fbc->no_fbc_reason = "FBC enabled (active or scheduled)";
 }
 
