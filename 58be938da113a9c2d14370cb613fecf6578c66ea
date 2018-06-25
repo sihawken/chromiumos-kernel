@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "3f042a1a_88586713",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-25T17:58:44Z",
+      "side": 1,
+      "message": "No, asm is always after linux.",
+      "parentUuid": "c4c6eecf_9d1dc702",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4a4a82d_5c60bb17",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 2
@@ -64,6 +82,24 @@
       "writtenOn": "2018-06-25T04:41:12Z",
       "side": 1,
       "message": "This is the same event that cros_ec_keyb use. If both drivers were needed on a given machine, that will double the number of cmd_xfer.\nAssuming we define a new switch instead of EC_MKBP_TABLET_MODE, We could look the field switches in ec-\u003eevent_data to see if we are impacted.\n\ncros_ec_keyb needs to be changed as well.",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640cf1f8_e2508e1a",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-25T17:58:44Z",
+      "side": 1,
+      "message": "Yes, we definitely need a new switch. Hmm, switch state is already transmitted in event data then we do not need to query EC in norify method, neither here, nor in cros_ec_keyb.",
+      "parentUuid": "e4a4a82d_5c60bb17",
       "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "a2f56c31_2e28fc10",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-25T17:58:44Z",
+      "side": 1,
+      "message": "I guess we should only report here if base is not attached and wait for the HID device if base is attached. Nicolas mentioned that base will retransmit state at resume...",
+      "parentUuid": "201dea14_1acccfef",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96fd4082_b0f26355",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 2
@@ -98,6 +152,24 @@
       "writtenOn": "2018-06-25T04:41:12Z",
       "side": 1,
       "message": "I would move that line before input_register_device() and at least blocking_notifier_chain_register(), nothing prevent you to be called once the notify is registered.",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc24c64_eff10a82",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-25T17:58:44Z",
+      "side": 1,
+      "message": "Yep, you are right.",
+      "parentUuid": "96fd4082_b0f26355",
       "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "281ad06a_ca470b4f",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-25T17:58:44Z",
+      "side": 1,
+      "message": "Why? I like grouping statements by their logical purpose, unlocking is separate from returning normally.",
+      "parentUuid": "7a99982f_1d9f8bb3",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f6336df_2ffb2d60",
         "filename": "drivers/hid/hid-google-whiskers.c",
         "patchSetId": 2
@@ -132,6 +222,24 @@
       "writtenOn": "2018-06-25T04:41:12Z",
       "side": 1,
       "message": "remove line",
+      "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5cd7d6a_88deb6e8",
+        "filename": "drivers/hid/hid-google-whiskers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-25T17:58:44Z",
+      "side": 1,
+      "message": "Why?",
+      "parentUuid": "2f6336df_2ffb2d60",
       "revId": "58be938da113a9c2d14370cb613fecf6578c66ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
