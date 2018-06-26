@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ef7944a_58c1d1e5",
+        "filename": "Documentation/devicetree/bindings/remoteproc/qcom,q6v5.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-06-26T21:49:59Z",
+      "side": 1,
+      "message": "nit: seems a bit inconsistent in the trailing commas, but well, not a big deal",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "f72bbb00c4229ba6c842b83291f0cef5f4963c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
