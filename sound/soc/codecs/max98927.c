@@ -24,6 +24,9 @@
 #include <sound/tlv.h>
 #include "max98927.h"
 
+#define MAX98927_MIN_RESET_US 1
+#define MAX98927_RELEASE_RESET_DELAY_US 500
+
 static struct reg_default max98927_reg[] = {
 	{MAX98927_R0001_INT_RAW1,  0x00},
 	{MAX98927_R0002_INT_RAW2,  0x00},
@@ -874,6 +877,42 @@ static void max98927_slot_config(struct i2c_client *i2c,
 		max98927->i_l_slot = 1;
 }
 
+static int max98927_i2c_power_on(struct device* dev,
+				 struct max98927_priv *max98927)
+{
+	printk(KERN_ERR "@@ max98927_i2c_power_on");
+	/*
+	 * If we do not have reset gpio assume platform firmware
+	 * controls regulators and does power them on for us.
+	 */
+	if (IS_ERR_OR_NULL(max98927->reset_gpio))
+		return 0;
+
+	printk(KERN_ERR "@@ max98927_i2c_power_on set gpio to 1");
+	gpiod_set_value_cansleep(max98927->reset_gpio, 1);
+
+	/*
+	 * We need to wait a bit after powering on controller before
+	 * we are allowed to release reset GPIO.
+	 */
+	usleep_range(MAX98927_MIN_RESET_US, MAX98927_MIN_RESET_US + 5);
+
+	printk(KERN_ERR "@@ max98927_i2c_power_on set gpio to 0");
+	gpiod_set_value_cansleep(max98927->reset_gpio, 0);
+
+        /*
+         * We need to wait a bit before I2C communication is available.
+         */
+	usleep_range(MAX98927_RELEASE_RESET_DELAY_US,
+	             MAX98927_RELEASE_RESET_DELAY_US + 5);
+
+	/* Release reset GPIO because we are not going to use it. */
+	printk(KERN_ERR "@@ Release GPIO\n");
+	devm_gpiod_put(dev, max98927->reset_gpio);
+
+	return 0;
+}
+
 static int max98927_i2c_probe(struct i2c_client *i2c,
 	const struct i2c_device_id *id)
 {
@@ -900,6 +939,30 @@ static int max98927_i2c_probe(struct i2c_client *i2c,
 			max98927->interleave_mode = 0;
 	} else
 		max98927->interleave_mode = 0;
+
+	/* Release reset line. */
+	max98927->reset_gpio = devm_gpiod_get(&i2c->dev, "reset", GPIOD_OUT_LOW);
+	if (IS_ERR(max98927->reset_gpio)) {
+		ret = PTR_ERR(max98927->reset_gpio);
+
+		dev_err(&i2c->dev,
+			"@@ failed to get reset gpio: %d\n",
+			ret);
+
+		if (ret == -EPROBE_DEFER)
+			return ret;
+
+		if (ret != -ENOENT && ret != -ENOSYS) {
+			dev_err(&i2c->dev,
+				"failed to get reset gpio: %d\n",
+				ret);
+			return ret;
+		}
+	}
+
+	ret = max98927_i2c_power_on(&i2c->dev, max98927);
+	if (ret)
+		return ret;
 
 	/* regmap initialization */
 	max98927->regmap
