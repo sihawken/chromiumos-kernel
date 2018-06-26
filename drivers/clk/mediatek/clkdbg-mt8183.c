@@ -606,6 +606,7 @@ static const char * const *get_all_clk_names(void)
 		"infra_i2c7",
 		"infra_i2c8",
 		"infra_fbist2fpc",
+		"aud_tdm",
 		"aud_tml",
 		"aud_dac_predis",
 		"aud_dac",
