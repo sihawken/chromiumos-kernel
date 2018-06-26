@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f8c1f2f_87e006a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-06-26T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9beaa7_83f359ff",
+      "revId": "a67b43189d0f9d934b59f51e2c7bab6f2bbde750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c56be04b_b5690af6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5ffc9349_d836153f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-06-26T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c56be04b_b5690af6",
+      "revId": "a67b43189d0f9d934b59f51e2c7bab6f2bbde750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "659dc1a5_2060c56c",
         "filename": "net/mac80211-4.2/debugfs_sta.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-06-22T00:45:09Z",
       "side": 1,
       "message": "I would suggest to change the unit of rate to Kbps instead of Mbps to have more fine grained control.",
+      "revId": "a67b43189d0f9d934b59f51e2c7bab6f2bbde750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9abd33_7e76769a",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-06-26T14:18:50Z",
+      "side": 1,
+      "message": "Sure",
+      "parentUuid": "659dc1a5_2060c56c",
       "revId": "a67b43189d0f9d934b59f51e2c7bab6f2bbde750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
