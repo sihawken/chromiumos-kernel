@@ -3274,6 +3274,10 @@ static int rt5663_i2c_probe(struct i2c_client *i2c,
 		goto err_enable;
 	}
 
+	dev_err(&i2c->dev,
+		"Device with ID register %#x is correct\n",
+		val);
+
 	if (IS_ERR(rt5663->regmap)) {
 		ret = PTR_ERR(rt5663->regmap);
 		dev_err(&i2c->dev, "Failed to allocate register map: %d\n",
