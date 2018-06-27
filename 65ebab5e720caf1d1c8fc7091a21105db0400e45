@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02dee84e_f79138b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2018-06-27T18:50:02Z",
+      "side": 1,
+      "message": "nit, may want \u0027mfd: cros_ec:\u0027 to identify the parent change as well",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "65ebab5e720caf1d1c8fc7091a21105db0400e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65d18f6d_e56c1cdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2018-06-27T18:50:02Z",
+      "side": 1,
+      "message": "nit, from bug looks like it \u0027compiled \u0026 ran kernel successfully\u0027.  Could also mention actual message output in testing like \u0027saw message \"blah\" via dmesg | grep \"blah\"\u0027  once bug fixed.",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "65ebab5e720caf1d1c8fc7091a21105db0400e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef56a0d2_fe969339",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2018-06-27T18:50:02Z",
+      "side": 1,
+      "message": "nit, I\u0027d recommend something more descriptive like \u0027probe started\u0027",
+      "range": {
+        "startLine": 978,
+        "startChar": 16,
+        "endLine": 978,
+        "endChar": 44
+      },
+      "revId": "65ebab5e720caf1d1c8fc7091a21105db0400e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
