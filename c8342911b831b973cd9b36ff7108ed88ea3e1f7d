@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f3d4e34_92bdf4cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-06-28T00:41:38Z",
+      "side": 1,
+      "message": "Hmm, test usually supposed to prove that CL is working properly, but here you state that the log message you added is not being observed.",
+      "revId": "c8342911b831b973cd9b36ff7108ed88ea3e1f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
