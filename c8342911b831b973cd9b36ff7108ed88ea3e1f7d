@@ -16,6 +16,46 @@
       "revId": "c8342911b831b973cd9b36ff7108ed88ea3e1f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36fb359_1ae559fc",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2018-06-28T01:50:39Z",
+      "side": 1,
+      "message": "probably want to add dev_info here to capture for both x86 (ACPI) and arm (OF) devices.",
+      "revId": "c8342911b831b973cd9b36ff7108ed88ea3e1f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91323663_8209eb2a",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2018-06-28T01:50:39Z",
+      "side": 1,
+      "message": "missing \u0027;\u0027.  \nnit, May want to drop \u0027ec_pd_update\u0027 as dev_info will provide that portion of the string as well",
+      "range": {
+        "startLine": 978,
+        "startChar": 47,
+        "endLine": 979,
+        "endChar": 0
+      },
+      "revId": "c8342911b831b973cd9b36ff7108ed88ea3e1f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
