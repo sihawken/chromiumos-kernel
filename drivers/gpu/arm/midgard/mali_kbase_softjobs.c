@@ -1401,8 +1401,10 @@ int kbase_prepare_soft_job(struct kbase_jd_atom *katom)
 			 * prevent the implicit dma-buf fence to conflict with
 			 * the Android native sync fences.
 			 */
-			if (!kbase_ctx_flag(katom->kctx, KCTX_NO_IMPLICIT_SYNC))
+			if (!kbase_ctx_flag(katom->kctx, KCTX_NO_IMPLICIT_SYNC)) {
+				printk("DDD (mali) android fence detected, disabling implicit sync\n");
 				kbase_ctx_flag_set(katom->kctx, KCTX_NO_IMPLICIT_SYNC);
+			}
 #endif /* CONFIG_MALI_DMA_FENCE */
 		}
 		break;

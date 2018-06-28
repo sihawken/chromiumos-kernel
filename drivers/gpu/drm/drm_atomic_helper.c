@@ -1406,6 +1406,8 @@ static int drm_atomic_add_implicit_fences(struct drm_device *dev,
 	if (num_in_fences > 1)
 		goto err_mutex;
 
+	printk("DDD found %d implicit in fences\n", num_in_fences);
+
 err_in_fences_ref:
 	for (i = 0; i < num_in_fences; i++)
 		dma_fence_put(in_fences[i]);

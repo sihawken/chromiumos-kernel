@@ -217,6 +217,10 @@ static int kbase_jd_pre_external_resources(struct kbase_jd_atom *katom, const st
 	KBASE_DEBUG_ASSERT(katom);
 	KBASE_DEBUG_ASSERT(katom->core_req & BASE_JD_REQ_EXTERNAL_RESOURCES);
 
+#ifdef CONFIG_MALI_DMA_FENCE
+	if (implicit_sync)
+		printk("DDD (mali) implicit_sync enabled\n");
+#endif
 	/* no resources encoded, early out */
 	if (!katom->nr_extres)
 		return -EINVAL;
