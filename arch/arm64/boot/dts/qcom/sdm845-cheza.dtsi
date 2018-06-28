@@ -481,6 +481,16 @@ ap_ts_i2c: &i2c14 {
 	status = "okay";
 };
 
+&reserved_memory {
+	rmtfs@88f00000 {
+		compatible = "qcom,rmtfs-mem";
+		reg = <0x0 0x88f00000 0x0 0x200000>;
+		no-map;
+
+		qcom,client-id = <1>;
+	};
+};
+
 &spi0 {
 	status = "okay";
 	spi-max-frequency = <3000000>;  /* TODO: Drop this? */
