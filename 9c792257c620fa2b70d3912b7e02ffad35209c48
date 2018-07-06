@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1336989b_28dcc645",
+        "filename": "net/mac80211-4.2/debugfs_netdev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "Nit: Lines should not end with a \u0027(\u0027",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39c30ab_dff9a171",
+        "filename": "net/mac80211-4.2/debugfs_netdev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "save as above. Lines should not end with a \u0027(\u0027.\nChange this to:\n                sta-\u003emc_rx_limit.burst_size \u003d\n                        skblen_to_ns(sta-\u003emc_rx_limit.rate, IEEE80211_MAX_FRAME_LEN * 5);\nuse IEEE80211_MAX_FRAME_LEN instead of IEEE80211_MAX_DATA_LEN to accommodate header size.\n\n* 5 to allow stations to receive a few bc/mc frames in a burst, as long as the STA has enough tokens.",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d9aba4_b33d97f5",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "Please use interface default, instead of 2000.",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3a8819_56ade565",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "style error: Lines should not end with a (",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e96394d_789a0fe0",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "same as above: Lines should not end with a (\n\nIf rate is 0, there will be divide by 0.",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11553736_4b09c849",
+        "filename": "net/mac80211-4.2/ieee80211_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "please add the unit for unit in comment, kbps?",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6768c337_5066cf4e",
+        "filename": "net/mac80211-4.2/iface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "Please make it disabled by default.",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827304aa_bd7c6dc0",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "rename it mc_bc_rx_limit()?",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebdd6aa7_786e945f",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-07-06T22:00:48Z",
+      "side": 1,
+      "message": "change it to:\nskblen_to_ns(sta-\u003emc_rx_limit.rate, IEEE80211_MAX_FRAME_LEN * 5)\nuse IEEE80211_MAX_FRAME_LEN instead of IEEE80211_MAX_DATA_LEN to accommodate header size.\n* 5 to allow stations to receive a few bc/mc frames in a burst, as long as the STA has enough tokens.",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
