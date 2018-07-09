@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e67c9afe_2ff3c403",
+        "filename": "net/mac80211-4.2/debugfs_netdev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1336989b_28dcc645",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a39c30ab_dff9a171",
         "filename": "net/mac80211-4.2/debugfs_netdev.c",
         "patchSetId": 4
@@ -30,6 +48,47 @@
       "writtenOn": "2018-07-06T22:00:48Z",
       "side": 1,
       "message": "save as above. Lines should not end with a \u0027(\u0027.\nChange this to:\n                sta-\u003emc_rx_limit.burst_size \u003d\n                        skblen_to_ns(sta-\u003emc_rx_limit.rate, IEEE80211_MAX_FRAME_LEN * 5);\nuse IEEE80211_MAX_FRAME_LEN instead of IEEE80211_MAX_DATA_LEN to accommodate header size.\n\n* 5 to allow stations to receive a few bc/mc frames in a burst, as long as the STA has enough tokens.",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911eca0a_de553dff",
+        "filename": "net/mac80211-4.2/debugfs_netdev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39c30ab_dff9a171",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af63805a_16900d32",
+        "filename": "net/mac80211-4.2/debugfs_netdev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "now \u0027reset\u0027 option will disable the logic.",
+      "range": {
+        "startLine": 558,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 33
+      },
       "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "2fb38ef5_29099723",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d9aba4_b33d97f5",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee3a8819_56ade565",
         "filename": "net/mac80211-4.2/debugfs_sta.c",
         "patchSetId": 4
@@ -67,6 +144,24 @@
       "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396f0e9f_b293a590",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3a8819_56ade565",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +199,24 @@
     },
     {
       "key": {
+        "uuid": "425e9b01_5d331bc7",
+        "filename": "net/mac80211-4.2/ieee80211_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11553736_4b09c849",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6768c337_5066cf4e",
         "filename": "net/mac80211-4.2/iface.c",
         "patchSetId": 4
@@ -118,6 +231,24 @@
       "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0569a54_5b186f85",
+        "filename": "net/mac80211-4.2/iface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6768c337_5066cf4e",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +269,24 @@
     },
     {
       "key": {
+        "uuid": "fc28d589_0698bec4",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827304aa_bd7c6dc0",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebdd6aa7_786e945f",
         "filename": "net/mac80211-4.2/sta_info.c",
         "patchSetId": 4
@@ -152,6 +301,24 @@
       "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d0ba8d_acffb118",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2018-07-09T16:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebdd6aa7_786e945f",
+      "revId": "9c792257c620fa2b70d3912b7e02ffad35209c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
