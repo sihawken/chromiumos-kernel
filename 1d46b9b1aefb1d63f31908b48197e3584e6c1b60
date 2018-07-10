@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "573276d7_299c3812",
+        "filename": "include/linux/mmc/card.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:22:24Z",
+      "side": 1,
+      "message": "I don\u0027t think it is a good idea to change the units here. This would require driver changes all over the place. Besides, this change isn\u0027t really explained.",
+      "revId": "1d46b9b1aefb1d63f31908b48197e3584e6c1b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
