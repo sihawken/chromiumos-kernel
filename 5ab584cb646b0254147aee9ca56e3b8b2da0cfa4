@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bda0dbc_6e79b6fa",
+        "filename": "drivers/net/wireless/ath/ath10k/qmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-07-10T22:05:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t build:\n\n/mnt/host/source/src/third_party/kernel/v4.14/drivers/net/wireless/ath/ath10k/qmi.c:50:22: error: \u0027QCOM_SCM_VMID_WLAN\u0027 undeclared (first use in this function)\n  dst_perms[1].vmid \u003d QCOM_SCM_VMID_WLAN;\n                      ^",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "5ab584cb646b0254147aee9ca56e3b8b2da0cfa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
