@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dcd755e_457fb5b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-07-10T00:40:47Z",
+      "side": 1,
+      "message": "Has this driver been submitted upstream?\n\nsubject line should be tagged: see https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq\n\nThis camera is not integral to Atlas motherboard or SoC. We happen to be using it for Atlas at this time - but that can easily change. Please remove references to Atlas in the subject line.\n\nI\u0027m expecting something like 0985dd306f727df6c0e71cd8a8eda93e8fa5206e:\n   media: imx274: V4l2 driver for Sony imx274 CMOS sensor\n\nbut prefixed using the \"tags\" mentioned in the kernel-faq.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "95ab4caf9c0aa7ab95c7ec8b4644091ebcd02d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d4aece_b20193aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-07-10T00:40:47Z",
+      "side": 1,
+      "message": "Remove \"Branch\u003d\" line. BTW, we NEVER commit to master branch for Chrome OS kernel(s). Each version of the kernel we support has it\u0027s own branch.",
+      "revId": "95ab4caf9c0aa7ab95c7ec8b4644091ebcd02d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97815469_12ada1c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-07-10T00:40:47Z",
+      "side": 1,
+      "message": "Please give exact command lines used to test this driver. I\u0027m assuming this involves at least capturing an image (e.g. webcam) and previewing it (e.g. geeqie).",
+      "revId": "95ab4caf9c0aa7ab95c7ec8b4644091ebcd02d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d85341_dcf027db",
+        "filename": "drivers/media/i2c/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-07-10T00:40:47Z",
+      "side": 1,
+      "message": "overloading name spaces isn\u0027t good - Was this accepted upstream?\n\nIf not, can this be called imx208_mx or something like that please?",
+      "revId": "95ab4caf9c0aa7ab95c7ec8b4644091ebcd02d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b906b894_da9da210",
+        "filename": "drivers/media/i2c/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-07-10T00:40:47Z",
+      "side": 1,
+      "message": "default ret value should be -EINVAL",
+      "revId": "95ab4caf9c0aa7ab95c7ec8b4644091ebcd02d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fbd543_e51940a5",
+        "filename": "drivers/media/i2c/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-07-10T00:40:47Z",
+      "side": 1,
+      "message": "This is debug code - please remove.",
+      "revId": "95ab4caf9c0aa7ab95c7ec8b4644091ebcd02d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc3d5511_8b2923cd",
+        "filename": "drivers/media/i2c/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-07-10T00:40:47Z",
+      "side": 1,
+      "message": "please remove debug code.",
+      "revId": "95ab4caf9c0aa7ab95c7ec8b4644091ebcd02d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
