@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ec963a_78a2a7cb",
+        "filename": "chromeos/config/armel/chromiumos-ipq40xx.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-10T22:00:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the requirements are for keeping this file\nand base.config in-sync.  Should there be an ARL entry in the\nbase.config to document default as disabled?\n  chromeos/config/base.config:\n  # CONFIG_NET_SCH_ARL is not set",
+      "revId": "235713dc8f1e14088e34984f146def07c52d8791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
