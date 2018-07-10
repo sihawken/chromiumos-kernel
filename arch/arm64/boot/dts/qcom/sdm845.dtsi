@@ -1451,12 +1451,12 @@
 				pinmux {
 					function = "qup6";
 					pins = "gpio45", "gpio46",
-							"gpio47", "gpio48";
+					       "gpio47", "gpio48";
 				};
 
 				pinconf {
 					pins = "gpio45", "gpio46",
-							"gpio47", "gpio48";
+					       "gpio47", "gpio48";
 					drive-strength = <2>;
 					bias-no-pull;
 				};
@@ -1466,12 +1466,12 @@
 				pinmux {
 					function = "gpio";
 					pins = "gpio45", "gpio46",
-							"gpio47", "gpio48";
+					       "gpio47", "gpio48";
 				};
 
 				pinconf_ctsrx {
 					pins = "gpio45", "gpio46",
-							"gpio47", "gpio48";
+					       "gpio47", "gpio48";
 					bias-no-pull;
 				};
 			};
