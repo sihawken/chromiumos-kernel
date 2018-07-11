@@ -830,8 +830,12 @@ static struct dm_buffer *__alloc_buffer_wait_no_callback(struct dm_bufio_client 
 	 */
 	while (1) {
 		if (dm_bufio_cache_size_latch != 1) {
+<<<<<<< HEAD   (6853af CHROMIUM: drm/evdi: Return error code from DRM_EVDI_CONNECT )
 			b = alloc_buffer(c, GFP_NOWAIT | __GFP_NORETRY |
 					 __GFP_NOMEMALLOC | __GFP_NOWARN);
+=======
+			b = alloc_buffer(c, GFP_NOWAIT | __GFP_NORETRY | __GFP_NOMEMALLOC | __GFP_NOWARN);
+>>>>>>> BRANCH (d6bc7e Linux 4.4.140)
 			if (b)
 				return b;
 		}
