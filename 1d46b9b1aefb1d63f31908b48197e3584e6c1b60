@@ -34,6 +34,24 @@
       "revId": "1d46b9b1aefb1d63f31908b48197e3584e6c1b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20900ad6_c84ddc7f",
+        "filename": "include/linux/mmc/card.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-11T13:26:58Z",
+      "side": 1,
+      "message": "The value reported by the chip is multiplied by 10 when assigned to generic_cmd6_time. Are you saying that the chip reports the time in 100uS increments ? If so, this should really be a separate patch and be fixed upstream (with explanation). We sould not carry such fixes locally; they are irrelevant for us and just a source of later conflicts.",
+      "parentUuid": "5a861a22_65ceb67b",
+      "revId": "1d46b9b1aefb1d63f31908b48197e3584e6c1b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
