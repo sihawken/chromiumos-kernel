@@ -52,6 +52,24 @@
       "revId": "1d46b9b1aefb1d63f31908b48197e3584e6c1b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6339c955_12fd8554",
+        "filename": "include/linux/mmc/card.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T21:49:24Z",
+      "side": 1,
+      "message": "generic_cmd6_time is in 10ms increment in the CSD\n\"\"\"7.4.31 GENERIC_CMD6_TIME [248] ... ime is expressed in units of 10-milliseconds.\"\n\nWe multiply that value by 10, so generic_cmd6_time is now in ms:\ncard-\u003eext_csd.generic_cmd6_time \u003d 10 * ext_csd[EXT_CSD_GENERIC_CMD6_TIME];\n\nDoes upstream accept fix just for comments?",
+      "parentUuid": "20900ad6_c84ddc7f",
+      "revId": "1d46b9b1aefb1d63f31908b48197e3584e6c1b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
