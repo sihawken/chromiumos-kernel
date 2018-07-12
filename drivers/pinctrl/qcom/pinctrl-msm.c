@@ -71,6 +71,13 @@ struct msm_pinctrl {
 
 	const struct msm_pinctrl_soc_data *soc;
 	void __iomem *regs;
+	struct list_head pdc_irqs;
+};
+
+struct wakeup_gpio_irq_map {
+	struct list_head list;
+	unsigned gpio;
+	unsigned irq;
 };
 
 static int msm_get_groups_count(struct pinctrl_dev *pctldev)
@@ -549,6 +556,38 @@ static void msm_gpio_dbg_show(struct seq_file *s, struct gpio_chip *chip)
 #define msm_gpio_dbg_show NULL
 #endif
 
+static int msm_gpio_get_pdc_pin(struct msm_pinctrl *pctrl, unsigned hwirq)
+{
+	struct msm_pinctrl_pdc_map *map = pctrl->soc->pdc_map;
+	int i;
+
+	for (i = 0; i < pctrl->soc->npdc_pins; i++)
+		if (map[i].hwirq == hwirq)
+			return map[i].pdc_pin;
+
+	return -ENOTCONN;
+}
+
+static struct irq_data *msm_get_pdc_irq_data(struct irq_data *d)
+{
+	struct wakeup_gpio_irq_map *p;
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	struct irq_data *data = NULL;
+	unsigned long flags;
+
+	raw_spin_lock_irqsave(&pctrl->lock, flags);
+	list_for_each_entry(p, &pctrl->pdc_irqs, list) {
+		if (p->gpio == d->hwirq) {
+			data = irq_get_irq_data(p->irq);
+			break;
+		}
+	}
+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+
+	return data;
+}
+
 static const struct gpio_chip msm_gpio_template = {
 	.direction_input  = msm_gpio_direction_input,
 	.direction_output = msm_gpio_direction_output,
@@ -695,6 +734,15 @@ static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 	const struct msm_pingroup *g;
 	unsigned long flags;
 	u32 val;
+	struct irq_data *irqd;
+
+	irqd = msm_get_pdc_irq_data(d);
+	if (irqd) {
+		struct irq_desc *desc = irq_data_to_desc(d);
+
+		irq_set_handler_locked(irqd, desc->handle_irq);
+		return 0;
+	}
 
 	g = &pctrl->soc->groups[d->hwirq];
 
@@ -786,7 +834,11 @@ static int msm_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
 	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	int pin = msm_gpio_get_pdc_pin(pctrl, d->hwirq);
 	unsigned long flags;
+
+	if (pin > 0)
+		return irq_set_irq_wake(msm_get_pdc_irq_data(d)->irq, on);
 
 	raw_spin_lock_irqsave(&pctrl->lock, flags);
 
@@ -871,6 +923,109 @@ static bool msm_gpio_needs_valid_mask(struct msm_pinctrl *pctrl)
 	return device_property_read_u16_array(pctrl->dev, "gpios", NULL, 0) > 0;
 }
 
+static irqreturn_t wake_irq_gpio_handler(int irq, void *data)
+{
+	return IRQ_HANDLED;
+}
+
+static int msm_gpio_pdc_pin_request(struct irq_data *d)
+{
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	struct msm_pinctrl_pdc_map *map = pctrl->soc->pdc_map;
+	struct platform_device *pdev = to_platform_device(pctrl->dev);
+	unsigned pin, npins, irq;
+	unsigned char pin_name[10];
+	int i, ret;
+
+	if (!map || !pctrl->soc->npdc_pins)
+		return 0;
+
+	pin = msm_gpio_get_pdc_pin(pctrl, d->hwirq);
+	if (pin < 0)
+		return 0;
+
+	npins = platform_irq_count(pdev);
+	if (npins <= 0)
+		return npins;
+
+	for (i = 0; i < npins; i++) {
+		irq = platform_get_irq(pdev, i);
+		if (irq < 0 || pin != irq_get_irq_data(irq)->hwirq)
+			continue;
+
+		snprintf(pin_name, ARRAY_SIZE(pin_name),
+			 "gpio-%3d", map[i].hwirq);
+		ret = request_irq(irq, wake_irq_gpio_handler,
+				  IRQF_TRIGGER_NONE | IRQF_NO_SUSPEND,
+				  pin_name, d);
+		if (!ret) {
+			pr_warn("GPIO-%lu could not be set up as wakeup",
+				d->hwirq);
+		} else {
+			unsigned long flags;
+			struct wakeup_gpio_irq_map *p = kzalloc(sizeof(p),
+								GFP_KERNEL);
+
+			p->irq = irq;
+			p->gpio = d->hwirq;
+			raw_spin_lock_irqsave(&pctrl->lock, flags);
+			list_add(&p->list, &pctrl->pdc_irqs);
+			raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+			disable_irq(irq);
+		}
+		break;
+	}
+
+	return 0;
+}
+
+static int msm_gpio_pdc_pin_release(struct irq_data *d)
+{
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	struct msm_pinctrl_pdc_map *map = pctrl->soc->pdc_map;
+	struct wakeup_gpio_irq_map *p;
+	unsigned long flags;
+
+	if (!map || !pctrl->soc->npdc_pins)
+		return 0;
+
+	raw_spin_lock_irqsave(&pctrl->lock, flags);
+	list_for_each_entry(p, &pctrl->pdc_irqs, list) {
+		if (p->gpio == d->hwirq)
+			break;
+	}
+	list_del(&p->list);
+	free_irq(p->irq, d);
+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+	kfree(p);
+
+	return 0;
+}
+
+static int msm_gpio_irq_reqres(struct irq_data *d)
+{
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+
+	if (gpiochip_lock_as_irq(gc, irqd_to_hwirq(d))) {
+		dev_err(gc->parent,
+			"unable to lock HW IRQ %lu for IRQ\n",
+			irqd_to_hwirq(d));
+		return -EINVAL;
+	}
+
+	return msm_gpio_pdc_pin_request(d);
+}
+
+static void msm_gpio_irq_relres(struct irq_data *d)
+{
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+
+	msm_gpio_pdc_pin_release(d);
+	gpiochip_unlock_as_irq(gc, irqd_to_hwirq(d));
+}
+
 static int msm_gpio_init(struct msm_pinctrl *pctrl)
 {
 	struct gpio_chip *chip;
@@ -895,6 +1050,8 @@ static int msm_gpio_init(struct msm_pinctrl *pctrl)
 	pctrl->irq_chip.irq_ack = msm_gpio_irq_ack;
 	pctrl->irq_chip.irq_set_type = msm_gpio_irq_set_type;
 	pctrl->irq_chip.irq_set_wake = msm_gpio_irq_set_wake;
+	pctrl->irq_chip.irq_request_resources = msm_gpio_irq_reqres;
+	pctrl->irq_chip.irq_release_resources = msm_gpio_irq_relres;
 
 	ret = gpiochip_add_data(&pctrl->chip, pctrl);
 	if (ret) {
