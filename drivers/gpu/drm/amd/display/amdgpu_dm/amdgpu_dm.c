@@ -616,8 +616,7 @@ static int dm_suspend(void *handle)
 	struct amdgpu_device *adev = handle;
 	struct amdgpu_display_manager *dm = &adev->dm;
 	int ret = 0;
-
-	s3_handle_mst(adev->ddev, true);
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 
 	amdgpu_dm_irq_suspend(adev);
 
@@ -625,6 +624,7 @@ static int dm_suspend(void *handle)
 	adev->dm.cached_state = drm_atomic_helper_suspend(adev->ddev);
 
 	dc_set_power_state(dm->dc, DC_ACPI_CM_POWER_STATE_D3);
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 
 	return ret;
 }
@@ -653,9 +653,11 @@ static int dm_resume(void *handle)
 	struct amdgpu_device *adev = handle;
 	struct amdgpu_display_manager *dm = &adev->dm;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	/* power on hardware */
 	dc_set_power_state(dm->dc, DC_ACPI_CM_POWER_STATE_D0);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 

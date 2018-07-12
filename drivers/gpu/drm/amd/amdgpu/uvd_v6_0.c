@@ -479,6 +479,7 @@ static int uvd_v6_0_hw_init(void *handle)
 	uint32_t tmp;
 	int i, r;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	amdgpu_asic_set_uvd_clocks(adev, 10000, 10000);
 	uvd_v6_0_set_clockgating_state(adev, AMD_CG_STATE_UNGATE);
 	uvd_v6_0_enable_mgcg(adev, true);
@@ -537,6 +538,8 @@ done:
 			DRM_INFO("UVD initialized successfully.\n");
 	}
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
+	printk(KERN_CRIT"uvd_v6_0_resume EXIT\n");
 	return r;
 }
 
@@ -565,6 +568,7 @@ static int uvd_v6_0_suspend(void *handle)
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	r = uvd_v6_0_hw_fini(adev);
 	if (r)
 		return r;
@@ -577,6 +581,7 @@ static int uvd_v6_0_resume(void *handle)
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	r = amdgpu_uvd_resume(adev);
 	if (r)
 		return r;
