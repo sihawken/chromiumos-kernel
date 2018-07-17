@@ -257,12 +257,26 @@ static struct drm_ioctl_desc vgem_ioctls[] = {
 
 static int vgem_mmap(struct file *filp, struct vm_area_struct *vma)
 {
+	struct drm_vgem_gem_object *bo;
+	struct drm_gem_object *obj;
 	unsigned long flags = vma->vm_flags;
 	int ret;
 
 	ret = drm_gem_mmap(filp, vma);
 	if (ret)
 		return ret;
+
+	obj = vma->vm_private_data;
+	bo = to_vgem_bo(obj);
+
+	if (bo->pfn) {
+		unsigned long vm_size = vma->vm_end - vma->vm_start;
+
+		ret = io_remap_pfn_range(vma, vma->vm_start, bo->pfn, vm_size,
+					 vma->vm_page_prot);
+		if (ret)
+			return ret;
+	}
 
 	/* Keep the WC mmaping set by drm_gem_mmap() but our pages
 	 * are ordinary and not special.
@@ -361,6 +375,13 @@ static struct drm_gem_object *vgem_prime_import_sg_table(struct drm_device *dev,
 	obj = __vgem_gem_create(dev, attach->dmabuf->size);
 	if (IS_ERR(obj))
 		return ERR_CAST(obj);
+
+	if (!sg_page(sg->sgl)) {
+		obj->pfn = __phys_to_pfn(sg_dma_address(sg->sgl));
+		obj->table = sg;
+		obj->pages_pin_count++; /* perma-pinned */
+		return &obj->base;
+	}
 
 	npages = PAGE_ALIGN(attach->dmabuf->size) / PAGE_SIZE;
 
