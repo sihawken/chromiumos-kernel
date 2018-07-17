@@ -34,6 +34,24 @@
       "revId": "235713dc8f1e14088e34984f146def07c52d8791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c16ae60b_f9ecb9ee",
+        "filename": "chromeos/config/armel/chromiumos-ipq40xx.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2018-07-17T22:30:04Z",
+      "side": 1,
+      "message": "SGTM.  Marking Resolved.",
+      "parentUuid": "e794cba7_572b92e1",
+      "revId": "235713dc8f1e14088e34984f146def07c52d8791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
