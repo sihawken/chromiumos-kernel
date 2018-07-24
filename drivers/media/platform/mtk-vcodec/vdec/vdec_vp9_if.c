@@ -469,7 +469,11 @@ static void vp9_swap_frm_bufs(struct vdec_vp9_inst *inst)
 		++ref_index;
 	}
 
-	frm_to_show = &vsi->frm_bufs[vsi->new_fb_idx].buf;
+	if (vsi->show_existing_frame)
+		frm_to_show = &vsi->frm_bufs[vsi->frm_to_show_idx].buf;
+	else
+		frm_to_show = &vsi->frm_bufs[vsi->new_fb_idx].buf;
+
 	vsi->frm_bufs[vsi->new_fb_idx].ref_cnt--;
 
 	if (frm_to_show->fb != inst->cur_fb) {
@@ -483,11 +487,11 @@ static void vp9_swap_frm_bufs(struct vdec_vp9_inst *inst)
 			memcpy((void *)inst->cur_fb->base_y.va,
 				(void *)frm_to_show->fb->base_y.va,
 				vsi->buf_w *
-				vsi->buf_h);
+				vsi->buf_h + vsi->buf_len_sz_y);
 			memcpy((void *)inst->cur_fb->base_c.va,
 				(void *)frm_to_show->fb->base_c.va,
 				vsi->buf_w *
-				vsi->buf_h / 2);
+				vsi->buf_h / 2 + vsi->buf_len_sz_c);
 		} else {
 			/* After resolution change case, current CAPTURE buffer
 			  * may have less buffer size than frm_to_show buffer
@@ -919,7 +923,7 @@ static int vdec_vp9_decode(unsigned long h_vdec, struct mtk_vcodec_mem *bs,
 				"drv->new_fb_idx=%d, drv->frm_to_show_idx=%d",
 				vsi->new_fb_idx, vsi->frm_to_show_idx);
 
-		if (vsi->show_existing_frame && (vsi->frm_to_show_idx <
+		if (vsi->show_existing_frame && (vsi->frm_to_show_idx >=
 					VP9_MAX_FRM_BUF_NUM)) {
 			mtk_vcodec_err(inst,
 				"Skip Decode drv->new_fb_idx=%d, drv->frm_to_show_idx=%d",
