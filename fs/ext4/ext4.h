@@ -1092,6 +1092,7 @@ struct ext4_inode_info {
 	__u32 i_csum_seed;
 
 	kprojid_t i_projid;
+	struct rw_semaphore writer_lock;
 };
 
 /*

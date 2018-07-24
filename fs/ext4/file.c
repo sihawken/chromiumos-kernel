@@ -212,9 +212,11 @@ static ssize_t
 ext4_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
 {
 	struct inode *inode = file_inode(iocb->ki_filp);
+	struct ext4_inode_info *ei = EXT4_I(inode);
 	int o_direct = iocb->ki_flags & IOCB_DIRECT;
 	int unaligned_aio = 0;
 	int overwrite = 0;
+	int excl_lock = 0;
 	ssize_t ret;
 
 	if (unlikely(ext4_forced_shutdown(EXT4_SB(inode->i_sb))))
@@ -227,11 +229,30 @@ ext4_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
 	if (!o_direct && (iocb->ki_flags & IOCB_NOWAIT))
 		return -EOPNOTSUPP;
 
+	if (o_direct && ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) &&
+	    !ext4_unaligned_aio(inode, from, iocb->ki_pos)) {
+		excl_lock = 0;
+	} else {
+		excl_lock = 1;
+	}
+
 	if (!inode_trylock(inode)) {
 		if (iocb->ki_flags & IOCB_NOWAIT)
 			return -EAGAIN;
 		inode_lock(inode);
 	}
+	if (excl_lock) {
+		if (!down_write_trylock(&ei->writer_lock)) {
+			if (iocb->ki_flags & IOCB_NOWAIT) {
+				inode_unlock(inode);
+				return -EAGAIN;
+			}
+			down_write(&ei->writer_lock);
+		}
+	} else {
+		down_read(&ei->writer_lock);
+	}
+	inode_unlock(inode);
 
 	ret = ext4_write_checks(iocb, from);
 	if (ret <= 0)
@@ -262,7 +283,10 @@ ext4_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
 	}
 
 	ret = __generic_file_write_iter(iocb, from);
-	inode_unlock(inode);
+	if (excl_lock)
+		up_write(&ei->writer_lock);
+	else
+		up_read(&ei->writer_lock);
 
 	if (ret > 0)
 		ret = generic_write_sync(iocb, ret);
@@ -270,7 +294,10 @@ ext4_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
 	return ret;
 
 out:
-	inode_unlock(inode);
+	if (excl_lock)
+		up_write(&ei->writer_lock);
+	else
+		up_read(&ei->writer_lock);
 	return ret;
 }
 
