@@ -96,6 +96,7 @@ struct rpmh_ctrlr {
  * @lock:       synchronize state of the controller
  * @pm_lock:    synchronize during PM notifications
  * @client:     handle to the DRV's client.
+ * @irq:        IRQ at gic
  */
 struct rsc_drv {
 	const char *name;
@@ -110,6 +111,7 @@ struct rsc_drv {
 	spinlock_t lock;
 	spinlock_t pm_lock;
 	struct rpmh_ctrlr client;
+	int irq;
 };
 
 int rpmh_rsc_send_data(struct rsc_drv *drv, const struct tcs_request *msg);
@@ -119,5 +121,6 @@ int rpmh_rsc_invalidate(struct rsc_drv *drv);
 
 void rpmh_tx_done(const struct tcs_request *msg, int r);
 int rpmh_flush(struct rpmh_ctrlr *ctrlr);
+void rpmh_rsc_debug(struct rsc_drv *drv);
 
 #endif /* __RPM_INTERNAL_H__ */
