@@ -319,6 +319,10 @@
 
 	qcom,cpufreq-hw {
 		compatible = "qcom,cpufreq-hw";
+
+		clocks = <&rpmhcc RPMH_CXO_CLK>;
+		clock-names = "xo";
+
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
