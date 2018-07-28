@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaf7b8f3_73e9bd3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-07-28T05:44:04Z",
+      "side": 1,
+      "message": "For FROMGIT, we usually specify the actual git repo and (non-rebaseable topic) branch, like this:\n\n(cherry picked from commit 53a599de5560b95bf76bc12d17b93406c33e9f75\n git://people.freedesktop.org/~agd5f/linux drm-next-4.19)",
+      "revId": "2de0284ab1e19061c123b8bc07f5be4a4ab1e6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
