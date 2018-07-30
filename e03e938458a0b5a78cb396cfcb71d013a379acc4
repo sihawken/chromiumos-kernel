@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "163d556d_30e7edd2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-evb.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-07-30T10:15:54Z",
+      "side": 1,
+      "message": "This file in our public review patch. So I tend to keep this file to align with upstream version",
+      "parentUuid": "603a3444_2bf782fd",
+      "revId": "e03e938458a0b5a78cb396cfcb71d013a379acc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abed789a_11e4c1dc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-30T06:37:15Z",
       "side": 1,
       "message": "This file can be sent to the list, right?",
+      "revId": "e03e938458a0b5a78cb396cfcb71d013a379acc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77788de4_2caef0d9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-07-30T10:15:54Z",
+      "side": 1,
+      "message": "Yes, already in public review: https://patchwork.kernel.org/patch/10405563/.\nI can not apply this patch from patchwork on chromeos-4.14 directly because \"arch/arm64/boot/dts/qcom/Makefile\" not align with mainline version. I need apply other two patches \"74ce1896c6c65b2f8cccbf59162d542988835835\" and  \"7e7962dd1a5307bca1793a3f9a98ad5514306c7a\" from mainline before apply the MT8183 review patch. So I label \"CHROMIUM\" tag (similar to qcom )",
+      "parentUuid": "abed789a_11e4c1dc",
       "revId": "e03e938458a0b5a78cb396cfcb71d013a379acc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
