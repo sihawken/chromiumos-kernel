@@ -151,6 +151,7 @@
 			};
 		};
 
+                /*
 		be@1 {
 			link-name = "PRI MI2S Playback";
 			cpu {
@@ -180,6 +181,7 @@
 				sound-dai = <&alc5662 0>;
 			};
 		};
+                */
 
 		be@3 {
 			link-name = "QUAT TDM Playback";
