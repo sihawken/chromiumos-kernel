@@ -93,6 +93,11 @@
 			no-map;
 		};
 
+		pil_adsp_mem: reserved-memory@8b100000 {
+			no-map;
+			reg = <0 0x8b100000 0 0x1a00000>;
+		};
+
 		mpss_mem: reserved-memory@8e000000 {
 			no-map;
 			reg = <0 0x8e000000 0 0x7800000>;
@@ -1211,6 +1216,12 @@
 					pins = "gpio49", "gpio50";
 					function = "qup12";
 				};
+
+				pinconf {
+					pins = "gpio49", "gpio50";
+					drive-strength = <2>;
+					bias-disable;
+				};
 			};
 
 			qup_i2c13_default: qup-i2c13-default {
@@ -1446,6 +1457,86 @@
 				pinmux {
 					pins = "gpio4", "gpio5";
 					function = "qup9";
+				};
+			};
+
+			pri_mi2s_sleep: pri_mi2s_sleep {
+				pinmux {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					function = "pri_mi2s";
+				};
+
+				pinconf {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					output-low;
+				};
+			};
+
+			pri_mi2s_active: pri_mi2s_active {
+				pinmux {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					function = "pri_mi2s";
+				};
+
+				pinconf {
+					pins = "gpio64", "gpio65", "gpio67", "gpio68";
+					drive-strength = <2>;   /* 2 mA */
+					bias-disable;           /* NO PULL */
+					output-low;
+				};
+			};
+
+			pri_mi2s_ws_sleep: pri_mi2s_ws_sleep {
+				pinmux {
+					pins = "gpio66";
+					function = "pri_mi2s_ws";
+				};
+
+				pinconf {
+					pins = "gpio66";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					output-low;
+				};
+			};
+
+			pri_mi2s_ws_active: pri_mi2s_ws_active {
+				pinmux {
+					pins = "gpio66";
+					function = "pri_mi2s_ws";
+				};
+
+				pinconf {
+					pins = "gpio66";
+					drive-strength = <2>;   /* 2 mA */
+					bias-disable;           /* NO PULL */
+					output-low;
+				};
+			};
+
+			qua_mi2s_sleep: qua_mi2s_sleep {
+				pinmux {
+					pins = "gpio58", "gpio59", "gpio60", "gpio61";
+					function = "qua_mi2s";
+				};
+
+				pinconf {
+					pins = "gpio58", "gpio59", "gpio60", "gpio61";
+					drive-strength = <2>;   /* 2 mA */
+				};
+			};
+
+			qua_mi2s_active: qua_mi2s_active {
+				pinmux {
+					pins = "gpio58", "gpio59", "gpio60", "gpio61";
+					function = "qua_mi2s";
+				};
+
+				pinconf {
+					pins = "gpio58", "gpio59", "gpio60", "gpio61";
+					drive-strength = <2>;   /* 2 mA */
 				};
 			};
 		};

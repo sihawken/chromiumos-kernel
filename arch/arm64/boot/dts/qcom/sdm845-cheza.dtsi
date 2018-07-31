@@ -13,6 +13,7 @@
 /* PMICs depend on spmi_bus label and so must come after SoC */
 #include "pm8005.dtsi"
 #include "pm8998.dtsi"
+#include "sdm845-audio.dtsi"
 
 / {
 	aliases {
@@ -94,6 +95,19 @@
 
 		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <1800000>;
+
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	hack-deassert-amp-reset-l {
+		compatible = "regulator-fixed";
+		regulator-name = "hack-deassert-amp-reset-";
+		pinctrl-names = "default";
+		pinctrl-0 = <&amp_reset_l>;
+
+		enable-active-high;
+		gpio = <&tlmm 75 GPIO_ACTIVE_HIGH>;
 
 		regulator-always-on;
 		regulator-boot-on;
@@ -396,6 +410,8 @@
 			regulator-allowed-modes =
 				<RPMH_REGULATOR_MODE_LPM
 				 RPMH_REGULATOR_MODE_HPM>;
+			regulator-always-on;
+			regulator-boot-on;
 		};
 
 		src_pp1800_l15a: ldo15 {
@@ -679,8 +695,43 @@ ap_pen_1v8: &i2c11 {
 amp_i2c: &i2c12 {
 	status = "okay";
 
-	/* TODO: clock-frequency? */
-};
+		/*
+		 * Right speaker. TODO(cychiang): change slot number for vmon and imon.
+		 * TDM slot 2.
+		 */
+		max98927_r: max98927@39 {
+			compatible = "maxim,max98927";
+			vmon-slot-no = <0>;
+			imon-slot-no = <1>;
+			interleave-mode = <1>;
+			reg = <0x39>;
+			#sound-dai-cells = <1>;
+		};
+
+		/*
+		 * Left speaker. TODO(cychiang): change slot number for vmon and imon.
+		 * TDM slot 1.
+		 */
+		max98927_l: max98927@3a {
+			compatible = "maxim,max98927";
+			vmon-slot-no = <2>;
+			imon-slot-no = <3>;
+			interleave-mode = <1>;
+			reg = <0x3a>;
+			#sound-dai-cells = <1>;
+		};
+
+		/*
+		 * Headset codec.
+		 */
+		alc5662: alc5662@13 {
+			compatible = "realtek,rt5663";
+			reg = <0x13>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <117 IRQ_TYPE_EDGE_BOTH>;
+			#sound-dai-cells = <1>;
+		};
+	};
 
 ap_ts_i2c: &i2c14 {
 	status = "okay";
@@ -1020,6 +1071,18 @@ ap_ts_i2c: &i2c14 {
 		pinconf {
 			pins = "gpio37";
 			drive-strength = <8>; /* TODO: why? */
+			bias-disable;
+		};
+	};
+
+	amp_reset_l: amp-reset-l {
+		pinmux {
+			pins = "gpio75";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio75";
 			bias-disable;
 		};
 	};
