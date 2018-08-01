@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e97a6ff3_6e3f2741",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-08-01T02:09:50Z",
+      "side": 1,
+      "message": "Is this ok, or should we use \"mtk\"?",
+      "revId": "be5e83c3a9ad7ff84b14f122d4ec1d542b26c84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
