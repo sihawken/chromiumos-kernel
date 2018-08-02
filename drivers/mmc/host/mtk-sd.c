@@ -371,6 +371,7 @@ struct mtk_mmc_compatible {
 	bool stop_clk_fix;
 	bool enhance_rx;
 	bool support_64g;
+	bool tune_resp_data_together;
 };
 
 struct msdc_tune_para {
@@ -444,6 +445,7 @@ static const struct mtk_mmc_compatible mt8135_compat = {
 	.stop_clk_fix = false,
 	.enhance_rx = false,
 	.support_64g = false,
+	.tune_resp_data_together = false,
 };
 
 static const struct mtk_mmc_compatible mt8173_compat = {
@@ -456,6 +458,7 @@ static const struct mtk_mmc_compatible mt8173_compat = {
 	.stop_clk_fix = false,
 	.enhance_rx = false,
 	.support_64g = false,
+	.tune_resp_data_together = false,
 };
 
 static const struct mtk_mmc_compatible mt2701_compat = {
@@ -468,6 +471,7 @@ static const struct mtk_mmc_compatible mt2701_compat = {
 	.stop_clk_fix = false,
 	.enhance_rx = false,
 	.support_64g = false,
+	.tune_resp_data_together = false,
 };
 
 static const struct mtk_mmc_compatible mt2712_compat = {
@@ -480,6 +484,7 @@ static const struct mtk_mmc_compatible mt2712_compat = {
 	.stop_clk_fix = true,
 	.enhance_rx = true,
 	.support_64g = true,
+	.tune_resp_data_together = true,
 };
 
 static const struct mtk_mmc_compatible mt7622_compat = {
@@ -492,6 +497,7 @@ static const struct mtk_mmc_compatible mt7622_compat = {
 	.stop_clk_fix = true,
 	.enhance_rx = true,
 	.support_64g = false,
+	.tune_resp_data_together = false,
 };
 
 static const struct mtk_mmc_compatible mt8183_compat = {
@@ -504,6 +510,7 @@ static const struct mtk_mmc_compatible mt8183_compat = {
 	.stop_clk_fix = true,
 	.enhance_rx = true,
 	.support_64g = true,
+	.tune_resp_data_together = true,
 };
 
 static const struct of_device_id msdc_of_ids[] = {
@@ -1055,8 +1062,10 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 			host->error |= REQ_CMD_TMO;
 		}
 	}
-	if (cmd->error)
-		dev_dbg(host->dev,
+	if (cmd->error &&
+	    cmd->opcode != MMC_SEND_TUNING_BLOCK &&
+	    cmd->opcode != MMC_SEND_TUNING_BLOCK_HS200)
+		dev_info(host->dev,
 				"%s: cmd=%d arg=%08X; rsp %08X; cmd_error=%d\n",
 				__func__, cmd->opcode, cmd->arg, rsp[0],
 				cmd->error);
@@ -1245,11 +1254,14 @@ static bool msdc_data_xfer_done(struct msdc_host *host, u32 events,
 				data->error = -ETIMEDOUT;
 			else if (events & MSDC_INT_DATCRCERR)
 				data->error = -EILSEQ;
-
-			dev_dbg(host->dev, "%s: cmd=%d; blocks=%d",
-				__func__, mrq->cmd->opcode, data->blocks);
-			dev_dbg(host->dev, "data_error=%d xfer_size=%d\n",
-				(int)data->error, data->bytes_xfered);
+			if (mrq->cmd->opcode != MMC_SEND_TUNING_BLOCK &&
+			    mrq->cmd->opcode != MMC_SEND_TUNING_BLOCK_HS200) {
+				dev_info(host->dev, "%s: cmd=%d; blocks=%d",
+					__func__, mrq->cmd->opcode,
+					data->blocks);
+				dev_info(host->dev, "data_error=%d xfer_size=%d\n",
+					(int)data->error, data->bytes_xfered);
+			}
 		}
 
 		msdc_data_xfer_next(host, mrq, data);
@@ -1493,7 +1505,7 @@ static void msdc_init_hw(struct msdc_host *host)
 	host->def_tune_para.pad_tune = readl(host->base + tune_reg);
 	host->saved_tune_para.iocon = readl(host->base + MSDC_IOCON);
 	host->saved_tune_para.pad_tune = readl(host->base + tune_reg);
-	if (host->top_base) {
+	if (host->top_base != NULL) {
 		host->def_tune_para.emmc_top_control =
 			readl(host->top_base + EMMC_TOP_CONTROL);
 		host->def_tune_para.emmc_top_cmd =
@@ -1650,6 +1662,132 @@ static struct msdc_delay_phase get_best_delay(struct msdc_host *host, u32 delay)
 	return delay_phase;
 }
 
+static int msdc_tune_resp_data(struct mmc_host *mmc, u32 opcode)
+{
+	struct msdc_host *host = mmc_priv(mmc);
+	u32 rise_delay = 0, fall_delay = 0;
+	struct msdc_delay_phase final_rise_delay, final_fall_delay = { 0,};
+	u8 final_delay, final_maxlen;
+	u32 tune_reg = host->dev_comp->pad_tune_reg;
+	int err;
+	int i, j;
+
+	sdr_set_field(host->base + MSDC_PATCH_BIT, MSDC_INT_DAT_LATCH_CK_SEL,
+		      host->latch_ck);
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+	for (i = 0 ; i < PAD_DELAY_MAX; i++) {
+		if (host->top_base != NULL) {
+			sdr_set_field(host->top_base + EMMC_TOP_CMD,
+				      PAD_CMD_RXDLY, i);
+			sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
+				      PAD_DAT_RD_RXDLY, i);
+		} else {
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_CMDRDLY, i);
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_DATRRDLY, i);
+		}
+		/*
+		 * Using the same parameters, it may sometimes pass the test,
+		 * but sometimes it may fail. To make sure the parameters are
+		 * more stable, we test each set of parameters 3 times.
+		 */
+		for (j = 0; j < 3; j++) {
+			err = mmc_send_tuning(mmc, opcode, NULL);
+			if (!err) {
+				rise_delay |= (1 << i);
+			} else {
+				rise_delay &= ~(1 << i);
+				break;
+			}
+		}
+	}
+	final_rise_delay = get_best_delay(host, rise_delay);
+	/* if rising edge has enough margin, then do not scan falling edge */
+	if (final_rise_delay.maxlen >= 12 ||
+	    (final_rise_delay.start == 0 && final_rise_delay.maxlen >= 4))
+		goto skip_fall;
+
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+	for (i = 0; i < PAD_DELAY_MAX; i++) {
+		if (host->top_base != NULL) {
+			sdr_set_field(host->top_base + EMMC_TOP_CMD,
+				      PAD_CMD_RXDLY, i);
+			sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
+				      PAD_DAT_RD_RXDLY, i);
+		} else {
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_CMDRDLY, i);
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_DATRRDLY, i);
+		}
+
+		for (j = 0; j < 3; j++) {
+			err = mmc_send_tuning(mmc, opcode, NULL);
+			if (!err) {
+				fall_delay |= (1 << i);
+			} else {
+				fall_delay &= ~(1 << i);
+				break;
+			}
+		}
+	}
+	final_fall_delay = get_best_delay(host, fall_delay);
+
+skip_fall:
+	final_maxlen = max(final_rise_delay.maxlen, final_fall_delay.maxlen);
+	if (final_fall_delay.maxlen >= 12 && final_fall_delay.start < 4)
+		final_maxlen = final_fall_delay.maxlen;
+	if (final_maxlen == final_rise_delay.maxlen) {
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+		if (host->top_base != NULL) {
+			sdr_set_field(host->top_base + EMMC_TOP_CMD,
+				      PAD_CMD_RXDLY,
+				      final_rise_delay.final_phase);
+			sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
+				      PAD_DAT_RD_RXDLY,
+				      final_rise_delay.final_phase);
+		} else {
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_CMDRDLY,
+				      final_rise_delay.final_phase);
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_DATRRDLY,
+				      final_rise_delay.final_phase);
+		}
+		final_delay = final_rise_delay.final_phase;
+	} else {
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+		if (host->top_base != NULL) {
+			sdr_set_field(host->top_base + EMMC_TOP_CMD,
+				      PAD_CMD_RXDLY,
+				      final_fall_delay.final_phase);
+			sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
+				      PAD_DAT_RD_RXDLY,
+				      final_fall_delay.final_phase);
+		} else {
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_CMDRDLY,
+				      final_fall_delay.final_phase);
+			sdr_set_field(host->base + tune_reg,
+				      MSDC_PAD_TUNE_DATRRDLY,
+				      final_fall_delay.final_phase);
+		}
+		final_delay = final_fall_delay.final_phase;
+	}
+
+	dev_info(host->dev, "Final cmd/data pad delay: %x\n", final_delay);
+	return final_delay == 0xff ? -EIO : 0;
+}
+
 static int msdc_tune_response(struct mmc_host *mmc, u32 opcode)
 {
 	struct msdc_host *host = mmc_priv(mmc);
@@ -1729,7 +1867,7 @@ skip_fall:
 	if (final_maxlen == final_rise_delay.maxlen) {
 		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
 		if (host->top_base != NULL)
-			sdr_set_field(host->base + EMMC_TOP_CMD, PAD_CMD_RXDLY,
+			sdr_set_field(host->top_base + EMMC_TOP_CMD, PAD_CMD_RXDLY,
 				      final_rise_delay.final_phase);
 		else
 			sdr_set_field(host->base + tune_reg,
@@ -1739,7 +1877,7 @@ skip_fall:
 	} else {
 		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
 		if (host->top_base != NULL)
-			sdr_set_field(host->base + EMMC_TOP_CMD, PAD_CMD_RXDLY,
+			sdr_set_field(host->top_base + EMMC_TOP_CMD, PAD_CMD_RXDLY,
 				      final_fall_delay.final_phase);
 		else
 			sdr_set_field(host->base + tune_reg,
@@ -1757,12 +1895,12 @@ skip_fall:
 		if (!cmd_err)
 			internal_delay |= (1 << i);
 	}
-	dev_dbg(host->dev, "Final internal delay: 0x%x\n", internal_delay);
+	dev_info(host->dev, "Final internal delay: 0x%x\n", internal_delay);
 	internal_delay_phase = get_best_delay(host, internal_delay);
 	sdr_set_field(host->base + tune_reg, MSDC_PAD_TUNE_CMDRRDLY,
 		      internal_delay_phase.final_phase);
 skip_internal:
-	dev_dbg(host->dev, "Final cmd pad delay: %x\n", final_delay);
+	dev_info(host->dev, "Final cmd pad delay: %x\n", final_delay);
 	return final_delay == 0xff ? -EIO : 0;
 }
 
@@ -1811,7 +1949,7 @@ static int hs400_tune_response(struct mmc_host *mmc, u32 opcode)
 		      final_cmd_delay.final_phase);
 	final_delay = final_cmd_delay.final_phase;
 
-	dev_dbg(host->dev, "Final cmd pad delay: %x\n", final_delay);
+	dev_info(host->dev, "Final cmd pad delay: %x\n", final_delay);
 	return final_delay == 0xff ? -EIO : 0;
 }
 
@@ -1848,7 +1986,7 @@ static int msdc_tune_data(struct mmc_host *mmc, u32 opcode)
 	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
 	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
 	for (i = 0; i < PAD_DELAY_MAX; i++) {
-		if (host->top_base)
+		if (host->top_base != NULL)
 			sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
 				      PAD_DAT_RD_RXDLY, i);
 		else
@@ -1865,7 +2003,7 @@ skip_fall:
 	if (final_maxlen == final_rise_delay.maxlen) {
 		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
 		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
-		if (host->top_base)
+		if (host->top_base != NULL)
 			sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
 				      PAD_DAT_RD_RXDLY,
 				      final_rise_delay.final_phase);
@@ -1877,7 +2015,7 @@ skip_fall:
 	} else {
 		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
 		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
-		if (host->top_base)
+		if (host->top_base != NULL)
 			sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
 				      PAD_DAT_RD_RXDLY,
 				      final_fall_delay.final_phase);
@@ -1888,7 +2026,7 @@ skip_fall:
 		final_delay = final_fall_delay.final_phase;
 	}
 
-	dev_dbg(host->dev, "Final data pad delay: %x\n", final_delay);
+	dev_info(host->dev, "Final data pad delay: %x\n", final_delay);
 	return final_delay == 0xff ? -EIO : 0;
 }
 
@@ -1898,19 +2036,37 @@ static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	int ret;
 	u32 tune_reg = host->dev_comp->pad_tune_reg;
 
-	if (host->hs400_mode &&
-	    host->dev_comp->hs400_tune)
-		ret = hs400_tune_response(mmc, opcode);
-	else
-		ret = msdc_tune_response(mmc, opcode);
-	if (ret == -EIO) {
-		dev_err(host->dev, "Tune response fail!\n");
-		return ret;
-	}
-	if (host->hs400_mode == false) {
-		ret = msdc_tune_data(mmc, opcode);
+	if (host->dev_comp->tune_resp_data_together) {
+		ret = msdc_tune_resp_data(mmc, opcode);
 		if (ret == -EIO)
-			dev_err(host->dev, "Tune data fail!\n");
+			dev_err(host->dev, "Tune cmd/data fail!\n");
+		if (host->hs400_mode) {
+			sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+			sdr_clr_bits(host->base + MSDC_IOCON,
+				     MSDC_IOCON_W_DSPL);
+			if (host->top_base != NULL)
+				sdr_set_field(host->top_base + EMMC_TOP_CONTROL,
+					      PAD_DAT_RD_RXDLY, 0);
+			else
+				sdr_set_field(host->base + tune_reg,
+					      MSDC_PAD_TUNE_DATRRDLY, 0);
+		}
+	} else {
+		if (host->hs400_mode &&
+		    host->dev_comp->hs400_tune)
+			ret = hs400_tune_response(mmc, opcode);
+		else
+			ret = msdc_tune_response(mmc, opcode);
+		if (ret == -EIO) {
+			dev_err(host->dev, "Tune response fail!\n");
+			return ret;
+		}
+		if (host->hs400_mode == false) {
+			ret = msdc_tune_data(mmc, opcode);
+			if (ret == -EIO)
+				dev_err(host->dev, "Tune data fail!\n");
+		}
+
 	}
 
 	host->saved_tune_para.iocon = readl(host->base + MSDC_IOCON);
