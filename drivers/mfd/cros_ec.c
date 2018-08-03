@@ -209,9 +209,9 @@ s64 cros_ec_get_time_ns(void)
 EXPORT_SYMBOL(cros_ec_get_time_ns);
 
 static irqreturn_t ec_irq_handler(int irq, void *data) {
-	struct cros_ec_device *ec_dev = data;
+// 	struct cros_ec_device *ec_dev = data;
 
-	ec_dev->last_event_time = cros_ec_get_time_ns();
+// 	ec_dev->last_event_time = cros_ec_get_time_ns();
 
 	return IRQ_WAKE_THREAD;
 }

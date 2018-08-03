@@ -25,6 +25,7 @@
 #include <linux/dmi.h>
 #include <linux/delay.h>
 #include <linux/io.h>
+#include <linux/interrupt.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/mfd/cros_ec_lpc_reg.h>
@@ -237,12 +238,17 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 {
 	struct cros_ec_device *ec_dev = data;
 
-	ec_dev->last_event_time = cros_ec_get_time_ns();
-
 	if (ec_dev->mkbp_event_supported &&
 	    cros_ec_get_next_event(ec_dev) > 0)
 		blocking_notifier_call_chain(&ec_dev->event_notifier,
 					     0, ec_dev);
+}
+
+static irqreturn_t cros_ec_lpc_sync_irq_handler(int dummy, void *data)
+{
+	struct cros_ec_device *ec_dev = data;
+	ec_dev->last_event_time = cros_ec_get_time_ns();
+	return IRQ_HANDLED;
 }
 
 static int cros_ec_lpc_probe(struct platform_device *pdev)
@@ -252,7 +258,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	acpi_status status;
 	struct cros_ec_device *ec_dev;
 	u8 buf[2];
-	int ret;
+	int irq, ret;
 
 	if (!devm_request_region(dev, EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE,
 				 dev_name(dev))) {
@@ -290,6 +296,18 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	ec_dev->din_size = sizeof(struct ec_host_response) +
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct ec_host_request);
+
+	irq = platform_get_irq(pdev, 0);
+	if (irq > 0) {
+		ret = devm_request_irq(dev, irq, cros_ec_lpc_sync_irq_handler,
+				       IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+				       dev->driver->name, ec_dev);
+		if (ret < 0) {
+			dev_err(dev, "failed to probe irq %d\n", irq);
+			return ret;
+		}
+		dev_info(dev, "Registered sync irq %d\n", irq);
+	}
 
 	ret = cros_ec_register(ec_dev);
 	if (ret) {
