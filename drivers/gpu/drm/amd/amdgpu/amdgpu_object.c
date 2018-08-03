@@ -706,11 +706,14 @@ int amdgpu_bo_pin_restricted(struct amdgpu_bo *bo, u32 domain,
 		else
 			return -EINVAL;
 	}
+<<<<<<< HEAD   (6f730c FROMGIT: drm/ttm: fix missed conversion of set_pages_array_u)
 
 	/* This assumes only APU display buffers are pinned with (VRAM|GTT).
 	 * See function amdgpu_display_supported_domains()
 	 */
 	domain = amdgpu_bo_get_preferred_pin_domain(adev, domain);
+=======
+>>>>>>> BRANCH (deaacd Linux 4.14.60)
 
 	if (bo->pin_count) {
 		uint32_t mem_type = bo->tbo.mem.mem_type;

@@ -32,7 +32,11 @@ static void of_get_regulation_constraints(struct device_node *np,
 	struct regulator_state *suspend_state;
 	struct device_node *suspend_np;
 	unsigned int mode;
+<<<<<<< HEAD   (6f730c FROMGIT: drm/ttm: fix missed conversion of set_pages_array_u)
 	int ret, i, len;
+=======
+	int ret, i;
+>>>>>>> BRANCH (deaacd Linux 4.14.60)
 	u32 pval;
 
 	constraints->name = of_get_property(np, "regulator-name", NULL);
