@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb285eed_5d952444",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1297271
+      },
+      "writtenOn": "2018-08-04T08:32:57Z",
+      "side": 1,
+      "message": "added",
+      "parentUuid": "3aba4c21_eb66bebe",
+      "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aa4130f_62b49e4a",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc82fb0b_c81a582c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1297271
+      },
+      "writtenOn": "2018-08-04T08:32:57Z",
+      "side": 1,
+      "message": "buf_len_sz_y  and buf_len_sz_c are the size used to store y plane and cbcr plane ufo info,they come from user space when parse sequence.They are a value when ufo mode on, or zero when ufo mode off.\n\nAdd here to avoid playing show garbage.",
+      "parentUuid": "3aa4130f_62b49e4a",
+      "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "80f706f3_2461f60e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1297271
+      },
+      "writtenOn": "2018-08-04T08:32:57Z",
+      "side": 1,
+      "message": "From vp9 Specification,a decoder maintains 8 frame buffers, so this index is compare with VP9_MAX_FRM_BUF_NUM(9).",
+      "parentUuid": "4d59ff67_3c8ce425",
+      "range": {
+        "startLine": 926,
+        "startChar": 35,
+        "endLine": 927,
+        "endChar": 24
+      },
+      "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9d2f6d2_96bace4c",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 2
@@ -79,6 +139,30 @@
       "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72337c8c_ee722392",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1297271
+      },
+      "writtenOn": "2018-08-04T08:32:57Z",
+      "side": 1,
+      "message": "this argument is validated before,refer to \"validate_vsi_array_indexes\" function,it will return error if frm_to_show_idx is invalid.",
+      "parentUuid": "b9d2f6d2_96bace4c",
+      "range": {
+        "startLine": 933,
+        "startChar": 10,
+        "endLine": 933,
+        "endChar": 25
+      },
+      "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
