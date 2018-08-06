@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "c0c41366_568f81f8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-06T09:30:19Z",
+      "side": 1,
+      "message": "Wait, then aren\u0027t we letting the userspace decide arbitrarily on how much bytes we copy here, potentially overflowing the buffer? How is this value validated?",
+      "parentUuid": "dc82fb0b_c81a582c",
+      "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d59ff67_3c8ce425",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 2
@@ -119,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "b3753bb9_d7967096",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-06T09:30:19Z",
+      "side": 1,
+      "message": "validate_vsi_array_indexes() returns an error if (vsi-\u003efrm_to_show_idx \u003e\u003d VP9_MAX_FRM_BUF_NUM). How is it possible for this condition to be true here?",
+      "parentUuid": "80f706f3_2461f60e",
+      "range": {
+        "startLine": 926,
+        "startChar": 35,
+        "endLine": 927,
+        "endChar": 24
+      },
+      "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9d2f6d2_96bace4c",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 2
@@ -154,6 +196,30 @@
       "side": 1,
       "message": "this argument is validated before,refer to \"validate_vsi_array_indexes\" function,it will return error if frm_to_show_idx is invalid.",
       "parentUuid": "b9d2f6d2_96bace4c",
+      "range": {
+        "startLine": 933,
+        "startChar": 10,
+        "endLine": 933,
+        "endChar": 25
+      },
+      "revId": "248093c5db46db65c411ceb58ff254ee0217004c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e8c4ab0_99a51249",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-06T09:30:19Z",
+      "side": 1,
+      "message": "Thanks for pointing to it. I checked the code and the function returns an error if (vsi-\u003efrm_to_show_idx \u003e\u003d VP9_MAX_FRM_BUF_NUM). In this case, how is it possible to enter this block?",
+      "parentUuid": "72337c8c_ee722392",
       "range": {
         "startLine": 933,
         "startChar": 10,
