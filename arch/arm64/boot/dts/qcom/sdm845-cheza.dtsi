@@ -46,6 +46,8 @@
 		vin-supply = <&ppvar_sys>;
 	};
 
+	pp3500_a_alc5662:
+	pp3500_a: /* Enabled by EC "en_pp3300_a" */
 	pp3500_a_vbob: pp3500-a-vbob-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "vreg_bob";
@@ -388,6 +390,7 @@
 				 RPMH_REGULATOR_MODE_HPM>;
 		};
 
+		pp1800_a_alc5662:
 		src_pp1800_l14a: ldo14 {
 			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <1880000>;
@@ -395,10 +398,7 @@
 				<RPMH_REGULATOR_MODE_HPM>;
 			regulator-allow-set-load;
 			regulator-allowed-modes =
-				<RPMH_REGULATOR_MODE_LPM
-				 RPMH_REGULATOR_MODE_HPM>;
-			regulator-always-on;
-			regulator-boot-on;
+				<RPMH_REGULATOR_MODE_HPM>;
 		};
 
 		src_pp1800_l15a: ldo15 {
@@ -719,6 +719,8 @@ amp_i2c: &i2c12 {
 			interrupt-parent = <&tlmm>;
 			interrupts = <117 IRQ_TYPE_EDGE_BOTH>;
 			#sound-dai-cells = <1>;
+			avdd-supply = <&pp1800_a_alc5662>;
+			cpvdd-supply = <&pp3500_a_alc5662>;
 		};
 	};
 
