@@ -100,19 +100,6 @@
 		regulator-boot-on;
 	};
 
-	hack-deassert-amp-reset-l {
-		compatible = "regulator-fixed";
-		regulator-name = "hack-deassert-amp-reset-";
-		pinctrl-names = "default";
-		pinctrl-0 = <&amp_reset_l>;
-
-		enable-active-high;
-		gpio = <&tlmm 75 GPIO_ACTIVE_HIGH>;
-
-		regulator-always-on;
-		regulator-boot-on;
-	};
-
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
 
 	edp_panel_bias: regulator-edp-panel-bias {
@@ -706,6 +693,7 @@ amp_i2c: &i2c12 {
 			interleave-mode = <1>;
 			reg = <0x39>;
 			#sound-dai-cells = <1>;
+			reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
 		};
 
 		/*
@@ -719,6 +707,7 @@ amp_i2c: &i2c12 {
 			interleave-mode = <1>;
 			reg = <0x3a>;
 			#sound-dai-cells = <1>;
+			reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
 		};
 
 		/*
