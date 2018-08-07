@@ -221,12 +221,12 @@ static void set_acp_sysmem_dma_descriptors(void __iomem *acp_mmio,
 			(pte_offset * SZ_4K) + (i * (size / 2));
 			switch (asic_type) {
 			case CHIP_STONEY:
-				dmadscr[i].xfer_val |=
+				dmadscr[i].xfer_val |= BIT(22) |
 				(ACP_DMA_ATTR_SHARED_MEM_TO_DAGB_GARLIC << 16) |
 				(size / 2);
 				break;
 			default:
-				dmadscr[i].xfer_val |=
+				dmadscr[i].xfer_val |= BIT(22) |
 				(ACP_DMA_ATTR_SHAREDMEM_TO_DAGB_ONION << 16) |
 				(size / 2);
 			}
@@ -418,7 +418,9 @@ static void acp_dma_start(void __iomem *acp_mmio, u16 ch_num, bool is_circular)
 	switch (ch_num) {
 	case ACP_TO_I2S_DMA_CH_NUM:
 	case I2S_TO_ACP_DMA_CH_NUM:
+	case ACP_TO_SYSRAM_CH_NUM:
 	case ACP_TO_I2S_DMA_BT_INSTANCE_CH_NUM:
+	case ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM:
 	case I2S_TO_ACP_DMA_BT_INSTANCE_CH_NUM:
 		dma_ctrl |= ACP_DMA_CNTL_0__DMAChIOCEn_MASK;
 		break;
@@ -672,6 +674,46 @@ static int acp_deinit(void __iomem *acp_mmio)
 	return 0;
 }
 
+/*
+ * Apply a DC-blocking filter to captured data.
+ * This filter is applied to an entire period of data on the first call to the
+ * pointer() callback after the interrupt
+ */
+static void acp_dma_dcblock(struct snd_pcm_substream *substream, bool start)
+{
+	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct audio_substream_data *rtd = runtime->private_data;
+	s16 *data = (s16 *)runtime->dma_area;
+	size_t period_samples = runtime->period_size * runtime->channels;
+	snd_pcm_uframes_t offset = (start) ? 0 : period_samples;
+	snd_pcm_uframes_t i;
+	size_t j;
+	s16 x_prev[2], y_prev[2];
+	const int R_num = (0.995 * (1 << 16));
+
+	for (j = 0; j < runtime->channels; j++) {
+		x_prev[j] = rtd->x_prev[j];
+		y_prev[j] = rtd->y_prev[j];
+	}
+
+	for (i = 0; i < runtime->period_size; i++) {
+		for (j = 0; j < runtime->channels; j++) {
+			size_t idx = offset + i * runtime->channels + j;
+
+			s16 x = data[idx];
+			data[idx] -= x_prev[j];
+			data[idx] += ((y_prev[j] * R_num + (1 << 15))) >> 16;
+			y_prev[j] = data[idx];
+			x_prev[j] = x;
+		}
+	}
+
+	for (j = 0; j < runtime->channels; j++) {
+		rtd->x_prev[j] = x_prev[j];
+		rtd->y_prev[j] = y_prev[j];
+	}
+}
+
 /* ACP DMA irq handler routine for playback, capture usecases */
 static irqreturn_t dma_irq_handler(int irq, void *arg)
 {
@@ -716,8 +758,18 @@ static irqreturn_t dma_irq_handler(int irq, void *arg)
 				       1, 0);
 		acp_dma_start(acp_mmio, ACP_TO_SYSRAM_CH_NUM, false);
 
-		snd_pcm_period_elapsed(irq_data->capture_i2ssp_stream);
 		acp_reg_write((intr_flag & BIT(I2S_TO_ACP_DMA_CH_NUM)) << 16,
+			      acp_mmio, mmACP_EXTERNAL_INTR_STAT);
+	}
+
+	if ((intr_flag & BIT(ACP_TO_SYSRAM_CH_NUM)) != 0) {
+		valid_irq = true;
+		dscr_idx = acp_reg_read(acp_mmio, mmACP_DMA_CUR_DSCR_15);
+		acp_dma_dcblock(irq_data->capture_i2ssp_stream,
+				dscr_idx == CAPTURE_START_DMA_DESCR_CH14);
+
+		snd_pcm_period_elapsed(irq_data->capture_i2ssp_stream);
+		acp_reg_write((intr_flag & BIT(ACP_TO_SYSRAM_CH_NUM)) << 16,
 			      acp_mmio, mmACP_EXTERNAL_INTR_STAT);
 	}
 
@@ -734,9 +786,19 @@ static irqreturn_t dma_irq_handler(int irq, void *arg)
 		acp_dma_start(acp_mmio, ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM,
 			      false);
 
-		snd_pcm_period_elapsed(irq_data->capture_i2sbt_stream);
 		acp_reg_write((intr_flag &
 			      BIT(I2S_TO_ACP_DMA_BT_INSTANCE_CH_NUM)) << 16,
+			      acp_mmio, mmACP_EXTERNAL_INTR_STAT);
+	}
+
+	if ((intr_flag & BIT(ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM)) != 0) {
+		valid_irq = true;
+		dscr_idx = acp_reg_read(acp_mmio, mmACP_DMA_CUR_DSCR_11);
+		acp_dma_dcblock(irq_data->capture_i2sbt_stream,
+				dscr_idx == CAPTURE_START_DMA_DESCR_CH10);
+
+		snd_pcm_period_elapsed(irq_data->capture_i2sbt_stream);
+		acp_reg_write((intr_flag & BIT(ACP_TO_SYSRAM_BT_INSTANCE_CH_NUM)) << 16,
 			      acp_mmio, mmACP_EXTERNAL_INTR_STAT);
 	}
 

@@ -142,6 +142,8 @@ struct audio_substream_data {
 	uint64_t size;
 	u64 bytescount;
 	void __iomem *acp_mmio;
+	s16 x_prev[2];
+	s16 y_prev[2];
 };
 
 struct audio_drv_data {
