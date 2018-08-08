@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5015117d_54750e68",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-08T19:19:40Z",
+      "side": 1,
+      "message": "Yeah, your format is better, but it causes an avoidable merge conflict with the upstream patch.",
+      "range": {
+        "startLine": 2226,
+        "startChar": 0,
+        "endLine": 2226,
+        "endChar": 43
+      },
+      "revId": "0c192b5de617277d31ebb16ca171ee794169667f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
