@@ -117,6 +117,8 @@
 			next-level-cache = <&L2_0>;
 			qcom,freq-domain = <&freq_domain_table0>;
 			#cooling-cells = <2>; /* min followed by max */
+			capacity-dmips-mhz = <512>;
+			sched-energy-costs = <&SDM845_CPU_COST_0 &SDM845_CLUSTER_COST_0>;
 
 			L2_0: l2-cache {
 				compatible = "cache";
@@ -146,6 +148,8 @@
 			efficiency = <1024>;
 			next-level-cache = <&L2_100>;
 			qcom,freq-domain = <&freq_domain_table0>;
+			capacity-dmips-mhz = <512>;
+			sched-energy-costs = <&SDM845_CPU_COST_0 &SDM845_CLUSTER_COST_0>;
 
 			L2_100: l2-cache {
 				compatible = "cache";
@@ -171,6 +175,8 @@
 			efficiency = <1024>;
 			next-level-cache = <&L2_200>;
 			qcom,freq-domain = <&freq_domain_table0>;
+			capacity-dmips-mhz = <512>;
+			sched-energy-costs = <&SDM845_CPU_COST_0 &SDM845_CLUSTER_COST_0>;
 
 			L2_200: l2-cache {
 				compatible = "cache";
@@ -196,6 +202,8 @@
 			efficiency = <1024>;
 			next-level-cache = <&L2_300>;
 			qcom,freq-domain = <&freq_domain_table0>;
+			capacity-dmips-mhz = <512>;
+			sched-energy-costs = <&SDM845_CPU_COST_0 &SDM845_CLUSTER_COST_0>;
 
 			L2_300: l2-cache {
 				compatible = "cache";
@@ -221,6 +229,8 @@
 			next-level-cache = <&L2_400>;
 			qcom,freq-domain = <&freq_domain_table1>;
 			#cooling-cells = <2>; /* min followed by max */
+			capacity-dmips-mhz = <1024>;
+			sched-energy-costs = <&SDM845_CPU_COST_1 &SDM845_CLUSTER_COST_1>;
 
 			L2_400: l2-cache {
 				compatible = "cache";
@@ -246,6 +256,8 @@
 			efficiency = <1740>;
 			next-level-cache = <&L2_500>;
 			qcom,freq-domain = <&freq_domain_table1>;
+			capacity-dmips-mhz = <1024>;
+			sched-energy-costs = <&SDM845_CPU_COST_1 &SDM845_CLUSTER_COST_1>;
 
 			L2_500: l2-cache {
 				compatible = "cache";
@@ -271,6 +283,8 @@
 			efficiency = <1740>;
 			next-level-cache = <&L2_600>;
 			qcom,freq-domain = <&freq_domain_table1>;
+			capacity-dmips-mhz = <1024>;
+			sched-energy-costs = <&SDM845_CPU_COST_1 &SDM845_CLUSTER_COST_1>;
 
 			L2_600: l2-cache {
 				compatible = "cache";
@@ -296,6 +310,8 @@
 			efficiency = <1740>;
 			next-level-cache = <&L2_700>;
 			qcom,freq-domain = <&freq_domain_table1>;
+			capacity-dmips-mhz = <1024>;
+			sched-energy-costs = <&SDM845_CPU_COST_1 &SDM845_CLUSTER_COST_1>;
 
 			L2_700: l2-cache {
 				compatible = "cache";
@@ -311,6 +327,122 @@
 				compatible = "cache";
 				qcom,dump-size = <0x12000>;
 			};
+		};
+
+		cpu-map {
+			cluster0 {
+				core0 {
+					cpu = <&CPU0>;
+				};
+
+				core1 {
+					cpu = <&CPU1>;
+				};
+
+				core2 {
+					cpu = <&CPU2>;
+				};
+
+				core3 {
+					cpu = <&CPU3>;
+				};
+			};
+
+			cluster1 {
+				core0 {
+					cpu = <&CPU4>;
+				};
+
+				core1 {
+					cpu = <&CPU5>;
+				};
+
+				core2 {
+					cpu = <&CPU6>;
+				};
+
+				core3 {
+					cpu = <&CPU7>;
+				};
+			};
+		};
+	};
+
+	energy-costs {
+		SDM845_CPU_COST_0: sdm845-core-cost0 {
+			busy-cost-data = <
+				126    29	/*  408M */
+				186    43	/*  600M */
+				254    62	/*  816M */
+				314    84	/* 1008M */
+				374    119	/* 1200M */
+				442    177	/* 1416M */
+				472    215	/* 1512M */
+			>;
+			idle-cost-data = <
+				4
+				4
+				0
+				0
+			>;
+		};
+
+		SDM845_CPU_COST_1: sdm845-core-cost1 {
+			busy-cost-data = <
+				207   165	/*  408MHz */
+				303   232	/*  600MHz */
+				418   325	/*  816MHz */
+				506   416	/* 1008MHz */
+				604   548	/* 1200MHz */
+				710   759	/* 1416MHz */
+				805   1012	/* 1608MHz */
+				904   1385	/* 1800MHz */
+				1024  1893	/* 2016MHz */
+			>;
+			idle-cost-data = <
+				24
+				24
+				0
+				0
+			>;
+		};
+
+		SDM845_CLUSTER_COST_0: sdm845-cluster-cost0 {
+			busy-cost-data = <
+				126    6	/*  408M */
+				186    8	/*  600M */
+				254    11	/*  816M */
+				314    19	/* 1008M */
+				374    24	/* 1200M */
+				442    49	/* 1416M */
+				472    56	/* 1512M */
+			>;
+			idle-cost-data = <
+				7
+				7
+				6
+				0
+			>;
+		};
+
+		SDM845_CLUSTER_COST_1: sdm845-cluster-cost1 {
+			busy-cost-data = <
+				207   7		/*  408MHz */
+				303   11	/*  600MHz */
+				418   22	/*  816MHz */
+				506   27	/* 1008MHz */
+				604   30	/* 1200MHz */
+				710   49	/* 1416MHz */
+				805   56	/* 1608MHz */
+				904   63	/* 1800MHz */
+				1024  78	/* 2016MHz */
+			>;
+			idle-cost-data = <
+				10
+				10
+				9
+				0
+			>;
 		};
 	};
 
