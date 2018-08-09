@@ -3514,6 +3514,13 @@ static int rt5663_i2c_probe(struct i2c_client *i2c,
 
 	dev_err(&i2c->dev, "@@ start enable supplies: %d\n", ret);
 
+	/* Set load for regulator. */
+	for (i = 0; i < ARRAY_SIZE(rt5663->supplies); i++) {
+		ret = regulator_set_load(rt5663->supplies[i].consumer, 500000);
+		dev_err(&i2c->dev, "Regulator %s set optimum mode , ret[%d]\n",
+				rt5663->supplies[i].supply, ret);
+	}
+
 	ret = regulator_bulk_enable(ARRAY_SIZE(rt5663->supplies),
 				    rt5663->supplies);
 
