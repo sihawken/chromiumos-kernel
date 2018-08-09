@@ -200,6 +200,9 @@ static int sdm845_snd_startup(struct snd_pcm_substream *substream)
 	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 
+	int j;
+	int ret;
+
 	switch (cpu_dai->id) {
 	case PRIMARY_MI2S_RX:
 	case PRIMARY_MI2S_TX:
@@ -223,8 +226,28 @@ static int sdm845_snd_startup(struct snd_pcm_substream *substream)
 				Q6AFE_LPASS_CLK_ID_QUAD_TDM_IBIT,
 				DEFAULT_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
 		}
-		codec_dai_fmt |= SND_SOC_DAIFMT_LEFT_J;
-		snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
+
+		codec_dai_fmt |= SND_SOC_DAIFMT_DSP_B;
+
+		for (j = 0; j < rtd->num_codecs; j++) {
+			codec_dai = rtd->codec_dais[j];
+
+			if (!strcmp(codec_dai->component->name, MAXIM_LEFT_DEV_NAME)) {
+				ret = snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
+				if (ret < 0) {
+					dev_err(rtd->dev, "Left TDM fmt err:%d\n", ret);
+					return ret;
+				}
+			}
+
+			if (!strcmp(codec_dai->component->name, MAXIM_RIGHT_DEV_NAME)) {
+				ret = snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
+				if (ret < 0) {
+					dev_err(rtd->dev, "Right TDM slot err:%d\n", ret);
+					return ret;
+				}
+			}
+		}
 		break;
 
 	default:
