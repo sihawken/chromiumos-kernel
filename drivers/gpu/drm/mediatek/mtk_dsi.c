@@ -136,7 +136,7 @@
 #define FORCE_COMMIT		BIT(0)
 #define BYPASS_SHADOW		BIT(1)
 
-#define DSI_CMDQ0		0x180
+#define DSI_CMDQ0		0x200U
 #define CONFIG				(0xff << 0)
 #define SHORT_PACKET			0
 #define LONG_PACKET			2
@@ -451,7 +451,7 @@ static void mtk_dsi_ps_control(struct mtk_dsi *dsi)
 	}
 
 	tmp_reg += dsi->vm.hactive * dsi_tmp_buf_bpp & DSI_PS_WC;
-	writel(tmp_reg, dsi->regs + DSI_PSCTRL);
+	writel(tmp_reg | (0xb << 26), dsi->regs + DSI_PSCTRL);
 }
 
 static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
