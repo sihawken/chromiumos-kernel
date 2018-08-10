@@ -340,6 +340,7 @@ static int max98927_dai_hw_params(struct snd_pcm_substream *substream,
 
 	max98927->ch_size = snd_pcm_format_width(params_format(params));
 
+	dev_err(component->dev, "@@ %s: set 0x%x to 0x20\n", __func__, chan_sz);
 	regmap_update_bits(max98927->regmap,
 		MAX98927_R0020_PCM_MODE_CFG,
 		MAX98927_PCM_MODE_CFG_CHANSZ_MASK, chan_sz);
@@ -441,6 +442,7 @@ static int max98927_dai_tdm_slot(struct snd_soc_dai *dai,
 		chan_sz = MAX98927_PCM_MODE_CFG_CHANSZ_24;
 		break;
 	case 32:
+		dev_err(component->dev, "@@ %s: slot width is 32\n", __func__);
 		chan_sz = MAX98927_PCM_MODE_CFG_CHANSZ_32;
 		break;
 	default:
@@ -449,6 +451,8 @@ static int max98927_dai_tdm_slot(struct snd_soc_dai *dai,
 		return -EINVAL;
 	}
 
+
+	dev_err(component->dev, "@@ %s: set 0x%x to 0x20\n", __func__, chan_sz);
 	regmap_update_bits(max98927->regmap,
 		MAX98927_R0020_PCM_MODE_CFG,
 		MAX98927_PCM_MODE_CFG_CHANSZ_MASK, chan_sz);
