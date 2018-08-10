@@ -136,7 +136,7 @@
 #define FORCE_COMMIT		BIT(0)
 #define BYPASS_SHADOW		BIT(1)
 
-#define DSI_CMDQ0		0x180
+#define DSI_CMDQ0		0x200U
 #define CONFIG				(0xff << 0)
 #define SHORT_PACKET			0
 #define LONG_PACKET			2
@@ -209,6 +209,7 @@ struct mtk_dsi {
 	wait_queue_head_t irq_wait_queue;
 };
 
+extern void __iomem *ext_config_regs;
 static inline struct mtk_dsi *encoder_to_dsi(struct drm_encoder *e)
 {
 	return container_of(e, struct mtk_dsi, encoder);
@@ -451,7 +452,7 @@ static void mtk_dsi_ps_control(struct mtk_dsi *dsi)
 	}
 
 	tmp_reg += dsi->vm.hactive * dsi_tmp_buf_bpp & DSI_PS_WC;
-	writel(tmp_reg, dsi->regs + DSI_PSCTRL);
+	writel(tmp_reg | (0xb << 26), dsi->regs + DSI_PSCTRL);
 }
 
 static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
@@ -1219,6 +1220,9 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to initialize component: %d\n", ret);
 		goto err_unregister_host;
 	}
+
+	writel(0xfdffffff, ext_config_regs + 0x140);
+	writel(0xffffffff, ext_config_regs + 0x140);
 
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0) {
