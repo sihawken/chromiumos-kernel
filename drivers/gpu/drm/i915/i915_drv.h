@@ -2324,6 +2324,8 @@ struct drm_i915_private {
 	unsigned int hpll_freq;
 	unsigned int czclk_freq;
 	u32 get_put_refcount;
+	/* protect get_put_refcount */
+	struct mutex cdclk_mutex;
 
 	struct {
 		/*
