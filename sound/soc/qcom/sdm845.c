@@ -20,7 +20,7 @@
 
 #define DEFAULT_SAMPLE_RATE_48K		48000
 #define DEFAULT_MCLK_RATE		24576000
-#define DEFAULT_BCLK_RATE		12288000
+#define DEFAULT_BCLK_RATE		6144000
 #define MAXIM_LEFT_DEV_NAME             "max98927.12-003a"
 #define MAXIM_RIGHT_DEV_NAME            "max98927.12-0039"
 
@@ -44,7 +44,7 @@ static int sdm845_tdm_snd_hw_params(struct snd_pcm_substream *substream,
 
 	switch (params_format(params)) {
 	case SNDRV_PCM_FORMAT_S16_LE:
-		slot_width = 32;
+		slot_width = 16;
 		break;
 	default:
 		dev_err(rtd->dev, "%s: invalid param format 0x%x\n",
