@@ -91,6 +91,7 @@ struct mtk_ddp_comp_funcs {
 struct mtk_ddp_comp {
 	struct clk *clk;
 	void __iomem *regs;
+        unsigned int regs_base;
 	int irq;
 	struct device *larb_dev;
 	enum mtk_ddp_comp_id id;
