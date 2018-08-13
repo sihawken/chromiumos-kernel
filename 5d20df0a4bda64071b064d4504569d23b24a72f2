@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac912680_ab26e539",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-08-13T17:29:41Z",
+      "side": 1,
+      "message": "My bad, I didn\u0027t want other people getting confused like I did - my normal reaction is just assume it was a spurious file I added when it shows up in `ls` and do a `rm ,`\nexcept it in this case, git status complained about deleting the file and took me a few seconds to confirm that a commit that was not mine had added it.",
+      "parentUuid": "18de1e85_cdbaf94d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "5d20df0a4bda64071b064d4504569d23b24a72f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8706f978_82687447",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-13T16:09:34Z",
       "side": 1,
       "message": "This appears to be the wrong format and you\u0027re also missing a TEST\u003d.  As far as I can tell the \"Bug:\" syntax is only supposed to be for Android-related projects...",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "5d20df0a4bda64071b064d4504569d23b24a72f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c7c4e7_221d1c78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2018-08-13T17:29:41Z",
+      "side": 1,
+      "message": "My bad, I didn\u0027t check default Gerrit revert settings. \nLooking at \"Revert\" revert commit messages going back to July, they all have this issue:\nhttps://chromium-review.googlesource.com/q/%2522Revert%2522+status:merged,1000\ne.g. https://chromium-review.googlesource.com/c/chromiumos/third_party/autotest/+/1126419\n\nFiled crbug.com/873707",
+      "parentUuid": "8706f978_82687447",
       "range": {
         "startLine": 45,
         "startChar": 0,
