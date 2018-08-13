@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "140685f3_81f4652b",
+        "filename": "net/mac80211-4.2/sta_info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2018-08-13T21:53:20Z",
+      "side": 1,
+      "message": "It\u0027s better to rename it to something like set_set_bc_mc_burst_size().",
+      "revId": "ebc0790d13d25a6f6ca4eb7a93c6662a2b7c1e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
