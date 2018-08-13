@@ -43,6 +43,101 @@
 #include <linux/platform_data/i2c-designware.h>
 #include "i2c-designware-core.h"
 
+/* MOVE TO i2c-designware-core.h */
+#if 1
+u32 dw_readl(struct dw_i2c_dev *dev, int offset);
+void dw_writel(struct dw_i2c_dev *dev, u32 b, int offset);
+
+#define DW_IC_SS_SCL_HCNT       0x14
+#define DW_IC_SS_SCL_LCNT       0x18
+#define DW_IC_FS_SCL_HCNT       0x1c
+#define DW_IC_FS_SCL_LCNT       0x20
+#define DW_IC_FP_SCL_HCNT       DW_IC_FS_SCL_HCNT+1
+#define DW_IC_FP_SCL_LCNT       DW_IC_FS_SCL_LCNT+1
+#define DW_IC_HS_SCL_HCNT       DW_IC_FS_SCL_HCNT+2
+#define DW_IC_HS_SCL_LCNT       DW_IC_FS_SCL_LCNT+2
+
+#define DW_IC_SDA_HOLD          0x7c
+
+#endif
+
+#define DW_I2C_ATTR(_name) \
+static ssize_t dw_i2c_show_##_name(struct device *dev, \
+				struct device_attribute *attr, char *buf) { \
+	struct platform_device *pdev = to_platform_device(dev); \
+	struct dw_i2c_dev *idev = platform_get_drvdata(pdev); \
+	u32 val = dw_readl(idev, DW_IC_##_name); \
+	/* compiler will hardcode the right one */ \
+	switch(DW_IC_##_name) { \
+	case DW_IC_SS_SCL_HCNT: val = dw_readl(idev, DW_IC_SS_SCL_LCNT); break; \
+	case DW_IC_SS_SCL_LCNT: val = dw_readl(idev, DW_IC_SS_SCL_LCNT); break; \
+\
+	case DW_IC_FS_SCL_HCNT: val = dw_readl(idev, DW_IC_FS_SCL_HCNT); break; \
+	case DW_IC_FS_SCL_LCNT: val = dw_readl(idev, DW_IC_FS_SCL_LCNT); break; \
+\
+	case DW_IC_FP_SCL_HCNT: val = dw_readl(idev, DW_IC_FS_SCL_HCNT); break; \
+	case DW_IC_FP_SCL_LCNT: val = dw_readl(idev, DW_IC_FS_SCL_LCNT); break; \
+\
+	case DW_IC_HS_SCL_HCNT: val = dw_readl(idev, DW_IC_FS_SCL_HCNT); break; \
+	case DW_IC_HS_SCL_LCNT: val = dw_readl(idev, DW_IC_FS_SCL_LCNT); break; \
+\
+	case DW_IC_SDA_HOLD: dw_readl(idev, DW_IC_SDA_HOLD); break; \
+	} \
+	i2c_dw_disable(idev); \
+	return sprintf(buf, "0x%02x\n", val); \
+} \
+static ssize_t dw_i2c_store_##_name(struct device *dev, \
+				struct device_attribute *attr, \
+				const char *buf, size_t count) { \
+	struct platform_device *pdev = to_platform_device(dev); \
+	struct dw_i2c_dev *idev = platform_get_drvdata(pdev); \
+	u32 val; \
+	int res = kstrtou32(buf, 10, &val); \
+        if (res < 1) { \
+		dev_err(dev, "Error (%d) parsing \"%s\" for " #_name "\n", res, buf); \
+                return -EINVAL; \
+        } \
+	/* compiler will hardcode the right one */ \
+	switch(DW_IC_##_name) { \
+	case DW_IC_SS_SCL_HCNT: idev->ss_hcnt = val; break; \
+	case DW_IC_SS_SCL_LCNT: idev->ss_hcnt = val; break; \
+\
+	case DW_IC_FS_SCL_HCNT: idev->fs_hcnt = val; break; \
+	case DW_IC_FS_SCL_LCNT: idev->fs_hcnt = val; break; \
+\
+	case DW_IC_FP_SCL_HCNT: idev->fp_hcnt = val; break; \
+	case DW_IC_FP_SCL_LCNT: idev->fp_hcnt = val; break; \
+\
+	case DW_IC_HS_SCL_HCNT: idev->hs_hcnt = val; break; \
+	case DW_IC_HS_SCL_LCNT: idev->hs_hcnt = val; break; \
+\
+	case DW_IC_SDA_HOLD: idev->sda_hold_time = val; break; \
+	} \
+	i2c_dw_disable(idev); \
+	/* dw_writel(idev, val, DW_IC_##_name); */ \
+	i2c_dw_init(idev); \
+	return 0; \
+} \
+static DEVICE_ATTR(_name, 0644, dw_i2c_show_##_name, dw_i2c_store_##_name);
+
+DW_I2C_ATTR(SS_SCL_HCNT);
+DW_I2C_ATTR(SS_SCL_LCNT);
+DW_I2C_ATTR(FS_SCL_HCNT);
+DW_I2C_ATTR(FS_SCL_LCNT);
+DW_I2C_ATTR(FP_SCL_HCNT);
+DW_I2C_ATTR(FP_SCL_LCNT);
+DW_I2C_ATTR(HS_SCL_HCNT);
+DW_I2C_ATTR(HS_SCL_LCNT);
+DW_I2C_ATTR(SDA_HOLD);
+
+static ssize_t show_accessor_flags(struct device *dev,
+				struct device_attribute *attr, char *buf) {
+	struct platform_device *pdev = to_platform_device(dev);
+	struct dw_i2c_dev *idev = platform_get_drvdata(pdev);
+	return sprintf(buf, "0x%02x\n", idev->accessor_flags);
+}
+static DEVICE_ATTR(mmio_accessor_flags, 0444, show_accessor_flags, NULL);
+
 static u32 i2c_dw_get_clk_rate_khz(struct dw_i2c_dev *dev)
 {
 	return clk_get_rate(dev->clk)/1000;
@@ -283,8 +378,24 @@ printk(KERN_WARNING "i2c %s clk_freq %d (from acpi)", pdev->name, dev->clk_freq)
 	}
 
 	r = i2c_dw_probe(dev);
-	if (r && !dev->pm_runtime_disabled)
+	if (r)
+		goto err_pm_runtime_disable;
+
+	device_create_file(&pdev->dev, &dev_attr_SS_SCL_HCNT);
+	device_create_file(&pdev->dev, &dev_attr_SS_SCL_LCNT);
+	device_create_file(&pdev->dev, &dev_attr_FS_SCL_HCNT);
+	device_create_file(&pdev->dev, &dev_attr_FS_SCL_LCNT);
+	device_create_file(&pdev->dev, &dev_attr_FP_SCL_HCNT);
+	device_create_file(&pdev->dev, &dev_attr_FP_SCL_LCNT);
+	device_create_file(&pdev->dev, &dev_attr_HS_SCL_HCNT);
+	device_create_file(&pdev->dev, &dev_attr_HS_SCL_LCNT);
+	device_create_file(&pdev->dev, &dev_attr_SDA_HOLD);
+	device_create_file(&pdev->dev, &dev_attr_mmio_accessor_flags);
+
+err_pm_runtime_disable:
+	if (!dev->pm_runtime_disabled)
 		pm_runtime_disable(&pdev->dev);
+
 
 	return r;
 }
@@ -294,6 +405,17 @@ static int dw_i2c_plat_remove(struct platform_device *pdev)
 	struct dw_i2c_dev *dev = platform_get_drvdata(pdev);
 
 	pm_runtime_get_sync(&pdev->dev);
+
+	device_remove_file(&pdev->dev, &dev_attr_SS_SCL_HCNT);
+	device_remove_file(&pdev->dev, &dev_attr_SS_SCL_LCNT);
+	device_remove_file(&pdev->dev, &dev_attr_FS_SCL_HCNT);
+	device_remove_file(&pdev->dev, &dev_attr_FS_SCL_LCNT);
+	device_remove_file(&pdev->dev, &dev_attr_FP_SCL_HCNT);
+	device_remove_file(&pdev->dev, &dev_attr_FP_SCL_LCNT);
+	device_remove_file(&pdev->dev, &dev_attr_HS_SCL_HCNT);
+	device_remove_file(&pdev->dev, &dev_attr_HS_SCL_LCNT);
+	device_remove_file(&pdev->dev, &dev_attr_SDA_HOLD);
+	device_remove_file(&pdev->dev, &dev_attr_mmio_accessor_flags);
 
 	i2c_del_adapter(&dev->adapter);
 
