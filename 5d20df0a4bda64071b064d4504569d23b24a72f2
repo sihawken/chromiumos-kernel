@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18de1e85_cdbaf94d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-13T16:09:34Z",
+      "side": 1,
+      "message": "It\u0027s really up to the upstream maintainer about whether they\u0027re going to rebase and do a new commit or if they\u0027re going to do a fixup.\n\nI\u0027m curious: was there any hurry to rush this revert in?  Was something broken?  There\u0027s no link to a bug showing something was broken and we needed to rush this in...",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "5d20df0a4bda64071b064d4504569d23b24a72f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8706f978_82687447",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-13T16:09:34Z",
+      "side": 1,
+      "message": "This appears to be the wrong format and you\u0027re also missing a TEST\u003d.  As far as I can tell the \"Bug:\" syntax is only supposed to be for Android-related projects...",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "5d20df0a4bda64071b064d4504569d23b24a72f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
