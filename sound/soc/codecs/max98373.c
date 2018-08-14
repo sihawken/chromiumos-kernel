@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: GPL-2.0
-// Copyright (c) 2017, Maxim Integrated
+/* SPDX-License-Identifier: GPL-2.0 */
+/* Copyright (c) 2017, Maxim Integrated */
 
 #include <linux/acpi.h>
 #include <linux/i2c.h>
@@ -526,7 +526,7 @@ static bool max98373_volatile_reg(struct device *dev, unsigned int reg)
 	case MAX98373_R21FF_REV_ID:
 		return true;
 	default:
-		return false;
+		return true;
 	}
 }
 
