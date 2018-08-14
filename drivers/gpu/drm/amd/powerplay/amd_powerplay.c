@@ -254,9 +254,10 @@ static int pp_suspend(void *handle)
 	int ret = 0;
 
 	ret = pp_check(pp_handle);
-	if (ret == 0)
-		hwmgr_hw_suspend(pp_handle);
-	return 0;
+	if (ret < 0)
+		return ret;
+
+	return hwmgr_hw_suspend(pp_handle);
 }
 
 static int pp_resume(void *handle)
