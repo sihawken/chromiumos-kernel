@@ -267,10 +267,6 @@
 	};
 };
 
-&scpsys {
-	mfg-supply = <&mt6358_vgpu_reg>;
-};
-
 &uart0 {
 	status = "okay";
 };

@@ -358,10 +358,6 @@
 	regulator-always-on;
 };
 
-&scpsys {
-	mfg-supply = <&mt6358_vgpu_reg>;
-};
-
 &pwm0 {
 	status = "okay";
 	pinctrl-names = "default";
