@@ -187,6 +187,7 @@ virtio_transport_send_pkt(struct virtio_vsock_pkt *pkt)
 		return -ENODEV;
 	}
 
+<<<<<<< HEAD   (e7d0ed BACKPORT: FROMLIST: ovl: fix wrong use of impure dir cache i)
 	if (le32_to_cpu(pkt->hdr.dst_cid) == vsock->guest_cid) {
 		// Loopback is disabled on chrome os because we don't use it and
 		// it's easier to just block all loopback connections in the
@@ -195,6 +196,10 @@ virtio_transport_send_pkt(struct virtio_vsock_pkt *pkt)
 		virtio_transport_free_pkt(pkt);
 		return -EPERM;
 	}
+=======
+	if (le64_to_cpu(pkt->hdr.dst_cid) == vsock->guest_cid)
+		return virtio_transport_send_pkt_loopback(vsock, pkt);
+>>>>>>> BRANCH (4b7b73 x86/l1tf: Fix build error seen if CONFIG_KVM_INTEL is disabl)
 
 	if (pkt->reply)
 		atomic_inc(&vsock->queued_replies);

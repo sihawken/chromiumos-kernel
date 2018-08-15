@@ -689,11 +689,14 @@ int amdgpu_bo_pin_restricted(struct amdgpu_bo *bo, u32 domain,
 		else
 			return -EINVAL;
 	}
+<<<<<<< HEAD   (e7d0ed BACKPORT: FROMLIST: ovl: fix wrong use of impure dir cache i)
 
 	/* This assumes only APU display buffers are pinned with (VRAM|GTT).
 	 * See function amdgpu_display_supported_domains()
 	 */
 	domain = amdgpu_bo_get_preferred_pin_domain(adev, domain);
+=======
+>>>>>>> BRANCH (4b7b73 x86/l1tf: Fix build error seen if CONFIG_KVM_INTEL is disabl)
 
 	if (bo->pin_count) {
 		uint32_t mem_type = bo->tbo.mem.mem_type;

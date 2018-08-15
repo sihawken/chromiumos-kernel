@@ -32,7 +32,11 @@ static void of_get_regulation_constraints(struct device_node *np,
 	struct regulator_state *suspend_state;
 	struct device_node *suspend_np;
 	unsigned int mode;
+<<<<<<< HEAD   (e7d0ed BACKPORT: FROMLIST: ovl: fix wrong use of impure dir cache i)
 	int ret, i, len;
+=======
+	int ret, i;
+>>>>>>> BRANCH (4b7b73 x86/l1tf: Fix build error seen if CONFIG_KVM_INTEL is disabl)
 	u32 pval;
 
 	constraints->name = of_get_property(np, "regulator-name", NULL);

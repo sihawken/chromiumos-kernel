@@ -13,6 +13,11 @@
  * Interrupt control:
  */
 
+<<<<<<< HEAD   (e7d0ed BACKPORT: FROMLIST: ovl: fix wrong use of impure dir cache i)
+=======
+/* Declaration required for gcc < 4.9 to prevent -Werror=missing-prototypes */
+extern inline unsigned long native_save_fl(void);
+>>>>>>> BRANCH (4b7b73 x86/l1tf: Fix build error seen if CONFIG_KVM_INTEL is disabl)
 extern inline unsigned long native_save_fl(void)
 {
 	unsigned long flags;
