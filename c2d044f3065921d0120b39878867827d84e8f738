@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8321c55a_f9b463bd",
+        "filename": "drivers/char/tpm/tpm-dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2018-08-15T17:52:02Z",
+      "side": 0,
+      "message": "hm, I guess that\u0027s ok. 4.4 still does tpm_resume_if_needed(), which internally may send a continue-selftest command (not sure when exactly it was dropped in 4.14). so it\u0027s possible that w/o this check we send continue-self-test before reading the result of the previous user command. but we allow doing that for other commands that a kernel might send bypassing /dev/tpm0, like tpm_get_random(), so why not for continue-self-test...",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 84
+      },
+      "revId": "c2d044f3065921d0120b39878867827d84e8f738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
