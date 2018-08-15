@@ -17,6 +17,7 @@
  */
 #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
 
+<<<<<<< HEAD   (5431f6 CHROMIUM: config: Enable CONFIG_MALI_MIDGARD for mediatek)
 #define randomized_struct_fields_start	struct {
 #define randomized_struct_fields_end	};
 
@@ -27,6 +28,10 @@
 #if __has_feature(address_sanitizer)
 #define __SANITIZE_ADDRESS__
 #endif
+=======
+#undef __no_sanitize_address
+#define __no_sanitize_address __attribute__((no_sanitize("address")))
+>>>>>>> BRANCH (4b7b73 x86/l1tf: Fix build error seen if CONFIG_KVM_INTEL is disabl)
 
 /* Clang doesn't have a way to turn it off per-function, yet. */
 #ifdef __noretpoline
