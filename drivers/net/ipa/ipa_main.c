@@ -62,6 +62,8 @@
 
 static void ipa_client_remove_deferred(struct work_struct *work);
 static DECLARE_WORK(ipa_client_remove_work, ipa_client_remove_deferred);
+static void ipa_work_ipa_post_init(struct work_struct *work);
+static DECLARE_WORK(ipa_post_init_work, ipa_work_ipa_post_init);
 
 static struct ipa_context ipa_ctx_struct;
 struct ipa_context *ipa_ctx = &ipa_ctx_struct;
@@ -483,7 +485,7 @@ static int ipa_init_rt6(void)
 	int rc;
 
 	rc = ipahal_rt_generate_empty_img(ipa_ctx->mem_info[V6_RT_NUM_INDEX],
-					  &mem, GFP_KERNEL);
+			&mem, GFP_KERNEL);
 	if (rc) {
 		ipa_err("fail generate empty v6 rt img\n");
 		return rc;
@@ -1253,7 +1255,7 @@ static int ipa_post_init(void)
 		ipa_err(":gsi register error - %d\n", result);
 		return -ENODEV;
 	}
-	ipa_debug("IPA gsi is registered\n");
+	ipa_err("IPA gsi is registered\n");
 
 	/* setup the AP-IPA pipes */
 	if (ipa_setup_apps_pipes()) {
@@ -1281,6 +1283,14 @@ static int ipa_post_init(void)
 	return 0;
 }
 
+static void ipa_work_ipa_post_init(struct work_struct *work)
+{
+	ipa_client_add(__func__, false);
+
+	ipa_post_init();
+	ipa_info("IPA post init completed\n");
+}
+
 static ssize_t ipa_write(struct file *file, const char __user *buf,
 			 size_t count, loff_t *ppos);
 
@@ -1290,115 +1300,6 @@ static const struct file_operations ipa_drv_fops = {
 	.write = ipa_write,
 	.open = ipa_open
 };
-
-/* Determine whether the given DPS firmware address range is acceptable. */
-static bool ipa_dps_firmware_size_ok(u32 base, u32 size)
-{
-	u32 load_address;
-
-	load_address = ipa_ctx->ipa_wrapper_base + IPA_REG_BASE_OFFSET;
-	load_address += ipahal_reg_offset(IPA_DPS_SEQUENCER_FIRST);
-
-	return base == load_address && size <= IPA_DPS_IMG_MEM_SIZE;
-}
-
-/* Determine whether the given HPS firmware address range is acceptable. */
-static bool ipa_hps_firmware_size_ok(u32 base, u32 size)
-{
-	u32 load_address;
-
-	load_address = ipa_ctx->ipa_wrapper_base + IPA_REG_BASE_OFFSET;
-	load_address += ipahal_reg_offset(IPA_HPS_SEQUENCER_FIRST);
-
-	return base == load_address && size <= IPA_HPS_IMG_MEM_SIZE;
-}
-
-/* Load a single blob of firmware based on its description in the
- * given ELF program header.
- */
-static int ipa_firmware_load_one(const struct firmware *firmware,
-				 const struct elf32_phdr *phdr)
-{
-	void __iomem *dest;
-	const void *src;
-	u32 size;
-	u32 excess;
-
-	/* First do some simple sanity checks on the program header */
-	if (phdr->p_memsz % sizeof(u32))
-		return -EINVAL;
-	if (phdr->p_offset + phdr->p_filesz > firmware->size)
-		return -EINVAL;
-	if (phdr->p_filesz > phdr->p_memsz)
-		return -EINVAL;
-
-	dest = ioremap(phdr->p_vaddr, phdr->p_memsz);
-	if (!dest)
-		return -ENOMEM;
-
-	src = firmware->data + phdr->p_offset;
-	size = phdr->p_filesz;
-	excess = phdr->p_memsz - size;
-
-	/* Copy the firmware, and zero any excess */
-	memcpy_toio(dest, src, size);
-	if (excess)
-		memset_io(dest + size, 0, excess);
-
-	iounmap(dest);
-
-	return 0;
-}
-
-static int ipa_firmware_load(void)
-{
-	const struct elf32_phdr *phdr;
-	const struct elf32_hdr *ehdr;
-	const struct firmware *fw;
-	int ret;
-
-	ret = request_firmware(&fw, IPA_FWS_PATH, ipa_ctx->dev);
-	if (ret)
-		return ret;
-
-	/* Make sure we have at least a header, and that it
-	 * indicates we have three segments (GSI, DPS, HPS).
-	 * Segment sizes will be checked when loaded.
-	 */
-	ret = -EINVAL;
-	if (fw->size < sizeof(*ehdr) + 3 * sizeof(*phdr))
-		goto out;
-	ehdr = (const struct elf32_hdr *)fw->data;
-	if (ehdr->e_phnum != 3)
-		goto out;
-
-	/* Now load each segment after verifying it size is OK */
-	phdr = (const struct elf32_phdr *)(fw->data + ehdr->e_phoff);
-	if (gsi_firmware_size_ok(phdr->p_vaddr, phdr->p_memsz))
-		ret = ipa_firmware_load_one(fw, phdr);
-	else
-		ret = -EINVAL;
-	if (ret)
-		goto out;
-
-	phdr++;
-	if (ipa_dps_firmware_size_ok(phdr->p_vaddr, phdr->p_memsz))
-		ret = ipa_firmware_load_one(fw, phdr);
-	else
-		ret = -EINVAL;
-	if (ret)
-		goto out;
-
-	phdr++;
-	if (ipa_hps_firmware_size_ok(phdr->p_vaddr, phdr->p_memsz))
-		ret = ipa_firmware_load_one(fw, phdr);
-	else
-		ret = -EINVAL;
-out:
-	release_firmware(fw);
-
-	return ret;
-}
 
 static int ipa_open(struct inode *inode, struct file *filp)
 {
@@ -1414,27 +1315,10 @@ static int ipa_open(struct inode *inode, struct file *filp)
 static ssize_t ipa_write(struct file *file, const char __user *buf,
 			 size_t count, loff_t *ppos)
 {
-	int result;
-
 	if (!count)
 		return 0;
 
 	ipa_client_add(__func__, false);
-
-	result = ipa_firmware_load();
-	if (!result)
-		gsi_firmware_enable();
-
-	ipa_client_remove(__func__, false);
-
-	if (result) {
-		ipa_err("IPA FW loading process has failed\n");
-		return result;
-	}
-	ipa_info("IPA FW loaded successfully\n");
-
-	ipa_post_init();
-
 	return count;
 }
 
@@ -1683,21 +1567,31 @@ static int ipa_pre_init(void)
 		goto err_disable_clks;
 	}
 
+	ipa_ctx->transport_power_mgmt_wq =
+		create_singlethread_workqueue("transport_power_mgmt");
+	if (!ipa_ctx->transport_power_mgmt_wq) {
+		ipa_err("failed to create transport power mgmt wq\n");
+		result = -ENOMEM;
+		goto err_destroy_transport_pm_wq;
+	}
+
 	mutex_init(&ipa_ctx->transport_pm.transport_pm_mutex);
 
 	/* init the lookaside cache */
 
 	ipa_ctx->tx_pkt_wrapper_cache =
-	   kmem_cache_create("IPA_TX_PKT_WRAPPER",
-			     sizeof(struct ipa_tx_pkt_wrapper), 0, 0, NULL);
+		kmem_cache_create("IPA_TX_PKT_WRAPPER",
+				  sizeof(struct ipa_tx_pkt_wrapper),
+					0, 0, NULL);
 	if (!ipa_ctx->tx_pkt_wrapper_cache) {
 		ipa_err(":ipa tx pkt wrapper cache create failed\n");
 		result = -ENOMEM;
 		goto err_destroy_pm_wq;
 	}
 	ipa_ctx->rx_pkt_wrapper_cache =
-	   kmem_cache_create("IPA_RX_PKT_WRAPPER",
-			     sizeof(struct ipa_rx_pkt_wrapper), 0, 0, NULL);
+		kmem_cache_create("IPA_RX_PKT_WRAPPER",
+				  sizeof(struct ipa_rx_pkt_wrapper),
+					0, 0, NULL);
 	if (!ipa_ctx->rx_pkt_wrapper_cache) {
 		ipa_err(":ipa rx pkt wrapper cache create failed\n");
 		result = -ENOMEM;
@@ -1771,6 +1665,8 @@ err_destroy_rx_cache:
 	kmem_cache_destroy(ipa_ctx->rx_pkt_wrapper_cache);
 err_destroy_tx_cache:
 	kmem_cache_destroy(ipa_ctx->tx_pkt_wrapper_cache);
+err_destroy_transport_pm_wq:
+	destroy_workqueue(ipa_ctx->transport_power_mgmt_wq);
 err_destroy_pm_wq:
 	destroy_workqueue(ipa_ctx->power_mgmt_wq);
 err_disable_clks:
@@ -1800,6 +1696,15 @@ static enum ipa_hw_version ipa_version_get(struct platform_device *pdev)
 static irqreturn_t ipa_smp2p_modem_clk_query_isr(int irq, void *ctxt)
 {
 	ipa_freeze_clock_vote_and_notify_modem();
+
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t ipa_smp2p_modem_triggered_post_init_isr(int irq, void *ctxt)
+{
+	ipa_info("SMP2P interrupt for IPA POST INIT \n");
+	queue_work(ipa_ctx->transport_power_mgmt_wq,
+			&ipa_post_init_work);
 
 	return IRQ_HANDLED;
 }
@@ -1847,6 +1752,23 @@ static int ipa_smp2p_init(struct device *dev)
 					"ipa_smp2p_clk_vote", dev);
 	if (res) {
 		ipa_err("error %d requesting threaded irq\n", res);
+		return -ENODEV;
+	}
+
+	/* register IRQ for post init */
+	res = of_irq_get_byname(node, "ipa-post-init");
+	if (res < 0) {
+		ipa_err("error %d getting ipa_post_init irq\n", res);
+		return res;
+	}
+	irq = res;
+
+	res = devm_request_threaded_irq(dev, irq, NULL,
+					ipa_smp2p_modem_triggered_post_init_isr,
+					IRQF_TRIGGER_RISING,
+					"ipa_pos_init", dev);
+	if (res) {
+		ipa_err("error %d getting threaded irq : post_init \n", res);
 		return -ENODEV;
 	}
 

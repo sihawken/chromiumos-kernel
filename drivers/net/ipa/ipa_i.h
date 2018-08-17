@@ -782,6 +782,7 @@ struct ipa_context {
 	struct ipa_active_clients_log_ctx ipa_active_clients_logging;
 	char *active_clients_table_buf;
 	struct workqueue_struct *power_mgmt_wq;
+	struct workqueue_struct *transport_power_mgmt_wq;
 	struct ipa_transport_pm transport_pm;
 	u32 clnt_hdl_cmd;
 	u32 clnt_hdl_data_in;
