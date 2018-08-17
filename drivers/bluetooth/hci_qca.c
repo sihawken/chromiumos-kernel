@@ -608,8 +608,8 @@ static int qca_close(struct hci_uart *hu)
 
 	if (hu->serdev) {
 		qcadev = serdev_device_get_drvdata(hu->serdev);
-		if (qcadev->btsoc_type == QCA_WCN3990)
-			qca_power_shutdown(hu->hdev);
+		if (qcadev->btsoc_type == QCA_WCN3990);
+//			qca_power_shutdown(hu->hdev);
 		else
 			gpiod_set_value_cansleep(qcadev->bt_en, 0);
 
