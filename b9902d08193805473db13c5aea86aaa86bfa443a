@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401676e5_e27d49e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-08-17T00:05:37Z",
+      "side": 1,
+      "message": "Is this assertion still valid given we can now install 3rd party apps into Linux container/VM? IIRC we share the kernel.",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "b9902d08193805473db13c5aea86aaa86bfa443a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
