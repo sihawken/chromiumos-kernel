@@ -91,6 +91,10 @@
 #define SX9310_REG_WHOAMI		0x42
 
 #define SX9310_REG_RESET		0x7f
+
+/* Value to set REG_IRQ_MSK to (enables close and far IRQs) */
+#define SX9310_REG_IRQ_VALUE		0x60
+
 /* Write this to REG_RESET to do a soft reset. */
 #define SX9310_SOFT_RESET		0xde
 
@@ -832,7 +836,7 @@ static const struct sx9310_reg_config sx9310_default_regs[] = {
 	{
 		.register_name = NULL,
 		.reg = SX9310_REG_IRQ_MSK,
-		.def = 0x60,
+		.def = SX9310_REG_IRQ_VALUE,
 	},
 	{
 		.register_name = NULL,
@@ -1086,8 +1090,19 @@ static int __maybe_unused sx9310_suspend(struct device *dev)
 	int ret;
 
 	mutex_lock(&data->mutex);
-	ret = regmap_write(data->regmap, SX9310_REG_PAUSE, 0);
 
+	ret = regmap_write(data->regmap, SX9310_REG_PAUSE, 0);
+	if (ret < 0) {
+		dev_err(dev, "cannot set device to sleep mode");
+		goto out;
+	}
+	ret = regmap_write(data->regmap, SX9310_REG_IRQ_MSK, 0);
+	if (ret < 0) {
+		dev_err(dev, "cannot turn IRQ off");
+		goto out;
+	}
+
+out:
 	mutex_unlock(&data->mutex);
 	return ret;
 }
@@ -1099,9 +1114,21 @@ static int __maybe_unused sx9310_resume(struct device *dev)
 	int ret;
 
 	mutex_lock(&data->mutex);
-	ret = regmap_write(data->regmap, SX9310_REG_PAUSE, 1);
-	mutex_unlock(&data->mutex);
 
+	ret = regmap_write(data->regmap, SX9310_REG_IRQ_MSK,
+		SX9310_REG_IRQ_VALUE);
+	if (ret < 0) {
+		dev_err(dev, "cannot turn IRQ on");
+		goto out;
+	}
+	ret = regmap_write(data->regmap, SX9310_REG_PAUSE, 1);
+	if (ret < 0) {
+		dev_err(dev, "cannot resume device from sleep mode");
+		goto out;
+	}
+
+out:
+	mutex_unlock(&data->mutex);
 	return ret;
 }
 
