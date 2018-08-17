@@ -69,6 +69,24 @@
       "revId": "e03e938458a0b5a78cb396cfcb71d013a379acc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08435893_fb241d8f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-08-17T08:10:32Z",
+      "side": 1,
+      "message": "I think the qcom example is wrong.\n\nThis is just a very minor context conflict, so I\u0027d still call it FROMLIST:, and add a short note about where the conflict comes from, e.g.:\n\n(am from ...)\n[eddie.huang: Minor context conflict in arch/arm64/boot/dts/mediatek/Makefile due to refactoring of dtb handling upstream]",
+      "parentUuid": "77788de4_2caef0d9",
+      "revId": "e03e938458a0b5a78cb396cfcb71d013a379acc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
