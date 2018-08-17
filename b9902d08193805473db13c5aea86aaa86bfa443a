@@ -22,6 +22,30 @@
       "revId": "b9902d08193805473db13c5aea86aaa86bfa443a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6128a77_ed83c0ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-08-17T12:49:39Z",
+      "side": 1,
+      "message": "Very good point. No it is not true anymore for 4.14 actually, unless we do something special for the crostini kernel.",
+      "parentUuid": "401676e5_e27d49e2",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "b9902d08193805473db13c5aea86aaa86bfa443a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
