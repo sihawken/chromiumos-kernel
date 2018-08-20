@@ -46,6 +46,30 @@
       "revId": "82e90d9bbfd04675392797a633affbf20a6ecdc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "928fd51d_551ef589",
+        "filename": "drivers/gpu/drm/i915/i915_gem_gtt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2018-08-20T20:32:54Z",
+      "side": 0,
+      "message": "no I think there\u0027s another guard page at the end as well.  dbehr@ also had a follow up CL to address some other potential shortcomings of this cl that he might land on ToT. This is only reverted on the stabilize branch for R65.",
+      "parentUuid": "64e4c2c2_bbf4af51",
+      "range": {
+        "startLine": 544,
+        "startChar": 26,
+        "endLine": 544,
+        "endChar": 27
+      },
+      "revId": "82e90d9bbfd04675392797a633affbf20a6ecdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
