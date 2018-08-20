@@ -13,6 +13,11 @@
  * Interrupt control:
  */
 
+<<<<<<< HEAD   (e7d0ed BACKPORT: FROMLIST: ovl: fix wrong use of impure dir cache i)
+=======
+/* Declaration required for gcc < 4.9 to prevent -Werror=missing-prototypes */
+extern inline unsigned long native_save_fl(void);
+>>>>>>> BRANCH (4cea13 Linux 4.14.65)
 extern inline unsigned long native_save_fl(void)
 {
 	unsigned long flags;
