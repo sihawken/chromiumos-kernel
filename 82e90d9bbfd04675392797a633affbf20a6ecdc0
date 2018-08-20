@@ -22,6 +22,30 @@
       "revId": "82e90d9bbfd04675392797a633affbf20a6ecdc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e4c2c2_bbf4af51",
+        "filename": "drivers/gpu/drm/i915/i915_gem_gtt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-08-20T17:28:51Z",
+      "side": 0,
+      "message": "Yup - I think you are right.",
+      "parentUuid": "018be930_ebc3886d",
+      "range": {
+        "startLine": 544,
+        "startChar": 26,
+        "endLine": 544,
+        "endChar": 27
+      },
+      "revId": "82e90d9bbfd04675392797a633affbf20a6ecdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
