@@ -312,6 +312,7 @@ void ___ieee80211_start_rx_ba_session(struct sta_info *sta,
 			 * changed. If if did not change, i.e., no real update,
 			 * just reply with success.
 			 */
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 			rcu_read_lock();
 			tid_rx = rcu_dereference(sta->ampdu_mlme.tid_rx[tid]);
 			if (tid_rx && tid_rx->timeout == timeout)
@@ -319,6 +320,9 @@ void ___ieee80211_start_rx_ba_session(struct sta_info *sta,
 			else
 				status = WLAN_STATUS_REQUEST_DECLINED;
 			rcu_read_unlock();
+=======
+			status = WLAN_STATUS_REQUEST_DECLINED;
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 			goto end;
 		}
 

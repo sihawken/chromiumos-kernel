@@ -1275,10 +1275,14 @@ void iwl_mvm_send_tcm_event(struct iwl_mvm *mvm, struct ieee80211_vif *vif)
  nla_put_failure:
 	kfree_skb(msg);
 }
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 
 #else /* CFG80211_VERSION > KERNEL_VERSION(3, 14, 0) */
 #include "mvm.h"
 
 void iwl_mvm_send_tcm_event(struct iwl_mvm *mvm, struct ieee80211_vif *vif)
 {}
+=======
+#endif
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 #endif /* CFG80211_VERSION > KERNEL_VERSION(3, 14, 0) */

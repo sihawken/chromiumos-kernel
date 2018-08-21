@@ -136,7 +136,10 @@
 #define ieee80211_tx_prepare_skb __iwl7000_ieee80211_tx_prepare_skb
 #define ieee80211_tx_dequeue __iwl7000_ieee80211_tx_dequeue
 #define ieee80211_csa_update_counter __iwl7000_ieee80211_csa_update_counter
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 #define ieee80211_csa_set_counter __iwl7000_ieee80211_csa_set_counter
+=======
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 #define ieee80211_csa_is_complete __iwl7000_ieee80211_csa_is_complete
 #define ieee80211_beacon_get_template __iwl7000_ieee80211_beacon_get_template
 #define ieee80211_beacon_get_tim __iwl7000_ieee80211_beacon_get_tim

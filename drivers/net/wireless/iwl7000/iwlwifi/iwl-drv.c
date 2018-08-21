@@ -1303,7 +1303,11 @@ fw_dbg_conf:
 				break;
 			}
 
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 			drv->fw.dbg.dump_mask =
+=======
+			drv->fw.dbg_dump_mask =
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 				le32_to_cpup((__le32 *)tlv_data);
 			break;
 			}
@@ -1550,7 +1554,11 @@ static void iwl_req_fw_callback(const struct firmware *ucode_raw, void *context)
 			IWL_DEFAULT_STANDARD_PHY_CALIBRATE_TBL_SIZE;
 	fw->ucode_capa.n_scan_channels = IWL_DEFAULT_SCAN_CHANNELS;
 	/* dump all fw memory areas by default except d3 debug data */
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	fw->dbg.dump_mask = 0xfffdffff;
+=======
+	fw->dbg_dump_mask = 0xfffdffff;
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 
 	pieces = kzalloc(sizeof(*pieces), GFP_KERNEL);
 	if (!pieces)

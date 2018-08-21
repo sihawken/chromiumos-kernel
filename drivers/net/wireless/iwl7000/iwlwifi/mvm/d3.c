@@ -8,7 +8,11 @@
  * Copyright(c) 2012 - 2014 Intel Corporation. All rights reserved.
  * Copyright(c) 2013 - 2015 Intel Mobile Communications GmbH
  * Copyright(c) 2016 - 2017 Intel Deutschland GmbH
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
  * Copyright(c) 2018        Intel Corporation
+=======
+ * Copyright (C) 2018 Intel Corporation
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of version 2 of the GNU General Public License as
@@ -31,7 +35,11 @@
  * Copyright(c) 2012 - 2014 Intel Corporation. All rights reserved.
  * Copyright(c) 2013 - 2015 Intel Mobile Communications GmbH
  * Copyright(c) 2016 - 2017 Intel Deutschland GmbH
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
  * Copyright(c) 2018        Intel Corporation
+=======
+ * Copyright (C) 2018 Intel Corporation
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -1039,7 +1047,11 @@ static int __iwl_mvm_suspend(struct ieee80211_hw *hw,
 	 * the recording automatically before entering D3.  This can
 	 * be removed once the FW starts doing that.
 	 */
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	_iwl_fw_dbg_stop_recording(mvm->fwrt.trans, NULL);
+=======
+	iwl_fw_dbg_stop_recording(&mvm->fwrt);
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 
 	/* must be last -- this switches firmware state */
 	ret = iwl_mvm_send_cmd(mvm, &d3_cfg_cmd);
@@ -1106,7 +1118,13 @@ int iwl_mvm_suspend(struct ieee80211_hw *hw, struct cfg80211_wowlan *wowlan)
 
 	/* make sure the d0i3 exit work is not pending */
 	flush_work(&mvm->d0i3_exit_work);
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	iwl_mvm_pause_tcm(mvm, true);
+=======
+#ifdef CPTCFG_IWLMVM_TCM
+	iwl_mvm_pause_tcm(mvm, true);
+#endif
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 
 	iwl_fw_runtime_suspend(&mvm->fwrt);
 
@@ -2128,7 +2146,13 @@ static int iwl_mvm_d3_test_open(struct inode *inode, struct file *file)
 
 	mvm->trans->system_pm_mode = IWL_PLAT_PM_MODE_D3;
 
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	iwl_mvm_pause_tcm(mvm, true);
+=======
+#ifdef CPTCFG_IWLMVM_TCM
+	iwl_mvm_pause_tcm(mvm, true);
+#endif
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 
 	iwl_fw_runtime_suspend(&mvm->fwrt);
 

@@ -456,6 +456,7 @@ struct iwl_cfg {
 	u32 extra_phy_cfg_flags;
 	u32 d3_debug_data_base_addr;
 	u32 d3_debug_data_length;
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 };
 
 static const struct iwl_csr_params iwl_csr_v1 = {
@@ -486,6 +487,8 @@ static const struct iwl_csr_params iwl_csr_v2 = {
 	.mac_addr1_otp = 0x34,
 	.mac_addr0_strap = 0x38,
 	.mac_addr1_strap = 0x3C
+=======
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 };
 
 /*

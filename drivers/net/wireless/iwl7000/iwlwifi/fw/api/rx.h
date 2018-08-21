@@ -363,8 +363,17 @@ enum iwl_rx_he_phy {
 	/* 6 bits reserved */
 	IWL_RX_HE_PHY_DELIM_EOF			= BIT(31),
 
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	/* second dword - common data */
+=======
+	/* second dword - MU data */
+	IWL_RX_HE_PHY_SIGB_COMPRESSION		= BIT_ULL(32 + 0),
+	IWL_RX_HE_PHY_SIBG_SYM_OR_USER_NUM_POS	= 32 + 1,
+	IWL_RX_HE_PHY_SIBG_SYM_OR_USER_NUM_MASK	= 0x1e00000000ULL,
+	IWL_RX_HE_PHY_HE_LTF_NUM_POS		= 32 + 5,
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 	IWL_RX_HE_PHY_HE_LTF_NUM_MASK		= 0xe000000000ULL,
+<<<<<<< HEAD   (78d3af CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	IWL_RX_HE_PHY_RU_ALLOC_SEC80		= BIT_ULL(32 + 8),
 	/* trigger encoded */
 	IWL_RX_HE_PHY_RU_ALLOC_MASK		= 0xfe0000000000ULL,
@@ -406,6 +415,17 @@ enum iwl_rx_he_sigb_common2 {
 	IWL_RX_HE_SIGB_COMMON2_CH2_CTR_RU	= 0x0002,
 	IWL_RX_HE_SIGB_COMMON2_CH1_CRC_OK	= 0x0004,
 	IWL_RX_HE_SIGB_COMMON2_CH2_CRC_OK	= 0x0008,
+=======
+	IWL_RX_HE_PHY_RU_ALLOC_POS		= 32 + 8,
+	IWL_RX_HE_PHY_RU_ALLOC_MASK		= 0xff0000000000ULL,
+	IWL_RX_HE_PHY_SIGB_MCS_POS		= 32 + 16,
+	IWL_RX_HE_PHY_SIGB_MCS_MASK		= 0xf000000000000ULL,
+	/* 1 bit reserved */
+	IWL_RX_HE_PHY_SIGB_DCM			= BIT_ULL(32 + 21),
+	IWL_RX_HE_PHY_PREAMBLE_FUNC_TYPE_POS	= 32 + 22,
+	IWL_RX_HE_PHY_PREAMBLE_FUNC_TYPE_MASK	= 0xc0000000000000ULL,
+	/* 8 bits reserved */
+>>>>>>> BRANCH (688d2a CHROMIUM: low_mem: log low memory notification with rate lim)
 };
 
 /**
