@@ -3085,8 +3085,12 @@ static int hardware_enable(void)
 		test_bits |= FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX;
 
 	if ((old & test_bits) != test_bits) {
-		/* enable and lock */
-		wrmsrl(MSR_IA32_FEATURE_CONTROL, old | test_bits);
+		if (!(old & FEATURE_CONTROL_LOCKED))
+			/* enable and lock */
+			wrmsrl(MSR_IA32_FEATURE_CONTROL, old | test_bits);
+		else
+			pr_warn("%s: can not enable SMX, msr is locked\n",
+				__func__);
 	}
 	cr4_set_bits(X86_CR4_VMXE);
 
