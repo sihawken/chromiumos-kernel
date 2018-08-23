@@ -8,6 +8,7 @@
 /dts-v1/;
 #include "mt8183.dtsi"
 #include "mt6358.dtsi"
+#include <dt-bindings/gpio/gpio.h>
 
 / {
 	model = "MediaTek MT8183 evaluation board";
@@ -24,6 +25,16 @@
 
 	chosen {
 		stdout-path = "serial0:921600n8";
+	};
+
+	usb_p0_vbus: regulator@0 {
+		compatible = "regulator-fixed";
+		regulator-name = "p0_vbus";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		gpio = <&pio 42 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-always-on;
 	};
 
 	reserved_memory: reserved-memory {
@@ -261,6 +272,21 @@
 			bias-disable;
 		};
 	};
+};
+
+&ssusb {
+	dr_mode = "host";
+	vbus33-supply = <&mt6358_vusb_reg>;
+	status = "okay";
+};
+
+&usb_host {
+	vbus-supply = <&usb_p0_vbus>;
+	status = "okay";
+};
+
+&u3phy {
+	status = "okay";
 };
 
 &uart0 {
