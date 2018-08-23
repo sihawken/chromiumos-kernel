@@ -16,6 +16,24 @@
       "revId": "8778e80edf20240711914883d55ae0d8f5ac0312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72731f8c_d7f6bd3d",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-08-23T10:03:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we can add an offset to urb-\u003etransfer_dma.\nSo, in the current implementation, dma_sync would be done not for the rest of buffer, but for all part of the buffer.",
+      "parentUuid": "1fe13da7_f8eb706f",
+      "revId": "8778e80edf20240711914883d55ae0d8f5ac0312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
