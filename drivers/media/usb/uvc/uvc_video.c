@@ -1209,18 +1209,13 @@ static int uvc_video_decode_start(struct uvc_streaming *stream,
 static void uvc_video_copy_data_work(struct work_struct *work)
 {
 	struct uvc_urb *uvc_urb = container_of(work, struct uvc_urb, work);
-	struct urb *urb = uvc_urb->urb;
+	struct uvc_streaming *stream = uvc_urb->stream;
 	ktime_t now;
 	unsigned int i;
 	int ret;
 
 	/* Measure decode performance */
 	uvc_urb->decode_start = ktime_get();
-
-	dma_sync_single_for_cpu(&urb->dev->dev,
-				urb->transfer_dma,
-				urb->transfer_buffer_length,
-				DMA_FROM_DEVICE);
 
 	/* Measure scheduling latency */
 	uvc_stats_add(&uvc_urb->stream->stats.urbstat.latency,
@@ -1243,6 +1238,9 @@ static void uvc_video_copy_data_work(struct work_struct *work)
 	/* measure 'full urb processing time' */
 	uvc_stats_add(&uvc_urb->stream->stats.urbstat.urb,
 		      uvc_urb->received, now);
+
+	dma_map_single(&stream->dev->udev->dev, uvc_urb->buffer,
+		       stream->urb_size, DMA_FROM_DEVICE);
 
 	ret = usb_submit_urb(uvc_urb->urb, GFP_ATOMIC);
 	if (ret < 0)
@@ -1540,11 +1538,8 @@ static void uvc_video_complete(struct urb *urb)
 	/* Re-initialise the URB async work. */
 	uvc_urb->async_operations = 0;
 
-	/* Invalidate only the part with the header */
-	dma_sync_single_for_cpu(&urb->dev->dev,
-				urb->transfer_dma,
-				min((size_t) 12, urb->transfer_buffer_length),
-				DMA_FROM_DEVICE);
+	dma_unmap_single(&stream->dev->udev->dev, uvc_urb->dma,
+			 stream->urb_size, DMA_FROM_DEVICE);
 
 	/*
 	 * Process the URB headers, and optionally queue expensive memcpy tasks
@@ -1554,10 +1549,8 @@ static void uvc_video_complete(struct urb *urb)
 
 	/* If no async work is needed, resubmit the URB immediately. */
 	if (!uvc_urb->async_operations) {
-		dma_sync_single_for_cpu(&urb->dev->dev,
-					urb->transfer_dma,
-					urb->transfer_buffer_length,
-					DMA_FROM_DEVICE);
+		dma_map_single(&stream->dev->udev->dev, uvc_urb->buffer,
+			       stream->urb_size, DMA_FROM_DEVICE);
 
 		ret = usb_submit_urb(uvc_urb->urb, GFP_ATOMIC);
 		if (ret < 0)
