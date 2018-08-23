@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5407ddb_11ba1c6b",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-08-23T06:53:34Z",
+      "side": 1,
+      "message": "This \u0027*dma_handle\u0027 causes NULL pointer dereference",
+      "revId": "12ff0d49d69b8f22f90e407d7f9027669c5b875c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
