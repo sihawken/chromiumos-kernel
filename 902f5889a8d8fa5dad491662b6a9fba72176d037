@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c241894_6f960dbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2018-08-23T14:34:09Z",
+      "side": 1,
+      "message": "For FROMGIT patches, could you put a link to the tree? ie:\n(am from git://people.freedesktop.org/~robclark/linux)\n\nSame for the rest of the series. Other than that, LGTM",
+      "revId": "902f5889a8d8fa5dad491662b6a9fba72176d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
