@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "356686da_e9cf0dcb",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:31:48Z",
+      "side": 1,
+      "message": "Changing to 2.",
+      "parentUuid": "f810ca3d_5da0f593",
+      "revId": "901d74dc30769b6591be0089dd5ca4007078e6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88d40ec1_246f33f5",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-08-24T01:07:50Z",
       "side": 1,
       "message": "Remove?",
+      "revId": "901d74dc30769b6591be0089dd5ca4007078e6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80679829_bda6e6c5",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-08-24T17:31:48Z",
+      "side": 1,
+      "message": "Setting to strength 2 and getting rid of TODO as per other CLs.",
+      "parentUuid": "88d40ec1_246f33f5",
       "revId": "901d74dc30769b6591be0089dd5ca4007078e6c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
