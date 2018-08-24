@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbc501de_ada65dc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-08-24T18:02:19Z",
+      "side": 1,
+      "message": "Toke Høiland-Jørgensen comments about latency measurements need to be addressed.\nAre you able to measure latency?\n\nI agree with Toke\u0027s assessment: 50Mbps is less important than 10-20ms latency with multiple streams running.",
+      "revId": "db042ea62b9003694284d6b1806606c8a8f4704e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
