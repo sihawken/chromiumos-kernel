@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f810ca3d_5da0f593",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T01:07:50Z",
+      "side": 1,
+      "message": "Yeah makes no sense. It\u0027s a control, not data so I don\u0027t understand why we are worried about edges here.",
+      "revId": "901d74dc30769b6591be0089dd5ca4007078e6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d40ec1_246f33f5",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T01:07:50Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "901d74dc30769b6591be0089dd5ca4007078e6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
