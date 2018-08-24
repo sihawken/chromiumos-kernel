@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40a76caa_bcc350e0",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-08-24T00:26:52Z",
+      "side": 1,
+      "message": "The only options are 2, 8, and 16, right? 8 seems reasonable to me.",
+      "range": {
+        "startLine": 796,
+        "startChar": 25,
+        "endLine": 796,
+        "endChar": 41
+      },
+      "revId": "4fa77c8826f9590cbd157fa118862ace557bf38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
