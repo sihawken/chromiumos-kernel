@@ -632,6 +632,7 @@ struct ath10k {
 	/* protected by conf_mutex */
 	bool ani_enabled;
 
+	bool nlo_enabled;
 	DECLARE_BITMAP(fw_features, ATH10K_FW_FEATURE_COUNT);
 
 	bool p2p;
