@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b5c86de_f08ce8e8",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-24T01:42:22Z",
+      "side": 1,
+      "message": "Using IIO_TIMESTAMP here ended up not working - assumption is that timestamp is somehow \"special\" and you can\u0027t have multiple of them",
+      "range": {
+        "startLine": 953,
+        "startChar": 9,
+        "endLine": 953,
+        "endChar": 22
+      },
+      "revId": "2d9a0204265327c46678fdfc99587b704131ce6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
