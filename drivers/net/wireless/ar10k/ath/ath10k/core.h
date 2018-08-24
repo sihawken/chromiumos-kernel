@@ -720,6 +720,9 @@ struct ath10k {
 		/* hw specific clock control parameters */
 		const struct ath10k_hw_clk_params *hw_clk;
 		int target_cpu_freq;
+
+		/* Number of shift to override the default value of ieee80211_hw*/
+		u8 tx_sk_pacing_shift;
 	} hw_params;
 
 	const struct firmware *board;
