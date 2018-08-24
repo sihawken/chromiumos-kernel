@@ -22,6 +22,30 @@
       "revId": "4fa77c8826f9590cbd157fa118862ace557bf38a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7890c016_03083f7c",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-08-24T01:05:47Z",
+      "side": 1,
+      "message": "Sure, but why do we care? It\u0027s not like we need to push the signal up faster here do we?",
+      "parentUuid": "40a76caa_bcc350e0",
+      "range": {
+        "startLine": 796,
+        "startChar": 25,
+        "endLine": 796,
+        "endChar": 41
+      },
+      "revId": "4fa77c8826f9590cbd157fa118862ace557bf38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
