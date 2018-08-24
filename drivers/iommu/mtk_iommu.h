@@ -33,12 +33,26 @@ struct mtk_iommu_suspend_reg {
 	u32				int_control0;
 	u32				int_main_control;
 	u32				ivrp_paddr;
+	u32				vld_pa_range;
 };
 
 enum mtk_iommu_plat {
 	M4U_MT2701,
 	M4U_MT2712,
 	M4U_MT8173,
+	M4U_MT8183,
+};
+
+struct mtk_iommu_plat_data {
+	enum mtk_iommu_plat m4u_plat;
+	bool has_4gb_mode;
+
+	/*
+	 * The larb-id reported by M4U ISR may be not the real larb-id,
+	 * there may be a remapping relationship in some Socs.
+	 */
+	bool tf_remap_enable;
+	unsigned int tf_remap_larbid[MTK_LARB_NR_MAX];
 };
 
 struct mtk_iommu_domain;
@@ -53,11 +67,11 @@ struct mtk_iommu_data {
 	struct mtk_iommu_domain		*m4u_dom;
 	struct iommu_group		*m4u_group;
 	struct mtk_smi_iommu		smi_imu;      /* SMI larb iommu info */
-	bool                            enable_4GB;
+	bool                            enable_4GB;   /* Dram is over 4gb */
 	bool				tlb_flush_active;
 
 	struct iommu_device		iommu;
-	enum mtk_iommu_plat		m4u_plat;
+	const struct mtk_iommu_plat_data *plat_data;
 
 	struct list_head		list;
 };

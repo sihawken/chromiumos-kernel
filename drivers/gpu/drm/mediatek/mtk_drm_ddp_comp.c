@@ -229,6 +229,8 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_OD]	= { MTK_DISP_OD,	0, &ddp_od },
 	[DDP_COMPONENT_OVL0]	= { MTK_DISP_OVL,	0, NULL },
 	[DDP_COMPONENT_OVL1]	= { MTK_DISP_OVL,	1, NULL },
+	[DDP_COMPONENT_OVL0_2L]	= { MTK_DISP_OVL,	1, NULL },
+	[DDP_COMPONENT_OVL1_2L]	= { MTK_DISP_OVL,	2, NULL },
 	[DDP_COMPONENT_PWM0]	= { MTK_DISP_PWM,	0, NULL },
 	[DDP_COMPONENT_RDMA0]	= { MTK_DISP_RDMA,	0, NULL },
 	[DDP_COMPONENT_RDMA1]	= { MTK_DISP_RDMA,	1, NULL },
@@ -282,8 +284,12 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	comp->regs = of_iomap(node, 0);
 	comp->irq = of_irq_get(node, 0);
 	comp->clk = of_clk_get(node, 0);
-	if (IS_ERR(comp->clk))
-		comp->clk = NULL;
+	if (IS_ERR(comp->clk)) {
+		dev_info(dev, "%s of_clk_get clk fail 0x%p %ld!\n",
+			 __func__, comp->clk, PTR_ERR(comp->clk));
+
+		return PTR_ERR(comp->clk);
+	}
 
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;
