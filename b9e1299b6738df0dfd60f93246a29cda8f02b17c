@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f35ed2_99250967",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-08-27T08:01:09Z",
+      "side": 1,
+      "message": "Do the searching every time is weird. Should we change the interface and develop on this weird interface?",
+      "range": {
+        "startLine": 284,
+        "startChar": 10,
+        "endLine": 284,
+        "endChar": 49
+      },
+      "revId": "b9e1299b6738df0dfd60f93246a29cda8f02b17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
