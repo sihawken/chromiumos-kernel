@@ -278,8 +278,8 @@ static struct snd_soc_dai_link cz_dai_7219_98357[] = {
 		.stream_name = "DMIC1 Capture",
 		.platform_name = "acp_audio_dma.0.auto",
 		.cpu_dai_name = "designware-i2s.2.auto",
-		.codec_dai_name = "adau7002-hifi",
-		.codec_name = "ADAU7002:00",
+		.codec_dai_name = "cros_ec_codec I2S",
+		.codec_name = "cros-ec-codec",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF
 				| SND_SOC_DAIFMT_CBM_CFM,
 		.dpcm_capture = 1,
@@ -291,7 +291,8 @@ static const struct snd_soc_dapm_widget cz_widgets[] = {
 	SND_SOC_DAPM_HP("Headphones", NULL),
 	SND_SOC_DAPM_SPK("Speakers", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
-	SND_SOC_DAPM_MIC("Int Mic", NULL),
+	SND_SOC_DAPM_MIC("Int Mic 0", NULL),
+	SND_SOC_DAPM_MIC("Int Mic 1", NULL),
 };
 
 static const struct snd_soc_dapm_route cz_audio_route[] = {
@@ -299,14 +300,16 @@ static const struct snd_soc_dapm_route cz_audio_route[] = {
 	{"Headphones", NULL, "HPR"},
 	{"MIC", NULL, "Headset Mic"},
 	{"Speakers", NULL, "Speaker"},
-	{"PDM_DAT", NULL, "Int Mic"},
+	{"PDM_DAT", NULL, "Int Mic 0"},
+	{"DMIC", NULL, "Int Mic 1"},
 };
 
 static const struct snd_kcontrol_new cz_mc_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Headphones"),
 	SOC_DAPM_PIN_SWITCH("Speakers"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
-	SOC_DAPM_PIN_SWITCH("Int Mic"),
+	SOC_DAPM_PIN_SWITCH("Int Mic 0"),
+	SOC_DAPM_PIN_SWITCH("Int Mic 1"),
 };
 
 static struct snd_soc_card cz_card = {
