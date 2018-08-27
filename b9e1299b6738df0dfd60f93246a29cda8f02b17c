@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "925fe1f7_b4de27f4",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-08-27T08:11:49Z",
+      "side": 1,
+      "message": "Why don\u0027t you add {.compatible \u003d \"mediatek,mt8178-gce\", .data \u003d (void *)24},",
+      "range": {
+        "startLine": 544,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 59
+      },
+      "revId": "b9e1299b6738df0dfd60f93246a29cda8f02b17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56f35ed2_99250967",
         "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
         "patchSetId": 10
