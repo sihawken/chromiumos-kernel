@@ -207,12 +207,47 @@
 			 <&topckgen CLK_TOP_MUX_IPU_IF>,
 			 <&topckgen CLK_TOP_MUX_DSP>,
 			 <&topckgen CLK_TOP_MUX_DSP1>,
-			 <&topckgen CLK_TOP_MUX_DSP2>;
+			 <&topckgen CLK_TOP_MUX_DSP2>,
+			 <&mmsys CLK_MM_SMI_COMMON>,
+			 <&mmsys CLK_MM_SMI_LARB0>,
+			 <&mmsys CLK_MM_SMI_LARB1>,
+			 <&mmsys CLK_MM_GALS_COMM0>,
+			 <&mmsys CLK_MM_GALS_COMM1>,
+			 <&mmsys CLK_MM_GALS_CCU2MM>,
+			 <&mmsys CLK_MM_GALS_IPU12MM>,
+			 <&mmsys CLK_MM_GALS_IMG2MM>,
+			 <&mmsys CLK_MM_GALS_CAM2MM>,
+			 <&mmsys CLK_MM_GALS_IPU2MM>,
+			 <&imgsys CLK_IMG_LARB5>,
+			 <&imgsys CLK_IMG_LARB2>,
+			 <&camsys CLK_CAM_LARB6>,
+			 <&camsys CLK_CAM_LARB3>,
+			 <&camsys CLK_CAM_SENINF>,
+			 <&camsys CLK_CAM_CAMSV0>,
+			 <&camsys CLK_CAM_CAMSV1>,
+			 <&camsys CLK_CAM_CAMSV2>,
+			 <&camsys CLK_CAM_CCU>,
+			 <&ipu_conn CLK_IPU_CONN_IPU>,
+			 <&ipu_conn CLK_IPU_CONN_AHB>,
+			 <&ipu_conn CLK_IPU_CONN_AXI>,
+			 <&ipu_conn CLK_IPU_CONN_ISP>,
+			 <&ipu_conn CLK_IPU_CONN_CAM_ADL>,
+			 <&ipu_conn CLK_IPU_CONN_IMG_ADL>;
 		clock-names = "audio", "mfg", "mm",
 			      "cam", "isp", "vpu",
-			      "vpu1", "vpu2", "vpu3";
+			      "vpu1", "vpu2", "vpu3",
+			      "mm-0", "mm-1", "mm-2",
+			      "mm-3", "mm-4", "mm-5",
+			      "mm-6", "mm-7", "mm-8",
+			      "mm-9", "isp-0", "isp-1",
+			      "cam-0", "cam-1",	"cam-2",
+			      "cam-3", "cam-4", "cam-5",
+			      "cam-6", "vpu-0", "vpu-1",
+			      "vpu-2", "vpu-3", "vpu-4",
+			      "vpu-5";
 		infracfg = <&infracfg>;
-};
+		smi_common = <&smi_common>;
+	};
 
 	pio: pinctrl@1000b000 {
 		compatible = "mediatek,mt8183-pinctrl";
@@ -898,7 +933,7 @@
 	};
 
 	smi_common: smi@14019000 {
-		compatible = "mediatek,mt8183-smi-common";
+		compatible = "mediatek,mt8183-smi-common", "syscon";
 		reg = <0 0x14019000 0 0x1000>;
 		clocks = <&mmsys CLK_MM_SMI_COMMON>,
 			 <&mmsys CLK_MM_SMI_COMMON>,
