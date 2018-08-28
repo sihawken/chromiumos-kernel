@@ -16,6 +16,23 @@
       "revId": "f3e27aa8674a10c1076a6ebf4d3fcd82e9012081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee19b0e_25df7d55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-08-28T20:38:29Z",
+      "side": 1,
+      "message": "The SHA is from the upstream kernel. The reference to the stable kernel is wrong and misleading.",
+      "revId": "f3e27aa8674a10c1076a6ebf4d3fcd82e9012081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
