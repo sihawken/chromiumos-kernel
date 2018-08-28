@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8009791d_277d8354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2018-08-28T23:36:56Z",
+      "side": 1,
+      "message": "kernel commits we write here just for Chrome OS kernels are prefixed with CHROMIUM:\n\nHowever, I think you should send this fix upstream.",
+      "revId": "ec560895b8751502900d19a7a2907d12dc64d9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
