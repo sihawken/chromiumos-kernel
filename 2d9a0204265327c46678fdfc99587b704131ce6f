@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbbbbe64_bcadcaaf",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-28T18:52:26Z",
+      "side": 1,
+      "message": "I believe that - yeah - indeed we commented it out before the filter worked\n\nIt may be that we have just added enough logging to make TS_HISTORY_BORED_US too small - or the math is really off..",
+      "parentUuid": "a7e9aaf5_45090e89",
+      "range": {
+        "startLine": 307,
+        "startChar": 1,
+        "endLine": 308,
+        "endChar": 25
+      },
+      "revId": "2d9a0204265327c46678fdfc99587b704131ce6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00d8b1fd_e46cfaeb",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 1
