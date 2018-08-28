@@ -809,7 +809,7 @@ static int msm_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
 			clear_bit(pdc_irqd->hwirq, pctrl->pdc_hwirqs);
 	}
 
-	irq_set_irq_wake(pctrl->irq, on);
+	//irq_set_irq_wake(pctrl->irq, on);
 
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
 
