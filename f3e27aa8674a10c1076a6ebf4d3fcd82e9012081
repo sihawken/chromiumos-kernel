@@ -33,6 +33,24 @@
       "revId": "f3e27aa8674a10c1076a6ebf4d3fcd82e9012081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b93c86_0cea4895",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1243020
+      },
+      "writtenOn": "2018-08-28T20:53:16Z",
+      "side": 1,
+      "message": "Oh thanks. Sorry I think this line got added by \"repo upload\" step. Let me verify that. I believe all my patches have the same issue. Will fix soon.",
+      "parentUuid": "5ee19b0e_25df7d55",
+      "revId": "f3e27aa8674a10c1076a6ebf4d3fcd82e9012081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
