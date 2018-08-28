@@ -884,6 +884,8 @@ struct drm_dp_aux {
 
 ssize_t drm_dp_dpcd_read(struct drm_dp_aux *aux, unsigned int offset,
 			 void *buffer, size_t size);
+ssize_t drm_dp_dpcd_read_once(struct drm_dp_aux *aux, unsigned int offset,
+			      void *buffer, size_t size);
 ssize_t drm_dp_dpcd_write(struct drm_dp_aux *aux, unsigned int offset,
 			  void *buffer, size_t size);
 

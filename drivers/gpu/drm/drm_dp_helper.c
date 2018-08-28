@@ -289,6 +289,25 @@ ssize_t drm_dp_dpcd_read(struct drm_dp_aux *aux, unsigned int offset,
 EXPORT_SYMBOL(drm_dp_dpcd_read);
 
 /**
+ * drm_dp_dpcd_read_once() - read a series of bytes from the DPCD only once
+ *
+ * To properly update the tcon firmware in display panels a specific
+ * sequence of reads and writes is required. This update process
+ * does not tolerate a double read, so we implement a version of the
+ * function with a single read. Within i915 all calls to drm_dp_dpcd_read
+ * will be prefaced with a condition to check the value of dev_priv->dpcd_read
+ * and call the appropriate version based on that value.
+ */
+ssize_t drm_dp_dpcd_read_once(struct drm_dp_aux *aux, unsigned int offset,
+			      void *buffer, size_t size)
+{
+	DRM_DEBUG_KMS("Invoking drm_dp_dpcd_read_once for tcon firmware update");
+	return drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, offset, buffer,
+				  size);
+}
+EXPORT_SYMBOL(drm_dp_dpcd_read_once);
+
+/**
  * drm_dp_dpcd_write() - write a series of bytes to the DPCD
  * @aux: DisplayPort AUX channel
  * @offset: address of the (first) register to write
