@@ -22,6 +22,30 @@
       "revId": "0484145cccb23966acdd90a2a2941f397c457a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f8138b_9eee08c4",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-08-28T17:08:00Z",
+      "side": 1,
+      "message": "I don\u0027t see why any of these would be needed.  Except the HDMI codec, none of these modules belong on a 4.14 device.",
+      "parentUuid": "10e15b25_16071676",
+      "range": {
+        "startLine": 1299,
+        "startChar": 0,
+        "endLine": 1310,
+        "endChar": 26
+      },
+      "revId": "0484145cccb23966acdd90a2a2941f397c457a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
