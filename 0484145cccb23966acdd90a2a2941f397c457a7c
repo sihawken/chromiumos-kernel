@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10e15b25_16071676",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-28T16:56:40Z",
+      "side": 1,
+      "message": "This seems like a lot of CODECs to enable for stoney HDMI Audio.  Are these all necessary, or just HDA_CODEC_HDMI?",
+      "range": {
+        "startLine": 1299,
+        "startChar": 0,
+        "endLine": 1310,
+        "endChar": 26
+      },
+      "revId": "0484145cccb23966acdd90a2a2941f397c457a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
