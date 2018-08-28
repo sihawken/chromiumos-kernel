@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beb52769_59eaf4e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-08-28T20:35:12Z",
+      "side": 1,
+      "message": "Those tags are mutually exclusive.",
+      "revId": "f3e27aa8674a10c1076a6ebf4d3fcd82e9012081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
