@@ -20,12 +20,17 @@
 #include <linux/mfd/core.h>
 #include <linux/mfd/mt6397/core.h>
 #include <linux/mfd/mt6323/core.h>
+#include <linux/mfd/mt6358/core.h>
 #include <linux/mfd/mt6397/registers.h>
 #include <linux/mfd/mt6358/registers.h>
 #include <linux/mfd/mt6323/registers.h>
 
+#define MT6358_RTC_BASE		0x0588
+#define MT6358_RTC_SIZE		0x3c
+#define MT6358_RTC_WRTGR_OFFSET	0x00
 #define MT6397_RTC_BASE		0xe000
 #define MT6397_RTC_SIZE		0x3e
+#define MT6397_RTC_WRTGR_OFFSET	0x02
 
 #define MT6323_CID_CODE		0x23
 #define MT6358_CID_CODE		0x20
@@ -34,6 +39,24 @@
 
 struct chip_data {
 	u32 cid_addr;
+};
+
+static const struct resource mt6358_rtc_resources[] = {
+	{
+		.start = MT6358_RTC_BASE,
+		.end   = MT6358_RTC_BASE + MT6358_RTC_SIZE,
+		.flags = IORESOURCE_MEM,
+	},
+	{
+		.start = MT6358_IRQ_RTC,
+		.end   = MT6358_IRQ_RTC,
+		.flags = IORESOURCE_IRQ,
+	},
+	{
+		.start = MT6358_RTC_WRTGR_OFFSET,
+		.end   = MT6358_RTC_WRTGR_OFFSET,
+		.flags = IORESOURCE_REG,
+	},
 };
 
 static const struct resource mt6397_rtc_resources[] = {
@@ -46,6 +69,11 @@ static const struct resource mt6397_rtc_resources[] = {
 		.start = MT6397_IRQ_RTC,
 		.end   = MT6397_IRQ_RTC,
 		.flags = IORESOURCE_IRQ,
+	},
+	{
+		.start = MT6397_RTC_WRTGR_OFFSET,
+		.end   = MT6397_RTC_WRTGR_OFFSET,
+		.flags = IORESOURCE_REG,
 	},
 };
 
@@ -76,6 +104,11 @@ static const struct mfd_cell mt6323_devs[] = {
 
 static const struct mfd_cell mt6358_devs[] = {
 	{
+		.name = "mt6397-rtc",
+		.num_resources = ARRAY_SIZE(mt6358_rtc_resources),
+		.resources = mt6358_rtc_resources,
+		.of_compatible = "mediatek,mt6358-rtc",
+	}, {
 		.name = "mt6358-regulator",
 		.of_compatible = "mediatek,mt6358-regulator"
 	},
@@ -344,9 +377,9 @@ static int mt6397_probe(struct platform_device *pdev)
 
 	case MT6358_CID_CODE:
 		pmic->int_con[0] = MT6358_PSC_TOP_INT_CON0;
-		pmic->int_con[1] = MT6358_HK_TOP_INT_CON0;
+		pmic->int_con[1] = MT6358_SCK_TOP_INT_CON0;
 		pmic->int_status[0] = MT6358_PSC_TOP_INT_STATUS0;
-		pmic->int_status[1] = MT6358_HK_TOP_INT_STATUS0;
+		pmic->int_status[1] = MT6358_SCK_TOP_INT_STATUS0;
 		ret = mt6397_irq_init(pmic);
 		if (ret)
 			return ret;
