@@ -819,13 +819,23 @@ struct sx9310_reg_config {
 	const char *register_name;
 	u8 reg;
 	u8 def;
+	int force_default;
 };
 
 #define SX9310_REG_CONFIG(_name, _reg, _def) \
 { \
 	.register_name = SX9310_ACPI_NAME ",reg_" _name, \
 	.reg = SX9310_REG_##_reg, \
-	.def = _def \
+	.def = _def, \
+	.force_default = 0, \
+}
+
+#define SX9310_REG_NOACPI_CONFIG(_name, _reg, _def) \
+{ \
+	.register_name = SX9310_ACPI_NAME ",reg_" _name, \
+	.reg = SX9310_REG_##_reg, \
+	.def = _def, \
+	.force_default = 1, \
 }
 
 static const struct sx9310_reg_config sx9310_default_regs[] = {
@@ -882,17 +892,22 @@ static int sx9310_read_register_property(struct acpi_device *adev,
 		return 0;
 	}
 
-	ret = acpi_dev_get_property(adev, cfg->register_name,
-				    ACPI_TYPE_INTEGER, &acpi_value);
-	switch (ret) {
-	case -EPROTO:
-		dev_err(&adev->dev, "ACPI property %s typed incorrectly\n",
-			cfg->register_name);
-		break;
-	case -EINVAL:
-		dev_dbg(&adev->dev, "property %s missing from ACPI\n",
-			cfg->register_name);
-		break;
+	if (!cfg->force_default) {
+		ret = acpi_dev_get_property(adev, cfg->register_name,
+					    ACPI_TYPE_INTEGER, &acpi_value);
+		switch (ret) {
+		case -EPROTO:
+			dev_err(&adev->dev, "ACPI property %s typed incorrectly\n",
+				cfg->register_name);
+			break;
+		case -EINVAL:
+			dev_dbg(&adev->dev, "property %s missing from ACPI\n",
+				cfg->register_name);
+			break;
+		}
+	} else {
+		dev_warn(&adev->dev, "register %s will be set to default value %x\n",
+			 cfg->register_name, cfg->def);
 	}
 
 	*value = acpi_value ? (u8)acpi_value->integer.value : cfg->def;
