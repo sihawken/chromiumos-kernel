@@ -16,6 +16,24 @@
       "revId": "d5b6c1bf8c58c6ffea411642247aea4dd4ab83bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb34926_e013bf50",
+        "filename": "net/socket.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2018-08-31T18:23:24Z",
+      "side": 1,
+      "message": "I see, thanks, I\u0027ll make that change",
+      "parentUuid": "3dcb22db_87e58fdd",
+      "revId": "d5b6c1bf8c58c6ffea411642247aea4dd4ab83bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
