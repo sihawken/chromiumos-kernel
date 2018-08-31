@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dcb22db_87e58fdd",
+        "filename": "net/socket.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-08-31T18:20:20Z",
+      "side": 1,
+      "message": "It would probably be better to handle this in a new goto target t reduce the amount of changes needed here.",
+      "revId": "d5b6c1bf8c58c6ffea411642247aea4dd4ab83bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
