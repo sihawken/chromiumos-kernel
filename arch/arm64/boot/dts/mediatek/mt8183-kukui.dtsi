@@ -102,6 +102,11 @@
 	status = "okay";
 };
 
+&dpi0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	status = "okay";
+};
 &mmc0 {
 	status = "okay";
 	pinctrl-names = "default", "state_uhs";
@@ -147,7 +152,18 @@
 	pinctrl-0 = <&i2c3_pins>;
 	status = "okay";
 	clock-frequency = <100000>;
-};
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	it6505dptx@5c {
+		compatible = "ite,it6505dptx";
+		reg = <0x5c>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&it6505_pins>;
+		p1800-gpios = <&pio 178 0>;
+		p3300-gpios = <&pio 166 0>;
+		reset-gpios = <&pio 179 0>;
+	};};
 
 &i2c4 {
 	pinctrl-names = "default";
@@ -178,6 +194,27 @@
 };
 
 &pio {
+	dpi_pin_default: dpi_pin_default{
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO13__FUNC_DBPI_D0>,
+				<PINMUX_GPIO14__FUNC_DBPI_D1>,
+				<PINMUX_GPIO15__FUNC_DBPI_D2>,
+				<PINMUX_GPIO16__FUNC_DBPI_D3>,
+				<PINMUX_GPIO17__FUNC_DBPI_D4>,
+				<PINMUX_GPIO18__FUNC_DBPI_D5>,
+				<PINMUX_GPIO19__FUNC_DBPI_D6>,
+				<PINMUX_GPIO20__FUNC_DBPI_D7>,
+				<PINMUX_GPIO21__FUNC_DBPI_D8>,
+				<PINMUX_GPIO22__FUNC_DBPI_D9>,
+				<PINMUX_GPIO23__FUNC_DBPI_D10>,
+				<PINMUX_GPIO24__FUNC_DBPI_D11>,
+				<PINMUX_GPIO25__FUNC_DBPI_HSYNC>,
+				<PINMUX_GPIO26__FUNC_DBPI_VSYNC>,
+				<PINMUX_GPIO27__FUNC_DBPI_DE>,
+				<PINMUX_GPIO28__FUNC_DBPI_CK>;
+				drive-strength = <4>;
+		};
+	};
 	mmc0_pins_default: mmc0default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO123__FUNC_MSDC0_DAT0>,
@@ -352,6 +389,15 @@
 			pinmux = <PINMUX_GPIO11__FUNC_SCL6>,
 				 <PINMUX_GPIO12__FUNC_SDA6>;
 			bias-disable;
+		};
+	};
+
+	it6505_pins: it6505_pins{
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO166__FUNC_GPIO166>,
+					<PINMUX_GPIO178__FUNC_GPIO178>;
+			output-high;
+			bias-pull-up;
 		};
 	};
 

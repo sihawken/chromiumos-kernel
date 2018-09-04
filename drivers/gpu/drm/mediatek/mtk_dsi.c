@@ -182,6 +182,7 @@ struct mtk_phy_timing {
 };
 
 struct phy;
+void __iomem *ext_dsi_regs;
 
 struct mtk_dsi_driver_data {
 	const u32 reg_cmdq_off;
@@ -1243,7 +1244,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to ioremap memory: %d\n", ret);
 		goto err_unregister_host;
 	}
-
+	ext_dsi_regs = dsi->regs;
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy)) {
 		ret = PTR_ERR(dsi->phy);

@@ -1,0 +1,155 @@
+/*
+ * Copyright (c) 2014 MediaTek Inc.
+ * Author: jitao shi <jitao.shi@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+#include <linux/debugfs.h>
+#include <linux/phy/phy.h>
+#include <drm/drmP.h>
+#include <drm/drm_mipi_dsi.h>
+#include <linux/uaccess.h>
+#include <video/videomode.h>
+#include "mtk_drm_drv.h"
+
+#define  HELP_INFO_DSI \
+	"\n" \
+	"USAGE\n" \
+	"        echo [ACTION]... > mtk_hdmi\n" \
+	"\n" \
+	"ACTION\n" \
+	"\n" \
+	"        res=fmt:\n" \
+	"             set hdmi output video format\n" \
+	"        getedid:\n" \
+	"             'echo getedid > mtk_hdmi' command get edid of sink\n"
+
+static int mtk_dsi_debug_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t mtk_dsi_debug_read(struct file *file, char __user *ubuf,
+				   size_t count, loff_t *ppos)
+{
+	return simple_read_from_buffer(ubuf, count, ppos, HELP_INFO_DSI,
+				       strlen(HELP_INFO_DSI));
+}
+
+extern void __iomem *ext_mipitx_regs;
+extern void __iomem *ext_dsi_regs;
+extern void __iomem *ext_config_regs;
+extern void __iomem *ext_dpi_regs;
+
+static int mtk_dsi_process_cmd(char *cmd)
+{
+	char *np, *opt;
+
+	printk("dbg cmd: %s\n", cmd);
+	opt = strsep(&cmd, " ");
+
+if (strncmp(opt, "regr:", 5) == 0) {
+		char *p = (char *)opt + 5;
+		unsigned long addr;
+
+		if (kstrtoul(p, 16, &addr))
+			goto errcode;
+
+		if ((addr & 0x10010000) == 0x10010000)
+			printk("mipitx Read register 0x%08lX: 0x%08X\n", addr, readl(ext_mipitx_regs + addr - 0x10010000));
+		else if ((addr & 0x1400c000) == 0x1400c000)
+			printk("dsi Read register 0x%08lX: 0x%08X\n", addr, readl(ext_dsi_regs + addr - 0x1400c000));
+		else if ((addr & 0x14015000) == 0x14015000)
+			printk("dpi Read register 0x%08lX: 0x%08X\n", addr, readl(ext_dpi_regs + addr - 0x14015000));
+		else if ((addr & 0x14000000) == 0x14000000)
+			printk("dsi Read register 0x%08lX: 0x%08X\n", addr, readl(ext_config_regs + addr - 0x14000000));
+		else
+			goto errcode;
+	} else if (strncmp(opt, "regw:", 5) == 0) {
+		char *p = (char *)opt + 5;
+		unsigned long addr, val;
+
+		np = strsep(&p, "=");
+		if (kstrtoul(np, 16, &addr))
+			goto errcode;
+
+		if (p == NULL)
+			goto errcode;
+
+		np = strsep(&p, "=");
+		if (kstrtoul(np, 16, &val))
+			goto errcode;
+
+		if ((addr & 0x10010000) == 0x10010000)
+			writel(val, ext_mipitx_regs + addr - 0x10010000);
+		else if ((addr & 0x1400c000) == 0x1400c000)
+			writel(val, ext_dsi_regs + addr - 0x1400c000);
+		else if ((addr & 0x14015000) == 0x14015000)
+			writel(val, ext_dpi_regs + addr - 0x14015000);
+		else if ((addr & 0x14000000) == 0x14000000)
+			writel(val, ext_config_regs + addr - 0x14000000);
+		else
+			goto errcode;
+	} else {
+		goto errcode;
+	}
+
+	return 0;
+
+errcode:
+	printk("invalid dbg command\n");
+	return -1;
+}
+
+static ssize_t mtk_dsi_debug_write(struct file *file, const char __user *ubuf,
+				    size_t count, loff_t *ppos)
+{
+	char str_buf[64];
+	size_t ret;
+
+	ret = count;
+	memset(str_buf, 0, sizeof(str_buf));
+
+	if (count > sizeof(str_buf))
+		count = sizeof(str_buf);
+
+	if (copy_from_user(str_buf, ubuf, count))
+		return -EFAULT;
+
+	str_buf[count] = 0;
+
+	mtk_dsi_process_cmd(str_buf);
+
+	return ret;
+}
+
+static const struct file_operations mtk_dsi_debug_fops = {
+	.read = mtk_dsi_debug_read,
+	.write = mtk_dsi_debug_write,
+	.open = mtk_dsi_debug_open,
+};
+
+int mtk_drm_dsi_debugfs_init(void)
+{
+	struct dentry *debugfs =
+	    debugfs_create_file("mtk_dsi", S_IFREG | S_IRUGO |
+				S_IWUSR | S_IWGRP, NULL, NULL,
+				&mtk_dsi_debug_fops);
+
+	if (IS_ERR(debugfs))
+		return PTR_ERR(debugfs);
+
+	return 0;
+}
+
+void mtk_drm_dsi_debugfs_exit(void)
+{
+}
