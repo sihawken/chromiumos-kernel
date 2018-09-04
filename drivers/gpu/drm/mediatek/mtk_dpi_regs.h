@@ -93,7 +93,7 @@
 
 #define DPI_DDR_SETTING		0x1C
 #define DDR_EN				BIT(0)
-#define DDDR_SEL			BIT(1)
+#define DDR_SEL			BIT(1)
 #define DDR_4PHASE			BIT(2)
 #define DDR_WIDTH			(0x3 << 4)
 #define DDR_PAD_MODE			(0x1 << 8)
