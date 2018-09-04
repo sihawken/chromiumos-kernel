@@ -45,6 +45,7 @@ config MALI_GATOR_SUPPORT
 config MALI_MIDGARD_DVFS
 	bool "Enable legacy DVFS"
 	depends on MALI_MIDGARD && !MALI_DEVFREQ
+	depends on BROKEN
 	default n
 	help
 	  Choose this option to enable legacy DVFS in the Mali Midgard DDK.
@@ -52,6 +53,7 @@ config MALI_MIDGARD_DVFS
 config MALI_MIDGARD_ENABLE_TRACE
 	bool "Enable kbase tracing"
 	depends on MALI_MIDGARD
+	depends on BROKEN
 	default n
 	help
 	  Enables tracing in kbase.  Trace log available through
@@ -60,6 +62,7 @@ config MALI_MIDGARD_ENABLE_TRACE
 config MALI_DEVFREQ
 	bool "devfreq support for Mali"
 	depends on MALI_MIDGARD && PM_DEVFREQ
+	depends on BROKEN
 	default y
 	help
 	  Support devfreq for Mali.
@@ -113,6 +116,7 @@ config MALI_CORESTACK
 config MALI_DEBUG
 	bool "Debug build"
 	depends on MALI_MIDGARD && MALI_EXPERT
+	depends on BROKEN
 	default n
 	help
 	  Select this option for increased checking and reporting of errors.
@@ -157,6 +161,7 @@ config MALI_ERROR_INJECT
 config MALI_SYSTEM_TRACE
 	bool "Enable system event tracing support"
 	depends on MALI_MIDGARD && MALI_EXPERT
+	depends on BROKEN
 	default n
 	help
 	  Choose this option to enable system trace events for each
