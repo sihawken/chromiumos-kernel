@@ -435,10 +435,10 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	pix_rate = 1000UL * mode->clock;
-	if (mode->clock <= 27000)
-		factor = 16 * 3;
+	if (mode->clock < 27000)
+		factor = 8;
 	else if (mode->clock <= 84000)
-		factor = 8 * 3;
+		factor = 4;
 	else if (mode->clock <= 167000)
 		factor = 4 * 3;
 	else
@@ -563,6 +563,36 @@ static void mtk_dpi_encoder_enable(struct drm_encoder *encoder)
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
 }
 
+void __iomem *ext_dpi_regs;
+struct mtk_dpi *dpi_test;
+
+static const struct drm_display_mode default_drm_mode = {
+	.clock = 27000,
+	.hdisplay = 720,
+	.hsync_start = 720 + 16,
+	.hsync_end = 720 + 16 + 62,
+	.htotal = 720 + 16 + 62 + 60,
+	.vdisplay = 480,
+	.vsync_start = 480 + 9,
+	.vsync_end = 480 + 9 + 6,
+	.vtotal = 480 + 9 + 6 + 30,
+	.vrefresh = 60,
+};
+extern void it6505_dump(void);
+
+void mtk_dpi_encoder_enable_cmd(struct mtk_dpi *dpi)
+{
+	drm_mode_copy(&dpi->mode, &default_drm_mode);
+
+	mtk_dpi_power_on(dpi, DPI_POWER_ENABLE);
+	mtk_dpi_set_display_mode(dpi, &dpi->mode);
+	writel(0x21, dpi->regs + 0xf00);
+	writel(DDR_EN, dpi->regs + DPI_DDR_SETTING);
+
+	msleep(400);
+	it6505_dump();
+}
+
 static int mtk_dpi_atomic_check(struct drm_encoder *encoder,
 				struct drm_crtc_state *crtc_state,
 				struct drm_connector_state *conn_state)
@@ -661,8 +691,6 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mtk_dpi *dpi;
 	struct resource *mem;
-	struct device_node *bridge_node;
-	int comp_id;
 	int ret;
 
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
@@ -671,6 +699,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 
 	dpi->dev = dev;
 
+	dev_info(dev, "dpi00000000000000000000000000000000000000000000\n");
+
 	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dpi->regs = devm_ioremap_resource(dev, mem);
 	if (IS_ERR(dpi->regs)) {
@@ -678,6 +708,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to ioremap mem resource: %d\n", ret);
 		return ret;
 	}
+
+	ext_dpi_regs = dpi->regs;
 
 	dpi->engine_clk = devm_clk_get(dev, "engine");
 	if (IS_ERR(dpi->engine_clk)) {
@@ -706,37 +738,9 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	bridge_node = of_graph_get_remote_node(dev->of_node, 0, 0);
-	if (!bridge_node)
-		return -ENODEV;
-
-	dev_info(dev, "Found bridge node: %pOF\n", bridge_node);
-
-	dpi->bridge = of_drm_find_bridge(bridge_node);
-	of_node_put(bridge_node);
-	if (!dpi->bridge)
-		return -EPROBE_DEFER;
-
-	comp_id = mtk_ddp_comp_get_id(dev->of_node, MTK_DPI);
-	if (comp_id < 0) {
-		dev_err(dev, "Failed to identify by alias: %d\n", comp_id);
-		return comp_id;
-	}
-
-	ret = mtk_ddp_comp_init(dev, dev->of_node, &dpi->ddp_comp, comp_id,
-				&mtk_dpi_funcs);
-	if (ret) {
-		dev_err(dev, "Failed to initialize component: %d\n", ret);
-		return ret;
-	}
-
 	platform_set_drvdata(pdev, dpi);
 
-	ret = component_add(dev, &mtk_dpi_component_ops);
-	if (ret) {
-		dev_err(dev, "Failed to add component: %d\n", ret);
-		return ret;
-	}
+	mtk_dpi_encoder_enable_cmd(dpi);
 
 	return 0;
 }
@@ -749,7 +753,7 @@ static int mtk_dpi_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_dpi_of_ids[] = {
-	{ .compatible = "mediatek,mt8173-dpi", },
+	{ .compatible = "mediatek,mt8183-dxi", },
 	{}
 };
 
@@ -757,7 +761,7 @@ struct platform_driver mtk_dpi_driver = {
 	.probe = mtk_dpi_probe,
 	.remove = mtk_dpi_remove,
 	.driver = {
-		.name = "mediatek-dpi",
+		.name = "mediatek-dxi",
 		.of_match_table = mtk_dpi_of_ids,
 	},
 };
