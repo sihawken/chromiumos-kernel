@@ -22,6 +22,30 @@
       "revId": "8dc10180057d25af8fad0af53c8d1497d850ff1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f81f12cd_7e25c0a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-05T20:52:28Z",
+      "side": 1,
+      "message": "Dang it.  I\u0027m not gonna bother fixing it since the trybot already kicked off, but it certainly looks silly.",
+      "parentUuid": "86fdd563_5da078d2",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "8dc10180057d25af8fad0af53c8d1497d850ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
