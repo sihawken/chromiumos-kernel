@@ -22,6 +22,30 @@
       "revId": "04edaf487ebb48f1b81795ceba74edc468b7918e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6090aa50_ecdd22ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2018-09-05T20:33:41Z",
+      "side": 1,
+      "message": "\u003e One Change-Id: is enough...\n\nI mean, sure, if you don\u0027t like redundancy it is :)",
+      "parentUuid": "fc811b1b_5deda869",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "04edaf487ebb48f1b81795ceba74edc468b7918e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
