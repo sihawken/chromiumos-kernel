@@ -16,42 +16,49 @@
  * least one bit must be set, and all set bits in a field_mask must
  * be contiguous.
  *
- * The "width" of a field (1-32) can be determined by counting the
- * number of 1 bits in its field_mask.  The "shift" for a field
- * (i.e. the position of its rightmost set bit, 0-31) is the same as
- * the number of low-order 0 bits in the field_mask.  For constant
- * field_mask, these values can be computed at compile time.  (We
- * always inline this, and ensure we're using non-zero constants, to
- * ensure this happens.)
+ * The "width" of a field (1-32) can be determined by counting the number
+ * of 1 bits in its field_mask.  The "shift" for a field (i.e. the position
+ * of its rightmost set bit, 0-31) is the same as the number of low-order
+ * 0 bits in the field_mask.
+ *
+ * For constant field_mask, these values can be computed at compile time.
  */
-#define field_width(field_mask)	       hweight32(field_mask)
-#define field_shift(field_mask)	       __ffs(field_mask)
+static __always_inline u32 __field_mask_check(u32 field_mask)
+{
+	/* BUILD_BUG_ON(!__builtin_constant_p(field_mask)); */
+	BUILD_BUG_ON(!field_mask);
+	if (field_mask == ~0)
+		return ~0;	/* Valid, but won't pass next test */
 
-#define field_gen(val, field_mask)					\
-	({								\
-		BUILD_BUG_ON(!__builtin_constant_p(field_mask));	\
-		BUILD_BUG_ON(!field_mask);				\
-		__field_gen(val, field_mask);				\
-	})
+	BUILD_BUG_ON(!is_power_of_2((field_mask >> __ffs(field_mask)) + 1));
 
-#define field_val(val, field_mask)					\
-	({								\
-		BUILD_BUG_ON(!__builtin_constant_p(field_mask));	\
-		BUILD_BUG_ON(!field_mask);				\
-		__field_val(val, field_mask);				\
-	})
+	return field_mask;
+}
 
+/* Compute the number of set bits in the field mask */
+static __always_inline u32 field_width(u32 field_mask)
+{
+	return hweight32(__field_mask_check(field_mask));
+}
+
+/* Compute the position of the rightmost set bit in the field mask */
+static __always_inline u32 field_shift(u32 field_mask)
+{
+	return __ffs(__field_mask_check(field_mask));
+}
 
 /* Generate a field value--the given value shifted into the field's position */
-static __always_inline u32 __field_gen(u32 val, u32 field_mask)
+static __always_inline u32 field_gen(u32 val, u32 field_mask)
 {
-	WARN_ON(val > field_mask >> field_shift(field_mask));
+	u32 shift = field_shift(field_mask);
 
-	return val << field_shift(field_mask) & field_mask;
+	WARN_ON(val > field_mask >> shift);
+
+	return val << shift & field_mask;
 }
 
 /* Extract the value of a field from the given register */
-static __always_inline u32 __field_val(u32 reg, u32 field_mask)
+static __always_inline u32 field_val(u32 reg, u32 field_mask)
 {
 	return (reg & field_mask) >> field_shift(field_mask);
 }
@@ -64,26 +71,10 @@ static __always_inline u32 __field_val(u32 reg, u32 field_mask)
  * Below enum is a logical mapping and not the actual interrupt bit in HW
  */
 enum ipa_irq_type {
-	IPA_BAD_SNOC_ACCESS_IRQ,
-	IPA_EOT_COAL_IRQ,
+	IPA_INVALID_IRQ = 0,
 	IPA_UC_IRQ_0,
 	IPA_UC_IRQ_1,
-	IPA_UC_IRQ_2,
-	IPA_UC_IRQ_3,
-	IPA_UC_IN_Q_NOT_EMPTY_IRQ,
-	IPA_UC_RX_CMD_Q_NOT_FULL_IRQ,
-	IPA_UC_TX_CMD_Q_NOT_FULL_IRQ,
-	IPA_UC_TO_PROC_ACK_Q_NOT_FULL_IRQ,
-	IPA_PROC_TO_UC_ACK_Q_NOT_EMPTY_IRQ,
-	IPA_RX_ERR_IRQ,
-	IPA_DEAGGR_ERR_IRQ,
-	IPA_TX_ERR_IRQ,
-	IPA_STEP_MODE_IRQ,
-	IPA_PROC_ERR_IRQ,
 	IPA_TX_SUSPEND_IRQ,
-	IPA_TX_HOLB_DROP_IRQ,
-	IPA_BAM_IDLE_IRQ,
-	IPA_GSI_IDLE_IRQ = IPA_BAM_IDLE_IRQ,
 	IPA_IRQ_MAX
 };
 
@@ -210,29 +201,33 @@ enum ipa_client_type {
 	IPA_CLIENT_MAX,
 };
 
-#define IPA_CLIENT_IS_PROD(x)	(!((x) & 1))
-#define IPA_CLIENT_IS_CONS(x)	(!IPA_CLIENT_IS_PROD(x))
-
-static inline bool IPA_CLIENT_IS_Q6_CONS(enum ipa_client_type client)
+static inline bool ipa_producer(enum ipa_client_type client)
 {
-	return client == IPA_CLIENT_Q6_LAN_CONS ||
-		client == IPA_CLIENT_Q6_WAN_CONS ||
-		client == IPA_CLIENT_Q6_DUN_CONS ||
-		client == IPA_CLIENT_Q6_DECOMP_CONS ||
-		client == IPA_CLIENT_Q6_DECOMP2_CONS ||
-		client == IPA_CLIENT_Q6_LTE_WIFI_AGGR_CONS;
+	return !((u32)client & 1);	/* Even numbers are producers */
 }
 
-static inline bool IPA_CLIENT_IS_Q6_PROD(enum ipa_client_type client)
+static inline bool ipa_consumer(enum ipa_client_type client)
+{
+	return !ipa_producer(client);
+}
+
+/* Note a client must have a valid entry in the ipa_ep_configuration[]
+ * array to be are considered a modem consumer or producer client.
+ */
+static inline bool ipa_modem_consumer(enum ipa_client_type client)
+{
+	return client == IPA_CLIENT_Q6_LAN_CONS ||
+		client == IPA_CLIENT_Q6_WAN_CONS;
+}
+
+static inline bool ipa_modem_producer(enum ipa_client_type client)
 {
 	return client == IPA_CLIENT_Q6_LAN_PROD ||
 		client == IPA_CLIENT_Q6_WAN_PROD ||
-		client == IPA_CLIENT_Q6_CMD_PROD ||
-		client == IPA_CLIENT_Q6_DECOMP_PROD ||
-		client == IPA_CLIENT_Q6_DECOMP2_PROD;
+		client == IPA_CLIENT_Q6_CMD_PROD;
 }
 
-static inline bool IPA_CLIENT_IS_APPS_CONS(enum ipa_client_type client)
+static inline bool ipa_ap_consumer(enum ipa_client_type client)
 {
 	return client == IPA_CLIENT_APPS_LAN_CONS ||
 		client == IPA_CLIENT_APPS_WAN_CONS;
@@ -255,14 +250,11 @@ struct ipa_mem_buffer {
 	u32 size;
 };
 
-/** max size of the header to be inserted */
-#define IPA_HDR_MAX_SIZE 64
-
 /** enum ipa_cs_offload - checksum offload setting */
 enum ipa_cs_offload {
-	IPA_DISABLE_CS_OFFLOAD		= 0,
-	IPA_ENABLE_CS_OFFLOAD_UL	= 1,
-	IPA_ENABLE_CS_OFFLOAD_DL	= 2,
+	IPA_CS_OFFLOAD_NONE	= 0,
+	IPA_CS_OFFLOAD_UL	= 1,
+	IPA_CS_OFFLOAD_DL	= 2,
 	IPA_CS_RSVD
 };
 
@@ -307,19 +299,6 @@ enum ipa_mode_type {
 	IPA_DMA,
 };
 
-/** enum ipa_nat_en_type - NAT setting type in IPA end-point */
-enum ipa_nat_en_type {
-	IPA_BYPASS_NAT,
-	IPA_SRC_NAT,
-	IPA_DST_NAT,
-};
-
-/** enum ipa_ipv6ct_en_type - IPv6CT setting type in IPA end-point */
-enum ipa_ipv6ct_en_type {
-	IPA_BYPASS_IPV6CT,
-	IPA_ENABLE_IPV6CT,
-};
-
 /** enum ipa_aggr_en_type - aggregation setting type in IPA end-point */
 enum ipa_aggr_en_type {
 	IPA_BYPASS_AGGR,
@@ -350,34 +329,6 @@ enum hdr_total_len_or_pad_type {
 /** max size of the name of the resource (routing table, header) */
 #define IPA_RESOURCE_NAME_MAX 32
 
-/** enum ipa_ip_type - Address family: IPv4 or IPv6 */
-enum ipa_ip_type {
-	IPA_IP_v4,
-	IPA_IP_v6,
-	IPA_IP_MAX
-};
-
-/** struct ipa_ep_cfg_nat - NAT configuration in IPA end-point
- * @nat_en:	This defines the default NAT mode for the pipe: in case of
- *		filter miss - the default NAT mode defines the NATing operation
- *		on the packet. Valid for Input Pipes only (IPA consumer)
- */
-struct ipa_ep_cfg_nat {
-	enum ipa_nat_en_type nat_en;
-};
-
-/** struct ipa_ep_cfg_conn_track - IPv6 Connection tracking configuration in
- *	IPA end-point
- * @conn_track_en: Defines speculative conn_track action, means if specific
- *		   pipe needs to have UL/DL IPv6 Connection Tracking or Bybass
- *		   IPv6 Connection Tracking. 0: Bypass IPv6 Connection Tracking
- *					     1: IPv6 UL/DL Connection Tracking.
- *		  Valid for Input Pipes only (IPA consumer)
- */
-struct ipa_ep_cfg_conn_track {
-	enum ipa_ipv6ct_en_type conn_track_en;
-};
-
 /** struct ipa_ep_cfg_hdr - header configuration in IPA end-point
  *
  * @hdr_len:Header length in bytes to be added/removed. Assuming
@@ -394,11 +345,6 @@ struct ipa_ep_cfg_conn_track {
  *			Example -  Stream ID/SSID/mux ID.
  *			Valid for  Input Pipes only (IPA Consumer) (for output
  *			pipes, metadata already set within the header)
- * @hdr_additional_const_len:	Defines the constant length that should be added
- *			to the payload length in order for IPA to update
- *			correctly the length field within the header
- *			(valid only in case Hdr_Ofst_Pkt_Size_Valid=1)
- *			Valid for Output Pipes (IPA Producer)
  * @hdr_ofst_pkt_size_valid:	0: Hdr_Ofst_Pkt_Size  value is invalid, i.e., no
  *			length field within the inserted header
  *			1: Hdr_Ofst_Pkt_Size  value is valid, i.e., a
@@ -409,29 +355,13 @@ struct ipa_ep_cfg_conn_track {
  *			header with the packet length . Assumption is that
  *			header length field size is constant and is 2Bytes
  *			Valid for Output Pipes (IPA Producer)
- * @hdr_a5_mux: Determines whether A5 Mux header should be added to the packet.
- *			This bit is valid only when Hdr_En=01(Header Insertion)
- *			SW should set this bit for IPA-to-A5 pipes.
- *			0: Do not insert A5 Mux Header
- *			1: Insert A5 Mux Header
- *			Valid for Output Pipes (IPA Producer)
- * @hdr_remove_additional:	bool switch, remove more of the header
- *			based on the aggregation configuration (register
- *			HDR_LEN_INC_DEAGG_HDR)
- * @hdr_metadata_reg_valid:	bool switch, metadata from
- *			register INIT_HDR_METADATA_n is valid.
- *			(relevant only for IPA Consumer pipes)
  */
 struct ipa_ep_cfg_hdr {
 	u32  hdr_len;
 	u32  hdr_ofst_metadata_valid;
 	u32  hdr_ofst_metadata;
-	u32  hdr_additional_const_len;
 	u32  hdr_ofst_pkt_size_valid;
 	u32  hdr_ofst_pkt_size;
-	u32  hdr_a5_mux;
-	u32  hdr_remove_additional;
-	u32  hdr_metadata_reg_valid;
 };
 
 /** struct ipa_ep_cfg_hdr_ext - extended header configuration in IPA end-point
@@ -439,8 +369,6 @@ struct ipa_ep_cfg_hdr {
  *	(2^pad to alignment value), i.e. value of 3 means pad to 2^3 = 8 bytes
  *	alignment. Alignment is to 0,2 up to 32 bytes (IPAv2 does not support 64
  *	byte alignment). Valid for Output Pipes only (IPA Producer).
- * @hdr_total_len_or_pad_offset: Offset to length field containing either
- *	total length or pad length, per hdr_total_len_or_pad config
  * @hdr_payload_len_inc_padding: 0-IPA_ENDP_INIT_HDR_n's
  *	HDR_OFST_PKT_SIZE does
  *	not includes padding bytes size, payload_len = packet length,
@@ -450,15 +378,12 @@ struct ipa_ep_cfg_hdr {
  *	(header + packet + padding)
  * @hdr_total_len_or_pad_valid: 0-Ignore TOTAL_LEN_OR_PAD field, 1-Process
  *	TOTAL_LEN_OR_PAD field
- * @hdr_little_endian: 0-Big Endian, 1-Little Endian
  */
 struct ipa_ep_cfg_hdr_ext {
 	u32 hdr_pad_to_alignment;
-	u32 hdr_total_len_or_pad_offset;
 	bool hdr_payload_len_inc_padding;
 	enum hdr_total_len_or_pad_type hdr_total_len_or_pad;
 	bool hdr_total_len_or_pad_valid;
-	bool hdr_little_endian;
 };
 
 /** struct ipa_ep_cfg_mode - mode configuration in IPA end-point
@@ -522,54 +447,7 @@ struct ipa_ep_cfg_aggr {
 	bool aggr_sw_eof_active;
 };
 
-/** struct ipa_ep_cfg_route - route configuration in IPA end-point
- * @rt_tbl_hdl: Defines the default routing table index to be used in case there
- *		is no filter rule matching, valid for Input Pipes only (IPA
- *		Consumer). Clients should set this to 0 which will cause default
- *		v4 and v6 routes setup internally by IPA driver to be used for
- *		this end-point
- */
-struct ipa_ep_cfg_route {
-	u32 rt_tbl_hdl;
-};
-
-/** struct ipa_ep_cfg_holb - head of line blocking config in IPA end-point
- * @en: enable(1 => ok to drop pkt)/disable(0 => never drop pkt)
- * @tmr_val: duration in units of 128 IPA clk clock cyles [0,511], 1 clk=1.28us
- *	     IPAv2.5 support 32 bit HOLB timeout value, previous versions
- *	     supports 16 bit
- */
-struct ipa_ep_cfg_holb {
-	u16 en;
-	u32 tmr_val;
-};
-
-/** struct ipa_ep_cfg_deaggr - deaggregation configuration in IPA end-point
- * @deaggr_hdr_len: Deaggregation Header length in bytes. Valid only for Input
- *	Pipes, which are configured for 'Generic' deaggregation.
- * @packet_offset_valid: - 0: PACKET_OFFSET is not used, 1: PACKET_OFFSET is
- *	used.
- * @packet_offset_location: Location of packet offset field, which specifies
- *	the offset to the packet from the start of the packet offset field.
- * @max_packet_len: DEAGGR Max Packet Length in Bytes. A Packet with higher
- *	size wil be treated as an error. 0 - Packet Length is not Bound,
- *	IPA should not check for a Max Packet Length.
- */
-struct ipa_ep_cfg_deaggr {
-	u32 deaggr_hdr_len;
-	bool packet_offset_valid;
-	u32 packet_offset_location;
-	u32 max_packet_len;
-};
-
 /** struct ipa_ep_cfg_cfg - IPA ENDP_INIT Configuration register
- * @frag_offload_en: - 0 - IP packet fragment handling is disabled. IP packet
- *	fragments should be sent to SW. SW is responsible for
- *	configuring filter rules, and IP packet filter exception should be
- *	used to send all fragments to SW. 1 - IP packet fragment
- *	handling is enabled. IPA checks for fragments and uses frag
- *	rules table for processing fragments. Valid only for Input Pipes
- *	(IPA Consumer)
  * @cs_offload_en: Checksum offload enable: 00: Disable checksum offload, 01:
  *	Enable checksum calculation offload (UL) - For output pipe
  *	(IPA producer) specifies that checksum trailer is to be added.
@@ -583,16 +461,10 @@ struct ipa_ep_cfg_deaggr {
  *	checksum meta info header (4 bytes) starts (UL). Values are 0-15, which
  *	mean 0 - 60 byte checksum header offset. Valid for input
  *	pipes only (IPA consumer)
- * @gen_qmb_master_sel: Select bit for ENDP GEN-QMB master. This is used to
- *	separate DDR & PCIe transactions in-order to limit them as
- *	a group (using MAX_WRITES/READS limiation). Valid for input and
- *	output pipes (IPA consumer+producer)
  */
 struct ipa_ep_cfg_cfg {
-	bool frag_offload_en;
 	enum ipa_cs_offload cs_offload_en;
 	u8 cs_metadata_hdr_offset;
-	u8 gen_qmb_master_sel;
 };
 
 /** struct ipa_ep_cfg_metadata_mask - Endpoint initialization hdr metadata mask
@@ -605,42 +477,22 @@ struct ipa_ep_cfg_metadata_mask {
 	u32 metadata_mask;
 };
 
-/** struct ipa_ep_cfg_seq - HPS/DPS sequencer type config in IPA end-point
- * @set_dynamic:  0 - HPS/DPS seq type is configured statically,
- *		   1 - HPS/DPS seq type is set to seq_type
- * @seq_type: HPS/DPS sequencer type configuration
- */
-struct ipa_ep_cfg_seq {
-	bool set_dynamic;
-	int seq_type;
-};
-
 /** struct ipa_ep_cfg - configuration of IPA end-point
- * @nat:		NAT parmeters
- * @conn_track:		IPv6CT parmeters
  * @hdr:		Header parameters
  * @hdr_ext:		Extended header parameters
  * @mode:		Mode parameters
  * @aggr:		Aggregation parameters
  * @deaggr:		Deaggregation params
- * @route:		Routing parameters
  * @cfg:		Configuration register data
  * @metadata_mask:	Hdr metadata mask
- * @meta:		Meta Data
- * @seq:		HPS/DPS sequencers configuration
  */
 struct ipa_ep_cfg {
-	struct ipa_ep_cfg_nat nat;
-	struct ipa_ep_cfg_conn_track conn_track;
 	struct ipa_ep_cfg_hdr hdr;
 	struct ipa_ep_cfg_hdr_ext hdr_ext;
 	struct ipa_ep_cfg_mode mode;
 	struct ipa_ep_cfg_aggr aggr;
-	struct ipa_ep_cfg_deaggr deaggr;
-	struct ipa_ep_cfg_route route;
 	struct ipa_ep_cfg_cfg cfg;
 	struct ipa_ep_cfg_metadata_mask metadata_mask;
-	struct ipa_ep_cfg_seq seq;
 };
 
 /** struct ipa_ep_cfg_ctrl - Control configuration in IPA end-point
@@ -656,7 +508,7 @@ struct ipa_ep_cfg_ctrl {
 };
 
 #define ipa_debug(fmt, args...) \
-		pr_err(fmt, ## args)
+		pr_debug(fmt, ## args)
 
 #define ipa_debug_low(fmt, args...) \
 		pr_debug(fmt, ## args)
@@ -703,9 +555,5 @@ struct ipa_ep_cfg_ctrl {
 #define ipa_assert(expr)	((void)0)
 
 #endif	/* !CONFIG_IPA_ASSERT */
-
-void ipa_write_64(u64 w, u8 *dest);
-
-const char *ipa_client_string(enum ipa_client_type client);
 
 #endif /* _IPA_COMMON_I_H_ */

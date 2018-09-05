@@ -9,54 +9,7 @@
 #include "ipa_common_i.h"
 #include "ipahal_fltrt_i.h"
 
-/* Immediate command names
- *
- * NOTE:: Any change to this enum, need to change to ipahal_imm_cmd_name_to_str
- *	array as well.
- */
-enum ipahal_imm_cmd_name {
-	IPA_IMM_CMD_IP_V4_FILTER_INIT,
-	IPA_IMM_CMD_IP_V6_FILTER_INIT,
-	IPA_IMM_CMD_IP_V4_ROUTING_INIT,
-	IPA_IMM_CMD_IP_V6_ROUTING_INIT,
-	IPA_IMM_CMD_HDR_INIT_LOCAL,
-	IPA_IMM_CMD_REGISTER_WRITE,
-	IPA_IMM_CMD_IP_PACKET_INIT,
-	IPA_IMM_CMD_DMA_SHARED_MEM,
-	IPA_IMM_CMD_IP_PACKET_TAG_STATUS,
-	IPA_IMM_CMD_DMA_TASK_32B_ADDR,
-	IPA_IMM_CMD_TABLE_DMA,
-	IPA_IMM_CMD_MAX,
-};
-
 /* Immediate commands abstracted structures */
-
-/* enum ipa_pipeline_clear_option - Values for pipeline clear waiting options
- * @IPAHAL_HPS_CLEAR: Wait for HPS clear. All queues except high priority queue
- *  shall not be serviced until HPS is clear of packets or immediate commands.
- *  The high priority Rx queue / Q6ZIP group shall still be serviced normally.
- *
- * @IPAHAL_SRC_GRP_CLEAR: Wait for originating source group to be clear
- *  (for no packet contexts allocated to the originating source group).
- *  The source group / Rx queue shall not be serviced until all previously
- *  allocated packet contexts are released. All other source groups/queues shall
- *  be serviced normally.
- *
- * @IPAHAL_FULL_PIPELINE_CLEAR: Wait for full pipeline to be clear.
- *  All groups / Rx queues shall not be serviced until IPA pipeline is fully
- *  clear. This should be used for debug only.
- *
- *  The values assigned to these are assumed by the REGISTER_WRITE
- *  (struct ipa_imm_cmd_hw_register_write) and the DMA_SHARED_MEM
- *  (struct ipa_imm_cmd_hw_dma_shared_mem) immediate commands for
- *  IPA version 3 hardware.  They are also used to modify the opcode
- *  used to implement these commands for IPA version 4 hardware.
- */
-enum ipahal_pipeline_clear_option {
-	IPAHAL_HPS_CLEAR		= 0,
-	IPAHAL_SRC_GRP_CLEAR		= 1,
-	IPAHAL_FULL_PIPELINE_CLEAR	= 2,
-};
 
 /* struct ipahal_imm_cmd_pyld - Immediate cmd payload information
  * @len: length of the buffer
@@ -357,12 +310,6 @@ u32 ipahal_pkt_status_get_size(void);
 void ipahal_pkt_status_parse(const void *unparsed_status,
 			     struct ipahal_pkt_status *status);
 
-/* ipahal_pkt_status_exception_str() - returns string represents exception type
- * @exception: [in] The exception type
- */
-const char *ipahal_pkt_status_exception_str(
-	enum ipahal_pkt_status_exception exception);
-
 /* ipahal_dma_alloc() - allocate a DMA buffer, describe it in mem struct
  */
 int ipahal_dma_alloc(struct ipa_mem_buffer *mem, u32 size, gfp_t gfp);
@@ -371,7 +318,11 @@ int ipahal_dma_alloc(struct ipa_mem_buffer *mem, u32 size, gfp_t gfp);
  */
 void ipahal_dma_free(struct ipa_mem_buffer *mem);
 
-void ipahal_init(enum ipa_hw_version hw_version, void __iomem *base);
+/* ipahal_dma_phys_to_virt() - convert a DMA address to its virtual equivalent
+ */
+void *ipahal_dma_phys_to_virt(struct ipa_mem_buffer *mem, dma_addr_t phys);
+
+void ipahal_init(void __iomem *base);
 int ipahal_dev_init(struct device *ipa_pdev);
 void ipahal_dev_destroy(void);
 void ipahal_destroy(void);

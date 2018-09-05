@@ -6,8 +6,6 @@
 #ifndef _IPAHAL_REG_I_H_
 #define _IPAHAL_REG_I_H_
 
-void ipahal_reg_init(enum ipa_hw_version hw_version);
-
 /* IPA_ROUTE register */
 #define ROUTE_DIS_BMSK				0x00000001
 #define ROUTE_DEF_PIPE_BMSK			0x0000003e
@@ -48,9 +46,6 @@ void ipahal_reg_init(enum ipa_hw_version hw_version);
 /* IPA_AGGR_FORCE_CLOSE register */
 #define PIPE_BITMAP_BMSK			0x000fffff
 
-/* IPA_ENDP_INIT_ROUTE_n register */
-#define ROUTE_TABLE_INDEX_BMSK			0x0000001f
-
 /* IPA_ENDP_INIT_MODE_n register */
 #define HDR_FTCH_DISABLE_BMSK			0x40000000
 #define PAD_EN_BMSK				0x20000000
@@ -59,20 +54,9 @@ void ipahal_reg_init(enum ipa_hw_version hw_version);
 #define DEST_PIPE_INDEX_BMSK			0x000001f0
 #define MODE_BMSK				0x00000007
 
-/* IPA_ENDP_INIT_NAT_n register */
-#define NAT_EN_BMSK				0x00000003
-
 /* IPA_ENDP_INIT_CTRL_n register */
 #define ENDP_SUSPEND_BMSK			0x00000001
 #define ENDP_DELAY_BMSK				0x00000002
-
-/* IPA_ENDP_INIT_HOL_BLOCK_EN_n register */
-#define HOL_BLOCK_EN_RMSK			0x00000001
-#define HOL_BLOCK_EN_MAX			0x00000013
-#define HOL_BLOCK_EN_BMSK			0x00000001
-
-/* IPA_ENDP_INIT_HOL_BLOCK_TIMER_n register */
-#define TIMER_BMSK				0xffffffff
 
 /* IPA_ENDP_INIT_DEAGGR_n register */
 #define MAX_PACKET_LEN_BMSK			0xffff0000
@@ -86,11 +70,6 @@ void ipahal_reg_init(enum ipa_hw_version hw_version);
 #define DPS_SEQ_TYPE_BMSK			0x000000f0
 #define HPS_SEQ_TYPE_BMSK			0x0000000f
 
-/* IPA_DEBUG_CNT_REG_n register */
-#define DBG_CNT_RMSK				0xffffffff
-#define DBG_CNT_MAX				0x0000000f
-#define DBG_CNT_REG_BMSK			0xffffffff
-
 /* IPA_ENDP_INIT_CFG_n register */
 #define CS_GEN_QMB_MASTER_SEL_BMSK		0x00000100
 #define CS_METADATA_HDR_OFFSET_BMSK		0x00000078
@@ -103,14 +82,6 @@ void ipahal_reg_init(enum ipa_hw_version hw_version);
 /* IPA_SHARED_MEM_SIZE register */
 #define SHARED_MEM_BADDR_BMSK			0xffff0000
 #define SHARED_MEM_SIZE_BMSK			0x0000ffff
-
-/* IPA_DEBUG_CNT_CTRL_n register */
-#define RULE_INDEX_PIPE_RULE_BMSK		0x10000000
-#define RULE_INDEX_BMSK				0x1ff00000
-#define SOURCE_PIPE_BMSK			0x0001f000
-#define PRODUCT_BMSK				0x00000100
-#define DBG_CNT_TYPE_BMSK			0x00000070
-#define DBG_CNT_EN_BMSK				0x00000001
 
 /* IPA_ENDP_STATUS_n register */
 #define STATUS_PKT_SUPPRESS_BMSK		0x00000200

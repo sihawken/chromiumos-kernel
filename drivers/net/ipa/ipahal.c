@@ -16,36 +16,53 @@
 static struct ipahal_context ipahal_ctx_struct;
 struct ipahal_context *ipahal_ctx = &ipahal_ctx_struct;
 
-static const char * const ipahal_pkt_status_exception_to_str[] = {
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_NONE),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_DEAGGR),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_IPTYPE),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_PACKET_LENGTH),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_PACKET_THRESHOLD),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_FRAG_RULE_MISS),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_SW_FILT),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_NAT),
-	__stringify(IPAHAL_PKT_STATUS_EXCEPTION_IPV6CT),
+/* Immediate commands; value is the opcode for IPA v3.5.1 hardware */
+enum ipahal_imm_cmd {
+	IPA_IMM_CMD_IP_V4_FILTER_INIT		= 3,
+	IPA_IMM_CMD_IP_V6_FILTER_INIT		= 4,
+	IPA_IMM_CMD_IP_V4_ROUTING_INIT		= 7,
+	IPA_IMM_CMD_IP_V6_ROUTING_INIT		= 8,
+	IPA_IMM_CMD_HDR_INIT_LOCAL		= 9,
+	IPA_IMM_CMD_REGISTER_WRITE		= 12,
+	IPA_IMM_CMD_IP_PACKET_INIT		= 16,
+	IPA_IMM_CMD_DMA_TASK_32B_ADDR		= 17,
+	IPA_IMM_CMD_DMA_SHARED_MEM		= 19,
+	IPA_IMM_CMD_IP_PACKET_TAG_STATUS	= 20,
 };
 
-/* struct ipahal_imm_cmd_obj - immediate command H/W information for
- *  specific IPA version
- * @name - Command "name" (i.e., symbolic identifier)
- * @opcode - Immediate command OpCode
+/* enum ipa_pipeline_clear_option - Values for pipeline clear waiting options
+ * @IPAHAL_HPS_CLEAR: Wait for HPS clear. All queues except high priority queue
+ *  shall not be serviced until HPS is clear of packets or immediate commands.
+ *  The high priority Rx queue / Q6ZIP group shall still be serviced normally.
+ *
+ * @IPAHAL_SRC_GRP_CLEAR: Wait for originating source group to be clear
+ *  (for no packet contexts allocated to the originating source group).
+ *  The source group / Rx queue shall not be serviced until all previously
+ *  allocated packet contexts are released. All other source groups/queues shall
+ *  be serviced normally.
+ *
+ * @IPAHAL_FULL_PIPELINE_CLEAR: Wait for full pipeline to be clear.
+ *  All groups / Rx queues shall not be serviced until IPA pipeline is fully
+ *  clear. This should be used for debug only.
+ *
+ *  The values assigned to these are assumed by the REGISTER_WRITE
+ *  (struct ipa_imm_cmd_hw_register_write) and the DMA_SHARED_MEM
+ *  (struct ipa_imm_cmd_hw_dma_shared_mem) immediate commands for
+ *  IPA version 3 hardware.  They are also used to modify the opcode
+ *  used to implement these commands for IPA version 4 hardware.
  */
-struct ipahal_imm_cmd_obj {
-	const char	*name;
-	u16		opcode;
+enum ipahal_pipeline_clear_option {
+	IPAHAL_HPS_CLEAR		= 0,
+	IPAHAL_SRC_GRP_CLEAR		= 1,
+	IPAHAL_FULL_PIPELINE_CLEAR	= 2,
 };
-
-static struct ipahal_imm_cmd_obj ipahal_imm_cmds[IPA_IMM_CMD_MAX];
 
 static struct ipahal_imm_cmd_pyld *
 ipahal_imm_cmd_pyld_alloc_common(u16 opcode, size_t pyld_size, gfp_t flags)
 {
 	struct ipahal_imm_cmd_pyld *pyld;
 
-	ipa_debug_low("immediate command: %s\n", ipahal_imm_cmds[opcode].name);
+	ipa_debug_low("immediate command: %u\n", opcode);
 
 	pyld = kzalloc(sizeof(*pyld) + pyld_size, flags);
 	if (unlikely(!pyld)) {
@@ -73,7 +90,7 @@ ipahal_imm_cmd_pyld_alloc_atomic(u16 opcode, size_t pyld_size)
 
 /* Returns true if the value provided is too big to be represented
  * in the given number of bits.  In this case, WARN_ON() is called,
- * and a message is printed and using ipa_err().
+ * and a message is printed using ipa_err().
  *
  * Returns false if the value is OK (not too big).
  */
@@ -85,120 +102,6 @@ static bool check_too_big(char *name, u64 value, u8 bits)
 	ipa_err("%s is bigger than %hhubit width 0x%llx\n", name, bits, value);
 
 	return true;
-}
-
-/* The The opcode used for certain immediate commands may change
- * between different versions of IPA hardware.  The format of the
- * command data passed to the IPA can change slightly with new
- * hardware.  The "ipahal" layer uses the ipahal_imm_cmd_obj[][]
- * table to hide the version-specific details of creating immediate
- * commands.
- *
- * The following table consists of blocks of "immediate command
- * object" definitions associated with versions of IPA hardware.
- * The entries for each immediate command contain a construct
- * functino and an opcode to use for a given version of IPA
- * hardware.  The first version of IPA hardware supported by the
- * "ipahal" layer is 3.0.
- *
- * Versions of IPA hardware newer than 3.0 do not need to specify
- * immediate command object entries if they are accessed the same
- * way as was defined by an older version.  The only entries defined
- * for newer hardware are for immediate commands whose opcode or
- * command format has changed or are deprecated, or immediate
- * commands that are new and not present in older hardware.
- *
- * The construct function for an immediate command is given an IPA
- * opcode, plus a non-null pointer to a command-specific parameter
- * block used to initialize the command.  The construct function
- * allocates a buffer to hold the command payload, and a pointer to
- * that buffer is returned once the parameters have been formatted
- * into it.  It is the caller's responsibility to ensure this buffer
- * gets freed when it is no longer needed.  The construct function
- * returns null if the buffer could not be allocated.
- *
- * No opcodes or command formats changed between IPA version 3.0
- * and IPA version 3.5.1, so all definitions from version 3.0 are
- * inherited by these newer versions.  We know, however, that some
- * of these *are* changing for upcoming hardware.
- *
- * The entries in this table have the following constraints:
- * - 0 is not a valid opcode; an entry having a 0 opcode indicates
- *   that the corresponding immediate command is formatted according
- *   to an immediate command object defined for an earlier hardware
- *   version.
- * - An opcode of OPCODE_INVAL indicates that a command is not
- *   supported for a particular hardware version.  It is an error
- *   for code to attempt to execute a command that is not
- *   unsupported by the current IPA hardware.
- *
- * A caller constructs an immediate command by providing a command
- * id and a parameter block to ipahal_construct_imm_cmd().  Such
- * calls are subject to these constraints:
- * - The command id supplied must be valid:
- *     - It must be a member of the ipahal_imm_cmd_name enumerated
- *	 type less than IPA_IMM_CMD_MAX
- *     - It must be a command supported by the underlying hardware
- * - The parameter block must be a non-null pointer referring to
- *   parameter data that is formatted properly for the command.
- */
-#define OPCODE_INVAL	((u16)0xffff)
-#define idsym(id)	IPA_IMM_CMD_ ## id
-#define imm_cmd_obj(id, o)			\
-	[idsym(id)] = {				\
-		.name = #id,			\
-		.opcode = o,			\
-	}
-#define imm_cmd_obj_inval(id)			\
-	[idsym(id)] = {				\
-		.name = NULL,			\
-		.opcode = OPCODE_INVAL,		\
-	}
-static const struct ipahal_imm_cmd_obj
-		ipahal_imm_cmd_objs[][IPA_IMM_CMD_MAX] = {
-	/* IPAv3.5.1 */
-	[IPA_HW_v3_5_1] = {
-		imm_cmd_obj(IP_V4_FILTER_INIT,		3),
-		imm_cmd_obj(IP_V6_FILTER_INIT,		4),
-		imm_cmd_obj(IP_V4_ROUTING_INIT,		7),
-		imm_cmd_obj(IP_V6_ROUTING_INIT,		8),
-		imm_cmd_obj(HDR_INIT_LOCAL,		9),
-		imm_cmd_obj(REGISTER_WRITE,		12),
-		imm_cmd_obj(IP_PACKET_INIT,		16),
-		imm_cmd_obj(DMA_TASK_32B_ADDR,		17),
-		imm_cmd_obj(DMA_SHARED_MEM,		19),
-		imm_cmd_obj(IP_PACKET_TAG_STATUS,	20),
-	},
-};
-
-#undef imm_cmd_obj
-#undef idsym
-#undef cfunc
-
-/* ipahal_imm_cmd_init() - Build the Immediate command information table
- *  See ipahal_imm_cmd_objs[][] comments
- */
-static void ipahal_imm_cmd_init(enum ipa_hw_version hw_version)
-{
-	int i;
-	int j;
-
-	ipa_assert(hw_version < ARRAY_SIZE(ipahal_imm_cmd_objs));
-
-	ipa_debug_low("Entry - HW_TYPE=%d\n", hw_version);
-
-	/* Build up the immediate command descriptions we'll use */
-	for (i = 0; i < IPA_IMM_CMD_MAX ; i++) {
-		for (j = hw_version; j >= 0; j--) {
-			const struct ipahal_imm_cmd_obj *imm_cmd;
-
-			imm_cmd = &ipahal_imm_cmd_objs[j][i];
-			if (imm_cmd->opcode) {
-				ipahal_imm_cmds[i] = *imm_cmd;
-				break;
-			}
-		}
-	}
 }
 
 struct ipahal_imm_cmd_pyld *
@@ -213,7 +116,7 @@ ipahal_dma_shared_mem_write_pyld(struct ipa_mem_buffer *mem, u32 offset)
 	if (check_too_big("offset", offset, 16))
 		return NULL;
 
-	opcode = ipahal_imm_cmds[IPA_IMM_CMD_DMA_SHARED_MEM].opcode;
+	opcode = IPA_IMM_CMD_DMA_SHARED_MEM;
 	pyld = ipahal_imm_cmd_pyld_alloc(opcode, sizeof(*data));
 	if (!pyld)
 		return NULL;
@@ -239,7 +142,7 @@ ipahal_register_write_pyld(u32 offset, u32 value, u32 mask, bool clear)
 	if (check_too_big("offset", offset, 16))
 		return NULL;
 
-	opcode = ipahal_imm_cmds[IPA_IMM_CMD_DMA_SHARED_MEM].opcode;
+	opcode = IPA_IMM_CMD_REGISTER_WRITE;
 	pyld = ipahal_imm_cmd_pyld_alloc(opcode, sizeof(*data));
 	if (!pyld)
 		return NULL;
@@ -267,7 +170,7 @@ ipahal_hdr_init_local_pyld(struct ipa_mem_buffer *mem, u32 offset)
 	if (check_too_big("offset", offset, 16))
 		return NULL;
 
-	opcode = ipahal_imm_cmds[IPA_IMM_CMD_HDR_INIT_LOCAL].opcode;
+	opcode = IPA_IMM_CMD_HDR_INIT_LOCAL;
 	pyld = ipahal_imm_cmd_pyld_alloc(opcode, sizeof(*data));
 	if (!pyld)
 		return NULL;
@@ -289,7 +192,7 @@ struct ipahal_imm_cmd_pyld *ipahal_ip_packet_init_pyld(u32 dest_pipe_idx)
 	if (check_too_big("dest_pipe_idx", dest_pipe_idx, 5))
 		return NULL;
 
-	opcode = ipahal_imm_cmds[IPA_IMM_CMD_IP_PACKET_INIT].opcode;
+	opcode = IPA_IMM_CMD_IP_PACKET_INIT;
 	pyld = ipahal_imm_cmd_pyld_alloc(opcode, sizeof(*data));
 	if (!pyld)
 		return NULL;
@@ -338,7 +241,7 @@ struct ipahal_imm_cmd_pyld *
 ipahal_ip_v4_routing_init_pyld(struct ipa_mem_buffer *mem, u32 hash_offset,
 			       u32 nhash_offset)
 {
-	u16 opcode = ipahal_imm_cmds[IPA_IMM_CMD_IP_V4_ROUTING_INIT].opcode;
+	u16 opcode = IPA_IMM_CMD_IP_V4_ROUTING_INIT;
 
 	ipa_debug("IPv4 routing\n");
 
@@ -349,7 +252,7 @@ struct ipahal_imm_cmd_pyld *
 ipahal_ip_v6_routing_init_pyld(struct ipa_mem_buffer *mem, u32 hash_offset,
 			       u32 nhash_offset)
 {
-	u16 opcode = ipahal_imm_cmds[IPA_IMM_CMD_IP_V6_ROUTING_INIT].opcode;
+	u16 opcode = IPA_IMM_CMD_IP_V6_ROUTING_INIT;
 
 	ipa_debug("IPv6 routing\n");
 
@@ -360,7 +263,7 @@ struct ipahal_imm_cmd_pyld *
 ipahal_ip_v4_filter_init_pyld(struct ipa_mem_buffer *mem, u32 hash_offset,
 			      u32 nhash_offset)
 {
-	u16 opcode = ipahal_imm_cmds[IPA_IMM_CMD_IP_V4_FILTER_INIT].opcode;
+	u16 opcode = IPA_IMM_CMD_IP_V4_FILTER_INIT;
 
 	ipa_debug("IPv4 filtering\n");
 
@@ -371,7 +274,7 @@ struct ipahal_imm_cmd_pyld *
 ipahal_ip_v6_filter_init_pyld(struct ipa_mem_buffer *mem, u32 hash_offset,
 			      u32 nhash_offset)
 {
-	u16 opcode = ipahal_imm_cmds[IPA_IMM_CMD_IP_V6_FILTER_INIT].opcode;
+	u16 opcode = IPA_IMM_CMD_IP_V6_FILTER_INIT;
 
 	ipa_debug("IPv6 filtering\n");
 
@@ -383,7 +286,7 @@ struct ipahal_imm_cmd_pyld *ipahal_ip_packet_tag_status_pyld(u64 tag)
 {
 	struct ipahal_imm_cmd_pyld *pyld;
 	struct ipa_imm_cmd_hw_ip_packet_tag_status *data;
-	u16 opcode = ipahal_imm_cmds[IPA_IMM_CMD_IP_PACKET_TAG_STATUS].opcode;
+	u16 opcode = IPA_IMM_CMD_IP_PACKET_TAG_STATUS;
 
 	if (check_too_big("tag", tag, 48))
 		return NULL;
@@ -403,9 +306,9 @@ ipahal_dma_task_32b_addr_pyld(struct ipa_mem_buffer *mem)
 {
 	struct ipahal_imm_cmd_pyld *pyld;
 	struct ipa_imm_cmd_hw_dma_task_32b_addr *data;
-	u16 opcode = ipahal_imm_cmds[IPA_IMM_CMD_DMA_TASK_32B_ADDR].opcode;
+	u16 opcode = IPA_IMM_CMD_DMA_TASK_32B_ADDR;
 
-	if (check_too_big("size1", mem->size, 16))
+	if (check_too_big("size", mem->size, 16))
 		return NULL;
 	if (check_too_big("packet_size", mem->size, 16))
 		return NULL;
@@ -478,14 +381,27 @@ exception_map(u8 exception, bool is_ipv6)
 	}
 }
 
-static void ipa_pkt_status_parse(
-	const void *unparsed_status, struct ipahal_pkt_status *status)
+/* ipahal_pkt_status_get_size() - Get H/W size of packet status */
+u32 ipahal_pkt_status_get_size(void)
+{
+	return sizeof(struct ipa_pkt_status_hw);
+}
+
+/* ipahal_pkt_status_parse() - Parse Packet Status payload to abstracted form
+ * @unparsed_status: Pointer to H/W format of the packet status as read from H/W
+ * @status: Pointer to pre-allocated buffer where the parsed info will be stored
+ */
+void ipahal_pkt_status_parse(const void *unparsed_status,
+			     struct ipahal_pkt_status *status)
 {
 	const struct ipa_pkt_status_hw *hw_status = unparsed_status;
 	u8 status_opcode = (u8)hw_status->status_opcode;
 	u8 nat_type = (u8)hw_status->nat_type;
 	enum ipahal_pkt_status_exception exception;
 	bool is_ipv6;
+
+	ipa_debug_low("Parse Status Packet\n");
+	memset(status, 0, sizeof(*status));
 
 	is_ipv6 = (hw_status->status_mask & 0x80) ? false : true;
 
@@ -536,33 +452,6 @@ static void ipa_pkt_status_parse(
 	status->status_mask = hw_status->status_mask;
 }
 
-/* ipahal_pkt_status_get_size() - Get H/W size of packet status */
-u32 ipahal_pkt_status_get_size(void)
-{
-	return sizeof(struct ipa_pkt_status_hw);
-}
-
-/* ipahal_pkt_status_parse() - Parse Packet Status payload to abstracted form
- * @unparsed_status: Pointer to H/W format of the packet status as read from H/W
- * @status: Pointer to pre-allocated buffer where the parsed info will be stored
- */
-void ipahal_pkt_status_parse(const void *unparsed_status,
-			     struct ipahal_pkt_status *status)
-{
-	ipa_debug_low("Parse Status Packet\n");
-	memset(status, 0, sizeof(*status));
-	ipa_pkt_status_parse(unparsed_status, status);
-}
-
-/* ipahal_pkt_status_exception_str() - returns string represents exception type
- * @exception: [in] The exception type
- */
-const char *
-ipahal_pkt_status_exception_str(enum ipahal_pkt_status_exception exception)
-{
-	return ipahal_pkt_status_exception_to_str[exception];
-}
-
 int ipahal_dma_alloc(struct ipa_mem_buffer *mem, u32 size, gfp_t gfp)
 {
 	dma_addr_t phys;
@@ -588,17 +477,17 @@ void ipahal_dma_free(struct ipa_mem_buffer *mem)
 	memset(mem, 0, sizeof(*mem));
 }
 
-void ipahal_init(enum ipa_hw_version hw_version, void __iomem *base)
+void *ipahal_dma_phys_to_virt(struct ipa_mem_buffer *mem, dma_addr_t phys)
 {
-	ipa_debug("Entry - IPA HW TYPE=%d base=%p\n", hw_version, base);
+	return mem->base + (phys - mem->phys_base);
+}
+
+void ipahal_init(void __iomem *base)
+{
+	ipa_debug("Entry - base=%p\n", base);
 
 	ipahal_ctx->base = base;
 	/* ipahal_ctx->ipa_pdev must be set by a call to ipahal_dev_init() */
-
-	/* Packet status parsing code requires no initialization */
-	ipahal_reg_init(hw_version);
-	ipahal_imm_cmd_init(hw_version);
-	ipahal_fltrt_init(hw_version);
 }
 
 /* Assign the IPA HAL's device pointer.  Once it's assigned we can

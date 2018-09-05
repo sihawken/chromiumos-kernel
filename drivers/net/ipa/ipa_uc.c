@@ -20,12 +20,12 @@
  *				handling.
  * IPA_CPU_2_HW_CMD_CLK_GATE : CPU instructs HW to goto Clock Gated state.
  * IPA_CPU_2_HW_CMD_CLK_UNGATE : CPU instructs HW to goto Clock Ungated state.
- * IPA_CPU_2_HW_CMD_GSI_CH_EMPTY : Command to check for GSI channel emptiness.
+ * IPA_CPU_2_HW_CMD_CH_EMPTY : Command to check for GSI channel emptiness.
  */
 enum ipa_cpu_2_hw_commands {
 	IPA_CPU_2_HW_CMD_ERR_FATAL		   =
 		FEATURE_ENUM_VAL(IPA_HW_FEATURE_COMMON, 4),
-	IPA_CPU_2_HW_CMD_GSI_CH_EMPTY		   =
+	IPA_CPU_2_HW_CMD_CH_EMPTY		   =
 		FEATURE_ENUM_VAL(IPA_HW_FEATURE_COMMON, 10),
 };
 
@@ -60,7 +60,7 @@ union ipa_hw_cpu_cmd_completed_response_data {
 } __packed;
 
 /** union ipa_hw_chk_ch_empty_cmd_data -  Structure holding the parameters for
- *  IPA_CPU_2_HW_CMD_GSI_CH_EMPTY command. Parameters are sent as 32b
+ *  IPA_CPU_2_HW_CMD_CH_EMPTY command. Parameters are sent as 32b
  *  immediate parameters.
  * @ee_n : EE owner of the channel
  * @vir_ch_id : GSI virtual channel ID of the channel to checked of emptiness
@@ -104,8 +104,8 @@ const char *ipa_hw_error_str(enum ipa_hw_errors err_type)
 	case IPA_HW_PROD_DISABLE_CMD_GSI_STOP_FAILURE:
 		str = "IPA_HW_PROD_DISABLE_CMD_GSI_STOP_FAILURE";
 		break;
-	case IPA_HW_GSI_CH_NOT_EMPTY_FAILURE:
-		str = "IPA_HW_GSI_CH_NOT_EMPTY_FAILURE";
+	case IPA_HW_CH_NOT_EMPTY_FAILURE:
+		str = "IPA_HW_CH_NOT_EMPTY_FAILURE";
 		break;
 	default:
 		str = "INVALID ipa_hw_errors type";
@@ -170,15 +170,14 @@ int ipa_uc_loaded_check(void)
 }
 EXPORT_SYMBOL(ipa_uc_loaded_check);
 
-static void ipa_uc_event_handler(enum ipa_irq_type interrupt,
-				 void *private_data,
-				 void *interrupt_data)
+static void
+ipa_uc_event_handler(enum ipa_irq_type interrupt, u32 interrupt_data)
 {
 	struct ipa_hw_shared_mem_common_mapping *mmio;
 	union ipa_hw_error_event_data evt;
 	u8 event_op;
 
-	ipa_client_add(__func__, false);
+	ipa_client_add();
 	mmio = ipa_ctx->uc_ctx.uc_sram_mmio;
 	event_op = mmio->event_op;
 	ipa_debug("uC evt opcode=%u\n", event_op);
@@ -186,7 +185,7 @@ static void ipa_uc_event_handler(enum ipa_irq_type interrupt,
 	if (EXTRACT_UC_FEATURE(event_op) >= IPA_HW_FEATURE_MAX) {
 		ipa_err("Invalid feature %u for event %u\n",
 			EXTRACT_UC_FEATURE(event_op), event_op);
-		ipa_client_remove(__func__, false);
+		ipa_client_remove();
 		return;
 	}
 
@@ -206,17 +205,17 @@ static void ipa_uc_event_handler(enum ipa_irq_type interrupt,
 	} else {
 		ipa_debug("unsupported uC evt opcode=%u\n", event_op);
 	}
-	ipa_client_remove(__func__, false);
+	ipa_client_remove();
 }
 
-static void ipa_uc_response_hdlr(enum ipa_irq_type interrupt,
-				 void *private_data, void *interrupt_data)
+static void
+ipa_uc_response_hdlr(enum ipa_irq_type interrupt, u32 interrupt_data)
 {
 	union ipa_hw_cpu_cmd_completed_response_data uc_rsp;
 	struct ipa_hw_shared_mem_common_mapping *mmio;
 	u8 response_op;
 
-	ipa_client_add(__func__, false);
+	ipa_client_add();
 	mmio = ipa_ctx->uc_ctx.uc_sram_mmio;
 	response_op = mmio->response_op;
 	ipa_debug("uC rsp opcode=%hhu\n", response_op);
@@ -224,7 +223,7 @@ static void ipa_uc_response_hdlr(enum ipa_irq_type interrupt,
 	if (EXTRACT_UC_FEATURE(response_op) >= IPA_HW_FEATURE_MAX) {
 		ipa_err("Invalid feature %hhu for event %u\n",
 			EXTRACT_UC_FEATURE(response_op), mmio->event_op);
-		ipa_client_remove(__func__, false);
+		ipa_client_remove();
 		return;
 	}
 
@@ -262,7 +261,7 @@ static void ipa_uc_response_hdlr(enum ipa_irq_type interrupt,
 	} else {
 		ipa_err("Unsupported uC rsp opcode = %u\n", response_op);
 	}
-	ipa_client_remove(__func__, false);
+	ipa_client_remove();
 }
 
 /* Send a command to the microcontroller */
@@ -293,7 +292,6 @@ int ipa_uc_interface_init(void)
 {
 	unsigned long phys_addr;
 	void *mmio;
-	int result;
 
 	if (ipa_ctx->uc_ctx.uc_inited) {
 		ipa_debug("uC interface already initialized\n");
@@ -305,58 +303,31 @@ int ipa_uc_interface_init(void)
 	mmio = ioremap(phys_addr, IPA_RAM_UC_SMEM_SIZE);
 	if (!mmio) {
 		ipa_err("Fail to ioremap IPA uC SRAM\n");
-		result = -ENOMEM;
-		goto remap_fail;
+		return -ENOMEM;
 	}
 
-	result = ipa_add_interrupt_handler(IPA_UC_IRQ_0, ipa_uc_event_handler,
-					   true, ipa_ctx);
-	if (result) {
-		ipa_err("Fail to register for UC_IRQ0 rsp interrupt\n");
-		result = -EFAULT;
-		goto irq_fail0;
-	}
-
-	result = ipa_add_interrupt_handler(IPA_UC_IRQ_1, ipa_uc_response_hdlr,
-					   true, ipa_ctx);
-	if (result) {
-		ipa_err("fail to register for UC_IRQ1 rsp interrupt\n");
-		result = -EFAULT;
-		goto irq_fail1;
-	}
-
+	ipa_add_interrupt_handler(IPA_UC_IRQ_0, ipa_uc_event_handler);
+	ipa_add_interrupt_handler(IPA_UC_IRQ_1, ipa_uc_response_hdlr);
 	ipa_ctx->uc_ctx.uc_sram_mmio = mmio;
 	ipa_ctx->uc_ctx.uc_inited = true;
 
 	ipa_debug("IPA uC interface is initialized\n");
-	return 0;
 
-irq_fail1:
-	ipa_remove_interrupt_handler(IPA_UC_IRQ_0);
-irq_fail0:
-	iounmap(mmio);
-remap_fail:
-	return result;
+	return 0;
 }
 
-int ipa_uc_panic_notifier(struct notifier_block *this,
-			  unsigned long event, void *ptr)
+void ipa_uc_panic_notifier(void)
 {
-	ipa_debug("this=%p evt=%lu ptr=%p\n", this, event, ptr);
-
 	if (ipa_uc_state_check())
-		goto fail;
+		return;
 
-	if (!ipa_client_add_additional(__func__, false))
-		goto fail;
+	if (!ipa_client_add_additional())
+		return;
 
 	send_uc_command_nowait(&ipa_ctx->uc_ctx, 0, IPA_CPU_2_HW_CMD_ERR_FATAL);
 
 	/* give uc enough time to save state */
 	udelay(IPA_PKT_FLUSH_TO_US);
 
-	ipa_client_remove(__func__, false);
-	ipa_debug("err_fatal issued\n");
-fail:
-	return NOTIFY_DONE;
+	ipa_client_remove();
 }

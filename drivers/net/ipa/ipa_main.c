@@ -11,7 +11,6 @@
 #include <linux/compat.h>
 #include <linux/device.h>
 #include <linux/dmapool.h>
-#include <linux/fs.h>
 #include <linux/genalloc.h>
 #include <linux/init.h>
 #include <linux/kernel.h>
@@ -25,8 +24,7 @@
 #include <linux/of_irq.h>
 #include <linux/uaccess.h>
 #include <linux/interrupt.h>
-#include <linux/msm-bus.h>
-#include <linux/msm-bus-board.h>
+#include <linux/interconnect.h>
 #include <linux/netdevice.h>
 #include <linux/delay.h>
 #include <linux/time.h>
@@ -42,7 +40,8 @@
 #define IPA_GPIO_OUT_CLK_RSP_CMPLT_IDX 0
 #define IPA_GPIO_OUT_CLK_VOTE_IDX 1
 
-#define IPA_ACTIVE_CLIENTS_TABLE_BUF_SIZE 2048
+#define IPA_APPS_CMD_PROD_RING_COUNT	128
+#define IPA_APPS_LAN_CONS_RING_COUNT	128
 
 /* Shared memory */
 
@@ -52,156 +51,20 @@
 /* Item number in shared memory of the IPA filter table */
 #define SMEM_IPA_FILTER_TABLE	497
 
-/* The relative location in /lib/firmware where firmware will reside */
-#define IPA_FWS_PATH		"ipa_fws.elf"
-
-/* IPA Data Processing Star firmware image memory size in IPA SRAM */
-#define IPA_DPS_IMG_MEM_SIZE	128	/* bytes */
-/* IPA Header Processing Star firmware image memory size in IPA SRAM */
-#define IPA_HPS_IMG_MEM_SIZE	320	/* bytes */
+static void ipa_post_init(struct work_struct *unused);
+static DECLARE_WORK(ipa_post_init_work, ipa_post_init);
 
 static void ipa_client_remove_deferred(struct work_struct *work);
 static DECLARE_WORK(ipa_client_remove_work, ipa_client_remove_deferred);
-static void ipa_load_ipa_fw(struct work_struct *work);
-static DECLARE_WORK(ipa_fw_loading_work, ipa_load_ipa_fw);
 
 static struct ipa_context ipa_ctx_struct;
 struct ipa_context *ipa_ctx = &ipa_ctx_struct;
-
-int ipa_active_clients_log_print_table(char *buf, int size)
-{
-	struct ipa_active_clients_log_ctx *log;
-	struct ipa_active_client *entry;
-	unsigned long flags;
-	int cnt;
-
-	log = &ipa_ctx->ipa_active_clients_logging;
-
-	spin_lock_irqsave(&log->lock, flags);
-
-	cnt = scnprintf(buf, size, "\n---- Active Clients Table ----\n");
-	list_for_each_entry(entry, &log->active, links) {
-		cnt += scnprintf(buf + cnt, size - cnt, "%-40s %-3d\n",
-				 entry->id_string, entry->count);
-	}
-	cnt += scnprintf(buf + cnt, size - cnt,
-			"\nTotal active clients count: %d\n",
-			atomic_read(&ipa_ctx->ipa_active_clients.cnt));
-
-	spin_unlock_irqrestore(&log->lock, flags);
-
-	return cnt;
-}
-
-static int ipa_active_clients_panic_notifier(struct notifier_block *this,
-					     unsigned long event, void *ptr)
-{
-	mutex_lock(&ipa_ctx->ipa_active_clients.mutex);
-	ipa_active_clients_log_print_table(ipa_ctx->active_clients_table_buf,
-					   IPA_ACTIVE_CLIENTS_TABLE_BUF_SIZE);
-	ipa_err("%s", ipa_ctx->active_clients_table_buf);
-	mutex_unlock(&ipa_ctx->ipa_active_clients.mutex);
-
-	return NOTIFY_DONE;
-}
-
-static struct notifier_block ipa_active_clients_panic_blk = {
-	.notifier_call	= ipa_active_clients_panic_notifier,
-};
-
-static int
-ipa_active_clients_log_insert(struct ipa_active_client_logging_info *id,
-			      bool inc)
-{
-	struct ipa_active_clients_log_ctx *log;
-	size_t count = ARRAY_SIZE(log->log_buffer);
-	unsigned long long t;
-	unsigned long nsec;
-	const char *basename;
-	int head;
-
-	log = &ipa_ctx->ipa_active_clients_logging;
-
-	if (!log->log_rdy)
-		return -EPERM;
-
-	head = log->log_head;
-
-	t = local_clock();	/* for seconds */
-	nsec = t % 1000000000;	/* nanoseconds */
-
-	basename = strrchr(id->file, '/');
-	if (basename)
-		basename++;
-	else
-		basename = id->file;
-
-	(void)snprintf(log->log_buffer[head], IPA_ACTIVE_CLIENTS_LOG_LINE_LEN,
-		       "[%5llu.%06lu] %c %s, %s: %d",
-		       t / 1000000000, nsec / 1000, inc ? '^' : 'v',
-		       id->id_string, basename, id->line);
-
-	/* Consume this entry.  If hit the end, drop the oldest */
-	log->log_head = (head + 1) % count;
-	if (log->log_head == log->log_tail)
-		log->log_tail = (log->log_tail + 1) % count;
-
-	return 0;
-}
-
-static int ipa_active_clients_log_init(void)
-{
-	struct ipa_active_clients_log_ctx *log;
-	size_t count = ARRAY_SIZE(log->log_buffer);
-	size_t size = IPA_ACTIVE_CLIENTS_LOG_LINE_LEN;
-	char *bufp;
-	int i;
-
-	log = &ipa_ctx->ipa_active_clients_logging;
-
-	bufp = kzalloc(count * size, GFP_KERNEL);
-	if (!bufp)
-		return -ENOMEM;
-
-	/* OK to fail allocating the active clients table buffer */
-	ipa_ctx->active_clients_table_buf =
-			kzalloc(IPA_ACTIVE_CLIENTS_TABLE_BUF_SIZE, GFP_KERNEL);
-
-	/* Freeing the first log buffer frees them all */
-	for (i = 0; i < count; i++) {
-		log->log_buffer[i] = bufp;
-		bufp += size;
-	}
-
-	spin_lock_init(&log->lock);
-	log->log_head = 0;
-	log->log_tail = count - 1;
-	INIT_LIST_HEAD(&log->active);
-
-	atomic_notifier_chain_register(&panic_notifier_list,
-				       &ipa_active_clients_panic_blk);
-
-	log->log_rdy = 1;
-
-	return 0;
-}
-
-static void ipa_active_clients_log_destroy(void)
-{
-	struct ipa_active_clients_log_ctx *log;
-
-	log = &ipa_ctx->ipa_active_clients_logging;
-
-	kfree(ipa_ctx->active_clients_table_buf);
-	kfree(log->log_buffer[0]);
-	memset(log, 0, sizeof(*log));
-}
 
 static int hdr_init_local_cmd(u32 offset, u32 size)
 {
 	struct ipa_mem_buffer mem;
 	struct ipahal_imm_cmd_pyld *cmd_pyld;
-	struct ipa_desc desc = { 0 };
+	struct ipa_desc desc = { };
 	int ret;
 
 	if (ipahal_dma_alloc(&mem, size, GFP_KERNEL))
@@ -217,7 +80,7 @@ static int hdr_init_local_cmd(u32 offset, u32 size)
 	}
 	ipa_desc_fill_imm_cmd(&desc, cmd_pyld);
 
-	ret = ipa_send_cmd(1, &desc);
+	ret = ipa_send_cmd(&desc);
 	if (ret)
 		ipa_err("error sending command\n");
 
@@ -232,7 +95,7 @@ static int dma_shared_mem_zero_cmd(u32 offset, u32 size)
 {
 	struct ipa_mem_buffer mem;
 	struct ipahal_imm_cmd_pyld *cmd_pyld;
-	struct ipa_desc desc = { 0 };
+	struct ipa_desc desc = { };
 	int ret;
 
 	ipa_assert(size > 0);
@@ -250,7 +113,7 @@ static int dma_shared_mem_zero_cmd(u32 offset, u32 size)
 	}
 	ipa_desc_fill_imm_cmd(&desc, cmd_pyld);
 
-	ret = ipa_send_cmd(1, &desc);
+	ret = ipa_send_cmd(&desc);
 	if (ret)
 		ipa_err("error sending command\n");
 
@@ -274,29 +137,27 @@ int ipa_init_q6_smem(void)
 	int rc;
 	char *what;
 
-	ipa_client_add(__func__, false);
+	ipa_client_add();
 
-	rc = dma_shared_mem_zero_cmd(ipa_ctx->mem_info[MODEM_OFST],
-				     ipa_ctx->mem_info[MODEM_SIZE]);
+	rc = dma_shared_mem_zero_cmd(IPA_MEM_MODEM_OFST, IPA_MEM_MODEM_SIZE);
 	if (rc) {
 		what = "Modem RAM";
 		goto out_client_remove;
 	}
 
-	rc = dma_shared_mem_zero_cmd(ipa_ctx->mem_info[MODEM_HDR_OFST],
-				     ipa_ctx->mem_info[MODEM_HDR_SIZE]);
+	rc = dma_shared_mem_zero_cmd(IPA_MEM_MODEM_HDR_OFST,
+				     IPA_MEM_MODEM_HDR_SIZE);
 	if (rc) {
 		what = "Modem HDRs RAM";
 		goto out_client_remove;
 	}
 
-	rc = dma_shared_mem_zero_cmd(
-			ipa_ctx->mem_info[MODEM_HDR_PROC_CTX_OFST],
-			ipa_ctx->mem_info[MODEM_HDR_PROC_CTX_SIZE]);
+	rc = dma_shared_mem_zero_cmd(IPA_MEM_MODEM_HDR_PROC_CTX_OFST,
+				     IPA_MEM_MODEM_HDR_PROC_CTX_SIZE);
 	if (rc)
 		what = "Modem proc ctx RAM";
 out_client_remove:
-	ipa_client_remove(__func__, false);
+	ipa_client_remove();
 	if (rc)
 		ipa_err("failed to initialize modem %s memory\n", what);
 
@@ -305,39 +166,34 @@ out_client_remove:
 
 static int setup_apps_cmd_prod_pipe(void)
 {
-	struct ipa_sys_connect_params sys_in;
-
-	memset(&sys_in, 0, sizeof(sys_in));
+	struct ipa_sys_connect_params sys_in = { };
 
 	sys_in.client = IPA_CLIENT_APPS_CMD_PROD;
-	sys_in.desc_fifo_sz = IPA_SYS_DESC_FIFO_SZ;
+	sys_in.fifo_count = IPA_APPS_CMD_PROD_RING_COUNT;
 	sys_in.ipa_ep_cfg.mode.mode = IPA_DMA;
 	sys_in.ipa_ep_cfg.mode.dst = IPA_CLIENT_APPS_LAN_CONS;
 
 	return ipa_setup_sys_pipe(&sys_in);
 }
 
-static void
-sram_set_canary_common(u32 *sram_mmio, enum ipa_mem_partition which, bool two)
+/* Only used for IPA_MEM_UC_EVENT_RING_OFST, which must be 1KB aligned */
+static __always_inline void sram_set_canary(u32 *sram_mmio, u32 offset)
 {
-	u32 index = ipa_ctx->mem_info[which] / sizeof(*sram_mmio);
+	BUILD_BUG_ON(offset < sizeof(*sram_mmio));
+	BUILD_BUG_ON(offset % 1024);
 
-	ipa_assert(index > two ? 1 : 0);
-
-	/* Set 4 or 8 bytes of CANARY before the offset */
-	if (two)
-		sram_mmio[index - 2] = IPA_MEM_CANARY_VAL;
-	sram_mmio[index - 1] = IPA_MEM_CANARY_VAL;
+	sram_mmio += offset / sizeof(*sram_mmio);
+	*--sram_mmio = IPA_MEM_CANARY_VAL;
 }
 
-static void sram_set_canary(u32 *sram_mmio, enum ipa_mem_partition which)
+static __always_inline void sram_set_canaries(u32 *sram_mmio, u32 offset)
 {
-	sram_set_canary_common(sram_mmio, which, false);
-}
+	BUILD_BUG_ON(offset < 2 * sizeof(*sram_mmio));
+	BUILD_BUG_ON(offset % 8);
 
-static void sram_set_canaries(u32 *sram_mmio, enum ipa_mem_partition which)
-{
-	sram_set_canary_common(sram_mmio, which, true);
+	sram_mmio += offset / sizeof(*sram_mmio);
+	*--sram_mmio = IPA_MEM_CANARY_VAL;
+	*--sram_mmio = IPA_MEM_CANARY_VAL;
 }
 
 /** ipa_init_sram() - Initialize IPA local SRAM.
@@ -346,8 +202,8 @@ static void sram_set_canaries(u32 *sram_mmio, enum ipa_mem_partition which)
  */
 static int ipa_init_sram(void)
 {
+	phys_addr_t phys_addr;
 	u32 *ipa_sram_mmio;
-	unsigned long phys_addr;
 
 	phys_addr = ipa_ctx->ipa_wrapper_base + IPA_REG_BASE_OFFSET;
 	phys_addr += ipahal_reg_n_offset(IPA_SRAM_DIRECT_ACCESS_n,
@@ -359,20 +215,20 @@ static int ipa_init_sram(void)
 		return -ENOMEM;
 	}
 
-	/* Consult with ipa_i.h on the location of the CANARY values */
-	sram_set_canaries(ipa_sram_mmio, V4_FLT_HASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, V4_FLT_NHASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, V6_FLT_HASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, V6_FLT_NHASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, V4_RT_HASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, V4_RT_NHASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, V6_RT_HASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, V6_RT_NHASH_OFST);
-	sram_set_canaries(ipa_sram_mmio, MODEM_HDR_OFST);
-	sram_set_canaries(ipa_sram_mmio, MODEM_HDR_PROC_CTX_OFST);
-	sram_set_canaries(ipa_sram_mmio, MODEM_OFST);
-	/* Only one canary precedes for the microcontroller ring */
-	sram_set_canary(ipa_sram_mmio, UC_EVENT_RING_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V4_FLT_HASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V4_FLT_NHASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V6_FLT_HASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V6_FLT_NHASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V4_RT_HASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V4_RT_NHASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V6_RT_HASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_V6_RT_NHASH_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_MODEM_HDR_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_MODEM_HDR_PROC_CTX_OFST);
+	sram_set_canaries(ipa_sram_mmio, IPA_MEM_MODEM_OFST);
+
+	/* Only one canary precedes the microcontroller ring */
+	sram_set_canary(ipa_sram_mmio, IPA_MEM_UC_EVENT_RING_OFST);
 
 	iounmap(ipa_sram_mmio);
 
@@ -385,38 +241,34 @@ static int ipa_init_sram(void)
  */
 static int ipa_init_hdr(void)
 {
-	u32 dma_size;
-	u32 offset;
 	int ret;
 
-	dma_size = ipa_ctx->mem_info[MODEM_HDR_SIZE];
-	if (dma_size) {
-		offset = ipa_ctx->mem_info[MODEM_HDR_OFST];
-		ret = hdr_init_local_cmd(offset, dma_size);
+	if (IPA_MEM_MODEM_HDR_SIZE) {
+		ret = hdr_init_local_cmd(IPA_MEM_MODEM_HDR_OFST,
+					 IPA_MEM_MODEM_HDR_SIZE);
 		if (ret)
 			return ret;
 	}
 
-	dma_size = ipa_ctx->mem_info[APPS_HDR_SIZE];
-	if (dma_size) {
-		offset = ipa_ctx->mem_info[APPS_HDR_OFST];
-		ret = hdr_init_local_cmd(offset, dma_size);
+	if (IPA_MEM_APPS_HDR_SIZE) {
+		BUILD_BUG_ON(IPA_MEM_APPS_HDR_OFST % 8);
+		ret = hdr_init_local_cmd(IPA_MEM_APPS_HDR_OFST,
+					 IPA_MEM_APPS_HDR_SIZE);
 		if (ret)
 			return ret;
 	}
 
-	dma_size = ipa_ctx->mem_info[MODEM_HDR_PROC_CTX_SIZE];
-	if (dma_size) {
-		offset = ipa_ctx->mem_info[MODEM_HDR_PROC_CTX_OFST];
-		ret = dma_shared_mem_zero_cmd(offset, dma_size);
+	if (IPA_MEM_MODEM_HDR_PROC_CTX_SIZE) {
+		ret = dma_shared_mem_zero_cmd(IPA_MEM_MODEM_HDR_PROC_CTX_OFST,
+					      IPA_MEM_MODEM_HDR_PROC_CTX_SIZE);
 		if (ret)
 			return ret;
 	}
 
-	dma_size = ipa_ctx->mem_info[APPS_HDR_PROC_CTX_SIZE];
-	if (dma_size) {
-		offset = ipa_ctx->mem_info[APPS_HDR_PROC_CTX_OFST];
-		ret = dma_shared_mem_zero_cmd(offset, dma_size);
+	if (IPA_MEM_APPS_HDR_PROC_CTX_SIZE) {
+		BUILD_BUG_ON(IPA_MEM_APPS_HDR_PROC_CTX_OFST % 8);
+		ret = dma_shared_mem_zero_cmd(IPA_MEM_APPS_HDR_PROC_CTX_OFST,
+					      IPA_MEM_APPS_HDR_PROC_CTX_SIZE);
 		if (ret)
 			return ret;
 	}
@@ -432,24 +284,23 @@ static int ipa_init_hdr(void)
  */
 static int ipa_init_rt4(void)
 {
-	struct ipa_desc desc = { 0 };
+	struct ipa_desc desc = { };
 	struct ipa_mem_buffer mem;
 	struct ipahal_imm_cmd_pyld *cmd_pyld;
 	u32 hash_offset;
 	u32 nhash_offset;
 	int rc;
 
-	rc = ipahal_rt_generate_empty_img(ipa_ctx->mem_info[V4_RT_NUM_INDEX],
+	rc = ipahal_rt_generate_empty_img(IPA_MEM_V4_RT_NUM_INDEX,
 					  &mem, GFP_KERNEL);
 	if (rc) {
 		ipa_err("fail generate empty v4 rt img\n");
 		return rc;
 	}
 
-	hash_offset = ipa_ctx->smem_restricted_bytes +
-				ipa_ctx->mem_info[V4_RT_HASH_OFST];
+	hash_offset = ipa_ctx->smem_restricted_bytes + IPA_MEM_V4_RT_HASH_OFST;
 	nhash_offset = ipa_ctx->smem_restricted_bytes +
-				ipa_ctx->mem_info[V4_RT_NHASH_OFST];
+				IPA_MEM_V4_RT_NHASH_OFST;
 	cmd_pyld =
 		ipahal_ip_v4_routing_init_pyld(&mem, hash_offset, nhash_offset);
 	if (!cmd_pyld) {
@@ -459,7 +310,7 @@ static int ipa_init_rt4(void)
 	}
 	ipa_desc_fill_imm_cmd(&desc, cmd_pyld);
 
-	if (ipa_send_cmd(1, &desc)) {
+	if (ipa_send_cmd(&desc)) {
 		ipa_err("fail to send immediate command\n");
 		rc = -EFAULT;
 	}
@@ -477,24 +328,23 @@ free_mem:
  */
 static int ipa_init_rt6(void)
 {
-	struct ipa_desc desc = { 0 };
+	struct ipa_desc desc = { };
 	struct ipa_mem_buffer mem;
 	struct ipahal_imm_cmd_pyld *cmd_pyld;
 	u32 hash_offset;
 	u32 nhash_offset;
 	int rc;
 
-	rc = ipahal_rt_generate_empty_img(ipa_ctx->mem_info[V6_RT_NUM_INDEX],
-			&mem, GFP_KERNEL);
+	rc = ipahal_rt_generate_empty_img(IPA_MEM_V6_RT_NUM_INDEX,
+					  &mem, GFP_KERNEL);
 	if (rc) {
 		ipa_err("fail generate empty v6 rt img\n");
 		return rc;
 	}
 
-	hash_offset = ipa_ctx->smem_restricted_bytes +
-				ipa_ctx->mem_info[V6_RT_HASH_OFST];
+	hash_offset = ipa_ctx->smem_restricted_bytes + IPA_MEM_V6_RT_HASH_OFST;
 	nhash_offset = ipa_ctx->smem_restricted_bytes +
-				ipa_ctx->mem_info[V6_RT_NHASH_OFST];
+				IPA_MEM_V6_RT_NHASH_OFST;
 	cmd_pyld =
 		ipahal_ip_v6_routing_init_pyld(&mem, hash_offset, nhash_offset);
 	if (!cmd_pyld) {
@@ -504,7 +354,7 @@ static int ipa_init_rt6(void)
 	}
 	ipa_desc_fill_imm_cmd(&desc, cmd_pyld);
 
-	if (ipa_send_cmd(1, &desc)) {
+	if (ipa_send_cmd(&desc)) {
 		ipa_err("fail to send immediate command\n");
 		rc = -EFAULT;
 	}
@@ -522,7 +372,7 @@ free_mem:
  */
 static int ipa_init_flt4(void)
 {
-	struct ipa_desc desc = { 0 };
+	struct ipa_desc desc = { };
 	struct ipa_mem_buffer mem;
 	struct ipahal_imm_cmd_pyld *cmd_pyld;
 	u32 hash_offset;
@@ -537,10 +387,9 @@ static int ipa_init_flt4(void)
 		return rc;
 	}
 
-	hash_offset = ipa_ctx->smem_restricted_bytes +
-					ipa_ctx->mem_info[V4_FLT_HASH_OFST];
+	hash_offset = ipa_ctx->smem_restricted_bytes + IPA_MEM_V4_FLT_HASH_OFST;
 	nhash_offset = ipa_ctx->smem_restricted_bytes +
-					ipa_ctx->mem_info[V4_FLT_NHASH_OFST];
+					IPA_MEM_V4_FLT_NHASH_OFST;
 	cmd_pyld = ipahal_ip_v4_filter_init_pyld(&mem, hash_offset,
 						 nhash_offset);
 	if (!cmd_pyld) {
@@ -550,7 +399,7 @@ static int ipa_init_flt4(void)
 	}
 	ipa_desc_fill_imm_cmd(&desc, cmd_pyld);
 
-	if (ipa_send_cmd(1, &desc)) {
+	if (ipa_send_cmd(&desc)) {
 		ipa_err("fail to send immediate command\n");
 		rc = -EFAULT;
 	}
@@ -568,7 +417,7 @@ free_mem:
  */
 static int ipa_init_flt6(void)
 {
-	struct ipa_desc desc = { 0 };
+	struct ipa_desc desc = { };
 	struct ipa_mem_buffer mem;
 	struct ipahal_imm_cmd_pyld *cmd_pyld;
 	u32 hash_offset;
@@ -583,10 +432,9 @@ static int ipa_init_flt6(void)
 		return rc;
 	}
 
-	hash_offset = ipa_ctx->smem_restricted_bytes +
-					ipa_ctx->mem_info[V6_FLT_HASH_OFST];
+	hash_offset = ipa_ctx->smem_restricted_bytes + IPA_MEM_V6_FLT_HASH_OFST;
 	nhash_offset = ipa_ctx->smem_restricted_bytes +
-					ipa_ctx->mem_info[V6_FLT_NHASH_OFST];
+					IPA_MEM_V6_FLT_NHASH_OFST;
 	cmd_pyld = ipahal_ip_v6_filter_init_pyld(&mem, hash_offset,
 						 nhash_offset);
 	if (!cmd_pyld) {
@@ -596,7 +444,7 @@ static int ipa_init_flt6(void)
 	}
 	ipa_desc_fill_imm_cmd(&desc, cmd_pyld);
 
-	if (ipa_send_cmd(1, &desc)) {
+	if (ipa_send_cmd(&desc)) {
 		ipa_err("fail to send immediate command\n");
 		rc = -EFAULT;
 	}
@@ -610,39 +458,31 @@ free_mem:
 
 static void ipa_setup_flt_hash_tuple(void)
 {
-	int pipe_idx;
-	struct ipahal_reg_hash_tuple tuple;
-
-	memset(&tuple, 0, sizeof(struct ipahal_reg_hash_tuple));
+	struct ipahal_reg_hash_tuple tuple = { };
+	u32 pipe_idx;
 
 	for (pipe_idx = 0; pipe_idx < ipa_ctx->ipa_num_pipes ; pipe_idx++) {
-		if (!ipa_is_ep_support_flt(pipe_idx))
-			continue;
-
 		if (ipa_is_modem_pipe(pipe_idx))
 			continue;
-
-		ipa_set_flt_tuple_mask(pipe_idx, &tuple);
+		if (ipa_ctx->ep_flt_bitmap & BIT(pipe_idx))
+			ipa_set_flt_tuple_mask(pipe_idx, &tuple);
 	}
 }
 
 static void ipa_setup_rt_hash_tuple(void)
 {
+	struct ipahal_reg_hash_tuple tuple = { };
 	int tbl_idx;
-	struct ipahal_reg_hash_tuple tuple;
-
-	memset(&tuple, 0, sizeof(struct ipahal_reg_hash_tuple));
 
 	for (tbl_idx = 0;
-	     tbl_idx < max(ipa_ctx->mem_info[V6_RT_NUM_INDEX],
-			   ipa_ctx->mem_info[V4_RT_NUM_INDEX]);
+	     tbl_idx < max(IPA_MEM_V6_RT_NUM_INDEX, IPA_MEM_V4_RT_NUM_INDEX);
 	     tbl_idx++) {
-		if (tbl_idx >= ipa_ctx->mem_info[V4_MODEM_RT_INDEX_LO] &&
-		    tbl_idx <= ipa_ctx->mem_info[V4_MODEM_RT_INDEX_HI])
+		if (tbl_idx >= IPA_MEM_V4_MODEM_RT_INDEX_LO &&
+		    tbl_idx <= IPA_MEM_V4_MODEM_RT_INDEX_HI)
 			continue;
 
-		if (tbl_idx >= ipa_ctx->mem_info[V6_MODEM_RT_INDEX_LO] &&
-		    tbl_idx <= ipa_ctx->mem_info[V6_MODEM_RT_INDEX_HI])
+		if (tbl_idx >= IPA_MEM_V6_MODEM_RT_INDEX_LO &&
+		    tbl_idx <= IPA_MEM_V6_MODEM_RT_INDEX_HI)
 			continue;
 
 		ipa_set_rt_tuple_mask(tbl_idx, &tuple);
@@ -651,46 +491,34 @@ static void ipa_setup_rt_hash_tuple(void)
 
 static int setup_apps_lan_cons_pipe(void)
 {
-	struct ipa_sys_connect_params sys_in;
-
-	memset(&sys_in, 0, sizeof(sys_in));
+	struct ipa_sys_connect_params sys_in = { };
 
 	sys_in.client = IPA_CLIENT_APPS_LAN_CONS;
-	sys_in.desc_fifo_sz = IPA_SYS_DESC_FIFO_SZ;
+	sys_in.fifo_count = IPA_APPS_LAN_CONS_RING_COUNT;
 	sys_in.notify = ipa_lan_rx_cb;
 	sys_in.priv = NULL;
 
 	sys_in.ipa_ep_cfg.hdr.hdr_len = IPA_LAN_RX_HEADER_LENGTH;
 
-	sys_in.ipa_ep_cfg.hdr_ext.hdr_little_endian = false;
 	sys_in.ipa_ep_cfg.hdr_ext.hdr_total_len_or_pad_valid = true;
 	sys_in.ipa_ep_cfg.hdr_ext.hdr_total_len_or_pad = IPA_HDR_PAD;
 	sys_in.ipa_ep_cfg.hdr_ext.hdr_payload_len_inc_padding = false;
-	sys_in.ipa_ep_cfg.hdr_ext.hdr_total_len_or_pad_offset = 0;
 	sys_in.ipa_ep_cfg.hdr_ext.hdr_pad_to_alignment = 2;
 
-	sys_in.ipa_ep_cfg.cfg.cs_offload_en = IPA_ENABLE_CS_OFFLOAD_DL;
+	sys_in.ipa_ep_cfg.cfg.cs_offload_en = IPA_CS_OFFLOAD_DL;
 
 	return ipa_setup_sys_pipe(&sys_in);
 }
 
-static long ipa_setup_apps_pipes(void)
+static int ipa_setup_apps_pipes(void)
 {
-	long result;
-
-	/* Memory size must be a multiple of the ring element size.
-	 * Note that ipa_gsi_chan_mem_size() assumes a multipler
-	 * (4 for producer, 2 for consumer) times the desc_fifo_sz
-	 * set below (reproduced here; 2 is the more restrictive case).
-	 */
-	BUILD_BUG_ON((2 * IPA_SYS_DESC_FIFO_SZ) % GSI_EVT_RING_ELEMENT_SIZE);
+	int result;
 
 	/* CMD OUT (AP->IPA) */
-	ipa_ctx->clnt_hdl_cmd = setup_apps_cmd_prod_pipe();
-	if (ipa_ctx->clnt_hdl_cmd < 0) {
-		result = -EPERM;
-		goto fail_ch20_wa;
-	}
+	result = setup_apps_cmd_prod_pipe();
+	if (result < 0)
+		return result;
+	ipa_ctx->clnt_hdl_cmd = (u32)result;
 	ipa_debug("Apps to IPA cmd pipe is connected\n");
 
 	ipa_init_sram();
@@ -727,11 +555,10 @@ static long ipa_setup_apps_pipes(void)
 	 * of exceptions (unroutable packets, but other events as well)
 	 * through this pipe.
 	 */
-	ipa_ctx->clnt_hdl_data_in = setup_apps_lan_cons_pipe();
-	if (ipa_ctx->clnt_hdl_data_in < 0) {
-		result = -EPERM;
+	result = setup_apps_lan_cons_pipe();
+	if (result < 0)
 		goto fail_flt_hash_tuple;
-	}
+	ipa_ctx->clnt_hdl_lan_cons = (u32)result;
 
 	ipa_cfg_default_route(IPA_CLIENT_APPS_LAN_CONS);
 
@@ -739,7 +566,8 @@ static long ipa_setup_apps_pipes(void)
 
 fail_flt_hash_tuple:
 	ipa_teardown_sys_pipe(ipa_ctx->clnt_hdl_cmd);
-fail_ch20_wa:
+	ipa_ctx->clnt_hdl_cmd = IPA_CLNT_HDL_BAD;
+
 	return result;
 }
 
@@ -752,7 +580,7 @@ static void ipa_enable_clks(void)
 {
 	ipa_debug("enabling IPA clocks and bus voting\n");
 
-	WARN_ON(msm_bus_scale_client_update_request(ipa_ctx->ipa_bus_hdl, 1));
+	WARN_ON(ipa_interconnect_enable());
 }
 
 /** ipa_disable_clks() - Turn off IPA clocks
@@ -764,93 +592,16 @@ static void ipa_disable_clks(void)
 {
 	ipa_debug("disabling IPA clocks and bus voting\n");
 
-	WARN_ON(msm_bus_scale_client_update_request(ipa_ctx->ipa_bus_hdl, 0));
-}
-
-/* log->lock is assumed held by the caller */
-static struct ipa_active_client *active_client_find(const char *id)
-{
-	struct ipa_active_clients_log_ctx *log;
-	struct ipa_active_client *entry;
-
-	log = &ipa_ctx->ipa_active_clients_logging;
-
-	list_for_each_entry(entry, &log->active, links)
-		if (!strcmp(entry->id_string, id))
-			return entry;
-
-	return NULL;
-}
-
-/* XXX Used GFP_ATOMIC for now; can probably be changed to use GFP_KERNEL */
-/* log->lock is assumed held by the caller */
-static struct ipa_active_client *
-active_client_get(struct ipa_active_client_logging_info *id)
-{
-	struct ipa_active_clients_log_ctx *log;
-	struct ipa_active_client *entry;
-
-	log = &ipa_ctx->ipa_active_clients_logging;
-
-	entry = active_client_find(id->id_string);
-	if (entry)
-		return entry;
-
-	entry = kzalloc(sizeof(*entry), GFP_ATOMIC);
-	if (!entry)
-		return NULL;
-
-	entry->id_string = id->id_string;
-	entry->count = 0;
-	list_add_tail(&entry->links, &log->active);
-
-	return entry;
-}
-
-/* ipa_active_clients_log_mod() - Log a modification to active clients
- *
- * If an existing entry represents the activity being logged, its
- * reference count is updated (incremented or decremented) according
- * to the "inc" argument.  Otherwise a new entry in the active list
- * is created.  When an entry's reference count reaches 0 it is
- * released from the list.
- *
- * A circular history buffer records reference count updates.
- */
-static void
-ipa_active_clients_log_mod(struct ipa_active_client_logging_info *id,
-			   bool log_it, bool inc)
-{
-	struct ipa_active_clients_log_ctx *log;
-	struct ipa_active_client *entry;
-	unsigned long flags;
-
-	log = &ipa_ctx->ipa_active_clients_logging;
-
-	spin_lock_irqsave(&log->lock, flags);
-
-	entry = active_client_get(id);
-	if (!entry)
-		goto out_unlock;
-
-	entry->count += inc ? 1 : -1;
-	if (!entry->count) {
-		list_del(&entry->links);
-		kfree(entry);
-	} else if (entry->count < 0) {
-		ipa_err("negative count for %s\n", id->id_string);
-	}
-
-	if (log_it)
-		ipa_active_clients_log_insert(id, inc);
-out_unlock:
-	spin_unlock_irqrestore(&log->lock, flags);
+	WARN_ON(ipa_interconnect_disable());
 }
 
 /* Add an IPA client under protection of the mutex.  This is called
  * for the first client, but a race could mean another caller gets
  * the first reference.  When the first reference is taken, IPA
- * clocks are enabled pipes are resumed.
+ * clocks are enabled pipes are resumed.  A positive reference count
+ * means the pipes are active; this doesn't set the first reference
+ * until after this is complete (and the mutex, not the atomic
+ * count, is what protects this).
  */
 static void ipa_client_add_first(void)
 {
@@ -859,16 +610,13 @@ static void ipa_client_add_first(void)
 	/* A reference might have been added while awaiting the mutex. */
 	if (!atomic_inc_not_zero(&ipa_ctx->ipa_active_clients.cnt)) {
 		ipa_enable_clks();
-		ipa_suspend_apps_pipes(false);
+		ipa_resume_apps_pipes();
 		atomic_inc(&ipa_ctx->ipa_active_clients.cnt);
 	} else {
 		ipa_assert(atomic_read(&ipa_ctx->ipa_active_clients.cnt) > 1);
 	}
 
 	mutex_unlock(&ipa_ctx->ipa_active_clients.mutex);
-
-	ipa_debug_low("active clients = %d\n",
-		      atomic_read(&ipa_ctx->ipa_active_clients.cnt));
 }
 
 /* Attempt to add an IPA client reference, but only if this does not
@@ -877,35 +625,16 @@ static void ipa_client_add_first(void)
  */
 static bool ipa_client_add_not_first(void)
 {
-	if (!atomic_inc_not_zero(&ipa_ctx->ipa_active_clients.cnt))
-		return false;
-
-	ipa_debug_low("active clients = %d\n",
-		      atomic_read(&ipa_ctx->ipa_active_clients.cnt));
-
-	return true;
+	return !!atomic_inc_not_zero(&ipa_ctx->ipa_active_clients.cnt);
 }
 
 /* Add an IPA client, but only if the reference count is already
  * non-zero.  (This is used to avoid blocking.)  Returns true if the
  * additional reference was added successfully, or false otherwise.
  */
-bool _ipa_client_add_additional(const char *id, bool log_it,
-				const char *file, int line)
+bool ipa_client_add_additional(void)
 {
-	struct ipa_active_client_logging_info log_info;
-	bool ret;
-
-	ret = ipa_client_add_not_first();
-	if (!ret)
-		return false;
-
-	log_info.id_string = id;
-	log_info.file = file;
-	log_info.line = line;
-	ipa_active_clients_log_mod(&log_info, log_it, true);
-
-	return true;
+	return ipa_client_add_not_first();
 }
 
 /* Add an IPA client.  If this is not the first client, the
@@ -913,15 +642,8 @@ bool _ipa_client_add_additional(const char *id, bool log_it,
  * ipa_client_add_first() will safely add the first client, enabling
  * clocks and setting up (resuming) pipes before returning.
  */
-void _ipa_client_add(const char *id, bool log_it, const char *file, int line)
+void ipa_client_add(void)
 {
-	struct ipa_active_client_logging_info log_info;
-
-	log_info.id_string = id;
-	log_info.file = file;
-	log_info.line = line;
-	ipa_active_clients_log_mod(&log_info, log_it, true);
-
 	/* There's nothing more to do if this isn't the first reference */
 	if (!ipa_client_add_not_first())
 		ipa_client_add_first();
@@ -935,21 +657,15 @@ void _ipa_client_add(const char *id, bool log_it, const char *file, int line)
  */
 static void ipa_client_remove_final(void)
 {
-	int ret;
-
 	mutex_lock(&ipa_ctx->ipa_active_clients.mutex);
 
-	ret = atomic_sub_return(1, &ipa_ctx->ipa_active_clients.cnt);
-	if (!ret) {
-		ipa_suspend_apps_pipes(true);
+	/* A reference might have been removed while awaiting the mutex. */
+	if (!atomic_dec_return(&ipa_ctx->ipa_active_clients.cnt)) {
+		ipa_suspend_apps_pipes();
 		ipa_disable_clks();
-	} else {
-		ipa_assert(ret > 0);
 	}
 
 	mutex_unlock(&ipa_ctx->ipa_active_clients.mutex);
-
-	ipa_debug_low("active clients = %d\n", ret);
 }
 
 /* Decrement the active clients reference count, and if the result
@@ -970,13 +686,7 @@ static void ipa_client_remove_deferred(struct work_struct *work)
  */
 static bool ipa_client_remove_not_final(void)
 {
-	if (!atomic_add_unless(&ipa_ctx->ipa_active_clients.cnt, -1, 1))
-		return false;
-
-	ipa_debug_low("active clients = %d\n",
-		      atomic_read(&ipa_ctx->ipa_active_clients.cnt));
-
-	return true;
+	return !!atomic_add_unless(&ipa_ctx->ipa_active_clients.cnt, -1, 1);
 }
 
 /* Attempt to remove an IPA client reference.  If this represents
@@ -984,15 +694,8 @@ static bool ipa_client_remove_not_final(void)
  * called in workqueue context, dropping the last reference under
  * protection of the mutex.
  */
-void _ipa_client_remove(const char *id, bool log_it, const char *file, int line)
+void ipa_client_remove(void)
 {
-	struct ipa_active_client_logging_info log_info;
-
-	log_info.id_string = id;
-	log_info.file = file;
-	log_info.line = line;
-	ipa_active_clients_log_mod(&log_info, log_it, false);
-
 	if (!ipa_client_remove_not_final())
 		queue_work(ipa_ctx->power_mgmt_wq, &ipa_client_remove_work);
 }
@@ -1004,16 +707,8 @@ void _ipa_client_remove(const char *id, bool log_it, const char *file, int line)
  * count will be 0 (and pipes will be suspended and clocks stopped)
  * upon return for the final reference.
  */
-void
-_ipa_client_remove_wait(const char *id, bool log_it, const char *file, int line)
+void ipa_client_remove_wait(void)
 {
-	struct ipa_active_client_logging_info log_info;
-
-	log_info.id_string = id;
-	log_info.file = file;
-	log_info.line = line;
-	ipa_active_clients_log_mod(&log_info, log_it, false);
-
 	if (!ipa_client_remove_not_final())
 		ipa_client_remove_final();
 }
@@ -1059,35 +754,33 @@ void ipa_dec_release_wakelock(void)
 
 /** ipa_suspend_handler() - Handles the suspend interrupt:
  * wakes up the suspended peripheral by requesting its consumer
- * @interrupt:		Interrupt type
- * @private_data:	The client's private data
- * @interrupt_data:	Interrupt specific information data
+ * @interrupt:	Interrupt type
+ * @endpoints:	Interrupt specific information data
  */
-void ipa_suspend_handler(enum ipa_irq_type interrupt, void *private_data,
-			 void *interrupt_data)
+static void ipa_suspend_handler(enum ipa_irq_type interrupt, u32 interrupt_data)
 {
-	struct ipa_tx_suspend_irq_data *suspend_data = interrupt_data;
-	u32 endpoint_mask = suspend_data->endpoints;
+	u32 endpoints = interrupt_data;
 
-	ipa_debug("interrupt=%d, endpoint_mask=0x%08x\n",
-		  interrupt, endpoint_mask);
+	ipa_debug("interrupt=%d, endpoints=0x%08x\n", interrupt, endpoints);
 
-	while (endpoint_mask) {
-		u32 i = __ffs(endpoint_mask);
+	while (endpoints) {
+		enum ipa_client_type client;
+		u32 i = __ffs(endpoints);
 
-		endpoint_mask ^= BIT(i);
+		endpoints ^= BIT(i);
 
 		if (!ipa_ctx->ep[i].valid)
 			continue;
-		if (!IPA_CLIENT_IS_APPS_CONS(ipa_ctx->ep[i].client))
+
+		client = ipa_ctx->ep[i].client;
+		if (!ipa_ap_consumer(client))
 			continue;
-		/* pipe will be unsuspended as part of
-		 * enabling IPA clocks
-		 */
+
+		/* pipe will be unsuspended as part of enabling IPA clocks */
 		mutex_lock(&ipa_ctx->transport_pm.transport_pm_mutex);
 		if (!atomic_read(&ipa_ctx->transport_pm.dec_clients)) {
-			ipa_client_add(ipa_client_string(ipa_ctx->ep[i].client),
-				       true);
+			ipa_client_add();
+
 			ipa_debug_low("Pipes un-suspended.\n");
 			ipa_debug_low("Enter poll mode.\n");
 			atomic_set(&ipa_ctx->transport_pm.dec_clients, 1);
@@ -1096,45 +789,18 @@ void ipa_suspend_handler(enum ipa_irq_type interrupt, void *private_data,
 	}
 }
 
-/** ipa_init_interrupts() - Register to IPA IRQs
- *
- * Return codes: 0 in success, negative in failure
- *
- */
+/** ipa_init_interrupts() - Register to IPA IRQs */
 static int ipa_init_interrupts(void)
 {
-	int result;
-	int ipa_irq;
+	int ret;
 
-	/* Get IPA IRQ number */
-	ipa_irq = platform_get_irq_byname(ipa_ctx->ipa_pdev, "ipa-irq");
-	if (ipa_irq < 0) {
-		ipa_err(":failed to get ipa-irq!\n");
-		return -ENODEV;
-	}
-	ipa_debug(":ipa-irq = %d\n", ipa_irq);
+	ret = ipa_interrupts_init(ipa_ctx->ipa_pdev);
+	if (ret)
+		return ret;
 
-	/*register IPA IRQ handler*/
-	result = ipa_interrupts_init(ipa_irq, 0, &ipa_ctx->ipa_pdev->dev);
-	if (result) {
-		ipa_err("ipa interrupts initialization failed\n");
-		return -ENODEV;
-	}
-
-	/*add handler for suspend interrupt*/
-	result = ipa_add_interrupt_handler(IPA_TX_SUSPEND_IRQ,
-					   ipa_suspend_handler, false, NULL);
-	if (result) {
-		ipa_err("register handler for suspend interrupt failed\n");
-		result = -ENODEV;
-		goto fail_add_interrupt_handler;
-	}
+	ipa_add_interrupt_handler(IPA_TX_SUSPEND_IRQ, ipa_suspend_handler);
 
 	return 0;
-
-fail_add_interrupt_handler:
-	free_irq(ipa_irq, &ipa_ctx->ipa_pdev->dev);
-	return result;
 }
 
 static void ipa_freeze_clock_vote_and_notify_modem(void)
@@ -1150,17 +816,16 @@ static void ipa_freeze_clock_vote_and_notify_modem(void)
 		return;
 	}
 
-	ipa_ctx->smp2p_info.ipa_clk_on =
-			ipa_client_add_additional("FREEZE_VOTE", true);
+	ipa_ctx->smp2p_info.ipa_clk_on = ipa_client_add_additional();
 
 	/* Signal whether the clock is enabled */
-	mask = 1 << ipa_ctx->smp2p_info.enabled_bit;
+	mask = BIT(ipa_ctx->smp2p_info.enabled_bit);
 	value = ipa_ctx->smp2p_info.ipa_clk_on ? mask : 0;
 	qcom_smem_state_update_bits(ipa_ctx->smp2p_info.enabled_state, mask,
 				    value);
 
 	/* Now indicate that the enabled flag is valid */
-	mask = 1 << ipa_ctx->smp2p_info.valid_bit;
+	mask = BIT(ipa_ctx->smp2p_info.valid_bit);
 	value = mask;
 	qcom_smem_state_update_bits(ipa_ctx->smp2p_info.valid_state, mask,
 				    value);
@@ -1174,18 +839,18 @@ void ipa_reset_freeze_vote(void)
 {
 	u32 mask;
 
-	if (ipa_ctx->smp2p_info.res_sent)
+	if (!ipa_ctx->smp2p_info.res_sent)
 		return;
 
 	if (ipa_ctx->smp2p_info.ipa_clk_on)
-		ipa_client_remove("FREEZE_VOTE", true);
+		ipa_client_remove();
 
 	/* Reset the clock enabled valid flag */
-	mask = 1 << ipa_ctx->smp2p_info.valid_bit;
+	mask = BIT(ipa_ctx->smp2p_info.valid_bit);
 	qcom_smem_state_update_bits(ipa_ctx->smp2p_info.valid_state, mask, 0);
 
 	/* Mark the clock disabled for good measure... */
-	mask = 1 << ipa_ctx->smp2p_info.enabled_bit;
+	mask = BIT(ipa_ctx->smp2p_info.enabled_bit);
 	qcom_smem_state_update_bits(ipa_ctx->smp2p_info.enabled_state, mask, 0);
 
 	ipa_ctx->smp2p_info.res_sent = false;
@@ -1195,14 +860,8 @@ void ipa_reset_freeze_vote(void)
 static int
 ipa_panic_notifier(struct notifier_block *this, unsigned long event, void *ptr)
 {
-	int res;
-
 	ipa_freeze_clock_vote_and_notify_modem();
-
-	ipa_debug("Calling uC panic handler\n");
-	res = ipa_uc_panic_notifier(this, event, ptr);
-	if (res)
-		ipa_err("uC panic handler failed %d\n", res);
+	ipa_uc_panic_notifier();
 
 	return NOTIFY_DONE;
 }
@@ -1237,7 +896,7 @@ static void ipa_register_panic_hdlr(void)
  * - Trigger IPA ready callbacks (to all subscribers)
  * - Trigger IPA completion object (to all who wait on it)
  */
-static int ipa_post_init(void)
+static void ipa_post_init(struct work_struct *unused)
 {
 	int result;
 
@@ -1247,21 +906,22 @@ static int ipa_post_init(void)
 	result = ipa_init_interrupts();
 	if (result) {
 		ipa_err("ipa initialization of interrupts failed\n");
-		return -ENODEV;
+		return;
 	}
 
-	result = gsi_register_device();
+	result = gsi_register_device(ipa_ctx->gsi);
 	if (result) {
 		ipa_err(":gsi register error - %d\n", result);
-		return -ENODEV;
+		return;
 	}
-	ipa_err("IPA gsi is registered\n");
+	ipa_debug("IPA gsi is registered\n");
 
 	/* setup the AP-IPA pipes */
 	if (ipa_setup_apps_pipes()) {
 		ipa_err(":failed to setup IPA-Apps pipes\n");
-		gsi_deregister_device();
-		return -ENODEV;
+		gsi_deregister_device(ipa_ctx->gsi);
+
+		return;
 	}
 	ipa_debug("IPA GPI pipes were connected\n");
 
@@ -1279,48 +939,6 @@ static int ipa_post_init(void)
 		ipa_err("WWAN init failed (ignoring)\n");
 
 	ipa_info("IPA driver initialization was successful.\n");
-
-	return 0;
-}
-
-static void ipa_load_ipa_fw(struct work_struct *work)
-{
-	ipa_client_add(__func__, false);
-	ipa_info("Post init : Begin\n");
-
-	ipa_post_init();
-	ipa_info("Post init : End\n");
-}
-
-static ssize_t ipa_write(struct file *file, const char __user *buf,
-			 size_t count, loff_t *ppos);
-
-static int ipa_open(struct inode *inode, struct file *filp);
-
-static const struct file_operations ipa_drv_fops = {
-	.write = ipa_write,
-	.open = ipa_open
-};
-
-static int ipa_open(struct inode *inode, struct file *filp)
-{
-	struct ipa_context *ctx = NULL;
-
-	ipa_debug_low("ENTER\n");
-
-	ctx = container_of(inode->i_cdev, struct ipa_context, cdev);
-	filp->private_data = ctx;
-	return 0;
-}
-
-static ssize_t ipa_write(struct file *file, const char __user *buf,
-			 size_t count, loff_t *ppos)
-{
-	if (!count)
-		return 0;
-
-	ipa_client_add(__func__, false);
-	return count;
 }
 
 static int ipa_alloc_pkt_init(void)
@@ -1374,12 +992,6 @@ err_dma_free:
 	return -ENOMEM;
 }
 
-static void ipa_free_pkt_init(void)
-{
-	memset(&ipa_ctx->pkt_init_imm, 0, sizeof(ipa_ctx->pkt_init_imm));
-	ipahal_dma_free(&ipa_ctx->pkt_init_mem);
-}
-
 static bool config_valid(void)
 {
 	u32 width = ipahal_get_hw_tbl_hdr_width();
@@ -1388,62 +1000,72 @@ static bool config_valid(void)
 	u32 lo_index;
 	u32 table_count;
 
-	required_size = ipa_ctx->mem_info[V4_RT_NUM_INDEX] * width;
-	if (ipa_ctx->mem_info[V4_RT_HASH_SIZE] < required_size) {
+	BUILD_BUG_ON(!IPA_MEM_V4_RT_NUM_INDEX);
+	required_size = IPA_MEM_V4_RT_NUM_INDEX * width;
+	BUILD_BUG_ON(!IPA_MEM_V4_RT_HASH_SIZE);
+	if (required_size > IPA_MEM_V4_RT_HASH_SIZE) {
 		ipa_err("V4_RT_HASH_SIZE too small (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V4_RT_HASH_SIZE],
-			ipa_ctx->mem_info[V4_RT_NUM_INDEX], width);
+			IPA_MEM_V4_RT_HASH_SIZE, IPA_MEM_V4_RT_NUM_INDEX,
+			width);
 		return false;
 	}
-	if (ipa_ctx->mem_info[V4_RT_NHASH_SIZE] < required_size) {
+	BUILD_BUG_ON(!IPA_MEM_V4_RT_NHASH_SIZE);
+	if (required_size > IPA_MEM_V4_RT_NHASH_SIZE) {
 		ipa_err("V4_RT_NHASH_SIZE too small (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V4_RT_NHASH_SIZE],
-			ipa_ctx->mem_info[V4_RT_NUM_INDEX], width);
-		return false;
-	}
-
-	required_size = ipa_ctx->mem_info[V6_RT_NUM_INDEX] * width;
-	if (ipa_ctx->mem_info[V6_RT_HASH_SIZE] < required_size) {
-		ipa_err("V6_RT_HASH_SIZE too small (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V6_RT_HASH_SIZE],
-			ipa_ctx->mem_info[V6_RT_NUM_INDEX], width);
-		return false;
-	}
-	if (ipa_ctx->mem_info[V6_RT_NHASH_SIZE] < required_size) {
-		ipa_err("V6_RT_NHASH_SIZE too small (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V6_RT_NHASH_SIZE],
-			ipa_ctx->mem_info[V6_RT_NUM_INDEX], width);
-		return false;
-	}
-
-	hi_index = ipa_ctx->mem_info[V4_MODEM_RT_INDEX_HI];
-	lo_index = ipa_ctx->mem_info[V4_MODEM_RT_INDEX_LO];
-	table_count = hi_index - lo_index + 1;
-	required_size = table_count * width;
-	if (ipa_ctx->mem_info[V4_RT_HASH_SIZE] < required_size) {
-		ipa_err("V4_RT_HASH_SIZE too small for modem (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V4_RT_HASH_SIZE], table_count, width);
-		return false;
-	}
-	if (ipa_ctx->mem_info[V4_RT_NHASH_SIZE] < required_size) {
-		ipa_err("V4_RT_NHASH_SIZE too small for modem (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V4_RT_NHASH_SIZE], table_count,
+			IPA_MEM_V4_RT_NHASH_SIZE, IPA_MEM_V4_RT_NUM_INDEX,
 			width);
 		return false;
 	}
 
-	hi_index = ipa_ctx->mem_info[V6_MODEM_RT_INDEX_HI];
-	lo_index = ipa_ctx->mem_info[V6_MODEM_RT_INDEX_LO];
-	table_count = hi_index - lo_index + 1;
-	required_size = table_count * width;
-	if (ipa_ctx->mem_info[V6_RT_HASH_SIZE] < required_size) {
-		ipa_err("V6_RT_HASH_SIZE too small for modem (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V6_RT_HASH_SIZE], table_count, width);
+	BUILD_BUG_ON(!IPA_MEM_V6_RT_NUM_INDEX);
+	required_size = IPA_MEM_V6_RT_NUM_INDEX * width;
+	BUILD_BUG_ON(!IPA_MEM_V6_RT_HASH_SIZE);
+	if (required_size > IPA_MEM_V6_RT_HASH_SIZE) {
+		ipa_err("V6_RT_HASH_SIZE too small (%u < %u * %u)\n",
+			IPA_MEM_V6_RT_HASH_SIZE, IPA_MEM_V6_RT_NUM_INDEX,
+			width);
 		return false;
 	}
-	if (ipa_ctx->mem_info[V6_RT_NHASH_SIZE] < required_size) {
+	BUILD_BUG_ON(!IPA_MEM_V6_RT_NHASH_SIZE);
+	if (required_size > IPA_MEM_V6_RT_NHASH_SIZE) {
+		ipa_err("V6_RT_NHASH_SIZE too small (%u < %u * %u)\n",
+			IPA_MEM_V6_RT_NHASH_SIZE, IPA_MEM_V6_RT_NUM_INDEX,
+			width);
+		return false;
+	}
+
+	BUILD_BUG_ON(IPA_MEM_V4_MODEM_RT_INDEX_LO >
+		     IPA_MEM_V4_MODEM_RT_INDEX_HI);
+	hi_index = IPA_MEM_V4_MODEM_RT_INDEX_HI;
+	lo_index = IPA_MEM_V4_MODEM_RT_INDEX_LO;
+	table_count = hi_index - lo_index + 1;
+	required_size = table_count * width;
+	if (required_size > IPA_MEM_V4_RT_HASH_SIZE) {
+		ipa_err("V4_RT_HASH_SIZE too small for modem (%u < %u * %u)\n",
+			IPA_MEM_V4_RT_HASH_SIZE, table_count, width);
+		return false;
+	}
+	if (required_size > IPA_MEM_V4_RT_NHASH_SIZE) {
+		ipa_err("V4_RT_NHASH_SIZE too small for modem (%u < %u * %u)\n",
+			IPA_MEM_V4_RT_NHASH_SIZE, table_count,
+			width);
+		return false;
+	}
+
+	BUILD_BUG_ON(IPA_MEM_V6_MODEM_RT_INDEX_LO >
+		     IPA_MEM_V6_MODEM_RT_INDEX_HI);
+	hi_index = IPA_MEM_V6_MODEM_RT_INDEX_HI;
+	lo_index = IPA_MEM_V6_MODEM_RT_INDEX_LO;
+	table_count = hi_index - lo_index + 1;
+	required_size = table_count * width;
+	if (required_size > IPA_MEM_V6_RT_HASH_SIZE) {
+		ipa_err("V6_RT_HASH_SIZE too small for modem (%u < %u * %u)\n",
+			IPA_MEM_V6_RT_HASH_SIZE, table_count, width);
+		return false;
+	}
+	if (required_size > IPA_MEM_V6_RT_NHASH_SIZE) {
 		ipa_err("V6_RT_NHASH_SIZE too small for modem (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V6_RT_NHASH_SIZE], table_count,
+			IPA_MEM_V6_RT_NHASH_SIZE, table_count,
 			width);
 		return false;
 	}
@@ -1451,28 +1073,31 @@ static bool config_valid(void)
 	/* Filter tables need an extra slot to hold an endpoint bitmap */
 	table_count = ipa_ctx->ep_flt_num + 1;
 	required_size = table_count * width;
-	if (ipa_ctx->mem_info[V4_FLT_HASH_SIZE] < required_size) {
+	BUILD_BUG_ON(!IPA_MEM_V4_FLT_HASH_SIZE);
+	if (required_size > IPA_MEM_V4_FLT_HASH_SIZE) {
 		ipa_err("V4_FLT_HASH_SIZE too small  (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V4_RT_HASH_SIZE], table_count, width);
+			IPA_MEM_V4_FLT_HASH_SIZE, table_count, width);
 		return false;
 	}
-	if (ipa_ctx->mem_info[V4_FLT_NHASH_SIZE] < required_size) {
+	BUILD_BUG_ON(!IPA_MEM_V4_FLT_NHASH_SIZE);
+	if (required_size > IPA_MEM_V4_FLT_NHASH_SIZE) {
 		ipa_err("V4_FLT_NHASH_SIZE too small (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V4_FLT_NHASH_SIZE], table_count,
+			IPA_MEM_V4_FLT_NHASH_SIZE, table_count,
 			width);
 		return false;
 	}
 
-	if (ipa_ctx->mem_info[V6_FLT_HASH_SIZE] < required_size) {
+	BUILD_BUG_ON(!IPA_MEM_V6_FLT_HASH_SIZE);
+	if (required_size > IPA_MEM_V6_FLT_HASH_SIZE) {
 		ipa_err("V6_FLT_HASH_SIZE too small  (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V6_FLT_HASH_SIZE], table_count,
+			IPA_MEM_V6_FLT_HASH_SIZE, table_count,
 			width);
 		return false;
 	}
-	if (ipa_ctx->mem_info[V6_FLT_NHASH_SIZE] < required_size) {
+	BUILD_BUG_ON(!IPA_MEM_V6_FLT_NHASH_SIZE);
+	if (required_size > IPA_MEM_V6_FLT_NHASH_SIZE) {
 		ipa_err("V6_FLT_NHASH_SIZE too small (%u < %u * %u)\n",
-			ipa_ctx->mem_info[V6_FLT_NHASH_SIZE], table_count,
-			width);
+			IPA_MEM_V6_FLT_NHASH_SIZE, table_count, width);
 		return false;
 	}
 
@@ -1512,19 +1137,13 @@ static bool config_valid(void)
 static int ipa_pre_init(void)
 {
 	int result = 0;
-	struct ipa_active_client_logging_info log_info;
 
 	ipa_debug("IPA Driver initialization started\n");
 
 	/* enable IPA clocks explicitly to allow the initialization */
 	ipa_enable_clks();
 
-	result = ipa_init_hw();
-	if (result) {
-		ipa_err(":error initializing HW.\n");
-		result = -ENODEV;
-		goto err_disable_clks;
-	}
+	ipa_init_hw();
 
 	ipa_debug("IPA HW initialization sequence completed");
 
@@ -1545,18 +1164,14 @@ static int ipa_pre_init(void)
 	ipa_debug("ip4_flt_hash=0 ip4_flt_nonhash=0\n");
 	ipa_debug("ip6_flt_hash=0 ip6_flt_nonhash=0\n");
 
-	if (ipa_ctx->smem_reqd_sz > ipa_ctx->smem_sz) {
-		ipa_err("SW expect more core memory, needed %d, avail %d\n",
-			ipa_ctx->smem_reqd_sz, ipa_ctx->smem_sz);
+	if (ipa_ctx->smem_sz < IPA_MEM_END_OFST) {
+		ipa_err("insufficient memory: %hu bytes available, need %u\n",
+			ipa_ctx->smem_sz, IPA_MEM_END_OFST);
 		result = -ENOMEM;
 		goto err_disable_clks;
 	}
 
 	mutex_init(&ipa_ctx->ipa_active_clients.mutex);
-	log_info.file = __FILE__;
-	log_info.line = __LINE__;
-	log_info.id_string = "PROXY_CLK_VOTE";
-	ipa_active_clients_log_mod(&log_info, true, true);
 	atomic_set(&ipa_ctx->ipa_active_clients.cnt, 1);
 
 	/* Create workqueues for power management */
@@ -1568,61 +1183,19 @@ static int ipa_pre_init(void)
 		goto err_disable_clks;
 	}
 
-	ipa_ctx->transport_power_mgmt_wq =
-		create_singlethread_workqueue("transport_power_mgmt");
-	if (!ipa_ctx->transport_power_mgmt_wq) {
-		ipa_err("failed to create transport power mgmt wq\n");
-		result = -ENOMEM;
-		goto err_destroy_transport_pm_wq;
-	}
-
 	mutex_init(&ipa_ctx->transport_pm.transport_pm_mutex);
 
 	/* init the lookaside cache */
 
-	ipa_ctx->tx_pkt_wrapper_cache =
-		kmem_cache_create("IPA_TX_PKT_WRAPPER",
-				  sizeof(struct ipa_tx_pkt_wrapper),
-					0, 0, NULL);
-	if (!ipa_ctx->tx_pkt_wrapper_cache) {
-		ipa_err(":ipa tx pkt wrapper cache create failed\n");
-		result = -ENOMEM;
+	ipa_ctx->dp = ipa_dp_init();
+	if (!ipa_ctx->dp)
 		goto err_destroy_pm_wq;
-	}
-	ipa_ctx->rx_pkt_wrapper_cache =
-		kmem_cache_create("IPA_RX_PKT_WRAPPER",
-				  sizeof(struct ipa_rx_pkt_wrapper),
-					0, 0, NULL);
-	if (!ipa_ctx->rx_pkt_wrapper_cache) {
-		ipa_err(":ipa rx pkt wrapper cache create failed\n");
-		result = -ENOMEM;
-		goto err_destroy_tx_cache;
-	}
 
 	/* allocate memory for DMA_TASK workaround */
 	result = ipa_gsi_dma_task_alloc();
 	if (result) {
 		ipa_err("failed to allocate dma task\n");
-		goto err_destroy_rx_cache;
-	}
-
-	mutex_init(&ipa_ctx->lock);
-
-	ipa_ctx->class = class_create(THIS_MODULE, DRV_NAME);
-
-	result = alloc_chrdev_region(&ipa_ctx->dev_num, 0, 1, DRV_NAME);
-	if (result) {
-		ipa_err("alloc_chrdev_region err.\n");
-		result = -ENODEV;
-		goto err_gsi_dma_task_free;
-	}
-
-	ipa_ctx->chrdev = device_create(ipa_ctx->class, NULL, ipa_ctx->dev_num,
-					ipa_ctx, DRV_NAME);
-	if (IS_ERR(ipa_ctx->chrdev)) {
-		ipa_err(":device_create err.\n");
-		result = -ENODEV;
-		goto err_unregister_chrdev_region;
+		goto err_dp_exit;
 	}
 
 	/* Create a wakeup source. */
@@ -1633,7 +1206,7 @@ static int ipa_pre_init(void)
 	if (result) {
 		ipa_err("Failed to alloc pkt_init payload\n");
 		result = -ENODEV;
-		goto err_device_destroy;
+		goto err_gsi_dma_task_free;
 	}
 
 	/* Note enabling dynamic clock division must not be
@@ -1641,57 +1214,19 @@ static int ipa_pre_init(void)
 	 */
 	ipa_enable_dcd();
 
-	cdev_init(&ipa_ctx->cdev, &ipa_drv_fops);
-	ipa_ctx->cdev.owner = THIS_MODULE;
-	result = cdev_add(&ipa_ctx->cdev, ipa_ctx->dev_num, 1);
-	if (result) {
-		ipa_err(":cdev_add err=%d\n", -result);
-		result = -ENODEV;
-		goto err_free_pkt_init;
-	}
-	ipa_debug("ipa cdev added successful. major:%d minor:%d\n",
-		  MAJOR(ipa_ctx->dev_num), MINOR(ipa_ctx->dev_num));
-
 	return 0;
 
-err_free_pkt_init:
-	ipa_free_pkt_init();
-err_device_destroy:
-	device_destroy(ipa_ctx->class, ipa_ctx->dev_num);
-err_unregister_chrdev_region:
-	unregister_chrdev_region(ipa_ctx->dev_num, 1);
 err_gsi_dma_task_free:
 	ipa_gsi_dma_task_free();
-err_destroy_rx_cache:
-	kmem_cache_destroy(ipa_ctx->rx_pkt_wrapper_cache);
-err_destroy_tx_cache:
-	kmem_cache_destroy(ipa_ctx->tx_pkt_wrapper_cache);
-err_destroy_transport_pm_wq:
-	destroy_workqueue(ipa_ctx->transport_power_mgmt_wq);
+err_dp_exit:
+	ipa_dp_exit(ipa_ctx->dp);
+	ipa_ctx->dp = NULL;
 err_destroy_pm_wq:
 	destroy_workqueue(ipa_ctx->power_mgmt_wq);
 err_disable_clks:
 	ipa_disable_clks();
 
 	return result;
-}
-
-/* Return the IPA hardware version, or IPA_HW_NONE for any error */
-static enum ipa_hw_version ipa_version_get(struct platform_device *pdev)
-{
-	struct device_node *node = pdev->dev.of_node;
-	u32 ipa_version = 0;
-
-	if (of_property_read_u32(node, "qcom,ipa-hw-ver", &ipa_version))
-		return IPA_HW_NONE;
-
-	/* Translate the DTB value to the value we use internally */
-	if (ipa_version == QCOM_IPA_HW_VER_v3_5_1)
-		return IPA_HW_v3_5_1;
-
-	ipa_err("unsupported IPA hardware version %u\n", ipa_version);
-
-	return IPA_HW_NONE;
 }
 
 static irqreturn_t ipa_smp2p_modem_clk_query_isr(int irq, void *ctxt)
@@ -1701,11 +1236,9 @@ static irqreturn_t ipa_smp2p_modem_clk_query_isr(int irq, void *ctxt)
 	return IRQ_HANDLED;
 }
 
-static irqreturn_t ipa_post_init_isr(int irq, void *ctxt)
+static irqreturn_t ipa_smp2p_modem_post_init_isr(int irq, void *ctxt)
 {
-	ipa_info("SMP2P interrupt for IPA POST INIT \n");
-	queue_work(ipa_ctx->transport_power_mgmt_wq,
-			&ipa_fw_loading_work);
+	queue_work(ipa_ctx->power_mgmt_wq, &ipa_post_init_work);
 
 	return IRQ_HANDLED;
 }
@@ -1748,32 +1281,29 @@ static int ipa_smp2p_init(struct device *dev)
 	irq = res;
 
 	res = devm_request_threaded_irq(dev, irq, NULL,
-					ipa_smp2p_modem_clk_query_isr,
-					IRQF_TRIGGER_RISING,
+					ipa_smp2p_modem_clk_query_isr, 0,
 					"ipa_smp2p_clk_vote", dev);
 	if (res) {
-		ipa_err("error %d requesting threaded irq\n", res);
+		ipa_err("error %d requesting clk-query threaded irq\n", res);
 		return -ENODEV;
 	}
 
-	/* register IRQ for post init */
 	res = of_irq_get_byname(node, "ipa-post-init");
 	if (res < 0) {
-		ipa_err("error %d getting ipa_post_init irq\n", res);
+		ipa_err("error %d getting post-init irq\n", res);
 		return res;
 	}
 	irq = res;
 
 	res = devm_request_threaded_irq(dev, irq, NULL,
-					ipa_post_init_isr,
-					IRQF_TRIGGER_RISING,
-					"ipa_pos_init", dev);
+					ipa_smp2p_modem_post_init_isr, 0,
+					"ipa_smp2p_post_init", dev);
 	if (res) {
-		ipa_err("error %d getting threaded irq : post_init \n", res);
+		ipa_err("error %d requesting post-init threaded irq\n", res);
 		return -ENODEV;
 	}
 
-	/* Success.  Record in our smp2p information */
+	/* Success.  Record our smp2p information */
 	ipa_ctx->smp2p_info.valid_state = valid_state;
 	ipa_ctx->smp2p_info.valid_bit = valid_bit;
 	ipa_ctx->smp2p_info.enabled_state = enabled_state;
@@ -1785,6 +1315,25 @@ static int ipa_smp2p_init(struct device *dev)
 static void ipa_smp2p_exit(void)
 {
 	memset(&ipa_ctx->smp2p_info, 0, sizeof(ipa_ctx->smp2p_info));
+	/* IRQ will be released when device goes away */
+}
+
+/* Return the IPA hardware version, or IPA_HW_NONE for any error */
+static enum ipa_hw_version ipa_version_get(struct platform_device *pdev)
+{
+	struct device_node *node = pdev->dev.of_node;
+	u32 ipa_version = 0;
+
+	if (of_property_read_u32(node, "qcom,ipa-hw-ver", &ipa_version))
+		return IPA_HW_NONE;
+
+	/* Translate the DTB value to the value we use internally */
+	if (ipa_version == QCOM_IPA_HW_VER_v3_5_1)
+		return IPA_HW_v3_5_1;
+
+	ipa_err("unsupported IPA hardware version %u\n", ipa_version);
+
+	return IPA_HW_NONE;
 }
 
 static const struct of_device_id ipa_plat_drv_match[] = {
@@ -1807,14 +1356,23 @@ int ipa_plat_drv_probe(struct platform_device *pdev_p)
 	ipa_debug("IPA driver probing started\n");
 	ipa_debug("dev->of_node->name = %s\n", node->name);
 
-	/* Initialize smp2p first.  It depends on another driver
-	 * that might not be ready when we're probed, so it might
-	 * return -EPROBE_DEFER (meaning we'll get called again).
+	/* Initialize the smp2p driver first.  It might not be ready
+	 * when we're probed, so it might return -EPROBE_DEFER (meaning
+	 * we'll get probed again).
 	 */
 	result = ipa_smp2p_init(dev);
 	if (result) {
 		ipa_err("error %d initializing smp2p\n", result);
 		return result;
+	}
+
+	/* Initialize the interconnect driver early too.  It might
+	 * also return -EPROBE_DEFER.
+	 */
+	result = ipa_interconnect_init(dev);
+	if (result) {
+		ipa_err("error %d initializing interconnect\n", result);
+		goto out_smp2p_exit;
 	}
 
 	ipa_ctx->ipa_pdev = pdev_p;
@@ -1827,21 +1385,21 @@ int ipa_plat_drv_probe(struct platform_device *pdev_p)
 	}
 	ipa_debug(": ipa_version = %d", hw_version);
 
-	result = of_property_read_u32(node, "qcom,ee", &ipa_ctx->ee);
-	if (result)
-		ipa_ctx->ee = 0;	/* Default to 0 if not found */
-
 	/* Get IPA wrapper address */
 	res = platform_get_resource_byname(pdev_p, IORESOURCE_MEM, "ipa-base");
 	if (!res) {
 		ipa_err(":get resource failed for ipa-base!\n");
 		result = -ENODEV;
-		goto err_clear_ee;
+		goto err_clear_pdev;
 	}
 	ipa_ctx->ipa_wrapper_base = res->start;
 	ipa_ctx->ipa_wrapper_size = resource_size(res);
 	ipa_debug(": ipa-base = 0x%x, size = 0x%x\n",
 		  ipa_ctx->ipa_wrapper_base, ipa_ctx->ipa_wrapper_size);
+
+	/* Mark client handles bad until we initialize them */
+	ipa_ctx->clnt_hdl_cmd = IPA_CLNT_HDL_BAD;
+	ipa_ctx->clnt_hdl_lan_cons = IPA_CLNT_HDL_BAD;
 
 	/* setup IPA register access */
 	phys_addr = ipa_ctx->ipa_wrapper_base + IPA_REG_BASE_OFFSET;
@@ -1853,9 +1411,7 @@ int ipa_plat_drv_probe(struct platform_device *pdev_p)
 		goto err_clear_wrapper;
 	}
 
-	ipahal_init(hw_version, ipa_ctx->mmio);
-
-	ipa_init_mem_info(node);
+	ipahal_init(ipa_ctx->mmio);
 
 	ipa_init_ep_flt_bitmap();
 	if (!ipa_ctx->ep_flt_num) {
@@ -1870,40 +1426,24 @@ int ipa_plat_drv_probe(struct platform_device *pdev_p)
 	if (!config_valid()) {
 		ipa_err("invalid configuration\n");
 		result = -EFAULT;
-		goto err_hal_destroy;
+		goto err_clear_flt;
 	}
 
-	/* get BUS handle */
-	ipa_ctx->bus_scale_tbl = ipa_bus_scale_table_init();
-	ipa_ctx->ipa_bus_hdl =
-			msm_bus_scale_register_client(ipa_ctx->bus_scale_tbl);
-	if (!ipa_ctx->ipa_bus_hdl) {
-		ipa_err("fail to register with bus mgr!\n");
-		result = -ENODEV;
-		goto err_hal_destroy;
-	}
-
-	/* init active_clients_log */
-	if (ipa_active_clients_log_init()) {
-		result = -ENOMEM;
-		goto err_unregister_bus_handle;
-	}
-
-	ipa_ctx->gsi_ctx = gsi_init(pdev_p, ipa_ctx->ee);
-	if (IS_ERR(ipa_ctx->gsi_ctx)) {
+	ipa_ctx->gsi = gsi_init(pdev_p);
+	if (IS_ERR(ipa_ctx->gsi)) {
 		ipa_err("ipa: error initializing gsi driver.\n");
-		result = PTR_ERR(ipa_ctx->gsi_ctx);
-		goto err_clear_gsi_ctx;
+		result = PTR_ERR(ipa_ctx->gsi);
+		goto err_clear_gsi;
 	}
 
 	result = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
 	if (result)
-		goto err_clear_gsi_ctx;
+		goto err_clear_gsi;
 
 	if (ipahal_dev_init(dev)) {
 		ipa_err("failed to assign IPA HAL dev pointer\n");
 		result = -EFAULT;
-		goto err_clear_gsi_ctx;
+		goto err_clear_gsi;
 	}
 	ipa_ctx->dev = dev;
 
@@ -1914,24 +1454,24 @@ int ipa_plat_drv_probe(struct platform_device *pdev_p)
 
 	ipahal_dev_destroy();
 	ipa_ctx->dev = NULL;
-err_clear_gsi_ctx:
-	ipa_ctx->gsi_ctx = NULL;
-	ipa_active_clients_log_destroy();
-err_unregister_bus_handle:
-	msm_bus_scale_unregister_client(ipa_ctx->ipa_bus_hdl);
-	ipa_ctx->ipa_bus_hdl = 0;
-	ipa_ctx->bus_scale_tbl = NULL;
+err_clear_gsi:
+	ipa_ctx->gsi = NULL;
+err_clear_flt:
+	ipa_ctx->ep_flt_num = 0;
+	ipa_ctx->ep_flt_bitmap = 0;
 err_hal_destroy:
 	ipahal_destroy();
 	iounmap(ipa_ctx->mmio);
 	ipa_ctx->mmio = NULL;
 err_clear_wrapper:
+	ipa_ctx->clnt_hdl_lan_cons = 0;
+	ipa_ctx->clnt_hdl_cmd = 0;
 	ipa_ctx->ipa_wrapper_size = 0;
 	ipa_ctx->ipa_wrapper_base = 0;
-err_clear_ee:
-	ipa_ctx->ee = 0;
 err_clear_pdev:
 	ipa_ctx->ipa_pdev = NULL;
+	ipa_interconnect_exit();
+out_smp2p_exit:
 	ipa_smp2p_exit();
 
 	return result;
@@ -1954,8 +1494,7 @@ int ipa_ap_suspend(struct device *dev)
 
 	/* In case there is a tx/rx handler in polling mode fail to suspend */
 	for (i = 0; i < ipa_ctx->ipa_num_pipes; i++) {
-		if (ipa_ctx->ep[i].sys &&
-		    atomic_read(&ipa_ctx->ep[i].sys->curr_polling_state)) {
+		if (ipa_ctx->ep[i].sys && ipa_ep_polling(&ipa_ctx->ep[i])) {
 			ipa_err("EP %d is in polling state, do not suspend\n",
 				i);
 			return -EAGAIN;
