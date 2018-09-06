@@ -56,15 +56,26 @@ static void set_aux_backlight_enable(struct intel_dp *intel_dp, bool enable)
  */
 static uint32_t intel_dp_aux_get_backlight(struct intel_connector *connector)
 {
+	struct drm_i915_private *dev_priv = to_i915(connector->base.dev);
 	struct intel_dp *intel_dp = enc_to_intel_dp(&connector->encoder->base);
 	uint8_t read_val[2] = { 0x0 };
 	uint16_t level = 0;
 
-	if (drm_dp_dpcd_read(&intel_dp->aux, DP_EDP_BACKLIGHT_BRIGHTNESS_MSB,
-			     &read_val, sizeof(read_val)) < 0) {
-		DRM_DEBUG_KMS("Failed to read DPCD register 0x%x\n",
-			      DP_EDP_BACKLIGHT_BRIGHTNESS_MSB);
-		return 0;
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read) {
+		if (drm_dp_dpcd_read(&intel_dp->aux, DP_EDP_BACKLIGHT_BRIGHTNESS_MSB,
+				     &read_val, sizeof(read_val)) < 0) {
+			DRM_DEBUG_KMS("Failed to read DPCD register 0x%x\n",
+				      DP_EDP_BACKLIGHT_BRIGHTNESS_MSB);
+			return 0;
+		}
+	} else {
+		if (drm_dp_dpcd_read_once(&intel_dp->aux, DP_EDP_BACKLIGHT_BRIGHTNESS_MSB,
+					  &read_val, sizeof(read_val)) < 0) {
+			DRM_DEBUG_KMS("Failed to read DPCD register 0x%x using read_once\n",
+				      DP_EDP_BACKLIGHT_BRIGHTNESS_MSB);
+			return 0;
+		}
 	}
 	level = read_val[0];
 	if (intel_dp->edp_dpcd[2] & DP_EDP_BACKLIGHT_BRIGHTNESS_BYTE_COUNT)

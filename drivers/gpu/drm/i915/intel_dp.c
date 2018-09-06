@@ -2989,8 +2989,15 @@ static void chv_dp_post_pll_disable(struct intel_encoder *encoder,
 bool
 intel_dp_get_link_status(struct intel_dp *intel_dp, uint8_t link_status[DP_LINK_STATUS_SIZE])
 {
-	return drm_dp_dpcd_read(&intel_dp->aux, DP_LANE0_1_STATUS, link_status,
-				DP_LINK_STATUS_SIZE) == DP_LINK_STATUS_SIZE;
+	struct drm_i915_private *dev_priv = to_i915(intel_dp_to_dev(intel_dp));
+
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		return drm_dp_dpcd_read(&intel_dp->aux, DP_LANE0_1_STATUS, link_status,
+					DP_LINK_STATUS_SIZE) == DP_LINK_STATUS_SIZE;
+	else
+		return drm_dp_dpcd_read_once(&intel_dp->aux, DP_LANE0_1_STATUS, link_status,
+					     DP_LINK_STATUS_SIZE) == DP_LINK_STATUS_SIZE;
 }
 
 /* These are source-specific values. */
@@ -3516,9 +3523,18 @@ intel_dp_link_down(struct intel_dp *intel_dp)
 static bool
 intel_dp_read_dpcd(struct intel_dp *intel_dp)
 {
-	if (drm_dp_dpcd_read(&intel_dp->aux, 0x000, intel_dp->dpcd,
-			     sizeof(intel_dp->dpcd)) < 0)
-		return false; /* aux transfer failed */
+	struct drm_i915_private *dev_priv = to_i915(intel_dp_to_dev(intel_dp));
+
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read) {
+		if (drm_dp_dpcd_read(&intel_dp->aux, 0x000, intel_dp->dpcd,
+				     sizeof(intel_dp->dpcd)) < 0)
+			return false; /* aux transfer failed */
+	} else {
+		if (drm_dp_dpcd_read_once(&intel_dp->aux, 0x000, intel_dp->dpcd,
+					  sizeof(intel_dp->dpcd)) < 0)
+			return false; /* aux transfer failed */
+	}
 
 	DRM_DEBUG_KMS("DPCD: %*ph\n", (int) sizeof(intel_dp->dpcd), intel_dp->dpcd);
 
@@ -3546,21 +3562,39 @@ intel_edp_init_dpcd(struct intel_dp *intel_dp)
 
 	intel_psr_init_dpcd(intel_dp);
 
-	/* Read the eDP Display control capabilities registers */
-	if ((intel_dp->dpcd[DP_EDP_CONFIGURATION_CAP] & DP_DPCD_DISPLAY_CONTROL_CAPABLE) &&
-	    drm_dp_dpcd_read(&intel_dp->aux, DP_EDP_DPCD_REV,
-			     intel_dp->edp_dpcd, sizeof(intel_dp->edp_dpcd)) ==
-			     sizeof(intel_dp->edp_dpcd))
-		DRM_DEBUG_KMS("EDP DPCD : %*ph\n", (int) sizeof(intel_dp->edp_dpcd),
-			      intel_dp->edp_dpcd);
+	/*
+	 * Check for tcon update flag value and then
+	 * read the eDP Display control capabilities registers
+	 */
+
+	if (!dev_priv->tcon_read) {
+		if ((intel_dp->dpcd[DP_EDP_CONFIGURATION_CAP] & DP_DPCD_DISPLAY_CONTROL_CAPABLE) &&
+		    drm_dp_dpcd_read(&intel_dp->aux, DP_EDP_DPCD_REV,
+				     intel_dp->edp_dpcd, sizeof(intel_dp->edp_dpcd)) ==
+				     sizeof(intel_dp->edp_dpcd))
+			DRM_DEBUG_KMS("EDP DPCD : %*ph\n", (int) sizeof(intel_dp->edp_dpcd),
+				      intel_dp->edp_dpcd);
+	} else {
+		if ((intel_dp->dpcd[DP_EDP_CONFIGURATION_CAP] & DP_DPCD_DISPLAY_CONTROL_CAPABLE) &&
+		    drm_dp_dpcd_read_once(&intel_dp->aux, DP_EDP_DPCD_REV,
+					  intel_dp->edp_dpcd, sizeof(intel_dp->edp_dpcd)) ==
+				     sizeof(intel_dp->edp_dpcd))
+			DRM_DEBUG_KMS("read_once EDP DPCD : %*ph\n", (int) sizeof(intel_dp->edp_dpcd),
+				      intel_dp->edp_dpcd);
+	}
 
 	/* Intermediate frequency support */
 	if (intel_dp->edp_dpcd[0] >= 0x03) { /* eDp v1.4 or higher */
 		__le16 sink_rates[DP_MAX_SUPPORTED_RATES];
 		int i;
 
-		drm_dp_dpcd_read(&intel_dp->aux, DP_SUPPORTED_LINK_RATES,
-				sink_rates, sizeof(sink_rates));
+		/* Check for tcon update flag value */
+		if (!dev_priv->tcon_read)
+			drm_dp_dpcd_read(&intel_dp->aux, DP_SUPPORTED_LINK_RATES,
+					sink_rates, sizeof(sink_rates));
+		else
+			drm_dp_dpcd_read_once(&intel_dp->aux, DP_SUPPORTED_LINK_RATES,
+					      sink_rates, sizeof(sink_rates));
 
 		for (i = 0; i < ARRAY_SIZE(sink_rates); i++) {
 			int val = le16_to_cpu(sink_rates[i]);
@@ -3591,6 +3625,8 @@ intel_edp_init_dpcd(struct intel_dp *intel_dp)
 static bool
 intel_dp_get_dpcd(struct intel_dp *intel_dp)
 {
+	struct drm_i915_private *dev_priv = to_i915(intel_dp_to_dev(intel_dp));
+
 	if (!intel_dp_read_dpcd(intel_dp))
 		return false;
 
@@ -3625,10 +3661,18 @@ intel_dp_get_dpcd(struct intel_dp *intel_dp)
 	if (intel_dp->dpcd[DP_DPCD_REV] == 0x10)
 		return true; /* no per-port downstream info */
 
-	if (drm_dp_dpcd_read(&intel_dp->aux, DP_DOWNSTREAM_PORT_0,
-			     intel_dp->downstream_ports,
-			     DP_MAX_DOWNSTREAM_PORTS) < 0)
-		return false; /* downstream port status fetch failed */
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read) {
+		if (drm_dp_dpcd_read(&intel_dp->aux, DP_DOWNSTREAM_PORT_0,
+				     intel_dp->downstream_ports,
+				     DP_MAX_DOWNSTREAM_PORTS) < 0)
+			return false; /* downstream port status fetch failed */
+	} else {
+		if (drm_dp_dpcd_read_once(&intel_dp->aux, DP_DOWNSTREAM_PORT_0,
+					  intel_dp->downstream_ports,
+				     DP_MAX_DOWNSTREAM_PORTS) < 0)
+			return false; /* downstream port status fetch failed */
+	}
 
 	return true;
 }
@@ -3782,10 +3826,17 @@ int intel_dp_sink_crc(struct intel_dp *intel_dp, u8 *crc)
 		ret = -ETIMEDOUT;
 		goto stop;
 	}
-
-	if (drm_dp_dpcd_read(&intel_dp->aux, DP_TEST_CRC_R_CR, crc, 6) < 0) {
-		ret = -EIO;
-		goto stop;
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read) {
+		if (drm_dp_dpcd_read(&intel_dp->aux, DP_TEST_CRC_R_CR, crc, 6) < 0) {
+			ret = -EIO;
+			goto stop;
+		}
+	} else {
+		if (drm_dp_dpcd_read_once(&intel_dp->aux, DP_TEST_CRC_R_CR, crc, 6) < 0) {
+			ret = -EIO;
+			goto stop;
+		}
 	}
 
 stop:
@@ -3804,10 +3855,18 @@ static bool
 intel_dp_get_sink_irq_esi(struct intel_dp *intel_dp, u8 *sink_irq_vector)
 {
 	int ret;
+	struct drm_i915_private *dev_priv = to_i915(intel_dp_to_dev(intel_dp));
 
-	ret = drm_dp_dpcd_read(&intel_dp->aux,
-					     DP_SINK_COUNT_ESI,
-					     sink_irq_vector, 14);
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dp->aux,
+						     DP_SINK_COUNT_ESI,
+						     sink_irq_vector, 14);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dp->aux,
+						     DP_SINK_COUNT_ESI,
+						     sink_irq_vector, 14);
+
 	if (ret != 14)
 		return false;
 
@@ -4844,8 +4903,17 @@ static int intel_dp_hdcp_read_bksv(struct intel_digital_port *intel_dig_port,
 				   u8 *bksv)
 {
 	ssize_t ret;
-	ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BKSV, bksv,
-			       DRM_HDCP_KSV_LEN);
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
+
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BKSV, bksv,
+				       DRM_HDCP_KSV_LEN);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux, DP_AUX_HDCP_BKSV, bksv,
+					    DRM_HDCP_KSV_LEN);
+
 	if (ret != DRM_HDCP_KSV_LEN) {
 		DRM_ERROR("Read Bksv from DP/AUX failed (%zd)\n", ret);
 		return ret >= 0 ? -EIO : ret;
@@ -4857,13 +4925,23 @@ static int intel_dp_hdcp_read_bstatus(struct intel_digital_port *intel_dig_port,
 				      u8 *bstatus)
 {
 	ssize_t ret;
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
+
 	/*
 	 * For some reason the HDMI and DP HDCP specs call this register
 	 * definition by different names. In the HDMI spec, it's called BSTATUS,
 	 * but in DP it's called BINFO.
 	 */
-	ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BINFO,
-			       bstatus, DRM_HDCP_BSTATUS_LEN);
+
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BINFO,
+				       bstatus, DRM_HDCP_BSTATUS_LEN);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux, DP_AUX_HDCP_BINFO,
+					    bstatus, DRM_HDCP_BSTATUS_LEN);
+
 	if (ret != DRM_HDCP_BSTATUS_LEN) {
 		DRM_ERROR("Read bstatus from DP/AUX failed (%zd)\n", ret);
 		return ret >= 0 ? -EIO : ret;
@@ -4876,9 +4954,17 @@ int intel_dp_hdcp_read_bcaps(struct intel_digital_port *intel_dig_port,
 			     u8 *bcaps)
 {
 	ssize_t ret;
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
 
-	ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BCAPS,
-			       bcaps, 1);
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BCAPS,
+				       bcaps, 1);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux, DP_AUX_HDCP_BCAPS,
+					    bcaps, 1);
+
 	if (ret != 1) {
 		DRM_ERROR("Read bcaps from DP/AUX failed (%zd)\n", ret);
 		return ret >= 0 ? -EIO : ret;
@@ -4907,8 +4993,17 @@ int intel_dp_hdcp_read_ri_prime(struct intel_digital_port *intel_dig_port,
 				u8 *ri_prime)
 {
 	ssize_t ret;
-	ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_RI_PRIME,
-			       ri_prime, DRM_HDCP_RI_LEN);
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
+
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_RI_PRIME,
+				       ri_prime, DRM_HDCP_RI_LEN);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux, DP_AUX_HDCP_RI_PRIME,
+					    ri_prime, DRM_HDCP_RI_LEN);
+
 	if (ret != DRM_HDCP_RI_LEN) {
 		DRM_ERROR("Read Ri' from DP/AUX failed (%zd)\n", ret);
 		return ret >= 0 ? -EIO : ret;
@@ -4922,8 +5017,17 @@ int intel_dp_hdcp_read_ksv_ready(struct intel_digital_port *intel_dig_port,
 {
 	ssize_t ret;
 	u8 bstatus;
-	ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BSTATUS,
-			       &bstatus, 1);
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
+
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BSTATUS,
+				       &bstatus, 1);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux, DP_AUX_HDCP_BSTATUS,
+					    &bstatus, 1);
+
 	if (ret != 1) {
 		DRM_ERROR("Read bstatus from DP/AUX failed (%zd)\n", ret);
 		return ret >= 0 ? -EIO : ret;
@@ -4938,14 +5042,25 @@ int intel_dp_hdcp_read_ksv_fifo(struct intel_digital_port *intel_dig_port,
 {
 	ssize_t ret;
 	int i;
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
 
 	/* KSV list is read via 15 byte window (3 entries @ 5 bytes each) */
 	for (i = 0; i < num_downstream; i += 3) {
 		size_t len = min(num_downstream - i, 3) * DRM_HDCP_KSV_LEN;
-		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux,
-				       DP_AUX_HDCP_KSV_FIFO,
-				       ksv_fifo + i * DRM_HDCP_KSV_LEN,
-				       len);
+
+		/* Check for tcon update flag value */
+		if (!dev_priv->tcon_read)
+			ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux,
+					       DP_AUX_HDCP_KSV_FIFO,
+					       ksv_fifo + i * DRM_HDCP_KSV_LEN,
+					       len);
+		else
+			ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux,
+						    DP_AUX_HDCP_KSV_FIFO,
+						    ksv_fifo + i * DRM_HDCP_KSV_LEN,
+						    len);
+
 		if (ret != len) {
 			DRM_ERROR("Read ksv[%d] from DP/AUX failed (%zd)\n", i,
 				  ret);
@@ -4960,13 +5075,22 @@ int intel_dp_hdcp_read_v_prime_part(struct intel_digital_port *intel_dig_port,
 				    int i, u32 *part)
 {
 	ssize_t ret;
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
 
 	if (i >= DRM_HDCP_V_PRIME_NUM_PARTS)
 		return -EINVAL;
 
-	ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux,
-			       DP_AUX_HDCP_V_PRIME(i), part,
-			       DRM_HDCP_V_PRIME_PART_LEN);
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux,
+				       DP_AUX_HDCP_V_PRIME(i), part,
+				       DRM_HDCP_V_PRIME_PART_LEN);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux,
+					    DP_AUX_HDCP_V_PRIME(i), part,
+					    DRM_HDCP_V_PRIME_PART_LEN);
+
 	if (ret != DRM_HDCP_V_PRIME_PART_LEN) {
 		DRM_ERROR("Read v'[%d] from DP/AUX failed (%zd)\n", i, ret);
 		return ret >= 0 ? -EIO : ret;
@@ -4987,9 +5111,17 @@ bool intel_dp_hdcp_check_link(struct intel_digital_port *intel_dig_port)
 {
 	ssize_t ret;
 	u8 bstatus;
+	struct drm_i915_private *dev_priv =
+		to_i915(intel_dig_port->base.base.dev);
 
-	ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BSTATUS,
-			       &bstatus, 1);
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		ret = drm_dp_dpcd_read(&intel_dig_port->dp.aux, DP_AUX_HDCP_BSTATUS,
+				       &bstatus, 1);
+	else
+		ret = drm_dp_dpcd_read_once(&intel_dig_port->dp.aux, DP_AUX_HDCP_BSTATUS,
+					    &bstatus, 1);
+
 	if (ret != 1) {
 		DRM_ERROR("Read bstatus from DP/AUX failed (%zd)\n", ret);
 		return false;

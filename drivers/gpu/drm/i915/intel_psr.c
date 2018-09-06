@@ -102,8 +102,13 @@ void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 	struct drm_i915_private *dev_priv =
 		to_i915(dp_to_dig_port(intel_dp)->base.base.dev);
 
-	drm_dp_dpcd_read(&intel_dp->aux, DP_PSR_SUPPORT, intel_dp->psr_dpcd,
-			 sizeof(intel_dp->psr_dpcd));
+	/* Check for tcon update flag value */
+	if (!dev_priv->tcon_read)
+		drm_dp_dpcd_read(&intel_dp->aux, DP_PSR_SUPPORT, intel_dp->psr_dpcd,
+				 sizeof(intel_dp->psr_dpcd));
+	else
+		drm_dp_dpcd_read_once(&intel_dp->aux, DP_PSR_SUPPORT, intel_dp->psr_dpcd,
+				      sizeof(intel_dp->psr_dpcd));
 
 	if (!intel_dp->psr_dpcd[0])
 		return;

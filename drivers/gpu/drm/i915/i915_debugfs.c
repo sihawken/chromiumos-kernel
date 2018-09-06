@@ -4744,6 +4744,7 @@ static const struct dpcd_block i915_dpcd_debug[] = {
 
 static int i915_dpcd_show(struct seq_file *m, void *data)
 {
+	struct drm_i915_private *dev_priv = node_to_i915(m->private);
 	struct drm_connector *connector = m->private;
 	struct intel_dp *intel_dp =
 		enc_to_intel_dp(&intel_attached_encoder(connector)->base);
@@ -4766,7 +4767,12 @@ static int i915_dpcd_show(struct seq_file *m, void *data)
 		if (WARN_ON(size > sizeof(buf)))
 			continue;
 
-		err = drm_dp_dpcd_read(&intel_dp->aux, b->offset, buf, size);
+		/* Check for tcon update flag value */
+		if (!dev_priv->tcon_read)
+			err = drm_dp_dpcd_read(&intel_dp->aux, b->offset, buf, size);
+		else
+			err = drm_dp_dpcd_read_once(&intel_dp->aux, b->offset, buf, size);
+
 		if (err <= 0) {
 			DRM_ERROR("dpcd read (%zu bytes at %u) failed (%zd)\n",
 				  size, b->offset, err);
