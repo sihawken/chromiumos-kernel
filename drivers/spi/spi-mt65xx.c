@@ -96,10 +96,18 @@ struct mtk_spi {
 	int pad_num;
 	u32 *pad_sel;
 	struct clk *parent_clk, *sel_clk, *spi_clk;
-	struct spi_transfer *cur_transfer;
+
 	u32 xfer_len;
+	const void *tx_buf;
+	void *rx_buf;
+	unsigned int len;
+
+	u32 use_dma;
+	dma_addr_t tx_dma;
+	dma_addr_t rx_dma;
 	struct scatterlist *tx_sgl, *rx_sgl;
 	u32 tx_sgl_len, rx_sgl_len;
+
 	const struct mtk_spi_compatible *dev_comp;
 };
 
@@ -364,15 +372,14 @@ static void mtk_spi_update_mdata_len(struct spi_master *master)
 	}
 }
 
-static void mtk_spi_setup_dma_addr(struct spi_master *master,
-				   struct spi_transfer *xfer)
+static void mtk_spi_setup_dma_addr(struct spi_master *master)
 {
 	struct mtk_spi *mdata = spi_master_get_devdata(master);
 
 	if (mdata->tx_sgl)
-		writel(xfer->tx_dma, mdata->base + SPI_TX_SRC_REG);
+		writel(mdata->tx_dma, mdata->base + SPI_TX_SRC_REG);
 	if (mdata->rx_sgl)
-		writel(xfer->rx_dma, mdata->base + SPI_RX_DST_REG);
+		writel(mdata->rx_dma, mdata->base + SPI_RX_DST_REG);
 }
 
 static int mtk_spi_fifo_transfer(struct spi_master *master,
@@ -383,18 +390,21 @@ static int mtk_spi_fifo_transfer(struct spi_master *master,
 	u32 reg_val;
 	struct mtk_spi *mdata = spi_master_get_devdata(master);
 
-	mdata->cur_transfer = xfer;
 	mdata->xfer_len = min(MTK_SPI_MAX_FIFO_SIZE, xfer->len);
+	mdata->tx_buf = xfer->tx_buf;
+	mdata->rx_buf = xfer->rx_buf;
+	mdata->len = xfer->len;
+	mdata->use_dma = 0;
 	mtk_spi_prepare_transfer(master, xfer);
 	mtk_spi_setup_packet(master);
 
-	cnt = xfer->len / 4;
-	iowrite32_rep(mdata->base + SPI_TX_DATA_REG, xfer->tx_buf, cnt);
+	cnt = mdata->len / 4;
+	iowrite32_rep(mdata->base + SPI_TX_DATA_REG, mdata->tx_buf, cnt);
 
-	remainder = xfer->len % 4;
+	remainder = mdata->len % 4;
 	if (remainder > 0) {
 		reg_val = 0;
-		memcpy(&reg_val, xfer->tx_buf + (cnt * 4), remainder);
+		memcpy(&reg_val, mdata->tx_buf + (cnt * 4), remainder);
 		writel(reg_val, mdata->base + SPI_TX_DATA_REG);
 	}
 
@@ -414,34 +424,37 @@ static int mtk_spi_dma_transfer(struct spi_master *master,
 	mdata->rx_sgl = NULL;
 	mdata->tx_sgl_len = 0;
 	mdata->rx_sgl_len = 0;
-	mdata->cur_transfer = xfer;
+	mdata->tx_buf = xfer->tx_buf;
+	mdata->rx_buf = xfer->rx_buf;
+	mdata->len = xfer->len;
+	mdata->use_dma = 1;
 
 	mtk_spi_prepare_transfer(master, xfer);
 
 	cmd = readl(mdata->base + SPI_CMD_REG);
-	if (xfer->tx_buf)
+	if (mdata->tx_buf)
 		cmd |= SPI_CMD_TX_DMA;
-	if (xfer->rx_buf)
+	if (mdata->rx_buf)
 		cmd |= SPI_CMD_RX_DMA;
 	writel(cmd, mdata->base + SPI_CMD_REG);
 
-	if (xfer->tx_buf)
+	if (mdata->tx_buf)
 		mdata->tx_sgl = xfer->tx_sg.sgl;
-	if (xfer->rx_buf)
+	if (mdata->rx_buf)
 		mdata->rx_sgl = xfer->rx_sg.sgl;
 
 	if (mdata->tx_sgl) {
-		xfer->tx_dma = sg_dma_address(mdata->tx_sgl);
+		mdata->tx_dma = sg_dma_address(mdata->tx_sgl);
 		mdata->tx_sgl_len = sg_dma_len(mdata->tx_sgl);
 	}
 	if (mdata->rx_sgl) {
-		xfer->rx_dma = sg_dma_address(mdata->rx_sgl);
+		mdata->rx_dma = sg_dma_address(mdata->rx_sgl);
 		mdata->rx_sgl_len = sg_dma_len(mdata->rx_sgl);
 	}
 
 	mtk_spi_update_mdata_len(master);
 	mtk_spi_setup_packet(master);
-	mtk_spi_setup_dma_addr(master, xfer);
+	mtk_spi_setup_dma_addr(master);
 	mtk_spi_enable_transfer(master);
 
 	return 1;
@@ -485,7 +498,6 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 	u32 cmd, reg_val, cnt, remainder;
 	struct spi_master *master = dev_id;
 	struct mtk_spi *mdata = spi_master_get_devdata(master);
-	struct spi_transfer *trans = mdata->cur_transfer;
 
 	reg_val = readl(mdata->base + SPI_STATUS0_REG);
 	if (reg_val & MTK_SPI_PAUSE_INT_STATUS)
@@ -493,40 +505,41 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 	else
 		mdata->state = MTK_SPI_IDLE;
 
-	if (!master->can_dma(master, master->cur_msg->spi, trans)) {
-		if (trans->rx_buf) {
+	if (!mdata->use_dma) {
+		if (mdata->rx_buf) {
 			cnt = mdata->xfer_len / 4;
 			ioread32_rep(mdata->base + SPI_RX_DATA_REG,
-				     trans->rx_buf, cnt);
+				     mdata->rx_buf, cnt);
 			remainder = mdata->xfer_len % 4;
 			if (remainder > 0) {
 				reg_val = readl(mdata->base + SPI_RX_DATA_REG);
-				memcpy(trans->rx_buf + (cnt * 4),
+				memcpy(mdata->rx_buf + (cnt * 4),
 					&reg_val, remainder);
 			}
 		}
 
-		trans->len -= mdata->xfer_len;
-		if (!trans->len) {
+		mdata->len -= mdata->xfer_len;
+		if (!mdata->len) {
 			spi_finalize_current_transfer(master);
 			return IRQ_HANDLED;
 		}
 
-		if (trans->tx_buf)
-			trans->tx_buf += mdata->xfer_len;
-		if (trans->rx_buf)
-			trans->rx_buf += mdata->xfer_len;
+		if (mdata->tx_buf)
+			mdata->tx_buf += mdata->xfer_len;
+		if (mdata->rx_buf)
+			mdata->rx_buf += mdata->xfer_len;
 
-		mdata->xfer_len = min(MTK_SPI_MAX_FIFO_SIZE, trans->len);
+		mdata->xfer_len = min(MTK_SPI_MAX_FIFO_SIZE, mdata->len);
 		mtk_spi_setup_packet(master);
 
-		cnt = trans->len / 4;
-		iowrite32_rep(mdata->base + SPI_TX_DATA_REG, trans->tx_buf, cnt);
+		cnt = mdata->len / 4;
+		iowrite32_rep(mdata->base + SPI_TX_DATA_REG,
+				mdata->tx_buf, cnt);
 
-		remainder = trans->len % 4;
+		remainder = mdata->len % 4;
 		if (remainder > 0) {
 			reg_val = 0;
-			memcpy(&reg_val, trans->tx_buf + (cnt * 4), remainder);
+			memcpy(&reg_val, mdata->tx_buf + (cnt * 4), remainder);
 			writel(reg_val, mdata->base + SPI_TX_DATA_REG);
 		}
 
@@ -536,21 +549,21 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 	}
 
 	if (mdata->tx_sgl)
-		trans->tx_dma += mdata->xfer_len;
+		mdata->tx_dma += mdata->xfer_len;
 	if (mdata->rx_sgl)
-		trans->rx_dma += mdata->xfer_len;
+		mdata->rx_dma += mdata->xfer_len;
 
 	if (mdata->tx_sgl && (mdata->tx_sgl_len == 0)) {
 		mdata->tx_sgl = sg_next(mdata->tx_sgl);
 		if (mdata->tx_sgl) {
-			trans->tx_dma = sg_dma_address(mdata->tx_sgl);
+			mdata->tx_dma = sg_dma_address(mdata->tx_sgl);
 			mdata->tx_sgl_len = sg_dma_len(mdata->tx_sgl);
 		}
 	}
 	if (mdata->rx_sgl && (mdata->rx_sgl_len == 0)) {
 		mdata->rx_sgl = sg_next(mdata->rx_sgl);
 		if (mdata->rx_sgl) {
-			trans->rx_dma = sg_dma_address(mdata->rx_sgl);
+			mdata->rx_dma = sg_dma_address(mdata->rx_sgl);
 			mdata->rx_sgl_len = sg_dma_len(mdata->rx_sgl);
 		}
 	}
@@ -568,7 +581,7 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 
 	mtk_spi_update_mdata_len(master);
 	mtk_spi_setup_packet(master);
-	mtk_spi_setup_dma_addr(master, trans);
+	mtk_spi_setup_dma_addr(master);
 	mtk_spi_enable_transfer(master);
 
 	return IRQ_HANDLED;
