@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cfbabe3_ebafe7fe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-07T18:47:57Z",
+      "side": 1,
+      "message": "Maybe something like this is a little cleaner:\n\nint rem \u003d (i + cmdq_off) % 4;\nmtk_dsi_mask(dsi, DSI_CMDQ0 + cmdq_off + i - rem,\n             0xff \u003c\u003c (8 * rem), tx_buf[i] \u003c\u003c (8 * rem));",
+      "revId": "cdb3c5774d93181010c38494c7e2f73e4731a528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
