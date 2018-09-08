@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "a5112143_153181c3",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-09-08T04:51:05Z",
+      "side": 1,
+      "message": "Ok. Makes sense.",
+      "parentUuid": "3d4ca771_5e5f3686",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "73a106c10dcde94671277ce559efdfba95cfff5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bedc2952_27547179",
         "filename": "drivers/rtc/rtc-mt6397.c",
         "patchSetId": 2
