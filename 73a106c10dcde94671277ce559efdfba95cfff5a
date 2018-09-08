@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d106354_7ff8a49f",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2018-09-08T02:40:38Z",
+      "side": 1,
+      "message": "We will change it later.",
+      "parentUuid": "631091d3_73950860",
+      "revId": "73a106c10dcde94671277ce559efdfba95cfff5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f634e12_c77a60e8",
         "filename": "drivers/rtc/rtc-mt6397.c",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "3d4ca771_5e5f3686",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2018-09-08T02:40:38Z",
+      "side": 1,
+      "message": "The offset value was send in another mfd patch. This might happen depends on the sequence of patch merge in upstream case. We need to handle this error.",
+      "parentUuid": "9f634e12_c77a60e8",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "73a106c10dcde94671277ce559efdfba95cfff5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bedc2952_27547179",
         "filename": "drivers/rtc/rtc-mt6397.c",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2018-09-07T14:14:12Z",
       "side": 1,
       "message": "Sort alphabetically?",
+      "revId": "73a106c10dcde94671277ce559efdfba95cfff5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c5bdb19_4c334bea",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2018-09-08T02:40:38Z",
+      "side": 1,
+      "message": "We will change it later.",
+      "parentUuid": "bedc2952_27547179",
       "revId": "73a106c10dcde94671277ce559efdfba95cfff5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
