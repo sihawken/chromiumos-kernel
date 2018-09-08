@@ -1,0 +1,70 @@
+setenv.sh:
+HEXAGON_ROOT=/usr/local/google/home/evgreen/Qualcomm/HEXAGON_Tools/8.0.13/Tools
+
+cd modem_proc
+grep -Rn openssl_version_min .
+	Comment out the version check.
+
+cd ~/Qualcomm
+git clone https://perl5.git.perl.org/perl.git
+cd perl
+git checkout v5.18.2
+./Configure
+make
+make install
+OLDPATH=$PATH
+export PATH=~/Qualcomm/perl5/bin:$PATH
+cpan 
+	force install Net::HTTP
+	force install LWP::UserAgent
+	force install XML::Parser
+
+Download openssl-1.0.1
+unqip into ~/Qualcomm/openssl
+s=$PWD
+cd openssl-1.0.1u
+./config --prefix=$s --openssldir=$s
+make
+make install
+export PATH=$s/bin:$PATH
+
+
+in modem_proc/sectools/sectools/features/isc/signer/signerutils/attributes.py, edit process_subject_list:
+	Just under for k, v in subject_list, add
+		k = k.strip()
+		v = v.strip()
+
+In modem_proc/sectools/sectools/features/isc/signer/signerutils/certificate.py
+cd modem_proc/build/ms
+	in _get_ou_attr, _get_sha_algo, _get_soc_vers, _get_multi_serial_numbers, change "OU=" to "OU = "
+
+./build_variant.py sdm845.gencb.prod --clean
+./build_variant.py sdm845.gencb.prod bparams=-k
+
+cd ../../..
+
+s=~/dl/sdm845-r16-premier/sdm845-lc-1-0_amss_premier_oem.git
+d=~/cros2/src/evan/modem-r16-evan
+cd $d
+$s/common/config/pil-splitter.py $s/modem_proc/scripts/bsp/multi_pd_img/build/sdm845.gencb.prod/sign_and_encrypt/default/qdsp6sw/qdsp6sw.mbn modem
+cp $s/modem_proc/build/ms/bin/sdm845.gencb.prod/signed_encrypted/mba.mbn $d/
+ssh cheza mount / -o remount,rw
+scp mba.mbn modem.mdt modem.b* cheza:/lib/firmware
+
+
+
+
+
+s
+
+nano core/bsp/build/scripts/expose_global_sym_builder.py
+In exam_external_dependency, add 'time_conv_qw_to_uint64;' to exception_list
+
+cd modem_proc/build/ms
+./build.sh
+
+
+modem_proc/build/ms/bin/gencb.prod/qdsp6sw.mbn
+	mba.mbn
+	build-splitter.py
+
