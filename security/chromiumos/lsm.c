@@ -30,6 +30,11 @@
 #include "inode_mark.h"
 #include "utils.h"
 
+struct sb_entry {
+	struct list_head head;
+	struct super_block *sb;
+};
+
 static void report(const char *origin, struct path *path, char *operation)
 {
 	char *alloced = NULL, *cmdline;
@@ -140,6 +145,8 @@ int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
 static int module_locking = 1;
 static struct vfsmount *locked_root;
 static DEFINE_SPINLOCK(locked_root_spinlock);
+static DEFINE_SPINLOCK(sb_disable_symlinks_list_spinlock);
+LIST_HEAD(sb_disable_symlinks_list_head);
 
 #ifdef CONFIG_SYSCTL
 static int zero;
@@ -204,6 +211,40 @@ static void check_locking_enforcement(struct vfsmount *mnt)
 static void check_locking_enforcement(void) { }
 #endif
 
+int add_sb_to_symlink_disable_list(struct super_block *sb)
+{
+	struct sb_entry *new;
+
+	new = kzalloc(sizeof(*new), GFP_KERNEL);
+	if (!new)
+		return -ENOMEM;
+	new->sb = sb;
+	/* Add the sb to the list. */
+	spin_lock(&sb_disable_symlinks_list_spinlock);
+	list_add(&(new->head), &sb_disable_symlinks_list_head);
+	spin_unlock(&sb_disable_symlinks_list_spinlock);
+	return 0;
+}
+
+int remove_sb_from_symlink_disable_list(struct super_block *sb)
+{
+	struct sb_entry *temp;
+	struct sb_entry *cursor;
+
+	/* Remove the pointer from the list. */
+	spin_lock(&sb_disable_symlinks_list_spinlock);
+	list_for_each_entry_safe(temp, cursor,
+				 &sb_disable_symlinks_list_head, head) {
+		if (temp->sb == sb) {
+			list_del(&temp->head);
+			/* kfree won't cause current to sleep. */
+			kfree(temp);
+		}
+	}
+	spin_unlock(&sb_disable_symlinks_list_spinlock);
+	return 0;
+}
+
 int chromiumos_security_sb_umount(struct vfsmount *mnt, int flags)
 {
 	/*
@@ -216,6 +257,9 @@ int chromiumos_security_sb_umount(struct vfsmount *mnt, int flags)
 		locked_root = ERR_PTR(-EIO);
 		pr_info("umount pinned fs: refusing further module loads\n");
 	}
+
+	/* If mnt->mnt_sb is in symlink disable list, remove it. */
+	remove_sb_from_symlink_disable_list(mnt->mnt_sb);
 
 	return 0;
 }
@@ -280,21 +324,38 @@ int chromiumos_security_load_firmware(struct file *file, char *buf, size_t size)
 	return check_pinning("request_firmware", file);
 }
 
+/*
+ * NOTE: The WARN() calls will emit a warning in cases of blocked symlink
+ * traversal attempts. These will show up in kernel warning reports
+ * collected by the crash reporter, so we have some insight on spurious
+ * failures that need addressing.
+ */
 int chromiumos_security_inode_follow_link(struct dentry *dentry,
 					  struct nameidata *nd)
 {
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
+	struct sb_entry *temp;
+
+	/* Deny if symlinks have been disabled on this superblock. */
+	spin_lock(&sb_disable_symlinks_list_spinlock);
+	list_for_each_entry(temp, &sb_disable_symlinks_list_head, head) {
+		if (temp->sb == dentry->d_sb) {
+			spin_unlock(&sb_disable_symlinks_list_spinlock);
+			WARN(1,
+			     "Blocked symlink traversal for path %x:%x:%s (symlinks were disabled on this FS through the 'nosymlink' mount option)\n",
+			     MAJOR(dentry->d_sb->s_dev),
+			     MINOR(dentry->d_sb->s_dev),
+			     dentry_path(dentry, accessed_path, PATH_MAX));
+			return -EACCES;
+		}
+	}
+	spin_unlock(&sb_disable_symlinks_list_spinlock);
 
 	policy = chromiumos_get_inode_security_policy(
 		dentry,
 		CHROMIUMOS_SYMLINK_TRAVERSAL);
-	/*
-	 * Emit a warning in cases of blocked symlink traversal attempts. These
-	 * will show up in kernel warning reports collected by the crash
-	 * reporter, so we have some insight on spurious failures that need
-	 * addressing.
-	 */
+
 	WARN(policy == CHROMIUMOS_INODE_POLICY_BLOCK,
 	     "Blocked symlink traversal for path %x:%x:%s (see https://goo.gl/8xICW6 for context and rationale)\n",
 	     MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev),
@@ -330,6 +391,50 @@ int chromiumos_security_file_open(
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
+}
+
+/*
+ * This hook inspects the string pointed to by the first parameter, looking for
+ * the "nosymlink" mount option. The second parameter points to an empty
+ * page-sized buffer that is used for holding SELinux-specific mount options
+ * that are grabbed (after this function executes, in selinux_sb_copy_data)
+ * from the mount string in the first parameter. Since the chromiumos LSM is
+ * stacked ahead of SELinux for ChromeOS, the page-sized buffer is empty when
+ * this function is called. If the "nosymlink" mount option is encountered in
+ * this function, we mark the last byte of the empty buffer with a 0x01 and
+ * terminate the mount string at the start of the "nosymlink" substring. This
+ * lets us transmit information which will be visible in
+ * chromiumos_sb_kern_mount signifying that symlinks should be disabled for the
+ * sb. This is a viable approach as long as the string mount options passed to
+ * SELinux total fewer than 4096 bytes. Because of the string termination,
+ * "nosymlink" must be the last custom option passed to mount(), since all args
+ * coming after the string would be dropped by this function. The reason for
+ * terminating the mount string is so that neither SELinux nor the filesystem
+ * itself choke on the string option that they don't know about.
+ */
+int chromiumos_sb_copy_data(char *orig, char *copy)
+{
+	char *nosymlink_option;
+
+	nosymlink_option = strstr(orig, "nosymlink");
+	if (nosymlink_option) {
+		copy[4095] = 0x01;
+		*nosymlink_option = 0x00; /* Null terminate mount string. */
+	}
+	return 0;
+}
+
+int chromiumos_sb_kern_mount(struct super_block *sb, int flags, void *data)
+{
+	int ret;
+
+	if (data && ((char *)data)[4095] == 1) {
+		ret = add_sb_to_symlink_disable_list(sb);
+		if (ret)
+			return ret;
+	}
+
+	return 0;
 }
 
 static int __init chromiumos_security_init(void)
