@@ -1471,7 +1471,8 @@ static void gen8_gt_irq_handler(struct drm_i915_private *dev_priv,
 	if (gt_iir[1]) {
 		gen8_cs_irq_handler(dev_priv->engine[VCS],
 				    gt_iir[1], GEN8_VCS1_IRQ_SHIFT);
-		gen8_cs_irq_handler(dev_priv->engine[VCS2],
+		if(HAS_BSD2(dev_priv))
+			gen8_cs_irq_handler(dev_priv->engine[VCS2],
 				    gt_iir[1], GEN8_VCS2_IRQ_SHIFT);
 	}
 
