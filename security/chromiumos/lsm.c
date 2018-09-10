@@ -30,6 +30,11 @@
 #include "inode_mark.h"
 #include "utils.h"
 
+struct sb_entry {
+	struct list_head head;
+	struct super_block *sb;
+};
+
 static void report(const char *origin, struct path *path, char *operation)
 {
 	char *alloced = NULL, *cmdline;
@@ -140,6 +145,8 @@ int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
 static int module_locking = 1;
 static struct vfsmount *locked_root;
 static DEFINE_SPINLOCK(locked_root_spinlock);
+static DEFINE_SPINLOCK(sb_disable_symlinks_list_spinlock);
+LIST_HEAD(sb_disable_symlinks_list_head);
 
 #ifdef CONFIG_SYSCTL
 static int zero;
@@ -270,6 +277,27 @@ static int check_pinning(const char *origin, struct file *file)
 	return 0;
 }
 
+int disable_symlinks_for_superblock(struct super_block *sb)
+{
+	struct sb_entry *new;
+
+	new = kzalloc(sizeof(*new), GFP_KERNEL);
+	if (!new)
+		return -ENOMEM;
+	new->sb = sb;
+	/* Add the sb to the list. */
+	spin_lock(&sb_disable_symlinks_list_spinlock);
+	list_add(&(new->head), &sb_disable_symlinks_list_head);
+	spin_unlock(&sb_disable_symlinks_list_spinlock);
+	return 0;
+}
+
+int clean_up_unmount(struct super_block *sb)
+{
+	//TODO
+	return 0;
+}
+
 int chromiumos_security_load_module(struct file *file)
 {
 	return check_pinning("init_module", file);
@@ -285,6 +313,24 @@ int chromiumos_security_inode_follow_link(struct dentry *dentry,
 {
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
+	int i = 0;
+	struct sb_entry *temp;
+
+	//printk(KERN_EMERG "MICAH superblocks in the list:");
+
+	/* Check if pointer is in list. */
+	spin_lock(&sb_disable_symlinks_list_spinlock);
+	list_for_each_entry(temp, &sb_disable_symlinks_list_head, head) {
+		//printk(KERN_EMERG "\tMICAH superblock[%d]: %p", i, temp->sb);
+		i++;
+		if (temp->sb == dentry->d_sb) {
+			spin_unlock(&sb_disable_symlinks_list_spinlock);
+			printk(KERN_EMERG "MICAH symlink not allowed on this FS");
+			return -EACCES;
+		}
+	}
+	spin_unlock(&sb_disable_symlinks_list_spinlock);
+	//printk(KERN_EMERG "MICAH symlink is allowed on this FS");
 
 	policy = chromiumos_get_inode_security_policy(
 		dentry,
@@ -330,6 +376,38 @@ int chromiumos_security_file_open(
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
+}
+
+int chromiumos_sb_copy_data(char *orig, char *copy)
+{
+        char *custom;
+        printk(KERN_EMERG "MICAH in chromiumos_sb_copy_data. orig: %s... copy: %s\n", orig, copy);
+        custom = strstr(orig, ",nosymlink");
+        if (custom) {
+		printk(KERN_EMERG "MICAH found 'nosymlink'. null terminating");
+                copy[4095] = 1;
+		*custom = 0; // null terminate
+        }
+        printk(KERN_EMERG "MICAH in chromiumos_sb_copy_data. orig: %s... copy: %s\n", orig, copy);
+        return 0;
+}
+
+int chromiumos_sb_kern_mount(struct super_block *sb, int flags, void *data)
+{
+	int ret;
+	printk(KERN_EMERG "MICAH in chromiumos_sb_kern_mount\n");
+	//printk(KERN_EMERG "MICAH data: %s\n", (char*) data);
+	
+	if (data && ((char*)data)[4095] == 1) {
+		printk(KERN_EMERG "MICAH 'nosymlink' was passed\n");
+		ret = disable_symlinks_for_superblock(sb);
+		if (ret)
+			return ret;
+	} else {
+		printk(KERN_EMERG "MICAH 'nosymlink' was not passed\n");
+	}
+	
+	return 0;
 }
 
 static int __init chromiumos_security_init(void)

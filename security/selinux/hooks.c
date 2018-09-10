@@ -2496,6 +2496,8 @@ static int selinux_sb_copy_data(char *orig, char *copy)
 	char *sec_curr, *nosec_save, *nosec;
 	int open_quote = 0;
 
+	printk(KERN_EMERG "MICAH in selinux_sb_copy_data\n");
+
 	in_curr = orig;
 	sec_curr = copy;
 
