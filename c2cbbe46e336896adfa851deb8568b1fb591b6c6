@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1031007f_c365713f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-10T07:44:03Z",
+      "side": 1,
+      "message": "The driver shouldn\u0027t arbitrarily limit hardware capabilities. I feel like we\u0027re just masking a HAL and/or configuration bug here, since the HAL is already expected to adjust VBLANK to get the right frame rate. Please investigate the root cause.",
+      "revId": "c2cbbe46e336896adfa851deb8568b1fb591b6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
