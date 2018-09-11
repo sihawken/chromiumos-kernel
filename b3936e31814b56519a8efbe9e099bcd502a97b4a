@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5ca58c_17c27521",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-11T21:02:34Z",
+      "side": 1,
+      "message": "This can overflow, e.g.\n\n(lldb) p state-\u003ehistory_len * sumxy - sumx * sumy\n(long) $3 \u003d -1587320159912\n(lldb) p $3 * (1 \u003c\u003c 23)\n(long) $4 \u003d 5131337481710469120\n(lldb) p/x $4\n(long) $4 \u003d 0x47362c40ac000000\n(lldb) p/x $3\n(long) $3 \u003d 0xfffffe8e6c588158",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 14
+      },
+      "revId": "b3936e31814b56519a8efbe9e099bcd502a97b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
