@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "715e28de_1e2c9859",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1185434
+      },
+      "writtenOn": "2018-09-12T18:01:49Z",
+      "side": 1,
+      "message": "Include IS_GEN9_BC -\u003e IS_SKYLAKE(dev_priv) || IS_KABYLAKE(dev_priv) not implemented reasoning",
+      "revId": "25c12c2b20b77371f45308eb3efabfe2d04a57e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d0431aa_545ca65b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
