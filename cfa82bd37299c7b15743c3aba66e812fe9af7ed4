@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a4aea4a_a58cc9b1",
+        "filename": "drivers/thermal/qcom/tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-12T17:46:47Z",
+      "side": 1,
+      "message": "In our tree we have this which changes num_sensors.  That came from \u003chttps://chromium-review.googlesource.com/1125022\u003e",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 58
+      },
+      "revId": "cfa82bd37299c7b15743c3aba66e812fe9af7ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a0357f_c1fd3e43",
+        "filename": "drivers/thermal/qcom/tsens.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-12T17:46:47Z",
+      "side": 1,
+      "message": "...so this should use num_sensors, not data-\u003enum_sensors.\n\nThis got resolved in the merge conflict upstream in 19785cf93b6c (\"Merge branch \u0027linus\u0027 of git://git.kernel.org/pub/scm/linux/kernel/git/evalenti/linux-soc-thermal\")",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 147,
+        "endChar": 52
+      },
+      "revId": "cfa82bd37299c7b15743c3aba66e812fe9af7ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
