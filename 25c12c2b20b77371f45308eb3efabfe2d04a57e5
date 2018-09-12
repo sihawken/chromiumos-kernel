@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d0431aa_545ca65b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-09-12T16:02:14Z",
+      "side": 1,
+      "message": "TEST was my guess at what Gaggery.Tsai mentioned in the bug. It\u0027s wrong.\n\nThe right line is TEST\u003d\"/usr/bin/suspend_stress_test -c 10\".\n\nWithout this patch, the DUT won\u0027t survive 10 iterations. With this patch, the DUT will survive many more iterations (I don\u0027t know how many, Farzam did the testing).\n\nI\u0027ll fix this up ASAP.",
+      "revId": "25c12c2b20b77371f45308eb3efabfe2d04a57e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
