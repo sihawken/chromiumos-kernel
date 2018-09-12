@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f9b4c07_87fcfe1a",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-12T14:20:59Z",
+      "side": 1,
+      "message": "This check becomes obsolete with this change, but we can clean it up in a follow up patch.",
+      "revId": "69e1de055f414937660bbb32485808a366810a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
