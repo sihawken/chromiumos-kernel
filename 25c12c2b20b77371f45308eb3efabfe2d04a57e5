@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4cae71a5_1b7e7f74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-09-12T18:07:34Z",
+      "side": 1,
+      "message": "Yup - next version avoids the IS_GEN9_BC(). This is why I\u0027ve tagged this as a \"BACKPORT\".\n\nOr am I misunderstanding something?",
+      "parentUuid": "715e28de_1e2c9859",
+      "revId": "25c12c2b20b77371f45308eb3efabfe2d04a57e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d0431aa_545ca65b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
