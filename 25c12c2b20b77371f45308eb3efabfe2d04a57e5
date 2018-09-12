@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2a17084c_86f3d053",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-09-12T18:09:54Z",
+      "side": 1,
+      "message": "Ah - you want to include the error message I got about \"undeclared IS_GEN9_BC()\" in the commit message. Sure! I\u0027ll add that below the BUG\u003d/TEST\u003d stuff as a separate issue.",
+      "parentUuid": "4cae71a5_1b7e7f74",
+      "revId": "25c12c2b20b77371f45308eb3efabfe2d04a57e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d0431aa_545ca65b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
