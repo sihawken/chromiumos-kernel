@@ -248,8 +248,16 @@ int mtk_gem_map_offset_ioctl(struct drm_device *drm, void *data,
 {
 	struct drm_mtk_gem_map_off *args = data;
 
-	return drm->driver->dumb_map_offset(file_priv, drm, args->handle,
-					    &args->offset);
+        if (!drm->driver->dumb_create)
+		return -ENOSYS;
+
+	if (drm->driver->dumb_map_offset)
+		return drm->driver->dumb_map_offset(file_priv, drm,
+						    args->handle,
+						    &args->offset);
+	else
+		return drm_gem_dumb_map_offset(file_priv, drm, args->handle,
+					       &args->offset);
 }
 
 int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
