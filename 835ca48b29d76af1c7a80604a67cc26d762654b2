@@ -93,6 +93,30 @@
       "revId": "835ca48b29d76af1c7a80604a67cc26d762654b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ed1ee4_9ebbe7da",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T10:30:27Z",
+      "side": 1,
+      "message": "I see. Thanks!",
+      "parentUuid": "da882b67_9ec891f4",
+      "range": {
+        "startLine": 2354,
+        "startChar": 1,
+        "endLine": 2354,
+        "endChar": 57
+      },
+      "revId": "835ca48b29d76af1c7a80604a67cc26d762654b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
