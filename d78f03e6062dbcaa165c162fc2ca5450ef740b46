@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "5d892896_e5d5d696",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T07:07:49Z",
+      "side": 1,
+      "message": "I believe we need height here, or the code does not compile.",
+      "range": {
+        "startLine": 1961,
+        "startChar": 1,
+        "endLine": 1961,
+        "endChar": 45
+      },
+      "revId": "d78f03e6062dbcaa165c162fc2ca5450ef740b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cc9062e_f6b70afa",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
         "patchSetId": 2
