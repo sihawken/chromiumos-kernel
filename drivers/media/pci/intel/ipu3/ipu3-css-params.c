@@ -7,9 +7,14 @@
 #include "ipu3-css-fw.h"
 #include "ipu3-tables.h"
 
-#define sqr(x)				((x) * (x))
 #define DIV_ROUND_CLOSEST_DOWN(a, b)	(((a) + ((b) / 2) - 1) / (b))
 #define roundclosest_down(a, b)		(DIV_ROUND_CLOSEST_DOWN(a, b) * (b))
+
+#define IPU3_UAPI_ANR_MAX_XRESET		((1 << 12) - 1)
+#define IPU3_UAPI_ANR_MAX_YRESET		IPU3_UAPI_ANR_MAX_XRESET
+
+#define IPU3_UAPI_ANR_MIN_XRESET		(((-1) << 12) + 1)
+#define IPU3_UAPI_ANR_MIN_YRESET		IPU3_UAPI_ANR_MIN_XRESET
 
 struct ipu3_css_scaler_info {
 	unsigned int phase_step;	/* Same for luma/chroma */
@@ -2015,8 +2020,6 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, unsigned int pipe,
 	}
 
 	acc->bnr.column_size = tnr_frame_width;
-	acc->bnr.opt_center_sqr.x_sqr_reset = sqr(acc->bnr.opt_center.x_reset);
-	acc->bnr.opt_center_sqr.y_sqr_reset = sqr(acc->bnr.opt_center.y_reset);
 
 	/* acc_param: bnr_static_config_green_disparity */
 
@@ -2347,8 +2350,14 @@ int ipu3_css_cfg_acc(struct ipu3_css *css, unsigned int pipe,
 	acc->anr.stitch.frame_height = acc->anr.tile2strm.frame_height;
 
 	width = ALIGN(css_pipe->rect[IPU3_CSS_RECT_BDS].width, IMGU_ISP_VMEM_ALIGN);
-	if (acc->anr.transform.xreset > IPU3_UAPI_ANR_MAX_XRESET - width)
+	height = css_pipe->rect[IPU3_CSS_RECT_BDS].height;
+	if (acc->anr.transform.xreset + width > IPU3_UAPI_ANR_MAX_XRESET ||
+	    acc->anr.transform.xreset < IPU3_UAPI_ANR_MIN_XRESET)
 		acc->anr.transform.xreset = IPU3_UAPI_ANR_MAX_XRESET - width;
+
+	if (acc->anr.transform.yreset + height > IPU3_UAPI_ANR_MAX_YRESET ||
+	    acc->anr.transform.yreset < IPU3_UAPI_ANR_MIN_YRESET)
+		acc->anr.transform.yreset = IPU3_UAPI_ANR_MAX_YRESET - height;
 
 	/* acc_param: awb_fr_config */
 
