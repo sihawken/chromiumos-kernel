@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce65ad3_8ba22e38",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T06:24:47Z",
+      "side": 1,
+      "message": "This is also defined in include/uapi/linux/intel-ipu3.h. If it\u0027s not needed by the user space program, we should remove it there.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "d78f03e6062dbcaa165c162fc2ca5450ef740b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc9062e_f6b70afa",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T06:24:47Z",
+      "side": 1,
+      "message": "We should keep this as the original, just in case acc-\u003eanr.transform.xreset + width overflows.",
+      "range": {
+        "startLine": 2354,
+        "startChar": 5,
+        "endLine": 2354,
+        "endChar": 65
+      },
+      "revId": "d78f03e6062dbcaa165c162fc2ca5450ef740b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b495335_f230598c",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T06:24:47Z",
+      "side": 1,
+      "message": "What does anr.transform.xreset do? I\u0027m curious why we can set it to\n\n  acc-\u003eanr.transform.xreset \u003d IPU3_UAPI_ANR_MAX_XRESET - width;\n\nif it\u0027s less than IPU3_UAPI_ANR_MIN_XRESET.\n\nSame for height below.",
+      "range": {
+        "startLine": 2355,
+        "startChar": 5,
+        "endLine": 2355,
+        "endChar": 57
+      },
+      "revId": "d78f03e6062dbcaa165c162fc2ca5450ef740b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f199682e_f785cd9d",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T06:24:47Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 2358,
+        "startChar": 5,
+        "endLine": 2358,
+        "endChar": 66
+      },
+      "revId": "d78f03e6062dbcaa165c162fc2ca5450ef740b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
