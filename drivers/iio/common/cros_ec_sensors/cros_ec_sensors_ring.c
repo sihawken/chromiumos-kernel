@@ -1016,12 +1016,12 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	if (ret < 0)
 		return ret;
 
-	/* register the notifier that will act as a top half interrupt. */
 	state->notifier.notifier_call = cros_ec_ring_event;
 	ret = blocking_notifier_chain_register(&ec_device->event_notifier,
 					       &state->notifier);
 	if (ret < 0) {
-		dev_warn(&indio_dev->dev, "failed to register notifier\n");
+		dev_warn(&indio_dev->dev,
+			 "failed to register event notifier\n");
 	}
 	return ret;
 }
