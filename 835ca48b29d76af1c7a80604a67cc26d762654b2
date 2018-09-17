@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "475fa5cc_22b87563",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T09:09:57Z",
+      "side": 1,
+      "message": "Please retain the original expression:\n\n  if (acc-\u003eanr.transform.xreset \u003e IPU3_UAPI_ANR_MAX_RESET - width)",
+      "range": {
+        "startLine": 2352,
+        "startChar": 5,
+        "endLine": 2352,
+        "endChar": 64
+      },
+      "revId": "835ca48b29d76af1c7a80604a67cc26d762654b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4ec9bf_5f2f4270",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-09-17T09:09:57Z",
+      "side": 1,
+      "message": "Should this be:\n\n  if (acc-\u003eanr.transform.xreset \u003c IPU3_UAPI_ANR_MAX_RESET + width)\n\n?",
+      "range": {
+        "startLine": 2354,
+        "startChar": 1,
+        "endLine": 2354,
+        "endChar": 57
+      },
+      "revId": "835ca48b29d76af1c7a80604a67cc26d762654b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
