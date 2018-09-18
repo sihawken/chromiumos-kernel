@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e70e95d_02da25ef",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-18T22:23:16Z",
+      "side": 1,
+      "message": "I do not understand why a separate notifier is needed here. What is wrong in saving timestamp in ec_dev?",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0402b741_de9d188d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-18T22:23:16Z",
+      "side": 1,
+      "message": "So if I am reading this correctly, you are introducing measurement delay here. Before the timestamp was taken in hard IRQ context, now it is delayed until IRQ thread gets scheduled.",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b43c8f3_7f6280b6",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-18T22:23:16Z",
+      "side": 1,
+      "message": "Do not hard-code trigger; let platform firmware (ACPI) define how interrupt is triggered. Just use IRQF_ONESHOT.",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28c45cc_751b3b62",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-18T22:23:16Z",
+      "side": 1,
+      "message": "Sounds like dev_dbg() or, even better, drop it.",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
