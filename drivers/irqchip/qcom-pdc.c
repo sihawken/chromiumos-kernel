@@ -59,6 +59,7 @@ static void pdc_enable_intr(struct irq_data *d, bool on)
 	raw_spin_lock(&pdc_lock);
 	enable = pdc_reg_read(IRQ_ENABLE_BANK, index);
 	enable = on ? ENABLE_INTR(enable, mask) : CLEAR_INTR(enable, mask);
+printk("PDC_ENABLE_INTR %d %x %x %x\n", pin_out, index, mask, enable);
 	pdc_reg_write(IRQ_ENABLE_BANK, index, enable);
 	raw_spin_unlock(&pdc_lock);
 }
