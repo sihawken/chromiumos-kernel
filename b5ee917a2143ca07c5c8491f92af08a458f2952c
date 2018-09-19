@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "259ea096_6a2887c0",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-19T00:27:16Z",
+      "side": 1,
+      "message": "A layering issue, really.\n\ncros_ec_sensors_ring_state is defined and used only in cros_ec_sensors_ring.c and communication from cros_ec_device to this happens via notifier chains. gwendal@ can probably comment more about the original design rationale, but the layering (and the use of notifier chain for communication) is pre-existing. I am just following existing pattern here.",
+      "parentUuid": "f77a6b56_fa91c494",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0402b741_de9d188d",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "The parsing code for ACPI is done in drivers/acpi/irq.c. Similarly, on device tree systems it is done in drivers/of/irq.c. The driver does not need to do anything special, just call devm_request_threaded_irq(dev, irq, ..., IRQF_ONESHOT, ...);",
       "parentUuid": "4f2d5d7e_aeaab340",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a887a615_53f49d9b",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-19T00:27:16Z",
+      "side": 1,
+      "message": "Ah, gotcha. Thanks for the suggestion. Will try!",
+      "parentUuid": "cb4ea089_4da3544b",
       "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
