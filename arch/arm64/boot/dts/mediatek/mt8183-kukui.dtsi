@@ -125,7 +125,20 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c0_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
+
+	touchscreen@10 {
+		compatible = "elan,ekth3500";
+		reg = <0x10>;
+		interrupt-parent = <&pio>;
+		interrupts = <155 IRQ_TYPE_LEVEL_LOW 155 0>;
+		int-gpio = <&pio 155 0>;
+		reset-gpio = <&pio 156 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touch_default>;
+		wakeup-source;
+	};
+
 };
 
 &i2c1 {
@@ -393,6 +406,14 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO151__FUNC_GPIO151>;
 			input-enable;
+		};
+	};
+
+	touch_default: touchdefault {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO155__FUNC_GPIO155>;
+			input-enable;
+			bias-pull-up;
 		};
 	};
 };
