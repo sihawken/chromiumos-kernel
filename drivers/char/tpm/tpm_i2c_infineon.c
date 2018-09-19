@@ -32,7 +32,10 @@
 #define TPM_BUFSIZE 1260
 
 /* max. number of iterations after I2C NAK */
-#define MAX_COUNT 3
+#define MAX_COUNT 9
+
+/* max. read limit */
+#define MAX_READ_LIMIT 256
 
 #define SLEEP_DURATION_LOW 55
 #define SLEEP_DURATION_HI 65
@@ -156,13 +159,11 @@ static int iic_tpm_read(u8 addr, u8 *buffer, size_t len)
 				msg2.buf += msglen;
 				break;
 			}
-			/* If the I2C adapter rejected the request,
-			 * try a smaller chunk.
+			/* If the I2C adapter rejected the request, try a
+			 * smaller chunk by reducing the adapterlimit.
 			 */
-			if (rc == -EINVAL) {
-				adapterlimit = (adapterlimit + 1) / 2;
-				adapterlimit = max(adapterlimit, 32U);
-			}
+			if (rc == -EINVAL)
+				adapterlimit = MAX_READ_LIMIT;
 		}
 		if (rc <= 0)
 			goto out;
