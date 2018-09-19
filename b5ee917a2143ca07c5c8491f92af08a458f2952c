@@ -197,6 +197,24 @@
     },
     {
       "key": {
+        "uuid": "70a3ff53_aa21a5e1",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-19T18:25:23Z",
+      "side": 1,
+      "message": "Done in PS5",
+      "parentUuid": "a887a615_53f49d9b",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a28c45cc_751b3b62",
         "filename": "drivers/platform/chrome/cros_ec_lpc.c",
         "patchSetId": 3
@@ -226,6 +244,24 @@
       "side": 1,
       "message": "Ack, will do",
       "parentUuid": "a28c45cc_751b3b62",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3878ccb5_979af7d7",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-19T18:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a3916b_05848448",
       "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
