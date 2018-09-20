@@ -53,6 +53,7 @@ struct mtk_drm_crtc {
 	struct mtk_disp_mutex		*mutex;
 	unsigned int			ddp_comp_nr;
 	struct mtk_ddp_comp		**ddp_comp;
+	unsigned int			max_layer_nr;
 };
 
 struct mtk_crtc_state {
@@ -532,6 +533,24 @@ void mtk_crtc_ddp_irq(struct drm_crtc *crtc, struct mtk_ddp_comp *ovl)
 		mtk_crtc_ddp_config(crtc);
 
 	mtk_drm_finish_page_flip(mtk_crtc);
+}
+
+unsigned int mtk_crtc_get_max_layer_nr(struct mtk_drm_crtc *mtk_crtc)
+{
+        unsigned int max_layer_nr = 1;
+        struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+        if ((comp->id == DDP_COMPONENT_OVL0) ||
+            (comp->id == DDP_COMPONENT_OVL1)) {
+                max_layer_nr = 4;
+        } else if (comp->id == DDP_COMPONENT_OVL1_2L) {
+                max_layer_nr = 2;
+        } else if ((comp->id == DDP_COMPONENT_RDMA0) ||
+                   (comp->id == DDP_COMPONENT_RDMA1) ||
+                   (comp->id == DDP_COMPONENT_RDMA2))
+                max_layer_nr = 1;
+
+        return max_layer_nr;
 }
 
 int mtk_drm_crtc_create(struct drm_device *drm_dev,
