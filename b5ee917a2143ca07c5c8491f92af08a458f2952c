@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "eca9b9a0_7d7f66a3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-20T16:20:22Z",
+      "side": 1,
+      "message": "I see that we are using notifier chains for delivering events to individual handlers, especially given that we might deal with multiple events and it is not clear for the core what event is handled by what handler. However I think using notifiers for timestamps is overkill. I\u0027d simply have handlers fetch it from cros_ec_dev instance. You already do access it in cros_ec_timestamp_save(), and I\u0027d say that doing exactly the same in cros_ec_ring_event() is perfectly fine as well.",
+      "parentUuid": "259ea096_6a2887c0",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0402b741_de9d188d",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
