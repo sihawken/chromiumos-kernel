@@ -1878,10 +1878,24 @@ static int mxt_get_object_table(struct mxt_data *data)
 			data->T6_reportid = min_id;
 			break;
 		case MXT_TOUCH_MULTI_T9:
+<<<<<<< HEAD   (4c1c00 Merge commit 'cff6bcd45632d952a3af98383c7f40a1a620d3bd' into)
+=======
+			data->multitouch = MXT_TOUCH_MULTI_T9;
+			/* Only handle messages from first T9 instance */
+>>>>>>> BRANCH (d95609 Linux 4.4.157)
 			data->T9_reportid_min = min_id;
+<<<<<<< HEAD   (4c1c00 Merge commit 'cff6bcd45632d952a3af98383c7f40a1a620d3bd' into)
 			data->T9_reportid_max = max_id;
 			data->num_touchids = object->num_report_ids;
 			data->has_T9 = true;
+=======
+			data->T9_reportid_max = min_id +
+						object->num_report_ids - 1;
+			data->num_touchids = object->num_report_ids;
+			break;
+		case MXT_SPT_MESSAGECOUNT_T44:
+			data->T44_address = object->start_address;
+>>>>>>> BRANCH (d95609 Linux 4.4.157)
 			break;
 		case MXT_SPT_GPIOPWM_T19:
 			data->T19_reportid = min_id;
