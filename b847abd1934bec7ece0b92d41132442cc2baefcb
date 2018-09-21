@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98136ef8_5d97ab0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-09-21T04:40:39Z",
+      "side": 1,
+      "message": "Ack, I thought you just wanted to preview the changes.",
+      "parentUuid": "dcb1c4b6_13ae6527",
+      "revId": "b847abd1934bec7ece0b92d41132442cc2baefcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a379f8b_29dce435",
         "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-09-21T03:48:33Z",
       "side": 1,
       "message": "I feel like having this inside a function only confuses the reader. The name would suggest that the loop checks for input buffer every iteration, but it only does it when node is IMGU_NODE_IN. I\u0027d just keep this condition in the for loop, without a function.",
+      "revId": "b847abd1934bec7ece0b92d41132442cc2baefcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8f2fae_bab5b8a4",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-09-21T04:40:39Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "5a379f8b_29dce435",
       "revId": "b847abd1934bec7ece0b92d41132442cc2baefcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
