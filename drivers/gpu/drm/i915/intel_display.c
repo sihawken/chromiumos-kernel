@@ -13217,7 +13217,7 @@ intel_check_primary_plane(struct drm_plane *plane,
 	}
 
 	ret = drm_plane_helper_check_state(&state->base,
-	                                   &state->clip,
+	                                   &crtc_state->base,
 					   min_scale, max_scale,
 					   can_position, true);
 	if (ret)
@@ -13705,7 +13705,7 @@ intel_check_cursor_plane(struct drm_plane *plane,
 	int ret;
 
 	ret = drm_plane_helper_check_state(&state->base,
-					   &state->clip,
+					   &crtc_state->base,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   true, true);

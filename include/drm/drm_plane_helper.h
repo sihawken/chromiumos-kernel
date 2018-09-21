@@ -39,7 +39,7 @@
 #define DRM_PLANE_HELPER_NO_SCALING (1<<16)
 
 int drm_plane_helper_check_state(struct drm_plane_state *state,
-				 const struct drm_rect *clip,
+				 const struct drm_crtc_state *crtc_state,
 				 int min_scale, int max_scale,
 				 bool can_position,
 				 bool can_update_disabled);

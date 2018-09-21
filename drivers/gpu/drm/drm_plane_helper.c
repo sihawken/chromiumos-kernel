@@ -118,18 +118,20 @@ static int get_connectors_for_crtc(struct drm_crtc *crtc,
  * Zero if update appears valid, error code on failure
  */
 int drm_plane_helper_check_state(struct drm_plane_state *state,
-				 const struct drm_rect *clip,
+			         const struct drm_crtc_state *crtc_state,
 				 int min_scale,
 				 int max_scale,
 				 bool can_position,
 				 bool can_update_disabled)
 {
-	struct drm_crtc *crtc = state->crtc;
 	struct drm_framebuffer *fb = state->fb;
 	struct drm_rect *src = &state->src;
 	struct drm_rect *dst = &state->dst;
 	unsigned int rotation = state->rotation;
 	int hscale, vscale;
+	struct drm_rect clip = {};
+
+	WARN_ON(state->crtc && state->crtc != crtc_state->crtc);
 
 	*src = drm_plane_state_src(state);
 	*dst = drm_plane_state_dest(state);
@@ -140,12 +142,12 @@ int drm_plane_helper_check_state(struct drm_plane_state *state,
 	}
 
 	/* crtc should only be NULL when disabling (i.e., !fb) */
-	if (WARN_ON(!crtc)) {
+	if (WARN_ON(!state->crtc)) {
 		state->visible = false;
 		return 0;
 	}
 
-	if (!crtc->enabled && !can_update_disabled) {
+	if (!crtc_state->enable && !can_update_disabled) {
 		DRM_DEBUG_KMS("Cannot update plane of a disabled CRTC.\n");
 		return -EINVAL;
 	}
@@ -162,7 +164,10 @@ int drm_plane_helper_check_state(struct drm_plane_state *state,
 		return -ERANGE;
 	}
 
-	state->visible = drm_rect_clip_scaled(src, dst, clip);
+	if (crtc_state->enable)
+		drm_mode_get_hv_timing(&crtc_state->mode, &clip.x2, &clip.y2);
+
+	state->visible = drm_rect_clip_scaled(src, dst, &clip);
 
 	drm_rect_rotate_inv(src, fb->width << 16, fb->height << 16, rotation);
 
@@ -176,10 +181,10 @@ int drm_plane_helper_check_state(struct drm_plane_state *state,
 		 */
 		return 0;
 
-	if (!can_position && !drm_rect_equals(dst, clip)) {
+	if (!can_position && !drm_rect_equals(dst, &clip)) {
 		DRM_DEBUG_KMS("Plane must cover entire CRTC\n");
 		drm_rect_debug_print("dst: ", dst, false);
-		drm_rect_debug_print("clip: ", clip, false);
+		drm_rect_debug_print("clip: ", &clip, false);
 		return -EINVAL;
 	}
 
@@ -242,9 +247,14 @@ int drm_plane_helper_check_update(struct drm_plane *plane,
 		.rotation = rotation,
 		.visible = *visible,
 	};
+	struct drm_crtc_state crtc_state = {
+		.crtc = crtc,
+		.enable = crtc->enabled,
+		.mode = crtc->mode,
+	};
 	int ret;
 
-	ret = drm_plane_helper_check_state(&state, clip,
+	ret = drm_plane_helper_check_state(&state, &crtc_state,
 					   min_scale, max_scale,
 					   can_position,
 					   can_update_disabled);

@@ -821,7 +821,7 @@ intel_check_sprite_plane(struct drm_plane *plane,
 	}
 
 	ret = drm_plane_helper_check_state(&state->base,
-					   &state->clip,
+					   &crtc_state->base,
 					   min_scale, max_scale,
 					   true, true);
 	if (ret)

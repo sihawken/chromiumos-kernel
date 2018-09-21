@@ -59,16 +59,6 @@ static bool check_src_eq(struct drm_plane_state *plane_state,
 	return true;
 }
 
-static void set_clip(struct drm_rect *plane_clip,
-		     int crtc_x, int crtc_y,
-		     unsigned crtc_w, unsigned crtc_h)
-{
-	plane_clip->x1 = crtc_x;
-	plane_clip->y1 = crtc_y;
-	plane_clip->x2 = crtc_w;
-	plane_clip->y2 = crtc_h;
-}
-
 static bool check_crtc_eq(struct drm_plane_state *plane_state,
 			  int crtc_x, int crtc_y,
 			  unsigned crtc_w, unsigned crtc_h)
@@ -85,9 +75,31 @@ static bool check_crtc_eq(struct drm_plane_state *plane_state,
 	return true;
 }
 
+static void set_crtc(struct drm_plane_state *plane_state,
+		     int crtc_x, int crtc_y,
+		     unsigned crtc_w, unsigned crtc_h)
+{
+	plane_state->crtc_x = crtc_x;
+	plane_state->crtc_y = crtc_y;
+	plane_state->crtc_w = crtc_w;
+	plane_state->crtc_h = crtc_h;
+}
+
+
 static int igt_check_plane_state(void *ignored)
 {
 	int ret;
+
+	const struct drm_crtc_state crtc_state = {
+		.crtc = ZERO_SIZE_PTR,
+		.enable = true,
+		.active = true,
+		.mode = {
+			DRM_MODE("1024x768", 0, 65000, 1024, 1048,
+				1184, 1344, 0, 768, 771, 777, 806, 0,
+				DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC)
+		},
+	};
 
 	struct drm_framebuffer fb = {
 		.width = 2048,
@@ -99,13 +111,12 @@ static int igt_check_plane_state(void *ignored)
 		.rotation = DRM_ROTATE_0
 	};
 
-	struct drm_rect plane_clip;
 
 	/* Simple clipping, no scaling. */
 	set_src(&plane_state, 0, 0, fb.width << 16, fb.height << 16);
-	set_clip(&plane_clip, 0, 0, fb.width, fb.height);
+	set_crtc(&plane_state, 0, 0, fb.width, fb.height);
 	ret = drm_plane_helper_check_state(&plane_state,
-					   &plane_clip,
+					   &crtc_state,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   false, false);
@@ -117,7 +128,7 @@ static int igt_check_plane_state(void *ignored)
 
 	/* Rotated clipping + reflection, no scaling. */
 	plane_state.rotation = DRM_ROTATE_90 | DRM_REFLECT_X;
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   false, false);
@@ -129,17 +140,17 @@ static int igt_check_plane_state(void *ignored)
 
 	/* Check whether positioning works correctly. */
 	set_src(&plane_state, 0, 0, 1023 << 16, 767 << 16);
-	set_clip(&plane_clip, 0, 0, 1023, 767);
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	set_crtc(&plane_state, 0, 0, 1023, 767);
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   false, false);
 	FAIL(!ret, "Should not be able to position on the crtc with can_position=false\n");
 
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   DRM_PLANE_HELPER_NO_SCALING,
-					   false, false);
+					   true, false);
 	FAIL(ret < 0, "Simple positioning should work\n");
 	FAIL_ON(!plane_state.visible);
 	FAIL_ON(!check_src_eq(&plane_state, 0, 0, 1023 << 16, 767 << 16));
@@ -147,13 +158,13 @@ static int igt_check_plane_state(void *ignored)
 
 	/* Simple scaling tests. */
 	set_src(&plane_state, 0, 0, 512 << 16, 384 << 16);
-	set_clip(&plane_clip, 0, 0, 1024, 768);
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	set_crtc(&plane_state, 0, 0, 1024, 768);
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   0x8001,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   false, false);
 	FAIL(!ret, "Upscaling out of range should fail.\n");
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 						 0x8000,
 						 DRM_PLANE_HELPER_NO_SCALING,
 						 false, false);
@@ -163,11 +174,11 @@ static int igt_check_plane_state(void *ignored)
 	FAIL_ON(!check_crtc_eq(&plane_state, 0, 0, 1024, 768));
 
 	set_src(&plane_state, 0, 0, 2048 << 16, 1536 << 16);
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 						 DRM_PLANE_HELPER_NO_SCALING,
 						 0x1ffff, false, false);
 	FAIL(!ret, "Downscaling out of range should fail.\n");
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 						  DRM_PLANE_HELPER_NO_SCALING,
 					          0x20000, false, false);
 	FAIL(ret < 0, "Should succeed with exact scaling limit\n");
@@ -177,8 +188,8 @@ static int igt_check_plane_state(void *ignored)
 
 	/* Testing rounding errors. */
 	set_src(&plane_state, 0, 0, 0x40001, 0x40001);
-	set_clip(&plane_clip, 1022, 766, 4, 4);
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	set_crtc(&plane_state, 1022, 766, 4, 4);
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   0x10001,
 					   true, false);
@@ -188,8 +199,8 @@ static int igt_check_plane_state(void *ignored)
 	FAIL_ON(!check_crtc_eq(&plane_state, 1022, 766, 2, 2));
 
 	set_src(&plane_state, 0x20001, 0x20001, 0x4040001, 0x3040001);
-	set_clip(&plane_clip, -2, -2, 1028, 772);
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	set_crtc(&plane_state, -2, -2, 1028, 772);
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   0x10001,
 					   false, false);
@@ -199,8 +210,8 @@ static int igt_check_plane_state(void *ignored)
 	FAIL_ON(!check_crtc_eq(&plane_state, 0, 0, 1024, 768));
 
 	set_src(&plane_state, 0, 0, 0x3ffff, 0x3ffff);
-	set_clip(&plane_clip, 1022, 766, 4, 4);
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	set_crtc(&plane_state, 1022, 766, 4, 4);
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   0xffff,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   true, false);
@@ -211,8 +222,8 @@ static int igt_check_plane_state(void *ignored)
 	FAIL_ON(!check_crtc_eq(&plane_state, 1022, 766, 2, 2));
 
 	set_src(&plane_state, 0x1ffff, 0x1ffff, 0x403ffff, 0x303ffff);
-	set_clip(&plane_clip, -2, -2, 1028, 772);
-	ret = drm_plane_helper_check_state(&plane_state, &plane_clip,
+	set_crtc(&plane_state, -2, -2, 1028, 772);
+	ret = drm_plane_helper_check_state(&plane_state, &crtc_state,
 					   0xffff,
 					   DRM_PLANE_HELPER_NO_SCALING,
 					   false, false);
