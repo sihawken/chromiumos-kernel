@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcb1c4b6_13ae6527",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-21T03:48:33Z",
+      "side": 1,
+      "message": "Can we split functional changes, i.e. 1. and 2., into their own separate patches? This is important in case we run into some regression.\n\n3. could be squashed with CL:1237314, as they are all stylistic changes.",
+      "revId": "b847abd1934bec7ece0b92d41132442cc2baefcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a379f8b_29dce435",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-21T03:48:33Z",
+      "side": 1,
+      "message": "I feel like having this inside a function only confuses the reader. The name would suggest that the loop checks for input buffer every iteration, but it only does it when node is IMGU_NODE_IN. I\u0027d just keep this condition in the for loop, without a function.",
+      "revId": "b847abd1934bec7ece0b92d41132442cc2baefcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
