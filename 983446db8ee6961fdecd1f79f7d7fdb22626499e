@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "30c2b5a6_ffbd6e90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2018-09-21T16:43:03Z",
+      "side": 1,
+      "message": "For internal usage inside Intel, we might have added this. I was porting all the possible changes to Intel git to chromium, came to know that everything is not needed for chromium. So, I am removing this.",
+      "parentUuid": "1fa2f356_cb0734af",
+      "revId": "983446db8ee6961fdecd1f79f7d7fdb22626499e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b24c2a16_a5055e32",
         "filename": "drivers/media/i2c/imx355.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2fb1a24a_4800ba48",
+        "filename": "drivers/media/i2c/imx355.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2018-09-21T16:43:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b24c2a16_a5055e32",
+      "revId": "983446db8ee6961fdecd1f79f7d7fdb22626499e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cf05709_e2f06f78",
         "filename": "drivers/media/i2c/imx355.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-09-21T06:21:29Z",
       "side": 1,
       "message": "Why is this needed? The .acpi_match_table field is always present in this struct and if CONFIG_ACPI is not defined, ACPI_PTR() is defined to ignore the argument.",
+      "revId": "983446db8ee6961fdecd1f79f7d7fdb22626499e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb0e1c8_cdb3ed09",
+        "filename": "drivers/media/i2c/imx355.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2018-09-21T16:43:03Z",
+      "side": 1,
+      "message": "Not a must, deleted.",
+      "parentUuid": "9cf05709_e2f06f78",
       "revId": "983446db8ee6961fdecd1f79f7d7fdb22626499e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
