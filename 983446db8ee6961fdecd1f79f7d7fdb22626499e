@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b23b734e_1fd01d1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-09-21T18:13:37Z",
+      "side": 1,
+      "message": "If we find that it\u0027s not needed, this should be removed in OTM as well.\nIn the end, Intel internal OTM is expected to be in sync with cros-4.4, to be able to achieve https://partnerissuetracker.corp.google.com/u/1/issues/116082248#",
+      "parentUuid": "30c2b5a6_ffbd6e90",
+      "revId": "983446db8ee6961fdecd1f79f7d7fdb22626499e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b24c2a16_a5055e32",
         "filename": "drivers/media/i2c/imx355.c",
         "patchSetId": 1
