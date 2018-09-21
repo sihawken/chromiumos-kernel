@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7efbd7cd_fd210c7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2018-09-21T23:49:23Z",
+      "side": 1,
+      "message": "Raj, yes I submitted a patch to our internal git to remove this.",
+      "parentUuid": "b23b734e_1fd01d1a",
+      "revId": "983446db8ee6961fdecd1f79f7d7fdb22626499e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b24c2a16_a5055e32",
         "filename": "drivers/media/i2c/imx355.c",
         "patchSetId": 1
