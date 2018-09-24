@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19f2cf57_886b86e9",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-09-24T20:47:03Z",
+      "side": 1,
+      "message": "why not calling ec_irq_thread()?",
+      "revId": "3446c0289b319168c2433b41193a10ea7e457900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa114c5_62239215",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-09-24T20:47:03Z",
+      "side": 1,
+      "message": "Identical to ec_irq_handler()",
+      "revId": "3446c0289b319168c2433b41193a10ea7e457900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62649c08_37f3a08d",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-09-24T20:47:03Z",
+      "side": 1,
+      "message": "remove _sync_. This is not just for sensors.",
+      "revId": "3446c0289b319168c2433b41193a10ea7e457900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
