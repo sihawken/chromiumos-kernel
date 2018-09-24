@@ -26,6 +26,11 @@
 #include <drm/drmP.h>
 #include "virtgpu_drv.h"
 
+static int virtio_dumb_type;
+
+MODULE_PARM_DESC(dumbtype, "object type for dumb bo");
+module_param_named(dumbtype, virtio_dumb_type, int, 0600);
+
 void virtio_gpu_gem_free_object(struct drm_gem_object *gem_obj)
 {
 	struct virtio_gpu_object *obj = gem_to_virtio_gpu_obj(gem_obj);
@@ -82,6 +87,7 @@ int virtio_gpu_mode_dumb_create(struct drm_file *file_priv,
 				struct drm_device *dev,
 				struct drm_mode_create_dumb *args)
 {
+	struct virtio_gpu_device *vgdev = dev->dev_private;
 	struct drm_gem_object *gobj;
 	struct virtio_gpu_object_params params = {
 		.pinned = false,
@@ -100,7 +106,17 @@ int virtio_gpu_mode_dumb_create(struct drm_file *file_priv,
 	params.width = args->width;
 	params.height = args->height;
 	params.size = args->size;
+	params.type = VIRTIO_GPU_OBJ_TYPE_DEFAULT;
 	params.dumb = true;
+
+	if (virtio_dumb_type == VIRTIO_GPU_OBJ_TYPE_NO_TRANSFER
+	    && vgdev->has_no_transfer)
+		params.type = VIRTIO_GPU_OBJ_TYPE_NO_TRANSFER;
+
+	if (virtio_dumb_type == VIRTIO_GPU_OBJ_TYPE_HOST_COHERENT
+	    && vgdev->has_host_coherent)
+		params.type = VIRTIO_GPU_OBJ_TYPE_HOST_COHERENT;
+
 	ret = virtio_gpu_gem_create(file_priv, dev, &params, &gobj,
 				    &args->handle);
 	if (ret)

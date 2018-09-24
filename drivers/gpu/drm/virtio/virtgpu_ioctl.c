@@ -260,6 +260,12 @@ static int virtio_gpu_getparam_ioctl(struct drm_device *dev, void *data,
 	case VIRTGPU_PARAM_CAPSET_QUERY_FIX:
 		value = 1;
 		break;
+	case VIRTGPU_PARAM_NO_TRANSFER:
+		value = vgdev->has_no_transfer ? 1 : 0;
+		break;
+	case VIRTGPU_PARAM_HOST_COHERENT:
+		value = vgdev->has_host_coherent ? 1 : 0;
+		break;
 	default:
 		return -EINVAL;
 	}
@@ -300,6 +306,7 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
 	params.width = rc->width;
 	params.height = rc->height;
 	params.size = rc->size;
+	params.type = VIRTIO_GPU_OBJ_TYPE_DEFAULT;
 	if (vgdev->has_virgl_3d) {
 		params.virgl = true;
 		params.target = rc->target;

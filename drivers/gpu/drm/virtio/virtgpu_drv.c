@@ -161,6 +161,9 @@ static unsigned int features[] = {
 	VIRTIO_GPU_F_VIRGL,
 #endif
 	VIRTIO_GPU_F_EDID,
+	VIRTIO_GPU_F_RES_V2,
+	VIRTIO_GPU_F_RES_NO_TRANSFER,
+	VIRTIO_GPU_F_RES_HOST_COHERENT,
 };
 static struct virtio_driver virtio_gpu_driver = {
 	.feature_table = features,

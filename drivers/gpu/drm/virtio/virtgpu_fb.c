@@ -86,7 +86,7 @@ static int virtio_gpu_dirty_update(struct virtio_gpu_framebuffer *fb,
 
 	spin_unlock_irqrestore(&fb->dirty_lock, flags);
 
-	{
+	if (obj->type == VIRTIO_GPU_OBJ_TYPE_DEFAULT) {
 		uint32_t offset;
 		uint32_t w = x2 - x + 1;
 		uint32_t h = y2 - y + 1;

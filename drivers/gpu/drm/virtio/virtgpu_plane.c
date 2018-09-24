@@ -106,7 +106,8 @@ static void virtio_gpu_primary_plane_update(struct drm_plane *plane,
 		vgfb = to_virtio_gpu_framebuffer(plane->state->fb);
 		bo = gem_to_virtio_gpu_obj(vgfb->base.obj[0]);
 		handle = bo->hw_res_handle;
-		if (bo->dumb) {
+		if (bo->dumb &&
+		    bo->type == VIRTIO_GPU_OBJ_TYPE_DEFAULT) {
 			virtio_gpu_cmd_transfer_to_host_2d
 				(vgdev, bo, 0,
 				 cpu_to_le32(plane->state->src_w >> 16),
@@ -201,7 +202,9 @@ static void virtio_gpu_cursor_plane_update(struct drm_plane *plane,
 		handle = 0;
 	}
 
-	if (bo && bo->dumb && (plane->state->fb != old_state->fb)) {
+	if (bo && bo->dumb &&
+	    bo->type == VIRTIO_GPU_OBJ_TYPE_DEFAULT &&
+	    (plane->state->fb != old_state->fb)) {
 		/* new cursor -- update & wait */
 		virtio_gpu_cmd_transfer_to_host_2d
 			(vgdev, bo, 0,

@@ -50,6 +50,12 @@
 #define DRIVER_MINOR 1
 #define DRIVER_PATCHLEVEL 0
 
+enum virtio_gpu_object_type {
+	VIRTIO_GPU_OBJ_TYPE_DEFAULT = 0,
+	VIRTIO_GPU_OBJ_TYPE_NO_TRANSFER,
+	VIRTIO_GPU_OBJ_TYPE_HOST_COHERENT,
+};
+
 struct virtio_gpu_object_params {
 	uint32_t format;
 	uint32_t width;
@@ -57,6 +63,7 @@ struct virtio_gpu_object_params {
 	unsigned long size;
 	bool pinned;
 	bool dumb;
+	enum virtio_gpu_object_type type;
 	/* 3d */
 	bool virgl;
 	uint32_t target;
@@ -83,11 +90,15 @@ struct virtio_gpu_object {
 	uint32_t mapped;
 	void *vmap;
 	bool dumb;
+	enum virtio_gpu_object_type type;
 	struct ttm_place                placement_code;
 	struct ttm_placement		placement;
 	struct ttm_buffer_object	tbo;
 	struct ttm_bo_kmap_obj		kmap;
 	bool created;
+
+	uint32_t stride;
+	unsigned long size;
 };
 #define gem_to_virtio_gpu_obj(gobj) \
 	container_of((gobj), struct virtio_gpu_object, gem_base)
@@ -126,6 +137,7 @@ struct virtio_gpu_vbuffer {
 	int resp_size;
 
 	virtio_gpu_resp_cb resp_cb;
+	struct virtio_gpu_object *bo;
 
 	struct list_head list;
 };
@@ -214,6 +226,15 @@ struct virtio_gpu_device {
 
 	bool has_virgl_3d;
 	bool has_edid;
+	bool has_resource_v2;
+	bool has_no_transfer;
+	bool has_host_coherent;
+
+	/* coherent memory */
+	int cbar;
+	unsigned long caddr;
+	unsigned long csize;
+	void __iomem *cmem;
 
 	struct work_struct config_changed_work;
 
@@ -290,6 +311,10 @@ int virtio_gpu_object_attach(struct virtio_gpu_device *vgdev,
 			     struct virtio_gpu_fence *fence);
 void virtio_gpu_object_detach(struct virtio_gpu_device *vgdev,
 			      struct virtio_gpu_object *obj);
+int virtio_gpu_object_map(struct virtio_gpu_device *vgdev,
+			  struct virtio_gpu_object *obj,
+			  unsigned long offset,
+			  struct virtio_gpu_fence *fence);
 int virtio_gpu_attach_status_page(struct virtio_gpu_device *vgdev);
 int virtio_gpu_detach_status_page(struct virtio_gpu_device *vgdev);
 void virtio_gpu_cursor_ping(struct virtio_gpu_device *vgdev,
@@ -328,6 +353,11 @@ int
 virtio_gpu_cmd_resource_create_3d(struct virtio_gpu_device *vgdev,
 				  struct virtio_gpu_object *bo,
 				  struct virtio_gpu_object_params *params);
+int
+virtio_gpu_cmd_resource_create_v2(struct virtio_gpu_device *vgdev,
+				  struct virtio_gpu_object *bo,
+				  struct virtio_gpu_object_params *params,
+				  struct virtio_gpu_fence *fence);
 void virtio_gpu_ctrl_ack(struct virtqueue *vq);
 void virtio_gpu_cursor_ack(struct virtqueue *vq);
 void virtio_gpu_fence_ack(struct virtqueue *vq);

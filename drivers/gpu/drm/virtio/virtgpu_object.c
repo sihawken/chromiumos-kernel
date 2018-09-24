@@ -51,12 +51,12 @@ static void virtio_gpu_ttm_bo_destroy(struct ttm_buffer_object *tbo)
 	bo = container_of(tbo, struct virtio_gpu_object, tbo);
 	vgdev = (struct virtio_gpu_device *)bo->gem_base.dev->dev_private;
 
-	if (bo->created)
-		virtio_gpu_cmd_unref_resource(vgdev, bo->hw_res_handle);
 	if (bo->pages)
 		virtio_gpu_object_free_sg_table(bo);
 	if (bo->vmap)
 		virtio_gpu_object_kunmap(bo);
+	if (bo->created)
+		virtio_gpu_cmd_unref_resource(vgdev, bo->hw_res_handle);
 	drm_gem_object_release(&bo->gem_base);
 	virtio_gpu_resource_id_put(vgdev, bo->hw_res_handle);
 	kfree(bo);
@@ -72,8 +72,17 @@ static void virtio_gpu_init_ttm_placement(struct virtio_gpu_object *vgbo,
 	vgbo->placement.busy_placement = &vgbo->placement_code;
 	vgbo->placement_code.fpfn = 0;
 	vgbo->placement_code.lpfn = 0;
-	vgbo->placement_code.flags =
-		TTM_PL_MASK_CACHING | TTM_PL_FLAG_TT | pflag;
+	switch (vgbo->type) {
+	case VIRTIO_GPU_OBJ_TYPE_DEFAULT:
+	case VIRTIO_GPU_OBJ_TYPE_NO_TRANSFER:
+		vgbo->placement_code.flags =
+			TTM_PL_MASK_CACHING | TTM_PL_FLAG_TT | pflag;
+		break;
+	case VIRTIO_GPU_OBJ_TYPE_HOST_COHERENT:
+		vgbo->placement_code.flags =
+			TTM_PL_MASK_CACHING | TTM_PL_FLAG_VRAM | pflag;
+		break;
+	}
 	vgbo->placement.num_placement = c;
 	vgbo->placement.num_busy_placement = c;
 
@@ -108,11 +117,20 @@ int virtio_gpu_object_create(struct virtio_gpu_device *vgdev,
 		return ret;
 	}
 	bo->dumb = params->dumb;
+	bo->type = params->type;
 
-	if (params->virgl) {
-		virtio_gpu_cmd_resource_create_3d(vgdev, bo, params);
+	if (vgdev->has_resource_v2) {
+		struct virtio_gpu_fence *fence = virtio_gpu_fence_alloc(vgdev);
+		virtio_gpu_cmd_resource_create_v2(vgdev, bo, params, fence);
+		dma_fence_wait(&fence->f, true);
+		dma_fence_put(&fence->f);
+		DRM_INFO("%s: RESOURCE_V2: res %d, req %ld, got %ld\n", __func__,
+			 bo->hw_res_handle, params->size, bo->size);
 	} else {
-		virtio_gpu_cmd_create_resource(vgdev, bo, params);
+		if (params->virgl)
+			virtio_gpu_cmd_resource_create_3d(vgdev, bo, params);
+		else
+			virtio_gpu_cmd_create_resource(vgdev, bo, params);
 	}
 
 	virtio_gpu_init_ttm_placement(bo, params->pinned);
