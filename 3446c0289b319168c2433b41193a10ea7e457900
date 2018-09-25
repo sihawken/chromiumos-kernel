@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0b33fad3_e2a20e3c",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-25T17:41:26Z",
+      "side": 1,
+      "message": "ec_irq_thread is static in cros_ec.c; IIU the build logic correctly, they are also in different modules. OK to make exported?",
+      "parentUuid": "19f2cf57_886b86e9",
+      "revId": "3446c0289b319168c2433b41193a10ea7e457900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9aa114c5_62239215",
         "filename": "drivers/platform/chrome/cros_ec_lpc.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-09-24T20:47:03Z",
       "side": 1,
       "message": "Identical to ec_irq_handler()",
+      "revId": "3446c0289b319168c2433b41193a10ea7e457900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7f34e5_b77d640e",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-25T17:41:26Z",
+      "side": 1,
+      "message": "ec_irq_handler is static in cros_ec.c; IIU the build logic correctly, they are also in different modules. OK to make exported?",
+      "parentUuid": "9aa114c5_62239215",
       "revId": "3446c0289b319168c2433b41193a10ea7e457900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "3446c0289b319168c2433b41193a10ea7e457900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1da036_6a4c9c9a",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-25T17:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62649c08_37f3a08d",
+      "revId": "3446c0289b319168c2433b41193a10ea7e457900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
