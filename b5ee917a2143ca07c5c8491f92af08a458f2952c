@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "34cf0903_c1d1cbb2",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-09-25T22:11:17Z",
+      "side": 1,
+      "message": "EC is of course free to reassert, however the kernel will not re-enter the ISR until it is done processing the first invocation. This accounts for both hard and threaded parts.",
+      "parentUuid": "e0a39c15_3aca2cb9",
+      "revId": "b5ee917a2143ca07c5c8491f92af08a458f2952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0402b741_de9d188d",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
