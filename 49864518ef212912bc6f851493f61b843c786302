@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f29a3b3d_64a2d148",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-27T23:37:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cfb171c4_9d85a784",
+      "revId": "49864518ef212912bc6f851493f61b843c786302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0df11fe_27b732e2",
         "filename": "drivers/platform/chrome/cros_ec_lpc.c",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "49864518ef212912bc6f851493f61b843c786302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782c8761_f52e8abf",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-09-27T23:37:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b0df11fe_27b732e2",
+      "revId": "49864518ef212912bc6f851493f61b843c786302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
