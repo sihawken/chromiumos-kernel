@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6f314ef_baa70624",
+        "filename": "drivers/mmc/host/sdhci-pci-o2micro.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-09-27T01:21:37Z",
+      "side": 1,
+      "message": "This is missing \"/* fall through */\" and will result in static checker complaints.\nAre you sure the maintainer won\u0027t rebase/reapply this patch ?\nIf not, FROMLIST: would be more appropriate.",
+      "revId": "c46db32e8330438e81b7e23518a4451828ff64da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
