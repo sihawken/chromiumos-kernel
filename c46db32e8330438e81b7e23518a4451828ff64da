@@ -16,6 +16,24 @@
       "revId": "c46db32e8330438e81b7e23518a4451828ff64da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "731630bf_e7fa7a16",
+        "filename": "drivers/mmc/host/sdhci-pci-o2micro.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2018-09-27T01:34:45Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll ask the maintainer to add it. Once done, I\u0027ll update this CL.",
+      "parentUuid": "d6f314ef_baa70624",
+      "revId": "c46db32e8330438e81b7e23518a4451828ff64da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
