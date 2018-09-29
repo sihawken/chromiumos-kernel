@@ -161,6 +161,14 @@
 	pinctrl-0 = <&i2c5_pins>;
 	status = "okay";
 	clock-frequency = <100000>;
+	ts3a227e@3b {
+		pinctrl-names = "default";
+		pinctrl-0 = <&ts3a227e_pins>;
+		compatible = "ti,ts3a227e";
+		reg = <0x3b>;
+		interrupt-parent = <&pio>;
+		interrupts = <157 IRQ_TYPE_LEVEL_LOW 157 0>;
+	};
 };
 
 &i2c6 {
@@ -393,6 +401,14 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO151__FUNC_GPIO151>;
 			input-enable;
+		};
+	};
+	ts3a227e_pins: ts3a227e_pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO157__FUNC_GPIO157>;
+			input-enable;
+			bias-enable;
+			bias-pull-up;
 		};
 	};
 };
