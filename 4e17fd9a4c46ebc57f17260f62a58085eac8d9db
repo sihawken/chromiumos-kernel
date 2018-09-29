@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e190723_671767e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2018-09-29T03:03:44Z",
+      "side": 1,
+      "message": "Update the message like:\nget CSI-2 link frequencies and external clock from firmware\nuse unlocked __v4l2_ctrl_grab() \nadd some comments for gain calculation\nuse lock to protect the format\n??\n\nThe __v4l2_ctrl_grab() change from upstream also need backport.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "4e17fd9a4c46ebc57f17260f62a58085eac8d9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
