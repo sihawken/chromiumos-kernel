@@ -16,6 +16,24 @@
       "revId": "dfd8cb6213228ba085c4265c567e638337efae17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf24699_a39f9019",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-01T22:51:13Z",
+      "side": 1,
+      "message": "I did a git format-patch -1 \u003cSHA ID\u003e and did a git am and assumed \"git am \u003cSHA ID\u003e\" would work.\nApparently that\u0027s not the case.\nSorry. Let me fix this incorrect message.\nWill follow the cherry-pick -sxe for future ones.",
+      "parentUuid": "422bb64a_38320356",
+      "revId": "dfd8cb6213228ba085c4265c567e638337efae17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
