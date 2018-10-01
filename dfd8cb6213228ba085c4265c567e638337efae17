@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "422bb64a_38320356",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-01T13:50:46Z",
+      "side": 1,
+      "message": "My git am doesn\u0027t seem to accept commit hashes as its argument. I\u0027d recommend using \"git cherry-pick -sxe\" instead, which adds your signed-off-by, the right \"(cherry picked from commit ...)\" line and opens editor to let you do further edits.",
+      "revId": "dfd8cb6213228ba085c4265c567e638337efae17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
