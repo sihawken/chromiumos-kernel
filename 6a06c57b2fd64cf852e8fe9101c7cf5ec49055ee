@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf97d238_3169a07a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-01T14:09:30Z",
+      "side": 1,
+      "message": "Where do the changes come from?",
+      "revId": "6a06c57b2fd64cf852e8fe9101c7cf5ec49055ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f3e2c6_9f4c93ee",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-01T14:09:30Z",
+      "side": 1,
+      "message": "For size \u003d\u003d 1, old code had { addr, data \u0026 0xff, 0 } in buf, while new code makes it { addr, data \u003e\u003e 8, data \u0026 0xff }. Either it didn\u0027t work before the change or it doesn\u0027t work after it. How did you test it?",
+      "revId": "6a06c57b2fd64cf852e8fe9101c7cf5ec49055ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b6ea36_cb3fe792",
+        "filename": "drivers/media/i2c/ak7375.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-01T14:09:30Z",
+      "side": 1,
+      "message": "This is not right. Rather than #ifdef, the value should be wrapped in of_match_ptr().",
+      "revId": "6a06c57b2fd64cf852e8fe9101c7cf5ec49055ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
