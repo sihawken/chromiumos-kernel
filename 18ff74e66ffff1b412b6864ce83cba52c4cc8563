@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "380f3b59_6062fd4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-01T14:01:09Z",
+      "side": 1,
+      "message": "Please use full hash to avoid collisions in the future. Also, please use the -x switch to git cherry-pick, so that it inserts the properly formatted line for you automatically, eliminating any possible mistakes.",
+      "revId": "18ff74e66ffff1b412b6864ce83cba52c4cc8563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
