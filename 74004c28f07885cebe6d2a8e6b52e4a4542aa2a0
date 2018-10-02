@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39dd7499_a5f601ce",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-02T22:47:51Z",
+      "side": 1,
+      "message": "Just use parent_rate?",
+      "revId": "74004c28f07885cebe6d2a8e6b52e4a4542aa2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b812b74_c6080814",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-02T22:47:51Z",
+      "side": 1,
+      "message": "This should do the approximation and calculate the frequency that could come out of this clk. It shouldn\u0027t just blindly accept whatever rate this function is called with and say it can handle the parent\u0027s rate. Plus, the parent rate is alread yfilled into the request structure, so really this line is useless.",
+      "revId": "74004c28f07885cebe6d2a8e6b52e4a4542aa2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05a5db8_20f0c9b6",
+        "filename": "drivers/clk/qcom/dispcc-sdm845.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-10-02T22:47:51Z",
+      "side": 1,
+      "message": "Why the no cache still?",
+      "revId": "74004c28f07885cebe6d2a8e6b52e4a4542aa2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
