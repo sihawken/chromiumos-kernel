@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac21c13a_66ac1fab",
+        "filename": "arch/arm64/boot/dts/qcom/pm8998.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-03T05:19:24Z",
+      "side": 1,
+      "message": "One thing that\u0027s weird: there\u0027s a \"reg\" here but no unit address.  Did that come up before and I\u0027ve just forgotten, or did I miss that when I reviewed before?\n\nUsing \u0027pd_hdcp@RK3399_PD_HDCP\u0027 as an example of someone using a #define here, I\u0027d expect this should be \"die-temp@ADC5_DIE_TEMP\".\n\nI can respond upstream too if that\u0027s helpful.  Presumably the examples also should be updated which would make sure we get Rob\u0027s buy in.  When doing that we should probably update \u0027usb_id_nopull\u0027 to be \u0027usb-id-nopull\u0027 since DT folks like dashes.",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "872d5f7917783cda2ce9e8e0db1bfde3926cf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
