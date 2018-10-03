@@ -22,6 +22,30 @@
       "revId": "872d5f7917783cda2ce9e8e0db1bfde3926cf42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e653ba62_f0470eb0",
+        "filename": "arch/arm64/boot/dts/qcom/pm8998.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-10-03T23:42:16Z",
+      "side": 1,
+      "message": "It didn\u0027t come up before and I think you are right, this should probably be die-temp@ADC5_DIE_TEMP\n\nI\u0027ll send out a new version and also update the DT doc as you suggested.",
+      "parentUuid": "ac21c13a_66ac1fab",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "872d5f7917783cda2ce9e8e0db1bfde3926cf42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
