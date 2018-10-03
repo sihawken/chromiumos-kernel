@@ -16,6 +16,24 @@
       "revId": "18ff74e66ffff1b412b6864ce83cba52c4cc8563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f01108_d4a1fe9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-03T21:59:10Z",
+      "side": 1,
+      "message": "Sure.\nWill get back after CLA issues are resolved.",
+      "parentUuid": "380f3b59_6062fd4a",
+      "revId": "18ff74e66ffff1b412b6864ce83cba52c4cc8563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
