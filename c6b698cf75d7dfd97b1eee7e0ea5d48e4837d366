@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b189f0e_577ca74f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307179
+      },
+      "writtenOn": "2018-10-05T10:12:20Z",
+      "side": 1,
+      "message": "Could you please elaborate what do you mean behind \"PRIME primitives\" term?\n\nThanks a lot!",
+      "revId": "c6b698cf75d7dfd97b1eee7e0ea5d48e4837d366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
