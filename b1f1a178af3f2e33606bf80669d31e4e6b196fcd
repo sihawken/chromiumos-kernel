@@ -22,6 +22,30 @@
       "revId": "b1f1a178af3f2e33606bf80669d31e4e6b196fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999ab881_c0e11d69",
+        "filename": "include/uapi/linux/ipv6.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2018-10-05T16:27:50Z",
+      "side": 1,
+      "message": "The upstream Android patch has it here as well, so I think we should be safe.",
+      "parentUuid": "df81cb2d_11b404cc",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "b1f1a178af3f2e33606bf80669d31e4e6b196fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
