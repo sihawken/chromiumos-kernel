@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "1ca80247_26604d42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-05T03:15:41Z",
+      "side": 1,
+      "message": "It might be impossible, if we already stabilized the coreboot branch for the affected board. Let me check this and report back to you offline. In the worst case, we would have to carry a local patch that makes the driver compatible with old coreboot.",
+      "parentUuid": "bce6d458_031fdf99",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 69
+      },
+      "revId": "4e17fd9a4c46ebc57f17260f62a58085eac8d9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b43d7fc_2f5cba2d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
