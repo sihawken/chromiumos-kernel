@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df81cb2d_11b404cc",
+        "filename": "include/uapi/linux/ipv6.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2018-10-05T00:04:55Z",
+      "side": 1,
+      "message": "The original change put that at the end of this enum just below DEVCONF_MAX, but here this is not the case anymore. I am not sure if we should make the enum values for all the constant below unchanged by that patch or not. Hopefully nobody depends on the actual values.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "b1f1a178af3f2e33606bf80669d31e4e6b196fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
