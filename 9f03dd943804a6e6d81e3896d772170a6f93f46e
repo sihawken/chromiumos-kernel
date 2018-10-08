@@ -16,6 +16,29 @@
       "revId": "9f03dd943804a6e6d81e3896d772170a6f93f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e57772f_38fcf764",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-08T15:30:40Z",
+      "side": 1,
+      "message": "As per discussion in the bug, I don\u0027t think you need the NOIRQ variant.",
+      "range": {
+        "startLine": 1362,
+        "startChar": 1,
+        "endLine": 1362,
+        "endChar": 10
+      },
+      "revId": "9f03dd943804a6e6d81e3896d772170a6f93f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
