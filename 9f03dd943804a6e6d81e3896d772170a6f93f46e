@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31db920b_25331d00",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1307670
+      },
+      "writtenOn": "2018-10-09T15:15:17Z",
+      "side": 1,
+      "message": "Done.\nKept console_suspend_enabled case separate for test purpose.",
+      "parentUuid": "0fcda111_6a5b1d4e",
+      "revId": "9f03dd943804a6e6d81e3896d772170a6f93f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e57772f_38fcf764",
         "filename": "drivers/tty/serial/qcom_geni_serial.c",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "9f03dd943804a6e6d81e3896d772170a6f93f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f89ff52_5c81c55d",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1307670
+      },
+      "writtenOn": "2018-10-09T15:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e57772f_38fcf764",
+      "range": {
+        "startLine": 1362,
+        "startChar": 1,
+        "endLine": 1362,
+        "endChar": 10
+      },
+      "revId": "9f03dd943804a6e6d81e3896d772170a6f93f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
