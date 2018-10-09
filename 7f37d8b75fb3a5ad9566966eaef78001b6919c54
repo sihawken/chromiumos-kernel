@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfac40fd_06e46b1b",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-09T03:26:22Z",
+      "side": 1,
+      "message": "This should be the unlocked variant, __v4l2_ctrl_grab(), shouldn\u0027t it? (That\u0027s what upstream has.)",
+      "revId": "7f37d8b75fb3a5ad9566966eaef78001b6919c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
