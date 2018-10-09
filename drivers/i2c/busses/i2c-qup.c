@@ -920,11 +920,12 @@ static int qup_i2c_wait_for_complete(struct qup_i2c_dev *qup,
 	if (qup->bus_err || qup->qup_err) {
 		if (qup->bus_err & QUP_I2C_NACK_FLAG) {
 			dev_err(qup->dev, "NACK from %x\n", msg->addr);
+			ret = -EAGAIN;
 		} else {
 			dev_err(qup->dev, "Bus Error %08x Qup Error %08x\n",
 					qup->bus_err, qup->qup_err);
+			ret = -EIO;
 		}
-		ret = -EIO;
 	}
 
 	return ret;
