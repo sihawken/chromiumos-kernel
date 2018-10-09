@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e6607ec_86dd2148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-09T15:18:24Z",
+      "side": 1,
+      "message": "You should be posting fixes upstream.  If you want a quick review from us before posting upstream, please prefix with \"WIP\" instead of \"CHROMIUM\".  When I see with \"CHROMIUM\" as a prefix it looks to me like you\u0027re suggesting landing them in our tree without posting upstream.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304e2c3c_806fd574",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-10-09T15:18:24Z",
+      "side": 1,
+      "message": "Is all this logic needed?  Shouldn\u0027t it just be:\n\n return uart_resume_port(uport-\u003eprivate_data, uport);\n\nI\u0027d have thought that the framework would handle all the rest for you.",
+      "range": {
+        "startLine": 1342,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 0
+      },
+      "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
