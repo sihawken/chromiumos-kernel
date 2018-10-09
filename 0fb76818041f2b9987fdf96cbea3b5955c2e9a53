@@ -45,6 +45,30 @@
       "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afc3db0a_7a34c41d",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2018-10-09T16:59:55Z",
+      "side": 1,
+      "message": "Your previous version of the patch *always* called uart_resume_port because of the way the if/else was structured - is it intended that you now only call it when\n\nif (!uart_console(uport) || console_suspend_enabled)\n\nSince you always call uart_suspend_port in qcom_geni_serial_sys_suspend I\u0027d expect you always call uart_resume_port as Doug does.",
+      "parentUuid": "304e2c3c_806fd574",
+      "range": {
+        "startLine": 1342,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 0
+      },
+      "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
