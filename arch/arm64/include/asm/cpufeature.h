@@ -31,11 +31,19 @@
 #define ARM64_WORKAROUND_CAVIUM_23154		6
 #define ARM64_WORKAROUND_834220			7
 #define ARM64_WORKAROUND_CAVIUM_27456		8
+<<<<<<< HEAD   (7045d9 UPSTREAM: mtd: spi-nor: add support for Gigadevice GD25LQ32)
 #define ARM64_HARDEN_BRANCH_PREDICTOR		9
 #define ARM64_HAS_NO_HW_PREFETCH		10
 #define ARM64_HAS_32BIT_EL0			11
+=======
+#define ARM64_HAS_32BIT_EL0			9
+>>>>>>> BRANCH (11abac Linux 4.4.160)
 
+<<<<<<< HEAD   (7045d9 UPSTREAM: mtd: spi-nor: add support for Gigadevice GD25LQ32)
 #define ARM64_NCAPS				12
+=======
+#define ARM64_NCAPS				10
+>>>>>>> BRANCH (11abac Linux 4.4.160)
 
 #ifndef __ASSEMBLY__
 
