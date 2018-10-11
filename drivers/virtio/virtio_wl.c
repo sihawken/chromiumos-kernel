@@ -59,15 +59,11 @@
 #include <linux/virtio.h>
 #include <linux/virtio_wl.h>
 
+#include <drm/virtio_drm.h>
 #include <uapi/linux/dma-buf.h>
 
-/*
- * TODO(zachr): This is probably not the right way to integrate with other
- * drivers, but it works. Perhaps there is a better way.
- */
 #ifdef CONFIG_DRM_VIRTIO_GPU
 #define SEND_VIRTGPU_RESOURCES
-#include "../gpu/drm/virtio/virtgpu_drv.h"
 #endif
 
 #define VFD_ILLEGAL_SIGN_BIT 0x80000000
@@ -714,18 +710,23 @@ static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
 				  size_t vfd_count,
 				  struct virtio_wl_ctrl_vfd_send_vfd *vfd_ids)
 {
-	struct virtio_gpu_object *virtgpu_obj;
 	size_t i;
+	int ret;
 
 	for (i = 0; i < vfd_count; i++) {
 		if (vfds[i]) {
 			vfd_ids[i].kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_LOCAL;
 			vfd_ids[i].id = cpu_to_le32(vfds[i]->id);
 		} else if (virtgpu_dma_bufs[i]) {
-			virtgpu_obj = (struct virtio_gpu_object *)
-				virtgpu_dma_bufs[i]->priv;
+			ret = virtio_gpu_dma_buf_wait(virtgpu_dma_bufs[i],
+						      false);
+			if (!ret)
+				ret = virtio_gpu_dma_buf_to_handle(
+						virtgpu_dma_bufs[i],
+						&vfd_ids[i].id);
+			if (ret)
+				return ret;
 			vfd_ids[i].kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU;
-			vfd_ids[i].id = virtgpu_obj->hw_res_handle;
 		} else {
 			return -EBADFD;
 		}
