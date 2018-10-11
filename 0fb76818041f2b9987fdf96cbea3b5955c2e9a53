@@ -69,6 +69,30 @@
       "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7805e46_b7e35c1d",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1307670
+      },
+      "writtenOn": "2018-10-11T07:20:08Z",
+      "side": 1,
+      "message": "As Doug mentioned, i have checked at framework and seems framework is managing all including console_suspend_enabled. Hence keeping the changes similar to other drivers, no specific case here.\n\nTill review comments addressed, i plan to continue with WIP and then push it on upstream immediately.",
+      "parentUuid": "afc3db0a_7a34c41d",
+      "range": {
+        "startLine": 1342,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 0
+      },
+      "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
