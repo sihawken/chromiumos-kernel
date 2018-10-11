@@ -111,7 +111,6 @@ static void qcom_cpufreq_hw_ready(struct cpufreq_policy *policy)
 	int cpu = policy->cpu;
 	struct cpufreq_qcom *c;
 	struct device_node *np;
-	u32 power_coefficient = 0;	// TODO: make this something?????
 
 	c = qcom_freq_domain_map[cpu];
 	if (!c) {
@@ -126,8 +125,7 @@ static void qcom_cpufreq_hw_ready(struct cpufreq_policy *policy)
 	if (!of_find_property(np, "#cooling-cells", NULL))
 		return;
 
-	c->cdev = of_cpufreq_power_cooling_register(np,
-				    policy, power_coefficient, NULL);
+	c->cdev = of_cpufreq_cooling_register(policy);
 	if (IS_ERR(c->cdev)) {
 		pr_err("running cpufreq without cooling device for CPU%d: %ld\n",
 		       cpu, PTR_ERR(c->cdev));
