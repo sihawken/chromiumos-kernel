@@ -2404,6 +2404,7 @@
 						"dsi_phy_lane";
 
 				#clock-cells = <1>;
+				#phy-cells =<0>;
 
 				clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>;
 				clock-names = "iface";
@@ -2465,6 +2466,7 @@
 						"dsi_phy_lane";
 
 				#clock-cells = <1>;
+				#phy-cells =<0>;
 
 				clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>;
 				clock-names = "iface";
