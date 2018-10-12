@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62a241f9_5e0c9511",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2018-10-12T04:28:43Z",
+      "side": 1,
+      "message": "I think the alignment issues can also be bundled into this patch.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 0,
+        "endLine": 1951,
+        "endChar": 46
+      },
+      "revId": "f05d0b7ee7e45e1df5265be27b68c53dee48dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c58ee5_4343870d",
+        "filename": "drivers/media/i2c/imx319.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2018-10-12T04:28:43Z",
+      "side": 1,
+      "message": "As Tomasz suggested, just show a warning message here and continue the probing, \u0027link_def_freq\u0027 was set before.",
+      "range": {
+        "startLine": 2460,
+        "startChar": 0,
+        "endLine": 2462,
+        "endChar": 19
+      },
+      "revId": "f05d0b7ee7e45e1df5265be27b68c53dee48dace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
