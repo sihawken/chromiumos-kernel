@@ -73,6 +73,7 @@ static enum power_supply_property cros_usb_pd_charger_props[] = {
 	POWER_SUPPLY_PROP_ONLINE,
 	POWER_SUPPLY_PROP_STATUS,
 	POWER_SUPPLY_PROP_CURRENT_MAX,
+	POWER_SUPPLY_PROP_VOLTAGE_MAX,
 	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN,
 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
 	POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX,
@@ -83,6 +84,9 @@ static enum power_supply_property cros_usb_pd_charger_props[] = {
 /* Current external voltage/current limit in mV/mA. Default to none. */
 static uint16_t ext_voltage_lim = EC_POWER_LIMIT_NONE;
 static uint16_t ext_current_lim = EC_POWER_LIMIT_NONE;
+
+static int set_ec_ext_power_limit(struct cros_ec_dev *ec,
+				  uint16_t current_lim, uint16_t voltage_lim);
 
 static int ec_command(struct charger_data *charger, int version, int command,
 		      uint8_t *outdata, int outsize, uint8_t *indata,
@@ -374,6 +378,7 @@ static int cros_usb_pd_charger_get_prop(struct power_supply *psy,
 		if (ec_device->mkbp_event_supported || port->psy_online)
 			break;
 	case POWER_SUPPLY_PROP_CURRENT_MAX:
+	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
 	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX:
@@ -397,6 +402,10 @@ static int cros_usb_pd_charger_get_prop(struct power_supply *psy,
 		break;
 	case POWER_SUPPLY_PROP_CURRENT_MAX:
 		val->intval = port->psy_current_max * 1000;
+		break;
+	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
+		val->intval = (ext_voltage_lim == EC_POWER_LIMIT_NONE ?
+			       0 : ext_voltage_lim) * 1000;
 		break;
 	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
 		val->intval = port->psy_voltage_max_design * 1000;
@@ -429,8 +438,20 @@ static int cros_usb_pd_charger_set_prop(struct power_supply *psy,
 	struct port_data *port = power_supply_get_drvdata(psy);
 	struct charger_data *charger = port->charger;
 	int port_number;
+	uint16_t limit;
 
 	switch (psp) {
+	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
+		/*
+		 * Set external voltage limit to value provided. If the provided
+		 * value is 0 or larger than EC_POWER_LIMIT_NONE, assume there
+		 * is no limit.
+		 */
+		limit = val->intval ? clamp_val(val->intval / 1000, 0,
+						EC_POWER_LIMIT_NONE)
+                                    : EC_POWER_LIMIT_NONE;
+		return set_ec_ext_power_limit(charger->ec_dev, ext_current_lim,
+					      limit);
 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX:
 		/*
 		 * A value of -1 implies switching to battery as the power
@@ -454,6 +475,7 @@ static int cros_usb_pd_charger_is_writeable(struct power_supply *psy,
 
 	switch (psp) {
 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX:
+	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
 		ret = 1;
 		break;
 	default:
