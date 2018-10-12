@@ -79,7 +79,8 @@ static int cros_ec_read_event_config(struct iio_dev *indio_dev,
 
 	mutex_lock(&st->core.cmd_lock);
 	st->core.param.cmd = MOTIONSENSE_CMD_LIST_ACTIVITIES;
-	if (cros_ec_motion_send_host_cmd(&st->core, 0) == EC_RES_SUCCESS) {
+	ret = cros_ec_motion_send_host_cmd(&st->core, 0);
+	if (ret < 0) {
 		switch (chan->channel2) {
 		case IIO_MOD_STILL:
 			ret = !!(st->core.resp->list_activities.enabled &
