@@ -181,10 +181,10 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 
 		state->param.cmd = MOTIONSENSE_CMD_INFO;
 		state->param.info.sensor_num = sensor_platform->sensor_num;
-		if (cros_ec_motion_send_host_cmd(state, 0)) {
-			dev_warn(dev, "Can not access sensor info\n");
-			return -EIO;
-		}
+		ret = cros_ec_motion_send_host_cmd(state, 0);
+		if (ret)
+			return ret;
+
 		state->type = state->resp->info.type;
 		state->loc = state->resp->info.location;
 		if (state->msg->version < 3) {
@@ -230,7 +230,7 @@ int cros_ec_motion_send_host_cmd(struct cros_ec_sensors_core_state *state,
 	/* Send host command. */
 	ret = cros_ec_cmd_xfer_status(state->ec, state->msg);
 	if (ret < 0)
-		return -EIO;
+		return ret;
 	return 0;
 }
 EXPORT_SYMBOL_GPL(cros_ec_motion_send_host_cmd);
@@ -252,7 +252,7 @@ static ssize_t __maybe_unused cros_ec_sensors_flush(struct iio_dev *indio_dev,
 	mutex_lock(&st->cmd_lock);
 	st->param.cmd = MOTIONSENSE_CMD_FIFO_FLUSH;
 	ret = cros_ec_motion_send_host_cmd(st, 0);
-	if (ret != 0)
+	if (ret)
 		dev_warn(&indio_dev->dev, "Unable to flush sensor\n");
 	mutex_unlock(&st->cmd_lock);
 	return ret ? ret : len;
@@ -275,7 +275,7 @@ static ssize_t cros_ec_sensors_calibrate(struct iio_dev *indio_dev,
 	mutex_lock(&st->cmd_lock);
 	st->param.cmd = MOTIONSENSE_CMD_PERFORM_CALIB;
 	ret = cros_ec_motion_send_host_cmd(st, 0);
-	if (ret != 0) {
+	if (ret) {
 		dev_warn(&indio_dev->dev, "Unable to calibrate sensor: %d\n",
 			 ret);
 	} else {
@@ -524,7 +524,7 @@ int cros_ec_sensors_read_cmd(struct iio_dev *indio_dev,
 	 */
 	st->param.cmd = MOTIONSENSE_CMD_DATA;
 	ret = cros_ec_motion_send_host_cmd(st, sizeof(st->resp->data));
-	if (ret != 0) {
+	if (ret) {
 		dev_warn(&indio_dev->dev, "Unable to read sensor data\n");
 		return ret;
 	}
@@ -582,20 +582,22 @@ int cros_ec_sensors_core_read(struct cros_ec_sensors_core_state *st,
 		st->param.ec_rate.data =
 			EC_MOTION_SENSE_NO_VALUE;
 
-		if (cros_ec_motion_send_host_cmd(st, 0))
-			ret = -EIO;
-		else
-			*val = st->resp->ec_rate.ret;
+		ret = cros_ec_motion_send_host_cmd(st, 0);
+		if (ret)
+			break;
+		*val = st->resp->ec_rate.ret;
+		ret = IIO_VAL_INT;
 		break;
 	case IIO_CHAN_INFO_FREQUENCY:
 		st->param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
 		st->param.sensor_odr.data =
 			EC_MOTION_SENSE_NO_VALUE;
 
-		if (cros_ec_motion_send_host_cmd(st, 0))
-			ret = -EIO;
-		else
-			*val = st->resp->sensor_odr.ret;
+		ret = cros_ec_motion_send_host_cmd(st, 0);
+		if (ret)
+			break;
+		*val = st->resp->sensor_odr.ret;
+		ret = IIO_VAL_INT;
 		break;
 	default:
 		break;
@@ -618,16 +620,14 @@ int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
 		/* Always roundup, so caller gets at least what it asks for. */
 		st->param.sensor_odr.roundup = 1;
 
-		if (cros_ec_motion_send_host_cmd(st, 0))
-			ret = -EIO;
+		ret = cros_ec_motion_send_host_cmd(st, 0);
 		break;
 	case IIO_CHAN_INFO_SAMP_FREQ:
 		st->param.cmd = MOTIONSENSE_CMD_EC_RATE;
 		st->param.ec_rate.data = val;
 
-		if (cros_ec_motion_send_host_cmd(st, 0))
-			ret = -EIO;
-		else
+		ret = cros_ec_motion_send_host_cmd(st, 0);
+		if (ret == 0)
 			st->curr_sampl_freq = val;
 		break;
 	default:

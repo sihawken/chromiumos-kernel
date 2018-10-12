@@ -62,17 +62,18 @@ static int cros_ec_baro_read(struct iio_dev *indio_dev,
 		if (cros_ec_sensors_read_cmd(indio_dev, 1 << idx,
 					(s16 *)&data) < 0)
 			ret = -EIO;
-		*val = data;
+		else
+			*val = data;
 		break;
 	case IIO_CHAN_INFO_SCALE:
 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
 		st->core.param.sensor_range.data =
 			EC_MOTION_SENSE_NO_VALUE;
 
-		if (cros_ec_motion_send_host_cmd(&st->core, 0)) {
-			ret = -EIO;
+		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
+		if (ret)
 			break;
-		}
+
 		*val = st->core.resp->sensor_range.ret;
 		/* EC return value in Pa, convert to hPa */
 		*val2 = 100 << CROS_EC_SENSOR_BITS;
@@ -92,7 +93,7 @@ static int cros_ec_baro_write(struct iio_dev *indio_dev,
 			       int val, int val2, long mask)
 {
 	struct cros_ec_baro_state *st = iio_priv(indio_dev);
-	int ret = 0;
+	int ret;
 
 	mutex_lock(&st->core.cmd_lock);
 
@@ -104,8 +105,7 @@ static int cros_ec_baro_write(struct iio_dev *indio_dev,
 		/* Always roundup, so caller gets at least what it asks for. */
 		st->core.param.sensor_range.roundup = 1;
 
-		if (cros_ec_motion_send_host_cmd(&st->core, 0))
-			ret = -EIO;
+		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
 		break;
 	default:
 		ret = cros_ec_sensors_core_write(
