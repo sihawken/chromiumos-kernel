@@ -2679,7 +2679,7 @@ static int ov5670_probe(struct i2c_client *client)
 
 	ret = device_create_file(&client->dev, &dev_attr_vendor_id);
 	if (ret) {
-		dev_err(&client->dev, "sysfs vendor_id creation failed\n");
+		err_msg = "sysfs vendor_id create failed";
 		goto error_unregister;
 	}
 
