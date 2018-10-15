@@ -99,6 +99,7 @@ intel_crtc_duplicate_state(struct drm_crtc *crtc)
 	crtc_state->update_wm_pre = false;
 	crtc_state->update_wm_post = false;
 	crtc_state->wm.need_postvbl_update = false;
+	crtc_state->base.mode.private_flags &= ~I915_MODE_FLAG_INHERITED;
 
 	return &crtc_state->base;
 }
