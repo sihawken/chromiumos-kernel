@@ -117,6 +117,30 @@
       "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bb871e_ce445289",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1307670
+      },
+      "writtenOn": "2018-10-16T07:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7805e46_b7e35c1d",
+      "range": {
+        "startLine": 1342,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 0
+      },
+      "revId": "0fb76818041f2b9987fdf96cbea3b5955c2e9a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
