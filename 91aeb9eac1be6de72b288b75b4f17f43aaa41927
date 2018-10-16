@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b7884bb_4e53849b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-10-16T18:06:46Z",
+      "side": 1,
+      "message": "From the code it seems like the the reset will happen everytime hci_cmd_timeout() is called. Thus once for every cmd timeout??? Is it not too aggressive? Also what happens if there are multiple commands queued, that time out sequentially? Would it first reset, and initialization may send more commands, then again to be reset de to previously queued commands, thereby resulting in problems (Just thinking out loud here).",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "91aeb9eac1be6de72b288b75b4f17f43aaa41927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
