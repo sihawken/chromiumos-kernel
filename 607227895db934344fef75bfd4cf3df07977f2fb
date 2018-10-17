@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5123f55_f88d8c0d",
+        "filename": "drivers/gpu/drm/amd/include/kgd_pp_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-17T22:27:20Z",
+      "side": 1,
+      "message": "upstream patch removes this line.",
+      "revId": "607227895db934344fef75bfd4cf3df07977f2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
