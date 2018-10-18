@@ -1708,7 +1708,11 @@ static int call_netdevice_notifiers_mtu(unsigned long val,
 
 	BUILD_BUG_ON(offsetof(struct netdev_notifier_info_ext, info) != 0);
 
+<<<<<<< HEAD   (fe6bcd UPSTREAM: net: ipv4: update fnhe_pmtu when first hop's MTU c)
 	return call_netdevice_notifiers_info(val, &info.info);
+=======
+	return call_netdevice_notifiers_info(val, dev, &info.info);
+>>>>>>> BRANCH (826308 Linux 4.14.77)
 }
 
 #ifdef CONFIG_NET_INGRESS
