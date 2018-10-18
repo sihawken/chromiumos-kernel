@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "297b6e09_daeb1881",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-18T03:54:14Z",
+      "side": 1,
+      "message": "CHROMIUM:, since this CL itself is not equivalent to the patches on the list.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5944c517de7cf428ee2efd8c20a3a1e7a8657b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2882e41b_5fd949de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-18T03:54:14Z",
+      "side": 1,
+      "message": "Please add Fixes: tag pointing to the previous FROMLIST CL that added the driver to the Chrome OS 4.4 branch, as described in https://www.kernel.org/doc/html/latest/process/submitting-patches.html#describe-your-changes .",
+      "revId": "5944c517de7cf428ee2efd8c20a3a1e7a8657b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
