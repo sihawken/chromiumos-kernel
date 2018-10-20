@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be228a52_ca600fe8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-20T01:10:13Z",
+      "side": 1,
+      "message": "If it\u0027s FROMGIT, please provide the maintainer branch and topic.\nsee https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1262237 for reference.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "3d72c27bae8ab65e2d62c6fc48fed7389115e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a87d331_d4cfb713",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-20T01:10:13Z",
+      "side": 1,
+      "message": "I am not sure if this information is needed here.\ngit cherry-pick -sxe should retain all the relevant information.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "3d72c27bae8ab65e2d62c6fc48fed7389115e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
