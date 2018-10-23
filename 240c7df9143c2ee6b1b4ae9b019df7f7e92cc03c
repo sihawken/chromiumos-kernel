@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4697ba0a_b841a56d",
+        "filename": "net/mac80211-4.2/status.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-10-23T16:09:58Z",
+      "side": 1,
+      "message": "is info-\u003estatus.is_valid_ack_signal true for all frames (or) only for probe response frames ?",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 193,
+        "endChar": 33
+      },
+      "revId": "240c7df9143c2ee6b1b4ae9b019df7f7e92cc03c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
