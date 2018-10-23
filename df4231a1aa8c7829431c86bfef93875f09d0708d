@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98decefb_64dc0ff5",
+        "filename": "drivers/media/i2c/ov5670.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2682,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-23T08:08:21Z",
+      "side": 1,
+      "message": "Please just print the error here normally, using dev_err() directly, as other drivers do and then delete this err_msg completely.",
+      "revId": "df4231a1aa8c7829431c86bfef93875f09d0708d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
