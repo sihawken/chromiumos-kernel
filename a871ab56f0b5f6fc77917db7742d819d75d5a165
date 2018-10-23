@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00a5d82e_8a58e6a0",
+        "filename": "include/wireless-4.2/uapi/linux/nl80211.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-10-23T16:07:29Z",
+      "side": 1,
+      "message": "is this OK to insert new enum in the middle ?\nI thought you are supposed to insert at the end.",
+      "revId": "a871ab56f0b5f6fc77917db7742d819d75d5a165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
