@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8b3a9dc_7bad372a",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-24T02:54:40Z",
+      "side": 1,
+      "message": "Could we have comments for each group, to which ABI struct the definitions apply?",
+      "revId": "fa74f600bda429b0916c85ea4a962af973e96732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951e7ce6_3914c664",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-24T02:54:40Z",
+      "side": 1,
+      "message": "How are the definitions below ordered? I can see that some related definitions like IMGU_OSYS_PHASES and IMGU_OSYS_FIR_PHASES are located quite far from each other. Could we group them based on the relation to each other?",
+      "revId": "fa74f600bda429b0916c85ea4a962af973e96732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
