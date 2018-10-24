@@ -33,6 +33,24 @@
       "revId": "fa74f600bda429b0916c85ea4a962af973e96732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb36bc29_d6e361fe",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2018-10-24T19:25:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "951e7ce6_3914c664",
+      "revId": "fa74f600bda429b0916c85ea4a962af973e96732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
