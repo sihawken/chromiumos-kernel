@@ -22,6 +22,30 @@
       "revId": "91aeb9eac1be6de72b288b75b4f17f43aaa41927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a4e667_69948cb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2018-10-24T08:13:14Z",
+      "side": 1,
+      "message": "This patch was to test the implementation of GPIO toggling through which BT chip reset shall be  achieved.\n\nHowever, we recommend to have logic(Threshold or count of timeouts) in place in case of multiple command timeout error handling.",
+      "parentUuid": "1b7884bb_4e53849b",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "91aeb9eac1be6de72b288b75b4f17f43aaa41927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
