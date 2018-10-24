@@ -16,6 +16,24 @@
       "revId": "a871ab56f0b5f6fc77917db7742d819d75d5a165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544f33bd_ed94c6a8",
+        "filename": "include/wireless-4.2/uapi/linux/nl80211.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1199679
+      },
+      "writtenOn": "2018-10-24T09:37:32Z",
+      "side": 1,
+      "message": "Management tx ack rssi changes are there in upstream discussion before data ack rssi changes,\nWhile sending it to chromeos-3.18 branch we sent data ack rssi changes alone then next send management ack rssi changes.\nHence to follow the upstream sequence above enum value came in middle.",
+      "parentUuid": "00a5d82e_8a58e6a0",
+      "revId": "a871ab56f0b5f6fc77917db7742d819d75d5a165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
