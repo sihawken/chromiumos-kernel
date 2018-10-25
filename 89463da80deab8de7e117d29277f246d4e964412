@@ -33,6 +33,24 @@
       "revId": "89463da80deab8de7e117d29277f246d4e964412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a01dee_2b885c19",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-25T14:42:35Z",
+      "side": 1,
+      "message": "Possibly, but it isn\u0027t even build tested, leaving it up to me and 0day to discover build issues, and to me to handle the fallout. We should not claim that this code builds (much less works) unless it is actually tested.",
+      "parentUuid": "324c98df_991f4998",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
