@@ -105,6 +105,24 @@
       "revId": "89463da80deab8de7e117d29277f246d4e964412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92082181_e3235234",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-25T15:42:49Z",
+      "side": 1,
+      "message": "plus parisc",
+      "parentUuid": "6d303d0b_f2479c64",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
