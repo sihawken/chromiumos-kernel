@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1d0ec1_c7baeba5",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-10-25T18:58:20Z",
+      "side": 0,
+      "message": "why are we deleting the config we just set?",
+      "revId": "034c9dad7b446675f9de2b5da669073f9c989096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
