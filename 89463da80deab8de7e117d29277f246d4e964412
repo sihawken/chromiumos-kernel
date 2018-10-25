@@ -159,6 +159,24 @@
       "revId": "89463da80deab8de7e117d29277f246d4e964412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26702546_bb4240b2",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-25T17:26:56Z",
+      "side": 1,
+      "message": "Ok, makes perfect sense, thanks for the explanation :)\n\nI clearly haven\u0027t yet woken up today since I was confused because I thought you were sending out patches for all kernels (including 3.14 and 3.18), which was not the case.\n\nOn a related note, should we add a \"depends on X86_64 || ARM64 || ARM\" line in 3.14/3.18 to avoid breaking builds for other architectures? Or are those too old to matter?",
+      "parentUuid": "2f99878b_7bf9acf6",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
