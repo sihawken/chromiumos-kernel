@@ -69,6 +69,24 @@
       "revId": "89463da80deab8de7e117d29277f246d4e964412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1357ac_9a64289e",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-25T15:20:23Z",
+      "side": 1,
+      "message": "I\u0027m confused, I tested (and just double checked) the code by building for veyron_pinky, which is armv7l and it builds fine. Which build was failing?",
+      "parentUuid": "d2a01dee_2b885c19",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
