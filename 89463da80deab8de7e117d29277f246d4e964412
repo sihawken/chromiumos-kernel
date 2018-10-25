@@ -123,6 +123,24 @@
       "revId": "89463da80deab8de7e117d29277f246d4e964412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b6bfec_b423821f",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-25T16:10:43Z",
+      "side": 1,
+      "message": "Ah ok, no I didn\u0027t. Is arm failing on 4.4/4.14?\n\nIf no, then can\u0027t we add \u0027depends on ARM\u0027 here? Also, can you share a link for this dashboard that shows failures?\n\n* we can also just put this change in now and adjust later if we want this fixed immediately",
+      "parentUuid": "92082181_e3235234",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
