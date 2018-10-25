@@ -141,6 +141,24 @@
       "revId": "89463da80deab8de7e117d29277f246d4e964412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f99878b_7bf9acf6",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-25T17:12:53Z",
+      "side": 1,
+      "message": "http://groeck0.mtv.corp.google.com:8010/builders/\n\nI don\u0027t have the 0day link here; it probably reports more failures. I\u0027ll be happy to provide it next week.\n\nI don\u0027t entirely understand why (untested) arm32 support on 4.4/4.14/4.19 is needed/wanted if there is not even a regular test build for it. This code is deep in the kernel and quite unlikely to work with those kernels for 32-bit (or big endian) targets. I could understand the need or desire if there was a serious effort to upstream the code, but I don\u0027t see that happen. The only alternative I can see is for me to open a bug with all the failures and let you handle it, but please keep in mind that failures mess up both my and the 0day test builds, and the problem quite likely will result in an accumulation of test failures if not fixed soon. This in turn would destabilize all releases because it would mess up all merge validation. I don\u0027t really want to re-enable it for arm because cq will not catch future 32-bit build failures since generic 32-bit arm cq test builds don\u0027t even work anymore.\nReally, if this code is to be supported for 32-bit builds on recent kernels, there would have to be a serious effort to actually test and maintain it for that purpose.",
+      "parentUuid": "23b6bfec_b423821f",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
