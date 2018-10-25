@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1491714e_27d6789f",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-25T00:48:16Z",
+      "side": 1,
+      "message": "Looks like a typo; shouldn\u0027t it say \"power down on suspend\" and \"power up on resume\"",
+      "range": {
+        "startLine": 567,
+        "startChar": 4,
+        "endLine": 567,
+        "endChar": 23
+      },
+      "revId": "75ce3b7022e97ec646c9c5fce83c48494dc8f071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
