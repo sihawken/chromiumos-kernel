@@ -87,6 +87,24 @@
       "revId": "89463da80deab8de7e117d29277f246d4e964412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d303d0b_f2479c64",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-10-25T15:38:21Z",
+      "side": 1,
+      "message": "Did you build a 4.14 kernel for veyron_pinky, or the default 3.14 kernel ? If you built the 4.14 kernel, are you committing to do that for future commits into this subsystem ?\nConfirmed failures at this time are on alpha, m68k, mips, powerpc, s390, sparc, and xtensa, on both chromeos-4.4 and chromeos-4.14. There may be others reported by 0day - I didn\u0027t check yet.",
+      "parentUuid": "ba1357ac_9a64289e",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
