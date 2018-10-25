@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2fef5a5_8dbc7c34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-25T14:31:33Z",
+      "side": 1,
+      "message": "We actually do plan to try to upstream the component of the chromiumos LSM (setid stuff) that has architecture specific code, but can\u0027t say for sure whether that will happen.",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "324c98df_991f4998",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2018-10-25T14:31:33Z",
+      "side": 1,
+      "message": "I think we should still have ARM here as well as ARM64? The chromiumos LSM assumes either x86_64, arm64 or arm32.",
+      "revId": "89463da80deab8de7e117d29277f246d4e964412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
