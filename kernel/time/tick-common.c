@@ -178,8 +178,8 @@ static void tick_setup_device(struct tick_device *td,
 			      struct clock_event_device *newdev, int cpu,
 			      const struct cpumask *cpumask)
 {
-	ktime_t next_event;
 	void (*handler)(struct clock_event_device *) = NULL;
+	ktime_t next_event = 0;
 
 	/*
 	 * First device setup ?
@@ -195,7 +195,7 @@ static void tick_setup_device(struct tick_device *td,
 			else
 				tick_do_timer_cpu = TICK_DO_TIMER_NONE;
 			tick_next_period = ktime_get();
-			tick_period = ktime_set(0, NSEC_PER_SEC / HZ);
+			tick_period = NSEC_PER_SEC / HZ;
 		}
 
 		/*
@@ -277,7 +277,8 @@ static bool tick_check_preferred(struct clock_event_device *curdev,
 	 */
 	return !curdev ||
 		newdev->rating > curdev->rating ||
-	       !cpumask_equal(curdev->cpumask, newdev->cpumask);
+	       (!cpumask_equal(curdev->cpumask, newdev->cpumask) &&
+	        !tick_check_percpu(curdev, newdev, smp_processor_id()));
 }
 
 /*
@@ -490,6 +491,7 @@ void tick_freeze(void)
 	if (tick_freeze_depth == num_online_cpus()) {
 		trace_suspend_resume(TPS("timekeeping_freeze"),
 				     smp_processor_id(), true);
+		system_state = SYSTEM_SUSPEND;
 		timekeeping_suspend();
 	} else {
 		tick_suspend_local();
@@ -497,83 +499,6 @@ void tick_freeze(void)
 
 	raw_spin_unlock(&tick_freeze_lock);
 }
-
-/**
- * tick_set_freeze_event - Set timer to wake up the CPU from freeze.
- *
- * @cpu:	CPU to set the clock event for
- * @delta:	time to wait before waking the CPU
- *
- * Returns 0 on success and -EERROR on failure.
- */
-int tick_set_freeze_event(int cpu, ktime_t delta)
-{
-	struct clock_event_device *dev = per_cpu(tick_cpu_device, cpu).evtdev;
-	u64 delta_ns;
-	int ret;
-
-	if (!dev->set_next_event ||
-	    !(dev->features & CLOCK_EVT_FEAT_FREEZE_NONSTOP)) {
-		printk_deferred(KERN_WARNING
-				"[%s] unsupported by clock event device\n",
-				__func__);
-		return -EPERM;
-	}
-
-	if (!clockevent_state_shutdown(dev)) {
-		printk_deferred(KERN_WARNING
-				"[%s] clock event device in use\n",
-				__func__);
-		return -EBUSY;
-	}
-
-	delta_ns = ktime_to_ns(delta);
-	if (delta_ns > dev->max_delta_ns || delta_ns < dev->min_delta_ns) {
-		printk_deferred(KERN_WARNING
-				"[%s] %lluns outside range: [%lluns, %lluns]\n",
-				__func__, delta_ns, dev->min_delta_ns,
-				dev->max_delta_ns);
-		return -ERANGE;
-	}
-
-	clockevents_tick_resume(dev);
-	clockevents_switch_state(dev, CLOCK_EVT_STATE_ONESHOT);
-	ret = dev->set_next_event((delta_ns * dev->mult) >> dev->shift, dev);
-	if (ret < 0) {
-		printk_deferred(KERN_WARNING
-				"Failed to program freeze event\n");
-		clockevents_shutdown(dev);
-	}
-
-	return ret;
-}
-EXPORT_SYMBOL_GPL(tick_set_freeze_event);
-
-/**
- * tick_clear_freeze_event - Shuts down the clock device after programming a
- * freezie event.
- *
- * @cpu:	CPU to shutdown the clock device for
- *
- * Returns 0 if the freeze event did not expire and 1 if it did.
- */
-int tick_clear_freeze_event(int cpu)
-{
-	struct clock_event_device *dev = per_cpu(tick_cpu_device, cpu).evtdev;
-	int ret;
-
-	if (!(dev && dev->event_expired))
-		return 0;
-
-	/* Must be called in oneshot mode and while timekeeping is suspended */
-	if (!(clockevent_state_oneshot(dev) && timekeeping_suspended))
-		return 0;
-
-	ret = dev->event_expired(dev);
-	clockevents_shutdown(dev);
-	return ret;
-}
-EXPORT_SYMBOL_GPL(tick_clear_freeze_event);
 
 /**
  * tick_unfreeze - Resume the local tick and (possibly) timekeeping.
@@ -590,6 +515,7 @@ void tick_unfreeze(void)
 
 	if (tick_freeze_depth == num_online_cpus()) {
 		timekeeping_resume();
+		system_state = SYSTEM_RUNNING;
 		trace_suspend_resume(TPS("timekeeping_freeze"),
 				     smp_processor_id(), false);
 	} else {

@@ -1,7 +1,7 @@
 /*
  * Google Gru (and derivatives) board device tree source
  *
- * Copyright 2016 Google, Inc
+ * Copyright 2016-2017 Google, Inc
  *
  * This file is dual-licensed: you can use it either under the terms
  * of the GPL or the X11 license, at your option. Note that this dual
@@ -43,9 +43,8 @@
  */
 
 #include <dt-bindings/input/input.h>
-#include <dt-bindings/pwm/pwm.h>
 #include "rk3399.dtsi"
-#include "rk3399-opp.dtsi"
+#include "rk3399-op1-opp.dtsi"
 
 / {
 	chosen {
@@ -76,16 +75,12 @@
 	 *   schematic.
 	 */
 
-	/* parentless regulators */
-
 	ppvar_sys: ppvar-sys {
 		compatible = "regulator-fixed";
 		regulator-name = "ppvar_sys";
 		regulator-always-on;
 		regulator-boot-on;
 	};
-
-	/* ppvar_sys children, sorted by name */
 
 	pp900_ap: pp900-ap {
 		compatible = "regulator-fixed";
@@ -94,7 +89,6 @@
 		/* EC turns on w/ pp900_ap_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
-
 		regulator-min-microvolt = <900000>;
 		regulator-max-microvolt = <900000>;
 
@@ -108,7 +102,6 @@
 		/* EC turns on w/ lpddr_pwr_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
-
 		regulator-min-microvolt = <1200000>;
 		regulator-max-microvolt = <1200000>;
 
@@ -122,9 +115,9 @@
 		/* Always on when ppvar_sys shows power good */
 		regulator-always-on;
 		regulator-boot-on;
-
 		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <1800000>;
+
 		vin-supply = <&ppvar_sys>;
 	};
 
@@ -139,7 +132,6 @@
 
 		regulator-always-on;
 		regulator-boot-on;
-
 		regulator-min-microvolt = <3000000>;
 		regulator-max-microvolt = <3000000>;
 
@@ -153,7 +145,6 @@
 		/* Always on; plain and simple */
 		regulator-always-on;
 		regulator-boot-on;
-
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
 
@@ -167,103 +158,134 @@
 		/* EC turns on w/ pp5000_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
-
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
 
 		vin-supply = <&ppvar_sys>;
 	};
 
-	ppvar_bigcpu: ppvar-bigcpu {
+	ppvar_bigcpu_pwm: ppvar-bigcpu-pwm {
 		compatible = "pwm-regulator";
-		regulator-name = "ppvar_bigcpu";
-		status = "okay";
+		regulator-name = "ppvar_bigcpu_pwm";
 
 		pwms = <&pwm1 0 3337 0>;
+		pwm-supply = <&ppvar_sys>;
+		pwm-dutycycle-range = <100 0>;
+		pwm-dutycycle-unit = <100>;
 
 		/* EC turns on w/ ap_core_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
+		regulator-min-microvolt = <800107>;
+		regulator-max-microvolt = <1302232>;
+	};
+
+	ppvar_bigcpu: ppvar-bigcpu {
+		compatible = "vctrl-regulator";
+		regulator-name = "ppvar_bigcpu";
 
 		regulator-min-microvolt = <800107>;
 		regulator-max-microvolt = <1302232>;
 
-		settle-time-up-us = <322>;
-		slowest-decay-rate = <225>;
-		safe-fall-percent = <16>;
+		ctrl-supply = <&ppvar_bigcpu_pwm>;
+		ctrl-voltage-range = <800107 1302232>;
 
+		regulator-settling-time-up-us = <322>;
+		min-slew-down-rate = <225>;
+		ovp-threshold-percent = <16>;
+	};
+
+	ppvar_litcpu_pwm: ppvar-litcpu-pwm {
+		compatible = "pwm-regulator";
+		regulator-name = "ppvar_litcpu_pwm";
+
+		pwms = <&pwm2 0 3337 0>;
 		pwm-supply = <&ppvar_sys>;
 		pwm-dutycycle-range = <100 0>;
 		pwm-dutycycle-unit = <100>;
-	};
-
-	ppvar_litcpu: ppvar-litcpu {
-		compatible = "pwm-regulator";
-		regulator-name = "ppvar_litcpu";
-		status = "okay";
-
-		pwms = <&pwm2 0 3337 0>;
 
 		/* EC turns on w/ ap_core_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
+		regulator-min-microvolt = <797743>;
+		regulator-max-microvolt = <1307837>;
+	};
+
+	ppvar_litcpu: ppvar-litcpu {
+		compatible = "vctrl-regulator";
+		regulator-name = "ppvar_litcpu";
 
 		regulator-min-microvolt = <797743>;
 		regulator-max-microvolt = <1307837>;
 
-		settle-time-up-us = <384>;
-		slowest-decay-rate = <225>;
-		safe-fall-percent = <16>;
+		ctrl-supply = <&ppvar_litcpu_pwm>;
+		ctrl-voltage-range = <797743 1307837>;
 
+		regulator-settling-time-up-us = <384>;
+		min-slew-down-rate = <225>;
+		ovp-threshold-percent = <16>;
+	};
+
+	ppvar_gpu_pwm: ppvar-gpu-pwm {
+		compatible = "pwm-regulator";
+		regulator-name = "ppvar_gpu_pwm";
+
+		pwms = <&pwm0 0 3337 0>;
 		pwm-supply = <&ppvar_sys>;
 		pwm-dutycycle-range = <100 0>;
 		pwm-dutycycle-unit = <100>;
-	};
-
-	ppvar_gpu: ppvar-gpu {
-		compatible = "pwm-regulator";
-		regulator-name = "ppvar_gpu";
-		status = "okay";
-
-		pwms = <&pwm0 0 3337 0>;
 
 		/* EC turns on w/ ap_core_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
+		regulator-min-microvolt = <786384>;
+		regulator-max-microvolt = <1217747>;
+	};
+
+	ppvar_gpu: ppvar-gpu {
+		compatible = "vctrl-regulator";
+		regulator-name = "ppvar_gpu";
 
 		regulator-min-microvolt = <786384>;
 		regulator-max-microvolt = <1217747>;
 
-		settle-time-up-us = <390>;
-		slowest-decay-rate = <225>;
-		safe-fall-percent = <16>;
+		ctrl-supply = <&ppvar_gpu_pwm>;
+		ctrl-voltage-range = <786384 1217747>;
 
+		regulator-settling-time-up-us = <390>;
+		min-slew-down-rate = <225>;
+		ovp-threshold-percent = <16>;
+	};
+
+	ppvar_centerlogic_pwm: ppvar-centerlogic-pwm {
+		compatible = "pwm-regulator";
+		regulator-name = "ppvar_centerlogic_pwm";
+
+		pwms = <&pwm3 0 3337 0>;
 		pwm-supply = <&ppvar_sys>;
 		pwm-dutycycle-range = <100 0>;
 		pwm-dutycycle-unit = <100>;
-	};
-
-	ppvar_centerlogic: ppvar-centerlogic {
-		compatible = "pwm-regulator";
-		regulator-name = "ppvar_centerlogic";
-		status = "okay";
-
-		pwms = <&pwm3 0 3337 0>;
 
 		/* EC turns on w/ ppvar_centerlogic_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
+		regulator-min-microvolt = <799434>;
+		regulator-max-microvolt = <1049925>;
+	};
+
+	ppvar_centerlogic: ppvar-centerlogic {
+		compatible = "vctrl-regulator";
+		regulator-name = "ppvar_centerlogic";
 
 		regulator-min-microvolt = <799434>;
 		regulator-max-microvolt = <1049925>;
 
-		settle-time-up-us = <378>;
-		slowest-decay-rate = <225>;
-		safe-fall-percent = <16>;
+		ctrl-supply = <&ppvar_centerlogic_pwm>;
+		ctrl-voltage-range = <799434 1049925>;
 
-		pwm-supply = <&ppvar_sys>;
-		pwm-dutycycle-range = <100 0>;
-		pwm-dutycycle-unit = <100>;
+		regulator-settling-time-up-us = <378>;
+		min-slew-down-rate = <225>;
+		ovp-threshold-percent = <16>;
 	};
 
 	/* Schematics call this PPVAR even though it's fixed */
@@ -274,14 +296,11 @@
 		/* EC turns on w/ ppvar_logic_en; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
-
 		regulator-min-microvolt = <900000>;
 		regulator-max-microvolt = <900000>;
 
 		vin-supply = <&ppvar_sys>;
 	};
-
-	/* pp900_ap aliases; these are always on for AP so just use alias */
 
 	/* EC turns on w/ pp900_ddrpll_en */
 	pp900_ddrpll: pp900-ap {
@@ -302,8 +321,6 @@
 	/* EC turns on w/ pp900_usb_en */
 	pp900_usb: pp900-ap {
 	};
-
-	/* pp1800 aliases; these are always on for AP so just use alias */
 
 	/* EC turns on w/ pp1800_s0_en_l */
 	pp1800_ap_io: pp1800_emmc: pp1800_nfc: pp1800_s0: pp1800 {
@@ -329,8 +346,6 @@
 	pp1800_usb: pp1800 {
 	};
 
-	/* pp1800 children */
-
 	pp1500_ap_io: pp1500-ap-io {
 		compatible = "regulator-fixed";
 		regulator-name = "pp1500_ap_io";
@@ -354,20 +369,24 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&pp1800_audio_en>;
 
-		regulator-always-on;
-		regulator-boot-on;
-
 		enable-active-high;
 		gpio = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+
+		regulator-always-on;
+		regulator-boot-on;
 
 		vin-supply = <&pp1800>;
 	};
 
+	/* gpio is shared with pp3300_wifi_bt */
 	pp1800_pcie: pp1800-pcie {
 		compatible = "regulator-fixed";
 		regulator-name = "pp1800_pcie";
 		pinctrl-names = "default";
 		pinctrl-0 = <&wlan_module_pd_l>;
+
+		enable-active-high;
+		gpio = <&gpio0 4 GPIO_ACTIVE_HIGH>;
 
 		/*
 		 * Need to wait 1ms + ramp-up time before we can power on WiFi.
@@ -375,15 +394,10 @@
 		 */
 		regulator-enable-ramp-delay = <8000>;
 
-		enable-active-high;
-		gpio = <&gpio0 4 GPIO_ACTIVE_HIGH>;
-
 		vin-supply = <&pp1800>;
 	};
 
 	/*
-	 * See http://crosbug.com/p/56069/
-	 *
 	 * This is a bit of a hack. The WiFi module should be reset at least
 	 * 1ms after its regulators have ramped up (max rampup time is ~7ms).
 	 * With some stretching of the imagination, we can call the 1.8V
@@ -401,13 +415,9 @@
 		vin-supply = <&pp1800_pcie>;
 	};
 
-	/* pp3000 aliases; these are always on for AP so just use alias */
-
 	/* Always on; plain and simple */
 	pp3000_ap: pp3000_emmc: pp3000 {
 	};
-
-	/* pp3000 children */
 
 	pp3000_sd_slot: pp3000-sd-slot {
 		compatible = "regulator-fixed";
@@ -443,8 +453,6 @@
 		regulator-max-microvolt = <3000000>;
 	};
 
-	/* pp3300 aliases; these are always on for AP so just use alias */
-
 	/* EC turns on w/ pp3300_trackpad_en_l */
 	pp3300_trackpad: pp3300-trackpad {
 	};
@@ -453,8 +461,6 @@
 	pp3300_usb: pp3300 {
 	};
 
-	/* pp3300 children */
-
 	pp3300_disp: pp3300-disp {
 		compatible = "regulator-fixed";
 		regulator-name = "pp3300_disp";
@@ -462,58 +468,25 @@
 		pinctrl-0 = <&pp3300_disp_en>;
 
 		enable-active-high;
-
 		gpio = <&gpio4 27 GPIO_ACTIVE_HIGH>;
 
 		startup-delay-us = <2000>;
 		vin-supply = <&pp3300>;
 	};
 
+	/* gpio is shared with pp1800_pcie and pinctrl is set there */
 	pp3300_wifi_bt: pp3300-wifi-bt {
 		compatible = "regulator-fixed";
 		regulator-name = "pp3300_wifi_bt";
-		/* NOTE: wlan_module_pd_l pinctrl in pp1800_pcie */
 
 		enable-active-high;
-
-		/* NOTE: this GPIO also used in pp1800_pcie */
 		gpio = <&gpio0 4 GPIO_ACTIVE_HIGH>;
 
 		vin-supply = <&pp3300>;
 	};
 
-	/* pp5000 aliases; these are always on for AP so just use alias */
-
 	/* EC turns on w/ usb_a_en */
 	pp5000_usb_a_vbus: pp5000 {
-	};
-
-	/* END REGULATORS */
-	firmware: firmware {
-		chromeos {
-			pinctrl-names = "default";
-			pinctrl-0 = <&ap_fw_wp>;
-			write-protect-gpio = <&gpio1 18 GPIO_ACTIVE_HIGH>;
-		};
-	};
-
-	max98357a: max98357a {
-		#sound-dai-cells = <0>;
-		status = "okay";
-
-		pinctrl-names = "default";
-		pinctrl-0 = <&sdmode_en>;
-
-		compatible = "maxim,max98357a";
-		sdmode-gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
-		sdmode-delay = <2>;
-	};
-
-	sound: sound {
-		compatible = "rockchip,rk3399-gru-sound";
-		rockchip,cpu = <&i2s0 &i2s2>;
-		rockchip,codec = <&max98357a &headsetcodec &codec
-				  &cdn_dp &wacky_spi_audio>;
 	};
 
 	gpio_keys: gpio-keys {
@@ -521,50 +494,52 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&bt_host_wake_l>;
 
-		wake_on_bt: wake-on-bt {
+		wake-on-bt {
 			label = "Wake-on-Bluetooth";
 			gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;
-			linux,code = <KEY_RESERVED>;
+			linux,code = <KEY_WAKEUP>;
 			wakeup-source;
 		};
 	};
-};
 
-/* Don't use vopl for dp, save it for edp */
-/delete-node/ &vopl_out_dp;
-/delete-node/ &dp_in_vopl;
+	max98357a: max98357a {
+		compatible = "maxim,max98357a";
+		pinctrl-names = "default";
+		pinctrl-0 = <&sdmode_en>;
+		sdmode-gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+		sdmode-delay = <2>;
+		#sound-dai-cells = <0>;
+		status = "okay";
+	};
+
+	sound {
+		compatible = "rockchip,rk3399-gru-sound";
+		rockchip,cpu = <&i2s0 &i2s2>;
+		rockchip,codec = <&max98357a &headsetcodec
+				  &codec &wacky_spi_audio &cdn_dp>;
+	};
+};
 
 &cdn_dp {
 	status = "okay";
 	extcon = <&usbc_extcon0>, <&usbc_extcon1>;
 };
 
-&dmc_opp_table {
-	opp03 {
-		opp-suspend;
-	};
-};
-
 /*
- * 1. Set some suspend operating points to avoid OVP in suspend
+ * Set some suspend operating points to avoid OVP in suspend
  *
  * When we go into S3 ARM Trusted Firmware will transition our PWM regulators
  * from wherever they're at back to the "default" operating point (whatever
  * voltage we get when we set the PWM pins to "input").
  *
  * This quick transition under light load has the possibility to trigger the
- * regulator "over voltage protection" (OVP).  See the "safe-fall-percent"
- * property of the regulators themselves for more details.
+ * regulator "over voltage protection" (OVP).
  *
  * To make extra certain that we don't hit this OVP at suspend time, we'll
  * transition to a voltage that's much closer to the default (~1.0 V) so that
  * there will not be a big jump.  Technically we only need to get within 200 mV
  * of the default voltage, but the speed here should be fast enough and we need
  * suspend/resume to be rock solid.
- *
- * 2. Override the "opp" table
- * To ensure that all opp frequencies are available, we must ensure the
- * opp-microvolt be greater than the regulator-min-microvolt of pwm regulator.
  */
 
 &cluster0_opp {
@@ -574,12 +549,6 @@
 };
 
 &cluster1_opp {
-	opp00 {
-		opp-microvolt = <800107>;
-	};
-	opp01 {
-		opp-microvolt = <800107>;
-	};
 	opp06 {
 		opp-suspend;
 	};
@@ -619,10 +588,9 @@
 		<&cru ACLK_PERILP0>, <&cru HCLK_PERILP0>,
 		<&cru PCLK_PERILP0>, <&cru ACLK_CCI>,
 		<&cru HCLK_PERILP1>, <&cru PCLK_PERILP1>,
-		<&cru ACLK_VIO>,
+		<&cru ACLK_VIO>, <&cru ACLK_HDCP>,
 		<&cru ACLK_GIC_PRE>,
-		<&cru PCLK_DDR>,
-		<&cru ACLK_HDCP>;
+		<&cru PCLK_DDR>;
 	assigned-clock-rates =
 		<600000000>, <800000000>,
 		<1000000000>,
@@ -631,15 +599,9 @@
 		<100000000>, <100000000>,
 		<50000000>, <800000000>,
 		<100000000>, <50000000>,
-		<400000000>,
+		<400000000>, <400000000>,
 		<200000000>,
-		<200000000>,
-		<400000000>;
-};
-
-&display_subsystem {
-	status = "okay";
-	devfreq = <&dmc>;
+		<200000000>;
 };
 
 &emmc_phy {
@@ -661,9 +623,9 @@ ap_i2c_mic: &i2c1 {
 	i2c-scl-rising-time-ns = <300>;
 
 	headsetcodec: rt5514@57 {
-		compatible = "realtek,rt5514", "realtek,rt5514-i2c";
+		compatible = "realtek,rt5514";
 		reg = <0x57>;
-		realtek,dmic-init-delay = <20>;
+		realtek,dmic-init-delay-ms = <20>;
 	};
 };
 
@@ -680,6 +642,12 @@ ap_i2c_ts: &i2c3 {
 ap_i2c_tp: &i2c5 {
 	status = "okay";
 
+	clock-frequency = <400000>;
+
+	/* These are relatively safe rise/fall times */
+	i2c-scl-falling-time-ns = <50>;
+	i2c-scl-rising-time-ns = <300>;
+
 	/*
 	 * Note strange pullup enable.  Apparently this avoids leakage but
 	 * still allows us to get nice 4.7K pullups for high speed i2c
@@ -687,12 +655,6 @@ ap_i2c_tp: &i2c5 {
 	 * alive, so the "en" pin just gets set to output high.
 	 */
 	pinctrl-0 = <&i2c5_xfer &ap_i2c_tp_pu_en>;
-
-	clock-frequency = <400000>;
-
-	/* These are relatively safe rise/fall times */
-	i2c-scl-falling-time-ns = <50>;
-	i2c-scl-rising-time-ns = <300>;
 };
 
 ap_i2c_audio: &i2c8 {
@@ -707,24 +669,21 @@ ap_i2c_audio: &i2c8 {
 	codec: da7219@1a {
 		compatible = "dlg,da7219";
 		reg = <0x1a>;
-
-		pinctrl-names = "default";
-		pinctrl-0 = <&headset_int_l>;
-
 		interrupt-parent = <&gpio1>;
 		interrupts = <23 IRQ_TYPE_LEVEL_LOW>;
-
+		clocks = <&cru SCLK_I2S_8CH_OUT>;
+		clock-names = "mclk";
+		dlg,micbias-lvl = <2600>;
+		dlg,mic-amp-in-sel = "diff";
+		pinctrl-names = "default";
+		pinctrl-0 = <&headset_int_l>;
 		VDD-supply = <&pp1800>;
 		VDDMIC-supply = <&pp3300>;
 		VDDIO-supply = <&pp1800>;
 
-		clocks = <&cru SCLK_I2S_8CH_OUT>;
-		clock-names = "mclk";
-
-		dlg,micbias-lvl = <2600>;
-		dlg,mic-amp-in-sel = "diff";
-
 		da7219_aad {
+			dlg,adc-1bit-rpt = <1>;
+			dlg,btn-avg = <4>;
 			dlg,btn-cfg = <50>;
 			dlg,mic-det-thr = <500>;
 			dlg,jack-ins-deb = <20>;
@@ -735,9 +694,6 @@ ap_i2c_audio: &i2c8 {
 			dlg,d-b-btn-thr = <0x16>;
 			dlg,b-c-btn-thr = <0x21>;
 			dlg,c-mic-btn-thr = <0x3E>;
-
-			dlg,btn-avg = <4>;
-			dlg,adc-1bit-rpt = <1>;
 		};
 	};
 };
@@ -753,20 +709,18 @@ ap_i2c_audio: &i2c8 {
 &io_domains {
 	status = "okay";
 
-	bt656-supply = <&pp1800_ap_io>;		/* APIO2_VDD;  2a 2b */
 	audio-supply = <&pp1800_audio>;		/* APIO5_VDD;  3d 4a */
-	sdmmc-supply = <&ppvar_sd_card_io>;	/* SDMMC0_VDD; 4b    */
+	bt656-supply = <&pp1800_ap_io>;		/* APIO2_VDD;  2a 2b */
 	gpio1830-supply = <&pp3000_ap>;		/* APIO4_VDD;  4c 4d */
+	sdmmc-supply = <&ppvar_sd_card_io>;	/* SDMMC0_VDD; 4b    */
 };
 
 &pcie0 {
 	status = "okay";
+
+	ep-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie_clkreqn_cpm>, <&wifi_perst_l>;
-	ep-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
-
-	max-link-speed = <1>;
-
 	vpcie3v3-supply = <&pp3300_wifi_bt>;
 	vpcie1v8-supply = <&wlan_pd_n>; /* HACK: see &wlan_pd_n */
 	vpcie0v9-supply = <&pp900_pcie>;
@@ -778,13 +732,13 @@ ap_i2c_audio: &i2c8 {
 		ranges;
 
 		mvl_wifi: wifi@0,0 {
-			compatible = "marvell,pcie8997";
+			compatible = "pci1b4b,2b42";
 			reg = <0x83010000 0x0 0x00000000 0x0 0x00100000
 			       0x83010000 0x0 0x00100000 0x0 0x00100000>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&wlan_host_wake_l>;
 			interrupt-parent = <&gpio0>;
 			interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&wlan_host_wake_l>;
 			wakeup-source;
 		};
 	};
@@ -814,26 +768,6 @@ ap_i2c_audio: &i2c8 {
 
 &pwm3 {
 	status = "okay";
-};
-
-&dfi {
-	status = "okay";
-};
-
-&dmc {
-	status = "okay";
-	center-supply = <&ppvar_centerlogic>;
-	rockchip,odt_dis_freq = <666000000>;
-	rockchip,pd_idle_ns = <160>;
-	rockchip,sr_idle_ns = <10240>;
-	rockchip,sr_mc_gate_idle_ns = <40960>;
-	rockchip,srpd_lite_idle_ns = <61440>;
-	rockchip,standby_idle_ns = <81920>;
-	rockchip,pd_idle_dis_freq = <1000000000>;
-	rockchip,sr_idle_dis_freq = <1000000000>;
-	rockchip,sr_mc_gate_idle_dis_freq = <1000000000>;
-	rockchip,srpd_lite_idle_dis_freq = <0>;
-	rockchip,standby_idle_dis_freq = <928000000>;
 };
 
 &sdhci {
@@ -867,16 +801,14 @@ ap_i2c_audio: &i2c8 {
 		     &sdmmc_bus4>;
 
 	bus-width = <4>;
-	cd-gpios = <&gpio4 24 GPIO_ACTIVE_LOW>;
-	disable-wp;
-
 	cap-mmc-highspeed;
 	cap-sd-highspeed;
+	cd-gpios = <&gpio4 24 GPIO_ACTIVE_LOW>;
+	disable-wp;
 	sd-uhs-sdr12;
 	sd-uhs-sdr25;
 	sd-uhs-sdr50;
 	sd-uhs-sdr104;
-
 	vmmc-supply = <&pp3000_sd_slot>;
 	vqmmc-supply = <&ppvar_sd_card_io>;
 };
@@ -889,10 +821,10 @@ ap_i2c_audio: &i2c8 {
 
 	spiflash@0 {
 		compatible = "jedec,spi-nor";
+		reg = <0>;
 
 		/* May run faster once verified. */
 		spi-max-frequency = <10000000>;
-		reg = <0>;
 	};
 };
 
@@ -900,17 +832,14 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 
 	wacky_spi_audio: spi2@0 {
-		compatible = "realtek,rt5514", "realtek,rt5514-spi";
+		compatible = "realtek,rt5514";
 		reg = <0>;
-
-		/* May run faster once verified. */
-		spi-max-frequency = <10000000>;
-
-		pinctrl-names = "default";
-		pinctrl-0 = <&mic_int>;
-
 		interrupt-parent = <&gpio1>;
 		interrupts = <13 IRQ_TYPE_LEVEL_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&mic_int>;
+		/* May run faster once verified. */
+		spi-max-frequency = <10000000>;
 		wakeup-source;
 	};
 };
@@ -921,11 +850,10 @@ ap_i2c_audio: &i2c8 {
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
 		reg = <0>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ec_ap_int_l>;
-
 		interrupt-parent = <&gpio0>;
 		interrupts = <1 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ec_ap_int_l>;
 		spi-max-frequency = <3000000>;
 
 		i2c_tunnel: i2c-tunnel {
@@ -941,21 +869,17 @@ ap_i2c_audio: &i2c8 {
 		};
 
 		usbc_extcon0: extcon@0 {
-			compatible = "google,extcon-cros-ec";
+			compatible = "google,extcon-usbc-cros-ec";
 			google,usb-port-id = <0>;
 
 			#extcon-cells = <0>;
 		};
 
 		usbc_extcon1: extcon@1 {
-			compatible = "google,extcon-cros-ec";
+			compatible = "google,extcon-usbc-cros-ec";
 			google,usb-port-id = <1>;
 
 			#extcon-cells = <0>;
-		};
-
-		pdupdate {
-			compatible = "google,cros-ec-pd-update";
 		};
 	};
 };
@@ -1043,48 +967,22 @@ ap_i2c_audio: &i2c8 {
 
 &vopb {
 	status = "okay";
-	assigned-clocks = <&cru ACLK_VOP0>, <&cru HCLK_VOP0>, <&cru DCLK_VOP0>;
-	assigned-clock-rates = <400000000>, <200000000>, <100000000>;
 };
 
 &vopb_mmu {
 	status = "okay";
-	assigned-clocks = <&cru ACLK_VOP0>, <&cru HCLK_VOP0>, <&cru DCLK_VOP0>;
-	assigned-clock-rates = <400000000>, <200000000>, <100000000>;
 };
 
 &vopl {
 	status = "okay";
-	assigned-clocks = <&cru ACLK_VOP1>, <&cru HCLK_VOP1>, <&cru DCLK_VOP1>;
-	assigned-clock-rates = <400000000>, <200000000>, <100000000>;
 };
 
 &vopl_mmu {
 	status = "okay";
-	assigned-clocks = <&cru ACLK_VOP1>, <&cru HCLK_VOP1>, <&cru DCLK_VOP1>;
-	assigned-clock-rates = <400000000>, <200000000>, <100000000>;
 };
 
-&vpu {
-	status = "okay";
-};
-
-&vpu_mmu {
-	status = "okay";
-};
-
-&vdec {
-	status = "okay";
-};
-
-&vdec_mmu {
-	status = "okay";
-};
-
-#include "common/cros-ec-keyboard.dtsi"
-#include "common/cros-ec-sbs.dtsi"
-
-/* PINCTRL: always below everything else */
+#include <arm/cros-ec-keyboard.dtsi>
+#include <arm/cros-ec-sbs.dtsi>
 
 &pinctrl {
 	/*
@@ -1112,13 +1010,19 @@ ap_i2c_audio: &i2c8 {
 		drive-strength = <8>;
 	};
 
+	backlight-enable {
+		bl_en: bl-en {
+			rockchip,pins = <1 17 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
 	cros-ec {
 		ec_ap_int_l: ec-ap-int-l {
 			rockchip,pins = <RK_GPIO0 1 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 
-	discrete_regulators: discrete-regulators {
+	discrete-regulators {
 		pp1500_en: pp1500-en {
 			rockchip,pins = <RK_GPIO0 10 RK_FUNC_GPIO
 					 &pcfg_pull_none>;
@@ -1177,6 +1081,17 @@ ap_i2c_audio: &i2c8 {
 		};
 	};
 
+	pcie {
+		pcie_clkreqn_cpm: pci-clkreqn-cpm {
+			/*
+			 * Since our pcie doesn't support ClockPM(CPM), we want
+			 * to hack this as gpio, so the EP could be able to
+			 * de-assert it along and make ClockPM(CPM) work.
+			 */
+			rockchip,pins = <2 26 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
 	sdmmc {
 		/*
 		 * We run sdmmc at max speed; bump up drive strength.
@@ -1209,7 +1124,7 @@ ap_i2c_audio: &i2c8 {
 		 * hurt and dw_mmc will ignore it.  We make sure to disable
 		 * the pull though so we don't burn needless power.
 		 */
-		sdmmc_cd: sdmcc-cd {
+		sdmmc_cd: sdmmc-cd {
 			rockchip,pins =
 				<0 7 RK_FUNC_1 &pcfg_pull_none>;
 		};
@@ -1233,9 +1148,13 @@ ap_i2c_audio: &i2c8 {
 		};
 	};
 
-	tpm {
-		h1_int_od_l: h1-int-od-l {
-			rockchip,pins = <0 5 RK_FUNC_GPIO &pcfg_pull_up>;
+	touchscreen {
+		touch_int_l: touch-int-l {
+			rockchip,pins = <3 13 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+
+		touch_reset_l: touch-reset-l {
+			rockchip,pins = <4 26 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
@@ -1249,17 +1168,7 @@ ap_i2c_audio: &i2c8 {
 		};
 	};
 
-	touchscreen {
-		touch_int_l: touch-int-l {
-			rockchip,pins = <3 13 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-
-		touch_reset_l: touch-reset-l {
-			rockchip,pins = <4 26 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-	};
-
-	wifi: wifi {
+	wifi {
 		wifi_perst_l: wifi-perst-l {
 			rockchip,pins = <2 27 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
@@ -1268,19 +1177,9 @@ ap_i2c_audio: &i2c8 {
 			rockchip,pins = <1 11 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 
-		wlan_host_wake_l: wlan-host-wake-l {
-			rockchip,pins = <0 8 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-
 		bt_host_wake_l: bt-host-wake-l {
 			/* Kevin has an external pull up, but Gru does not */
 			rockchip,pins = <0 3 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
-
-	backlight-enable {
-		bl_en: bl-en {
-			rockchip,pins = <1 17 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
@@ -1289,20 +1188,4 @@ ap_i2c_audio: &i2c8 {
 			rockchip,pins = <1 18 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
-
-	pcie {
-		pcie_clkreqn_cpm: pci-clkreqn-cpm {
-			/*
-			 * Since our pcie doesn't support ClockPM(CPM), we want
-			 * to hack this as gpio, so the EP could be able to
-			 * de-assert it along and make ClockPM(CPM) work.
-			 */
-			rockchip,pins = <2 26 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-	};
 };
-
-/* DON'T PUT ANYTHING BELOW HERE.  PUT IT ABOVE PINCTRL */
-/* DON'T PUT ANYTHING BELOW HERE.  PUT IT ABOVE PINCTRL */
-/* DON'T PUT ANYTHING BELOW HERE.  PUT IT ABOVE PINCTRL */
-

@@ -19,9 +19,9 @@
 #include <linux/cdev.h>
 #include <linux/device.h>
 #include <linux/notifier.h>
-#include <linux/power_supply.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/mutex.h>
+#include <linux/power_supply.h>
 
 #define CROS_EC_DEV_NAME "cros_ec"
 #define CROS_EC_DEV_PD_NAME "cros_pd"
@@ -44,9 +44,6 @@
 #define EC_MAX_REQUEST_OVERHEAD		1
 #define EC_MAX_RESPONSE_OVERHEAD	32
 
-/* ec_command return value for non-success result from EC */
-#define EECRESULT 1000
-
 /*
  * Command interface between EC and AP, for LPC, I2C and SPI interfaces.
  */
@@ -57,9 +54,11 @@ enum {
 					EC_MSG_TX_TRAILER_BYTES,
 	EC_MSG_RX_PROTO_BYTES	= 3,
 
-	/* Max length of messages */
-	EC_MSG_BYTES		= EC_PROTO2_MAX_PARAM_SIZE +
+	/* Max length of messages for proto 2*/
+	EC_PROTO2_MSG_BYTES		= EC_PROTO2_MAX_PARAM_SIZE +
 					EC_MSG_TX_PROTO_BYTES,
+
+	EC_MAX_MSG_BYTES		= 64 * 1024,
 };
 
 /*
@@ -78,24 +77,6 @@ struct cros_ec_command {
 	uint32_t result;
 	uint8_t data[0];
 };
-
-/*
- * event_data is used by keyboard or event notifier:
- * event_data format:
- * If MKBP protocol is supported:
- * 0           1
- * +-----------+--------------------------------
- * | type      | payload
- * +-----------+--------------------------------
- * |HOST_EVENT | EVENT (32 bit)
- * |KEY_MATRIX | Keyboard keys pressed.
- * |SENSOR_FIFO| Sensors FIFO information.
- *
- * Otherwise:
- * 0           1
- * +-----------+--------------------------------
- * |Unused     | Keyboard keys pressed.
- */
 
 /**
  * struct cros_ec_device - Information about a ChromeOS EC device
@@ -133,11 +114,10 @@ struct cros_ec_command {
  *     should check msg.result for the EC's result code.
  * @pkt_xfer: send packet to EC and get response
  * @lock: one transaction at a time
+ * @mkbp_event_supported: true if this EC supports the MKBP event protocol.
  * @event_notifier: interrupt event notifier for transport devices.
  * @event_data: raw payload transferred with the MKBP event.
  * @event_size: size in bytes of the event data.
- * @last_event_time: exact time from the hard irq when we got notified of
- *     a new event.
  */
 struct cros_ec_device {
 
@@ -170,20 +150,29 @@ struct cros_ec_device {
 	struct mutex lock;
 	bool mkbp_event_supported;
 	struct blocking_notifier_head event_notifier;
-	struct ec_response_get_next_event_v1 event_data;
+
+	struct ec_response_get_next_event event_data;
 	int event_size;
 	u32 host_event_wake_mask;
-	s64 last_event_time;
 };
 
-/* struct cros_ec_dev_platform - ChromeOS EC platform information
+/**
+ * struct cros_ec_sensor_platform - ChromeOS EC sensor platform information
+ *
+ * @sensor_num: Id of the sensor, as reported by the EC.
+ */
+struct cros_ec_sensor_platform {
+	u8 sensor_num;
+};
+
+/* struct cros_ec_platform - ChromeOS EC platform information
  *
  * @ec_name: name of EC device (e.g. 'cros-ec', 'cros-pd', ...)
  * used in /dev/ and sysfs.
  * @cmd_offset: offset to apply for each command. Set when
  * registering a devicde behind another one.
  */
-struct cros_ec_dev_platform {
+struct cros_ec_platform {
 	const char *ec_name;
 	u16 cmd_offset;
 };
@@ -198,6 +187,7 @@ struct cros_ec_debugfs;
  * @ec_dev: cros_ec_device structure to talk to the physical device
  * @dev: pointer to the platform device
  * @debug_info: cros_ec_debugfs structure for debugging information
+ * @has_kb_wake_angle: true if at least 2 accelerometer are connected to the EC.
  * @cmd_offset: offset to apply for each command.
  */
 struct cros_ec_dev {
@@ -211,15 +201,7 @@ struct cros_ec_dev {
 	u32 features[2];
 };
 
-/* struct cros_ec_sensor_platform - ChromeOS EC sensor platform information
- *
- * On top of cros_ec_devicem information cros_ec_sensors needs.
- *
- * @sensor_num: Id of the sensor, as reported by the EC.
- */
-struct cros_ec_sensor_platform {
-	u8 sensor_num;
-};
+#define to_cros_ec_dev(dev)  container_of(dev, struct cros_ec_dev, class_dev)
 
 /**
  * cros_ec_suspend - Handle a suspend operation for the ChromeOS EC device
@@ -270,13 +252,10 @@ int cros_ec_check_result(struct cros_ec_device *ec_dev,
  * cros_ec_cmd_xfer - Send a command to the ChromeOS EC
  *
  * Call this to send a command to the ChromeOS EC.  This should be used
- * instead of calling the EC's cmd_xfer() callback directly. Note that
- * msg->result should be checked before assuming that the command ran
- * successfully on the EC.
+ * instead of calling the EC's cmd_xfer() callback directly.
  *
  * @ec_dev: EC device
  * @msg: Message to write
- * @return: Num. of bytes transferred on success, <0 on failure
  */
 int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 		     struct cros_ec_command *msg);
@@ -295,17 +274,6 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
  */
 int cros_ec_cmd_xfer_status(struct cros_ec_device *ec_dev,
 			    struct cros_ec_command *msg);
-
-/**
- * cros_ec_check_features - Test for the presence of EC features
- *
- * Call this function to test whether the ChromeOS EC supports a feature.
- *
- * @ec_dev: EC device
- * @msg: One of ec_feature_code values
- * @return: 1 if supported, if not
- */
-int cros_ec_check_features(struct cros_ec_dev *ec, int feature);
 
 /**
  * cros_ec_remove - Remove a ChromeOS EC
@@ -331,48 +299,43 @@ int cros_ec_register(struct cros_ec_device *ec_dev);
 /**
  * cros_ec_query_all -  Query the protocol version supported by the ChromeOS EC
  *
- * @ec_dev: Device to query
+ * @ec_dev: Device to register
  * @return 0 if ok, -ve on error
  */
 int cros_ec_query_all(struct cros_ec_device *ec_dev);
 
-/* sysfs stuff */
-extern struct attribute_group cros_ec_attr_group;
-extern struct attribute_group cros_ec_pd_attr_group;
-extern struct attribute_group cros_ec_lightbar_attr_group;
-extern struct attribute_group cros_ec_vbc_attr_group;
-extern struct attribute_group cros_usb_pd_charger_attr_group;
-extern struct attribute_group cros_ec_usb_attr_group;
-
 /**
- * cros_ec_get_next_event - Retrieve the EC event.
+ * cros_ec_get_next_event -  Fetch next event from the ChromeOS EC
  *
- * When MKBP is supported, when the EC raises an interrupt,
- * this function collects the first event to be processed by the host.
+ * @ec_dev: Device to fetch event from
+ * @wake_event: Pointer to a bool set to true upon return if the event might be
+ *              treated as a wake event. Ignored if null.
+ *
+ * Returns: 0 on success, Linux error number on failure
  */
-int cros_ec_get_next_event(struct cros_ec_device *ec_dev);
+int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event);
 
 /**
  * cros_ec_get_host_event - Return a mask of event set by the EC.
  *
- * Once cros_ec_get_next_event() has been called, if the event source is
- * a host event, this function returns the precise event that triggered
- * the interrupt.
+ * When MKBP is supported, when the EC raises an interrupt,
+ * We collect the events raised and call the functions in the ec notifier.
  *
  * This function is a helper to know which events are raised.
  */
-uint32_t cros_ec_get_host_event(struct cros_ec_device *ec_dev);
+u32 cros_ec_get_host_event(struct cros_ec_device *ec_dev);
 
-/**
- * cros_ec_get_time_ns - Return time in ns.
- *
- * This is the function used to record the time for last_event_time in struct
- * cros_ec_device during the hard irq.
- *
- * This function is probably implemented using ktime_get_boot_ns(), but it's
- * exposed here to make sure all cros_ec drivers use the same code path to get
- * the time.
- */
-s64 cros_ec_get_time_ns(void);
+/* sysfs stuff */
+extern struct attribute_group cros_ec_attr_group;
+extern struct attribute_group cros_ec_lightbar_attr_group;
+extern struct attribute_group cros_ec_vbc_attr_group;
+extern struct attribute_group cros_ec_pd_attr_group;
+extern struct attribute_group cros_usb_pd_charger_attr_group;
 
-#endif  /* __LINUX_MFD_CROS_EC_H */
+/* debugfs stuff */
+int cros_ec_debugfs_init(struct cros_ec_dev *ec);
+void cros_ec_debugfs_remove(struct cros_ec_dev *ec);
+void cros_ec_debugfs_suspend(struct cros_ec_dev *ec);
+void cros_ec_debugfs_resume(struct cros_ec_dev *ec);
+
+#endif /* __LINUX_MFD_CROS_EC_H */

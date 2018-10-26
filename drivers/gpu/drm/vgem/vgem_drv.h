@@ -35,10 +35,6 @@
 
 #include <uapi/drm/vgem_drm.h>
 
-#define DRM_VGEM_MODE_MAP_DUMB 0x00
-#define DRM_IOCTL_VGEM_MODE_MAP_DUMB DRM_IOWR(DRM_COMMAND_BASE + \
-		DRM_VGEM_MODE_MAP_DUMB, struct drm_mode_map_dumb)
-
 struct vgem_file {
 	struct idr fence_idr;
 	struct mutex fence_mutex;
@@ -47,26 +43,13 @@ struct vgem_file {
 #define to_vgem_bo(x) container_of(x, struct drm_vgem_gem_object, base)
 struct drm_vgem_gem_object {
 	struct drm_gem_object base;
+
 	struct page **pages;
+	unsigned int pages_pin_count;
+	struct mutex pages_lock;
+
+	struct sg_table *table;
 };
-
-/* vgem_drv.c */
-extern void vgem_gem_put_pages(struct drm_vgem_gem_object *obj);
-extern int vgem_gem_get_pages(struct drm_vgem_gem_object *obj);
-
-/* vgem_dma_buf.c */
-extern struct sg_table *vgem_gem_prime_get_sg_table(
-			struct drm_gem_object *gobj);
-extern int vgem_gem_prime_pin(struct drm_gem_object *gobj);
-extern void vgem_gem_prime_unpin(struct drm_gem_object *gobj);
-extern void *vgem_gem_prime_vmap(struct drm_gem_object *gobj);
-extern void vgem_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr);
-extern int vgem_gem_prime_mmap(struct drm_gem_object *gobj,
-			       struct vm_area_struct *vma);
-struct drm_gem_object *
-vgem_gem_prime_import_sg_table(struct drm_device *dev,
-			       struct dma_buf_attachment *attach,
-			       struct sg_table *sg);
 
 int vgem_fence_open(struct vgem_file *file);
 int vgem_fence_attach_ioctl(struct drm_device *dev,

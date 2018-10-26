@@ -18,35 +18,25 @@
  *
  */
 
+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+
+#include <linux/acpi.h>
 #include <linux/debugfs.h>
 #include <linux/delay.h>
-#include <linux/device.h>
-#include <linux/init.h>
 #include <linux/io.h>
+#include <linux/module.h>
 #include <linux/pci.h>
 #include <linux/uaccess.h>
 
 #include <asm/cpu_device_id.h>
 #include <asm/intel-family.h>
-#include <asm/pmc_core.h>
-#include <asm/msr.h>
 
 #include "intel_pmc_core.h"
 
+#define ICPU(model, data) \
+	{ X86_VENDOR_INTEL, 6, model, X86_FEATURE_MWAIT, (kernel_ulong_t)data }
+
 static struct pmc_dev pmc;
-
-/* PKGC MSRs are common across Intel Core cpus */
-static const struct pmc_bit_map msr_map[] = {
-	{"Package C2",			MSR_PKG_C2_RESIDENCY},
-	{"Package C3",			MSR_PKG_C3_RESIDENCY},
-	{"Package C6",			MSR_PKG_C6_RESIDENCY},
-	{"Package C7",			MSR_PKG_C7_RESIDENCY},
-	{"Package C8",			MSR_PKG_C8_RESIDENCY},
-	{"Package C9",			MSR_PKG_C9_RESIDENCY},
-	{"Package C10",			MSR_PKG_C10_RESIDENCY},
-	{},
-
-};
 
 static const struct pmc_bit_map spt_pll_map[] = {
 	{"MIPI PLL",			SPT_PMC_BIT_MPHY_CMN_LANE0},
@@ -120,41 +110,101 @@ static const struct pmc_bit_map spt_pfear_map[] = {
 	{},
 };
 
-static const struct pmc_bit_map spt_pm1_en_sts_map[] = {
-	{"Power-Button",		SPT_PMC_BIT_PWRBTN_STS},
-	{"RTC",				SPT_PMC_BIT_RTC_STS},
-	{"PCI-Express-Wake",		SPT_PMC_BIT_PCIEXP_WAKE_STS},
-	{},
-};
-
-static const struct pmc_bit_map spt_gpe0_sts_map[] = {
-	{"Hot-Plug",			BIT(1)},
-	{"Software-GPE",		BIT(2)},
-	{"TCO-SCI",			BIT(6)},
-	{"SMBus-Wake",			BIT(7)},
-	{"PCI-Express",			BIT(9)},
-	{"Battery-Low",			BIT(10)},
-	{"PME",				BIT(11)},
-	{"PME-Bus0",			BIT(13)},
-	{"GPIO-Tier2",			BIT(15)},
-	{"LAN_Wake#",			BIT(16)},
-	{"WADT",			BIT(18)},
-	{},
-};
-
 static const struct pmc_reg_map spt_reg_map = {
 	.pfear_sts = spt_pfear_map,
 	.mphy_sts = spt_mphy_map,
 	.pll_sts = spt_pll_map,
-	.msr_sts = msr_map,
-	.pm1_en_sts = spt_pm1_en_sts_map,
-	.gpe0_sts = spt_gpe0_sts_map,
+	.slp_s0_offset = SPT_PMC_SLP_S0_RES_COUNTER_OFFSET,
+	.ltr_ignore_offset = SPT_PMC_LTR_IGNORE_OFFSET,
+	.regmap_length = SPT_PMC_MMIO_REG_LEN,
+	.ppfear0_offset = SPT_PMC_XRAM_PPFEAR0A,
+	.ppfear_buckets = SPT_PPFEAR_NUM_ENTRIES,
+	.pm_cfg_offset = SPT_PMC_PM_CFG_OFFSET,
+	.pm_read_disable_bit = SPT_PMC_READ_DISABLE_BIT,
 };
 
-static const struct pci_device_id pmc_pci_ids[] = {
-	{ PCI_VDEVICE(INTEL, SPT_PMC_PCI_DEVICE_ID),
-					(kernel_ulong_t)&spt_reg_map },
-	{ 0, },
+/* Cannonlake: PGD PFET Enable Ack Status Register(s) bitmap */
+static const struct pmc_bit_map cnp_pfear_map[] = {
+	{"PMC",                 BIT(0)},
+	{"OPI-DMI",             BIT(1)},
+	{"SPI/eSPI",            BIT(2)},
+	{"XHCI",                BIT(3)},
+	{"SPA",                 BIT(4)},
+	{"SPB",                 BIT(5)},
+	{"SPC",                 BIT(6)},
+	{"GBE",                 BIT(7)},
+
+	{"SATA",                BIT(0)},
+	{"HDA_PGD0",            BIT(1)},
+	{"HDA_PGD1",            BIT(2)},
+	{"HDA_PGD2",            BIT(3)},
+	{"HDA_PGD3",            BIT(4)},
+	{"SPD",                 BIT(5)},
+	{"LPSS",                BIT(6)},
+	{"LPC",                 BIT(7)},
+
+	{"SMB",                 BIT(0)},
+	{"ISH",                 BIT(1)},
+	{"P2SB",                BIT(2)},
+	{"NPK_VNN",             BIT(3)},
+	{"SDX",                 BIT(4)},
+	{"SPE",                 BIT(5)},
+	{"Fuse",                BIT(6)},
+	{"Res_23",              BIT(7)},
+
+	{"CSME_FSC",            BIT(0)},
+	{"USB3_OTG",            BIT(1)},
+	{"EXI",                 BIT(2)},
+	{"CSE",                 BIT(3)},
+	{"csme_kvm",            BIT(4)},
+	{"csme_pmt",            BIT(5)},
+	{"csme_clink",          BIT(6)},
+	{"csme_ptio",           BIT(7)},
+
+	{"csme_usbr",           BIT(0)},
+	{"csme_susram",         BIT(1)},
+	{"csme_smt1",           BIT(2)},
+	{"CSME_SMT4",           BIT(3)},
+	{"csme_sms2",           BIT(4)},
+	{"csme_sms1",           BIT(5)},
+	{"csme_rtc",            BIT(6)},
+	{"csme_psf",            BIT(7)},
+
+	{"SBR0",                BIT(0)},
+	{"SBR1",                BIT(1)},
+	{"SBR2",                BIT(2)},
+	{"SBR3",                BIT(3)},
+	{"SBR4",                BIT(4)},
+	{"SBR5",                BIT(5)},
+	{"CSME_PECI",           BIT(6)},
+	{"PSF1",                BIT(7)},
+
+	{"PSF2",                BIT(0)},
+	{"PSF3",                BIT(1)},
+	{"PSF4",                BIT(2)},
+	{"CNVI",                BIT(3)},
+	{"UFS0",                BIT(4)},
+	{"EMMC",                BIT(5)},
+	{"Res_6",               BIT(6)},
+	{"SBR6",                BIT(7)},
+
+	{"SBR7",                BIT(0)},
+	{"NPK_AON",             BIT(1)},
+	{"HDA_PGD4",            BIT(2)},
+	{"HDA_PGD5",            BIT(3)},
+	{"HDA_PGD6",            BIT(4)},
+	{}
+};
+
+static const struct pmc_reg_map cnp_reg_map = {
+	.pfear_sts = cnp_pfear_map,
+	.slp_s0_offset = CNP_PMC_SLP_S0_RES_COUNTER_OFFSET,
+	.ltr_ignore_offset = CNP_PMC_LTR_IGNORE_OFFSET,
+	.regmap_length = CNP_PMC_MMIO_REG_LEN,
+	.ppfear0_offset = CNP_PMC_HOST_PPFEAR0A,
+	.ppfear_buckets = CNP_PPFEAR_NUM_ENTRIES,
+	.pm_cfg_offset = CNP_PMC_PM_CFG_OFFSET,
+	.pm_read_disable_bit = CNP_PMC_READ_DISABLE_BIT,
 };
 
 static inline u8 pmc_core_reg_read_byte(struct pmc_dev *pmcdev, int offset)
@@ -178,53 +228,13 @@ static inline u32 pmc_core_adjust_slp_s0_step(u32 value)
 	return value * SPT_PMC_SLP_S0_RES_COUNTER_STEP;
 }
 
-int intel_pkgc10_counter_read(u64 *data)
-{
-
-	if (!data)
-		return -EINVAL;
-
-	return rdmsrl_safe(MSR_PKG_C10_RESIDENCY, data);
-
-}
-EXPORT_SYMBOL_GPL(intel_pkgc10_counter_read);
-
-/**
- * intel_pmc_slp_s0_counter_read() - Read SLP_S0 residency.
- * @data: Out param that contains current SLP_S0 count.
- *
- * This API currently supports Intel Skylake SoC and Sunrise
- * Point Platform Controller Hub. Future platform support
- * should be added for platforms that support low power modes
- * beyond Package C10 state.
- *
- * SLP_S0_RESIDENCY counter counts in 100 us granularity per
- * step hence function populates the multiplied value in out
- * parameter @data.
- *
- * Return: an error code or 0 on success.
- */
-int intel_pmc_slp_s0_counter_read(u32 *data)
-{
-	struct pmc_dev *pmcdev = &pmc;
-	u32 value;
-
-	if (!pmcdev->has_slp_s0_res)
-		return -EACCES;
-
-	value = pmc_core_reg_read(pmcdev, SPT_PMC_SLP_S0_RES_COUNTER_OFFSET);
-	*data = pmc_core_adjust_slp_s0_step(value);
-
-	return 0;
-}
-EXPORT_SYMBOL_GPL(intel_pmc_slp_s0_counter_read);
-
 static int pmc_core_dev_state_get(void *data, u64 *val)
 {
 	struct pmc_dev *pmcdev = data;
+	const struct pmc_reg_map *map = pmcdev->map;
 	u32 value;
 
-	value = pmc_core_reg_read(pmcdev, SPT_PMC_SLP_S0_RES_COUNTER_OFFSET);
+	value = pmc_core_reg_read(pmcdev, map->slp_s0_offset);
 	*val = pmc_core_adjust_slp_s0_step(value);
 
 	return 0;
@@ -237,9 +247,8 @@ static int pmc_core_check_read_lock_bit(void)
 	struct pmc_dev *pmcdev = &pmc;
 	u32 value;
 
-	value = pmc_core_reg_read(pmcdev, SPT_PMC_PM_CFG_OFFSET);
-	return test_bit(SPT_PMC_READ_DISABLE_BIT,
-			(unsigned long *)&value);
+	value = pmc_core_reg_read(pmcdev, pmcdev->map->pm_cfg_offset);
+	return value & BIT(pmcdev->map->pm_read_disable_bit);
 }
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
@@ -251,36 +260,17 @@ static void pmc_core_display_map(struct seq_file *s, int index,
 		   pf_map[index].bit_mask & pf_reg ? "Off" : "On");
 }
 
-void pmc_core_ppfear_display(void)
-{
-	struct pmc_dev *pmcdev = &pmc;
-	const struct pmc_bit_map *map = pmcdev->map->pfear_sts;
-	u8 pf_regs[NUM_ENTRIES];
-	int index, iter;
-
-	iter = SPT_PMC_XRAM_PPFEAR0A;
-
-	for (index = 0; index < NUM_ENTRIES; index++, iter++)
-		pf_regs[index] = pmc_core_reg_read_byte(pmcdev, iter);
-
-	for (index = 0; map[index].name; index++) {
-		pr_warn("PCH IP: %-2d - %-32s\tState: %s\n",
-		   index, map[index].name,
-		   map[index].bit_mask & pf_regs[index / 8] ? "Off" : "On");
-	}
-}
-EXPORT_SYMBOL_GPL(pmc_core_ppfear_display);
-
 static int pmc_core_ppfear_sts_show(struct seq_file *s, void *unused)
 {
 	struct pmc_dev *pmcdev = s->private;
 	const struct pmc_bit_map *map = pmcdev->map->pfear_sts;
-	u8 pf_regs[NUM_ENTRIES];
+	u8 pf_regs[PPFEAR_MAX_NUM_ENTRIES];
 	int index, iter;
 
-	iter = SPT_PMC_XRAM_PPFEAR0A;
+	iter = pmcdev->map->ppfear0_offset;
 
-	for (index = 0; index < NUM_ENTRIES; index++, iter++)
+	for (index = 0; index < pmcdev->map->ppfear_buckets &&
+	     index < PPFEAR_MAX_NUM_ENTRIES; index++, iter++)
 		pf_regs[index] = pmc_core_reg_read_byte(pmcdev, iter);
 
 	for (index = 0; map[index].name; index++)
@@ -308,8 +298,7 @@ static int pmc_core_mtpmc_link_status(void)
 	u32 value;
 
 	value = pmc_core_reg_read(pmcdev, SPT_PMC_PM_STS_OFFSET);
-	return test_bit(SPT_PMC_MSG_FULL_STS_BIT,
-			(unsigned long *)&value);
+	return value & BIT(SPT_PMC_MSG_FULL_STS_BIT);
 }
 
 static int pmc_core_send_msg(u32 *addr_xram)
@@ -448,6 +437,7 @@ static ssize_t pmc_core_ltr_ignore_write(struct file *file, const char __user
 *userbuf, size_t count, loff_t *ppos)
 {
 	struct pmc_dev *pmcdev = &pmc;
+	const struct pmc_reg_map *map = pmcdev->map;
 	u32 val, buf_size, fd;
 	int err = 0;
 
@@ -464,9 +454,9 @@ static ssize_t pmc_core_ltr_ignore_write(struct file *file, const char __user
 		goto out_unlock;
 	}
 
-	fd = pmc_core_reg_read(pmcdev, SPT_PMC_LTR_IGNORE_OFFSET);
+	fd = pmc_core_reg_read(pmcdev, map->ltr_ignore_offset);
 	fd |= (1U << val);
-	pmc_core_reg_write(pmcdev, SPT_PMC_LTR_IGNORE_OFFSET, fd);
+	pmc_core_reg_write(pmcdev, map->ltr_ignore_offset, fd);
 
 out_unlock:
 	mutex_unlock(&pmcdev->lock);
@@ -491,124 +481,40 @@ static const struct file_operations pmc_core_ltr_ignore_ops = {
 	.release        = single_release,
 };
 
-static int pmc_core_pkgc_show(struct seq_file *s, void *unused)
-{
-	struct pmc_dev *pmcdev = s->private;
-	const struct pmc_bit_map *map = pmcdev->map->msr_sts;
-	u64 pcstate_count;
-	int index, err;
-
-	for (index = 0; map[index].name ; index++) {
-
-		err = rdmsrl_safe(map[index].bit_mask, &pcstate_count);
-		if (err) {
-			pr_debug("Failed to read %s residency MSR",
-							map[index].name);
-			return err;
-		}
-		seq_printf(s, "%s\t : 0x%llx\n", map[index].name,
-						pcstate_count);
-	}
-
-	return 0;
-}
-
-static int pmc_core_pkgc_open(struct inode *inode, struct file *file)
-{
-	return single_open(file, pmc_core_pkgc_show, inode->i_private);
-}
-
-static const struct file_operations pmc_core_pkgc_ops = {
-	.open           = pmc_core_pkgc_open,
-	.read           = seq_read,
-	.llseek         = seq_lseek,
-	.release        = single_release,
-};
-
-
 static void pmc_core_dbgfs_unregister(struct pmc_dev *pmcdev)
 {
 	debugfs_remove_recursive(pmcdev->dbgfs_dir);
 }
 
-static int pmc_core_wake_source_show(struct seq_file *s, void *unused)
-{
-	struct pmc_dev *pmcdev = s->private;
-
-	/* Pass the wake source string */
-	seq_printf(s, "%s\n", pmcdev->wake_source);
-	return 0;
-}
-
-static int pmc_core_wake_source_open(struct inode *inode, struct file *file)
-{
-	return single_open(file, pmc_core_wake_source_show, inode->i_private);
-}
-
-static const struct file_operations pmc_core_wake_source_ops = {
-	.open           = pmc_core_wake_source_open,
-	.read           = seq_read,
-	.llseek         = seq_lseek,
-	.release        = single_release,
-};
-
 static int pmc_core_dbgfs_register(struct pmc_dev *pmcdev)
 {
-	struct dentry *dir, *file;
+	struct dentry *dir;
 
 	dir = debugfs_create_dir("pmc_core", NULL);
-	if (IS_ERR_OR_NULL(dir))
+	if (!dir)
 		return -ENOMEM;
 
 	pmcdev->dbgfs_dir = dir;
-	file = debugfs_create_file("slp_s0_residency_usec", S_IFREG | S_IRUGO,
-				   dir, pmcdev, &pmc_core_dev_state);
-	if (!file)
-		goto err;
 
-	file = debugfs_create_file("pch_ip_power_gating_status",
-				   S_IFREG | S_IRUGO, dir, pmcdev,
-				   &pmc_core_ppfear_ops);
-	if (!file)
-		goto err;
+	debugfs_create_file("slp_s0_residency_usec", 0444, dir, pmcdev,
+			    &pmc_core_dev_state);
 
-	file = debugfs_create_file("mphy_core_lanes_power_gating_status",
-				   S_IFREG | S_IRUGO, dir, pmcdev,
-				   &pmc_core_mphy_pg_ops);
-	if (!file)
-		goto err;
+	debugfs_create_file("pch_ip_power_gating_status", 0444, dir, pmcdev,
+			    &pmc_core_ppfear_ops);
 
-	file = debugfs_create_file("pll_status",
-				   S_IFREG | S_IRUGO, dir, pmcdev,
-				   &pmc_core_pll_ops);
-	if (!file)
-		goto err;
+	debugfs_create_file("ltr_ignore", 0644, dir, pmcdev,
+			    &pmc_core_ltr_ignore_ops);
 
-	file = debugfs_create_file("ltr_ignore",
-				   S_IFREG | S_IRUGO, dir, pmcdev,
-				   &pmc_core_ltr_ignore_ops);
+	if (pmcdev->map->pll_sts)
+		debugfs_create_file("pll_status", 0444, dir, pmcdev,
+				    &pmc_core_pll_ops);
 
-	if (!file)
-		goto err;
-
-	file = debugfs_create_file("package_cstate_residency",
-				   S_IFREG | S_IRUGO, dir, pmcdev,
-				   &pmc_core_pkgc_ops);
-
-	if (!file)
-		goto err;
-
-	file = debugfs_create_file("last_wake_source",
-				   S_IFREG | S_IRUGO, dir, pmcdev,
-				   &pmc_core_wake_source_ops);
-
-	if (!file)
-		goto err;
+	if (pmcdev->map->mphy_sts)
+		debugfs_create_file("mphy_core_lanes_power_gating_status",
+				    0444, dir, pmcdev,
+				    &pmc_core_mphy_pg_ops);
 
 	return 0;
-err:
-	pmc_core_dbgfs_unregister(pmcdev);
-	return -ENODEV;
 }
 #else
 static inline int pmc_core_dbgfs_register(struct pmc_dev *pmcdev)
@@ -622,209 +528,76 @@ static inline void pmc_core_dbgfs_unregister(struct pmc_dev *pmcdev)
 #endif /* CONFIG_DEBUG_FS */
 
 static const struct x86_cpu_id intel_pmc_core_ids[] = {
-	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_SKYLAKE_MOBILE, X86_FEATURE_MWAIT,
-		(kernel_ulong_t)NULL},
-	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_SKYLAKE_DESKTOP, X86_FEATURE_MWAIT,
-		(kernel_ulong_t)NULL},
-	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_KABYLAKE_MOBILE, X86_FEATURE_MWAIT,
-		(kernel_ulong_t)NULL},
-	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_KABYLAKE_DESKTOP, X86_FEATURE_MWAIT,
-		(kernel_ulong_t)NULL},
+	ICPU(INTEL_FAM6_SKYLAKE_MOBILE, &spt_reg_map),
+	ICPU(INTEL_FAM6_SKYLAKE_DESKTOP, &spt_reg_map),
+	ICPU(INTEL_FAM6_KABYLAKE_MOBILE, &spt_reg_map),
+	ICPU(INTEL_FAM6_KABYLAKE_DESKTOP, &spt_reg_map),
+	ICPU(INTEL_FAM6_CANNONLAKE_MOBILE, &cnp_reg_map),
 	{}
 };
 
-static int pmc_core_probe(struct pci_dev *dev, const struct pci_device_id *id)
+MODULE_DEVICE_TABLE(x86cpu, intel_pmc_core_ids);
+
+static const struct pci_device_id pmc_pci_ids[] = {
+	{ PCI_VDEVICE(INTEL, SPT_PMC_PCI_DEVICE_ID), 0},
+	{ 0, },
+};
+
+static int __init pmc_core_probe(void)
 {
-	struct device *ptr_dev = &dev->dev;
 	struct pmc_dev *pmcdev = &pmc;
 	const struct x86_cpu_id *cpu_id;
-	const struct pmc_reg_map *map = (struct pmc_reg_map *)id->driver_data;
+	u64 slp_s0_addr;
 	int err;
 
 	cpu_id = x86_match_cpu(intel_pmc_core_ids);
-	if (!cpu_id) {
-		dev_dbg(&dev->dev, "PMC Core: cpuid mismatch.\n");
-		return -EINVAL;
-	}
+	if (!cpu_id)
+		return -ENODEV;
 
-	err = pcim_enable_device(dev);
-	if (err < 0) {
-		dev_dbg(&dev->dev, "PMC Core: failed to enable Power Management Controller.\n");
-		return err;
-	}
+	pmcdev->map = (struct pmc_reg_map *)cpu_id->driver_data;
 
-	err = pci_read_config_dword(dev,
-				    SPT_PMC_BASE_ADDR_OFFSET,
-				    &pmcdev->base_addr);
-	if (err < 0) {
-		dev_dbg(&dev->dev, "PMC Core: failed to read PCI config space.\n");
-		return err;
-	}
-	pmcdev->base_addr &= PMC_BASE_ADDR_MASK;
-	dev_dbg(&dev->dev, "PMC Core: PWRMBASE is %#x\n", pmcdev->base_addr);
+	/*
+	 * Coffeelake has CPU ID of Kabylake and Cannonlake PCH. So here
+	 * Sunrisepoint PCH regmap can't be used. Use Cannonlake PCH regmap
+	 * in this case.
+	 */
+	if (!pci_dev_present(pmc_pci_ids))
+		pmcdev->map = &cnp_reg_map;
 
-	pmcdev->regbase = devm_ioremap_nocache(ptr_dev,
-					      pmcdev->base_addr,
-					      SPT_PMC_MMIO_REG_LEN);
-	if (!pmcdev->regbase) {
-		dev_dbg(&dev->dev, "PMC Core: ioremap failed.\n");
+	if (lpit_read_residency_count_address(&slp_s0_addr))
+		pmcdev->base_addr = PMC_BASE_ADDR_DEFAULT;
+	else
+		pmcdev->base_addr = slp_s0_addr - pmcdev->map->slp_s0_offset;
+
+	pmcdev->regbase = ioremap(pmcdev->base_addr,
+				  pmcdev->map->regmap_length);
+	if (!pmcdev->regbase)
 		return -ENOMEM;
-	}
-
-	err = pci_read_config_dword(dev,
-				    SPT_PMC_IO_ADDR_OFFSET,
-				    &pmcdev->io_addr);
-	if (err) {
-		dev_dbg(&dev->dev, "PMC Core: failed to read PCI config space.\n");
-		return pcibios_err_to_errno(err);
-	}
-	pmcdev->io_addr &= PMC_IO_ADDR_MASK;
-	dev_dbg(&dev->dev, "PMC Core: PMC IO BASE is %#x\n", pmcdev->io_addr);
-
-	pmcdev->iobase = devm_ioport_map(ptr_dev,
-					      pmcdev->io_addr,
-					      SPT_PMC_IO_REG_LEN);
-	if (!pmcdev->iobase) {
-		dev_dbg(&dev->dev, "PMC Core: ioport remap failed.\n");
-		return -ENOMEM;
-	}
 
 	mutex_init(&pmcdev->lock);
 	pmcdev->pmc_xram_read_bit = pmc_core_check_read_lock_bit();
-	pmcdev->map = map;
 
 	err = pmc_core_dbgfs_register(pmcdev);
-	if (err < 0)
-		dev_warn(&dev->dev, "PMC Core: debugfs register failed.\n");
+	if (err < 0) {
+		pr_warn(" debugfs register failed.\n");
+		iounmap(pmcdev->regbase);
+		return err;
+	}
 
-	pmc.has_slp_s0_res = true;
-
+	pr_info(" initialized\n");
 	return 0;
 }
+module_init(pmc_core_probe)
 
-static void pmc_decode_wake_source(struct device *dev)
+static void __exit pmc_core_remove(void)
 {
 	struct pmc_dev *pmcdev = &pmc;
-	int index, reg_index, bit_index;
-	char *s = pmcdev->wake_source;
-	size_t rc, size = sizeof(pmcdev->wake_source) - 1;
-	const struct pmc_bit_map *map1 = pmcdev->map->pm1_en_sts;
-	const struct pmc_bit_map *map2 = pmcdev->map->gpe0_sts;
 
-	for (index = 0; map1[index].name; index++) {
-		if (map1[index].bit_mask & pmc.pm1_en_sts_val) {
-			rc = snprintf(s, size, "%s ", map1[index].name);
-			s += rc;
-			size -= rc;
-		}
-	}
-
-	/* Generic GPE0_STS[95:0] wake mapping */
-	for (reg_index = 0;
-	     reg_index < SPT_PMC_GPE0_127_96_REG_INDEX &&
-				pmc.gpe0_sts_val[reg_index];
-	     reg_index++) {
-		unsigned long data = pmc.gpe0_sts_val[reg_index];
-
-		for_each_set_bit(bit_index, &data, 32) {
-			rc = snprintf(s,
-				      size,
-				      "GPE0[%d] ",
-				      (reg_index * 32 + bit_index));
-			s += rc;
-			size -= rc;
-		}
-	}
-
-	/* GPE0_STS_127_96 has specific mapping */
-	for (index = 0; map2[index].name; index++) {
-		if (map2[index].bit_mask &
-		    pmc.gpe0_sts_val[SPT_PMC_GPE0_127_96_REG_INDEX]) {
-			rc = snprintf(s, size, "%s ", map2[index].name);
-			s += rc;
-			size -= rc;
-		}
-	}
-
-	/* Say "Unknown" if no wake_source is identified */
-	if (size == sizeof(pmcdev->wake_source) - 1)
-		snprintf(s, size, "Unknown");
-
-	/* Log the wake source */
-	dev_info(dev, "last_wake_source: %s\n", pmc.wake_source);
+	pmc_core_dbgfs_unregister(pmcdev);
+	mutex_destroy(&pmcdev->lock);
+	iounmap(pmcdev->regbase);
 }
+module_exit(pmc_core_remove)
 
-static void pmc_read_wake_source(void)
-{
-	int i;
-	struct pmc_dev *pmcdev = &pmc;
-	u32 gpe0_en[SPT_PMC_GPE0_REG_LEN];
-
-	/*
-	 * Qualify PM1_EN_STS wake status bits with enable bits
-	 * PM1_EN_STS[15:0] contains wake status bits
-	 * PM1_EN_STS[31:16] contains corresponding enable bits
-	 *
-	 * Exception: Power button cannot be disabled, check PWRBTN_STS
-	 * irrespective of the enable bit.
-	 */
-	pmc.pm1_en_sts_val = ioread32(pmcdev->iobase +
-					SPT_PMC_PM1_EN_STS_OFFSET);
-	pmc.pm1_en_sts_val &= (pmc.pm1_en_sts_val >> 16) |
-					SPT_PMC_BIT_PWRBTN_STS;
-
-	/*
-	 * Qualify GPE0_STS wake status bits with corresponding GPE0_EN
-	 * enable bits
-	 *
-	 * Exception: SMB_WAK (bit7) is always enabled for wake
-	 */
-	for (i = 0; i < SPT_PMC_GPE0_REG_LEN; i++)
-		gpe0_en[i] = ioread32(pmcdev->iobase + SPT_PMC_GPE0_EN_OFFSET +
-					4 * i);
-	gpe0_en[SPT_PMC_GPE0_127_96_REG_INDEX] |= SPT_PMC_BIT_SMB_WAKE_STS;
-
-	for (i = 0; i < SPT_PMC_GPE0_REG_LEN; i++) {
-		pmc.gpe0_sts_val[i] = ioread32(pmcdev->iobase +
-					SPT_PMC_GPE0_STS_OFFSET + 4 * i);
-		pmc.gpe0_sts_val[i] &= gpe0_en[i];
-	}
-}
-
-#ifdef CONFIG_PM_SLEEP
-static int pmc_suspend_noirq(struct device *dev)
-{
-	/* Do nothing */
-	return 0;
-}
-
-static int pmc_resume_noirq(struct device *dev)
-{
-	/*
-	 * Do nothing, but read the PM STS & GPE STS registers, decode
-	 * the wake source, and report via PMC debugfs
-	 */
-	pmc_read_wake_source();
-	pmc_decode_wake_source(dev);
-	return 0;
-}
-
-static const struct dev_pm_ops pmc_dev_pm_ops = {
-	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(pmc_suspend_noirq, pmc_resume_noirq)
-};
-
-#define PMC_DEV_PM_OPS		(&pmc_dev_pm_ops)
-#else
-#define PMC_DEV_PM_OPS		NULL
-#endif /* CONFIG_PM_SLEEP */
-
-static struct pci_driver intel_pmc_core_driver = {
-	.name = "intel_pmc_core",
-	.id_table = pmc_pci_ids,
-	.probe = pmc_core_probe,
-	.driver = {
-		.pm = PMC_DEV_PM_OPS,
-	},
-};
-
-builtin_pci_driver(intel_pmc_core_driver);
+MODULE_LICENSE("GPL v2");
+MODULE_DESCRIPTION("Intel PMC Core Driver");

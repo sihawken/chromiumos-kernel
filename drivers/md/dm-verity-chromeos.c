@@ -39,36 +39,34 @@
 
 static void chromeos_invalidate_kernel_endio(struct bio *bio)
 {
-	if (bio->bi_error) {
-		DMERR("%s: bio operation failed (error=0x%x)", __func__,
-		      bio->bi_error);
+	if (bio->bi_status)
 		chromeos_set_need_recovery();
-	}
 
 	complete(bio->bi_private);
 }
 
 static int chromeos_invalidate_kernel_submit(struct bio *bio,
 					     struct block_device *bdev,
-					     int rw, struct page *page)
+					     int flags, int op,
+					     struct page *page)
 {
 	DECLARE_COMPLETION_ONSTACK(wait);
 
 	bio->bi_private = &wait;
 	bio->bi_end_io = chromeos_invalidate_kernel_endio;
-	bio->bi_bdev = bdev;
+	bio_set_dev(bio, bdev);
 
 	bio->bi_iter.bi_sector = 0;
 	bio->bi_vcnt = 1;
 	bio->bi_iter.bi_idx = 0;
 	bio->bi_iter.bi_size = 512;
 	bio->bi_iter.bi_bvec_done = 0;
-	bio->bi_rw = rw;
+	bio_set_op_attrs(bio, op, flags);
 	bio->bi_io_vec[0].bv_page = page;
 	bio->bi_io_vec[0].bv_len = 512;
 	bio->bi_io_vec[0].bv_offset = 0;
 
-	submit_bio(rw, bio);
+	submit_bio(bio);
 	/* Wait up to 2 seconds for completion or fail. */
 	if (!wait_for_completion_timeout(&wait, msecs_to_jiffies(2000)))
 		return -1;
@@ -128,10 +126,6 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	struct page *page;
 	dev_t devt;
 	fmode_t dev_mode;
-	/* Ensure we do synchronous unblocked I/O. We may also need
-	 * sync_bdev() on completion, but it really shouldn't.
-	 */
-	int rw;
 
 	devt = get_boot_dev();
 	if (!devt) {
@@ -163,13 +157,8 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 		goto failed_to_alloc_page;
 	}
 
-	/*
-	 * Request read operation with REQ_FLUSH flag to ensure that the
-	 * cache of non-volatile storage device has been flushed before read is
-	 * started.
-	 */
-	rw = REQ_SYNC | REQ_NOIDLE | REQ_FLUSH;
-	if (chromeos_invalidate_kernel_submit(bio, bdev, rw, page)) {
+	if (chromeos_invalidate_kernel_submit(bio, bdev, RQF_SOFTBARRIER,
+					      REQ_OP_READ | REQ_SYNC, page)) {
 		ret = -1;
 		goto failed_to_submit_read;
 	}
@@ -192,7 +181,7 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	bdev = blkdev_get_by_dev(devt, dev_mode,
 				 chromeos_invalidate_kernel_bio);
 	if (IS_ERR(bdev)) {
-		DMERR("invalidate_kernel: could not open device for writing");
+		DMERR("invalidate_kernel: could not open device for reading");
 		dev_mode = 0;
 		ret = -1;
 		goto failed_to_write;
@@ -203,13 +192,8 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	 */
 	bio_reset(bio);
 
-	/*
-	 * Request write operation with REQ_FUA flag to ensure that I/O
-	 * completion for the write is signaled only after the data has been
-	 * committed to non-volatile storage.
-	 */
-	rw = REQ_WRITE | REQ_SYNC | REQ_NOIDLE | REQ_FUA;
-	if (chromeos_invalidate_kernel_submit(bio, bdev, rw, page)) {
+	if (chromeos_invalidate_kernel_submit(bio, bdev, RQF_SOFTBARRIER,
+					      REQ_OP_WRITE | REQ_SYNC, page)) {
 		ret = -1;
 		goto failed_to_submit_write;
 	}

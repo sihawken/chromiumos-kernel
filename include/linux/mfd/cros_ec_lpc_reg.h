@@ -1,7 +1,7 @@
 /*
  * cros_ec_lpc_reg - LPC access to the Chrome OS Embedded Controller
  *
- * Copyright (C) 2015 Google, Inc
+ * Copyright (C) 2016 Google, Inc
  *
  * This software is licensed under the terms of the GNU General Public
  * License version 2, as published by the Free Software Foundation, and
@@ -51,7 +51,7 @@ u8 cros_ec_lpc_write_bytes(unsigned int offset, unsigned int length, u8 *msg);
  */
 void cros_ec_lpc_reg_init(void);
 
-/*
+/**
  * cros_ec_lpc_reg_destroy
  *
  * Cleanup reg I/O.

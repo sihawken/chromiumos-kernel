@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0+
+// Driver to detect Tablet Mode for ChromeOS convertible.
+//
+// Author: Gwendal Grignou <gwendal@chromium.org>
 /*
  * chromeos_tbmc - Driver to detect Tablet Mode for ChromeOS convertible.
  *

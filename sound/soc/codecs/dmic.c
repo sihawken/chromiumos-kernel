@@ -29,41 +29,16 @@
 #include <sound/pcm.h>
 #include <sound/soc.h>
 #include <sound/soc-dapm.h>
-#include <linux/acpi.h>
 
 struct dmic {
 	struct gpio_desc *gpio_en;
-	/* Delay after dmic enable */
 	int wakeup_delay;
-	/* Delay after DMIC mode switch */
-	int modeswitch_delay_ms;
-};
-
-int dmic_daiops_trigger(struct snd_pcm_substream *substream,
-		int cmd, struct snd_soc_dai *dai)
-{
-	struct snd_soc_codec *codec = dai->codec;
-	struct dmic *dmic = snd_soc_codec_get_drvdata(codec);
-
-	switch (cmd) {
-	case SNDRV_PCM_TRIGGER_STOP:
-		if (dmic->modeswitch_delay_ms)
-			mdelay(dmic->modeswitch_delay_ms);
-
-		break;
-	}
-
-	return 0;
-}
-
-static const struct snd_soc_dai_ops dmic_dai_ops = {
-	.trigger	= dmic_daiops_trigger,
 };
 
 static int dmic_aif_event(struct snd_soc_dapm_widget *w,
 			  struct snd_kcontrol *kcontrol, int event) {
-	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
-	struct dmic *dmic = snd_soc_codec_get_drvdata(codec);
+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
+	struct dmic *dmic = snd_soc_component_get_drvdata(component);
 
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
@@ -93,28 +68,25 @@ static struct snd_soc_dai_driver dmic_dai = {
 			| SNDRV_PCM_FMTBIT_S24_LE
 			| SNDRV_PCM_FMTBIT_S16_LE,
 	},
-	.ops    = &dmic_dai_ops,
 };
 
-static int dmic_codec_probe(struct snd_soc_codec *codec)
+static int dmic_component_probe(struct snd_soc_component *component)
 {
 	struct dmic *dmic;
 
-	dmic = devm_kzalloc(codec->dev, sizeof(*dmic), GFP_KERNEL);
+	dmic = devm_kzalloc(component->dev, sizeof(*dmic), GFP_KERNEL);
 	if (!dmic)
 		return -ENOMEM;
 
-	dmic->gpio_en = devm_gpiod_get_optional(codec->dev,
+	dmic->gpio_en = devm_gpiod_get_optional(component->dev,
 						"dmicen", GPIOD_OUT_LOW);
 	if (IS_ERR(dmic->gpio_en))
 		return PTR_ERR(dmic->gpio_en);
 
-	device_property_read_u32(codec->dev, "wakeup-delay-ms",
+	device_property_read_u32(component->dev, "wakeup-delay-ms",
 				 &dmic->wakeup_delay);
-	device_property_read_u32(codec->dev, "modeswitch_delay_ms",
-				 &dmic->modeswitch_delay_ms);
 
-	snd_soc_codec_set_drvdata(codec, dmic);
+	snd_soc_component_set_drvdata(component, dmic);
 
 	return 0;
 }
@@ -130,12 +102,16 @@ static const struct snd_soc_dapm_route intercon[] = {
 	{"DMIC AIF", NULL, "DMic"},
 };
 
-static struct snd_soc_codec_driver soc_dmic = {
-	.probe = dmic_codec_probe,
-	.dapm_widgets = dmic_dapm_widgets,
-	.num_dapm_widgets = ARRAY_SIZE(dmic_dapm_widgets),
-	.dapm_routes = intercon,
-	.num_dapm_routes = ARRAY_SIZE(intercon),
+static const struct snd_soc_component_driver soc_dmic = {
+	.probe			= dmic_component_probe,
+	.dapm_widgets		= dmic_dapm_widgets,
+	.num_dapm_widgets	= ARRAY_SIZE(dmic_dapm_widgets),
+	.dapm_routes		= intercon,
+	.num_dapm_routes	= ARRAY_SIZE(intercon),
+	.idle_bias_on		= 1,
+	.use_pmdown_time	= 1,
+	.endianness		= 1,
+	.non_legacy_dai_naming	= 1,
 };
 
 static int dmic_dev_probe(struct platform_device *pdev)
@@ -162,43 +138,23 @@ static int dmic_dev_probe(struct platform_device *pdev)
 		}
 	}
 
-
-
-	return snd_soc_register_codec(&pdev->dev,
+	return devm_snd_soc_register_component(&pdev->dev,
 			&soc_dmic, dai_drv, 1);
-}
-
-static int dmic_dev_remove(struct platform_device *pdev)
-{
-	snd_soc_unregister_codec(&pdev->dev);
-	return 0;
 }
 
 MODULE_ALIAS("platform:dmic-codec");
 
-#ifdef CONFIG_OF
 static const struct of_device_id dmic_dev_match[] = {
 	{.compatible = "dmic-codec"},
 	{}
 };
-#endif
-
-#ifdef CONFIG_ACPI
-static const struct acpi_device_id dmic_acpi_match[] = {
-	{ "DMIC", 0 },
-	{},
-};
-MODULE_DEVICE_TABLE(acpi, dmic_acpi_match);
-#endif
 
 static struct platform_driver dmic_driver = {
 	.driver = {
 		.name = "dmic-codec",
 		.of_match_table = dmic_dev_match,
-		.acpi_match_table = ACPI_PTR(dmic_acpi_match),
 	},
 	.probe = dmic_dev_probe,
-	.remove = dmic_dev_remove,
 };
 
 module_platform_driver(dmic_driver);

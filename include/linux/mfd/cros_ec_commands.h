@@ -1,25 +1,27 @@
-/* Copyright (c) 2014 The Chromium OS Authors. All rights reserved.
- * Use of this source code is governed by a BSD-style license that can be
- * found in the LICENSE file.
- */
-
-/* Host communication command constants for Chrome EC */
-
-#ifndef __CROS_EC_EC_COMMANDS_H
-#define __CROS_EC_EC_COMMANDS_H
-
-#if !defined(__ACPI__) && !defined(__KERNEL__)
-#include <stdint.h>
-#endif
-
 /*
- * Include common.h for CONFIG_HOSTCMD_ALIGNED, if it's defined. This
- * generates more efficient code for accessing request/response structures on
- * ARM Cortex-M if the structures are guaranteed 32-bit aligned.
+ * Host communication command constants for ChromeOS EC
+ *
+ * Copyright (C) 2012 Google, Inc
+ *
+ * This software is licensed under the terms of the GNU General Public
+ * License version 2, as published by the Free Software Foundation, and
+ * may be copied, distributed, and modified under those terms.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * The ChromeOS EC multi function device is used to mux all the requests
+ * to the EC device for its multiple features: keyboard controller,
+ * battery charging and regulator control, firmware update.
+ *
+ * NOTE: This file is copied verbatim from the ChromeOS EC Open Source
+ * project in an attempt to make future updates easy to make.
  */
-#ifdef CHROMIUM_EC
-#include "common.h"
-#endif
+
+#ifndef __CROS_EC_COMMANDS_H
+#define __CROS_EC_COMMANDS_H
 
 /*
  * Current version of this protocol
@@ -84,14 +86,11 @@
 #define EC_MEMMAP_SWITCHES         0x30	/* 8 bits */
 /* Unused 0x31 - 0x33 */
 #define EC_MEMMAP_HOST_EVENTS      0x34 /* 64 bits */
-/* Battery values are all 32 bits, unless otherwise noted. */
+/* Battery values are all 32 bits */
 #define EC_MEMMAP_BATT_VOLT        0x40 /* Battery Present Voltage */
 #define EC_MEMMAP_BATT_RATE        0x44 /* Battery Present Rate */
 #define EC_MEMMAP_BATT_CAP         0x48 /* Battery Remaining Capacity */
-#define EC_MEMMAP_BATT_FLAG        0x4c /* Battery State, see below (8-bit) */
-#define EC_MEMMAP_BATT_COUNT       0x4d /* Battery Count (8-bit) */
-#define EC_MEMMAP_BATT_INDEX       0x4e /* Current Battery Data Index (8-bit) */
-/* Unused 0x4f */
+#define EC_MEMMAP_BATT_FLAG        0x4c /* Battery State, defined below */
 #define EC_MEMMAP_BATT_DCAP        0x50 /* Battery Design Capacity */
 #define EC_MEMMAP_BATT_DVLT        0x54 /* Battery Design Voltage */
 #define EC_MEMMAP_BATT_LFCC        0x58 /* Battery Last Full Charge Capacity */
@@ -166,8 +165,6 @@
 #define EC_BATT_FLAG_DISCHARGING  0x04
 #define EC_BATT_FLAG_CHARGING     0x08
 #define EC_BATT_FLAG_LEVEL_CRITICAL 0x10
-/* Set if some of the static/dynamic data is invalid (or outdated). */
-#define EC_BATT_FLAG_INVALID_DATA 0x20
 
 /* Switch flags at EC_MEMMAP_SWITCHES */
 #define EC_SWITCH_LID_OPEN               0x01
@@ -349,8 +346,6 @@
 #define EC_ACPI_MEM_DEVICE_FEATURES5 0x0f
 #define EC_ACPI_MEM_DEVICE_FEATURES6 0x10
 #define EC_ACPI_MEM_DEVICE_FEATURES7 0x11
-
-#define EC_ACPI_MEM_BATTERY_INDEX    0x12
 
 /*
  * ACPI addresses 0x20 - 0xff map to EC_MEMMAP offset 0x00 - 0xdf.  This data
@@ -1248,12 +1243,6 @@ enum ec_feature_code {
 	EC_FEATURE_UNIFIED_WAKE_MASKS = 32,
 	/* EC supports 64-bit host events */
 	EC_FEATURE_HOST_EVENT64 = 33,
-	/* EC runs code in RAM (not in place, a.k.a. XIP) */
-	EC_FEATURE_EXEC_IN_RAM = 34,
-	/* EC supports CEC commands */
-	EC_FEATURE_CEC = 35,
-	/* EC supports tight sensor timestamping. */
-	EC_FEATURE_MOTION_SENSE_TIGHT_TIMESTAMPS = 36,
 };
 
 #define EC_FEATURE_MASK_0(event_code) (1UL << (event_code % 32))
@@ -2281,9 +2270,6 @@ enum motionsensor_chip {
 	MOTIONSENSE_CHIP_OPT3001 = 10,
 	MOTIONSENSE_CHIP_BH1730 = 11,
 	MOTIONSENSE_CHIP_GPIO = 12,
-	MOTIONSENSE_CHIP_LIS2DH = 13,
-	MOTIONSENSE_CHIP_LSM6DSM = 14,
-	MOTIONSENSE_CHIP_MAX,
 };
 
 /* List of orientation positions */
@@ -3173,12 +3159,6 @@ enum ec_mkbp_event {
 	 */
 	EC_MKBP_EVENT_HOST_EVENT64 = 7,
 
-	/* Notify the AP that something happened on CEC */
-	EC_MKBP_EVENT_CEC_EVENT = 8,
-
-	/* Send an incoming CEC message to the AP */
-	EC_MKBP_EVENT_CEC_MESSAGE = 9,
-
 	/* Number of MKBP events */
 	EC_MKBP_EVENT_COUNT,
 };
@@ -3203,48 +3183,12 @@ union __ec_align_offset1 ec_response_get_next_data {
 	uint32_t fp_events;
 
 	uint32_t sysrq;
-
-	/* CEC events from enum mkbp_cec_event */
-	uint32_t cec_events;
-};
-
-union __ec_align_offset1 ec_response_get_next_data_v1 {
-	uint8_t key_matrix[16];
-
-	/* Unaligned */
-	uint32_t host_event;
-	uint64_t host_event64;
-
-	struct __ec_todo_unpacked {
-		/* For aligning the fifo_info */
-		uint8_t reserved[3];
-		struct ec_response_motion_sense_fifo_info info;
-	} sensor_fifo;
-
-	uint32_t buttons;
-
-	uint32_t switches;
-
-	uint32_t fp_events;
-
-	uint32_t sysrq;
-
-	/* CEC events from enum mkbp_cec_event */
-	uint32_t cec_events;
-
-	uint8_t cec_message[16];
 };
 
 struct __ec_align1 ec_response_get_next_event {
 	uint8_t event_type;
 	/* Followed by event data if any */
 	union ec_response_get_next_data data;
-};
-
-struct __ec_align1 ec_response_get_next_event_v1 {
-	uint8_t event_type;
-	/* Followed by event data if any */
-	union ec_response_get_next_data_v1 data;
 };
 
 /* Bit indices for buttons and switches.*/
@@ -3257,7 +3201,6 @@ struct __ec_align1 ec_response_get_next_event_v1 {
 /* Switches */
 #define EC_MKBP_LID_OPEN	0
 #define EC_MKBP_TABLET_MODE	1
-#define EC_MKBP_BASE_ATTACHED	2
 
 /* Run keyboard factory test scanning */
 #define EC_CMD_KEYBOARD_FACTORY_TEST 0x0068
@@ -3268,31 +3211,9 @@ struct __ec_align2 ec_response_keyboard_factory_test {
 
 /* Fingerprint events in 'fp_events' for EC_MKBP_EVENT_FINGERPRINT */
 #define EC_MKBP_FP_RAW_EVENT(fp_events) ((fp_events) & 0x00FFFFFF)
-#define EC_MKBP_FP_ERRCODE(fp_events)   ((fp_events) & 0x0000000F)
-#define EC_MKBP_FP_ENROLL_PROGRESS_OFFSET 4
-#define EC_MKBP_FP_ENROLL_PROGRESS(fpe) (((fpe) & 0x00000FF0) \
-					 >> EC_MKBP_FP_ENROLL_PROGRESS_OFFSET)
-#define EC_MKBP_FP_ENROLL               (1 << 27)
-#define EC_MKBP_FP_MATCH                (1 << 28)
 #define EC_MKBP_FP_FINGER_DOWN          (1 << 29)
 #define EC_MKBP_FP_FINGER_UP            (1 << 30)
 #define EC_MKBP_FP_IMAGE_READY          (1 << 31)
-/* code given by EC_MKBP_FP_ERRCODE() when EC_MKBP_FP_ENROLL is set */
-#define EC_MKBP_FP_ERR_ENROLL_OK               0
-#define EC_MKBP_FP_ERR_ENROLL_LOW_QUALITY      1
-#define EC_MKBP_FP_ERR_ENROLL_IMMOBILE         2
-#define EC_MKBP_FP_ERR_ENROLL_LOW_COVERAGE     3
-#define EC_MKBP_FP_ERR_ENROLL_INTERNAL         5
-/* Can be used to detect if image was usable for enrollment or not. */
-#define EC_MKBP_FP_ERR_ENROLL_PROBLEM_MASK     1
-/* code given by EC_MKBP_FP_ERRCODE() when EC_MKBP_FP_MATCH is set */
-#define EC_MKBP_FP_ERR_MATCH_NO                0
-#define EC_MKBP_FP_ERR_MATCH_NO_INTERNAL       6
-#define EC_MKBP_FP_ERR_MATCH_NO_LOW_QUALITY    2
-#define EC_MKBP_FP_ERR_MATCH_NO_LOW_COVERAGE   4
-#define EC_MKBP_FP_ERR_MATCH_YES               1
-#define EC_MKBP_FP_ERR_MATCH_YES_UPDATED       3
-#define EC_MKBP_FP_ERR_MATCH_YES_UPDATE_FAILED 5
 
 /*****************************************************************************/
 /* Temperature sensor commands */
@@ -4131,58 +4052,6 @@ struct __ec_align1 ec_response_i2c_passthru_protect {
 	uint8_t status;		/* Status flags (0: unlocked, 1: locked) */
 };
 
-
-/*****************************************************************************/
-/*
- *  HDMI CEC commands
- *
- * These commands are for sending and receiving message via HDMI CEC
- */
-
-#define MAX_CEC_MSG_LEN 16
-
-/* CEC message from the AP to be written on the CEC bus */
-#define EC_CMD_CEC_WRITE_MSG 0x00B8
-
-/* Message to write to the CEC bus */
-struct __ec_align1 ec_params_cec_write {
-	uint8_t msg[MAX_CEC_MSG_LEN];
-};
-
-/* Set various CEC parameters */
-#define EC_CMD_CEC_SET 0x00BA
-
-struct __ec_align1 ec_params_cec_set {
-	uint8_t cmd; /* enum cec_command */
-	uint8_t val;
-};
-
-/* Read various CEC parameters */
-#define EC_CMD_CEC_GET 0x00BB
-
-struct __ec_align1 ec_params_cec_get {
-	uint8_t cmd; /* enum cec_command */
-};
-
-struct __ec_align1 ec_response_cec_get {
-	uint8_t val;
-};
-
-enum cec_command {
-	/* CEC reading, writing and events enable */
-	CEC_CMD_ENABLE,
-	/* CEC logical address  */
-	CEC_CMD_LOGICAL_ADDRESS,
-};
-
-/* Events from CEC to AP */
-enum mkbp_cec_event {
-	/* Outgoing message was acknowledged by a follower */
-	EC_MKBP_CEC_SEND_OK			= 1 << 0,
-	/* Outgoing message was not acknowledged */
-	EC_MKBP_CEC_SEND_FAILED			= 1 << 1,
-};
-
 /*****************************************************************************/
 /* System commands */
 
@@ -4694,63 +4563,6 @@ struct __ec_align4 ec_params_rwsig_action {
 	uint32_t action;
 };
 
-/* Run verification on a slot */
-#define EC_CMD_EFS_VERIFY	0x011E
-
-struct __ec_align1 ec_params_efs_verify {
-	uint8_t region;		/* enum ec_flash_region */
-};
-
-/*
- * Retrieve info from Cros Board Info store. Response is based on the data
- * type. Integers return a uint32. Strings return a string, using the response
- * size to determine how big it is.
- */
-#define EC_CMD_GET_CROS_BOARD_INFO	0x011F
-/*
- * Write info into Cros Board Info on EEPROM. Write fails if the board has
- * hardware write-protect enabled.
- */
-#define EC_CMD_SET_CROS_BOARD_INFO	0x0120
-
-enum cbi_data_tag {
-	CBI_TAG_BOARD_VERSION = 0, /* uint16_t or uint8_t[] = {minor,major} */
-	CBI_TAG_OEM_ID = 1,        /* uint8_t */
-	CBI_TAG_SKU_ID = 2,        /* uint8_t */
-	CBI_TAG_COUNT,
-};
-
-/*
- * Flags to control read operation
- *
- * RELOAD:  Invalidate cache and read data from EEPROM. Useful to verify
- *          write was successful without reboot.
- */
-#define CBI_GET_RELOAD		(1 << 0)
-
-struct __ec_align4 ec_params_get_cbi {
-	uint32_t tag;		/* enum cbi_data_tag */
-	uint32_t flag;		/* CBI_GET_* */
-};
-
-/*
- * Flags to control write behavior.
- *
- * NO_SYNC: Makes EC update data in RAM but skip writing to EEPROM. It's
- *          useful when writing multiple fields in a row.
- * INIT:    Need to be set when creating a new CBI from scratch. All fields
- *          will be initialized to zero first.
- */
-#define CBI_SET_NO_SYNC		(1 << 0)
-#define CBI_SET_INIT		(1 << 1)
-
-struct __ec_align1 ec_params_set_cbi {
-	uint32_t tag;		/* enum cbi_data_tag */
-	uint32_t flag;		/* CBI_SET_* */
-	uint32_t size;		/* Data size */
-	uint8_t data[];		/* For string and raw data */
-};
-
 /*****************************************************************************/
 /* The command range 0x200-0x2FF is reserved for Rotor. */
 
@@ -4802,54 +4614,23 @@ struct __ec_align2 ec_params_fp_sensor_config {
 #define FP_MODE_FINGER_UP     (1<<2)
 /* Capture the current finger image */
 #define FP_MODE_CAPTURE       (1<<3)
-/* Capture types defined in bits [30..28] */
-#define FP_MODE_CAPTURE_TYPE_SHIFT 28
-#define FP_MODE_CAPTURE_TYPE_MASK  0x7
-/* Full blown vendor-defined capture (produces 'frame_size' bytes) */
-#define FP_CAPTURE_VENDOR_FORMAT 0
-/* Simple raw image capture (produces width x height x bpp bits) */
-#define FP_CAPTURE_SIMPLE_IMAGE  1
-/* Self test pattern (e.g. checkerboard) */
-#define FP_CAPTURE_PATTERN0      2
-/* Self test pattern (e.g. inverted checkerboard) */
-#define FP_CAPTURE_PATTERN1      3
-/* Capture for Quality test with fixed contrast */
-#define FP_CAPTURE_QUALITY_TEST  4
-/* Extracts the capture type from the sensor 'mode' word */
-#define FP_CAPTURE_TYPE(mode) (((mode) >> FP_MODE_CAPTURE_TYPE_SHIFT) \
-					& FP_MODE_CAPTURE_TYPE_MASK)
-/* Finger enrollment session on-going */
-#define FP_MODE_ENROLL_SESSION (1<<4)
-/* Enroll the current finger image */
-#define FP_MODE_ENROLL_IMAGE   (1<<5)
-/* Try to match the current finger image */
-#define FP_MODE_MATCH          (1<<6)
 /* special value: don't change anything just read back current mode */
-#define FP_MODE_DONT_CHANGE    (1<<31)
+#define FP_MODE_DONT_CHANGE   (1<<31)
 
 struct __ec_align4 ec_params_fp_mode {
 	uint32_t mode; /* as defined by FP_MODE_ constants */
+	/* TBD */
 };
 
 struct __ec_align4 ec_response_fp_mode {
 	uint32_t mode; /* as defined by FP_MODE_ constants */
+	/* TBD */
 };
 
 /* Retrieve Fingerprint sensor information */
 #define EC_CMD_FP_INFO 0x0403
 
-/* Number of dead pixels detected on the last maintenance */
-#define FP_ERROR_DEAD_PIXELS(errors) ((errors) & 0x3FF)
-/* No interrupt from the sensor */
-#define FP_ERROR_NO_IRQ    (1 << 12)
-/* SPI communication error */
-#define FP_ERROR_SPI_COMM  (1 << 13)
-/* Invalid sensor Hardware ID */
-#define FP_ERROR_BAD_HWID  (1 << 14)
-/* Sensor initialization failed */
-#define FP_ERROR_INIT_FAIL (1 << 15)
-
-struct __ec_align4 ec_response_fp_info_v0 {
+struct __ec_align2 ec_response_fp_info {
 	/* Sensor identification */
 	uint32_t vendor_id;
 	uint32_t product_id;
@@ -4861,74 +4642,14 @@ struct __ec_align4 ec_response_fp_info_v0 {
 	uint16_t width;
 	uint16_t height;
 	uint16_t bpp;
-	uint16_t errors; /* see FP_ERROR_ flags above */
 };
 
-struct __ec_align4 ec_response_fp_info {
-	/* Sensor identification */
-	uint32_t vendor_id;
-	uint32_t product_id;
-	uint32_t model_id;
-	uint32_t version;
-	/* Image frame characteristics */
-	uint32_t frame_size;
-	uint32_t pixel_format; /* using V4L2_PIX_FMT_ */
-	uint16_t width;
-	uint16_t height;
-	uint16_t bpp;
-	uint16_t errors; /* see FP_ERROR_ flags above */
-	/* Template/finger current information */
-	uint32_t template_size;  /* max template size in bytes */
-	uint16_t template_max;   /* maximum number of fingers/templates */
-	uint16_t template_valid; /* number of valid fingers/templates */
-	uint32_t template_dirty; /* bitmap of templates with MCU side changes */
-};
-
-/* Get the last captured finger frame or a template content */
+/* Get the last captured finger frame: TODO: will be AES-encrypted */
 #define EC_CMD_FP_FRAME 0x0404
 
-/* constants defining the 'offset' field which also contains the frame index */
-#define FP_FRAME_INDEX_SHIFT       28
-#define FP_FRAME_INDEX_RAW_IMAGE    0
-#define FP_FRAME_TEMPLATE_INDEX(offset) ((offset) >> FP_FRAME_INDEX_SHIFT)
-#define FP_FRAME_OFFSET_MASK       0x0FFFFFFF
-
 struct __ec_align4 ec_params_fp_frame {
-	/*
-	 * The offset contains the template index or FP_FRAME_INDEX_RAW_IMAGE
-	 * in the high nibble, and the real offset within the frame in
-	 * FP_FRAME_OFFSET_MASK.
-	 */
 	uint32_t offset;
 	uint32_t size;
-};
-
-/* Load a template into the MCU */
-#define EC_CMD_FP_TEMPLATE 0x0405
-
-/* Flag in the 'size' field indicating that the full template has been sent */
-#define FP_TEMPLATE_COMMIT 0x80000000
-
-struct __ec_align4 ec_params_fp_template {
-	uint32_t offset;
-	uint32_t size;
-	uint8_t data[];
-};
-
-/* Clear the current fingerprint user context and set a new one */
-#define EC_CMD_FP_CONTEXT 0x0406
-
-#define FP_CONTEXT_USERID_WORDS (32 / sizeof(uint32_t))
-#define FP_CONTEXT_NONCE_WORDS (32 / sizeof(uint32_t))
-
-struct __ec_align4 ec_params_fp_context {
-	uint32_t userid[FP_CONTEXT_USERID_WORDS];
-	/* TODO(b/73337313) mostly a placeholder, details to be implemented */
-	uint32_t nonce[FP_CONTEXT_NONCE_WORDS];
-};
-
-struct __ec_align4 ec_response_fp_context {
-	uint32_t nonce[FP_CONTEXT_NONCE_WORDS];
 };
 
 /*****************************************************************************/
@@ -4998,7 +4719,7 @@ struct __ec_align2 ec_response_battery_dynamic_info {
 	int16_t actual_current; /* Battery current (mA); negative=discharging */
 	int16_t remaining_capacity; /* Remaining capacity (mAh) */
 	int16_t full_capacity; /* Capacity (mAh, might change occasionally) */
-	int16_t flags; /* Flags, see EC_BATT_FLAG_* */
+	int16_t flags; /* Flags, see BATT_FLAG_* in battery.h */
 	int16_t desired_voltage; /* Charging voltage desired by battery (mV) */
 	int16_t desired_current; /* Charging current desired by battery (mA) */
 };
@@ -5099,4 +4820,4 @@ struct __ec_align_size1 ec_params_charger_control {
 
 #endif  /* !__ACPI__ */
 
-#endif  /* __CROS_EC_EC_COMMANDS_H */
+#endif  /* __CROS_EC_COMMANDS_H */

@@ -1,7 +1,7 @@
 /*
  * cros_ec_lpc_reg - LPC access to the Chrome OS Embedded Controller
  *
- * Copyright (C) 2015 Google, Inc
+ * Copyright (C) 2016 Google, Inc
  *
  * This software is licensed under the terms of the GNU General Public
  * License version 2, as published by the Free Software Foundation, and
@@ -55,6 +55,7 @@ static u8 lpc_write_bytes(unsigned int offset, unsigned int length, u8 *msg)
 }
 
 #ifdef CONFIG_CROS_EC_LPC_MEC
+
 u8 cros_ec_lpc_read_bytes(unsigned int offset, unsigned int length, u8 *dest)
 {
 	if (length == 0)
@@ -63,13 +64,17 @@ u8 cros_ec_lpc_read_bytes(unsigned int offset, unsigned int length, u8 *dest)
 	/* Access desired range through EMI interface */
 	if (offset >= MEC_EMI_RANGE_START && offset <= MEC_EMI_RANGE_END) {
 		/* Ensure we don't straddle EMI region */
-		BUG_ON(offset + length - 1 > MEC_EMI_RANGE_END);
-		return cros_ec_lpc_io_bytes_mec(
-			MEC_IO_READ, offset, length, dest);
+		if (WARN_ON(offset + length - 1 > MEC_EMI_RANGE_END))
+			return 0;
+
+		return cros_ec_lpc_io_bytes_mec(MEC_IO_READ, offset, length,
+						dest);
 	}
 
-	BUG_ON(offset + length > MEC_EMI_RANGE_START &&
-	       offset < MEC_EMI_RANGE_START);
+	if (WARN_ON(offset + length > MEC_EMI_RANGE_START &&
+		    offset < MEC_EMI_RANGE_START))
+		return 0;
+
 	return lpc_read_bytes(offset, length, dest);
 }
 
@@ -81,13 +86,17 @@ u8 cros_ec_lpc_write_bytes(unsigned int offset, unsigned int length, u8 *msg)
 	/* Access desired range through EMI interface */
 	if (offset >= MEC_EMI_RANGE_START && offset <= MEC_EMI_RANGE_END) {
 		/* Ensure we don't straddle EMI region */
-		BUG_ON(offset + length - 1 > MEC_EMI_RANGE_END);
-		return cros_ec_lpc_io_bytes_mec(
-			MEC_IO_WRITE, offset, length, msg);
+		if (WARN_ON(offset + length - 1 > MEC_EMI_RANGE_END))
+			return 0;
+
+		return cros_ec_lpc_io_bytes_mec(MEC_IO_WRITE, offset, length,
+						msg);
 	}
 
-	BUG_ON(offset + length > MEC_EMI_RANGE_START &&
-	       offset < MEC_EMI_RANGE_START);
+	if (WARN_ON(offset + length > MEC_EMI_RANGE_START &&
+		    offset < MEC_EMI_RANGE_START))
+		return 0;
+
 	return lpc_write_bytes(offset, length, msg);
 }
 
@@ -102,6 +111,7 @@ void cros_ec_lpc_reg_destroy(void)
 }
 
 #else /* CONFIG_CROS_EC_LPC_MEC */
+
 u8 cros_ec_lpc_read_bytes(unsigned int offset, unsigned int length, u8 *dest)
 {
 	return lpc_read_bytes(offset, length, dest);
@@ -119,4 +129,5 @@ void cros_ec_lpc_reg_init(void)
 void cros_ec_lpc_reg_destroy(void)
 {
 }
+
 #endif /* CONFIG_CROS_EC_LPC_MEC */

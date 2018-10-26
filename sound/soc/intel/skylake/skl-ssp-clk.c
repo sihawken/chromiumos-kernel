@@ -1,23 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0
+// Copyright(c) 2015-17 Intel Corporation
+
 /*
  *  skl-ssp-clk.c - ASoC skylake ssp clock driver
- *
- *  Copyright (C) 2017 Intel Corp
- *  Author: Jaikrishna Nemallapudi <jaikrishnax.nemallapudi@intel.com>
- *  Author: Subhransu S. Prusty <subhransu.s.prusty@intel.com>
- *
- *  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- *
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; version 2 of the License.
- *
- *  This program is distributed in the hope that it will be useful, but
- *  WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- *  General Public License for more details.
- *
- * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- *
  */
 
 #include <linux/kernel.h>
@@ -215,18 +200,12 @@ static int skl_clk_prepare(struct clk_hw *hw)
 {
 	struct skl_clk *clkdev = to_skl_clk(hw);
 
-	if (!clkdev)
-		return -ENODEV;
-
 	return skl_clk_change_status(clkdev, true);
 }
 
 static void skl_clk_unprepare(struct clk_hw *hw)
 {
 	struct skl_clk *clkdev = to_skl_clk(hw);
-
-	if (!clkdev)
-		return;
 
 	skl_clk_change_status(clkdev, false);
 }
@@ -237,9 +216,6 @@ static int skl_clk_set_rate(struct clk_hw *hw, unsigned long rate,
 	struct skl_clk *clkdev = to_skl_clk(hw);
 	struct skl_clk_rate_cfg_table *rcfg;
 	int clk_type;
-
-	if (!clkdev)
-		return -ENODEV;
 
 	if (!rate)
 		return -EINVAL;
@@ -263,33 +239,16 @@ static unsigned long skl_clk_recalc_rate(struct clk_hw *hw,
 				unsigned long parent_rate)
 {
 	struct skl_clk *clkdev = to_skl_clk(hw);
-	struct skl_clk_rate_cfg_table *rcfg;
-	int clk_type;
-
-	if (!clkdev)
-		return 0;
 
 	if (clkdev->rate)
 		return clkdev->rate;
 
-	rcfg = skl_get_rate_cfg(clkdev->pdata->ssp_clks[clkdev->id].rate_cfg,
-					parent_rate);
-	if (!rcfg)
-		return 0;
-
-	clk_type = skl_get_clk_type(clkdev->id);
-	if (clk_type < 0)
-		return 0;
-
-	skl_fill_clk_ipc(rcfg, clk_type);
-	clkdev->rate = rcfg->rate;
-
-	return clkdev->rate;
+	return 0;
 }
 
 /* Not supported by clk driver. Implemented to satisfy clk fw */
-long skl_clk_round_rate(struct clk_hw *hw, unsigned long rate,
-				unsigned long *parent_rate)
+static long skl_clk_round_rate(struct clk_hw *hw, unsigned long rate,
+			       unsigned long *parent_rate)
 {
 	return rate;
 }
@@ -369,7 +328,7 @@ static struct skl_clk *register_skl_clk(struct device *dev,
 
 	init.name = clk->name;
 	init.ops = &skl_clk_ops;
-	init.flags = 0;
+	init.flags = CLK_SET_RATE_GATE;
 	init.parent_names = &clk->parent_name;
 	init.num_parents = 1;
 	clkdev->hw.init = &init;

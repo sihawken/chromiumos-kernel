@@ -31,12 +31,12 @@ static const char *dma_fence_array_get_timeline_name(struct dma_fence *fence)
 	return "unbound";
 }
 
-static void fence_array_signal_worker(struct work_struct *work)
+static void irq_dma_fence_array_work(struct irq_work *wrk)
 {
-	struct dma_fence_array *array =
-		container_of(work, struct dma_fence_array, signal_work);
+	struct dma_fence_array *array = container_of(wrk, typeof(*array), work);
 
 	dma_fence_signal(&array->base);
+	dma_fence_put(&array->base);
 }
 
 static void dma_fence_array_cb_func(struct dma_fence *f,
@@ -47,8 +47,9 @@ static void dma_fence_array_cb_func(struct dma_fence *f,
 	struct dma_fence_array *array = array_cb->array;
 
 	if (atomic_dec_and_test(&array->num_pending))
-		schedule_work(&array->signal_work);
-	dma_fence_put(&array->base);
+		irq_work_queue(&array->work);
+	else
+		dma_fence_put(&array->base);
 }
 
 static bool dma_fence_array_enable_signaling(struct dma_fence *fence)
@@ -86,25 +87,16 @@ static bool dma_fence_array_signaled(struct dma_fence *fence)
 	return atomic_read(&array->num_pending) <= 0;
 }
 
-static void fence_array_release_worker(struct work_struct *work)
+static void dma_fence_array_release(struct dma_fence *fence)
 {
-	struct dma_fence_array *array =
-		container_of(work, struct dma_fence_array, release_work);
+	struct dma_fence_array *array = to_dma_fence_array(fence);
 	unsigned i;
-
-	flush_work(&array->signal_work);
 
 	for (i = 0; i < array->num_fences; ++i)
 		dma_fence_put(array->fences[i]);
 
 	kfree(array->fences);
-	dma_fence_free(&array->base);
-}
-
-static void dma_fence_array_release(struct dma_fence *fence)
-{
-	struct dma_fence_array *array = to_dma_fence_array(fence);
-	schedule_work(&array->release_work);
+	dma_fence_free(fence);
 }
 
 const struct dma_fence_ops dma_fence_array_ops = {
@@ -112,7 +104,6 @@ const struct dma_fence_ops dma_fence_array_ops = {
 	.get_timeline_name = dma_fence_array_get_timeline_name,
 	.enable_signaling = dma_fence_array_enable_signaling,
 	.signaled = dma_fence_array_signaled,
-	.wait = dma_fence_default_wait,
 	.release = dma_fence_array_release,
 };
 EXPORT_SYMBOL(dma_fence_array_ops);
@@ -150,11 +141,10 @@ struct dma_fence_array *dma_fence_array_create(int num_fences,
 	if (!array)
 		return NULL;
 
-	INIT_WORK(&array->signal_work, fence_array_signal_worker);
-	INIT_WORK(&array->release_work, fence_array_release_worker);
 	spin_lock_init(&array->lock);
 	dma_fence_init(&array->base, &dma_fence_array_ops, &array->lock,
 		       context, seqno);
+	init_irq_work(&array->work, irq_dma_fence_array_work);
 
 	array->num_fences = num_fences;
 	atomic_set(&array->num_pending, signal_on_any ? 1 : num_fences);

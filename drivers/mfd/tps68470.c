@@ -17,7 +17,6 @@
 #include <linux/init.h>
 #include <linux/mfd/core.h>
 #include <linux/mfd/tps68470.h>
-#include <linux/module.h>
 #include <linux/regmap.h>
 
 static const struct mfd_cell tps68470s[] = {

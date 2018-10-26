@@ -1,7 +1,7 @@
 /*
  * cros_ec_sensors_core - Common function for Chrome OS EC sensor driver.
  *
- * Copyright (C) 2015 Google, Inc
+ * Copyright (C) 2016 Google, Inc
  *
  * This software is licensed under the terms of the GNU General Public
  * License version 2, as published by the Free Software Foundation, and
@@ -11,10 +11,6 @@
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
- * This driver uses the cros-ec interface to communicate with the Chrome OS
- * EC about accelerometer data. Accelerometer access is presented through
- * iio sysfs.
  */
 
 #include <linux/delay.h>
@@ -53,11 +49,8 @@ static void get_default_min_max_freq_and_fifo_size(enum motionsensor_type type,
 
 	switch (type) {
 	case MOTIONSENSE_TYPE_ACCEL:
-		*min_freq = 12500;
-		*max_freq = 100000;
-		break;
 	case MOTIONSENSE_TYPE_GYRO:
-		*min_freq = 25000;
+		*min_freq = 12500;
 		*max_freq = 100000;
 		break;
 	case MOTIONSENSE_TYPE_MAG:
@@ -90,9 +83,8 @@ static void get_default_min_max_freq_and_fifo_size(enum motionsensor_type type,
 	}
 }
 
-static int cros_ec_get_host_cmd_version_mask(
-				struct cros_ec_dev *ec,
-				u16 cmd, u32 *mask)
+static int cros_ec_get_host_cmd_version_mask(struct cros_ec_device *ec_dev,
+					     u16 cmd_offset, u16 cmd, u32 *mask)
 {
 	struct {
 		struct cros_ec_command msg;
@@ -108,11 +100,11 @@ static int cros_ec_get_host_cmd_version_mask(
 
 	memset(&buf, 0, sizeof(buf));
 	msg->version = 0;
-	msg->command = EC_CMD_GET_CMD_VERSIONS + ec->cmd_offset;
+	msg->command = EC_CMD_GET_CMD_VERSIONS + cmd_offset;
 	msg->insize = sizeof(*resp);
 	msg->outsize = sizeof(*params);
 	params->cmd = cmd;
-	ret = cros_ec_cmd_xfer_status(ec->ec_dev, msg);
+	ret = cros_ec_cmd_xfer_status(ec_dev, msg);
 	if (ret >= 0) {
 		if (msg->result == EC_RES_SUCCESS)
 			*mask = resp->version_mask;
@@ -122,16 +114,6 @@ static int cros_ec_get_host_cmd_version_mask(
 	return ret;
 }
 
-/*
- * cros_ec_sensors_core_init
- *
- * Initialize core sensor strucure, fill the response are
- * with the return of Sensor info.
- *
- * @pdev plarform device created for the sensors
- * @indio_dev iio device structure of the device
- * @physical_device True if the device refers to a physical device.
- */
 int cros_ec_sensors_core_init(struct platform_device *pdev,
 			      struct iio_dev *indio_dev,
 			      bool physical_device)
@@ -147,11 +129,9 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 
 	state->ec = ec->ec_dev;
 	state->indio_dev = indio_dev;
-	state->msg = devm_kzalloc(dev,
-				  max_t(u16,
-					sizeof(struct ec_params_motion_sense),
-					state->ec->max_response),
-				  GFP_KERNEL);
+	state->msg = devm_kzalloc(&pdev->dev,
+				max((u16)sizeof(struct ec_params_motion_sense),
+				state->ec->max_response), GFP_KERNEL);
 	if (!state->msg)
 		return -ENOMEM;
 
@@ -160,7 +140,8 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 	mutex_init(&state->cmd_lock);
 
 	/* determine what version of MOTIONSENSE CMD EC has */
-	ret = cros_ec_get_host_cmd_version_mask(ec,
+	ret = cros_ec_get_host_cmd_version_mask(state->ec,
+						ec->cmd_offset,
 						EC_CMD_MOTION_SENSE_CMD,
 						&ver_mask);
 	if (ret < 0 || ver_mask == 0) {
@@ -173,7 +154,7 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 	state->msg->command = EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset;
 	state->msg->outsize = sizeof(struct ec_params_motion_sense);
 
-	indio_dev->dev.parent = dev;
+	indio_dev->dev.parent = &pdev->dev;
 	indio_dev->name = pdev->name;
 
 	if (physical_device) {
@@ -202,20 +183,11 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 				state->resp->info_3.fifo_max_event_count;
 		}
 	}
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(cros_ec_sensors_core_init);
 
-/*
- * cros_ec_motion_send_host_cmd - send motion sense host command
- *
- * @state: Pointer to state information for device.
- * @opt_length: If known, parameter to limit the size of the command.
- *
- * @return 0 if ok, -ve on error.
- *
- * Note, when called, the sub-command is assumed to be set in param->cmd.
- */
 int cros_ec_motion_send_host_cmd(struct cros_ec_sensors_core_state *state,
 				 u16 opt_length)
 {
@@ -227,10 +199,15 @@ int cros_ec_motion_send_host_cmd(struct cros_ec_sensors_core_state *state,
 		state->msg->insize = state->ec->max_response;
 
 	memcpy(state->msg->data, &state->param, sizeof(state->param));
-	/* Send host command. */
+
 	ret = cros_ec_cmd_xfer_status(state->ec, state->msg);
 	if (ret < 0)
 		return -EIO;
+
+	if (ret &&
+	    state->resp != (struct ec_response_motion_sense *)state->msg->data)
+		memcpy(state->resp, state->msg->data, ret);
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(cros_ec_motion_send_host_cmd);
@@ -280,10 +257,11 @@ static ssize_t cros_ec_sensors_calibrate(struct iio_dev *indio_dev,
 			 ret);
 	} else {
 		/* Save values */
-		for (i = X; i < MAX_AXIS; i++)
-			st->calib[i].offset = st->resp->perform_calib.offset[i];
+		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
+			st->calib[i] = st->resp->perform_calib.offset[i];
 	}
 	mutex_unlock(&st->cmd_lock);
+
 	return ret ? ret : len;
 }
 
@@ -293,7 +271,7 @@ static ssize_t cros_ec_sensors_loc(struct iio_dev *indio_dev,
 {
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 
-	return sprintf(buf, "%s\n", cros_ec_loc[st->loc]);
+	return snprintf(buf, PAGE_SIZE, "%s\n", cros_ec_loc[st->loc]);
 }
 
 #define DEVICE_STATE_INT_ATTR(_name, _var) \
@@ -366,14 +344,17 @@ const struct iio_chan_spec_ext_info cros_ec_sensors_limited_info[] = {
 	{ },
 };
 EXPORT_SYMBOL_GPL(cros_ec_sensors_limited_info);
-/*
- * idx_to_reg - convert sensor index into offset in shared memory region.
+
+/**
+ * cros_ec_sensors_idx_to_reg - convert index into offset in shared memory
+ * @st:		pointer to state information for device
+ * @idx:	sensor index (should be element of enum sensor_index)
  *
- * @st: private data
- * @idx: sensor index (should be element of enum sensor_index)
- * @return address to read at.
+ * Return:	address to read at
  */
-static unsigned idx_to_reg(struct cros_ec_sensors_core_state *st, unsigned idx)
+static unsigned int cros_ec_sensors_idx_to_reg(
+					struct cros_ec_sensors_core_state *st,
+					unsigned int idx)
 {
 	/*
 	 * When using LPC interface, only space for 2 Accel and one Gyro.
@@ -382,41 +363,48 @@ static unsigned idx_to_reg(struct cros_ec_sensors_core_state *st, unsigned idx)
 	if (st->type == MOTIONSENSE_TYPE_ACCEL)
 		return EC_MEMMAP_ACC_DATA + sizeof(u16) *
 			(1 + idx + st->param.info.sensor_num *
-			 MAX_AXIS);
-	else
-		return EC_MEMMAP_GYRO_DATA + sizeof(u16) * idx;
+			 CROS_EC_SENSOR_MAX_AXIS);
+
+	return EC_MEMMAP_GYRO_DATA + sizeof(u16) * idx;
 }
 
-static int ec_cmd_read_u8(struct cros_ec_device *ec, unsigned int offset,
-			  u8 *dest)
+static int cros_ec_sensors_cmd_read_u8(struct cros_ec_device *ec,
+				       unsigned int offset, u8 *dest)
 {
-        return ec->cmd_readmem(ec, offset, 1, dest);
+	return ec->cmd_readmem(ec, offset, 1, dest);
 }
 
-static int ec_cmd_read_u16(struct cros_ec_device *ec, unsigned int offset,
-			   u16 *dest)
+static int cros_ec_sensors_cmd_read_u16(struct cros_ec_device *ec,
+					 unsigned int offset, u16 *dest)
 {
-	u16 tmp;
+	__le16 tmp;
 	int ret = ec->cmd_readmem(ec, offset, 2, &tmp);
 
-	*dest = le16_to_cpu(tmp);
+	if (ret >= 0)
+		*dest = le16_to_cpu(tmp);
 
 	return ret;
 }
 
-/*
- * read_ec_until_not_busy - read from EC status byte until it reads not busy.
+/**
+ * cros_ec_sensors_read_until_not_busy() - read until is not busy
  *
- * @st Pointer to state information for device.
- * @return 8-bit status if ok, -ve on error
+ * @st:	pointer to state information for device
+ *
+ * Read from EC status byte until it reads not busy.
+ * Return: 8-bit status if ok, -errno on failure.
  */
-static int read_ec_until_not_busy(struct cros_ec_sensors_core_state *st)
+static int cros_ec_sensors_read_until_not_busy(
+					struct cros_ec_sensors_core_state *st)
 {
 	struct cros_ec_device *ec = st->ec;
 	u8 status;
-	int attempts = 0;
+	int ret, attempts = 0;
 
-	ec_cmd_read_u8(ec, EC_MEMMAP_ACC_STATUS, &status);
+	ret = cros_ec_sensors_cmd_read_u8(ec, EC_MEMMAP_ACC_STATUS, &status);
+	if (ret < 0)
+		return ret;
+
 	while (status & EC_MEMMAP_ACC_STATUS_BUSY_BIT) {
 		/* Give up after enough attempts, return error. */
 		if (attempts++ >= 50)
@@ -426,37 +414,46 @@ static int read_ec_until_not_busy(struct cros_ec_sensors_core_state *st)
 		if (attempts % 5 == 0)
 			msleep(25);
 
-		ec_cmd_read_u8(ec, EC_MEMMAP_ACC_STATUS, &status);
+		ret = cros_ec_sensors_cmd_read_u8(ec, EC_MEMMAP_ACC_STATUS,
+						  &status);
+		if (ret < 0)
+			return ret;
 	}
 
 	return status;
 }
 
-/*
- * read_ec_sensors_data_unsafe - read acceleration data from EC shared memory.
+/**
+ * read_ec_sensors_data_unsafe() - read acceleration data from EC shared memory
+ * @indio_dev:	pointer to IIO device
+ * @scan_mask:	bitmap of the sensor indices to scan
+ * @data:	location to store data
  *
- * @st Pointer to state information for device.
- * @scan_mask Bitmap of the sensor indices to scan.
- * @data Location to store data.
+ * This is the unsafe function for reading the EC data. It does not guarantee
+ * that the EC will not modify the data as it is being read in.
  *
- * Note this is the unsafe function for reading the EC data. It does not
- * guarantee that the EC will not modify the data as it is being read in.
+ * Return: 0 on success, -errno on failure.
  */
-static void read_ec_sensors_data_unsafe(struct iio_dev *indio_dev,
+static int cros_ec_sensors_read_data_unsafe(struct iio_dev *indio_dev,
 			 unsigned long scan_mask, s16 *data)
 {
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 	struct cros_ec_device *ec = st->ec;
-	unsigned i = 0;
+	unsigned int i;
+	int ret;
 
-	/*
-	 * Read all sensors enabled in scan_mask. Each value is 2
-	 * bytes.
-	 */
+	/* Read all sensors enabled in scan_mask. Each value is 2 bytes. */
 	for_each_set_bit(i, &scan_mask, indio_dev->masklength) {
-		ec_cmd_read_u16(ec, idx_to_reg(st, i), data);
+		ret = cros_ec_sensors_cmd_read_u16(ec,
+					     cros_ec_sensors_idx_to_reg(st, i),
+					     data);
+		if (ret < 0)
+			return ret;
+
 		data++;
 	}
+
+	return 0;
 }
 
 /*
@@ -476,7 +473,7 @@ int cros_ec_sensors_read_lpc(struct iio_dev *indio_dev,
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 	struct cros_ec_device *ec = st->ec;
 	u8 samp_id = 0xff, status = 0;
-	int attempts = 0, ret;
+	int ret, attempts = 0;
 
 	/*
 	 * Continually read all data from EC until the status byte after
@@ -491,7 +488,7 @@ int cros_ec_sensors_read_lpc(struct iio_dev *indio_dev,
 			return -EIO;
 
 		/* Read status byte until EC is not busy. */
-		ret = read_ec_until_not_busy(st);
+		ret = cros_ec_sensors_read_until_not_busy(st);
 		if (ret < 0)
 			return ret;
 
@@ -502,10 +499,16 @@ int cros_ec_sensors_read_lpc(struct iio_dev *indio_dev,
 		samp_id = ret & EC_MEMMAP_ACC_STATUS_SAMPLE_ID_MASK;
 
 		/* Read all EC data, format it, and store it into data. */
-		read_ec_sensors_data_unsafe(indio_dev, scan_mask, data);
+		ret = cros_ec_sensors_read_data_unsafe(indio_dev, scan_mask,
+						       data);
+		if (ret < 0)
+			return ret;
 
 		/* Read status byte. */
-		ec_cmd_read_u8(ec, EC_MEMMAP_ACC_STATUS, &status);
+		ret = cros_ec_sensors_cmd_read_u8(ec, EC_MEMMAP_ACC_STATUS,
+						  &status);
+		if (ret < 0)
+			return ret;
 	}
 
 	return 0;
@@ -517,11 +520,9 @@ int cros_ec_sensors_read_cmd(struct iio_dev *indio_dev,
 {
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 	int ret;
-	unsigned i = 0;
+	unsigned int i;
 
-	/*
-	 * read all sensor data through a command.
-	 */
+	/* Read all sensor data through a command. */
 	st->param.cmd = MOTIONSENSE_CMD_DATA;
 	ret = cros_ec_motion_send_host_cmd(st, sizeof(st->resp->data));
 	if (ret != 0) {
@@ -533,6 +534,7 @@ int cros_ec_sensors_read_cmd(struct iio_dev *indio_dev,
 		*data = st->resp->data.data[i];
 		data++;
 	}
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(cros_ec_sensors_read_cmd);
@@ -542,28 +544,30 @@ irqreturn_t cros_ec_sensors_capture(int irq, void *p)
 	struct iio_poll_func *pf = p;
 	struct iio_dev *indio_dev = pf->indio_dev;
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+	int ret;
 
 	mutex_lock(&st->cmd_lock);
+
 	/* Clear capture data. */
 	memset(st->samples, 0, indio_dev->scan_bytes);
 
 	/* Read data based on which channels are enabled in scan mask. */
-	st->read_ec_sensors_data(indio_dev, *(indio_dev->active_scan_mask),
-			   (s16 *)st->samples);
+	ret = st->read_ec_sensors_data(indio_dev,
+				       *(indio_dev->active_scan_mask),
+				       (s16 *)st->samples);
+	if (ret < 0)
+		goto done;
 
-	/* Store the timestamp last 8 bytes of data. */
-	if (indio_dev->scan_timestamp)
-		*(s64 *)&st->samples[round_down(indio_dev->scan_bytes -
-						sizeof(s64),
-				     sizeof(s64))] = iio_get_time_ns();
+	iio_push_to_buffers_with_timestamp(indio_dev, st->samples,
+					   iio_get_time_ns(indio_dev));
 
-	iio_push_to_buffers(indio_dev, st->samples);
-
+done:
 	/*
 	 * Tell the core we are done with this trigger and ready for the
 	 * next one.
 	 */
 	iio_trigger_notify_done(indio_dev->trig);
+
 	mutex_unlock(&st->cmd_lock);
 
 	return IRQ_HANDLED;
@@ -600,6 +604,7 @@ int cros_ec_sensors_core_read(struct cros_ec_sensors_core_state *st,
 	default:
 		break;
 	}
+
 	return ret;
 }
 EXPORT_SYMBOL_GPL(cros_ec_sensors_core_read);
@@ -640,8 +645,7 @@ EXPORT_SYMBOL_GPL(cros_ec_sensors_core_write);
 
 static int __maybe_unused cros_ec_sensors_prepare(struct device *dev)
 {
-	struct platform_device *pdev = to_platform_device(dev);
-	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 
 	if (st->curr_sampl_freq == 0)
@@ -649,7 +653,7 @@ static int __maybe_unused cros_ec_sensors_prepare(struct device *dev)
 
 	/*
 	 * If the sensors are sampled at high frequency, we will not be able to
-	 * sleep. Set to sampling to a long period if necessary.
+	 * sleep. Set sampling to a long period if necessary.
 	 */
 	if (st->curr_sampl_freq < CROS_EC_MIN_SUSPEND_SAMPLING_FREQUENCY) {
 		mutex_lock(&st->cmd_lock);
@@ -663,8 +667,7 @@ static int __maybe_unused cros_ec_sensors_prepare(struct device *dev)
 
 static void __maybe_unused cros_ec_sensors_complete(struct device *dev)
 {
-	struct platform_device *pdev = to_platform_device(dev);
-	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
 	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
 
 	if (st->curr_sampl_freq == 0)
@@ -679,16 +682,13 @@ static void __maybe_unused cros_ec_sensors_complete(struct device *dev)
 	}
 }
 
-#ifdef CONFIG_PM_SLEEP
 const struct dev_pm_ops cros_ec_sensors_pm_ops = {
+#ifdef CONFIG_PM_SLEEP
 	.prepare = cros_ec_sensors_prepare,
 	.complete = cros_ec_sensors_complete
-};
-#else
-const struct dev_pm_ops cros_ec_sensors_pm_ops = { };
 #endif
+};
 EXPORT_SYMBOL_GPL(cros_ec_sensors_pm_ops);
-
 
 MODULE_DESCRIPTION("ChromeOS EC sensor hub core functions");
 MODULE_LICENSE("GPL v2");

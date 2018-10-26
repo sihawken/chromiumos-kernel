@@ -82,7 +82,7 @@ struct cros_ec_keyb {
  * @code: A linux keycode
  * @bit: A #define like EC_MKBP_POWER_BUTTON or EC_MKBP_LID_OPEN
  * @inverted: If the #define and EV_SW have opposite meanings, this is true.
- *             Only applicable to switches.
+ *            Only applicable to switches.
  */
 struct cros_ec_bs_map {
 	unsigned int ev_type;
@@ -288,7 +288,7 @@ static int cros_ec_keyb_work(struct notifier_block *nb,
 
 		if (ckdev->ec->event_size != ckdev->cols) {
 			dev_err(ckdev->dev,
-					"Discarded incomplete key matrix event.\n");
+				"Discarded incomplete key matrix event.\n");
 			return NOTIFY_OK;
 		}
 
@@ -304,7 +304,7 @@ static int cros_ec_keyb_work(struct notifier_block *nb,
 			return NOTIFY_OK;
 
 		val = get_unaligned_le32(&ckdev->ec->event_data.data.sysrq);
-		dev_dbg(ckdev->dev, "sysrq code from EC : %#x\n", val);
+		dev_dbg(ckdev->dev, "sysrq code from EC: %#x\n", val);
 		handle_sysrq(val);
 		break;
 
@@ -402,14 +402,14 @@ static int cros_ec_keyb_info(struct cros_ec_device *ec_dev,
 	ret = cros_ec_cmd_xfer(ec_dev, msg);
 	if (ret < 0) {
 		dev_warn(ec_dev->dev, "Transfer error %d/%d: %d\n",
-				(int)info_type, (int)event_type, ret);
+			 (int)info_type, (int)event_type, ret);
 	} else if (msg->result == EC_RES_INVALID_VERSION) {
 		/* With older ECs we just return 0 for everything */
 		memset(result, 0, result_size);
 		ret = 0;
 	} else if (msg->result != EC_RES_SUCCESS) {
 		dev_warn(ec_dev->dev, "Error getting info %d/%d: %d\n",
-				(int)info_type, (int)event_type, msg->result);
+			 (int)info_type, (int)event_type, msg->result);
 		ret = -EPROTO;
 	} else if (ret != result_size) {
 		dev_warn(ec_dev->dev, "Wrong size %d/%d: %d != %zu\n",
@@ -422,6 +422,7 @@ static int cros_ec_keyb_info(struct cros_ec_device *ec_dev,
 	}
 
 	kfree(msg);
+
 	return ret;
 }
 
@@ -463,7 +464,7 @@ static int cros_ec_keyb_query_switches(struct cros_ec_keyb *ckdev)
  *
  * We use the resume notification as a chance to query the EC for switches.
  *
- * @ckdev: The keyboard device
+ * @dev: The keyboard device
  *
  * Returns 0 if no error or -error upon error.
  */
@@ -573,7 +574,7 @@ static int cros_ec_keyb_register_matrix(struct cros_ec_keyb *ckdev)
 	const char *phys;
 	int err;
 
-	err = matrix_keypad_parse_of_params(dev, &ckdev->rows, &ckdev->cols);
+	err = matrix_keypad_parse_properties(dev, &ckdev->rows, &ckdev->cols);
 	if (err)
 		return err;
 
@@ -690,11 +691,13 @@ static int cros_ec_keyb_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_ACPI
 static const struct acpi_device_id cros_ec_keyb_acpi_match[] = {
 	{ "GOOG0007", 0 },
 	{ }
 };
 MODULE_DEVICE_TABLE(acpi, cros_ec_keyb_acpi_match);
+#endif
 
 #ifdef CONFIG_OF
 static const struct of_device_id cros_ec_keyb_of_match[] = {
@@ -704,7 +707,7 @@ static const struct of_device_id cros_ec_keyb_of_match[] = {
 MODULE_DEVICE_TABLE(of, cros_ec_keyb_of_match);
 #endif
 
-static const SIMPLE_DEV_PM_OPS(cros_ec_keyb_pm_ops, NULL, cros_ec_keyb_resume);
+static SIMPLE_DEV_PM_OPS(cros_ec_keyb_pm_ops, NULL, cros_ec_keyb_resume);
 
 static struct platform_driver cros_ec_keyb_driver = {
 	.probe = cros_ec_keyb_probe,

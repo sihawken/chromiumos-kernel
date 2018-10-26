@@ -293,7 +293,7 @@ static int cros_ec_i2c_probe(struct i2c_client *client,
 	struct cros_ec_device *ec_dev = NULL;
 	int err;
 
- 	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
+	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
 	if (!ec_dev)
 		return -ENOMEM;
 
@@ -342,7 +342,7 @@ static int cros_ec_i2c_resume(struct device *dev)
 }
 #endif
 
-const struct dev_pm_ops cros_ec_i2c_pm_ops = {
+static const struct dev_pm_ops cros_ec_i2c_pm_ops = {
 	SET_LATE_SYSTEM_SLEEP_PM_OPS(cros_ec_i2c_suspend, cros_ec_i2c_resume)
 };
 
@@ -363,7 +363,7 @@ MODULE_DEVICE_TABLE(i2c, cros_ec_i2c_id);
 #ifdef CONFIG_ACPI
 static const struct acpi_device_id cros_ec_i2c_acpi_id[] = {
 	{ "GOOG0008", 0 },
-	{ },
+	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(acpi, cros_ec_i2c_acpi_id);
 #endif
@@ -380,17 +380,7 @@ static struct i2c_driver cros_ec_driver = {
 	.id_table	= cros_ec_i2c_id,
 };
 
-static int __init cros_ec_init(void)
-{
-	return i2c_add_driver(&cros_ec_driver);
-}
-subsys_initcall(cros_ec_init);
-
-static void __exit cros_ec_exit(void)
-{
-	i2c_del_driver(&cros_ec_driver);
-}
-module_exit(cros_ec_exit);
+module_i2c_driver(cros_ec_driver);
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("ChromeOS EC multi function device");

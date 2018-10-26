@@ -92,7 +92,6 @@ static int cros_ec_sensors_write(struct iio_dev *indio_dev,
 static const struct iio_info cros_ec_sensors_sync_info = {
 	.read_raw = &cros_ec_sensors_sync_read,
 	.write_raw = &cros_ec_sensors_write,
-	.driver_module = THIS_MODULE,
 };
 
 static int cros_ec_sensors_sync_probe(struct platform_device *pdev)
@@ -124,7 +123,7 @@ static int cros_ec_sensors_sync_probe(struct platform_device *pdev)
 	channel->ext_info = cros_ec_sensors_ext_info;
 	channel->scan_type.sign = 'u';
 
-	state->core.calib[0].offset = 0;
+	state->core.calib[0] = 0;
 
 	/* sensor specific */
 	switch (state->core.type) {

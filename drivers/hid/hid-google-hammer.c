@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0+
 /*
  *  HID driver for Google Hammer device.
  *
@@ -15,12 +16,13 @@
 #include <linux/hid.h>
 #include <linux/leds.h>
 #include <linux/module.h>
-#include <linux/usb.h>
 
 #include "hid-ids.h"
-#include "hid-google-hammer.h"
 
 #define MAX_BRIGHTNESS 100
+
+/* HID usage for keyboard backlight (Alphanumeric display brightness) */
+#define HID_AD_BRIGHTNESS 0x00140046
 
 struct hammer_kbd_leds {
 	struct led_classdev cdev;
@@ -40,14 +42,12 @@ static int hammer_kbd_brightness_set_blocking(struct led_classdev *cdev,
 	led->buf[1] = br;
 
 	/*
-	 * Request USB HID device to be in Full On mode,
-	 * So that sending hardware output report and hardware
-	 * raw request won't fail.
+	 * Request USB HID device to be in Full On mode, so that sending
+	 * hardware output report and hardware raw request won't fail.
 	 */
 	ret = hid_hw_power(led->hdev, PM_HINT_FULLON);
 	if (ret < 0) {
-		hid_err(led->hdev, "failed: device not resumed %d\n",
-			ret);
+		hid_err(led->hdev, "failed: device not resumed %d\n", ret);
 		return ret;
 	}
 
@@ -60,6 +60,7 @@ static int hammer_kbd_brightness_set_blocking(struct led_classdev *cdev,
 	if (ret < 0)
 		hid_err(led->hdev, "failed to set keyboard backlight: %d\n",
 			ret);
+
 	/* Request USB HID device back to Normal Mode. */
 	hid_hw_power(led->hdev, PM_HINT_NORMAL);
 
@@ -89,33 +90,42 @@ static int hammer_register_leds(struct hid_device *hdev)
 	return devm_led_classdev_register(&hdev->dev, &kbd_backlight->cdev);
 }
 
-int hammer_input_configured(struct hid_device *hdev, struct hid_input *hi)
+static int hammer_input_configured(struct hid_device *hdev,
+				   struct hid_input *hi)
 {
-	struct usb_interface *intf = to_usb_interface(hdev->dev.parent);
-
 	struct list_head *report_list =
 		&hdev->report_enum[HID_OUTPUT_REPORT].report_list;
+	struct hid_report *report;
 
-	if (intf->cur_altsetting->desc.bInterfaceProtocol ==
-	    USB_INTERFACE_PROTOCOL_KEYBOARD && !list_empty(report_list)) {
+	if (list_empty(report_list))
+		return 0;
+
+	report = list_first_entry(report_list, struct hid_report, list);
+
+	if (report->maxfield == 1 &&
+	    report->field[0]->application == HID_GD_KEYBOARD &&
+	    report->field[0]->maxusage == 1 &&
+	    report->field[0]->usage[0].hid == HID_AD_BRIGHTNESS) {
 		int err = hammer_register_leds(hdev);
+
 		if (err)
 			hid_warn(hdev,
-				 "Failed to register keyboard backlight: %d\n",
-				 err);
+				"Failed to register keyboard backlight: %d\n",
+				err);
 	}
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(hammer_input_configured);
 
 static const struct hid_device_id hammer_devices[] = {
-	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC_OVERRIDE,
+	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC,
 		     USB_VENDOR_ID_GOOGLE, USB_DEVICE_ID_GOOGLE_HAMMER) },
-	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC_OVERRIDE,
+	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC,
 		     USB_VENDOR_ID_GOOGLE, USB_DEVICE_ID_GOOGLE_STAFF) },
-	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC_OVERRIDE,
+	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC,
 		     USB_VENDOR_ID_GOOGLE, USB_DEVICE_ID_GOOGLE_WAND) },
+	{ HID_DEVICE(BUS_USB, HID_GROUP_GENERIC,
+		     USB_VENDOR_ID_GOOGLE, USB_DEVICE_ID_GOOGLE_WHISKERS) },
 	{ }
 };
 MODULE_DEVICE_TABLE(hid, hammer_devices);

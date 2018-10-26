@@ -1,7 +1,7 @@
 /*
  * cros_ec_lpc_mec - LPC variant I/O for Microchip EC
  *
- * Copyright (C) 2015 Google, Inc
+ * Copyright (C) 2016 Google, Inc
  *
  * This software is licensed under the terms of the GNU General Public
  * License version 2, as published by the Free Software Foundation, and
@@ -84,10 +84,7 @@ void cros_ec_lpc_mec_destroy(void);
  *
  * @return 8-bit checksum of all bytes read / written
  */
-u8 cros_ec_lpc_io_bytes_mec(
-	enum cros_ec_lpc_mec_io_type io_type,
-	unsigned int offset,
-	unsigned int length,
-	u8 *buf);
+u8 cros_ec_lpc_io_bytes_mec(enum cros_ec_lpc_mec_io_type io_type,
+			    unsigned int offset, unsigned int length, u8 *buf);
 
 #endif /* __LINUX_MFD_CROS_EC_MEC_H */

@@ -505,7 +505,7 @@ static void mtk_mdp_m2m_get_bufs(struct mtk_mdp_ctx *ctx)
 
 	src_vbuf = to_vb2_v4l2_buffer(src_vb);
 	dst_vbuf = to_vb2_v4l2_buffer(dst_vb);
-	dst_vbuf->timestamp = src_vbuf->timestamp;
+	dst_vbuf->vb2_buf.timestamp = src_vbuf->vb2_buf.timestamp;
 }
 
 static void mtk_mdp_process_done(void *priv, int vb_state)
@@ -524,7 +524,7 @@ static void mtk_mdp_process_done(void *priv, int vb_state)
 	dst_vb = v4l2_m2m_dst_buf_remove(ctx->m2m_ctx);
 	dst_vbuf = to_vb2_v4l2_buffer(dst_vb);
 
-	dst_vbuf->timestamp = src_vbuf->timestamp;
+	dst_vbuf->vb2_buf.timestamp = src_vbuf->vb2_buf.timestamp;
 	dst_vbuf->timecode = src_vbuf->timecode;
 	dst_vbuf->flags &= ~V4L2_BUF_FLAG_TSTAMP_SRC_MASK;
 	dst_vbuf->flags |= src_vbuf->flags & V4L2_BUF_FLAG_TSTAMP_SRC_MASK;
@@ -580,9 +580,9 @@ static void mtk_mdp_m2m_device_run(void *priv)
 	queue_work(ctx->mdp_dev->job_wq, &ctx->work);
 }
 
-static int mtk_mdp_m2m_queue_setup(struct vb2_queue *vq, const void *parg,
+static int mtk_mdp_m2m_queue_setup(struct vb2_queue *vq,
 			unsigned int *num_buffers, unsigned int *num_planes,
-			unsigned int sizes[], void *allocators[])
+			unsigned int sizes[], struct device *alloc_devs[])
 {
 	struct mtk_mdp_ctx *ctx = vb2_get_drv_priv(vq);
 	struct mtk_mdp_frame *frame;
@@ -590,10 +590,11 @@ static int mtk_mdp_m2m_queue_setup(struct vb2_queue *vq, const void *parg,
 
 	frame = mtk_mdp_ctx_get_frame(ctx, vq->type);
 	*num_planes = frame->fmt->num_planes;
-	for (i = 0; i < frame->fmt->num_planes; i++) {
+	for (i = 0; i < frame->fmt->num_planes; i++)
 		sizes[i] = frame->payload[i];
-		allocators[i] = ctx->mdp_dev->alloc_ctx;
-	}
+	mtk_mdp_dbg(2, "[%d] type:%d, planes:%d, buffers:%d, size:%u,%u",
+		    ctx->id, vq->type, *num_planes, *num_buffers,
+		    sizes[0], sizes[1]);
 	return 0;
 }
 
@@ -620,7 +621,7 @@ static void mtk_mdp_m2m_buf_queue(struct vb2_buffer *vb)
 	v4l2_m2m_buf_queue(ctx->m2m_ctx, to_vb2_v4l2_buffer(vb));
 }
 
-static struct vb2_ops mtk_mdp_m2m_qops = {
+static const struct vb2_ops mtk_mdp_m2m_qops = {
 	.queue_setup	 = mtk_mdp_m2m_queue_setup,
 	.buf_prepare	 = mtk_mdp_m2m_buf_prepare,
 	.buf_queue	 = mtk_mdp_m2m_buf_queue,
@@ -836,11 +837,11 @@ static int mtk_mdp_m2m_g_selection(struct file *file, void *fh,
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 	bool valid = false;
 
-	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-		if (mtk_mdp_is_target_crop(s->target))
-			valid = true;
-	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
 		if (mtk_mdp_is_target_compose(s->target))
+			valid = true;
+	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
+		if (mtk_mdp_is_target_crop(s->target))
 			valid = true;
 	}
 	if (!valid) {
@@ -906,11 +907,11 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	int ret;
 	bool valid = false;
 
-	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-		if (s->target == V4L2_SEL_TGT_CROP)
-			valid = true;
-	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
 		if (s->target == V4L2_SEL_TGT_COMPOSE)
+			valid = true;
+	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
+		if (s->target == V4L2_SEL_TGT_CROP)
 			valid = true;
 	}
 	if (!valid) {
@@ -924,7 +925,7 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	if (ret)
 		return ret;
 
-	if (mtk_mdp_is_target_compose(s->target))
+	if (mtk_mdp_is_target_crop(s->target))
 		frame = &ctx->s_frame;
 	else
 		frame = &ctx->d_frame;
@@ -994,6 +995,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 	src_vq->mem_ops = &vb2_dma_contig_memops;
 	src_vq->buf_struct_size = sizeof(struct v4l2_m2m_buffer);
 	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
+	src_vq->dev = &ctx->mdp_dev->pdev->dev;
 
 	ret = vb2_queue_init(src_vq);
 	if (ret)
@@ -1007,6 +1009,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 	dst_vq->mem_ops = &vb2_dma_contig_memops;
 	dst_vq->buf_struct_size = sizeof(struct v4l2_m2m_buffer);
 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
+	dst_vq->dev = &ctx->mdp_dev->pdev->dev;
 
 	return vb2_queue_init(dst_vq);
 }
@@ -1222,7 +1225,7 @@ static const struct v4l2_file_operations mtk_mdp_m2m_fops = {
 	.mmap		= v4l2_m2m_fop_mmap,
 };
 
-static struct v4l2_m2m_ops mtk_mdp_m2m_ops = {
+static const struct v4l2_m2m_ops mtk_mdp_m2m_ops = {
 	.device_run	= mtk_mdp_m2m_device_run,
 	.job_abort	= mtk_mdp_m2m_job_abort,
 };

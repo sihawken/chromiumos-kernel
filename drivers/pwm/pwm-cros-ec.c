@@ -172,7 +172,7 @@ static int cros_ec_num_pwms(struct cros_ec_device *ec)
 
 		/*
 		 * We look for SUCCESS, INVALID_COMMAND, or INVALID_PARAM
-		 * responses; everything else is treated as an error
+		 * responses; everything else is treated as an error.
 		 */
 		if (result == EC_RES_INVALID_COMMAND)
 			return -ENODEV;

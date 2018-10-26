@@ -725,7 +725,6 @@ static int atkbd_probe(struct atkbd *atkbd)
 {
 	struct ps2dev *ps2dev = &atkbd->ps2dev;
 	unsigned char param[2];
-	int getid_attempts_left = 5;
 
 /*
  * Some systems, where the bit-twiddling when testing the io-lines of the
@@ -746,19 +745,8 @@ static int atkbd_probe(struct atkbd *atkbd)
  * should make sure we don't try to set the LEDs on it.
  */
 
-/* Chrome OS workaround only: we have a bug in the EC that causes keystrokes to
- * be enabled too early, so we may read scancodes instead of the GETID
- * response.  In that case, instead of failing, retry a few times on i8042 KBD
- * port only.
- */
-	if (ps2dev->serio && strcmp(ps2dev->serio->name, "i8042 KBD port"))
-		getid_attempts_left = 1;
-
-getid_retry:
-	getid_attempts_left--;
 	param[0] = param[1] = 0xa5;	/* initialize with invalid values */
 	if (ps2_command(ps2dev, param, ATKBD_CMD_GETID)) {
-		dev_warn(&ps2dev->serio->dev, "GETID failed");
 
 /*
  * If the get ID command failed, we check if we can at least set the LEDs on
@@ -766,30 +754,14 @@ getid_retry:
  * the LEDs off, which we want anyway.
  */
 		param[0] = 0;
-		if (ps2_command(ps2dev, param, ATKBD_CMD_SETLEDS)) {
-			dev_warn(&ps2dev->serio->dev, "atkbd: SETLEDS failed");
-			if (getid_attempts_left <= 0)
-				return -1;
-			else {
-				ps2_drain(ps2dev, 6, 1);
-				ps2_command(ps2dev, NULL, ATKBD_CMD_ENABLE);
-				goto getid_retry;
-			}
-		}
+		if (ps2_command(ps2dev, param, ATKBD_CMD_SETLEDS))
+			return -1;
 		atkbd->id = 0xabba;
 		return 0;
 	}
 
-	if (!ps2_is_keyboard_id(param[0])) {
-		dev_warn(&ps2dev->serio->dev, "bad keyboard id %d", param[0]);
-		if (getid_attempts_left <= 0)
-			return -1;
-		else {
-			ps2_drain(ps2dev, 6, 1);
-			ps2_command(ps2dev, NULL, ATKBD_CMD_ENABLE);
-			goto getid_retry;
-		}
-	}
+	if (!ps2_is_keyboard_id(param[0]))
+		return -1;
 
 	atkbd->id = (param[0] << 8) | param[1];
 
@@ -1202,7 +1174,6 @@ static int atkbd_connect(struct serio *serio, struct serio_driver *drv)
 	if (atkbd->write) {
 
 		if (atkbd_probe(atkbd)) {
-			dev_err(&serio->dev, "probe failed");
 			err = -ENODEV;
 			goto fail3;
 		}
@@ -1259,16 +1230,11 @@ static int atkbd_reconnect(struct serio *serio)
 
 	mutex_lock(&atkbd->mutex);
 
-	if (atkbd->write)
-		atkbd_deactivate(atkbd);
-
 	atkbd_disable(atkbd);
 
 	if (atkbd->write) {
-		if (atkbd_probe(atkbd)) {
-			dev_err(&serio->dev, "reconnect: probe failed");
+		if (atkbd_probe(atkbd))
 			goto out;
-		}
 
 		if (atkbd->set != atkbd_select_set(atkbd, atkbd->set, atkbd->extra))
 			goto out;
@@ -1304,7 +1270,7 @@ static int atkbd_reconnect(struct serio *serio)
 	return retval;
 }
 
-static struct serio_device_id atkbd_serio_ids[] = {
+static const struct serio_device_id atkbd_serio_ids[] = {
 	{
 		.type	= SERIO_8042,
 		.proto	= SERIO_ANY,

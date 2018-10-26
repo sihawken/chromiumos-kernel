@@ -418,13 +418,6 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 	if (rc < 0)
 		goto out_err;
 
-	if (burstcnt > buf_len) {
-		dev_err(&chip->dev, "Burstcnt too large: %zu > %zu\n",
-			burstcnt, buf_len);
-		rc = -EIO;
-		goto out_err;
-	}
-
 	/* Read first chunk of burstcnt bytes */
 	rc = cr50_i2c_read(chip, addr, buf, burstcnt);
 	if (rc < 0) {
@@ -435,9 +428,7 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 	/* Determine expected data in the return buffer */
 	expected = be32_to_cpup((__be32 *)(buf + 2));
 	if (expected > buf_len) {
-		dev_err(&chip->dev, "Too much data in FIFO: %zu > %zu\n",
-			expected, buf_len);
-		rc = -EIO;
+		dev_err(&chip->dev, "Too much data in FIFO\n");
 		goto out_err;
 	}
 
@@ -641,8 +632,7 @@ static int cr50_i2c_init(struct i2c_client *client)
 		return -ENODEV;
 	}
 
-	dev_info(dev,
-		 "cr50 TPM 2.0 (i2c 0x%02x irq %d id 0x%x) [gentle shutdown]\n",
+	dev_info(dev, "cr50 TPM 2.0 (i2c 0x%02x irq %d id 0x%x)\n",
 		 client->addr, client->irq, vendor >> 16);
 
 	rc = tpm_chip_register(chip);
@@ -684,19 +674,13 @@ static int cr50_i2c_probe(struct i2c_client *client,
 	return cr50_i2c_init(client);
 }
 
-static void cr50_i2c_shutdown(struct i2c_client *client)
+static int cr50_i2c_remove(struct i2c_client *client)
 {
 	struct tpm_chip *chip = i2c_get_clientdata(client);
-	struct device *dev = &client->dev;
 
 	tpm_chip_unregister(chip);
 	release_locality(chip, 1);
-	dev_info(dev, "gentle shutdown done\n");
-}
 
-static int cr50_i2c_remove(struct i2c_client *client)
-{
-	cr50_i2c_shutdown(client);
 	return 0;
 }
 
@@ -706,7 +690,6 @@ static struct i2c_driver cr50_i2c_driver = {
 	.id_table = cr50_i2c_table,
 	.probe = cr50_i2c_probe,
 	.remove = cr50_i2c_remove,
-	.shutdown = cr50_i2c_shutdown,
 	.driver = {
 		.name = "cr50_i2c",
 		.pm = &cr50_i2c_pm,

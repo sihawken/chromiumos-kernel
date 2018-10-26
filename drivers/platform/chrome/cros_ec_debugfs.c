@@ -29,17 +29,13 @@
 #include <linux/slab.h>
 #include <linux/wait.h>
 
-#include "cros_ec_dev.h"
-#include "cros_ec_debugfs.h"
-
 #define LOG_SHIFT		14
 #define LOG_SIZE		(1 << LOG_SHIFT)
 #define LOG_POLL_SEC		10
 
 #define CIRC_ADD(idx, size, value)	(((idx) + (value)) & ((size) - 1))
 
-/*
- * struct cros_ec_debugfs - ChromeOS EC debugging information
+/* struct cros_ec_debugfs - ChromeOS EC debugging information
  *
  * @ec: EC device this debugfs information belongs to
  * @dir: dentry for debugfs files
@@ -174,8 +170,7 @@ static ssize_t cros_ec_console_log_read(struct file *file, char __user *buf,
 		mutex_lock(&debug_info->log_mutex);
 	}
 
-	/*
-	 * Only copy until the end of the circular buffer, and let userspace
+	/* Only copy until the end of the circular buffer, and let userspace
 	 * retry to get the rest of the data.
 	 */
 	ret = min_t(size_t, CIRC_CNT_TO_END(cb->head, cb->tail, LOG_SIZE),
@@ -193,11 +188,11 @@ error:
 	return ret;
 }
 
-static unsigned int cros_ec_console_log_poll(struct file *file,
+static __poll_t cros_ec_console_log_poll(struct file *file,
 					     poll_table *wait)
 {
 	struct cros_ec_debugfs *debug_info = file->private_data;
-	unsigned int mask = 0;
+	__poll_t mask = 0;
 
 	poll_wait(file, &debug_info->log_wq, wait);
 
@@ -205,7 +200,7 @@ static unsigned int cros_ec_console_log_poll(struct file *file,
 	if (CIRC_CNT(debug_info->log_buffer.head,
 		     debug_info->log_buffer.tail,
 		     LOG_SIZE))
-		mask |= POLLIN | POLLRDNORM;
+		mask |= EPOLLIN | EPOLLRDNORM;
 	mutex_unlock(&debug_info->log_mutex);
 
 	return mask;
@@ -224,7 +219,6 @@ static ssize_t cros_ec_pdinfo_read(struct file *file,
 	char read_buf[EC_USB_PD_MAX_PORTS * 40], *p = read_buf;
 	struct cros_ec_debugfs *debug_info = file->private_data;
 	struct cros_ec_device *ec_dev = debug_info->ec->ec_dev;
-
 	struct {
 		struct cros_ec_command msg;
 		union {
@@ -232,11 +226,9 @@ static ssize_t cros_ec_pdinfo_read(struct file *file,
 			struct ec_params_usb_pd_control params;
 		};
 	} __packed ec_buf;
-
 	struct cros_ec_command *msg;
 	struct ec_response_usb_pd_control_v1 *resp;
 	struct ec_params_usb_pd_control *params;
-
 	int i;
 
 	msg = &ec_buf.msg;
@@ -262,9 +254,9 @@ static ssize_t cros_ec_pdinfo_read(struct file *file,
 			break;
 
 		p += scnprintf(p, sizeof(read_buf) + read_buf - p,
-			"p%d: %s en:%.2x role:%.2x pol:%.2x\n",
-			i, resp->state, resp->enabled, resp->role,
-			resp->polarity);
+			       "p%d: %s en:%.2x role:%.2x pol:%.2x\n", i,
+			       resp->state, resp->enabled, resp->role,
+			       resp->polarity);
 	}
 
 	return simple_read_from_buffer(user_buf, count, ppos,
@@ -424,8 +416,7 @@ free:
 
 static int cros_ec_create_pdinfo(struct cros_ec_debugfs *debug_info)
 {
-	if (!debugfs_create_file("pdinfo", S_IFREG | 0444,
-				 debug_info->dir, debug_info,
+	if (!debugfs_create_file("pdinfo", 0444, debug_info->dir, debug_info,
 				 &cros_ec_pdinfo_fops))
 		return -ENOMEM;
 
@@ -434,7 +425,7 @@ static int cros_ec_create_pdinfo(struct cros_ec_debugfs *debug_info)
 
 int cros_ec_debugfs_init(struct cros_ec_dev *ec)
 {
-	struct cros_ec_dev_platform *ec_platform = dev_get_platdata(ec->dev);
+	struct cros_ec_platform *ec_platform = dev_get_platdata(ec->dev);
 	const char *name = ec_platform->ec_name;
 	struct cros_ec_debugfs *debug_info;
 	int ret;
@@ -468,6 +459,7 @@ remove_debugfs:
 	debugfs_remove_recursive(debug_info->dir);
 	return ret;
 }
+EXPORT_SYMBOL(cros_ec_debugfs_init);
 
 void cros_ec_debugfs_remove(struct cros_ec_dev *ec)
 {
@@ -477,6 +469,7 @@ void cros_ec_debugfs_remove(struct cros_ec_dev *ec)
 	debugfs_remove_recursive(ec->debug_info->dir);
 	cros_ec_cleanup_console_log(ec->debug_info);
 }
+EXPORT_SYMBOL(cros_ec_debugfs_remove);
 
 void cros_ec_debugfs_suspend(struct cros_ec_dev *ec)
 {
@@ -489,9 +482,11 @@ void cros_ec_debugfs_suspend(struct cros_ec_dev *ec)
 	if (ec->debug_info && ec->debug_info->log_buffer.buf)
 		cancel_delayed_work_sync(&ec->debug_info->log_poll_work);
 }
+EXPORT_SYMBOL(cros_ec_debugfs_suspend);
 
 void cros_ec_debugfs_resume(struct cros_ec_dev *ec)
 {
 	if (ec->debug_info && ec->debug_info->log_buffer.buf)
 		schedule_delayed_work(&ec->debug_info->log_poll_work, 0);
 }
+EXPORT_SYMBOL(cros_ec_debugfs_resume);

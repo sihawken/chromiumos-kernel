@@ -31,25 +31,6 @@
  * This file contains setup code for the CRTC.
  */
 
-static void cirrus_crtc_load_lut(struct drm_crtc *crtc)
-{
-	struct cirrus_crtc *cirrus_crtc = to_cirrus_crtc(crtc);
-	struct drm_device *dev = crtc->dev;
-	struct cirrus_device *cdev = dev->dev_private;
-	int i;
-
-	if (!crtc->enabled)
-		return;
-
-	for (i = 0; i < CIRRUS_LUT_SIZE; i++) {
-		/* VGA registers */
-		WREG8(PALETTE_INDEX, i);
-		WREG8(PALETTE_DATA, cirrus_crtc->lut_r[i]);
-		WREG8(PALETTE_DATA, cirrus_crtc->lut_g[i]);
-		WREG8(PALETTE_DATA, cirrus_crtc->lut_b[i]);
-	}
-}
-
 /*
  * The DRM core requires DPMS functions, but they make little sense in our
  * case and so are just stubs
@@ -91,18 +72,6 @@ static void cirrus_crtc_dpms(struct drm_crtc *crtc, int mode)
 	WREG_GFX(0xe, gr0e);
 }
 
-/*
- * The core passes the desired mode to the CRTC code to see whether any
- * CRTC-specific modifications need to be made to it. We're in a position
- * to just pass that straight through, so this does nothing
- */
-static bool cirrus_crtc_mode_fixup(struct drm_crtc *crtc,
-				   const struct drm_display_mode *mode,
-				   struct drm_display_mode *adjusted_mode)
-{
-	return true;
-}
-
 static void cirrus_set_start_address(struct drm_crtc *crtc, unsigned offset)
 {
 	struct cirrus_device *cdev = crtc->dev->dev_private;
@@ -132,17 +101,13 @@ static int cirrus_crtc_do_set_base(struct drm_crtc *crtc,
 				int x, int y, int atomic)
 {
 	struct cirrus_device *cdev = crtc->dev->dev_private;
-	struct drm_gem_object *obj;
-	struct cirrus_framebuffer *cirrus_fb;
 	struct cirrus_bo *bo;
 	int ret;
 	u64 gpu_addr;
 
 	/* push the previous fb to system ram */
 	if (!atomic && fb) {
-		cirrus_fb = to_cirrus_framebuffer(fb);
-		obj = cirrus_fb->obj;
-		bo = gem_to_cirrus_bo(obj);
+		bo = gem_to_cirrus_bo(fb->obj[0]);
 		ret = cirrus_bo_reserve(bo, false);
 		if (ret)
 			return ret;
@@ -150,9 +115,7 @@ static int cirrus_crtc_do_set_base(struct drm_crtc *crtc,
 		cirrus_bo_unreserve(bo);
 	}
 
-	cirrus_fb = to_cirrus_framebuffer(crtc->primary->fb);
-	obj = cirrus_fb->obj;
-	bo = gem_to_cirrus_bo(obj);
+	bo = gem_to_cirrus_bo(crtc->primary->fb->obj[0]);
 
 	ret = cirrus_bo_reserve(bo, false);
 	if (ret)
@@ -164,7 +127,7 @@ static int cirrus_crtc_do_set_base(struct drm_crtc *crtc,
 		return ret;
 	}
 
-	if (&cdev->mode_info.gfbdev->gfb == cirrus_fb) {
+	if (&cdev->mode_info.gfbdev->gfb == crtc->primary->fb) {
 		/* if pushing console in kmap it */
 		ret = ttm_bo_kmap(&bo->bo, 0, bo->bo.num_pages, &bo->kmap);
 		if (ret)
@@ -325,248 +288,36 @@ static void cirrus_crtc_prepare(struct drm_crtc *crtc)
 {
 }
 
+static void cirrus_crtc_load_lut(struct drm_crtc *crtc)
+{
+	struct drm_device *dev = crtc->dev;
+	struct cirrus_device *cdev = dev->dev_private;
+	u16 *r, *g, *b;
+	int i;
+
+	if (!crtc->enabled)
+		return;
+
+	r = crtc->gamma_store;
+	g = r + crtc->gamma_size;
+	b = g + crtc->gamma_size;
+
+	for (i = 0; i < CIRRUS_LUT_SIZE; i++) {
+		/* VGA registers */
+		WREG8(PALETTE_INDEX, i);
+		WREG8(PALETTE_DATA, *r++ >> 8);
+		WREG8(PALETTE_DATA, *g++ >> 8);
+		WREG8(PALETTE_DATA, *b++ >> 8);
+	}
+}
+
 /*
  * This is called after a mode is programmed. It should reverse anything done
  * by the prepare function
  */
 static void cirrus_crtc_commit(struct drm_crtc *crtc)
 {
-}
-
-static int cirrus_crtc_page_flip(struct drm_crtc *crtc,
-				 struct drm_framebuffer *fb,
-				 struct drm_pending_vblank_event *event,
-				 uint32_t page_flip_flags)
-{
-	struct drm_device *dev = crtc->dev;
-	unsigned long flags;
-
-	struct drm_framebuffer *old_fb = crtc->primary->fb;
-
-	crtc->primary->fb = fb;
-
-	cirrus_crtc_do_set_base(crtc, old_fb, 0, 0, true);
-
-	spin_lock_irqsave(&dev->event_lock, flags);
-	if (event)
-		drm_send_vblank_event(dev, 0, event);
-	spin_unlock_irqrestore(&dev->event_lock, flags);
-
-	drm_handle_vblank(dev, 0);
-
-	return 0;
-}
-
-static void cirrus_argb_to_cursor(void *src , void __iomem *dst,
-				  uint32_t cursor_size)
-{
-	uint8_t *pixel = (uint8_t *)src;
-	const uint32_t row_size = cursor_size / 8;
-	const uint32_t plane_size = row_size * cursor_size;
-	uint32_t row_skip;
-	void __iomem *plane_0 = dst;
-	void __iomem *plane_1;
-	uint32_t x;
-	uint32_t y;
-
-	switch (cursor_size) {
-	case 32:
-		row_skip = 0;
-		plane_1 = plane_0 + plane_size;
-		break;
-	case 64:
-		row_skip = row_size;
-		plane_1 = plane_0 + row_size;
-		break;
-	default:
-		DRM_DEBUG("Cursor plane format is undefined for given size");
-		return;
-	}
-
-	for (y = 0; y < cursor_size; y++) {
-		uint8_t bits_0 = 0;
-		uint8_t bits_1 = 0;
-
-		for (x = 0; x < cursor_size; x++) {
-			uint8_t alpha = pixel[3];
-			int intensity = pixel[0] + pixel[1] + pixel[2];
-
-			intensity /= 3;
-			bits_0 <<= 1;
-			bits_1 <<= 1;
-			if (alpha > 0x7f) {
-				bits_1 |= 1;
-				if (intensity > 0x7f)
-					bits_0 |= 1;
-			}
-			if ((x % 8) == 7) {
-				iowrite8(bits_0, plane_0);
-				iowrite8(bits_1, plane_1);
-				plane_0++;
-				plane_1++;
-				bits_0 = 0;
-				bits_1 = 0;
-			}
-			pixel += 4;
-		}
-		plane_0 += row_skip;
-		plane_1 += row_skip;
-	}
-}
-
-static int cirrus_bo_to_cursor(struct cirrus_device *cdev,
-			       struct drm_file *file_priv, uint32_t handle,
-			       uint32_t cursor_size, uint32_t cursor_index)
-{
-	const uint32_t pixel_count = cursor_size * cursor_size;
-	const uint32_t plane_size = pixel_count / 8;
-	const uint32_t cursor_offset = cursor_index * plane_size * 2;
-	const uint32_t expected_pages =
-		DIV_ROUND_UP(pixel_count * 4, PAGE_SIZE);
-	int ret = 0;
-	struct drm_device *dev = cdev->dev;
-	struct drm_gem_object *obj;
-	struct cirrus_bo *bo;
-	struct ttm_bo_kmap_obj bo_kmap;
-	bool is_iomem;
-	struct ttm_tt *ttm;
-	void *bo_ptr;
-
-	if ((cursor_size == 32 && cursor_index >= 64) ||
-	    (cursor_size == 64 && cursor_index >= 16)) {
-		DRM_ERROR("Cursor index is out of bounds\n");
-		return -EINVAL;
-	}
-
-	mutex_lock(&dev->struct_mutex);
-	obj = drm_gem_object_lookup(file_priv, handle);
-	if (obj == NULL) {
-		ret = -ENOENT;
-		DRM_ERROR("Buffer handle for cursor is invalid\n");
-		goto out_unlock;
-	}
-
-	bo = gem_to_cirrus_bo(obj);
-	ttm = bo->bo.ttm;
-
-	if (bo->bo.num_pages < expected_pages) {
-		ret = -EINVAL;
-		DRM_ERROR("Buffer object for cursor is too small\n");
-		goto out_unlock;
-	}
-
-	ret = cirrus_bo_reserve(bo, false);
-	if (ret) {
-		DRM_ERROR("Failed to reserver buffer object for cursor\n");
-		goto out_unlock;
-	}
-
-	ret = ttm_bo_kmap(&bo->bo, 0, bo->bo.num_pages, &bo_kmap);
-	if (ret) {
-		DRM_ERROR("Cursor failed kmap of buffer object\n");
-		goto out_unreserve;
-	}
-
-	bo_ptr = ttm_kmap_obj_virtual(&bo_kmap, &is_iomem);
-
-	cirrus_argb_to_cursor(bo_ptr, cdev->cursor_iomem + cursor_offset,
-			      cursor_size);
-
-	ttm_bo_kunmap(&bo_kmap);
-out_unreserve:
-	cirrus_bo_unreserve(bo);
-out_unlock:
-	mutex_unlock(&dev->struct_mutex);
-	return ret;
-}
-
-static int cirrus_crtc_cursor_set(struct drm_crtc *crtc,
-				  struct drm_file *file_priv,
-				  uint32_t handle,
-				  uint32_t width, uint32_t height)
-{
-	int ret;
-	struct drm_device *dev = crtc->dev;
-	struct cirrus_device *cdev = dev->dev_private;
-
-	uint8_t cursor_index = 0;
-	int sr12, sr13;
-
-	if (handle == 0) {
-		WREG8(SEQ_INDEX, 0x12);
-		sr12 = RREG8(SEQ_DATA);
-		sr12 &= 0xfe;
-		WREG_SEQ(0x12, sr12);
-		return 0;
-	}
-
-	if (width != height) {
-		DRM_DEBUG("Cursors are expected to have square dimensions\n");
-		return -EINVAL;
-	}
-
-	if (!(width == 32 || width == 64)) {
-		DRM_ERROR("Cursor dimension are expected to be 32 or 64\n");
-		return -EINVAL;
-	}
-
-	ret = cirrus_bo_to_cursor(cdev, file_priv, handle, width, cursor_index);
-	if (ret)
-		return ret;
-
-
-	WREG8(SEQ_INDEX, 0x12);
-	sr12 = RREG8(SEQ_DATA);
-	sr12 &= 0xfa;
-	sr12 |= 0x03; /* enables cursor and write to extra DAC LUT */
-	if (width == 64)
-		sr12 |= 0x04;
-	WREG_SEQ(0x12, sr12);
-
-	/* Background set to black, foreground set to white */
-	WREG_PAL(0x00, 0, 0, 0);
-	WREG_PAL(0x0f, 255, 255, 255);
-
-	sr12 &= ~0x2; /* Disables writes to the extra LUT */
-	WREG_SEQ(0x12, sr12);
-
-	sr13 = 0;
-	if (width == 64)
-		sr13 |= (cursor_index & 0x0f) << 2;
-	else
-		sr13 |= cursor_index & 0x3f;
-	WREG_SEQ(0x13, sr13);
-
-	return 0;
-}
-
-static int cirrus_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
-{
-	struct drm_device *dev = crtc->dev;
-	struct cirrus_device *cdev = dev->dev_private;
-	int sr10, sr10_index;
-	int sr11, sr11_index;
-
-	if (x < 0)
-		x = 0;
-	if (x > 0x7ff)
-		x = 0x7ff;
-	if (y < 0)
-		y = 0;
-	if (y > 0x7ff)
-		y = 0x7ff;
-
-	sr10 = (x >> 3) & 0xff;
-	sr10_index = 0x10;
-	sr10_index |= (x & 0x07) << 5;
-	WREG_SEQ(sr10_index, sr10);
-
-	sr11 = (y >> 3) & 0xff;
-	sr11_index = 0x11;
-	sr11_index |= (y & 0x07) << 5;
-	WREG_SEQ(sr11_index, sr11);
-
-	return 0;
+	cirrus_crtc_load_lut(crtc);
 }
 
 /*
@@ -575,16 +326,9 @@ static int cirrus_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
  * but it's a requirement that we provide the function
  */
 static int cirrus_crtc_gamma_set(struct drm_crtc *crtc, u16 *red, u16 *green,
-				 u16 *blue, uint32_t size)
+				 u16 *blue, uint32_t size,
+				 struct drm_modeset_acquire_ctx *ctx)
 {
-	struct cirrus_crtc *cirrus_crtc = to_cirrus_crtc(crtc);
-	int i;
-
-	for (i = 0; i < size; i++) {
-		cirrus_crtc->lut_r[i] = red[i];
-		cirrus_crtc->lut_g[i] = green[i];
-		cirrus_crtc->lut_b[i] = blue[i];
-	}
 	cirrus_crtc_load_lut(crtc);
 
 	return 0;
@@ -601,9 +345,6 @@ static void cirrus_crtc_destroy(struct drm_crtc *crtc)
 
 /* These provide the minimum set of functions required to handle a CRTC */
 static const struct drm_crtc_funcs cirrus_crtc_funcs = {
-	.page_flip = cirrus_crtc_page_flip,
-	.cursor_set = cirrus_crtc_cursor_set,
-	.cursor_move = cirrus_crtc_cursor_move,
 	.gamma_set = cirrus_crtc_gamma_set,
 	.set_config = drm_crtc_helper_set_config,
 	.destroy = cirrus_crtc_destroy,
@@ -611,12 +352,10 @@ static const struct drm_crtc_funcs cirrus_crtc_funcs = {
 
 static const struct drm_crtc_helper_funcs cirrus_helper_funcs = {
 	.dpms = cirrus_crtc_dpms,
-	.mode_fixup = cirrus_crtc_mode_fixup,
 	.mode_set = cirrus_crtc_mode_set,
 	.mode_set_base = cirrus_crtc_mode_set_base,
 	.prepare = cirrus_crtc_prepare,
 	.commit = cirrus_crtc_commit,
-	.load_lut = cirrus_crtc_load_lut,
 };
 
 /* CRTC setup */
@@ -624,7 +363,6 @@ static void cirrus_crtc_init(struct drm_device *dev)
 {
 	struct cirrus_device *cdev = dev->dev_private;
 	struct cirrus_crtc *cirrus_crtc;
-	int i;
 
 	cirrus_crtc = kzalloc(sizeof(struct cirrus_crtc) +
 			      (CIRRUSFB_CONN_LIMIT * sizeof(struct drm_connector *)),
@@ -638,43 +376,7 @@ static void cirrus_crtc_init(struct drm_device *dev)
 	drm_mode_crtc_set_gamma_size(&cirrus_crtc->base, CIRRUS_LUT_SIZE);
 	cdev->mode_info.crtc = cirrus_crtc;
 
-	for (i = 0; i < CIRRUS_LUT_SIZE; i++) {
-		cirrus_crtc->lut_r[i] = i;
-		cirrus_crtc->lut_g[i] = i;
-		cirrus_crtc->lut_b[i] = i;
-	}
-
 	drm_crtc_helper_add(&cirrus_crtc->base, &cirrus_helper_funcs);
-}
-
-/** Sets the color ramps on behalf of fbcon */
-void cirrus_crtc_fb_gamma_set(struct drm_crtc *crtc, u16 red, u16 green,
-			      u16 blue, int regno)
-{
-	struct cirrus_crtc *cirrus_crtc = to_cirrus_crtc(crtc);
-
-	cirrus_crtc->lut_r[regno] = red;
-	cirrus_crtc->lut_g[regno] = green;
-	cirrus_crtc->lut_b[regno] = blue;
-}
-
-/** Gets the color ramps on behalf of fbcon */
-void cirrus_crtc_fb_gamma_get(struct drm_crtc *crtc, u16 *red, u16 *green,
-			      u16 *blue, int regno)
-{
-	struct cirrus_crtc *cirrus_crtc = to_cirrus_crtc(crtc);
-
-	*red = cirrus_crtc->lut_r[regno];
-	*green = cirrus_crtc->lut_g[regno];
-	*blue = cirrus_crtc->lut_b[regno];
-}
-
-
-static bool cirrus_encoder_mode_fixup(struct drm_encoder *encoder,
-				      const struct drm_display_mode *mode,
-				      struct drm_display_mode *adjusted_mode)
-{
-	return true;
 }
 
 static void cirrus_encoder_mode_set(struct drm_encoder *encoder,
@@ -705,7 +407,6 @@ static void cirrus_encoder_destroy(struct drm_encoder *encoder)
 
 static const struct drm_encoder_helper_funcs cirrus_encoder_helper_funcs = {
 	.dpms = cirrus_encoder_dpms,
-	.mode_fixup = cirrus_encoder_mode_fixup,
 	.mode_set = cirrus_encoder_mode_set,
 	.prepare = cirrus_encoder_prepare,
 	.commit = cirrus_encoder_commit,
@@ -756,7 +457,7 @@ static struct drm_encoder *cirrus_connector_best_encoder(struct drm_connector
 	int enc_id = connector->encoder_ids[0];
 	/* pick the encoder ids */
 	if (enc_id)
-		return drm_encoder_find(connector->dev, enc_id);
+		return drm_encoder_find(connector->dev, NULL, enc_id);
 	return NULL;
 }
 
@@ -766,12 +467,12 @@ static void cirrus_connector_destroy(struct drm_connector *connector)
 	kfree(connector);
 }
 
-struct drm_connector_helper_funcs cirrus_vga_connector_helper_funcs = {
+static const struct drm_connector_helper_funcs cirrus_vga_connector_helper_funcs = {
 	.get_modes = cirrus_vga_get_modes,
 	.best_encoder = cirrus_connector_best_encoder,
 };
 
-struct drm_connector_funcs cirrus_vga_connector_funcs = {
+static const struct drm_connector_funcs cirrus_vga_connector_funcs = {
 	.dpms = drm_helper_connector_dpms,
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.destroy = cirrus_connector_destroy,

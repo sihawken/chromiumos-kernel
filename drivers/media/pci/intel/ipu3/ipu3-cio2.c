@@ -14,7 +14,6 @@
 
 #include <linux/delay.h>
 #include <linux/interrupt.h>
-#include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/pci.h>
 #include <linux/pm_runtime.h>
@@ -516,9 +515,7 @@ static int cio2_hw_init(struct cio2_device *cio2, struct cio2_queue *q)
 static void cio2_hw_exit(struct cio2_device *cio2, struct cio2_queue *q)
 {
 	void __iomem *base = cio2->base;
-	unsigned int i;
-	u32 val, mask;
-	int ret;
+	unsigned int i, maxloops = 1000;
 
 	/* Disable CSI receiver and MIPI backend devices */
 	writel(0, q->csi_rx_base + CIO2_REG_IRQCTRL_MASK);
@@ -526,42 +523,24 @@ static void cio2_hw_exit(struct cio2_device *cio2, struct cio2_queue *q)
 	writel(0, q->csi_rx_base + CIO2_REG_CSIRX_ENABLE);
 	writel(0, q->csi_rx_base + CIO2_REG_MIPIBE_ENABLE);
 
-	/*
-	 * FrameOpen bits should be 0 after normal abort
-	 * Otherwise, try to abort frame processing by force
-	 */
-	mask = 0;
+	/* Halt DMA */
+	writel(0, base + CIO2_REG_CDMAC0(CIO2_DMA_CHAN));
+	do {
+		if (readl(base + CIO2_REG_CDMAC0(CIO2_DMA_CHAN)) &
+		    CIO2_CDMAC0_DMA_HALTED)
+			break;
+		usleep_range(1000, 2000);
+	} while (--maxloops);
+	if (!maxloops)
+		dev_err(&cio2->pci_dev->dev,
+			"DMA %i can not be halted\n", CIO2_DMA_CHAN);
+
 	for (i = 0; i < CIO2_NUM_PORTS; i++) {
 		writel(readl(base + CIO2_REG_PXM_FRF_CFG(i)) |
 		       CIO2_PXM_FRF_CFG_ABORT, base + CIO2_REG_PXM_FRF_CFG(i));
 		writel(readl(base + CIO2_REG_PBM_FOPN_ABORT) |
 		       CIO2_PBM_FOPN_ABORT(i), base + CIO2_REG_PBM_FOPN_ABORT);
-		mask |= CIO2_PBM_FOPN_FRAMEOPEN(i);
 	}
-
-	ret = readl_poll_timeout(base + CIO2_REG_PBM_FOPN_ABORT, val,
-				 !(val & mask), 20, 2000);
-	if (ret) {
-		dev_warn(&cio2->pci_dev->dev,
-			 "frames normal abort timeout, try to abort by force");
-		for (i = 0; i < CIO2_NUM_PORTS; i++) {
-			writel(readl(base + CIO2_REG_PBM_FOPN_ABORT) |
-			       CIO2_PBM_FOPN_FORCE_ABORT(i),
-			       base + CIO2_REG_PBM_FOPN_ABORT);
-		}
-	}
-
-	/* Halt DMA */
-	val = readl(base + CIO2_REG_CDMAC0(CIO2_DMA_CHAN));
-	writel(val & ~CIO2_CDMAC0_DMA_EN,
-	       base + CIO2_REG_CDMAC0(CIO2_DMA_CHAN));
-	ret = readl_poll_timeout(base + CIO2_REG_CDMAC0(CIO2_DMA_CHAN), val,
-				 (val & CIO2_CDMAC0_DMA_HALTED), 20, 2000);
-	if (ret)
-		dev_err(&cio2->pci_dev->dev,
-			"DMA %i can not be halted\n", CIO2_DMA_CHAN);
-
-	synchronize_irq(cio2->pci_dev->irq);
 }
 
 static void cio2_buffer_done(struct cio2_device *cio2, unsigned int dma_chan)
@@ -594,7 +573,7 @@ static void cio2_buffer_done(struct cio2_device *cio2, unsigned int dma_chan)
 			dev_dbg(&cio2->pci_dev->dev,
 				"buffer %i done\n", b->vbb.vb2_buf.index);
 
-			b->vbb.timestamp = ns_to_timeval(ns);
+			b->vbb.vb2_buf.timestamp = ns;
 			b->vbb.field = V4L2_FIELD_NONE;
 			b->vbb.sequence = atomic_read(&q->frame_sequence);
 			if (b->vbb.vb2_buf.planes[0].length != bytes)
@@ -826,10 +805,11 @@ static void cio2_vb2_return_all_buffers(struct cio2_queue *q,
 	}
 }
 
-static int cio2_vb2_queue_setup(struct vb2_queue *vq, const void *parg,
+static int cio2_vb2_queue_setup(struct vb2_queue *vq,
 				unsigned int *num_buffers,
 				unsigned int *num_planes,
-				unsigned int sizes[], void *alloc_ctxs[])
+				unsigned int sizes[],
+				struct device *alloc_devs[])
 {
 	struct cio2_device *cio2 = vb2_get_drv_priv(vq);
 	struct cio2_queue *q = vb2q_to_cio2_queue(vq);
@@ -839,7 +819,7 @@ static int cio2_vb2_queue_setup(struct vb2_queue *vq, const void *parg,
 
 	for (i = 0; i < *num_planes; ++i) {
 		sizes[i] = q->format.plane_fmt[i].sizeimage;
-		alloc_ctxs[i] = cio2->vb2_alloc_ctx;
+		alloc_devs[i] = &cio2->pci_dev->dev;
 	}
 
 	*num_buffers = clamp_val(*num_buffers, 1, CIO2_MAX_BUFFERS);
@@ -1022,7 +1002,7 @@ static int cio2_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 		return r;
 	}
 
-	r = media_entity_pipeline_start(&q->vdev.entity, &q->pipe);
+	r = media_pipeline_start(&q->vdev.entity, &q->pipe);
 	if (r)
 		goto fail_pipeline;
 
@@ -1042,7 +1022,7 @@ static int cio2_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 fail_csi2_subdev:
 	cio2_hw_exit(cio2, q);
 fail_hw:
-	media_entity_pipeline_stop(&q->vdev.entity);
+	media_pipeline_stop(&q->vdev.entity);
 fail_pipeline:
 	dev_dbg(&cio2->pci_dev->dev, "failed to start streaming (%d)\n", r);
 	cio2_vb2_return_all_buffers(q, VB2_BUF_STATE_QUEUED);
@@ -1056,14 +1036,14 @@ static void cio2_vb2_stop_streaming(struct vb2_queue *vq)
 	struct cio2_queue *q = vb2q_to_cio2_queue(vq);
 	struct cio2_device *cio2 = vb2_get_drv_priv(vq);
 
-	cio2_hw_exit(cio2, q);
-
 	if (v4l2_subdev_call(q->sensor, video, s_stream, 0))
 		dev_err(&cio2->pci_dev->dev,
 			"failed to stop sensor streaming\n");
 
+	cio2_hw_exit(cio2, q);
+	synchronize_irq(cio2->pci_dev->irq);
 	cio2_vb2_return_all_buffers(q, VB2_BUF_STATE_ERROR);
-	media_entity_pipeline_stop(&q->vdev.entity);
+	media_pipeline_stop(&q->vdev.entity);
 	pm_runtime_put(&cio2->pci_dev->dev);
 	cio2->streaming = false;
 }
@@ -1339,7 +1319,7 @@ static int cio2_subdev_enum_mbus_code(struct v4l2_subdev *sd,
 static int cio2_subdev_link_validate_get_format(struct media_pad *pad,
 						struct v4l2_subdev_format *fmt)
 {
-	if (media_entity_type(pad->entity) == MEDIA_ENT_T_V4L2_SUBDEV) {
+	if (is_media_entity_v4l2_subdev(pad->entity)) {
 		struct v4l2_subdev *sd =
 			media_entity_to_v4l2_subdev(pad->entity);
 
@@ -1476,7 +1456,7 @@ static int cio2_notifier_complete(struct v4l2_async_notifier *notifier)
 			return -ENXIO;
 		}
 
-		ret = media_entity_create_link(
+		ret = media_create_pad_link(
 				&q->sensor->entity, pad,
 				&q->subdev.entity, CIO2_PAD_SINK,
 				0);
@@ -1599,7 +1579,7 @@ static int cio2_queue_init(struct cio2_device *cio2, struct cio2_queue *q)
 	q->subdev_pads[CIO2_PAD_SOURCE].flags = MEDIA_PAD_FL_SOURCE;
 	subdev->entity.ops = &cio2_media_ops;
 	subdev->internal_ops = &cio2_subdev_internal_ops;
-	r = media_entity_init(&subdev->entity, CIO2_PADS, q->subdev_pads, 0);
+	r = media_entity_pads_init(&subdev->entity, CIO2_PADS, q->subdev_pads);
 	if (r) {
 		dev_err(&cio2->pci_dev->dev,
 			"failed initialize subdev media entity (%d)\n", r);
@@ -1608,7 +1588,7 @@ static int cio2_queue_init(struct cio2_device *cio2, struct cio2_queue *q)
 
 	q->vdev_pad.flags = MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_MUST_CONNECT;
 	vdev->entity.ops = &cio2_video_entity_ops;
-	r = media_entity_init(&vdev->entity, 1, &q->vdev_pad, 0);
+	r = media_entity_pads_init(&vdev->entity, 1, &q->vdev_pad);
 	if (r) {
 		dev_err(&cio2->pci_dev->dev,
 			"failed initialize videodev media entity (%d)\n", r);
@@ -1665,7 +1645,7 @@ static int cio2_queue_init(struct cio2_device *cio2, struct cio2_queue *q)
 	}
 
 	/* Create link from CIO2 subdev to output node */
-	r = media_entity_create_link(
+	r = media_create_pad_link(
 		&subdev->entity, CIO2_PAD_SOURCE, &vdev->entity, 0,
 		MEDIA_LNK_FL_ENABLED | MEDIA_LNK_FL_IMMUTABLE);
 	if (r)
@@ -1804,11 +1784,6 @@ static int cio2_pci_probe(struct pci_dev *pci_dev,
 
 	mutex_init(&cio2->lock);
 
-	cio2->vb2_alloc_ctx = vb2_dma_sg_init_ctx(&pci_dev->dev);
-	if (IS_ERR(cio2->vb2_alloc_ctx)) {
-		r = PTR_ERR(cio2->vb2_alloc_ctx);
-		goto fail_mutex_destroy;
-	}
 	cio2->media_dev.dev = &cio2->pci_dev->dev;
 	strlcpy(cio2->media_dev.model, CIO2_DEVICE_NAME,
 		sizeof(cio2->media_dev.model));
@@ -1816,9 +1791,10 @@ static int cio2_pci_probe(struct pci_dev *pci_dev,
 		 "PCI:%s", pci_name(cio2->pci_dev));
 	cio2->media_dev.hw_revision = 0;
 
+	media_device_init(&cio2->media_dev);
 	r = media_device_register(&cio2->media_dev);
 	if (r < 0)
-		goto fail_vb2_dma_sg_cleanup_ctx;
+		goto fail_mutex_destroy;
 
 	cio2->v4l2_dev.mdev = &cio2->media_dev;
 	r = v4l2_device_register(&pci_dev->dev, &cio2->v4l2_dev);
@@ -1857,9 +1833,7 @@ fail_v4l2_device_unregister:
 	v4l2_device_unregister(&cio2->v4l2_dev);
 fail_media_device_unregister:
 	media_device_unregister(&cio2->media_dev);
-fail_vb2_dma_sg_cleanup_ctx:
-	vb2_dma_sg_cleanup_ctx(cio2->vb2_alloc_ctx);
-	cio2->vb2_alloc_ctx = NULL;
+	media_device_cleanup(&cio2->media_dev);
 fail_mutex_destroy:
 	mutex_destroy(&cio2->lock);
 	cio2_fbpt_exit_dummy(cio2);
@@ -1878,6 +1852,7 @@ static void cio2_pci_remove(struct pci_dev *pci_dev)
 		cio2_queue_exit(cio2, &cio2->queue[i]);
 	v4l2_device_unregister(&cio2->v4l2_dev);
 	media_device_unregister(&cio2->media_dev);
+	media_device_cleanup(&cio2->media_dev);
 	mutex_destroy(&cio2->lock);
 }
 
@@ -2008,6 +1983,7 @@ static int __maybe_unused cio2_suspend(struct device *dev)
 
 	/* Stop stream */
 	cio2_hw_exit(cio2, q);
+	synchronize_irq(pci_dev->irq);
 
 	pm_runtime_force_suspend(dev);
 

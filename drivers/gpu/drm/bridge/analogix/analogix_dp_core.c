@@ -10,18 +10,18 @@
 * option) any later version.
 */
 
-#include <linux/clk.h>
-#include <linux/component.h>
+#include <linux/module.h>
+#include <linux/platform_device.h>
 #include <linux/err.h>
-#include <linux/gpio.h>
-#include <linux/interrupt.h>
+#include <linux/clk.h>
 #include <linux/io.h>
 #include <linux/iopoll.h>
-#include <linux/module.h>
+#include <linux/interrupt.h>
 #include <linux/of.h>
 #include <linux/of_gpio.h>
+#include <linux/gpio.h>
+#include <linux/component.h>
 #include <linux/phy/phy.h>
-#include <linux/platform_device.h>
 
 #include <drm/drmP.h>
 #include <drm/drm_atomic_helper.h>
@@ -106,6 +106,62 @@ static int analogix_dp_detect_hpd(struct analogix_dp_device *dp)
 	return 0;
 }
 
+int analogix_dp_psr_enabled(struct analogix_dp_device *dp)
+{
+
+	return dp->psr_enable;
+}
+EXPORT_SYMBOL_GPL(analogix_dp_psr_enabled);
+
+int analogix_dp_enable_psr(struct analogix_dp_device *dp)
+{
+	struct edp_vsc_psr psr_vsc;
+
+	if (!dp->psr_enable)
+		return 0;
+
+	/* Prepare VSC packet as per EDP 1.4 spec, Table 6.9 */
+	memset(&psr_vsc, 0, sizeof(psr_vsc));
+	psr_vsc.sdp_header.HB0 = 0;
+	psr_vsc.sdp_header.HB1 = 0x7;
+	psr_vsc.sdp_header.HB2 = 0x2;
+	psr_vsc.sdp_header.HB3 = 0x8;
+
+	psr_vsc.DB0 = 0;
+	psr_vsc.DB1 = EDP_VSC_PSR_STATE_ACTIVE | EDP_VSC_PSR_CRC_VALUES_VALID;
+
+	return analogix_dp_send_psr_spd(dp, &psr_vsc, true);
+}
+EXPORT_SYMBOL_GPL(analogix_dp_enable_psr);
+
+int analogix_dp_disable_psr(struct analogix_dp_device *dp)
+{
+	struct edp_vsc_psr psr_vsc;
+	int ret;
+
+	if (!dp->psr_enable)
+		return 0;
+
+	/* Prepare VSC packet as per EDP 1.4 spec, Table 6.9 */
+	memset(&psr_vsc, 0, sizeof(psr_vsc));
+	psr_vsc.sdp_header.HB0 = 0;
+	psr_vsc.sdp_header.HB1 = 0x7;
+	psr_vsc.sdp_header.HB2 = 0x2;
+	psr_vsc.sdp_header.HB3 = 0x8;
+
+	psr_vsc.DB0 = 0;
+	psr_vsc.DB1 = 0;
+
+	ret = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
+	if (ret != 1) {
+		dev_err(dp->dev, "Failed to set DP Power0 %d\n", ret);
+		return ret;
+	}
+
+	return analogix_dp_send_psr_spd(dp, &psr_vsc, false);
+}
+EXPORT_SYMBOL_GPL(analogix_dp_disable_psr);
+
 static int analogix_dp_detect_sink_psr(struct analogix_dp_device *dp)
 {
 	unsigned char psr_version;
@@ -120,6 +176,7 @@ static int analogix_dp_detect_sink_psr(struct analogix_dp_device *dp)
 	dev_dbg(dp->dev, "Panel PSR version : %x\n", psr_version);
 
 	dp->psr_enable = (psr_version & DP_PSR_IS_SUPPORTED) ? true : false;
+
 	return 0;
 }
 
@@ -142,7 +199,8 @@ static int analogix_dp_enable_sink_psr(struct analogix_dp_device *dp)
 		goto end;
 	}
 
-	psr_en = DP_PSR_CRC_VERIFICATION;
+	/* Main-Link transmitter remains active during PSR active states */
+	psr_en = DP_PSR_MAIN_LINK_ACTIVE | DP_PSR_CRC_VERIFICATION;
 	ret = drm_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
 	if (ret != 1) {
 		dev_err(dp->dev, "failed to set panel psr\n");
@@ -150,7 +208,8 @@ static int analogix_dp_enable_sink_psr(struct analogix_dp_device *dp)
 	}
 
 	/* Enable psr function */
-	psr_en = DP_PSR_ENABLE | DP_PSR_CRC_VERIFICATION;
+	psr_en = DP_PSR_ENABLE | DP_PSR_MAIN_LINK_ACTIVE |
+		 DP_PSR_CRC_VERIFICATION;
 	ret = drm_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
 	if (ret != 1) {
 		dev_err(dp->dev, "failed to set panel psr\n");
@@ -158,10 +217,12 @@ static int analogix_dp_enable_sink_psr(struct analogix_dp_device *dp)
 	}
 
 	analogix_dp_enable_psr_crc(dp);
+
 	return 0;
 end:
 	dev_err(dp->dev, "enable psr fail, force to disable psr\n");
 	dp->psr_enable = false;
+
 	return ret;
 }
 
@@ -173,7 +234,7 @@ analogix_dp_enable_rx_to_enhanced_mode(struct analogix_dp_device *dp,
 	int ret;
 
 	ret = drm_dp_dpcd_readb(&dp->aux, DP_LANE_COUNT_SET, &data);
-	if (ret < 0)
+	if (ret != 1)
 		return ret;
 
 	if (enable)
@@ -194,8 +255,10 @@ static int analogix_dp_is_enhanced_mode_available(struct analogix_dp_device *dp,
 	int ret;
 
 	ret = drm_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
-	if (ret < 0)
+	if (ret != 1) {
+		*enhanced_mode_support = 0;
 		return ret;
+	}
 
 	*enhanced_mode_support = DPCD_ENHANCED_FRAME_CAP(data);
 
@@ -222,14 +285,14 @@ static int analogix_dp_set_enhanced_mode(struct analogix_dp_device *dp)
 
 static int analogix_dp_training_pattern_dis(struct analogix_dp_device *dp)
 {
-	int retval;
+	int ret;
 
 	analogix_dp_set_training_pattern(dp, DP_NONE);
 
-	retval = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
-				    DP_TRAINING_PATTERN_DISABLE);
+	ret = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+				 DP_TRAINING_PATTERN_DISABLE);
 
-	return retval < 0 ? retval : 0;
+	return ret < 0 ? ret : 0;
 }
 
 static void
@@ -608,10 +671,9 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 	return 0;
 }
 
-static int analogix_dp_get_max_rx_bandwidth(struct analogix_dp_device *dp,
-					    u8 *bandwidth)
+static void analogix_dp_get_max_rx_bandwidth(struct analogix_dp_device *dp,
+					     u8 *bandwidth)
 {
-	ssize_t ret;
 	u8 data;
 
 	/*
@@ -620,36 +682,27 @@ static int analogix_dp_get_max_rx_bandwidth(struct analogix_dp_device *dp,
 	 * For DP rev.1.2, Maximum link rate of Main Link lanes
 	 * 0x06 = 1.62 Gbps, 0x0a = 2.7 Gbps, 0x14 = 5.4Gbps
 	 */
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_MAX_LINK_RATE, &data);
-	if (ret == 1) {
-		*bandwidth = data;
-		return 0;
-	}
-	return ret;
+	drm_dp_dpcd_readb(&dp->aux, DP_MAX_LINK_RATE, &data);
+	*bandwidth = data;
 }
 
-static int analogix_dp_get_max_rx_lane_count(struct analogix_dp_device *dp,
-					     u8 *lane_count)
+static void analogix_dp_get_max_rx_lane_count(struct analogix_dp_device *dp,
+					      u8 *lane_count)
 {
-	ssize_t ret;
 	u8 data;
 
 	/*
 	 * For DP rev.1.1, Maximum number of Main Link lanes
 	 * 0x01 = 1 lane, 0x02 = 2 lanes, 0x04 = 4 lanes
 	 */
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
-	if (ret == 1) {
-		*lane_count = DPCD_MAX_LANE_COUNT(data);
-		return 0;
-	}
-	return ret;
+	drm_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
+	*lane_count = DPCD_MAX_LANE_COUNT(data);
 }
 
 static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 				       u32 max_lanes, u32 max_rate)
 {
-	int ret = 0;
+	int retval = 0;
 	bool training_finished = false;
 
 	/*
@@ -659,16 +712,8 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 	analogix_dp_reset_macro(dp);
 
 	/* Initialize by reading RX's DPCD */
-	ret = analogix_dp_get_max_rx_bandwidth(dp, &dp->link_train.link_rate);
-	if (ret) {
-		dev_err(dp->dev, "Failed to get max bandwidth %d\n", ret);
-		return ret;
-	}
-	ret = analogix_dp_get_max_rx_lane_count(dp, &dp->link_train.lane_count);
-	if (ret) {
-		dev_err(dp->dev, "Failed to get max lane count %d\n", ret);
-		return ret;
-	}
+	analogix_dp_get_max_rx_bandwidth(dp, &dp->link_train.link_rate);
+	analogix_dp_get_max_rx_lane_count(dp, &dp->link_train.lane_count);
 
 	if ((dp->link_train.link_rate != DP_LINK_BW_1_62) &&
 	    (dp->link_train.link_rate != DP_LINK_BW_2_7) &&
@@ -690,37 +735,40 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 	if (dp->link_train.link_rate > max_rate)
 		dp->link_train.link_rate = max_rate;
 
+	/* All DP analog module power up */
+	analogix_dp_set_analog_power_down(dp, POWER_ALL, 0);
+
 	dp->link_train.lt_state = START;
 
 	/* Process here */
-	while (!ret && !training_finished) {
+	while (!retval && !training_finished) {
 		switch (dp->link_train.lt_state) {
 		case START:
-			ret = analogix_dp_link_start(dp);
-			if (ret)
+			retval = analogix_dp_link_start(dp);
+			if (retval)
 				dev_err(dp->dev, "LT link start failed!\n");
 			break;
 		case CLOCK_RECOVERY:
-			ret = analogix_dp_process_clock_recovery(dp);
-			if (ret)
+			retval = analogix_dp_process_clock_recovery(dp);
+			if (retval)
 				dev_err(dp->dev, "LT CR failed!\n");
 			break;
 		case EQUALIZER_TRAINING:
-			ret = analogix_dp_process_equalizer_training(dp);
-			if (ret)
+			retval = analogix_dp_process_equalizer_training(dp);
+			if (retval)
 				dev_err(dp->dev, "LT EQ failed!\n");
 			break;
 		case FINISHED:
-			training_finished = true;
+			training_finished = 1;
 			break;
 		case FAILED:
 			return -EREMOTEIO;
 		}
 	}
-	if (ret)
-		dev_err(dp->dev, "eDP link training failed (%d)\n", ret);
+	if (retval)
+		dev_err(dp->dev, "eDP link training failed (%d)\n", retval);
 
-	return ret;
+	return retval;
 }
 
 static int analogix_dp_fast_link_train(struct analogix_dp_device *dp)
@@ -871,7 +919,7 @@ static int analogix_dp_config_video(struct analogix_dp_device *dp)
 }
 
 static int analogix_dp_enable_scramble(struct analogix_dp_device *dp,
-					bool enable)
+				       bool enable)
 {
 	u8 data;
 	int ret;
@@ -1006,91 +1054,6 @@ static int analogix_dp_commit(struct analogix_dp_device *dp)
 	return ret;
 }
 
-bool analogix_dp_is_psr_available(struct analogix_dp_device *dp)
-{
-	return dp->psr_enable;
-}
-EXPORT_SYMBOL(analogix_dp_is_psr_available);
-
-int analogix_dp_enable_psr(struct analogix_dp_device *dp)
-{
-	struct edp_vsc_psr psr_vsc;
-	int ret;
-	u8 sink;
-
-	if (!dp->psr_enable)
-		return 0;
-
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_PSR_STATUS, &sink);
-	if (ret != 1)
-		dev_err(dp->dev, "Failed to read psr status %d\n", ret);
-	else if (sink == DP_PSR_SINK_ACTIVE_RFB)
-		return 0;
-
-	/* Prepare VSC packet as per EDP 1.4 spec, Table 6.9 */
-	memset(&psr_vsc, 0, sizeof(psr_vsc));
-	psr_vsc.sdp_header.HB0 = 0;
-	psr_vsc.sdp_header.HB1 = 0x7;
-	psr_vsc.sdp_header.HB2 = 0x2;
-	psr_vsc.sdp_header.HB3 = 0x8;
-
-	psr_vsc.DB0 = 0;
-	psr_vsc.DB1 = EDP_VSC_PSR_STATE_ACTIVE | EDP_VSC_PSR_CRC_VALUES_VALID;
-
-	ret = analogix_dp_send_psr_spd(dp, &psr_vsc, true);
-	/* Power down the eDP PHY until psr is disabled*/
-	if (!ret)
-		analogix_dp_set_analog_power_down(dp, POWER_ALL, true);
-
-	return ret;
-}
-EXPORT_SYMBOL_GPL(analogix_dp_enable_psr);
-
-int analogix_dp_disable_psr(struct analogix_dp_device *dp)
-{
-	struct edp_vsc_psr psr_vsc;
-	int ret;
-	u8 sink;
-
-	if (!dp->psr_enable)
-		return 0;
-
-	/* Power up the eDP PHY */
-	analogix_dp_set_analog_power_down(dp, POWER_ALL, false);
-
-	ret = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
-	if (ret != 1) {
-		dev_err(dp->dev, "Failed to set DP Power0 %d\n", ret);
-		return ret;
-	}
-
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_PSR_STATUS, &sink);
-	if (ret != 1) {
-		dev_err(dp->dev, "Failed to read psr status %d\n", ret);
-		return ret;
-	} else if (sink == DP_PSR_SINK_INACTIVE) {
-		return 0;
-	}
-
-	ret = analogix_dp_train_link(dp);
-	if (ret) {
-		dev_err(dp->dev, "failed to train from disable_psr %d\n", ret);
-		return ret;
-	}
-
-	/* Prepare VSC packet as per EDP 1.4 spec, Table 6.9 */
-	memset(&psr_vsc, 0, sizeof(psr_vsc));
-	psr_vsc.sdp_header.HB0 = 0;
-	psr_vsc.sdp_header.HB1 = 0x7;
-	psr_vsc.sdp_header.HB2 = 0x2;
-	psr_vsc.sdp_header.HB3 = 0x8;
-
-	psr_vsc.DB0 = 0;
-	psr_vsc.DB1 = 0;
-	return analogix_dp_send_psr_spd(dp, &psr_vsc, false);
-}
-EXPORT_SYMBOL_GPL(analogix_dp_disable_psr);
-
 /*
  * This function is a bit of a catch-all for panel preparation, hopefully
  * simplifying the logic of functions that need to prepare/unprepare the panel
@@ -1137,7 +1100,7 @@ out:
 	return ret;
 }
 
-int analogix_dp_get_modes(struct drm_connector *connector)
+static int analogix_dp_get_modes(struct drm_connector *connector)
 {
 	struct analogix_dp_device *dp = to_dp(connector);
 	struct edid *edid;
@@ -1152,7 +1115,9 @@ int analogix_dp_get_modes(struct drm_connector *connector)
 			return 0;
 		}
 
+		pm_runtime_get_sync(dp->dev);
 		edid = drm_get_edid(connector, &dp->aux.ddc);
+		pm_runtime_put(dp->dev);
 		if (edid) {
 			drm_mode_connector_update_edid_property(&dp->connector,
 								edid);
@@ -1184,7 +1149,7 @@ static const struct drm_connector_helper_funcs analogix_dp_connector_helper_func
 	.best_encoder = analogix_dp_best_encoder,
 };
 
-enum drm_connector_status
+static enum drm_connector_status
 analogix_dp_detect(struct drm_connector *connector, bool force)
 {
 	struct analogix_dp_device *dp = to_dp(connector);
@@ -1210,18 +1175,10 @@ analogix_dp_detect(struct drm_connector *connector, bool force)
 	return status;
 }
 
-static void analogix_dp_connector_destroy(struct drm_connector *connector)
-{
-	drm_connector_unregister(connector);
-	drm_connector_cleanup(connector);
-
-}
-
 static const struct drm_connector_funcs analogix_dp_connector_funcs = {
-	.dpms = drm_atomic_helper_connector_dpms,
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.detect = analogix_dp_detect,
-	.destroy = analogix_dp_connector_destroy,
+	.destroy = drm_connector_cleanup,
 	.reset = drm_atomic_helper_connector_reset,
 	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
@@ -1231,27 +1188,30 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge)
 {
 	struct analogix_dp_device *dp = bridge->driver_private;
 	struct drm_encoder *encoder = dp->encoder;
-	struct drm_connector *connector = &dp->connector;
-	int ret;
+	struct drm_connector *connector = NULL;
+	int ret = 0;
 
 	if (!bridge->encoder) {
 		DRM_ERROR("Parent encoder object not found");
 		return -ENODEV;
 	}
 
-	connector->polled = DRM_CONNECTOR_POLL_HPD;
+	if (!dp->plat_data->skip_connector) {
+		connector = &dp->connector;
+		connector->polled = DRM_CONNECTOR_POLL_HPD;
 
-	ret = drm_connector_init(dp->drm_dev, connector,
-				 &analogix_dp_connector_funcs,
-				 DRM_MODE_CONNECTOR_eDP);
-	if (ret) {
-		DRM_ERROR("Failed to initialize connector with drm\n");
-		return ret;
+		ret = drm_connector_init(dp->drm_dev, connector,
+					 &analogix_dp_connector_funcs,
+					 DRM_MODE_CONNECTOR_eDP);
+		if (ret) {
+			DRM_ERROR("Failed to initialize connector with drm\n");
+			return ret;
+		}
+
+		drm_connector_helper_add(connector,
+					 &analogix_dp_connector_helper_funcs);
+		drm_mode_connector_attach_encoder(connector, encoder);
 	}
-
-	drm_connector_helper_add(connector,
-				 &analogix_dp_connector_helper_funcs);
-	drm_mode_connector_attach_encoder(connector, encoder);
 
 	/*
 	 * NOTE: the connector registration is implemented in analogix
@@ -1300,8 +1260,6 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 		goto out_dp_clk_pre;
 	}
 
-	analogix_dp_set_analog_power_down(dp, POWER_ALL, 0);
-
 	if (dp->plat_data->power_on_start)
 		dp->plat_data->power_on_start(dp->plat_data);
 
@@ -1311,9 +1269,11 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 	if (ret)
 		goto out_dp_init;
 
-	/* According to DP spec v1.3 chap 3.5.1.2 Link Training,
+	/*
+	 * According to DP spec v1.3 chap 3.5.1.2 Link Training,
 	 * We should first make sure the HPD signal is asserted high by device
-	 * when we want to establish a link with it. */
+	 * when we want to establish a link with it.
+	 */
 	ret = analogix_dp_detect_hpd(dp);
 	if (ret) {
 		DRM_ERROR("failed to get hpd single ret = %d\n", ret);
@@ -1336,7 +1296,6 @@ out_dp_init:
 	phy_power_off(dp->phy);
 	if (dp->plat_data->power_off)
 		dp->plat_data->power_off(dp->plat_data);
-	analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
 	clk_disable_unprepare(dp->clock);
 out_dp_clk_pre:
 	pm_runtime_put_sync(dp->dev);
@@ -1385,8 +1344,8 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
 	if (dp->plat_data->power_off)
 		dp->plat_data->power_off(dp->plat_data);
 
-	phy_power_off(dp->phy);
 	analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
+	phy_power_off(dp->phy);
 
 	clk_disable_unprepare(dp->clock);
 
@@ -1526,9 +1485,10 @@ static int analogix_dp_dt_parse_pdata(struct analogix_dp_device *dp)
 	struct video_info *video_info = &dp->video_info;
 
 	switch (dp->plat_data->dev_type) {
-	case ROCKCHIP_DP:
+	case RK3288_DP:
+	case RK3399_EDP:
 		/*
-		 * Like Rockchip DisplayPort TRM indicate that "Main link
+		 * Like Rk3288 DisplayPort TRM indicate that "Main link
 		 * containing 4 physical lanes of 2.7/1.62 Gbps/lane".
 		 */
 		video_info->max_link_rate = 0x0A;
@@ -1657,8 +1617,6 @@ analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		return ERR_PTR(-ENODEV);
 	}
 
-	pm_runtime_enable(dev);
-
 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
 					analogix_dp_hardirq,
 					analogix_dp_irq_thread,
@@ -1678,18 +1636,20 @@ analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 
 	ret = drm_dp_aux_register(&dp->aux);
 	if (ret)
-		goto err_disable_pm_runtime;
+		return ERR_PTR(ret);
+
+	pm_runtime_enable(dev);
 
 	ret = analogix_dp_create_bridge(drm_dev, dp);
 	if (ret) {
 		DRM_ERROR("failed to create bridge (%d)\n", ret);
-		drm_encoder_cleanup(dp->encoder);
 		goto err_disable_pm_runtime;
 	}
 
 	return dp;
 
 err_disable_pm_runtime:
+
 	pm_runtime_disable(dev);
 
 	return ERR_PTR(ret);
@@ -1699,13 +1659,18 @@ EXPORT_SYMBOL_GPL(analogix_dp_bind);
 void analogix_dp_unbind(struct analogix_dp_device *dp)
 {
 	analogix_dp_bridge_disable(dp->bridge);
+	dp->connector.funcs->destroy(&dp->connector);
 
 	if (dp->plat_data->panel) {
 		if (drm_panel_unprepare(dp->plat_data->panel))
 			DRM_ERROR("failed to turnoff the panel\n");
+		if (drm_panel_detach(dp->plat_data->panel))
+			DRM_ERROR("failed to detach the panel\n");
 	}
 
+	drm_dp_aux_unregister(&dp->aux);
 	pm_runtime_disable(dp->dev);
+	clk_disable_unprepare(dp->clock);
 }
 EXPORT_SYMBOL_GPL(analogix_dp_unbind);
 
@@ -1713,6 +1678,11 @@ EXPORT_SYMBOL_GPL(analogix_dp_unbind);
 int analogix_dp_suspend(struct analogix_dp_device *dp)
 {
 	clk_disable_unprepare(dp->clock);
+
+	if (dp->plat_data->panel) {
+		if (drm_panel_unprepare(dp->plat_data->panel))
+			DRM_ERROR("failed to turnoff the panel\n");
+	}
 
 	return 0;
 }
@@ -1728,10 +1698,39 @@ int analogix_dp_resume(struct analogix_dp_device *dp)
 		return ret;
 	}
 
+	if (dp->plat_data->panel) {
+		if (drm_panel_prepare(dp->plat_data->panel)) {
+			DRM_ERROR("failed to setup the panel\n");
+			return -EBUSY;
+		}
+	}
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(analogix_dp_resume);
 #endif
+
+int analogix_dp_start_crc(struct drm_connector *connector)
+{
+	struct analogix_dp_device *dp = to_dp(connector);
+
+	if (!connector->state->crtc) {
+		DRM_ERROR("Connector %s doesn't currently have a CRTC.\n",
+			  connector->name);
+		return -EINVAL;
+	}
+
+	return drm_dp_start_crc(&dp->aux, connector->state->crtc);
+}
+EXPORT_SYMBOL_GPL(analogix_dp_start_crc);
+
+int analogix_dp_stop_crc(struct drm_connector *connector)
+{
+	struct analogix_dp_device *dp = to_dp(connector);
+
+	return drm_dp_stop_crc(&dp->aux);
+}
+EXPORT_SYMBOL_GPL(analogix_dp_stop_crc);
 
 MODULE_AUTHOR("Jingoo Han <jg1.han@samsung.com>");
 MODULE_DESCRIPTION("Analogix DP Core Driver");
