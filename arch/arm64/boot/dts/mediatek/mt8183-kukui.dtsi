@@ -438,7 +438,7 @@
 				<PINMUX_GPIO26__FUNC_DBPI_VSYNC>,
 				<PINMUX_GPIO27__FUNC_DBPI_DE>,
 				<PINMUX_GPIO28__FUNC_DBPI_CK>;
-				drive-strength = <2>;
+				drive-strength = <MTK_DRIVE_6mA>;
 		};
 	};
 
