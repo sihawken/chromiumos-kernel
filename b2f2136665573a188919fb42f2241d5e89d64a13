@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ce073a6_be7c407d",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-10-29T20:10:01Z",
+      "side": 1,
+      "message": "Is the behavior change needed [it is not tested given iodiscard is not used anymore]?",
+      "revId": "b2f2136665573a188919fb42f2241d5e89d64a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
