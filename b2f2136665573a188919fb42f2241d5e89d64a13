@@ -16,6 +16,24 @@
       "revId": "b2f2136665573a188919fb42f2241d5e89d64a13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d55aac_b973c666",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2018-10-29T20:28:57Z",
+      "side": 1,
+      "message": "Well.... technically no. This change (and the one in lo_complete_rq) converts those prints from \"I/O error\" to \"Not supported\", which seemed like a Good Thing. But then the rest of the change makes the print go away. Maybe I should separate them into separate patches.",
+      "parentUuid": "6ce073a6_be7c407d",
+      "revId": "b2f2136665573a188919fb42f2241d5e89d64a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
