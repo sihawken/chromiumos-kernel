@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a009816e_6302e47c",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2018-10-31T21:48:26Z",
+      "side": 1,
+      "message": "Nit: multi-line comment starts with \"/*\" on a separate line. Please carry over my +2 after updating.",
+      "revId": "a9b64947e9141934ac2f7ee44d59c5912a83da33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
