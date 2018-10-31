@@ -80,6 +80,9 @@ static int rockchip_gem_iommu_unmap(struct rockchip_gem_object *rk_obj)
 	return 0;
 }
 
+long rock_gem_pages;
+long rock_gem_pages_max;
+
 static int rockchip_gem_get_pages(struct rockchip_gem_object *rk_obj)
 {
 	struct drm_device *drm = rk_obj->base.dev;
@@ -111,6 +114,11 @@ static int rockchip_gem_get_pages(struct rockchip_gem_object *rk_obj)
 	dma_sync_sg_for_device(drm->dev, rk_obj->sgt->sgl, rk_obj->sgt->nents,
 			       DMA_TO_DEVICE);
 
+	rock_gem_pages += rk_obj->num_pages;
+	rock_gem_pages_max = max(rock_gem_pages, rock_gem_pages_max);
+	pr_info("%s, alloc: %ld, total: %ld, max: %ld\n", __func__,
+		rk_obj->num_pages, rock_gem_pages, rock_gem_pages_max);
+
 	return 0;
 
 err_put_pages:
@@ -123,6 +131,8 @@ static void rockchip_gem_put_pages(struct rockchip_gem_object *rk_obj)
 	sg_free_table(rk_obj->sgt);
 	kfree(rk_obj->sgt);
 	drm_gem_put_pages(&rk_obj->base, rk_obj->pages, true, true);
+
+	rock_gem_pages -= rk_obj->num_pages;
 }
 
 static int rockchip_gem_alloc_iommu(struct rockchip_gem_object *rk_obj,
