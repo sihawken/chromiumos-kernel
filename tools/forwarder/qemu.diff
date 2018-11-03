@@ -1,0 +1,339 @@
+From 4b07edb52567341fd0cb681e46305d307a986da8 Mon Sep 17 00:00:00 2001
+From: Tao Wu <lepton@google.com>
+Date: Tue, 6 Nov 2018 21:41:19 -0800
+Subject: [PATCH] keep it 2018-11-6
+
+---
+ accel/kvm/kvm-all.c |  16 +++
+ forwarder.h         |  20 ++++
+ vl.c                | 239 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 275 insertions(+)
+ create mode 100644 forwarder.h
+
+diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+index eb7db92a5e..8a29e85a53 100644
+--- a/accel/kvm/kvm-all.c
++++ b/accel/kvm/kvm-all.c
+@@ -256,6 +256,22 @@ int kvm_physical_memory_addr_from_host(KVMState *s, void *ram,
+     return 0;
+ }
+ 
++
++extern int add_guest_memory(void* ptr, size_t size);
++
++int add_guest_memory(void* ptr, size_t size) {
++    KVMState *s = kvm_state;
++    struct kvm_userspace_memory_region mem;
++    int ret;
++    mem.slot = 100;
++    mem.guest_phys_addr = 0x2UL << 32;
++    mem.memory_size = size;
++    mem.userspace_addr = (uint64_t)ptr;
++    mem.flags = 0;
++    ret = kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem);
++    return ret;
++}
++
+ static int kvm_set_user_memory_region(KVMMemoryListener *kml, KVMSlot *slot, bool new)
+ {
+     KVMState *s = kvm_state;
+diff --git a/forwarder.h b/forwarder.h
+new file mode 100644
+index 0000000000..0252d3ccbf
+--- /dev/null
++++ b/forwarder.h
+@@ -0,0 +1,20 @@
++enum forward_call {
++  IOCTL,
++  MMAP,
++};
++
++struct ioctl {
++  unsigned int cmd;
++  unsigned int len;
++  char arg[128];
++};
++
++struct syscall_data {
++  union {
++  unsigned int call;
++  unsigned int ret;
++  };
++  union {
++    struct ioctl ioctl;
++  };
++};
+diff --git a/vl.c b/vl.c
+index 16b913f9d5..eb6bfee70b 100644
+--- a/vl.c
++++ b/vl.c
+@@ -31,6 +31,10 @@
+ #include "qemu/uuid.h"
+ #include "sysemu/seccomp.h"
+ 
++#include <sys/ioctl.h>
++#include <libdrm/drm.h>
++#include <libdrm/i915_drm.h>
++
+ #ifdef CONFIG_SDL
+ #if defined(__APPLE__) || defined(main)
+ #include <SDL.h>
+@@ -131,6 +135,8 @@ int main(int argc, char **argv)
+ #include "qapi/qmp/qerror.h"
+ #include "sysemu/iothread.h"
+ 
++#include "forwarder.h"
++
+ #define MAX_VIRTIO_CONSOLES 1
+ 
+ static const char *data_dir[16];
+@@ -2783,6 +2789,238 @@ static bool object_create_delayed(const char *type)
+ }
+ 
+ 
++extern int add_guest_memory(void* ptr, size_t size);
++
++
++#include <sys/socket.h>
++#include <linux/vm_sockets.h>
++
++QemuThread  vsock_t;
++
++struct forwarder {
++  void* base;
++  int dev;
++  int socket;
++  QemuThread thread;
++};
++
++#define PORT 30000
++
++static int update_next_ptr(uint64_t* usr, unsigned int usr_len,
++			   uint64_t* ptr[], uint64_t orig[], int i,
++			   char * stack, size_t len, char** end) {
++	orig[i] = *usr;
++	ptr[i] =  usr;
++	if (*end + sizeof(unsigned int) + usr_len > stack + len) {
++		return -1;
++	}
++	*(unsigned int *)*end = usr_len;
++	(*end) += sizeof(unsigned int);
++	*usr = (uint64_t) (*end);
++	(*end) += usr_len;
++	return 0;
++}
++
++static int deep_copy(unsigned int cmd, char* stack, size_t len,
++		     uint64_t * ptr[], uint64_t orig[], unsigned int* count) {
++	int i = 0;
++	struct syscall_data *data = (struct syscall_data *) stack;
++	struct drm_version* drm_version;
++        struct drm_i915_getparam* drm_i915_getparam;
++	char * end;
++	switch (data->ioctl.cmd) {
++		case DRM_IOCTL_VERSION:
++			drm_version = (struct drm_version *)data->ioctl.arg;
++			end = data->ioctl.arg  + sizeof(*drm_version);
++			//FIXME check for count
++			if (update_next_ptr((uint64_t *)&drm_version->name,
++					    drm_version->name_len,
++					    ptr, orig, i++, stack, len, &end))
++				return -1;
++			if (update_next_ptr((uint64_t *)&drm_version->date,
++					    drm_version->date_len,
++					    ptr, orig, i++, stack, len, &end))
++				return -1;
++			if (update_next_ptr((uint64_t *)&drm_version->desc,
++					    drm_version->desc_len,
++					    ptr, orig, i++, stack, len, &end))
++				return -1;
++			*count = i;
++			return (end - data->ioctl.arg);
++		case DRM_IOCTL_I915_GETPARAM:
++			drm_i915_getparam = (struct drm_i915_getparam
++					     *)data->ioctl.arg;
++			end = data->ioctl.arg + sizeof(*drm_i915_getparam);
++			if (update_next_ptr((uint64_t* )&drm_i915_getparam->value,
++					    sizeof(int),
++					    ptr, orig, i++, stack, len, &end))
++				return -1;
++			*count = i;
++			return (end - data->ioctl.arg);
++	}
++	*count = 0;
++	return data->ioctl.len;
++}
++
++static void* vsock_forward(void* arg)
++{
++	struct forwarder* f = arg;
++	int dev  = f->dev;
++	int socket = f->socket;
++	int ret, tow, i, size;
++	char stack[1024];
++	struct syscall_data*  data = (struct syscall_data *)stack;
++	ret = write(socket, "OK", 3);
++	if (ret != 3) {
++		printf("write error %d\n", ret);
++		close(dev);
++		close(socket);
++		return NULL;
++	}
++	for (;;) {
++	   ret = read(socket, data, sizeof(*data));
++	   if (ret < 4 || ret == sizeof(*data)) {
++	      printf("read error %d\n", ret);
++	      close(dev);
++	      close(socket);
++	      return NULL;
++	   }
++	   switch (data->call) {
++	   case IOCTL:
++	     if (ret != data->ioctl.len + 12) {
++	        printf("strange len %d\n", ret);
++	        close(dev);
++	        close(socket);
++	        return NULL;
++	      }
++	      uint64_t* ptr[16];
++	      uint64_t orig[16];
++	      unsigned int count = 16;
++	      size = deep_copy(data->ioctl.cmd, stack, sizeof(stack), ptr, orig,
++			       &count);
++	      if (size < 0) {
++	        printf("can't deep copy %d\n", ret);
++	        close(dev);
++	        close(socket);
++	        return NULL;
++	      }
++	      data->ioctl.len = size;
++	      ret = ioctl(dev, data->ioctl.cmd, data->ioctl.arg);
++	      if (ret < 0) {
++	         data->ret = errno;
++	      } else {
++		 data->ret = 0;
++	      }
++	      for (i  = 0; i < count; ++i) {
++		      *(ptr[i]) =  orig[i];
++	      }
++	      if (data->ret)
++		   tow = sizeof(data->ret);
++	      else
++		   tow = data->ioctl.len + 12;
++	      ret = write(socket, data, tow);
++              if (ret !=  tow) {
++		   printf("write error %d\n", ret);
++		   close(dev);
++		   close(socket);
++		   return NULL;
++	      }
++	   }
++#if 0
++		fprintf(stderr, "he want to mmap size %lx from %lx\n",
++			head[1], head[2]);
++		tmp = mmap(base, head[1], PROT_READ|PROT_WRITE,
++			   MAP_SHARED|MAP_FIXED,
++			   dev, 0);
++		if (tmp == MAP_FAILED) {
++			fprintf(stderr, "can't mmap %d", errno);
++			return NULL;
++		}
++		fprintf(stderr, "mapped to %p\n", tmp);
++		ret = write(new_socket, buffer, 8);
++		if (ret !=8) {
++			fprintf(stderr, "can't write");
++			return NULL;
++		}
++		ret =read(new_socket, buffer, 1024);
++		if (ret > 0) {
++			fprintf(stderr, "unexpected %d", ret);
++			return NULL;
++		}
++		close(new_socket);
++#endif
++	}
++}
++
++static void* vsock_server(void * base)
++{
++	int server_fd, new_socket;
++	struct sockaddr_vm address = { };
++	int opt = 1;
++	int addrlen = sizeof(address);
++
++	if ((server_fd = socket(AF_VSOCK, SOCK_STREAM, 0)) == 0) {
++		perror("socket failed");
++		exit(EXIT_FAILURE);
++	}
++	if (setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT,
++		       &opt, sizeof(opt))) {
++		perror("setsockopt");
++		exit(EXIT_FAILURE);
++	}
++	address.svm_family = AF_VSOCK;
++	address.svm_port = PORT;
++	address.svm_cid = VMADDR_CID_ANY;
++
++	if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {
++		perror("bind failed");
++		exit(EXIT_FAILURE);
++	}
++	if (listen(server_fd, 3) < 0) {
++		perror("listen");
++		exit(EXIT_FAILURE);
++	}
++	for (;;) {
++		new_socket = accept(server_fd, (struct sockaddr *)&address,
++				    (socklen_t *) & addrlen);
++		if (new_socket < 0) {
++			perror("accept");
++			exit(EXIT_FAILURE);
++		}
++	        printf("Client connected\n");
++	        int dev = open("/dev/dri/renderD128", O_RDWR);
++	        if (dev < 0) {
++		   fprintf(stderr, "Can't open fd\n");
++		   close(new_socket);
++		   continue;
++	        }
++		struct forwarder* c = g_malloc0(sizeof(*c));
++		c->dev = dev;
++		c->socket = new_socket;
++		c->base =  base;
++                qemu_thread_create(&c->thread, "forwarder",
++                                   vsock_forward, c, QEMU_THREAD_DETACHED);
++	}
++	return NULL;
++}
++
++static void add_memory(void)
++{
++	char * ptr = mmap(0, 1024*1024*1024, PROT_READ|PROT_WRITE, MAP_SHARED|MAP_ANONYMOUS,
++			  -1, 0);
++	if (ptr == NULL) {
++		fprintf(stderr, "faint, mmap");
++		exit(1);
++	}
++	if (add_guest_memory(ptr, 1024*1024*1024)) {
++		fprintf(stderr, "faint, mmap");
++		exit(1);
++	}
++	memcpy(ptr, "lepton", 7);
++        qemu_thread_create(&vsock_t, "vsockserver",
++                           vsock_server, ptr, QEMU_THREAD_DETACHED);
++}
++
+ static void set_memory_options(uint64_t *ram_slots, ram_addr_t *maxram_size,
+                                MachineClass *mc)
+ {
+@@ -4544,6 +4782,7 @@ int main(int argc, char **argv, char **envp)
+         exit(1);
+     }
+ 
++    add_memory();
+     cpu_synchronize_all_post_init();
+ 
+     rom_reset_order_override();
+-- 
+2.19.1.930.g4563a0d9d0-goog
+
