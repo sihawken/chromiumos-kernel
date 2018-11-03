@@ -1,0 +1,148 @@
+diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+index eb7db92a5e..8a29e85a53 100644
+--- a/accel/kvm/kvm-all.c
++++ b/accel/kvm/kvm-all.c
+@@ -256,6 +256,22 @@ int kvm_physical_memory_addr_from_host(KVMState *s, void *ram,
+     return 0;
+ }
+ 
++
++extern int add_guest_memory(void* ptr, size_t size);
++
++int add_guest_memory(void* ptr, size_t size) {
++    KVMState *s = kvm_state;
++    struct kvm_userspace_memory_region mem;
++    int ret;
++    mem.slot = 100;
++    mem.guest_phys_addr = 0x2UL << 32;
++    mem.memory_size = size;
++    mem.userspace_addr = (uint64_t)ptr;
++    mem.flags = 0;
++    ret = kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem);
++    return ret;
++}
++
+ static int kvm_set_user_memory_region(KVMMemoryListener *kml, KVMSlot *slot, bool new)
+ {
+     KVMState *s = kvm_state;
+diff --git a/vl.c b/vl.c
+index 16b913f9d5..38d994936f 100644
+--- a/vl.c
++++ b/vl.c
+@@ -2783,6 +2783,108 @@ static bool object_create_delayed(const char *type)
+ }
+ 
+ 
++extern int add_guest_memory(void* ptr, size_t size);
++
++
++#include <sys/socket.h>
++#include <linux/vm_sockets.h>
++
++QemuThread  vsock_t;
++#define PORT 30000
++static void* vsock_server(void * base)
++{
++	int server_fd, new_socket, valread;
++	struct sockaddr_vm address = { };
++	int opt = 1, ret;
++	int addrlen = sizeof(address);
++	char buffer[1024] = { 0 };
++	unsigned long *head = (unsigned  long *)buffer;
++	void *tmp;
++
++	if ((server_fd = socket(AF_VSOCK, SOCK_STREAM, 0)) == 0) {
++		perror("socket failed");
++		exit(EXIT_FAILURE);
++	}
++	if (setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT,
++		       &opt, sizeof(opt))) {
++		perror("setsockopt");
++		exit(EXIT_FAILURE);
++	}
++	address.svm_family = AF_VSOCK;
++	address.svm_port = PORT;
++	address.svm_cid = VMADDR_CID_ANY;
++
++	if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {
++		perror("bind failed");
++		exit(EXIT_FAILURE);
++	}
++	if (listen(server_fd, 3) < 0) {
++		perror("listen");
++		exit(EXIT_FAILURE);
++	}
++	for (;;) {
++		new_socket = accept(server_fd, (struct sockaddr *)&address,
++				    (socklen_t *) & addrlen);
++		if (new_socket < 0) {
++			perror("accept");
++			exit(EXIT_FAILURE);
++		}
++	        printf("Client connected\n");
++	        int dev = open("/tmp/test-file", O_RDWR);
++	        if (dev < 0) {
++		   printf("Can't open fd");
++		   return NULL;
++	        }
++		valread = read(new_socket, buffer, 1024);
++		if (valread <= 0 || valread == 1024) {
++			printf("read error %d\n", valread);
++			return NULL;
++		}
++		if (head[0]) {
++			return NULL;
++		}
++		fprintf(stderr, "he want to mmap size %lx from %lx\n",
++			head[1], head[2]);
++		tmp = mmap(base, head[1], PROT_READ|PROT_WRITE,
++			   MAP_SHARED|MAP_FIXED,
++			   dev, 0);
++		if (tmp == MAP_FAILED) {
++			fprintf(stderr, "can't mmap %d", errno);
++			return NULL;
++		}
++		fprintf(stderr, "mapped to %p\n", tmp);
++		ret = write(new_socket, buffer, 8);
++		if (ret !=8) {
++			fprintf(stderr, "can't write");
++			return NULL;
++		}
++		ret =read(new_socket, buffer, 1024);
++		if (ret > 0) {
++			fprintf(stderr, "unexpected %d", ret);
++			return NULL;
++		}
++		close(new_socket);
++	}
++	return NULL;
++}
++
++static void add_memory(void)
++{
++	char * ptr = mmap(0, 1024*1024*1024, PROT_READ|PROT_WRITE, MAP_SHARED|MAP_ANONYMOUS,
++			  -1, 0);
++	if (ptr == NULL) {
++		fprintf(stderr, "faint, mmap");
++		exit(1);
++	}
++	if (add_guest_memory(ptr, 1024*1024*1024)) {
++		fprintf(stderr, "faint, mmap");
++		exit(1);
++	}
++	memcpy(ptr, "lepton", 7);
++        qemu_thread_create(&vsock_t, "vsockserver",
++                           vsock_server, ptr, QEMU_THREAD_DETACHED);
++}
++
+ static void set_memory_options(uint64_t *ram_slots, ram_addr_t *maxram_size,
+                                MachineClass *mc)
+ {
+@@ -4544,6 +4646,7 @@ int main(int argc, char **argv, char **envp)
+         exit(1);
+     }
+ 
++    add_memory();
+     cpu_synchronize_all_post_init();
+ 
+     rom_reset_order_override();
