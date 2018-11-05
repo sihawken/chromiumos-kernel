@@ -46,6 +46,30 @@
       "revId": "abe1422bd9f330a792eda620cca1b5c065536c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaae9fa0_56409fb7",
+        "filename": "drivers/media/platform/mtk-isp/common/mtk_isp-ctrl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2018-11-05T03:43:14Z",
+      "side": 1,
+      "message": "We will remove the abstraction design and implement V4L2 and VB2 ops directly in MTK v4l2 drivers. Therefore, the ctrl will be removed.",
+      "parentUuid": "96c870c3_b9246d03",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 37
+      },
+      "revId": "abe1422bd9f330a792eda620cca1b5c065536c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
