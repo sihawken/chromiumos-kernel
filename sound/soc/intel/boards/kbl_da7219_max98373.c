@@ -174,14 +174,14 @@ static int kabylake_ssp0_hw_params(struct snd_pcm_substream *substream,
 		struct snd_soc_dai *codec_dai = runtime->codec_dais[j];
 
 		if (!strcmp(codec_dai->component->name, MAXIM_DEV0_NAME)) {
-			ret = snd_soc_dai_set_tdm_slot(codec_dai, 0x30, 3, 8, 16);
+			ret = snd_soc_dai_set_tdm_slot(codec_dai, 0x30, 3, 8, 24);
 			if (ret < 0) {
 				dev_err(runtime->dev, "DEV0 TDM slot err:%d\n", ret);
 			return ret;
 			}
 		}
 		if (!strcmp(codec_dai->component->name, MAXIM_DEV1_NAME)) {
-			ret = snd_soc_dai_set_tdm_slot(codec_dai, 0xC0, 3, 8, 16);
+			ret = snd_soc_dai_set_tdm_slot(codec_dai, 0xC0, 3, 8, 24);
 			if (ret < 0) {
 				dev_err(runtime->dev, "DEV1 TDM slot err:%d\n", ret);
 			return ret;
@@ -222,11 +222,11 @@ static int kabylake_ssp_fixup(struct snd_soc_pcm_runtime *rtd,
 	}
 
 	/*
-	 * The speaker on the SSP0 supports S16_LE and not S24_LE.
-	 * thus changing the mask here
+	 * The speaker on the SSP0 supports S24_LE.
 	 */
+
 	if (!strcmp(be_dai_link->name, "SSP0-Codec"))
-		snd_mask_set(fmt, SNDRV_PCM_FORMAT_S16_LE);
+		snd_mask_set(fmt, SNDRV_PCM_FORMAT_S24_LE);
 
 	return 0;
 }
@@ -354,15 +354,15 @@ static int kbl_fe_startup(struct snd_pcm_substream *substream)
 	 * On this platform for PCM device we support,
 	 * 48Khz
 	 * stereo
-	 * 16 bit audio
+	 * 24 bit audio
 	 */
 
 	runtime->hw.channels_max = DUAL_CHANNEL;
 	snd_pcm_hw_constraint_list(runtime, 0, SNDRV_PCM_HW_PARAM_CHANNELS,
 					   &constraints_channels);
 
-	runtime->hw.formats = SNDRV_PCM_FMTBIT_S16_LE;
-	snd_pcm_hw_constraint_msbits(runtime, 0, 16, 16);
+	runtime->hw.formats = SNDRV_PCM_FMTBIT_S24_LE;
+	snd_pcm_hw_constraint_msbits(runtime, 0, 32, 24);
 
 	snd_pcm_hw_constraint_list(runtime, 0,
 				SNDRV_PCM_HW_PARAM_RATE, &constraints_rates);
