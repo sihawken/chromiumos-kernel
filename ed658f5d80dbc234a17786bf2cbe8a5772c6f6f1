@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ce8ab49_ace850ab",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1123924
+      },
+      "writtenOn": "2018-11-06T03:23:41Z",
+      "side": 1,
+      "message": "Mac, Can you please verify whether the clocks are ON, if we switch to speaker or close the stream ?\nI believe SND_SOC_DAPM_EVENT_OFF(event) should exist to help this scenario.",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "ed658f5d80dbc234a17786bf2cbe8a5772c6f6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
