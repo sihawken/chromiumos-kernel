@@ -442,6 +442,12 @@ static int elan_query_device_parameters(struct elan_tp_data *data)
 	if (error)
 		return error;
 
+	if (WARN(x_traces == 0 || y_traces == 0,
+		 "elan: Bad number of traces: x=%u, y=%u\n",
+		 x_traces, y_traces)) {
+		return -EINVAL;
+	}
+
 	data->width_x = data->max_x / x_traces;
 	data->width_y = data->max_y / y_traces;
 
