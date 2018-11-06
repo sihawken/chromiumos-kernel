@@ -241,6 +241,12 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 		if (ret >= 0 && host_event &&
 		   !(host_event & ec_dev->host_event_wake_mask))
 			wake_event = 0;
+		/*
+		 * Don't allow sensor interrupts to wake here. Defer to sensor
+		 * driver.
+		 */
+		if (ret == EC_MKBP_EVENT_SENSOR_FIFO)
+			wake_event = 0;
 	} else {
 		ret = cros_ec_get_keyboard_state_event(ec_dev);
 		if (ret <= 0)
