@@ -241,7 +241,7 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 	ec_dev->last_event_time = cros_ec_get_time_ns();
 
 	if (ec_dev->mkbp_event_supported &&
-	    cros_ec_get_next_event(ec_dev) > 0)
+	    cros_ec_get_next_event(ec_dev) >= 0)
 		blocking_notifier_call_chain(&ec_dev->event_notifier,
 					     0, ec_dev);
 }

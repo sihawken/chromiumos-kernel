@@ -145,8 +145,12 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 	if (cmd_version == 1) {
 		ret = get_next_event_xfer(ec_dev, msg, event, 1,
 				sizeof(struct ec_response_get_next_event_v1));
-		if (ret < 0 || msg->result != EC_RES_INVALID_VERSION)
+		if (ret < 0)
 			return ret;
+		if (msg->result == EC_RES_SUCCESS)
+			return event->event_type;
+		if (msg->result != EC_RES_INVALID_VERSION)
+			return -ENODATA;
 
 		/* Fallback to version 0 for future send attempts */
 		cmd_version = 0;
@@ -154,8 +158,11 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 
 	ret = get_next_event_xfer(ec_dev, msg, event, 0,
 				  sizeof(struct ec_response_get_next_event));
-
-	return ret;
+	if (ret < 0)
+		return ret;
+	if (msg->result != EC_RES_SUCCESS)
+		return -ENODATA;
+	return event->event_type;
 }
 EXPORT_SYMBOL(cros_ec_get_next_event);
 
@@ -222,23 +229,28 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	int wake_event = 1;
 	u32 host_event;
 	int ret;
+	bool notify = true;
 
 	if (ec_dev->mkbp_event_supported) {
 		ret = cros_ec_get_next_event(ec_dev);
+		if (ret < 0)
+			notify = false;
 
 		/* Don't signal wake event for non-wake host events */
 		host_event = cros_ec_get_host_event(ec_dev);
-		if (ret > 0 && host_event &&
+		if (ret >= 0 && host_event &&
 		   !(host_event & ec_dev->host_event_wake_mask))
 			wake_event = 0;
 	} else {
 		ret = cros_ec_get_keyboard_state_event(ec_dev);
+		if (ret <= 0)
+			notify = false;
 	}
 
 	if (device_may_wakeup(ec_dev->dev) && wake_event)
 		pm_wakeup_event(ec_dev->dev, 0);
 
-	if (ret > 0)
+	if (notify)
 		blocking_notifier_call_chain(&ec_dev->event_notifier,
 					     0, ec_dev);
 	return IRQ_HANDLED;
@@ -429,7 +441,7 @@ EXPORT_SYMBOL(cros_ec_suspend);
 
 static void cros_ec_report_events_during_suspend(struct cros_ec_device *ec_dev)
 {
-	while (cros_ec_get_next_event(ec_dev) > 0)
+	while (cros_ec_get_next_event(ec_dev) >= 0)
 		blocking_notifier_call_chain(&ec_dev->event_notifier,
 					     1, ec_dev);
 }

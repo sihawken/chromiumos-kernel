@@ -348,6 +348,9 @@ extern struct attribute_group cros_usb_pd_charger_attr_group;
  *
  * When MKBP is supported, when the EC raises an interrupt,
  * this function collects the first event to be processed by the host.
+ *
+ * Returns negative if unable to retrieve an event. Otherwise, returns the
+ * event type (enum ec_mkbp_event).
  */
 int cros_ec_get_next_event(struct cros_ec_device *ec_dev);
 
