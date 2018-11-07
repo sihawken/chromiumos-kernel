@@ -595,11 +595,15 @@ static void	recv_ipc(struct ishtp_device *dev, uint32_t doorbell_val)
 
 	mng_cmd = IPC_HEADER_GET_MNG_CMD(doorbell_val);
 
+	dev_err(dev->devc, "reci_ipc(): MNG CMD : 0x%02X\n", mng_cmd);
+
 	switch (mng_cmd) {
 	default:
 		break;
 
 	case MNG_RX_CMPL_INDICATION:
+		dev_err(dev->devc, "reci_ipc(): dflt MNG_CMPL from BUP !: \n");
+
 		if (dev->suspend_flag) {
 			dev->suspend_flag = 0;
 			wake_up_interruptible(&dev->suspend_wait);
@@ -613,6 +617,7 @@ static void	recv_ipc(struct ishtp_device *dev, uint32_t doorbell_val)
 		break;
 
 	case MNG_RESET_NOTIFY:
+		dev_err(dev->devc, "reci_ipc(): dflt MNG_RESET_NOTI from ISH FW: \n");
 		if (!ishtp_dev) {
 			ishtp_dev = dev;
 			INIT_WORK(&fw_reset_work, fw_reset_work_fn);
@@ -621,6 +626,7 @@ static void	recv_ipc(struct ishtp_device *dev, uint32_t doorbell_val)
 		break;
 
 	case MNG_RESET_NOTIFY_ACK:
+		dev_err(dev->devc, "reci_ipc(): dflt MNG_RESET_NOTI_ACK: \n");
 		dev->recvd_hw_ready = 1;
 		wake_up_interruptible(&dev->wait_hw_ready);
 		break;
