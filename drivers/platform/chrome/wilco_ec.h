@@ -132,4 +132,8 @@ static inline int wilco_ec_sendrecv_noargs(struct wilco_ec_device *ec,
 				NULL, 0, data, size);
 }
 
+/* Create and destroy sysfs attributes */
+int wilco_ec_sysfs_init(struct device *dev);
+void wilco_ec_sysfs_destroy(struct device *dev);
+
 #endif /* WILCO_EC_H */
