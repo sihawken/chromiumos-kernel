@@ -94,6 +94,30 @@
       "revId": "91aeb9eac1be6de72b288b75b4f17f43aaa41927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828f3da6_70659229",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-11-07T00:12:53Z",
+      "side": 1,
+      "message": "\u003e As i mentioned earlier, this patch was as test patch to toggle the GPIO BT RF kill implementation. \n\nSo this is not the final patch you want to checkin?\n\n\u003e 1. In case of timeout, threshold count would set to 5\n\nBut where is that code for threshold count? Shouldn\u0027t it be a part of this patchset?\n\n\u003e 2. Other cases like HW error or Exceptions events would recommend to trigger BT RF Kill on each occurrence.",
+      "parentUuid": "70fa45be_2c6d26cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "91aeb9eac1be6de72b288b75b4f17f43aaa41927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
