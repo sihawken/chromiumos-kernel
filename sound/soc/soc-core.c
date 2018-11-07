@@ -1787,7 +1787,7 @@ static int soc_probe_link_dais(struct snd_soc_card *card,
 	 * topology based drivers can use the DAI link id field to set PCM
 	 * device number and then use rtd + a base offset of the BEs.
 	 */
-	if (rtd->platform->driver->use_dai_pcm_id) {
+	if (rtd->platform && rtd->platform->driver->use_dai_pcm_id) {
 		if (rtd->dai_link->no_pcm)
 			num = rtd->platform->driver->be_pcm_base + rtd->num;
 		else
