@@ -1262,24 +1262,15 @@ static int ipu3_v4l2_node_setup(struct imgu_device *imgu, unsigned int pipe,
 }
 
 static void ipu3_v4l2_nodes_cleanup_pipe(struct imgu_device *imgu,
-					 unsigned int pipe, int node)
+					 unsigned int pipe)
 {
 	int i;
 	struct imgu_media_pipe *imgu_pipe = &imgu->imgu_pipe[pipe];
 
-	for (i = 0; i < node; i++) {
+	for (i = 0; i < IMGU_NODE_NUM; i++) {
 		video_unregister_device(&imgu_pipe->nodes[i].vdev);
 		media_entity_cleanup(&imgu_pipe->nodes[i].vdev.entity);
 		mutex_destroy(&imgu_pipe->nodes[i].lock);
-	}
-}
-
-static void ipu3_v4l2_nodes_cleanup(struct imgu_device *imgu, unsigned int pipe)
-{
-	int i;
-
-	for (i = 0; i < pipe; i++) {
-		ipu3_v4l2_nodes_cleanup_pipe(imgu, i, IMGU_NODE_NUM);
 	}
 }
 
@@ -1290,73 +1281,39 @@ static int ipu3_v4l2_nodes_setup_pipe(struct imgu_device *imgu, int pipe)
 	for (i = 0; i < IMGU_NODE_NUM; i++) {
 		r = ipu3_v4l2_node_setup(imgu, pipe, i);
 		if (r)
-			goto cleanup;
+			return r;
 	}
 
 	return 0;
-
-cleanup:
-	ipu3_v4l2_nodes_cleanup_pipe(imgu, pipe, i);
-	return r;
 }
 
-static int ipu3_v4l2_nodes_setup(struct imgu_device *imgu)
+static void ipu3_v4l2_subdev_cleanup(struct imgu_device *imgu, unsigned int i)
 {
-	int i, r;
+	struct imgu_media_pipe *imgu_pipe = &imgu->imgu_pipe[i];
 
-	/* Create video nodes and links */
-	for (i = 0; i < IMGU_MAX_PIPE_NUM; i++) {
-		r = ipu3_v4l2_nodes_setup_pipe(imgu, i);
-		if (r)
-			goto cleanup;
+	v4l2_device_unregister_subdev(&imgu_pipe->imgu_sd.subdev);
+	v4l2_ctrl_handler_free(imgu_pipe->imgu_sd.subdev.ctrl_handler);
+	media_entity_cleanup(&imgu_pipe->imgu_sd.subdev.entity);
+	kfree(imgu_pipe->imgu_sd.subdev_pads);
+}
+
+static int ipu3_v4l2_register_pipe(struct imgu_device *imgu, unsigned int i)
+{
+	struct imgu_media_pipe *imgu_pipe = &imgu->imgu_pipe[i];
+	int r = ipu3_v4l2_subdev_register(imgu, &imgu_pipe->imgu_sd, i);
+
+	if (r) {
+		dev_err(&imgu->pci_dev->dev,
+			"failed to register subdev%d ret (%d)\n", i, r);
+		return r;
 	}
 
 	return 0;
-
-cleanup:
-	ipu3_v4l2_nodes_cleanup(imgu, i);
-	return r;
-}
-
-static void ipu3_v4l2_subdevs_cleanup(struct imgu_device *imgu,
-				      unsigned int pipe)
-{
-	int i;
-	struct imgu_media_pipe *imgu_pipe;
-
-	for (i = 0; i < pipe; i++) {
-		imgu_pipe = &imgu->imgu_pipe[i];
-		v4l2_device_unregister_subdev(&imgu_pipe->imgu_sd.subdev);
-		v4l2_ctrl_handler_free(imgu_pipe->imgu_sd.subdev.ctrl_handler);
-		media_entity_cleanup(&imgu_pipe->imgu_sd.subdev.entity);
-		kfree(imgu_pipe->imgu_sd.subdev_pads);
-	}
-}
-
-static int ipu3_v4l2_register_pipes(struct imgu_device *imgu)
-{
-	struct imgu_media_pipe *imgu_pipe;
-	int i, r;
-
-	for (i = 0; i < IMGU_MAX_PIPE_NUM; i++) {
-		imgu_pipe = &imgu->imgu_pipe[i];
-		r = ipu3_v4l2_subdev_register(imgu, &imgu_pipe->imgu_sd, i);
-		if (r) {
-			dev_err(&imgu->pci_dev->dev,
-				"failed to register subdev%d ret (%d)\n", i, r);
-			break;
-		}
-	}
-
-	if (i == IMGU_MAX_PIPE_NUM)
-		return 0;
-
-	ipu3_v4l2_subdevs_cleanup(imgu, i);
-	return r;
 }
 
 int ipu3_v4l2_register(struct imgu_device *imgu)
 {
+	unsigned int i;
 	int r;
 
 	/* Initialize miscellaneous variables */
@@ -1387,31 +1344,37 @@ int ipu3_v4l2_register(struct imgu_device *imgu)
 		goto fail_v4l2_dev;
 	}
 
-	r = ipu3_v4l2_register_pipes(imgu);
-	if (r) {
-		dev_err(&imgu->pci_dev->dev,
-			"failed to register pipes (%d)\n", r);
-		goto fail_v4l2_pipes;
+	for (i = 0; i < IMGU_MAX_PIPE_NUM; i++) {
+		r = ipu3_v4l2_register_pipe(imgu, i);
+		if (r) {
+			dev_err(&imgu->pci_dev->dev,
+				"failed to register pipes (%d)\n", r);
+			goto fail_v4l2_pipes;
+		}
+
+		r = ipu3_v4l2_nodes_setup_pipe(imgu, i);
+		if (r) {
+			dev_err(&imgu->pci_dev->dev, "failed to setup nodes (%d)", r);
+			goto fail_subdevs;
+		}
 	}
 
 	r = v4l2_device_register_subdev_nodes(&imgu->v4l2_dev);
 	if (r) {
 		dev_err(&imgu->pci_dev->dev,
 			"failed to register subdevs (%d)\n", r);
-		goto fail_subdevs;
-	}
-
-	r = ipu3_v4l2_nodes_setup(imgu);
-	if (r) {
-		dev_err(&imgu->pci_dev->dev, "failed to setup nodes (%d)", r);
-		goto fail_subdevs;
+		goto fail_v4l2_pipes;
 	}
 
 	return 0;
 
-fail_subdevs:
-	ipu3_v4l2_subdevs_cleanup(imgu, IMGU_MAX_PIPE_NUM);
 fail_v4l2_pipes:
+	i--;
+	for (; i >= 0; i--) {
+		ipu3_v4l2_subdev_cleanup(imgu, i);
+fail_subdevs:
+		ipu3_v4l2_nodes_cleanup_pipe(imgu, i);
+	}
 	v4l2_device_unregister(&imgu->v4l2_dev);
 fail_v4l2_dev:
 	media_device_unregister(&imgu->media_dev);
@@ -1422,9 +1385,13 @@ EXPORT_SYMBOL_GPL(ipu3_v4l2_register);
 
 int ipu3_v4l2_unregister(struct imgu_device *imgu)
 {
+	unsigned int i;
+
 	media_device_unregister(&imgu->media_dev);
-	ipu3_v4l2_nodes_cleanup(imgu, IMGU_MAX_PIPE_NUM);
-	ipu3_v4l2_subdevs_cleanup(imgu, IMGU_MAX_PIPE_NUM);
+	for (i = 0; i < IMGU_MAX_PIPE_NUM; i++) {
+		ipu3_v4l2_nodes_cleanup_pipe(imgu, i);
+		ipu3_v4l2_subdev_cleanup(imgu, i);
+	}
 	v4l2_device_unregister(&imgu->v4l2_dev);
 
 	return 0;
