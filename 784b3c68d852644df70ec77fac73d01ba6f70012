@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afabeef_26888e2f",
+        "filename": "Documentation/devicetree/bindings/gpio/gpio.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-08T11:38:45Z",
+      "side": 1,
+      "message": "must\n\n(else it won\u0027t work...)\n\nBTW, does the kernel print out a warning if the length does not match? It probably should...",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 6
+      },
+      "revId": "784b3c68d852644df70ec77fac73d01ba6f70012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
