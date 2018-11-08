@@ -172,6 +172,10 @@ static void mt6397_irq_sync_unlock(struct irq_data *data)
 	regmap_write(mt6397->regmap, mt6397->int_con[1],
 		     mt6397->irq_masks_cur[1]);
 
+	/* HACK: Invert RTC polarity. */
+//	if (mt6397->irq_masks_cur[1] & 0x01)
+//		regmap_write(mt6397->regmap, MT6358_SCK_TOP_INT_MISC_CON, 0x01);
+
 	mutex_unlock(&mt6397->irqlock);
 }
 
@@ -181,6 +185,8 @@ static void mt6397_irq_disable(struct irq_data *data)
 	int shift = data->hwirq & 0xf;
 	int reg = data->hwirq >> 4;
 
+	pr_err("%s: %d %d", __func__, reg, shift);
+
 	mt6397->irq_masks_cur[reg] &= ~BIT(shift);
 }
 
@@ -189,6 +195,8 @@ static void mt6397_irq_enable(struct irq_data *data)
 	struct mt6397_chip *mt6397 = irq_data_get_irq_chip_data(data);
 	int shift = data->hwirq & 0xf;
 	int reg = data->hwirq >> 4;
+
+	pr_err("%s: %d %d", __func__, reg, shift);
 
 	mt6397->irq_masks_cur[reg] |= BIT(shift);
 }
@@ -220,35 +228,69 @@ static struct irq_chip mt6397_irq_chip = {
 	.irq_set_wake = mt6397_irq_set_wake,
 };
 
-static void mt6397_irq_handle_reg(struct mt6397_chip *mt6397, int reg,
+static DEFINE_RATELIMIT_STATE(irq_rs, DEFAULT_RATELIMIT_INTERVAL,
+			DEFAULT_RATELIMIT_BURST);
+
+static int mt6397_irq_handle_reg(struct mt6397_chip *mt6397, int reg,
 		int irqbase)
 {
 	unsigned int status;
 	int i, irq, ret;
+	int rl = 0;
 
 	ret = regmap_read(mt6397->regmap, reg, &status);
 	if (ret) {
 		dev_err(mt6397->dev, "Failed to read irq status: %d\n", ret);
-		return;
+		return 0;
 	}
+
+
+	if (irqbase < 0)
+		return status;
+
+	if (status)
+		rl = __ratelimit(&irq_rs);
 
 	for (i = 0; i < 16; i++) {
 		if (status & BIT(i)) {
 			irq = irq_find_mapping(mt6397->irq_domain, irqbase + i);
+			if (rl)
+				dev_err(mt6397->dev, "irq %08x=%08x %d %d\n", reg, status, irqbase + i, irq);
 			if (irq)
 				handle_nested_irq(irq);
 		}
 	}
 
 	regmap_write(mt6397->regmap, reg, status);
+
+	if (status && rl) {
+		regmap_read(mt6397->regmap, reg, &status);
+		dev_err(mt6397->dev, "irq %08x=%08x after\n", reg, status);
+	}
+	return status;
 }
 
 static irqreturn_t mt6397_irq_thread(int irq, void *data)
 {
 	struct mt6397_chip *mt6397 = data;
+	int status = 0;
 
-	mt6397_irq_handle_reg(mt6397, mt6397->int_status[0], 0);
-	mt6397_irq_handle_reg(mt6397, mt6397->int_status[1], 16);
+	status |= mt6397_irq_handle_reg(mt6397, mt6397->int_status[0], 0);
+	status |= mt6397_irq_handle_reg(mt6397, mt6397->int_status[1], 16);
+
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_MISC_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_SCK_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_PSC_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_BM_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_HK_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_BUCK_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_LDO_TOP_INT_STATUS0, -1);
+	status |= mt6397_irq_handle_reg(mt6397, MT6358_AUD_TOP_INT_STATUS0, -1);
+
+	if (!status && __ratelimit(&irq_rs)) {
+		dev_err(mt6397->dev, "no irq!\n");
+	}
 
 	return IRQ_HANDLED;
 }

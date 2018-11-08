@@ -31,10 +31,12 @@
 
 #define RTC_IRQ_STA		0x0002
 #define RTC_IRQ_STA_AL		BIT(0)
+#define RTC_IRQ_STA_TC		BIT(1)
 #define RTC_IRQ_STA_LP		BIT(3)
 
 #define RTC_IRQ_EN		0x0004
 #define RTC_IRQ_EN_AL		BIT(0)
+#define RTC_IRQ_EN_TC		BIT(1)
 #define RTC_IRQ_EN_ONESHOT	BIT(2)
 #define RTC_IRQ_EN_LP		BIT(3)
 #define RTC_IRQ_EN_ONESHOT_AL	(RTC_IRQ_EN_ONESHOT | RTC_IRQ_EN_AL)
@@ -101,16 +103,43 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
 	return ret;
 }
 
+static DEFINE_RATELIMIT_STATE(irq_rs, DEFAULT_RATELIMIT_INTERVAL,
+			DEFAULT_RATELIMIT_BURST*5);
+
 static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
 {
 	struct mt6397_rtc *rtc = data;
 	u32 irqsta, irqen;
 	int ret;
+	int rl = __ratelimit(&irq_rs);
 
 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_IRQ_STA, &irqsta);
+
+	if (rl)
+		pr_err("rtc irq %d %08x", ret, irqsta);
+
 	if ((ret >= 0) && (irqsta & RTC_IRQ_STA_AL)) {
+		if (rl)
+			pr_err("rtc irq al");
+
 		rtc_update_irq(rtc->rtc_dev, 1, RTC_IRQF | RTC_AF);
 		irqen = irqsta & ~RTC_IRQ_EN_AL;
+		mutex_lock(&rtc->lock);
+		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
+				 irqen) < 0)
+			pr_err("rtc irq disable fail\n");
+		else
+			mtk_rtc_write_trigger(rtc);
+		mutex_unlock(&rtc->lock);
+
+		return IRQ_HANDLED;
+	}
+
+	if ((ret >= 0) && (irqsta & RTC_IRQ_STA_TC)) {
+		if (rl)
+			pr_err("rtc irq tc");
+
+		irqen = irqsta & ~RTC_IRQ_EN_TC;
 		mutex_lock(&rtc->lock);
 		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
 				 irqen) < 0)
@@ -344,6 +373,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
 	mutex_init(&rtc->lock);
 
 	platform_set_drvdata(pdev, rtc);
+
+	{
+		dev_err(&pdev->dev, "Debug init\n");
+
+		regmap_write(rtc->regmap, rtc->addr_base + 0, 0x0001);
+		regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN, 0x0004);
+		regmap_write(rtc->regmap, rtc->addr_base + 0x6, 0x0000);
+		regmap_write(rtc->regmap, rtc->addr_base + 0x8, 0x007f);
+		regmap_write(rtc->regmap, rtc->addr_base + 0x5a0 - 0x588, 0x25dd);
+		regmap_write(rtc->regmap, rtc->addr_base + 0x5ae - 0x588, 0xde6c);
+		mtk_rtc_write_trigger(rtc);
+	}
 
 	ret = request_threaded_irq(rtc->irq, NULL,
 				   mtk_rtc_irq_handler_thread,
