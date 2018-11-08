@@ -475,8 +475,15 @@ int mtk_isp_ctx_trigger_job(struct mtk_isp_ctx  *dev_ctx,
 			ctx_buf->frame_id = bundle->id;
 		ctx_buf->daddr =
 			vb2_dma_contig_plane_dma_addr(&b->vb2_buf, 0);
+		pr_debug("%s:vb2_buf: type(%d),idx(%d),mem(%d)\n",
+					  __func__, 
+					  b->vb2_buf.type,
+					  b->vb2_buf.index,
+					  b->vb2_buf.memory);
 		ctx_buf->vaddr = vb2_plane_vaddr(&b->vb2_buf, 0);
 		ctx_buf->buffer_usage = dev_ctx->queue[i].buffer_usage;
+		ctx_buf->rotation = dev_ctx->queue[i].rotation;
+		
 		pr_debug("Buf: queue(%d), vaddr(%llx), daddr(%llx)",
 			ctx_buf->queue, (unsigned long long) ctx_buf->vaddr,
 			(unsigned long long) ctx_buf->daddr);
@@ -727,6 +734,12 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 	mfmt_to_fill->pixelformat = ctx_fmt->fmt.img.pixelformat;
 	mfmt_to_fill->num_planes = ctx_fmt->fmt.img.num_planes;
 
+	pr_info("%s: Fmt(%d),w(%d),h(%d)\n",
+			    __func__,
+			    mfmt_to_fill->pixelformat,
+			    mfmt_to_fill->width,
+			    mfmt_to_fill->height);
+
 	/* The implementation wil be adjust after integrating MDP module */
 	/* since it provides the common format suppporting function */
 	for (i = 0 ; i < mfmt_to_fill->num_planes; ++i) {
@@ -738,11 +751,10 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 
 		mfmt_to_fill->plane_fmt[i].bytesperline = bpl;
 
-		if (mfmt_to_fill->plane_fmt[i].sizeimage < sizeimage)
-			mfmt_to_fill->plane_fmt[i].sizeimage = sizeimage;
+		mfmt_to_fill->plane_fmt[i].sizeimage = sizeimage;
 
-		pr_debug("p%d, bpl:%d, sizeimage:%u",
-			    i, bpl, mfmt_to_fill->plane_fmt[i].sizeimage);
+		pr_info("plane(%d):bpl(%d),sizeimage(%u)\n",
+					i,  bpl, mfmt_to_fill->plane_fmt[i].sizeimage);
 	}
 }
 
@@ -760,7 +772,7 @@ static void set_meta_fmt(struct v4l2_meta_format *metafmt_to_fill,
 			MTK_ISP_CTX_META_BUF_DEFAULT_SIZE);
 		metafmt_to_fill->buffersize = MTK_ISP_CTX_META_BUF_DEFAULT_SIZE;
 	} else {
-		pr_debug("Load the meta size setting %u\n",
+		pr_info("Load the meta size setting %u\n",
 			ctx_fmt->fmt.meta.max_buffer_size);
 		metafmt_to_fill->buffersize = ctx_fmt->fmt.meta.max_buffer_size;
 	}

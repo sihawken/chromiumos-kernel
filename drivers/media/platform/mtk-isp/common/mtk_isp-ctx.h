@@ -145,6 +145,7 @@ struct mtk_isp_ctx_queue {
 	struct mtk_isp_ctx_queue_desc desc;
 	struct v4l2_ctrl_handler ctrl_handler; /* Ctrl handler of the queue */
 	unsigned int buffer_usage; /* Current buffer usage of the queue */
+	int rotation;
 	struct list_head bufs; /* Reserved, not used now */
 };
 
@@ -227,6 +228,7 @@ struct mtk_isp_ctx_buffer {
 	unsigned int queue;
 	unsigned int buffer_usage;
 	enum mtk_isp_ctx_buffer_state state;
+	int rotation;
 	struct list_head list;
 };
 

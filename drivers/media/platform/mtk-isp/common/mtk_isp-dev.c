@@ -32,7 +32,9 @@ static struct platform_device *mtk_isp_dev_of_find_smem_dev(
 /* Initliaze a mtk_isp_dev representing a completed HW ISP */
 /* device */
 int mtk_isp_dev_init(struct mtk_isp_dev *isp_dev,
-	struct platform_device *pdev)
+	struct platform_device *pdev,
+	struct media_device *media_dev,
+	struct v4l2_device *v4l2_dev)
 {
 	int r = 0;
 
@@ -51,7 +53,7 @@ int mtk_isp_dev_init(struct mtk_isp_dev *isp_dev,
 	}
 
 	/* v4l2 sub-device registration */
-	r = mtk_isp_dev_mem2mem2_init(isp_dev);
+	r = mtk_isp_dev_mem2mem2_init(isp_dev, media_dev, v4l2_dev);
 
 	if (r) {
 		dev_err(&isp_dev->pdev->dev,
@@ -72,11 +74,14 @@ int mtk_isp_dev_get_total_node(struct mtk_isp_dev *mtk_isp_dev)
 	return mtk_isp_dev->ctx.queues_attr.total_num;
 }
 
-int mtk_isp_dev_mem2mem2_init(struct mtk_isp_dev *isp_dev)
+int mtk_isp_dev_mem2mem2_init(struct mtk_isp_dev *isp_dev,
+	struct media_device *media_dev,
+	struct v4l2_device *v4l2_dev)
 {
 	int r, i;
 	const int queue_master = isp_dev->ctx.queues_attr.master;
 
+	pr_info("mem2mem2.name: %s\n", isp_dev->ctx.device_name);
 	isp_dev->mem2mem2.name = isp_dev->ctx.device_name;
 	isp_dev->mem2mem2.model = isp_dev->ctx.device_name;
 	isp_dev->mem2mem2.num_nodes =
@@ -106,7 +111,9 @@ int mtk_isp_dev_mem2mem2_init(struct mtk_isp_dev *isp_dev)
 	isp_dev->mem2mem2.nodes[queue_master].immutable = true;
 	isp_dev->mem2mem2.nodes[queue_master].enabled = true;
 
-	r = mtk_isp_v4l2_register(isp_dev);
+	pr_info("register v4l2 for %llx\n",
+		(unsigned long long)isp_dev);
+	r = mtk_isp_mem2mem2_v4l2_register(isp_dev, media_dev, v4l2_dev);
 
 	if (r) {
 		pr_err("v4l2 init failed, dev(ctx:%d)\n",
@@ -187,10 +194,13 @@ int mtk_isp_dev_queue_buffers(struct mtk_isp_dev *isp_dev,
 	const int queue_master = isp_dev->ctx.queues_attr.master;
 
 	memset(&bundle, 0, sizeof(struct mtk_isp_ctx_frame_bundle));
-	pr_info("init(%d)", initial);
 
-	if (!mtk_isp_ctx_is_streaming(&isp_dev->ctx))
+	pr_info("%s, init(%d)\n", __func__, initial);
+
+	if (!mtk_isp_ctx_is_streaming(&isp_dev->ctx)) {
+		pr_info("%s: stream is off, no hw enqueue triggered\n", __func__);
 		return 0;
+	}
 
 	mutex_lock(&isp_dev->lock);
 
@@ -293,6 +303,17 @@ int mtk_isp_dev_core_init(struct platform_device *pdev,
 	struct mtk_isp_dev *isp_dev,
 	struct mtk_isp_ctx_desc *ctx_desc)
 {
+	return mtk_isp_dev_core_init_ext(pdev,
+		isp_dev, ctx_desc, NULL, NULL);
+}
+EXPORT_SYMBOL_GPL(mtk_isp_dev_core_init);
+
+int mtk_isp_dev_core_init_ext(struct platform_device *pdev,
+	struct mtk_isp_dev *isp_dev,
+	struct mtk_isp_ctx_desc *ctx_desc,
+	struct media_device *media_dev,
+	struct v4l2_device *v4l2_dev)
+{
 	int r;
 	struct platform_device *smem_dev = NULL;
 
@@ -305,12 +326,14 @@ int mtk_isp_dev_core_init(struct platform_device *pdev,
 	r = mtk_isp_ctx_core_init(&isp_dev->ctx, pdev,
 			0, ctx_desc, pdev, smem_dev);
 
+	dev_info(&pdev->dev, "init isp_dev: %llx\n",
+		(unsigned long long)isp_dev );
 	/* init other device level members */
-	mtk_isp_dev_init(isp_dev, pdev);
+	mtk_isp_dev_init(isp_dev, pdev, media_dev, v4l2_dev);
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(mtk_isp_dev_core_init);
+EXPORT_SYMBOL_GPL(mtk_isp_dev_core_init_ext);
 
 int mtk_isp_dev_core_release(
 	struct platform_device *pdev, struct mtk_isp_dev *isp_dev)

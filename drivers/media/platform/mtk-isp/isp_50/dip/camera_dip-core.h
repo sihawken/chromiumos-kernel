@@ -139,7 +139,8 @@ struct dip_device {
 };
 
 struct mtk_isp_dip_drv_data {
-	struct mtk_isp_dev isp_dev;
+	struct mtk_isp_dev isp_preview_dev;
+	struct mtk_isp_dev isp_capture_dev;
 	struct dip_device dip_dev;
 };
 

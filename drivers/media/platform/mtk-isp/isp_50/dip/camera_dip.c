@@ -102,6 +102,8 @@ static void call_mtk_isp_ctx_finish(struct dip_device *dip_dev,
 {
 	struct mtk_isp_ctx_finish_param fparam;
 	struct mtk_isp_dip_drv_data *drv_data;
+	struct mtk_isp_ctx *dev_ctx;
+	int ctx_id = 0;
 	int r = 0;
 
 	if (!dip_dev) {
@@ -109,20 +111,38 @@ static void call_mtk_isp_ctx_finish(struct dip_device *dip_dev,
 		return;
 	}
 
+	if (!iparam) {
+		dev_err(&dip_dev->pdev->dev,
+			"%s: iparam can't be NULL\n", __func__);
+		return;
+	}
+
 	drv_data = dip_dev_to_drv(dip_dev);
 
-	if (drv_data->isp_dev.ctx.ops &&
-	    drv_data->isp_dev.ctx.ops->finish) {
-		frame_param_ipi_to_ctx(iparam, &fparam);
+	frame_param_ipi_to_ctx(iparam, &fparam);
+	ctx_id = MTK_ISP_GET_CTX_ID_FROM_SEQUENCE(fparam.frame_id);
 
-		r = drv_data->isp_dev.ctx.ops->finish(
-			&drv_data->isp_dev.ctx, &fparam);
+	if (ctx_id == MTK_ISP_CTX_P2_ID_PREVIEW) {
+		dev_ctx = &drv_data->isp_preview_dev.ctx;
+	} else if (ctx_id == MTK_ISP_CTX_P2_ID_CAPTURE) {
+		dev_ctx = &drv_data->isp_capture_dev.ctx;
+	} else {
+		dev_err(&dip_dev->pdev->dev,
+			"unknown ctx id: %d\n", ctx_id);
+		return;
+	}
+
+	if (dev_ctx->ops
+			&& dev_ctx->ops->finish) {
+
+		r = dev_ctx->ops->finish(
+			dev_ctx, &fparam);
 
 		if (r)
 			dev_err(&dip_dev->pdev->dev, "finish op failed: %d\n",
 				r);
-		else
-			dev_info(&dip_dev->pdev->dev, "No callback is exist\n");
+		dev_info(&dip_dev->pdev->dev, "Ready to return buffers: CTX(%d), Frame(%d)\n",
+						ctx_id, fparam.frame_id);
 	}
 }
 
@@ -1139,9 +1159,6 @@ int mtk_dip_enqueue(struct platform_device *pdev,
 }
 EXPORT_SYMBOL(mtk_dip_enqueue);
 
-static struct mtk_isp_ctx_desc mtk_isp_ctx_desc_dip = {
-	"proc_device_dip", mtk_isp_ctx_dip_init,};
-
 static int mtk_dip_probe(struct platform_device *pdev)
 {
 	struct mtk_isp_dip_drv_data *dip_drv;
@@ -1203,10 +1220,9 @@ static int mtk_dip_probe(struct platform_device *pdev)
 
 	dip_ctx->dip_worklist.queue_cnt = 0;
 
-	/* initialize the v4l2 common part */
-	ret = mtk_isp_dev_core_init(pdev,
-				    &dip_drv->isp_dev,
-				    &mtk_isp_ctx_desc_dip);
+	ret = mtk_isp_ctx_dip_v4l2_init(pdev,
+		&dip_drv->isp_preview_dev,
+		&dip_drv->isp_capture_dev);
 
 	if (ret)
 		dev_err(&pdev->dev, "v4l2 init failed: %d\n", ret);
@@ -1223,7 +1239,8 @@ static int mtk_dip_remove(struct platform_device *pdev)
 
 	/*  */
 	if (drv_data) {
-		mtk_isp_dev_core_release(pdev, &drv_data->isp_dev);
+		mtk_isp_dev_core_release(pdev, &drv_data->isp_preview_dev);
+		mtk_isp_dev_core_release(pdev, &drv_data->isp_capture_dev);
 		dev_info(&pdev->dev, "E. %s\n", __func__);
 	}
 

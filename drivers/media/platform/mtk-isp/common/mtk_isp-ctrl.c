@@ -20,6 +20,7 @@
 #define CONFIG_MTK_ISP_COMMON_UT
 
 static void handle_buf_usage_config(struct v4l2_ctrl *ctrl);
+static void handle_buf_rotate_config(struct v4l2_ctrl *ctrl);
 static int mtk_isp_ctx_s_ctrl(struct v4l2_ctrl *ctrl);
 
 static void handle_buf_usage_config(struct v4l2_ctrl *ctrl)
@@ -35,6 +36,21 @@ static void handle_buf_usage_config(struct v4l2_ctrl *ctrl)
 	}
 	queue->buffer_usage = ctrl->val;
 }
+
+static void handle_buf_rotate_config(struct v4l2_ctrl *ctrl)
+{
+	struct mtk_isp_ctx_queue *queue =
+		container_of(ctrl->handler,
+	struct mtk_isp_ctx_queue, ctrl_handler);
+
+	if (ctrl->val != 0 || ctrl->val != 90||
+			ctrl->val != 180 || ctrl->val != 270) {
+		pr_err("Invalid buffer rotation %d", ctrl->val);
+		return;
+	}
+	queue->rotation = ctrl->val;
+}
+
 
 static const struct v4l2_ctrl_ops mtk_isp_ctx_ctrl_ops = {
 	.s_ctrl = mtk_isp_ctx_s_ctrl,
@@ -226,6 +242,9 @@ static int mtk_isp_ctx_queue_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_PRIVATE_SET_BUFFER_USAGE:
 		handle_buf_usage_config(ctrl);
 		break;
+	case V4L2_CID_ROTATE:
+		handle_buf_rotate_config(ctrl);
+		break;
 	default:
 			break;
 	}
@@ -283,8 +302,13 @@ for (i = 0; i < ctx->queues_attr.total_num; i++) {
 		v4l2_ctrl_handler_init(node_hdl, V4L2_CID_MTK_ISP_MAX);
 
 		if (v4l2_ctrl_new_custom(node_hdl,
-			&mtk_isp_buf_usage_config, NULL) == NULL)
+			  &mtk_isp_buf_usage_config, NULL) == NULL)
 			pr_err("Node (%d) create buf_usage_config ctrl failed:(%d)",
+			i, node_hdl->error);
+		if (v4l2_ctrl_new_std(&ctx->ctrl_handler,
+			  	&mtk_isp_ctx_queue_ctrl_ops,
+			  	V4L2_CID_ROTATE, 0, 270, 90, 0)	== NULL)
+			pr_err("Node (%d) create rotate ctrl failed:(%d)",
 			i, node_hdl->error);
 	}
 }

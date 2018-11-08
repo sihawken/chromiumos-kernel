@@ -119,8 +119,8 @@ struct mtk_isp_mem2mem2_device {
 	unsigned int buf_struct_size;
 	bool streaming;
 	struct v4l2_ctrl_handler *ctrl_handler;
-	struct v4l2_device v4l2_dev;
-	struct media_device media_dev;
+	struct v4l2_device *v4l2_dev;
+	struct media_device *media_dev;
 	struct media_pipeline pipeline;
 	struct v4l2_subdev subdev;
 	struct media_pad *subdev_pads;
@@ -133,6 +133,8 @@ struct mtk_isp_dev {
 	struct mtk_isp_dev_video_device mem2mem2_nodes[MTK_ISP_DEV_NODE_MAX];
 	bool queue_enabled[MTK_ISP_DEV_NODE_MAX];
 	struct mtk_isp_mem2mem2_device mem2mem2;
+	struct v4l2_device v4l2_dev;
+	struct media_device media_dev;
 	struct mtk_isp_ctx ctx;
 	struct mutex lock;
 	atomic_t qbuf_barrier;
@@ -145,8 +147,18 @@ struct mtk_isp_dev {
 	wait_queue_head_t buf_drain_wq;
 };
 
-extern int mtk_isp_v4l2_register(struct mtk_isp_dev *dev);
+extern int mtk_isp_media_register(struct device *dev,
+																  struct media_device *media_dev,
+																  const char *model);
+extern int mtk_isp_v4l2_register(struct device *dev,
+													struct media_device *media_dev,
+													struct v4l2_device *v4l2_dev,
+													struct v4l2_ctrl_handler *ctrl_handler);
 extern int mtk_isp_v4l2_unregister(struct mtk_isp_dev *dev);
+extern int mtk_isp_mem2mem2_v4l2_register(struct mtk_isp_dev *dev,
+	struct media_device *media_dev,
+	struct v4l2_device *v4l2_dev);
+
 extern void mtk_isp_v4l2_buffer_done(struct vb2_buffer *vb,
 	enum vb2_buffer_state state);
 extern int mtk_isp_dev_queue_buffers
@@ -155,18 +167,26 @@ extern int mtk_isp_dev_get_total_node
 	(struct mtk_isp_dev *mtk_isp_dev);
 extern char *mtk_isp_dev_get_node_name
 	(struct mtk_isp_dev *mtk_isp_dev_obj, int node);
-extern int mtk_isp_dev_init(struct mtk_isp_dev *mtk_isp_dev_obj,
-	struct platform_device *pdev);
+extern int mtk_isp_dev_init(struct mtk_isp_dev *isp_dev,
+										 struct platform_device *pdev,
+										 struct media_device *media_dev,
+										 struct v4l2_device *v4l2_dev);
 extern void mtk_isp_dev_mem2mem2_exit
 	(struct mtk_isp_dev *mtk_isp_dev_obj);
-extern int mtk_isp_dev_mem2mem2_init
-	(struct mtk_isp_dev *mtk_isp_dev);
+int mtk_isp_dev_mem2mem2_init(struct mtk_isp_dev *isp_dev,
+															struct media_device *media_dev,
+															struct v4l2_device *v4l2_dev);
 extern int mtk_isp_dev_get_queue_id_of_dev_node(
 	struct mtk_isp_dev *mtk_isp_dev_obj,
 	struct mtk_isp_dev_video_device *node);
 extern int mtk_isp_dev_core_init(struct platform_device *pdev,
 	struct mtk_isp_dev *isp_dev,
 	struct mtk_isp_ctx_desc *ctx_desc);
+extern int mtk_isp_dev_core_init_ext(struct platform_device *pdev,
+																		 struct mtk_isp_dev *isp_dev,
+																		 struct mtk_isp_ctx_desc *ctx_desc,
+																		 struct media_device *media_dev,
+																		 struct v4l2_device *v4l2_dev);
 extern int mtk_isp_dev_core_release
 (struct platform_device *pdev, struct mtk_isp_dev *isp_dev);
 

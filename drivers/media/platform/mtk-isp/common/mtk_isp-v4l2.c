@@ -154,7 +154,7 @@ int mtk_isp_subdev_subscribe_event(struct v4l2_subdev *subdev,
 					struct v4l2_fh *fh,
 					struct v4l2_event_subscription *sub)
 {
-	pr_err("sub type(%x)", sub->type);
+	pr_info("sub type(%x)", sub->type);
 	if (sub->type != V4L2_EVENT_PRIVATE_START &&
 			sub->type != V4L2_EVENT_MTK_ISP_ENGINE_STATE &&
 			sub->type != V4L2_EVENT_MTK_ISP_FRAME_DONE)
@@ -251,11 +251,9 @@ static void mtk_isp_vb2_buf_queue(struct vb2_buffer *vb)
 	if (v4l2_buf == NULL)
 		pr_err("v4l2_buf can't be null\n");
 
-	pr_err("set mutex_lock\n");
-
 	mutex_lock(&mtk_isp_dev->lock);
 
-	pr_err("set mtk_isp_ctx_buf_init, sequence(%d)\n", v4l2_buf->sequence);
+	pr_err("init  mtk_isp_ctx_buf, sequence(%d)\n", v4l2_buf->sequence);
 
 	/* the dma address will be filled in later frame buffer handling*/
 	mtk_isp_ctx_buf_init(&buf->ctx_buf, queue, (dma_addr_t)0);
@@ -269,7 +267,8 @@ static void mtk_isp_vb2_buf_queue(struct vb2_buffer *vb)
 
 	/* Enqueue the buffer */
 	if (mtk_isp_dev->mem2mem2.streaming) {
-		pr_err("mtk_isp_dev_queue_buffers\n");
+		pr_info("%s: mtk_isp_dev_queue_buffers\n",
+		node->name);
 		mtk_isp_dev_queue_buffers(mtk_isp_dev, false);
 	}
 
@@ -453,7 +452,7 @@ static int mtk_isp_videoc_querycap(struct file *file, void *fh,
 
 	strlcpy(cap->driver, m2m2->name, sizeof(cap->driver));
 	strlcpy(cap->card, m2m2->model, sizeof(cap->card));
-	snprintf(cap->bus_info, sizeof(cap->bus_info), "media:%s", node->name);
+	snprintf(cap->bus_info, sizeof(cap->bus_info), "platform:%s", node->name);
 
 	cap->device_caps =
 		mtk_isp_node_get_v4l2_cap(node_ctx) | V4L2_CAP_STREAMING;
@@ -490,9 +489,13 @@ static int mtk_isp_videoc_try_fmt(struct file *file,
 		&node->vdev_fmt.fmt.pix_mp);
 
 	/* Simply set the format to the node context in the initial version */
-	if (ret)
+	if (ret) {
+		pr_warn("Fmt(%d) not support for queue(%d), will load default fmt\n",
+			f->fmt.pix_mp.pixelformat, queue_id);
+
 		ret =	mtk_isp_ctx_format_load_default_fmt
 			(&dev_ctx->queue[queue_id], f);
+	}
 
 	if (!ret) {
 		node->vdev_fmt.fmt.pix_mp = f->fmt.pix_mp;
@@ -615,6 +618,7 @@ int mtk_isp_videoc_qbuf(struct file *file, void *priv, struct v4l2_buffer *p)
 	struct video_device *vdev = video_devdata(file);
 	struct vb2_buffer *vb;
 	struct mtk_isp_dev_buffer *db;
+	int r = 0;
 
 	/* check if vb2 queue is busy */
 	if (vdev->queue->owner
@@ -627,14 +631,21 @@ int mtk_isp_videoc_qbuf(struct file *file, void *priv, struct v4l2_buffer *p)
 
 	if (vb) {
 		db = mtk_isp_vb2_buf_to_dev_buf(vb);
-		pr_debug("qbuf: p:%llx,vb:%llx, db:%llx\n",
+		pr_info("qbuf: p:%llx,vb:%llx, db:%llx\n",
 			(unsigned long long)p,
 			(unsigned long long)vb,
 			(unsigned long long)db);
 		db->ctx_buf.user_sequence = p->sequence;
 	}
 
-	return vb2_qbuf(vdev->queue, p);
+	r = vb2_qbuf(vdev->queue, p);
+
+	if (r)
+		pr_err("vb2_qbuf failed(err=%d): buf idx(%d)\n",
+		r, p->index);
+
+	return r;
+
 }
 EXPORT_SYMBOL_GPL(mtk_isp_videoc_qbuf);
 
@@ -689,6 +700,9 @@ static const struct v4l2_file_operations mtk_isp_v4l2_fops = {
 	.release = vb2_fop_release,
 	.poll = vb2_fop_poll,
 	.mmap = vb2_fop_mmap,
+#ifdef CONFIG_COMPAT
+	.compat_ioctl32 = v4l2_compat_ioctl32,
+#endif
 };
 
 static const struct v4l2_ioctl_ops mtk_isp_v4l2_ioctl_ops = {
@@ -837,41 +851,138 @@ struct video_device *vdev, struct v4l2_format *f)
 #endif
 }
 
-int mtk_isp_v4l2_register(struct mtk_isp_dev *dev)
+int mtk_isp_media_register(struct device *dev,
+	struct media_device *media_dev,
+	const char *model)
+{
+	int r = 0;
+
+	media_dev->dev = dev;
+	dev_info(dev, "setup media_dev.dev: %llx\n",
+					(unsigned long long) media_dev->dev);
+
+	strlcpy(media_dev->model, model,
+		sizeof(media_dev->model));
+	dev_info(dev, "setup media_dev.model: %s\n",
+		media_dev->model);
+
+	snprintf(media_dev->bus_info, sizeof(media_dev->bus_info),
+		 "%s", dev_name(dev));
+	dev_info(dev, "setup media_dev.bus_info: %s\n",
+		media_dev->bus_info);
+
+	media_dev->hw_revision = 0;
+	dev_info(dev, "setup media_dev.hw_revision: %d\n",
+		media_dev->hw_revision);
+
+#if KERNEL_VERSION(4, 5, 0) <= MTK_ISP_KERNEL_BASE_VERSION
+	dev_info(dev, "media_device_init: media_dev:%llx\n",
+		(unsigned long long)media_dev);
+	media_device_init(media_dev);
+#endif
+
+	pr_info("Register media device: %s, %llx",
+		media_dev->model,
+		(unsigned long long)media_dev);
+
+	r = media_device_register(media_dev);
+
+	if (r) {
+		dev_err(dev, "failed to register media device (%d)\n", r);
+		goto fail_v4l2_dev;
+	}
+	return 0;
+
+fail_v4l2_dev:
+	media_device_unregister(media_dev);
+#if KERNEL_VERSION(4, 5, 0) <= MTK_ISP_KERNEL_BASE_VERSION
+	media_device_cleanup(media_dev);
+#endif
+
+	return r;
+}
+EXPORT_SYMBOL_GPL(mtk_isp_media_register);
+
+int mtk_isp_v4l2_register(struct device *dev,
+	struct media_device *media_dev,
+	struct v4l2_device *v4l2_dev,
+	struct v4l2_ctrl_handler *ctrl_handler
+	)
+{
+	int r = 0;
+	/* Set up v4l2 device */
+	v4l2_dev->mdev = media_dev;
+	dev_info(dev, "setup v4l2_dev->mdev: %llx",
+		(unsigned long long)v4l2_dev->mdev);
+	v4l2_dev->ctrl_handler = ctrl_handler;
+	dev_info(dev, "setup v4l2_dev->ctrl_handler: %llx",
+		(unsigned long long)v4l2_dev->ctrl_handler);
+
+	pr_info("Register v4l2 device: %llx",
+		(unsigned long long)v4l2_dev);
+
+	r = v4l2_device_register(dev, v4l2_dev);
+
+	if (r) {
+		dev_err(dev, "failed to register V4L2 device (%d)\n", r);
+		goto fail_v4l2_dev;
+	}
+
+	return 0;
+
+fail_v4l2_dev:
+	media_device_unregister(media_dev);
+#if KERNEL_VERSION(4, 5, 0) <= MTK_ISP_KERNEL_BASE_VERSION
+	media_device_cleanup(media_dev);
+#endif
+
+	return r;
+}
+EXPORT_SYMBOL_GPL(mtk_isp_v4l2_register);
+
+int mtk_isp_mem2mem2_v4l2_register(struct mtk_isp_dev *dev,
+	struct media_device *media_dev,
+	struct v4l2_device *v4l2_dev)
 {
 	struct mtk_isp_mem2mem2_device *m2m2 = &dev->mem2mem2;
 
 	int i, r;
 
-	/* Initialize miscellaneous variables */
-	m2m2->streaming = false;
-	m2m2->v4l2_file_ops = mtk_isp_v4l2_fops;
-
-	/* Set up media device */
-	m2m2->media_dev.dev = m2m2->dev;
-	strlcpy(m2m2->media_dev.model, m2m2->model,
-		sizeof(m2m2->media_dev.model));
-	snprintf(m2m2->media_dev.bus_info, sizeof(m2m2->media_dev.bus_info),
-		 "%s", dev_name(m2m2->dev));
-	m2m2->media_dev.hw_revision = 0;
-#if KERNEL_VERSION(4, 5, 0) <= MTK_ISP_KERNEL_BASE_VERSION
-	media_device_init(&m2m2->media_dev);
-#endif
-	r = media_device_register(&m2m2->media_dev);
+	/* If media_dev or v4l2_dev is not set, */
+	/* use the default one in mtk_isp_dev */
+	if (media_dev == NULL) {
+		m2m2->media_dev = &dev->media_dev;
+		r = mtk_isp_media_register(&dev->pdev->dev,
+		m2m2->media_dev,
+		m2m2->model);
 
 	if (r) {
 		dev_err(m2m2->dev, "failed to register media device (%d)\n", r);
 		goto fail_media_dev;
 	}
+	} else {
+		m2m2->media_dev = media_dev;
+	}
 
-	/* Set up v4l2 device */
-	m2m2->v4l2_dev.mdev = &m2m2->media_dev;
-	m2m2->v4l2_dev.ctrl_handler = &dev->ctx.ctrl_handler;
-	r = v4l2_device_register(m2m2->dev, &m2m2->v4l2_dev);
+	if (v4l2_dev == NULL) {
+		m2m2->v4l2_dev = &dev->v4l2_dev;
+		m2m2->v4l2_dev->ctrl_handler = &dev->ctx.ctrl_handler;
+		r = mtk_isp_v4l2_register(&dev->pdev->dev,
+			m2m2->media_dev,
+			m2m2->v4l2_dev,
+			m2m2->v4l2_dev->ctrl_handler);
+
 	if (r) {
 		dev_err(m2m2->dev, "failed to register V4L2 device (%d)\n", r);
 		goto fail_v4l2_dev;
 	}
+	} else {
+		m2m2->v4l2_dev = v4l2_dev;
+	}
+
+	/* Initialize miscellaneous variables */
+	m2m2->streaming = false;
+	m2m2->v4l2_file_ops = mtk_isp_v4l2_fops;
 
 	/* Initialize subdev media entity */
 	m2m2->subdev_pads = kzalloc(sizeof(*m2m2->subdev_pads) *
@@ -914,12 +1025,13 @@ int mtk_isp_v4l2_register(struct mtk_isp_dev *dev)
 	m2m2->subdev.ctrl_handler = &dev->ctx.ctrl_handler;
 	m2m2->subdev.internal_ops = &mtk_isp_subdev_internal_ops;
 
-	r = v4l2_device_register_subdev(&m2m2->v4l2_dev, &m2m2->subdev);
+	pr_info("register subdev: %s\n", m2m2->subdev.name);
+	r = v4l2_device_register_subdev(m2m2->v4l2_dev, &m2m2->subdev);
 	if (r) {
 		dev_err(m2m2->dev, "failed initialize subdev (%d)\n", r);
 		goto fail_subdev;
 	}
-	r = v4l2_device_register_subdev_nodes(&m2m2->v4l2_dev);
+	r = v4l2_device_register_subdev_nodes(m2m2->v4l2_dev);
 	if (r) {
 		dev_err(m2m2->dev, "failed to register subdevs (%d)\n", r);
 		goto fail_subdevs;
@@ -980,10 +1092,11 @@ int mtk_isp_v4l2_register(struct mtk_isp_dev *dev)
 		vdev->fops = &m2m2->v4l2_file_ops;
 		vdev->lock = &node->lock;
 		vdev->ctrl_handler = &dev->ctx.queue[i].ctrl_handler;
-		vdev->v4l2_dev = &m2m2->v4l2_dev;
+		vdev->v4l2_dev = m2m2->v4l2_dev;
 		vdev->queue = &node->vbq;
 		vdev->vfl_dir = node->output ? VFL_DIR_TX : VFL_DIR_RX;
 		video_set_drvdata(vdev, m2m2);
+		pr_info("register vdev: %s\n", vdev->name);
 		r = video_register_device(vdev, VFL_TYPE_GRABBER, -1);
 		if (r) {
 			dev_err(m2m2->dev,
@@ -1046,17 +1159,19 @@ fail_subdev:
 fail_media_entity:
 	kfree(m2m2->subdev_pads);
 fail_subdev_pads:
-	v4l2_device_unregister(&m2m2->v4l2_dev);
+	v4l2_device_unregister(m2m2->v4l2_dev);
 fail_v4l2_dev:
-	media_device_unregister(&m2m2->media_dev);
-#if KERNEL_VERSION(4, 5, 0) <= MTK_ISP_KERNEL_BASE_VERSION
-	media_device_cleanup(&m2m2->media_dev);
-#endif
 fail_media_dev:
+	pr_err("fail_v4l2_dev: media_device_unregister and clenaup:%llx",
+	(unsigned long long)m2m2->media_dev);
+	media_device_unregister(m2m2->media_dev);
+#if KERNEL_VERSION(4, 5, 0) <= MTK_ISP_KERNEL_BASE_VERSION
+	media_device_cleanup(m2m2->media_dev);
+#endif
 
 	return r;
 }
-EXPORT_SYMBOL_GPL(mtk_isp_v4l2_register);
+EXPORT_SYMBOL_GPL(mtk_isp_mem2mem2_v4l2_register);
 
 int mtk_isp_v4l2_unregister(struct mtk_isp_dev *dev)
 {
@@ -1072,10 +1187,10 @@ int mtk_isp_v4l2_unregister(struct mtk_isp_dev *dev)
 	v4l2_device_unregister_subdev(&m2m2->subdev);
 	media_entity_cleanup(&m2m2->subdev.entity);
 	kfree(m2m2->subdev_pads);
-	v4l2_device_unregister(&m2m2->v4l2_dev);
-	media_device_unregister(&m2m2->media_dev);
+	v4l2_device_unregister(m2m2->v4l2_dev);
+	media_device_unregister(m2m2->media_dev);
 #if KERNEL_VERSION(4, 5, 0) <= MTK_ISP_KERNEL_BASE_VERSION
-	media_device_cleanup(&m2m2->media_dev);
+	media_device_cleanup(m2m2->media_dev);
 #endif
 
 	return 0;

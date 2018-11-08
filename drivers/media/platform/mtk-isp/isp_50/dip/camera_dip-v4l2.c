@@ -21,8 +21,9 @@
 #include "mtk-mdp3-regs.h"
 #include "mtk-img-ipi.h"
 
-
-#define MTK_ISP_DEV_DIP_NAME			"MTK-ISP-DIP-V4L2"
+#define MTK_ISP_DEV_DIP_MEDIA_MODEL_NAME			"MTK-ISP-DIP-V4L2"
+#define MTK_ISP_DEV_DIP_PREVIEW_NAME			MTK_ISP_DEV_DIP_MEDIA_MODEL_NAME
+#define MTK_ISP_DEV_DIP_CAPTURE_NAME			"MTK-ISP-DIP-CAP-V4L2"
 
 #ifdef MTK_ISP_CTX_DIP_V4L2_UT
 #include "mtk_isp-dev-ctx-dip-test.h"
@@ -55,8 +56,13 @@ struct mtk_isp_ctx_ops mtk_isp_ctx_dip_ops = {
 
 /* The setting for the quick conifgurtion provided */
 /* by mtk_isp_ctx_core_steup */
-struct mtk_isp_ctx_setting mtk_isp_ctx_dip_setting = {
-	.device_name = MTK_ISP_DEV_DIP_NAME,
+struct mtk_isp_ctx_setting mtk_isp_ctx_dip_preview_setting = {
+	.device_name = MTK_ISP_DEV_DIP_PREVIEW_NAME,
+	.ops = &mtk_isp_ctx_dip_ops,
+};
+
+struct mtk_isp_ctx_setting mtk_isp_ctx_dip_capture_setting = {
+	.device_name = MTK_ISP_DEV_DIP_CAPTURE_NAME,
 	.ops = &mtk_isp_ctx_dip_ops,
 };
 
@@ -146,6 +152,15 @@ static struct mtk_isp_ctx_format out_fmts[] = {
 			.num_planes = 1,
 		},
 	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YVU420,
+			.mdp_color = MDP_COLOR_YV12,
+			.depth = { 12 },
+			.row_depth = { 8 },
+			.num_planes = 1,
+		},
+	},
 };
 
 static struct mtk_isp_ctx_queue_desc
@@ -192,7 +207,15 @@ static struct mtk_isp_ctx_queue_desc
 	},
 };
 
-static struct mtk_isp_ctx_queues_setting queues_setting = {
+static struct mtk_isp_ctx_queues_setting preview_queues_setting = {
+	.master = MTK_ISP_CTX_P2_RAW_QUEUE_IN,
+	.output_queue_descs = output_queues,
+	.total_output_queues = MTK_ISP_CTX_P2_TOTAL_OUTPUT,
+	.capture_queue_descs = capture_queues,
+	.total_capture_queues = MTK_ISP_CTX_P2_TOTAL_CAPTURE,
+};
+
+static struct mtk_isp_ctx_queues_setting capture_queues_setting = {
 	.master = MTK_ISP_CTX_P2_RAW_QUEUE_IN,
 	.output_queue_descs = output_queues,
 	.total_output_queues = MTK_ISP_CTX_P2_TOTAL_OUTPUT,
@@ -391,6 +414,189 @@ static int check_and_refill_dip_ut_start_ipi_param(
 }
 #endif /* MTK_ISP_CTX_DIP_V4L2_UT */
 
+
+static enum mdp_ycbcr_profile map_ycbcr_prof_mplane(
+	struct v4l2_pix_format_mplane *pix_mp,
+	u32 mdp_color)
+{
+	if (MDP_COLOR_IS_RGB(mdp_color))
+		return MDP_YCBCR_PROFILE_FULL_BT601;
+
+	switch (pix_mp->colorspace) {
+	case V4L2_COLORSPACE_JPEG:
+		return MDP_YCBCR_PROFILE_JPEG;
+	case V4L2_COLORSPACE_REC709:
+	case V4L2_COLORSPACE_DCI_P3:
+		if (V4L2_QUANTIZATION_FULL_RANGE == pix_mp->quantization)
+			return MDP_YCBCR_PROFILE_FULL_BT709;
+		return MDP_YCBCR_PROFILE_BT709;
+	case V4L2_COLORSPACE_BT2020:
+		if (V4L2_QUANTIZATION_FULL_RANGE == pix_mp->quantization)
+			return MDP_YCBCR_PROFILE_FULL_BT2020;
+		return MDP_YCBCR_PROFILE_BT2020;
+	}
+	/* V4L2_COLORSPACE_SRGB or else */
+	if (V4L2_QUANTIZATION_FULL_RANGE == pix_mp->quantization)
+		return MDP_YCBCR_PROFILE_FULL_BT601;
+	return MDP_YCBCR_PROFILE_BT601;
+}
+
+/* Stride that is accepted by MDP HW */
+/* Required MDP macro: */
+/* - MDP_COLOR_BITS_PER_PIXEL */
+/* - MDP_COLOR_GET_PLANE_COUNT */
+/* - MDP_COLOR_IS_BLOCK_MODE */
+static u32 dip_mdp_fmt_get_stride(const struct mtk_isp_ctx_mdp_format *fmt,
+	u32 bytesperline, unsigned int plane)
+{
+	enum mdp_color c = fmt->mdp_color;
+	u32 stride;
+
+	stride = (bytesperline * MDP_COLOR_BITS_PER_PIXEL(c))
+		/ fmt->row_depth[0];
+	if (0 == plane)
+		return stride;
+	if (plane < MDP_COLOR_GET_PLANE_COUNT(c)) {
+		if (MDP_COLOR_IS_BLOCK_MODE(c))
+			stride = stride / 2;
+		return stride;
+	}
+	return 0;
+}
+
+/* Stride that is accepted by MDP HW of format with contiguous planes */
+/* - MDP_COLOR_GET_PLANE_COUNT */
+/* - MDP_COLOR_GET_H_SUBSAMPLE */
+/* - MDP_COLOR_IS_UV_COPLANE */
+/* - MDP_COLOR_IS_BLOCK_MODE */
+static u32 dip_mdp_fmt_get_stride_contig(
+	const struct mtk_isp_ctx_mdp_format *fmt,
+	u32 pix_stride, unsigned int plane)
+{
+	enum mdp_color c = fmt->mdp_color;
+	u32 stride = pix_stride;
+
+	if (0 == plane)
+		return stride;
+	if (plane < MDP_COLOR_GET_PLANE_COUNT(c)) {
+		stride = stride >> MDP_COLOR_GET_H_SUBSAMPLE(c);
+		if (MDP_COLOR_IS_UV_COPLANE(c) && !MDP_COLOR_IS_BLOCK_MODE(c))
+			stride = stride * 2;
+		return stride;
+	}
+	return 0;
+}
+
+/* Plane size that is accepted by MDP HW */
+/* Stride that is accepted by MDP HW of format with contiguous planes */
+/* - MDP_COLOR_BITS_PER_PIXEL */
+/* - MDP_COLOR_GET_PLANE_COUNT */
+/* - MDP_COLOR_GET_V_SUBSAMPLE */
+/* - MDP_COLOR_IS_BLOCK_MODE */
+static u32 dip_mdp_fmt_get_plane_size(
+	const struct mtk_isp_ctx_mdp_format *fmt,
+	u32 stride, u32 height, unsigned int plane)
+{
+	enum mdp_color c = fmt->mdp_color;
+	u32 bytesperline;
+
+	bytesperline = (stride * fmt->row_depth[0])
+		/ MDP_COLOR_BITS_PER_PIXEL(c);
+	if (0 == plane)
+		return bytesperline * height;
+	if (plane < MDP_COLOR_GET_PLANE_COUNT(c)) {
+		height = height >> MDP_COLOR_GET_V_SUBSAMPLE(c);
+		if (MDP_COLOR_IS_BLOCK_MODE(c))
+			bytesperline = bytesperline * 2;
+		return bytesperline * height;
+	}
+	return 0;
+}
+
+static bool is_contig_mp_buffer(struct mtk_isp_ctx_buffer *ctx_buf)
+{
+	struct v4l2_pix_format_mplane *pix_mp = &ctx_buf->fmt.pix_mp;
+
+	if (MDP_COLOR_GET_PLANE_COUNT(ctx_buf->ctx_fmt->fmt.img.mdp_color) == 1) {
+		/* debug only */
+		if (V4L2_PIX_FMT_YVU420 == pix_mp->pixelformat)
+			pr_err("V4L2_PIX_FMT_YVU420 sould be contig_mp_buffer\n");
+		return false;
+	} else {
+		return true;
+	}
+}
+
+static int fill_ipi_img_param_mp(struct img_image_buffer *b,
+	struct mtk_isp_ctx_buffer *ctx_buf, char *buf_name)
+{
+	struct v4l2_pix_format_mplane *pix_mp = NULL;
+	struct mtk_isp_ctx_mdp_format *mdp_fmt = NULL;
+	unsigned int i;
+	unsigned int total_plane_size = 0;
+
+	if (ctx_buf->ctx_fmt == NULL) {
+		pr_err("%s's ctx format not set\n", buf_name);
+		return -EINVAL;
+	}
+
+	pix_mp = &ctx_buf->fmt.pix_mp;
+	mdp_fmt = &ctx_buf->ctx_fmt->fmt.img;
+
+	b->format.colorformat = ctx_buf->ctx_fmt->fmt.img.mdp_color;
+	b->format.width = ctx_buf->fmt.pix_mp.width;
+	b->format.height = ctx_buf->fmt.pix_mp.height;
+	b->format.ycbcr_prof = map_ycbcr_prof_mplane(pix_mp,
+		ctx_buf->ctx_fmt->fmt.img.mdp_color);
+
+	pr_info("IPI(%s): w(%d),h(%d),c(%x)\n",
+		buf_name,
+		b->format.width,
+		b->format.height,
+		b->format.colorformat);
+
+	for (i = 0; i < pix_mp->num_planes; ++i) {
+		u32 stride = dip_mdp_fmt_get_stride(
+			mdp_fmt, pix_mp->plane_fmt[i].bytesperline, i);
+
+		b->format.plane_fmt[i].stride = stride;
+		b->format.plane_fmt[i].size = dip_mdp_fmt_get_plane_size(
+			mdp_fmt, stride, pix_mp->height, i);
+		b->iova[i] = ctx_buf->daddr;
+		pr_info("Contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%llx)",
+					  i,
+					  b->format.plane_fmt[i].stride,
+					  b->format.plane_fmt[i].size,
+					  (unsigned long long) b->iova[i]);
+		total_plane_size = b->format.plane_fmt[i].size;
+	}
+
+	for (; i < MDP_COLOR_GET_PLANE_COUNT(b->format.colorformat); ++i) {
+		u32 stride = dip_mdp_fmt_get_stride_contig(
+			mdp_fmt, b->format.plane_fmt[0].stride, i);
+
+		b->format.plane_fmt[i].stride = stride;
+		b->format.plane_fmt[i].size = dip_mdp_fmt_get_plane_size(
+			mdp_fmt, stride, pix_mp->height, i);
+		b->iova[i] = b->iova[i-1] + b->format.plane_fmt[i-1].size;
+		pr_info("Contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%llx)",
+					  i,
+					  b->format.plane_fmt[i].stride,
+					  b->format.plane_fmt[i].size,
+					  (unsigned long long) b->iova[i]);
+		total_plane_size += b->format.plane_fmt[i].size;
+	}
+
+	b->usage = ctx_buf->buffer_usage;
+
+	pr_info("Contiguous-mp-buf(%s),v4l2-sizeimage(%d),total-plane-size(%d)\n",
+		buf_name,
+		pix_mp->plane_fmt[0].sizeimage,
+		total_plane_size);
+
+	return 0;
+}
+
 static int fill_ipi_img_param(struct img_image_buffer *img,
 	struct mtk_isp_ctx_buffer *ctx_buf, char *buf_name)
 {
@@ -434,7 +640,10 @@ static int fill_input_ipi_param(struct img_input *iin,
 		struct img_image_buffer *img = &iin->buffer;
 		/* Will map the vale with V4L2 color space in the future */
 		img->format.ycbcr_prof = 1;
-		return fill_ipi_img_param(img, ctx_buf, buf_name);
+		if (is_contig_mp_buffer(ctx_buf))
+			return fill_ipi_img_param_mp(img, ctx_buf, buf_name);
+		else
+			return fill_ipi_img_param(img, ctx_buf, buf_name);
 }
 
 static int fill_output_ipi_param(struct img_output *iout,
@@ -446,7 +655,11 @@ static int fill_output_ipi_param(struct img_output *iout,
 
 		/* Will map the vale with V4L2 color space in the future */
 		img->format.ycbcr_prof = 0;
-		r = fill_ipi_img_param(img, ctx_buf_out, buf_name);
+
+		if (is_contig_mp_buffer(ctx_buf_out))
+			r = fill_ipi_img_param_mp(img, ctx_buf_out, buf_name);
+		else
+			r = fill_ipi_img_param(img, ctx_buf_out, buf_name);
 
 		iout->crop.left = 0;
 		iout->crop.top = 0;
@@ -456,14 +669,14 @@ static int fill_output_ipi_param(struct img_output *iout,
 		iout->crop.top_subpix = 0;
 		iout->crop.width_subpix = 0;
 		iout->crop.height_subpix = 0;
-		iout->rotation = 0;
+		iout->rotation = ctx_buf_out->rotation;
 
-		pr_debug("IPI-ext(%s):c_l(%d),c_t(%d),c_w(%d),c_h(%d)\n",
+		pr_info("IPI-ext(%s):c_l(%d),c_t(%d),c_w(%d),c_h(%d)\n",
 			buf_name, iout->crop.left, iout->crop.top,
 			iout->crop.width,
 			iout->crop.height);
 
-		pr_debug("c_ls(%d),c_ts(%d),c_ws(%d),c_hs(%d),r(%d)\n",
+		pr_info("c_ls(%d),c_ts(%d),c_ws(%d),c_hs(%d),r(%d)\n",
 			iout->crop.left_subpix,
 			iout->crop.top_subpix,
 			iout->crop.width_subpix, iout->crop.height_subpix,
@@ -576,7 +789,7 @@ static int mtk_isp_ctx_dip_start(struct mtk_isp_ctx *dev_ctx,
 			queue_idx, (long long)buf);
 
 		if (buf == NULL) {
-			dev_warn(&pdev->dev, "CTX buf(frame=%d, queue=%d) is NULL\n",
+			dev_dbg(&pdev->dev, "CTX buf(frame=%d, queue=%d) is NULL(disabled)\n",
 				param->frame_bundle->id, queue_idx);
 			continue;
 		}
@@ -592,7 +805,7 @@ static int mtk_isp_ctx_dip_start(struct mtk_isp_ctx *dev_ctx,
 				dev_warn(&pdev->dev, "v4l2_pix_format is NULL,  queue=%d\n",
 				queue_idx);
 			else
-				dev_dbg(&pdev->dev,
+				dev_info(&pdev->dev,
 					"Buf from frame(%d):w(%d),h(%d),fmt(%d),color(%d),size(%d)\n",
 				buf->frame_id,
 				pix_fmt->width,	pix_fmt->height,
@@ -603,10 +816,10 @@ static int mtk_isp_ctx_dip_start(struct mtk_isp_ctx *dev_ctx,
 			struct v4l2_meta_format *meta_fmt = &buf->fmt.meta;
 
 			if (meta_fmt == NULL)
-				dev_warn(&pdev->dev, "meta_fmt is NULL,  queue=%d\n",
+				dev_warn(&pdev->dev, "meta_fmt is NULL,  queue=%d(disabled)\n",
 				queue_idx);
 			else
-				dev_dbg(&pdev->dev,
+				dev_info(&pdev->dev,
 					"Buf from frame(%d):metatype(%d), size(%d)\n",
 				buf->frame_id, meta_fmt->dataformat,
 				meta_fmt->buffersize);
@@ -614,7 +827,7 @@ static int mtk_isp_ctx_dip_start(struct mtk_isp_ctx *dev_ctx,
 	}
 
 
-	dev_dbg(&pdev->dev,
+	dev_info(&pdev->dev,
 		"Delegate job to mtk_dip_enqueue: pdev(%llx), frame(%d)\n",
 		(long long)pdev, param->frame_bundle->id);
 #ifdef MTK_ISP_CTX_DIP_V4L2_UT
@@ -688,13 +901,82 @@ static int mtk_isp_ctx_dip_streamoff(struct mtk_isp_ctx *dev_ctx,
 	return mtk_dip_streamoff(pdev, ctx_id);
 }
 
+static struct mtk_isp_ctx_desc mtk_isp_ctx_desc_dip_preview = {
+	"proc_device_dip_preview", mtk_isp_ctx_dip_preview_init,};
+
+static struct mtk_isp_ctx_desc mtk_isp_ctx_desc_dip_capture = {
+	"proc_device_dip_capture", mtk_isp_ctx_dip_capture_init,};
+
+int mtk_isp_ctx_dip_v4l2_init(struct platform_device *pdev,
+	struct mtk_isp_dev *isp_preview_dev,
+	struct mtk_isp_dev *isp_capture_dev)
+{
+	struct media_device *media_dev;
+	struct v4l2_device *v4l2_dev;
+	struct v4l2_ctrl_handler *ctrl_handler;
+	int ret = 0;
+
+	/* initialize the v4l2 common part */
+	dev_info(&pdev->dev, "init v4l2 common part: dev=%llx\n",
+		(unsigned long long)&pdev->dev);
+
+	media_dev = &isp_preview_dev->media_dev;
+	v4l2_dev = &isp_preview_dev->v4l2_dev;
+	ctrl_handler = &isp_preview_dev->ctx.ctrl_handler;
+
+
+	ret = mtk_isp_media_register(&pdev->dev,
+		media_dev,
+		MTK_ISP_DEV_DIP_MEDIA_MODEL_NAME);
+
+	ret = mtk_isp_v4l2_register(&pdev->dev,
+		media_dev,
+		v4l2_dev,
+		ctrl_handler);
+
+	dev_info(&pdev->dev, "init v4l2 preview part\n");
+	ret = mtk_isp_dev_core_init_ext(pdev,
+		isp_preview_dev, &mtk_isp_ctx_desc_dip_preview,
+		media_dev, v4l2_dev);
+
+	if (ret)
+		dev_err(&pdev->dev, "Preview v4l2 part init failed: %d\n", ret);
+
+	dev_info(&pdev->dev, "init v4l2 capture part\n");
+
+
+	ret = mtk_isp_dev_core_init_ext(pdev,
+		isp_capture_dev, &mtk_isp_ctx_desc_dip_capture,
+		media_dev, v4l2_dev);
+
+	if (ret)
+		dev_err(&pdev->dev, "Capture v4l2 part init failed: %d\n", ret);
+
+	return ret;
+}
 
 /* MTK ISP context initialization */
-int mtk_isp_ctx_dip_init(struct mtk_isp_ctx *ctx)
+int mtk_isp_ctx_dip_preview_init(struct mtk_isp_ctx *preview_ctx)
 {
-	/* Initialize main data structure */
-	mtk_isp_ctx_core_queue_setup(ctx, &queues_setting);
-	return mtk_isp_ctx_core_steup(ctx, &mtk_isp_ctx_dip_setting);
-}
-EXPORT_SYMBOL_GPL(mtk_isp_ctx_dip_init);
+	preview_ctx->ctx_id = MTK_ISP_CTX_P2_ID_PREVIEW;
 
+	/* Initialize main data structure */
+	mtk_isp_ctx_core_queue_setup(preview_ctx, &preview_queues_setting);
+
+	return mtk_isp_ctx_core_steup(preview_ctx,
+		&mtk_isp_ctx_dip_preview_setting);
+}
+EXPORT_SYMBOL_GPL(mtk_isp_ctx_dip_preview_init);
+
+/* MTK ISP context initialization */
+int mtk_isp_ctx_dip_capture_init(struct mtk_isp_ctx *capture_ctx)
+{
+	capture_ctx->ctx_id =  MTK_ISP_CTX_P2_ID_CAPTURE;
+	/* Initialize main data structure */
+	mtk_isp_ctx_core_queue_setup(capture_ctx, &capture_queues_setting);
+
+	return mtk_isp_ctx_core_steup(capture_ctx,
+		&mtk_isp_ctx_dip_capture_setting);
+
+}
+EXPORT_SYMBOL_GPL(mtk_isp_ctx_dip_capture_init);

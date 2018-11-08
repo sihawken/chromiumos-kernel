@@ -20,6 +20,9 @@
 #include "mtk_isp-dev.h"
 #include "camera_dip-core.h"
 
+#define MTK_ISP_CTX_P2_ID_PREVIEW (0)
+#define MTK_ISP_CTX_P2_ID_CAPTURE (1)
+
 /* Input: RAW image */
 #define MTK_ISP_CTX_P2_RAW_QUEUE_IN		(0)
 /* Input: binary parameters */
@@ -48,6 +51,9 @@ enum STREAM_TYPE_ENUM {
 		STREAM_WPE2,
 };
 
-extern int mtk_isp_ctx_dip_init(struct mtk_isp_ctx *ctx);
-
+extern int mtk_isp_ctx_dip_preview_init(struct mtk_isp_ctx *preview_ctx);
+extern int mtk_isp_ctx_dip_capture_init(struct mtk_isp_ctx *capture_ctx);
+extern int mtk_isp_ctx_dip_v4l2_init(struct platform_device *pdev,
+																		 struct mtk_isp_dev *isp_preview_dev,
+																		 struct mtk_isp_dev *isp_capture_dev);
 #endif /*__CAMERA_DIP_V4L2__*/
