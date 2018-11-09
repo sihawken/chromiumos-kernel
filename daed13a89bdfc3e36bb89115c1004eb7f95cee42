@@ -70,6 +70,30 @@
       "revId": "daed13a89bdfc3e36bb89115c1004eb7f95cee42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72674b21_66c3a44f",
+        "filename": "drivers/gpu/drm/amd/powerplay/smumgr/cz_smumgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-09T05:21:35Z",
+      "side": 1,
+      "message": "Am currently working on considering the return value so that we take corrective action and not pile up messages eventually crashing the system, shall add this warning as part of that work.",
+      "parentUuid": "275819f3_a186490f",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "daed13a89bdfc3e36bb89115c1004eb7f95cee42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
