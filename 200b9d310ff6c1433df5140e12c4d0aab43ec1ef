@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc9d6673_0d39a995",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-11-09T00:56:42Z",
+      "side": 1,
+      "message": "Using linux-next as reference is undesirable since the sha will change, making the reference pointless. Also, FROMGIT should only be usd if the originating branch is known to never be rebased. Otherwise it should be FROMLIST, and the reference should be the mailing list or a patchwork entry.",
+      "revId": "200b9d310ff6c1433df5140e12c4d0aab43ec1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
