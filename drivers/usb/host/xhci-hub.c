@@ -1488,11 +1488,22 @@ int xhci_bus_suspend(struct usb_hcd *hcd)
 	spin_lock_irqsave(&xhci->lock, flags);
 
 	if (hcd->self.root_hub->do_remote_wakeup) {
+		u32 portsc;
+
 		if (bus_state->resuming_ports ||	/* USB2 */
 		    bus_state->port_remote_wakeup) {	/* USB3 */
 			spin_unlock_irqrestore(&xhci->lock, flags);
 			xhci_dbg(xhci, "suspend failed because a port is resuming\n");
 			return -EBUSY;
+		}
+		port_index = max_ports;
+		while (port_index--) {
+			portsc = readl(port_array[port_index]);
+			if ((portsc & PORT_PE) && (portsc & PORT_CSC)) {
+				spin_unlock_irqrestore(&xhci->lock, flags);
+				xhci_err(xhci, "MN: Bus suspend bailout, connect status change\n");
+				return -EBUSY;
+			}
 		}
 	}
 
