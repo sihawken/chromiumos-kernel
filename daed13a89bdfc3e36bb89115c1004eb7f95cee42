@@ -46,6 +46,30 @@
       "revId": "daed13a89bdfc3e36bb89115c1004eb7f95cee42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "275819f3_a186490f",
+        "filename": "drivers/gpu/drm/amd/powerplay/smumgr/cz_smumgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-09T05:11:53Z",
+      "side": 1,
+      "message": "Can you generate a new patch with this message instead and send upstream, please.\n\nWith a WARN, we will automatically be able to collect logs from the field and know if this is happening on shipped product.",
+      "parentUuid": "89040c56_88bd5d1e",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "daed13a89bdfc3e36bb89115c1004eb7f95cee42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
