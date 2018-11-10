@@ -2906,10 +2906,13 @@ int do_swap_page(struct vm_fault *vmf)
 		goto out;
 	}
 	delayacct_set_flag(DELAYACCT_PF_SWAPIN);
+	mm_metrics_swapin(entry);
 	if (!page)
 		page = lookup_swap_cache(entry, vma_readahead ? vma : NULL,
 					 vmf->address);
 	if (!page) {
+		u64 start = mm_metrics_swapin_start();
+
 		if (vma_readahead)
 			page = do_swap_page_readahead(entry,
 				GFP_HIGHUSER_MOVABLE, vmf, &swap_ra);
@@ -2933,6 +2936,7 @@ int do_swap_page(struct vm_fault *vmf)
 		ret = VM_FAULT_MAJOR;
 		count_vm_event(PGMAJFAULT);
 		count_memcg_event_mm(vma->vm_mm, PGMAJFAULT);
+		mm_metrics_swapin_end(start);
 	} else if (PageHWPoison(page)) {
 		/*
 		 * hwpoisoned dirty swapcache pages are kept for killing
@@ -2959,7 +2963,7 @@ int do_swap_page(struct vm_fault *vmf)
 	 * test below, are not enough to exclude that.  Even if it is still
 	 * swapcache, we need to check that the page's swap has not changed.
 	 */
-	if (unlikely(!PageSwapCache(page) || page_private(page) != entry.val))
+	if (unlikely(!PageSwapCache(page) || !swp_page_same(entry, page)))
 		goto out_page;
 
 	page = ksm_might_need_to_copy(page, vma, vmf->address);
