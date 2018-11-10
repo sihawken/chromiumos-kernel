@@ -2217,7 +2217,7 @@ int try_to_unuse(unsigned int type, bool frontswap,
 		 * delete, since it may not have been written out to swap yet.
 		 */
 		if (PageSwapCache(page) &&
-		    likely(page_private(page) == entry.val) &&
+		    likely(swp_page_same(entry, page)) &&
 		    !page_swapped(page))
 			delete_from_swap_cache(compound_head(page));
 

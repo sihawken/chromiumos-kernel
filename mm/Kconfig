@@ -785,3 +785,7 @@ config PERCPU_STATS
 	  This feature collects and exposes statistics via debugfs. The
 	  information includes global and per chunk statistics, which can
 	  be used to help understand percpu memory usage.
+
+config MM_METRICS
+	bool "Collect additional memory statistics"
+	default n
