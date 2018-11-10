@@ -29,6 +29,7 @@
 #include <linux/suspend.h>
 #include <asm/unaligned.h>
 #include <linux/delay.h>
+#include <linux/gpio/consumer.h>
 
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
@@ -425,6 +426,9 @@ struct btusb_data {
 	struct usb_endpoint_descriptor *diag_tx_ep;
 	struct usb_endpoint_descriptor *diag_rx_ep;
 
+	struct gpio_desc *hardreset;
+	bool hardreset_done;
+
 	__u8 cmdreq_type;
 	__u8 cmdreq;
 
@@ -439,6 +443,25 @@ struct btusb_data {
 
 	int oob_wake_irq;   /* irq for out-of-band wake-on-bt */
 };
+
+
+static void btusb_hardreset(struct hci_dev *hdev)
+{
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	struct gpio_desc *hardreset = data->hardreset;
+
+	/*
+	 * Toggle the hard reset line if the platform provides one. The reset
+	 * is going to yank the device off the USB and then replug. So doing
+	 * one time is enough.
+	 */
+	if (hardreset && !data->hardreset_done) {
+		data->hardreset_done = true;
+		gpiod_set_value(hardreset, 1);
+		mdelay(100);
+		gpiod_set_value(hardreset, 0);
+	}
+}
 
 static inline void btusb_free_frags(struct btusb_data *data)
 {
@@ -3008,6 +3031,11 @@ static int btusb_probe(struct usb_interface *intf,
 
 	SET_HCIDEV_DEV(hdev, &intf->dev);
 
+	data->hardreset = gpiod_get_optional(&data->udev->dev, "hardreset",
+					     GPIOD_OUT_LOW);
+	if (data->hardreset)
+		hdev->hw_reset = btusb_hardreset;
+
 	hdev->open   = btusb_open;
 	hdev->close  = btusb_close;
 	hdev->flush  = btusb_flush;
@@ -3212,6 +3240,8 @@ static int btusb_probe(struct usb_interface *intf,
 	return 0;
 
 out_free_dev:
+	if (data->hardreset)
+		gpiod_put(data->hardreset);
 	hci_free_dev(hdev);
 	return err;
 }
@@ -3254,6 +3284,9 @@ static void btusb_disconnect(struct usb_interface *intf)
 
 	if (data->oob_wake_irq)
 		device_init_wakeup(&data->udev->dev, false);
+
+	if (data->hardreset)
+		gpiod_put(data->hardreset);
 
 	hci_free_dev(hdev);
 }
