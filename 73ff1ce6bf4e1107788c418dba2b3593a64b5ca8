@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe243b32_c8937b3c",
+        "filename": "drivers/gpu/drm/amd/powerplay/smumgr/cz_smumgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-12T06:46:10Z",
+      "side": 1,
+      "message": "Note that \u00270\u0027 is also a valid argument, how about skipping this step in case the call is from cz_send_msg_to_smc().",
+      "revId": "73ff1ce6bf4e1107788c418dba2b3593a64b5ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
