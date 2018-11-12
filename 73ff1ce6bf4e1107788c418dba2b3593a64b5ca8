@@ -16,6 +16,24 @@
       "revId": "73ff1ce6bf4e1107788c418dba2b3593a64b5ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f202ca18_c9c4de95",
+        "filename": "drivers/gpu/drm/amd/powerplay/smumgr/cz_smumgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-12T07:18:35Z",
+      "side": 1,
+      "message": "I don\u0027t think there is any need for that micro optimization.  We just write 0 to a register that will be ignored if the command doesn\u0027t use it.",
+      "parentUuid": "fe243b32_c8937b3c",
+      "revId": "73ff1ce6bf4e1107788c418dba2b3593a64b5ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
