@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dffd1ff5_97de694a",
+        "filename": "drivers/gpu/drm/amd/powerplay/smumgr/cz_smumgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-12T07:51:02Z",
+      "side": 1,
+      "message": "this is missing a __func__.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "73ff1ce6bf4e1107788c418dba2b3593a64b5ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe243b32_c8937b3c",
         "filename": "drivers/gpu/drm/amd/powerplay/smumgr/cz_smumgr.c",
         "patchSetId": 1
