@@ -75,6 +75,7 @@ enum ipa_platform_type {
 	IPA_QMI_PLATFORM_TYPE_MSM_QNX_V01	= 5,	/* QNX MSM */
 };
 
+
 /* This defines the start and end offset of a range of memory.  Both
  * fields are offsets relative to the start of IPA shared memory.
  * The end value is the last addressable byte *within* the range.
