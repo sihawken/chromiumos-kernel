@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89486fa3_14403352",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2018-11-13T19:25:53Z",
+      "side": 1,
+      "message": "please open a bug for this and add a BUG\u003d and TEST\u003d lines to all the CLs\nsee docs here:\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/contributing.md#Commit-messages",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "dd9490fe88f52358371bb7056682e79c125ca8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
