@@ -2499,6 +2499,7 @@ static void hci_cmd_timeout(struct work_struct *work)
 	if (test_bit(HCI_QUIRK_HW_RESET_ON_TIMEOUT, &hdev->quirks) &&
 	    hdev->timeout_cnt >= 5) {
 		hdev->timeout_cnt = 0;
+		hdev->doomed = 0;
 		if (hdev->hw_reset)
 			hdev->hw_reset(hdev);
 		return;
