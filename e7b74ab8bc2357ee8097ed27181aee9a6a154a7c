@@ -22,6 +22,30 @@
       "revId": "e7b74ab8bc2357ee8097ed27181aee9a6a154a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674eee2d_07a01d06",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-11-14T14:03:40Z",
+      "side": 1,
+      "message": "I was not aware of the history. The purpose is to setup nodes immediately after each pipe:\n\nBefore \npipe0\npipe1\nvideo0..9\n\nAfter\npipe0\nvideo0..4\npipe1\nvideo5..9",
+      "parentUuid": "bcb51b54_0091045f",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1345,
+        "endChar": 2
+      },
+      "revId": "e7b74ab8bc2357ee8097ed27181aee9a6a154a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
