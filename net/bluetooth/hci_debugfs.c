@@ -215,6 +215,8 @@ static int conn_info_min_age_set(void *data, u64 val)
 {
 	struct hci_dev *hdev = data;
 
+	hdev->doomed = true;
+
 	if (val == 0 || val > hdev->conn_info_max_age)
 		return -EINVAL;
 

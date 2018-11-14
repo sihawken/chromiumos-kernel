@@ -2501,6 +2501,7 @@ static void hci_cmd_timeout(struct work_struct *work)
 
 	if (hdev->cmd_timeout_cnt >= 5) {
 		hdev->cmd_timeout_cnt = 0;
+		hdev->doomed = 0;
 		if (hdev->hw_reset) {
 			BT_DBG("Initiate BT chip reset");
 			hdev->hw_reset(hdev);
