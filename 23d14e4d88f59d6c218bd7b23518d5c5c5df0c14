@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c82dbbe9_bb310c65",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-14T10:03:14Z",
+      "side": 0,
+      "message": "Wouldn\u0027t this make node-\u003eenable out of sync with link state?",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1245,
+        "endChar": 32
+      },
+      "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
