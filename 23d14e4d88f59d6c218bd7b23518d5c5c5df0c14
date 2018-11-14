@@ -22,6 +22,30 @@
       "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a722a0e4_0947ed79",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-11-14T16:45:15Z",
+      "side": 0,
+      "message": "Ack, I can update the node-\u003eenable to be true here, but since ipu3_link_setup() is used to notify the link changes, and the nodes are disabled when camera app closed. Does it makes more sense to keep the original code (flags \u003d 0 for all nodes)? Sakari, what do you think?",
+      "parentUuid": "c82dbbe9_bb310c65",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1245,
+        "endChar": 32
+      },
+      "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
