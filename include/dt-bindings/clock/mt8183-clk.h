@@ -162,7 +162,9 @@
 #define CLK_TOP_APLL12_DIV4		126
 #define CLK_TOP_APLL12_DIVB		127
 #define CLK_TOP_UNIVPLL			128
-#define CLK_TOP_NR_CLK			129
+#define CLK_TOP_ARMPLL_DIV_PLL1		129
+#define CLK_TOP_ARMPLL_DIV_PLL2		130
+#define CLK_TOP_NR_CLK			131
 
 /* CAMSYS */
 #define CLK_CAM_LARB6			0
@@ -409,5 +411,11 @@
 #define CLK_IPU_CORE1_AXI		1
 #define CLK_IPU_CORE1_IPU		2
 #define CLK_IPU_CORE1_NR_CLK		3
+
+/* MCUCFG */
+#define CLK_MCU_MP0_SEL			0
+#define CLK_MCU_MP2_SEL			1
+#define CLK_MCU_BUS_SEL			2
+#define CLK_MCU_NR_CLK			3
 
 #endif /* _DT_BINDINGS_CLK_MT8183_H */
