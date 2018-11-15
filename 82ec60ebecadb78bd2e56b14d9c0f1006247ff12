@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d7f6bae_ecee0cfc",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-15T05:50:30Z",
+      "side": 1,
+      "message": "else if (!(events \u0026 event_mask))\n\n?",
+      "revId": "82ec60ebecadb78bd2e56b14d9c0f1006247ff12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
