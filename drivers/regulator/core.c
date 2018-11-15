@@ -2327,6 +2327,42 @@ static int _regulator_handle_consumer_disable(struct regulator *regulator)
 	return 0;
 }
 
+static int regulator_enable_nested(struct regulator *regulator, int level)
+{
+	struct regulator_dev *rdev = regulator->rdev;
+	int ret = 0;
+
+	regulator_lock_nested(rdev, level);
+
+	if (rdev->use_count == 0 && rdev->supply) {
+		ret = regulator_enable_nested(rdev->supply, level + 1);
+		if (ret != 0)
+			goto exit;
+	}
+
+	ret = _regulator_handle_consumer_enable(regulator);
+	if (ret)
+		goto err_did_supply_enable;
+
+	ret = _regulator_enable(rdev);
+	if (ret)
+		goto err_did_adjust;
+
+	goto exit;
+
+err_did_adjust:
+	_regulator_handle_consumer_disable(regulator);
+
+err_did_supply_enable:
+	if (rdev->use_count == 0 && rdev->supply)
+		regulator_disable(rdev->supply);
+
+exit:
+	regulator_unlock(rdev);
+
+	return ret;
+}
+
 /**
  * regulator_enable - enable regulator output
  * @regulator: regulator source
@@ -2340,31 +2376,7 @@ static int _regulator_handle_consumer_disable(struct regulator *regulator)
  */
 int regulator_enable(struct regulator *regulator)
 {
-	struct regulator_dev *rdev = regulator->rdev;
-	int ret = 0;
-
-	if (rdev->supply) {
-		ret = regulator_enable(rdev->supply);
-		if (ret != 0)
-			return ret;
-	}
-
-	mutex_lock(&rdev->mutex);
-	ret = _regulator_handle_consumer_enable(regulator);
-	if (ret)
-		goto exit;
-
-	ret = _regulator_enable(rdev);
-	if (ret)
-		_regulator_handle_consumer_disable(regulator);
-
-exit:
-	mutex_unlock(&rdev->mutex);
-
-	if (ret != 0 && rdev->supply)
-		regulator_disable(rdev->supply);
-
-	return ret;
+	return regulator_enable_nested(regulator, 0);
 }
 EXPORT_SYMBOL_GPL(regulator_enable);
 
@@ -2442,6 +2454,35 @@ static int _regulator_disable(struct regulator_dev *rdev)
 	return ret;
 }
 
+static int regulator_disable_nested(struct regulator *regulator, int level)
+{
+	struct regulator_dev *rdev = regulator->rdev;
+	int ret;
+
+	regulator_lock_nested(rdev, level);
+
+	ret = _regulator_disable(rdev);
+	if (ret)
+		goto exit;
+
+	ret = _regulator_handle_consumer_disable(regulator);
+	if (ret)
+		goto err_did_disable;
+
+	if (rdev->use_count == 0 && rdev->supply)
+		regulator_disable_nested(rdev->supply, level + 1);
+
+	goto exit;
+
+err_did_disable:
+	_regulator_enable(rdev);
+
+exit:
+	regulator_unlock(rdev);
+
+	return ret;
+}
+
 /**
  * regulator_disable - disable regulator output
  * @regulator: regulator source
@@ -2456,25 +2497,7 @@ static int _regulator_disable(struct regulator_dev *rdev)
  */
 int regulator_disable(struct regulator *regulator)
 {
-	struct regulator_dev *rdev = regulator->rdev;
-	int ret;
-
-	mutex_lock(&rdev->mutex);
-	ret = _regulator_disable(rdev);
-	if (ret)
-		goto exit;
-
-	ret = _regulator_handle_consumer_disable(regulator);
-	if (ret)
-		_regulator_enable(rdev);
-
-exit:
-	mutex_unlock(&rdev->mutex);
-
-	if (ret == 0 && rdev->supply)
-		regulator_disable(rdev->supply);
-
-	return ret;
+	return regulator_disable_nested(regulator, 0);
 }
 EXPORT_SYMBOL_GPL(regulator_disable);
 
@@ -2543,7 +2566,7 @@ static void regulator_disable_work(struct work_struct *work)
 	int total_count = 0;
 	struct regulator *regulator;
 
-	regulator_lock(rdev);
+	regulator_lock_nested(rdev, 0);
 
 	/*
 	 * Workqueue functions queue the new work instance while the previous
@@ -2581,17 +2604,13 @@ static void regulator_disable_work(struct work_struct *work)
 	}
 	WARN_ON(!total_count);
 
-	regulator_unlock(rdev);
-
-	if (rdev->supply) {
-		for (i = 0; i < total_count; i++) {
-			ret = regulator_disable(rdev->supply);
-			if (ret != 0) {
-				rdev_err(rdev,
-					 "Supply disable failed: %d\n", ret);
-			}
-		}
+	if (rdev->supply && rdev->use_count == 0) {
+		ret = regulator_disable_nested(rdev->supply, 1);
+		if (ret != 0)
+			rdev_err(rdev, "Supply disable failed: %d\n", ret);
 	}
+
+	regulator_unlock(rdev);
 }
 
 /**
