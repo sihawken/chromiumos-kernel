@@ -46,6 +46,30 @@
       "revId": "ed658f5d80dbc234a17786bf2cbe8a5772c6f6f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340c8439_476db407",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2018-11-16T10:47:38Z",
+      "side": 1,
+      "message": "Hi Naveen,\n  ODM EE confirmed the MCLK/LRCLK/BCLK clocks were all stopped after headphone stop playing Youtube(stream is closed).",
+      "parentUuid": "577edf19_d77f00ed",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "ed658f5d80dbc234a17786bf2cbe8a5772c6f6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
