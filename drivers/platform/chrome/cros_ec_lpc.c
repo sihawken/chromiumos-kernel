@@ -291,6 +291,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	ec_dev->din_size = sizeof(struct ec_host_response) +
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct ec_host_request);
+	ec_dev->mkbp_get_next_event_cmd_version_supported = 2;
 
 	/*
 	 * Some boards do not have an IRQ allotted for cros_ec_lpc,

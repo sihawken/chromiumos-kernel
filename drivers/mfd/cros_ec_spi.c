@@ -682,6 +682,7 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	ec_dev->dout_size = sizeof(struct ec_host_request);
 
 	ec_spi->last_transfer_ns = ktime_get_ns();
+	ec_dev->mkbp_get_next_event_cmd_version_supported = 2;
 
 	err = cros_ec_register(ec_dev);
 	if (err) {
