@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "769e7a45_ba7aaf8f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:21:57Z",
+      "side": 1,
+      "message": "All the definitions related to commands (input/output struct layouts; bitfield layouts; etc.) are in that header, including the bits you\u0027re stomping on.",
+      "parentUuid": "5e1fe7d1_06b05b21",
+      "range": {
+        "startLine": 238,
+        "startChar": 48,
+        "endLine": 238,
+        "endChar": 52
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "991e6a82_6df44dd3",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Not yet sure if we\u0027ll end up taking this. But we do know that there is a problem here with event timestamps. I am going through the motions and we should make an informed decision, as you say. Easier to do with code.",
       "parentUuid": "991e6a82_6df44dd3",
+      "range": {
+        "startLine": 240,
+        "startChar": 36,
+        "endLine": 240,
+        "endChar": 40
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5a1878_00e65359",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:21:57Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I also misread this (but then, if you didn\u0027t do a magic number it\u0027d be clearer): you\u0027re not touching BIT(32-1) at all...it\u0027s BIT(7), and it\u0027s part of enum ec_mkbp_event, not enum host_event_code. Sorry for the misread.\n\nStill, you should define this as part of that enum, and consider whether you really want to do a breaking change. (Previously, we assumed there\u0027s only 1 entry per \u0027info\u0027 result.)",
+      "parentUuid": "4fe2c65b_4912fd9c",
       "range": {
         "startLine": 240,
         "startChar": 36,
