@@ -124,7 +124,6 @@ static int get_next_event_xfer(struct cros_ec_device *ec_dev,
 
 int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 {
-	static int cmd_version = 1;
 	struct {
 		struct cros_ec_command msg;
 		struct ec_response_get_next_event_v1 event;
@@ -142,14 +141,24 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 		return -EHOSTDOWN;
 	}
 
-	if (cmd_version == 1) {
+	if (ec_dev->mkbp_get_next_event_cmd_version_supported == 2) {
+		ret = get_next_event_xfer(ec_dev, msg, event, 2,
+				sizeof(struct ec_response_get_next_event_v1));
+		if (ret < 0 || msg->result != EC_RES_INVALID_VERSION)
+			return ret;
+
+		/* Fallback to version 1 for future send attempts */
+		ec_dev->mkbp_get_next_event_cmd_version_supported = 1;
+	}
+
+	if (ec_dev->mkbp_get_next_event_cmd_version_supported == 1) {
 		ret = get_next_event_xfer(ec_dev, msg, event, 1,
 				sizeof(struct ec_response_get_next_event_v1));
 		if (ret < 0 || msg->result != EC_RES_INVALID_VERSION)
 			return ret;
 
 		/* Fallback to version 0 for future send attempts */
-		cmd_version = 0;
+		ec_dev->mkbp_get_next_event_cmd_version_supported = 0;
 	}
 
 	ret = get_next_event_xfer(ec_dev, msg, event, 0,
@@ -223,41 +232,56 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	u8 event_type;
 	u32 host_event;
 	int ret;
+	int ec_has_more_events = 0;
 
-	if (ec_dev->mkbp_event_supported) {
-		ret = cros_ec_get_next_event(ec_dev);
+	do {
+		if (ec_dev->mkbp_event_supported) {
+			ret = cros_ec_get_next_event(ec_dev);
+			if (ret <= 0) {
+				if (ec_has_more_events)
+					dev_warn(ec_dev->dev, "EC set more events flag, but didn't deliver\n");
+				ec_has_more_events = 0;
+			}
 
-		if (ret > 0) {
-			event_type = ec_dev->event_data.event_type;
-			host_event = cros_ec_get_host_event(ec_dev);
+			if (ret > 0) {
+				event_type = ec_dev->event_data.event_type &
+					EC_MKBP_EVENT_TYPE_MASK;
+				ec_has_more_events =
+					ec_dev->event_data.event_type &
+						EC_MKBP_HAS_MORE_EVENTS;
+				host_event = cros_ec_get_host_event(ec_dev);
 
-			/*
-			 * Sensor events need to be parsed by the sensor
-			 * sub-device. Defer them, and don't report the wakeup
-			 * here.
-			 */
-			if (event_type == EC_MKBP_EVENT_SENSOR_FIFO)
-				wake_event = 0;
-			/*
-			 * Masked host-events should not count as wake events.
-			 */
-			else if (host_event &&
-				 !(host_event & ec_dev->host_event_wake_mask))
-				wake_event = 0;
-			/* Consider all other events as wake events. */
-			else
-				wake_event = 1;
+				/*
+				 * Sensor events need to be parsed by the sensor
+				 * sub-device. Defer them, and don't report the
+				 * wakeup here.
+				 */
+				if (event_type == EC_MKBP_EVENT_SENSOR_FIFO)
+					wake_event = 0;
+				/*
+				 * Masked host-events should not count as
+				 * wake events.
+				 */
+				else if (host_event &&
+					!(host_event &
+						ec_dev->host_event_wake_mask))
+					wake_event = 0;
+				/* Consider all other events as wake events. */
+				else
+					wake_event = 1;
+			}
+		} else {
+			ret = cros_ec_get_keyboard_state_event(ec_dev);
 		}
-	} else {
-		ret = cros_ec_get_keyboard_state_event(ec_dev);
-	}
 
-	if (device_may_wakeup(ec_dev->dev) && wake_event)
-		pm_wakeup_event(ec_dev->dev, 0);
+		if (device_may_wakeup(ec_dev->dev) && wake_event)
+			pm_wakeup_event(ec_dev->dev, 0);
 
-	if (ret > 0)
-		blocking_notifier_call_chain(&ec_dev->event_notifier,
-					     0, ec_dev);
+		if (ret > 0)
+			blocking_notifier_call_chain(&ec_dev->event_notifier,
+						0, ec_dev);
+	} while (ec_has_more_events);
+
 	return IRQ_HANDLED;
 }
 

@@ -169,6 +169,7 @@ struct cros_ec_device {
 	struct power_supply *charger;
 	struct mutex lock;
 	bool mkbp_event_supported;
+	u8 mkbp_get_next_event_cmd_version_supported;
 	struct blocking_notifier_head event_notifier;
 	struct ec_response_get_next_event_v1 event_data;
 	int event_size;
