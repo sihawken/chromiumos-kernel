@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "055e8a5c_f822c4a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:06:16Z",
+      "side": 1,
+      "message": "Kernel CLs always need a prefix. In descending order of preference:\nUPSTREAM\nFROMGIT\nFROMLIST\nCHROMIUM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdece589_5393af68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:06:16Z",
+      "side": 1,
+      "message": "We don\u0027t do this in the kernel tree. We don\u0027t have device-specific branches.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12cd207b_9501b3b6",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:06:16Z",
+      "side": 1,
+      "message": "though apparently this doesn\u0027t always matter (perhaps printk fixes it up these days?), you need to end your string with a \u0027\\n\u0027",
+      "range": {
+        "startLine": 233,
+        "startChar": 70,
+        "endLine": 233,
+        "endChar": 71
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe89b09_b7ec2637",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:06:16Z",
+      "side": 1,
+      "message": "No magic numbers.\n\nAdd this to cros_ec_commands.h (or start with EC\u0027s include/ec_commands.h as you probably should have done in CL:1341159 -- we sync that semi-regularly)",
+      "range": {
+        "startLine": 238,
+        "startChar": 48,
+        "endLine": 238,
+        "endChar": 52
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "991e6a82_6df44dd3",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:06:16Z",
+      "side": 1,
+      "message": "ditto\n\nbut wait, are you *sure* you want to do this breaking change to the EC protocol  (see EC_HOST_EVENT_INVALID)? We expect to make 1 kernel that runs with all ECs. You\u0027d really have to look at the implications here...",
+      "range": {
+        "startLine": 240,
+        "startChar": 36,
+        "endLine": 240,
+        "endChar": 40
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "790e9d3f_937bf9fd",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-17T01:06:16Z",
+      "side": 1,
+      "message": "ack! do you really need the goto? A loop would be clearer.",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 14
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
