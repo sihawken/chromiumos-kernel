@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09a7191c_b80baac6",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-19T22:32:43Z",
+      "side": 1,
+      "message": "If I\u0027m reading this right, this should go much closer to \u0027enum ec_mkbp_event\u0027 / EC_CMD_GET_NEXT_EVENT\n\nAnd you should update CL:1341159 too",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 30
+      },
+      "revId": "343fc002aa6afc59dfc15fde8870ea9f94a5d351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
