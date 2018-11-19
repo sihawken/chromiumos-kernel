@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bc7c0ae0_033a6b26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-19T18:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ce2e66_ee332411",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdece589_5393af68",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -116,6 +140,30 @@
       "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167a416f_9dd13cb3",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-19T18:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12cd207b_9501b3b6",
+      "range": {
+        "startLine": 233,
+        "startChar": 70,
+        "endLine": 233,
+        "endChar": 71
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "148225aa_fa1681b0",
+      "range": {
+        "startLine": 238,
+        "startChar": 48,
+        "endLine": 238,
+        "endChar": 52
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2b674ab_e52a3410",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-19T18:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47c76c6_e500eef0",
       "range": {
         "startLine": 238,
         "startChar": 48,
@@ -392,6 +464,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "790e9d3f_937bf9fd",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 14
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f803693a_ec983a80",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-19T18:51:39Z",
+      "side": 1,
+      "message": "Done. I think I have one argument in favor of the \"goto\" form - the extra level of indentation makes it hard to keep things within 80 columns without some good ol\u0027 line wrapping.\n\nNot a huge deal and - as I say - I did apply your suggested fix",
+      "parentUuid": "3cfba03a_a85afe55",
       "range": {
         "startLine": 271,
         "startChar": 0,
