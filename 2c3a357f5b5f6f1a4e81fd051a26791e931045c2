@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ec31555_990652b2",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-20T23:58:34Z",
+      "side": 1,
+      "message": "What prevents a race between this and amdgpu_uvd_cs_msg_decode()?",
+      "range": {
+        "startLine": 1269,
+        "startChar": 0,
+        "endLine": 1269,
+        "endChar": 45
+      },
+      "revId": "2c3a357f5b5f6f1a4e81fd051a26791e931045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
