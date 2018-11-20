@@ -46,6 +46,30 @@
       "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dbae5f5_06380a82",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-20T13:53:06Z",
+      "side": 0,
+      "message": "Why would the links default to disabled? They should be set to a state that allows using the device.\n\nActually, shouldn\u0027t some of the nodes be always on? Looking at https://chromium.googlesource.com/chromiumos/third_party/kernel/+/de89602f3aa7893cca74c4731379baf5f346544c/drivers/media/pci/intel/ipu3/ipu3-css.c#1788, I think at least the main output node should be like that.",
+      "parentUuid": "a722a0e4_0947ed79",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1245,
+        "endChar": 32
+      },
+      "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

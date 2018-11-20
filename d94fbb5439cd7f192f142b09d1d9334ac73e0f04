@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a66bd161_46381bf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-20T13:53:06Z",
+      "side": 1,
+      "message": "Please move this particular change to CL:1333881, which doesn\u0027t introduce functional changes (and change the subject/message appropriately, mentioning that it\u0027s just a collection of stylistic changes) and then split all the other changes into separate CLs.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "d94fbb5439cd7f192f142b09d1d9334ac73e0f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc4a9fd_e41c0e01",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-20T13:53:06Z",
+      "side": 1,
+      "message": "space before \"?\", but was this change really requested in the review?",
+      "revId": "d94fbb5439cd7f192f142b09d1d9334ac73e0f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
