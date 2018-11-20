@@ -46,6 +46,30 @@
       "revId": "e7b74ab8bc2357ee8097ed27181aee9a6a154a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e16cd0_be15995d",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-20T13:36:54Z",
+      "side": 1,
+      "message": "Right, but it can be done without moving the loop back to this function. Please just leave it inside ipu3_v4l2_register_pipes() and keep the property of the function returning with either all or none of the pipes initialized.",
+      "parentUuid": "674eee2d_07a01d06",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1345,
+        "endChar": 2
+      },
+      "revId": "e7b74ab8bc2357ee8097ed27181aee9a6a154a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
