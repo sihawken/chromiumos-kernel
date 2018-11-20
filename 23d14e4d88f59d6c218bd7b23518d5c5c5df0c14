@@ -70,6 +70,30 @@
       "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8b86b8_11f18d77",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-11-20T16:40:26Z",
+      "side": 0,
+      "message": "The imgu_pipe-\u003enodes[i].enabled is all set to false at init time, and updated based on camera use cases, and becomes disabled when camera closed.",
+      "parentUuid": "5dbae5f5_06380a82",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1245,
+        "endChar": 32
+      },
+      "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
