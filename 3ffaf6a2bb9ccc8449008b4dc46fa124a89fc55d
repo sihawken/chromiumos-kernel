@@ -22,6 +22,30 @@
       "revId": "3ffaf6a2bb9ccc8449008b4dc46fa124a89fc55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2594b44_7906d1bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-21T01:46:48Z",
+      "side": 1,
+      "message": "This patch depends on another backport, I think using BACKPORT is OK here.",
+      "parentUuid": "81af3960_fe88348c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "3ffaf6a2bb9ccc8449008b4dc46fa124a89fc55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
