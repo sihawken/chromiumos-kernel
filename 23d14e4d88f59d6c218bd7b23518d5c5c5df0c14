@@ -94,6 +94,30 @@
       "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eaf0a98_57b0edf1",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-21T06:14:56Z",
+      "side": 0,
+      "message": "That doesn\u0027t sound right. Sakari actually pointed out in the review that most of the links should be always enabled and immutable. See the discussion here.\n\nhttps://patchwork.kernel.org/cover/10660325/#22312023\n\nSo at least the links the \"output\" nodes should be immutable and always enabled. \"viewfinder\" is optional and \"statistics\" and \"parameter\" could be optional too, so they should either remain mutable OR the driver actually changed to use a different way to decide if the node is used (e.g. depending on whether it\u0027s streaming or not).",
+      "parentUuid": "5f8b86b8_11f18d77",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1245,
+        "endChar": 32
+      },
+      "revId": "23d14e4d88f59d6c218bd7b23518d5c5c5df0c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
