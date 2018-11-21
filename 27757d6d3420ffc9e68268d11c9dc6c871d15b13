@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7610a98_2263b89d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-21T20:00:29Z",
+      "side": 1,
+      "message": "You can ask nicely the EC the command version mask with cros_ec_get_host_command_version_mask().\nI would put this code in cros_ec_query_all().",
+      "revId": "27757d6d3420ffc9e68268d11c9dc6c871d15b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7610d8f7_23715c9f",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-21T20:00:29Z",
+      "side": 1,
+      "message": "could be merged with mkbp_event_supported:\n0: not supported, x-1 version to use.",
+      "revId": "27757d6d3420ffc9e68268d11c9dc6c871d15b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

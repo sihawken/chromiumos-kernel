@@ -429,6 +429,30 @@
     },
     {
       "key": {
+        "uuid": "c32c6a94_652e1a9b",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-21T20:00:29Z",
+      "side": 1,
+      "message": "EC_HOST_EVENT_INVALID is for host event. We are talking about MKBP events.",
+      "parentUuid": "8b9709a8_7a1e2025",
+      "range": {
+        "startLine": 240,
+        "startChar": 36,
+        "endLine": 240,
+        "endChar": 40
+      },
+      "revId": "22aeac47035450dc457bc98cde678df2fc680c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "790e9d3f_937bf9fd",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
