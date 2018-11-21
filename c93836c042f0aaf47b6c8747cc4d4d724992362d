@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3a9bf6c_fca60bcb",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-21T06:31:45Z",
+      "side": 1,
+      "message": "This isn\u0027t the right way of structuring the error path. It should be a sequence with single return. Please change it as follows:\n\n* refactor ipu3_v4l2_subdevs_cleanup() into ipu3_v4l2_subdev_cleanup() for one pipe and ipu3_v4l2_subdevs_cleanup() just a loop calling ipu3_v4l2_subdev_cleanup(),\n\n* add ipu3_v4l2_cleanup_pipes(imgu, pipe) and make it the opposite of the loop above for pipes from 0 to `pipe` (not included),\n\n* in ipu3_v4l2_register_pipes, just do as follows:\n\n\tfor (i \u003d 0; i \u003c IMGU_MAX_PIPE_NUM; i++) {\n\t\timgu_pipe \u003d \u0026imgu-\u003eimgu_pipe[i];\n\t\tr \u003d ipu3_v4l2_subdev_register(imgu, \u0026imgu_pipe-\u003eimgu_sd, i);\n\t\tif (r) {\n\t\t\tdev_err(...);\n\t\t\tgoto pipes_cleanup;\n\t\t}\n\t\tr \u003d ipu3_v4l2_nodes_setup_pipe(imgu, i);\n\t\tif (r) {\n\t\t\tipu3_v4l2_subdev_cleanup(imgu, i);\n\t\t\tgoto pipes_cleanup;\n\t\t}\n\t}\n\n\treturn 0;\n\npipes_cleanup:\n\tipu3_v4l2_cleanup_pipes(imgu, i);\n\treturn r;",
+      "range": {
+        "startLine": 1330,
+        "startChar": 0,
+        "endLine": 1335,
+        "endChar": 10
+      },
+      "revId": "c93836c042f0aaf47b6c8747cc4d4d724992362d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
