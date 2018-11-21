@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f93fe0cd_af0e92d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-21T00:00:21Z",
+      "side": 1,
+      "message": "without",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "2c3a357f5b5f6f1a4e81fd051a26791e931045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ec31555_990652b2",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_pm.c",
         "patchSetId": 2
