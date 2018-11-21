@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a7f0bc58_6fa50940",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T21:39:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7610a98_2263b89d",
+      "revId": "27757d6d3420ffc9e68268d11c9dc6c871d15b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7610d8f7_23715c9f",
         "filename": "include/linux/mfd/cros_ec.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "27757d6d3420ffc9e68268d11c9dc6c871d15b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3ac313_37bba087",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-21T21:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7610d8f7_23715c9f",
+      "revId": "27757d6d3420ffc9e68268d11c9dc6c871d15b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
