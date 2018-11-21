@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81af3960_fe88348c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2018-11-21T01:38:27Z",
+      "side": 1,
+      "message": "Seems there is no conflict in this patch, you may use UPSTREAM tag as well.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "3ffaf6a2bb9ccc8449008b4dc46fa124a89fc55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
