@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "65bedf25_22bdce15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1250594
+      },
+      "writtenOn": "2018-11-22T07:16:36Z",
+      "side": 1,
+      "message": "its a known limitation in St where a 4K UVD playback can cause underflow at low memory P state. For a 4K UVD playback we need to disable low memory P state.",
+      "parentUuid": "6ae5d3fb_cc0c0c25",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "746757a4f712c03e23738ff0bf316f7bcc255608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8209c9a4_15fda6a7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

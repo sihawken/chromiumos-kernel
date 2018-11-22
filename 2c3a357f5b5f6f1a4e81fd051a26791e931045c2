@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7160fa74_c9ee7d62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1250594
+      },
+      "writtenOn": "2018-11-22T07:16:36Z",
+      "side": 1,
+      "message": "We found this issue for UVD 4k video playback only. I have played multiple 720p videos and I didn\u0027t see this issue.",
+      "parentUuid": "44216b86_7d0dccbb",
+      "revId": "2c3a357f5b5f6f1a4e81fd051a26791e931045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f93fe0cd_af0e92d8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -53,6 +71,30 @@
       "writtenOn": "2018-11-20T23:58:34Z",
       "side": 1,
       "message": "What prevents a race between this and amdgpu_uvd_cs_msg_decode()?",
+      "range": {
+        "startLine": 1269,
+        "startChar": 0,
+        "endLine": 1269,
+        "endChar": 45
+      },
+      "revId": "2c3a357f5b5f6f1a4e81fd051a26791e931045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c1879f9_3deac414",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1250594
+      },
+      "writtenOn": "2018-11-22T07:16:36Z",
+      "side": 1,
+      "message": "amdgpu_uvd_msg_decode() called for every decode frame and amdgpu_dpm_enable_uvd() is called before start of UVD and end of UVD . So that disabling and enabling done while playback happens only and no need to do for every decode frame.",
+      "parentUuid": "0ec31555_990652b2",
       "range": {
         "startLine": 1269,
         "startChar": 0,
