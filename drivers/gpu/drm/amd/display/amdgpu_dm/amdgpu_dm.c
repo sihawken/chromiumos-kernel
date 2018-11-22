@@ -1304,8 +1304,13 @@ static int amdgpu_dm_mode_config_init(struct amdgpu_device *adev)
 	adev->ddev->mode_config.funcs = (void *)&amdgpu_dm_mode_funcs;
 	adev->ddev->mode_config.helper_private = &amdgpu_dm_mode_config_helperfuncs;
 
-	adev->ddev->mode_config.max_width = 16384;
-	adev->ddev->mode_config.max_height = 16384;
+	if (adev->asic_type == CHIP_STONEY) {
+		adev->ddev->mode_config.max_width = 2048;
+		adev->ddev->mode_config.max_height = 2048;
+	} else {
+		adev->ddev->mode_config.max_width = 16384;
+		adev->ddev->mode_config.max_height = 16384;
+	}
 
 	adev->ddev->mode_config.preferred_depth = 24;
 	adev->ddev->mode_config.prefer_shadow = 1;
@@ -3447,6 +3452,7 @@ static int amdgpu_dm_connector_get_modes(struct drm_connector *connector)
 	}
 	amdgpu_dm_fbc_init(connector);
 #endif
+	drm_set_preferred_mode(connector, 1920, 1080);
 	return amdgpu_dm_connector->num_modes;
 }
 
