@@ -2858,6 +2858,11 @@ int amdgpu_dm_connector_mode_valid(struct drm_connector *connector,
 			(mode->flags & DRM_MODE_FLAG_DBLSCAN))
 		return result;
 
+	/* Should do the below based on DRAM frequency */
+	if (mode->hdisplay == 3840 && mode->vdisplay == 2160 &&
+			mode->vrefresh > 30)
+		return MODE_V_ILLEGAL;
+
 	/* Only run this the first time mode_valid is called to initilialize
 	 * EDID mgmt
 	 */
