@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d19016a_f8ce5ccb",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-11-22T17:09:17Z",
+      "side": 1,
+      "message": "Does it make sense to combine the 2 if blocks here into one?\n\nint cmd_version \u003d ec_dev-\u003emkbp_event_supported - 1;\n\nif (cmd_version \u003d\u003d 0)\n    return get_next_event_xfer(ec_dev, msg, event, cmd_version,\n\t\t\tsizeof(struct ec_response_get_next_event));\n\nret \u003d get_next_event_xfer(ec_dev, msg, event, cmd_version,\n                        sizeof(struct ec_response_get_next_event_v1));\n...",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dd48ec_37227273",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-11-22T17:09:17Z",
+      "side": 1,
+      "message": "bool?",
+      "range": {
+        "startLine": 235,
+        "startChar": 1,
+        "endLine": 235,
+        "endChar": 4
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8966a5_d1a7998b",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-11-22T17:09:17Z",
+      "side": 1,
+      "message": "Can we move this into its own function and avoid the extra tab alignment?\n\ndo {\n    ec_has_more_events \u003d ec_handle_event(ec_dev);\n} while (ec_has_more_events);",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 5
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c4cb18_526e7c1e",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-11-22T17:09:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be ec_dev-\u003emkbp_event_supported - 1?",
+      "range": {
+        "startLine": 416,
+        "startChar": 3,
+        "endLine": 416,
+        "endChar": 31
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177030f5_1ad34a02",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-11-22T17:09:17Z",
+      "side": 1,
+      "message": "Can you please add a comment indicating that 0 means MKBP is not supported and x !\u003d 0 means it supports version (x-1)",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
