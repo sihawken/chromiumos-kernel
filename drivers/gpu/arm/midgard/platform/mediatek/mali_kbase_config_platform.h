@@ -18,6 +18,7 @@ struct mfg_base {
 	struct clk *subsys_mfg_cg;
 	struct platform_device *gpu_core1_dev;
 	struct platform_device *gpu_core2_dev;
+	bool is_powered;
 };
 
 /* Definition for PMIC regulators */

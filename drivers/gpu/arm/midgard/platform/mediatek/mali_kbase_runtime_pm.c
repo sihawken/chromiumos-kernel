@@ -67,6 +67,11 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	int error, i;
 	struct mfg_base *mfg = kbdev->platform_context;
 
+	if (mfg->is_powered) {
+		dev_dbg(kbdev->dev, "mali_device is already powered\n");
+		return 0;
+	}
+
 	for (i = 0; i < REGULATOR_NUM; i++) {
 		error = regulator_enable(kbdev->regulator[i]);
 		if (error < 0) {
@@ -119,6 +124,8 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 		return error;
 	}
 
+	mfg->is_powered = true;
+
 	return 1;
 }
 
@@ -126,6 +133,13 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 {
 	struct mfg_base *mfg = kbdev->platform_context;
 	int error, i;
+
+	if (!mfg->is_powered) {
+		dev_dbg(kbdev->dev, "mali_device is already powered off\n");
+		return;
+	}
+
+	mfg->is_powered = false;
 
 	clk_disable_unprepare(mfg->subsys_mfg_cg);
 
@@ -274,6 +288,8 @@ int mali_mfgsys_init(struct kbase_device *kbdev, struct mfg_base *mfg)
 			return err;
 		}
 	}
+
+	mfg->is_powered = false;
 
 	return 0;
 }
