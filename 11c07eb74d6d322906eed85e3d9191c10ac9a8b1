@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09240772_8e49c26e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-26T23:42:17Z",
+      "side": 1,
+      "message": "When there are conflicts these days the preferred is \"BACKPORT: FROMLIST:\".  ...even though the backport wasn\u0027t very major we\u0027ve gone to using BACKPORT for any conflicts just to avoid the need for a judgement call about what kind of changes were \"major\" vs. \"minor\".",
+      "revId": "11c07eb74d6d322906eed85e3d9191c10ac9a8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b22d6a9e_b9036316",
+        "filename": "drivers/soc/qcom/llcc-slice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-26T23:42:17Z",
+      "side": 1,
+      "message": "I think you want to get rid of this line to match what\u0027s in Andy\u0027s tree.",
+      "revId": "11c07eb74d6d322906eed85e3d9191c10ac9a8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
