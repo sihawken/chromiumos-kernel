@@ -6279,6 +6279,7 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
 	unsigned long cpu_cap = arch_scale_cpu_capacity(cpumask_first(pd_mask));
 	unsigned long max_util = 0, sum_util = 0;
 	int cpu;
+	unsigned long energy;
 
 	/*
 	 * The capacity state of CPUs of the current rd can be driven by CPUs
@@ -6314,7 +6315,10 @@ compute_energy(struct task_struct *p, int dst_cpu, struct perf_domain *pd)
 		max_util = max(max_util, cpu_util);
 	}
 
-	return em_pd_energy(pd->em_pd, max_util, sum_util);
+	energy = em_pd_energy(pd->em_pd, max_util, sum_util);
+	trace_sched_compute_energy(p, dst_cpu, energy);
+
+	return energy;
 }
 
 /*
