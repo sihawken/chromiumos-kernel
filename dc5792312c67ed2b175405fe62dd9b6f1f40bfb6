@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c486411_52ac4d82",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d19016a_f8ce5ccb",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27dd48ec_37227273",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eaf843c_25560fb0",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27dd48ec_37227273",
+      "range": {
+        "startLine": 235,
+        "startChar": 1,
+        "endLine": 235,
+        "endChar": 4
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "360c83b5_f911a831",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8966a5_d1a7998b",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 5
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67c4cb18_526e7c1e",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-22T17:09:17Z",
       "side": 1,
       "message": "Shouldn\u0027t this be ec_dev-\u003emkbp_event_supported - 1?",
+      "range": {
+        "startLine": 416,
+        "startChar": 3,
+        "endLine": 416,
+        "endChar": 31
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c996a956_17fa5cee",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:33:56Z",
+      "side": 1,
+      "message": "Yes, yes it should.. :)",
+      "parentUuid": "67c4cb18_526e7c1e",
       "range": {
         "startLine": 416,
         "startChar": 3,
@@ -114,6 +210,30 @@
       "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "413e1b0c_2c1ef265",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-26T18:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177030f5_1ad34a02",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "dc5792312c67ed2b175405fe62dd9b6f1f40bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
