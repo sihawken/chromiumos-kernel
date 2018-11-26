@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a11f7ff0_b2fdb7d8",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-26T08:15:33Z",
+      "side": 1,
+      "message": "This belongs in one of the previous patches.",
+      "revId": "e7edb7e9349e808884d583246b7612391de60780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
