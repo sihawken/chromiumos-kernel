@@ -2152,6 +2152,24 @@ int snd_soc_set_dmi_name(struct snd_soc_card *card, const char *flavour)
 EXPORT_SYMBOL_GPL(snd_soc_set_dmi_name);
 #endif /* CONFIG_DMI */
 
+static void snd_soc_add_tplg_prefix(struct snd_soc_card *card,
+				    struct snd_soc_platform *platform)
+{
+	const char *prefix = platform->driver->topology_name_prefix;
+	int prefix_length;
+
+	if (!prefix)
+		return;
+
+	prefix_length = strlen(prefix);
+	if (strncmp(prefix, card->name, prefix_length)) {
+		snprintf(card->topology_shortname, 32, "%s-%s",
+			 platform->driver->topology_name_prefix,
+			 card->name);
+		card->name = card->topology_shortname;
+	}
+}
+
 static void soc_check_tplg_fes(struct snd_soc_card *card)
 {
 	struct snd_soc_platform *platform;
@@ -2204,12 +2222,7 @@ match:
 		}
 
 		/* Inform userspace we are using alternate topology */
-		if (platform->driver->topology_name_prefix) {
-			snprintf(card->topology_shortname, 32, "%s-%s",
-				 platform->driver->topology_name_prefix,
-				 card->name);
-			card->name = card->topology_shortname;
-		}
+		snd_soc_add_tplg_prefix(card, platform);
 	}
 }
 
