@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a0b06fb_15d33067",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-11-27T06:51:13Z",
+      "side": 1,
+      "message": "Wouldn\u0027t you still need something like:\n\nwhile (1) {\n   if (cmd_version \u003d\u003d 0)\n        return get_next_event_xfer(...));\n\n   ret \u003d get_next_event_xfer(...));\n   if (ret \u003c 0 || msg-\u003eresult !\u003d EC_RES_INVALID_VERSION))\n        return ret;\n\n   /* In case of unsupported version, drop down cmd version. */\n   cmd_version--;\n   ec_dev-\u003emkbp_event_supported--;\n}",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 50
+      },
+      "revId": "426bfda16a53a5b41361289303652c5fe53b813e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
