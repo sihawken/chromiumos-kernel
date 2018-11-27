@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7c2f66e_4d71050b",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-27T06:04:58Z",
+      "side": 1,
+      "message": "I guess this is going to be fixed by a follow up cherry pick of \"[PATCH] media: venus: fix reported size of 0-length buffers\" once it\u0027s merged?",
+      "revId": "35560590efce49e63ded40968e89df05e08510ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
