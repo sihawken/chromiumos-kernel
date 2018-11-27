@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "667d4e09_f85bb159",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1260264
+      },
+      "writtenOn": "2018-11-27T19:04:28Z",
+      "side": 1,
+      "message": "This is very wrong - we do NOT want to be using the default dma domain for this because we do our own iommu operations and this will end up with us overwriting anything the dma might have set (which should be nothing, but why risk it).  This needs to go back to be iommu_domain_alloc()",
+      "range": {
+        "startLine": 787,
+        "startChar": 10,
+        "endLine": 787,
+        "endChar": 34
+      },
+      "revId": "358c71189bffdf092d0a3e737819d3e23b172713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7c8c829_2bba13e2",
         "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c",
         "patchSetId": 1
@@ -13,6 +36,30 @@
       "writtenOn": "2018-11-13T09:36:27Z",
       "side": 1,
       "message": "I\u0027m not sure what you intend to achieve here, but it looks wrong.\n\niommu_get_domain_for_dev() gets the current domain of the device. Since this function is an initialization function for the DPU(?), I\u0027d expect the domain to be set to the default DMA domain, which is managed by the DMA API and should not be messed up with by this driver.\n\nThe other parts of this driver seem to attach particular devices to a domain msm_iommu_attach() and manage the domain explicitly by using iommu_*() API to map and unmap things. That should be done only with an unmanaged domain allocated explicitly by this driver and that was achieved before this CL via iommu_domain_alloc().",
+      "range": {
+        "startLine": 787,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 44
+      },
+      "revId": "358c71189bffdf092d0a3e737819d3e23b172713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483b0db7_4d73201f",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1260264
+      },
+      "writtenOn": "2018-11-27T19:04:28Z",
+      "side": 1,
+      "message": "This part is needed because we set use the geometry to set up the address space for the gem address allocation - this lets us adjust the address space on a use-case basis so that the GPU has the freedom to do more advanced things such as per-instance pagetables.  So we should keep the old code that allocates a new domain, but keep this new code that sets the geometry correctly.",
+      "parentUuid": "c7c8c829_2bba13e2",
       "range": {
         "startLine": 787,
         "startChar": 0,
