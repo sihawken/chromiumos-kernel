@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d821e7b7_5fe916fb",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1260264
+      },
+      "writtenOn": "2018-11-27T19:07:15Z",
+      "side": 1,
+      "message": "The only reason why we would want to use the default domain is if there happened to be some requirement to use EXACTLY THAT physical context bank.  The GPU has some of these constraints but as far as I do the display doesn\u0027t, and the iommu driver correctly sets the stream IDs so there shouldn\u0027t be a problem.\n\nIf you want to argue that we shouldn\u0027t be allocating a DMA domain in the first place if we don\u0027t use it then I totally agree but that is a much larger argument taking place on the lists.",
+      "parentUuid": "667d4e09_f85bb159",
+      "range": {
+        "startLine": 787,
+        "startChar": 10,
+        "endLine": 787,
+        "endChar": 34
+      },
+      "revId": "358c71189bffdf092d0a3e737819d3e23b172713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7c8c829_2bba13e2",
         "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c",
         "patchSetId": 1
