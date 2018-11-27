@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6be1f68e_5d6c75c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-27T04:35:20Z",
+      "side": 1,
+      "message": "When mentioning commits, always use this format: 68e5fc4a255a (\"tty: serial: 8250_mtk: use pm_runtime callbacks for enabling\")\n\nYou can also add this line:\nFixes: 68e5fc4a255a (\"tty: serial: 8250_mtk: use pm_runtime callbacks for enabling\")",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "ab144a7dd18cd3f36259b5197b64841fb7cec5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
