@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "775532aa_7b6303ce",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-27T19:11:55Z",
+      "side": 1,
+      "message": "Right, I think folks were in agreement that this part of the patch isn\u0027t needed.  See b:119741370 for more details.",
+      "parentUuid": "d821e7b7_5fe916fb",
+      "range": {
+        "startLine": 787,
+        "startChar": 10,
+        "endLine": 787,
+        "endChar": 34
+      },
+      "revId": "358c71189bffdf092d0a3e737819d3e23b172713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7c8c829_2bba13e2",
         "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c",
         "patchSetId": 1
