@@ -22,6 +22,30 @@
       "revId": "426bfda16a53a5b41361289303652c5fe53b813e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c059aa_ebc11a85",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-27T18:31:49Z",
+      "side": 1,
+      "message": "Here\u0027s my rationale - if mkbp_event_supported is \u003e 0, it means the EC itself told us \"hey, here\u0027s what versions I support\"\n\nIt may be that this is possible (and if so, you\u0027re 100% right), but it seemed weird to me that the EC would tell us it supports a command version but then does not actually respond to it claiming INVALID_VERSION.",
+      "parentUuid": "6a0b06fb_15d33067",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 50
+      },
+      "revId": "426bfda16a53a5b41361289303652c5fe53b813e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
