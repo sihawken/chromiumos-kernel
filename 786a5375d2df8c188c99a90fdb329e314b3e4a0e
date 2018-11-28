@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "77de018b_6b8a2e24",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-28T17:23:52Z",
+      "side": 1,
+      "message": "Ignore.",
+      "parentUuid": "0baed047_2fdaf43a",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c74bd1d_eeef4959",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 10
