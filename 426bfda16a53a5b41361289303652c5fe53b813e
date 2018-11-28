@@ -46,6 +46,30 @@
       "revId": "426bfda16a53a5b41361289303652c5fe53b813e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a009d9_96a5e6bf",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-11-28T07:01:47Z",
+      "side": 1,
+      "message": "That makes sense to me.",
+      "parentUuid": "60c059aa_ebc11a85",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 50
+      },
+      "revId": "426bfda16a53a5b41361289303652c5fe53b813e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
