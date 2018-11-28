@@ -853,7 +853,8 @@ int gsc_prepare_addr(struct gsc_ctx *ctx, struct vb2_buffer *vb,
 	pr_debug("num_planes= %d, num_comp= %d, pix_size= %d",
 		frame->fmt->num_planes, frame->fmt->num_comp, pix_size);
 
-	addr->y = vb2_dma_contig_plane_dma_addr(vb, 0);
+	addr->y = vb2_dma_contig_plane_dma_addr(vb, 0) +
+		vb->v4l2_plane[0].data_offset;
 
 	if (frame->fmt->num_planes == 1) {
 		switch (frame->fmt->num_comp) {
@@ -882,10 +883,12 @@ int gsc_prepare_addr(struct gsc_ctx *ctx, struct vb2_buffer *vb,
 		}
 	} else {
 		if (frame->fmt->num_planes >= 2)
-			addr->cb = vb2_dma_contig_plane_dma_addr(vb, 1);
+			addr->cb = vb2_dma_contig_plane_dma_addr(vb, 1) +
+				vb->v4l2_plane[1].data_offset;
 
 		if (frame->fmt->num_planes == 3)
-			addr->cr = vb2_dma_contig_plane_dma_addr(vb, 2);
+			addr->cr = vb2_dma_contig_plane_dma_addr(vb, 2) +
+				vb->v4l2_plane[2].data_offset;
 	}
 
 	if ((frame->fmt->pixelformat == V4L2_PIX_FMT_YVU420) ||
