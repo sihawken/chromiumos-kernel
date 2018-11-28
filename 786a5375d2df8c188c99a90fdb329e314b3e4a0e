@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "be06fb23_8d5ec6b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-28T18:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b089ec3_c098918c",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7520016a_ca7e131d",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4029693a_2f96262a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-28T18:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7520016a_ca7e131d",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "a4c051f2_5f91bfaa",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-28T18:48:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77de018b_6b8a2e24",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c74bd1d_eeef4959",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 10
@@ -85,6 +139,24 @@
       "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92a249ee_90b4341a",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-11-28T18:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c74bd1d_eeef4959",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
