@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b089ec3_c098918c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-28T17:15:25Z",
+      "side": 1,
+      "message": "AFAIK, TO-UPSTREAM is not use. Rename CHROMIUM for 4.4. You will take the upstreamed for 4.14 and 4.19.",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7520016a_ca7e131d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-28T17:15:25Z",
+      "side": 1,
+      "message": "nit, replace cmd_version with 0.",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c74bd1d_eeef4959",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-11-28T17:15:25Z",
+      "side": 1,
+      "message": "Use fls(ver_mask), used more widely than __builtin_clz.",
+      "revId": "786a5375d2df8c188c99a90fdb329e314b3e4a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
