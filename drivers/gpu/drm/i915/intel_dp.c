@@ -1659,13 +1659,20 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 		 * configuration, and typically these values correspond to the
 		 * native resolution of the panel.
 		 */
-		min_lane_count = max_lane_count;
-		min_clock = max_clock;
+		// min_lane_count = max_lane_count;
+		// min_clock = max_clock;
 	}
+	DRM_INFO("%s min_lane_count = %d\n", __func__, min_lane_count);
+	DRM_INFO("%s max_lane_count = %d\n", __func__, max_lane_count);
+	DRM_INFO("%s min_clock = %d\n", __func__, common_rates[min_clock]);
+	DRM_INFO("%s max_clock = %d\n", __func__, common_rates[max_clock]);
 
 	for (; bpp >= 6*3; bpp -= 2*3) {
+
 		mode_rate = intel_dp_link_required(adjusted_mode->crtc_clock,
 						   bpp);
+
+		DRM_INFO("%s bpp = %d need %d\n", __func__, bpp, mode_rate);
 
 		for (clock = min_clock; clock <= max_clock; clock++) {
 			for (lane_count = min_lane_count;
@@ -1675,6 +1682,10 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 				link_clock = common_rates[clock];
 				link_avail = intel_dp_max_data_rate(link_clock,
 								    lane_count);
+
+
+				DRM_INFO("%s Try clock = %d lane_count = %d link_avail = %d\n",
+					 __func__, link_clock, lane_count, link_avail);
 
 				if (mode_rate <= link_avail) {
 					goto found;
@@ -1686,6 +1697,9 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 	return false;
 
 found:
+
+	DRM_INFO("%s Found clock = %d lane_count = %d link_avail = %d need = %d\n",
+			__func__, link_clock, lane_count, link_avail, mode_rate);
 	if (intel_dp->color_range_auto) {
 		/*
 		 * See:
