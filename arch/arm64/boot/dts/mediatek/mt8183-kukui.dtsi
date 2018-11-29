@@ -68,6 +68,13 @@
 			alloc-ranges = <0 0x40000000 0 0x50000000>;
 		};
 	};
+
+	mt8183_scp: mt8183-scp {
+		compatible = "google,cros-ec-scp";
+		// TODO(pihsun): Should the device tree for this be here, or
+		// under mtkrproc?
+		mediatek,rproc = <&mtkrproc>;
+	};
 };
 
 &dsi0 {
