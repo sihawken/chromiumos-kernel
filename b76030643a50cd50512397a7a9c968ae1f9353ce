@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60374040_d906a69c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T12:15:01Z",
+      "side": 1,
+      "message": "This may be useful, but is not related and is clearly for debugging only, move to another patch?",
+      "revId": "b76030643a50cd50512397a7a9c968ae1f9353ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
