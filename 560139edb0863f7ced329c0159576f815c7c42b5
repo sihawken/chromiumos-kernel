@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6261bbd_f7f73ad6",
+        "filename": "drivers/platform/chrome/wilco_ec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T17:52:26Z",
+      "side": 1,
+      "message": "This is much better",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "560139edb0863f7ced329c0159576f815c7c42b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9ff73e_f4d2900b",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T17:52:26Z",
+      "side": 1,
+      "message": "You removed the kfree(ec) in this patch. Where is ec getting freed now?",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 330,
+        "endChar": 3
+      },
+      "revId": "560139edb0863f7ced329c0159576f815c7c42b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af55b907_6f37fa7f",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T17:52:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be here?",
+      "range": {
+        "startLine": 353,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 57
+      },
+      "revId": "560139edb0863f7ced329c0159576f815c7c42b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
