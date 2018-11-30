@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbbbeffb_1b3d92af",
+        "filename": "drivers/media/platform/mtk-isp/common/mtk_isp-v4l2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-30T17:30:43Z",
+      "side": 1,
+      "message": "Why do we have only a fixed set of sizes? The ISP driver should be able to work with any resolution.",
+      "revId": "aff6060a8a6f1b52f0dab8f336eaa3ea624ae4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
