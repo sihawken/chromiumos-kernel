@@ -48,9 +48,13 @@ unsigned int snd_soc_component_read32(struct snd_soc_component *component,
 	int ret;
 
 	ret = snd_soc_component_read(component, reg, &val);
-	if (ret < 0)
+	if (ret < 0) {
+		printk(KERN_CRIT" Err reading on reg=%d val=-1 \n",reg);
+		BUG();
 		return -1;
+	}
 
+	printk(KERN_CRIT" reading on reg=%d val=%d\n",reg, val);
 	return val;
 }
 EXPORT_SYMBOL_GPL(snd_soc_component_read32);
@@ -66,12 +70,15 @@ EXPORT_SYMBOL_GPL(snd_soc_component_read32);
 int snd_soc_component_write(struct snd_soc_component *component,
 	unsigned int reg, unsigned int val)
 {
+	printk(KERN_CRIT" Writing on reg=%d val=%d\n",reg, val);
 	if (component->regmap)
 		return regmap_write(component->regmap, reg, val);
 	else if (component->write)
 		return component->write(component, reg, val);
-	else
+	else {
+		BUG();
 		return -EIO;
+	}
 }
 EXPORT_SYMBOL_GPL(snd_soc_component_write);
 
@@ -125,8 +132,10 @@ int snd_soc_component_update_bits(struct snd_soc_component *component,
 		ret = snd_soc_component_update_bits_legacy(component, reg,
 			mask, val, &change);
 
-	if (ret < 0)
+	if (ret < 0) {
+		BUG();
 		return ret;
+	}
 	return change;
 }
 EXPORT_SYMBOL_GPL(snd_soc_component_update_bits);

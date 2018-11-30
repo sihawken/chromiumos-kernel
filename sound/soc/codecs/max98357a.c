@@ -40,6 +40,7 @@ static void max98357a_enable_sdmode_work(struct work_struct *work)
 			enable_sdmode_work.work);
 
 	gpiod_set_value(max98357a->sdmode, 1);
+	printk(KERN_CRIT" SPK_PA_EN set to 1\n");
 }
 
 static int max98357a_daiops_trigger(struct snd_pcm_substream *substream,
@@ -64,6 +65,7 @@ static int max98357a_daiops_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
 		cancel_delayed_work(&max98357a->enable_sdmode_work);
 		gpiod_set_value(max98357a->sdmode, 0);
+		printk(KERN_CRIT" SPK_PA_EN set to 0\n");
 		break;
 	}
 

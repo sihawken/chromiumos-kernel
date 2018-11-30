@@ -477,6 +477,7 @@ static void acp_dma_start(void __iomem *acp_mmio, u16 ch_num, bool is_circular)
 	else
 		dma_ctrl &= ~ACP_DMA_CNTL_0__Circular_DMA_En_MASK;
 
+	printk(KERN_CRIT"ACP DMA start ch=%d\n",ch_num);
 	acp_reg_write(dma_ctrl, acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
 }
 
@@ -487,6 +488,7 @@ static int acp_dma_stop(void __iomem *acp_mmio, u8 ch_num)
 	u32 dma_ch_sts;
 	u32 count = ACP_DMA_RESET_TIME;
 
+	printk(KERN_CRIT"ACP DMA stop ch=%d\n",ch_num);
 	dma_ctrl = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
 
 	/*
@@ -669,6 +671,8 @@ static int acp_init(void __iomem *acp_mmio, u32 asic_type)
 		for (bank = 1; bank < 48; bank++)
 			acp_set_sram_bank_state(acp_mmio, bank, false);
 	}
+	val = acp_reg_read(acp_mmio, mmACP_BT_UART_PAD_SEL);
+	printk(KERN_CRIT"ACP_BT_UART_PAD_SEL val=0x%x \n", val);
 	return 0;
 }
 
