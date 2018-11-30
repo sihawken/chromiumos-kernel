@@ -775,6 +775,18 @@
 				pins = "gpio26", "gpio27", "gpio28", "gpio29";
 				function = "blsp_uart5";
 			};
+
+			h1_ap_int_odl: h1-ap-int-odl {
+				pinmux {
+					pins = "gpio53";
+					function = "gpio";
+					input-enable;
+				};
+				pinconf {
+					pins = "gpio53";
+					bias-pull-up;
+				};
+			};
 		};
 
 		sdcc1: sdcc@7804000 {
