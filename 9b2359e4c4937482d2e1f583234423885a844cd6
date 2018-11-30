@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ac52d24_16798f51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-11-30T17:57:12Z",
+      "side": 1,
+      "message": "Are these just the changes between the FROMLIST patch we landed and the final patch that was merged upstream? Could you mention it in the commit message? For example:\n\nModify the driver to match the upstream commit df0b5c4a7ddd898839508e087230e82c76792e35. Changes include:\n- ...",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "9b2359e4c4937482d2e1f583234423885a844cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
