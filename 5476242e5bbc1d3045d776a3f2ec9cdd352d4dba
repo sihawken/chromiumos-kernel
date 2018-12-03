@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "948657e6_5321c4af",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-12-03T14:49:30Z",
+      "side": 1,
+      "message": "It seems that virtio_gpu is not related. (cf. b/118359561#comment10)",
+      "revId": "5476242e5bbc1d3045d776a3f2ec9cdd352d4dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
