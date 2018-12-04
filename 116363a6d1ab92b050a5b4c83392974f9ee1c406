@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e10f9d1f_83e88230",
+        "filename": "sound/soc/soc-io.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-04T19:12:24Z",
+      "side": 1,
+      "message": "NAK: this function is supposed to return a full 32-bit unsigned val.  It can\u0027t return int, since that would only return a 32-bit signed number on 32-bit kernels.",
+      "revId": "116363a6d1ab92b050a5b4c83392974f9ee1c406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77bae3d_44ba9f2b",
+        "filename": "sound/soc/soc-io.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-04T19:12:24Z",
+      "side": 1,
+      "message": "It would be better to just kill this function entirely, and re-write all callers to use snd_soc_component_read and properly check for errors.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "116363a6d1ab92b050a5b4c83392974f9ee1c406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
