@@ -70,6 +70,30 @@
       "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6039cea_5d37a406",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1300993
+      },
+      "writtenOn": "2018-12-04T22:00:03Z",
+      "side": 1,
+      "message": "\u003e Two questions:\n\u003e \n\u003e Q1: Is advertising not re-enabled without this patch?\nyes, in our local testing, without this patch, we cannot see advertising is re-enabled.\n\u003e \n\u003e Q2: Would there be any side effect if there are no existing advertisements?\nDevice cannot redo OOBE process using ble. For example, if device fail in the middle of OOBE protocol via BLE, customer may want to redo this process from the beginning via BLE, but ble advertisement has disappeared.",
+      "parentUuid": "5f0cf059_ba83585a",
+      "range": {
+        "startLine": 2416,
+        "startChar": 8,
+        "endLine": 2416,
+        "endChar": 28
+      },
+      "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
