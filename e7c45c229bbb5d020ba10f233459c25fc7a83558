@@ -117,6 +117,30 @@
       "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943041f9_db72c18f",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1300993
+      },
+      "writtenOn": "2018-12-04T23:16:12Z",
+      "side": 1,
+      "message": "\u003e Yunhan, I\u0027m guessing the intent of le_adv_param_changed is for it to be set anytime ADV parameters are changed. In this instance, there is no change in ADV parameters, but you\u0027re setting it to trigger scheduling of a new advertising instance, correct? So it seems an unintended use of that flag.\n\u003e \nYes, I agree.\n\u003e Secondly, it looks like the hci_req_run() call at the end of hci_req_reenable_advertising() should schedule the command to re-enable advertising. Do you know why that doesn\u0027t work?\n\u003e \nYes, hci_req_reenable_advertising would call __hci_req_schedule_adv_instance because this is same advertisement instance, but __hci_req_schedule_adv_instance would further check this code, and hdev-\u003ele_adv_param_changed has not yet changed, stop re-enabling advertisement. Logically this should be wrong here, because re-enable advertising itself does not change le_adv_param_changed. Originally I thought I should delete this if (hdev-\u003ele_adv_param_changed)  in hci_req_reenable_advertising. But if you see the comments in code, re-enabling advertisement depends on le_adv_param_changed.\n\n\t/* In case of one single advertising instance, if the same instance\n\t * is rescheduled, the update on the advertising data and scan response\n\t * data depends on the value of flag le_adv_param_changed.\n\t */\n\tif (!force \u0026\u0026 hdev-\u003ecur_adv_instance \u003d\u003d instance \u0026\u0026\n\t    hci_dev_test_flag(hdev, HCI_LE_ADV)) {\n\t\t/* If advertising parameters have been changed, we need to\n\t\t * update the parameters and re-enable advertising.\n\t\t */\n\t\tif (hdev-\u003ele_adv_param_changed) {\n\t\t\t__hci_req_enable_advertising(req);\n\t\t\thdev-\u003ele_adv_param_changed \u003d false;\n\t\t}\n\t\treturn 0;\n\t}\n\n\u003e Is this a known issue in the kernel (non-resumption of LE ADV), or is this arising from how we/bluez is using the kernel APIs?\nNo, i think this issue only happens in cros kernel. I don\u0027t see this issue in our products and android device. I do use our linux desktop to have the similar test, there is no such issue, kernel itself can resume the advertisement. \n\nThanks\nBest wishes\nYunhan",
+      "parentUuid": "cb116bef_46ee6a9b",
+      "range": {
+        "startLine": 2416,
+        "startChar": 36,
+        "endLine": 2417,
+        "endChar": 0
+      },
+      "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
