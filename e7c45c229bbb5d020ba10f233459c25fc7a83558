@@ -94,6 +94,29 @@
       "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb116bef_46ee6a9b",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1307891
+      },
+      "writtenOn": "2018-12-04T23:04:40Z",
+      "side": 1,
+      "message": "Yunhan, I\u0027m guessing the intent of le_adv_param_changed is for it to be set anytime ADV parameters are changed. In this instance, there is no change in ADV parameters, but you\u0027re setting it to trigger scheduling of a new advertising instance, correct? So it seems an unintended use of that flag.\n\nSecondly, it looks like the hci_req_run() call at the end of hci_req_reenable_advertising() should schedule the command to re-enable advertising. Do you know why that doesn\u0027t work?\n\nIs this a known issue in the kernel (non-resumption of LE ADV), or is this arising from how we/bluez is using the kernel APIs?",
+      "range": {
+        "startLine": 2416,
+        "startChar": 36,
+        "endLine": 2417,
+        "endChar": 0
+      },
+      "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
