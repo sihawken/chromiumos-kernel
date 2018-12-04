@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85be4e71_2ce984c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2018-12-04T13:23:12Z",
+      "side": 1,
+      "message": "could i add this?",
+      "revId": "2034cc64d58b1d994f694d9dbe6c839f0d0358a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
