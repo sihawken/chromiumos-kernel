@@ -22,6 +22,30 @@
       "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79911939_7706d4a8",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1300993
+      },
+      "writtenOn": "2018-12-04T02:47:13Z",
+      "side": 1,
+      "message": "Hi, Shyn-ln\n\nIn our local testing on google wifi using chrome os, we found that ble advertisement would be disabled after one successful ble connection, several gatt traffic, ble disconnection.\n\nIn our requirement, we need that ble advertisement comes back after ble disconnection, I think this is right behavior, in local glinux test, google home products, and other nest products, we do see ble advertisement is re-enabled after ble connection is disconnected.\n\nIn order to resolve this issue, I set this le_adv_param_changed as true.\n\nI found this value is also be set when mgmt event is sent from bluez, MGMT_SET_ADVERTISING_INTERVALS_SIZE, but I never see this event is set when bluez ble disconnection happens.\n\nThanks\nBest wishes\nYunhan",
+      "parentUuid": "c90e2e76_f61ce522",
+      "range": {
+        "startLine": 2416,
+        "startChar": 8,
+        "endLine": 2416,
+        "endChar": 28
+      },
+      "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
