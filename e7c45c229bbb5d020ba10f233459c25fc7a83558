@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c90e2e76_f61ce522",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2018-12-04T01:49:58Z",
+      "side": 1,
+      "message": "Could you explain a bit more about why this is needed to be true?\n\nIn the code, hci_req_reenable_advertising() will invoke __hci_req_schedule_adv_instance() with force\u003dtrue which will enforce __hci_req_enable_advertising().",
+      "range": {
+        "startLine": 2416,
+        "startChar": 8,
+        "endLine": 2416,
+        "endChar": 28
+      },
+      "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
