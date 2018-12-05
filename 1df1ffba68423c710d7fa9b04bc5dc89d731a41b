@@ -16,6 +16,24 @@
       "revId": "1df1ffba68423c710d7fa9b04bc5dc89d731a41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047af4ae_9471daf1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-05T08:00:55Z",
+      "side": 1,
+      "message": "From the datasheet, seems to be up to 80MHz (similar to what cheza have here: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi#153)",
+      "parentUuid": "29633929_4e9cddce",
+      "revId": "1df1ffba68423c710d7fa9b04bc5dc89d731a41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
