@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41bdd1c6_428246b5",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-05T21:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d11f0dd_622536a5",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc67db2e_8f01c1c1",
         "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "91d2b214498bf3442759618a053870d976cb3250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914ef333_49757072",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-05T21:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc67db2e_8f01c1c1",
+      "range": {
+        "startLine": 121,
+        "startChar": 28,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8348b1f7_849cc237",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-05T21:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1321f64c_97cbd2d0",
+      "range": {
+        "startLine": 133,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17300e5c_cf0e8514",
         "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "91d2b214498bf3442759618a053870d976cb3250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd0694d_c443e5d1",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-05T21:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17300e5c_cf0e8514",
+      "range": {
+        "startLine": 140,
+        "startChar": 20,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "26f67ea2_f78fcccd",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-05T21:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f422ec_6948e8f2",
+      "range": {
+        "startLine": 208,
+        "startChar": 16,
+        "endLine": 208,
+        "endChar": 21
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "358b90b2_3c0ba1d2",
         "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
         "patchSetId": 9
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "4997f732_f709eaf5",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-05T21:12:11Z",
+      "side": 1,
+      "message": "alloc in a mutex is fine, it is spinlock that can\u0027t sleep.\n\nI used to have it allocated on the stack with static buffer size but changed it to support the upcoming extended data size command.  I suppose it could use a 256 byte static buffer for both commands.",
+      "parentUuid": "358b90b2_3c0ba1d2",
+      "range": {
+        "startLine": 221,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 13
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01a3d85d_54f8c2a1",
         "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
         "patchSetId": 9
@@ -151,6 +295,30 @@
       "writtenOn": "2018-12-05T19:06:24Z",
       "side": 1,
       "message": "Could make this line comment code with \u0027goto err\u0027 here and\n\nerr:\n   kfree(rs);\n   return ret;\n\nbelow",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 7
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c7f915_2ef44831",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-05T21:12:11Z",
+      "side": 1,
+      "message": "I decided that for one cleanup command it wasn\u0027t worth it because for most cases it would end up the same length since it has to set ret first.\n\nIf I change to a struct on the stack it doesn\u0027t need the kfree anymore either.  still deciding on that..",
+      "parentUuid": "01a3d85d_54f8c2a1",
       "range": {
         "startLine": 230,
         "startChar": 2,
