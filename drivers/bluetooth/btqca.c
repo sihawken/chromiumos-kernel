@@ -144,6 +144,7 @@ static void qca_tlv_check_data(struct rome_config *config,
 		 * In case VSE is skipped, only the last segment is acked.
 		 */
 		config->dnld_mode = tlv_patch->download_mode;
+		config->dnld_type = config->dnld_mode;
 
 		BT_DBG("Total Length           : %d bytes",
 		       le32_to_cpu(tlv_patch->total_size));
@@ -331,6 +332,35 @@ int qca_set_bdaddr_rome(struct hci_dev *hdev, const bdaddr_t *bdaddr)
 }
 EXPORT_SYMBOL_GPL(qca_set_bdaddr_rome);
 
+int qca_inject_cmd_cc_event(struct hci_dev *hdev, enum rome_tlv_dnld_mode mode)
+{
+	struct hci_event_hdr *hdr;
+	struct hci_ev_cmd_complete *evt;
+	struct sk_buff *skb;
+
+	if (mode != ROME_SKIP_EVT_VSE_CC &&  mode != ROME_SKIP_EVT_VSE)
+		return 0;
+
+	/* Inject an command complete event with an opcode 0x0000. */
+	skb = bt_skb_alloc(sizeof(*hdr) + sizeof(*evt) + 1, GFP_KERNEL);
+	if (!skb)
+		return -ENOMEM;
+
+	hdr = skb_put(skb, sizeof(*hdr));
+	hdr->evt = HCI_EV_CMD_COMPLETE;
+	hdr->plen = sizeof(*evt) + 1;
+
+	evt = skb_put(skb, sizeof(*evt));
+	evt->ncmd = 0x01;
+	evt->opcode = 0x0000;
+
+	skb_put_u8(skb, 0x00);
+
+	hci_skb_pkt_type(skb) = HCI_EVENT_PKT;
+
+	return hci_recv_frame(hdev, skb);
+}
+
 int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
 		   enum qca_btsoc_type soc_type, u32 soc_ver)
 {
@@ -360,6 +390,18 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
 	err = qca_download_firmware(hdev, &config);
 	if (err < 0) {
 		bt_dev_err(hdev, "QCA Failed to download patch (%d)", err);
+		return err;
+	}
+
+	/* Latest qualcomm chipsets are not sending a command complete event
+	 * for every fw packet sent. They only respond with a vendor specific
+	 * event for the last packet. This optimization in the chip will
+	 * decrease the BT on time. Here we will inject a command complete
+	 * event to overcome a command timeout error message.
+	 */
+	err = qca_inject_cmd_cc_event(hdev, config.dnld_type);
+	if (err < 0) {
+		bt_dev_err(hdev, "QCA Failed to inject an CC event", err);
 		return err;
 	}
 
