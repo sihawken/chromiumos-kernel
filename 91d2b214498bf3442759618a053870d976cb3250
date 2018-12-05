@@ -183,6 +183,30 @@
       "revId": "91d2b214498bf3442759618a053870d976cb3250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcb4d18_15a13794",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-05T20:17:10Z",
+      "side": 1,
+      "message": "No device, since we weren\u0027t able to set up the device properly",
+      "parentUuid": "1a37f66d_0426d59b",
+      "range": {
+        "startLine": 342,
+        "startChar": 10,
+        "endLine": 342,
+        "endChar": 16
+      },
+      "revId": "91d2b214498bf3442759618a053870d976cb3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
