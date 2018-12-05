@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "142f8d9d_55ab2853",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-12-05T18:49:50Z",
+      "side": 1,
+      "message": "Let\u0027s take a step back to take a look at Bluetooth spec on the required advertising behavior.\nAccording to Bluetooth spec Vol. 3 (the host volume), 9.2.4.2, \"The device shall remain in general discoverable mode until a connection is established or the Host terminates the mode.\" There is no description on re-enabling the advertising \"after\" disconnection, so it is not  host\u0027s responsibility (bluez and kernel in this case) to resume advertisement. Instead, it is application\u0027s responsibility to resume the advertisement.\n\nAs for the behavior of other products, you may want to look into their code to see whether it\u0027s the application who resume advertising but not the Bluetooth stack.",
+      "parentUuid": "a6039cea_5d37a406",
+      "range": {
+        "startLine": 2416,
+        "startChar": 8,
+        "endLine": 2416,
+        "endChar": 28
+      },
+      "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb116bef_46ee6a9b",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
