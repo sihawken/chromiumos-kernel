@@ -34,6 +34,24 @@
       "revId": "1df1ffba68423c710d7fa9b04bc5dc89d731a41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36f9ef2_f0e8c04b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-05T08:04:34Z",
+      "side": 1,
+      "message": "Cool. Can you test what is the maximum frequency we can use? I think MTK SPI controller may not be able to go that fast, anyway.",
+      "parentUuid": "047af4ae_9471daf1",
+      "revId": "1df1ffba68423c710d7fa9b04bc5dc89d731a41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
