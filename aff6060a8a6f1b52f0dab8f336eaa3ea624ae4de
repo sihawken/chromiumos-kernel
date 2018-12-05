@@ -34,6 +34,24 @@
       "revId": "aff6060a8a6f1b52f0dab8f336eaa3ea624ae4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8915c42f_0303e72e",
+        "filename": "drivers/media/platform/mtk-isp/common/mtk_isp-v4l2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-05T22:01:26Z",
+      "side": 1,
+      "message": "I think the ioctl should be implemented indeed, but if the ISP can work with more arbitrary resolutions than maybe you need v4l2_frmsize_stepwise or just continuous range inside min and max?",
+      "parentUuid": "e434fef7_d59c9755",
+      "revId": "aff6060a8a6f1b52f0dab8f336eaa3ea624ae4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
