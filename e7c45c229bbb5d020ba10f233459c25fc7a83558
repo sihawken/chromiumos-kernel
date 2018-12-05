@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "cac7b684_90db74f8",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1307891
+      },
+      "writtenOn": "2018-12-05T19:50:34Z",
+      "side": 1,
+      "message": "Miao,\nYunhan\u0027s change is in hci_disconn_complete_evt() which in turn calls hci_req_reenable_advertising(). So the kernel is already - I think - attempting to resume advertising on a disconnection without action from the application. For his app, if he doesn\u0027t fake a change of advertising parameters, the kernel apparently discards the request to resume advertising. \n\nThere may be something else that is happening wrt to his BLE app if this logic works for other apps, so my preference would be to identify that factor, rather than fix it in this way.",
+      "parentUuid": "142f8d9d_55ab2853",
+      "range": {
+        "startLine": 2416,
+        "startChar": 8,
+        "endLine": 2416,
+        "endChar": 28
+      },
+      "revId": "e7c45c229bbb5d020ba10f233459c25fc7a83558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb116bef_46ee6a9b",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 2
