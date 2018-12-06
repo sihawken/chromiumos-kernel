@@ -162,4 +162,5 @@ int cmdq_pkt_flush(struct cmdq_pkt *pkt);
 int cmdq_dev_get_client_reg(struct device *dev,
 			    struct cmdq_client_reg *client_reg, int idx);
 
+int cmdq_dump_pkt(struct device *dev, struct cmdq_pkt *pkt);
 #endif	/* __MTK_CMDQ_H__ */
