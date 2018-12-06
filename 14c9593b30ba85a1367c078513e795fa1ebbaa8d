@@ -34,6 +34,24 @@
       "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d0b9fcb_68a024ad",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T20:14:51Z",
+      "side": 1,
+      "message": "I should probably just remove the zero_buff step, it isn\u0027t actually necessary and was just done for readability.",
+      "parentUuid": "08886f71_6486c1d4",
+      "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
