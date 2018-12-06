@@ -52,6 +52,24 @@
       "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66bbacee_132722fc",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-06T22:07:50Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t like the zero-buf thing, it makes me have to think way too hard about the size of the response at every step, and don\u0027t see what it gains us since we always allocate sizeof(struct wilco_ec_response) + EC_MAILBOX_DATA_SIZE_EXTENDED bytes anyways. Maybe if we allocated on a per-mailbox-call basis then we could allocate less and should keep the zero-buf, but I feel like this is better to trade off some wasted memory for avoiding more malloc()s",
+      "parentUuid": "3d0b9fcb_68a024ad",
+      "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

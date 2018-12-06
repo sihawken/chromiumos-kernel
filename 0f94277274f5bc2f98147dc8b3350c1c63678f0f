@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a8d5153_2bc77e4e",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-06T22:07:50Z",
+      "side": 1,
+      "message": "if getting rid of zero-buf, then this needs to change as well.",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 27
+      },
+      "revId": "0f94277274f5bc2f98147dc8b3350c1c63678f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3730bd3_959c3f0d",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-06T22:07:50Z",
+      "side": 1,
+      "message": "change the zero-buf in wilco_ec_response to be array of EC_MAILBOX_DATA_SIZE_EXTENDED size. Then, just to be really explicit, change this to \nmax(sizeof(struct wilco_ec_response), sizeof(struct wilco_ec_request) since we are storing both of these things in there, and perhaps at a later time the request will get bigger",
+      "range": {
+        "startLine": 361,
+        "startChar": 17,
+        "endLine": 362,
+        "endChar": 32
+      },
+      "revId": "0f94277274f5bc2f98147dc8b3350c1c63678f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
