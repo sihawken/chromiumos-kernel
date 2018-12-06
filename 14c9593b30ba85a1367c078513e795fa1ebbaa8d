@@ -16,6 +16,24 @@
       "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08886f71_6486c1d4",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-12-06T19:43:32Z",
+      "side": 1,
+      "message": "Yes quite possibly. But OTOH the allocs you have for events are necessary I think.\n\nYou still have zero_buf, but presumably that is OK. The alternative would be to adjust cros_ec_lpc_io_bytes_mec() to zero fill which seems a bit painful",
+      "parentUuid": "f1c27852_a33122e9",
+      "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
