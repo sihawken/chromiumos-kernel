@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1c27852_a33122e9",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T17:30:24Z",
+      "side": 1,
+      "message": "I get the feeling that putting this on the stack is going to get pushback upstream so I\u0027m going to switch it to allocate a re-usable buffer at init time.",
+      "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
