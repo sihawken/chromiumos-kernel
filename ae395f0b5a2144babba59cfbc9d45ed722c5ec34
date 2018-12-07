@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abb48589_f4e06135",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2018-12-07T01:18:02Z",
+      "side": 1,
+      "message": "In cmdq_init, enable the clock before write register. Why this write when disable clock? Another question is, why mt8173 do not need this and mt8183 need? Describe more in commit message.",
+      "range": {
+        "startLine": 538,
+        "startChar": 2,
+        "endLine": 538,
+        "endChar": 49
+      },
+      "revId": "ae395f0b5a2144babba59cfbc9d45ed722c5ec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
