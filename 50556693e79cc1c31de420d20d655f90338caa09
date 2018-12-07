@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f006c0ba_7f348d24",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-07T22:19:25Z",
+      "side": 1,
+      "message": "Do we want to be careful about if response or request is bigger, and change this to\nmax(sizeof(struct wilco_ec_response), sizeof(struct wilco_ec_request)",
+      "range": {
+        "startLine": 347,
+        "startChar": 17,
+        "endLine": 347,
+        "endChar": 49
+      },
+      "revId": "50556693e79cc1c31de420d20d655f90338caa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
