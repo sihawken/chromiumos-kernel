@@ -1098,6 +1098,8 @@ static int brcmf_ops_sdio_suspend(struct device *dev)
 	}
 
 	bus_if = dev_get_drvdata(dev);
+	if (!bus_if)
+		return 0;
 	sdiodev = bus_if->bus_priv.sdio;
 
 	brcmf_bus_change_state(bus_if, BRCMF_BUS_SUSPEND);
@@ -1126,12 +1128,16 @@ static int brcmf_ops_sdio_suspend(struct device *dev)
 static int brcmf_ops_sdio_resume(struct device *dev)
 {
 	struct brcmf_bus *bus_if = dev_get_drvdata(dev);
-	struct brcmf_sdio_dev *sdiodev = bus_if->bus_priv.sdio;
+	struct brcmf_sdio_dev *sdiodev;
 	struct sdio_func *func = container_of(dev, struct sdio_func, dev);
 
 	brcmf_dbg(SDIO, "Enter: F%d\n", func->num);
+
 	if (func->num != SDIO_FUNC_2)
 		return 0;
+	if (!bus_if)
+		return 0;
+	sdiodev = bus_if->bus_priv.sdio;
 
 	brcmf_sdio_wd_timer(sdiodev->bus, BRCMF_WD_POLL_MS);
 	atomic_set(&sdiodev->suspend, false);
