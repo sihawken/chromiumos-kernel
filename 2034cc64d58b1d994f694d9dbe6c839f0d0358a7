@@ -16,6 +16,41 @@
       "revId": "2034cc64d58b1d994f694d9dbe6c839f0d0358a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e50a6e_be228fcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-10T08:23:27Z",
+      "side": 1,
+      "message": "Yep, it\u0027s actually appreciated. Thanks!",
+      "parentUuid": "85be4e71_2ce984c5",
+      "revId": "2034cc64d58b1d994f694d9dbe6c839f0d0358a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475c83be_c5f130ef",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-10T08:23:27Z",
+      "side": 1,
+      "message": "Could DL_FLAG_AUTOREMOVE_SUPPLIER and/or DL_FLAG_AUTOREMOVE_CONSUMER be used to avoid the need to manually remove the link?",
+      "revId": "2034cc64d58b1d994f694d9dbe6c839f0d0358a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
