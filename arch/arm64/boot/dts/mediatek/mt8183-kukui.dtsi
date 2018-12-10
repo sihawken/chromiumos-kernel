@@ -16,6 +16,7 @@
 	backlight_lcd0: backlight_lcd0 {
 		compatible = "pwm-backlight";
 		pwms = <&pwm0 0 26000>;
+		power-supply = <&bl_pp5000>;
 		enable-gpios = <&pio 176 0>;
 		brightness-levels = <
 			0 64 128 192 256 320 384 448
@@ -41,6 +42,24 @@
 		regulator-max-microvolt = <1800000>;
 		gpio = <&pio 178 0>;
 		enable-active-high;
+	};
+
+	lcd_pp3300: regulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "lcd_pp3300";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	bl_pp5000: regulator@2 {
+		compatible = "regulator-fixed";
+		regulator-name = "bl_pp5000";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		regulator-always-on;
+		regulator-boot-on;
 	};
 
 	reserved_memory: reserved-memory {
@@ -112,6 +131,7 @@
 		enable-gpios = <&pio 45 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&panel_pins_default>;
+		power-supply = <&lcd_pp3300>;
 		backlight = <&backlight_lcd0>;
 		status = "okay";
 		port {
