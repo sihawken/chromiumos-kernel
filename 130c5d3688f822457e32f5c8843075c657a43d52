@@ -16,6 +16,24 @@
       "revId": "130c5d3688f822457e32f5c8843075c657a43d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77b437f_eb3aeb47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-10T08:52:44Z",
+      "side": 1,
+      "message": "We should wait for Joerg to apply it in his tree. This fix is not super critical.",
+      "parentUuid": "dde638c5_d4713577",
+      "revId": "130c5d3688f822457e32f5c8843075c657a43d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
