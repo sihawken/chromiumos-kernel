@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d622187_618e4f17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2018-12-11T23:43:08Z",
+      "side": 1,
+      "message": "CHROMIUM label",
+      "revId": "1f8c793118cb1c9bada62b9dec67bbeb017afd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
