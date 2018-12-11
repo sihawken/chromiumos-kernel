@@ -19,8 +19,14 @@
 
 #include "monitoring_protocol.h"
 
-/* protects csm_*_enabled, csm_host_port, and csm_vsocket */
-extern struct rw_semaphore csm_rwsem;
+/* Part of the CSM configuration response. */
+#define CSM_VERSION 1
+
+/* protects csm_*_enabled and configurations. */
+extern struct rw_semaphore csm_rwsem_config;
+
+/* protects csm_host_port and csm_vsocket. */
+extern struct rw_semaphore csm_rwsem_vsocket;
 
 /*
  * Is monitoring enabled? Defaults to disabled.
@@ -48,16 +54,16 @@ extern struct execute_config csm_execute_config;
 
 /* monitor functions */
 bool is_csm_enabled(void);
+int csm_update_config_from_buffer(void *data, size_t size);
 
 /* vsock functions */
 int vsock_initialize(void);
-int vsock_enable(void);
-void vsock_disable(void);
-int vsock_setup_securityfs(struct dentry *csm_dir);
-struct socket *csm_create_socket(void);
-void csm_destroy_socket(void);
+int vsock_late_initialize(void);
 int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
 		       const void *src_struct);
+int csm_sendconfigrespproto(gfp_t gfp_mask, const pb_field_t fields[],
+			    const void *src_struct);
+
 
 /* process events functions */
 int process_initialize(void);

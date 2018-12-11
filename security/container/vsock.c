@@ -14,6 +14,8 @@
 #include <linux/workqueue.h>
 #include <linux/jiffies.h>
 #include <linux/mutex.h>
+#include <linux/version.h>
+#include <linux/kthread.h>
 
 /*
  * virtio vsocket over which to send events to the host.
@@ -35,6 +37,9 @@ static DECLARE_DELAYED_WORK(csm_reconnect_work, csm_reconnect);
 static void csm_heartbeat(struct work_struct *work);
 static DECLARE_DELAYED_WORK(csm_heartbeat_work, csm_heartbeat);
 
+/* size used for the config error message. */
+#define CSM_ERROR_BUF_SIZE 40
+
 /* Size of each event entry in the mempool */
 static size_t event_pool_size = PAGE_SIZE;
 
@@ -44,7 +49,24 @@ static mempool_t *event_pool;
 /* Mutex to ensure sequential dumping of protos */
 static DEFINE_MUTEX(protodump);
 
-struct socket *csm_create_socket(void)
+/* Local functions declaration. */
+static int config_thread_fn(void *arg);
+
+static int setup_config_thread(struct socket *sock)
+{
+	static struct task_struct *task;
+
+	/* Expect the lock to be held before this call. */
+	BUG_ON(!rwsem_is_locked(&csm_rwsem_vsocket));
+
+	task = kthread_run(config_thread_fn, NULL, "csm-config-thread");
+	if (IS_ERR(task))
+		return PTR_ERR(task);
+
+	return 0;
+}
+
+static struct socket *csm_create_socket(void)
 {
 	int err;
 	struct sockaddr_vm host_addr;
@@ -53,7 +75,7 @@ struct socket *csm_create_socket(void)
 	err = sock_create_kern(&init_net, AF_VSOCK, SOCK_STREAM, 0,
 			       &sock);
 	if (err) {
-		pr_warn("error creating AF_VSOCK socket: %d\n", err);
+		pr_devel("error creating AF_VSOCK socket: %d\n", err);
 		return ERR_PTR(err);
 	}
 
@@ -63,8 +85,8 @@ struct socket *csm_create_socket(void)
 			     sizeof(host_addr), 0);
 	if (err) {
 		if (err != -ECONNRESET) {
-			pr_warn("error connecting AF_VSOCK socket to host "
-				"port %u: %d\n", csm_host_port, err);
+			pr_devel("error connecting AF_VSOCK socket to host "
+				 "port %u: %d\n", csm_host_port, err);
 		}
 		goto error_release;
 	}
@@ -76,12 +98,25 @@ error_release:
 	return ERR_PTR(err);
 }
 
-void csm_destroy_socket(void)
+static void csm_destroy_socket(void)
 {
 	if (csm_vsocket) {
 		sock_release(csm_vsocket);
 		csm_vsocket = NULL;
 	}
+}
+
+static void csm_resetconnection(void)
+{
+	down_write(&csm_rwsem_vsocket);
+	if (csm_vsocket) {
+		pr_warn("host end of vsocket was disconnected! "
+			"Messages will be lost.\n");
+		csm_destroy_socket();
+		schedule_delayed_work(&csm_reconnect_work,
+				      CSM_RECONNECT_FREQ);
+	}
+	up_write(&csm_rwsem_vsocket);
 }
 
 static void csm_sendmsg(int type, const void *buf, size_t len)
@@ -103,7 +138,7 @@ static void csm_sendmsg(int type, const void *buf, size_t len)
 	int res;
 	bool disconnected = false;
 
-	down_read(&csm_rwsem);
+	down_read(&csm_rwsem_vsocket);
 	if (csm_vsocket) {
 		res = kernel_sendmsg(csm_vsocket, &msg, vecs, ARRAY_SIZE(vecs),
 				     le32_to_cpu(hdr.msg_length));
@@ -115,19 +150,10 @@ static void csm_sendmsg(int type, const void *buf, size_t len)
 					    le32_to_cpu(hdr.msg_length), res);
 		}
 	}
-	up_read(&csm_rwsem);
+	up_read(&csm_rwsem_vsocket);
 
-	if (disconnected) {
-		down_write(&csm_rwsem);
-		if (csm_vsocket) {
-			pr_warn("host end of vsocket was disconnected! "
-				"Messages will be lost.\n");
-			csm_destroy_socket();
-			schedule_delayed_work(&csm_reconnect_work,
-					      CSM_RECONNECT_FREQ);
-		}
-		up_write(&csm_rwsem);
-	}
+	if (disconnected)
+		csm_resetconnection();
 }
 
 /*
@@ -156,8 +182,8 @@ static void event_free(void *ptr, mempool_t *context)
 		kfree(ptr);
 }
 
-int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
-		       const void *src_struct)
+static int csm_sendproto(int type, gfp_t gfp_mask, const pb_field_t fields[],
+			 const void *src_struct)
 {
 	int err = 0;
 	char *msg;
@@ -193,43 +219,56 @@ int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
 		mutex_unlock(&protodump);
 	}
 
-	csm_sendmsg(CSM_MSG_EVENT_PROTO, msg, pos.bytes_written);
+	csm_sendmsg(type, msg, pos.bytes_written);
 out_free:
 	event_free(msg, ctx);
 	return err;
 }
 
+int csm_sendeventproto(gfp_t gfp_mask, const pb_field_t fields[],
+		       const void *src_struct)
+{
+	return csm_sendproto(CSM_MSG_EVENT_PROTO, gfp_mask, fields, src_struct);
+}
+
+int csm_sendconfigrespproto(gfp_t gfp_mask, const pb_field_t fields[],
+			    const void *src_struct)
+{
+	return csm_sendproto(CSM_MSG_CONFIG_RESPONSE_PROTO, gfp_mask, fields,
+			     src_struct);
+}
+
 static void csm_reconnect(struct work_struct *work)
 {
+	int err;
 	struct socket *sock;
 
-	if (!csm_enabled)
-		return;
-
-	/*
-	 * Once csm_enabled is set to true, the csm_rwsem semaphore should not
-	 * be held for csm_create_socket as it leads to a deadlock. The socket
-	 * creation tries to create a process (modprobe) and the LSM bprm_check
-	 * callback waits on csm_rwsem forever.
-	 */
 	sock = csm_create_socket();
 	if (IS_ERR(sock)) {
-		pr_info("unable to connect to host (port %u), will retry in "
-			"%u ms\n", csm_host_port,
-			jiffies_to_msecs(CSM_RECONNECT_FREQ));
+		pr_devel("unable to connect to host (port %u), will retry in "
+			 "%u ms\n", csm_host_port,
+			 jiffies_to_msecs(CSM_RECONNECT_FREQ));
 		schedule_delayed_work(&csm_reconnect_work, CSM_RECONNECT_FREQ);
 		return;
 	}
 
-	down_write(&csm_rwsem);
-	if (!csm_vsocket && csm_enabled) {
-		csm_vsocket = sock;
-		pr_info("successfully connected to host (port %u)\n",
-			csm_host_port);
-	} else {
-		sock_release(sock);
+	down_write(&csm_rwsem_vsocket);
+	if (!csm_vsocket) {
+		err = setup_config_thread(sock);
+		if (!err) {
+			csm_vsocket = sock;
+			sock = NULL; /* do not release on success */
+			pr_info("successfully connected to host (port %u)\n",
+				csm_host_port);
+		} else {
+			pr_err("failed to create configuration thread: %d\n",
+			       err);
+		}
 	}
-	up_write(&csm_rwsem);
+
+	if (sock)
+		sock_release(sock);
+	up_write(&csm_rwsem_vsocket);
 }
 
 static void csm_heartbeat(struct work_struct *work)
@@ -239,7 +278,118 @@ static void csm_heartbeat(struct work_struct *work)
 	schedule_delayed_work(&csm_heartbeat_work, CSM_HEARTBEAT_FREQ);
 }
 
-int vsock_initialize(void)
+static int config_send_response(int err)
+{
+	char buf[CSM_ERROR_BUF_SIZE] = {};
+	schema_ConfigurationResponse resp = schema_ConfigurationResponse_init_zero;
+
+	resp.error = schema_ConfigurationResponse_ErrorCode_NO_ERROR;
+	resp.version = CSM_VERSION;
+	resp.kernel_version = LINUX_VERSION_CODE;
+
+	if (err) {
+		resp.error = schema_ConfigurationResponse_ErrorCode_UNKNOWN;
+		snprintf(buf, sizeof(buf) - 1, "error code: %d", err);
+		resp.msg.funcs.encode = pb_encode_string_field;
+		resp.msg.arg = buf;
+	}
+
+	return csm_sendconfigrespproto(GFP_KERNEL,
+				       schema_ConfigurationResponse_fields,
+				       &resp);
+}
+
+static int config_thread_fn(void *unsued)
+{
+	struct msghdr msg = { };
+	struct csm_msg_hdr hdr = {};
+	struct kvec vecs[2];
+	void *buf;
+	int err, i;
+	size_t len;
+
+	/* One page should be enough for current configurations. */
+	buf = (void *)__get_free_page(GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	vecs[0].iov_base = &hdr;
+	vecs[0].iov_len = sizeof(hdr);
+	vecs[1].iov_base = buf;
+	vecs[1].iov_len = PAGE_SIZE;
+
+	for (i = 0, len = 0; i < ARRAY_SIZE(vecs); i++)
+		len += vecs[i].iov_len;
+
+	while (true) {
+		pr_devel("listening for configuration messages\n");
+
+		down_read(&csm_rwsem_vsocket);
+		if (csm_vsocket) {
+			err = kernel_recvmsg(csm_vsocket, &msg, vecs,
+					     ARRAY_SIZE(vecs), len,
+					     MSG_WAITALL);
+		} else {
+			pr_err("csm_vsocket was not unset while the config thread "
+			       "was running\n");
+			err = -ENOENT;
+		}
+		up_read(&csm_rwsem_vsocket);
+
+		if (err < 0) {
+			pr_err_ratelimited("kernel_recvmsg failed with %d\n",
+					   err);
+
+			/* If disconnected or not available. */
+			if (err == -EPIPE || err == -ENOENT)
+				break;
+		}
+
+		if (hdr.msg_type != CSM_MSG_CONFIG_REQUEST_PROTO) {
+			pr_warn_ratelimited("unexpected message type: %d\n",
+					    hdr.msg_type);
+			continue;
+		}
+
+		if (hdr.msg_length <= 0 || hdr.msg_length > PAGE_SIZE) {
+			pr_warn_ratelimited("unexpected message length: %d\n",
+					    hdr.msg_length);
+			continue;
+		}
+
+		err = csm_update_config_from_buffer(buf, hdr.msg_length);
+		if (err < 0) {
+			/*
+			 * Warn of the error but continue listening for
+			 * configuration changes.
+			 */
+			pr_warn_ratelimited("config update failed: %d\n", err);
+		} else {
+			pr_devel("config received and applied\n");
+		}
+
+		err = config_send_response(err);
+		if (err < 0) {
+			/*
+			 * Warn of the error but continue listening for
+			 * configuration changes.
+			 */
+			pr_warn_ratelimited("config response failed: %d\n",
+					    err);
+		} else {
+			pr_devel("config response sent\n");
+		}
+	}
+
+	kfree(buf);
+
+	/* kernel_recvmsg disconnected, reset the vsock connection. */
+	csm_resetconnection();
+
+	return err;
+}
+
+int __init vsock_initialize(void)
 {
 	/*
 	 * Eventually should increase the mempool entities and reduce the
@@ -255,93 +405,37 @@ int vsock_initialize(void)
 	return 0;
 }
 
-int vsock_enable(void)
+int __init vsock_late_initialize(void)
 {
+	int err;
 	struct socket *sock;
 
-	/* Expect the lock to be held before this call. */
-	BUG_ON(!rwsem_is_locked(&csm_rwsem));
+	down_write(&csm_rwsem_vsocket);
 
 	sock = csm_create_socket();
 	if (IS_ERR(sock)) {
-		pr_warn("enabled, but couldn't connect to host yet "
-			"(tried port %u)\n", csm_host_port);
-		schedule_delayed_work(&csm_reconnect_work, CSM_RECONNECT_FREQ);
+		err = PTR_ERR(sock);
+		pr_devel("couldn't connect to host yet (tried port %u)\n",
+			 csm_host_port);
 	} else {
-		pr_info("enabled (connected to host port %u)\n", csm_host_port);
-		csm_vsocket = sock;
+		err = setup_config_thread(sock);
+		if (!err) {
+			pr_info("enabled (connected to host port %u)\n",
+				csm_host_port);
+			csm_vsocket = sock;
+		} else {
+			pr_err("failed to create configuration thread: %d\n",
+			       err);
+			sock_release(sock);
+		}
 	}
+
+	if (err)
+		schedule_delayed_work(&csm_reconnect_work, CSM_RECONNECT_FREQ);
 
 	schedule_delayed_work(&csm_heartbeat_work, 0);
+
+	up_write(&csm_rwsem_vsocket);
+
 	return 0;
-}
-
-void vsock_disable(void)
-{
-	/* Expect the lock to be held before this call. */
-	BUG_ON(!rwsem_is_locked(&csm_rwsem));
-
-	csm_destroy_socket();
-	cancel_delayed_work_sync(&csm_heartbeat_work);
-	cancel_delayed_work_sync(&csm_reconnect_work);
-}
-
-static ssize_t csm_host_port_read(struct file *file, char __user *buf,
-				  size_t count, loff_t *ppos)
-{
-	char str[8];
-	int len;
-
-	down_read(&csm_rwsem);
-	len = snprintf(str, sizeof(str), "%u\n", csm_host_port);
-	up_read(&csm_rwsem);
-
-	if (unlikely(len >= sizeof(str)))
-		return -ENOMEM;
-
-	return simple_read_from_buffer(buf, count, ppos, str, len);
-}
-
-static ssize_t csm_host_port_write(struct file *file, const char __user *buf,
-				   size_t count, loff_t *ppos)
-{
-	unsigned int port;
-	ssize_t err;
-
-	/* Check count won't be signed on return. */
-	if (count == 0 || count >= LONG_MAX || *ppos)
-		return -EINVAL;
-
-	err = kstrtouint_from_user(buf, count, 10, &port);
-	if (err)
-		return err;
-
-	if (port == 0 || port == VMADDR_PORT_ANY)
-		return -EINVAL;
-
-	down_write(&csm_rwsem);
-
-	if (!csm_vsocket) {
-		csm_host_port = port;
-		err = count;
-	} else {
-		err = -EBUSY;
-	}
-
-	up_write(&csm_rwsem);
-	return err;
-}
-
-static const struct file_operations csm_host_port_fops = {
-	.read = csm_host_port_read,
-	.write = csm_host_port_write,
-};
-
-static struct dentry *csm_host_port_file;
-
-int vsock_setup_securityfs(struct dentry *csm_dir)
-{
-	csm_host_port_file = securityfs_create_file("host_port", 0644, csm_dir,
-						    NULL, &csm_host_port_fops);
-	return PTR_ERR_OR_ZERO(csm_host_port_file);
 }
