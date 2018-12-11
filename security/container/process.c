@@ -38,9 +38,9 @@ static bool is_execute_enabled(void)
 {
 	bool ret;
 
-	down_read(&csm_rwsem);
+	down_read(&csm_rwsem_config);
 	ret = csm_execute_enabled;
-	up_read(&csm_rwsem);
+	up_read(&csm_rwsem_config);
 
 	return ret;
 }
@@ -143,10 +143,10 @@ static size_t get_config_limit(size_t *config_ptr)
 	size_t limit;
 	bool enabled;
 
-	down_read(&csm_rwsem);
+	down_read(&csm_rwsem_config);
 	limit = *config_ptr;
 	enabled = csm_execute_enabled;
-	up_read(&csm_rwsem);
+	up_read(&csm_rwsem_config);
 
 	/*
 	 * If execute is not enabled, do not capture arguments.
@@ -209,7 +209,7 @@ static bool check_envp_allowlist(char *envp)
 	equal = strchr(envp, '=');
 	equal_pos = equal ? (equal - envp) : strlen(envp);
 
-	down_read(&csm_rwsem);
+	down_read(&csm_rwsem_config);
 
 	/* If execute is not enabled, skip all. */
 	if (!csm_execute_enabled)
@@ -242,7 +242,7 @@ static bool check_envp_allowlist(char *envp)
 	} while (*strs != 0);
 
 out:
-	up_read(&csm_rwsem);
+	up_read(&csm_rwsem_config);
 	return ret;
 }
 
