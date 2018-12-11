@@ -648,6 +648,9 @@ static bool dce_update_dfs_bypass(
 	enum signal_type signal_type = SIGNAL_TYPE_NONE;
 	bool was_active = clk_dce->dfs_bypass_active;
 	int i;
+	unsigned int total_count = 0;
+	unsigned int embedded_count = 0;
+
 
 	/* Disable DFS bypass by default. */
 	clk_dce->dfs_bypass_active = false;
@@ -670,12 +673,15 @@ static bool dce_update_dfs_bypass(
 			struct pipe_ctx *pipe_ctx = &res_ctx->pipe_ctx[i];
 
 			signal_type = pipe_ctx->stream->sink->link->connector_signal;
-			break;
+			if (signal_type == SIGNAL_TYPE_EDP ||
+				signal_type == SIGNAL_TYPE_LVDS)
+				embedded_count += 1;
+			else
+				total_count += 1;
 		}
 	}
 
-	if (signal_type == SIGNAL_TYPE_EDP ||
-		signal_type == SIGNAL_TYPE_LVDS)
+	if (embedded_count == 1 && total_count == 0)
 		clk_dce->dfs_bypass_active = true;
 
 update:
