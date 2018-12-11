@@ -1829,7 +1829,7 @@
 			qcom,gmu = <&gmu>;
 		};
 
-		adreno_smmu: smmu@5040000 {
+		adreno_smmu: iommu@5040000 {
 			compatible = "qcom,sdm845-smmu-v2", "qcom,smmu-v2";
 			reg = <0x5040000 0x10000>;
 			#iommu-cells = <1>;
