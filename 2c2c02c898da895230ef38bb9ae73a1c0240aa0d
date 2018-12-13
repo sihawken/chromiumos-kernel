@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7dddd67f_0de18b7d",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2018-12-13T09:35:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether could delete: \"-\u003elinks[]\".\n\nThe AUTOREMOVE flag looks only kref_put[1] one time. But, here we may run the same client device and same supplier device many times(the device_link_add call kref_get(+1) every time).\n\nI am afraid the AUTOREMOVE is not so efficient now, I still need test this.\n\n[1] https://elixir.bootlin.com/linux/latest/source/drivers/base/core.c#L514",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "2c2c02c898da895230ef38bb9ae73a1c0240aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f06001e_6fb943e2",
         "filename": "include/soc/mediatek/smi.h",
         "patchSetId": 4
