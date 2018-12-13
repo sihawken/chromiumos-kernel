@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f06001e_6fb943e2",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-13T09:19:30Z",
+      "side": 1,
+      "message": "I think we can remove this now, because we have autoremove.",
+      "revId": "2c2c02c898da895230ef38bb9ae73a1c0240aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
