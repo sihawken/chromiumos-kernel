@@ -1,0 +1,401 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a690e21_611cf897",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "This can be kept static.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f74be8d_223a9cde",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "This can be kept static.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6002e869_9b59dba6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "If you make these functions non-static, can you prefix them with e.g. mtk_ to avoid collisions with other functions in the vidioc_ namespace? e.g. vidioc_mtk_decoder_cmd(), etc.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2783cb_11b2c7c2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "This macro can be local to mtk_vcodec_dec_request.c.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "235c87b0_021e6ee3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "This structure can be local to mtk_vcodec_dec_request.c.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e73f3b_0f14076c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "What does bs stand for here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412ffdf6_69f2cbe8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "Looks like this structure is specific to requests. How about moving it (and all other request-specific declarations) into a new mtk_vcodec_dec_request.h file?",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b06e24_676e2746",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "Many of these functions are already declared in other include files - let\u0027s include these files from where they are needed instead of re-declaring.\n\nFunctions that are specific to this driver (like vidioc_vdec_qbuf) should use a different prefix to make this obvious (e.g. mtk_vcodec_vdec_qbuf).",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff5b5499_6a1a5078",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "We can probably remove these if you follow my suggestion (in mtk_vcodec_dec_drv.c) about platform data.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d405da_3acbbe88",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "These can probably be removed if you follow my suggestion about platform data.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c21c2f2_c2ea202b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "As suggested below, having a set_default_params() op in the platform data should make this a bit more generic.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb6fec1_cfaf481a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "As said in the .h file, vdec_hw_arch should not be a pointer. Let\u0027s do something like this instead:\n\n    const enum mtk_vdec_hw_arch *hw_arch \u003d of_device_get_match_data(\u0026pdev-\u003edev);\n    dev-\u003evdec_hw_arch \u003d *hw_arch;",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c51f54df_bc874757",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "A switch statement seems more adequate here.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c81fcc9_e148560a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "Can\u0027t you get rid of frame_base_arch and req_base_arch and improve the code a bit if you declare the platform data as follows:\n\n    struct mtk_vcodec_dec_pdata {\n        const struct v4l2_m2m_ops *m2m_ops;\n        const struct v4l2_ioctl_ops *ioctl_ops;\n        const int (*set_default_params)(mtk_vcodec_ctx* ctx);\n    };\n\nThat way you probably also don\u0027t need enum mtk_vdec_hw_arch.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "382a6578_70ef18c9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_request.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "Identical to the equivalent struct in mtk_vcodec_dec_frame.c.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573051fa_1aadd020",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_request.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "here also, I think the different ops could be abstracted in mtk_vcodec_dec.c so we can use a single structure for both implementations.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abde10d0_71ebe175",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_request.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "This struct is identical to its frame counterpart. There is no need to duplicate it, so you could have kept it in mtk_vcodec_dec.c.\n\nThe only function that differs is s_fmt, but you can probably abstract this using a new platform op, or even have a single implementation that handles both cases.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acae0d71_3bcb25b6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_request.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "There is an awful lot of duplicated code here. Let\u0027s only abstract the differences, if needed after moving stuff into the platform data structure.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e0cce1_52de89c1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "This can probably be removed.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5fdb34_e374831e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "This is specific to H264 in request mode and can be local to vdec_h264_req_if.c.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af875989_a8bf840a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "I think you can move most of the members here into the struct mtk_vcodec_dec_pdata I proposed earlier. As I understand it all these parameters should also be constant.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a409dc35_dfac4ca3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "Looks like this can be local to mtk_vcodec_dec_request.c? If so why even add this abstraction? It is only used once.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8464beaa_541b36e5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2018-12-13T04:12:31Z",
+      "side": 1,
+      "message": "I\u0027d rather not store this as a pointer since there is no gain doing this and we risk invalid dereferencing.",
+      "revId": "53ce4179e4f53838d89b0f266aa1e8d152b7c98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
