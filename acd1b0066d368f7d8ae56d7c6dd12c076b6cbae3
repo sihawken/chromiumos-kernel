@@ -16,6 +16,24 @@
       "revId": "acd1b0066d368f7d8ae56d7c6dd12c076b6cbae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505456b2_c9e3ad73",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2018-12-13T17:57:14Z",
+      "side": 1,
+      "message": "SND_SOC_RT5677_SPI is selected automatically when you have SND_SOC_RT5677 \u0026\u0026 SPI, and was pulled in when I did the olddefconfig step.",
+      "parentUuid": "2096d5f1_92cf7b6f",
+      "revId": "acd1b0066d368f7d8ae56d7c6dd12c076b6cbae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
