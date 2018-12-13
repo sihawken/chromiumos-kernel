@@ -13,6 +13,15 @@ config SECURITY_CONTAINER_MONITOR_DUMP_PROTOBUF
 	help
 	  Only for debugging/testing do not enable for production.
 
+config SECURITY_CONTAINER_MONITOR_DEBUG
+    bool "Enable debug pr_devel logs"
+	depends on SECURITY_CONTAINER_MONITOR
+	default n
+	help
+	  Define DEBUG for CSM files to compile verbose debugging messages.
+
+	  Only for debugging/testing do not enable for production.
+
 config SECURITY_CONTAINER_MONITOR_DEBUG_CONFIG
     bool "Allow user-mode to set collector configuration"
 	depends on SECURITY_CONTAINER_MONITOR
