@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0863caa2_24c5ae42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-12-18T21:59:09Z",
+      "side": 1,
+      "message": "No upstream sha.",
+      "revId": "1016454ae2e40077bf94bda629732dc5ab0108d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
