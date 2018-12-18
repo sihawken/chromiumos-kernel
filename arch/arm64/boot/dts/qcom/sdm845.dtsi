@@ -1186,14 +1186,10 @@
 					  "gsi",
 					  "ipa-clock-query",
 					  "ipa-post-init";
-			/*
-			 * "master"     = { MASTER_IPA, SLAVE_EBI1 }
-			 * "imem"       = { MASTER_IPA, SLAVE_IMEM }
-			 * "config"     = { MASTER_APPSS_PROC, SLAVE_IPA_CFG }
-			 */
-			interconnects = <&qnoc 37 &qnoc 512>,
-					<&qnoc 37 &qnoc 575>,
-					<&qnoc 0 &qnoc 530>;
+
+			interconnects = <&rsc_hlos MASTER_IPA &rsc_hlos SLAVE_EBI1>,
+					<&rsc_hlos MASTER_IPA &rsc_hlos SLAVE_IMEM>,
+					<&rsc_hlos MASTER_APPSS_PROC &rsc_hlos SLAVE_IPA_CFG>;
 			interconnect-names = "memory", "imem", "config";
 
 			qcom,smem-states = <&ipa_smp2p_out 0>,
