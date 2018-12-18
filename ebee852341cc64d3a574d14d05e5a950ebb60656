@@ -22,6 +22,30 @@
       "revId": "ebee852341cc64d3a574d14d05e5a950ebb60656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2374e5e1_2c601329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2018-12-18T07:28:10Z",
+      "side": 1,
+      "message": "OK, CK will do the separation. \nThe reason we collect all config changes into one patch is maintain issue. Only one patch need to be re-generated when rebase",
+      "parentUuid": "574719ed_5b2e61d6",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "ebee852341cc64d3a574d14d05e5a950ebb60656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
