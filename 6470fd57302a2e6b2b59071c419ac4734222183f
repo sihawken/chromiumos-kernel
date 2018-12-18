@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3a6d3ac_6a4af9d1",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2829,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2018-12-18T17:52:38Z",
+      "side": 1,
+      "message": "- either the name is too general or the description is too narrow. If you intend this to be a general rx related enum then describe it that way. If you intend this to be specific to MC/BC enum then change the name of enum.\n- not sure if upstream okays this nested sta info or existing examples? You can try nevertheless.",
+      "range": {
+        "startLine": 2829,
+        "startChar": 1,
+        "endLine": 2829,
+        "endChar": 65
+      },
+      "revId": "6470fd57302a2e6b2b59071c419ac4734222183f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ae68f0_038b3992",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2912,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2018-12-18T17:52:38Z",
+      "side": 1,
+      "message": "add comment. ditto for NL80211_STA_INFO_AIRTIME_LINK_METRIC",
+      "revId": "6470fd57302a2e6b2b59071c419ac4734222183f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
