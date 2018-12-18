@@ -12,6 +12,7 @@
 #include <linux/module.h>
 #include <linux/string.h>
 #include <linux/sysctl.h>
+#include <linux/socket.h>
 
 /* protects csm_*_enabled and configurations. */
 DECLARE_RWSEM(csm_rwsem_config);
@@ -319,8 +320,18 @@ static const struct file_operations csm_container_fops = {
 	.write = csm_container_write,
 };
 
+/* Prevent user-mode from using vsock. */
+static int csm_socket_create(int family, int type, int protocol, int kern)
+{
+	if (!kern && protocol == PF_VSOCK)
+		return -EPERM;
+
+	return 0;
+}
+
 static struct security_hook_list csm_hooks[] __lsm_ro_after_init = {
 	LSM_HOOK_INIT(bprm_check_security, csm_bprm_check_security),
+	LSM_HOOK_INIT(socket_create, csm_socket_create),
 };
 
 static int __init csm_hooks_init(void)
