@@ -145,8 +145,15 @@
 &scp {
 	status = "okay";
 
-	mt8183-scp {
-		compatible = "google,cros-ec-scp";
+	mt8183-rpmsg {
+		compatible = "mediatek,mt8183-rpmsg";
+
+		host-command {
+			compatible = "google,cros-ec-rpmsg";
+			// TODO: This is IPI_HOST_CMD, should be defined
+			// somewhere instead.
+			ipi-id = <1>;
+		};
 	};
 };
 
