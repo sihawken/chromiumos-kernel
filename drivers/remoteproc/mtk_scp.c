@@ -93,7 +93,7 @@ int scp_ipi_register(struct platform_device *pdev,
 		return -EPROBE_DEFER;
 	}
 
-	if (WARN(id < 0 ||  id >= IPI_MAX || handler == NULL,
+	if (WARN(id < 0 || id >= IPI_MAX || handler == NULL,
 	    "register scp ipi id %d with invalid arguments\n", id))
 		return -EINVAL;
 
@@ -610,6 +610,8 @@ static int mtk_scp_probe(struct platform_device *pdev)
 	if (ret)
 		goto destroy_mutex;
 
+	// TODO: Should we just initialize the rpmsg subdevice explicitly? Also
+	// should make rpmsg a subdev of rproc.
 	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
 		ret = devm_of_platform_populate(dev);
 		if (ret) {
