@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc24965b_5dfb27d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-12-18T16:34:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a6308ee_0b3eebb8",
+      "revId": "d3119e9480e3b1d1a8a1e57ff40f94cb659c0a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7898e18_c88e56c4",
         "filename": "sound/soc/amd/acp-da7219-max98357a.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "04bf114c_f276315a",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-12-18T16:34:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7898e18_c88e56c4",
+      "revId": "d3119e9480e3b1d1a8a1e57ff40f94cb659c0a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5639d926_36e225fe",
         "filename": "sound/soc/amd/acp-da7219-max98357a.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-12-18T07:13:17Z",
       "side": 1,
       "message": "is this required for both HP \u0026 DMIC, or just DMIC?",
+      "revId": "d3119e9480e3b1d1a8a1e57ff40f94cb659c0a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63028408_8450d2d7",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2018-12-18T16:34:53Z",
+      "side": 1,
+      "message": "Only for dmic, this is dmic1 connected to BT channel which we dont have on any platform.",
+      "parentUuid": "5639d926_36e225fe",
       "revId": "d3119e9480e3b1d1a8a1e57ff40f94cb659c0a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
