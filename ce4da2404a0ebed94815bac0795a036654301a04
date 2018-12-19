@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0eef16e_cafeb6e5",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-19T08:58:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be interruptible or at least killable?",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 12
+      },
+      "revId": "ce4da2404a0ebed94815bac0795a036654301a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
