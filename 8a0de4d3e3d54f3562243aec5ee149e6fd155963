@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb7fb75_68386cc0",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_object.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-12-19T09:09:11Z",
+      "side": 1,
+      "message": "This just seems to wait for creation to complete. Couldn\u0027t we just call it implicitly from virtio_gpu_dma_buf_to_handle() and save the caller from the knowledge about this kind of internal synchronization needs?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 1
+      },
+      "revId": "8a0de4d3e3d54f3562243aec5ee149e6fd155963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
