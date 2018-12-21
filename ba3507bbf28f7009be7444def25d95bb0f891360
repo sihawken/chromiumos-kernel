@@ -16,6 +16,24 @@
       "revId": "ba3507bbf28f7009be7444def25d95bb0f891360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbf261b_32185428",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2018-12-21T22:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4c107f_af34e7d6",
+      "revId": "ba3507bbf28f7009be7444def25d95bb0f891360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
