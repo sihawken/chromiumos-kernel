@@ -3287,6 +3287,9 @@ int __init shmem_init(void)
 		printk(KERN_ERR "Could not kern_mount tmpfs\n");
 		goto out1;
 	}
+
+	shm_mnt->mnt_flags |= MNT_NOEXEC;
+
 	return 0;
 
 out1:
