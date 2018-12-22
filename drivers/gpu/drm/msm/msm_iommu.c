@@ -57,7 +57,12 @@ static int msm_iommu_map(struct msm_mmu *mmu, uint64_t iova,
 	size_t ret;
 
 	ret = iommu_map_sg(iommu->domain, iova, sgt->sgl, sgt->nents, prot);
+<<<<<<< HEAD   (f738c6 FIXUP: CHROMIUM: MALI: Add Mali platform specific source)
 	WARN_ON(ret < 0);
+=======
+//	pm_runtime_put_sync(mmu->dev);
+	WARN_ON(!ret);
+>>>>>>> BRANCH (2a7cb2 Linux 4.19.12)
 
 	return (ret == len) ? 0 : -EINVAL;
 }
