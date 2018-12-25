@@ -268,11 +268,29 @@ static irqreturn_t scp_irq_handler(int irq, void *priv)
 	return IRQ_HANDLED;
 }
 
+static void verb_memcpy(void *dest, __const void *src, __kernel_size_t n) {
+	pr_info("Copy %llx <- %llx 0x%x\n", (long)dest, (long)src, (int)n);
+	memcpy_toio(dest, src, n);
+}
+
 static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 {
 	const struct mtk_scp *scp = rproc->priv;
 	struct device *dev = scp->dev;
 	int ret;
+
+	uint32_t image_offset = 0;
+	uint32_t ap_loader_size;
+	uint32_t ap_firmware_size;
+	uint32_t ap_cached_size;
+
+	const uint32_t ap_loader_start = 0x0;
+	const uint32_t ap_loader_config = 0x400;
+	const uint32_t ap_firmware_start = 0x800;
+	const uint32_t ap_cached_start = 0x80000;
+	const uint32_t ap_cached_backup_start = 0x180000;
+
+	uint32_t magic[9];
 
 	ret = clk_prepare_enable(scp->clk);
 	if (ret) {
@@ -280,9 +298,69 @@ static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 		return ret;
 	}
 
+	// Step 0
 	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
 
-	memcpy(scp->sram_base, fw->data, fw->size);
+	// CLK_CTRL_L1_SRAM_PD
+	writel(0x0, scp->reg_base + 0x4080);
+	// CLK_CTRL_TCM_TAIL_SRAM_PD
+	writel(0x0, scp->reg_base + 0x4094);
+
+	// HACK: Step 1 tinysys-loader
+	ap_loader_size = *(uint32_t *)(fw->data+image_offset+0x4);
+	image_offset += 0x200;
+	verb_memcpy(scp->cpu_addr+ap_loader_start, fw->data+image_offset,
+		ap_loader_size);
+	image_offset += round_up(ap_loader_size, 16);
+
+	// HACK: Step 2 tinysys-scp
+	ap_firmware_size = *(uint32_t *)(fw->data+image_offset+0x4);
+	image_offset += 0x200;
+	verb_memcpy(scp->cpu_addr+ap_firmware_start, fw->data+image_offset,
+		ap_firmware_size);
+	image_offset += round_up(ap_firmware_size, 16);
+
+	// HACK: Step 3 tinysys-scp-dram
+	ap_cached_size = *(uint32_t *)(fw->data+image_offset+0x4);
+	image_offset += 0x200;
+	verb_memcpy(scp->cpu_addr+ap_cached_start, fw->data+image_offset,
+		ap_cached_size);
+	// HACK: Step 3.1
+	verb_memcpy(scp->cpu_addr+ap_cached_backup_start, fw->data+image_offset,
+		ap_cached_size);
+
+	/* Blank the SRAM for easier debugging */
+	memset_io(scp->sram_base, 0, scp->sram_size);
+	// HACK: Step 6
+	verb_memcpy(scp->sram_base, fw->data+0x200, ap_loader_size);
+	// HACK: Step 7
+
+	pr_info("phys_addr is %llx!\n", (long)scp->phys_addr);
+
+	// ap_loader_start/size
+	magic[0] = scp->phys_addr+ap_loader_start;
+	magic[1] = ap_loader_size;
+	// ap_firmware_start/size
+	magic[2] = scp->phys_addr+ap_firmware_start;
+	magic[3] = ap_firmware_size;
+	// ap_cached_start/size/backup_start
+	magic[4] = scp->phys_addr+ap_cached_start;
+	magic[5] = ap_cached_size;
+	magic[6] = scp->phys_addr+ap_cached_backup_start;
+	// struct_size
+	magic[7] = sizeof(magic);
+	// log_thru
+	magic[8] = 0;
+	verb_memcpy(scp->sram_base+ap_loader_config, magic, sizeof(magic));
+
+	// HACK: step 8
+	// SCP_JTAG_REG |= SCP_JTAG_EN
+	{
+		uint32_t val = readl(scp->reg_base + 0x00A0);
+		writel(val | 0x3C, scp->reg_base + 0x00A0);
+	}
+
+	pr_info("Loaded!\n");
 	return ret;
 }
 
