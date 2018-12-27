@@ -22,7 +22,47 @@
 #define MT8183_SCP_WDT_INT_BIT		BIT(8)
 #define MT8183_HOST_TO_SCP		0x28
 #define MT8183_HOST_IPC_INT_BIT		BIT(0)
+#define MT8183_SCP_SLP_PROTECT_CFG	0xC8
+#define MT8183_SCP_SLP_PROTECT_CFG_ICACHE_SLP_PROT_EN BIT(3)
+#define MT8183_SCP_SLP_PROTECT_CFG_DCACHE_SLP_PROT_EN BIT(4)
+
+#define MT8183_SCP_L1_REMAP_CFG0	0x12C
+#define MT8183_SCP_L1_REMAP_CFG1	0x130
+#define MT8183_SCP_L1_REMAP_CFG2	0x134
+#define MT8183_SCP_L1_REMAP_CFG3	0x138
+#define MT8183_SCP_L1_REMAP_OTHER	0x13C
+#define SCP_L1_EXT_ADDR_SHIFT		20
+
 #define MT8183_SCP_SRAM_PDN		0x402C
+#define MT8183_SCP_L1_SRAM_PDN		0x4080
+#define MT8183_SCP_TCM_TAIL_SRAM_PDN	0x4094
+
+
+#define CACHE_ICACHE 0
+#define CACHE_DCACHE 1
+#define CACHE_COUNT 2
+#define MT8183_SCP_CACHE_BASE(x)		(0x14000 + (x) * 0x3000)
+#define MT8183_SCP_CACHE_CON(x)			MT8183_SCP_CACHE_BASE(x)
+#define MT8183_SCP_CACHE_CON_MCEN		(1 << 0)
+#define MT8183_SCP_CACHE_CON_CNTEN0		(1 << 2)
+#define MT8183_SCP_CACHE_CON_CNTEN1		(1 << 3)
+#define MT8183_SCP_CACHE_CON_CACHESIZE_MASK	(0x3 << 8)
+#define MT8183_SCP_CACHE_CON_CACHESIZE_0KB	(0x0 << 8)
+#define MT8183_SCP_CACHE_CON_CACHESIZE_8KB	(0x1 << 8)
+#define MT8183_SCP_CACHE_CON_CACHESIZE_16KB	(0x2 << 8)
+#define MT8183_SCP_CACHE_CON_CACHESIZE_32KB	(0x3 << 8)
+
+#define MT8183_SCP_CACHE_REGION_EN(x)		(MT8183_SCP_CACHE_BASE(x)+0x2c)
+
+#define MT8183_SCP_CACHE_ENTRY(x, reg) \
+	(MT8183_SCP_CACHE_BASE(x) + 0x2000 + (reg) * 4)
+#define MT8183_SCP_CACHE_END_ENTRY(x, reg) \
+	(MT8183_SCP_CACHE_BASE(x) + 0x2040 + (reg) * 4)
+#define MT8183_SCP_CACHE_ENTRY_C		(1 << 8)
+#define MT8183_SCP_CACHE_ENTRY_BASEADDR_MASK	(0xfffff << 12)
+
+/* Start of SCP address space that goes through cache. */
+#define MT8183_SCP_CACHE_MEMORY		0x10000000
 
 #define SCP_FW_VER_LEN		32
 
@@ -300,9 +340,57 @@ static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 		return ret;
 	}
 
+	/* Enable SRAM */
 	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
 
 	return rproc_elf_load_segments(rproc, fw);
+}
+
+static void mtk_scp_setup_cache(struct mtk_scp *scp)
+{
+	u32 val;
+	u32 cache_dram_base = scp->phys_addr >> SCP_L1_EXT_ADDR_SHIFT;
+	int c;
+
+	/* Enable L1 and TCM. */
+	writel(0x0, scp->reg_base + MT8183_SCP_L1_SRAM_PDN);
+	writel(0x0, scp->reg_base + MT8183_SCP_TCM_TAIL_SRAM_PDN);
+
+	/* First make sure all caches are disabled */
+	for (c = 0; c < CACHE_COUNT; c++) {
+		writel(0x0, scp->reg_base + MT8183_SCP_CACHE_REGION_EN(c));
+		writel(0x0, scp->reg_base + MT8183_SCP_CACHE_CON(c));
+	}
+
+	/* FIXME: Map 4MB at 0x50000000 */
+	writel((cache_dram_base + 1) << 16 | cache_dram_base,
+		scp->reg_base + MT8183_SCP_L1_REMAP_CFG0);
+	writel((cache_dram_base + 3) << 16 | (cache_dram_base + 2),
+		scp->reg_base + MT8183_SCP_L1_REMAP_CFG1);
+
+	/* Disable sleep protect */
+	val = readl(scp->reg_base + MT8183_SCP_SLP_PROTECT_CFG);
+	val &= ~(MT8183_SCP_SLP_PROTECT_CFG_ICACHE_SLP_PROT_EN |
+		 MT8183_SCP_SLP_PROTECT_CFG_DCACHE_SLP_PROT_EN);
+	writel(val, scp->reg_base + MT8183_SCP_SLP_PROTECT_CFG);
+
+	/* Enable region 0 for both I-cache and D-cache. */
+	for (c = 0; c < CACHE_COUNT; c++) {
+		const int region = 0;
+		writel(MT8183_SCP_CACHE_MEMORY + scp->dram_size,
+			scp->reg_base + MT8183_SCP_CACHE_END_ENTRY(c, region));
+		writel(MT8183_SCP_CACHE_MEMORY | MT8183_SCP_CACHE_ENTRY_C,
+			scp->reg_base + MT8183_SCP_CACHE_ENTRY(c, region));
+
+		val = readl(scp->reg_base + MT8183_SCP_CACHE_REGION_EN(c));
+		val |= 1 << region;
+		writel(val, scp->reg_base + MT8183_SCP_CACHE_REGION_EN(c));
+
+		/* Setup and enable cache. */
+		writel(MT8183_SCP_CACHE_CON_CACHESIZE_8KB |
+			MT8183_SCP_CACHE_CON_MCEN | MT8183_SCP_CACHE_CON_CNTEN0,
+			scp->reg_base + MT8183_SCP_CACHE_CON(c));
+	}
 }
 
 static int mtk_scp_start(struct rproc *rproc)
@@ -317,6 +405,8 @@ static int mtk_scp_start(struct rproc *rproc)
 		dev_err(dev, "failed to enable clocks\n");
 		return ret;
 	}
+
+	mtk_scp_setup_cache(scp);
 
 	mtk_scp_reset_deassert(scp);
 
