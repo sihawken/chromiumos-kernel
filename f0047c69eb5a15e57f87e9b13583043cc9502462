@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c50cc876_0aedcef1",
+        "filename": "sound/soc/amd/acp-da7219-max98357a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-27T23:33:09Z",
+      "side": 1,
+      "message": "How did you compute 11520?",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 23
+      },
+      "revId": "f0047c69eb5a15e57f87e9b13583043cc9502462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
