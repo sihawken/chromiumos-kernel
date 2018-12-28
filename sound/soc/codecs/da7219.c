@@ -1770,6 +1770,16 @@ static int da7219_dai_clks_prepare(struct clk_hw *hw)
 	struct da7219_priv *da7219 =
 		container_of(hw, struct da7219_priv, dai_clks_hw);
 	struct snd_soc_component *component = da7219->aad->component;
+	int ret;
+
+	if (da7219->mclk) {
+		ret = clk_prepare_enable(da7219->mclk);
+		if (ret) {
+			dev_err(component->dev, "Failed to enable mclk, %d\n",
+				ret);
+			return ret;
+		}
+	}
 
 	snd_soc_component_update_bits(component, DA7219_DAI_CLK_MODE,
 				      DA7219_DAI_CLK_EN_MASK,
@@ -1786,6 +1796,9 @@ static void da7219_dai_clks_unprepare(struct clk_hw *hw)
 
 	snd_soc_component_update_bits(component, DA7219_DAI_CLK_MODE,
 				      DA7219_DAI_CLK_EN_MASK, 0);
+
+	if (da7219->mclk)
+		clk_disable_unprepare(da7219->mclk);
 }
 
 static int da7219_dai_clks_is_prepared(struct clk_hw *hw)
