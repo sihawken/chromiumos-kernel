@@ -71,6 +71,9 @@ long compat_arm_syscall(struct pt_regs *regs)
 	siginfo_t info;
 	unsigned int no = regs->regs[7];
 
+	if (no < __ARM_NR_COMPAT_BASE)
+		return -ENOSYS;
+
 	switch (no) {
 	/*
 	 * Flush a region from virtual address 'r0' to virtual address 'r1'
