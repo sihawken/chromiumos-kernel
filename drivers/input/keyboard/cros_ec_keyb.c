@@ -538,10 +538,26 @@ static int cros_ec_keyb_register_bs(struct cros_ec_keyb *ckdev)
 	input_set_drvdata(idev, ckdev);
 	ckdev->bs_idev = idev;
 
+<<<<<<< HEAD   (11f991 FROMLIST: modsign: use all trusted keys to verify module sig)
 	cros_ec_keyb_walker_bs(ckdev, EV_KEY, ckdev->button_map,
 			cros_ec_keyb_bs_set);
 	cros_ec_keyb_walker_bs(ckdev, EV_SW, ckdev->switch_map,
 			cros_ec_keyb_bs_set);
+=======
+	for (i = 0; i < ARRAY_SIZE(cros_ec_keyb_bs); i++) {
+		const struct cros_ec_bs_map *map = &cros_ec_keyb_bs[i];
+
+		if ((map->ev_type == EV_KEY && (buttons & BIT(map->bit))) ||
+		    (map->ev_type == EV_SW && (switches & BIT(map->bit))))
+			input_set_capability(idev, map->ev_type, map->code);
+	}
+
+	ret = cros_ec_keyb_query_switches(ckdev);
+	if (ret) {
+		dev_err(dev, "cannot query switches\n");
+		return ret;
+	}
+>>>>>>> BRANCH (3beeb2 Linux 4.14.89)
 
 	ret = input_register_device(ckdev->bs_idev);
 	if (ret) {

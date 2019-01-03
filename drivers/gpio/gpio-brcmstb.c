@@ -80,12 +80,15 @@ brcmstb_gpio_get_active_irqs(struct brcmstb_gpio_bank *bank)
 	return status;
 }
 
+<<<<<<< HEAD   (11f991 FROMLIST: modsign: use all trusted keys to verify module sig)
 static int brcmstb_gpio_hwirq_to_offset(irq_hw_number_t hwirq,
 					struct brcmstb_gpio_bank *bank)
 {
 	return hwirq - (bank->gc.base - bank->parent_priv->gpio_base);
 }
 
+=======
+>>>>>>> BRANCH (3beeb2 Linux 4.14.89)
 static void brcmstb_gpio_set_imask(struct brcmstb_gpio_bank *bank,
 		unsigned int hwirq, bool enable)
 {
@@ -251,7 +254,11 @@ static void brcmstb_gpio_irq_bank_handler(struct brcmstb_gpio_bank *bank)
 	unsigned long status;
 
 	while ((status = brcmstb_gpio_get_active_irqs(bank))) {
+<<<<<<< HEAD   (11f991 FROMLIST: modsign: use all trusted keys to verify module sig)
 		unsigned int irq, offset;
+=======
+		int bit;
+>>>>>>> BRANCH (3beeb2 Linux 4.14.89)
 
 		for_each_set_bit(offset, &status, 32) {
 			if (offset >= bank->width)
