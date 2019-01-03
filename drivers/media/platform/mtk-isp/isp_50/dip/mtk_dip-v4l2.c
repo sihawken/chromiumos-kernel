@@ -164,7 +164,7 @@ static struct mtk_dip_ctx_queue_desc
 	{
 		.id = MTK_DIP_CTX_P2_MDP0_QUEUE_OUT,
 		.name = "MDP0",
-		.dynamic = true,
+		.dynamic = false,
 		.capture = 1,
 		.image = 1,
 		.fmts = out_fmts,
@@ -174,7 +174,7 @@ static struct mtk_dip_ctx_queue_desc
 	{
 		.id = MTK_DIP_CTX_P2_MDP1_QUEUE_OUT,
 		.name = "MDP1",
-		.dynamic = true,
+		.dynamic = false,
 		.capture = 1,
 		.image = 1,
 		.fmts = out_fmts,
