@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bd7ad68_bbf1e2e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-03T08:24:07Z",
+      "side": 1,
+      "message": "This needs to be module:\nhttps://chromium.googlesource.com/chromiumos/third_party/autotest/+/master/client/site_tests/kernel_ConfigVerify/kernel_ConfigVerify.py#196",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "e66acfe71fa92336550af4c4222b3b542d04190e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
