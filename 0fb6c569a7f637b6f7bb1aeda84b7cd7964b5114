@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc515552_310d1143",
+        "filename": "sound/soc/sof/ops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-01-03T04:25:36Z",
+      "side": 1,
+      "message": "nit: missing indent",
+      "revId": "0fb6c569a7f637b6f7bb1aeda84b7cd7964b5114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
