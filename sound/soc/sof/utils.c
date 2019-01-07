@@ -63,6 +63,9 @@ int sof_create_platform_device(struct sof_platform_priv *priv)
 		return PTR_ERR(priv->pdev_pcm);
 	}
 
+	/* Enable async */
+	device_enable_async_suspend(dev);
+
 	return 0;
 }
 EXPORT_SYMBOL(sof_create_platform_device);

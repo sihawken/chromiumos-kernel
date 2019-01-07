@@ -159,6 +159,7 @@ static int max98357a_platform_probe(struct platform_device *pdev)
 	}
 
 	dev_set_drvdata(&pdev->dev, max98357a);
+	device_enable_async_suspend(&pdev->dev);
 
 	return snd_soc_register_codec(&pdev->dev, &max98357a_codec_driver,
 			&max98357a_dai_driver, 1);

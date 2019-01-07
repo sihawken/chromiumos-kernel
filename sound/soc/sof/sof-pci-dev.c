@@ -252,7 +252,8 @@ static int sof_pci_probe(struct pci_dev *pci,
 		ret = PTR_ERR(sof_pdata->pdev_mach);
 		goto release_regions;
 	}
-
+	/* Make machine asynchronous */
+	device_enable_async_suspend(&sof_pdata->pdev_mach->dev);
 	dev_dbg(dev, "created machine %s\n",
 		dev_name(&sof_pdata->pdev_mach->dev));
 
