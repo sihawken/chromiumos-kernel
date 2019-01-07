@@ -50,6 +50,24 @@
       "revId": "e2f6f9b10086fd72350b86b706d9d9fd20a00b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b832640_c3296b89",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-07T21:33:35Z",
+      "side": 1,
+      "message": "This is based on virtio-rng which does init_completion prior to every virtqueue_add_inbuf:\n\nhttps://github.com/torvalds/linux/blob/v4.20/drivers/char/hw_random/virtio-rng.c#L76\n\nIs that one also supposed to be reinit_completion / not necessary?\n\nRegarding concurrent calls: the common TPM driver holds a mutex around the send and recv call, unless the driver plugin opts out by setting TPM_TRANSMIT_UNLOCKED or TPM_TRANSMIT_NESTED in its flags. Our driver does not use those flags so we aren\u0027t responsible for handling concurrent calls. I will add a comment.\n\nhttps://github.com/torvalds/linux/blob/v4.20/drivers/char/tpm/tpm-interface.c#L469-L470",
+      "parentUuid": "92140177_f639607b",
+      "revId": "e2f6f9b10086fd72350b86b706d9d9fd20a00b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
