@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9948141d_b89477bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-01-07T17:55:33Z",
+      "side": 1,
+      "message": "Are you looking for b:117853860?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "e133189a96c99cfb367fa5db3e89f8948a93bc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
