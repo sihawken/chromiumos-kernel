@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "143646f1_f05320f4",
+        "filename": "drivers/char/tpm/Kconfig",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2019-01-07T21:16:05Z",
+      "side": 1,
+      "message": "Can this be re-worded to be host-os agnostic?",
+      "revId": "e2f6f9b10086fd72350b86b706d9d9fd20a00b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d61ec84_ed8d6d4a",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2019-01-07T21:16:05Z",
+      "side": 1,
+      "message": "This file needs a SPDX copyright header.",
+      "revId": "e2f6f9b10086fd72350b86b706d9d9fd20a00b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92140177_f639607b",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2019-01-07T21:16:05Z",
+      "side": 1,
+      "message": "The completion should be initialized in probe. You can call reinit_completion here, but you probably don\u0027t have to.\n\nAre send and receive guaranteed to only be called from one thread or do you need to handle concurrent calls from different contexts?",
+      "revId": "e2f6f9b10086fd72350b86b706d9d9fd20a00b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
