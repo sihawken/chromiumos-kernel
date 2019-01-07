@@ -6,6 +6,7 @@
 #include <linux/bitfield.h>
 #include <linux/cpufreq.h>
 #include <linux/cpu_cooling.h>
+#include <linux/energy_model.h>
 #include <linux/init.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
@@ -177,6 +178,8 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	struct device *cpu_dev;
 	struct resource *res;
 	void __iomem *base;
+	int nr_opp;
+	struct em_data_callback em_cb = EM_DATA_CB(of_dev_pm_opp_get_cpu_power);
 	int ret, index;
 
 	cpu_dev = get_cpu_device(policy->cpu);
@@ -228,11 +231,11 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		goto error;
 	}
 
-	ret = dev_pm_opp_get_opp_count(cpu_dev);
-	if (ret <= 0) {
-		dev_err(cpu_dev, "OPP table is not ready\n");
-		goto error;
-	}
+	nr_opp = dev_pm_opp_get_opp_count(cpu_dev);
+
+	ret = em_register_perf_domain(policy->cpus, nr_opp, &em_cb);
+	if (ret)
+		dev_warn(dev, "failed to register CPU perf domain %d\n", index);
 
 	policy->fast_switch_possible = true;
 
