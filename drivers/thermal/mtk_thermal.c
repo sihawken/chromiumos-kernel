@@ -585,7 +585,8 @@ static void mtk_thermal_put_bank(struct mtk_thermal_bank *bank)
 {
 	struct mtk_thermal *mt = bank->mt;
 
-	mutex_unlock(&mt->lock);
+	if (mt->conf->sel_bank == 1)
+		mutex_unlock(&mt->lock);
 }
 
 /**
