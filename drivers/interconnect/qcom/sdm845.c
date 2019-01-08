@@ -603,11 +603,11 @@ static void bcm_aggregate(struct qcom_icc_bcm *bcm)
 	for (i = 0; i < bcm->num_nodes; i++) {
 		temp = bcm->nodes[i]->sum_avg * bcm->aux_data.width;
 		do_div(temp, bcm->nodes[i]->buswidth * bcm->nodes[i]->channels);
-		agg_avg = max(agg_avg, temp);
+		agg_avg = min(agg_avg, temp);
 
 		temp = bcm->nodes[i]->max_peak * bcm->aux_data.width;
 		do_div(temp, bcm->nodes[i]->buswidth);
-		agg_peak = max(agg_peak, temp);
+		agg_peak = min(agg_peak, temp);
 	}
 
 	temp = agg_avg * 1000ULL;
