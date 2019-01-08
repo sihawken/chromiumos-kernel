@@ -186,6 +186,9 @@ enum {
 /* The calibration coefficient of sensor  */
 #define MT8183_CALIBRATION	153
 
+/* The maximum number of banks */
+#define MAX_NUM_ZONES		8
+
 struct mtk_thermal;
 
 struct thermal_bank_cfg {
@@ -209,7 +212,7 @@ struct mtk_thermal_data {
 	const int num_controller;
 	const struct thermal_controller *tscpu_g_tc;
 	bool sel_bank;
-	struct thermal_bank_cfg bank_data[];
+	struct thermal_bank_cfg bank_data[MAX_NUM_ZONES];
 };
 
 struct mtk_thermal {
@@ -228,7 +231,7 @@ struct mtk_thermal {
 	s32 vts[MAX_NUM_VTS];
 
 	const struct mtk_thermal_data *conf;
-	struct mtk_thermal_bank banks[];
+	struct mtk_thermal_bank banks[MAX_NUM_ZONES];
 };
 
 struct thermal_controller {
