@@ -46,6 +46,30 @@
       "revId": "e66acfe71fa92336550af4c4222b3b542d04190e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66ec5899_139d10e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-08T08:49:12Z",
+      "side": 1,
+      "message": "The generated config still has CONFIG_USB_F_FS\u003dy.\nPlease make sure that all things that depends on CONFIG_USB_F_FS is also compiled as module.",
+      "parentUuid": "a342abc6_3d53c882",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "e66acfe71fa92336550af4c4222b3b542d04190e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
