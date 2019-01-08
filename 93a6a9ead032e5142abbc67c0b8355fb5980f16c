@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cab65677_bd949d8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-08T18:34:50Z",
+      "side": 1,
+      "message": "Should that line be before line 11 ?",
+      "revId": "93a6a9ead032e5142abbc67c0b8355fb5980f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
