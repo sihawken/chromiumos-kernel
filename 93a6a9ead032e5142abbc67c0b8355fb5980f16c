@@ -16,6 +16,24 @@
       "revId": "93a6a9ead032e5142abbc67c0b8355fb5980f16c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9719e9_f6ba5a8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2019-01-08T18:53:30Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll make that change.",
+      "parentUuid": "cab65677_bd949d8c",
+      "revId": "93a6a9ead032e5142abbc67c0b8355fb5980f16c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
