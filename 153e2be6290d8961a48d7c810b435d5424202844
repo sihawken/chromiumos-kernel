@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d79ac33a_d75a06d6",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T01:26:08Z",
+      "side": 1,
+      "message": "hm, some operations can take dozens of seconds (and even worse, they are non-deterministic), so the timeout should be in minutes for recv.\nI guess, it makes more sense to have it for the send operation: there, 10s should be more than enough to receive a command and start processing it.",
+      "parentUuid": "6e9f9731_6ce662a4",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7ca4308_fbdbcdb3",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 15
@@ -96,6 +120,53 @@
     },
     {
       "key": {
+        "uuid": "4d900f99_45513260",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T01:26:08Z",
+      "side": 1,
+      "message": "will it be printed with KERN_DEBUG in production kernel? if yes, I\u0027d drop it entirely or have a custom USE flag to enable it in custom dev builds. a module parameter to be set in kernel options might also be an option, provided in this VM context we can guard from reloading the module with different parameters.\n\nwe don\u0027t want to leave a potential way to dump all communications with the TPM into a log in production images, even if by default debug messages are not printed. if it can be enabled at run-time, that\u0027s probably something we shouldn\u0027t do.\nprinting a header (10 bytes with command/response code, size) for a TPM command/response is ok, but the payload may contain sensitive info. besides, can be quite long.",
+      "parentUuid": "2d914209_f07255da",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0d5022_298ad401",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T01:26:08Z",
+      "side": 1,
+      "message": "here and in other pr_err/pr_warning cases,\nlet\u0027s use dev_err/dev_warn(\u0026chip_\u003edev, ...) and drop \u0027vtpm: \u0027 from the logged strings. let linux prefix the actual device name.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 8
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b84d381c_ce6449dc",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 15
@@ -136,6 +207,53 @@
         "startChar": 7,
         "endLine": 145,
         "endChar": 53
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d3cbfc_4bfe0fff",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T01:26:08Z",
+      "side": 1,
+      "message": "oh, so it\u0027s zero-copy on our end. then, yes, makes sense.\n\none additional scenario to think about. let\u0027s say sending a command was interrupted, we went through vtpm_op_send, but then got a signal before vtpm_op_recv (or during it - see also my next comment). what will happen? when we send the next command, will it cancel the previous command? or will it return back the response to the previous command once we do virtqueue_add_inbuf in recv?",
+      "parentUuid": "1844f453_97f7593e",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 145,
+        "endChar": 53
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35164db_65706ced",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T01:26:08Z",
+      "side": 1,
+      "message": "in case we were interrupted before have_data was signaled, can/shall we somehow delete outbuf, which we added in virtqueue_add_outbuf above, to prevent crosvm from accessing it. same for vtpm_op_recv interruptions.",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 13
       },
       "revId": "153e2be6290d8961a48d7c810b435d5424202844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -201,6 +319,30 @@
       "side": 1,
       "message": "This TPM chip setup is based on tpm_vtpm_proxy.c which also passes NULL here.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/v4.19.13/drivers/char/tpm/tpm_vtpm_proxy.c#509\n\nIt seems that NULL indicates that the TPM is virtualized.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/v4.19.13/drivers/char/tpm/tpm-chip.c#271",
       "parentUuid": "e65cda2d_d31b12e9",
+      "range": {
+        "startLine": 215,
+        "startChar": 23,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79551e1e_8330eb74",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T01:26:08Z",
+      "side": 1,
+      "message": "yep, and this TPM_CHIP_FLAG_VIRTUAL means close to nothing if you check how it is used :)\nin case of tpm_vtmp_proxy, iirc, we don\u0027t have an underlying device. here we do have it - we register with module_virtio_driver, and attach on top of a virtio device similar to spi or i2c device case.",
+      "parentUuid": "22a6ddb7_7fca12fa",
       "range": {
         "startLine": 215,
         "startChar": 23,
