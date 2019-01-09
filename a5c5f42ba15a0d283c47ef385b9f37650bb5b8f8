@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d781b91_83800f6b",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "Are you sure this builds on all architectures ?\nDid you try to build this with non-X86 compilers (or even 32-bit i386) ?",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65647019_08a9344d",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "Possible white space error ?",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a990d2_3a715e23",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "And that is not an error ?",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a07b960_03a286c8",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "Why store in msg-\u003eresult ? It is overwritten below.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318ef974_06aea7cc",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "I am a bit concerned about the noisyness of this code. Are those error messages really all needed ?",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3017c8a5_2f65a83f",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "Please no empty lines between assignments and checking the assigned value.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2fc5dd_e6816229",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "I don\u0027t think we should have runtime checks of programming errors. If you don\u0027t trust your code, it should not be in the kernel.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6063d1d1_31b6a443",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:29:18Z",
+      "side": 1,
+      "message": "So all errors due to msg-\u003eresult not being 0 get overwritten with EBADMSG. Seems to me the called code should assign the error code, and it should not be overwritten.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
