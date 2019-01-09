@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33e8dda0_2443e513",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "dlaurie@chromium.org also added this. Possibly this is because Wilco is only used on X86 architectures and thus it\u0027s all we care about? sjg@chromium.org might know too",
+      "parentUuid": "2d781b91_83800f6b",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ebb9a54_9be2bc0c",
         "filename": "drivers/platform/chrome/wilco_ec/core.c",
         "patchSetId": 15
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-09T18:36:05Z",
       "side": 1,
       "message": "Please use devm_ioremap_resource() and drop the error messages. Also, the function should return PTR_ERR on error and not just NULL, and the calling code should check for the error and return it to the caller instead of overriding it.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc0c73a_d68a35c3",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "I\u0027m not at all familiar with ioremap_resource() vs request_region(), so I think my fix is what we want, but please check it.",
+      "parentUuid": "1ebb9a54_9be2bc0c",
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c17cd0fc_c519505a",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff82f70_ee3198bb",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65647019_08a9344d",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
@@ -64,6 +118,24 @@
       "writtenOn": "2019-01-09T18:29:18Z",
       "side": 1,
       "message": "Possible white space error ?",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9a9c6e6_54e11354",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "Nope, must just be Gerritt",
+      "parentUuid": "65647019_08a9344d",
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "603dad69_57c1154e",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "Nope, this is for commands like shutdown, it\u0027s totally normal to not get a response.",
+      "parentUuid": "85a990d2_3a715e23",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a07b960_03a286c8",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "5afad4c9_7734eb3d",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a07b960_03a286c8",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "318ef974_06aea7cc",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
@@ -115,6 +223,24 @@
       "writtenOn": "2019-01-09T18:29:18Z",
       "side": 1,
       "message": "I am a bit concerned about the noisyness of this code. Are those error messages really all needed ?",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777915e3_964472a2",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure. They have been useful to me as I write the code that uses the mailbox() function, in case I pass bad parameters, or to discover if the EC just doesn\u0027t implement a command. Are you concerned with the performance? This stuff will be used very infrequently so the overhead shouldn\u0027t be noticeable. I could see it helping us discover a bug if the EC commands change without our knowledge, which seems like it is quite possible judging by how much they\u0027ve modified the EC interface so far.",
+      "parentUuid": "318ef974_06aea7cc",
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "65a94505_fd8b2035",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3017c8a5_2f65a83f",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca2fc5dd_e6816229",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
@@ -149,6 +293,24 @@
       "writtenOn": "2019-01-09T18:29:18Z",
       "side": 1,
       "message": "I don\u0027t think we should have runtime checks of programming errors. If you don\u0027t trust your code, it should not be in the kernel.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c5dac55_10fedf09",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "Man, I was always drilled to always check input, but I guess it makes sense if this is only going to ever get called from within the kernel.",
+      "parentUuid": "ca2fc5dd_e6816229",
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -169,6 +331,24 @@
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64342951_541f0e56",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6063d1d1_31b6a443",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
