@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "1ebb9a54_9be2bc0c",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:36:05Z",
+      "side": 1,
+      "message": "Please use devm_ioremap_resource() and drop the error messages. Also, the function should return PTR_ERR on error and not just NULL, and the calling code should check for the error and return it to the caller instead of overriding it.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff82f70_ee3198bb",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:36:05Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65647019_08a9344d",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
