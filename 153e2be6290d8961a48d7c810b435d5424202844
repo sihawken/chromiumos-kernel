@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c1b7422_5669863d",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T00:10:28Z",
+      "side": 1,
+      "message": "let\u0027s have some timeout",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ca4308_fbdbcdb3",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T00:10:28Z",
+      "side": 1,
+      "message": "do we want to print all packets even in debug mode? same below",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84d381c_ce6449dc",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T00:10:28Z",
+      "side": 1,
+      "message": "we have wait on have_data (which is only signaled if we get_buf(\u0026data_avail) from hypervisor) at the end of .send, and then again at the beginning of .recv. do we need it twice? what does crosvm send the 1st time to satisfy .send()?",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 145,
+        "endChar": 53
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1effd897_62131f48",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T00:10:28Z",
+      "side": 1,
+      "message": "nit: in all these cases (incl cr50_i2c), given our use pattern, I wonder if it\u0027s better to use complete_all to better convey the meaning and save on a couple of instructions here and in wait :)",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 9
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e65cda2d_d31b12e9",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T00:10:28Z",
+      "side": 1,
+      "message": "why not vdev-\u003edev?",
+      "range": {
+        "startLine": 215,
+        "startChar": 23,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661ccb63_b9953464",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-09T00:10:28Z",
+      "side": 1,
+      "message": "hm, can we even end up in .remove w/o STATE_REGISTERED_FLAG?\nsince we only return 0 from .probe after setting that flag, can we just always do tpm_chip_unregister here?",
+      "range": {
+        "startLine": 257,
+        "startChar": 18,
+        "endLine": 257,
+        "endChar": 39
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
