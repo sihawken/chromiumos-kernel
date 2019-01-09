@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7a1bdf71_03c1237d",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T22:52:25Z",
+      "side": 1,
+      "message": "If you add BUILD_TEST, you claim that it builds for _all_ architectures.",
+      "parentUuid": "33e8dda0_2443e513",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ebb9a54_9be2bc0c",
         "filename": "drivers/platform/chrome/wilco_ec/core.c",
         "patchSetId": 15
@@ -241,6 +259,24 @@
       "side": 1,
       "message": "I\u0027m not sure. They have been useful to me as I write the code that uses the mailbox() function, in case I pass bad parameters, or to discover if the EC just doesn\u0027t implement a command. Are you concerned with the performance? This stuff will be used very infrequently so the overhead shouldn\u0027t be noticeable. I could see it helping us discover a bug if the EC commands change without our knowledge, which seems like it is quite possible judging by how much they\u0027ve modified the EC interface so far.",
       "parentUuid": "318ef974_06aea7cc",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed0c882_0833cf2a",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T22:52:25Z",
+      "side": 1,
+      "message": "I am concerned with log spam. If the EC is bad and generates bad checksums, the kernel log will be spammed with \"bad checksum\" messages, making it all but unusable. Plus, you often have more than one error message for a single error, both in called and calling code. That is most definitely log spam.",
+      "parentUuid": "777915e3_964472a2",
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
