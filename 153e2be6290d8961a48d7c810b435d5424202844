@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6e9f9731_6ce662a4",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-09T00:57:30Z",
+      "side": 1,
+      "message": "Sounds good. Will switch to wait_for_completion_killable_timeout. Would 10 seconds be an appropriate timeout? I know you mentioned some of these TPM commands can be quite expensive.",
+      "parentUuid": "9c1b7422_5669863d",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7ca4308_fbdbcdb3",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2d914209_f07255da",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-09T00:57:30Z",
+      "side": 1,
+      "message": "Good call. Can you suggest a way to gate this further?",
+      "parentUuid": "c7ca4308_fbdbcdb3",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b84d381c_ce6449dc",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 15
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-09T00:10:28Z",
       "side": 1,
       "message": "we have wait on have_data (which is only signaled if we get_buf(\u0026data_avail) from hypervisor) at the end of .send, and then again at the beginning of .recv. do we need it twice? what does crosvm send the 1st time to satisfy .send()?",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 145,
+        "endChar": 53
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1844f453_97f7593e",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-09T00:57:30Z",
+      "side": 1,
+      "message": "Both virtqueue_add_outbuf (in send) and virtqueue_add_inbuf (in recv) result in their own call to the vq callback when the hypervisor is done with the buffer. It is important to know when the hypervisor is done *reading* from the send buffer because as soon as we return from vtpm_op_send the caller is free to destroy the buffer.\n\nBoth read and write virtio ops result in crosvm reporting when the operation has finished (including how much of the buffer was used). That happens here:\nhttps://chromium.googlesource.com/chromiumos/platform/crosvm/+/29c4b2e46c46d4013de23adb021f1bad488d9201/devices/src/virtio/tpm.rs#110",
+      "parentUuid": "b84d381c_ce6449dc",
       "range": {
         "startLine": 145,
         "startChar": 7,
@@ -105,6 +177,30 @@
       "writtenOn": "2019-01-09T00:10:28Z",
       "side": 1,
       "message": "why not vdev-\u003edev?",
+      "range": {
+        "startLine": 215,
+        "startChar": 23,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "153e2be6290d8961a48d7c810b435d5424202844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a6ddb7_7fca12fa",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-09T00:57:30Z",
+      "side": 1,
+      "message": "This TPM chip setup is based on tpm_vtpm_proxy.c which also passes NULL here.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/v4.19.13/drivers/char/tpm/tpm_vtpm_proxy.c#509\n\nIt seems that NULL indicates that the TPM is virtualized.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/v4.19.13/drivers/char/tpm/tpm-chip.c#271",
+      "parentUuid": "e65cda2d_d31b12e9",
       "range": {
         "startLine": 215,
         "startChar": 23,
