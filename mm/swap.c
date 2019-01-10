@@ -397,6 +397,8 @@ void mark_page_accessed(struct page *page)
 	}
 	if (page_is_idle(page))
 		clear_page_idle(page);
+	if (PageStale(page))
+		ClearPageStale(page);
 }
 EXPORT_SYMBOL(mark_page_accessed);
 
@@ -467,6 +469,8 @@ void add_page_to_unevictable_list(struct page *page)
 	SetPageLRU(page);
 	add_page_to_lru_list(page, lruvec, LRU_UNEVICTABLE);
 	spin_unlock_irq(&pgdat->lru_lock);
+	if (PageStale(page))
+		ClearPageStale(page);
 }
 
 /**

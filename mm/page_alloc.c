@@ -3409,6 +3409,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
 		zone->compact_blockskip_flush = false;
 		compaction_defer_reset(zone, order, true);
 		count_vm_event(COMPACTSUCCESS);
+		set_bit(PGDAT_WAKEUP_KCOMPACTD, &zone->zone_pgdat->flags);
 		return page;
 	}
 

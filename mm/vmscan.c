@@ -1127,6 +1127,8 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 
 		if (!force_reclaim)
 			references = page_check_references(page, sc);
+		else if (current_is_kswapd())
+			references = PAGEREF_RECLAIM;
 
 		switch (references) {
 		case PAGEREF_ACTIVATE:
@@ -1749,6 +1751,48 @@ putback_inactive_pages(struct lruvec *lruvec, struct list_head *page_list)
 	 */
 	list_splice(&pages_to_free, page_list);
 }
+
+#ifdef CONFIG_KSTALED
+void kstaled_shrink_list(struct kstaled_struct *kstaled, struct list_head *head,
+			 int file, int isolated, bool flush)
+{
+	unsigned long reclaimed;
+	struct pglist_data *node = kstaled_node(kstaled);
+	struct lruvec *lruvec = node_lruvec(node);
+	struct scan_control sc = {
+		.gfp_mask = GFP_KERNEL,
+		.may_writepage = 1,
+		.may_unmap = 1,
+		.may_swap = 1,
+	};
+
+	set_bit(PGDAT_DIRTY, &node->flags);
+	set_bit(PGDAT_WRITEBACK, &node->flags);
+
+	reclaimed = shrink_page_list(head, node, &sc, 0, NULL, true);
+	kstaled->reclaimed += reclaimed;
+
+	spin_lock_irq(&node->lru_lock);
+	__count_vm_events(PGSTEAL_KSWAPD, reclaimed);
+	putback_inactive_pages(lruvec, head);
+	__mod_node_page_state(node, NR_ISOLATED_ANON + file, -isolated);
+	spin_unlock_irq(&node->lru_lock);
+
+	free_hot_cold_page_list(head, true);
+
+	if (file)
+		wakeup_flusher_threads(0, WB_REASON_VMSCAN);
+
+	if (!flush)
+		return;
+
+	/* shrink slab when reaching minimum reclaim interval */
+	if (kstaled->ticks - kstaled->reclaim_tick > 1)
+		clear_bit(PGDAT_SHRINK_SLAB, &node->flags);
+	else if (!test_and_set_bit(PGDAT_SHRINK_SLAB, &node->flags))
+		shrink_slab(GFP_KERNEL, node->node_id, NULL, 1000, 1000);
+}
+#endif
 
 /*
  * If a kernel thread (such as nfsd for loop-back mounts) services
@@ -3105,6 +3149,9 @@ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
 		.may_swap = 1,
 	};
 
+	if (kstaled_is_enabled())
+		return 0;
+
 	/*
 	 * Do not enter reclaim if fatal signal was delivered while throttled.
 	 * 1 is returned so that the page allocator does not OOM kill at this
@@ -3677,6 +3724,9 @@ kswapd_try_sleep:
 void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx)
 {
 	pg_data_t *pgdat;
+
+	if (kstaled_is_enabled())
+		return;
 
 	if (!managed_zone(zone))
 		return;

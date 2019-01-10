@@ -18,6 +18,7 @@
 #include <linux/pageblock-flags.h>
 #include <linux/page-flags-layout.h>
 #include <linux/atomic.h>
+#include <linux/kstaled.h>
 #include <asm/page.h>
 
 /* Free memory management - zoned buddy allocator.  */
@@ -520,6 +521,8 @@ enum pgdat_flags {
 					 * many pages under writeback
 					 */
 	PGDAT_RECLAIM_LOCKED,		/* prevents concurrent reclaim */
+	PGDAT_WAKEUP_KCOMPACTD,		/* wake up kcompactd if necessary */
+	PGDAT_SHRINK_SLAB,		/* shrink slab if necessary */
 };
 
 static inline unsigned long zone_end_pfn(const struct zone *zone)
@@ -727,6 +730,8 @@ typedef struct pglist_data {
 	/* Per-node vmstats */
 	struct per_cpu_nodestat __percpu *per_cpu_nodestats;
 	atomic_long_t		vm_stat[NR_VM_NODE_STAT_ITEMS];
+
+	struct kstaled_struct	kstaled;
 } pg_data_t;
 
 #define node_present_pages(nid)	(NODE_DATA(nid)->node_present_pages)

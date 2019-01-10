@@ -794,3 +794,12 @@ config MM_METRICS
 	  /sys/kernel/debug/mm_metrics/{swap_refault,swap_latency,reclaim_latency}
 	  in histograms.
 	default n
+
+config KSTALED
+	bool "Stale page"
+	depends on 64BIT
+	depends on NR_CPUS >= SPLIT_PTLOCK_CPUS && ARCH_ENABLE_SPLIT_PMD_PTLOCK
+	depends on !NEED_MULTIPLE_NODES && !MEMORY_HOTPLUG && !IDLE_PAGE_TRACKING
+	help
+	  kstaled is a kswapd alternative.
+	default n
