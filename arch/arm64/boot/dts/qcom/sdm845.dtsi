@@ -2472,13 +2472,13 @@
 			thermal-sensors = <&tsens0 1>;
 
 			trips {
-				cpu_alert0: trip0 {
+				cpu0_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit0: trip1 {
+				cpu0_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2487,14 +2487,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert0>;
+					trip = <&cpu0_alert>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
 							 <&CPU3 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit0>;
+					trip = <&cpu0_crit>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -2510,13 +2510,13 @@
 			thermal-sensors = <&tsens0 2>;
 
 			trips {
-				cpu_alert1: trip0 {
+				cpu1_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit1: trip1 {
+				cpu1_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2525,14 +2525,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert1>;
+					trip = <&cpu1_alert>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
 							 <&CPU3 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit1>;
+					trip = <&cpu1_crit>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -2548,13 +2548,13 @@
 			thermal-sensors = <&tsens0 3>;
 
 			trips {
-				cpu_alert2: trip0 {
+				cpu2_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit2: trip1 {
+				cpu2_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2563,14 +2563,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert2>;
+					trip = <&cpu2_alert>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
 							 <&CPU3 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit2>;
+					trip = <&cpu2_crit>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -2586,13 +2586,13 @@
 			thermal-sensors = <&tsens0 4>;
 
 			trips {
-				cpu_alert3: trip0 {
+				cpu3_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit3: trip1 {
+				cpu3_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2601,14 +2601,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert3>;
+					trip = <&cpu3_alert>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT 4>,
 							 <&CPU1 THERMAL_NO_LIMIT 4>,
 							 <&CPU2 THERMAL_NO_LIMIT 4>,
 							 <&CPU3 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit3>;
+					trip = <&cpu3_crit>;
 					cooling-device = <&CPU0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -2624,13 +2624,13 @@
 			thermal-sensors = <&tsens0 7>;
 
 			trips {
-				cpu_alert4: trip0 {
+				cpu4_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit4: trip1 {
+				cpu4_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2639,14 +2639,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert4>;
+					trip = <&cpu4_alert>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,
 							 <&CPU7 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit4>;
+					trip = <&cpu4_crit>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -2662,13 +2662,13 @@
 			thermal-sensors = <&tsens0 8>;
 
 			trips {
-				cpu_alert5: trip0 {
+				cpu5_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit5: trip1 {
+				cpu5_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2677,14 +2677,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert5>;
+					trip = <&cpu5_alert>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,
 							 <&CPU7 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit5>;
+					trip = <&cpu5_crit>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -2700,13 +2700,13 @@
 			thermal-sensors = <&tsens0 9>;
 
 			trips {
-				cpu_alert6: trip0 {
+				cpu6_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit6: trip1 {
+				cpu6_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2715,14 +2715,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert6>;
+					trip = <&cpu6_alert>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,
 							 <&CPU7 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit6>;
+					trip = <&cpu6_crit>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -2738,13 +2738,13 @@
 			thermal-sensors = <&tsens0 10>;
 
 			trips {
-				cpu_alert7: trip0 {
+				cpu7_alert: trip0 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
 
-				cpu_crit7: trip1 {
+				cpu7_crit: trip1 {
 					temperature = <110000>;
 					hysteresis = <1000>;
 					type = "critical";
@@ -2753,14 +2753,14 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&cpu_alert7>;
+					trip = <&cpu7_alert>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT 4>,
 							 <&CPU5 THERMAL_NO_LIMIT 4>,
 							 <&CPU6 THERMAL_NO_LIMIT 4>,
 							 <&CPU7 THERMAL_NO_LIMIT 4>;
 				};
 				map1 {
-					trip = <&cpu_crit7>;
+					trip = <&cpu7_crit>;
 					cooling-device = <&CPU4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 							 <&CPU6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
