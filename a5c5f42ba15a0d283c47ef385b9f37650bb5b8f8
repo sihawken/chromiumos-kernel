@@ -283,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "55803254_8b95f9ef",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-01-10T00:38:52Z",
+      "side": 1,
+      "message": "Here dev_err_ratelimited() might be useful as I\u0027d still like to know when EC goes bonkers and generates garbage.",
+      "parentUuid": "fed0c882_0833cf2a",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3017c8a5_2f65a83f",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
