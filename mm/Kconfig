@@ -806,3 +806,18 @@ config MM_METRICS
 	  /sys/kernel/debug/mm_metrics/{swap_refault,swap_latency,reclaim_latency}
 	  in histograms.
 	default n
+
+config KSTALED
+	bool "kstaled: a kswapd alternative"
+	depends on X86_64
+	depends on NR_CPUS >= SPLIT_PTLOCK_CPUS && ARCH_ENABLE_SPLIT_PMD_PTLOCK
+	depends on !NEED_MULTIPLE_NODES && !IDLE_PAGE_TRACKING
+	help
+	  kstaled wakes up every second, checks available memory, and if
+	  necessary, scans for and reclaims cold memory.
+
+	  By default, kstaled is disabled, /sys/kernel/mm/kstaled/multiplier
+	  is set to zero in this case. To enable it, write a positive integer
+	  to the file. Larger value produces better aging granularity but
+	  also consumes more CPU.
+	default n

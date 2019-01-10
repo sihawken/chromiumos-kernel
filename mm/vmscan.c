@@ -1137,6 +1137,9 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 
 		if (!skip_reference_check)
 			references = page_check_references(page, sc);
+		else if (kstaled_is_enabled())
+			references = kstaled_get_age(page) ?
+				     PAGEREF_ACTIVATE : PAGEREF_RECLAIM;
 
 		switch (references) {
 		case PAGEREF_ACTIVATE:
@@ -1211,6 +1214,9 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 				goto activate_locked;
 			}
 		}
+
+		if (kstaled_is_enabled() && kstaled_get_age(page))
+			goto activate_locked;
 
 		if (PageDirty(page)) {
 			/*
@@ -1360,7 +1366,8 @@ activate_locked:
 			try_to_free_swap(page);
 		VM_BUG_ON_PAGE(PageActive(page), page);
 		if (!PageMlocked(page)) {
-			SetPageActive(page);
+			if (!kstaled_is_enabled())
+				SetPageActive(page);
 			pgactivate++;
 			count_memcg_page_event(page, PGACTIVATE);
 		}
@@ -1539,6 +1546,7 @@ int __isolate_lru_page(struct page *page, isolate_mode_t mode)
 		 * page release code relies on it.
 		 */
 		ClearPageLRU(page);
+		kstaled_clear_age(page);
 		ret = 0;
 	}
 
@@ -1710,6 +1718,7 @@ int isolate_lru_page(struct page *page)
 			int lru = page_lru(page);
 			get_page(page);
 			ClearPageLRU(page);
+			kstaled_clear_age(page);
 			del_page_from_lru_list(page, lruvec, lru);
 			ret = 0;
 		}
@@ -1792,6 +1801,7 @@ putback_inactive_pages(struct lruvec *lruvec, struct list_head *page_list)
 		if (put_page_testzero(page)) {
 			__ClearPageLRU(page);
 			__ClearPageActive(page);
+			kstaled_clear_age(page);
 			del_page_from_lru_list(page, lruvec, lru);
 
 			if (unlikely(PageCompound(page))) {
@@ -1809,6 +1819,58 @@ putback_inactive_pages(struct lruvec *lruvec, struct list_head *page_list)
 	 */
 	list_splice(&pages_to_free, page_list);
 }
+
+#ifdef CONFIG_KSTALED
+unsigned long node_shrink_list(struct pglist_data *node, struct list_head *list,
+			       unsigned long isolated, bool file, gfp_t gfp_mask)
+{
+	unsigned long reclaimed;
+	struct lruvec *lruvec = node_lruvec(node);
+	struct scan_control sc = {
+		.gfp_mask = gfp_mask,
+		.may_writepage = 1,
+		.may_unmap = 1,
+		.may_swap = 1,
+	};
+
+	VM_BUG_ON(!isolated);
+	VM_BUG_ON(list_empty(list));
+
+	if (file) {
+		set_bit(PGDAT_DIRTY, &node->flags);
+		set_bit(PGDAT_WRITEBACK, &node->flags);
+		clear_bit(PGDAT_CONGESTED, &node->flags);
+	}
+
+	reclaimed = shrink_page_list(list, node, &sc, 0, NULL, true);
+
+	spin_lock_irq(&node->lru_lock);
+
+	putback_inactive_pages(lruvec, list);
+	__mod_node_page_state(node, NR_ISOLATED_ANON + file, -isolated);
+	if (current_is_kswapd())
+		__count_vm_events(PGSTEAL_KSWAPD, reclaimed);
+	else
+		__count_vm_events(PGSTEAL_DIRECT, reclaimed);
+
+	spin_unlock_irq(&node->lru_lock);
+
+	free_hot_cold_page_list(list, true);
+
+	if (file)
+		wakeup_flusher_threads(0, WB_REASON_VMSCAN);
+
+	return reclaimed;
+}
+
+inline unsigned long node_shrink_slab(struct pglist_data *node,
+				      unsigned long scanned,
+				      unsigned long total,
+				      gfp_t gfp_mask)
+{
+	return shrink_slab(gfp_mask, node->node_id, NULL, scanned, total);
+}
+#endif
 
 /*
  * If a kernel thread (such as nfsd for loop-back mounts) services
@@ -3154,6 +3216,10 @@ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
 		.may_swap = 1,
 	};
 
+	if (kstaled_is_enabled())
+		return kstaled_direct_reclaim(zonelist->_zonerefs->zone,
+					      order, sc.gfp_mask);
+
 	/*
 	 * Do not enter reclaim if fatal signal was delivered while throttled.
 	 * 1 is returned so that the page allocator does not OOM kill at this
@@ -3726,6 +3792,9 @@ void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx)
 {
 	pg_data_t *pgdat;
 
+	if (kstaled_is_enabled())
+		return;
+
 	if (!managed_zone(zone))
 		return;
 
@@ -4102,6 +4171,7 @@ void check_move_unevictable_pages(struct pagevec *pvec)
 			VM_BUG_ON_PAGE(PageActive(page), page);
 			ClearPageUnevictable(page);
 			del_page_from_lru_list(page, lruvec, LRU_UNEVICTABLE);
+			kstaled_set_age(page);
 			add_page_to_lru_list(page, lruvec, lru);
 			pgrescued++;
 		}
