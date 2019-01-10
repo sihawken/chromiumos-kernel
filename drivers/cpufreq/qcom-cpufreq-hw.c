@@ -245,7 +245,7 @@ static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 {
 	void __iomem *base = policy->driver_data - REG_PERF_STATE;
 
-	dev_pm_opp_remove_all_dynamic(&global_pdev->dev);
+	dev_pm_opp_remove_all_dynamic(get_cpu_device(policy->cpu));
 	kfree(policy->freq_table);
 	devm_iounmap(&global_pdev->dev, base);
 
