@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "06f0e19d_5ab7f74f",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-11T23:31:57Z",
+      "side": 1,
+      "message": "OK, after talking with duncan this was a mistake. Must have just gotten copied from another Kconfig entry. This will only work on x86 arch because of the use of inb() and outb(). I\u0027ll remove it.",
+      "parentUuid": "7a1bdf71_03c1237d",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ebb9a54_9be2bc0c",
         "filename": "drivers/platform/chrome/wilco_ec/core.c",
         "patchSetId": 15
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I\u0027m not at all familiar with ioremap_resource() vs request_region(), so I think my fix is what we want, but please check it.",
       "parentUuid": "1ebb9a54_9be2bc0c",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520a1b59_ce1a8be0",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-11T23:31:57Z",
+      "side": 1,
+      "message": "Actually, I talked with Guenter and what we have here is what we want. We don\u0027t want to remap memory at all. The error spam is another question though...",
+      "parentUuid": "1cc0c73a_d68a35c3",
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -160,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "a8a5178d_db0694e0",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-11T23:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a9c6e6_54e11354",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85a990d2_3a715e23",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
@@ -192,6 +246,24 @@
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f76f3e8_bef634f8",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-11T23:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603dad69_57c1154e",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +373,24 @@
     },
     {
       "key": {
+        "uuid": "a363c494_43cb47b4",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-11T23:31:57Z",
+      "side": 1,
+      "message": "Oooh, thanks Dmitry that\u0027s a nice one. Do you think I should replace ALL of the dev_err() calls throughout this series with that?",
+      "parentUuid": "55803254_8b95f9ef",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3017c8a5_2f65a83f",
         "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
         "patchSetId": 15
@@ -368,6 +458,24 @@
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27debd5_4567bbc1",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-11T23:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5dac55_10fedf09",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
