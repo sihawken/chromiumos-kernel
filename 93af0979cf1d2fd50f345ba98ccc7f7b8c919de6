@@ -16,6 +16,24 @@
       "revId": "93af0979cf1d2fd50f345ba98ccc7f7b8c919de6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e167c018_3f3bdc9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-11T17:20:28Z",
+      "side": 1,
+      "message": "Done. I also introduced a kernel parameter to make the functionality configurable (and give it at least a slight chance to be acceptable upstream).",
+      "parentUuid": "b9f4c8d3_e45992aa",
+      "revId": "93af0979cf1d2fd50f345ba98ccc7f7b8c919de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
