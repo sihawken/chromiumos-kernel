@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f4c8d3_e45992aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2019-01-11T11:14:11Z",
+      "side": 1,
+      "message": "Should we mention that the intention is only to test the waters and we\u0027ll revert once we have some data from dev channel (assuming no breakage pops up)? Also, put a note that this can be reverted safely at any time in case it causes issues?",
+      "revId": "93af0979cf1d2fd50f345ba98ccc7f7b8c919de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
