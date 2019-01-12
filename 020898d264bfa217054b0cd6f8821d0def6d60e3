@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe3ce639_4f6d6947",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-12T02:32:38Z",
+      "side": 1,
+      "message": "FROMLIST ? Also, the upstream patch should not have FIXES: but a Fixes: tag. It should also describe the patch itself, not repeat the subject from the patch introducing the problem.",
+      "revId": "020898d264bfa217054b0cd6f8821d0def6d60e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
