@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0374c79_b69e7442",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-12T01:22:20Z",
+      "side": 1,
+      "message": "By moving the mutex lock into here it complicates the error handling, the mutex will need to be unlocked on every exit path.",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 31
+      },
+      "revId": "02c202234bd3ae10d35b306d797eb292af8d78c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
