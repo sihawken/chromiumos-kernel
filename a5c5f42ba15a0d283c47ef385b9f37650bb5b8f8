@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "a6bb28dc_311fa09a",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T17:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "520a1b59_ce1a8be0",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dff82f70_ee3198bb",
         "filename": "drivers/platform/chrome/wilco_ec/core.c",
         "patchSetId": 15
@@ -181,6 +199,30 @@
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa32e8c_29b85a5b",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T17:48:15Z",
+      "side": 1,
+      "message": "Added myself.\n\nI didn\u0027t see any other \"The Chromium Authors\" boiler plate in the the cros_ec_* driver MODULE_AUTHOR() sections, so I\u0027ll leave it out for now.",
+      "parentUuid": "396bae39_755ec23a",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -447,6 +489,24 @@
       "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf0697f_aaf5e89d",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T17:48:15Z",
+      "side": 1,
+      "message": "Thanks Dmitry for the explanation. I\u0027ll just turn them indt dev_dbg()",
+      "parentUuid": "061f6aa9_c452c1f9",
+      "revId": "a5c5f42ba15a0d283c47ef385b9f37650bb5b8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
