@@ -22,6 +22,30 @@
       "revId": "02c202234bd3ae10d35b306d797eb292af8d78c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f091597_3cb2e483",
+        "filename": "drivers/platform/chrome/wilco_ec/mailbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-14T16:40:49Z",
+      "side": 1,
+      "message": "Ak, that was dumb of me not to see that, _that\u0027s_ why you did it that way.",
+      "parentUuid": "d0374c79_b69e7442",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 31
+      },
+      "revId": "02c202234bd3ae10d35b306d797eb292af8d78c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
