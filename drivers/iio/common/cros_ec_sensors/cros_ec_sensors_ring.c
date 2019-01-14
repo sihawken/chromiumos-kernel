@@ -418,17 +418,22 @@ static void cros_ec_ring_fix_overflow(s64 *ts,
 }
 
 static void cros_ec_ring_check_for_past_timestamp(
+				struct iio_dev *indio_dev,
 				struct cros_ec_sensors_ring_state *state,
 				struct cros_ec_sensors_ring_sample *sample)
 {
 	const u8 sensor_id = sample->sensor_id;
 
 	// if this event is earlier than one we saw before...
-	if (state->newest_sensor_event[sensor_id] > sample->timestamp)
+	if (state->newest_sensor_event[sensor_id] > sample->timestamp) {
 		// mark it for spreading
+		dev_err(&indio_dev->dev, "sensor %u timestamp @%llu in the past (newest is @%llu); marking as @%llu for spreading",
+			sensor_id, sample->timestamp, state->newest_sensor_event[sensor_id],
+			state->last_batch_timestamp[sensor_id]);
 		sample->timestamp = state->last_batch_timestamp[sensor_id];
-	else
+	} else {
 		state->newest_sensor_event[sensor_id] = sample->timestamp;
+	}
 }
 
 /*
@@ -445,6 +450,7 @@ static void cros_ec_ring_check_for_past_timestamp(
  * out: outgoing event to user space (includes a')
  */
 static bool cros_ec_ring_process_event(
+				struct iio_dev *indio_dev,
 				struct cros_ec_sensors_ring_state *state,
 				const struct cros_ec_fifo_info *fifo_info,
 				const s64 fifo_timestamp,
@@ -484,6 +490,8 @@ static bool cros_ec_ring_process_event(
 	}
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_FLUSH) {
+		dev_err(&indio_dev->dev, "sensor %u sending a flush @%llu\n",
+			in->sensor_num, *current_timestamp);
 		out->sensor_id = in->sensor_num;
 		out->timestamp = *current_timestamp;
 		out->flag = in->flags;
@@ -505,7 +513,7 @@ static bool cros_ec_ring_process_event(
 	for (axis = CROS_EC_SENSOR_X; axis < CROS_EC_SENSOR_MAX_AXIS; axis++)
 		out->vector[axis] = in->data[axis];
 	if (state->tight_timestamps)
-		cros_ec_ring_check_for_past_timestamp(state, out);
+		cros_ec_ring_check_for_past_timestamp(indio_dev, state, out);
 	return true;
 }
 
@@ -525,6 +533,25 @@ static int cros_ec_ring_get_odr(struct cros_ec_sensors_ring_state *state,
 		return 0;
 
 	return state->core.resp->sensor_odr.ret;
+}
+
+static int cros_ec_push_to_buffers(
+				struct iio_dev *indio_dev,
+				struct cros_ec_sensors_ring_sample *s)
+{
+	static s64 newest_timestamp[CROS_EC_SENSOR_MAX];
+
+	const u8 id = s->sensor_id;
+	const s64 ts = s->timestamp;
+
+	if (ts > newest_timestamp[id]) {
+		newest_timestamp[id] = ts;
+	} else {
+		dev_err(&indio_dev->dev, "sensor %u sample in the past @%llu < @%llu\n",
+			id, ts, newest_timestamp[id]);
+	}
+
+	return iio_push_to_buffers(indio_dev, (u8 *)s);
 }
 
 /*
@@ -603,6 +630,9 @@ static void cros_ec_ring_spread_add(
 					state->penultimate_batch_timestamp[id];
 				state->last_batch_len[id] =
 					state->penultimate_batch_len[id];
+
+				dev_err(&indio_dev->dev, "sensor %u reopening batch_timestamp @%llu, batch_len %u",
+					id, batch_timestamp, batch_len);
 			} else {
 				/*
 				 * Push first sample in the batch to the,
@@ -610,8 +640,7 @@ static void cros_ec_ring_spread_add(
 				 * rest will follow later on.
 				 */
 				sample_idx = batch_len = 1;
-				iio_push_to_buffers(indio_dev,
-					(u8 *)batch_start);
+				cros_ec_push_to_buffers(indio_dev, batch_start);
 				batch_start++;
 			}
 
@@ -654,6 +683,9 @@ static void cros_ec_ring_spread_add(
 					state->last_batch_len[id]);
 			}
 
+			dev_err(&indio_dev->dev, "sensor %u spreading with sample period %llu",
+				id, sample_period);
+
 			if (sample_period == 0) {
 				/*
 				 * Note: we're dropping the rest of the samples
@@ -678,6 +710,9 @@ static void cros_ec_ring_spread_add(
 			 * kfifo.
 			 */
 			for (s = batch_start; s <= batch_end; s++) {
+				const s64 new_ts = batch_timestamp +
+					sample_period * sample_idx;
+
 				if (s->sensor_id != id)
 					/*
 					 * Skip over other sensor types that
@@ -685,11 +720,13 @@ static void cros_ec_ring_spread_add(
 					 */
 					continue;
 
-				s->timestamp = batch_timestamp +
-					sample_period * sample_idx;
+				dev_err(&indio_dev->dev, "sensor %u spreading from @%llu to @%llu",
+					id, s->timestamp, new_ts);
+
+				s->timestamp = new_ts;
 				sample_idx++;
 
-				iio_push_to_buffers(indio_dev, (u8 *)s);
+				cros_ec_push_to_buffers(indio_dev, s);
 			}
 
 done_with_this_batch:
@@ -877,7 +914,7 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 		}
 		for (in = state->core.resp->fifo_read.data, j = 0;
 		     j < number_data; j++, in++) {
-			if (cros_ec_ring_process_event(
+			if (cros_ec_ring_process_event(indio_dev,
 					state, fifo_info, fifo_timestamp,
 					&current_timestamp, in, out)) {
 				sensor_mask |= (1 << in->sensor_num);
