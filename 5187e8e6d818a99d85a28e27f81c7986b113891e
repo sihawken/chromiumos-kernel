@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c98a5e1e_aaa48601",
+        "filename": "drivers/platform/chrome/wilco_ec/Kconfig",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-14T18:57:14Z",
+      "side": 1,
+      "message": "is this \u003e80 or is it gerrit?",
+      "range": {
+        "startLine": 8,
+        "startChar": 73,
+        "endLine": 8,
+        "endChar": 74
+      },
+      "revId": "5187e8e6d818a99d85a28e27f81c7986b113891e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752d0def_2901b342",
+        "filename": "drivers/platform/chrome/wilco_ec/core.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-14T18:57:14Z",
+      "side": 1,
+      "message": "it looks like this will do dev_err() internally so this error output isn\u0027t necessary.",
+      "revId": "5187e8e6d818a99d85a28e27f81c7986b113891e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
