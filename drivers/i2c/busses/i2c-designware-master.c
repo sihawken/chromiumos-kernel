@@ -432,12 +432,16 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 	dev->rx_outstanding = 0;
 
 	ret = i2c_dw_acquire_lock(dev);
-	if (ret)
+	if (ret) {
+		dev_err(dev->dev, "failed to get lock\n");
 		goto done_nolock;
+	}
 
 	ret = i2c_dw_wait_bus_not_busy(dev);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(dev->dev, "bus is busy\n");
 		goto done;
+	}
 
 	/* Start the transfers */
 	i2c_dw_xfer_init(dev);
@@ -462,6 +466,7 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 	__i2c_dw_enable(dev, false);
 
 	if (dev->msg_err) {
+		dev_err(dev->dev, "%s: Got error: %d\n", __func__, dev->msg_err);
 		ret = dev->msg_err;
 		goto done;
 	}
@@ -474,6 +479,7 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 
 	/* We have an error */
 	if (dev->cmd_err == DW_IC_ERR_TX_ABRT) {
+		dev_err(dev->dev, "%s: Got txn abort error\n", __func__);
 		ret = i2c_dw_handle_tx_abort(dev);
 		goto done;
 	}
@@ -483,6 +489,7 @@ i2c_dw_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
 			"transfer terminated early - interrupt latency too high?\n");
 
 	ret = -EIO;
+	dev_err(dev->dev, "%s: We have failed :(\n", __func__);
 
 done:
 	i2c_dw_release_lock(dev);

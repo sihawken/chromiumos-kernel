@@ -339,8 +339,10 @@ static int tpm_validate_command(struct tpm_chip *chip,
 	u32 attrs;
 	unsigned int nr_handles;
 
-	if (len < TPM_HEADER_SIZE)
+	if (len < TPM_HEADER_SIZE) {
+		dev_err(&chip->dev, "%s: Invalid size\n", __func__);
 		return -EINVAL;
+	}
 
 	if (!space)
 		return 0;
@@ -350,7 +352,7 @@ static int tpm_validate_command(struct tpm_chip *chip,
 
 		i = tpm2_find_cc(chip, cc);
 		if (i < 0) {
-			dev_dbg(&chip->dev, "0x%04X is an invalid command\n",
+			dev_err(&chip->dev, "%s: 0x%04X is an invalid command\n", __func__,
 				cc);
 			return -EOPNOTSUPP;
 		}
@@ -358,30 +360,35 @@ static int tpm_validate_command(struct tpm_chip *chip,
 		attrs = chip->cc_attrs_tbl[i];
 		nr_handles =
 			4 * ((attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0));
-		if (len < TPM_HEADER_SIZE + 4 * nr_handles)
-			goto err_len;
+		if (len < TPM_HEADER_SIZE + 4 * nr_handles) {
+			dev_err(&chip->dev,
+				"%s: insufficient command length %zu", __func__, len);
+			return -EINVAL;
+		}
 	}
 
 	return 0;
-err_len:
-	dev_dbg(&chip->dev,
-		"%s: insufficient command length %zu", __func__, len);
-	return -EINVAL;
 }
 
 static int tpm_request_locality(struct tpm_chip *chip, unsigned int flags)
 {
 	int rc;
 
-	if (flags & TPM_TRANSMIT_RAW)
+	if (flags & TPM_TRANSMIT_RAW) {
+		dev_err(&chip->dev, "%s: raw transmit", __func__);
 		return 0;
+	}
 
-	if (!chip->ops->request_locality)
+	if (!chip->ops->request_locality) {
+		//dev_err(&chip->dev, "%s: locality not supported\n", __func__);
 		return 0;
+	}
 
 	rc = chip->ops->request_locality(chip, 0);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: : failed to request locality %d\n", __func__, rc);
 		return rc;
+	}
 
 	chip->locality = rc;
 
@@ -392,11 +399,15 @@ static void tpm_relinquish_locality(struct tpm_chip *chip, unsigned int flags)
 {
 	int rc;
 
-	if (flags & TPM_TRANSMIT_RAW)
+	if (flags & TPM_TRANSMIT_RAW) {
+		dev_err(&chip->dev, "%s: raw transmit", __func__);
 		return;
+	}
 
-	if (!chip->ops->relinquish_locality)
+	if (!chip->ops->relinquish_locality) {
+		// dev_err(&chip->dev, "%s: locality not supported", __func__);
 		return;
+	}
 
 	rc = chip->ops->relinquish_locality(chip, chip->locality);
 	if (rc)
@@ -407,24 +418,44 @@ static void tpm_relinquish_locality(struct tpm_chip *chip, unsigned int flags)
 
 static int tpm_cmd_ready(struct tpm_chip *chip, unsigned int flags)
 {
-	if (flags & TPM_TRANSMIT_RAW)
-		return 0;
+	int rc;
 
-	if (!chip->ops->cmd_ready)
+	if (flags & TPM_TRANSMIT_RAW) {
+		dev_err(&chip->dev, "%s: raw", __func__);
 		return 0;
+	}
 
-	return chip->ops->cmd_ready(chip);
+	if (!chip->ops->cmd_ready) {
+		// dev_err(&chip->dev, "%s: ready not supported", __func__);
+		return 0;
+	}
+
+	rc = chip->ops->cmd_ready(chip);
+
+	if (rc)
+		dev_err(&chip->dev, "%s: ready failed %d", __func__, rc);
+
+	return rc;
 }
 
 static int tpm_go_idle(struct tpm_chip *chip, unsigned int flags)
 {
-	if (flags & TPM_TRANSMIT_RAW)
-		return 0;
+	int rc;
 
-	if (!chip->ops->go_idle)
+	if (flags & TPM_TRANSMIT_RAW) {
+		dev_err(&chip->dev, "%s: raw", __func__);
 		return 0;
+	}
 
-	return chip->ops->go_idle(chip);
+	if (!chip->ops->go_idle) {
+		// dev_err(&chip->dev, "%s: idle not supported", __func__);
+		return 0;
+	}
+
+	rc =  chip->ops->go_idle(chip);
+	if (rc)
+		dev_err(&chip->dev, "%s: idle failed %d", __func__, rc);
+	return rc;
 }
 
 static ssize_t tpm_try_transmit(struct tpm_chip *chip,
@@ -440,13 +471,16 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
 	bool need_locality;
 
 	rc = tpm_validate_command(chip, space, buf, bufsiz);
-	if (rc == -EINVAL)
+	if (rc == -EINVAL) {
+		dev_err(&chip->dev, "%s: invalid command\n", __func__);
 		return rc;
+	}
 	/*
 	 * If the command is not implemented by the TPM, synthesize a
 	 * response with a TPM2_RC_COMMAND_CODE return for user-space.
 	 */
 	if (rc == -EOPNOTSUPP) {
+		dev_err(&chip->dev, "%s: Not supported, synthesize\n", __func__);
 		header->length = cpu_to_be32(sizeof(*header));
 		header->tag = cpu_to_be16(TPM2_ST_NO_SESSIONS);
 		header->return_code = cpu_to_be32(TPM2_RC_COMMAND_CODE |
@@ -459,16 +493,18 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
 
 	count = be32_to_cpu(*((__be32 *) (buf + 2)));
 	ordinal = be32_to_cpu(*((__be32 *) (buf + 6)));
-	if (count == 0)
+	if (count == 0) {
+		dev_err(&chip->dev, "%s: No data!\n", __func__);
 		return -ENODATA;
+	}
 	if (count > bufsiz) {
 		dev_err(&chip->dev,
-			"invalid count value %x %zx\n", count, bufsiz);
+			"%s: invalid count value %x %zx\n", __func__, count, bufsiz);
 		return -E2BIG;
 	}
 
 	if (test_bit(0, &chip->is_suspended)) {
-		dev_warn(&chip->dev, "blocking transmit while suspended\n");
+		dev_err(&chip->dev, "%s: blocking transmit while suspended\n", __func__);
 		return -EAGAIN;
 	}
 
@@ -484,20 +520,28 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
 
 	if (need_locality) {
 		rc = tpm_request_locality(chip, flags);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev, "%s: No locality\n", __func__);
 			goto out_no_locality;
+		}
 	}
 
 	rc = tpm_cmd_ready(chip, flags);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: command not ready\n", __func__);
 		goto out;
+	}
 
 	rc = tpm2_prepare_space(chip, space, ordinal, buf);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: prepare space failed!\n", __func__);
 		goto out;
+	}
 
 	rc = chip->ops->send(chip, (u8 *) buf, count);
 	if (rc < 0) {
+		dev_err(&chip->dev, "%s: Failed to send command\n", __func__);
+
 		if (rc != -EPIPE)
 			dev_err(&chip->dev,
 				"%s: tpm_send: error %d\n", __func__, rc);
@@ -518,7 +562,7 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
 			goto out_recv;
 
 		if (chip->ops->req_canceled(chip, status)) {
-			dev_err(&chip->dev, "Operation Canceled\n");
+			dev_err(&chip->dev, "%s: Operation Canceled\n", __func__);
 			rc = -ECANCELED;
 			goto out;
 		}
@@ -528,7 +572,7 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
 	} while (time_before(jiffies, stop));
 
 	chip->ops->cancel(chip);
-	dev_err(&chip->dev, "Operation Timed out\n");
+	dev_err(&chip->dev, "%s: Operation Timed out\n", __func__);
 	rc = -ETIME;
 	goto out;
 
@@ -537,26 +581,32 @@ out_recv:
 	if (len < 0) {
 		rc = len;
 		dev_err(&chip->dev,
-			"tpm_transmit: tpm_recv: error %d\n", rc);
+			"%s: error %d\n", __func__, rc);
 		goto out;
 	} else if (len < TPM_HEADER_SIZE) {
+		dev_err(&chip->dev,
+			"%s: len %d < TPM_HEADER_SIZE %d\n", __func__, len, TPM_HEADER_SIZE);
 		rc = -EFAULT;
 		goto out;
 	}
 
 	if (len != be32_to_cpu(header->length)) {
+		dev_err(&chip->dev,
+			"%s: len %d mismatch\n", __func__, len);
 		rc = -EFAULT;
 		goto out;
 	}
 
 	rc = tpm2_commit_space(chip, space, ordinal, buf, &len);
 	if (rc)
-		dev_err(&chip->dev, "tpm2_commit_space: error %d\n", rc);
+		dev_err(&chip->dev, "%s: tpm2_commit_space: error %d\n", __func__, rc);
 
 out:
 	rc = tpm_go_idle(chip, flags);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: failed to idle %d\n", __func__, rc);
 		goto out;
+	}
 
 	if (need_locality)
 		tpm_relinquish_locality(chip, flags);
@@ -611,14 +661,18 @@ ssize_t tpm_transmit(struct tpm_chip *chip, struct tpm_space *space,
 
 	for (;;) {
 		ret = tpm_try_transmit(chip, space, buf, bufsiz, flags);
-		if (ret < 0)
+		if (ret < 0) {
+			dev_err(&chip->dev, "%s: failed to transmit: %d\n", __func__, ret);
 			break;
+		}
 		rc = be32_to_cpu(header->return_code);
-		if (rc != TPM2_RC_RETRY)
+		if (rc != TPM2_RC_RETRY) {
+			// Don't print, this is a TPM code
 			break;
+		}
 
 		if (delay_msec > TPM2_DURATION_LONG) {
-			dev_err(&chip->dev, "TPM is in retry loop\n");
+			dev_err(&chip->dev, "%s: TPM is in retry loop\n", __func__);
 			break;
 		}
 		tpm_msleep(delay_msec);
@@ -654,19 +708,22 @@ ssize_t tpm_transmit_cmd(struct tpm_chip *chip, struct tpm_space *space,
 	ssize_t len;
 
 	len = tpm_transmit(chip, space, (u8 *)buf, bufsiz, flags);
-	if (len <  0)
+	if (len <  0) {
+		dev_err(&chip->dev, "%s: Transmit failed:  %s\n", __func__, len);
 		return len;
+	}
 
 	err = be32_to_cpu(header->return_code);
-	if (err != 0 && err != TPM_ERR_DISABLED && err != TPM_ERR_DEACTIVATED
-	    && desc)
-		dev_err(&chip->dev, "A TPM error (%d) occurred %s\n", err,
-			desc);
-	if (err)
-		return err;
 
-	if (len < min_rsp_body_length + TPM_HEADER_SIZE)
+	if (err) {
+		dev_err(&chip->dev, "%s: A TPM error (%d) occurred %s\n", __func__,  err, desc ? desc : "unknown");
+		return err;
+	}
+
+	if (len < min_rsp_body_length + TPM_HEADER_SIZE) {
+		dev_err(&chip->dev, "%s: Length error:  %s\n", __func__, len);
 		return -EFAULT;
+	}
 
 	return 0;
 }
@@ -694,20 +751,27 @@ int tpm_startup(struct tpm_chip *chip)
 
 	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
 		rc = tpm_buf_init(&buf, TPM2_ST_NO_SESSIONS, TPM2_CC_STARTUP);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev, "%s: failed to init %d", __func__, rc);
 			return rc;
+		}
 
 		tpm_buf_append_u16(&buf, TPM2_SU_CLEAR);
 	} else {
 		rc = tpm_buf_init(&buf, TPM_TAG_RQU_COMMAND, TPM_ORD_STARTUP);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev, "%s: failed to init", __func__);
 			return rc;
+		}
 
 		tpm_buf_append_u16(&buf, TPM_ST_CLEAR);
 	}
 
 	rc = tpm_transmit_cmd(chip, NULL, buf.data, PAGE_SIZE, 0, 0,
 			      "attempting to start the TPM");
+
+	if (rc)
+		dev_err(&chip->dev, "%s: failed to transmit", __func__);
 
 	tpm_buf_destroy(&buf);
 	return rc;
@@ -732,8 +796,10 @@ ssize_t tpm_getcap(struct tpm_chip *chip, u32 subcap_id, cap_t *cap,
 	int rc;
 
 	rc = tpm_buf_init(&buf, TPM_TAG_RQU_COMMAND, TPM_ORD_GET_CAP);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: failed to init buffer", __func__);
 		return rc;
+	}
 
 	if (subcap_id == TPM_CAP_VERSION_1_1 ||
 	    subcap_id == TPM_CAP_VERSION_1_2) {
@@ -753,6 +819,8 @@ ssize_t tpm_getcap(struct tpm_chip *chip, u32 subcap_id, cap_t *cap,
 			      min_cap_length, 0, desc);
 	if (!rc)
 		*cap = *(cap_t *)&buf.data[TPM_HEADER_SIZE + 4];
+	else
+		dev_err(&chip->dev, "%s: failed to transmit", __func__);
 
 	tpm_buf_destroy(&buf);
 	return rc;
@@ -765,8 +833,10 @@ int tpm_get_timeouts(struct tpm_chip *chip)
 	unsigned long timeout_old[4], timeout_chip[4], timeout_eff[4];
 	ssize_t rc;
 
-	if (chip->flags & TPM_CHIP_FLAG_HAVE_TIMEOUTS)
+	if (chip->flags & TPM_CHIP_FLAG_HAVE_TIMEOUTS) {
+		dev_err(&chip->dev, "%s: No timeouts supported", __func__);
 		return 0;
+	}
 
 	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
 		/* Fixed timeouts for TPM2 */
@@ -788,8 +858,10 @@ int tpm_get_timeouts(struct tpm_chip *chip)
 	rc = tpm_getcap(chip, TPM_CAP_PROP_TIS_TIMEOUT, &cap, NULL,
 			sizeof(cap.timeout));
 	if (rc == TPM_ERR_INVALID_POSTINIT) {
-		if (tpm_startup(chip))
+		if (tpm_startup(chip)) {
+			dev_err(&chip->dev, "%s: failed startup %d", __func__, rc);
 			return rc;
+		}
 
 		rc = tpm_getcap(chip, TPM_CAP_PROP_TIS_TIMEOUT, &cap,
 				"attempting to determine the timeouts",
@@ -859,8 +931,10 @@ int tpm_get_timeouts(struct tpm_chip *chip)
 	rc = tpm_getcap(chip, TPM_CAP_PROP_TIS_DURATION, &cap,
 			"attempting to determine the durations",
 			sizeof(cap.duration));
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: failed to get cap", __func__);
 		return rc;
+	}
 
 	chip->duration[TPM_SHORT] =
 		usecs_to_jiffies(be32_to_cpu(cap.duration.tpm_short));
@@ -911,6 +985,8 @@ static int tpm_continue_selftest(struct tpm_chip *chip)
 	cmd.header.in = continue_selftest_header;
 	rc = tpm_transmit_cmd(chip, NULL, &cmd, CONTINUE_SELFTEST_RESULT_SIZE,
 			      0, 0, "continue selftest");
+	if (rc)
+		dev_info(&chip->dev, "%s: transmit self test command failed.", __func__);
 	return rc;
 }
 
@@ -937,6 +1013,8 @@ int tpm_pcr_read_dev(struct tpm_chip *chip, int pcr_idx, u8 *res_buf)
 	if (rc == 0)
 		memcpy(res_buf, cmd.params.pcrread_out.pcr_result,
 		       TPM_DIGEST_SIZE);
+	else
+		dev_info(&chip->dev, "%s: Failed to read PCR", __func__);
 	return rc;
 }
 
@@ -954,10 +1032,15 @@ int tpm_is_tpm2(struct tpm_chip *chip)
 	int rc;
 
 	chip = tpm_chip_find_get(chip);
-	if (!chip)
+	if (!chip) {
+		dev_err(&chip->dev, "%s: no dev", __func__);
 		return -ENODEV;
+	}
 
 	rc = (chip->flags & TPM_CHIP_FLAG_TPM2) != 0;
+
+	if (rc)
+		dev_err(&chip->dev, "%s: not a TPM2 chip %d", __func__, rc);
 
 	tpm_put_ops(chip);
 
@@ -978,12 +1061,16 @@ int tpm_pcr_read(struct tpm_chip *chip, int pcr_idx, u8 *res_buf)
 	int rc;
 
 	chip = tpm_chip_find_get(chip);
-	if (!chip)
+	if (!chip) {
+		dev_err(&chip->dev, "%s: no dev", __func__);
 		return -ENODEV;
+	}
 	if (chip->flags & TPM_CHIP_FLAG_TPM2)
 		rc = tpm2_pcr_read(chip, pcr_idx, res_buf);
 	else
 		rc = tpm_pcr_read_dev(chip, pcr_idx, res_buf);
+	if (rc)
+		dev_info(&chip->dev, "%s: PCR read failed", __func__);
 	tpm_put_ops(chip);
 	return rc;
 }
@@ -1005,14 +1092,18 @@ static int tpm1_pcr_extend(struct tpm_chip *chip, int pcr_idx, const u8 *hash,
 	int rc;
 
 	rc = tpm_buf_init(&buf, TPM_TAG_RQU_COMMAND, TPM_ORD_PCR_EXTEND);
-	if (rc)
+	if (rc) {
+		dev_info(&chip->dev, "%s: Init failed", __func__);
 		return rc;
+	}
 
 	tpm_buf_append_u32(&buf, pcr_idx);
 	tpm_buf_append(&buf, hash, TPM_DIGEST_SIZE);
 
 	rc = tpm_transmit_cmd(chip, NULL, buf.data, EXTEND_PCR_RESULT_SIZE,
 			      EXTEND_PCR_RESULT_BODY_SIZE, 0, log_msg);
+	if (rc)
+		dev_info(&chip->dev, "%s: Failed to extend PCR", __func__);
 	tpm_buf_destroy(&buf);
 	return rc;
 }
@@ -1037,8 +1128,10 @@ int tpm_pcr_extend(struct tpm_chip *chip, int pcr_idx, const u8 *hash)
 	int i;
 
 	chip = tpm_chip_find_get(chip);
-	if (!chip)
+	if (!chip) {
+		dev_err(&chip->dev, "%s: no dev", __func__);
 		return -ENODEV;
+	}
 
 	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
 		memset(digest_list, 0, sizeof(digest_list));
@@ -1051,12 +1144,16 @@ int tpm_pcr_extend(struct tpm_chip *chip, int pcr_idx, const u8 *hash)
 		}
 
 		rc = tpm2_pcr_extend(chip, pcr_idx, count, digest_list);
+		if (rc)
+			dev_info(&chip->dev, "%s: TPM2 PCR extend failed", __func__);
 		tpm_put_ops(chip);
 		return rc;
 	}
 
 	rc = tpm1_pcr_extend(chip, pcr_idx, hash,
 			     "attempting extend a PCR value");
+	if (rc)
+		dev_info(&chip->dev, "%s: TPM1 PCR extend failed", __func__);
 	tpm_put_ops(chip);
 	return rc;
 }
@@ -1085,13 +1182,15 @@ int tpm_do_selftest(struct tpm_chip *chip)
 	rc = tpm_continue_selftest(chip);
 	if (rc == TPM_ERR_INVALID_POSTINIT) {
 		chip->flags |= TPM_CHIP_FLAG_ALWAYS_POWERED;
-		dev_info(&chip->dev, "TPM not ready (%d)\n", rc);
+		dev_err(&chip->dev, "%s: TPM not ready (%d)\n", rc, __func__);
 	}
 	/* This may fail if there was no TPM driver during a suspend/resume
 	 * cycle; some may return 10 (BAD_ORDINAL), others 28 (FAILEDSELFTEST)
 	 */
-	if (rc)
+	if (rc) {
+		dev_info(&chip->dev, "%s: Self test failed %d", __func__, rc);
 		return rc;
+	}
 
 	do {
 		/* Attempt to read a PCR value */
@@ -1101,15 +1200,15 @@ int tpm_do_selftest(struct tpm_chip *chip)
 		 * around 300ms while the self test is ongoing, keep trying
 		 * until the self test duration expires. */
 		if (rc == -ETIME) {
-			dev_info(
+			dev_err(
 			    &chip->dev, HW_ERR
-			    "TPM command timed out during continue self test");
+			    "%s: TPM command timed out during continue self test", __func__);
 			tpm_msleep(delay_msec);
 			continue;
 		}
 
 		if (rc == TPM_ERR_DISABLED || rc == TPM_ERR_DEACTIVATED) {
-			dev_info(&chip->dev,
+			dev_err(&chip->dev,
 				 "TPM is disabled/deactivated (0x%X)\n", rc);
 			/* TPM is disabled and/or deactivated; driver can
 			 * proceed and TPM does handle commands for
@@ -1117,11 +1216,17 @@ int tpm_do_selftest(struct tpm_chip *chip)
 			 */
 			return 0;
 		}
-		if (rc != TPM_WARN_DOING_SELFTEST)
+		if (!rc) {
 			return rc;
+		}
+		else if (rc != TPM_WARN_DOING_SELFTEST) {
+			dev_info(&chip->dev, "%s: Failed %d", __func__, rc);
+			return rc;
+		}
 		tpm_msleep(delay_msec);
 	} while (--loops > 0);
 
+	dev_info(&chip->dev, "%s: Timed out", __func__);
 	return rc;
 }
 EXPORT_SYMBOL_GPL(tpm_do_selftest);
@@ -1138,10 +1243,12 @@ int tpm1_auto_startup(struct tpm_chip *chip)
 	int rc;
 
 	rc = tpm_get_timeouts(chip);
-	if (rc)
+	if (rc) {
+		dev_info(&chip->dev, "%s: failed to get timeouts", __func__);
 		goto out;
+	}
 	if (tpm_do_selftest(chip))
-		dev_err(&chip->dev, "TPM self test failed - ignoring\n");
+		dev_err(&chip->dev, "%s: TPM self test failed - ignoring\n", __func__);
 
 	return rc;
 out:
@@ -1163,11 +1270,15 @@ int tpm_send(struct tpm_chip *chip, void *cmd, size_t buflen)
 	int rc;
 
 	chip = tpm_chip_find_get(chip);
-	if (!chip)
+	if (!chip) {
+		dev_err(&chip->dev, "%s: no dev", __func__);
 		return -ENODEV;
+	}
 
 	rc = tpm_transmit_cmd(chip, NULL, cmd, buflen, 0, 0,
 			      "attempting to a send a command");
+	if (rc)
+		dev_info(&chip->dev, "%s: failed to transmit", __func__);
 	tpm_put_ops(chip);
 	return rc;
 }
@@ -1206,15 +1317,19 @@ int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask, unsigned long timeout,
 	if (chip->flags & TPM_CHIP_FLAG_IRQ) {
 again:
 		timeout = stop - jiffies;
-		if ((long)timeout <= 0)
+		if ((long)timeout <= 0) {
+			dev_info(&chip->dev, "%s: timeout (with irq)", __func__);
 			return -ETIME;
+		}
 		rc = wait_event_interruptible_timeout(*queue,
 			wait_for_tpm_stat_cond(chip, mask, check_cancel,
 					       &canceled),
 			timeout);
 		if (rc > 0) {
-			if (canceled)
+			if (canceled) {
+				dev_err(&chip->dev, "%s: Canceled", __func__);
 				return -ECANCELED;
+			}
 			return 0;
 		}
 		if (rc == -ERESTARTSYS && freezing(current)) {
@@ -1229,6 +1344,8 @@ again:
 				return 0;
 		} while (time_before(jiffies, stop));
 	}
+
+	dev_info(&chip->dev, "%s: timeout (without irq)", __func__);
 	return -ETIME;
 }
 EXPORT_SYMBOL_GPL(wait_for_tpm_stat);
@@ -1254,8 +1371,10 @@ int tpm_pm_suspend(struct device *dev)
 
 	u8 dummy_hash[TPM_DIGEST_SIZE] = { 0 };
 
-	if (chip == NULL)
+	if (chip == NULL) {
+		dev_err(&chip->dev, "%s: no dev", __func__);
 		return -ENODEV;
+	}
 
 	if (chip->flags & TPM_CHIP_FLAG_ALWAYS_POWERED)
 		return 0;
@@ -1314,8 +1433,10 @@ int tpm_pm_resume(struct device *dev)
 {
 	struct tpm_chip *chip = dev_get_drvdata(dev);
 
-	if (chip == NULL)
+	if (chip == NULL) {
+		dev_err(&chip->dev, "%s: no dev", __func__);
 		return -ENODEV;
+	}
 
 	clear_bit(0, &chip->is_suspended);
 	return 0;
@@ -1344,15 +1465,21 @@ int tpm_get_random(struct tpm_chip *chip, u8 *out, size_t max)
 	int err, total = 0, retries = 5;
 	u8 *dest = out;
 
-	if (!out || !num_bytes || max > TPM_MAX_RNG_DATA)
+	if (!out || !num_bytes || max > TPM_MAX_RNG_DATA) {
+		dev_info(&chip->dev, "%s: invalid args", __func__);
 		return -EINVAL;
+	}
 
 	chip = tpm_chip_find_get(chip);
-	if (!chip)
+	if (!chip) {
+		dev_info(&chip->dev, "%s: Chip not found", __func__);
 		return -ENODEV;
+	}
 
 	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
 		err = tpm2_get_random(chip, out, max);
+		if (err < 0)
+			dev_info(&chip->dev, "%s: Failed to get random", __func__);
 		tpm_put_ops(chip);
 		return err;
 	}
@@ -1366,11 +1493,14 @@ int tpm_get_random(struct tpm_chip *chip, u8 *out, size_t max)
 				       offsetof(struct tpm_getrandom_out,
 						rng_data),
 				       0, "attempting get random");
-		if (err)
+		if (err) {
+			dev_info(&chip->dev, "%s: transmit failed", __func__);
 			break;
+		}
 
 		recd = be32_to_cpu(tpm_cmd.params.getrandom_out.rng_data_len);
 		if (recd > num_bytes) {
+			dev_info(&chip->dev, "%s: too large", __func__);
 			total = -EFAULT;
 			break;
 		}
@@ -1378,6 +1508,7 @@ int tpm_get_random(struct tpm_chip *chip, u8 *out, size_t max)
 		rlength = be32_to_cpu(tpm_cmd.header.out.length);
 		if (rlength < offsetof(struct tpm_getrandom_out, rng_data) +
 			      recd) {
+			dev_info(&chip->dev, "%s: too small", __func__);
 			total = -EFAULT;
 			break;
 		}
@@ -1389,6 +1520,8 @@ int tpm_get_random(struct tpm_chip *chip, u8 *out, size_t max)
 	} while (retries-- && total < max);
 
 	tpm_put_ops(chip);
+	if (total <= 0)
+		dev_info(&chip->dev, "%s: Invalid total %d", __func__, total);
 	return total ? total : -EIO;
 }
 EXPORT_SYMBOL_GPL(tpm_get_random);
@@ -1410,10 +1543,15 @@ int tpm_seal_trusted(struct tpm_chip *chip, struct trusted_key_payload *payload,
 	int rc;
 
 	chip = tpm_chip_find_get(chip);
-	if (!chip || !(chip->flags & TPM_CHIP_FLAG_TPM2))
+	if (!chip || !(chip->flags & TPM_CHIP_FLAG_TPM2)) {
+		dev_info(&chip->dev, "%s: no chip", __func__);
 		return -ENODEV;
+	}
 
 	rc = tpm2_seal_trusted(chip, payload, options);
+
+	if (rc)
+		dev_info(&chip->dev, "%s: failed to seal", __func__);
 
 	tpm_put_ops(chip);
 	return rc;
@@ -1438,10 +1576,15 @@ int tpm_unseal_trusted(struct tpm_chip *chip,
 	int rc;
 
 	chip = tpm_chip_find_get(chip);
-	if (!chip || !(chip->flags & TPM_CHIP_FLAG_TPM2))
+	if (!chip || !(chip->flags & TPM_CHIP_FLAG_TPM2)) {
+		dev_info(&chip->dev, "%s: no chip", __func__);
 		return -ENODEV;
+	}
 
 	rc = tpm2_unseal_trusted(chip, payload, options);
+
+	if (rc)
+		dev_info(&chip->dev, "%s: unseal failed", __func__);
 
 	tpm_put_ops(chip);
 

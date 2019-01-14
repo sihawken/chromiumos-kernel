@@ -310,6 +310,8 @@ static int tpm_add_char_device(struct tpm_chip *chip)
 		return rc;
 	}
 
+	dev_info(&chip->dev, "%s: Device added %s", __func__, dev_name(&chip->dev));
+
 	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
 		rc = cdev_device_add(&chip->cdevs, &chip->devs);
 		if (rc) {
@@ -319,6 +321,8 @@ static int tpm_add_char_device(struct tpm_chip *chip)
 				MINOR(chip->devs.devt), rc);
 			return rc;
 		}
+
+		dev_info(&chip->dev, "%s: Devices added %s", __func__, dev_name(&chip->devs));
 	}
 
 	/* Make the chip available. */
@@ -425,32 +429,44 @@ int tpm_chip_register(struct tpm_chip *chip)
 	int rc;
 
 	if (chip->ops->flags & TPM_OPS_AUTO_STARTUP) {
-		if (chip->flags & TPM_CHIP_FLAG_TPM2)
+		if (chip->flags & TPM_CHIP_FLAG_TPM2) {
+			dev_info(&chip->dev, "%s: Starting TPM2\n", __func__);
 			rc = tpm2_auto_startup(chip);
-		else
+		} else {
+			dev_info(&chip->dev, "%s: Starting TPM1\n", __func__);
 			rc = tpm1_auto_startup(chip);
-		if (rc)
+		}
+		if (rc) {
+			dev_info(&chip->dev, "%s: Failed auto start %d\n", __func__, rc);
 			return rc;
+		}
 	}
 
 	tpm_sysfs_add_device(chip);
 
 	rc = tpm_bios_log_setup(chip);
-	if (rc != 0 && rc != -ENODEV)
+	if (rc != 0 && rc != -ENODEV) {
+		dev_info(&chip->dev, "%s: Failed bios log setup %d\n", __func__, rc);
 		return rc;
+	}
 
 	tpm_add_ppi(chip);
 
 	rc = tpm_add_hwrng(chip);
-	if (rc)
+	if (rc){
+		dev_info(&chip->dev, "%s: Failed add hwrng %d\n", __func__, rc);
 		goto out_ppi;
+	}
 
 	rc = tpm_add_char_device(chip);
-	if (rc)
+	if (rc) {
+		dev_info(&chip->dev, "%s: Failed creating char device %d\n", __func__, rc);
 		goto out_hwrng;
+	}
 
 	rc = tpm_add_legacy_sysfs(chip);
 	if (rc) {
+		dev_info(&chip->dev, "%s: Failed legacy sysfs %d\n", __func__, rc);
 		tpm_chip_unregister(chip);
 		return rc;
 	}

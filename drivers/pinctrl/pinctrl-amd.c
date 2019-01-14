@@ -179,6 +179,8 @@ static int amd_gpio_set_debounce(struct gpio_chip *gc, unsigned offset,
 	writel(pin_reg, gpio_dev->base + offset * 4);
 	raw_spin_unlock_irqrestore(&gpio_dev->lock, flags);
 
+	dev_info(&gpio_dev->pdev->dev, "%s: Reconfigured debounce: %#x <= %#x\n", __func__, gpio_dev->base + offset * 4, pin_reg);
+
 	return ret;
 }
 
@@ -217,7 +219,7 @@ static void amd_gpio_dbg_show(struct seq_file *s, struct gpio_chip *gc)
 	char *output_enable;
 
 	for (bank = 0; bank < gpio_dev->hwbank_num; bank++) {
-		seq_printf(s, "GPIO bank%d\t", bank);
+		seq_printf(s, "GPIO bank%d\n", bank);
 
 		switch (bank) {
 		case 0:
@@ -417,13 +419,15 @@ static void amd_gpio_irq_eoi(struct irq_data *d)
 static int amd_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 {
 	int ret = 0;
-	u32 pin_reg, pin_reg_irq_en, mask;
+	u32 pin_reg, pin_reg_irq_en, mask, pin_reg0, m0, cnt = 0;
 	unsigned long flags, irq_flags;
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
 	struct amd_gpio *gpio_dev = gpiochip_get_data(gc);
+	ktime_t b, e;
+	bool irq_off;
 
 	raw_spin_lock_irqsave(&gpio_dev->lock, flags);
-	pin_reg = readl(gpio_dev->base + (d->hwirq)*4);
+	pin_reg0 = pin_reg = readl(gpio_dev->base + (d->hwirq)*4);
 
 	/* Ignore the settings coming from the client and
 	 * read the values from the ACPI tables
@@ -501,15 +505,35 @@ static int amd_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 	 * bit of other GPIOs.  We keep the GPIO masked while polling to avoid
 	 * spurious irqs, and disable the irq again after polling.
 	 */
-	mask = BIT(INTERRUPT_ENABLE_OFF);
+	mask = BIT(INTERRUPT_ENABLE_OFF); // Enable interrupt status
 	pin_reg_irq_en = pin_reg;
 	pin_reg_irq_en |= mask;
-	pin_reg_irq_en &= ~BIT(INTERRUPT_MASK_OFF);
+	pin_reg_irq_en &= ~BIT(INTERRUPT_MASK_OFF); // Disable interrupt delivery
+
+	pr_debug("%s(%u, %u) %08x -> %08x\n",
+		 __func__, d->irq, type, pin_reg0, pin_reg_irq_en);
+	b = ktime_get();
+
 	writel(pin_reg_irq_en, gpio_dev->base + (d->hwirq)*4);
-	while ((readl(gpio_dev->base + (d->hwirq)*4) & mask) != mask)
-		continue;
+
+	m0 = readl(gpio_dev->base + (d->hwirq)*4);
+	irq_off = ((m0 & mask) != mask);
+	while ((m0 & mask) != mask) {
+		cnt++;
+		m0 = readl(gpio_dev->base + (d->hwirq)*4);
+	}
+	e = ktime_get();
+
 	writel(pin_reg, gpio_dev->base + (d->hwirq)*4);
+
 	raw_spin_unlock_irqrestore(&gpio_dev->lock, flags);
+
+	if (irq_off)
+		pr_debug("%s(%u, %u) %08x -> %08x after %u us\n",
+			 __func__, d->irq, type, pin_reg0, pin_reg,
+			 ktime_to_us(ktime_sub(e, b)));
+
+	dev_info(&gpio_dev->pdev->dev, "%s: Reconfigured: %#x <= %#x, cnt=%u\n", __func__, gpio_dev->base + (d->hwirq)*4, pin_reg_irq_en, cnt);
 
 	return ret;
 }
@@ -841,6 +865,17 @@ static struct pinctrl_desc amd_pinctrl_desc = {
 	.owner = THIS_MODULE,
 };
 
+static void amd_gpio_disable_block(struct amd_gpio *gpio_dev) {
+	u32 reg;
+	reg = readl(gpio_dev->base + WAKE_INT_MASTER_REG);
+
+	dev_info(&gpio_dev->pdev->dev, "%s: regs before %#x.", __func__, reg);
+	reg &= ~MASK_STS_EN;
+
+	writel(reg, gpio_dev->base + WAKE_INT_MASTER_REG);
+	dev_info(&gpio_dev->pdev->dev, "%s: regs after %#x.", __func__, reg);
+}
+
 static int amd_gpio_probe(struct platform_device *pdev)
 {
 	int ret = 0;
@@ -937,9 +972,11 @@ static int amd_gpio_probe(struct platform_device *pdev)
 	if (ret)
 		goto out2;
 
+	amd_gpio_disable_block(gpio_dev);
+
 	platform_set_drvdata(pdev, gpio_dev);
 
-	dev_dbg(&pdev->dev, "amd gpio driver loaded\n");
+	dev_info(&pdev->dev, "amd gpio driver loaded: IRQ => %d, 0xFC => %#x\n", irq_base, readl(gpio_dev->base + WAKE_INT_MASTER_REG));
 	return ret;
 
 out2:

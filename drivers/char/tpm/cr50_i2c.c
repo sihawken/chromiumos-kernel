@@ -59,6 +59,7 @@ struct priv_data {
 	int locality;
 	struct completion tpm_ready;
 	u8 buf[CR50_MAX_BUFSIZE + sizeof(u8)];
+	int irq_enabled;
 };
 
 /*
@@ -71,7 +72,10 @@ static irqreturn_t cr50_i2c_int_handler(int dummy, void *dev_id)
 	struct tpm_chip *chip = dev_id;
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
 
-	complete(&priv->tpm_ready);
+	if (priv->irq_enabled)
+		complete(&priv->tpm_ready);
+	else
+		dev_err(&chip->dev, "%s: Spurious Interrupt", __func__);
 
 	return IRQ_HANDLED;
 }
@@ -85,7 +89,7 @@ static irqreturn_t cr50_i2c_int_handler(int dummy, void *dev_id)
 static int cr50_i2c_wait_tpm_ready(struct tpm_chip *chip)
 {
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
-	long rc;
+	long rc, start;
 
 	/* Use a safe fixed delay if interrupt is not supported */
 	if (priv->irq <= 0) {
@@ -93,12 +97,19 @@ static int cr50_i2c_wait_tpm_ready(struct tpm_chip *chip)
 		return 1;
 	}
 
+	start = jiffies;
+
 	/* Wait for interrupt to indicate TPM is ready to respond */
 	rc = wait_for_completion_timeout(&priv->tpm_ready,
-		msecs_to_jiffies(chip->timeout_a));
+		msecs_to_jiffies(chip->timeout_a * 4));
 
 	if (rc == 0) {
-		dev_err(&chip->dev, "Timeout waiting for TPM ready\n");
+		dev_err(&chip->dev, "%s: Timeout waiting for TPM ready. "
+			"rc=%ld, timeout_a=%lu, delta=%lu, "
+			"jiffiers/ms=%lu\n",
+			 __func__,rc, chip->timeout_a, jiffies-start,
+			 msecs_to_jiffies(1));
+		// panic("Halting to debug");
 		return -ETIMEDOUT;
 	}
 	return (int)rc;
@@ -110,7 +121,8 @@ static void cr50_i2c_enable_tpm_irq(struct tpm_chip *chip)
 
 	if (priv->irq > 0) {
 		reinit_completion(&priv->tpm_ready);
-		enable_irq(priv->irq);
+		priv->irq_enabled = 1;
+
 	}
 }
 
@@ -119,7 +131,7 @@ static void cr50_i2c_disable_tpm_irq(struct tpm_chip *chip)
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
 
 	if (priv->irq > 0)
-		disable_irq(priv->irq);
+		priv->irq_enabled = 0;
 }
 
 /*
@@ -142,8 +154,8 @@ static int cr50_i2c_transfer(struct device *dev, struct i2c_adapter *adapter,
 		if (rc > 0)
 			break;
 		if (try)
-			dev_warn(dev, "i2c transfer failed (attempt %d/%d): %d\n",
-				 try+1, CR50_I2C_MAX_RETRIES, rc);
+			dev_err(dev, "%s: i2c transfer failed (attempt %d/%d): %d\n",
+				__func__, try+1, CR50_I2C_MAX_RETRIES, rc);
 		usleep_range(CR50_I2C_RETRY_DELAY_LO, CR50_I2C_RETRY_DELAY_HI);
 	}
 
@@ -187,13 +199,18 @@ static int cr50_i2c_read(struct tpm_chip *chip, u8 addr, u8 *buffer, size_t len)
 
 	/* Send the register address byte to the TPM */
 	rc = cr50_i2c_transfer(&chip->dev, client->adapter, &msg1, 1);
-	if (rc <= 0)
+	if (rc <= 0) {
+		dev_err(&chip->dev, "%s: failed transfer, buffer=%*ph", __func__, 1, &addr);
 		goto out;
+	}
 
 	/* Wait for TPM to be ready with response data */
 	rc = cr50_i2c_wait_tpm_ready(chip);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: failed to wait for reg write, buffer=%*ph", __func__, 1, &addr);
+		panic("read failed");
 		goto out;
+	}
 
 	/* Read response data from the TPM */
 	rc = cr50_i2c_transfer(&chip->dev, client->adapter, &msg2, 1);
@@ -202,10 +219,14 @@ out:
 	cr50_i2c_disable_tpm_irq(chip);
 	i2c_unlock_adapter(client->adapter);
 
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: failed %d", __func__, rc);
 		return rc;
-	else if (rc == 0)
+	}
+	else if (rc == 0) {
+		dev_err(&chip->dev, "%s: no i2c segments transferred", __func__);
 		return -EIO; /* No i2c segments transferred */
+	}
 	else
 		return 0;
 }
@@ -236,8 +257,10 @@ static int cr50_i2c_write(struct tpm_chip *chip, u8 addr, u8 *buffer,
 	};
 	int rc;
 
-	if (len > CR50_MAX_BUFSIZE)
+	if (len > CR50_MAX_BUFSIZE) {
+		dev_err(&chip->dev, "%s: invalid length", __func__);
 		return -EINVAL;
+	}
 
 	i2c_lock_adapter(client->adapter);
 
@@ -250,20 +273,30 @@ static int cr50_i2c_write(struct tpm_chip *chip, u8 addr, u8 *buffer,
 
 	/* Send write request buffer with address */
 	rc = cr50_i2c_transfer(&chip->dev, client->adapter, &msg1, 1);
-	if (rc <= 0)
+	if (rc <= 0) {
+		dev_err(&chip->dev, "%s: failed transfer", __func__);
 		goto out;
+	}
 
 	/* Wait for TPM to be ready */
 	rc = cr50_i2c_wait_tpm_ready(chip);
+
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: failed: rc=%d, buffer=%*ph", __func__, rc, len, buffer);
+		panic("write failed");
+	}
 
 out:
 	cr50_i2c_disable_tpm_irq(chip);
 	i2c_unlock_adapter(client->adapter);
 
-	if (rc < 0)
+	if (rc < 0) {
 		return rc;
-	else if (rc == 0)
+	}
+	else if (rc == 0) {
+		dev_err(&chip->dev, "%s: No i2c segments transfered!", __func__);
 		return -EIO; /* No i2c segments transferred */
+	}
 	else
 		return 0;
 }
@@ -300,13 +333,17 @@ static int check_locality(struct tpm_chip *chip, int loc)
 	int rc;
 
 	rc = cr50_i2c_read(chip, TPM_ACCESS(loc), &buf, 1);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: read failed", __func__);
 		return rc;
+	}
 
 	if ((buf & mask) == mask)
 		return loc;
 
-	return -EIO;
+        dev_warn(&chip->dev, "%s: Invalid mask: %#x != %#x", __func__, buf,
+                mask);
+        return -EIO;
 }
 
 static void release_locality(struct tpm_chip *chip, int force)
@@ -316,12 +353,17 @@ static void release_locality(struct tpm_chip *chip, int force)
 	u8 addr = TPM_ACCESS(priv->locality);
 	u8 buf;
 
-	if (cr50_i2c_read(chip, addr, &buf, 1) < 0)
+	if (cr50_i2c_read(chip, addr, &buf, 1) < 0) {
+		dev_err(&chip->dev, "%s: failed to get locality", __func__);
 		return;
+	}
 
 	if (force || (buf & mask) == mask) {
 		buf = TPM_ACCESS_ACTIVE_LOCALITY;
-		cr50_i2c_write(chip, addr, &buf, 1);
+		if (cr50_i2c_write(chip, addr, &buf, 1)) {
+                  dev_err(&chip->dev, "%s: failed to release locality",
+                          __func__);
+                }
 	}
 
 	priv->locality = 0;
@@ -338,8 +380,10 @@ static int request_locality(struct tpm_chip *chip, int loc)
 		return loc;
 
 	rc = cr50_i2c_write(chip, TPM_ACCESS(loc), &buf, 1);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: failed to get locality", __func__);
 		return rc;
+	}
 
 	stop = jiffies + chip->timeout_a;
 	do {
@@ -350,6 +394,8 @@ static int request_locality(struct tpm_chip *chip, int loc)
 		msleep(CR50_TIMEOUT_SHORT_MS);
 	} while (time_before(jiffies, stop));
 
+	dev_err(&chip->dev, "%s: timeout while getting locality", __func__);
+
 	return -ETIMEDOUT;
 }
 
@@ -359,8 +405,10 @@ static u8 cr50_i2c_tis_status(struct tpm_chip *chip)
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
 	u8 buf[4];
 
-	if (cr50_i2c_read(chip, TPM_STS(priv->locality), buf, sizeof(buf)) < 0)
+	if (cr50_i2c_read(chip, TPM_STS(priv->locality), buf, sizeof(buf)) < 0) {
+		dev_err(&chip->dev, "%s: problem reading locality", __func__);
 		return 0;
+	}
 	return buf[0];
 }
 
@@ -370,7 +418,8 @@ static void cr50_i2c_tis_ready(struct tpm_chip *chip)
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
 	u8 buf[4] = { TPM_STS_COMMAND_READY };
 
-	cr50_i2c_write(chip, TPM_STS(priv->locality), buf, sizeof(buf));
+	if (cr50_i2c_write(chip, TPM_STS(priv->locality), buf, sizeof(buf)))
+		dev_err(&chip->dev, "%s: write failed", __func__);
 	msleep(CR50_TIMEOUT_SHORT_MS);
 }
 
@@ -388,8 +437,12 @@ static int cr50_i2c_wait_burststs(struct tpm_chip *chip, u8 mask,
 	/* wait for burstcount */
 	stop = jiffies + chip->timeout_b;
 	do {
-		if (cr50_i2c_read(chip, TPM_STS(priv->locality),
-				  (u8 *)&buf, sizeof(buf)) < 0) {
+		int rc;
+		rc = cr50_i2c_read(chip, TPM_STS(priv->locality),
+				  (u8 *)&buf, sizeof(buf));
+
+		if (rc) {
+			dev_err(&chip->dev, "%s: read failed, try again? %d\n", rc);
 			msleep(CR50_TIMEOUT_SHORT_MS);
 			continue;
 		}
@@ -416,24 +469,28 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 	u8 addr = TPM_DATA_FIFO(priv->locality);
 	u8 mask = TPM_STS_VALID | TPM_STS_DATA_AVAIL;
 
-	if (buf_len < TPM_HEADER_SIZE)
+	if (buf_len < TPM_HEADER_SIZE) {
+		dev_err(&chip->dev, "%s: invalid header length", __func__);
 		return -EINVAL;
+	}
 
 	rc = cr50_i2c_wait_burststs(chip, mask, &burstcnt, &status);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: failed getting burst status", __func__);
 		goto out_err;
+	}
 
 	/* Read first chunk of burstcnt bytes */
 	rc = cr50_i2c_read(chip, addr, buf, burstcnt);
 	if (rc < 0) {
-		dev_err(&chip->dev, "Read of first chunk failed\n");
+		dev_err(&chip->dev, "%s: Read of first chunk failed\n", __func__);
 		goto out_err;
 	}
 
 	/* Determine expected data in the return buffer */
 	expected = be32_to_cpup((__be32 *)(buf + 2));
 	if (expected > buf_len) {
-		dev_err(&chip->dev, "Too much data in FIFO\n");
+		dev_err(&chip->dev, "%s: Too much data in FIFO\n", __func__);
 		goto out_err;
 	}
 
@@ -442,13 +499,15 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 	while (cur < expected) {
 		/* Read updated burst count and check status */
 		rc = cr50_i2c_wait_burststs(chip, mask, &burstcnt, &status);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev, "%s: failed getting burstcnt again", __func__);
 			goto out_err;
+		}
 
 		len = min_t(size_t, burstcnt, expected - cur);
 		rc = cr50_i2c_read(chip, addr, buf + cur, len);
 		if (rc < 0) {
-			dev_err(&chip->dev, "Read failed\n");
+			dev_err(&chip->dev, "%s: Read failed\n", __func__);
 			goto out_err;
 		}
 
@@ -457,10 +516,12 @@ static int cr50_i2c_tis_recv(struct tpm_chip *chip, u8 *buf, size_t buf_len)
 
 	/* Ensure TPM is done reading data */
 	rc = cr50_i2c_wait_burststs(chip, TPM_STS_VALID, &burstcnt, &status);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: another failure getting burstcnt", __func__);
 		goto out_err;
+	}
 	if (status & TPM_STS_DATA_AVAIL) {
-		dev_err(&chip->dev, "Data still available\n");
+		dev_err(&chip->dev, "%s: Data still available\n", __func__);
 		rc = -EIO;
 		goto out_err;
 	}
@@ -486,14 +547,17 @@ static int cr50_i2c_tis_send(struct tpm_chip *chip, u8 *buf, size_t len)
 	unsigned long stop;
 
 	rc = request_locality(chip, 0);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: Failed to get locality", __func__);
 		return rc;
+	}
 
 	/* Wait until TPM is ready for a command */
 	stop = jiffies + chip->timeout_b;
 	while (!(cr50_i2c_tis_status(chip) & TPM_STS_COMMAND_READY)) {
 		if (time_after(jiffies, stop)) {
 			rc = -ETIMEDOUT;
+			dev_err(&chip->dev, "%s: Timed out getting status", __func__);
 			goto out_err;
 		}
 
@@ -509,8 +573,10 @@ static int cr50_i2c_tis_send(struct tpm_chip *chip, u8 *buf, size_t len)
 
 		/* Read burst count and check status */
 		rc = cr50_i2c_wait_burststs(chip, mask, &burstcnt, &status);
-		if (rc < 0)
+		if (rc < 0) {
+			dev_err(&chip->dev, "%s: failure with burst cnt", __func__);
 			goto out_err;
+		}
 
 		/*
 		 * Use burstcnt - 1 to account for the address byte
@@ -520,7 +586,7 @@ static int cr50_i2c_tis_send(struct tpm_chip *chip, u8 *buf, size_t len)
 		rc = cr50_i2c_write(chip, TPM_DATA_FIFO(priv->locality),
 				    &buf[sent], limit);
 		if (rc < 0) {
-			dev_err(&chip->dev, "Write failed\n");
+			dev_err(&chip->dev, "%s: Write failed\n", __func__);
 			goto out_err;
 		}
 
@@ -530,10 +596,12 @@ static int cr50_i2c_tis_send(struct tpm_chip *chip, u8 *buf, size_t len)
 
 	/* Ensure TPM is not expecting more data */
 	rc = cr50_i2c_wait_burststs(chip, TPM_STS_VALID, &burstcnt, &status);
-	if (rc < 0)
+	if (rc < 0) {
+		dev_err(&chip->dev, "%s: another burstcnt error", __func__);
 		goto out_err;
+	}
 	if (status & TPM_STS_DATA_EXPECT) {
-		dev_err(&chip->dev, "Data still expected\n");
+		dev_err(&chip->dev, "%s: Data still expected\n", __func__);
 		rc = -EIO;
 		goto out_err;
 	}
@@ -542,12 +610,15 @@ static int cr50_i2c_tis_send(struct tpm_chip *chip, u8 *buf, size_t len)
 	rc = cr50_i2c_write(chip, TPM_STS(priv->locality), tpm_go,
 			    sizeof(tpm_go));
 	if (rc < 0) {
-		dev_err(&chip->dev, "Start command failed\n");
+		dev_err(&chip->dev, "%s: Start command failed\n", __func__);
 		goto out_err;
 	}
 	return sent;
 
 out_err:
+
+	dev_err(&chip->dev, "%s: Aborting\n", __func__);
+
 	/* Abort current transaction if still pending */
 	if (cr50_i2c_tis_status(chip) & TPM_STS_COMMAND_READY)
 		cr50_i2c_tis_ready(chip);
@@ -582,12 +653,16 @@ static int cr50_i2c_init(struct i2c_client *client)
 	int rc;
 
 	chip = tpmm_chip_alloc(dev, &cr50_i2c);
-	if (IS_ERR(chip))
+	if (IS_ERR(chip)) {
+		dev_err(dev, "%s: Failed to allocate chip\n", __func__);
 		return PTR_ERR(chip);
+	}
 
 	priv = devm_kzalloc(dev, sizeof(struct priv_data), GFP_KERNEL);
-	if (!priv)
+	if (!priv) {
+		dev_err(dev, "%s: Failed to allocate priv\n", __func__);
 		return -ENOMEM;
+	}
 
 	/* cr50 is a TPM 2.0 chip */
 	chip->flags |= TPM_CHIP_FLAG_TPM2;
@@ -606,34 +681,36 @@ static int cr50_i2c_init(struct i2c_client *client)
 				      IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
 				      dev->driver->name, chip);
 		if (rc < 0) {
-			dev_err(dev, "Failed to probe IRQ %d\n", client->irq);
+			dev_err(dev, "%s: Failed to probe IRQ %d\n", __func__, client->irq);
 			return rc;
 		}
 
 		disable_irq(client->irq);
 		priv->irq = client->irq;
+		// Always leave the IRQ enabled
+		enable_irq(priv->irq);
 	} else {
-		dev_warn(dev, "No IRQ, will use %ums delay for TPM ready\n",
+		dev_err(dev, "No IRQ, will use %ums delay for TPM ready\n",
 			 CR50_TIMEOUT_NOIRQ_MS);
 	}
 
 	rc = request_locality(chip, 0);
 	if (rc < 0) {
-		dev_err(dev, "Could not request locality\n");
+		dev_err(dev, "%s: Could not request locality\n", __func__);
 		return rc;
 	}
 
 	/* Read four bytes from DID_VID register */
 	rc = cr50_i2c_read(chip, TPM_DID_VID(0), buf, sizeof(buf));
 	if (rc < 0) {
-		dev_err(dev, "Could not read vendor id\n");
+		dev_err(dev, "%s: Could not read vendor id\n", __func__);
 		release_locality(chip, 1);
 		return rc;
 	}
 
 	vendor = le32_to_cpup((__le32 *)buf);
 	if (vendor != CR50_I2C_DID_VID) {
-		dev_err(dev, "Vendor ID did not match! ID was %08x\n", vendor);
+		dev_err(dev, "Vendor ID did not match! %08x != %08x\n", vendor, CR50_I2C_DID_VID);
 		release_locality(chip, 1);
 		return -ENODEV;
 	}
@@ -644,8 +721,10 @@ static int cr50_i2c_init(struct i2c_client *client)
 	chip->hwrng.quality = rng_quality;
 
 	rc = tpm_chip_register(chip);
-	if (rc)
+	if (rc) {
+		dev_err(dev, "%s: Failed to register\n", __func__);
 		return rc;
+	}
 
 	return 0;
 }
@@ -676,15 +755,31 @@ MODULE_DEVICE_TABLE(of, of_cr50_i2c_match);
 static int cr50_i2c_probe(struct i2c_client *client,
 			  const struct i2c_device_id *id)
 {
-	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
-		return -ENODEV;
+	int rc;
 
-	return cr50_i2c_init(client);
+	dev_info(&client->dev, "%s: Probing i2c CR50 %*.s", __func__, I2C_NAME_SIZE, id->name);
+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
+		dev_err(&client->dev, "%s: Adapter does not support I2C", __func__);
+		return -ENODEV;
+	}
+
+	rc  = cr50_i2c_init(client);
+
+	if (rc) {
+		dev_err(&client->dev, "%s: Probing failed", __func__);
+	}
+
+	return rc;
 }
 
 static int cr50_i2c_remove(struct i2c_client *client)
 {
 	struct tpm_chip *chip = i2c_get_clientdata(client);
+
+	struct priv_data *priv = dev_get_drvdata(&chip->dev);
+
+	if (priv->irq)
+		disable_irq(priv->irq);
 
 	tpm_chip_unregister(chip);
 	release_locality(chip, 1);

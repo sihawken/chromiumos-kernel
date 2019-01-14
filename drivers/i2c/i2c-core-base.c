@@ -2172,7 +2172,7 @@ i2c_new_probed_device(struct i2c_adapter *adap,
 
 		/* Check address availability (7 bit, no need to encode flags) */
 		if (i2c_check_addr_busy(adap, addr_list[i])) {
-			dev_dbg(&adap->dev,
+			dev_err(&adap->dev,
 				"Address 0x%02x already in use, not probing\n",
 				addr_list[i]);
 			continue;
@@ -2184,7 +2184,7 @@ i2c_new_probed_device(struct i2c_adapter *adap,
 	}
 
 	if (addr_list[i] == I2C_CLIENT_END) {
-		dev_dbg(&adap->dev, "Probing failed, no device found\n");
+		dev_err(&adap->dev, "Probing failed, no device found\n");
 		return NULL;
 	}
 

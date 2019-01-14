@@ -224,6 +224,7 @@ static int tpm_tis_pnp_init(struct pnp_dev *pnp_dev,
 {
 	struct tpm_info tpm_info = {};
 	struct resource *res;
+	int rc;
 
 	res = pnp_get_resource(pnp_dev, IORESOURCE_MEM, 0);
 	if (!res)
@@ -235,7 +236,10 @@ static int tpm_tis_pnp_init(struct pnp_dev *pnp_dev,
 	else
 		tpm_info.irq = -1;
 
-	return tpm_tis_init(&pnp_dev->dev, &tpm_info);
+	rc =  tpm_tis_init(&pnp_dev->dev, &tpm_info);
+	if (rc)
+		dev_err(&pnp_dev->dev, "init failed %d\n", rc);
+	return rc;
 }
 
 static struct pnp_device_id tpm_pnp_tbl[] = {
@@ -281,6 +285,7 @@ static int tpm_tis_plat_probe(struct platform_device *pdev)
 {
 	struct tpm_info tpm_info = {};
 	struct resource *res;
+	int rc;
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (res == NULL) {
@@ -298,7 +303,11 @@ static int tpm_tis_plat_probe(struct platform_device *pdev)
 			tpm_info.irq = 0;
 	}
 
-	return tpm_tis_init(&pdev->dev, &tpm_info);
+	rc = tpm_tis_init(&pdev->dev, &tpm_info);
+
+	if (rc)
+		dev_err(&pdev->dev, "init failed %d\n", rc);
+	return rc;
 }
 
 static int tpm_tis_plat_remove(struct platform_device *pdev)
@@ -362,18 +371,24 @@ static int __init init_tis(void)
 	int rc;
 
 	rc = tpm_tis_force_device();
-	if (rc)
+	if (rc) {
+		pr_err("%s: Failed to force device\n");
 		goto err_force;
+	}
 
 	rc = platform_driver_register(&tis_drv);
-	if (rc)
+	if (rc) {
+		pr_err("%s: Failed to register device\n");
 		goto err_platform;
+	}
 
 
 	if (IS_ENABLED(CONFIG_PNP)) {
 		rc = pnp_register_driver(&tis_pnp_driver);
-		if (rc)
+		if (rc) {
+			pr_err("%s: Failed to load PNP driver\n");
 			goto err_pnp;
+		}
 	}
 
 	return 0;

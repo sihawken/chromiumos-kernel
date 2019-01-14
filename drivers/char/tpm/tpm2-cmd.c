@@ -249,7 +249,7 @@ int tpm2_pcr_read(struct tpm_chip *chip, int pcr_idx, u8 *res_buf)
 		       sizeof(pcr_select));
 
 	rc = tpm_transmit_cmd(chip, NULL, buf.data, PAGE_SIZE, 0, 0,
-			res_buf ? "attempting to read a pcr value" : NULL);
+			res_buf ? " attempting to read a pcr value from tpm2_pcr_read" : NULL);
 	if (rc == 0 && res_buf) {
 		out = (struct tpm2_pcr_read_out *)&buf.data[TPM_HEADER_SIZE];
 		memcpy(res_buf, out->digest, SHA1_DIGEST_SIZE);
@@ -316,7 +316,7 @@ int tpm2_pcr_extend(struct tpm_chip *chip, int pcr_idx, u32 count,
 	}
 
 	rc = tpm_transmit_cmd(chip, NULL, buf.data, PAGE_SIZE, 0, 0,
-			      "attempting extend a PCR value");
+			      " attempting extend a PCR value from tpm2_pcr_extend");
 
 	tpm_buf_destroy(&buf);
 
@@ -357,8 +357,10 @@ int tpm2_get_random(struct tpm_chip *chip, u8 *out, size_t max)
 	num_bytes = min_t(u32, max, sizeof(cmd.params.getrandom_out.buffer));
 
 	if (!out || !num_bytes ||
-	    max > sizeof(cmd.params.getrandom_out.buffer))
+	    max > sizeof(cmd.params.getrandom_out.buffer)) {
+		dev_info(&chip->dev, "%s: invalid cmd size", __func__);
 		return -EINVAL;
+	}
 
 	do {
 		cmd.header.in = tpm2_getrandom_header;
@@ -367,7 +369,7 @@ int tpm2_get_random(struct tpm_chip *chip, u8 *out, size_t max)
 		err = tpm_transmit_cmd(chip, NULL, &cmd, sizeof(cmd),
 				       offsetof(struct tpm2_get_random_out,
 						buffer),
-				       0, "attempting get random");
+				       0, " attempting get random from tpm2_get_random");
 		if (err)
 			break;
 
@@ -375,14 +377,19 @@ int tpm2_get_random(struct tpm_chip *chip, u8 *out, size_t max)
 			     num_bytes);
 		rlength = be32_to_cpu(cmd.header.out.length);
 		if (rlength < offsetof(struct tpm2_get_random_out, buffer) +
-			      recd)
+			      recd) {
+			dev_info(&chip->dev, "%s: bad length", __func__);
 			return -EFAULT;
+		}
 		memcpy(dest, cmd.params.getrandom_out.buffer, recd);
 
 		dest += recd;
 		total += recd;
 		num_bytes -= recd;
 	} while (retries-- && total < max);
+
+	if (total < 0)
+		dev_info(&chip->dev, "%s: Failed! %d", __func__, total);
 
 	return total ? total : -EIO;
 }
@@ -1019,10 +1026,13 @@ static int tpm2_get_cc_attrs_tbl(struct tpm_chip *chip)
 	int rc;
 
 	rc = tpm2_get_tpm_pt(chip, TPM_PT_TOTAL_COMMANDS, &nr_commands, NULL);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: Failed to get PT %d\n", __func__, rc);
 		goto out;
+	}
 
 	if (nr_commands > 0xFFFFF) {
+		dev_err(&chip->dev, "%s: Too many commands %u\n", __func__, nr_commands);
 		rc = -EFAULT;
 		goto out;
 	}
@@ -1031,8 +1041,10 @@ static int tpm2_get_cc_attrs_tbl(struct tpm_chip *chip)
 					  GFP_KERNEL);
 
 	rc = tpm_buf_init(&buf, TPM2_ST_NO_SESSIONS, TPM2_CC_GET_CAPABILITY);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: failed to init buffer %d\n", __func__, rc);
 		goto out;
+	}
 
 	tpm_buf_append_u32(&buf, TPM2_CAP_COMMANDS);
 	tpm_buf_append_u32(&buf, TPM2_CC_FIRST);
@@ -1041,12 +1053,14 @@ static int tpm2_get_cc_attrs_tbl(struct tpm_chip *chip)
 	rc = tpm_transmit_cmd(chip, NULL, buf.data, PAGE_SIZE,
 			      9 + 4 * nr_commands, 0, NULL);
 	if (rc) {
+		dev_err(&chip->dev, "%s: transmit failed %d\n", __func__, rc);
 		tpm_buf_destroy(&buf);
 		goto out;
 	}
 
 	if (nr_commands !=
 	    be32_to_cpup((__be32 *)&buf.data[TPM_HEADER_SIZE + 5])) {
+	    	dev_err(&chip->dev, "%s: wrong number of commands %u\n", __func__, nr_commands);
 		tpm_buf_destroy(&buf);
 		goto out;
 	}
@@ -1068,6 +1082,7 @@ static int tpm2_get_cc_attrs_tbl(struct tpm_chip *chip)
 	tpm_buf_destroy(&buf);
 
 out:
+	// For reals?
 	if (rc > 0)
 		rc = -ENODEV;
 	return rc;
@@ -1085,30 +1100,36 @@ int tpm2_auto_startup(struct tpm_chip *chip)
 	int rc;
 
 	rc = tpm_get_timeouts(chip);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: Failed to get timeouts %d\n", __func__, rc);
 		goto out;
+	}
 
 	rc = tpm2_do_selftest(chip);
 	if (rc != 0 && rc != TPM2_RC_INITIALIZE) {
-		dev_err(&chip->dev, "TPM self test failed\n");
+		dev_err(&chip->dev, "%s: TPM self test failed\n", __func__);
 		goto out;
 	}
 
 	if (rc == TPM2_RC_INITIALIZE) {
 		rc = tpm_startup(chip);
-		if (rc)
+		if (rc) {
+			dev_err(&chip->dev, "%s: failed to startup\n", __func__);
 			goto out;
+		}
 
 		rc = tpm2_do_selftest(chip);
 		if (rc) {
-			dev_err(&chip->dev, "TPM self test failed\n");
+			dev_err(&chip->dev, "%s: TPM self test failed\n", __func__);
 			goto out;
 		}
 	}
 
 	rc = tpm2_get_pcr_allocation(chip);
-	if (rc)
+	if (rc) {
+		dev_err(&chip->dev, "%s: Failed to get PCR allocation\n", __func__);
 		goto out;
+	}
 
 	rc = tpm2_get_cc_attrs_tbl(chip);
 
