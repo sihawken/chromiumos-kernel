@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39421612_75ed025f",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-01-15T23:36:24Z",
+      "side": 1,
+      "message": "Heh, there\u0027s not an opp0?",
+      "range": {
+        "startLine": 2091,
+        "startChar": 21,
+        "endLine": 2091,
+        "endChar": 25
+      },
+      "revId": "11c90e86b7efc3e37767c8f57d558ce6468f04cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
