@@ -59,8 +59,13 @@
 #define R_RSSO		BIT(9)
 #define R_PSO		BIT(10)
 
+#ifdef NO_VPU_ACK_ISSUE
 #define ISP_COMPOSING_MAX_NUM		4
 #define ISP_FRAME_COMPOSING_MAX_NUM	3
+#else
+#define ISP_COMPOSING_MAX_NUM		400
+#define ISP_FRAME_COMPOSING_MAX_NUM	300
+#endif
 
 #define CQ_ADDRESS_OFFSET		0x640
 #define CQ_BUFFER_COUNT			3

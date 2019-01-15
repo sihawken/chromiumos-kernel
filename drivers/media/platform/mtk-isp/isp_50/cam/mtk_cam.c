@@ -178,8 +178,12 @@ static int irq_handle_sof(struct isp_device *isp_dev,
 			  unsigned int frame_num)
 {
 	unsigned int cq_addr_index;
+#ifdef NO_VPU_ACK_ISSUE
 	struct isp_p1_device *p1_dev = get_p1_device(isp_dev->dev);
 	int cq_num = atomic_read(&p1_dev->isp_ctx.composed_frame_id);
+#else
+	int cq_num = readl(isp_dev->regs + REG_CTL_SPARE2);
+#endif
 
 	if (cq_num > frame_num) {
 		cq_addr_index = frame_num % CQ_BUFFER_COUNT;
