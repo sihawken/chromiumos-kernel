@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47c1cba3_680bae20",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-01-16T17:59:39Z",
+      "side": 0,
+      "message": "what is the reason for not using devm? The commit does not explain this change.",
+      "revId": "df5ea908e54464b2b5b91ba21728e8a52ce49daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
