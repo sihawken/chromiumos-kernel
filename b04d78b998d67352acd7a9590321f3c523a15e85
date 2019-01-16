@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e71bf13_934a6c3b",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-01-16T06:12:16Z",
+      "side": 1,
+      "message": "accidentally uploaded?",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 0
+      },
+      "revId": "b04d78b998d67352acd7a9590321f3c523a15e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
