@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "171196f2_62e4f3de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-01-16T20:52:21Z",
+      "side": 1,
+      "message": "Can you please fix this commit up so that the subject is just this line, and the rest is in the body of the commit message?",
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0601116_94fe319b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-01-16T20:52:21Z",
+      "side": 1,
+      "message": "Please add details of the test you did so we can repeat it",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd7972c_5c9f063a",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-01-16T20:52:21Z",
+      "side": 1,
+      "message": "host-system-provided",
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936d2f88_5929eaf6",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-01-16T20:52:21Z",
+      "side": 1,
+      "message": "This reads from ACPI, but we don\u0027t intend to have this information in ACPI, since we need a policy to determine whether the feature is enabled or not. Policies are not intended to be visible to firmware.\n\nInstead we probably need a sysfs interface to turn the feature on, and perhaps to provide the MAC address.\n\nAlso, how does this disable the internal Ethernet to avoid duplicate MAC addresses?",
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
