@@ -16,6 +16,24 @@
       "revId": "df5ea908e54464b2b5b91ba21728e8a52ce49daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f11072b_39cf919d",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-01-16T18:02:44Z",
+      "side": 0,
+      "message": "nevermind, I failed to see the upstream label.",
+      "parentUuid": "47c1cba3_680bae20",
+      "revId": "df5ea908e54464b2b5b91ba21728e8a52ce49daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
