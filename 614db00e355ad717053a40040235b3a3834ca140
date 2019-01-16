@@ -95,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "10bfb95a_904b9f63",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1000368
+      },
+      "writtenOn": "2019-01-16T21:35:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0a37197_e2c8d362",
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "936d2f88_5929eaf6",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 2
@@ -142,6 +160,24 @@
       "side": 1,
       "message": "I don\u0027t know about the race condition property. I think I should write up a tiny doc about this and we should have the discussion there. Will see if I can do this tomorrow.",
       "parentUuid": "a4923bb6_d366c545",
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410e574e_5b48e7ad",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1000368
+      },
+      "writtenOn": "2019-01-16T21:35:21Z",
+      "side": 1,
+      "message": "My idea for how to handle the race condition that would exist with moving this to userspace was to keep it kernel space but rather than query ACPI, query RW VPD directly for the policy decision and RO VPD for the address corresponding to the MAC to use (assuming that\u0027s doable from a function in CrOS\u0027s kernel).\n\nWe can have more discussion in your document/bug though.",
+      "parentUuid": "cad16334_105f62f7",
       "revId": "614db00e355ad717053a40040235b3a3834ca140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
