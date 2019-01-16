@@ -61,6 +61,16 @@ int scp_ipi_register(struct platform_device *pdev,
 		     void *priv);
 
 /**
+ * scp_ipi_unregister - unregister an ipi function
+ *
+ * @pdev:	SCP platform device
+ * @id:		IPI ID
+ *
+ * Unregister an ipi function to receive ipi interrupt from SCP.
+ */
+void scp_ipi_unregister(struct platform_device *pdev, enum scp_ipi_id id);
+
+/**
  * scp_ipi_send - send data from AP to scp.
  *
  * @pdev:	SCP platform device

@@ -11,12 +11,24 @@
 #include <linux/platform_device.h>
 #include <linux/rpmsg.h>
 #include <linux/slab.h>
+#include <linux/workqueue.h>
 
 #define EC_MSG_TIMEOUT_MS 200
+#define HOST_COMMAND_MARK 1
+#define HOST_EVENT_MARK 2
+
+struct cros_ec_rpmsg_response {
+	uint8_t type;
+	uint8_t data[];
+};
 
 struct cros_ec_rpmsg {
 	struct rpmsg_device *rpdev;
+
 	wait_queue_head_t xfer_ack_wq;
+	bool xfer_acked;
+
+	struct work_struct host_event_work;
 };
 
 /**
@@ -56,6 +68,7 @@ static int cros_ec_pkt_xfer_rpmsg(struct cros_ec_device *ec_dev,
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);
 
+	ec_rpmsg->xfer_acked = false;
 	ret = rpmsg_send(rpdev->ept, ec_dev->dout, len);
 	if (ret) {
 		dev_err(ec_dev->dev, "rpmsg send failed\n");
@@ -63,7 +76,8 @@ static int cros_ec_pkt_xfer_rpmsg(struct cros_ec_device *ec_dev,
 	}
 
 	timeout = msecs_to_jiffies(EC_MSG_TIMEOUT_MS);
-	ret = wait_event_timeout(ec_rpmsg->xfer_ack_wq, true, timeout);
+	ret = wait_event_timeout(ec_rpmsg->xfer_ack_wq, ec_rpmsg->xfer_acked,
+				 timeout);
 	if (!ret) {
 		dev_err(ec_dev->dev, "rpmsg send timeout\n");
 		return -EIO;
@@ -107,20 +121,61 @@ exit:
 	return ret;
 }
 
+static void
+cros_ec_rpmsg_host_event_function(struct work_struct *host_event_work)
+{
+	struct cros_ec_rpmsg *ec_rpmsg = container_of(
+		host_event_work, struct cros_ec_rpmsg, host_event_work);
+	struct cros_ec_device *ec_dev = dev_get_drvdata(&ec_rpmsg->rpdev->dev);
+	bool wake_event = true;
+	int ret;
+
+	ret = cros_ec_get_next_event(ec_dev, &wake_event);
+
+	/* Signal only if wake host events or any interrupt if */
+	/* cros_ec_get_next_event() returned an error (default value for */
+	/* wake_event is true) */
+	if (wake_event && device_may_wakeup(ec_dev->dev))
+		pm_wakeup_event(ec_dev->dev, 0);
+
+	if (ret > 0)
+		blocking_notifier_call_chain(&ec_dev->event_notifier,
+					     0, ec_dev);
+}
+
 static int cros_ec_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
 				  int len, void *priv, u32 src)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(&rpdev->dev);
 	struct cros_ec_rpmsg *ec_rpmsg = ec_dev->priv;
+	struct cros_ec_rpmsg_response *resp;
 
-	if (len > ec_dev->din_size) {
-		dev_warn(ec_dev->dev,
-			 "ipi received length %d > din_size, truncating", len);
-		len = ec_dev->din_size;
+	if (!len) {
+		dev_warn(ec_dev->dev, "rpmsg received empty response");
+		return -EINVAL;
 	}
 
-	memcpy(ec_dev->din, data, len);
-	wake_up(&ec_rpmsg->xfer_ack_wq);
+	resp = data;
+	len--;
+	if (resp->type == HOST_COMMAND_MARK) {
+		if (len > ec_dev->din_size) {
+			dev_warn(ec_dev->dev,
+				 "rpmsg received length %d > din_size,"
+				 " truncating",
+				 len);
+			len = ec_dev->din_size;
+		}
+
+		memcpy(ec_dev->din, resp->data, len);
+		ec_rpmsg->xfer_acked = true;
+		wake_up(&ec_rpmsg->xfer_ack_wq);
+	} else if (resp->type == HOST_EVENT_MARK) {
+		schedule_work(&ec_rpmsg->host_event_work);
+	} else {
+		dev_warn(ec_dev->dev, "rpmsg received invalid type = %d",
+			 resp->type);
+		return -EINVAL;
+	}
 
 	return 0;
 }
@@ -152,6 +207,8 @@ static int cros_ec_rpmsg_probe(struct rpmsg_device *rpdev)
 
 	ec_rpmsg->rpdev = rpdev;
 	init_waitqueue_head(&ec_rpmsg->xfer_ack_wq);
+	INIT_WORK(&ec_rpmsg->host_event_work,
+		  cros_ec_rpmsg_host_event_function);
 
 	ret = cros_ec_register(ec_dev);
 	if (ret) {

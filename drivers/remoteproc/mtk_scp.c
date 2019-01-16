@@ -167,9 +167,10 @@ static int mtk_scp_start(struct rproc *rproc)
 		return ret;
 	}
 
-	mtk_scp_reset_deassert(scp);
-
 	run = &scp->run;
+	run->signaled = false;
+
+	mtk_scp_reset_deassert(scp);
 
 	ret = wait_event_interruptible_timeout(
 					run->wq,

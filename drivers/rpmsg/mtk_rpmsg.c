@@ -141,6 +141,9 @@ static const struct rpmsg_device_ops mtk_rpmsg_device_ops = {
 
 static void mtk_rpmsg_destroy_ept(struct rpmsg_endpoint *ept)
 {
+	struct mtk_rpmsg_endpoint *mept = to_scp_endpoint(ept);
+
+	scp_ipi_unregister(mept->scp_pdev, ept->addr);
 	kref_put(&ept->refcount, __ept_release);
 }
 
@@ -231,6 +234,7 @@ static void mtk_register_device_work_function(struct work_struct *register_work)
 
 		spin_unlock_irqrestore(&mtk_subdev->channels_lock, flags);
 		ret = mtk_rpmsg_register_device(scp_pdev, &info->info);
+		spin_lock_irqsave(&mtk_subdev->channels_lock, flags);
 
 		if (ret) {
 			dev_err(&scp_pdev->dev, "Can't create rpmsg_device\n");
@@ -238,7 +242,6 @@ static void mtk_register_device_work_function(struct work_struct *register_work)
 		}
 
 		info->registered = true;
-		spin_lock_irqsave(&mtk_subdev->channels_lock, flags);
 	}
 	spin_unlock_irqrestore(&mtk_subdev->channels_lock, flags);
 }

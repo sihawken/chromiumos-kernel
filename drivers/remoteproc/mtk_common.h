@@ -31,7 +31,6 @@ struct scp_run {
 
 struct scp_ipi_desc {
 	scp_ipi_handler_t handler;
-	const char *name;
 	void *priv;
 };
 
