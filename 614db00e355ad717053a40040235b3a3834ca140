@@ -77,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "e0a37197_e2c8d362",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-01-16T21:28:02Z",
+      "side": 1,
+      "message": "OK, so this is just a cherry-pick. In that case we could put an \u0027UPSTREAM:\u0027 tag on it perhaps.",
+      "parentUuid": "342bbf07_f6880188",
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "936d2f88_5929eaf6",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 2
@@ -106,6 +124,24 @@
       "side": 1,
       "message": "\u003e This reads from ACPI, but we don\u0027t intend to have this information in ACPI, since we need a policy to determine whether the feature is enabled or not. Policies are not intended to be visible to firmware.\n\nI suppose this will require more discussion on the private bugs to nail down the specific of how you want that to work.\n\n\u003e Instead we probably need a sysfs interface to turn the feature on, and perhaps to provide the MAC address.\n\nPart of the reason that this is turned on early in the driver and pull from ACPI instead of something that exported via sysfs was to avoid issues with automatic interface renaming schemes.  Race conditions were identified in the \"standard\" Linux distributions when that was implemented due to this.\n\nIs that a concern in CrOS?\n\nAdditionally I don\u0027t anticipate that the upstream kernel community will be willing to carry two different ways to turn this on.  Will you be amenable to carrying the CrOS way of doing it as a local patch?\n\n\u003e Also, how does this disable the internal Ethernet to avoid duplicate MAC addresses?\n\nThe MAC address used for this (by default) is the unique MAC address that has been reserved for the \"system\" in the factory processes to use in MAC address pass through.  So there is no conflict by default.\n\nOn \"standard Windows/Linux notebooks\" running proprietary Dell UEFI it is possible to choose in \"BIOS setup\" 3 different policy options that will affect this behavior however.\nParaphrasing:\n* (Default) use system reserved pass through MAC address on docks\n* Use MAC address from on-board Ethernet\n* Use dock MAC address\n\nIf a user chooses the second option it can lead to the potential conflict that you refer to, but they are warned and it is allowed.",
       "parentUuid": "936d2f88_5929eaf6",
+      "revId": "614db00e355ad717053a40040235b3a3834ca140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad16334_105f62f7",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2019-01-16T21:28:02Z",
+      "side": 1,
+      "message": "I don\u0027t know about the race condition property. I think I should write up a tiny doc about this and we should have the discussion there. Will see if I can do this tomorrow.",
+      "parentUuid": "a4923bb6_d366c545",
       "revId": "614db00e355ad717053a40040235b3a3834ca140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
