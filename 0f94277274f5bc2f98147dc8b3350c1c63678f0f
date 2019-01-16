@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d2656db_d686adaa",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-16T17:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8d5153_2bc77e4e",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 27
+      },
+      "revId": "0f94277274f5bc2f98147dc8b3350c1c63678f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3730bd3_959c3f0d",
         "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "0f94277274f5bc2f98147dc8b3350c1c63678f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39cd9359_15af61bf",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-16T17:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3730bd3_959c3f0d",
+      "range": {
+        "startLine": 361,
+        "startChar": 17,
+        "endLine": 362,
+        "endChar": 32
+      },
+      "revId": "0f94277274f5bc2f98147dc8b3350c1c63678f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

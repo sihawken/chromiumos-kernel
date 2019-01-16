@@ -88,6 +88,24 @@
       "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6680976e_8f7755da",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-16T17:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6a6660_3db3d822",
+      "revId": "14c9593b30ba85a1367c078513e795fa1ebbaa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
