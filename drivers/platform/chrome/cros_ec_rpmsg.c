@@ -68,6 +68,10 @@ static int cros_ec_pkt_xfer_rpmsg(struct cros_ec_device *ec_dev,
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);
 
+	printk(KERN_INFO "Send [%d] ", len);
+	for(i=0;i<len;i++)printk(KERN_CONT " %02x", ec_dev->dout[i]);
+	printk(KERN_CONT "\n");
+
 	ec_rpmsg->xfer_acked = false;
 	ret = rpmsg_send(rpdev->ept, ec_dev->dout, len);
 	if (ret) {
@@ -149,11 +153,15 @@ static int cros_ec_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
 	struct cros_ec_device *ec_dev = dev_get_drvdata(&rpdev->dev);
 	struct cros_ec_rpmsg *ec_rpmsg = ec_dev->priv;
 	struct cros_ec_rpmsg_response *resp;
+	int i;
 
 	if (!len) {
 		dev_warn(ec_dev->dev, "rpmsg received empty response");
 		return -EINVAL;
 	}
+	printk(KERN_INFO "Get [%d] ", len);
+	for(i=0;i<len;i++)printk(KERN_CONT " %02x", ((uint8_t*)data)[i]);
+	printk(KERN_CONT "\n");
 
 	resp = data;
 	len--;

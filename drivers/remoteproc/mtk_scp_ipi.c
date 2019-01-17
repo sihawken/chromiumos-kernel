@@ -65,6 +65,7 @@ int scp_ipi_send(struct platform_device *pdev,
 	struct share_obj *send_obj = scp->send_buf;
 	unsigned long timeout;
 	int ret;
+	int i;
 
 	if (WARN(id <= SCP_IPI_NS_SERVICE || id >= SCP_IPI_MAX ||
 	    len > sizeof(send_obj->share_buf) || !buf,
@@ -90,7 +91,11 @@ int scp_ipi_send(struct platform_device *pdev,
 		}
 	} while (readl(scp->reg_base + MT8183_HOST_TO_SCP));
 
-	memcpy(send_obj->share_buf, buf, len);
+	printk(KERN_INFO "scp_ipi_send [%d] ", len);
+	for(i=0;i<len;i++)printk(KERN_CONT " %02x", ((uint8_t*)buf)[i]);
+	printk(KERN_CONT "\n");
+
+	memcpy_toio(send_obj->share_buf, buf, len);
 	send_obj->len = len;
 	send_obj->id = id;
 
