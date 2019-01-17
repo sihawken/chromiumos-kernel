@@ -287,6 +287,7 @@ static irqreturn_t scp_irq_handler(int irq, void *priv)
 
 static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 {
+#if 1
 	const struct mtk_scp *scp = rproc->priv;
 	struct device *dev = scp->dev;
 	int ret;
@@ -304,6 +305,9 @@ static int mtk_scp_load(struct rproc *rproc, const struct firmware *fw)
 
 	memcpy(scp->sram_base, fw->data, fw->size);
 	return ret;
+#else
+	return 0;
+#endif
 }
 
 static int mtk_scp_start(struct rproc *rproc)
