@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "486f1f07_a5d095fc",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T21:10:52Z",
+      "side": 1,
+      "message": "what if the buffer is on the hypervisor side, but it has crashed and is *not* going to write to it and send completion for it? is that possible?",
+      "parentUuid": "8890ebb1_51282cd4",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d91fbb_a3ee26d1",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 18
@@ -224,6 +248,30 @@
       "side": 1,
       "message": "\u003e kick; complete_all \u0026 ret error in case of error?\n\nIt is not safe to complete_all after a failed kick. The host may have been kicked but failed to confirm that it was kicked, in which case the host will continue reading/writing the buffer. We need to assume that failed kick means the hypervisor still owns buffer anyway. The only way to recover is by retrying kick at a later time.\n\n\u003e complete_all in case of errors/timeouts: we take it back, if they don\u0027t respond in time;\n\nI believe this is not safe for the same reason. In an error/timeout situation we need to assume host is still operating on the buffer.",
       "parentUuid": "88647109_aa3d58f3",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "786ce2b9_50843513",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T21:10:52Z",
+      "side": 1,
+      "message": "\u003e In an error/timeout situation we need to assume host is still operating on the buffer.\n\nwhat\u0027s the meaning of the timeout then, if in reality we continue to wait for the host before we can perform the next .send?",
+      "parentUuid": "34b965fc_70214fa2",
       "range": {
         "startLine": 179,
         "startChar": 7,
