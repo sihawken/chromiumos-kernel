@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "8890ebb1_51282cd4",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-18T20:57:57Z",
+      "side": 1,
+      "message": "The most likely situation is that a recv recently timed out but the hypervisor still owns the virtqueue buffer and is writing into it. As soon as that finishes, the virtio callback will signal this completion and we can proceed with the next send. (This is covered in the comment.)",
+      "parentUuid": "fc64b28e_a02b846f",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d91fbb_a3ee26d1",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 18
@@ -82,6 +106,30 @@
       "writtenOn": "2019-01-18T20:14:18Z",
       "side": 1,
       "message": "and set dev-\u003ebytes_readable \u003d 0 to protect from out-of-sync responses in case of timeout on the previous recv operation 9after which the hypervisor continued and still sent the data back, but late).",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a42fafb_e78abc97",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-18T20:57:57Z",
+      "side": 1,
+      "message": "I believe this is not necessary. There is no such thing as out of sync responses. If the hypervisor is still doing work, it owns that buffer and nothing in the driver would ever look at the buffer until after that virtio callback is triggered.",
+      "parentUuid": "70d91fbb_a3ee26d1",
       "range": {
         "startLine": 121,
         "startChar": 1,
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "c793a13e_3c0d3379",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-18T20:57:57Z",
+      "side": 1,
+      "message": "I will check the return value and log a warning if it failed, then remember that it failed and retry kick in the next call to send/recv prior to waiting on driver_has_buffer.\n\n\u003e next time we do .send, we overwrite the buffer contents and add it again to virtqueue.\n\nThis can\u0027t happen because hypervisor currently owns the virtqueue buffer. The driver would not touch the buffer until after driver_has_buffer is signaled. I believe this is working as intended and the rest of what you wrote does not apply.",
+      "parentUuid": "a7f99138_67e3ff5e",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88647109_aa3d58f3",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 18
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "34b965fc_70214fa2",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-18T20:57:57Z",
+      "side": 1,
+      "message": "\u003e kick; complete_all \u0026 ret error in case of error?\n\nIt is not safe to complete_all after a failed kick. The host may have been kicked but failed to confirm that it was kicked, in which case the host will continue reading/writing the buffer. We need to assume that failed kick means the hypervisor still owns buffer anyway. The only way to recover is by retrying kick at a later time.\n\n\u003e complete_all in case of errors/timeouts: we take it back, if they don\u0027t respond in time;\n\nI believe this is not safe for the same reason. In an error/timeout situation we need to assume host is still operating on the buffer.",
+      "parentUuid": "88647109_aa3d58f3",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9f013a7_e38eb2eb",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 18
@@ -151,6 +247,30 @@
       "writtenOn": "2019-01-18T20:14:18Z",
       "side": 1,
       "message": "nit: do we need it here given dev_warn  below?",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee44864_6666e8a5",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-18T20:57:57Z",
+      "side": 1,
+      "message": "Will remove. Also maybe dev_notice is more appropriate.",
+      "parentUuid": "b9f013a7_e38eb2eb",
       "range": {
         "startLine": 251,
         "startChar": 1,
