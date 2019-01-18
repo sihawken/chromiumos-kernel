@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "9c0a23d0_32c84a3d",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T23:37:01Z",
+      "side": 1,
+      "message": "yeah, I understand it\u0027d be a bug on the hypervisor side. I guess, I just have a history with timeouts waiting for TPM response in case of real h/w: those bugs tend to show up at the most inopportune times :) \nand that doesn\u0027t necessarily mean that the chip is completely unresponsive, just that it failed one specific exchange. and we have to do some defensive programming (with mixed success) to make sure that inability to send a command once doesn\u0027t lead to a sticky \"no communication\" situation. \n\nwe spent a lot of efforts fixing it for the actual h/w chips. sample bugs: b:118178519, b:73351086, b:69374421\n\nlet\u0027s make the vtpm driver right from the very beginning: ideally, should be able to recover even if we lost a completion (could an interrupt storm as in  b:69374421 lead to that?), or if the hypervisor-side daemon died and was respawned before completing (esp important for long-running sessions, esp with VMs that have a lot of local state - could an unrelated OOM kill it?).",
+      "parentUuid": "413087a5_8015fbc3",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d91fbb_a3ee26d1",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 18
