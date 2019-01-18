@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "413087a5_8015fbc3",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-18T21:20:35Z",
+      "side": 1,
+      "message": "It is possible but I would consider that a bug in the hypervisor. Every subsequent send or receive would time out. How do real chips handle this? Is there some equivalent of the chip \"crashing\" into a bad state where no response is forthcoming?\n\nWe can try to mitigate this in crosvm by immediately copying out of the virtqueue buffer and giving it back, before doing any of the potentially crashy work.",
+      "parentUuid": "486f1f07_a5d095fc",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d91fbb_a3ee26d1",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 18
@@ -272,6 +296,30 @@
       "side": 1,
       "message": "\u003e In an error/timeout situation we need to assume host is still operating on the buffer.\n\nwhat\u0027s the meaning of the timeout then, if in reality we continue to wait for the host before we can perform the next .send?",
       "parentUuid": "34b965fc_70214fa2",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710004d1_d0090688",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-18T21:20:35Z",
+      "side": 1,
+      "message": "If the host is silently dropping virtio operations, that would be a bug in the hypervisor. It would be similar to the hypervisor non-conforming to the virtio protocol in some other irrecoverable way.",
+      "parentUuid": "786ce2b9_50843513",
       "range": {
         "startLine": 179,
         "startChar": 7,
