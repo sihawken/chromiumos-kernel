@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa12539a_5bddfc19",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T20:14:18Z",
+      "side": 1,
+      "message": "let\u0027s do 2 * 60 * HZ",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d0d454_af9ac3ac",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T20:14:18Z",
+      "side": 1,
+      "message": "nit: printing (\"command is too long: %zu \u003e %zu\\n\", count, TPM_BUFSIZE) would be nice for debugging",
+      "range": {
+        "startLine": 86,
+        "startChar": 23,
+        "endLine": 86,
+        "endChar": 58
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc64b28e_a02b846f",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T20:14:18Z",
+      "side": 1,
+      "message": "why do we need to wait? in what situations can we come to .send w/o driver_has_buffer being signaled (either by completion, or when handling error/timeout)?",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d91fbb_a3ee26d1",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T20:14:18Z",
+      "side": 1,
+      "message": "and set dev-\u003ebytes_readable \u003d 0 to protect from out-of-sync responses in case of timeout on the previous recv operation 9after which the hypervisor continued and still sent the data back, but late).",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f99138_67e3ff5e",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T20:14:18Z",
+      "side": 1,
+      "message": "check the return value and complete_all() if failed? or ignore the failure? [in any case, deserves a comment why that way]\niiuc, if we failed to kick, the other side will fail to notice, so this buffer will sit in virtqueue. next time we do .send, we overwrite the buffer contents and add it again to virtqueue. not sure if I understand correctly how virtqueue works, though. \nif kick succeeds that next time, what will the hypervisor side see? two identical commands (the 1st one maybe with the wrong length, but in practice will likely be the same command retried anyways) in the queue?\nlooks like for the right action here to be \u0027ignore error\u0027, the hypervisor side should always read the entire queue and drop all incoming packets (they are stale, already timeouted on) but last.\n\nsimilar considerations in _recv.\ndealing with those corner cases is another reason to attempt simplifying the state machine (see my other comment below)",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88647109_aa3d58f3",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T20:14:18Z",
+      "side": 1,
+      "message": "still, do we need to have this intermediate wait? will something like the following work?\n - send:\n   -- [optionally, probably not needed] wait for driver_has_buffer;\n      (it should always be on our end since we complete_all in case of any errors)\n   -- fill in the buffer\n   -- virtqueue_add(same sg for input and output); complete_all \u0026 ret error in case of\n      errors;\n      if using the same sg is not possible, maybe it\u0027s more efficient to have\n      separate buffers for commands and responses (responses can be alloc\u0027ed by us or\n      the hypervisor side). trading some memory for fewer points where we need to sync\n      with the other side may still be a win. reducing the number of points where comms\n      can break (sync points) and simplifying the protocol state machine at the same time\n      are (almost always) good things in my book :)\n   -- kick; complete_all \u0026 ret error in case of error? \n   -- we are done, no need to wait for confirmation,\n      if they missed it, we\u0027ll timeout in a similar manner in recv anyways.\n - recv\n   -- wait for driver_has_buffer (will be signaled when the hypervisor fills the response);\n      complete_all in case of errors/timeouts: we take it back, if they don\u0027t respond in time;\n      both situations when the hypervisor side failed to see our command and when it saw it\n      but failed to respond in time seem to lead to the same recovery step anyways.\n   -- copy bytes to outbuf\n   -- we are done (at this point driver_has_buffer one way or another, so next send doesn\u0027t\n      need to check)",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f013a7_e38eb2eb",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-01-18T20:14:18Z",
+      "side": 1,
+      "message": "nit: do we need it here given dev_warn  below?",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
