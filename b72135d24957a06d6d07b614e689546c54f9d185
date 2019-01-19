@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f8ec5cb8_9245b3b3",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-01-19T00:33:19Z",
+      "side": 1,
+      "message": "With any sort of recovery from lost completions, I would like to avoid the case where user code can maliciously trigger a timeout by constructing a command that takes just longer than our timeout, and having the late response to that command transform a subsequent secure command into an insecure command or transform a subsequent response into a response chosen by the attacker.\n\nOne idea: have a special message that we can send (held in a different buffer) which will let the hypervisor confirm to the driver that it is not actively processing any commands. We may want this for vtpm_op_cancel / vtpm_op_status anyway. We could either use a separate virtio queue, or the same queue with a scheme like prefixing normal TPM commands with byte 0 and using a buffer of length 1 containing byte 1 as the status check. The semantics could be please cancel any operation currently active (if any) and then trigger virtio callback when the hypervisor is able to guarantee it is no longer holding any buffers. We would run this at the start of any send or recv that follows a failed operation to ensure that the whole system state is known.\n\nAnother possibility that is simpler and doesn\u0027t require dedicated hypervisor support: dynamically allocate a virtqueue buffer that we reuse for all virtio operations during normal work, but leak it and make a new buffer if a virtio times out. Then free the buffer if it ever comes back to us in a late callback. This gives us a memory leak rather than an unresponsive device (assuming that is preferable).",
+      "parentUuid": "9c0a23d0_32c84a3d",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "b72135d24957a06d6d07b614e689546c54f9d185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d91fbb_a3ee26d1",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 18
