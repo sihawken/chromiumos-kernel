@@ -44,7 +44,7 @@
 #define GEM_DEBUG_BUG_ON(expr)
 #endif
 
-#if IS_ENABLED(CONFIG_DRM_I915_TRACE_GEM)
+#if 0 && IS_ENABLED(CONFIG_DRM_I915_TRACE_GEM)
 #define GEM_TRACE(...) trace_printk(__VA_ARGS__)
 #else
 #define GEM_TRACE(...) do { } while (0)
