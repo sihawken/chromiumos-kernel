@@ -181,7 +181,9 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long target_volt[REGULATOR_NUM];
 	int err, i;
 	u64 core_mask;
+#ifdef MALI_KBASE_MTK
 	struct mfg_base *mfg = kbdev->platform_context;
+#endif
 
 	freq = *target_freq;
 
@@ -228,11 +230,13 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 #endif
 
 	if (kbdev->current_freq != freq) {
+#ifdef MALI_KBASE_MTK
 		err = clk_set_parent(mfg->clk_mux, mfg->clk_sub_parent);
 		if (err) {
 			dev_err(kbdev->dev, "Failed to select sub clock src\n");
 			return err;
 		}
+#endif
 
 		err = clk_set_rate(kbdev->clock, freq);
 		if (err) {
@@ -241,11 +245,13 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 			return err;
 		}
 
+#ifdef MALI_KBASE_MTK
 		err = clk_set_parent(mfg->clk_mux, mfg->clk_main_parent);
 		if (err) {
 			dev_err(kbdev->dev, "Failed to select main clock src\n");
 			return err;
 		}
+#endif
 	}
 
 #ifdef CONFIG_REGULATOR

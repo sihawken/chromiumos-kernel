@@ -274,5 +274,16 @@ enum {
  */
 #define DEFAULT_GPU_FREQ_KHZ_MAX (5000)
 
+/* Definition for PMIC regulators */
+#ifndef MALI_KBASE_MTK
+#define VSRAM_GPU_MAX_VOLT (INT_MAX)	/* uV */
+#define VSRAM_GPU_MIN_VOLT (0) /* uV */
+#define VGPU_MAX_VOLT (INT_MAX)	/* uV */
+#define VGPU_MIN_VOLT (0)	/* uV */
+#define MIN_VOLT_BIAS (1) /* uV */
+#define MAX_VOLT_BIAS (INT_MAX) /* uV */
+#define VOLT_TOL (0) /* uV */
+#endif
+
 #endif /* _KBASE_CONFIG_DEFAULTS_H_ */
 
