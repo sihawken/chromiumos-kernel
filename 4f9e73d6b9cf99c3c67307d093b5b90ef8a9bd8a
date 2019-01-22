@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed2c0f9d_fcf36d02",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5221,
+      "author": {
+        "id": 1276974
+      },
+      "writtenOn": "2019-01-22T02:27:40Z",
+      "side": 1,
+      "message": "It only take effect with DELL dongle? Maybe we should apply to other dongle shipped with 8153 chip.",
+      "revId": "4f9e73d6b9cf99c3c67307d093b5b90ef8a9bd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
