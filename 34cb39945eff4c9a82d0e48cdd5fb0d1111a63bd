@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7e3b7be_669b3bcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-01-23T07:34:34Z",
+      "side": 1,
+      "message": "Please explain that you pinned the frequency to the max too.",
+      "revId": "34cb39945eff4c9a82d0e48cdd5fb0d1111a63bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
