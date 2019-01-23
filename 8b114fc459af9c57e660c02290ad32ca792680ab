@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6165a985_d2fc9297",
+        "filename": "drivers/gpu/drm/bridge/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "Will need to add Kconfig for this instead of obj-y.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f357090e_d0af47a9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "It\u0027s preferred to use /* */ style comments in .c file.\nAlso I would put this on the line before the #define.",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2162fecb_11a64bdc",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "Why is this +1 needed?",
+      "range": {
+        "startLine": 225,
+        "startChar": 27,
+        "endLine": 225,
+        "endChar": 31
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548ec9dc_acb09b27",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "/* */ on the previous line",
+      "range": {
+        "startLine": 568,
+        "startChar": 45,
+        "endLine": 568,
+        "endChar": 47
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85533f8_2c32ffca",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "Why is there ) in the log message?",
+      "range": {
+        "startLine": 584,
+        "startChar": 49,
+        "endLine": 584,
+        "endChar": 50
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e42e3e_a310c08f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "Unnecessary cast?",
+      "range": {
+        "startLine": 679,
+        "startChar": 9,
+        "endLine": 679,
+        "endChar": 14
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b946f24e_757db748",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "Use krealloc?",
+      "range": {
+        "startLine": 687,
+        "startChar": 2,
+        "endLine": 688,
+        "endChar": 46
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5472b508_0c1de91d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "UL suffix should be unnecessary.",
+      "range": {
+        "startLine": 1240,
+        "startChar": 33,
+        "endLine": 1240,
+        "endChar": 35
+      },
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9825633_b1b04f32",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2571,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-01-23T10:52:46Z",
+      "side": 1,
+      "message": "Don\u0027t need the /* sentinel */ comment.",
+      "revId": "8b114fc459af9c57e660c02290ad32ca792680ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
