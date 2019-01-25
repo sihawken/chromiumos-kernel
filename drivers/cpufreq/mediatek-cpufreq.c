@@ -453,9 +453,6 @@ static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 {
 	struct mtk_cpu_dvfs_info *info;
 	struct cpufreq_frequency_table *freq_table;
-	int __maybe_unused nr_opp;
-	struct em_data_callback __maybe_unused em_cb =
-		EM_DATA_CB(of_dev_pm_opp_get_cpu_power);
 	int ret;
 
 	info = mtk_cpu_dvfs_info_lookup(policy->cpu);
@@ -473,8 +470,10 @@ static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 	}
 
 #ifdef CONFIG_ENERGY_MODEL
-	nr_opp = dev_pm_opp_get_opp_count(info->cpu_dev);
 	if (!em_cpu_get(policy->cpu)) {
+		int nr_opp = dev_pm_opp_get_opp_count(info->cpu_dev);
+		struct em_data_callback em_cb =
+			EM_DATA_CB(of_dev_pm_opp_get_cpu_power);
 		ret = em_register_perf_domain(&info->cpus, nr_opp, &em_cb);
 		if (ret)
 			pr_err("failed to register perf domain for cpu%d: %d\n",
