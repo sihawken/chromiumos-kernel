@@ -266,7 +266,7 @@ skl_update_plane(struct intel_plane *plane,
 		I915_WRITE_FW(PLANE_KEYVAL(pipe, plane_id), key->min_value);
 
 		keymax |= key->max_value & 0xffffff;
-		keymsk |= key->channel_mask & 0x3ffffff;
+		keymsk |= key->channel_mask & 0x7ffffff;
 	}
 
 	keymax |= (plane_state->base.alpha >> 8) << PLANE_KEYMAX_ALPHA_SHIFT;
