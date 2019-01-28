@@ -16,6 +16,24 @@
       "revId": "73653eb785ceac4c7b6f14617fe6c5dd3230f9c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b80f04_2c28f146",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2019-01-28T08:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba3fa15_d83f0a45",
+      "revId": "73653eb785ceac4c7b6f14617fe6c5dd3230f9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
