@@ -19,6 +19,126 @@
     },
     {
       "key": {
+        "uuid": "67439c4c_2fa26136",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T21:59:27Z",
+      "side": 1,
+      "message": "Can we get more comments on this. Does this mean 32 concurrent (or pending) RX messages (max 4K) or packets (max 128 bytes)\n\nSame with TX",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "effa25a8_f6026d9d",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T21:59:27Z",
+      "side": 1,
+      "message": "I think it is an error scenario to receive 2+ response packets for CROS_EC_CMD_HOST2ISH at a time. There must be serial. We could potentially add this protection: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1440681/1/drivers/platform/chrome/cros_ec_ishtp.c#383",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4ac4ef_c3a1d46f",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T21:59:27Z",
+      "side": 1,
+      "message": "I was concerned about this freeing or re-using the memory before the \"bottom\" half of the driver (i.e. cros_ec_xfer_ish_v3) had a chance to read from it.\n\nI proposed storing the ish_cl buffer in client_data and letting cros_ec_xfer_ish read from it directly (then recycle it once it is finished)\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1440681/1/drivers/platform/chrome/cros_ec_ishtp.c#619",
+      "range": {
+        "startLine": 448,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 24
+      },
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0abe2c_ba2bee5d",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T21:59:27Z",
+      "side": 1,
+      "message": "we can use cros_ec_prepare_tx instead of this function. See comment in cros_ec_xfer_ish_v3",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047fd3af_cfd7a0c5",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T21:59:27Z",
+      "side": 1,
+      "message": "instead of writing our own, we can use the existing cros_ec_prepare_tx. See https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1440681/1/drivers/platform/chrome/cros_ec_ishtp.c#579 as an example.\n\nAlso, we should use the cros_ec-\u003edin buffer since it is already allocated for us",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b7f325b_e2b7d81d",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T21:59:27Z",
+      "side": 1,
+      "message": "We can recycle the ish_cl buffer right after this call: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1440681/1/drivers/platform/chrome/cros_ec_ishtp.c#619",
+      "range": {
+        "startLine": 656,
+        "startChar": 6,
+        "endLine": 656,
+        "endChar": 31
+      },
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a39d3d26_444ed277",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -81,6 +201,24 @@
       "writtenOn": "2019-01-28T17:29:57Z",
       "side": 1,
       "message": "note that din_size and dout_size set up here is overridden later in cros_ec_query_all(): with protocol v3, the EC tells how big the packet can be; later we check in the cros_ecstack that the message the requested input/output [with max_request/max_response] the caller is not sending request too large. We will not need to check in the lower level and \"//TODO: Check for max supported size by ISHTP\" at line 618 can go.",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341095f8_6cb0b161",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2019-01-28T21:59:27Z",
+      "side": 1,
+      "message": "We should set the variables as follows: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1440681/1/drivers/platform/chrome/cros_ec_ishtp.c#718.\n\n\nHowever we will never use dout, so we should potentially set it to 0 (since we are always going to be using the ish_cl buffer from the ish layer)\n\n\nAlso, in the ECOS side of things, I have implemented the necessary host command. https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/1435972/2/chip/ish/host_command_heci.c#110\n\nWe may want to however set the response size to 0 there too (again since the ISH -\u003e AP buffer is owned by the ish subsystem instead of the cros_ec device)",
+      "parentUuid": "1ffc22af_27a56cc3",
       "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
