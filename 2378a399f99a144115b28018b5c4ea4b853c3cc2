@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cf0d557_2c1b3acd",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:29:57Z",
+      "side": 1,
+      "message": "Move the file to /driver/platform/chrome, new code in mfd is frown upon.",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39d3d26_444ed277",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:29:57Z",
+      "side": 1,
+      "message": "yes",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51757b37_0633e154",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:29:57Z",
+      "side": 1,
+      "message": "Encode the error in cros_ec_ishtp_cl, use return ERR_PTR(...) / IS_ERR(cros_ec_ishtp_cl)",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "036008dc_2c34f08e",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:29:57Z",
+      "side": 1,
+      "message": "Are you sure at this time, ISH is ready to accept new connection (and cros ec commands)?",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ffc22af_27a56cc3",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:29:57Z",
+      "side": 1,
+      "message": "note that din_size and dout_size set up here is overridden later in cros_ec_query_all(): with protocol v3, the EC tells how big the packet can be; later we check in the cros_ecstack that the message the requested input/output [with max_request/max_response] the caller is not sending request too large. We will not need to check in the lower level and \"//TODO: Check for max supported size by ISHTP\" at line 618 can go.",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968bf8c6_e329d6b1",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2019-01-28T17:29:57Z",
+      "side": 1,
+      "message": "remove, cros-ec-ishtp is descriptive enough.",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
