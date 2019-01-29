@@ -205,7 +205,8 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		goto error;
 	}
 
-	policy->fast_switch_possible = true;
+	/* Disable fast switching to get cpufreq stats back (b/120602124) */
+	/* policy->fast_switch_possible = true; */
 
 	return 0;
 error:
