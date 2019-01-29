@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "73ac7a27_db9526ec",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-29T13:27:16Z",
+      "side": 1,
+      "message": "Ok will include said check.",
+      "parentUuid": "effa25a8_f6026d9d",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab4ac4ef_c3a1d46f",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -70,6 +88,30 @@
       "writtenOn": "2019-01-28T21:59:27Z",
       "side": 1,
       "message": "I was concerned about this freeing or re-using the memory before the \"bottom\" half of the driver (i.e. cros_ec_xfer_ish_v3) had a chance to read from it.\n\nI proposed storing the ish_cl buffer in client_data and letting cros_ec_xfer_ish read from it directly (then recycle it once it is finished)\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1440681/1/drivers/platform/chrome/cros_ec_ishtp.c#619",
+      "range": {
+        "startLine": 448,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 24
+      },
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e766e496_a1a14756",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-29T13:27:16Z",
+      "side": 1,
+      "message": "Ok will include your proposed change.",
+      "parentUuid": "ab4ac4ef_c3a1d46f",
       "range": {
         "startLine": 448,
         "startChar": 2,
@@ -139,6 +181,30 @@
     },
     {
       "key": {
+        "uuid": "5ff0ae46_b46794d0",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-29T13:27:16Z",
+      "side": 1,
+      "message": "got it.",
+      "parentUuid": "1b7f325b_e2b7d81d",
+      "range": {
+        "startLine": 656,
+        "startChar": 6,
+        "endLine": 656,
+        "endChar": 31
+      },
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a39d3d26_444ed277",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -150,6 +216,24 @@
       "writtenOn": "2019-01-28T17:29:57Z",
       "side": 1,
       "message": "yes",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eee098a_93095123",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-29T13:27:16Z",
+      "side": 1,
+      "message": "Ok will assign null for this function call.",
+      "parentUuid": "a39d3d26_444ed277",
       "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
