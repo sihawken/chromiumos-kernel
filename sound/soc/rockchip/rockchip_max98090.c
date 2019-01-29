@@ -161,7 +161,7 @@ static struct snd_soc_dai_link rk_dailink = {
 	.init = rk_init,
 	.ops = &rk_aif1_ops,
 	/* set max98090 as slave */
-	.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
+	.dai_fmt = SND_SOC_DAIFMT_RIGHT_J | SND_SOC_DAIFMT_NB_NF |
 		SND_SOC_DAIFMT_CBS_CFS,
 };
 

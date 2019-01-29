@@ -2168,7 +2168,19 @@ static int max98090_dai_hw_params(struct snd_pcm_substream *substream,
 	switch (params_width(params)) {
 	case 16:
 		snd_soc_update_bits(codec, M98090_REG_INTERFACE_FORMAT,
-			M98090_WS_MASK, 0);
+			M98090_WS_MASK, 0<<0);
+		break;
+	case 20:
+		snd_soc_update_bits(codec, M98090_REG_INTERFACE_FORMAT,
+			M98090_WS_MASK, 1<<0);
+		break;
+	case 24:
+		if (snd_soc_test_bits(codec, M98090_REG_INTERFACE_FORMAT,
+			M98090_RJ_MASK, M98090_RJ_MASK))
+			return -EINVAL;
+
+		snd_soc_update_bits(codec, M98090_REG_INTERFACE_FORMAT,
+			M98090_WS_MASK, 1<<1);
 		break;
 	default:
 		ret = -EINVAL;

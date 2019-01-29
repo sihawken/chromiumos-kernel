@@ -271,10 +271,10 @@ static int rockchip_i2s_hw_params(struct snd_pcm_substream *substream,
 		val |= I2S_TXCR_VDW(16);
 		break;
 	case SNDRV_PCM_FORMAT_S20_3LE:
-		val |= I2S_TXCR_VDW(20);
+		val |= I2S_TXCR_VDW(24);
 		break;
 	case SNDRV_PCM_FORMAT_S24_LE:
-		val |= I2S_TXCR_VDW(24);
+		val |= I2S_TXCR_VDW(32);
 		break;
 	default:
 		return -EINVAL;
