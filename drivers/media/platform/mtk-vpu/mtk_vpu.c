@@ -1042,11 +1042,16 @@ static irqreturn_t vpu_irq_handler(int irq, void *priv)
 	vpu_to_host = vpu_cfg_readl(vpu, VPU_TO_HOST);
 	if (vpu_to_host & vpu->hw->ipc_int) {
 		vpu_ipi_handler(vpu);
-	} else {
+	} else if (vpu_to_host & vpu->hw->wdt_int) {
 		dev_err(vpu->dev, "vpu watchdog timeout! 0x%x", vpu_to_host);
 		queue_work(vpu->wdt.wq, &vpu->wdt.ws);
+	} else {
+		dev_warn(vpu->dev, "vpu_to_host is 0x%x id:%d len:%d",
+			vpu_to_host,
+			vpu->recv_buf->id,
+			vpu->recv_buf->len);
 	}
-
+	mb();
 	/*
 	 * VPU won't send another interrupt until
 	 * we clear the corresponding bits.
