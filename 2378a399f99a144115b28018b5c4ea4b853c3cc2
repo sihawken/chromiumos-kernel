@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02f82fa1_bb98deed",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf0d557_2c1b3acd",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67439c4c_2fa26136",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -77,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "97fee3f1_2c84318d",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ac7a27_db9526ec",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab4ac4ef_c3a1d46f",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -124,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "45e24a75_616dbb14",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e766e496_a1a14756",
+      "range": {
+        "startLine": 448,
+        "startChar": 2,
+        "endLine": 448,
+        "endChar": 24
+      },
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d0abe2c_ba2bee5d",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -141,6 +201,24 @@
     },
     {
       "key": {
+        "uuid": "6173eeab_035d50b1",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d0abe2c_ba2bee5d",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "047fd3af_cfd7a0c5",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -152,6 +230,24 @@
       "writtenOn": "2019-01-28T21:59:27Z",
       "side": 1,
       "message": "instead of writing our own, we can use the existing cros_ec_prepare_tx. See https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1440681/1/drivers/platform/chrome/cros_ec_ishtp.c#579 as an example.\n\nAlso, we should use the cros_ec-\u003edin buffer since it is already allocated for us",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2dcfad9_bf2c9568",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Ack. thanks for pointing me to cros_ec_prepare_tx(). I took a stab at implementing on similar lines to your reference code, but was seeing an issue. I\u0027ll revisit this shortly.",
+      "parentUuid": "047fd3af_cfd7a0c5",
       "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -205,6 +301,30 @@
     },
     {
       "key": {
+        "uuid": "7d9a66b1_368a242e",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff0ae46_b46794d0",
+      "range": {
+        "startLine": 656,
+        "startChar": 6,
+        "endLine": 656,
+        "endChar": 31
+      },
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a39d3d26_444ed277",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -240,6 +360,24 @@
     },
     {
       "key": {
+        "uuid": "b14881c0_1939a36a",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eee098a_93095123",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51757b37_0633e154",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -257,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "868e6e11_36af6aef",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "Good suggestion. Ideally the ishtp_cl_allocate() should return ERR_PTR(-ENOMEM), so the driver here can replace above with \nIS_ERR(cros_ec_ishtp_cl)\n    return (PTR_ERR(cros_ec_ishtp_cl))\n\nBut ishtp_cl_allocate() is implemented by intel-ish-hid core stack. I\u0027m not touching it here. \n\nIn that case the only improvement I can do here is following, any suggestion?\nif (IS_ERR(cros_ec_ishtp_cl)\n    return -ENOMEM",
+      "parentUuid": "51757b37_0633e154",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "036008dc_2c34f08e",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -268,6 +424,24 @@
       "writtenOn": "2019-01-28T17:29:57Z",
       "side": 1,
       "message": "Are you sure at this time, ISH is ready to accept new connection (and cros ec commands)?",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b33478_0f3cf792",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "let me get back to you on this.",
+      "parentUuid": "036008dc_2c34f08e",
       "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -309,6 +483,24 @@
     },
     {
       "key": {
+        "uuid": "a507d502_a9a6b6ad",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "@Gwendal \u0026 Jett - Ack. thanks for the inputs",
+      "parentUuid": "341095f8_6cb0b161",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "968bf8c6_e329d6b1",
         "filename": "drivers/mfd/cros_ec_ishtp.c",
         "patchSetId": 3
@@ -320,6 +512,24 @@
       "writtenOn": "2019-01-28T17:29:57Z",
       "side": 1,
       "message": "remove, cros-ec-ishtp is descriptive enough.",
+      "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d7d0fb_ea3c855d",
+        "filename": "drivers/mfd/cros_ec_ishtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2019-01-31T10:37:17Z",
+      "side": 1,
+      "message": "sorry, can you please clarify are you asking to drop this line?\nMODULE_ALIAS(\"ishtp:*\");",
+      "parentUuid": "968bf8c6_e329d6b1",
       "revId": "2378a399f99a144115b28018b5c4ea4b853c3cc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
