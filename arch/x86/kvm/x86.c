@@ -31,6 +31,7 @@
 #include "pmu.h"
 #include "hyperv.h"
 
+#include <drm/i915_drm.h>
 #include <linux/clocksource.h>
 #include <linux/interrupt.h>
 #include <linux/kvm.h>
@@ -44,6 +45,7 @@
 #include <linux/cpufreq.h>
 #include <linux/user-return-notifier.h>
 #include <linux/srcu.h>
+#include <linux/syscalls.h>
 #include <linux/slab.h>
 #include <linux/perf_event.h>
 #include <linux/uaccess.h>
@@ -5948,6 +5950,28 @@ static void kvm_pv_kick_cpu_op(struct kvm *kvm, unsigned long flags, int apicid)
 	kvm_irq_delivery_to_apic(kvm, NULL, &lapic_irq, NULL);
 }
 
+#define KVM_HC_FORWARDING 70
+
+static int forward_ioctl(int fd, unsigned long cmd, unsigned long arg)
+{
+	unsigned int count, i;
+	int ret;
+	if (cmd == DRM_IOCTL_I915_GEM_PWRITE) {
+		ret = get_user(count, (unsigned int __user *)(arg + 4));
+		if (ret)
+			return ret;
+		if (count > 1024)
+			return -ENOMEM;
+		for (i = 0; i < count; ++i, arg += 32) {
+			ret = sys_ioctl(fd, cmd, arg);
+			if (ret)
+				return ret;
+		}
+		return 0;
+	}
+	return sys_ioctl(fd, cmd, arg);
+}
+
 int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 {
 	unsigned long nr, a0, a1, a2, a3, ret;
@@ -5987,6 +6011,9 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 	case KVM_HC_KICK_CPU:
 		kvm_pv_kick_cpu_op(vcpu->kvm, a0, a1);
 		ret = 0;
+		break;
+	case KVM_HC_FORWARDING:
+		ret = forward_ioctl(a0, a1, a2);
 		break;
 	default:
 		ret = -KVM_ENOSYS;
