@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3f10635_ca19a905",
+        "filename": "drivers/usb/dwc3/gadget.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-02-01T20:42:19Z",
+      "side": 1,
+      "message": "matches the upstream commit bd6742249b9c (\"usb: dwc3: gadget: Clear req-\u003eneeds_extra_trb flag on cleanup\") and we got the flag with e911fbe6b5fb (\"UPSTREAM: usb: dwc3: gadget: combine unaligned and zero flags\")",
+      "revId": "3f040fafa09e48a8e2595a382dc53c18c727e8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
