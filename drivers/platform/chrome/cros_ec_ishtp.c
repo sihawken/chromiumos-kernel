@@ -5,6 +5,12 @@
  * Copyright (c) 2018, Intel Corporation.
  */
 
+//RSK: TODO: Remove all the debug defines here for final release
+#define DEBUG
+#define MY_ISH_DEBUG				0
+#define MY_ISH_DEBUG_FS				1
+
+#include <linux/debugfs.h>	//TODO: RSK
 #include <linux/delay.h>
 #include <linux/firmware.h>
 #include <linux/mfd/cros_ec.h>
@@ -21,6 +27,7 @@
 /* ISH TX/RX ring buffer pool size */
 #define LOADER_CL_RX_RING_SIZE			32
 #define LOADER_CL_TX_RING_SIZE			16
+
 
 /* ISH Loader Host Commands */
 enum hostif_commands {
@@ -90,8 +97,213 @@ struct ishtp_cl_data {
 };
 
 void dump_ec_request_pkt(struct ishtp_cl_data *client_data,
+			 struct cros_ec_ishtp_out_msg *in_out);
+void dump_ec_response_pkt(struct ishtp_cl_data *client_data,
+			 struct cros_ec_ishtp_in_msg *in_msg);
+
+//TODO:Implement debugfs for initial testing
+#if MY_ISH_DEBUG_FS
+// Globals
+static u32 dbgfs_old_value = 0;
+struct dentry *ish_dbg_fs_dir;
+struct ishtp_cl_data *global_cros_ec_ishtp_cl_data;
+
+static void convert_ec_request_to_v3(struct ishtp_cl_data *client_data,
+				     struct cros_ec_ishtp_out_msg *out_msg,
+				     struct cros_ec_command *msg)
+{
+	int i, offset, sum = 0;
+
+	/* Prepare package to be sent over ISH TP */
+	out_msg->hdr.command = CROS_EC_CMD_HOST2ISH;
+	out_msg->hdr.status = 0;
+
+	out_msg->ec_request.struct_version = EC_HOST_REQUEST_VERSION;
+	out_msg->ec_request.checksum = 0;
+	out_msg->ec_request.command = msg->command;
+	out_msg->ec_request.command_version = msg->version;
+	out_msg->ec_request.reserved = 0;
+	out_msg->ec_request.data_len = msg->outsize;
+
+	/* copy message payload and compute checksum */
+	offset = offsetof(struct cros_ec_ishtp_out_msg, ec_request);
+	for (i = 0; i < sizeof(struct ec_host_request); i++)
+		sum += ((u8 *)out_msg)[offset + i];
+
+	offset = sizeof(struct cros_ec_ishtp_out_msg);
+	for (i = 0; i < msg->outsize; i++)
+		sum += ((u8 *)out_msg)[offset + i] = msg->data[i];
+
+	sum = 0x100 - (sum & 0xFF);
+	out_msg->ec_request.checksum = sum;
+
+	dump_ec_request_pkt(client_data, out_msg);
+}
+
+static void ish_cros_ec_host_dbgfs(u32 dbfs_val)
+{
+	int rv;
+	struct cros_ec_ishtp_out_msg *out_msg = NULL;
+	struct ishtp_cl_data *client_data = global_cros_ec_ishtp_cl_data;
+	struct ishtp_cl *cros_ec_ishtp_cl = client_data->cros_ec_ishtp_cl;
+
+	int len, packet_len;
+	struct cros_ec_command *msg = NULL;
+	struct ec_params_hello *hello_params;
+	struct ec_response_hello *hello_response;
+
+	//TODO: Send command via debugfs for intial testing
+	switch(dbfs_val) {
+	case 1:
+		/* EC_CMD_HELLO */
+		len = max(sizeof(*hello_params), sizeof(*hello_response));
+		msg = kzalloc(sizeof(*msg) + len, GFP_KERNEL);
+		if (!msg) {
+			rv = -ENOMEM;
+			goto end_error;
+		}
+		msg->version = 0;
+		msg->command = EC_CMD_HELLO;
+		hello_params = (struct ec_params_hello *)msg->data;
+		msg->outsize = sizeof(*hello_params);
+		hello_response = (struct ec_response_hello *)msg->data;
+		msg->insize = sizeof(*hello_response);
+
+		hello_params->in_data = 0xa0b0c0d0;
+
+		packet_len = sizeof(struct cros_ec_ishtp_out_msg) +
+					msg->outsize;
+
+		out_msg = kzalloc(packet_len, GFP_KERNEL);
+		if (!out_msg) {
+			rv = -ENOMEM;
+			goto end_error;
+		}
+
+		/* Protocol conversion */
+		convert_ec_request_to_v3(client_data, out_msg, msg);
+
+		/* Send to ISH */
+		client_data->flag_response = false;
+		rv = ishtp_cl_send(cros_ec_ishtp_cl,
+				(u8 *)out_msg,
+				packet_len);
+		if (rv) {
+			dev_err(&client_data->cl_device->dev,
+				"ishtp_cl_send error %d\n", rv);
+			goto end_error;
+		}
+		wait_event_interruptible_timeout(client_data->wait_for_response,
+						 client_data->flag_response,
+						 ISHTP_SEND_TIMEOUT);
+		if (!client_data->flag_response) {
+			dev_err(&client_data->cl_device->dev,
+				"Timed out for flag_response\n");
+			rv = -ETIMEDOUT;
+			goto end_error;
+		}
+		//in_msg = client_data->in_msg;
+
+		break;
+
+	case 9:
+		/* Register croc_ec_dev */
+		rv = cros_ec_register(client_data->ec_dev);
+		if (rv)
+			dev_err(&client_data->cl_device->dev,
+				"ERROR: cannot register EC\n");
+		break;
+
+	default:
+		break;
+	}
+
+end_error:
+	kfree(msg);
+	kfree(out_msg);
+	return;
+}
+
+static int ish_cros_ec_cl_dbg_show(struct seq_file *s, void *unused)
+{
+        seq_printf(s, "ish_cros_ec\t : %d\n", dbgfs_old_value);
+        return 0;
+}
+
+static ssize_t ish_cros_ec_cl_dbg_write(struct file *file, const char __user
+*userbuf, size_t count, loff_t *ppos)
+{
+	int err = 0;
+        u32 val, buf_size;
+
+        buf_size = count < 64 ? count : 64;
+
+        if (kstrtou32_from_user(userbuf, buf_size, 10, &val)) {
+                err = -EFAULT;
+                goto out_unlock;
+        }
+
+        if (val < 0 || val > 0xf) {
+                err = -EINVAL;
+                goto out_unlock;
+        }
+
+	dbgfs_old_value = val;
+
+	// Call debugfs callback
+	ish_cros_ec_host_dbgfs(val);
+
+out_unlock:
+        return err == 0 ? count : err;
+}
+
+static int ish_cros_ec_cl_dbg_open(struct inode *inode, struct file *file)
+{
+        return single_open(file, ish_cros_ec_cl_dbg_show, inode->i_private);
+}
+
+static const struct file_operations ish_cros_ec_cl_dbg_ops = {
+        .open           = ish_cros_ec_cl_dbg_open,
+        .read           = seq_read,
+	.write		= ish_cros_ec_cl_dbg_write,
+        .llseek         = seq_lseek,
+        .release        = single_release,
+};
+
+static void ish_cros_ec_cl_dbgfs_unregister(void)
+{
+        debugfs_remove_recursive(ish_dbg_fs_dir);
+}
+
+static int ish_cros_ec_cl_dbgfs_register(struct ishtp_cl_data *client_data)
+{
+        struct dentry *file;
+
+        ish_dbg_fs_dir = debugfs_create_dir("intel_cros_ec_ishtp", NULL);
+        if (IS_ERR_OR_NULL(ish_dbg_fs_dir))
+                return -ENOMEM;
+
+        file = debugfs_create_file("cros_ec_ish",
+                                   S_IFREG | S_IRUGO, ish_dbg_fs_dir,
+				   client_data, &ish_cros_ec_cl_dbg_ops);
+        if (!file)
+                goto err;
+
+        return 0;
+err:
+	ish_cros_ec_cl_dbgfs_unregister();
+        return -ENODEV;
+}
+
+//RSK: end of debugfs
+#endif
+
+void dump_ec_request_pkt(struct ishtp_cl_data *client_data,
 			 struct cros_ec_ishtp_out_msg *out_msg)
 {
+#if MY_ISH_DEBUG
+	int i;
+#endif
 	dev_dbg(&client_data->cl_device->dev,
 		"out_msg-> struct_version=0x%x checksum=0x%x command=0x%x command_version=0x%x data_len=0x%x reserved=0x%x\n",
 		out_msg->ec_request.struct_version,
@@ -100,11 +312,22 @@ void dump_ec_request_pkt(struct ishtp_cl_data *client_data,
 		out_msg->ec_request.command_version,
 		out_msg->ec_request.data_len,
 		out_msg->ec_request.reserved);
+
+#if MY_ISH_DEBUG
+	for (i = 0;
+	     i < sizeof(struct cros_ec_ishtp_out_msg) + out_msg->ec_request.data_len;
+	     i++)
+		dev_dbg(&client_data->cl_device->dev,
+			"out_msg %d: 0x%02x ", i, *((u8 *)out_msg + i));
+#endif
 }
 
 void dump_ec_response_pkt(struct ishtp_cl_data *client_data,
 			  struct cros_ec_ishtp_in_msg *in_msg)
 {
+#if MY_ISH_DEBUG
+	int i;
+#endif
 	dev_dbg(&client_data->cl_device->dev,
 		"in_msg-> struct_version=0x%x checksum=0x%x result=0x%x data_len=0x%x reserved=0x%x\n",
 		in_msg->ec_response.struct_version,
@@ -112,6 +335,14 @@ void dump_ec_response_pkt(struct ishtp_cl_data *client_data,
 		in_msg->ec_response.result,
 		in_msg->ec_response.data_len,
 		in_msg->ec_response.reserved);
+
+#if MY_ISH_DEBUG
+	for (i = 0;
+	     i < sizeof(struct cros_ec_ishtp_in_msg) + in_msg->ec_response.data_len;
+	     i++)
+		dev_dbg(&client_data->cl_device->dev,
+			"in_msg %d: 0x%02x ", i, *((u8 *)in_msg + i));
+#endif
 }
 
 /**
@@ -497,6 +728,15 @@ static int cros_ec_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 
 	init_waitqueue_head(&client_data->wait_for_response);
 
+#if MY_ISH_DEBUG_FS
+	//RSK: TODO: We register debugfs we can send
+	// test commands during initial phase
+	global_cros_ec_ishtp_cl_data = client_data;
+	rv = ish_cros_ec_cl_dbgfs_register(client_data);
+	if (rv < 0)
+		return rv;
+#endif
+
 	/* Register croc_ec_dev */
 	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
 	if (!ec_dev)
@@ -515,11 +755,17 @@ static int cros_ec_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct cros_ec_ishtp_out_msg);
 
+	//TODO: Not registering here yet. Need to resolve few failures
+	// For testing register via debugfs (reboots!)
+	// echo 9 > /sys/kernel/debug/intel_cros_ec_ishtp/cros_ec_ish
+
+#if !MY_ISH_DEBUG_FS
 	rv = cros_ec_register(ec_dev);
 	if (rv) {
 		dev_err(dev, "cannot register EC\n");
 		return rv;
 	}
+#endif
 
 	return 0;
 }
