@@ -28,11 +28,9 @@
 		pwms = <&pwm0 0 26000>;
 		power-supply = <&bl_pp5000>;
 		enable-gpios = <&pio 176 0>;
-		brightness-levels = <
-			0 64 128 192 256 320 384 448
-			512 576 640 704 768 832 896 960
-			1023>;
-		default-brightness-level = <9>;
+		brightness-levels = <0 1023>;
+		num-interpolated-steps = <1023>;
+		default-brightness-level = <576>;
 		status = "okay";
 	};
 
