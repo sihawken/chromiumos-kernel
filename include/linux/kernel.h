@@ -29,6 +29,8 @@
 #define LLONG_MIN	(-LLONG_MAX - 1)
 #define ULLONG_MAX	(~0ULL)
 #define SIZE_MAX	(~(size_t)0)
+#define SSIZE_MAX	((ssize_t)(~(size_t)0 >> 1))
+#define SSIZE_MIN	(-SSIZE_T_MAX - 1)
 #define PHYS_ADDR_MAX	(~(phys_addr_t)0)
 
 #define U8_MAX		((u8)~0U)
@@ -494,6 +496,12 @@ extern __printf(2, 0) __malloc
 char *kvasprintf(gfp_t gfp, const char *fmt, va_list args);
 extern __printf(2, 0)
 const char *kvasprintf_const(gfp_t gfp, const char *fmt, va_list args);
+extern __printf(4, 0) __malloc
+ssize_t kvanprintf(char **out, ssize_t max_size, gfp_t gfp, const char *fmt,
+	va_list args0);
+extern __printf(4, 5) __malloc
+ssize_t kanprintf(char **out, ssize_t max_size, gfp_t gfp,
+	const char *fmt, ...);
 
 extern __scanf(2, 3)
 int sscanf(const char *, const char *, ...);
