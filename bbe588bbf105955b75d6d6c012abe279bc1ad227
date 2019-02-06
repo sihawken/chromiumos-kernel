@@ -118,6 +118,53 @@
       "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c07a93d_355c06f4",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-02-06T20:58:23Z",
+      "side": 1,
+      "message": "I\u0027ll leave that decision up to Dmitry. I would be hesitant to change platform_get_irq without the patch being accepted upstream first.",
+      "parentUuid": "44ad8207_47b17bd4",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ee9ba3_8b5c732c",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-02-06T20:58:23Z",
+      "side": 1,
+      "message": "how about if (irq \u003c\u003d 0) to handle all the other possible error codes.",
+      "range": {
+        "startLine": 301,
+        "startChar": 17,
+        "endLine": 301,
+        "endChar": 20
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
