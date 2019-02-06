@@ -165,6 +165,54 @@
       "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c212a72_ed0c87db",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-06T21:04:53Z",
+      "side": 1,
+      "message": "I wrote it that way because I am a little hesitant to just swallow error codes other than basically \"no IRQ here\". But if you think that it\u0027s too paranoid, I am ok with changing it",
+      "parentUuid": "03ee9ba3_8b5c732c",
+      "range": {
+        "startLine": 301,
+        "startChar": 17,
+        "endLine": 301,
+        "endChar": 20
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff6b279_1220cd4d",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-06T21:04:53Z",
+      "side": 1,
+      "message": "I spoke to Dmitry offline and he seemed convinced that we should at least try. FWIW, I do share the concern, especially since having this GPIO in place is actually important and at least a bit urgent.\n\nI think his main argument was that we can take the FROMLIST commit internally, and then reconcile later if upstream rejects the patch or lands on something entirely different",
+      "parentUuid": "2c07a93d_355c06f4",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
