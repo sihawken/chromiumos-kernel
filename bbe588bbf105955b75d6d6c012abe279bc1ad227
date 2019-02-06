@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cd2cff2_fe774142",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-02-06T05:12:34Z",
+      "side": 1,
+      "message": "I do not believe that this is the right place to do this. platform_get_irq() already parses the non-GPIO-backed interrupts in ACPI, so I think we should put the call to acpi_dev_gpio_irq_get() there and do not change individual drivers.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
