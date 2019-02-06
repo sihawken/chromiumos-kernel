@@ -28,6 +28,8 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 
+#define pr_fmt(fmt) DRV_MODULE_NAME ": " fmt
+
 /* Store our PD device pointer so we can send update-related commands. */
 static struct cros_ec_dev *pd_ec;
 
@@ -257,8 +259,8 @@ int cros_ec_pd_get_polarity(int port, int *polarity)
 	int ret;
 
 	if (!pd_dev) {
-		dev_err(dev, "No pd_ec device found\n");
-		return  -ENODEV;
+		pr_err("No pd_ec device found\n");
+		return -ENODEV;
 	}
 
 	dev = pd_dev->dev;
