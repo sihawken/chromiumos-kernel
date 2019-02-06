@@ -70,6 +70,30 @@
       "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec6fad3b_065139b3",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-02-06T17:36:01Z",
+      "side": 1,
+      "message": "Ah, looks like the translation has already happened in the i2c core: http://cs/chromeos_public/src/third_party/kernel/v4.14/drivers/i2c/i2c-core-base.c?l\u003d343\u0026rcl\u003d9eff1dbdc7d1388edaa7febb053295aeed9311c1",
+      "parentUuid": "6b7b0b00_78c9bccb",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
