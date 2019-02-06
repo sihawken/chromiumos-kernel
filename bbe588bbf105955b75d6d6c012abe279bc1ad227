@@ -22,6 +22,30 @@
       "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe0e2b0_dbfdecf7",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-02-06T16:49:26Z",
+      "side": 1,
+      "message": "Correct, look at how cr50 handles it: http://cs/chromeos_public/src/third_party/kernel/v4.14/drivers/char/tpm/cr50_i2c.c?l\u003d612\u0026rcl\u003d9eff1dbdc7d1388edaa7febb053295aeed9311c1",
+      "parentUuid": "0cd2cff2_fe774142",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
