@@ -213,6 +213,54 @@
       "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5f3bed_ee8354b6",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-02-06T21:33:02Z",
+      "side": 1,
+      "message": "SGTM.",
+      "parentUuid": "7ff6b279_1220cd4d",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 0
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20babfc9_942e2ff5",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2019-02-06T21:33:02Z",
+      "side": 1,
+      "message": "Ah,  your right, it\u0027s caught below.",
+      "parentUuid": "8c212a72_ed0c87db",
+      "range": {
+        "startLine": 301,
+        "startChar": 17,
+        "endLine": 301,
+        "endChar": 20
+      },
+      "revId": "bbe588bbf105955b75d6d6c012abe279bc1ad227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
