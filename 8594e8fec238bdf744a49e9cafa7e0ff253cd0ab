@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4607b88c_e03649ed",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-02-07T22:13:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a big deal, but it might be slightly better to do the platform_get_irq() check? So that once the upstream patch goes through, we automatically reap its benefits",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 39
+      },
+      "revId": "8594e8fec238bdf744a49e9cafa7e0ff253cd0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
