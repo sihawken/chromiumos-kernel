@@ -57,6 +57,7 @@ struct innolux_panel {
 	struct regulator_bulk_data *supplies;
 	unsigned int num_supplies;
 	struct gpio_desc *enable_gpio;
+	struct gpio_desc *enable2_gpio;
 
 	bool prepared;
 	bool enabled;
@@ -105,6 +106,7 @@ static int innolux_panel_unprepare(struct drm_panel *panel)
 		msleep(innolux->desc->sleep_mode_delay);
 
 	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
+	gpiod_set_value_cansleep(innolux->enable2_gpio, 0);
 
 	if (innolux->desc->power_down_delay)
 		msleep(innolux->desc->power_down_delay);
@@ -128,11 +130,16 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 		return 0;
 
 	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
+	gpiod_set_value_cansleep(innolux->enable2_gpio, 0);
 
 	err = regulator_bulk_enable(innolux->desc->num_supplies,
 				    innolux->supplies);
 	if (err < 0)
 		return err;
+
+	usleep_range(20000, 21000);
+
+	gpiod_set_value_cansleep(innolux->enable2_gpio, 1);
 
 	/* p079zca: t2 (20ms), p097pfg: t4 (15ms) */
 	usleep_range(20000, 21000);
@@ -198,6 +205,7 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 
 poweroff:
 	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
+	gpiod_set_value_cansleep(innolux->enable2_gpio, 0);
 	regulator_bulk_disable(innolux->desc->num_supplies, innolux->supplies);
 
 	return err;
@@ -481,8 +489,16 @@ static int innolux_panel_add(struct mipi_dsi_device *dsi,
 						       GPIOD_OUT_HIGH);
 	if (IS_ERR(innolux->enable_gpio)) {
 		err = PTR_ERR(innolux->enable_gpio);
-		dev_dbg(dev, "failed to get enable gpio: %d\n", err);
+		dev_err(dev, "failed to get enable gpio: %d\n", err);
 		innolux->enable_gpio = NULL;
+	}
+
+	innolux->enable2_gpio = devm_gpiod_get_optional(dev, "enable2",
+						       GPIOD_OUT_HIGH);
+	if (IS_ERR(innolux->enable2_gpio)) {
+		err = PTR_ERR(innolux->enable2_gpio);
+		dev_err(dev, "failed to get enable2 gpio: %d\n", err);
+		innolux->enable2_gpio = NULL;
 	}
 
 	innolux->backlight = devm_of_find_backlight(dev);
