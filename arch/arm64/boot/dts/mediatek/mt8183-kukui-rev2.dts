@@ -11,6 +11,15 @@
 	compatible = "google,kukui-rev2", "google,kukui", "mediatek,mt8183";
 };
 
+&mt6358_vsim2_reg {
+	regulator-min-microvolt = <2700000>;
+	regulator-max-microvolt = <2700000>;
+};
+
+&it6505dptx{
+	ovdd-supply = <&mt6358_vsim2_reg>;
+};
+
 &pio {
 	/* 192 lines */
 	gpio-line-names =
