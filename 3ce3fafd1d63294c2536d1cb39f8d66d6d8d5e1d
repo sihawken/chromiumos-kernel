@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1838bdd_0d258ca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-13T23:54:16Z",
+      "side": 1,
+      "message": "For backports I usually expect to see the \"Conflicts\" here.",
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa9e978_727642dd",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-13T23:54:16Z",
+      "side": 1,
+      "message": "This line needs to be removed to resolve the conflict properly.",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 19
+      },
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd905cf0_76bead14",
+        "filename": "arch/arm64/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-13T23:54:16Z",
+      "side": 1,
+      "message": "Did you confirm this warning wasn\u0027t printed?",
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
