@@ -413,6 +413,10 @@ static void mtk_cam_smem_sync_sg_for_device(struct device *dev,
 
 	cpu_addr = mtk_cam_smem_get_cpu_addr(smem_dev, sgl);
 
+	flush_cache_vmap((unsigned long long)cpu_addr,
+		(unsigned long long)cpu_addr + sgl->length);
+	__dma_flush_area(cpu_addr, sgl->length);
+
 	dev_dbg(dev,
 		"__dma_map_area:paddr(0x%llx),vaddr(0x%llx),size(%d)\n",
 		(unsigned long long)sg_phys(sgl),

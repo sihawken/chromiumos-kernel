@@ -34,7 +34,7 @@
 #define MTK_CAM_GET_CTX_ID_FROM_SEQUENCE(sequence) \
 	((sequence) >> 16 & 0x0000FFFF)
 
-#define MTK_CAM_CTX_META_BUF_DEFAULT_SIZE (1110 * 1024)
+#define MTK_CAM_CTX_META_BUF_DEFAULT_SIZE 0x200000
 
 struct mtk_cam_ctx;
 struct mtk_cam_ctx_open_param;

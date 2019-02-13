@@ -57,7 +57,7 @@ static struct mtk_cam_ctx_format meta_fmts[] = {
 	{
 		.fmt.meta = {
 			.dataformat = V4L2_META_FMT_MTISP_PARAMS,
-			.max_buffer_size = 1110 * 1024,
+			.max_buffer_size = 0x200000,
 		},
 	},
 };
