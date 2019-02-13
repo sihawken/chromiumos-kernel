@@ -167,6 +167,25 @@ static const struct rpmsg_device_ops mtk_rpmsg_device_ops = {
 	.create_ept = mtk_rpmsg_create_ept,
 };
 
+static struct device_node *
+mtk_rpmsg_match_device_subnode(struct device_node *node, const char *channel)
+{
+	struct device_node *child;
+	const char *name;
+	int ret;
+
+	for_each_available_child_of_node(node, child) {
+		ret = of_property_read_string(child, "mtk,rpmsg-name", &name);
+		if (ret)
+			continue;
+
+		if (strcmp(name, channel) == 0)
+			return child;
+	}
+
+	return NULL;
+}
+
 static int mtk_rpmsg_register_device(struct platform_device *scp_pdev,
 				     struct rpmsg_channel_info *info)
 {
@@ -186,6 +205,8 @@ static int mtk_rpmsg_register_device(struct platform_device *scp_pdev,
 	rpdev->dst = info->dst;
 	strncpy(rpdev->id.name, info->name, RPMSG_NAME_SIZE);
 
+	rpdev->dev.of_node = mtk_rpmsg_match_device_subnode(
+		scp_pdev->dev.of_node, info->name);
 	rpdev->dev.parent = &scp_pdev->dev;
 	rpdev->dev.release = mtk_rpmsg_release_device;
 

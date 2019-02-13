@@ -714,6 +714,11 @@
 
 &scp {
 	status = "okay";
+
+	cros_ec {
+		compatible = "google,cros-ec-rpmsg";
+		mtk,rpmsg-name = "cros-ec-rpmsg";
+	};
 };
 
 &scpsys {

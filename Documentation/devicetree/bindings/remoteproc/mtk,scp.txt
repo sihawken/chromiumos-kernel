@@ -14,6 +14,17 @@ Required properties:
 - clock-names		Contains the corresponding name for the clock. This
 			should be named "main".
 
+Subnodes
+--------
+
+When CONFIG_RPMSG_MTK_SCP is enabled, subnodes of the SCP represent rpmsg
+devices. The names of the devices are not important. The properties of these
+nodes are defined by the individual bindings for the rpmsg devices - but must
+contain the following property:
+
+- mtk,rpmsg-name	Contains the name for the rpmsg device. Used to match
+			the subnode to rpmsg device announced by SCP.
+
 Example:
 
 	scp: scp@10500000 {

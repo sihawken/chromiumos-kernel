@@ -221,15 +221,17 @@ static int cros_ec_rpmsg_probe(struct rpmsg_device *rpdev)
 	return 0;
 }
 
-static const struct rpmsg_device_id cros_ec_rpmsg_device_id[] = {
-	{ .name = "cros-ec-rpmsg", },
+static const struct of_device_id cros_ec_rpmsg_of_match[] = {
+	{ .compatible = "google,cros-ec-rpmsg", },
 	{ }
 };
-MODULE_DEVICE_TABLE(rpmsg, cros_ec_rpmsg_device_id);
+MODULE_DEVICE_TABLE(of, cros_ec_rpmsg_of_match);
 
 static struct rpmsg_driver cros_ec_driver_rpmsg = {
-	.drv.name       = KBUILD_MODNAME,
-	.id_table       = cros_ec_rpmsg_device_id,
+	.drv = {
+		.name   = KBUILD_MODNAME,
+		.of_match_table = of_match_ptr(cros_ec_rpmsg_of_match),
+	},
 	.probe		= cros_ec_rpmsg_probe,
 	.callback	= cros_ec_rpmsg_callback,
 };
