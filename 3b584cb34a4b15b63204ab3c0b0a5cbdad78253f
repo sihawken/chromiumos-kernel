@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20090b4b_2fb8fb57",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: remove extra blank line",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0916b27_c5329790",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "Remove unused code.",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38e327ba_4216be23",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: remove extra blank lines.",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ea68b4b_d21ca7b8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: remove extra blank lines.",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913e189e_fe3f2627",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "Is this needed? Should remove this if not.",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 4
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fde96fc_12e07996",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "Please remove these debug codes in comment.\n(Or just enable them since it\u0027s using DRM_DEBUG_DRIVER)",
+      "range": {
+        "startLine": 1774,
+        "startChar": 0,
+        "endLine": 1774,
+        "endChar": 59
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "432e6ca9_ce48ee1b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "Is this still needed? Should just remove this comment if not.",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de65b9c_95a8fb9b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "Please remove these debug codes in comment.",
+      "range": {
+        "startLine": 2021,
+        "startChar": 0,
+        "endLine": 2021,
+        "endChar": 44
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8940fb37_7a2a062d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: no space before ;",
+      "range": {
+        "startLine": 2111,
+        "startChar": 12,
+        "endLine": 2111,
+        "endChar": 13
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16daad36_bfab0027",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: no space before ;",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "774241d3_e01a2068",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: don\u0027t need these cast to (u8)",
+      "range": {
+        "startLine": 2142,
+        "startChar": 18,
+        "endLine": 2142,
+        "endChar": 23
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433fdae4_7b0d4a6e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: one less space.",
+      "range": {
+        "startLine": 2869,
+        "startChar": 3,
+        "endLine": 2869,
+        "endChar": 4
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a042c646_f0aa073d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: space before {",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9521b7e_86a59093",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2876,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "nit: don\u0027t need the trailing comma after dummy entry",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8237ef55_10b39217",
+        "filename": "drivers/gpu/drm/drm_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-13T03:43:50Z",
+      "side": 1,
+      "message": "This change seems to be for debug only, revert this?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
