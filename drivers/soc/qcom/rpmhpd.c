@@ -89,6 +89,7 @@ static struct rpmhpd sdm845_mx = {
 
 static struct rpmhpd sdm845_mx_ao = {
 	.pd = { .name = "mx_ao", },
+	.active_only = true,
 	.peer = &sdm845_mx,
 	.res_name = "mx.lvl",
 };
@@ -103,6 +104,7 @@ static struct rpmhpd sdm845_cx = {
 
 static struct rpmhpd sdm845_cx_ao = {
 	.pd = { .name = "cx_ao", },
+	.active_only = true,
 	.peer = &sdm845_cx,
 	.parent = &sdm845_mx_ao.pd,
 	.res_name = "cx.lvl",
@@ -184,6 +186,7 @@ static int rpmhpd_aggregate_corner(struct rpmhpd *pd, unsigned int corner)
 
 	active_corner = max(this_active_corner, peer_active_corner);
 
+	pr_info("DOUG: %s active_only now %d\n", pd->res_name, active_corner);
 	ret = rpmhpd_send_corner(pd, RPMH_ACTIVE_ONLY_STATE, active_corner,
 				 active_corner > pd->active_corner);
 	if (ret)
@@ -194,6 +197,7 @@ static int rpmhpd_aggregate_corner(struct rpmhpd *pd, unsigned int corner)
 	if (peer) {
 		peer->active_corner = active_corner;
 
+		pr_info("DOUG: %s wake_only now %d\n", pd->res_name, active_corner);
 		ret = rpmhpd_send_corner(pd, RPMH_WAKE_ONLY_STATE,
 					 active_corner, false);
 		if (ret)
@@ -201,6 +205,7 @@ static int rpmhpd_aggregate_corner(struct rpmhpd *pd, unsigned int corner)
 
 		sleep_corner = max(this_sleep_corner, peer_sleep_corner);
 
+		pr_info("DOUG: %s sleep now %d\n", pd->res_name, sleep_corner);
 		return rpmhpd_send_corner(pd, RPMH_SLEEP_STATE, sleep_corner,
 					  false);
 	}
