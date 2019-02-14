@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4725aa51_0fc33568",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T09:07:00Z",
+      "side": 1,
+      "message": "I just did a random sampling of the variables here, and I feel like a large chunk of them are not actually needed.\n\n - If a variable is not used \u003d\u003e drop\n - If a variable is write once, read once \u003d\u003e drop\n - If a variable is write only \u003d\u003e drop\n - If a variable is write only, read only in debug code \u003d\u003e drop",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e11a2edf_363b2973",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
