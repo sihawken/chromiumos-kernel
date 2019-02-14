@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "62a85b9f_b8318cbc",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T20:17:08Z",
+      "side": 1,
+      "message": "Yes, makes sense.\nIt just felt like virtqueue targets zero-copy scenario with its API, and there it\u0027d be inevitable that the caller might cancel the operation. I guess, wrong impression from the API.",
+      "parentUuid": "52e458f8_04e5fa19",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25d89bd3_46dcdc4a",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -187,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "a3b4bc28_2f1806e8",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T20:17:08Z",
+      "side": 1,
+      "message": "\u003e It also cannot be held while calling vtpm_wait_for_buffer because a different thread potentially spinning on the spinlock for up to 120 seconds is not good.\n\nThere is no other thread. If we are in the middle of send-command-receive-response sequence, no other thread can/should be doing anything with this vTPM and this vq, so that thread would have to wait for those 120s anyways. But you are right, not on a spinlock of course :)\n\n\u003e virtio callback runs without holding tpm_mutex. Also the virtio callback cannot acquire tpm_mutex because it runs inside an interrupt and cannot sleep.\n\n...\n\n\u003e This would work for tracking buffer ownership but does not resolve the race condition involving access to vq.\n\nDo we need any access to vq from vtpm_virtio_complete(), though? As I noted above/below, we can probably strip it down to \"complete_all(\u0026dev-\u003ekicked_back);\" and keep all the actual processing inside _op_recv(). If we manage to do that, then we don\u0027t need a vq_lock, right?",
+      "parentUuid": "963dcd1d_101cc282",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 341,
+        "endChar": 26
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9925bf85_4884b012",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -207,6 +255,30 @@
       "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c9c515_8d093b21",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T20:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9925bf85_4884b012",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 45
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "fdb45b9c_0975e809",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T20:17:08Z",
+      "side": 1,
+      "message": "Oh, if we don\u0027t properly support it yet, let\u0027s limit ourselves to the supported path in this version of the driver.",
+      "parentUuid": "1378d366_4d93bf4e",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 15
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ceca39f_ef110515",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -292,6 +388,30 @@
       "side": 1,
       "message": "Yes I believe it is irrecoverable. We gave the host a buffer and it claims to have written *outside* of that buffer, clobbering god-knows-what. Something is very wrong with the hypervisor. If anything, maybe this should panic the kernel because we need to assume that kernel data structures are corrupted.\n\nBy treating this as irrecoverable, we avoid giving the hypervisor\u0027s TPM implementation more opportunities to write outside of the intended memory and make things even worse.",
       "parentUuid": "0ceca39f_ef110515",
+      "range": {
+        "startLine": 522,
+        "startChar": 3,
+        "endLine": 522,
+        "endChar": 45
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf54ae0b_531a976c",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T20:17:08Z",
+      "side": 1,
+      "message": "Ok, I can live with that for the 1st version. Though I prefer my drivers to be resilient to give a chance to recover (or at least debug the issue) if it happens once. Fail fast works great for testing, but not for the devices deployed in the field.",
+      "parentUuid": "f4446947_c9922190",
       "range": {
         "startLine": 522,
         "startChar": 3,
