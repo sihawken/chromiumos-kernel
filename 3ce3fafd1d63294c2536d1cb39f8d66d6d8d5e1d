@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f3724e1c_0c11c42b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-14T00:19:26Z",
+      "side": 1,
+      "message": "The \"fromupstream\" script includes them.  ;-)",
+      "parentUuid": "e8156e59_642b0d5d",
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa9e978_727642dd",
         "filename": "arch/arm64/Kconfig",
         "patchSetId": 1
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Well, I assume this line needs to stay, since we aren\u0027t taking the \n\"select ARM64_MODULE_CMODEL_LARGE if MODULES\" change.",
       "parentUuid": "ffa9e978_727642dd",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 19
+      },
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798bece5_b6be78fb",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-14T00:19:26Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure that\u0027s not right.  With the change you\u0027ve picked here, we need to be able to enable the erratum (to get the right cflags) even if modules are not enabled.  Hence we need to remove MODULES, right?",
+      "parentUuid": "f10e5fd8_a23b14c1",
       "range": {
         "startLine": 429,
         "startChar": 1,
