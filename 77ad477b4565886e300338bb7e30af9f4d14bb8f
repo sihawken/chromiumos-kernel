@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecd294dd_00d63d71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T03:01:06Z",
+      "side": 1,
+      "message": "should be CHROMIUM: ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a8560c_a8e71797",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T03:01:06Z",
+      "side": 1,
+      "message": "doesn\u0027t actually depend, can land independently, the probe just won\u0027t get called",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47e1617_468ce604",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T03:01:06Z",
+      "side": 1,
+      "message": "should have Signed-By (commit -s)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef8c2dc_507d7fa3",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T03:01:06Z",
+      "side": 1,
+      "message": "we can probably grab once at the beginning, and release at the end of func.\n\ntwo _send\u0027s or two _recv\u0027s shouldn\u0027t be going in parallel anyways, no reason to be more granular with the lock. I suspect we already have a lock that prevents such parallel execution though (tpm_mutex), so we may not need it at all. but if we do, just grab at the top, and release in \"out:\" section.\n\nand we probably don\u0027t have to synchronize with completion - we can just complete_all() there, and reset \u0027bool buffers_on_host_side\u0027 back to 0 from _op_recv, after successful vtpm_wait_for_buffer().\n\nwdyt?",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 341,
+        "endChar": 26
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54ec065_0efb7c3e",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T03:01:06Z",
+      "side": 1,
+      "message": "can we do a single virtqueue_add_sgs() for both sg_outbuf and sg_inbuf? and further simplify the logic?\nam I right that if we have a single token for virtqueue_add_sgs, then the host will just need to post it once as a used buffer to indicate that both in and out parts are used, and provide a single bytes_received? \n\nI\u0027m targeting form something like.\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n_op_send():\n\nstruct scatterlist *sgs[2] \u003d {\u0026sg_outbuf, \u0026sg_inbuf}; /* outbuf sg(s) must go first */\n\nif (dev-\u003ebuffer_on_host_side) {\n  virtqueue_kick(dev-\u003evq);\n  /* return error - this _op_send fails, but we kicked, and if they return buffers later, we will retry */\n  /* btw, what happens if we just continue with the same buffers after some looong timeout - if they couldn\u0027t return them back, they are probably dead, can we just use those memory regions again (with a little risk that they are still handling them)? */\n}\n\nsg_init_one(\u0026sg_outbuf, virtqueue_buf, len);\nsg_init_one(\u0026sg_inbuf, virtqueue_buf, TPM_BUFSIZE);\n\nreinit_completion(\u0026dev-\u003ekicked_back);\nret \u003d virtqueue_add_sgs(dev-\u003evq, \u0026sgs, 1, 1, virtqueue_buf, GFP_KERNEL);\n...\ndev-\u003ebuffer_on_host_side \u003d 1;\n\nif (!virtqueue_kick(dev-\u003evq)) {\n  /* return error */\n}\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nvtpm_virtio_complete():\n\ncomplete_all(\u0026dev-\u003ekicked_back);\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n_op_recv():\n\n/* don\u0027t retry kicking, it probably won\u0027t work if didn\u0027t work just before, in _op_send */\n\nif (wait_for_completion_killable_timeout(\u0026dev-\u003ekicked_back, ...) \u003c\u003d 0) {\n   /* process errors */\n}\nif (virtqueue_get_buf(vq, \u0026dev-\u003ebytes_readable) !\u003d virtqueue_buf) {\n  /* return error */\n}\ndev-\u003ebuffer_on_host_side \u003d 0;",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 15
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ceca39f_ef110515",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-14T03:01:06Z",
+      "side": 1,
+      "message": "is it irrecoverable, though? We shall obviously ignore this response since something apparently went wrong (and just setting dev-\u003ebytes_readable to 0 may be enough for that, or filling the buffer with some standard 10-byte error response and setting dev-\u003ebytes_readable accordingly can be done).\nbut, I think, if they give back the right buffer, we shouldn\u0027t prevent from attempting to send further commands through the driver. a repeated or a different command may work just fine later.",
+      "range": {
+        "startLine": 522,
+        "startChar": 3,
+        "endLine": 522,
+        "endChar": 45
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
