@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "e11a2edf_363b2973",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "unused, please remove",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4326c79e_58e965cc",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "state? status?",
+      "range": {
+        "startLine": 146,
+        "startChar": 17,
+        "endLine": 146,
+        "endChar": 23
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be373d1e_b67bb3ad",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "Generally, don\u0027t use CamelCase in the kernel for variable names.\n\nSee https://www.kernel.org/doc/html/v4.10/process/coding-style.html 4) Naming.\n\nIn this case, use aud_sel",
+      "range": {
+        "startLine": 157,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 20
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fe0f95a_e37dcbe6",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
@@ -42,6 +105,108 @@
         "endLine": 237,
         "endChar": 27
       },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b98c30a2_3773cb59",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "What\u0027s the point of this variable, if it\u0027s constant? Just use I2SINPUTFMT below, instead of it6505-\u003eI2SInputFmt.\n\nSame for most others.",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df884c10_dbacf74c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "second check isn\u0027t really necessary IMHO",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "432e5ee5_a304fa9d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "empty line after declaration",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e61366b_06610bd2",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "single empty line",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ecb12e7_10ab1e14",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "same, too many empty lines",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "131247a5_cc442502",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "drm_edid_is_valid?",
       "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

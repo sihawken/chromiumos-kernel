@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1afa91a9_2314d579",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "No space at the end of the lines",
+      "revId": "e08c626f518dbb9dbada03d588c521d8071e953f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a21fc9db_0269d704",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "Drop this, and maybe move to a separate debug patch.",
+      "revId": "e08c626f518dbb9dbada03d588c521d8071e953f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c73247a_84a0fd2d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:49:55Z",
+      "side": 1,
+      "message": "I recommend splitting this to another patch as well (i.e. only support a single orientation in first patch.",
+      "revId": "e08c626f518dbb9dbada03d588c521d8071e953f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
