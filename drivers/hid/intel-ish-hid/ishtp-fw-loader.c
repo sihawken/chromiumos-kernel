@@ -67,6 +67,8 @@ static const guid_t loader_ishtp_guid =
 
 #define FILENAME_SIZE				255
 
+#define to_ishtp_cl_device(d) container_of(d, struct ishtp_cl_device, dev)
+
 /**
  * struct loader_msg_hdr - Command header for ISH Loader commands.
  * @command:		One of the LOADER_CMD* commands. Bit 7 is the response.
@@ -143,17 +145,68 @@ struct loader_start {
 	struct loader_msg_hdr hdr;
 };
 
+/**
+ * struct ishtp_cl_data - Encapsulate per ISH TP Client
+ * @init_done:		Init process completed successfully
+ * @flag_xfer_query	LOADER_CMD_XFER_QUERY completed successfully
+ * @flag_xfer_frag	LOADER_CMD_XFER_FRAGMENT completed successfully
+ * @flag_start		LOADER_CMD_START command completed successfully
+ * @suspended:		System is under suspend state or in progress
+ * @cmd_resp_wait:	Wait queue for Host FW loading, where the
+ *			client send message to ISH FW and wait for response
+ * @work_ishtp_reset:	Work queue reset handling
+ * @work_fw_load:	Work queue for host FW loading
+ * @bad_recv_cnt:	Running count of packets received with error
+ *
+ * This structure is used to store data per client
+ */
+struct ishtp_cl_data {
+	struct ishtp_cl *loader_ishtp_cl;
+	struct ishtp_cl_device *cl_device;
+
+	/* completion flags */
+	bool init_done;
+	bool flag_xfer_query;
+	bool flag_xfer_frag;
+	bool flag_start;
+	bool suspended;
+
+	/* FW image filename */
+	bool filename_set_flag;
+	char filename[FILENAME_SIZE];
+
+	/* FW loader properties */
+	struct ish_fw_version ish_fw_version;
+	u8 protocol_version;
+	union loader_version ldr_version;
+	struct loader_capability ldr_capability;
+
+	/* Wait queue for ISHFW message event */
+	wait_queue_head_t cmd_resp_wait;
+
+	struct work_struct work_ishtp_reset;
+	struct work_struct work_fw_load;
+
+	/* Statistics */
+	unsigned int bad_recv_cnt;
+};
+
+static int load_fw_from_host(struct ishtp_cl_data *client_data);
+
 #if MY_ISH_DEBUG_FS
 // Globals
 static u32 ish_load_fw_flag = 0;
 struct dentry *ish_dbg_fs_dir;
 struct ishtp_cl_data *loader_cl_data;
 
-static int load_fw_from_host(struct ishtp_cl_data *client_data);
+static bool get_firmware_variant(struct ishtp_cl_data *client_data);
 
 static void ish_load_fw_from_host_dbgfs(void)
 {
 	struct ishtp_cl_data *client_data = loader_cl_data;
+
+	client_data->filename_set_flag = get_firmware_variant(client_data);
+
 	load_fw_from_host(client_data);
 }
 
@@ -232,47 +285,90 @@ err:
 //RSK: end of debugfs
 #endif
 
-/**
- * struct ishtp_cl_data - Encapsulate per ISH TP Client
- * @init_done:		Init process completed successfully
- * @flag_xfer_query	LOADER_CMD_XFER_QUERY completed successfully
- * @flag_xfer_frag	LOADER_CMD_XFER_FRAGMENT completed successfully
- * @flag_start		LOADER_CMD_START command completed successfully
- * @suspended:		System is under suspend state or in progress
- * @cmd_resp_wait:	Wait queue for Host FW loading, where the
- *			client send message to ISH FW and wait for response
- * @work_ishtp_reset:	Work queue reset handling
- * @work_fw_load:	Work queue for host FW loading
- * @bad_recv_cnt:	Running count of packets received with error
- *
- * This structure is used to store data per client
+/*
+ * Implement ish_fw_filename and ish_fw_load sysfs interfaces to allow for
+ * userspace to kick the host FW loading
  */
-struct ishtp_cl_data {
-	struct ishtp_cl *loader_ishtp_cl;
-	struct ishtp_cl_device *cl_device;
 
-	/* completion flags */
-	bool init_done;
-	bool flag_xfer_query;
-	bool flag_xfer_frag;
-	bool flag_start;
-	bool suspended;
+static bool ish_fw_load_from_user = false;
 
-	/* FW loader properties */
-	struct ish_fw_version ish_fw_version;
-	u8 protocol_version;
-	union loader_version ldr_version;
-	struct loader_capability ldr_capability;
+static ssize_t fw_filename_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	size_t count;
+	char *filename;
+	struct ishtp_cl_data *client_data;
+	struct ishtp_cl_device *cl_device = to_ishtp_cl_device(dev);
+	struct ishtp_cl	*loader_ishtp_cl = ishtp_get_drvdata(cl_device);
 
-	/* Wait queue for ISHFW message event */
-	wait_queue_head_t cmd_resp_wait;
+	client_data = loader_ishtp_cl->client_data;
+	filename = client_data->filename;
 
-	struct work_struct work_ishtp_reset;
-	struct work_struct work_fw_load;
+	if (client_data->filename_set_flag)
+		count = snprintf(buf, PAGE_SIZE, "%s\n", filename);
+	else
+		count = snprintf(buf, PAGE_SIZE, "filename not set\n");
 
-	/* Statistics */
-	unsigned int bad_recv_cnt;
-};
+	return count;
+}
+
+static ssize_t fw_filename_store(struct device *dev,
+				 struct device_attribute *attr,
+				 const char *buf, size_t count)
+{
+	char *filename;
+	struct ishtp_cl_data *client_data;
+	struct ishtp_cl_device *cl_device = to_ishtp_cl_device(dev);
+	struct ishtp_cl	*loader_ishtp_cl = ishtp_get_drvdata(cl_device);
+
+	client_data = loader_ishtp_cl->client_data;
+	filename = client_data->filename;
+
+	/* Filename may be set on a previous call, Rewrite it */
+	strncpy(filename, buf, count);
+
+	if (filename[count - 1] == '\n')
+		filename[count - 1] = '\0';
+
+	client_data->filename_set_flag = true;
+
+	return count;
+}
+
+static ssize_t fw_load_show(struct device *dev,
+			    struct device_attribute *attr, char *buf)
+{
+	return 0;
+}
+
+static ssize_t fw_load_store(struct device *dev,
+			     struct device_attribute *attr,
+			     const char *buf, size_t count)
+{
+	char *filename;
+	char command[80];
+	struct ishtp_cl_data *client_data;
+	struct ishtp_cl_device *cl_device = to_ishtp_cl_device(dev);
+	struct ishtp_cl	*loader_ishtp_cl = ishtp_get_drvdata(cl_device);
+
+	client_data = loader_ishtp_cl->client_data;
+	filename = client_data->filename;
+
+	strncpy(command, buf, count);
+	if (command[count - 1] == '\n') {
+		command[count - 1] = '\0';
+	}
+
+	if (!strncmp(command, "start", count))
+		load_fw_from_host(client_data);
+
+	return count;
+}
+
+static DEVICE_ATTR(ish_fw_filename, S_IWUSR | S_IRUGO,
+		   fw_filename_show, fw_filename_store);
+static DEVICE_ATTR(ish_fw_load, S_IWUSR | S_IRUGO,
+		   fw_load_show, fw_load_store);
 
 /**
  * get_firmware_variant() - Determines the firmware to be loaded for
@@ -285,13 +381,13 @@ struct ishtp_cl_data {
  * Returns false if the firmware-name device property is
  * unavailable
  */
-static bool get_firmware_variant(struct ishtp_cl_data *client_data,
-				 char *filename)
+static bool get_firmware_variant(struct ishtp_cl_data *client_data)
 {
 //TODO: RSK: Use platform name from smbios for now
 #if 0
 	int rv;
 	const char *val;
+	char *filename = client_data->filename;
 
 	struct ishtp_cl_device *cl_device = client_data->cl_device;
 	struct device *dev = cl_device->ishtp_dev->devc;
@@ -304,6 +400,7 @@ static bool get_firmware_variant(struct ishtp_cl_data *client_data,
 	}
 	snprintf(filename, FILENAME_SIZE, "intel/%s", val);
 #else
+	char *filename = client_data->filename;
 	const char *ish_ip = NULL, *board_name = NULL, *board_version = NULL;
 	struct ishtp_cl_device *cl_device = client_data->cl_device;
 	unsigned short pci_devid = cl_device->ishtp_dev->pdev->device;
@@ -729,7 +826,7 @@ static int load_fw_from_host(struct ishtp_cl_data *client_data)
 	int rv;
 	size_t fw_size;
 	const struct firmware *fw = NULL;
-	char filename[FILENAME_SIZE];
+	char *filename = client_data->filename;
 
 	struct loader_start ldr_start;
 	struct loader_xfer_query ldr_xfer_query;
@@ -743,23 +840,7 @@ static int load_fw_from_host(struct ishtp_cl_data *client_data)
 		goto end_error;
 	}
 
-	/*
-	 * Traditionally, ISH is used to offload sensor data processing.
-	 * However new platforms are being designed with a variety of
-	 * ISH offload use-cases (beyond sensing).
-	 *
-	 * ISH FW will be custom built for these platforms by OEMs & ODMs.
-	 *
-	 * In this context, the ISH FW image filename to be loaded is
-	 * determined by the platform variant. We use the firmware-name
-	 * device property reported by the platform firmware to determine
-	 * the ISH firmware variant to be loaded.
-	 *
-	 * Filename format  : ish_fw_<uuid>.bin
-	 * Filename example : ish_fw_2cdda608-8dd1-4be3-a233-9f2692aa99cf.bin
-	 */
-	rv = get_firmware_variant(client_data, filename);
-	if (!rv) {
+	if (!client_data->filename_set_flag) {
 		rv = -EINVAL;
 		goto end_error;
 	}
@@ -892,13 +973,20 @@ end_error:
 	return rv;
 }
 
+static int load_fw_from_host_at_boot(struct ishtp_cl_data *client_data)
+{
+	client_data->filename_set_flag = get_firmware_variant(client_data);
+
+	return load_fw_from_host(client_data);
+}
+
 static void load_fw_from_host_handler(struct work_struct *work)
 {
 	struct ishtp_cl_data *client_data;
 
 	client_data = container_of(work, struct ishtp_cl_data,
 				   work_fw_load);
-	load_fw_from_host(client_data);
+	load_fw_from_host_at_boot(client_data);
 }
 
 /**
@@ -1069,6 +1157,27 @@ static int loader_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 	}
 	ishtp_get_device(cl_device);
 
+	client_data->filename_set_flag = false;
+
+	/* Register sysfs for loading ISH FW from usespace */
+	if (ish_fw_load_from_user) {
+		rv = device_create_file(&client_data->cl_device->dev,
+				   &dev_attr_ish_fw_filename);
+		if (rv) {
+			dev_err(&client_data->cl_device->dev,
+				"Fail to register ish_fw_filename sysfs\n");
+			//TODO goto
+			return rv;
+		}
+		rv = device_create_file(&client_data->cl_device->dev,
+				   &dev_attr_ish_fw_load);
+		if (rv) {
+			dev_err(&client_data->cl_device->dev,
+				"Fail to register ish_fw_load sysfs\n");
+			//TODO goto
+			return rv;
+		}
+	} else {
 	/* ISH firmware loading from host */
 #if MY_ISH_DEBUG_FS
 	//TODO: RSK: (3) Call via debugfs
@@ -1077,8 +1186,9 @@ static int loader_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 	if (rv < 0)
 		return rv;
 #else
-	schedule_work(&client_data->work_fw_load);
+		schedule_work(&client_data->work_fw_load);
 #endif
+	}
 
 	return 0;
 }
@@ -1125,8 +1235,6 @@ static int loader_ishtp_cl_reset(struct ishtp_cl_device *cl_device)
 
 	return 0;
 }
-
-#define to_ishtp_cl_device(d) container_of(d, struct ishtp_cl_device, dev)
 
 /**
  * loader_ishtp_cl_suspend() - ISHTP client driver suspend
@@ -1196,6 +1304,9 @@ static void __exit ish_loader_exit(void)
 
 late_initcall(ish_loader_init);
 module_exit(ish_loader_exit);
+
+module_param(ish_fw_load_from_user, bool, S_IRUGO);
+MODULE_PARM_DESC(accel, "1= ISH firwmare is load via sysfs");
 
 MODULE_DESCRIPTION("ISH ISHTP Host FW Loader Client Driver");
 MODULE_AUTHOR("Rushikesh S Kadam <rushikesh.s.kadam@intel.com>");
