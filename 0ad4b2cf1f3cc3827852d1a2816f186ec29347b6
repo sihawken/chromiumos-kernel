@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7fe0f95a_e37dcbe6",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-14T08:38:10Z",
+      "side": 1,
+      "message": "We might be able to use extcon-usbc-cros-ec instead.",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 31
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999ddd5d_60576913",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-14T08:38:10Z",
+      "side": 1,
+      "message": "sizeof(*msg) + max(insize, outsize)",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 27
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "955ebd9c_a56c3c30",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
