@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "15299fe4_f9a65da3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-14T04:29:47Z",
+      "side": 1,
+      "message": "What might happen if we turn this macro on by default?",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20090b4b_2fb8fb57",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 14
