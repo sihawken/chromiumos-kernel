@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "955ebd9c_a56c3c30",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-14T07:57:42Z",
+      "side": 1,
+      "message": "pedidbuff \u003d krealloc(pedidbuff, total_size, GFP_KERNEL);",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
