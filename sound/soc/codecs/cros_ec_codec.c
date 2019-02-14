@@ -17,6 +17,8 @@
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
 #include <sound/tlv.h>
+#include <linux/debugfs.h>
+#include <linux/io.h>
 
 #define DRV_NAME "cros-ec-codec"
 
@@ -32,6 +34,15 @@ struct cros_ec_codec_data {
 	struct cros_ec_device *ec_device;
 	struct snd_soc_component *component;
 	unsigned int max_dmic_gain;
+
+	struct dentry *debug_entry;
+	struct notifier_block notifier;
+
+	uintptr_t ec_shm_addr;
+	uint32_t ec_shm_len;
+
+	u8 *audio_shm_p;
+	u8 *lang_shm_p;
 };
 
 static const DECLARE_TLV_DB_SCALE(ec_mic_gain_tlv, 0, 100, 0);
@@ -394,6 +405,267 @@ static const struct snd_soc_component_driver cros_ec_component_driver = {
 	.num_dapm_routes	= ARRAY_SIZE(cros_ec_codec_dapm_routes),
 };
 
+static u8 buf[32768];
+
+static int send_wov_host_command(struct cros_ec_device *ec_dev, int subcmd,
+				 u8 *out, u8 *in, size_t insize)
+{
+	struct cros_ec_command *msg = (struct cros_ec_command *)buf;
+	struct ec_param_ec_codec_wov *param =
+		(struct ec_param_ec_codec_wov *)msg->data;
+	int ret;
+
+	msg->version = 0;
+	msg->command = EC_CMD_EC_CODEC_WOV;
+	msg->outsize = sizeof(*param);
+	msg->insize = insize;
+
+	if (out)
+		memcpy(msg->data, out, sizeof(*param));
+	param->cmd = subcmd;
+
+	ret = cros_ec_cmd_xfer_status(ec_dev, msg);
+	if (ret < 0)
+		goto leave;
+
+	if (insize)
+		memcpy(in, msg->data, insize);
+
+leave:
+	return ret;
+}
+
+static void handle_get_capabilities(struct cros_ec_codec_data *codec_data)
+{
+	struct ec_response_ec_codec_wov_get_capabilities r;
+
+	printk(KERN_ERR "TB: %s\n", __func__);
+
+	if (send_wov_host_command(codec_data->ec_device,
+				  EC_CODEC_WOV_GET_CAPABILITIES,
+				  NULL, (u8 *)&r, sizeof(r)) < 0) {
+		printk(KERN_ERR "TB: failed to send_wov_host_command\n");
+		return;
+	}
+
+	printk(KERN_ERR "Capabilities:\n");
+	if (r.capabilities & BIT(EC_CODEC_WOV_CAP_AUDIO_SHM))
+		printk(KERN_ERR "TB: EC_CODEC_WOV_CAP_AUDIO_SHM\n");
+	if (r.capabilities & BIT(EC_CODEC_WOV_CAP_LANG_SHM))
+		printk(KERN_ERR "TB: EC_CODEC_WOV_CAP_LANG_SHM\n");
+}
+
+static void *map_shm(struct cros_ec_codec_data *codec_data, uint8_t shm_id)
+{
+	struct ec_param_ec_codec_wov p;
+	struct ec_response_ec_codec_wov_get_shm_addr r;
+	uint64_t addr;
+
+	p.get_shm_addr_param.shm_id = shm_id;
+
+	if (send_wov_host_command(codec_data->ec_device,
+				  EC_CODEC_WOV_GET_SHM_ADDR,
+				  (u8 *)&p, (u8 *)&r, sizeof(r)) < 0) {
+		printk(KERN_ERR "TB: failed to send_wov_host_command\n");
+		return NULL;
+	}
+
+	printk(KERN_ERR "TB: phys_addr=%16x, len=%d\n", r.phys_addr, r.len);
+
+	switch (r.type) {
+	case EC_CODEC_WOV_SHM_TYPE_SYSTEM_RAM:
+		addr = r.phys_addr;
+		break;
+	case EC_CODEC_WOV_SHM_TYPE_EC_RAM:
+		addr = r.phys_addr + codec_data->ec_shm_addr;
+		break;
+	default:
+		return NULL;
+	}
+
+	return devm_ioremap_nocache(codec_data->dev, addr, r.len);
+}
+
+static void handle_set_lang_shm(struct cros_ec_codec_data *codec_data)
+{
+	struct ec_param_ec_codec_wov p;
+
+	printk(KERN_ERR "TB: %s\n", __func__);
+
+	if (!codec_data->lang_shm_p) {
+		codec_data->lang_shm_p =
+			map_shm(codec_data, EC_CODEC_WOV_SHM_ID_LANG);
+		if (!codec_data->lang_shm_p) {
+			printk(KERN_ERR "TB: failed to map_shm\n");
+			return;
+		}
+	}
+
+	strcpy(codec_data->lang_shm_p, "Helo~");
+
+	strcpy(p.set_lang_shm_param.name, "~Dummy");
+
+	if (send_wov_host_command(codec_data->ec_device,
+				  EC_CODEC_WOV_SET_LANG_SHM,
+				  (u8 *)&p, NULL, 0) < 0) {
+		printk(KERN_ERR "TB: failed to send_wov_host_command\n");
+		return;
+	}
+}
+
+static void handle_set_lang(struct cros_ec_codec_data *codec_data)
+{
+	struct ec_param_ec_codec_wov p;
+	struct ec_param_ec_codec_wov_set_lang *pp = &p.set_lang_param;
+
+	printk(KERN_ERR "TB: %s\n", __func__);
+
+	strncpy(pp->name, "++Dummy--", ARRAY_SIZE(pp->name));
+	strncpy(pp->buf, "@@DeadBeef@@", ARRAY_SIZE(pp->buf));
+	pp->total_len = strnlen(pp->buf, 100);
+	pp->offset = 0;
+	pp->len = strnlen(pp->buf, 100);
+	if (send_wov_host_command(codec_data->ec_device,
+				  EC_CODEC_WOV_SET_LANG,
+				  (u8 *)&p, NULL, 0) < 0) {
+		printk(KERN_ERR "TB: failed to send_wov_host_command\n");
+		return;
+	}
+}
+
+static void handle_get_lang(struct cros_ec_codec_data *codec_data)
+{
+	struct ec_response_ec_codec_wov_get_lang r;
+
+	printk(KERN_ERR "TB: %s\n", __func__);
+
+	if (send_wov_host_command(codec_data->ec_device,
+				  EC_CODEC_WOV_GET_LANG,
+				  NULL, (u8 *)&r, sizeof(r)) < 0) {
+		printk(KERN_ERR "TB: failed to send_wov_host_command\n");
+		return;
+	}
+
+	printk(KERN_ERR "TB: %s\n", r.name);
+}
+
+static void handle_read_audio_shm(struct cros_ec_codec_data *codec_data)
+{
+	struct ec_param_ec_codec_wov p;
+	struct ec_response_ec_codec_wov_read_audio_shm r;
+	int i;
+
+	printk(KERN_ERR "TB: %s\n", __func__);
+
+	if (!codec_data->audio_shm_p) {
+		codec_data->audio_shm_p = map_shm(codec_data,
+						  EC_CODEC_WOV_SHM_ID_AUDIO);
+		if (!codec_data->audio_shm_p) {
+			printk(KERN_ERR "TB: failed to map_shm\n");
+			return;
+		}
+	}
+
+	if (send_wov_host_command(codec_data->ec_device,
+				  EC_CODEC_WOV_READ_AUDIO_SHM,
+				  (u8 *)&p, (u8 *)&r, sizeof(r)) < 0) {
+		printk(KERN_ERR "TB: failed to send_wov_host_command\n");
+		return;
+	}
+
+	printk(KERN_ERR "TB: audio data (SHM):\n");
+	for (i = 0; i < r.len; ++i)
+		printk(KERN_ERR "TB: [%c]\n",
+				codec_data->audio_shm_p[r.offset + i]);
+}
+
+static void handle_read_audio(struct cros_ec_codec_data *codec_data)
+{
+	struct ec_response_ec_codec_wov_read_audio r;
+	int i;
+
+	printk(KERN_ERR "TB: %s\n", __func__);
+
+	if (send_wov_host_command(codec_data->ec_device,
+				  EC_CODEC_WOV_READ_AUDIO,
+				  NULL, (u8 *)&r, sizeof(r)) < 0) {
+		printk(KERN_ERR "TB: failed to send_wov_host_command\n");
+		return;
+	}
+
+	printk(KERN_ERR "TB: audio data:\n");
+	for (i = 0; i < r.len; ++i)
+		printk(KERN_ERR "TB: [%c]\n", r.buf[i]);
+}
+
+static int ec_codec_debug_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+
+	return nonseekable_open(inode, file);
+}
+
+static ssize_t ec_codec_debug_write(struct file *file,
+				    const char __user *userbuf,
+				    size_t count, loff_t *ppos)
+{
+	char buf[128];
+	size_t len, i;
+	struct cros_ec_codec_data *codec_data = file->private_data;
+	struct {
+		char *cmd;
+		void (*handle)(struct cros_ec_codec_data *);
+	} cmds[] = {
+		{ "get_capabilities", handle_get_capabilities },
+		{ "set_lang_shm", handle_set_lang_shm },
+		{ "set_lang", handle_set_lang },
+		{ "get_lang", handle_get_lang },
+		{ "read_audio_shm", handle_read_audio_shm },
+		{ "read_audio", handle_read_audio },
+		{ NULL, NULL }
+	};
+
+	len = min(count, ARRAY_SIZE(buf) - 1);
+	if (copy_from_user(buf, userbuf, len))
+		return -EFAULT;
+
+	buf[len] = 0;
+	if (buf[len - 1] == '\n')
+		buf[len - 1] = 0;
+
+	printk(KERN_ERR "TB: %s: receive cmd [%s]\n", __func__, buf);
+
+	for (i = 0; cmds[i].cmd; ++i) {
+		if (strcmp(cmds[i].cmd, buf) == 0) {
+			cmds[i].handle(codec_data);
+			break;
+		}
+	}
+
+	return count;
+}
+
+static const struct file_operations ec_codec_debug_fops = {
+	.open = ec_codec_debug_open,
+	.write = ec_codec_debug_write,
+};
+
+static int cros_ec_codec_host_event(struct notifier_block *nb,
+				    unsigned long queued_during_suspend,
+				    void *_notify)
+{
+	struct cros_ec_codec_data *codec_data;
+	u32 host_event;
+
+	codec_data = container_of(nb, struct cros_ec_codec_data, notifier);
+	host_event = cros_ec_get_host_event(codec_data->ec_device);
+	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_WOV)) {
+		return NOTIFY_OK;
+	} else {
+		return NOTIFY_DONE;
+	}
+}
+
 /*
  * Platform device and platform driver fro cros-ec-codec.
  */
@@ -402,6 +674,8 @@ static int cros_ec_codec_platform_probe(struct platform_device *pd)
 	struct device *dev = &pd->dev;
 	struct cros_ec_device *ec_device = dev_get_drvdata(pd->dev.parent);
 	struct cros_ec_codec_data *codec_data;
+	uint32_t val[2];
+	int ret;
 
 	codec_data = devm_kzalloc(dev, sizeof(struct cros_ec_codec_data),
 				  GFP_KERNEL);
@@ -410,11 +684,37 @@ static int cros_ec_codec_platform_probe(struct platform_device *pd)
 
 	codec_data->dev = dev;
 	codec_data->ec_device = ec_device;
+	codec_data->debug_entry = debugfs_create_file("ec_codec", 0644, NULL,
+						      codec_data,
+						      &ec_codec_debug_fops);
+	if (!codec_data->debug_entry)
+		return -ENOMEM;
+
+	codec_data->notifier.notifier_call = cros_ec_codec_host_event;
+	ret = blocking_notifier_chain_register(&ec_device->event_notifier,
+					       &codec_data->notifier);
+	if (ret) {
+		dev_err(dev, "failed to register notifier\n");
+		return ret;
+	}
+
+	if (device_property_read_u32_array(dev, "ec-shm", val, 2) == 0) {
+		codec_data->ec_shm_addr = (uintptr_t)val[0];
+		codec_data->ec_shm_len = val[1];
+	}
 
 	platform_set_drvdata(pd, codec_data);
 
 	return snd_soc_register_component(dev, &cros_ec_component_driver,
 					  cros_ec_dai, ARRAY_SIZE(cros_ec_dai));
+}
+
+static int cros_ec_codec_platform_remove(struct platform_device *pd)
+{
+	struct cros_ec_codec_data *codec_data = platform_get_drvdata(pd);
+
+	debugfs_remove(codec_data->debug_entry);
+	return 0;
 }
 
 #ifdef CONFIG_OF
@@ -428,9 +728,12 @@ MODULE_DEVICE_TABLE(of, cros_ec_codec_of_match);
 static struct platform_driver cros_ec_codec_platform_driver = {
 	.driver = {
 		.name = DRV_NAME,
+#ifdef CONFIG_OF
 		.of_match_table = of_match_ptr(cros_ec_codec_of_match),
+#endif
 	},
 	.probe = cros_ec_codec_platform_probe,
+	.remove = cros_ec_codec_platform_remove,
 };
 
 module_platform_driver(cros_ec_codec_platform_driver);
