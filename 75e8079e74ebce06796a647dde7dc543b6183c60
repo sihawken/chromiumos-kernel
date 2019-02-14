@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f57c91d_ba320089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-02-14T19:46:15Z",
+      "side": 1,
+      "message": "Not really. The return value is also different.\n\nFor this to have a chance to be accepted upstream, I would suggest to retain the original semantics (return a pointer to the generated string). I would also suggest to fold the old function into the new one, ie have kvasprintf() call kvanprintf() with an \"ignore me\" maximum length. It also might make sense to name the new functions kasnprintf() and kvasnprintf().",
+      "revId": "75e8079e74ebce06796a647dde7dc543b6183c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
