@@ -71,6 +71,75 @@
     },
     {
       "key": {
+        "uuid": "52e458f8_04e5fa19",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T19:36:46Z",
+      "side": 1,
+      "message": "\u003e We could also go and do virtqueue_add_outbuf() directly on caller_buf to avoid memcpy() in _send, and virtqueue_add_inbuf() on response buf in _recv. And then, yes, we\u0027d have to carefully manage those buffers, and may lose them to the host side, if it never indicates that it\u0027s done.\n\nThe problem is we don\u0027t manage those buffers -- the caller does. If something times out and our send/recv returns, the caller will destroy their buffer while the hypervisor continues reading (use after free) or writing (memory corruption).",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d89bd3_46dcdc4a",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T19:36:46Z",
+      "side": 1,
+      "message": "Should be virtqueue_kick_prepare.",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d0a73e_1189e46e",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T19:36:46Z",
+      "side": 1,
+      "message": "Should say \"acquired\".",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 10
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ef8c2dc_507d7fa3",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -87,6 +156,53 @@
         "startChar": 1,
         "endLine": 341,
         "endChar": 26
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "963dcd1d_101cc282",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T19:36:46Z",
+      "side": 1,
+      "message": "This is a spin lock not a mutex, so there are more constraints on where it can be held. I think it needs to be as granular as I have it.\n\n\u003e we can probably grab once at the beginning, and release at the end of func.\n\u003e\n\u003e two _send\u0027s or two _recv\u0027s shouldn\u0027t be going in parallel anyways, no reason to be more granular with the lock.\n\nThe lock cannot be held while calling vtpm_kick_if_needed above or virtqueue_notify below because those can reenter into the virtqueue callback, which is a deadlock. I observed this deadlock because I originally failed to separate our virtqueue_kick into virtqueue_kick_prepare / virtqueue_notify.\n\nIt also cannot be held while calling vtpm_wait_for_buffer because a different thread potentially spinning on the spinlock for up to 120 seconds is not good.\n\n\u003e I suspect we already have a lock that prevents such parallel execution though (tpm_mutex), so we may not need it at all.\n\nCorrect, tpm_mutex protects against concurrent send and recv. But we need another lock because the virtio callback runs without holding tpm_mutex. Also the virtio callback cannot acquire tpm_mutex because it runs inside an interrupt and cannot sleep.\n\nThere needs to be some synchronization between virtio callback and send/recv because both access the vq_state field and the vq itself, which would be a data race if not synchronized. In particular, the virtio API disallows concurrent virtqueue_add_buf + virtqueue_get_buf so if we begin a recovery protocol after a timeout and the callback happens to arrive at the same time, that would be undefined behavior.\n\n\u003e and we probably don\u0027t have to synchronize with completion - we can just complete_all() there, and reset \u0027bool buffers_on_host_side\u0027 back to 0 from _op_recv, after successful vtpm_wait_for_buffer().\n\nThis would work for tracking buffer ownership but does not resolve the race condition involving access to vq.",
+      "parentUuid": "5ef8c2dc_507d7fa3",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 341,
+        "endChar": 26
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9925bf85_4884b012",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T19:36:46Z",
+      "side": 1,
+      "message": "\u003e Btw, is it possible to map that buffer once on both sides, and just kick back and forth - we know what buffer to use, it\u0027s always the same one.\n\nI think it would be possible to kick without adding buffers. I would prefer not to take that approach because it breaks any debugging or logging infrastructure built up around virtio, such as a utility that can visualize content of buffers going back and forth. I don\u0027t think the savings in lines of code / nanoseconds is worth it.",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 45
       },
       "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -117,6 +233,30 @@
     },
     {
       "key": {
+        "uuid": "1378d366_4d93bf4e",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T19:36:46Z",
+      "side": 1,
+      "message": "I will experiment with a virtqueue_add_sgs passing two scatterlists. There may need to be some feature work in crosvm\u0027s virtio implementation to support it.",
+      "parentUuid": "e54ec065_0efb7c3e",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 15
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ceca39f_ef110515",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -128,6 +268,30 @@
       "writtenOn": "2019-02-14T03:01:06Z",
       "side": 1,
       "message": "is it irrecoverable, though? We shall obviously ignore this response since something apparently went wrong (and just setting dev-\u003ebytes_readable to 0 may be enough for that, or filling the buffer with some standard 10-byte error response and setting dev-\u003ebytes_readable accordingly can be done).\nbut, I think, if they give back the right buffer, we shouldn\u0027t prevent from attempting to send further commands through the driver. a repeated or a different command may work just fine later.",
+      "range": {
+        "startLine": 522,
+        "startChar": 3,
+        "endLine": 522,
+        "endChar": 45
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4446947_c9922190",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T19:36:46Z",
+      "side": 1,
+      "message": "Yes I believe it is irrecoverable. We gave the host a buffer and it claims to have written *outside* of that buffer, clobbering god-knows-what. Something is very wrong with the hypervisor. If anything, maybe this should panic the kernel because we need to assume that kernel data structures are corrupted.\n\nBy treating this as irrecoverable, we avoid giving the hypervisor\u0027s TPM implementation more opportunities to write outside of the intended memory and make things even worse.",
+      "parentUuid": "0ceca39f_ef110515",
       "range": {
         "startLine": 522,
         "startChar": 3,
