@@ -126,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "a1b62d62_663d50b1",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-14T00:22:15Z",
+      "side": 1,
+      "message": "yeah, I see what you mean.  They expanded the scope of this KConfig from just modules to \"link kernel \u0026 modules\" (and properly documented this below!).  SGTM!",
+      "parentUuid": "798bece5_b6be78fb",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 19
+      },
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd905cf0_76bead14",
         "filename": "arch/arm64/Makefile",
         "patchSetId": 1
