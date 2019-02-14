@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e8156e59_642b0d5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-14T00:09:13Z",
+      "side": 1,
+      "message": "In the past I\u0027ve been guided to not include them, instead preferring a summary like above.",
+      "parentUuid": "f1838bdd_0d258ca1",
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa9e978_727642dd",
         "filename": "arch/arm64/Kconfig",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "f10e5fd8_a23b14c1",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-14T00:09:13Z",
+      "side": 1,
+      "message": "Well, I assume this line needs to stay, since we aren\u0027t taking the \n\"select ARM64_MODULE_CMODEL_LARGE if MODULES\" change.",
+      "parentUuid": "ffa9e978_727642dd",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 19
+      },
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd905cf0_76bead14",
         "filename": "arch/arm64/Makefile",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2019-02-13T23:54:16Z",
       "side": 1,
       "message": "Did you confirm this warning wasn\u0027t printed?",
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0943af_ce0a42f0",
+        "filename": "arch/arm64/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-14T00:09:13Z",
+      "side": 1,
+      "message": "Yes, or rather I added my own warning to the \"else\" case, and I see it printed when building hana:\n\n\n \"ld supports --fix-cortex-a53-843419\"",
+      "parentUuid": "bd905cf0_76bead14",
       "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
