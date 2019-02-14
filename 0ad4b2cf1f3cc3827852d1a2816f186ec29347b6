@@ -250,6 +250,80 @@
       "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3015b172_26e2c926",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:54:56Z",
+      "side": 1,
+      "message": "Wait, what? Some SHA256 implementation? Why is this needed?",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3cc3ce_cf6d8c17",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:54:56Z",
+      "side": 1,
+      "message": "this function is 300 lines long. That\u0027s a good sign it should probably be split in chunks.",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef6d16c_8f4759d4",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2170,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:54:56Z",
+      "side": 1,
+      "message": "what does bit 0x4 bit?",
+      "range": {
+        "startLine": 2170,
+        "startChar": 15,
+        "endLine": 2170,
+        "endChar": 19
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a4cb21_d2848149",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-14T08:54:56Z",
+      "side": 1,
+      "message": "Can you please explain what this chunk is doing?",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
