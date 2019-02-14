@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7941a3c8_f188ed59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-02-14T00:34:35Z",
+      "side": 1,
+      "message": "Well, it took about 3 years to get it cleaned up and find a place where vapier@ was willing to let it land.  ...before that we always just used to pick it from gerrit...",
+      "parentUuid": "8d4f9d53_a08e7942",
+      "revId": "3ce3fafd1d63294c2536d1cb39f8d66d6d8d5e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa9e978_727642dd",
         "filename": "arch/arm64/Kconfig",
         "patchSetId": 1
