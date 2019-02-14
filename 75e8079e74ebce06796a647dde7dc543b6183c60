@@ -16,6 +16,24 @@
       "revId": "75e8079e74ebce06796a647dde7dc543b6183c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9c7c77_109711e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291807
+      },
+      "writtenOn": "2019-02-14T22:42:54Z",
+      "side": 1,
+      "message": "\"have kvasprintf() call kvanprintf()\" - That\u0027s already done.\n\nThe errno return value allows for differentiating between the failed-to-allocate case, and the refused-to-allocate case.\n\nI\u0027ve renamed them to anprintf() / vanprintf() for less association with kasprintf() / kvasprintf(), and removed any mention of the latter from the change description.  (I actually had the non-k names originally, and only added the k prefix when I discovered kasprintf() / kvasprintf().)\n\nThis could use ERR_PTR() to return the specific error in a pointer return value.  I find that a bit less friendly and readable to use, but if you think upstream would prefer it, I\u0027ll happily change it.  Though it still wouldn\u0027t be the same semantics as kasprintf() / kvasprintf() of course, which don\u0027t use ERR_PTR().\n\nFWIW it\u0027s kasprintf() / kvasprintf() that have unusual return value semantics.  Userspace asprintf() / vasprintf() return the number of bytes \"printed\" (i.e. not including trailing null), same as all the other *printf() functions in userspace or kernel.  I suppose that\u0027s why the kernel versions have the \"k\" prefix, unlike the rest of the kernel *printf() functions.",
+      "parentUuid": "3f57c91d_ba320089",
+      "revId": "75e8079e74ebce06796a647dde7dc543b6183c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
