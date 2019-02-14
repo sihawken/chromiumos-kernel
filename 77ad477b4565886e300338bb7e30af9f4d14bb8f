@@ -235,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "e0090e96_68080a57",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T20:55:30Z",
+      "side": 1,
+      "message": "\u003e There is no other thread. If we are in the middle of send-command-receive-response sequence, no other thread can/should be doing anything with this vTPM and this vq\n\nAs currently implemented, there could be another thread if a timeout occurred, right? Suppose we time out during a recv and then the caller tries to perform a send. If the send acquires vq_lock before calling wait_for_completion, the virtio callback from the previous recv may run and spin for up to 120 seconds until the wait_for_completion times out again. The second timeout will cause vq_lock to be released, at which point the virtio callback gets to acquire vq_lock and finally call virtqueue_get_buf and complete_all.\n\n\u003e Do we need any access to vq from vtpm_virtio_complete(), though? As I noted above/below, we can probably strip it down to \"complete_all(\u0026dev-\u003ekicked_back);\" and keep all the actual processing inside _op_recv(). If we manage to do that, then we don\u0027t need a vq_lock, right?\n\nGood call, I think this is correct. I will try following this to eliminate vq_lock.",
+      "parentUuid": "a3b4bc28_2f1806e8",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 341,
+        "endChar": 26
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9925bf85_4884b012",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -412,6 +436,30 @@
       "side": 1,
       "message": "Ok, I can live with that for the 1st version. Though I prefer my drivers to be resilient to give a chance to recover (or at least debug the issue) if it happens once. Fail fast works great for testing, but not for the devices deployed in the field.",
       "parentUuid": "f4446947_c9922190",
+      "range": {
+        "startLine": 522,
+        "startChar": 3,
+        "endLine": 522,
+        "endChar": 45
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934d5f19_2d101aae",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-14T20:55:30Z",
+      "side": 1,
+      "message": "\u003e Though I prefer my drivers to be resilient to give a chance to recover (or at least debug the issue) if it happens once.\n\nAh, I didn\u0027t consider how to debug the issue after it happens once. I would think that in an ordinary production deployment we would want to limit this failure mode to occur at most once (irrecoverable) but maybe support a debug configuration that logs but otherwise ignores the failure. Is there any precedent for this sort of thing?",
+      "parentUuid": "bf54ae0b_531a976c",
       "range": {
         "startLine": 522,
         "startChar": 3,
