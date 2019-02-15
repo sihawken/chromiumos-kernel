@@ -1,6 +1,7 @@
 #ifndef _LINUX_LOW_MEM_NOTIFY_H
 #define _LINUX_LOW_MEM_NOTIFY_H
 
+#include <linux/jiffies.h>
 #include <linux/mm.h>
 #include <linux/ratelimit.h>
 #include <linux/stddef.h>
@@ -9,10 +10,26 @@
 extern unsigned low_mem_margin_percent;
 extern unsigned long low_mem_minfree;
 void low_mem_notify(void);
+void low_mem_analyze_swap(unsigned long jiffies_now);
 extern const struct file_operations low_mem_notify_fops;
 extern bool low_mem_margin_enabled;
 extern unsigned int low_mem_ram_vs_swap_weight;
 extern struct ratelimit_state low_mem_logging_ratelimit;
+
+/* See mm/low-mem-notify.c for concurrency discussion. */
+
+/* If nonzero, perform swap rate analysis */
+extern unsigned long low_mem_swap_rate_threshold;
+/* Wait at least until this time to perform the next swap analysis. */
+extern unsigned long low_mem_swap_jiffies;
+/* The state of swapping at the last check. */
+extern bool low_mem_swap_heavy_pressure;
+
+#ifdef CONFIG_SYSFS
+extern void low_mem_threshold_notify(void);
+#else
+static inline void low_mem_threshold_notify(void) { }
+#endif
 
 /*
  * Compute available memory used by files that can be reclaimed quickly.
@@ -40,29 +57,41 @@ static inline unsigned long get_available_anon_mem(void)
 		global_page_state(NR_INACTIVE_ANON);
 }
 
-/*
- * Compute "available" memory, that is either free memory or memory that can be
- * reclaimed quickly, adjusted for the presence of swap.
+/* Compute "available" memory, a number that is loosely based on the amount of
+ * memory that either is free, or can be reclaimed quickly.  The number is
+ * adjusted up for the presence of free swap space, and down when swapping
+ * becomes too heavy.
  */
 static inline unsigned long get_available_mem_adj(void)
 {
-	/* free_mem is completely unallocated; clean file-backed memory
+	/* free_pages is completely unallocated; clean file-backed memory
 	 * (file_mem - dirty_mem) is easy to reclaim, except for the last
 	 * min_filelist_kbytes. totalreserve_pages is the reserve of pages that
 	 * are not available to user space.
 	 */
-	unsigned long raw_free_mem = global_page_state(NR_FREE_PAGES);
-	unsigned long free_mem = (raw_free_mem > totalreserve_pages) ?
-			raw_free_mem - totalreserve_pages : 0;
-	unsigned long available_mem = free_mem +
-			get_available_file_mem();
+	unsigned long raw_free_pages = global_page_state(NR_FREE_PAGES);
+	unsigned long free_pages = (raw_free_pages > totalreserve_pages) ?
+			raw_free_pages - totalreserve_pages : 0;
+	unsigned long easy_pages = free_pages + get_available_file_mem();
 	unsigned long swappable_pages = min_t(unsigned long,
 			get_nr_swap_pages(), get_available_anon_mem());
-	/*
-	 * The contribution of swap is reduced by a factor of
+	/* The contribution of swap is reduced by a factor of
 	 * low_mem_ram_vs_swap_weight.
 	 */
-	return available_mem + swappable_pages / low_mem_ram_vs_swap_weight;
+	unsigned long available_pages = easy_pages
+		+ swappable_pages / low_mem_ram_vs_swap_weight;
+
+	if (unlikely(low_mem_swap_heavy_pressure)) {
+		/* If swap pressure is high, ensure that available_pages is at
+		 * most just below the margin (after taking the MB rounding into
+		 * account).
+		 */
+		const unsigned long mb_in_pages = 1024 * 1024 / PAGE_SIZE;
+		unsigned long max_pages = low_mem_minfree - 2 * mb_in_pages;
+
+		available_pages = min(available_pages, max_pages);
+	}
+	return available_pages;
 }
 
 /*
@@ -71,11 +100,21 @@ static inline unsigned long get_available_mem_adj(void)
 static inline bool _is_low_mem_situation(void)
 {
 	static bool was_low_mem;	/* = false, as per style guide */
-	/* We declare a low-memory condition when a combination of RAM and swap
-	 * space is low.
+	bool is_low_mem;
+	unsigned long available_mem;
+
+	if (!low_mem_margin_enabled)
+		return false;
+
+	/* Periodically check if sustained swap rates are too high by calling
+	 * low_mem_analyze_swap.  This has a side effect on the available memory
+	 * computation in get_available_mem_adj().
 	 */
-	unsigned long available_mem = get_available_mem_adj();
-	bool is_low_mem = available_mem < low_mem_minfree;
+	if (unlikely(time_after(jiffies, low_mem_swap_jiffies)))
+		low_mem_analyze_swap(jiffies);
+	available_mem = get_available_mem_adj();
+
+	is_low_mem = available_mem < low_mem_minfree;
 
 	if (unlikely(is_low_mem && !was_low_mem) &&
 	    __ratelimit(&low_mem_logging_ratelimit)) {
@@ -86,7 +125,6 @@ static inline bool _is_low_mem_situation(void)
 			get_available_anon_mem() * PAGE_SIZE / 1024);
 	}
 	was_low_mem = is_low_mem;
-
 	return is_low_mem;
 }
 
