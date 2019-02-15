@@ -23,22 +23,123 @@
 
 
 #include <linux/low-mem-notify.h>
+
+#include <linux/cpumask.h>
+#include <linux/ctype.h>
+#include <linux/mm.h>
 #include <linux/module.h>
-#include <linux/sched.h>
-#include <linux/wait.h>
 #include <linux/poll.h>
+#include <linux/sched.h>
 #include <linux/slab.h>
 #include <linux/mm.h>
+#include <linux/spinlock.h>
+#include <linux/wait.h>
 
 static DECLARE_WAIT_QUEUE_HEAD(low_mem_wait);
 static atomic_t low_mem_state = ATOMIC_INIT(0);
 unsigned low_mem_margin_mb = 50;
+
+#define MB (1 << 20)
+#define LOW_MEM_HISTORY_LENGTH 5
+
 bool low_mem_margin_enabled = true;
 unsigned long low_mem_minfree;
 unsigned int low_mem_ram_vs_swap_weight = 4;
 
 /* Limit logging low memory to once per second. */
 DEFINE_RATELIMIT_STATE(low_mem_logging_ratelimit, 1 * HZ, 1);
+
+unsigned long low_mem_swap_rate_threshold;
+int low_mem_swap_index;
+unsigned long low_mem_swap_jiffies;
+spinlock_t low_mem_swap_lock;
+bool low_mem_swap_heavy_pressure;
+#define LOW_MEM_SWAP_CHECK_PERIOD HZ
+#define LOW_MEM_SWAP_CHECK_FAST_PERIOD (HZ/10)
+
+struct {
+	unsigned long jiffies;
+	unsigned long swapout_count;
+	unsigned long swapin_count;
+} low_mem_swap_history[LOW_MEM_HISTORY_LENGTH];
+
+/* CONCURRENCY DISCUSSION.
+ *
+ * low_mem_swap_jiffies and low_mem_swap_heavy_pressure are read without
+ * locking, but updated within spin_lock() and spin_unlock().  This means that
+ * after a thread updates one or both values, another thread can still see the
+ * old values.
+ *
+ * If thread A sees the old value of low_mem_swap_jiffies after thread B has
+ * already updated it, A enters the critical section in
+ * low_mem_analyze_swap(). The shared variables are updated, and A notices that
+ * the work has been done, and everything is good.
+ *
+ * It is possible that A sees the new value of low_mem_swap_jiffies and skips
+ * the update, but get_available_mem_adj() sees the old value of
+ * low_mem_swap_heavy_pressure, and incorrectly turns off (or on) the low-mem
+ * device.  However, this state is short-lived because
+ * low_mem_swap_heavy_pressure in thread A is updated relatively quickly.  At
+ * worst, this delays the notification by a short time, which has little
+ * consequence.
+ */
+
+void low_mem_analyze_swap(unsigned long jiffies_now)
+{
+	int cpu;
+	unsigned long swapout_count = 0;
+	unsigned long swapin_count = 0;
+	unsigned long delta_time_ms, rate_out, rate_in;
+	int old_index;
+	unsigned long old_jiffies, old_out, old_in;
+
+	spin_lock(&low_mem_swap_lock);
+	/* Begin critical section.  We need to protect low_mem_swap_jiffies and
+	 * low_mem_swap_index from concurrent updates.  Protecting
+	 * low_mem_swap_history may not be necessary, but is simpler.
+	 */
+	if (!time_after(jiffies_now, low_mem_swap_jiffies)) {
+		/* Another thread has beaten us to this. */
+		spin_unlock(&low_mem_swap_lock);
+		return;
+	}
+	if (!low_mem_swap_rate_threshold) {
+		/* Postpone next check as far as possible (jiffies wraparound).
+		 */
+		low_mem_swap_jiffies = jiffies_now - 1;
+		spin_unlock(&low_mem_swap_lock);
+		return;
+	}
+	for_each_online_cpu(cpu) {
+		swapout_count += per_cpu(vm_event_states, cpu).event[PSWPOUT];
+		swapin_count += per_cpu(vm_event_states, cpu).event[PSWPIN];
+	}
+	low_mem_swap_index = (low_mem_swap_index + 1) % LOW_MEM_HISTORY_LENGTH;
+	low_mem_swap_history[low_mem_swap_index].jiffies = jiffies_now;
+	low_mem_swap_history[low_mem_swap_index].swapout_count = swapout_count;
+	low_mem_swap_history[low_mem_swap_index].swapin_count = swapin_count;
+
+	old_index = (low_mem_swap_index + 1) % LOW_MEM_HISTORY_LENGTH;
+	old_jiffies = low_mem_swap_history[old_index].jiffies;
+	old_out = low_mem_swap_history[old_index].swapout_count;
+	old_in = low_mem_swap_history[old_index].swapin_count;
+
+	delta_time_ms = jiffies_to_msecs(jiffies_now - old_jiffies);
+	rate_out = (swapout_count - old_out) * 1000 / delta_time_ms;
+	rate_in = (swapin_count - old_in) * 1000 / delta_time_ms;
+
+	low_mem_swap_heavy_pressure =
+		rate_in > low_mem_swap_rate_threshold &&
+		rate_out > low_mem_swap_rate_threshold;
+
+	/* During high pressure, sample more often to detect quiescence
+	 * quickly.
+	 */
+	low_mem_swap_jiffies = jiffies_now + (low_mem_swap_heavy_pressure ?
+		LOW_MEM_SWAP_CHECK_FAST_PERIOD : LOW_MEM_SWAP_CHECK_PERIOD);
+	spin_unlock(&low_mem_swap_lock);
+	/* End critical section. */
+}
 
 struct low_mem_notify_file_info {
 	unsigned long unused;
@@ -185,9 +286,7 @@ static ssize_t low_mem_available_show(struct kobject *kobj,
 				      char *buf)
 {
 	unsigned long available_mem = get_available_mem_adj();
-
-	return sprintf(buf, "%lu\n",
-		       available_mem / (1024 * 1024 / PAGE_SIZE));
+	return sprintf(buf, "%lu\n", available_mem / (MB / PAGE_SIZE));
 }
 
 static ssize_t low_mem_available_store(struct kobject *kobj,
@@ -198,10 +297,41 @@ static ssize_t low_mem_available_store(struct kobject *kobj,
 }
 LOW_MEM_ATTR(available);
 
+static ssize_t low_mem_swap_threshold_show(struct kobject *kobj,
+					   struct kobj_attribute *attr,
+					   char *buf)
+{
+	return sprintf(buf, "%lu\n", low_mem_swap_rate_threshold);
+}
+
+static ssize_t low_mem_swap_threshold_store(struct kobject *kobj,
+					    struct kobj_attribute *attr,
+					    const char *buf, size_t count)
+{
+	unsigned long rate;
+	int err;
+
+	err = kstrtoul(buf, 10, &rate);
+	if (err)
+		return -EINVAL;
+	low_mem_swap_rate_threshold = rate;
+	if (rate == 0) {
+		/* Apply maximum postponement. */
+		low_mem_swap_jiffies = jiffies - 1;
+	} else {
+		low_mem_swap_jiffies = jiffies + LOW_MEM_SWAP_CHECK_PERIOD;
+	}
+	pr_info("low_mem: setting swap rate threshold to %lu swaps/second\n",
+		low_mem_swap_rate_threshold);
+	return count;
+}
+LOW_MEM_ATTR(swap_threshold);
+
 static struct attribute *low_mem_attrs[] = {
 	&low_mem_margin_attr.attr,
 	&low_mem_ram_vs_swap_weight_attr.attr,
 	&low_mem_available_attr.attr,
+	&low_mem_swap_threshold_attr.attr,
 	NULL,
 };
 
@@ -216,6 +346,8 @@ static int __init low_mem_init(void)
 	if (err)
 		pr_err("low_mem: register sysfs failed\n");
 	low_mem_minfree = low_mem_margin_to_minfree(low_mem_margin_mb);
+	spin_lock_init(&low_mem_swap_lock);
+	low_mem_swap_jiffies = jiffies;
 	return err;
 }
 module_init(low_mem_init)
