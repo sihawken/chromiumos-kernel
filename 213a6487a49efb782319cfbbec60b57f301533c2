@@ -94,6 +94,23 @@
       "revId": "213a6487a49efb782319cfbbec60b57f301533c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f20d426_1ccf369a",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-15T10:02:06Z",
+      "side": 1,
+      "message": "Also, line longer than 80 cols.",
+      "revId": "213a6487a49efb782319cfbbec60b57f301533c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
