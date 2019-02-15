@@ -22,6 +22,30 @@
       "revId": "213a6487a49efb782319cfbbec60b57f301533c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ad3785_571a260f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2019-02-15T04:47:55Z",
+      "side": 1,
+      "message": "yes, it\u0027s intended.\nin our mpp decoder(used for other platforms, like android/linux) it\u0027s :\n            if (!(pic_param-\u003estVP9Segments.enabled \u0026\u0026 !pic_param-\u003estVP9Segments.update_map)) {\n                    if (reg_cxt-\u003elast_segid_flag) {\n                            reg_cxt-\u003elast_segid_flag \u003d 0;\n                    } else {\n                            reg_cxt-\u003elast_segid_flag \u003d 1;\n                    }\n            }",
+      "parentUuid": "1e8d7c27_e87fba62",
+      "range": {
+        "startLine": 621,
+        "startChar": 6,
+        "endLine": 621,
+        "endChar": 32
+      },
+      "revId": "213a6487a49efb782319cfbbec60b57f301533c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
