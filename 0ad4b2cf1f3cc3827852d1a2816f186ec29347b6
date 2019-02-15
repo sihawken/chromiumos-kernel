@@ -365,6 +365,29 @@
       "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae765a98_fdc1a3ae",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2752,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-15T01:54:01Z",
+      "side": 1,
+      "message": "The naming is a little strange IMO. It is the same as the struct it6505 which is confusing.\nHow about use \"ctx\"?",
+      "range": {
+        "startLine": 2752,
+        "startChar": 16,
+        "endLine": 2752,
+        "endChar": 22
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
