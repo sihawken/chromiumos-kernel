@@ -545,6 +545,30 @@
     },
     {
       "key": {
+        "uuid": "e4d0c432_a0539ce6",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2019-02-15T22:16:48Z",
+      "side": 1,
+      "message": "\u003e there would no longer be a way to tell apart the output buffer and input buffer in virtqueue_get_buf\n\nyou mean on the host side or on the guest side? this is probably my misunderstanding of virtio_queue, but here\u0027s how I see it:\n\non the host side: isn\u0027t it the case already? you expect to get a guest-\u003ehost buffer with command first, and then host-\u003eguest to post back a response. if something goes wrong (crosvm restarts after getting command, and posting the 2nd buf fails), upon restart crosvm would be expecting command, while we would be sending reponse buffer to it (repeated VTPM_STATE_NEEDS_INBUF). in this sense a single sgs is even better - you always get a pair of buffers; and can reliably expect the 1st one to be \u0027out\u0027 and the 2nd one \u0027in\u0027.\nbtw, virtqueue_add_sgs call requires that all \u0027out\u0027 sgs go first and the \u0027in\u0027 sgs go second.\n\non the guest side: do we even need to \u0027send\u0027 both buffers back? all guest needs is some indication that the host is done with those buffers (i.e. has both read command from \u0027in\u0027 and put response in \u0027out\u0027). to me it looks like a single kick representing both buffers (and we can check the token if we are paranoid enough, but that\u0027s optional - we only has a single command-response pair in flight, so it can\u0027t be anything else for this queue). it sounds better than expecting two buffers and checking that one of them is \u0027in\u0027 and the other is \u0027out\u0027. \n[we can still send both back, if needed, just kick once after sending both. then we don\u0027t even care how many times we got those, just get_buf() until it\u0027s NULL after being kicked.]\n\nof course, that maybe me misunderstanding how virtqueue works.\nbut I\u0027m looking at this code, for example: https://elixir.bootlin.com/linux/latest/source/drivers/crypto/virtio/virtio_crypto_algs.c#L127\n\nthey prep two out bufs - header (vcrypto-\u003ectrl) and key (cipher_key) and a single buf for reply (vctrl-\u003einput), do a single virtqueue_add_sgs() with all 3 sgs and a single kick.\nafter that they wait for a single non-null virtqueue_get_buf() - just sit \u0026 poll in a loop, expecting the operation to be quick. and once they get a non-null virtqueue_get_buf, that\u0027s their queue that reply was posted, so they just start working with the reply (vcrypto-\u003einput).\nI\u0027d expect something as simple as that. only with waiting for completion callback between add_sgs and get_buf instead of busy-looping.",
+      "parentUuid": "89893dc1_6ef34ed4",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 15
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ceca39f_ef110515",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
