@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e8d7c27_e87fba62",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-02-15T03:19:49Z",
+      "side": 1,
+      "message": "the original one is !segmap_en \u0026\u0026 !semap_up\nthis one is !segmap_en || segmap_up\n\nIs this intended?",
+      "range": {
+        "startLine": 621,
+        "startChar": 6,
+        "endLine": 621,
+        "endChar": 32
+      },
+      "revId": "213a6487a49efb782319cfbbec60b57f301533c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
