@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99462eb2_f59d05e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd294dd_00d63d71",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a8560c_a8e71797",
         "filename": "/COMMIT_MSG",
         "patchSetId": 23
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c1a729e2_abf55e4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "c2a8560c_a8e71797",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d47e1617_468ce604",
         "filename": "/COMMIT_MSG",
         "patchSetId": 23
@@ -68,6 +116,30 @@
       "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a197fe6_655a9089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47e1617_468ce604",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "59d494f1_5bce8b53",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "25d89bd3_46dcdc4a",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11d0a73e_1189e46e",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -161,6 +257,30 @@
       "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f86fa01_e794ee94",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "11d0a73e_1189e46e",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 10
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +376,30 @@
       "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc1a2ca7_b4b74936",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "Removed vq_lock by having the virtio callback only complete the completion and nothing else. I had to switch from complete_all to plain complete because complete_all requires a reinit_completion from the send/recv thread, and complete_all + reinit_completion are not safe to run at the same time.",
+      "parentUuid": "e0090e96_68080a57",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 341,
+        "endChar": 26
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -377,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "89893dc1_6ef34ed4",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "Looks like it is supported in crosvm but I hit a different problem. For virtqueue_add_sgs we pass a single \"token\" that describes all sgs in the list. When calling virtqueue_get_buf we receive back the buffer address and the token. Currently we use outbuf_token and inbuf_token as the two distinct tokens so we can tell which operation completed. Since we are using the same buffer address for both output and input, and since virtqueue_add_sgs would force a common token, there would no longer be a way to tell apart the output buffer and input buffer in virtqueue_get_buf.\n\nWe could assume that odd-numbered calls to virtqueue_get_buf correspond to the output operation and even-numbered calls correspond to the input operation, but that seems fragile and would leave things in a nonworking state if an interrupt gets missed.\n\nAlternatively we could allocate separate buffers for output and input, or use a trick with overlapping buffers like allocate a buffer of TPM_BUFSIZE+1 bytes where we use buffer[0..] for output and buffer[1..] for input.\n\nNeither of those seems better so I kept separate virtqueue_add_outbuf and virtqueue_add_inbuf calls.",
+      "parentUuid": "fdb45b9c_0975e809",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 15
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ceca39f_ef110515",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
@@ -469,6 +637,30 @@
       "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e29b127_2f4a8ac7",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-15T08:04:13Z",
+      "side": 1,
+      "message": "The debugging situation is compelling. I kept the dev_crit log for this failure mode but I got rid of the persistent irrecoverable state.",
+      "parentUuid": "934d5f19_2d101aae",
+      "range": {
+        "startLine": 522,
+        "startChar": 3,
+        "endLine": 522,
+        "endChar": 45
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
