@@ -46,6 +46,30 @@
       "revId": "213a6487a49efb782319cfbbec60b57f301533c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef9ad2b_6adce089",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-15T09:54:35Z",
+      "side": 1,
+      "message": "There is no change in this code block. Both original and changed condition is the same. Please keep the original one, to reduce local variables that are used just once.",
+      "parentUuid": "b2ad3785_571a260f",
+      "range": {
+        "startLine": 621,
+        "startChar": 6,
+        "endLine": 621,
+        "endChar": 32
+      },
+      "revId": "213a6487a49efb782319cfbbec60b57f301533c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
