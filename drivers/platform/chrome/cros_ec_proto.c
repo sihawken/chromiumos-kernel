@@ -598,8 +598,12 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event)
 		return ret;
 
 	if (wake_event) {
+<<<<<<< HEAD   (c489ef Revert "HACK: CHROMIUM: cros_ec: Support MKBP sync IRQ defin)
 		event_type =
 			ec_dev->event_data.event_type & EC_MKBP_EVENT_TYPE_MASK;
+=======
+		event_type = ec_dev->event_data.event_type;
+>>>>>>> BRANCH (383e9b Linux 4.14.99)
 		host_event = cros_ec_get_host_event(ec_dev);
 
 		/*
