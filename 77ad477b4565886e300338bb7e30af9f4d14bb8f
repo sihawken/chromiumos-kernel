@@ -569,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "62cba3a6_45b88f46",
+        "filename": "drivers/char/tpm/tpm_virtio.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1313218
+      },
+      "writtenOn": "2019-02-16T01:15:29Z",
+      "side": 1,
+      "message": "Thanks, that works. I had meant on the guest side, and yes I had the host sending both buffers back. I updated to CL:1465642 to send back just one buffer which eliminates the problem.",
+      "parentUuid": "e4d0c432_a0539ce6",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 15
+      },
+      "revId": "77ad477b4565886e300338bb7e30af9f4d14bb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ceca39f_ef110515",
         "filename": "drivers/char/tpm/tpm_virtio.c",
         "patchSetId": 23
