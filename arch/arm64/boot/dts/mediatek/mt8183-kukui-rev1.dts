@@ -218,3 +218,7 @@
 			 <PINMUX_GPIO12__FUNC_TP_UTXD1_AO>;
 	};
 };
+
+&i2c6 {
+	status = "disabled";
+};
