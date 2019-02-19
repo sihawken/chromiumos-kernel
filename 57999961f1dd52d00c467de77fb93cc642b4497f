@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea1f4d2b_765c6a5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T07:50:52Z",
+      "side": 1,
+      "message": "I think the proper tag is FROMLIST: BACKPORT:, since this is still a FROMLIST patch.",
+      "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae225489_38b29683",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-19T07:50:52Z",
+      "side": 1,
+      "message": "Please add commit title too: a9bf2eec5a6f (\"iommu/mediatek: Use helper functions to access dev-\u003eiommu_fwspec\")\n\nWould it be possible to backport a9bf2eec5a6f and the required dependencies? If it\u0027s just 2-3 patches, we usually like to do this rather than introducing a backport.",
+      "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
