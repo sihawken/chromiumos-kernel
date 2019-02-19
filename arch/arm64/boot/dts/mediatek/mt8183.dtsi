@@ -249,11 +249,18 @@
 	};
 
 
-	cci: cci {
+	cci: cci@0c530800 {
 		compatible = "mediatek,mt8183-cci";
 		clocks = <&apmixedsys CLK_APMIXED_CCIPLL>;
+		reg = <0 0x0c530800 0 0x70>;
 		clock-names = "cci_clock";
 		operating-points-v2 = <&cluster2_opp>;
+		cci-bw-to-dev-map =
+			<  8000000 273000000 >,
+			< 10000000 338000000 >,
+			< 12000000 403000000 >,
+			< 14000000 463000000 >,
+			< 16000000 546000000 >;
 	};
 
 	cpus {

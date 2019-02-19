@@ -4,44 +4,85 @@
 #include <linux/cpu.h>
 #include <linux/cpufreq.h>
 #include <linux/devfreq.h>
+#include <linux/io.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/regulator/consumer.h>
+#include <linux/slab.h>
 
 #include "governor.h"
+
+#define VOLT_TOL		(1000000)
+#define CCI_BW_CNT_NUM		8
+
+#define OFFSET_CCI_BW_CNT	0x20
+#define OFFSET_CCI_CONFIG	0x04
+#define OFFSET_ID_MASK		0x14
+
+#define TARGET_ID_MASK_ALL	0b1111111
+
+#define ENABLE_COUNTER(a)	(1<<(a+2))
+
+struct freq_map {
+	unsigned int cci_bw;
+	unsigned int target_freq;
+};
 
 struct cci_devfreq_data {
 	struct devfreq		*devfreq;
 	struct regulator	*proc_reg;
+	struct freq_map		*bw_map;
 	struct clk		*cci_clk;
+	void __iomem 		*base;		/* cci base addr */
 	unsigned long		buck_volt;
-	int			volt_increasing;
-	struct notifier_block	nb;
+	unsigned long		cci_bw_cnt[CCI_BW_CNT_NUM];
+	int			bw_map_size;
 };
 
 static int mtk_cci_governor_get_target(struct devfreq *devfreq,
 				       unsigned long *freq)
 {
 	struct cci_devfreq_data *cci_devdata;
-	int	i, opp_count;
 	struct dev_pm_opp	*opp;
-	unsigned long	opp_rate, opp_voltage;
+	unsigned long	opp_rate, opp_voltage = 0;
+	int err, i;
+	unsigned long cci_bw_cnt_nxt, cci_bw_sum = 0, cci_delta;
 
 	cci_devdata = dev_get_drvdata(devfreq->dev.parent);
 
-	/* find available frequency */
-	opp_count = dev_pm_opp_get_opp_count(devfreq->dev.parent);
-	for (i = 0, opp_rate = ULONG_MAX; i < opp_count; i++, opp_rate--) {
-		opp = dev_pm_opp_find_freq_floor(devfreq->dev.parent,
-						 &opp_rate);
-		opp_voltage = dev_pm_opp_get_voltage(opp);
-		dev_pm_opp_put(opp);
+	/* setting frequency and voltage by cci_bw_cnt */
+	for (i = 0; i < CCI_BW_CNT_NUM; i++) {
+		cci_bw_cnt_nxt = readl(cci_devdata->base + OFFSET_CCI_BW_CNT + 4 * i);
+		if (cci_bw_cnt_nxt < cci_devdata->cci_bw_cnt[i])
+			cci_delta = (ULONG_MAX - cci_bw_cnt_nxt) + cci_devdata->cci_bw_cnt[i];
+		else
+			cci_delta = cci_bw_cnt_nxt - cci_devdata->cci_bw_cnt[i];
+		printk(KERN_DEBUG "counter %d: %d\n", i, cci_delta);
+		cci_devdata->cci_bw_cnt[i] = cci_bw_cnt_nxt;
+		cci_bw_sum += cci_delta;
+	}
 
-		if (opp_voltage <= cci_devdata->buck_volt)
+	if (cci_devdata->bw_map_size == -1) {
+		printk(KERN_DEBUG "map error\n");
+		return 0;
+	}
+	for (i = 0; i < cci_devdata->bw_map_size; i++) {
+		if (cci_devdata->bw_map[i].cci_bw >= cci_bw_sum)
 			break;
 	}
+	if (i == cci_devdata->bw_map_size)
+		i--;
+	opp_rate = cci_devdata->bw_map[i].target_freq;
+	printk(KERN_DEBUG "target freq %d\n", opp_rate);
+	opp = dev_pm_opp_find_freq_floor(devfreq->dev.parent, &opp_rate);
 	*freq = opp_rate;
+
+	opp_voltage = dev_pm_opp_get_voltage(opp);
+	err = regulator_set_voltage(cci_devdata->proc_reg, opp_voltage,
+					    opp_voltage + VOLT_TOL);
+	if (err)
+		pr_err("Cannot set voltage %lu uV\n", opp_voltage);
 
 	return 0;
 }
@@ -49,6 +90,27 @@ static int mtk_cci_governor_get_target(struct devfreq *devfreq,
 static int mtk_cci_governor_event_handler(struct devfreq *devfreq,
 					  unsigned int event, void *data)
 {
+	switch (event) {
+	case DEVFREQ_GOV_START:
+		devfreq_monitor_start(devfreq);
+		break;
+
+	case DEVFREQ_GOV_STOP:
+		devfreq_monitor_stop(devfreq);
+		break;
+
+	case DEVFREQ_GOV_SUSPEND:
+		devfreq_monitor_suspend(devfreq);
+		break;
+
+	case DEVFREQ_GOV_RESUME:
+		devfreq_monitor_resume(devfreq);
+		break;
+
+	default:
+		break;
+	}
+
 	return 0;
 }
 
@@ -71,58 +133,66 @@ static int mtk_cci_devfreq_target(struct device *dev, unsigned long *freq,
 }
 
 static struct devfreq_dev_profile cci_devfreq_profile = {
-	.polling_ms	= 0,
+	.polling_ms	= 100,
 	.target		= mtk_cci_devfreq_target,
 };
 
-static int cci_devfreq_regulator_notifier(struct notifier_block *nb,
-					  unsigned long val, void *data)
+static int mtk_cci_get_config_val(int id, int port, int master, int channel)
 {
-	struct cci_devfreq_data *cci_devdata =
-		container_of(nb, struct cci_devfreq_data, nb);
+	int val = (8 + port) << 12 | master << 9 | channel << 7;
+	return val << ((id & 1) << 4);
+}
 
-	/* deal with reduce frequency */
-	if (val & REGULATOR_EVENT_PRE_VOLTAGE_CHANGE) {
-		struct pre_voltage_change_data *pvc_data = data;
+static int mtk_cci_get_target_mask(int id, int mask)
+{
+	return mask << ((id & 7) << 3);
+}
 
-		if (pvc_data->old_uV > pvc_data->min_uV) {
-			cci_devdata->volt_increasing = 0;
-			cci_devdata->buck_volt =
-				(unsigned long)(pvc_data->min_uV);
-			mutex_lock(&cci_devdata->devfreq->lock);
-			update_devfreq(cci_devdata->devfreq);
-			mutex_unlock(&cci_devdata->devfreq->lock);
-		} else {
-			cci_devdata->volt_increasing = 1;
-		}
+#define NUM_COLS 2
+#define PROP_TABLE "cci-bw-to-dev-map"
+int read_table(struct freq_map **map_ptr)
+{
+	int len, nf, i, j;
+	u32 data;
+	struct device_node *of_node;
+
+	of_node = of_find_node_by_name(NULL, "cci");
+	if (!of_find_property(of_node, PROP_TABLE, &len))
+		return -1;
+	len /= sizeof(data);
+
+	if (len % NUM_COLS || len == 0)
+		return -1;
+	nf = len / NUM_COLS;
+
+	*map_ptr = kzalloc((nf + 1) * sizeof(struct freq_map), GFP_KERNEL);
+	if (!(*map_ptr))
+		return -1;
+
+	for (i = 0, j = 0; i < nf; i++, j += NUM_COLS) {
+		of_property_read_u32_index(of_node, PROP_TABLE, j, &data);
+		(*map_ptr)[i].cci_bw = data;
+
+		of_property_read_u32_index(of_node, PROP_TABLE, j + 1, &data);
+		(*map_ptr)[i].target_freq = data;
 	}
-	/* deal with abort reduce frequency */
-	if ((val & REGULATOR_EVENT_ABORT_VOLTAGE_CHANGE) ||
-	    /* deal with increase frequency */
-	    ((val & REGULATOR_EVENT_VOLTAGE_CHANGE) &&
-	     cci_devdata->volt_increasing == 1)) {
-		cci_devdata->buck_volt = (unsigned long)data;
-		mutex_lock(&cci_devdata->devfreq->lock);
-		update_devfreq(cci_devdata->devfreq);
-		mutex_unlock(&cci_devdata->devfreq->lock);
-	}
 
-	return 0;
+	return nf;
 }
 
 static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 {
 	struct device *cci_dev = &pdev->dev;
 	struct cci_devfreq_data *cci_devdata;
-	struct notifier_block *nb;
-	int ret;
+	struct resource *res;
+	void __iomem *base;
+	int i, ret, config, target_id_mask, counter_en;
 
 	dev_pm_opp_of_add_table(&pdev->dev);
 
 	cci_devdata = devm_kzalloc(cci_dev, sizeof(*cci_devdata), GFP_KERNEL);
 	if (!cci_devdata)
 		return -ENOMEM;
-	nb = &cci_devdata->nb;
 	cci_devdata->cci_clk = ERR_PTR(-ENODEV);
 	cci_devdata->proc_reg = ERR_PTR(-ENODEV);
 
@@ -150,6 +220,30 @@ static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, cci_devdata);
 
+	/* init cci bandwidth counter  */
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	base = devm_ioremap(&pdev->dev, res->start, resource_size(res));
+	if (IS_ERR(base))
+		return PTR_ERR(base);
+	cci_devdata->base = base;
+
+	config = mtk_cci_get_config_val(0, 0, 7, 0);
+	config |= mtk_cci_get_config_val(1, 2, 7, 1);
+	writel(config, cci_devdata->base + OFFSET_CCI_CONFIG);
+
+	target_id_mask = mtk_cci_get_target_mask(0, TARGET_ID_MASK_ALL);
+	target_id_mask |= mtk_cci_get_target_mask(1, TARGET_ID_MASK_ALL);
+	writel(target_id_mask, cci_devdata->base + OFFSET_ID_MASK);
+
+	counter_en = 1 | ENABLE_COUNTER(0) | ENABLE_COUNTER(1);
+	writel(counter_en, cci_devdata->base);
+
+	for (i = 0; i < CCI_BW_CNT_NUM; i++) {
+		cci_devdata->cci_bw_cnt[i] = readl(cci_devdata->base + OFFSET_CCI_BW_CNT + 4 * i);
+	}
+
+	cci_devdata->bw_map_size = read_table(&cci_devdata->bw_map);
+
 	/* create cci_devfreq and add to cci device.
 	 * governor is voltage_monitor.
 	 * governor will get platform_device data to make decision.
@@ -158,11 +252,6 @@ static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 						       &cci_devfreq_profile,
 						       "voltage_monitor",
 						       NULL);
-
-	nb->notifier_call = cci_devfreq_regulator_notifier;
-	regulator_register_notifier(cci_devdata->proc_reg,
-				    nb);
-
 	return 0;
 
 out_free_resources:
