@@ -331,13 +331,16 @@ static inline bool vpu_running(struct mtk_vpu *vpu)
 
 static void vpu_clock_disable(struct mtk_vpu *vpu)
 {
-	/* Disable VPU watchdog */
-	mutex_lock(&vpu->vpu_mutex);
-	if (!--vpu->wdt_refcnt)
-		vpu_cfg_writel(vpu,
-			       vpu_cfg_readl(vpu, VPU_WDT_REG) & ~(1L << 31),
-			       VPU_WDT_REG);
-	mutex_unlock(&vpu->vpu_mutex);
+
+	if (vpu->hw->type == VPU_MT8173) {
+		/* Disable VPU watchdog */
+		mutex_lock(&vpu->vpu_mutex);
+		if (!--vpu->wdt_refcnt)
+			vpu_cfg_writel(vpu,
+				       vpu_cfg_readl(vpu, VPU_WDT_REG) & ~(1L << 31),
+				       VPU_WDT_REG);
+		mutex_unlock(&vpu->vpu_mutex);
+	}
 
 	clk_disable(vpu->clk);
 }
@@ -349,13 +352,16 @@ static int vpu_clock_enable(struct mtk_vpu *vpu)
 	ret = clk_enable(vpu->clk);
 	if (ret)
 		return ret;
-	/* Enable VPU watchdog */
-	mutex_lock(&vpu->vpu_mutex);
-	if (!vpu->wdt_refcnt++)
-		vpu_cfg_writel(vpu,
-			       vpu_cfg_readl(vpu, VPU_WDT_REG) | (1L << 31),
-			       VPU_WDT_REG);
-	mutex_unlock(&vpu->vpu_mutex);
+
+	if (vpu->hw->type == VPU_MT8173) {
+		/* Enable VPU watchdog */
+		mutex_lock(&vpu->vpu_mutex);
+		if (!vpu->wdt_refcnt++)
+			vpu_cfg_writel(vpu,
+				       vpu_cfg_readl(vpu, VPU_WDT_REG) | (1L << 31),
+				       VPU_WDT_REG);
+		mutex_unlock(&vpu->vpu_mutex);
+	}
 
 	return ret;
 }
