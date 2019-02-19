@@ -33,6 +33,24 @@
       "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0277c32_a1c8fb01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-02-19T08:04:49Z",
+      "side": 1,
+      "message": "Nine.(https://lkml.org/lkml/2018/12/4/865).\n\nI am fraid that some other platform also run in this kernel. So I don\u0027t merge them.",
+      "parentUuid": "ae225489_38b29683",
+      "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
