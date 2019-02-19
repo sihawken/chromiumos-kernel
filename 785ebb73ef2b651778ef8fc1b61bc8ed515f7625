@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e389c965_46d0776b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-19T05:50:37Z",
+      "side": 1,
+      "message": "Can we turn this on by default? So that we can turn on the powerrail only when DP plugged.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "785ebb73ef2b651778ef8fc1b61bc8ed515f7625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47144e76_88bbeaad",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-19T05:50:37Z",
+      "side": 1,
+      "message": "This function not really turn on the power, it just release the reset pin.\n\nI\u0027ll move regulator enable/disable from it6050_i2c_probe to it6505_poweron/poweroff functions here. (This is related ENPWRONOFF macro above.) \n\n\nerr \u003d regulator_enable(pdata-\u003epwr18);\nif (err)\n   ...\nerr \u003d regulator_enable(pdata-\u003eovdd);\nif (err)\n   ...",
+      "range": {
+        "startLine": 1896,
+        "startChar": 12,
+        "endLine": 1896,
+        "endChar": 26
+      },
+      "revId": "785ebb73ef2b651778ef8fc1b61bc8ed515f7625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62152530_52edbdb1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-19T05:50:37Z",
+      "side": 1,
+      "message": "Drop this line, since that it is already checked in it6505_init_pdata()",
+      "range": {
+        "startLine": 2751,
+        "startChar": 0,
+        "endLine": 2751,
+        "endChar": 20
+      },
+      "revId": "785ebb73ef2b651778ef8fc1b61bc8ed515f7625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2def6b04_fed7d160",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-19T05:50:37Z",
+      "side": 1,
+      "message": "Drop this line, since that it is already checked in it6505_init_pdata()",
+      "range": {
+        "startLine": 2760,
+        "startChar": 0,
+        "endLine": 2760,
+        "endChar": 19
+      },
+      "revId": "785ebb73ef2b651778ef8fc1b61bc8ed515f7625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
