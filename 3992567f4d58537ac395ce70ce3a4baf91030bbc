@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd56b69a_229fc3ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-20T02:27:04Z",
+      "side": 1,
+      "message": "actually, the kernel isn\u0027t exactly the same. I see already that project-moblab adds USE\u003dlxc, which changes some kernel configuration. So I think this change is important.\n\nI\u0027ll modify the commit message, so this isn\u0027t misleading.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 71
+      },
+      "revId": "3992567f4d58537ac395ce70ce3a4baf91030bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
