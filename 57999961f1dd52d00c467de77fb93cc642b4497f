@@ -69,6 +69,24 @@
       "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d828c91_8e42071a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-02-20T01:37:34Z",
+      "side": 1,
+      "message": "Hi Nicolas,\n\nIs it possible I only merge this two MTK patches here?\niommu: Introduce wrappers around dev-\u003eiommu_fwspec\niommu/mediatek: Use helper functions to access dev-\u003eiommu_fwspec",
+      "parentUuid": "5abffc09_9df0eae9",
+      "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
