@@ -87,6 +87,24 @@
       "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b9d133_bbfe3213",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-02-20T01:39:45Z",
+      "side": 1,
+      "message": "If it does not break the other drivers (looks like it doesn\u0027t), that sound very reasonable.",
+      "parentUuid": "8d828c91_8e42071a",
+      "revId": "57999961f1dd52d00c467de77fb93cc642b4497f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
