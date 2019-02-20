@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76879121_f1717dd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-02-20T23:48:14Z",
+      "side": 1,
+      "message": "Needs tag (FROMLIST: ? CHROMIUM: ?). Same for other patches.",
+      "revId": "c610aa0e6e7363453a4e77b4b9d8d5ff5333e11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
