@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "97b5c734_bc21f028",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-02-21T07:27:25Z",
+      "side": 1,
+      "message": "To make usb3 peripheral work, we should follow the it6505 power sequence[1]:\n\n1. Turn-on it6505 powerrail when DP plugged.\n  a. enable pp18 powerrail\n  b. enable ovdd powerrail\n  c. release gpiod_rest after 10 ms.\n\n2. Turn-off it6505 powerrail when DP unplugged.\n  a. hold gpiod_reset\n  b. disable ovdd powerrail\n  c. disable pp18 powerrail\n\n\n[1] https://drive.google.com/file/d/1P4ysKTUBleRAB_yhhNr8VSu_KaV-sPEx/view",
+      "parentUuid": "47144e76_88bbeaad",
+      "range": {
+        "startLine": 1896,
+        "startChar": 12,
+        "endLine": 1896,
+        "endChar": 26
+      },
+      "revId": "785ebb73ef2b651778ef8fc1b61bc8ed515f7625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62152530_52edbdb1",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 18
