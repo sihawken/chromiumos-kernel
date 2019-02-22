@@ -22,6 +22,30 @@
       "revId": "e9502e66514be39f8647b7bc38192dd1251a78ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6023c5d7_0db3b000",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-02-22T22:39:02Z",
+      "side": 0,
+      "message": "Whatever test it is, it should not just block everything because something sneaked in (maybe because that something ran fewer tests ?). Of course, that can not really be completely prevented, but the current situation was really highly annoying.\nI\u0027ll leave it up to you to decide the minimum amount of test that makes you happy. I am open to restoring the above if it is essential for you, after the underlying problem has been fixed.",
+      "parentUuid": "d8b0db46_bdefe475",
+      "range": {
+        "startLine": 16,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "e9502e66514be39f8647b7bc38192dd1251a78ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
