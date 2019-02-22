@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a78cad62_48784f23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-22T06:59:47Z",
+      "side": 1,
+      "message": "Please don\u0027t fix coding style in cherry picks. The diff versus upstream should be kept to the necessary minimum to avoid merge conflicts when picking next patches.",
+      "revId": "7a4945a2386038f3abd6f98ddc4f637acf818c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
