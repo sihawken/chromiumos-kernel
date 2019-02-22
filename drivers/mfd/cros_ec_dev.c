@@ -193,6 +193,10 @@ static int ec_device_open(struct inode *inode, struct file *filp)
 	if (!priv)
 		return -ENOMEM;
 
+	/* TODO: This doesn't feel right... Feels like we need to guarantee the
+	 * cros_ec_dev struct is also alive for the duration of the opened file
+	 * too. */
+	cros_ec_get(ec->ec_dev);
 	priv->ec = ec;
 	filp->private_data = priv;
 	INIT_LIST_HEAD(&priv->events);
@@ -235,6 +239,7 @@ static int ec_device_release(struct inode *inode, struct file *filp)
 		kfree(evt);
 	}
 	kfree(priv);
+	cros_ec_put(ec->ec_dev);
 
 	return 0;
 }
@@ -626,6 +631,7 @@ static int ec_device_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(dev, ec);
 	ec->ec_dev = dev_get_drvdata(dev->parent);
+	cros_ec_get(ec->ec_dev);
 	ec->dev = dev;
 	ec->cmd_offset = ec_platform->cmd_offset;
 	ec->features[0] = -1U; /* Not cached yet */
@@ -752,6 +758,7 @@ static int ec_device_remove(struct platform_device *pdev)
 	cros_ec_debugfs_remove(ec);
 
 	cdev_del(&ec->cdev);
+	cros_ec_put(ec->ec_dev);
 	device_unregister(&ec->class_dev);
 	return 0;
 }
