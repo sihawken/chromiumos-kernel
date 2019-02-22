@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8b0db46_bdefe475",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1127784
+      },
+      "writtenOn": "2019-02-22T22:31:40Z",
+      "side": 0,
+      "message": "Guenter, if you don\u0027t like to run all the lakitu tests in the kernel pre-cq you could put lakitu-paladin here, which runs all the VM tests but a smaller amount of GCE tests and is hopefully more stable than lakitu-pre-cq. If that is still too much, I\u0027d at least have lakitu-no-vmtest-pre-cq here - it makes sure lakitu builds.",
+      "range": {
+        "startLine": 16,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "e9502e66514be39f8647b7bc38192dd1251a78ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
