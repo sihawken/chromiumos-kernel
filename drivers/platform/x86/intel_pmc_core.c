@@ -20,6 +20,7 @@
 #include <linux/module.h>
 #include <linux/pci.h>
 #include <linux/uaccess.h>
+#include <linux/suspend.h>
 
 #include <asm/cpu_device_id.h>
 #include <asm/intel-family.h>
@@ -854,6 +855,99 @@ static const struct dmi_system_id pmc_core_dmi_table[]  = {
 	{}
 };
 
+static bool warn_on_s0ix_failures;
+module_param(warn_on_s0ix_failures, bool, 0644);
+MODULE_PARM_DESC(warn_on_s0ix_failures, "Check and warn for S0ix failures");
+
+static void pmc_core_suspend(struct pmc_dev *pmcdev)
+{
+	/*
+	 * If the current suspend attempt is targeting S0ix, save
+	 * PC10 and S0ix residency for checking later.
+	 * TODO: Find a good way to determine if S0ix is the goal for
+	 * _this_ suspend attempt (pm_suspend_via_s2idle() doesn't
+	 * do that).
+	 */
+	if (warn_on_s0ix_failures && pm_suspend_via_s2idle() &&
+	    !rdmsrl_safe(MSR_PKG_C10_RESIDENCY, &pmcdev->pc10_counter) &&
+	    !pmc_core_dev_state_get(pmcdev, &pmcdev->s0ix_counter))
+		pmcdev->check_counters = true;
+	else
+		pmcdev->check_counters = false;
+}
+
+static inline bool pc10_failed(struct pmc_dev *pmcdev)
+{
+	u64 pc10_counter;
+
+	if (!rdmsrl_safe(MSR_PKG_C10_RESIDENCY, &pc10_counter) &&
+	    pc10_counter == pmcdev->pc10_counter)
+		return true;
+	else
+		return false;
+}
+
+static inline bool s0ix_failed(struct pmc_dev *pmcdev)
+{
+	u64 s0ix_counter;
+
+	if (!pmc_core_dev_state_get(pmcdev, &s0ix_counter) &&
+	    s0ix_counter == pmcdev->s0ix_counter)
+		return true;
+	else
+		return false;
+}
+
+static void pmc_core_resume(struct pmc_dev *pmcdev)
+{
+	if (!pmcdev->check_counters)
+		return;
+
+	if (pc10_failed(pmcdev)) {
+		pr_info("PC10 entry failed in last attempt (PC10 cntr=%llu)\n",
+			pmcdev->pc10_counter);
+	} else if (s0ix_failed(pmcdev)) {
+
+		const struct pmc_bit_map **maps = pmcdev->map->slps0_dbg_maps;
+		const struct pmc_bit_map *map;
+		int offset = pmcdev->map->slps0_dbg_offset;
+		u32 data;
+
+		pr_warn("S0ix entry failed in last attempt (S0ix cntr=%llu)\n",
+			pmcdev->s0ix_counter);
+		while (*maps) {
+			map = *maps;
+			data = pmc_core_reg_read(pmcdev, offset);
+			offset += 4;
+			while (map->name) {
+				pr_warn("SLP_S0_DBG: %-32s\tState: %s\n",
+					map->name,
+					data & map->bit_mask ? "Yes" : "No");
+				++map;
+			}
+		++maps;
+		}
+	}
+}
+
+static int pmc_core_notify(struct notifier_block *nb, unsigned long action,
+			   void *data)
+{
+	struct pmc_dev *pmcdev = container_of(nb, struct pmc_dev, pm_nb);
+
+	switch (action) {
+	case PM_SUSPEND_PREPARE:
+		pmc_core_suspend(pmcdev);
+		break;
+	case PM_POST_SUSPEND:
+		pmc_core_resume(pmcdev);
+		break;
+	default:
+		return NOTIFY_DONE;
+	}
+	return NOTIFY_OK;
+}
+
 static int __init pmc_core_probe(void)
 {
 	struct pmc_dev *pmcdev = &pmc;
@@ -896,6 +990,10 @@ static int __init pmc_core_probe(void)
 	}
 
 	dmi_check_system(pmc_core_dmi_table);
+
+	pmcdev->pm_nb.notifier_call = pmc_core_notify;
+	register_pm_notifier(&pmcdev->pm_nb);
+
 	pr_info(" initialized\n");
 	return 0;
 }
@@ -905,6 +1003,7 @@ static void __exit pmc_core_remove(void)
 {
 	struct pmc_dev *pmcdev = &pmc;
 
+	unregister_pm_notifier(&pmcdev->pm_nb);
 	pmc_core_dbgfs_unregister(pmcdev);
 	mutex_destroy(&pmcdev->lock);
 	iounmap(pmcdev->regbase);
