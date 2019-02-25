@@ -13,9 +13,10 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/remoteproc.h>
+#include <linux/platform_data/mtk_scp.h>
 #include "mtk-mdp3-vpu.h"
 #include "mtk-mdp3-core.h"
-#include "mtk_vpu.h"
 
 #define MDP_VPU_MESSAGE_TIMEOUT 500U
 
@@ -69,22 +70,22 @@ int mdp_vpu_register(struct platform_device *pdev)
 {
 	int err;
 
-	err = vpu_ipi_register(pdev, IPI_MDP_INIT,
-		mdp_vpu_ipi_handle_init_ack, "mdp-vpu", NULL);
+	err = scp_ipi_register(pdev, SCP_IPI_MDP_INIT,
+		mdp_vpu_ipi_handle_init_ack, NULL);
 	if (err) {
-		dev_err(&pdev->dev, "vpu_ipi_register failed %d\n", err);
+		dev_err(&pdev->dev, "scp_ipi_register failed %d\n", err);
 		goto err_ipi_init;
 	}
-	err = vpu_ipi_register(pdev, IPI_MDP_DEINIT,
-		mdp_vpu_ipi_handle_deinit_ack, "mdp-vpu", NULL);
+	err = scp_ipi_register(pdev, SCP_IPI_MDP_DEINIT,
+		mdp_vpu_ipi_handle_deinit_ack, NULL);
 	if (err) {
-		dev_err(&pdev->dev, "vpu_ipi_register failed %d\n", err);
+		dev_err(&pdev->dev, "scp_ipi_register failed %d\n", err);
 		goto err_ipi_deinit;
 	}
-	err = vpu_ipi_register(pdev, IPI_MDP_FRAME,
-		mdp_vpu_ipi_handle_frame_ack, "mdp-vpu", NULL);
+	err = scp_ipi_register(pdev, SCP_IPI_MDP_FRAME,
+		mdp_vpu_ipi_handle_frame_ack, NULL);
 	if (err) {
-		dev_err(&pdev->dev, "vpu_ipi_register failed %d\n", err);
+		dev_err(&pdev->dev, "scp_ipi_register failed %d\n", err);
 		goto err_ipi_frame;
 	}
 	return 0;
@@ -105,7 +106,7 @@ void mdp_vpu_unregister(struct platform_device *pdev)
 	/* vpu_ipi_unregister(IPI_MDP_FRAME); */
 }
 
-static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum ipi_id id,
+static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum scp_ipi_id id,
 	void *buf, unsigned int len)
 {
 	int ret;
@@ -116,8 +117,8 @@ static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum ipi_id id,
 		dev_dbg(&mdp->pdev->dev, "vpu pdev is NULL");
 		return -EINVAL;
 	}
+	ret = scp_ipi_send(vpu->pdev, id, buf, len, 2000);
 
-	ret = vpu_ipi_send(vpu->pdev, id, buf, len);
 	if (ret) {
 		dev_err(&vpu->pdev->dev, "scp_ipi_send failed %d\n", ret);
 		return -EPERM;
@@ -148,14 +149,14 @@ int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct platform_device *pdev,
 	vpu->pdev = pdev;
 	vpu->lock = lock;
 	vpu->work_size = 0;
-	err = mdp_vpu_sendmsg(vpu, IPI_MDP_INIT, &msg, sizeof(msg));
+	err = mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_INIT, &msg, sizeof(msg));
 	if (err)
 		goto err_work_size;
 	/* vpu work_size was set in mdp_vpu_ipi_handle_init_ack */
 
-	vpu->work = vpu_get_reserve_mem_virt(MDP_MEM_ID);
-	vpu->work_addr = vpu_get_reserve_mem_phys(MDP_MEM_ID);
-	mem_size = vpu_get_reserve_mem_size(MDP_MEM_ID);
+	vpu->work = scp_get_reserve_mem_virt(SCP_MDP_MEM_ID);
+	vpu->work_addr = scp_get_reserve_mem_phys(SCP_MDP_MEM_ID);
+	mem_size = scp_get_reserve_mem_size(SCP_MDP_MEM_ID);
 	pool = ALIGN(vpu->work + vpu->work_size, 8);
 	if (pool + pool_size - vpu->work > mem_size) {
 		dev_err(&mdp->pdev->dev,
@@ -172,7 +173,7 @@ int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct platform_device *pdev,
 	vpu->pool = (struct mdp_config_pool *)pool;
 	msg.work_addr = vpu->work_addr;
 	msg.work_size = vpu->work_size;
-	err = mdp_vpu_sendmsg(vpu, IPI_MDP_INIT, &msg, sizeof(msg));
+	err = mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_INIT, &msg, sizeof(msg));
 	if (err)
 		goto err_work_size;
 	memset(vpu->pool, 0, sizeof(*vpu->pool));
@@ -198,7 +199,7 @@ int mdp_vpu_dev_deinit(struct mdp_vpu_dev *vpu)
 		.work_addr = vpu->work_addr,
 	};
 
-	return mdp_vpu_sendmsg(vpu, IPI_MDP_DEINIT, &msg, sizeof(msg));
+	return mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_DEINIT, &msg, sizeof(msg));
 }
 
 static struct img_config *mdp_config_get(struct mdp_vpu_dev *vpu,
@@ -268,7 +269,7 @@ int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 	param->config_data.va = (unsigned long)ctx->config;
 	param->config_data.pa = ctx->inst_addr;
 	param->drv_data = (unsigned long)ctx;
-	return mdp_vpu_sendmsg(ctx->vpu_dev, IPI_MDP_FRAME,
+	return mdp_vpu_sendmsg(ctx->vpu_dev, SCP_IPI_MDP_FRAME,
 		param, sizeof(*param));
 }
 

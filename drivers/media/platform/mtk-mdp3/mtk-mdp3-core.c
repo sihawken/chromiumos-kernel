@@ -17,13 +17,15 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/remoteproc.h>
+#include <linux/platform_data/mtk_scp.h>
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-core.h"
 #ifdef MDP_DEBUG
 #include "mtk-mdp3-debug.h"
 #endif
 #include "mtk-mdp3-m2m.h"
-#include "mtk_vpu.h"
+
 
 /* MDP debug log level (0-3). 3 shows all the logs. */
 int mtk_mdp_debug;
@@ -77,7 +79,7 @@ int mdp_vpu_get_locked(struct mdp_dev *mdp)
 	int ret = 0;
 
 	if (mdp->vpu_count++ == 0) {
-		ret = vpu_load_firmware(mdp->vpu_dev);
+		ret = rproc_boot(mdp->rproc_handle);
 		if (ret < 0) {
 			dev_err(&mdp->pdev->dev,
 				"vpu_load_firmware failed %d\n", ret);
@@ -118,6 +120,7 @@ static int mdp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mdp_dev *mdp;
+	phandle rproc_phandle;
 	int ret;
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
@@ -138,7 +141,23 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_create_job_wq;
 	}
 
-	mdp->vpu_dev = vpu_get_plat_device(pdev);
+	mdp->vpu_dev = scp_get_pdev(pdev);
+
+	if (of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
+				 &rproc_phandle))
+		dev_err(&pdev->dev, "Could not get scp device\n");
+	else
+		dev_info(&pdev->dev, "Find mediatek,scp phandle:%llx\n",
+			 (unsigned long long)rproc_phandle);
+
+	mdp->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+
+	dev_info(&pdev->dev, "MDP rproc_handle: %llx",
+		 (unsigned long long)mdp->rproc_handle);
+
+	if (!mdp->rproc_handle)
+		dev_err(&pdev->dev, "Could not get MDP's rproc_handle\n");
+
 	/* vpu_wdt_reg_handler(mdp->vpu_dev, mdp_reset_handler, mdp,
 	 *		       VPU_RST_MDP);
 	 */
