@@ -39,7 +39,8 @@
 #include "mtk_fd.h"
 #include "mtk_fd-core.h"
 
-#include "mtk_vpu.h"
+#include <linux/remoteproc.h>
+#include <linux/platform_data/mtk_scp.h>
 
 #include <linux/pm_runtime.h>
 #include <linux/clk.h>
@@ -132,7 +133,8 @@ int mtk_fd_send_ipi_init(struct platform_device *pdev,
 	fd_init_msg.cmd_id = FD_CMD_INIT;
 	fd_init_msg.fd_manager = *scp_mem;
 
-	vpu_ipi_send(pdev, IPI_FD_CMD, &fd_init_msg, sizeof(fd_init_msg));
+	scp_ipi_send(pdev, SCP_IPI_FD_CMD, &fd_init_msg, sizeof(fd_init_msg),
+		     0);
 
 	return 0;
 }
@@ -145,8 +147,8 @@ int mtk_fd_send_ipi_cmd(struct platform_device *pdev,
 	fd_ipi_msg.cmd_id = FD_CMD_ENQ;
 	fd_ipi_msg.fd_param = *fd_param;
 
-	vpu_ipi_send_sync_async(pdev, IPI_FD_CMD, &fd_ipi_msg,
-				sizeof(fd_ipi_msg), 0);
+	scp_ipi_send(pdev, SCP_IPI_FD_CMD, &fd_ipi_msg, sizeof(fd_ipi_msg), 0);
+
 	return 0;
 }
 
@@ -286,9 +288,9 @@ int mtk_fd_get_reserve_mem(struct mtk_fd_drv_dev *fd_hw_dev)
 	fd_ctx = &fd_hw_dev->fd_ctx;
 
 	scp_mem_iova = 0;
-	scp_mem_va = vpu_get_reserve_mem_virt(FD_MEM_ID);
-	scp_mem_pa = vpu_get_reserve_mem_phys(FD_MEM_ID);
-	size = (u32)vpu_get_reserve_mem_size(FD_MEM_ID);
+	scp_mem_va = scp_get_reserve_mem_virt(SCP_FD_MEM_ID);
+	scp_mem_pa = scp_get_reserve_mem_phys(SCP_FD_MEM_ID);
+	size = (u32)scp_get_reserve_mem_size(SCP_FD_MEM_ID);
 
 	dev_dbg(&pdev->dev, "fd_scp_mem va: 0x%llx, pa: 0x%llx, sz:0x%x\n",
 		scp_mem_va, (u64)scp_mem_pa, size);
@@ -337,11 +339,12 @@ int mtk_fd_load_vpu(struct mtk_fd_drv_dev *fd_hw_dev)
 {
 	struct mtk_fd_drv_ctx *fd_ctx;
 	int ret = 0;
+	phandle rproc_phandle;
 
 	fd_ctx = &fd_hw_dev->fd_ctx;
 
 	/* init vpu */
-	fd_ctx->vpu_pdev = vpu_get_plat_device(fd_hw_dev->pdev);
+	fd_ctx->vpu_pdev = scp_get_pdev(fd_hw_dev->pdev);
 
 	if (!fd_ctx->vpu_pdev) {
 		dev_err(&fd_hw_dev->pdev->dev,
@@ -349,14 +352,32 @@ int mtk_fd_load_vpu(struct mtk_fd_drv_dev *fd_hw_dev)
 		return -EINVAL;
 	}
 
-	ret = vpu_load_firmware(fd_ctx->vpu_pdev);
+	if (of_property_read_u32(fd_hw_dev->pdev->dev.of_node,
+				 "mediatek,scp", &rproc_phandle)) {
+		dev_err(&fd_hw_dev->pdev->dev,
+			"Could not get scp device\n");
+		return -EINVAL;
+	}
+
+	fd_ctx->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+
+	if (!fd_ctx->rproc_handle) {
+		dev_err(&fd_hw_dev->pdev->dev,
+			"Could not get FD's rproc_handle\n");
+		return -EINVAL;
+	}
+
+	dev_info(&fd_hw_dev->pdev->dev, "FD rproc_phandle: %llx",
+		 (unsigned long long)fd_ctx->rproc_handle);
+
+	ret = rproc_boot(fd_ctx->rproc_handle);
 	if (ret < 0) {
 		/*
 		 * Return 0 if downloading firmware successfully,
 		 * otherwise it is failed
 		 */
 		dev_err(&fd_hw_dev->pdev->dev,
-			"vpu_load_firmware failed!");
+			"rproc_boot failed!");
 		return -EINVAL;
 	}
 	return ret;

@@ -84,7 +84,7 @@ struct mtk_fd_drv_ctx {
 	struct fd_buffer rs_result;
 	struct fd_buffer scp_mem;
 	struct platform_device *vpu_pdev;
-
+	struct rproc *rproc_handle;
 	atomic_t fd_enque_cnt;
 	atomic_t fd_stream_cnt;
 	atomic_t fd_user_cnt;
