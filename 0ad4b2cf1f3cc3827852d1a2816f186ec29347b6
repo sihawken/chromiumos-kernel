@@ -242,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "37d5af6a_362b4a6e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T07:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "999ddd5d_60576913",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 27
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b98c30a2_3773cb59",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
@@ -271,6 +295,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "b98c30a2_3773cb59",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fef479_9603fa7f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T07:47:16Z",
+      "side": 1,
+      "message": "I2SINPUTFMT is not constant.It depends on your source.",
+      "parentUuid": "4eaeb4d5_4d00cbc4",
       "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -533,6 +575,24 @@
     },
     {
       "key": {
+        "uuid": "25e73bf4_e3bc5d6b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T07:47:16Z",
+      "side": 1,
+      "message": "When downstream is repeater,need to do SHA check.",
+      "parentUuid": "3015b172_26e2c926",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff3cc3ce_cf6d8c17",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
@@ -573,6 +633,30 @@
     },
     {
       "key": {
+        "uuid": "54aff670_08dd2a4a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2170,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T07:47:16Z",
+      "side": 1,
+      "message": "When it6505 receives CP_IRQ impulse which is from sink,it6505 need to trigger HDCP engine.",
+      "parentUuid": "8ef6d16c_8f4759d4",
+      "range": {
+        "startLine": 2170,
+        "startChar": 15,
+        "endLine": 2170,
+        "endChar": 19
+      },
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4a4cb21_d2848149",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
@@ -584,6 +668,24 @@
       "writtenOn": "2019-02-14T08:54:56Z",
       "side": 1,
       "message": "Can you please explain what this chunk is doing?",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ef0833_051b5875",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T07:47:16Z",
+      "side": 1,
+      "message": "When the downstream is a HDCP repeater,the bstatus bit0 will be flag and need to read KSV list.",
+      "parentUuid": "e4a4cb21_d2848149",
       "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
