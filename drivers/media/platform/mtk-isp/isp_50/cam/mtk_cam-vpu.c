@@ -15,6 +15,8 @@
 
 #include <linux/atomic.h>
 #include <linux/kthread.h>
+#include <linux/platform_data/mtk_scp.h>
+#include <linux/remoteproc.h>
 #include <linux/sched.h>
 #include <linux/spinlock.h>
 #include <linux/types.h>
@@ -34,9 +36,9 @@ static void isp_composer_dma_sg_init(struct mtk_isp_p1_ctx *isp_ctx)
 	struct page **pages = NULL;
 
 	isp_ctx->scp_mem_iova = 0;
-	isp_ctx->scp_mem_va = (void *)vpu_get_reserve_mem_virt(ISP_MEM_ID);
-	isp_ctx->scp_mem_pa = vpu_get_reserve_mem_phys(ISP_MEM_ID);
-	size = (u32)vpu_get_reserve_mem_size(ISP_MEM_ID);
+	isp_ctx->scp_mem_va = (void *)scp_get_reserve_mem_virt(SCP_ISP_MEM_ID);
+	isp_ctx->scp_mem_pa = scp_get_reserve_mem_phys(SCP_ISP_MEM_ID);
+	size = (u32)scp_get_reserve_mem_size(SCP_ISP_MEM_ID);
 
 	dev_dbg(&pdev->dev, "isp scp mem: va:0x%llx, pa:0x%llx sz:0x%x\n",
 		isp_ctx->scp_mem_va, isp_ctx->scp_mem_pa, size);
@@ -173,9 +175,9 @@ static int isp_composer_tx_work(void *data)
 		}
 		if (isp_composer_work->type == VPU_ISP_CMD) {
 			mutex_lock(&isp_ctx->composer_tx_lock);
-			vpu_ipi_send_sync_async
+			scp_ipi_send
 				(p1_dev->vpu_pdev,
-				 IPI_ISP_CMD,
+				 SCP_IPI_ISP_CMD,
 				 &isp_composer_work->cmd,
 				 sizeof(isp_composer_work->cmd),
 				 0);
@@ -189,9 +191,9 @@ static int isp_composer_tx_work(void *data)
 				atomic_read(&isp_ctx->ipi_occupied));
 		} else if (isp_composer_work->type == VPU_ISP_FRAME) {
 			mutex_lock(&isp_ctx->composer_tx_lock);
-			vpu_ipi_send_sync_async
+			scp_ipi_send
 				(p1_dev->vpu_pdev,
-				 IPI_ISP_FRAME,
+				 SCP_IPI_ISP_FRAME,
 				 &isp_composer_work->frameparams,
 				 sizeof(isp_composer_work->frameparams),
 				 0);
@@ -332,8 +334,10 @@ int isp_composer_init(struct mtk_isp_p1_ctx *isp_ctx)
 
 	atomic_set(&isp_ctx->vpu_state, VPU_ISP_STATE_INVALID);
 
-	vpu_ipi_register(p1_dev->vpu_pdev, IPI_ISP_CMD, isp_composer_handler,
-			 "AP ISP IPI", NULL);
+	scp_ipi_register(p1_dev->vpu_pdev,
+			 SCP_IPI_ISP_CMD,
+			 isp_composer_handler,
+			 NULL);
 
 	if (!isp_ctx->composer_tx_thread.thread) {
 		mutex_init(&isp_ctx->composer_tx_lock);

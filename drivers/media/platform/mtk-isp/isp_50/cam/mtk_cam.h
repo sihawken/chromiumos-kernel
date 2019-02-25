@@ -214,6 +214,7 @@ struct isp_p1_device {
 
 	/* for VPU driver  */
 	struct platform_device *vpu_pdev;
+	struct rproc *rproc_handle;
 
 	struct mtk_isp_p1_ctx isp_ctx;
 	struct isp_clk_struct isp_clk;

@@ -16,6 +16,8 @@
 #ifndef _MTK_ISP_VPU_H
 #define _MTK_ISP_VPU_H
 
+#include <linux/platform_data/mtk_scp.h>
+#include <linux/remoteproc.h>
 #include <linux/types.h>
 
 #define MAX_IMG_DMA_PORT	2

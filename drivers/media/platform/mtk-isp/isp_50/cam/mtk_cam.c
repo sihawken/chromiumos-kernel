@@ -26,7 +26,9 @@
 #include <linux/of_irq.h>
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
+#include <linux/platform_data/mtk_scp.h>
 #include <linux/pm_runtime.h>
+#include <linux/remoteproc.h>
 #include <linux/sched/clock.h>
 #include <linux/spinlock.h>
 #include <linux/types.h>
@@ -736,6 +738,7 @@ int mtk_isp_open(struct device *dev,
 	struct isp_p1_device *p1_dev = get_p1_device(dev);
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	s32 usercount = atomic_inc_return(&isp_ctx->isp_user_cnt);
+	phandle rproc_phandle;
 	int ret;
 
 	isp_ctx->enabled_dma_ports = param->enabled_dma_ports;
@@ -745,14 +748,19 @@ int mtk_isp_open(struct device *dev,
 		__func__, usercount, isp_ctx->enabled_dma_ports);
 
 	if (usercount == 1) {
-		p1_dev->vpu_pdev = vpu_get_plat_device(p1_dev->pdev);
-		if (!p1_dev->vpu_pdev) {
-			dev_err(dev,
-				"Failed to get VPU device\n");
-			return -EINVAL;
-		}
+		p1_dev->vpu_pdev = scp_get_pdev(p1_dev->pdev);
+		if (of_property_read_u32(dev->of_node, "mediatek,scp",
+					 &rproc_phandle))
+			dev_err(dev, "Could not get scp device\n");
 
-		ret = vpu_load_firmware(p1_dev->vpu_pdev);
+		p1_dev->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+		dev_dbg(dev, "p1_dev rproc_phandle: %llx",
+			(unsigned long long)p1_dev->rproc_handle);
+		if (!p1_dev->rproc_handle)
+			dev_err(dev, "Could not get rproc_handle\n");
+
+		rproc_boot(p1_dev->rproc_handle);
+		ret = rproc_boot(p1_dev->rproc_handle);
 		if (ret < 0) {
 			/*
 			 * Return 0 if downloading firmware successfully,
