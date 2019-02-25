@@ -617,6 +617,24 @@
     },
     {
       "key": {
+        "uuid": "a5b42b64_5111e955",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-25T08:53:18Z",
+      "side": 1,
+      "message": "There is already SHA implementations in kernel (https://www.kernel.org/doc/html/v4.19/crypto/index.html), so I don\u0027t think we need a custom implementation here.",
+      "parentUuid": "25e73bf4_e3bc5d6b",
+      "revId": "0ad4b2cf1f3cc3827852d1a2816f186ec29347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff3cc3ce_cf6d8c17",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 15
