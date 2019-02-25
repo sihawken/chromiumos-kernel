@@ -22,7 +22,8 @@
 #include <linux/spinlock.h>
 #include <linux/slab.h> /* kzalloc and kfree */
 
-#include "mtk_vpu.h"
+#include <linux/remoteproc.h>
+#include <linux/platform_data/mtk_scp.h>
 #include "mtk-mdp3-cmdq.h"
 
 #include "mtk_dip-dev.h"
@@ -116,11 +117,10 @@ static void dip_disable_ccf_clock(struct dip_device *dip_dev)
 	pm_runtime_put_sync(dip_dev->larb_dev);
 }
 
-static int dip_send(struct platform_device *pdev, enum ipi_id id,
+static int dip_send(struct platform_device *pdev, enum scp_ipi_id id,
 		    void *buf, unsigned int  len, unsigned int wait)
 {
-	vpu_ipi_send_sync_async(pdev, id, buf, len, wait);
-	return 0;
+	return scp_ipi_send(pdev, id, buf, len, wait);
 }
 
 static void call_mtk_dip_ctx_finish(struct dip_device *dip_dev,
@@ -191,7 +191,7 @@ static void mtk_dip_notify(void *data)
 				frameparam);
 
 	if (frameparam->state == FRAME_STATE_HW_TIMEOUT) {
-		dip_send(dip_ctx->vpu_pdev, IPI_DIP_FRAME,
+		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
 			 (void *)frameparam, sizeof(*frameparam), 0);
 		dev_err(&dip_dev->pdev->dev, "frame no(%d) HW timeout\n",
 			frameparam->frame_no);
@@ -637,7 +637,7 @@ static void dip_submit_worker(struct work_struct *work)
 	memcpy((void *)buf->frameparam.va, &dip_work->frameparams,
 	       sizeof(dip_work->frameparams));
 
-	dip_send(dip_ctx->vpu_pdev, IPI_DIP_FRAME,
+	dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
 		 (void *)&dip_work->frameparams,
 		 sizeof(dip_work->frameparams), 0);
 	num = atomic_inc_return(&dip_ctx->num_composing);
@@ -741,14 +741,14 @@ int dip_open_context(struct dip_device *dip_dev)
 		goto err_create_thread;
 	}
 
-	scp_mem_va = vpu_get_reserve_mem_virt(DIP_MEM_ID);
-	scp_mem_pa = vpu_get_reserve_mem_phys(DIP_MEM_ID);
+	scp_mem_va = scp_get_reserve_mem_virt(SCP_DIP_MEM_ID);
+	scp_mem_pa = scp_get_reserve_mem_phys(SCP_DIP_MEM_ID);
 	dip_ctx->scp_workingbuf_addr = scp_mem_pa + DIP_SCP_WORKINGBUF_OFFSET;
 	dev_dbg(&dip_dev->pdev->dev,
 		"scp_mem_va: %llx, pa: %llx\n", scp_mem_va, (u64)scp_mem_pa);
 
-	vpu_ipi_register(dip_ctx->vpu_pdev, IPI_DIP_FRAME, dip_vpu_handler,
-			 "dip_vpu_handler", NULL);
+	 scp_ipi_register(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
+	 		  dip_vpu_handler, NULL);
 	/* Add debug ID  */
 
 	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
@@ -1008,6 +1008,7 @@ int mtk_dip_open(struct platform_device *pdev)
 	s32 usercount;
 	struct dip_device *dip_dev;
 	struct mtk_dip_hw_ctx *dip_ctx;
+	phandle rproc_phandle;
 
 	if (!pdev) {
 		dev_err(&dip_dev->pdev->dev, "platform device is NULL\n");
@@ -1023,20 +1024,40 @@ int mtk_dip_open(struct platform_device *pdev)
 	if (usercount == 1) {
 		struct img_ipi_frameparam frameparam;
 
-		dip_ctx->vpu_pdev = vpu_get_plat_device(dip_dev->pdev);
+		dip_ctx->vpu_pdev = scp_get_pdev(dip_dev->pdev);
 		if (!dip_ctx->vpu_pdev) {
 			dev_err(&dip_dev->pdev->dev,
 				"Failed to get VPU device\n");
 			return -EINVAL;
 		}
-		ret = vpu_load_firmware(dip_ctx->vpu_pdev);
+		
+		if (of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
+					 &rproc_phandle)) {
+			dev_err(&dip_dev->pdev->dev,
+				"Could not get scp device\n");
+			return  -EINVAL;
+		}
+		
+		dip_ctx->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+
+		if (!dip_ctx->rproc_handle) {
+			dev_err(&dip_dev->pdev->dev,
+				"Could not get DIP's rproc_handle\n");
+			return  -EINVAL;
+		} 
+
+		dev_info(&pdev->dev, "DIP rproc_phandle: %llx",
+			 (unsigned long long)dip_ctx->rproc_handle);
+
+		ret = rproc_boot(dip_ctx->rproc_handle);
+
 		if (ret < 0) {
 			/*
 			 * Return 0 if downloading firmware successfully,
 			 * otherwise it is failed
 			 */
 			dev_err(&dip_dev->pdev->dev,
-				"vpu_load_firmware failed!");
+				"rproc_boot failed: %d", ret);
 			return -EINVAL;
 		}
 
@@ -1048,7 +1069,7 @@ int mtk_dip_open(struct platform_device *pdev)
 		/* SCP only support 32bits address */
 		frameparam.drv_data = (u64)dip_ctx;
 		frameparam.state = FRAME_STATE_INIT;
-		dip_send(dip_ctx->vpu_pdev, IPI_DIP_INIT,
+		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_INIT,
 			 (void *)&frameparam, sizeof(frameparam), 0);
 
 		dip_open_context(dip_dev);
