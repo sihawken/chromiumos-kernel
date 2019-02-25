@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "9f1703d4_8dde6f0a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T01:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20090b4b_2fb8fb57",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0916b27_c5329790",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 14
@@ -255,6 +273,24 @@
       "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a534ce_d68f9c56",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T01:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432e6ca9_ce48ee1b",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -495,6 +531,24 @@
       "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81e4a6e_e652b1d0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-02-25T01:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a042c646_f0aa073d",
+      "revId": "3b584cb34a4b15b63204ab3c0b0a5cbdad78253f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
