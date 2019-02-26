@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0040785b_38d154b1",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 48
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-26T10:29:44Z",
+      "side": 1,
+      "message": "The generated config still has CONFIG_USB_F_FS\u003dy. It seems that you can remove both line of \u0027CONFIG_USB_CONFIGFS\u003dy\u0027 and \u0027CONFIG_USB_F_FS\u003dy\u0027 here, since they\u0027re both already \u003dm in chromeos/config/arm64/common.config",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "5e3df2ef647a35a4eec84ce1d2a3540aced33b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
