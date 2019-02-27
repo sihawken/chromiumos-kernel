@@ -775,8 +775,11 @@ static int ov5695_read_reg(struct i2c_client *client, u16 reg, unsigned int len,
 	msgs[1].buf = &data_be_p[4 - len];
 
 	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
-	if (ret != ARRAY_SIZE(msgs))
+	if (ret != ARRAY_SIZE(msgs)) {
+		printk("i2c_transfer failed, ret %d\n", ret);
+		dev_err(&client->dev, "Failed reading register 0x%04x!\n", reg);
 		return -EIO;
+	}
 
 	*val = be32_to_cpu(data_be);
 
@@ -950,7 +953,7 @@ static int ov5695_s_stream(struct v4l2_subdev *sd, int on)
 	struct i2c_client *client = ov5695->client;
 	int ret = 0;
 
-	pr_err("ov5695 s_stream-(%d)\n", on);
+	printk("ov5695 s_stream-(%d)\n", on);
 	mutex_lock(&ov5695->mutex);
 #if 0
 	on = !!on;
@@ -1001,6 +1004,7 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 		return ret;
 	}
 
+	printk("ov5695_power_on: process... \n");
 	gpiod_set_value_cansleep(ov5695->reset_gpio, 1);
 
 	ret = regulator_bulk_enable(OV5695_NUM_SUPPLIES, ov5695->supplies);
@@ -1014,6 +1018,7 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 	/* 8192 cycles prior to first SCCB transaction */
 	delay_us = ov5695_cal_delay(8192);
 	usleep_range(delay_us, delay_us * 2);
+	printk("ov5695_power_on: end... \n");
 
 	return 0;
 
@@ -1251,14 +1256,17 @@ static int ov5695_check_sensor_id(struct ov5695 *ov5695,
 	u32 id = 0;
 	int ret;
 
+	printk("ov5695_check_sensor_id start... \n");
 	ret = ov5695_read_reg(client, OV5695_REG_CHIP_ID,
 			      OV5695_REG_VALUE_24BIT, &id);
+	printk("ov5695_sensor id(%06x) \n", id);
+
 	if (id != CHIP_ID) {
 		dev_err(dev, "Unexpected sensor id(%06x), ret(%d)\n", id, ret);
 		return ret;
 	}
 
-	dev_info(dev, "Detected OV%06x sensor\n", CHIP_ID);
+	printk("ov5695_check_sensor_id end... \n");
 
 	return 0;
 }
@@ -1284,7 +1292,6 @@ static int ov5695_probe(struct i2c_client *client,
 	int ret;
 
 	printk("ov5695 probe ++ #9\n");
-
 
 	ov5695 = devm_kzalloc(dev, sizeof(*ov5695), GFP_KERNEL);
 	if (!ov5695)
@@ -1320,6 +1327,8 @@ static int ov5695_probe(struct i2c_client *client,
 		return ret;
 	}
 
+	printk("ov5695 probe reser-power init ok \n");
+
 	mutex_init(&ov5695->mutex);
 
 	sd = &ov5695->subdev;
@@ -1329,12 +1338,16 @@ static int ov5695_probe(struct i2c_client *client,
 		goto err_destroy_mutex;
 
 	ret = __ov5695_power_on(ov5695);
-	if (ret)
+	if (ret) {
+		printk("__ov5695_power_on failed, ret %d\n", ret);
 		goto err_free_handler;
+	}
 
 	ret = ov5695_check_sensor_id(ov5695, client);
-	if (ret)
+	if (ret) {
+		printk("ov5695_check_sensor_id failed, ret %d\n", ret);
 		goto err_power_off;
+	}
 
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 	sd->internal_ops = &ov5695_internal_ops;

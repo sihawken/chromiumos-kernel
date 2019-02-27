@@ -406,6 +406,8 @@ static bool
 	for (i = 0; i < m2m2->num_nodes; i++) {
 		struct mtk_cam_dev_video_device *node = &m2m2->nodes[i];
 
+		struct video_device *vdev = &node->vdev;
+		pr_err("@#_ video device name %s\n", vdev->name);
 		if (node == except)
 			continue;
 		if (node->enabled && !vb2_start_streaming_called(&node->vbq))
@@ -438,6 +440,8 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 		mtk_cam_vbq_to_isp_node(vq);
 	int ret;
 
+	pr_err("@#_ mtk_cam_vb2_start_streaming\n");
+
 	if (m2m2->streaming) {
 		ret = -EBUSY;
 		goto fail_return_bufs;
@@ -462,10 +466,13 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 	/* Start streaming of the whole pipeline now */
 	ret = v4l2_subdev_call(&m2m2->subdev, video, s_stream, 1);
 	if (ret < 0) {
-		pr_err("Node (%ld) v4l2_subdev_call s_stream failed\n",
+		pr_err("@#_ Node (%ld) v4l2_subdev_call s_stream failed\n",
 		       node - m2m2->nodes);
 		goto fail_stop_pipeline;
 	}
+
+	pr_err("@#_ v4l2_subdev_call s_stream success\n");
+	
 	return 0;
 
 fail_stop_pipeline:
