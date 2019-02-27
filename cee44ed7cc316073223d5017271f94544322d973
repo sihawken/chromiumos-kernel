@@ -354,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "faaf7708_c15e64f8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-27T09:16:54Z",
+      "side": 1,
+      "message": "You can just use the of_find_device_by_node in of_platform.h, which does exactly what you want to do here instead of having a custom implementation here.",
+      "parentUuid": "57b7af1c_883629b0",
+      "range": {
+        "startLine": 1000,
+        "startChar": 13,
+        "endLine": 1000,
+        "endChar": 39
+      },
+      "revId": "cee44ed7cc316073223d5017271f94544322d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcfc4064_a00f615f",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 23
@@ -753,6 +777,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "5b9cbdde_e573d1eb",
+      "range": {
+        "startLine": 1520,
+        "startChar": 1,
+        "endLine": 1520,
+        "endChar": 17
+      },
+      "revId": "cee44ed7cc316073223d5017271f94544322d973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e8f65df_cce6f837",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-27T09:16:54Z",
+      "side": 1,
+      "message": "I mean the above 5 lines would be printed each on its own line. Probably want to DRM_DEBUG_DRIVER(\"Sink BKSV \u003d 0x%x 0x%x 0x%x 0x%x 0x%x\", BKSV[0], BKSV[1], BKSV[2], BKSV[3], BKSV[4]);",
+      "parentUuid": "4f94b8df_255188ce",
       "range": {
         "startLine": 1520,
         "startChar": 1,

@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1e5e0de_52947eea",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-27T09:16:54Z",
+      "side": 1,
+      "message": "Don\u0027t need this, just include \u003clinux/bits.h\u003e",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "0e4499d7c417f44fc93b7322113f130d7beeb7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094693a9_99977ca5",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-27T09:16:54Z",
+      "side": 1,
+      "message": "Don\u0027t need to have the ctx-\u003ecros_ec \u003d\u003d NULL check.\nJust DRM_DEBUG_DRIVER(\"ctx-\u003ecros_ec \u003d %p\", cros_ec); should be fine, which would print \u0027(null)\u0027 when cros_ec is null.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 0,
+        "endLine": 1024,
+        "endChar": 60
+      },
+      "revId": "0e4499d7c417f44fc93b7322113f130d7beeb7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f8c0eb5_c53964b8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-27T09:16:54Z",
+      "side": 1,
+      "message": "nit: Don\u0027t need this ()",
+      "range": {
+        "startLine": 1606,
+        "startChar": 43,
+        "endLine": 1606,
+        "endChar": 44
+      },
+      "revId": "0e4499d7c417f44fc93b7322113f130d7beeb7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d55a2ca_be209ba9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-27T09:16:54Z",
+      "side": 1,
+      "message": "Should we return early on error here?",
+      "range": {
+        "startLine": 1914,
+        "startChar": 0,
+        "endLine": 1915,
+        "endChar": 32
+      },
+      "revId": "0e4499d7c417f44fc93b7322113f130d7beeb7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b643b26_479a7adf",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-27T09:16:54Z",
+      "side": 1,
+      "message": "nit: extra space.",
+      "range": {
+        "startLine": 2278,
+        "startChar": 3,
+        "endLine": 2278,
+        "endChar": 4
+      },
+      "revId": "0e4499d7c417f44fc93b7322113f130d7beeb7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
