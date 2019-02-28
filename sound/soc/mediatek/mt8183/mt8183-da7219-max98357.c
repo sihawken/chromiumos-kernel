@@ -14,6 +14,8 @@
 
 #include "mt8183-afe-common.h"
 #include "../../codecs/da7219-aad.h"
+#include "../../codecs/da7219.h"
+
 
 static struct snd_soc_jack headset_jack;
 
@@ -46,15 +48,75 @@ static const struct snd_soc_ops mt8183_mt6358_i2s_ops = {
 	.hw_params = mt8183_mt6358_i2s_hw_params,
 };
 
+
+static int mt8183_da7219_i2s_hw_params(struct snd_pcm_substream *substream,
+				       struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+
+	return snd_soc_dai_set_sysclk(rtd->cpu_dai,
+				      0, 6144000, SND_SOC_CLOCK_OUT);
+}
+
+static int mt8183_da7219_cap_startup(struct snd_pcm_substream *substream)
+{
+	int ret = 0;
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+
+	ret = snd_soc_dai_set_pll(rtd->codec_dai, 0,
+			DA7219_SYSCLK_PLL_SRM, 0, DA7219_PLL_FREQ_OUT_98304);
+	if (ret)
+			dev_err(rtd->dev, "failed to start PLL: %d\n", ret);
+
+
+	return ret;
+}
+
+
+static void mt8183_da7219_shutdown(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+
+	snd_soc_dai_set_pll(rtd->codec_dai, 0,
+			DA7219_SYSCLK_MCLK, 0,0);
+}
+
+static const struct snd_soc_ops mt8183_da7219_i2s_ops = {
+	.hw_params = mt8183_da7219_i2s_hw_params,
+	.startup = mt8183_da7219_cap_startup,
+	.shutdown = mt8183_da7219_shutdown,
+};
+
 static int mt8183_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 				      struct snd_pcm_hw_params *params)
 {
+	struct snd_interval *rate = hw_param_interval(params,
+			SNDRV_PCM_HW_PARAM_RATE);
+
+	/* fix FE rate to 48k*/
+	rate->min = rate->max = 48000;
+
 	/* fix BE i2s format to 32bit, clean param mask first */
 	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
 			     0, SNDRV_PCM_FORMAT_LAST);
 
 	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
 	return 0;
+}
+
+static int mt8183_da7219_codec_init(struct snd_soc_pcm_runtime *rtd)
+{
+	int ret;
+	struct snd_soc_dai *codec_dai = rtd->codec_dai;
+
+	/* Configure sysclk for codec */
+	ret = snd_soc_dai_set_sysclk(codec_dai, DA7219_CLKSRC_MCLK, 6144000,
+				     SND_SOC_CLOCK_IN);
+	if (ret) {
+		dev_err(rtd->dev, "can't set codec sysclk configuration\n");
+	}
+
+	return ret;
 }
 
 static const struct snd_soc_dapm_widget
@@ -230,8 +292,9 @@ static struct snd_soc_dai_link mt8183_da7219_max98357_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
+		.init = mt8183_da7219_codec_init,
 		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
-		.ops = &mt8183_mt6358_i2s_ops,
+		.ops = &mt8183_da7219_i2s_ops,
 	},
 	{
 		.name = "I2S3",
