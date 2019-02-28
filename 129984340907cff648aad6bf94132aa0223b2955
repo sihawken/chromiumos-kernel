@@ -16,6 +16,24 @@
       "revId": "129984340907cff648aad6bf94132aa0223b2955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d02c85_7a76706d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1304283
+      },
+      "writtenOn": "2019-02-28T17:37:38Z",
+      "side": 1,
+      "message": "From what I read in the docs here https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#How-do-I-backport-an-upstream-patch, I should use BACKPORT since it didn\u0027t cherry-pick cleanly:\n\n\"BACKPORT: follow the same rules as UPSTREAM, except that if you have to make changes to the patch, you should label it with BACKPORT and document what you had to change.\"\n\nAre those docs incorrect?",
+      "parentUuid": "9030dc02_b9ba35c4",
+      "revId": "129984340907cff648aad6bf94132aa0223b2955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
