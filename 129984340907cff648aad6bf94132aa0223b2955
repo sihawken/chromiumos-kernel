@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9030dc02_b9ba35c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2019-02-28T17:12:21Z",
+      "side": 1,
+      "message": "I think for backports of patches that have been merged upstream (this patch was merged in v4.19) the correct prefix is \"UPSTREAM:\".\n\nIf a patch has been sent upstream but not yet merged, we use \"FROMLIST\", and if it\u0027s Chrome OS specific we use \"CHROMIUM\".",
+      "revId": "129984340907cff648aad6bf94132aa0223b2955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
