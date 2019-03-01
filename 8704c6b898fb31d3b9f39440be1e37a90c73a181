@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "308c3046_f3766dc8",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2019-03-01T21:31:50Z",
+      "side": 1,
+      "message": "Why don\u0027t you name it cutoff_battery_store and let the caller pass the flags (i.e. EC_BATTERY_CUTOFF_FLAG_AT_SHUTDOWN)? That\u0027ll make the sysfile more generic.\n\n  param-\u003eflags \u003d cutoff_battery;\n\nThe EC can deal with legal/illegal flags.",
+      "range": {
+        "startLine": 331,
+        "startChar": 15,
+        "endLine": 331,
+        "endChar": 47
+      },
+      "revId": "8704c6b898fb31d3b9f39440be1e37a90c73a181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
