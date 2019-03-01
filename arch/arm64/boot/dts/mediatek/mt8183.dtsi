@@ -686,7 +686,7 @@
 			clocks = <&infracfg CLK_INFRA_AUXADC>;
 			clock-names = "main";
 			#io-channel-cells = <1>;
-			status = "disabled";
+			status = "okay";
 		};
 
 		uart0: serial@11002000 {
