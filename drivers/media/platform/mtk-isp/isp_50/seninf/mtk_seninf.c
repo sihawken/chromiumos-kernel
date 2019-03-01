@@ -651,7 +651,7 @@ static int set_csi_mipi(struct _seninf *priv,
 			 1 << ((pcsi_mipi->dpcm == 0x2a)
 			 ? 15 : ((pcsi_mipi->dpcm & 0xF) + 7)));
 
-	pr_debug("CSI2-%d cnt:%d LaneNum:%d CSI2_EN:%d HeadOrder:%d dpcm:%d\n",
+	pr_err("CSI2-%d cnt:%d LaneNum:%d CSI2_EN:%d HeadOrder:%d dpcm:%d\n",
 		 cal_sel, SENINF_SETTLE_DELAY,
 		 (int)(pcsi_mipi->data_lane_num + 1), (int)pcsi_mipi->enable,
 		 (int)pcsi_mipi->data_header_order, (int)pcsi_mipi->dpcm);
@@ -716,6 +716,8 @@ static int set_csi_mipi(struct _seninf *priv,
 
 	write_master(pseninf, SENINF1_CSI2_CTL, (0 << 27) | (0 << 7) |
 		     (1 << 25), 0x0A000080);
+
+	printk("SENINF_HS_TRAIL_PARAMETER = %02x\n", SENINF_HS_TRAIL_PARAMETER);
 	write_master(pseninf, SENINF1_CSI2_HS_TRAIL,
 		     (SENINF_HS_TRAIL_PARAMETER << 0), 0x000000FF);
 
@@ -1005,20 +1007,20 @@ static int seninf_enable_test_pattern(struct _seninf *priv, u32 pattern)
 		break;
 	case TEST_DEBUG_MODE:
 		/*Sensor Interface Control */
-		pr_debug("SENINF_CSI2_CTL SENINF1:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
+		pr_err("SENINF_CSI2_CTL SENINF1:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
 			 seninf_read_reg(pseninf, SENINF1_CSI2_CTL),
 			 seninf_read_reg(pseninf, SENINF2_CSI2_CTL),
 			 seninf_read_reg(pseninf, SENINF3_CSI2_CTL),
 			 seninf_read_reg(pseninf, SENINF5_CSI2_CTL));
 		/*read width/height*/
 		/*read interrupt status*/
-		pr_debug("SENINF1_IRQ:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
+		pr_err("SENINF1_IRQ:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
 			 seninf_read_reg(pseninf, SENINF1_CSI2_INT_STATUS),
 			 seninf_read_reg(pseninf, SENINF2_CSI2_INT_STATUS),
 			 seninf_read_reg(pseninf, SENINF3_CSI2_INT_STATUS),
 			 seninf_read_reg(pseninf, SENINF5_CSI2_INT_STATUS));
 		/*Mux1 */
-		pr_debug("SENINF1_MUX_CTRL:0x%x, INTSTA:0x%x, DEBUG_2(0x%x)\n",
+		pr_err("SENINF1_MUX_CTRL:0x%x, INTSTA:0x%x, DEBUG_2(0x%x)\n",
 			 seninf_read_reg(pseninf, SENINF1_MUX_CTRL),
 			 seninf_read_reg(pseninf, SENINF1_MUX_INTSTA),
 			 seninf_read_reg(pseninf, SENINF1_MUX_DEBUG_2));
@@ -1026,7 +1028,7 @@ static int seninf_enable_test_pattern(struct _seninf *priv, u32 pattern)
 			seninf_write_reg(pseninf, SENINF1_MUX_INTSTA,
 					 0xffffffff);
 			udelay(SENINF_DRV_DEBUG_DELAY);
-			pr_debug("overrun CTRL:%x INTSTA:%x DEBUG_2:%x\n",
+			pr_err("overrun CTRL:%x INTSTA:%x DEBUG_2:%x\n",
 				 seninf_read_reg(pseninf, SENINF1_MUX_CTRL),
 				 seninf_read_reg(pseninf, SENINF1_MUX_INTSTA),
 				 seninf_read_reg(pseninf, SENINF1_MUX_DEBUG_2));
@@ -1046,10 +1048,21 @@ static int seninf_set_ctrl(struct v4l2_ctrl *ctrl)
 	struct _seninf *priv = container_of(ctrl->handler,
 					     struct _seninf, ctrl_handler);
 	int ret = 0;
+	int i = 0;
 
 	switch (ctrl->id) {
 	case V4L2_CID_TEST_PATTERN:
+		//debug dynamic frame size
+		#if 1
+		while(1)
+		{
+			printk("i=%d\n", i++);
+			ret = seninf_enable_test_pattern(priv, ctrl->val);
+			usleep_range(6*1000, 7*1000);
+		}
+		#else
 		ret = seninf_enable_test_pattern(priv, ctrl->val);
+		#endif
 		break;
 	default:
 		dev_warn(priv->dev, "%s Unhandled id:0x%x, val:0x%x\n",
