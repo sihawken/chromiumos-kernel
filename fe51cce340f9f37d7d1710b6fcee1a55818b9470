@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d47db379_7543b74d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-04T04:45:29Z",
+      "side": 1,
+      "message": "QCA",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "fe51cce340f9f37d7d1710b6fcee1a55818b9470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3880dc_80ce3add",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-04T04:45:29Z",
+      "side": 1,
+      "message": "I think QCA marked these as FROMGIT, but technically they are WIP, right?",
+      "revId": "fe51cce340f9f37d7d1710b6fcee1a55818b9470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd2fd3a_4da02648",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-04T04:45:29Z",
+      "side": 1,
+      "message": "Add generic wifi bringup bug",
+      "revId": "fe51cce340f9f37d7d1710b6fcee1a55818b9470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
