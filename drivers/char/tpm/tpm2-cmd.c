@@ -892,7 +892,7 @@ static ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
 
 	rsp_len = be32_to_cpup((__be32 *)&buf.data[2]);
 	end = &buf.data[rsp_len];
-
+	chip->pcr_bank = 0;
 	for (i = 0; i < count; i++) {
 		pcr_select_offset = marker +
 			offsetof(struct tpm2_pcr_selection, size_of_select);
@@ -902,6 +902,9 @@ static ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
 		}
 
 		memcpy(&pcr_selection, marker, sizeof(pcr_selection));
+		/* try to make SHA-256 bank as default */
+		if (be16_to_cpu(pcr_selection.hash_alg) == TPM2_ALG_SHA256)
+			chip->pcr_bank = i;
 		chip->active_banks[i] = be16_to_cpu(pcr_selection.hash_alg);
 		sizeof_pcr_selection = sizeof(pcr_selection.hash_alg) +
 			sizeof(pcr_selection.size_of_select) +

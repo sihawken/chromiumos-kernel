@@ -103,6 +103,206 @@ put_ops:
 }
 static DEVICE_ATTR_RO(pubek);
 
+/**
+ * tpm2_pcr_read_range() - read PCR values in the range
+ * @chip:	TPM chip to use.
+ * PCR digests not parsed
+ *
+ * Return: Same as with tpm_transmit_cmd.
+ */
+static int tpm2_pcr_read_range(struct tpm_buf *buf,
+				struct tpm_chip *chip, u16 cipher,
+				u32 spcr_idx, u32 epcr_idx)
+{
+	int rc;
+	u32 count, i;
+	u8 pcr_select[TPM2_PCR_SELECT_MIN] = {0};
+
+	if ((spcr_idx >= TPM2_PLATFORM_PCR) ||
+		(epcr_idx >= TPM2_PLATFORM_PCR) ||
+		(epcr_idx < spcr_idx))
+		return -EINVAL;
+	count = epcr_idx - spcr_idx + 1;
+
+	/* TPM2 implementation limit PCR Read to 8 digest */
+	if (count > 8)
+		return -EINVAL;
+	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_PCR_READ);
+
+	for (i = spcr_idx; i <= epcr_idx; i++)
+		pcr_select[i >> 3] |= 1 << (i & 0x7);
+
+	tpm_buf_append_u32(buf, 1);
+	tpm_buf_append_u16(buf, cipher);
+	tpm_buf_append_u8(buf, TPM2_PCR_SELECT_MIN);
+	tpm_buf_append(buf, (const unsigned char *)pcr_select,
+						sizeof(pcr_select));
+
+	rc = tpm_transmit_cmd(chip, NULL, buf->data, PAGE_SIZE, 0, 0,
+							"attempting to read range of pcr values");
+	return rc;
+}
+
+struct tpm2_hash_name {
+	const u16 crypto_id;
+	const char *name;
+};
+
+static const struct tpm2_hash_name tpm2_hash_names[] = {
+	{TPM2_ALG_SHA1, "SHA1"},
+	{TPM2_ALG_SHA256, "SHA256"},
+	{TPM2_ALG_SHA384, "SHA384"},
+	{TPM2_ALG_SHA512, "SHA512"},
+	{TPM2_ALG_SM3_256, "SM3-256"},
+	{TPM2_ALG_KEYEDHASH, "KEYEDHASH"},
+};
+
+static const char *tpm_hash_name(u16 id)
+{
+	u32 i;
+
+	for (i = 0; i < ARRAY_SIZE(tpm2_hash_names); i++)
+		if (tpm2_hash_names[i].crypto_id == id)
+			return tpm2_hash_names[i].name;
+	return "Unknown";
+}
+
+struct tpms_pcr_selection {
+	__be16 hash;
+	u8 sizeofSelect;
+	u8 pcr_select[TPM2_PCR_SELECT_MIN];
+} __packed;
+
+struct tpml_pcr_selection {
+	__be32 count;
+	struct tpms_pcr_selection pcrSelections[];
+} __packed;
+
+struct tpm2_get_cap_out {
+	u8 more_data;
+	__be32 subcap_id;
+	struct tpml_pcr_selection pcr_selection;
+} __packed;
+
+struct tpm2_pcr_digest {
+	__be16	digest_size;
+	u8	digest[];
+} __packed;
+
+struct tpm2_pcr_read_out {
+	__be32	update_cnt;
+	__be32	pcr_selects_cnt;
+	__be16	hash_alg;
+	u8	pcr_select_size;
+	u8	pcr_select[TPM2_PCR_SELECT_MIN];
+	__be32	digests_cnt;
+	struct tpm2_pcr_digest digest[];
+} __packed;
+
+static void tpm2_print_pcr_digests(struct tpm2_pcr_read_out *pcr, char **s)
+{
+	u32 i;
+	u16 j, digest_size;
+	struct tpm2_pcr_digest *digest;
+
+	digest = &pcr->digest[0];
+	for (i = 0; i < pcr->pcr_select_size*8; i++) {
+		if (pcr->pcr_select[i >> 3] & (1 << (i & 0x7)))	{
+			*s += sprintf(*s, "PCR-%02d: ", i);
+			digest_size = be16_to_cpu(digest->digest_size);
+			for (j = 0; j < digest_size; j++)
+				*s += sprintf(*s, "%02X ", digest->digest[j]);
+			*s += sprintf(*s, "\n");
+			digest = (struct tpm2_pcr_digest *) ((u8 *)digest +
+				sizeof(digest->digest_size) + digest_size);
+		}
+	}
+}
+
+/**
+ * tpm2_pcr_read_print() - read and print PCR values from current bank
+ * @chip:	TPM chip to use.
+ * @s:	buffer to store the resulting hash.
+ *
+ * Return: Same as with tpm_transmit_cmd.
+ */
+static int tpm2_pcr_read_print(struct tpm_chip *chip, char **s)
+{
+	int rc;
+	struct tpm_buf cap_buf, buf;
+	struct tpm2_get_cap_out *cap_out;
+	struct tpml_pcr_selection *tpml;
+	struct tpms_pcr_selection *tpms;
+	u32 i,  bank_count, sindex;
+	u16 cipher;
+	u8 k;
+
+	/* enumerate available PCRs and banks */
+	rc = tpm_buf_init(&cap_buf, TPM2_ST_NO_SESSIONS,
+					 TPM2_CC_GET_CAPABILITY);
+	if (rc)
+		return rc;
+	tpm_buf_append_u32(&cap_buf, TPM2_CAP_PCRS);
+	tpm_buf_append_u32(&cap_buf, 0);
+	tpm_buf_append_u32(&cap_buf, 1);
+
+	rc = tpm_transmit_cmd(chip, NULL, cap_buf.data, PAGE_SIZE, 9, 0,
+						"get tpm2 pcr allocation");
+	if (rc)
+		goto out;
+
+	cap_out = (struct tpm2_get_cap_out *) &cap_buf.data[TPM_HEADER_SIZE];
+
+	/* check for valid response type */
+	if (be32_to_cpu(cap_out->subcap_id) != TPM2_CAP_PCRS) {
+		dev_err(&chip->dev,
+				"%s: incorrect capabilities response cap=%d\n",
+				__func__, be32_to_cpu(cap_out->subcap_id));
+			goto out;
+	}
+	tpml = &cap_out->pcr_selection;
+	bank_count = be32_to_cpu(tpml->count);
+	if (bank_count <= chip->pcr_bank) {
+		dev_err(&chip->dev,
+				"%s: incorrect PCR bank %d selected when %d available\n",
+				__func__, chip->pcr_bank, bank_count);
+				goto out;
+	}
+/*    *s += sprintf(*s, "PCR banks: %d\n", bank_count); */
+	tpm_buf_init(&buf, TPM2_ST_NO_SESSIONS, TPM2_CC_PCR_READ);
+	tpms = &tpml->pcrSelections[0];
+	for (i = 0; i < chip->pcr_bank; i++) {
+		tpms = (struct tpms_pcr_selection *)(((u8 *)tpms)
+			+ sizeof(tpms->hash)
+			+ sizeof(tpms->sizeofSelect)
+			+ tpms->sizeofSelect);
+	}
+	cipher = be16_to_cpu(tpms->hash);
+	*s += sprintf(*s, "PCR bank: %d - %s\n",
+					chip->pcr_bank, tpm_hash_name(cipher));
+
+	k = tpms->sizeofSelect;
+	sindex = 0;
+	while (k) {
+		if (tpms->pcr_select[tpms->sizeofSelect - k]) {
+			rc = tpm2_pcr_read_range(&buf, chip,
+						cipher, sindex, sindex + 7);
+			if (rc)
+				goto outr;
+			tpm2_print_pcr_digests((struct tpm2_pcr_read_out *)
+						&buf.data[TPM_HEADER_SIZE], s);
+		}
+		sindex += 8;
+		k--;
+	}
+
+outr:
+	tpm_buf_destroy(&buf);
+out:
+	tpm_buf_destroy(&cap_buf);
+	return rc;
+}
+
 static ssize_t pcrs_show(struct device *dev, struct device_attribute *attr,
 			 char *buf)
 {
@@ -117,7 +317,14 @@ static ssize_t pcrs_show(struct device *dev, struct device_attribute *attr,
 	if (rc)
 		return rc;
 
-	rc = tpm_getcap(chip, TPM_CAP_PROP_PCR, &cap,
+	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
+		rc = tpm2_pcr_read_print(chip, &str);
+		if (rc)
+			return rc;
+		rc = str - buf;
+	} else {
+		/* TPM 1.2 version  */
+		rc = tpm_getcap(chip, TPM_CAP_PROP_PCR, &cap,
 			"attempting to determine the number of PCRS",
 			sizeof(cap.num_pcrs));
 	if (rc) {
@@ -136,6 +343,7 @@ static ssize_t pcrs_show(struct device *dev, struct device_attribute *attr,
 		str += sprintf(str, "\n");
 	}
 	rc = str - buf;
+	}
 put_ops:
 	tpm_put_ops(chip);
 	return rc;
@@ -355,6 +563,43 @@ static ssize_t timeouts_show(struct device *dev, struct device_attribute *attr,
 }
 static DEVICE_ATTR_RO(timeouts);
 
+
+
+static ssize_t pcr_bank_store(struct device *dev, struct device_attribute *attr,
+			    const char *buf, size_t count)
+{
+	struct tpm_chip *chip = to_tpm_chip(dev);
+	int i;
+	ssize_t rc;
+
+	if (chip == NULL)
+		return 0;
+
+	rc = tpm_try_get_ops(chip);
+	if (rc)
+		return rc;
+	kstrtoint(buf, 10, &i);
+	if ((i < 0) || (i >= ARRAY_SIZE(chip->active_banks)) ||
+		(chip->active_banks[i] == TPM2_ALG_ERROR)) {
+		dev_err(&chip->dev,
+				"%s: incorrect bank set=%d\n", __func__, i);
+	} else
+		chip->pcr_bank = i;
+
+	tpm_put_ops(chip);
+	return count;
+}
+
+static ssize_t pcr_bank_show(struct device *dev, struct device_attribute *attr,
+			     char *buf)
+{
+	struct tpm_chip *chip = to_tpm_chip(dev);
+
+	return sprintf(buf, "%d\n", chip->pcr_bank);
+}
+static DEVICE_ATTR_RW(pcr_bank);
+
+
 static struct attribute *tpm1_dev_attrs[] = {
 	&dev_attr_pubek.attr,
 	&dev_attr_pcrs.attr,
@@ -487,6 +732,7 @@ TPM2_PROP_U32_ATTR(lockout_recovery, TPM2_PT_LOCKOUT_RECOVERY);
 static struct attribute *tpm2_dev_attrs[] = {
 	ATTR_FOR_TPM2_PROP(owner_auth_set),
 	ATTR_FOR_TPM2_PROP(endorsement_auth_set),
+	&dev_attr_pcrs.attr,
 	ATTR_FOR_TPM2_PROP(lockout_auth_set),
 	ATTR_FOR_TPM2_PROP(disable_clear),
 	ATTR_FOR_TPM2_PROP(in_lockout),
@@ -504,6 +750,7 @@ static struct attribute *tpm2_dev_attrs[] = {
 	ATTR_FOR_TPM2_PROP(lockout_recovery),
 	&dev_attr_durations.attr,
 	&dev_attr_timeouts.attr,
+	&dev_attr_pcr_bank.attr,
 	NULL,
 };
 
