@@ -655,6 +655,7 @@ struct ath10k_debug {
 
 	struct ath10k_bt_coex_args bt_coex_sink_wlan_tdm_args;
 	struct ath10k_bt_coex_args bt_coex_pta_args;
+	struct ath10k_bt_coex_args bt_coex_3way_delay_args;
 };
 
 enum ath10k_state {

@@ -2693,6 +2693,8 @@ ath10k_is_valid_btcoex_args(u32 btcoex_type,
 		    coex_interval.arg5 == 0 && coex_interval.arg6 == 0)
 			return true;
 		break;
+	case WMI_COEX_CONFIG_3WAY_DELAY_PARA:
+		return true;
 	}
 	return false;
 }
@@ -2706,6 +2708,8 @@ struct ath10k_bt_coex_args *ath10k_get_btcoex_args_by_type(struct ath10k *ar,
 		return &ar->debug.bt_coex_sink_wlan_tdm_args;
 	case WMI_COEX_CONFIG_PTA_CONFIG:
 		return &ar->debug.bt_coex_pta_args;
+	case WMI_COEX_CONFIG_3WAY_DELAY_PARA:
+		return &ar->debug.bt_coex_3way_delay_args;
 	default:
 		return NULL;
 	}
@@ -2920,6 +2924,30 @@ static const struct file_operations fops_btcoex_pta_cfg = {
 	.open = simple_open
 };
 
+static ssize_t ath10k_write_3way_delay_cfg(struct file *file,
+					   const char __user *user_buf,
+					   size_t count, loff_t *ppos)
+{
+	return ath10k_write_btcoex_args_by_type(file, user_buf, count, ppos,
+						WMI_COEX_CONFIG_3WAY_DELAY_PARA
+					       );
+}
+
+static ssize_t ath10k_read_3way_delay_cfg(struct file *file,
+					  char __user *ubuf,
+					  size_t count, loff_t *ppos)
+{
+	return ath10k_read_btcoex_args_by_type(file, ubuf, count, ppos,
+					       WMI_COEX_CONFIG_3WAY_DELAY_PARA
+					      );
+}
+
+static const struct file_operations fops_btcoex_3way_delay_cfg = {
+	.read = ath10k_read_3way_delay_cfg,
+	.write = ath10k_write_3way_delay_cfg,
+	.open = simple_open
+};
+
 int ath10k_debug_register(struct ath10k *ar)
 {
 	ar->debug.debugfs_phy = debugfs_create_dir("ath10k",
@@ -3048,6 +3076,10 @@ int ath10k_debug_register(struct ath10k *ar)
 	debugfs_create_file("btcoex_pta_cfg", 0600,
 			    ar->debug.debugfs_phy, ar,
 			    &fops_btcoex_pta_cfg);
+
+	debugfs_create_file("btcoex_3way_delay_cfg", 0600,
+			    ar->debug.debugfs_phy, ar,
+			    &fops_btcoex_3way_delay_cfg);
 
 	return 0;
 }

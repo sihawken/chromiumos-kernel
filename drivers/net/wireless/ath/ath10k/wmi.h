@@ -7394,6 +7394,8 @@ enum wmi_coex_config_type {
 	 * SINK + WLAN
 	 */
 	WMI_COEX_CONFIG_SINK_WLAN_TDM       = 21,
+	/* config T_PRIO / T_DELAY parameter for each case */
+	WMI_COEX_CONFIG_3WAY_DELAY_PARA     = 33,
 };
 
 struct wmi_pdev_chan_info_req_cmd {
