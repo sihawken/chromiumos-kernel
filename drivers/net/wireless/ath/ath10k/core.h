@@ -654,6 +654,7 @@ struct ath10k_debug {
 	int ftmr_enabled[ATH10K_FTMR_MAX_NUM_VDEVS];
 
 	struct ath10k_bt_coex_args bt_coex_sink_wlan_tdm_args;
+	struct ath10k_bt_coex_args bt_coex_pta_args;
 };
 
 enum ath10k_state {

@@ -2683,8 +2683,32 @@ ath10k_is_valid_btcoex_args(u32 btcoex_type,
 		    coex_interval.arg5 == 0 && coex_interval.arg6 == 0)
 			return true;
 		break;
+	case WMI_COEX_CONFIG_PTA_CONFIG:
+		if (((coex_interval.arg1 == WMI_COEX_3WIRE_PTA_DISABLE &&
+		      coex_interval.arg2 == 0) ||
+		     (coex_interval.arg1 > WMI_COEX_3WIRE_PTA_DISABLE &&
+		      coex_interval.arg1 < WMI_COEX_3WIRE_PTA_MAX &&
+		      coex_interval.arg2 > 0)) &&
+		    coex_interval.arg3 == 0 && coex_interval.arg4 == 0 &&
+		    coex_interval.arg5 == 0 && coex_interval.arg6 == 0)
+			return true;
+		break;
 	}
 	return false;
+}
+
+static
+struct ath10k_bt_coex_args *ath10k_get_btcoex_args_by_type(struct ath10k *ar,
+							   u32 btcoex_type)
+{
+	switch (btcoex_type) {
+	case WMI_COEX_CONFIG_SINK_WLAN_TDM:
+		return &ar->debug.bt_coex_sink_wlan_tdm_args;
+	case WMI_COEX_CONFIG_PTA_CONFIG:
+		return &ar->debug.bt_coex_pta_args;
+	default:
+		return NULL;
+	}
 }
 
 static ssize_t
@@ -2693,7 +2717,8 @@ ath10k_write_btcoex_args_by_type(struct file *file,
 				 size_t count, loff_t *ppos, u32 btcoex_type)
 {
 	struct ath10k *ar = file->private_data;
-	struct ath10k_bt_coex_args coex_interval;
+	struct ath10k_bt_coex_args coex_args;
+	struct ath10k_bt_coex_args *saved_coex_args;
 	int ret;
 	u8 *buf = NULL;
 	u8 *arg, *arg_next;
@@ -2711,6 +2736,13 @@ ath10k_write_btcoex_args_by_type(struct file *file,
 	if (ar->state != ATH10K_STATE_ON &&
 	    ar->state != ATH10K_STATE_RESTARTED) {
 		ret = -ENETDOWN;
+		goto exit;
+	}
+
+	saved_coex_args = ath10k_get_btcoex_args_by_type(ar, btcoex_type);
+	if (!saved_coex_args) {
+		ath10k_warn(ar, "unsupported bt coex type %d\n", btcoex_type);
+		ret = -EINVAL;
 		goto exit;
 	}
 
@@ -2755,30 +2787,28 @@ ath10k_write_btcoex_args_by_type(struct file *file,
 		goto exit;
 	}
 
-	coex_interval.arg1 = args[0];
-	coex_interval.arg2 = args[1];
-	coex_interval.arg3 = args[2];
-	coex_interval.arg4 = args[3];
-	coex_interval.arg5 = args[4];
-	coex_interval.arg6 = args[5];
+	coex_args.arg1 = args[0];
+	coex_args.arg2 = args[1];
+	coex_args.arg3 = args[2];
+	coex_args.arg4 = args[3];
+	coex_args.arg5 = args[4];
+	coex_args.arg6 = args[5];
 
-	if (!ath10k_is_valid_btcoex_args(btcoex_type, coex_interval)) {
+	if (!ath10k_is_valid_btcoex_args(btcoex_type, coex_args)) {
 		ret = -EINVAL;
 		goto exit;
 	}
 
 	/* vdev_id is not in use, set it to 0 */
 	ret = ath10k_wmi_set_btcoex_interval(ar, 0,
-					     btcoex_type, coex_interval);
+					     btcoex_type, coex_args);
 
 	if (ret) {
 		ath10k_warn(ar, "failed to set bt coex interval %d\n", ret);
 		goto exit;
 	}
 
-	memcpy(&ar->debug.bt_coex_sink_wlan_tdm_args, &coex_interval,
-	       sizeof(ar->debug.bt_coex_sink_wlan_tdm_args));
-
+	memcpy(saved_coex_args, &coex_args, sizeof(*saved_coex_args));
 	ret = count;
 
 exit:
@@ -2798,21 +2828,14 @@ ath10k_read_btcoex_args_by_type(struct file *file, char __user *ubuf,
 	struct ath10k *ar = file->private_data;
 
 	mutex_lock(&ar->conf_mutex);
-	switch (btcoex_type) {
-	case WMI_COEX_CONFIG_SINK_WLAN_TDM:
-		bt_coex_args = &ar->debug.bt_coex_sink_wlan_tdm_args;
-		break;
-	default:
-		bt_coex_args = NULL;
-	}
-
+	bt_coex_args = ath10k_get_btcoex_args_by_type(ar, btcoex_type);
 	if (!bt_coex_args) {
 		scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
 			  "%sInvalid type for BT COEX.\n", buf);
 		goto out;
 	}
 
-	if (!bt_coex_args->arg1) {
+	if (!ath10k_is_valid_btcoex_args(btcoex_type, *bt_coex_args)) {
 		scnprintf(buf, ATH10K_BT_COEX_MAX_BUF_SIZE,
 			  "%sIt has NOT been set by user.\n", buf);
 	} else {
@@ -2872,6 +2895,28 @@ static ssize_t ath10k_read_btcoex_sink_wlan_tdm(struct file *file,
 static const struct file_operations fops_btcoex_sink_wlan_tdm = {
 	.read = ath10k_read_btcoex_sink_wlan_tdm,
 	.write = ath10k_write_btcoex_sink_wlan_tdm,
+	.open = simple_open
+};
+
+static ssize_t ath10k_write_btcoex_pta_cfg(struct file *file,
+					   const char __user *user_buf,
+					   size_t count, loff_t *ppos)
+{
+	return ath10k_write_btcoex_args_by_type(file, user_buf, count, ppos,
+						WMI_COEX_CONFIG_PTA_CONFIG);
+}
+
+static ssize_t ath10k_read_btcoex_pta_cfg(struct file *file,
+					  char __user *ubuf,
+					  size_t count, loff_t *ppos)
+{
+	return ath10k_read_btcoex_args_by_type(file, ubuf, count, ppos,
+					       WMI_COEX_CONFIG_PTA_CONFIG);
+}
+
+static const struct file_operations fops_btcoex_pta_cfg = {
+	.read = ath10k_read_btcoex_pta_cfg,
+	.write = ath10k_write_btcoex_pta_cfg,
 	.open = simple_open
 };
 
@@ -2999,6 +3044,10 @@ int ath10k_debug_register(struct ath10k *ar)
 	debugfs_create_file("btcoex_sink_wlan_tdm", 0600,
 			    ar->debug.debugfs_phy, ar,
 			    &fops_btcoex_sink_wlan_tdm);
+
+	debugfs_create_file("btcoex_pta_cfg", 0600,
+			    ar->debug.debugfs_phy, ar,
+			    &fops_btcoex_pta_cfg);
 
 	return 0;
 }

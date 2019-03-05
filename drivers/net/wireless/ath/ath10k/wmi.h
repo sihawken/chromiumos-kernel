@@ -7319,6 +7319,13 @@ enum wmi_bss_survey_req_type {
 	WMI_BSS_SURVEY_REQ_TYPE_READ_CLEAR,
 };
 
+enum wmi_coex_3wire_pta_type {
+	WMI_COEX_3WIRE_PTA_DISABLE,
+	WMI_COEX_3WIRE_PTA_THREAD,
+	WMI_COEX_3WIRE_PTA_BT_THREAD,
+	WMI_COEX_3WIRE_PTA_MAX
+};
+
 enum wmi_coex_config_type {
 	/* config interval (arg1 BT, arg2 WLAN) for P2P + PAGE */
 	WMI_COEX_CONFIG_PAGE_P2P_TDM        = 1,
