@@ -1738,7 +1738,7 @@ int ath10k_debug_start(struct ath10k *ar)
 
 	if (ar->debug.fw_dbglog_mask) {
 		ret = ath10k_wmi_dbglog_cfg(ar, ar->debug.fw_dbglog_mask,
-					    ATH10K_DBGLOG_LEVEL_WARN);
+					    ar->debug.fw_dbglog_level);
 		if (ret)
 			/* not serious */
 			ath10k_warn(ar, "failed to enable dbglog during start: %d",
