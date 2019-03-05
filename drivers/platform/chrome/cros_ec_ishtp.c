@@ -33,13 +33,27 @@ static const uuid_le cros_ec_ishtp_guid = UUID_LE(0x7b7154d0, 0x56f4, 0x4bdc,
 						0xb0, 0xd8, 0x9e, 0x7c, 0xda,
 						0xe0, 0xd6, 0xa0);
 
+struct cros_ec_ishtp_msg_hdr {
+	u8 channel;
+	u8 status;
+	u8 reserved[2];
+} __packed;
+
 struct cros_ec_ishtp_out_msg {
+	struct cros_ec_ishtp_msg_hdr hdr;
 	struct ec_host_request ec_request;
 } __packed;
 
 struct cros_ec_ishtp_in_msg {
+	struct cros_ec_ishtp_msg_hdr hdr;
 	struct ec_host_response ec_response;
+	u8 data[0];
 } __packed;
+
+enum heci_cros_ec_channel {
+	CROS_EC_COMMAND = 1, /* initiated from AP */
+	CROS_MKBP_EVENT = 2, /* initiated from EC */
+};
 
 /**
  * struct ishtp_cl_data - Encapsulate per ISH TP Client
@@ -47,6 +61,7 @@ struct cros_ec_ishtp_in_msg {
  * @flag_response	Response received and copied to @incoming_msg_buf
  * @wait_for_response	Wait queue for firmware response
  * @work_ishtp_reset	Work queue reset handling
+ * @work_ec_evt:	Work queue for EC events
  * @cros_ec_device	cros EC MFD device
  * @incoming_msg_buf	ISH client response buffer pointer
  *
@@ -63,11 +78,24 @@ struct ishtp_cl_data {
 	wait_queue_head_t wait_for_response;
 
 	struct work_struct work_ishtp_reset;
+	struct work_struct work_ec_evt;
 	struct cros_ec_device *ec_dev;
 
 	/* put ish client buffer here, then free after copy */
 	struct ishtp_cl_rb *incoming_msg_buf;
 };
+
+static void cros_ec_ishtp_cl_evt_handler(struct work_struct *work)
+{
+	struct ishtp_cl_data *client_data =
+		container_of(work, struct ishtp_cl_data, work_ec_evt);
+	struct cros_ec_device *ec_dev = client_data->ec_dev;
+
+	if (cros_ec_get_next_event(ec_dev, NULL) > 0) {
+		blocking_notifier_call_chain(&ec_dev->event_notifier,
+						0, ec_dev);
+	}
+}
 
 /**
  * process_recv() - Received and parse incoming packet
@@ -76,12 +104,25 @@ struct ishtp_cl_data {
  * @data_len:		length of the message
  *
  * Parse the incoming packet. If it is a response packet then it will update
- * per instance flags and wake up the caller waiting to for the response.
+ * per instance flags and wake up the caller waiting to for the response. If
+ * it is an event packet then it will schedule event work
  */
 static void process_recv(struct ishtp_cl *cros_ec_ishtp_cl,
 			 struct ishtp_cl_rb *incoming_msg_buf)
 {
 	struct ishtp_cl_data *client_data = cros_ec_ishtp_cl->client_data;
+	struct cros_ec_ishtp_in_msg *in_msg =
+		(struct cros_ec_ishtp_in_msg *)incoming_msg_buf->buffer.data;
+
+	if (in_msg->hdr.channel == CROS_MKBP_EVENT) {
+		/*
+		 * The event system doesn't have any data that we need so
+		 * recycle the incoming_msg_buf
+		 */
+		ishtp_cl_io_rb_recycle(incoming_msg_buf);
+		schedule_work(&client_data->work_ec_evt);
+		return;
+	}
 
 	/* Sanity checks */
 	if (client_data->flag_response) {
@@ -213,7 +254,8 @@ static int convert_ec_response_to_v3(struct cros_ec_device *ec_dev,
 				     struct cros_ec_command *msg)
 {
 	u8 sum = 0;
-	int i, rv, offset;
+	u8 *in_data;
+	int i, rv;
 
 	/* check response error code */
 	msg->result = in_msg->ec_response.result;
@@ -222,12 +264,13 @@ static int convert_ec_response_to_v3(struct cros_ec_device *ec_dev,
 		return rv;
 
 	/* copy response packet payload and compute checksum */
+	in_data = (u8 *)&in_msg->ec_response;
 	for (i = 0; i < sizeof(struct ec_host_response); i++)
-		sum += ((u8 *)in_msg)[i];
+		sum += in_data[i];
 
-	offset = sizeof(struct cros_ec_ishtp_in_msg);
+	in_data = (u8 *)in_msg->data;
 	for (i = 0; i < in_msg->ec_response.data_len; i++)
-		sum += msg->data[i] = ((u8 *)in_msg)[offset + i];
+		sum += msg->data[i] = in_data[i];
 
 	if (sum) {
 		dev_err(ec_dev->dev, "bad received packet checksum %d\n", sum);
@@ -249,13 +292,18 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 	int rv;
 	size_t packet_len;
 	struct cros_ec_ishtp_in_msg *in_msg;
+	struct cros_ec_ishtp_out_msg *out_msg;
 	struct ishtp_cl *cros_ec_ishtp_cl = ec_dev->priv;
 	struct ishtp_cl_data *client_data = cros_ec_ishtp_cl->client_data;
 
 	packet_len = sizeof(struct cros_ec_ishtp_out_msg) + msg->outsize;
 
 	/* Prepare the EC package to be sent over ISH TP */
+	out_msg = (struct cros_ec_ishtp_out_msg *)ec_dev->dout;
+	ec_dev->dout = (u8 *)&out_msg->ec_request;
 	cros_ec_prepare_tx(ec_dev, msg);
+	ec_dev->dout = (u8 *)out_msg;
+	out_msg->hdr.channel = CROS_EC_COMMAND;
 
 	/* send command to EC and read answer */
 	client_data->flag_response = false;
@@ -417,6 +465,8 @@ static int cros_ec_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 
 	INIT_WORK(&client_data->work_ishtp_reset,
 		  cros_ec_ishtp_cl_reset_handler);
+	INIT_WORK(&client_data->work_ec_evt,
+		  cros_ec_ishtp_cl_evt_handler);
 
 	rv = cros_ec_ishtp_cl_init(cros_ec_ishtp_cl, 0);
 	if (rv) {
@@ -446,8 +496,12 @@ static int cros_ec_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 static int cros_ec_ishtp_cl_remove(struct ishtp_cl_device *cl_device)
 {
 	struct ishtp_cl	*cros_ec_ishtp_cl = ishtp_get_drvdata(cl_device);
+	struct ishtp_cl_data *client_data;
+
+	client_data = cros_ec_ishtp_cl->client_data;
 
 	cros_ec_ishtp_cl->state = ISHTP_CL_DISCONNECTING;
+	cancel_work_sync(&client_data->work_ec_evt);
 	ishtp_cl_disconnect(cros_ec_ishtp_cl);
 	ishtp_put_device(cl_device);
 	cros_ec_ishtp_cl_deinit(cros_ec_ishtp_cl);
