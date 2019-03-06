@@ -1,0 +1,53 @@
+* Mediatek Camera Image Signal Processor
+
+Mediatek Camera Image Signal Processor. It gets image data from sensor and then
+output the RAW data and also can be configured it's format, crops, RAW format
+and sub-sample to come out RAW data.
+
+Required properties:
+  - compatible: "mediatek,mt8183-camsys" for camera main part
+  - reg: Must contain an entry for each entry in reg-names.
+  - interrupts: interrupt number to the cpu.
+  - iommus: should point to the respective IOMMU block with master port
+  - power-domains : a phandle to the power domain of this local arbiter.
+  - mediatek,smi : a phandle to the smi_common node.
+  - clocks : clock name from clock manager
+  - clock-names: must be main. It is the main clock of Camsys
+  - mediatek,larb: must contain the local arbiters in the current Socs, see
+  Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.txt
+  for details.
+  - mediatek,vpu : the node of video processor unit
+  - smem_device : shared memory device, point to ISP mem
+
+Example:
+	camisp: camisp@1a000000 {
+		compatible = "mediatek,mt8183-camisp", "syscon";
+		reg = <0 0x1a000000 0 0x1000>,
+		      <0 0x1a003000 0 0x1000>,
+		      <0 0x1a004000 0 0x2000>,
+		      <0 0x1a006000 0 0x2000>;
+		reg-names = "camisp",
+		            "cam1",
+		            "cam2",
+		            "cam3";
+		interrupts = <GIC_SPI 253 IRQ_TYPE_LEVEL_LOW>,
+				<GIC_SPI 254 IRQ_TYPE_LEVEL_LOW>,
+				<GIC_SPI 255 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "cam1",
+		            "cam2",
+		            "cam3";
+		iommus = <&iommu M4U_PORT_CAM_LSCI0>,
+				<&iommu M4U_PORT_CAM_LSCI1>,
+				<&iommu M4U_PORT_CAM_BPCI>;
+		#clock-cells = <1>;
+		power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
+		/* Camera CCF */
+		clocks = <&camsys CLK_CAM_CAM>,
+				<&camsys CLK_CAM_CAMTG>;
+		clock-names = "CAMSYS_CAM_CGPDN",
+				"CAMSYS_CAMTG_CGPDN";
+		mediatek,larb = <&larb3>,
+				<&larb6>;
+		mediatek,vpu = <&vpu>;
+		smem_device = <&isp_smem>;
+	};

@@ -1,0 +1,32 @@
+* Mediatek Digital Image Processor (P2)
+
+Digital Image Processor is a typical memory-to-memory HW device.
+It would read raw format data from memory and then adjust the
+image content by user input tuning parameters. It also
+performs demosaic, noise reduction on the input image buffer.
+Finally, DIP would write the enhanced results to memory.
+
+Required properties:
+  - compatible: "mediatek,mt8183-dip"
+  - reg: Must contain an entry for each entry in reg-names.
+  - reg-names: Must include the following entries:
+  - interrupts: interrupt number to the cpu.
+  - clocks : clock name from clock manager
+  - clock-names: must be main. It is the main clock of DIP
+
+Example:
+	dip: dip@15022000 {
+		compatible = "mediatek,mt8183-dip";
+		mediatek,larb = <&larb5>;
+		mediatek,mdp3 = <&mdp_rdma0>;
+		mediatek,vpu = <&vpu>;
+		iommus = <&iommu M4U_PORT_CAM_IMGI>;
+		reg = <0 0x15022000 0 0x6000>;
+		interrupts = <GIC_SPI 268 IRQ_TYPE_LEVEL_LOW>;
+		clocks =
+				<&imgsys CLK_IMG_LARB5>,
+				<&imgsys CLK_IMG_DIP>;
+		clock-names =
+				"DIP_CG_IMG_LARB5",
+				"DIP_CG_IMG_DIP";
+	};

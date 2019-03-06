@@ -709,6 +709,8 @@ static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 	u8 buf[6];
 	u8 *val_p;
 	__be32 val_be;
+	u32 ret;
+	u8 retry_cnt = 5;
 
 	if (len > 4)
 		return -EINVAL;
@@ -724,8 +726,20 @@ static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 	while (val_i < 4)
 		buf[buf_i++] = val_p[val_i++];
 
-	if (i2c_master_send(client, buf, len + 2) != len + 2)
+	do {
+		ret = i2c_master_send(client, buf, len + 2);
+		if (ret != len + 2)
+			pr_err("i2c_master_send fail:%d retry:%d\n", ret, retry_cnt);
+		else
+			break;
+		retry_cnt--;
+	} while(retry_cnt != 0);
+
+	if (retry_cnt == 0)
+	{
+		pr_err("i2c write fail(%d) len(%d)\n", ret, len + 2);
 		return -EIO;
+	}
 
 	return 0;
 }
@@ -925,8 +939,10 @@ static int __ov5695_start_stream(struct ov5695 *ov5695)
 	/* In case these controls are set before streaming */
 	ret = __v4l2_ctrl_handler_setup(&ov5695->ctrl_handler);
 	if (ret)
+	{
+		pr_err("__v4l2_ctrl_handler_setup fail %d\n", ret);
 		return ret;
-
+	}
 	return ov5695_write_reg(ov5695->client, OV5695_REG_CTRL_MODE,
 				OV5695_REG_VALUE_08BIT, OV5695_MODE_STREAMING);
 }
@@ -943,11 +959,13 @@ static int ov5695_s_stream(struct v4l2_subdev *sd, int on)
 	struct i2c_client *client = ov5695->client;
 	int ret = 0;
 
+	pr_err("ov5695 s_stream-(%d)\n", on);
 	mutex_lock(&ov5695->mutex);
+#if 0
 	on = !!on;
 	if (on == ov5695->streaming)
 		goto unlock_and_return;
-
+#endif
 	if (on) {
 		ret = pm_runtime_get_sync(&client->dev);
 		if (ret < 0) {
@@ -1004,7 +1022,7 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 
 	/* 8192 cycles prior to first SCCB transaction */
 	delay_us = ov5695_cal_delay(8192);
-	usleep_range(delay_us, delay_us * 2);
+	usleep_range(delay_us  * 2, delay_us * 4);
 
 	return 0;
 
@@ -1018,6 +1036,7 @@ static void __ov5695_power_off(struct ov5695 *ov5695)
 {
 	clk_disable_unprepare(ov5695->xvclk);
 	gpiod_set_value_cansleep(ov5695->reset_gpio, 1);
+
 	regulator_bulk_disable(OV5695_NUM_SUPPLIES, ov5695->supplies);
 }
 
@@ -1036,6 +1055,11 @@ static int __maybe_unused ov5695_runtime_suspend(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov5695 *ov5695 = to_ov5695(sd);
 
+	if(ov5695->streaming == 1)
+	{
+		__ov5695_stop_stream(ov5695);
+		ov5695->streaming = 0;
+	}
 	__ov5695_power_off(ov5695);
 
 	return 0;
@@ -1268,10 +1292,14 @@ static int ov5695_probe(struct i2c_client *client,
 	struct v4l2_subdev *sd;
 	int ret;
 
+	printk("ov5695 probe ++ #9\n");
+
+
 	ov5695 = devm_kzalloc(dev, sizeof(*ov5695), GFP_KERNEL);
 	if (!ov5695)
 		return -ENOMEM;
 
+	ov5695->streaming = 0;
 	ov5695->client = client;
 	ov5695->cur_mode = &supported_modes[0];
 
@@ -1280,6 +1308,7 @@ static int ov5695_probe(struct i2c_client *client,
 		dev_err(dev, "Failed to get xvclk\n");
 		return -EINVAL;
 	}
+
 	ret = clk_set_rate(ov5695->xvclk, OV5695_XVCLK_FREQ);
 	if (ret < 0) {
 		dev_err(dev, "Failed to set xvclk rate (24MHz)\n");
@@ -1337,7 +1366,7 @@ static int ov5695_probe(struct i2c_client *client,
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 	pm_runtime_idle(dev);
-
+	printk("ov5695 probe --\n");
 	return 0;
 
 err_clean_entity:
