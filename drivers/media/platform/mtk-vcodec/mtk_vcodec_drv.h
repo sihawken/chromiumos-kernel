@@ -270,6 +270,9 @@ struct vdec_pic_info {
  * @encode_work: worker for the encoding
  * @last_decoded_picinfo: pic information get from latest decode
  * @empty_flush_buf: a fake size-0 capture buffer that indicates flush
+ * @ctrls: CID controls
+ * @codec_type: current set input codec, in V4L2 pixel format
+ * @cap_count_sem: count of available capture buffers
  *
  * @colorspace: enum v4l2_colorspace; supplemental to pixelformat
  * @ycbcr_enc: enum v4l2_ycbcr_encoding, Y'CbCr encoding
@@ -308,6 +311,10 @@ struct mtk_vcodec_ctx {
 	struct work_struct encode_work;
 	struct vdec_pic_info last_decoded_picinfo;
 	struct mtk_video_dec_buf *empty_flush_buf;
+	struct v4l2_ctrl **ctrls;
+
+	int current_codec;
+	struct semaphore cap_count_sem;
 
 	enum v4l2_colorspace colorspace;
 	enum v4l2_ycbcr_encoding ycbcr_enc;
@@ -319,6 +326,25 @@ struct mtk_vcodec_ctx {
 
 };
 
+struct vdec_fb;
+
+struct mtk_vdec_handle {
+	/**
+	 * (*free_out)() - free output buffer for current instance
+	 * @bs_buffer     : [in] output buffer addr info
+	 * @flags     : [in] used to check buffer flags
+	 */
+	void (*free_out)(struct mtk_vcodec_ctx *ctx,
+				struct mtk_vcodec_mem *bs_buffer, int flags);
+
+	/**
+	 * (*free_cap)() - free capture buffer for current instance
+	 * @frame_buffer     : [in] capture buffer addr info
+	 * @flags     : [in] used to check buffer flags
+	 */
+	void (*free_cap)(struct mtk_vcodec_ctx *ctx,
+				struct vdec_fb *frame_buffer, int flags);
+};
 
 /**
  * struct mtk_vcodec_dec_pdata - compatible data for each IC
@@ -329,12 +355,14 @@ struct mtk_vcodec_ctx {
  * @vdec_formats: supported video decoder formats
  *
  * @vdec_framesizes: supported video decoder frame sizes
+ * @vdec_buf_handle: buffer handle for cap and out
  *
  * @num_formats: count of video decoder formats
  * @num_framesizes: count of video decoder frame sizes
  * @num_ctrls: count of CID controls for media request
  * @default_out_fmt_index: default output buffer format index
  * @default_cap_fmt_index: default capture buffer format index
+ * @uses_stateless_api: whether the decoder uses the stateless API with requests
  */
 
 struct mtk_vcodec_dec_pdata {
@@ -347,12 +375,14 @@ struct mtk_vcodec_dec_pdata {
 	struct mtk_video_fmt *vdec_formats;
 
 	const struct mtk_codec_framesizes *vdec_framesizes;
+	const struct mtk_vdec_handle *vdec_buf_handle;
 
 	const int num_formats;
 	const int num_framesizes;
 	const int num_ctrls;
 	const int default_out_fmt_index;
 	const int default_cap_fmt_index;
+	bool uses_stateless_api;
 };
 
 /**
