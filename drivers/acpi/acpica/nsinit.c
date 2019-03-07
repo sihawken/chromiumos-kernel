@@ -82,6 +82,8 @@ acpi_status acpi_ns_initialize_objects(void)
 	acpi_status status;
 	struct acpi_init_walk_info info;
 
+	pr_info("%s()\n", __func__);
+
 	ACPI_FUNCTION_TRACE(ns_initialize_objects);
 
 	ACPI_DEBUG_PRINT((ACPI_DB_EXEC,
@@ -116,6 +118,8 @@ acpi_status acpi_ns_initialize_objects(void)
 	ACPI_DEBUG_PRINT((ACPI_DB_DISPATCH,
 			  "%u Control Methods found\n%u Op Regions found\n",
 			  info.method_count, info.op_region_count));
+
+	pr_info("%s() Done\n", __func__);
 
 	return_ACPI_STATUS(AE_OK);
 }
@@ -636,6 +640,12 @@ acpi_ns_init_one_device(acpi_handle obj_handle,
 	 */
 	if (!ACPI_COMPARE_NAME(device_node->name.ascii, "_SB_") ||
 	    device_node->parent != acpi_gbl_root_node) {
+		char *scope_name =
+		    acpi_ns_get_normalized_pathname(device_node, TRUE);
+
+		pr_info("%s() executing %s._INI\n", __func__, scope_name);
+		ACPI_FREE(scope_name);
+
 		ACPI_DEBUG_EXEC(acpi_ut_display_init_pathname
 				(ACPI_TYPE_METHOD, device_node,
 				 METHOD_NAME__INI));

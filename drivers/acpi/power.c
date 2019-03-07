@@ -210,6 +210,9 @@ static int acpi_power_get_state(acpi_handle handle, int *state)
 			  node_name,
 				*state ? "on" : "off"));
 
+	pr_info("%s() Power resource [%s] is %s\n", __func__, node_name,
+		*state ? "on" : "off");
+
 	return 0;
 }
 
@@ -256,6 +259,8 @@ static int __acpi_power_on(struct acpi_power_resource *resource)
 	ACPI_DEBUG_PRINT((ACPI_DB_INFO, "Power resource [%s] turned on\n",
 			  resource->name));
 
+	pr_info("%s() Power resource [%s] turned _ON\n", __func__, resource->name);
+
 	return 0;
 }
 
@@ -296,6 +301,9 @@ static int __acpi_power_off(struct acpi_power_resource *resource)
 
 	ACPI_DEBUG_PRINT((ACPI_DB_INFO, "Power resource [%s] turned off\n",
 			  resource->name));
+
+	pr_info("%s() Power resource [%s] turned _OFF\n", __func__, resource->name);
+
 	return 0;
 }
 
