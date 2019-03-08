@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2ea7b9e_a65e9f0b",
+        "filename": "drivers/clk/mediatek/clk-mt8183-misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-08T08:22:27Z",
+      "side": 1,
+      "message": "These macros can also probably be simplified/partially merged.\n\ne.g. something like:\n\n#define GATE_MTK_CLK(reg, _id, _name, _parent, _shift)\t\t\\\n\tGATE_MTK(_id, _name, _parent, \u0026reg##_cg_regs, _shift,\t\\\n\t\t\u0026mtk_clk_gate_ops_setclr_inv)\n\nand use GATE_MTK_CLK(vdec0, ...) below.",
+      "revId": "11e1e2b28ec660f92646c358cc78727ef097127a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
