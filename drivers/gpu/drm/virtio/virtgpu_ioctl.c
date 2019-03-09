@@ -306,7 +306,14 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
 	params.width = rc->width;
 	params.height = rc->height;
 	params.size = rc->size;
-	params.type = VIRTIO_GPU_OBJ_TYPE_DEFAULT;
+
+	if (rc->param == VIRTGPU_PARAM_NO_TRANSFER)
+		params.type = VIRTIO_GPU_OBJ_TYPE_NO_TRANSFER;
+	else if (rc->param == VIRTGPU_PARAM_HOST_COHERENT)
+		params.type = VIRTIO_GPU_OBJ_TYPE_HOST_COHERENT;
+	else
+		params.type = VIRTIO_GPU_OBJ_TYPE_DEFAULT;
+
 	if (vgdev->has_virgl_3d) {
 		params.virgl = true;
 		params.target = rc->target;

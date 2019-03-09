@@ -96,6 +96,7 @@ struct drm_virtgpu_resource_create {
 	__u32 res_handle;  /* returned by kernel */
 	__u32 size;        /* validate transfer in the host */
 	__u32 stride;      /* validate transfer in the host */
+	__u32 param;       /* if non-zero, VIRTGPU_PARAM_NO_TRANSFER or VIRTGPU_PARAM_HOST_COHERENT valid */
 };
 
 struct drm_virtgpu_resource_info {
