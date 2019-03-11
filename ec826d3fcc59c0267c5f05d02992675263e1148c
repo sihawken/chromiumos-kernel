@@ -22,6 +22,30 @@
       "revId": "ec826d3fcc59c0267c5f05d02992675263e1148c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522e8eae_59be2a83",
+        "filename": "chromeos/config/armel/chromiumos-ipq40xx.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-03-11T17:25:31Z",
+      "side": 1,
+      "message": "Apparently using oldconfig automatically uses this style. This has the same effect as \u003dn.",
+      "parentUuid": "247c57b1_0b7eb424",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 47
+      },
+      "revId": "ec826d3fcc59c0267c5f05d02992675263e1148c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
