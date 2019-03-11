@@ -46,6 +46,30 @@
       "revId": "89d04a6b2ec2c25a1a2e5d554f15a4ebca984196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fdab2e6_f7b336e9",
+        "filename": "chromeos/config/armel/chromiumos-ipq806x.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2019-03-11T17:50:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58c1ba67_02eda001",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 47
+      },
+      "revId": "89d04a6b2ec2c25a1a2e5d554f15a4ebca984196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
