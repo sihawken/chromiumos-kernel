@@ -391,6 +391,7 @@ int mtk_dip_ctx_trigger_job(struct mtk_dip_ctx *dev_ctx,
 
 	struct mtk_dip_ctx_frame_bundle *bundle	=
 		mtk_dip_ctx_get_free_frame(dev_ctx);
+	struct mtk_dip_dev *isp_dev = mtk_dip_ctx_to_dev(dev_ctx);
 
 	memset(&s_param, 0,
 	       sizeof(struct mtk_dip_ctx_start_param));
@@ -473,6 +474,8 @@ int mtk_dip_ctx_trigger_job(struct mtk_dip_ctx *dev_ctx,
 		ctx_buf->vaddr = vb2_plane_vaddr(&b->vb2_buf, 0);
 		ctx_buf->buffer_usage = dev_ctx->queue[i].buffer_usage;
 		ctx_buf->rotation = dev_ctx->queue[i].rotation;
+		ctx_buf->crop.c = isp_dev->mem2mem2.nodes[i].crop;
+		ctx_buf->compose = isp_dev->mem2mem2.nodes[i].compose;
 
 		dev_dbg(&dev_ctx->pdev->dev,
 			"Buf: queue(%d), vaddr(%llx), daddr(%llx)",
@@ -1476,6 +1479,71 @@ static int fill_output_ipi_param(struct mtk_dip_ctx *dev_ctx,
 		return r;
 }
 
+static u32 dip_to_fixed(u32 *r, struct v4l2_fract *f)
+{
+	u32 q;
+
+	if (f->denominator == 0) {
+		*r = 0;
+		return 0;
+	}
+
+	q = f->numerator / f->denominator;
+	*r = (((u64)f->numerator - q * f->denominator) << IMG_SUBPIXEL_SHIFT)
+		/ f->denominator;
+	return q;
+}
+
+static void dip_set_src_crop(struct img_crop *c, struct mtk_dip_crop *crop)
+{
+	c->left = crop->c.left
+		+ dip_to_fixed(&c->left_subpix, &crop->left_subpix);
+	c->top = crop->c.top
+		+ dip_to_fixed(&c->top_subpix, &crop->top_subpix);
+	c->width = crop->c.width
+		+ dip_to_fixed(&c->width_subpix, &crop->width_subpix);
+	c->height = crop->c.height
+		+ dip_to_fixed(&c->height_subpix, &crop->height_subpix);
+}
+
+static void dip_set_orientation(struct img_output *out,
+				s32 rotation, bool hflip, bool vflip)
+{
+	u8 flip = 0;
+
+	if (hflip)
+		flip ^= 1;
+	if (vflip) {
+		/*
+		 * A vertical flip is equivalent to
+		 * a 180-degree rotation with a horizontal flip
+		 */
+		rotation += 180;
+		flip ^= 1;
+	}
+
+	out->rotation = rotation % 360;
+	if (flip != 0)
+		out->flags |= IMG_CTRL_FLAG_HFLIP;
+	else
+		out->flags &= ~IMG_CTRL_FLAG_HFLIP;
+}
+
+static void dip_set_crop_rotate_config(struct mtk_dip_ctx_buffer *ctx_buf_in,
+				       struct mtk_dip_ctx_buffer *ctx_buf_out,
+				       struct img_output *out)
+{
+
+
+	out->buffer.format.width = ctx_buf_out->compose.width;
+	out->buffer.format.height = ctx_buf_out->compose.height;
+
+	dip_set_src_crop(&out->crop, &ctx_buf_in->crop);
+	dip_set_orientation(out, ctx_buf_out->rotation,
+			    ctx_buf_out->hflip, ctx_buf_out->vflip);
+
+}
+
 static int mtk_dip_ctx_core_job_start(struct mtk_dip_ctx *dev_ctx,
 				      struct mtk_dip_ctx_start_param *param)
 {
@@ -1554,10 +1622,11 @@ static int mtk_dip_ctx_core_job_start(struct mtk_dip_ctx *dev_ctx,
 
 		fill_output_ipi_param(dev_ctx, iout, ctx_buf_out,
 				      ctx_buf_in, "MPD0");
+		dip_set_crop_rotate_config(ctx_buf_in, ctx_buf_out, iout);
 		out_img_buf_idx++;
 	}
 
-	/* MDP 0 buffer */
+	/* MDP 1 buffer */
 	ctx_buf_out =
 		param->frame_bundle->buffers[MTK_DIP_CTX_P2_MDP1_QUEUE_OUT];
 	if (ctx_buf_out) {

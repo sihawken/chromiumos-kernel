@@ -200,6 +200,15 @@ enum mtk_dip_ctx_buffer_state {
 	MTK_DIP_CTX_BUFFER_FAILED,
 };
 
+struct mtk_dip_crop {
+	struct v4l2_rect	c;
+	struct v4l2_fract	left_subpix;
+	struct v4l2_fract	top_subpix;
+	struct v4l2_fract	width_subpix;
+	struct v4l2_fract	height_subpix;
+};
+
+
 struct mtk_dip_ctx_buffer {
 	union mtk_v4l2_fmt fmt;
 	struct mtk_dip_ctx_format *ctx_fmt;
@@ -212,7 +221,11 @@ struct mtk_dip_ctx_buffer {
 	unsigned int queue;
 	unsigned int buffer_usage;
 	enum mtk_dip_ctx_buffer_state state;
+	struct mtk_dip_crop crop;
+	struct v4l2_rect compose;
 	int rotation;
+	bool hflip;
+	bool vflip;
 	struct list_head list;
 };
 

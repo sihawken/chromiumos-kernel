@@ -34,13 +34,14 @@
 #define MTK_DIP_DEV_NODE_MAX			(MTK_DIP_CTX_QUEUES)
 
 #define MTK_DIP_INPUT_MIN_WIDTH		0U
-#define MTK_DIP_INPUT_MIN_HEIGHT		0U
-#define MTK_DIP_INPUT_MAX_WIDTH		480U
-#define MTK_DIP_INPUT_MAX_HEIGHT		640U
-#define MTK_DIP_OUTPUT_MIN_WIDTH		2U
-#define MTK_DIP_OUTPUT_MIN_HEIGHT		2U
-#define MTK_DIP_OUTPUT_MAX_WIDTH		480U
-#define MTK_DIP_OUTPUT_MAX_HEIGHT		640U
+#define MTK_DIP_INPUT_MIN_HEIGHT	0U
+#define MTK_DIP_INPUT_MAX_WIDTH		5120U
+#define MTK_DIP_INPUT_MAX_HEIGHT	38404U
+#define MTK_DIP_OUTPUT_MIN_WIDTH	2U
+#define MTK_DIP_OUTPUT_MIN_HEIGHT	2U
+#define MTK_DIP_OUTPUT_MAX_WIDTH	4480U
+#define MTK_DIP_OUTPUT_MAX_HEIGHT	34004U
+
 
 #define file_to_mtk_dip_node(__file) \
 	container_of(video_devdata(__file),\
@@ -108,6 +109,8 @@ struct mtk_dip_dev_video_device {
 	struct list_head buffers;
 	struct mutex lock; /* Protect node data */
 	atomic_t sequence;
+	struct v4l2_rect crop;
+	struct v4l2_rect compose;
 };
 
 struct mtk_dip_mem2mem2_device {

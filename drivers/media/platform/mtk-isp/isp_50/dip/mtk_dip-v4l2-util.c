@@ -27,6 +27,7 @@
 #include <linux/platform_device.h>
 
 #include "mtk_dip-dev.h"
+#include "mtk_dip-v4l2.h"
 #include "mtk_dip-v4l2-util.h"
 
 static u32 mtk_dip_node_get_v4l2_cap
@@ -96,6 +97,188 @@ int mtk_dip_subdev_unsubscribe_event(struct v4l2_subdev *subdev,
 {
 	return v4l2_event_unsubscribe(fh, sub);
 }
+
+static int mtk_dip_subdev_get_fmt(struct v4l2_subdev *sd,
+				  struct v4l2_subdev_pad_config *cfg,
+				  struct v4l2_subdev_format *fmt)
+{
+	struct mtk_dip_dev *isp_dev = mtk_dip_subdev_to_dev(sd);
+	struct mtk_dip_mem2mem2_device *m2m2 = &isp_dev->mem2mem2;
+	struct v4l2_mbus_framefmt *mf;
+	u32 pad = fmt->pad;
+
+	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
+		fmt->format = m2m2->nodes[pad].pad_fmt;
+	} else {
+		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
+		fmt->format = *mf;
+	}
+
+	dev_dbg(&isp_dev->pdev->dev, "get(try:%d) node:%s(pad:%d)fmt: %dx%d",
+		fmt->which, m2m2->nodes[pad].name, pad,
+		fmt->format.width, fmt->format.height);
+
+	return 0;
+}
+
+static int mtk_dip_subdev_set_fmt(struct v4l2_subdev *sd,
+				  struct v4l2_subdev_pad_config *cfg,
+				  struct v4l2_subdev_format *fmt)
+{
+
+	struct mtk_dip_dev *isp_dev = mtk_dip_subdev_to_dev(sd);
+	struct mtk_dip_mem2mem2_device *m2m2 = &isp_dev->mem2mem2;
+
+	struct v4l2_mbus_framefmt *mf;
+	u32 pad = fmt->pad;
+
+	dev_dbg(&isp_dev->pdev->dev, "set(try:%d) node:%s(pad:%d)fmt: %dx%d",
+		fmt->which, m2m2->nodes[pad].name, pad,
+		fmt->format.width, fmt->format.height);
+
+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
+		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
+	else
+		mf = &m2m2->nodes[pad].pad_fmt;
+
+	fmt->format.code = mf->code;
+
+	/* Clamp the w and h based on the hardware capabilities */
+	if (m2m2->subdev_pads[pad].flags & MEDIA_PAD_FL_SOURCE) {
+		fmt->format.width = clamp(fmt->format.width,
+					  MTK_DIP_OUTPUT_MIN_WIDTH,
+					  MTK_DIP_OUTPUT_MAX_WIDTH);
+		fmt->format.height = clamp(fmt->format.height,
+					   MTK_DIP_OUTPUT_MIN_HEIGHT,
+					   MTK_DIP_OUTPUT_MAX_HEIGHT);
+	} else {
+		fmt->format.width = clamp(fmt->format.width,
+					  MTK_DIP_INPUT_MIN_WIDTH,
+					  MTK_DIP_INPUT_MAX_WIDTH);
+		fmt->format.height = clamp(fmt->format.height,
+					   MTK_DIP_INPUT_MIN_HEIGHT,
+					   MTK_DIP_INPUT_MAX_HEIGHT);
+	}
+
+	*mf = fmt->format;
+
+	return 0;
+}
+
+static int mtk_dip_subdev_get_selection(struct v4l2_subdev *sd,
+					struct v4l2_subdev_pad_config *cfg,
+					struct v4l2_subdev_selection *sel)
+{
+	struct v4l2_rect *try_sel, *r;
+	struct mtk_dip_dev *isp_dev = mtk_dip_subdev_to_dev(sd);
+	struct mtk_dip_mem2mem2_device *m2m2 = &isp_dev->mem2mem2;
+
+	dev_dbg(&isp_dev->pdev->dev,
+		"get subdev %s sel which %d target 0x%4x rect [%dx%d]",
+		m2m2->name, sel->which, sel->target,
+		sel->r.width, sel->r.height);
+
+	if (sel->pad != MTK_DIP_CTX_P2_RAW_QUEUE_IN ||
+	    sel->pad != MTK_DIP_CTX_P2_MDP0_QUEUE_OUT ||
+	    sel->pad != MTK_DIP_CTX_P2_MDP1_QUEUE_OUT) {
+		dev_dbg(&isp_dev->pdev->dev,
+			"g_select failed(%s:%d):not support\n",
+			m2m2->nodes[sel->pad].name, sel->pad);
+		return -EINVAL;
+	}
+
+	switch (sel->target) {
+	case V4L2_SEL_TGT_CROP:
+		if (sel->pad != MTK_DIP_CTX_P2_RAW_QUEUE_IN) {
+			dev_dbg(&isp_dev->pdev->dev,
+				"g_select failed(%s:%d):crop not support\n",
+				m2m2->nodes[sel->pad].name, sel->pad);
+			return -EINVAL;
+		}
+
+		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
+		r = &m2m2->nodes[sel->pad].crop;  /* effective resolution */
+		break;
+	case V4L2_SEL_TGT_COMPOSE:
+		if (sel->pad != MTK_DIP_CTX_P2_MDP0_QUEUE_OUT &&
+		    sel->pad != MTK_DIP_CTX_P2_MDP1_QUEUE_OUT) {
+			dev_dbg(&isp_dev->pdev->dev,
+				"g_select failed(%s:%d):compose not support\n",
+				m2m2->nodes[sel->pad].name, sel->pad);
+			return -EINVAL;
+		}
+		try_sel = v4l2_subdev_get_try_compose(sd, cfg, sel->pad);
+		r = &m2m2->nodes[sel->pad].compose; /* bayer-domain scaled resolution*/
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
+		sel->r = *try_sel;
+	else
+		sel->r = *r;
+
+	return 0;
+}
+
+static int mtk_dip_subdev_set_selection(struct v4l2_subdev *sd,
+					struct v4l2_subdev_pad_config *cfg,
+					struct v4l2_subdev_selection *sel)
+{
+	struct v4l2_rect *rect, *try_sel;
+	struct mtk_dip_dev *isp_dev = mtk_dip_subdev_to_dev(sd);
+	struct mtk_dip_mem2mem2_device *m2m2 = &isp_dev->mem2mem2;
+
+	dev_dbg(&isp_dev->pdev->dev,
+		"set subdev %s sel which %d target 0x%4x rect [%dx%d]",
+		m2m2->name, sel->which, sel->target,
+		sel->r.width, sel->r.height);
+
+	if (sel->pad != MTK_DIP_CTX_P2_RAW_QUEUE_IN ||
+	    sel->pad != MTK_DIP_CTX_P2_MDP0_QUEUE_OUT ||
+	    sel->pad != MTK_DIP_CTX_P2_MDP1_QUEUE_OUT) {
+		dev_dbg(&isp_dev->pdev->dev,
+			"g_select failed(%s:%d):not support\n",
+			m2m2->nodes[sel->pad].name, sel->pad);
+		return -EINVAL;
+	}
+
+
+	switch (sel->target) {
+	case V4L2_SEL_TGT_CROP:
+		if (sel->pad != MTK_DIP_CTX_P2_RAW_QUEUE_IN) {
+			dev_dbg(&isp_dev->pdev->dev,
+				"g_select failed(%s:%d):crop not support\n",
+				m2m2->nodes[sel->pad].name, sel->pad);
+			return -EINVAL;
+		}
+		try_sel = v4l2_subdev_get_try_crop(sd, cfg, sel->pad);
+		rect = &m2m2->nodes[sel->pad].crop;  /* effective resolution */
+		break;
+	case V4L2_SEL_TGT_COMPOSE:
+		if (sel->pad != MTK_DIP_CTX_P2_MDP0_QUEUE_OUT &&
+		    sel->pad != MTK_DIP_CTX_P2_MDP1_QUEUE_OUT) {
+			dev_dbg(&isp_dev->pdev->dev,
+				"g_select failed(%s:%d):compose not support\n",
+				m2m2->nodes[sel->pad].name, sel->pad);
+			return -EINVAL;
+		}
+		try_sel = v4l2_subdev_get_try_compose(sd, cfg, sel->pad);
+		rect = &m2m2->nodes[sel->pad].compose; ;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
+		*try_sel = sel->r;
+	else
+		*rect = sel->r;
+
+	return 0;
+}
+
 
 static int mtk_dip_link_setup(struct media_entity *entity,
 			      const struct media_pad *local,
@@ -406,6 +589,16 @@ static int mtk_dip_videoc_try_fmt(struct file *file,
 		dev_ctx->queue[queue_id].fmt.pix_mp = node->vdev_fmt.fmt.pix_mp;
 	}
 
+	/* reset crop setting of nodes */
+	node->crop.left = 0;
+	node->crop.top = 0;
+	node->crop.width = f->fmt.pix_mp.width;
+	node->crop.height = f->fmt.pix_mp.height;
+	node->compose.left = 0;
+	node->compose.top = 0;
+	node->compose.width = f->fmt.pix_mp.width;
+	node->compose.height = f->fmt.pix_mp.height;
+
 	return ret;
 }
 
@@ -503,9 +696,18 @@ static const struct v4l2_subdev_video_ops mtk_dip_subdev_video_ops = {
 	.s_stream = mtk_dip_subdev_s_stream,
 };
 
+static const struct v4l2_subdev_pad_ops mtk_dip_subdev_pad_ops = {
+	.link_validate = v4l2_subdev_link_validate_default,
+	.get_fmt = mtk_dip_subdev_get_fmt,
+	.set_fmt = mtk_dip_subdev_set_fmt,
+	.get_selection = mtk_dip_subdev_get_selection,
+	.set_selection = mtk_dip_subdev_set_selection,
+};
+
 static const struct v4l2_subdev_ops mtk_dip_subdev_ops = {
 	.core = &mtk_dip_subdev_core_ops,
 	.video = &mtk_dip_subdev_video_ops,
+	.pad = &mtk_dip_subdev_pad_ops,
 };
 
 static const struct media_entity_operations mtk_dip_media_ops = {
