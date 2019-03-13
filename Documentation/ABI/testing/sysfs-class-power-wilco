@@ -1,0 +1,103 @@
+What:          /sys/class/power_supply/wilco_adv_power/adv_charging_enable
++Date:          March 2019
++KernelVersion: 5.1
++Description:
+		Enable/disable the Advanced Charging policy.
+
+		Advanced Charging Mode allows the user to maximize the battery
+		health. In Advanced Charging Mode the system will use standard
+		charging algorithm and other techniques during non-work hours to
+		maximize battery health. During work hours, an express charge is
+		used. This express charge allows the battery to be charged
+		faster; therefore, the battery is at full charge sooner. For
+		each day the time in which the system will be most heavily used
+		is specified by the start time and the duration.
+
+What:          /sys/class/power_supply/wilco_adv_power/adv_charging_sched_<day of week>
+Date:          March 2019
+KernelVersion: 5.1
+Description:
+		The input buffer must have the format "start_hr start_min
+		duration_hr duration_min" The hour fields must be in the range
+		[0-23], and the minutes must be one of {0, 15, 30, 45}. The
+		string must be parseable by sscanf() using the format string
+		"%d %d %d %d %d %d". An example valid input is "0006 15  23 45",
+		which corresponds to a start time of 6:15 and a duration of
+		23:45.
+
+		The output buffer will be filled with the format "start_hr
+		start_min duration_hr duration_min" The hour fields will be in
+		the range [0-23], and the minutes will be one of {0, 15, 30,
+		45}. Each number will be zero padded to two characters. An
+		example output is "06 15 23 45", which corresponds to a start
+		time of 6:15 and a duration of 23:45.
+
+What:		/sys/class/power_supply/wilco_adv_power/peak_shift_enable
+Date:		March 2019
+KernelVersion:	5.1
+Description:
+		Enable/disable the Peak Shift power management policy.
+
+		For each weekday a start and end time to run in Peak Shift mode
+		can be set. During these times the system will run from the
+		battery even if the AC is attached as long as the battery stays
+		above the threshold specified. After the end time specified the
+		system will run from AC if attached but will not charge the
+		battery. The system will again function normally using AC and
+		recharging the battery after the specified Charge Start time.
+
+What:		/sys/class/power_supply/wilco_adv_power/peak_shift_sched_<day of week>
+Date:		March 2019
+KernelVersion:	5.1
+Description:
+		The input buffer must have the format "start_hr start_min end_hr
+		end_min charge_start_hr charge_start_min" The hour fields must
+		be in the range [0-23], and the minutes must be one of {0, 15,
+		30, 45}. The string must be parseable by sscanf() using the
+		format string "%d %d %d %d %d %d". An example valid input is
+		"6 15  009 45 23 0", which corresponds to 6:15, 9:45, and 23:00.
+
+		The output buffer will be filled with the format "start_hr
+		start_min end_hr end_min charge_start_hr charge_start_min" The
+		hour fields will be in the range [0-23], and the minutes will be
+		one of {0, 15, 30, 45}. Each number will be zero padded to two
+		characters. An example output is "06 15 09 45 23 00", which
+		corresponds to 6:15, 9:45, and 23:00.
+
+What:		/sys/class/power_supply/wilco_adv_power/peak_shift_batt_threshold
+Date:		March 2019
+KernelVersion:	5.1
+Description:
+		Read/write the battery percentage threshold for which the
+		peak shift policy is used. The valid range is [15, 100].
+
+What:		/sys/class/power_supply/wilco_adv_power/charge_type
+Date:		March 2019
+KernelVersion:	5.1
+Description:
+		What charging algorithm to use:
+
+		Standard: Fully charges battery at a standard rate.
+		Adaptive: Battery settings adaptively optimized based on
+			typical battery usage pattern.
+		Fast: Battery charges over a shorter period.
+		Trickle: Extends battery lifespan for users who use
+			their Chromebooks connected to AC.
+		Custom: A low and high threshold percentage is specified.
+			Charging begins when level drops below
+			charge_control_start_threshold, and ceases when
+			level is above charge_control_end_threshold.
+
+What:		/sys/class/power_supply/wilco_adv_power/charge_control_start_threshold
+Date:		March 2019
+KernelVersion:	5.1
+Description:
+		Used when charge_type="Custom", as described above. Measured in
+		percentages. The valid range is [50, 95].
+
+What:		/sys/class/power_supply/wilco_adv_power/charge_control_end_threshold
+Date:		March 2019
+KernelVersion:	5.1
+Description:
+		Used when charge_type="Custom", as described above. Measured in
+		percentages. The valid range is [55, 100].

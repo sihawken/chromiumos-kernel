@@ -27,3 +27,20 @@ config WILCO_EC_EVENTS
 	  (such as power state changes) to userspace. The EC sends the events
 	  over ACPI, and a driver queues up the events to be read by a
 	  userspace daemon from /dev/wilco_event using read() and poll().
+
+config WILCO_EC_ADV_POWER
+	tristate "Enable advanced power policies"
+	depends on WILCO_EC
+	help
+	  If you say Y here, you get support to control three power policies
+	  managed by the EC:
+
+	  Peak Shift is a power saving policy that minimizes AC usage during
+	  the peak usage times during the day.
+
+	  Advanced Charging Mode uses standard charging algorithms and other
+	  techniques during non-work hours to maximize battery health.
+
+	  The Charge Mode can also be set to either "Standard", "Fast",
+	  "Trickle", "Adaptive", or "Custom" (explained further in
+	  Documentation/ABI/testing/sysfs-class-power-wilco)
