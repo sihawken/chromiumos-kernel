@@ -22,6 +22,52 @@
       "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee23264_bbdd83dd",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T10:02:51Z",
+      "side": 1,
+      "message": "From what I\u0027m seeing in other drivers, this should be done once in the driver\u0027s _init / _exit call, instead of doing this on every probe.",
+      "range": {
+        "startLine": 3960,
+        "startChar": 0,
+        "endLine": 3973,
+        "endChar": 50
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c901667d_5b1dfb67",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T10:02:51Z",
+      "side": 1,
+      "message": "This is assigned but not used anywhere.",
+      "range": {
+        "startLine": 3974,
+        "startChar": 1,
+        "endLine": 3974,
+        "endChar": 14
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
