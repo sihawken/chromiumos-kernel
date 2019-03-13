@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "70830f35_4538bd89",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T10:08:43Z",
+      "side": 1,
+      "message": "Should this be inside the `struct it6505` instead of being a global variable?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5ed0ab_f4a3c2f8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T10:08:43Z",
+      "side": 1,
+      "message": "nit: this forward declaration is not needed, just reorder the functions and move _probe to the last.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 43
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cacfdd2b_402f50b0",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 31
@@ -59,6 +105,30 @@
       "writtenOn": "2019-03-13T10:02:51Z",
       "side": 1,
       "message": "This is assigned but not used anywhere.",
+      "range": {
+        "startLine": 3974,
+        "startChar": 1,
+        "endLine": 3974,
+        "endChar": 14
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b5c473_f6f0e046",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T10:08:43Z",
+      "side": 1,
+      "message": "I mean, this can be a local variable instead of global.",
+      "parentUuid": "c901667d_5b1dfb67",
       "range": {
         "startLine": 3974,
         "startChar": 1,
