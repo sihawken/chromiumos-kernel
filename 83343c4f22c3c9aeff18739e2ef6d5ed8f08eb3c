@@ -411,6 +411,30 @@
     },
     {
       "key": {
+        "uuid": "e1d336fe_3d7442e5",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T06:52:07Z",
+      "side": 1,
+      "message": "For this one, the only use for cros_ec is for getting the usb polarity of the port.\nLooks like gru solve this by adding a \"google,extcon-usbc-cros-ec\" entry under EC dts [1] and reference it in device tree instead ([2] and [3]). The polarity can be get by extcon_get_property [4].\n\nCan we do something similar here to get rid of the cros_ec_device* here?\n\n1: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-4.19/arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi#579\n2: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-4.19/arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi#229\n3: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-4.19/drivers/gpu/drm/rockchip/cdn-dp-core.c#1168\n4: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-4.19/drivers/gpu/drm/rockchip/cdn-dp-core.c#419",
+      "parentUuid": "0cb23a4f_1ce716e9",
+      "range": {
+        "startLine": 1014,
+        "startChar": 0,
+        "endLine": 1014,
+        "endChar": 68
+      },
+      "revId": "83343c4f22c3c9aeff18739e2ef6d5ed8f08eb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19581e05_e38cf5ee",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 29
