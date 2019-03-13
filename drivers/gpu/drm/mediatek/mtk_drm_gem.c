@@ -72,8 +72,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
+	DRM_DEBUG_DRIVER("cookie = %p dma_addr = 0x%X size = %zu\n",
+			 mtk_gem->cookie, mtk_gem->dma_addr,
 			 size);
 
 	return mtk_gem;
