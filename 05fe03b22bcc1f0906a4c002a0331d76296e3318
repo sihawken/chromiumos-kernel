@@ -16,6 +16,24 @@
       "revId": "05fe03b22bcc1f0906a4c002a0331d76296e3318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "928efb1c_883951ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-03-13T05:54:02Z",
+      "side": 1,
+      "message": "We can drop the part about clock.",
+      "parentUuid": "2deca269_f4d0bfbb",
+      "revId": "05fe03b22bcc1f0906a4c002a0331d76296e3318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
