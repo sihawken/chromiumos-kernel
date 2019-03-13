@@ -81,6 +81,24 @@
       "revId": "4cb2af4eb2a7daf8098a71206fa5cfe7c90d4d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e66d4bcc_83c08820",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-13T03:12:48Z",
+      "side": 1,
+      "message": "2 things:\n - mt8183.dtsi describes the SoC. People may want to use that SoC for an Android device, with a different FW.\n - The clock is actually sourced from the PMIC (MT6358), right? Different boards may use different PMIC, so their DT might need to be different.\n\nIt\u0027s still a little bit of a stretch to put it in mt8183-kukui.dtsi (again, technically, the DT should describe the HW only), but at least it\u0027s a bit more reasonable to assume that any FW on that board will provide the clock.\n\nDown the line, I still feel that the best solution would be to implement the clock driver for the PMIC, so that the kernel can actually enable it itself, but this solution is ok.",
+      "parentUuid": "9c4235a4_48ade8cb",
+      "revId": "4cb2af4eb2a7daf8098a71206fa5cfe7c90d4d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
