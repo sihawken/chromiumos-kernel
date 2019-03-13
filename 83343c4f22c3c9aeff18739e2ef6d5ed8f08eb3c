@@ -435,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "660fc2c7_7468ba90",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-03-13T07:37:59Z",
+      "side": 1,
+      "message": "I second to use google,extcon-usbc-cros-ec. This should be a better way to get port status.",
+      "parentUuid": "e1d336fe_3d7442e5",
+      "range": {
+        "startLine": 1014,
+        "startChar": 0,
+        "endLine": 1014,
+        "endChar": 68
+      },
+      "revId": "83343c4f22c3c9aeff18739e2ef6d5ed8f08eb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19581e05_e38cf5ee",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 29
