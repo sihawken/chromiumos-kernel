@@ -32,6 +32,18 @@ static struct snd_soc_jack_pin headset_jack_pins[] = {
 
 };
 
+static struct snd_soc_dai_link_component
+mt8183_da7219_max98357_external_codecs[] = {
+	{
+		.name = "max98357a",
+		.dai_name = "HiFi",
+	},
+	{
+		.name = "da7219.5-001a",
+		.dai_name = "da7219-hifi",
+	},
+};
+
 static int mt8183_mt6358_i2s_hw_params(struct snd_pcm_substream *substream,
 				       struct snd_pcm_hw_params *params)
 {
@@ -53,48 +65,66 @@ static int mt8183_da7219_i2s_hw_params(struct snd_pcm_substream *substream,
 				       struct snd_pcm_hw_params *params)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	unsigned int rate = params_rate(params);
+	unsigned int mclk_fs_ratio = 256;
+	unsigned int mclk_fs = rate * mclk_fs_ratio;
+	int ret = 0, j;
 
-	return snd_soc_dai_set_sysclk(rtd->cpu_dai,
-				      0, 6144000, SND_SOC_CLOCK_OUT);
-}
+	ret = snd_soc_dai_set_sysclk(rtd->cpu_dai, 0, mclk_fs, SND_SOC_CLOCK_OUT);
+	if (ret < 0)
+		dev_err(rtd->dev, "can't set cpu dai sysclk configuration\n");
 
-static int mt8183_da7219_cap_startup(struct snd_pcm_substream *substream)
-{
-	int ret = 0;
-	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	for(j = 0; j < rtd->num_codecs; j++) {
+		struct snd_soc_dai *codec_dai = rtd->codec_dais[j];
+		if(!strcmp(codec_dai->component->name, "da7219.5-001a")) {
+			ret = snd_soc_dai_set_sysclk(codec_dai,DA7219_CLKSRC_MCLK, mclk_fs,
+							SND_SOC_CLOCK_IN);
+			if (ret < 0)
+				dev_err(rtd->dev, "can't set codec sysclk configuration\n");
 
-	ret = snd_soc_dai_set_pll(rtd->codec_dai, 0,
-			DA7219_SYSCLK_PLL_SRM, 0, DA7219_PLL_FREQ_OUT_98304);
-	if (ret)
-			dev_err(rtd->dev, "failed to start PLL: %d\n", ret);
-
+			ret = snd_soc_dai_set_pll(codec_dai, 0, DA7219_SYSCLK_PLL_SRM, 0,
+				((rate % 8000) == 0) ? DA7219_PLL_FREQ_OUT_98304 : DA7219_PLL_FREQ_OUT_90316);
+			if (ret)
+				dev_err(rtd->dev, "failed to start PLL: %d\n", ret);
+		}
+	}
 
 	return ret;
 }
 
-
-static void mt8183_da7219_shutdown(struct snd_pcm_substream *substream)
+static int mt8183_da7219_hw_free(struct snd_pcm_substream *substream)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	int ret = 0, j;
 
-	snd_soc_dai_set_pll(rtd->codec_dai, 0,
-			DA7219_SYSCLK_MCLK, 0,0);
+	for(j = 0; j < rtd->num_codecs; j++) {
+		struct snd_soc_dai *codec_dai = rtd->codec_dais[j];
+		if(!strcmp(codec_dai->component->name, "da7219.5-001a")) {
+			ret = snd_soc_dai_set_pll(codec_dai, 0,	DA7219_SYSCLK_MCLK, 0, 0);
+			if (ret < 0) {
+				dev_err(rtd->dev, "failed to stop PLL: %d\n", ret);
+				return -EIO;
+			}
+		}
+	}
+
+	return ret;
 }
 
 static const struct snd_soc_ops mt8183_da7219_i2s_ops = {
 	.hw_params = mt8183_da7219_i2s_hw_params,
-	.startup = mt8183_da7219_cap_startup,
-	.shutdown = mt8183_da7219_shutdown,
+	.hw_free = mt8183_da7219_hw_free,
 };
 
 static int mt8183_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 				      struct snd_pcm_hw_params *params)
 {
-	struct snd_interval *rate = hw_param_interval(params,
-			SNDRV_PCM_HW_PARAM_RATE);
+	//struct snd_interval *rate = hw_param_interval(params,
+	//		SNDRV_PCM_HW_PARAM_RATE);
 
 	/* fix FE rate to 48k*/
-	rate->min = rate->max = 48000;
+	/* to do */
+	/*rate->min = rate->max = 48000;*/
 
 	/* fix BE i2s format to 32bit, clean param mask first */
 	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
@@ -104,21 +134,6 @@ static int mt8183_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 	return 0;
 }
 
-static int mt8183_da7219_codec_init(struct snd_soc_pcm_runtime *rtd)
-{
-	int ret;
-	struct snd_soc_dai *codec_dai = rtd->codec_dai;
-
-	/* Configure sysclk for codec */
-	ret = snd_soc_dai_set_sysclk(codec_dai, DA7219_CLKSRC_MCLK, 6144000,
-				     SND_SOC_CLOCK_IN);
-	if (ret) {
-		dev_err(rtd->dev, "can't set codec sysclk configuration\n");
-	}
-
-	return ret;
-}
-
 static const struct snd_soc_dapm_widget
 mt8183_da7219_max98357_dapm_widgets[] = {
 	SND_SOC_DAPM_OUTPUT("IT6505_8CH"),
@@ -126,18 +141,6 @@ mt8183_da7219_max98357_dapm_widgets[] = {
 
 static const struct snd_soc_dapm_route mt8183_da7219_max98357_dapm_routes[] = {
 	{"IT6505_8CH", NULL, "TDM"},
-};
-
-static struct snd_soc_dai_link_component
-mt8183_da7219_max98357_external_codecs[] = {
-	{
-		.name = "max98357a",
-		.dai_name = "HiFi",
-	},
-	{
-		.name = "da7219.5-001a",
-		.dai_name = "da7219-hifi",
-	},
 };
 
 static struct snd_soc_dai_link mt8183_da7219_max98357_dai_links[] = {
@@ -291,7 +294,6 @@ static struct snd_soc_dai_link mt8183_da7219_max98357_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
-		.init = mt8183_da7219_codec_init,
 		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
 		.ops = &mt8183_da7219_i2s_ops,
 	},
@@ -305,7 +307,7 @@ static struct snd_soc_dai_link mt8183_da7219_max98357_dai_links[] = {
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
 		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
-		.ops = &mt8183_mt6358_i2s_ops,
+		.ops = &mt8183_da7219_i2s_ops,
 	},
 	{
 		.name = "I2S5",
