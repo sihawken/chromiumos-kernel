@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be6f2f00_ba506140",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-03-13T03:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c62a44_14fde0f6",
+      "range": {
+        "startLine": 10,
+        "startChar": 62,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "4cb2af4eb2a7daf8098a71206fa5cfe7c90d4d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ca9991_52b90afd",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2019-03-13T02:54:00Z",
       "side": 1,
       "message": "I think this belongs in mt8183-kukui.dtsi, as not all mt8183 boards may behave this way.",
+      "revId": "4cb2af4eb2a7daf8098a71206fa5cfe7c90d4d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4235a4_48ade8cb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-03-13T03:01:41Z",
+      "side": 1,
+      "message": "But this clock is enable in coreboot/src/soc/mediatek/mt8183/rtc.c?",
+      "parentUuid": "25ca9991_52b90afd",
       "revId": "4cb2af4eb2a7daf8098a71206fa5cfe7c90d4d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
