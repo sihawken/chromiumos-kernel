@@ -99,6 +99,24 @@
       "revId": "4cb2af4eb2a7daf8098a71206fa5cfe7c90d4d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2048af82_93cfe9dd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-03-13T03:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66d4bcc_83c08820",
+      "revId": "4cb2af4eb2a7daf8098a71206fa5cfe7c90d4d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
