@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cacfdd2b_402f50b0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 3866,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T03:59:29Z",
+      "side": 1,
+      "message": "Just use the one in spi.h, no need to copy it here.",
+      "range": {
+        "startLine": 3854,
+        "startChar": 0,
+        "endLine": 3866,
+        "endChar": 2
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
