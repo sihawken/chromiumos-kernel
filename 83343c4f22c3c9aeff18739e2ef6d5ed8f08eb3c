@@ -387,6 +387,30 @@
     },
     {
       "key": {
+        "uuid": "0cb23a4f_1ce716e9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-13T03:58:16Z",
+      "side": 1,
+      "message": "This seems to be incorrect, please ignore this.\nIt still feels really really weird that to get the cros_ec_device, we need to know which bus the EC is on... Let me think how to solve this.",
+      "parentUuid": "b30a0b1d_8bd2f66c",
+      "range": {
+        "startLine": 1014,
+        "startChar": 0,
+        "endLine": 1014,
+        "endChar": 68
+      },
+      "revId": "83343c4f22c3c9aeff18739e2ef6d5ed8f08eb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19581e05_e38cf5ee",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 29
