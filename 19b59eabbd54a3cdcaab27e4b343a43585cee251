@@ -48,6 +48,63 @@
     },
     {
       "key": {
+        "uuid": "a236dfcb_c249c73f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-14T09:07:09Z",
+      "side": 1,
+      "message": "nit: extra tab at end of line.",
+      "range": {
+        "startLine": 911,
+        "startChar": 43,
+        "endLine": 911,
+        "endChar": 44
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f78e0b_44258aaf",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-14T09:07:09Z",
+      "side": 1,
+      "message": "do {\n    checksum \u003d dptx_getedidblock(it6505, buff, 0);\n} while (checksum !\u003d 0);",
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbeb1a12_80f43572",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-14T09:07:09Z",
+      "side": 1,
+      "message": "Same here, do {} while (...);",
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cacfdd2b_402f50b0",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 31
