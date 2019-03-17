@@ -14,7 +14,44 @@
 #define RG_XO_AUDIO_EN_M_SFT 13
 
 /* MT6358_DCXO_CW13 */
-#define RG_XO_VOW_EN_SFT 8
+#define RG_XO_MAGIC1_SFT                                  15
+#define RG_XO_MAGIC1_MASK                                 0x1
+#define RG_XO_MAGIC1_MASK_SFT                             (0x1 << 15)
+#define RG_XO_BUFLDO24_IBX2_SFT                           12
+#define RG_XO_BUFLDO24_IBX2_MASK                          0x1
+#define RG_XO_BUFLDO24_IBX2_MASK_SFT                      (0x1 << 12)
+#define RG_XO_BUFLDO24_ENCL_SFT                           11
+#define RG_XO_BUFLDO24_ENCL_MASK                          0x1
+#define RG_XO_BUFLDO24_ENCL_MASK_SFT                      (0x1 << 11)
+#define RG_XO_VOW_DIV_SFT                                 9
+#define RG_XO_VOW_DIV_MASK                                0x3
+#define RG_XO_VOW_DIV_MASK_SFT                            (0x3 << 9)
+#define RG_XO_VOW_EN_SFT                                  8
+#define RG_XO_VOW_EN_MASK                                 0x1
+#define RG_XO_VOW_EN_MASK_SFT                             (0x1 << 8)
+#define RG_XO_IBUF_ISET_SFT                               4
+#define RG_XO_IBUF_ISET_MASK                              0x3
+#define RG_XO_IBUF_ISET_MASK_SFT                          (0x3 << 4)
+#define RG_XO_PBUF_ISET_SFT                               2
+#define RG_XO_PBUF_ISET_MASK                              0x3
+#define RG_XO_PBUF_ISET_MASK_SFT                          (0x3 << 2)
+#define RG_XO_VGBIAS_VSET_SFT                             0
+#define RG_XO_VGBIAS_VSET_MASK                            0x3
+#define RG_XO_VGBIAS_VSET_MASK_SFT                        (0x3 << 0)
+
+/* MT6358_GPIO_MODE3 */
+#define RG_GPIO15_MODE_SFT                                9
+#define RG_GPIO15_MODE_MASK                               0x7
+#define RG_GPIO15_MODE_MASK_SFT                           (0x7 << 9)
+#define RG_GPIO14_MODE_SFT                                6
+#define RG_GPIO14_MODE_MASK                               0x7
+#define RG_GPIO14_MODE_MASK_SFT                           (0x7 << 6)
+#define RG_GPIO13_MODE_SFT                                3
+#define RG_GPIO13_MODE_MASK                               0x7
+#define RG_GPIO13_MODE_MASK_SFT                           (0x7 << 3)
+#define RG_GPIO12_MODE_SFT                                0
+#define RG_GPIO12_MODE_MASK                               0x7
+#define RG_GPIO12_MODE_MASK_SFT                           (0x7 << 0)
 
 /* MT6358_AUD_TOP_CKPDN_CON0 */
 #define RG_VOW13M_CK_PDN_SFT                              13

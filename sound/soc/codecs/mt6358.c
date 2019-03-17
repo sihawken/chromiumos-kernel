@@ -13,6 +13,7 @@
 #include <linux/sched.h>
 #include <linux/mfd/mt6397/core.h>
 #include <linux/regulator/consumer.h>
+#include <linux/debugfs.h>
 
 #include <sound/soc.h>
 #include <sound/tlv.h>
@@ -2286,6 +2287,292 @@ static const struct snd_soc_component_driver mt6358_soc_component_driver = {
 	.num_dapm_routes = ARRAY_SIZE(mt6358_dapm_routes),
 };
 
+void handle_goto_phase2(struct mt6358_priv *priv)
+{
+	int ret;
+
+	/* analog */
+	/* 0x2422 = 0x0000 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDDEC_ANA_CON13,
+				 RG_AUDGLB_PWRDN_VA28_MASK_SFT,
+				 0x1 << RG_AUDGLB_PWRDN_VA28_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x07AC = 0xA2B5 */
+
+	/* 0x238A = 0x0800 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON1,
+				 RG_AUDIO_VOW_EN_MASK_SFT,
+				 0x1 << RG_AUDIO_VOW_EN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x07AA = 0x9929 */
+	ret = regmap_update_bits(priv->regmap, MT6358_DCXO_CW13,
+				 RG_XO_MAGIC1_MASK_SFT,
+				 0x1 << RG_XO_MAGIC1_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_DCXO_CW13,
+				 RG_XO_VOW_EN_MASK_SFT,
+				 0x1 << RG_XO_VOW_EN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x239A = 0x0025 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON9,
+				 RG_AUDMICBIAS0VREF_MASK_SFT,
+				 0x2 << RG_AUDMICBIAS0VREF_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON9,
+				 RG_AUDMICBIAS0LOWPEN_MASK_SFT,
+				 0x1 << RG_AUDMICBIAS0LOWPEN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON9,
+				 RG_AUDPWDBMICBIAS0_MASK_SFT,
+				 0x1 << RG_AUDPWDBMICBIAS0_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x2398 = 0x0005 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON8,
+				 RG_AUDDIGMICEN_MASK_SFT,
+				 0x1 << RG_AUDDIGMICEN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* digital */
+	/* 0x238A = 0x0800 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON1,
+				 RG_AUDIO_VOW_EN_MASK_SFT,
+				 0x1 << RG_AUDIO_VOW_EN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x07AA = 0x9929 */
+	ret = regmap_update_bits(priv->regmap, MT6358_DCXO_CW13,
+				 RG_XO_MAGIC1_MASK_SFT,
+				 0x1 << RG_XO_MAGIC1_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_DCXO_CW13,
+				 RG_XO_VOW_EN_MASK_SFT,
+				 0x1 << RG_XO_VOW_EN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x220C = 0x0000 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AUD_TOP_CKPDN_CON0,
+				 RG_AUD_TOP_CKPDN_CON0_SET_MASK_SFT,
+				 0x0 << RG_AUD_TOP_CKPDN_CON0_SET_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x00DE = 0x0120 */
+	ret = regmap_update_bits(priv->regmap, MT6358_GPIO_MODE3,
+				 RG_GPIO15_MODE_MASK_SFT,
+				 0x0 << RG_GPIO15_MODE_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_GPIO_MODE3,
+				 RG_GPIO14_MODE_MASK_SFT,
+				 0x4 << RG_GPIO14_MODE_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_GPIO_MODE3,
+				 RG_GPIO13_MODE_MASK_SFT,
+				 0x4 << RG_GPIO13_MODE_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_GPIO_MODE3,
+				 RG_GPIO12_MODE_MASK_SFT,
+				 0x0 << RG_GPIO12_MODE_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x230C = 0xFFFF */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG0,
+				 AMPREF_MASK_SFT,
+				 0xffff << AMPREF_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x230E = 0x0200 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG1,
+				 TIMERINI_MASK_SFT,
+				 0x0200 << TIMERINI_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x2310 = 0x2424 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG2,
+				 A_DEFAULT_MASK_SFT,
+				 0x4 << A_DEFAULT_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG2,
+				 A_INI_MASK_SFT,
+				 0x4 << A_INI_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x2312 = 0xDBAC */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG3,
+				 K_BETA_RISE_MASK_SFT,
+				 0xD << K_BETA_RISE_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG3,
+				 K_BETA_FALL_MASK_SFT,
+				 0xB << K_BETA_FALL_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG3,
+				 K_ALPHA_RISE_MASK_SFT,
+				 0xA << K_ALPHA_RISE_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG3,
+				 K_ALPHA_FALL_MASK_SFT,
+				 0xC << K_ALPHA_FALL_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x2314 = 0x029E */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG4,
+				 VOW_TXIF_MONO_MASK_SFT,
+				 0x1 << VOW_TXIF_MONO_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG4,
+				 VOW_TXIF_SCK_DIV_MASK_SFT,
+				 0x9 << VOW_TXIF_SCK_DIV_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG4,
+				 K_GAMMA_MASK_SFT,
+				 0xE << K_GAMMA_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x2316 = 0x0000 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_CFG5,
+				 N_MIN_MASK_SFT,
+				 0x0 << N_MIN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x232A = 0x0C00 */
+
+	/* 0x232C = 0x0456 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_HPF_CFG0,
+				 RG_MTKAIF_HPF_BYPASS_MASK_SFT,
+				 0x1 << RG_MTKAIF_HPF_BYPASS_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_HPF_CFG0,
+				 RG_SNRDET_HPF_BYPASS_MASK_SFT,
+				 0x1 << RG_SNRDET_HPF_BYPASS_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x230A = 0x4810 */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_TOP,
+				 PDN_VOW_MASK_SFT,
+				 0x0 << PDN_VOW_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_TOP,
+				 VOW_ON_MASK_SFT,
+				 0x1 << VOW_ON_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_TOP,
+				 VOW_INTR_SOURCE_SEL_MASK_SFT,
+				 0x1 << VOW_INTR_SOURCE_SEL_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	/* 0x2328 = 0x802D */
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_TGEN_CFG0,
+				 VOW_TGEN_EN_MASK_SFT,
+				 0x1 << VOW_TGEN_EN_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+
+	ret = regmap_update_bits(priv->regmap, MT6358_AFE_VOW_TGEN_CFG0,
+				 VOW_TGEN_FREQ_DIV_MASK_SFT,
+				 0x2D << VOW_TGEN_FREQ_DIV_SFT);
+	if (ret < 0)
+		printk(KERN_ERR "TB: failed to regmap_update_bits: %d\n", ret);
+}
+
+static int mt6358_debug_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+
+	return nonseekable_open(inode, file);
+}
+
+static ssize_t mt6358_debug_write(struct file *file,
+				  const char __user *userbuf,
+				  size_t count, loff_t *ppos)
+{
+	char buf[128];
+	size_t len, i;
+	struct mt6358_priv *priv = file->private_data;
+	struct {
+		char *cmd;
+		void (*handle)(struct mt6358_priv *);
+	} cmds[] = {
+		{ "goto_phase2", handle_goto_phase2 },
+		{ NULL, NULL }
+	};
+
+	len = min(count, ARRAY_SIZE(buf) - 1);
+	if (copy_from_user(buf, userbuf, len))
+		return -EFAULT;
+
+	buf[len] = 0;
+	if (buf[len - 1] == '\n')
+		buf[len - 1] = 0;
+
+	printk(KERN_ERR "TB: %s: receive cmd [%s]\n", __func__, buf);
+
+	for (i = 0; cmds[i].cmd; ++i) {
+		if (strcmp(cmds[i].cmd, buf) == 0) {
+			cmds[i].handle(priv);
+			break;
+		}
+	}
+
+	return count;
+}
+
+static const struct file_operations mt6358_debug_fops = {
+	.open = mt6358_debug_open,
+	.write = mt6358_debug_write,
+};
+
 static int mt6358_platform_driver_probe(struct platform_device *pdev)
 {
 	struct mt6358_priv *priv;
@@ -2307,6 +2594,8 @@ static int mt6358_platform_driver_probe(struct platform_device *pdev)
 
 	dev_info(priv->dev, "%s(), dev name %s\n",
 		 __func__, dev_name(&pdev->dev));
+
+	debugfs_create_file("pmic_debug", 0644, NULL, priv, &mt6358_debug_fops);
 
 	return devm_snd_soc_register_component(&pdev->dev,
 				      &mt6358_soc_component_driver,
