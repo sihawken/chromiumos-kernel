@@ -28,6 +28,7 @@ snd-soc-skl_nau88l25_ssm4567-objs := skl_nau88l25_ssm4567.o
 snd-soc-cnl-rt274-objs := cnl_rt274.o
 snd-soc-cnl-max98373-objs := cnl_max98373.o
 snd-soc-cml_rt5682_max98357a-objs := cml_rt5682_max98357a.o
+snd-soc-cml_da7219_max98357a-objs := cml_da7219_max98357a.o
 
 obj-$(CONFIG_SND_SOC_INTEL_HASWELL_MACH) += snd-soc-sst-haswell.o
 obj-$(CONFIG_SND_SOC_INTEL_BYT_RT5640_MACH) += snd-soc-sst-byt-rt5640-mach.o
@@ -58,3 +59,4 @@ obj-$(CONFIG_SND_SOC_INTEL_CNL_RT274_MACH) += snd-soc-cnl-rt274.o
 obj-$(CONFIG_SND_SOC_INTEL_CNL_MAX98373_MACH) += snd-soc-cnl-max98373.o
 obj-$(CONFIG_SND_SOC_INTEL_SKL_HDA_DSP_GENERIC_MACH) += snd-soc-skl_hda_dsp.o
 obj-$(CONFIG_SND_SOC_INTEL_CML_RT5682_MAX98357A_MACH) += snd-soc-cml_rt5682_max98357a.o
+obj-$(CONFIG_SND_SOC_INTEL_CML_DA7219_MAX98357A_MACH) += snd-soc-cml_da7219_max98357a.o
