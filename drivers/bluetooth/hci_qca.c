@@ -507,7 +507,8 @@ static int qca_open(struct hci_uart *hu)
 
 		qcadev = serdev_device_get_drvdata(hu->serdev);
 		if (qcadev->btsoc_type != QCA_WCN3990) {
-			gpiod_set_value_cansleep(qcadev->bt_en, 1);
+			//gpiod_set_value_cansleep(qcadev->bt_en, 1);
+			qca->rx_votes_off = 0;
 		} else {
 			hu->init_speed = qcadev->init_speed;
 			hu->oper_speed = qcadev->oper_speed;
@@ -614,8 +615,8 @@ static int qca_close(struct hci_uart *hu)
 		qcadev = serdev_device_get_drvdata(hu->serdev);
 		if (qcadev->btsoc_type == QCA_WCN3990)
 			qca_power_shutdown(hu);
-		else
-			gpiod_set_value_cansleep(qcadev->bt_en, 0);
+		//else
+			//gpiod_set_value_cansleep(qcadev->bt_en, 0);
 
 	}
 
@@ -1185,14 +1186,22 @@ static int qca_setup(struct hci_uart *hu)
 	int ret;
 	int soc_ver = 0;
 
+	BT_INFO("qca_setup 1\n");
+
 	qcadev = serdev_device_get_drvdata(hu->serdev);
+
+	BT_INFO("qca_setup 2\n");
 
 	ret = qca_check_speeds(hu);
 	if (ret)
 		return ret;
 
+	BT_INFO("qca_setup 3\n");
+
 	/* Patch downloading has to be done without IBS mode */
 	clear_bit(STATE_IN_BAND_SLEEP_ENABLED, &qca->flags);
+
+	bt_dev_info(hdev, "qca_setup 4\n");
 
 	if (qcadev->btsoc_type == QCA_WCN3990) {
 		bt_dev_info(hdev, "setting up wcn3990");
@@ -1448,7 +1457,7 @@ static int qca_serdev_probe(struct serdev_device *serdev)
 		}
 	} else {
 		qcadev->btsoc_type = QCA_ROME;
-		qcadev->bt_en = devm_gpiod_get(&serdev->dev, "enable",
+		/*qcadev->bt_en = devm_gpiod_get(&serdev->dev, "enable",
 					       GPIOD_OUT_LOW);
 		if (IS_ERR(qcadev->bt_en)) {
 			dev_err(&serdev->dev, "failed to acquire enable gpio\n");
@@ -1467,11 +1476,11 @@ static int qca_serdev_probe(struct serdev_device *serdev)
 
 		err = clk_prepare_enable(qcadev->susclk);
 		if (err)
-			return err;
+			return err;*/
 
 		err = hci_uart_register_device(&qcadev->serdev_hu, &qca_proto);
-		if (err)
-			clk_disable_unprepare(qcadev->susclk);
+		//if (err)
+		//	clk_disable_unprepare(qcadev->susclk);
 	}
 
 out:	return err;
@@ -1484,8 +1493,8 @@ static void qca_serdev_remove(struct serdev_device *serdev)
 
 	if (qcadev->btsoc_type == QCA_WCN3990)
 		qca_power_shutdown(&qcadev->serdev_hu);
-	else
-		clk_disable_unprepare(qcadev->susclk);
+	//else
+	//	clk_disable_unprepare(qcadev->susclk);
 
 	hci_uart_unregister_device(&qcadev->serdev_hu);
 }
