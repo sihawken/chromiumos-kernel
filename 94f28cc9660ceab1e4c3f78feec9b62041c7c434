@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36a44b3c_32be7c19",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 76
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2019-03-18T09:36:12Z",
+      "side": 1,
+      "message": "This should be w25q64dw.\n\nbios log:\nSF: Detected W25Q64DW with sector size 0x1000, total 0x800000\n\nkernel log:\n2017-01-01T16:00:00.997229-08:00 WARNING kernel: [    0.381015] m25p80 spi1.0: found w25q64dw, expected w25q64",
+      "range": {
+        "startLine": 589,
+        "startChar": 24,
+        "endLine": 589,
+        "endChar": 30
+      },
+      "revId": "94f28cc9660ceab1e4c3f78feec9b62041c7c434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
