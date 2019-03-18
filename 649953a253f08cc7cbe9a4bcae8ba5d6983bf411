@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b2961fc_80f2dec1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-18T07:54:26Z",
+      "side": 1,
+      "message": "device_create should be done on probe, only the chrdev / class_create part should be done in __init.",
+      "range": {
+        "startLine": 2804,
+        "startChar": 0,
+        "endLine": 2814,
+        "endChar": 11
+      },
+      "revId": "649953a253f08cc7cbe9a4bcae8ba5d6983bf411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
