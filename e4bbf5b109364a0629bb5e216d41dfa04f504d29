@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e66023c_8b393346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-03-18T02:00:34Z",
+      "side": 1,
+      "message": "What do you mean here ? You are already CL:1520431.",
+      "revId": "e4bbf5b109364a0629bb5e216d41dfa04f504d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
