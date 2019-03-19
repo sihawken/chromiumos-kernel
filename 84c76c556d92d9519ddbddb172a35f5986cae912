@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9f11534_be0defd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-19T03:03:46Z",
+      "side": 1,
+      "message": "CHROMIUM: arm64: dts: mt8183: kukui:",
+      "revId": "84c76c556d92d9519ddbddb172a35f5986cae912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
