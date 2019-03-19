@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86a71f46_2321653a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2019-03-19T02:32:35Z",
+      "side": 1,
+      "message": "We should turn pwr18/ovdd power on when DP plugging, and turn pwr18/ovdd power off when DP unplugging.\n\nThe DP information can be retrieved from google,extcon-usbc-cros-ec module.",
+      "revId": "bafefa6cfb5839a890c2826e72a3d083d8373747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
