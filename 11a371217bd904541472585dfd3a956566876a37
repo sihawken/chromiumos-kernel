@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e0d79cd2_675edb22",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-03-20T02:22:30Z",
+      "side": 1,
+      "message": "Everything in the CL is local patch, not upstreamed yet.\n\nThere is a few \"OR\" operation examples in the upstream.  We proposed this method for people to specify the features easier and more clear (hope so!).",
+      "parentUuid": "c212d69f_effd6a4c",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "436ba6bd_49e3d140",
         "filename": "include/dt-bindings/sound/cros_ec_codec.h",
         "patchSetId": 8
