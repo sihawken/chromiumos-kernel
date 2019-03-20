@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c212d69f_effd6a4c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-20T01:39:38Z",
+      "side": 1,
+      "message": "Was this dt-binding upstreamed already? This kind of or operation does not feel very \"device-tree\"-like.",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436ba6bd_49e3d140",
+        "filename": "include/dt-bindings/sound/cros_ec_codec.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-20T01:39:38Z",
+      "side": 1,
+      "message": "missing copyright line (SPDX is license only)",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4866c0_04d0929b",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-20T01:39:38Z",
+      "side": 1,
+      "message": "I\u0027d just malloc it as needed.",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87c9d19_26685898",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-20T01:39:38Z",
+      "side": 1,
+      "message": "error:",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633353c5_d741314c",
+        "filename": "sound/soc/codecs/cros_ec_codec.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-20T01:39:38Z",
+      "side": 1,
+      "message": "Use SPDX header.",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
