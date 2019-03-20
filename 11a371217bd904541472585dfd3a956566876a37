@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5feff015_e5fa5e4c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-20T03:24:39Z",
+      "side": 1,
+      "message": "Ah well, you can try to upstream the binding and see what they say. I don\u0027t remember seeing many \u003c( ... | ... )\u003e in other places, but if there are, then maybe it\u0027s ok!",
+      "parentUuid": "ecf1a16b_d90c74ab",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "436ba6bd_49e3d140",
         "filename": "include/dt-bindings/sound/cros_ec_codec.h",
         "patchSetId": 8
