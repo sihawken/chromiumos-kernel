@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "622af671_f60fec33",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-03-20T09:33:04Z",
+      "side": 1,
+      "message": "Note on how to do this (reference on [1]):\n* Change the register_chrdev in init to alloc_chrdev_region (ref [2])\n* Put a `struct cdev` and `struct device` inside `struct it6505` (ref [3])\n* Instead of device_create in probe, do:\n  * device_initialize \u0026 cdev_init on the two fields (ref [4])\n  * Fill members of `struct device` (ref [5])\n  * Call cdev_device_add (ref [6])\n* in it6505_open, you can get the `struct it6505*` by container_of (ref [7]), and then store it in `filp-\u003eprivate_data`.\n* in it6505_write/it6505_read, get the `struct it6505*` from `filp-\u003eprivate_data`, and use the it6505_drv_hold field inside the struct.\n\n(Seems that the register_chrdev is actually an old interface, see https://lwn.net/Articles/195805/)\n\n[1]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/drivers/mfd/cros_ec_dev.c\n[2]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/drivers/mfd/cros_ec_dev.c#828\n[3]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/include/linux/mfd/cros_ec.h#203\n[4]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/drivers/mfd/cros_ec_dev.c#633\n[5]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/drivers/mfd/cros_ec_dev.c#674\n[6]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/drivers/mfd/cros_ec_dev.c#732\n[7]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/drivers/mfd/cros_ec_dev.c#188",
+      "parentUuid": "7f7b2bbb_07b8dff0",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "19b59eabbd54a3cdcaab27e4b343a43585cee251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e5ed0ab_f4a3c2f8",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 31
