@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ecf1a16b_d90c74ab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2019-03-20T02:34:30Z",
+      "side": 1,
+      "message": "Hi Nicolas, do you mean that we should not set desired feature from device tree ?\nOr you mean that this kind of OR operation is not good for device tree?\nThanks!",
+      "parentUuid": "e0d79cd2_675edb22",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "436ba6bd_49e3d140",
         "filename": "include/dt-bindings/sound/cros_ec_codec.h",
         "patchSetId": 8
