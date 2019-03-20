@@ -208,6 +208,7 @@ struct mtd_info {
 	u_char type;
 	uint32_t flags;
 	uint64_t size;	 // Total size of the MTD
+	const char *devicename; // The underlying device name
 
 	/* "Major" erase size for the device. Naïve users may take this
 	 * to be the only erase size available, or may use the more detailed
