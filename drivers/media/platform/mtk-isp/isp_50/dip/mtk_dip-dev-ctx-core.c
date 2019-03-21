@@ -149,7 +149,7 @@ int mtk_dip_ctx_core_init(struct mtk_dip_ctx *ctx,
 	ctx->smem_device = smem_pdev;
 
 	/* Will set default enabled after passing the unit test */
-	ctx->mode = MTK_DIP_CTX_MODE_DEBUG_OFF;
+	ctx->mode = MTK_DIP_CTX_MODE_DEBUG_BYPASS_JOB_TRIGGER;
 
 	/* initialized the global frame index of the device context */
 	atomic_set(&ctx->frame_param_sequence, 0);
@@ -806,15 +806,21 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 		int bpl;
 		int sizeimage;
 
-		if (mfmt_to_fill->pixelformat == V4L2_PIX_FMT_MTISP_B10) {
-			bpl = mtk_dip_pass1_cal_main_stride(mfmt_to_fill->width,
-							    mfmt_to_fill->pixelformat,
-							    mtk_dip_pixel_mode_1);
+		if (mfmt_to_fill->pixelformat ==
+		    V4L2_PIX_FMT_MTISP_B10 ||
+		    mfmt_to_fill->pixelformat ==
+		    V4L2_PIX_FMT_MTISP_B8) {
+			bpl = mtk_dip_pass1_cal_main_stride
+				(mfmt_to_fill->width,
+				 mfmt_to_fill->pixelformat,
+				 mtk_dip_pixel_mode_1);
 			bpl = ALIGN(bpl, 4);
-		} else if (mfmt_to_fill->pixelformat == V4L2_PIX_FMT_MTISP_F10) {
-			bpl = mtk_dip_pass1_cal_pack_stride(mfmt_to_fill->width,
-							    mfmt_to_fill->pixelformat,
-							    mtk_dip_pixel_mode_1);
+		} else if (mfmt_to_fill->pixelformat ==
+			   V4L2_PIX_FMT_MTISP_F10) {
+			bpl = mtk_dip_pass1_cal_pack_stride
+				(mfmt_to_fill->width,
+				 mfmt_to_fill->pixelformat,
+				 mtk_dip_pixel_mode_1);
 			bpl = ALIGN(bpl, 4);
 
 		} else {
@@ -1510,15 +1516,19 @@ static int fill_ipi_img_param(struct mtk_dip_ctx *dev_ctx,
 		img->format.plane_fmt[0].size =
 			ctx_buf->fmt.pix_mp.plane_fmt[0].sizeimage;
 
-		if (ctx_buf->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B10) {
-			bpl = mtk_dip_pass1_cal_main_stride(img->format.width,
-							    ctx_buf->fmt.pix_mp.pixelformat,
-							    mtk_dip_pixel_mode_1);
+		if (ctx_buf->fmt.pix_mp.pixelformat ==
+		    V4L2_PIX_FMT_MTISP_B10) {
+			bpl = mtk_dip_pass1_cal_main_stride
+				(img->format.width,
+				 ctx_buf->fmt.pix_mp.pixelformat,
+				 mtk_dip_pixel_mode_1);
 			bpl = ALIGN(bpl, 4);
-		} else if (ctx_buf->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_F10) {
-			bpl = mtk_dip_pass1_cal_pack_stride(img->format.width,
-							    ctx_buf->fmt.pix_mp.pixelformat,
-							    mtk_dip_pixel_mode_1);
+		} else if (ctx_buf->fmt.pix_mp.pixelformat ==
+			   V4L2_PIX_FMT_MTISP_F10) {
+			bpl = mtk_dip_pass1_cal_pack_stride
+				(img->format.width,
+				 ctx_buf->fmt.pix_mp.pixelformat,
+				 mtk_dip_pixel_mode_1);
 			bpl = ALIGN(bpl, 4);
 		} else {
 			bpl = ctx_buf->fmt.pix_mp.plane_fmt[0].bytesperline;
@@ -1586,6 +1596,10 @@ static int fill_output_ipi_param(struct mtk_dip_ctx *dev_ctx,
 			r = fill_ipi_img_param(dev_ctx, img, ctx_buf_out,
 					       buf_name);
 
+		dev_dbg(&dev_ctx->pdev->dev,
+			"%s:mtk_dip_ctx(%p):img_output(%p),ctx_buf_out(%p),ctx_buf_in(%p)\n",
+			buf_name, dev_ctx, iout, ctx_buf_out, ctx_buf_in);
+
 		iout->crop.left = 0;
 		iout->crop.top = 0;
 		iout->crop.width = ctx_buf_in->fmt.pix_mp.width;
@@ -1619,6 +1633,8 @@ static int mtk_dip_ctx_core_job_start(struct mtk_dip_ctx *dev_ctx,
 	int i = 0;
 	int ret = 0;
 	int out_img_buf_idx = 0;
+	int in_img_buf_idx = 0;
+
 	struct img_ipi_frameparam dip_param;
 	struct mtk_dip_ctx_buffer *ctx_buf_in = NULL;
 	struct mtk_dip_ctx_buffer *ctx_buf_out = NULL;
@@ -1644,8 +1660,6 @@ static int mtk_dip_ctx_core_job_start(struct mtk_dip_ctx *dev_ctx,
 	memset(&dip_param, 0, sizeof(struct img_ipi_frameparam));
 
 	dip_param.index = param->frame_bundle->id;
-	dip_param.num_outputs = param->frame_bundle->num_img_capture_bufs;
-	dip_param.num_inputs = param->frame_bundle->num_img_output_bufs;
 	dip_param.type = STREAM_ISP_IC;
 
 	dev_dbg(&pdev->dev, "DIP frame idx(%d),num_out(%d),num_in(%d)\n",
@@ -1677,9 +1691,10 @@ static int mtk_dip_ctx_core_job_start(struct mtk_dip_ctx *dev_ctx,
 	ctx_buf_in =
 		param->frame_bundle->buffers[MTK_DIP_CTX_P2_RAW_QUEUE_IN];
 	if (ctx_buf_in) {
-		struct img_input *iin = &dip_param.inputs[0];
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
 
 		fill_input_ipi_param(dev_ctx, iin, ctx_buf_in, "RAW");
+		in_img_buf_idx++;
 	}
 
 	/* MDP 0 buffer */
@@ -1693,7 +1708,7 @@ static int mtk_dip_ctx_core_job_start(struct mtk_dip_ctx *dev_ctx,
 		out_img_buf_idx++;
 	}
 
-	/* MDP 0 buffer */
+	/* MDP 1 buffer */
 	ctx_buf_out =
 		param->frame_bundle->buffers[MTK_DIP_CTX_P2_MDP1_QUEUE_OUT];
 	if (ctx_buf_out) {
@@ -1703,6 +1718,55 @@ static int mtk_dip_ctx_core_job_start(struct mtk_dip_ctx *dev_ctx,
 				      ctx_buf_in,  "MPD1");
 		out_img_buf_idx++;
 	}
+
+	/* IMG2O buffer */
+	ctx_buf_out =
+		param->frame_bundle->buffers[MTK_DIP_CTX_P2_IMG2_QUEUE_OUT];
+	if (ctx_buf_out) {
+		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+
+		fill_output_ipi_param(dev_ctx, iout, ctx_buf_out,
+				      ctx_buf_in,  "IMG2O");
+		out_img_buf_idx++;
+	}
+
+	/* IMG3O buffer */
+	ctx_buf_out =
+		param->frame_bundle->buffers[MTK_DIP_CTX_P2_IMG3_QUEUE_OUT];
+	if (ctx_buf_out) {
+		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+
+		fill_output_ipi_param(dev_ctx, iout, ctx_buf_out,
+				      ctx_buf_in,  "IMG3O");
+		out_img_buf_idx++;
+	}
+
+	/* VIPI buffer */
+	ctx_buf_in =
+		param->frame_bundle->buffers[MTK_DIP_CTX_P2_VIPI_QUEUE_IN];
+	if (ctx_buf_in) {
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
+
+		fill_input_ipi_param(dev_ctx, iin, ctx_buf_in, "VIPI");
+		in_img_buf_idx++;
+	}
+
+	/* LCEI buffer */
+	ctx_buf_in =
+		param->frame_bundle->buffers[MTK_DIP_CTX_P2_LCEI_QUEUE_IN];
+	if (ctx_buf_in) {
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
+
+		fill_input_ipi_param(dev_ctx, iin, ctx_buf_in, "LCEI");
+		in_img_buf_idx++;
+	}
+
+	dip_param.num_outputs = out_img_buf_idx;
+	dip_param.num_inputs = in_img_buf_idx;
+	dev_dbg(&pdev->dev, "Job CTX buf(frame=%d), img-in(%d), img-out(%d):\n",
+		param->frame_bundle->id,
+		dip_param.num_inputs,
+		dip_param.num_outputs);
 
 	/* Dump all information carried in this param */
 	for (i = 0; i < total_buffer_scan; i++) {

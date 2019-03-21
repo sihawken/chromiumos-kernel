@@ -1052,21 +1052,21 @@ int mtk_dip_open(struct platform_device *pdev)
 				"Failed to get VPU device\n");
 			return -EINVAL;
 		}
-		
+
 		if (of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
 					 &rproc_phandle)) {
 			dev_err(&dip_dev->pdev->dev,
 				"Could not get scp device\n");
 			return  -EINVAL;
 		}
-		
+
 		dip_ctx->rproc_handle = rproc_get_by_phandle(rproc_phandle);
 
 		if (!dip_ctx->rproc_handle) {
 			dev_err(&dip_dev->pdev->dev,
 				"Could not get DIP's rproc_handle\n");
 			return  -EINVAL;
-		} 
+		}
 
 		dev_info(&pdev->dev, "DIP rproc_phandle: %llx",
 			 (unsigned long long)dip_ctx->rproc_handle);

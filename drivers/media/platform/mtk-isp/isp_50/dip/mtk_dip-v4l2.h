@@ -26,16 +26,20 @@
 #define MTK_DIP_CTX_P2_ID_REPROCESS (2)
 
 /* Input: RAW image */
-#define MTK_DIP_CTX_P2_RAW_QUEUE_IN		(0)
+#define MTK_DIP_CTX_P2_RAW_QUEUE_IN		0
 /* Input: binary parameters */
-#define MTK_DIP_CTX_P2_TUNING_QUEUE_IN		(1)
-#define MTK_DIP_CTX_P2_TOTAL_OUTPUT (2)
+#define MTK_DIP_CTX_P2_TUNING_QUEUE_IN		1
+/* Input: Noise deduction image source */
+#define MTK_DIP_CTX_P2_VIPI_QUEUE_IN		2
+#define MTK_DIP_CTX_P2_LCEI_QUEUE_IN		3
+#define MTK_DIP_CTX_P2_TOTAL_OUTPUT		4
 
 /* OUT: Main output for still or video */
-#define MTK_DIP_CTX_P2_MDP0_QUEUE_OUT		(2)
-/* OUT: Preview */
-#define MTK_DIP_CTX_P2_MDP1_QUEUE_OUT		(3)
-#define MTK_DIP_CTX_P2_TOTAL_CAPTURE (2)
+#define MTK_DIP_CTX_P2_MDP0_QUEUE_OUT		4
+#define MTK_DIP_CTX_P2_MDP1_QUEUE_OUT		5
+#define MTK_DIP_CTX_P2_IMG2_QUEUE_OUT		6
+#define MTK_DIP_CTX_P2_IMG3_QUEUE_OUT		7
+#define MTK_DIP_CTX_P2_TOTAL_CAPTURE		4
 
 enum STREAM_TYPE_ENUM {
 		STREAM_UNKNOWN,

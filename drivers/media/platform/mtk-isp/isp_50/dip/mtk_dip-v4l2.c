@@ -49,6 +49,18 @@ static struct mtk_dip_ctx_format fw_param_fmts[] = {
 	},
 };
 
+static struct mtk_dip_ctx_format lcei_fmts[] = {
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_MTISP_B8,
+			.mdp_color = MDP_COLOR_BAYER8,
+			.depth = { 8 },
+			.row_depth = { 8 },
+			.num_planes = 1,
+		},
+	},
+};
+
 static struct mtk_dip_ctx_format in_fmts[] = {
 	{
 		.fmt.img = {
@@ -106,7 +118,67 @@ static struct mtk_dip_ctx_format in_fmts[] = {
 	}
 };
 
-static struct mtk_dip_ctx_format out_fmts[] = {
+static struct mtk_dip_ctx_format mdp_fmts[] = {
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_VYUY,
+			.mdp_color = MDP_COLOR_VYUY,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YUYV,
+			.mdp_color = MDP_COLOR_YUYV,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YVYU,
+			.mdp_color = MDP_COLOR_YVYU,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YVU420,
+			.mdp_color = MDP_COLOR_YV12,
+			.depth = { 12 },
+			.row_depth = { 8 },
+			.num_planes = 1,
+		},
+	},
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_NV12,
+			.mdp_color = MDP_COLOR_NV12,
+			.depth = { 12 },
+			.row_depth = { 8 },
+			.num_planes = 1,
+		},
+	}
+};
+
+static struct mtk_dip_ctx_format img2_fmts[] = {
+	{
+		.fmt.img = {
+			.pixelformat = V4L2_PIX_FMT_YUYV,
+			.mdp_color = MDP_COLOR_YUYV,
+			.depth = { 16 },
+			.row_depth = { 16 },
+			.num_planes = 1,
+		},
+	},
+};
+
+static struct mtk_dip_ctx_format img3_fmts[] = {
 	{
 		.fmt.img = {
 			.pixelformat = V4L2_PIX_FMT_VYUY,
@@ -178,6 +250,29 @@ static struct mtk_dip_ctx_queue_desc
 		.num_fmts = 1,
 		.default_fmt_idx = 0,
 	},
+	{
+		.id = MTK_DIP_CTX_P2_VIPI_QUEUE_IN,
+		.name = "Vipi Input",
+		.dynamic = 0,
+		.capture = 0,
+		.image = 1,
+		.smem_alloc = 0,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+	},
+	{
+		.id = MTK_DIP_CTX_P2_LCEI_QUEUE_IN,
+		.name = "LCEI Input",
+		.dynamic = 0,
+		.capture = 0,
+		.image = 1,
+		.smem_alloc = 0,
+		.fmts = lcei_fmts,
+		.num_fmts = ARRAY_SIZE(lcei_fmts),
+		.default_fmt_idx = 1,
+	},
+
 };
 
 static struct mtk_dip_ctx_queue_desc
@@ -204,6 +299,29 @@ static struct mtk_dip_ctx_queue_desc
 		.num_fmts = 1,
 		.default_fmt_idx = 0,
 	},
+	{
+		.id = MTK_DIP_CTX_P2_VIPI_QUEUE_IN,
+		.name = "Vipi Input",
+		.dynamic = 0,
+		.capture = 0,
+		.image = 1,
+		.smem_alloc = 0,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+	},
+	{
+		.id = MTK_DIP_CTX_P2_LCEI_QUEUE_IN,
+		.name = "LCEI Input",
+		.dynamic = 0,
+		.capture = 0,
+		.image = 1,
+		.smem_alloc = 0,
+		.fmts = lcei_fmts,
+		.num_fmts = ARRAY_SIZE(lcei_fmts),
+		.default_fmt_idx = 1,
+	},
+
 };
 
 static struct mtk_dip_ctx_queue_desc
@@ -215,8 +333,8 @@ static struct mtk_dip_ctx_queue_desc
 		.capture = 1,
 		.image = 1,
 		.smem_alloc = 0,
-		.fmts = out_fmts,
-		.num_fmts = ARRAY_SIZE(out_fmts),
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
 		.default_fmt_idx = 1,
 	},
 	{
@@ -226,8 +344,30 @@ static struct mtk_dip_ctx_queue_desc
 		.capture = 1,
 		.image = 1,
 		.smem_alloc = 0,
-		.fmts = out_fmts,
-		.num_fmts = ARRAY_SIZE(out_fmts),
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
+		.default_fmt_idx = 1,
+	},
+	{
+		.id = MTK_DIP_CTX_P2_IMG2_QUEUE_OUT,
+		.name = "IMG2",
+		.dynamic = 0,
+		.capture = 1,
+		.image = 1,
+		.smem_alloc = 0,
+		.fmts = img2_fmts,
+		.num_fmts = ARRAY_SIZE(img2_fmts),
+		.default_fmt_idx = 0,
+	},
+	{
+		.id = MTK_DIP_CTX_P2_IMG3_QUEUE_OUT,
+		.name = "IMG3",
+		.dynamic = 0,
+		.capture = 1,
+		.image = 1,
+		.smem_alloc = 0,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
 		.default_fmt_idx = 1,
 	},
 };
