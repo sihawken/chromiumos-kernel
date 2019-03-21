@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9bc054_7a47de26",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-03-21T17:38:21Z",
+      "side": 1,
+      "message": "The +1 is erroneous. CL:1524842 which fixes it hasn\u0027t been merged in yet. Up to you if you want to apply the fix by hand on top or wait for that one to land and then cherry-pick it again.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 31
+      },
+      "revId": "74a51c6abd62702dedfd42a4c0598fc5fe367721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
