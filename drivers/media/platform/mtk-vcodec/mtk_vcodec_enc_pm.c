@@ -22,11 +22,13 @@
 
 int mtk_vcodec_init_enc_pm(struct mtk_vcodec_dev *mtkdev)
 {
+	struct device_node *node;
 	struct platform_device *pdev;
 	struct mtk_vcodec_pm *pm;
 	struct mtk_vcodec_clk *enc_clk;
 	struct mtk_vcodec_clk_info *clk_info;
 	int ret = 0, i = 0;
+	int larb_nr = 0;
 	struct device *dev;
 
 	pdev = mtkdev->plat_dev;
@@ -37,6 +39,35 @@ int mtk_vcodec_init_enc_pm(struct mtk_vcodec_dev *mtkdev)
 	dev = &pdev->dev;
 	enc_clk = &pm->venc_clk;
 
+	larb_nr = of_count_phandle_with_args(dev->of_node,
+		"mediatek,larb", NULL);
+	if (larb_nr > 0) {
+		pm->larbvenc = devm_kcalloc(&pdev->dev,
+			larb_nr, sizeof(struct mtk_vcodec_larb), GFP_KERNEL);
+		if (!pm->larbvenc)
+			return -ENOMEM;
+	} else {
+		mtk_v4l2_err("venc larb_nr %d is error!", larb_nr);
+		return -EINVAL;
+	}
+
+	for (i = 0; i < larb_nr; i++) {
+		node = of_parse_phandle(dev->of_node, "mediatek,larb", i);
+		if (!node) {
+			mtk_v4l2_err("venc no mediatek,larb found");
+			return -ENODEV;
+		}
+		pdev = of_find_device_by_node(node);
+		if (!pdev) {
+			mtk_v4l2_err("venc no mediatek,larb device found");
+			of_node_put(node);
+			return -ENODEV;
+		}
+		pm->larbvenc[i].larb_idx = i;
+		pm->larbvenc[i].codec_larb = &pdev->dev;
+		of_node_put(node);
+	}
+	pm->enc_larb_num = larb_nr;
 	pdev = mtkdev->plat_dev;
 	pm->dev = &pdev->dev;
 
@@ -92,17 +123,35 @@ void mtk_vcodec_enc_clock_on(struct mtk_vcodec_pm *pm)
 		}
 	}
 
+	for (i = 0; i < pm->enc_larb_num; i++) {
+		ret = pm_runtime_get_sync(pm->larbvenc[i].codec_larb);
+		if (ret) {
+			mtk_v4l2_err("venc pm_runtime_get_sync larb idx %d fail %d",
+				pm->larbvenc[i].larb_idx, ret);
+			goto larberr;
+		}
+	}
 	return;
 
 clkerr:
 	for (i -= 1; i >= 0; i--)
 		clk_disable_unprepare(enc_clk->clk_info[i].vcodec_clk);
+	return;
+larberr:
+	for (i -= 1; i >= 0; i--)
+		pm_runtime_put_sync(pm->larbvenc[i].codec_larb);
+	for (i = enc_clk->clk_num - 1; i >= 0; i--)
+		clk_disable_unprepare(enc_clk->clk_info[i].vcodec_clk);
+
 }
 
 void mtk_vcodec_enc_clock_off(struct mtk_vcodec_pm *pm)
 {
 	struct mtk_vcodec_clk *enc_clk = &pm->venc_clk;
 	int i = 0;
+
+	for (i = pm->enc_larb_num - 1; i >= 0; i--)
+		pm_runtime_put_sync(pm->larbvenc[i].codec_larb);
 
 	for (i = enc_clk->clk_num - 1; i >= 0; i--)
 		clk_disable_unprepare(enc_clk->clk_info[i].vcodec_clk);

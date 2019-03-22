@@ -192,17 +192,25 @@ struct mtk_vcodec_clk {
 };
 
 /**
+ * struct mtk_vcodec_larb - Structure used to store vcodec larb information
+ */
+struct mtk_vcodec_larb {
+	struct device *codec_larb;
+	int larb_idx;
+};
+
+/**
  * struct mtk_vcodec_pm - Power management data structure
  */
 struct mtk_vcodec_pm {
-	struct mtk_vcodec_clk	vdec_clk;
-	struct device	*larbvdec;
+	struct mtk_vcodec_clk vdec_clk;
+	struct device *larbvdec;
 
-	struct mtk_vcodec_clk	venc_clk;
-	struct device	*larbvenc;
-	struct device	*larbvenclt;
-	struct device	*dev;
-	struct mtk_vcodec_dev	*mtkdev;
+	struct mtk_vcodec_clk venc_clk;
+	struct mtk_vcodec_larb *larbvenc;
+	int enc_larb_num;
+	struct device *dev;
+	struct mtk_vcodec_dev *mtkdev;
 };
 
 /**
