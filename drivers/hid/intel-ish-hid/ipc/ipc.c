@@ -828,6 +828,9 @@ static int _ish_ipc_reset(struct ishtp_device *dev)
  */
 int ish_hw_start(struct ishtp_device *dev)
 {
+	int retry = 3;
+
+	do {
 	ish_set_host_rdy(dev);
 
 	set_host_ready(dev);
@@ -840,6 +843,11 @@ int ish_hw_start(struct ishtp_device *dev)
 		wait_event_interruptible_timeout(dev->wait_hw_ready,
 						 dev->recvd_hw_ready,
 						 10 * HZ);
+	if (!dev->recvd_hw_ready)
+		printk(KERN_CRIT "RSK: %s: Iter %d: Timed out for FW reset\n", __func__, retry);
+	else
+		break;
+	} while (retry--);
 
 	if (!dev->recvd_hw_ready) {
 		dev_err(dev->devc,
