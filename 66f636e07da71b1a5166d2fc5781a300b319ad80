@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09cd6f3d_d9e45cdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-03-22T14:33:28Z",
+      "side": 1,
+      "message": "UPSTREAM label is only for clean backports from Linus\u0027 tree. It looks like this is a squash of a bunch of commits?\n\nPlease cherry-pick each one individually and only use the UPSTREAM label if the cherry-pick has no conflicts. If there are conflicts, use the BACKPORT label. If these are partial backports, you can use the FIXUP label.\n\nYou mention the kvalo/ath.git tree in the source commit, but these commits are in Linus\u0027 tree, so that is misleading.\n\nAll of this is outlined in the link [1] I provide in my auto-reviews, please review and update.\n\n[1]- https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you",
+      "revId": "66f636e07da71b1a5166d2fc5781a300b319ad80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f5c97dd_a9c380c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-03-22T14:33:28Z",
+      "side": 1,
+      "message": "A bunch of these commits have Testing information in the commit message, but you have TEST\u003dNone for all of them. So are they actually not tested at all? How about build tested?",
+      "revId": "66f636e07da71b1a5166d2fc5781a300b319ad80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
