@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e312d3a5_dafc5668",
+        "filename": "arch/arm64/boot/dts/qcom/qcs404-mistral.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1197871
+      },
+      "writtenOn": "2019-03-22T22:00:59Z",
+      "side": 0,
+      "message": "What is the default behavior if removed.",
+      "revId": "6784f4d005f33b24010fcd3cadef4c0f9dfdc8ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
