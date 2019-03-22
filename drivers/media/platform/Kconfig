@@ -259,6 +259,7 @@ config VIDEO_MEDIATEK_MDP3
 	select VIDEO_MEDIATEK_VPU
 	select MTK_CMDQ
 	select MTK_SCP
+	select MEDIA_CONTROLLER
 	default n
 	help
 	    It is a v4l2 driver and present in Mediatek MT8183 SoC.
