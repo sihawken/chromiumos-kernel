@@ -71,8 +71,8 @@ static struct vsock_pool stream_pool;
 
 static struct socket* event_sock;
 
-static int enable;
-static int crostini;
+static int enable = 1;
+static int crostini = 1;
 static ushort major = 226;
 static int hyper_ipc = 1;
 static int cursor_hack;
