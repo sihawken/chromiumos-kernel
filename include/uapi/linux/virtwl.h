@@ -56,9 +56,13 @@ struct virtwl_ioctl_dmabuf_sync {
 };
 
 #define VIRTWL_IOCTL_NEW VIRTWL_IOWR(0x00, struct virtwl_ioctl_new)
-#define VIRTWL_IOCTL_SEND VIRTWL_IOR(0x01, struct virtwl_ioctl_txn)
-#define VIRTWL_IOCTL_RECV VIRTWL_IOW(0x02, struct virtwl_ioctl_txn)
-#define VIRTWL_IOCTL_DMABUF_SYNC VIRTWL_IOR(0x03, \
+#define VIRTWL_IOCTL_LEGACY_SEND VIRTWL_IOR(0x01, struct virtwl_ioctl_txn)
+#define VIRTWL_IOCTL_LEGACY_RECV VIRTWL_IOW(0x02, struct virtwl_ioctl_txn)
+#define VIRTWL_IOCTL_LEGACY_DMABUF_SYNC \
+	VIRTWL_IOR(0x03, struct virtwl_ioctl_dmabuf_sync)
+#define VIRTWL_IOCTL_SEND VIRTWL_IOW(0x01, struct virtwl_ioctl_txn)
+#define VIRTWL_IOCTL_RECV VIRTWL_IOR(0x02, struct virtwl_ioctl_txn)
+#define VIRTWL_IOCTL_DMABUF_SYNC VIRTWL_IOW(0x03, \
 					    struct virtwl_ioctl_dmabuf_sync)
 
 #endif /* _LINUX_VIRTWL_H */
