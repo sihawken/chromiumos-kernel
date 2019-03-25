@@ -1232,10 +1232,13 @@ static long virtwl_vfd_ioctl(struct file *filp, unsigned int cmd,
 			     void __user *ptr)
 {
 	switch (cmd) {
+	case VIRTWL_IOCTL_LEGACY_SEND:
 	case VIRTWL_IOCTL_SEND:
 		return virtwl_ioctl_send(filp, ptr);
+	case VIRTWL_IOCTL_LEGACY_RECV:
 	case VIRTWL_IOCTL_RECV:
 		return virtwl_ioctl_recv(filp, ptr);
+	case VIRTWL_IOCTL_LEGACY_DMABUF_SYNC:
 	case VIRTWL_IOCTL_DMABUF_SYNC:
 		return virtwl_ioctl_dmabuf_sync(filp, ptr);
 	default:
