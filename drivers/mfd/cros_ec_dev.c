@@ -97,7 +97,7 @@ exit:
 	return ret;
 }
 
-int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
+static int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
 {
 	struct cros_ec_command *msg;
 	int ret;
@@ -129,9 +129,8 @@ int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
 		kfree(msg);
 	}
 
-	return !!(ec->features[feature / 32] & EC_FEATURE_MASK_0(feature));
+	return ec->features[feature / 32] & EC_FEATURE_MASK_0(feature);
 }
-EXPORT_SYMBOL_GPL(cros_ec_check_features);
 
 struct cros_ec_priv {
 	struct cros_ec_dev *ec;
@@ -507,9 +506,6 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 			break;
 		case MOTIONSENSE_TYPE_ACTIVITY:
 			sensor_cells[id].name = "cros-ec-activity";
-			break;
-		case MOTIONSENSE_TYPE_SYNC:
-			sensor_cells[id].name = "cros-ec-sync";
 			break;
 		default:
 			dev_warn(ec->dev, "unknown type %d\n", resp->info.type);
