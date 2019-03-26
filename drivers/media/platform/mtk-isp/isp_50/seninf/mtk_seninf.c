@@ -1005,20 +1005,20 @@ static int seninf_enable_test_pattern(struct _seninf *priv, u32 pattern)
 		break;
 	case TEST_DEBUG_MODE:
 		/*Sensor Interface Control */
-		pr_debug("SENINF_CSI2_CTL SENINF1:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
+		pr_err("SENINF_CSI2_CTL SENINF1:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
 			 seninf_read_reg(pseninf, SENINF1_CSI2_CTL),
 			 seninf_read_reg(pseninf, SENINF2_CSI2_CTL),
 			 seninf_read_reg(pseninf, SENINF3_CSI2_CTL),
 			 seninf_read_reg(pseninf, SENINF5_CSI2_CTL));
 		/*read width/height*/
 		/*read interrupt status*/
-		pr_debug("SENINF1_IRQ:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
+		pr_err("SENINF1_IRQ:0x%x, 2:0x%x, 3:0x%x, 5:0x%x\n",
 			 seninf_read_reg(pseninf, SENINF1_CSI2_INT_STATUS),
 			 seninf_read_reg(pseninf, SENINF2_CSI2_INT_STATUS),
 			 seninf_read_reg(pseninf, SENINF3_CSI2_INT_STATUS),
 			 seninf_read_reg(pseninf, SENINF5_CSI2_INT_STATUS));
 		/*Mux1 */
-		pr_debug("SENINF1_MUX_CTRL:0x%x, INTSTA:0x%x, DEBUG_2(0x%x)\n",
+		pr_err("SENINF1_MUX_CTRL:0x%x, INTSTA:0x%x, DEBUG_2(0x%x)\n",
 			 seninf_read_reg(pseninf, SENINF1_MUX_CTRL),
 			 seninf_read_reg(pseninf, SENINF1_MUX_INTSTA),
 			 seninf_read_reg(pseninf, SENINF1_MUX_DEBUG_2));
@@ -1026,7 +1026,7 @@ static int seninf_enable_test_pattern(struct _seninf *priv, u32 pattern)
 			seninf_write_reg(pseninf, SENINF1_MUX_INTSTA,
 					 0xffffffff);
 			udelay(SENINF_DRV_DEBUG_DELAY);
-			pr_debug("overrun CTRL:%x INTSTA:%x DEBUG_2:%x\n",
+			pr_err("overrun CTRL:%x INTSTA:%x DEBUG_2:%x\n",
 				 seninf_read_reg(pseninf, SENINF1_MUX_CTRL),
 				 seninf_read_reg(pseninf, SENINF1_MUX_INTSTA),
 				 seninf_read_reg(pseninf, SENINF1_MUX_DEBUG_2));
