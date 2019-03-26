@@ -182,6 +182,7 @@ static void mtk_dip_notify(void *data)
 	struct dip_user_id	*user_id;
 	struct dip_subframe	*buf, *tmpbuf;
 	struct img_ipi_frameparam	*frameparam;
+    struct img_ipi_param ipi_param;
 	u32 num;
 	bool found = false;
 
@@ -193,9 +194,10 @@ static void mtk_dip_notify(void *data)
 				frameparam);
 
 	if (frameparam->state == FRAME_STATE_HW_TIMEOUT) {
-		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
-			 (void *)frameparam, sizeof(*frameparam), 0);
-		dev_err(&dip_dev->pdev->dev, "frame no(%d) HW timeout\n",
+        ipi_param.usage = IMG_IPI_DEBUG;
+        dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
+            (void *)&ipi_param, sizeof(ipi_param), 0);
+        dev_err(&dip_dev->pdev->dev, "frame no(%d) HW timeout\n",
 			frameparam->frame_no);
 	}
 
@@ -353,6 +355,7 @@ static void dip_vpu_handler(void *data, unsigned int len, void *priv)
 	struct img_ipi_frameparam *frameparam;
 	struct mtk_dip_hw_ctx *dip_ctx;
 	struct dip_device *dip_dev;
+    struct img_ipi_param *ipi_param;
 	unsigned long flags;
 	u32 num;
 
@@ -360,7 +363,8 @@ static void dip_vpu_handler(void *data, unsigned int len, void *priv)
 	if (!data)
 		return;
 
-	frameparam = (struct img_ipi_frameparam *)data;
+    ipi_param = (struct img_ipi_param *)data;
+    frameparam = (struct img_ipi_frameparam *)ipi_param->frm_param.va;
 
 	framejob = dip_create_framejob(frameparam->index);
 	WARN_ONCE(!framejob, "frame_no(%d) is lost", frameparam->frame_no);
@@ -371,7 +375,7 @@ static void dip_vpu_handler(void *data, unsigned int len, void *priv)
 	dip_dev = container_of(dip_ctx, struct dip_device, dip_ctx);
 
 	wake_up(&dip_ctx->composing_wq);
-	memcpy(&framejob->frameparam, data, sizeof(framejob->frameparam));
+	memcpy(&framejob->frameparam, frameparam, sizeof(framejob->frameparam));
 	num = atomic_dec_return(&dip_ctx->num_composing);
 
 	spin_lock_irqsave(&dip_ctx->dip_gcejoblist.queuelock, flags);
@@ -520,6 +524,7 @@ static void dip_submit_worker(struct work_struct *work)
 	struct mtk_dip_work *dip_work;
 	struct dip_device *dip_dev;
 	struct dip_subframe *buf;
+    struct img_ipi_param ipi_param;
 	u32 len, num;
 	int ret;
 
@@ -636,12 +641,16 @@ static void dip_submit_worker(struct work_struct *work)
 	dip_work->frameparams.drv_data = (u64)dip_ctx;
 	dip_work->frameparams.state = FRAME_STATE_COMPOSING;
 
+    dip_work->frameparams.self_data.va = buf->frameparam.va;
+    dip_work->frameparams.self_data.pa = buf->frameparam.pa;
+
 	memcpy((void *)buf->frameparam.va, &dip_work->frameparams,
 	       sizeof(dip_work->frameparams));
 
-	dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
-		 (void *)&dip_work->frameparams,
-		 sizeof(dip_work->frameparams), 0);
+    ipi_param.usage = IMG_IPI_FRAME;
+    ipi_param.frm_param.va = buf->frameparam.va;
+    ipi_param.frm_param.pa = buf->frameparam.pa;
+    dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,(void *)&ipi_param, sizeof(ipi_param), 0);
 	num = atomic_inc_return(&dip_ctx->num_composing);
 
 free_work_list:
@@ -749,9 +758,7 @@ int dip_open_context(struct dip_device *dip_dev)
 	dev_dbg(&dip_dev->pdev->dev,
 		"scp_mem_va: %llx, pa: %llx\n", scp_mem_va, (u64)scp_mem_pa);
 
-	 scp_ipi_register(dip_ctx->vpu_pdev, SCP_IPI_DIP_FRAME,
-	 		  dip_vpu_handler, NULL);
-	/* Add debug ID  */
+    scp_ipi_register(dip_ctx->vpu_pdev, SCP_IPI_DIP, dip_vpu_handler, NULL);
 
 	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
 		u32 size_align;
@@ -1010,6 +1017,7 @@ int mtk_dip_open(struct platform_device *pdev)
 	s32 usercount;
 	struct dip_device *dip_dev;
 	struct mtk_dip_hw_ctx *dip_ctx;
+    struct img_ipi_param ipi_param;
 	phandle rproc_phandle;
 
 	if (!pdev) {
@@ -1032,21 +1040,21 @@ int mtk_dip_open(struct platform_device *pdev)
 				"Failed to get VPU device\n");
 			return -EINVAL;
 		}
-		
+
 		if (of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
 					 &rproc_phandle)) {
 			dev_err(&dip_dev->pdev->dev,
 				"Could not get scp device\n");
 			return  -EINVAL;
 		}
-		
+
 		dip_ctx->rproc_handle = rproc_get_by_phandle(rproc_phandle);
 
 		if (!dip_ctx->rproc_handle) {
 			dev_err(&dip_dev->pdev->dev,
 				"Could not get DIP's rproc_handle\n");
 			return  -EINVAL;
-		} 
+		}
 
 		dev_info(&pdev->dev, "DIP rproc_phandle: %llx",
 			 (unsigned long long)dip_ctx->rproc_handle);
@@ -1071,9 +1079,9 @@ int mtk_dip_open(struct platform_device *pdev)
 		/* SCP only support 32bits address */
 		frameparam.drv_data = (u64)dip_ctx;
 		frameparam.state = FRAME_STATE_INIT;
-		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP_INIT,
-			 (void *)&frameparam, sizeof(frameparam), 0);
-
+        ipi_param.usage = IMG_IPI_INIT;
+		dip_send(dip_ctx->vpu_pdev, SCP_IPI_DIP,
+			 (void *)&ipi_param, sizeof(ipi_param), 0);
 		dip_open_context(dip_dev);
 	}
 
