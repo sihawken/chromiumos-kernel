@@ -59,9 +59,12 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 
 	pwm_enable(pb->pwm);
 
+<<<<<<< HEAD   (d341d4 Merge commit '352b8202607e49d57e057ceca083fcfd1c084ce1' into)
 	if (pb->post_pwm_on_delay)
 		msleep(pb->post_pwm_on_delay);
 
+=======
+>>>>>>> BRANCH (1848c3 Linux 4.14.109)
 	if (pb->enable_gpio)
 		gpiod_set_value_cansleep(pb->enable_gpio, 1);
 
@@ -76,9 +79,12 @@ static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 	if (pb->enable_gpio)
 		gpiod_set_value_cansleep(pb->enable_gpio, 0);
 
+<<<<<<< HEAD   (d341d4 Merge commit '352b8202607e49d57e057ceca083fcfd1c084ce1' into)
 	if (pb->pwm_off_delay)
 		msleep(pb->pwm_off_delay);
 
+=======
+>>>>>>> BRANCH (1848c3 Linux 4.14.109)
 	pwm_config(pb->pwm, 0, pb->period);
 	pwm_disable(pb->pwm);
 
