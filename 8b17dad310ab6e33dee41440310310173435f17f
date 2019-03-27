@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41d3d6f9_a71b0add",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2019-03-27T00:29:49Z",
+      "side": 0,
+      "message": "I\u0027m doing the same in my uber revert CL.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1539809/4/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c#b86",
+      "revId": "8b17dad310ab6e33dee41440310310173435f17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
