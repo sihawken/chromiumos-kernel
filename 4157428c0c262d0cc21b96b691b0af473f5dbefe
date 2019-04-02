@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a60f40c_c2180c7d",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2019-04-02T20:42:57Z",
+      "side": 0,
+      "message": "Hmm; do we know why? I couldn\u0027t find it at a quick glance. I don\u0027t expect we have any component in graphics/display that needs this.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 12
+      },
+      "revId": "4157428c0c262d0cc21b96b691b0af473f5dbefe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
