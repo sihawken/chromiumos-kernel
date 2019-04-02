@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "fff97f42_d87b25f2",
+        "filename": "include/dt-bindings/sound/cros_ec_codec.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-04-02T07:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "436ba6bd_49e3d140",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc4866c0_04d0929b",
         "filename": "sound/soc/codecs/cros_ec_codec.c",
         "patchSetId": 8
@@ -124,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "b7090a48_ae931009",
+        "filename": "sound/soc/codecs/cros_ec_codec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-04-02T07:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87c9d19_26685898",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "633353c5_d741314c",
         "filename": "sound/soc/codecs/cros_ec_codec.h",
         "patchSetId": 8
@@ -138,6 +174,24 @@
       "revId": "11a371217bd904541472585dfd3a956566876a37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd95f48_0db47e9e",
+        "filename": "sound/soc/codecs/cros_ec_codec.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-04-02T07:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633353c5_d741314c",
+      "revId": "11a371217bd904541472585dfd3a956566876a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
