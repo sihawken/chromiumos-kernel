@@ -89,7 +89,13 @@
 
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x50000000 0 0x2900000>;
+			reg = <0 0x50000000 0 0x2800000>;
+			no-map;
+		};
+
+		scp_wov_mem_reserved: scp_wov_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x52800000 0 0x100000>;
 			no-map;
 		};
 	};
@@ -108,10 +114,13 @@
 		mediatek,platform = <&afe>;
 		pinctrl-names = "default",
 				"aud_tdm_out_on",
-				"aud_tdm_out_off";
+				"aud_tdm_out_off",
+				"wov";
 		pinctrl-0 = <&aud_pins_default>;
 		pinctrl-1 = <&aud_pins_tdm_out_on>;
 		pinctrl-2 = <&aud_pins_tdm_out_off>;
+		pinctrl-3 = <&wov_pins>;
+		mediatek,ec-codec = <&ec_codec>;
 		status = "okay";
 	};
 
@@ -449,6 +458,13 @@
 			input-enable;
 			bias-pull-down;
 			drive-strength = <MTK_DRIVE_2mA>;
+		};
+	};
+
+	wov_pins: wov_pins {
+		pins_bus {
+			pinmux = <PINMUX_GPIO142__FUNC_VOW_DAT_MISO>,
+				<PINMUX_GPIO143__FUNC_VOW_CLK_MISO>;
 		};
 	};
 
@@ -814,6 +830,15 @@
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
 		mtk,rpmsg-name = "cros-ec-rpmsg";
+
+		#address-cells = <2>;
+		#size-cells = <1>;
+
+		ec_codec: cros_ec_codec {
+			compatible = "google,cros-ec-codec";
+			reg = <0x0 0x10500000 0x80000>;
+			memory-region = <&scp_wov_mem_reserved>;
+		};
 	};
 };
 
