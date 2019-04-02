@@ -5,6 +5,7 @@
  *	   Erin Lo <erin.lo@mediatek.com>
  */
 
+#include <dt-bindings/sound/cros_ec_codec.h>
 #include "mt8183.dtsi"
 #include "mt6358.dtsi"
 
@@ -99,6 +100,7 @@
 		compatible = "mediatek,mt8183_mt6358_ts3a227_max98357";
 		mediatek,platform = <&afe>;
 		mediatek,headset-codec = <&ts3a227e>;
+		mediatek,ec-codec = <&ec_codec>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aud_pins>;
 		status = "okay";
@@ -745,6 +747,13 @@
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
 		mtk,rpmsg-name = "cros-ec-rpmsg";
+
+		ec_codec: cros_ec_codec {
+			compatible = "google,cros-ec-codec";
+			features = <(EC_CODEC_FEATURE_WOV | EC_CODEC_FEATURE_I2S_RX)>;
+			max-dmic-gain = <43>;
+			ec-shm = <0x10500000 0x80000>;
+		};
 	};
 };
 
