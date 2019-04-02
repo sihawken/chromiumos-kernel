@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1916465_55ec7382",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-04-02T17:21:08Z",
+      "side": 1,
+      "message": "Does dragging in PHY_MODE_PCIE cause any trouble? It would be a clean FROMGIT if the enum list wasn\u0027t all jumbled up?",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "cc1c25bf171fd1f8a52d37050723f662a8c7c856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
