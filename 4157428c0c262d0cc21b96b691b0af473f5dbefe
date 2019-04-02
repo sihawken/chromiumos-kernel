@@ -22,6 +22,30 @@
       "revId": "4157428c0c262d0cc21b96b691b0af473f5dbefe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4e4dbf_c9057cad",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2019-04-02T21:01:24Z",
+      "side": 0,
+      "message": "I couldn\u0027t find anything in the kernel that depends on it, and I don\u0027t see any fragment in the eclass. So I have no clue.\n\nWell this CL improves the status quo so let\u0027s land it.",
+      "parentUuid": "6a60f40c_c2180c7d",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 12
+      },
+      "revId": "4157428c0c262d0cc21b96b691b0af473f5dbefe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
