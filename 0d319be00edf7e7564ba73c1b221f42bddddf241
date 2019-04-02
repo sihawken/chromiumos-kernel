@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef14749a_ad868e07",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Please check \"Copyright and license statement\" in below link:\nhttp://wiki/pages/viewpage.action?title\u003dKernel+Upstream\u0026spaceKey\u003dALPS\n\n\u003d\u003e Copyright and license statement",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d7fa9b_81dea416",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Please don\u0027t initialize return value variables, unless really\nnecessary. It prevents the compiler from detecting forgotten\nassignments further in the function.\n\nhttps://www.mail-archive.com/linux-media@vger.kernel.org/msg144550.html",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad12708_9519b3d6",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3944bd3c_31d2a7cb",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a33e39_aa935387",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9475c0d_b323be67",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f9f09b_0d8b6382",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9c8ce7_0aa03477",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaec9b83_7023cb1f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7af9d23_093c952b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c63ad69c_de18bf05",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac689ef_b7c8ff3d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a502889_0ab96e37",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "You don\u0027t need the .owner line. module_platform_driver() /\nplatform_driver_register() takes care of this for you.\n\nBrian\n\nhttps://www.spinics.net/lists/linux-media/msg146804.html",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa1ebd6_21aa3a81",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/seninf_reg.h",
+        "patchSetId": 101
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "Please check \"Copyright and license statement\" in below link:\nhttp://wiki/pages/viewpage.action?title\u003dKernel+Upstream\u0026spaceKey\u003dALPS\n\n\u003d\u003e Copyright and license statement",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707a1a54_07f4b506",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/seninf_reg.h",
+        "patchSetId": 101
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-04-02T07:44:34Z",
+      "side": 1,
+      "message": "11) Use lowercase letters for hex values.\nhttp://wiki/pages/viewpage.action?title\u003dKernel+Upstream\u0026spaceKey\u003dALPS\n\nnit: Please use lowercase hex literals.\nhttps://www.mail-archive.com/linux-media@vger.kernel.org/msg145546.html",
+      "revId": "0d319be00edf7e7564ba73c1b221f42bddddf241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
