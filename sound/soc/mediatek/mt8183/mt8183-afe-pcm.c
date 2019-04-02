@@ -1052,6 +1052,7 @@ static int mt8183_dai_memif_register(struct mtk_base_afe *afe)
 
 typedef int (*dai_register_cb)(struct mtk_base_afe *);
 static const dai_register_cb dai_register_cbs[] = {
+	mt8183_dai_wov_register,
 	mt8183_dai_adda_register,
 	mt8183_dai_i2s_register,
 	mt8183_dai_pcm_register,
