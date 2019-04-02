@@ -473,6 +473,7 @@ static int cros_usbpd_charger_probe(struct platform_device *pd)
 		port->psy = psy;
 
 		charger->ports[charger->num_registered_psy++] = port;
+		ec_device->charger = psy;
 	}
 
 	if (!charger->num_registered_psy) {
