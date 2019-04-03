@@ -8,6 +8,7 @@
  * This driver uses the cros-ec interface to communicate with the ChromeOS
  * EC for audio function.
  */
+#define DEBUG
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/kernel.h>
@@ -19,6 +20,7 @@
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
 #include <sound/tlv.h>
+#include <linux/io.h>
 
 #include "cros_ec_codec.h"
 
@@ -50,6 +52,16 @@ struct cros_ec_codec_priv {
 
 	struct snd_soc_dai_driver *dai_drivers;
 	size_t num_dai_drivers;
+
+	struct notifier_block notifier;
+
+	/* common */
+	uintptr_t ec_shm_addr;
+	uint32_t ec_shm_len;
+
+	/* for EC_CODEC_FEATURE_WOV */
+	u8 *audio_shm_p;
+	u8 *lang_shm_p;
 };
 
 static int send_ec_host_command(struct cros_ec_device *ec_dev, uint32_t cmd,
@@ -311,6 +323,37 @@ struct snd_soc_dai_driver i2s_rx_dai_drivers[] = {
 	},
 };
 
+
+/* EC_CODEC_FEATURE_WOV */
+static struct snd_soc_dai_driver wov_dai_drivers[] = {
+	{
+		.name = "EC Codec WoV",
+		.id = EC_CODEC_DAI_WOV,
+		.capture = {
+			.stream_name = "WoV Capture",
+			.channels_min = 1,
+			.channels_max = 1,
+			.rates = SNDRV_PCM_RATE_16000,
+			.formats = SNDRV_PCM_FMTBIT_S16_LE,
+		},
+	},
+};
+
+static int cros_ec_codec_host_event(struct notifier_block *nb,
+		unsigned long queued_during_suspend, void *notify)
+{
+	struct cros_ec_codec_priv *priv;
+	u32 host_event;
+
+	priv = container_of(nb, struct cros_ec_codec_priv, notifier);
+	host_event = cros_ec_get_host_event(priv->ec_device);
+	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_WOV)) {
+		return NOTIFY_OK;
+	} else {
+		return NOTIFY_DONE;
+	}
+}
+
 static const struct {
 	uint32_t feature;
 	struct snd_kcontrol_new *controls;
@@ -335,6 +378,11 @@ static const struct {
 		.num_dapm_routes = ARRAY_SIZE(i2s_rx_dapm_routes),
 		.dai_drivers = i2s_rx_dai_drivers,
 		.num_dai_drivers = ARRAY_SIZE(i2s_rx_dai_drivers),
+	},
+	{
+		.feature = EC_CODEC_FEATURE_WOV,
+		.dai_drivers = wov_dai_drivers,
+		.num_dai_drivers = ARRAY_SIZE(wov_dai_drivers),
 	},
 };
 
@@ -455,6 +503,7 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct cros_ec_device *ec_device = dev_get_drvdata(pdev->dev.parent);
 	struct cros_ec_codec_priv *priv;
+	uint32_t val[2];
 	int ret;
 	struct snd_soc_component_driver component_driver = {0};
 
@@ -464,6 +513,19 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 
 	priv->dev = dev;
 	priv->ec_device = ec_device;
+
+	priv->notifier.notifier_call = cros_ec_codec_host_event;
+	ret = blocking_notifier_chain_register(&ec_device->event_notifier,
+					       &priv->notifier);
+	if (ret) {
+		dev_err(dev, "Failed to register notifier\n");
+		return ret;
+	}
+
+	if (device_property_read_u32_array(dev, "ec-shm", val, 2) == 0) {
+		priv->ec_shm_addr = (uintptr_t)val[0];
+		priv->ec_shm_len = val[1];
+	}
 
 	ret = parse_features(priv);
 	if (ret) {
