@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6b8989c_b24afd31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-04-03T12:50:55Z",
+      "side": 1,
+      "message": "should not change the hash directly\n\nshould fromupstream.py again but from \"for-next\" branch 36e075ce74ec hash, and the message prefix will change to \"FROMGIT\" (by the tool)",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "b424294888ead39e39c00a4c0d31853afd62b9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
