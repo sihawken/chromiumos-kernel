@@ -70,6 +70,30 @@
       "revId": "4157428c0c262d0cc21b96b691b0af473f5dbefe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5bdd20c_891f1db6",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2019-04-03T02:43:34Z",
+      "side": 0,
+      "message": "Ah that makes sense, I was assuming it was auto-enabled by something. But it was just enabled, duh :) Thanks for pointing it out",
+      "parentUuid": "951c3aa2_953b06cb",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 12
+      },
+      "revId": "4157428c0c262d0cc21b96b691b0af473f5dbefe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
