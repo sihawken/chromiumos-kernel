@@ -22,6 +22,30 @@
       "revId": "cc1c25bf171fd1f8a52d37050723f662a8c7c856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27539e4_17f768c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-04-03T17:35:20Z",
+      "side": 1,
+      "message": "Yeah that did make it cleaner.",
+      "parentUuid": "c1916465_55ec7382",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "cc1c25bf171fd1f8a52d37050723f662a8c7c856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
