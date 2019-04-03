@@ -16,6 +16,24 @@
       "revId": "21782d1e832fa18da0ab4bea756b9846e8e543bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f4d0c7_5f5e6e47",
+        "filename": "drivers/power/supply/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-04-03T19:19:38Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "b67f6070_910419a1",
+      "revId": "21782d1e832fa18da0ab4bea756b9846e8e543bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
