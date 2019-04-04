@@ -4459,6 +4459,31 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 
 	mutex_lock(hcd->address0_mutex);
 
+	/* AMD xHCI controllers will lock up if a device is disconnected during
+	 * a SET_ADDRESS operation. This generally occurs when a USB-C monitor
+	 * with an embedded USB 3.0 hub is connected and the monitor requires
+	 * all 4 DP lanes. In order to avoid initially connecting the USB device
+	 * only to turn around and disconnect it once AUX negotiation has
+	 * completed, we only connect the USB 3.0 lines after AUX negotiation.
+	 * This requires that the USB 2.0 port reset be delayed until after
+	 * AUX negotiation has occurred. By delaying we can ensure that the
+	 * 3.0 lanes are connected and that the device will upgrade to a
+	 * 3.0 device when the USB 2.0 port reset is issued.
+	 */
+	// TODO(rrangel): Add the other port
+	if (hcd->speed < HCD_USB3 && !hdev->parent && port1 == 2) {
+		/* Some Host Controllers have problems handling disconnects
+		 * during initialization */
+		dev_info(&udev->dev, "Going to delay root USB2 port reset");
+		/* In theory we could poll the EC asking what the status of the
+		 * mux is, but that would require getting a handle to the
+		 * correct EC, and knowing which USB ports map to which
+		 * mux.
+		*/
+		msleep(5500);
+		dev_info(&udev->dev, "Done delaying");
+	}
+
 	/* Reset the device; full speed may morph to high speed */
 	/* FIXME a USB 2.0 device may morph into SuperSpeed on reset. */
 	retval = hub_port_reset(hub, port1, udev, delay, false);
