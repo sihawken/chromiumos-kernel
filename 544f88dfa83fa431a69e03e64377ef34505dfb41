@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd2167e_fc714664",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-08T17:09:05Z",
+      "side": 1,
+      "message": "In the future, consider writing this as:\n    if ((ocp_data \u0026 (BND_MASK | BD_MASK)) \u003d\u003d 0) {",
+      "revId": "544f88dfa83fa431a69e03e64377ef34505dfb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
