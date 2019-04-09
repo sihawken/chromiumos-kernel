@@ -1940,7 +1940,7 @@
 		};
 
 		cam_smem: cam_smem {
-			compatible = "mediatek,cam_smem";
+			compatible = "mediatek,mt8183-cam_smem";
 			mediatek,larb = <&larb3>,
 					<&larb6>;
 			iommus = <&iommu M4U_PORT_CAM_LSCI0>,
