@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "de472787_b5a29eac",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd8921d_83faec64",
+      "range": {
+        "startLine": 1914,
+        "startChar": 0,
+        "endLine": 1915,
+        "endChar": 32
+      },
+      "revId": "0e4499d7c417f44fc93b7322113f130d7beeb7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b643b26_479a7adf",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 26

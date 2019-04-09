@@ -16,6 +16,24 @@
       "revId": "bafefa6cfb5839a890c2826e72a3d083d8373747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1452b4f4_2564ea79",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "this function is only initial power member.\npower on when DP plugging and power off when DP unplugging",
+      "parentUuid": "86a71f46_2321653a",
+      "revId": "bafefa6cfb5839a890c2826e72a3d083d8373747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

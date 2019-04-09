@@ -253,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "ed029e2c_d4c4bec8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "this function has been removed",
+      "parentUuid": "d25d5f64_111fa45d",
+      "range": {
+        "startLine": 248,
+        "startChar": 7,
+        "endLine": 248,
+        "endChar": 21
+      },
+      "revId": "5d834a0abca3f1f6a0535cb52a5c2901d428faaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "764cb20e_dce592f5",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 11
@@ -1391,6 +1415,30 @@
     },
     {
       "key": {
+        "uuid": "d22fbf41_a8ee390a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f99035e_c3fc3498",
+      "range": {
+        "startLine": 962,
+        "startChar": 0,
+        "endLine": 962,
+        "endChar": 25
+      },
+      "revId": "5d834a0abca3f1f6a0535cb52a5c2901d428faaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd37346e_8f61b4c7",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 11
@@ -2420,6 +2468,30 @@
       "revId": "5d834a0abca3f1f6a0535cb52a5c2901d428faaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef25782a_fa4135c8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90bd259e_713c57d6",
+      "range": {
+        "startLine": 1570,
+        "startChar": 0,
+        "endLine": 1570,
+        "endChar": 42
+      },
+      "revId": "5d834a0abca3f1f6a0535cb52a5c2901d428faaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

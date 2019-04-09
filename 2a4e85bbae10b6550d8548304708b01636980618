@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63b981a0_a2f6becf",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 2727,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ea8f43_02c99197",
+      "range": {
+        "startLine": 2726,
+        "startChar": 2,
+        "endLine": 2727,
+        "endChar": 52
+      },
+      "revId": "2a4e85bbae10b6550d8548304708b01636980618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba6f345a_e97ef830",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 34
@@ -39,6 +63,24 @@
       "revId": "2a4e85bbae10b6550d8548304708b01636980618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b247882_e319b5d1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba6f345a_e97ef830",
+      "revId": "2a4e85bbae10b6550d8548304708b01636980618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "2a4e85bbae10b6550d8548304708b01636980618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e472a2_9deed771",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-09T09:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0797b93c_fb8d59f7",
+      "range": {
+        "startLine": 2825,
+        "startChar": 19,
+        "endLine": 2825,
+        "endChar": 43
+      },
+      "revId": "2a4e85bbae10b6550d8548304708b01636980618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
