@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d24eb609_acb8ae76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-10T20:49:56Z",
+      "side": 1,
+      "message": "It looks like the LKML was moved off of patchwork.kernel.org, so I can\u0027t find my patch there. However, it looks like lore.kernel.org is where the old content of patchwork.kernel.org was move to, so I used that. I also am going to fix https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md to match this.",
+      "parentUuid": "80b22125_d4b43c1e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "55d0479852720586d3d5afcbc06330ab3641f4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c038b41_6760f947",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "55d0479852720586d3d5afcbc06330ab3641f4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "824db556_2b9bd32b",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-10T20:49:56Z",
+      "side": 1,
+      "message": "Thanks for the catch. I went with a memset() just before this, as I don\u0027t like the indentation clutter that the initialization creates. I can change if you have strong opinions.",
+      "parentUuid": "8d37e7cf_7c25e88b",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 0
+      },
+      "revId": "55d0479852720586d3d5afcbc06330ab3641f4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
