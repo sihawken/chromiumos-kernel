@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce450127_5ca29867",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-10T16:03:28Z",
+      "side": 1,
+      "message": "For an internal patch, CHROMIUM: is missing. This should really be sent upstream first for feedback, though, since its acceptance depends on upstream maintainers.",
+      "revId": "85a55d165fc645de378fb2b2c108a526da236f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1baacd_70793e42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-10T16:03:28Z",
+      "side": 1,
+      "message": "This doesn\u0027t explain why the uevent (on top of existing uevents) is necessary, and why it is necedssary to define a new uevent, ie why  existing uevents are insufficient, and why it has to be a new message (DEAD\u003d1). It also doesn\u0027t explain the problem that is solved.",
+      "revId": "85a55d165fc645de378fb2b2c108a526da236f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da9cc40_87f784cc",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-10T16:03:28Z",
+      "side": 1,
+      "message": "I don\u0027t really see the purpose of this WARN_ON.",
+      "revId": "85a55d165fc645de378fb2b2c108a526da236f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba62623_e4fdaa52",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-10T16:03:28Z",
+      "side": 1,
+      "message": "This should really be reviewed upstream. Personally I would prefer a standardized uevent, not one that is completely new.",
+      "revId": "85a55d165fc645de378fb2b2c108a526da236f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
