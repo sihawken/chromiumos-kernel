@@ -117,6 +117,30 @@
       "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9f96a4_75afaa53",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-10T21:38:02Z",
+      "side": 1,
+      "message": "That sounds like the best of all worlds, great idea!",
+      "parentUuid": "e6c24e92_fed2de89",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
