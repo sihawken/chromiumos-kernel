@@ -93,6 +93,30 @@
       "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c24e92_fed2de89",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2019-04-10T21:23:51Z",
+      "side": 1,
+      "message": "Since val is u8, how about \"%02x\\n\".  Then sizeof buf needs to be 4 characters.  No overflow is possible, so you can remove the check at line 240.\nMy concern is if the mailbox adds additional bits in the future (even if unlikely).  Bit masks are much easier to read as hex values than decimal.",
+      "parentUuid": "9d5d2a7d_717deb65",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
