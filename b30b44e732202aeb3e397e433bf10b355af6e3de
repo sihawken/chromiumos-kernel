@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83094bdb_7735c4f0",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2019-04-10T20:59:02Z",
+      "side": 1,
+      "message": "I don\u0027t see any reason to validate the \"val\" field here.  Leave that up to the caller (FAFT test).",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc6004e_e160104b",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2019-04-10T20:59:02Z",
+      "side": 1,
+      "message": "The EC command is returning a bit mask, so I prefer \"0x%02x\" as the format string.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
