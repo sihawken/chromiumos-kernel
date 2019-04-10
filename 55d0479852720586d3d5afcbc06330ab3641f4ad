@@ -45,6 +45,30 @@
       "revId": "55d0479852720586d3d5afcbc06330ab3641f4ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d37e7cf_7c25e88b",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-10T19:59:34Z",
+      "side": 1,
+      "message": "If you initialized this would be handled automatically:\n\n struct h1_gpio_status_request rq \u003d {\n     .cmd \u003d \u003c\u003e,\n     .sub_cmd \u003d \u003c\u003e,\n };",
+      "parentUuid": "1c038b41_6760f947",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 0
+      },
+      "revId": "55d0479852720586d3d5afcbc06330ab3641f4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
