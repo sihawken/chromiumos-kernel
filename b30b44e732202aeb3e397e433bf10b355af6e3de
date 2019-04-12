@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c2ae6107_d9810cd7",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-12T18:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033469c5_67a81204",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bc6004e_e160104b",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 3
@@ -141,6 +165,30 @@
       "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c7d15a_0a893e9d",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-12T18:26:05Z",
+      "side": 1,
+      "message": "Enric from upstream suggested what you did too, so I\u0027m re-adding the \"0x\" prefix :)",
+      "parentUuid": "0b9f96a4_75afaa53",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 30
+      },
+      "revId": "b30b44e732202aeb3e397e433bf10b355af6e3de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
