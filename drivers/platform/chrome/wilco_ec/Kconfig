@@ -37,3 +37,10 @@ config WILCO_EC_KBD_BACKLIGHT
 	  brightness. This happens via a standard LED driver that uses the
 	  Wilco EC mailbox interface. A standard LED class device will
 	  appear under /sys/class/leds/chromeos::kbd_backlight
+
+config WILCO_EC_TELEMETRY
+	tristate "Enable querying telemetry data from EC"
+	depends on WILCO_EC
+	help
+	  If you say Y here, you get support to query opaque binary
+	  telemetrydata from /dev/wilco_telem using write() and then read().
