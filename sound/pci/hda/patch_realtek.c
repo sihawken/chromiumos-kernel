@@ -3206,6 +3206,11 @@ static void alc256_init(struct hda_codec *codec)
 		msleep(2);
 
 	alc_update_coefex_idx(codec, 0x57, 0x04, 0x0007, 0x1); /* Low power */
+	alc_update_coef_idx(codec, 0x03, 1<<1, 1<<1);
+	alc_update_coef_idx(codec, 0x08, 0x1f << 2, 3<<2);
+	alc_update_coef_idx(codec, 0x3b, 1<<15, 0);
+	alc_update_coef_idx(codec, 0x0e, 7<<6, 7<<6);
+	msleep(30);
 
 	snd_hda_codec_write(codec, hp_pin, 0,
 			    AC_VERB_SET_AMP_GAIN_MUTE, AMP_OUT_MUTE);
@@ -3260,6 +3265,11 @@ static void alc256_shutup(struct hda_codec *codec)
 
 	alc_auto_setup_eapd(codec, false);
 	alc_shutup_pins(codec);
+	alc_update_coef_idx(codec, 0x03, 1<<1, 0);
+	alc_update_coef_idx(codec, 0x08, 0x1f<<2, 0x1c<<2);
+	alc_update_coef_idx(codec, 0x3b, 1<<15, 1<<15);
+	alc_update_coef_idx(codec, 0x0e, 7<<6, 0);
+	msleep(30);
 }
 
 static void alc225_init(struct hda_codec *codec)
@@ -3280,6 +3290,10 @@ static void alc225_init(struct hda_codec *codec)
 		msleep(2);
 
 	alc_update_coefex_idx(codec, 0x57, 0x04, 0x0007, 0x1); /* Low power */
+	alc_update_coef_idx(codec, 0x08, 0x0f << 2, 3<<2);
+	alc_update_coef_idx(codec, 0x0e, 7<<6, 7<<6);
+	alc_update_coef_idx(codec, 0x33, 1<<11, 0);
+	msleep(30);
 
 	if (hp1_pin_sense)
 		snd_hda_codec_write(codec, hp_pin, 0,
@@ -3347,6 +3361,12 @@ static void alc225_shutup(struct hda_codec *codec)
 
 	alc_auto_setup_eapd(codec, false);
 	alc_shutup_pins(codec);
+	msleep(50);
+	alc_update_coef_idx(codec, 0x08, 0x0f << 2, 0x0c << 2);
+	alc_update_coef_idx(codec, 0x0e, 7<<6, 0);
+	alc_update_coef_idx(codec, 0x33, 1<<11, 1<<11);
+	alc_update_coef_idx(codec, 0x4a, 3<<4, 2<<4);
+	msleep(30);
 }
 
 static void alc_default_init(struct hda_codec *codec)
