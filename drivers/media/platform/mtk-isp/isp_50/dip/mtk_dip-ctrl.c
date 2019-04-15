@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2018 MediaTek Inc.
  * Author: Frederic Chen <frederic.chen@mediatek.com>
@@ -15,86 +16,38 @@
 #include <linux/device.h>
 #include <linux/platform_device.h>
 #include "mtk_dip-dev.h"
+#include "mtk_dip-v4l2.h"
 #include "mtk_dip-ctrl.h"
-
-#define CONFIG_MTK_DIP_COMMON_UT
-
-static void handle_buf_usage_config(struct v4l2_ctrl *ctrl);
-static void handle_buf_rotate_config(struct v4l2_ctrl *ctrl);
-static int mtk_dip_ctx_s_ctrl(struct v4l2_ctrl *ctrl);
 
 static void handle_buf_usage_config(struct v4l2_ctrl *ctrl)
 {
-	struct mtk_dip_ctx_queue *queue =
+	struct mtk_dip_video_device *node =
 		container_of(ctrl->handler,
-			     struct mtk_dip_ctx_queue, ctrl_handler);
+			     struct mtk_dip_video_device, ctrl_handler);
 
 	if (ctrl->val < MTK_DIP_V4l2_BUF_USAGE_DEFAULT ||
 	    ctrl->val >= MTK_DIP_V4l2_BUF_USAGE_NONE) {
 		pr_err("Invalid buffer usage id %d", ctrl->val);
 		return;
 	}
-	queue->buffer_usage = ctrl->val;
+	node->dev_q.buffer_usage = ctrl->val;
 }
 
 static void handle_buf_rotate_config(struct v4l2_ctrl *ctrl)
 {
-	struct mtk_dip_ctx_queue *queue =
+	struct mtk_dip_video_device *node =
 		container_of(ctrl->handler,
-			     struct mtk_dip_ctx_queue, ctrl_handler);
+			     struct mtk_dip_video_device, ctrl_handler);
 
 	if (ctrl->val != 0 || ctrl->val != 90 ||
 	    ctrl->val != 180 || ctrl->val != 270) {
 		pr_err("Invalid buffer rotation %d", ctrl->val);
 		return;
 	}
-	queue->rotation = ctrl->val;
+	node->dev_q.rotation = ctrl->val;
 }
 
-static const struct v4l2_ctrl_ops mtk_dip_ctx_ctrl_ops = {
-	.s_ctrl = mtk_dip_ctx_s_ctrl,
-};
-
-#ifdef CONFIG_MTK_DIP_COMMON_UT
-
-static void handle_ctrl_common_util_ut_set_debug_mode
-	(struct v4l2_ctrl *ctrl)
-{
-	struct mtk_dip_ctx *dev_ctx =
-		container_of(ctrl->handler, struct mtk_dip_ctx, ctrl_handler);
-	dev_ctx->mode = ctrl->val;
-	dev_dbg(&dev_ctx->pdev->dev, "Set ctx(id = %d) mode to %d\n",
-		dev_ctx->ctx_id, dev_ctx->mode);
-}
-
-static const struct v4l2_ctrl_config mtk_dip_mode_config = {
-	.ops	= &mtk_dip_ctx_ctrl_ops,
-	.id	= V4L2_CID_PRIVATE_SET_CTX_MODE_NUM,
-	.name	= "MTK ISP UNIT TEST CASE",
-	.type	= V4L2_CTRL_TYPE_INTEGER,
-	.min	= 0,
-	.max	= 65535,
-	.step	= 1,
-	.def	= 0,
-	.flags	= V4L2_CTRL_FLAG_SLIDER | V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-};
-#endif /* CONFIG_MTK_DIP_COMMON_UT */
-
-static int mtk_dip_ctx_s_ctrl(struct v4l2_ctrl *ctrl)
-{
-	switch (ctrl->id) {
-	#ifdef CONFIG_MTK_DIP_COMMON_UT
-	case V4L2_CID_PRIVATE_SET_CTX_MODE_NUM:
-		handle_ctrl_common_util_ut_set_debug_mode(ctrl);
-		break;
-	#endif /* CONFIG_MTK_DIP_COMMON_UT */
-	default:
-			break;
-	}
-	return 0;
-}
-
-static int mtk_dip_ctx_queue_s_ctrl(struct v4l2_ctrl *ctrl)
+static int mtk_dip_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	switch (ctrl->id) {
 	case V4L2_CID_PRIVATE_SET_BUFFER_USAGE:
@@ -109,12 +62,12 @@ static int mtk_dip_ctx_queue_s_ctrl(struct v4l2_ctrl *ctrl)
 	return 0;
 }
 
-static const struct v4l2_ctrl_ops mtk_dip_ctx_queue_ctrl_ops = {
-	.s_ctrl = mtk_dip_ctx_queue_s_ctrl,
+static const struct v4l2_ctrl_ops mtk_dip_video_device_ctrl_ops = {
+	.s_ctrl = mtk_dip_video_device_s_ctrl,
 };
 
 static const struct v4l2_ctrl_config mtk_dip_buf_usage_config = {
-	.ops	= &mtk_dip_ctx_queue_ctrl_ops,
+	.ops	= &mtk_dip_video_device_ctrl_ops,
 	.id	= V4L2_CID_PRIVATE_SET_BUFFER_USAGE,
 	.name	= "MTK ISP SET BUFFER USAGE",
 	.type	= V4L2_CTRL_TYPE_INTEGER,
@@ -125,47 +78,48 @@ static const struct v4l2_ctrl_config mtk_dip_buf_usage_config = {
 	.flags	= V4L2_CTRL_FLAG_SLIDER | V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
 	};
 
-int mtk_dip_ctrl_init(struct mtk_dip_ctx *ctx)
+int mtk_dip_ctrl_init(struct mtk_dip_pipe *dip_pipe)
 {
-	struct v4l2_ctrl_handler *hdl = &ctx->ctrl_handler;
-	int i = 0;
+	struct v4l2_ctrl_handler *hdl = &dip_pipe->ctrl_handler;
+	struct mtk_dip_video_device *node;
+	int i;
+	int img_nodes_to_be_init[3] = {
+		MTK_DIP_VIDEO_NODE_ID_RAW_OUT,
+		MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE,
+		MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE
+	};
 
-	/* Initialized HW controls, allow V4L2_CID_MTK_DIP_MAX ctrls */
 	v4l2_ctrl_handler_init(hdl, V4L2_CID_MTK_DIP_MAX);
+
+	pr_debug("%s init ctrl: %p\n", __func__, hdl);
+
 	if (hdl->error) {
 		pr_err("Failed in v4l2_ctrl_handler_init\n");
 		return hdl->error;
-}
+	}
 
-#ifdef CONFIG_MTK_DIP_COMMON_UT
-if (!v4l2_ctrl_new_custom(hdl, &mtk_dip_mode_config, NULL)) {
-	pr_err("Failed in v4l2_ctrl_new_custom: mtk_dip_mode_config\n");
-	return hdl->error;
-}
-#endif /* CONFIG_MTK_DIP_COMMON_UT */
+	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++)
+		v4l2_ctrl_handler_init(&dip_pipe->nodes[i].ctrl_handler,
+				       V4L2_CID_MTK_DIP_MAX);
 
-/* Enumerate all nodes and setup the node specified ctrl */
-for (i = 0; i < ctx->queues_attr.total_num; i++) {
-	struct v4l2_ctrl_handler *node_hdl =
-		&ctx->queue[i].ctrl_handler;
+	for (i = 0; i < ARRAY_SIZE(img_nodes_to_be_init); i++) {
+		node = &dip_pipe->nodes[img_nodes_to_be_init[i]];
 
-	if (!node_hdl) {
-		pr_err("ctrl_handler can't be NULL\n");
-	} else {
-		v4l2_ctrl_handler_init(node_hdl, V4L2_CID_MTK_DIP_MAX);
-
-		if (v4l2_ctrl_new_custom(node_hdl,
+		if (v4l2_ctrl_new_custom(&node->ctrl_handler,
 					 &mtk_dip_buf_usage_config,
 					 NULL) == NULL)
-			pr_err("Node (%d) create buf_usage_config ctrl failed:(%d)",
-			       i, node_hdl->error);
-		if (v4l2_ctrl_new_std(&ctx->ctrl_handler,
-				      &mtk_dip_ctx_queue_ctrl_ops,
-				V4L2_CID_ROTATE, 0, 270, 90, 0)	== NULL)
-			pr_err("Node (%d) create rotate ctrl failed:(%d)",
-			       i, node_hdl->error);
+			dev_err(&dip_pipe->dip_dev->pdev->dev,
+				"Node(%s) create buf_usage_config ctrl failed:(%d)",
+				node->setting->name,
+				node->ctrl_handler.error);
+
+		if (v4l2_ctrl_new_std(&dip_pipe->ctrl_handler,
+				      &mtk_dip_video_device_ctrl_ops,
+			V4L2_CID_ROTATE, 0, 270, 90, 0)	== NULL)
+			dev_err(&dip_pipe->dip_dev->pdev->dev,
+				"Node(%s) create rotate ctrl failed:(%d)",
+				node->setting->name, node->ctrl_handler.error);
 	}
-}
 
 return 0;
 }

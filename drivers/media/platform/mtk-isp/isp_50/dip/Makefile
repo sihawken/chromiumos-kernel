@@ -14,13 +14,12 @@ $(info $(srctree))
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-mdp3
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-vpu
 
-obj-y += mtk_dip.o
-obj-y += mtk_dip-v4l2.o
+obj-y += mtk_dip-sys.o
 
 # To provide alloc context managing memory shared
 # between CPU and ISP coprocessor
 mtk_dip_smem-objs := \
-mtk_dip-smem-drv.o
+mtk_dip-smem.o
 
 obj-y += mtk_dip_smem.o
 
@@ -28,8 +27,7 @@ obj-y += mtk_dip_smem.o
 # with v4l2 user interfaces
 mtk_dip_util-objs := \
 mtk_dip-dev.o \
-mtk_dip-v4l2-util.o \
-mtk_dip-dev-ctx-core.o \
+mtk_dip-v4l2.o \
 mtk_dip-ctrl.o \
 
 obj-y += mtk_dip_util.o

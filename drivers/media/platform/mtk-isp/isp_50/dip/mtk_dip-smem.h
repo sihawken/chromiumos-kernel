@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
  * Author: Frederic Chen <frederic.chen@mediatek.com>
@@ -16,9 +17,23 @@
 #define __MTK_DIP_SMEM_H__
 
 #include <linux/dma-mapping.h>
+#include <linux/device.h>
 
-phys_addr_t mtk_dip_smem_iova_to_phys(struct device *smem_dev,
+struct mtk_dip_smem_dev {
+	struct device dev;
+	struct sg_table sgt;
+	struct page **smem_pages;
+	int num_smem_pages;
+	phys_addr_t smem_base;
+	dma_addr_t smem_dma_base;
+	int smem_size;
+};
+
+phys_addr_t mtk_dip_smem_iova_to_phys(struct mtk_dip_smem_dev *smem_dev,
 				      dma_addr_t iova);
-void mtk_dip_smem_enable_mpu(struct device *smem_dev);
+int mtk_dip_smem_alloc_dev_init(struct mtk_dip_smem_dev *smem_dev,
+				struct device *default_alloc_dev);
+void mtk_dip_smem_alloc_dev_release(struct mtk_dip_smem_dev *smem_dev);
+
 #endif /*__MTK_DIP_SMEM_H__*/
 
