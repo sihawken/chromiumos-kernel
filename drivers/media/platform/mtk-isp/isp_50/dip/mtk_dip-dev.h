@@ -1,191 +1,276 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2018 Mediatek Corporation.
- * Copyright (c) 2017 Intel Corporation.
+ * Copyright (c) 2018 MediaTek Inc.
+ * Author: Frederic Chen <frederic.chen@mediatek.com>
  *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License version
- * 2 as published by the Free Software Foundation.
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
- * MTK_DIP-dev is highly based on Intel IPU 3 chrome driver
- *
  */
 
 #ifndef __MTK_DIP_DEV_H__
 #define __MTK_DIP_DEV_H__
 
+#include <linux/types.h>
 #include <linux/platform_device.h>
-#include <linux/version.h>
+#include <media/v4l2-ctrls.h>
+#include <media/v4l2-subdev.h>
 #include <media/v4l2-device.h>
+#include <linux/videodev2.h>
+#include <media/videobuf2-core.h>
 #include <media/videobuf2-v4l2.h>
-#include "mtk_dip-ctx.h"
 
-/* Added the macro for early stage verification */
-/* based on kernel 4.4 environment. */
-/* I will remove the version check after getting */
-/* the devlopment platform based on 4.14 */
-#define MTK_DIP_KERNEL_BASE_VERSION KERNEL_VERSION(4, 14, 0)
+#include "mtk_dip-hw.h"
+#include "mtk_dip-v4l2.h"
+#include "mtk_dip-smem.h"
 
-#define MTK_DIP_DEV_NODE_MAX			(MTK_DIP_CTX_QUEUES)
+#define MTK_DIP_DEV_META_BUF_DEFAULT_SIZE (1110 * 1024)
 
-#define MTK_DIP_INPUT_MIN_WIDTH		0U
-#define MTK_DIP_INPUT_MIN_HEIGHT		0U
-#define MTK_DIP_INPUT_MAX_WIDTH		480U
-#define MTK_DIP_INPUT_MAX_HEIGHT		640U
-#define MTK_DIP_OUTPUT_MIN_WIDTH		2U
-#define MTK_DIP_OUTPUT_MIN_HEIGHT		2U
-#define MTK_DIP_OUTPUT_MAX_WIDTH		480U
-#define MTK_DIP_OUTPUT_MAX_HEIGHT		640U
+/*
+ * Supported format and the information used for
+ * size calculation
+ */
+struct mtk_dip_dev_meta_format {
+	u32 dataformat;
+	u32 max_buffer_size;
+	u8 flags;
+};
 
-#define file_to_mtk_dip_node(__file) \
-	container_of(video_devdata(__file),\
-	struct mtk_dip_dev_video_device, vdev)
+/* MDP part private format definitation */
+struct mtk_dip_dev_mdp_format {
+	u32 pixelformat;
+	u32 mdp_color;
+	u32 colorspace;
+	u8 depth[VIDEO_MAX_PLANES];
+	u8 row_depth[VIDEO_MAX_PLANES];
+	u8 num_planes;
+	u8 walign;
+	u8 halign;
+	u8 salign;
+	u32 flags;
+};
 
-#define mtk_dip_ctx_to_dev(__ctx) \
-	container_of(__ctx,\
-	struct mtk_dip_dev, ctx)
+struct mtk_dip_dev_format {
+	union {
+		struct mtk_dip_dev_meta_format meta;
+		struct mtk_dip_dev_mdp_format img;
+	} fmt;
+};
 
-#define mtk_dip_m2m_to_dev(__m2m) \
-	container_of(__m2m,\
-	struct mtk_dip_dev, mem2mem2)
-
-#define mtk_dip_subdev_to_dev(__sd) \
-	container_of(__sd, \
-	struct mtk_dip_dev, mem2mem2.subdev)
-
-#define mtk_dip_vbq_to_isp_node(__vq) \
-	container_of(__vq, \
-	struct mtk_dip_dev_video_device, vbq)
-
-#define mtk_dip_ctx_buf_to_dev_buf(__ctx_buf) \
-	container_of(__ctx_buf, \
-	struct mtk_dip_dev_buffer, ctx_buf)
-
-#define mtk_dip_vb2_buf_to_dev_buf(__vb) \
-	container_of(vb, \
-	struct mtk_dip_dev_buffer, \
-	m2m2_buf.vbb.vb2_buf)
-
-#define mtk_dip_vb2_buf_to_m2m_buf(__vb) \
-	container_of(__vb, \
-	struct mtk_dip_mem2mem2_buffer, \
-	vbb.vb2_buf)
-
-#define mtk_dip_subdev_to_m2m(__sd) \
-	container_of(__sd, \
-	struct mtk_dip_mem2mem2_device, subdev)
-
-struct mtk_dip_mem2mem2_device;
-
-struct mtk_dip_mem2mem2_buffer {
-	struct vb2_v4l2_buffer vbb;
+struct mtk_dip_pipe_job_info {
+	struct media_request *req;
+	int id;
+	struct mtk_dip_dev_buffer*
+		buf_map[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM];
+	int num_img_capture_bufs;
+	int num_img_output_bufs;
+	int num_meta_capture_bufs;
+	int num_meta_output_bufs;
 	struct list_head list;
 };
 
 struct mtk_dip_dev_buffer {
-	struct mtk_dip_mem2mem2_buffer m2m2_buf;
-	/* Intenal part */
-	struct mtk_dip_ctx_buffer ctx_buf;
+	struct vb2_v4l2_buffer vbb;
+	struct v4l2_format fmt;
+	struct mtk_dip_dev_format *dev_fmt;
+	int pipe_job_id;
+	void *vaddr;
+	dma_addr_t isp_daddr;
+	dma_addr_t scp_daddr;
+	unsigned int buffer_usage;
+	int rotation;
+	struct list_head list;
 };
 
-struct mtk_dip_dev_video_device {
-	const char *name;
-	int output;
-	int immutable;
-	int enabled;
+struct mtk_dip_pipe_desc {
+	char *pipe_name;
+	int master;
+	int pipe_id;
+	struct mtk_dip_video_device_desc *output_queue_descs;
+	int total_output_queues;
+	struct mtk_dip_video_device_desc *capture_queue_descs;
+	int total_capture_queues;
+};
+
+struct mtk_dip_video_device_desc {
+	int id;
+	char *name;
+	u32 buf_type;
+	u32 cap;
+	int smem_alloc;
 	int dynamic;
-	int queued;
-	struct v4l2_format vdev_fmt;
+	int default_enable;
+	struct mtk_dip_dev_format *fmts;
+	int num_fmts;
+	char *description;
+	int default_width;
+	int default_height;
+	const struct v4l2_ioctl_ops *ops;
+	int default_fmt_idx;
+};
+
+struct mtk_dip_dev_queue {
+	struct vb2_queue vbq;
+	/* Serializes vb2 queue and video device operations */
+	struct mutex lock;
+	struct mtk_dip_dev_format *dev_fmt;
+	unsigned int buffer_usage; /* Current buffer usage of the queue */
+	int rotation;
+};
+
+struct mtk_dip_video_device {
 	struct video_device vdev;
+	struct mtk_dip_dev_queue dev_q;
+	struct v4l2_format vdev_fmt;
 	struct media_pad vdev_pad;
 	struct v4l2_mbus_framefmt pad_fmt;
-	struct vb2_queue vbq;
-	struct list_head buffers;
-	struct mutex lock; /* Protect node data */
+	struct v4l2_ctrl_handler ctrl_handler; /* Ctrl handler of the queue */
+	int immutable;
+	int enabled;
+	struct mtk_dip_video_device_desc *setting;
 	atomic_t sequence;
 };
 
-struct mtk_dip_mem2mem2_device {
-	const char *name;
-	const char *model;
-	struct device *dev;
+struct mtk_dip_pipe {
+	struct mtk_dip_dev *dip_dev;
+	struct mtk_dip_video_device nodes[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM];
 	int num_nodes;
-	struct mtk_dip_dev_video_device *nodes;
-	const struct vb2_mem_ops *vb2_mem_ops;
-	unsigned int buf_struct_size;
+	atomic_t qbuf_barrier;
+	int suspend_in_stream;
 	int streaming;
-	struct v4l2_ctrl_handler *ctrl_handler;
-	struct v4l2_device *v4l2_dev;
-	struct media_device *media_dev;
+	struct v4l2_ctrl_handler ctrl_handler;
+	struct media_pad *subdev_pads;
 	struct media_pipeline pipeline;
 	struct v4l2_subdev subdev;
-	struct media_pad *subdev_pads;
-	struct v4l2_file_operations v4l2_file_ops;
-	const struct file_operations fops;
+	struct v4l2_subdev_fh *fh;
+	unsigned short pipe_id;
+	struct mtk_dip_pipe_desc *pipe_setting;
+	struct mtk_dip_smem_dev *smem_alloc_dev;
+	atomic_t pipe_job_sequence;
+	struct mtk_dip_pipe_job_info pipe_job_infos[VB2_MAX_FRAME];
+	int num_pipe_job_infos;
+	struct list_head pipe_job_running_list;
+	struct list_head pipe_job_free_list;
+	struct mutex lock; /* protect the pipe job list */
+	spinlock_t qlock; /* protect the pipejob state */
 };
 
 struct mtk_dip_dev {
 	struct platform_device *pdev;
-	struct mtk_dip_dev_video_device mem2mem2_nodes[MTK_DIP_DEV_NODE_MAX];
-	int queue_enabled[MTK_DIP_DEV_NODE_MAX];
-	struct mtk_dip_mem2mem2_device mem2mem2;
+	struct media_device mdev;
 	struct v4l2_device v4l2_dev;
-	struct media_device media_dev;
-	struct mtk_dip_ctx ctx;
-	struct mutex lock; /* queue protection */
-	atomic_t qbuf_barrier;
-	int suspend_in_stream;
-	wait_queue_head_t buf_drain_wq;
+	struct mtk_dip_pipe dip_pipe[MTK_DIP_PIPE_ID_TOTAL_NUM];
+	struct mtk_dip_smem_dev smem_alloc_dev;
+	struct mtk_dip_hw dip_hw;
 };
 
-int mtk_dip_media_register(struct device *dev,
-			   struct media_device *media_dev,
-			   const char *model);
+int mtk_dip_dev_media_register(struct device *dev,
+			       struct media_device *media_dev,
+			       const char *model);
 
-int mtk_dip_v4l2_register(struct device *dev,
-			  struct media_device *media_dev,
-			  struct v4l2_device *v4l2_dev,
-			  struct v4l2_ctrl_handler *ctrl_handler);
+int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev);
 
-int mtk_dip_v4l2_unregister(struct mtk_dip_dev *dev);
-int mtk_dip_mem2mem2_v4l2_register(struct mtk_dip_dev *dev,
-				   struct media_device *media_dev,
-	struct v4l2_device *v4l2_dev);
+void mtk_dip_dev_v4l2_release(struct mtk_dip_dev *dip_dev);
+
+int mtk_dip_dev_v4l2_register(struct device *dev,
+			      struct media_device *media_dev,
+			      struct v4l2_device *v4l2_dev);
+
+int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *dip_pipe,
+			       struct media_device *media_dev,
+			       struct v4l2_device *v4l2_dev);
+
+int mtk_dip_pipe_v4l2_unregister(struct mtk_dip_pipe *dip_pipe);
 
 void mtk_dip_v4l2_buffer_done(struct vb2_buffer *vb,
 			      enum vb2_buffer_state state);
-extern int mtk_dip_dev_queue_buffers
-	(struct mtk_dip_dev *dev, int initial);
-extern int mtk_dip_dev_get_total_node
-	(struct mtk_dip_dev *mtk_dip_dev);
-extern char *mtk_dip_dev_get_node_name
-	(struct mtk_dip_dev *mtk_dip_dev_obj, int node);
-int mtk_dip_dev_init(struct mtk_dip_dev *isp_dev,
-		     struct platform_device *pdev,
-		     struct media_device *media_dev,
-		     struct v4l2_device *v4l2_dev);
-extern void mtk_dip_dev_mem2mem2_exit
-	(struct mtk_dip_dev *mtk_dip_dev_obj);
-int mtk_dip_dev_mem2mem2_init(struct mtk_dip_dev *isp_dev,
-			      struct media_device *media_dev,
-			      struct v4l2_device *v4l2_dev);
-int mtk_dip_dev_get_queue_id_of_dev_node(struct mtk_dip_dev *isp_dev,
-					 struct mtk_dip_dev_video_device
-					 *node);
-int mtk_dip_dev_core_init(struct platform_device *pdev,
-			  struct mtk_dip_dev *isp_dev,
-			  struct mtk_dip_ctx_desc *ctx_desc);
-int mtk_dip_dev_core_init_ext(struct platform_device *pdev,
-			      struct mtk_dip_dev *isp_dev,
-			      struct mtk_dip_ctx_desc *ctx_desc,
-			      struct media_device *media_dev,
-			      struct v4l2_device *v4l2_dev);
-extern int mtk_dip_dev_core_release
-	(struct platform_device *pdev, struct mtk_dip_dev *isp_dev);
 
+int mtk_dip_pipe_queue_buffers(struct media_request *req, int initial);
+
+int mtk_dip_pipe_init(struct mtk_dip_pipe *dip_pipe,
+		      struct mtk_dip_dev *dip_dev,
+		      struct mtk_dip_pipe_desc *setting,
+		      struct media_device *media_dev,
+		      struct v4l2_device *v4l2_dev,
+		      struct mtk_dip_smem_dev *smem_alloc_dev);
+
+int mtk_dip_pipe_release(struct mtk_dip_pipe *dip_pipe);
+
+int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *dip_pipe,
+			    unsigned int pipe_job_info_id,
+			    enum vb2_buffer_state state);
+
+int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
+			   struct mtk_dip_pipe_job_info *pipe_job_info);
+
+int mtk_dip_pipe_init_job_infos(struct mtk_dip_pipe *dip_pipe);
+
+struct mtk_dip_dev_format *mtk_dip_pipe_find_fmt
+	(struct mtk_dip_pipe *dip_pipe,
+	 struct mtk_dip_video_device *node,
+	 u32 format);
+
+int mtk_dip_pipe_set_img_fmt(struct mtk_dip_pipe *dip_pipe,
+			     struct mtk_dip_video_device *node,
+	 struct v4l2_pix_format_mplane *user_fmt,
+	 struct v4l2_pix_format_mplane *node_fmt);
+
+int mtk_dip_pipe_set_meta_fmt
+	(struct mtk_dip_pipe *dip_pipe, struct mtk_dip_video_device *node,
+	 struct v4l2_meta_format *user_fmt,
+	 struct v4l2_meta_format *node_fmt);
+
+void mtk_dip_pipe_load_default_fmt
+	(struct mtk_dip_pipe *dip_pipe, struct mtk_dip_video_device *node,
+	 struct v4l2_format *fmt_to_fill);
+
+int mtk_dip_pipe_streamon(struct mtk_dip_pipe *dip_pipe);
+
+int mtk_dip_pipe_streamoff(struct mtk_dip_pipe *dip_pipe);
+
+static inline struct mtk_dip_video_device *mtk_dip_file_to_node
+	(struct file *file)
+{
+	return container_of(video_devdata(file),
+			    struct mtk_dip_video_device, vdev);
+}
+
+static inline struct mtk_dip_pipe *mtk_dip_subdev_to_pipe
+	(struct v4l2_subdev *sd)
+{
+	return container_of(sd, struct mtk_dip_pipe, subdev);
+}
+
+static inline struct mtk_dip_video_device *mtk_dip_vbq_to_node
+	(struct vb2_queue *vq)
+{
+	return container_of(vq, struct mtk_dip_video_device, dev_q.vbq);
+}
+
+static inline struct mtk_dip_dev_buffer *mtk_dip_vb2_buf_to_dev_buf
+	(struct vb2_buffer *vb)
+{
+	return container_of(vb, struct mtk_dip_dev_buffer, vbb.vb2_buf);
+}
+
+static inline struct mtk_dip_dev *mtk_dip_hw_to_dev(struct mtk_dip_hw *dip_hw)
+{
+	return container_of(dip_hw, struct mtk_dip_dev, dip_hw);
+}
+
+static inline int mtk_dip_buf_is_meta(u32 type)
+{
+	return type == V4L2_BUF_TYPE_META_CAPTURE ||
+		type == V4L2_BUF_TYPE_META_OUTPUT;
+}
+
+static inline int mtk_dip_pipe_get_id_from_job_id(int pipe_job_id)
+{
+	return (pipe_job_id >> 16) & 0x0000FFFF;
+}
 #endif /* __MTK_DIP_DEV_H__ */
