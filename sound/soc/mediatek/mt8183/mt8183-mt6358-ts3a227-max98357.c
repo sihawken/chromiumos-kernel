@@ -169,6 +169,13 @@ mt8183_mt6358_ts3a227_max98357_dai_links[] = {
 		.codec_dai_name = "EC Codec WoV",
 		.ignore_suspend = 1,
 	},
+	{
+		.name = "Wake on Voice Dual",
+		.stream_name = "Wake on Voice Dual",
+		.cpu_dai_name = "WoV Dual",
+		.codec_dai_name = "EC Codec I2S RX",
+		.ignore_suspend = 1,
+	},
 
 	/* BE */
 	{
@@ -370,7 +377,8 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 	for_each_card_prelinks(card, i, dai_link) {
-		if (!strcmp(dai_link->name, "Wake on Voice"))
+		if (!strcmp(dai_link->name, "Wake on Voice") ||
+		    !strcmp(dai_link->name, "Wake on Voice Dual"))
 			dai_link->codec_of_node = wov_codec;
 	}
 
