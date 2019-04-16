@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ef9a952_4aaf5a4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1315263
+      },
+      "writtenOn": "2019-04-16T18:10:34Z",
+      "side": 1,
+      "message": "It\u0027s been a few months, but I seem to remember there being some missing functions in 4.14? \n\nI tried to backport, but found I\u0027d have to backport many other patches, and I was hitting a lot of conflicts. \n\nWere there any prerequisite patches (I don\u0027t see any in your Gerrit queue)? Or perhaps the only issue was I needed to change __netif_set_xps_queue()? -\u003e netif_set_xps_queue()?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "3c89f10eea6ed42cad2e78816d25e77f31df9a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
