@@ -44,7 +44,7 @@ static struct mtk_dip_ctx_format fw_param_fmts[] = {
 	{
 		.fmt.meta = {
 			.dataformat = V4L2_META_FMT_MTISP_PARAMS,
-			.max_buffer_size = 1024 * 30,
+			.max_buffer_size = 1024 * 128,
 		},
 	},
 };
