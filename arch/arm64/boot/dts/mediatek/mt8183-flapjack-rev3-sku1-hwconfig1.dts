@@ -28,7 +28,7 @@
 &dsi0 {
 	/delete-node/ panel@0;
 	panel: panel@0 {
-		compatible = "boe,himax8279d8p";
+		compatible = "boe,tv080wum_ng0";
 		reg = <0>;
 		enable-gpios = <&pio 45 0>;
 		pp33-gpios = <&pio 35 0>;
