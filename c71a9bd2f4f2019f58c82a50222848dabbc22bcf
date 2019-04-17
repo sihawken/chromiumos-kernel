@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad9e9000_705578e8",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-04-17T00:32:23Z",
+      "side": 1,
+      "message": "Consider consolidating the superspeed_supported and usb2_supported attributes into this and renaming to be more consistent with passive cables.",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bbfb661_fff7edda",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-04-17T00:32:23Z",
+      "side": 1,
+      "message": "Can this be renamed to data_speed and its values made consistent with passive cables?",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c68493_1de2112c",
+        "filename": "include/linux/usb/typec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-04-17T00:32:23Z",
+      "side": 1,
+      "message": "Not available in PD 2.0, may want a placeholder",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61dea482_708785d4",
+        "filename": "include/linux/usb/typec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-04-17T00:32:23Z",
+      "side": 1,
+      "message": "May want an UNSUPPORTED option for PD 2.0 platforms and cables with no SOP\u0027\u0027",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
