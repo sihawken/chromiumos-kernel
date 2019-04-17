@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d551ef8_016a0430",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-04-17T02:37:02Z",
+      "side": 1,
+      "message": "Please remove \"mediatek,mt8173-dsi\" and resend new patch to public. Then we can abandon patch  CL:1490975",
+      "range": {
+        "startLine": 974,
+        "startChar": 0,
+        "endLine": 975,
+        "endChar": 26
+      },
+      "revId": "e4b7f002c3346eca3bd701d34f381be1ef115efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
