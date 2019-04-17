@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "039b699d_599749a7",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-04-17T04:41:37Z",
+      "side": 1,
+      "message": "I don\u0027t think we can consolidate these two into one attribute like in the Passive VDO.\n\nThe Passive VDO SuperSpeed Signaling field always assumes that higher levels are always backward compatible with the slower levels. Gen 2 passives are always good for Gen 1, and are guaranteed to have USB 2.0 support too.\n\nHowever, reading in between the lines for Active cables, cables that support Gen 1 or Gen 2 SuperSpeed, but are *missing* the D+ and D- for USB 2.0 are allowed.\n\nFurthermore, the # of lanes may vary too. For Passives, Gen 1 and Gen 2 cables always have 2 lanes, but active cables, they\u0027re allowed to be 1 lane only. The lanes are correlated with data speed too.\n\nSo while passive cables really only have 3 possibilities, there are 10 possibilities, if i\u0027m counting correctly, with active cables, if we were to enumerate all of the possible \"speed\" combinations. \n\nThe intent of this is to mirror the fields in the PD spec as closely as possible up to userspace, so I\u0027d try to avoid combining fields together.",
+      "parentUuid": "ad9e9000_705578e8",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bbfb661_fff7edda",
         "filename": "drivers/usb/typec/class.c",
         "patchSetId": 2
