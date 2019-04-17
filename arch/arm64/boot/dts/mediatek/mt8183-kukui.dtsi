@@ -91,6 +91,18 @@
 		pinctrl-0 = <&aud_pins>;
 		status = "okay";
 	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		wake_on_bt {
+			label = "Wake-on-Bluetooth";
+			gpios = <&pio 121 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_WAKEUP>;
+			wakeup-source;
+                };
+
+        };
 };
 
 &afe {
