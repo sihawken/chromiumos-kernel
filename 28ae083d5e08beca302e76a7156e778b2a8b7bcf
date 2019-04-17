@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74160e88_db8292a8",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-17T01:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb6bc5e_417eea29",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "28ae083d5e08beca302e76a7156e778b2a8b7bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0ba409f_0cccdd73",
         "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "801825f7_5a4fac96",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-17T01:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ba409f_0cccdd73",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "28ae083d5e08beca302e76a7156e778b2a8b7bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c342efcd_c71799bc",
         "filename": "include/linux/platform_data/wilco-ec.h",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "28ae083d5e08beca302e76a7156e778b2a8b7bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e2f3fe_86da3e84",
+        "filename": "include/linux/platform_data/wilco-ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-04-17T01:24:27Z",
+      "side": 1,
+      "message": "Yeah you\u0027re probably right.",
+      "parentUuid": "c342efcd_c71799bc",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 22
+      },
+      "revId": "28ae083d5e08beca302e76a7156e778b2a8b7bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
