@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7421d6c4_425760e6",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-04-17T17:39:00Z",
+      "side": 1,
+      "message": "This makes sense, thanks for explaining.",
+      "parentUuid": "039b699d_599749a7",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bbfb661_fff7edda",
         "filename": "drivers/usb/typec/class.c",
         "patchSetId": 2
