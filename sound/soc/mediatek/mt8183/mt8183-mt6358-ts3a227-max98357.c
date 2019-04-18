@@ -362,7 +362,7 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 			__func__, ret);
 
 	default_pins =
-		devm_pinctrl_get_select(&pdev->dev, PINCTRL_STATE_DEFAULT);
+		devm_pinctrl_get_select(&pdev->dev, "wov");
 	if (IS_ERR(default_pins)) {
 		dev_err(&pdev->dev, "%s set pins failed\n",
 			__func__);
