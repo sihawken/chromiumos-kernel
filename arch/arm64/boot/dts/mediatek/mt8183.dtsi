@@ -1821,7 +1821,7 @@
 		};
 
 		fd:fd@1502b000 {
-			compatible = "mediatek,fd";
+			compatible = "mediatek,mt8183-fd";
 			mediatek,larb = <&larb5>;
 			mediatek,vpu = <&vpu>;
 			mediatek,scp = <&scp>;
