@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9462bf78_c3138e93",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-04-18T23:20:26Z",
+      "side": 1,
+      "message": "I personally prefer parseable numbers and strings to be returned from sysfs attributes. I think details belong into the documentation.",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12631d94_e25c7b85",
         "filename": "drivers/usb/typec/class.c",
         "patchSetId": 2
