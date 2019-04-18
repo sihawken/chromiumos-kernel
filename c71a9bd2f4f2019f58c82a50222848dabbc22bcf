@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "12631d94_e25c7b85",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2019-04-18T16:30:39Z",
+      "side": 1,
+      "message": "[USB_ACABLE_RESERVED_B111]\t\u003d \"RESERVED\",",
+      "range": {
+        "startLine": 1059,
+        "startChar": 0,
+        "endLine": 1059,
+        "endChar": 29
+      },
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad9e9000_705578e8",
         "filename": "drivers/usb/typec/class.c",
         "patchSetId": 2
@@ -72,6 +95,29 @@
     },
     {
       "key": {
+        "uuid": "c6da4847_1356a0af",
+        "filename": "include/linux/usb/typec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2019-04-18T16:30:39Z",
+      "side": 1,
+      "message": "USB_CABLE_100M_LATENCY\u003d0b1000,",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28c68493_1de2112c",
         "filename": "include/linux/usb/typec.h",
         "patchSetId": 2
@@ -83,6 +129,29 @@
       "writtenOn": "2019-04-17T00:32:23Z",
       "side": 1,
       "message": "Not available in PD 2.0, may want a placeholder",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9f4d190_9a11022e",
+        "filename": "include/linux/usb/typec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2019-04-18T16:30:39Z",
+      "side": 1,
+      "message": "do we want USB_CABLE_RESERVED_B11 or some such and entry in typec_cable_currents?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
       "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
