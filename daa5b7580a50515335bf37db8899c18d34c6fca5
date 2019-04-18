@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cb08b06_5a5c2290",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-18T03:59:26Z",
+      "side": 1,
+      "message": "Depending on results of experiments I asked for in the device tree CL, this may be enough.",
+      "revId": "daa5b7580a50515335bf37db8899c18d34c6fca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
