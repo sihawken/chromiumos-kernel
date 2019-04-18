@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "872dd02b_175d052a",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-18T23:53:12Z",
+      "side": 1,
+      "message": "YH FYI. I guess the enabling CL is later on in the stack.",
+      "revId": "113c8743a663506613f6982f0d33b95d688b9c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
