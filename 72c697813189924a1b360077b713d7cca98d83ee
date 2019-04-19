@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "805a1591_5dec75c5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-19T10:01:47Z",
+      "side": 0,
+      "message": "That\u0027s ok, but it\u0027s going to break rev1+rev2, please copy this over to rev2 as well.",
+      "revId": "72c697813189924a1b360077b713d7cca98d83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

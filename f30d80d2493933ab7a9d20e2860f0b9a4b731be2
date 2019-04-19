@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae2d8128_0a4691e5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-19T10:01:47Z",
+      "side": 1,
+      "message": "This is not the right dts entry for rev1.",
+      "revId": "f30d80d2493933ab7a9d20e2860f0b9a4b731be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
