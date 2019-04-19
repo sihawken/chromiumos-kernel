@@ -56,6 +56,9 @@ static struct task_struct *socket_thread;
 /* Mutex to ensure sequential dumping of protos */
 static DEFINE_MUTEX(protodump);
 
+/* Pipe to forward vsock packets to user-mode. */
+extern struct file *write_pipe;
+
 static struct socket *csm_create_socket(void)
 {
 	int err;
@@ -115,6 +118,9 @@ static int csm_sendmsg(int type, const void *buf, size_t len)
 		}
 	};
 	int res = -EPIPE;
+	ssize_t perr;
+	struct iov_iter io = { };
+	loff_t pos = 0;
 
 	down_read(&csm_rwsem_vsocket);
 	if (csm_vsocket) {
@@ -129,6 +135,22 @@ static int csm_sendmsg(int type, const void *buf, size_t len)
 		}
 	}
 	up_read(&csm_rwsem_vsocket);
+
+	if (!write_pipe)
+		return res;
+
+	iov_iter_kvec(&io, ITER_KVEC|WRITE, vecs, ARRAY_SIZE(vecs),
+		      le32_to_cpu(hdr.msg_length));
+
+	file_start_write(write_pipe);
+	perr = vfs_iter_write(write_pipe, &io, &pos, 0);
+	file_end_write(write_pipe);
+	if (perr < 0) {
+		pr_warn_ratelimited("sendmsg error (msg_type=%d, msg_length=%u): %ld\n",
+				    type, le32_to_cpu(hdr.msg_length),
+				    perr);
+
+	}
 
 	return res;
 }
