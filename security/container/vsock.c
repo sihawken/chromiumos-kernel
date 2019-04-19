@@ -60,6 +60,9 @@ static DEFINE_MUTEX(protodump);
 /* Pipe to forward vsock packets to user-mode. */
 extern struct file *write_pipe;
 
+/* Was vsock disabled at boot time? */
+extern bool cmdline_boot_vsock_disabled;
+
 static struct socket *csm_create_socket(void)
 {
 	int err;
@@ -123,19 +126,25 @@ static int csm_sendmsg(int type, const void *buf, size_t len)
 	struct iov_iter io = { };
 	loff_t pos = 0;
 
-	down_read(&csm_rwsem_vsocket);
-	if (csm_vsocket) {
-		res = kernel_sendmsg(csm_vsocket, &msg, vecs, ARRAY_SIZE(vecs),
-				     le32_to_cpu(hdr.msg_length));
-		if (res < 0) {
-			pr_warn_ratelimited("sendmsg error (msg_type=%d, msg_length=%u): %d\n",
-					    type, le32_to_cpu(hdr.msg_length),
-					    res);
-		} else {
-			res = 0;
+	if (!cmdline_boot_vsock_disabled) {
+		down_read(&csm_rwsem_vsocket);
+		if (csm_vsocket) {
+			res = kernel_sendmsg(csm_vsocket, &msg, vecs,
+					     ARRAY_SIZE(vecs),
+					     le32_to_cpu(hdr.msg_length));
+			if (res < 0) {
+				pr_warn_ratelimited("sendmsg error (msg_type=%d, msg_length=%u): %d\n",
+						    type,
+						    le32_to_cpu(hdr.msg_length),
+						    res);
+			} else {
+				res = 0;
+			}
 		}
+		up_read(&csm_rwsem_vsocket);
+	} else {
+		res = 0;
 	}
-	up_read(&csm_rwsem_vsocket);
 
 	if (!write_pipe)
 		return res;
@@ -466,13 +475,15 @@ int __init vsock_initialize(void)
 		return -ENOMEM;
 	}
 
-	task = kthread_run(socket_thread_fn, NULL, "csm-vsock-thread");
-	if (IS_ERR(task)) {
-		pr_err("failed to create socket thread: %ld\n", PTR_ERR(task));
-		vsock_destroy();
-		return PTR_ERR(task);
-	}
+	if (!cmdline_boot_vsock_disabled) {
+		task = kthread_run(socket_thread_fn, NULL, "csm-vsock-thread");
+		if (IS_ERR(task)) {
+			pr_err("failed to create socket thread: %ld\n", PTR_ERR(task));
+			vsock_destroy();
+			return PTR_ERR(task);
+		}
 
-	socket_thread = task;
+		socket_thread = task;
+	}
 	return 0;
 }
