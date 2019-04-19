@@ -71,6 +71,9 @@
 		regulator-boot-on;
 		regulator-always-on;
 	};
+
+	/* let btmrvl handle bt wake */
+	/delete-node/ bt_activity;
 };
 
 &dmc {
@@ -89,13 +92,6 @@
 			enable-phy-ssc;
 		};
 	};
-};
-
-&gpio_keys {
-	pinctrl-0 = <&pwr_key_l>;
-
-	/* let btmrvl handle bt wake */
-	/delete-node/ bt-wake;
 };
 
 &rk808 {

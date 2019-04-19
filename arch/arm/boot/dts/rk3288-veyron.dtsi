@@ -30,13 +30,13 @@
 		};
 	};
 
-	gpio_keys: gpio-keys {
+	bt_activity: bt-activity {
 		compatible = "gpio-keys";
 		#address-cells = <1>;
 		#size-cells = <0>;
 
 		pinctrl-names = "default";
-		pinctrl-0 = <&bt_host_wake &pwr_key_l>;
+		pinctrl-0 = <&bt_host_wake>;
 
 		/*
 		 * HACK: until we have an LPM driver, we'll use an
@@ -55,6 +55,15 @@
 			linux,code = <KEY_RESERVED>;
 			gpio-key,wakeup;
 		};
+	};
+
+	power_button: power-button {
+		compatible = "gpio-keys";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&pwr_key_l>;
 
 		power {
 			label = "Power";

@@ -32,8 +32,14 @@
 		i2c20 = &i2c_tunnel;
 	};
 
-	gpio_keys: gpio-keys {
-		pinctrl-0 = <&bt_host_wake &pwr_key_l &ap_lid_int_l>;
+	lid_switch: lid-switch {
+		compatible = "gpio-keys";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_lid_int_l>;
+
 		lid {
 			label = "Lid";
 			gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
