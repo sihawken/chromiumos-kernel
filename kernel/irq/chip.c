@@ -340,7 +340,8 @@ void irq_enable(struct irq_desc *desc)
 
 static void __irq_disable(struct irq_desc *desc, bool mask)
 {
-	if (irqd_irq_disabled(&desc->irq_data)) {
+	if (irqd_irq_disabled(&desc->irq_data) &&
+			!irqd_is_wakeup_armed(&desc->irq_data)) {
 		if (mask)
 			mask_irq(desc);
 	} else {
