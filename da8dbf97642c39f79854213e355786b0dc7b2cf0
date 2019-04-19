@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df933ec7_b8d747f7",
+        "filename": "drivers/media/platform/mtk-isp/fd/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-04-19T02:26:10Z",
+      "side": 1,
+      "message": "We don\u0027t need vpu header since fd uses scp now.",
+      "revId": "da8dbf97642c39f79854213e355786b0dc7b2cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0241e76a_897fc716",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-04-19T02:26:10Z",
+      "side": 1,
+      "message": "mtk-fd.4.0",
+      "revId": "da8dbf97642c39f79854213e355786b0dc7b2cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f8b9e5_bf4805fb",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-04-19T02:26:10Z",
+      "side": 1,
+      "message": "We need to handle the case of clock enabling failure but mtk_fd_prepare_enable_ccf_clock() hides the error.",
+      "revId": "da8dbf97642c39f79854213e355786b0dc7b2cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
