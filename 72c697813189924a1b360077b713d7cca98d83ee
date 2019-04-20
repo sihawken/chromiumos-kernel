@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "023636ca_1680d4ed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-20T08:56:01Z",
+      "side": 0,
+      "message": "This still needs to be kept/merged in rev1.",
+      "revId": "72c697813189924a1b360077b713d7cca98d83ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "805a1591_5dec75c5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 4
