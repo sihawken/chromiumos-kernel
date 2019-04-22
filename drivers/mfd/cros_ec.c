@@ -62,6 +62,8 @@ static irqreturn_t ec_irq_handler(int irq, void *data) {
 
 	ec_dev->last_event_time = cros_ec_get_time_ns();
 
+	pr_err("%s", __func__);
+
 	return IRQ_WAKE_THREAD;
 }
 
@@ -70,6 +72,8 @@ bool cros_ec_handle_event(struct cros_ec_device *ec_dev)
 	bool wake_event = true;
 	bool ec_has_more_events = false;
 	int ret = cros_ec_get_next_event(ec_dev, &wake_event);
+
+	pr_err("%s ret=%d", __func__, ret);
 
 	if (ec_dev->mkbp_event_supported) {
 		ec_has_more_events = (ret > 0) &&
