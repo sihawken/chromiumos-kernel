@@ -38,6 +38,7 @@
 
 #include <asm/atomic.h>
 #include <asm/bug.h>
+#include <asm/cacheflush.h>
 #include <asm/cpufeature.h>
 #include <asm/daifflags.h>
 #include <asm/debug-monitors.h>
@@ -406,6 +407,14 @@ asmlinkage void __exception do_undefinstr(struct pt_regs *regs)
 {
 	dump_instr(KERN_EMERG, regs);
 	flush_tlb_all();
+	__flush_icache_all();
+	pr_emerg("FINDME: Returning from do_undefinstr");
+	return;
+
+	if (current->undef == 0) {
+		current->undef = 1;
+		return;
+	}
 	dump_instr(KERN_EMERG, regs);
 	pr_emerg("FINDME: Undefined instruction");
 	dump_stack();
