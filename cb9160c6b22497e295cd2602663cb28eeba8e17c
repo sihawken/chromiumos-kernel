@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4c8f3ec_33ed5717",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:54:52Z",
+      "side": 1,
+      "message": "Same comment here as for the other CL.",
+      "revId": "cb9160c6b22497e295cd2602663cb28eeba8e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "735236ff_74aca223",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:54:52Z",
+      "side": 1,
+      "message": "We should remove this one, if adding the new one.",
+      "revId": "cb9160c6b22497e295cd2602663cb28eeba8e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a392f78_98039ade",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2305,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:54:52Z",
+      "side": 1,
+      "message": "go2001_dbg().",
+      "range": {
+        "startLine": 2305,
+        "startChar": 3,
+        "endLine": 2305,
+        "endChar": 13
+      },
+      "revId": "cb9160c6b22497e295cd2602663cb28eeba8e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfff456e_b1e7c4cb",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:54:52Z",
+      "side": 1,
+      "message": "Not very important here, but printing can be a quite expensive operation, so it\u0027s better to do it after releasing the spinlock.",
+      "revId": "cb9160c6b22497e295cd2602663cb28eeba8e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69991a9_ae2815a6",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:54:52Z",
+      "side": 1,
+      "message": "The spec says that this should be -EBUSY.",
+      "revId": "cb9160c6b22497e295cd2602663cb28eeba8e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7a90c0_a21a4345",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:54:52Z",
+      "side": 1,
+      "message": "We need to check if a drain isn\u0027t already in progress and return -EBUSY if so.",
+      "revId": "cb9160c6b22497e295cd2602663cb28eeba8e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c13fd7_403d601d",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-04-22T09:54:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "cb9160c6b22497e295cd2602663cb28eeba8e17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
