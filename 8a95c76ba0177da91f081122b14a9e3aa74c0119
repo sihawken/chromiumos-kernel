@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a18d9c06_762e96e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-krane-rev3.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-22T06:51:26Z",
+      "side": 1,
+      "message": "Please do not change file mode, keep 100644",
+      "revId": "8a95c76ba0177da91f081122b14a9e3aa74c0119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
