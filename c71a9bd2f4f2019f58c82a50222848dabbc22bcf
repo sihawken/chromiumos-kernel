@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6fb6b9ee_dfa16954",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-04-22T20:08:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9462bf78_c3138e93",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12631d94_e25c7b85",
         "filename": "drivers/usb/typec/class.c",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d87b318_bc85a9c3",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-04-22T20:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12631d94_e25c7b85",
+      "range": {
+        "startLine": 1059,
+        "startChar": 0,
+        "endLine": 1059,
+        "endChar": 29
+      },
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "134fdc59_422b29f2",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-04-22T20:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7421d6c4_425760e6",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bbfb661_fff7edda",
         "filename": "drivers/usb/typec/class.c",
         "patchSetId": 2
@@ -109,6 +169,24 @@
       "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae85776_8ef2510d",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-04-22T20:08:24Z",
+      "side": 1,
+      "message": "As discussed, we\u0027re trying to keep this as close to the spec as possible, PD spec fields -\u003e sysfs attributes.",
+      "parentUuid": "5bbfb661_fff7edda",
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -132,6 +210,30 @@
       "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a53e42_0fc99375",
+        "filename": "include/linux/usb/typec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-04-22T20:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6da4847_1356a0af",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +274,30 @@
       "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec05b5c1_4ef27197",
+        "filename": "include/linux/usb/typec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2019-04-22T20:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9f4d190_9a11022e",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "c71a9bd2f4f2019f58c82a50222848dabbc22bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
