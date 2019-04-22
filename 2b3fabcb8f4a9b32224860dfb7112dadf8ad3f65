@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e878bcc4_77bb8caf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-22T08:29:51Z",
+      "side": 1,
+      "message": "Changes in this file are wrong, please copy-paste the changes from mt8183-kukui.dtsi.\n\ni.e. we want to use elan touchpad.",
+      "revId": "2b3fabcb8f4a9b32224860dfb7112dadf8ad3f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e6488d8_99ddaf4d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-22T08:29:51Z",
+      "side": 1,
+      "message": "Changes in this file are wrong, please copy-paste the changes from mt8183-kukui.dtsi.",
+      "revId": "2b3fabcb8f4a9b32224860dfb7112dadf8ad3f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e25a0e_991740aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-22T08:29:51Z",
+      "side": 1,
+      "message": "Changes in this file are ok.",
+      "revId": "2b3fabcb8f4a9b32224860dfb7112dadf8ad3f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
