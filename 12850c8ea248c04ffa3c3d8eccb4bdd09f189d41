@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7384c135_878ff8af",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "Should these condition be in Kconfig instead?\nIf some other platform would not use these options, then it probably should be in Kconfig. But if this is for debug only, then it can remain here I think.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0509f4c2_1875a4d1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "There are some places that have second continuous line aligned with space (this line, line 271, ...) and some places that only use tab to indent continuous line (line 552, line 592, ...).\nI\u0027d prefer to use the same style across the whole code, and I prefer using space to align with previous line (like this line, which is also what clang-format does.)",
+      "range": {
+        "startLine": 610,
+        "startChar": 4,
+        "endLine": 610,
+        "endChar": 11
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f334a648_90304974",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "int",
+      "range": {
+        "startLine": 646,
+        "startChar": 7,
+        "endLine": 646,
+        "endChar": 9
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08563f7a_6b607c41",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "u8",
+      "range": {
+        "startLine": 646,
+        "startChar": 58,
+        "endLine": 646,
+        "endChar": 70
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bdfb0e1_592b7f14",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "Return what dptx_get_edidblock returns instead of -ENXIO here?",
+      "range": {
+        "startLine": 660,
+        "startChar": 11,
+        "endLine": 660,
+        "endChar": 16
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13f1d74_c6e8ae9f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "nit: \u003c 0",
+      "range": {
+        "startLine": 918,
+        "startChar": 30,
+        "endLine": 918,
+        "endChar": 31
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0d01da_86dbbe02",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "nit: extra tab at end of line.",
+      "range": {
+        "startLine": 981,
+        "startChar": 0,
+        "endLine": 981,
+        "endChar": 1
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea875f6_043513b1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 2630,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "Is this function not done yet? Should it write the it6505_drv_hold back to user?",
+      "range": {
+        "startLine": 2626,
+        "startChar": 0,
+        "endLine": 2630,
+        "endChar": 14
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c68c42_29ec609c",
+        "filename": "drivers/gpu/drm/drm_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-22T07:18:32Z",
+      "side": 1,
+      "message": "Still need to revert this.",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "12850c8ea248c04ffa3c3d8eccb4bdd09f189d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
