@@ -22,6 +22,30 @@
       "revId": "dd368d01cc3ae2705f79a38b9bb2ba2f48172f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8021de1_37626ba3",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2019-04-23T04:22:09Z",
+      "side": 1,
+      "message": "Ignoring error in clk_set_rate is fine as that\u0027s how ccf is designed. If clk is shared then different users can have clk_set_rate and clk_enable. In that case let clk_set_rate fail if clk is already enabled but increase the ref count on clk_enable.\n\nBelow is my reply in mailing list:\n\"Not doing an error check for clk_set_rate is not rare because\nclk_set_rate fails if the clk which you are trying to set is already\nenabled. Now we can add a is_prepared check before calling clk_set_rate\nbut that would be redundant as clk_set_rate does the same check.\"",
+      "parentUuid": "6a15e1ac_67c2daf8",
+      "range": {
+        "startLine": 1624,
+        "startChar": 0,
+        "endLine": 1624,
+        "endChar": 33
+      },
+      "revId": "dd368d01cc3ae2705f79a38b9bb2ba2f48172f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
