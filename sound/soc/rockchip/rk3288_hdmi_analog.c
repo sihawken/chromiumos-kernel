@@ -230,13 +230,13 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 			"Property 'rockchip,audio-codec' missing or invalid\n");
 		return -EINVAL;
 	}
-	ret = of_parse_phandle_with_fixed_args(np, "rockchip,audio-codec",
-					       0, 0, &args);
-	if (ret) {
-		dev_err(&pdev->dev,
-			"Unable to parse property 'rockchip,audio-codec'\n");
-		return ret;
-	}
+//	ret = of_parse_phandle_with_fixed_args(np, "rockchip,audio-codec",
+//					       0, 0, &args);
+//	if (ret) {
+//		dev_err(&pdev->dev,
+//			"Unable to parse property 'rockchip,audio-codec'\n");
+//		return ret;
+//	}
 
 	ret = snd_soc_get_dai_name(&args, &rk_dailink.codecs[0].dai_name);
 	if (ret) {
@@ -254,12 +254,12 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 
 	rk_dailink.platform_of_node = rk_dailink.cpu_of_node;
 
-	ret = snd_soc_of_parse_audio_routing(card, "rockchip,routing");
-	if (ret) {
-		dev_err(&pdev->dev,
-			"Unable to parse 'rockchip,routing' property\n");
-		return ret;
-	}
+//	ret = snd_soc_of_parse_audio_routing(card, "rockchip,routing");
+//	if (ret) {
+//		dev_err(&pdev->dev,
+//			"Unable to parse 'rockchip,routing' property\n");
+//		return ret;
+//	}
 
 	snd_soc_card_set_drvdata(card, machine);
 

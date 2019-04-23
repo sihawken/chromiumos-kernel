@@ -140,6 +140,23 @@
 /delete-node/ &vopb_out_edp;
 /delete-node/ &vopl_out_hdmi;
 
+/ {
+/*
+	hdmi_audio: hdmi-audio {
+		compatible = "rockchip,rk3288-hdmi-analog";
+//		pinctrl-names = "default";
+//		pinctrl-0 = <&phone_ctl>, <&hp_det>;
+//		rockchip,audio-codec = <&max98090>;
+//		rockchip,hp-det-gpios = <&gpio7 7 GPIO_ACTIVE_HIGH>;
+//		rockchip,hp-en-gpios = <&gpio8 0 GPIO_ACTIVE_HIGH>;
+		rockchip,i2s-controller = <&i2s>;
+		rockchip,model = "RockchipHDMI";
+//		rockchip,routing = "Analog", "LOUT2",
+//				   "Analog", "ROUT2";
+	};
+*/
+};
+
 &cpu0 {
 	cpu0-supply = <&vdd_cpu>;
 };
