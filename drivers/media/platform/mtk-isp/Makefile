@@ -13,4 +13,6 @@
 
 obj-y += isp_50/
 
-obj-$(CONFIG_VIDEO_MEDIATEK_ISP_FD_SUPPORT) += fd/
+ifeq ($(CONFIG_VIDEO_MEDIATEK_FD_SUPPORT),y)
+obj-y += fd/
+endif
