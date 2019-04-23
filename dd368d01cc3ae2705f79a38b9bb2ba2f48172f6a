@@ -46,6 +46,30 @@
       "revId": "dd368d01cc3ae2705f79a38b9bb2ba2f48172f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde70998_146726a8",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-23T05:28:42Z",
+      "side": 1,
+      "message": "If there is a specific error code that signifies \"safe to ignore\", then please handle just this one case.",
+      "parentUuid": "b8021de1_37626ba3",
+      "range": {
+        "startLine": 1624,
+        "startChar": 0,
+        "endLine": 1624,
+        "endChar": 33
+      },
+      "revId": "dd368d01cc3ae2705f79a38b9bb2ba2f48172f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
