@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f348339_2a807df2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-04-23T21:27:26Z",
+      "side": 1,
+      "message": "defconfig",
+      "range": {
+        "startLine": 7,
+        "startChar": 63,
+        "endLine": 7,
+        "endChar": 73
+      },
+      "revId": "83740782a64e324441a06636789e7bcd8367ae32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505a7d23_12467b85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-04-23T21:27:26Z",
+      "side": 1,
+      "message": "Maybe add `make menuconfig # make your config changes here` after this line? Most people will be doing that to edit their configs.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "83740782a64e324441a06636789e7bcd8367ae32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
