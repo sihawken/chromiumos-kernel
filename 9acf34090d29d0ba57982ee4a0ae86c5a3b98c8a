@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17ba5456_7e082283",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-23T00:16:06Z",
+      "side": 1,
+      "message": "This does not apply to rev1",
+      "revId": "9acf34090d29d0ba57982ee4a0ae86c5a3b98c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba913946_8435843a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-23T00:16:06Z",
+      "side": 1,
+      "message": "156 1",
+      "revId": "9acf34090d29d0ba57982ee4a0ae86c5a3b98c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc931a4_341e00b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-23T00:16:06Z",
+      "side": 1,
+      "message": "drop this",
+      "revId": "9acf34090d29d0ba57982ee4a0ae86c5a3b98c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff5bbd4_53ad67bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev2.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-23T00:16:06Z",
+      "side": 1,
+      "message": "output-low;",
+      "revId": "9acf34090d29d0ba57982ee4a0ae86c5a3b98c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
