@@ -32,3 +32,11 @@ config ATH9K_BTCOEX_RFKILL
 	  Say Y to have ath9k poll the RF-Kill GPIO every couple of
 	  seconds. Turn off to save power, but enable it if you have
 	  a platform that can toggle the RF-Kill GPIO.
+
+config ATH9K_LEGACY_RATE_CONTROL
+       bool "Atheros ath9k rate control"
+       depends on ATH9K
+       default n
+       ---help---
+       Say Y, if you want to use the ath9k specific rate control.
+       Be warned that there are various issues with the ath9k RC.
