@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89a3a2f3_f08e992e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:29:41Z",
+      "side": 1,
+      "message": "Instead of hacking around this, I think you should just split up drm_connector_init_panel_orientation_property() into 2 functions, one which finds the orientation from the quirks and one which sets up the property. From here you would just call the second half.",
+      "revId": "3dbd0431da0d2b0139ede52913dd00bb0477aa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
