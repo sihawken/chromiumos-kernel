@@ -4132,7 +4132,7 @@ static void pci_flr_wait(struct pci_dev *dev)
 	}
 
 	if (delay > 1000)
-		dev_info(&dev->dev, "ready %dms after FLR\n", 100 + delay - 1);
+		dev_info(&dev->dev, "MICAH ready %dms after FLR\n", 100 + delay - 1);
 }
 
 /**
