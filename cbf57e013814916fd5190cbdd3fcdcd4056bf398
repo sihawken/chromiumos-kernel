@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cd25265_a80137f4",
+        "filename": "drivers/gpu/drm/panel/panel-boe-himax8279d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:28:00Z",
+      "side": 1,
+      "message": "This is meant to be protected by drm_mode_config.mutex, is it being held at this point?",
+      "range": {
+        "startLine": 154,
+        "startChar": 19,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "cbf57e013814916fd5190cbdd3fcdcd4056bf398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7d2249_f2673574",
+        "filename": "drivers/gpu/drm/panel/panel-boe-himax8279d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-04-25T13:28:00Z",
+      "side": 1,
+      "message": "Should you also implement detach to clear this info?",
+      "revId": "cbf57e013814916fd5190cbdd3fcdcd4056bf398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
