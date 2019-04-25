@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75f9f8e9_1df5e9ae",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 2632,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-25T03:54:37Z",
+      "side": 1,
+      "message": "Since kernel doesn\u0027t support VLA, need to use a fixed-size buffer instead.\nSomething like:\n\n  char kbuff[16];\n  int len;\n\n  len \u003d snprintf(kbuff, sizeof(kbuff), \"%d\", ctx-\u003eit6505_drv_hold);\n  len \u003d min3(count, len, sizeof(kbuff));\n  return copy_to_user(buf, kbuff, len) ? -EFAULT : len;",
+      "range": {
+        "startLine": 2625,
+        "startChar": 0,
+        "endLine": 2632,
+        "endChar": 30
+      },
+      "revId": "d1b4e32b96f88be4bb5af8874fe78afa2265bd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babfb4a7_134c1df4",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-25T03:54:37Z",
+      "side": 1,
+      "message": "Same here:\n\n  char kbuff[16];\n\n  count \u003d min(count, sizeof(kbuff) - 1);\n  if (copy_from_user(kbuff, buff, count))\n    return -EFAULT;\n  kbuff[count] \u003d \u0027\\0\u0027;\n  if (sscanf(kbuff, \"%d\", \u0026ctx-\u003eit6505_drv_hold) !\u003d 1)\n    return -EINVAL;\n  return count;",
+      "range": {
+        "startLine": 2640,
+        "startChar": 0,
+        "endLine": 2652,
+        "endChar": 14
+      },
+      "revId": "d1b4e32b96f88be4bb5af8874fe78afa2265bd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
