@@ -43,6 +43,7 @@
 		pinctrl-1 = <&panel_pins_3300mv>;
 		pinctrl-2 = <&panel_pins_1800mv>;
 		backlight = <&backlight_lcd0>;
+		rotation = <180>;
 		status = "okay";
 
 		port {
