@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8d997c6_41f3426c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-26T07:01:34Z",
+      "side": 1,
+      "message": "This function is unused and can be removed.",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1356,
+        "endChar": 1
+      },
+      "revId": "667544736b9328dbfb46a3dac0e6c472fbb5a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fb1e27_0983c7e1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 2480,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-26T07:01:34Z",
+      "side": 1,
+      "message": "nit: one less indent.",
+      "range": {
+        "startLine": 2480,
+        "startChar": 2,
+        "endLine": 2480,
+        "endChar": 3
+      },
+      "revId": "667544736b9328dbfb46a3dac0e6c472fbb5a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
