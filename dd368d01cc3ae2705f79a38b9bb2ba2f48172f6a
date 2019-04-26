@@ -94,6 +94,30 @@
       "revId": "dd368d01cc3ae2705f79a38b9bb2ba2f48172f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7d52b9_6198f49b",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2019-04-26T04:51:28Z",
+      "side": 1,
+      "message": "I have abandoned https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1578638 as there were cases it could fail. See comment on 1578638 for more details.",
+      "parentUuid": "5439a204_91df7b8b",
+      "range": {
+        "startLine": 1624,
+        "startChar": 0,
+        "endLine": 1624,
+        "endChar": 33
+      },
+      "revId": "dd368d01cc3ae2705f79a38b9bb2ba2f48172f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
