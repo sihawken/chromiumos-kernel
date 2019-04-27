@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89fe7ce7_225b03ea",
+        "filename": "drivers/gpu/drm/panel/panel-boe-himax8279d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-04-27T00:13:42Z",
+      "side": 1,
+      "message": "I don\u0027t think it is. Since this is during the setup of the panel, is the locking needed? For reference, attach is called before prepare for a panel.",
+      "parentUuid": "9cd25265_a80137f4",
+      "range": {
+        "startLine": 154,
+        "startChar": 19,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "cbf57e013814916fd5190cbdd3fcdcd4056bf398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d7d2249_f2673574",
         "filename": "drivers/gpu/drm/panel/panel-boe-himax8279d.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-04-25T13:28:00Z",
       "side": 1,
       "message": "Should you also implement detach to clear this info?",
+      "revId": "cbf57e013814916fd5190cbdd3fcdcd4056bf398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca74622_f912af6b",
+        "filename": "drivers/gpu/drm/panel/panel-boe-himax8279d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2019-04-27T00:13:42Z",
+      "side": 1,
+      "message": "Ok, that should be cleaner. I don\u0027t think Mediatek needs that since the connector is explicitly for the panel, but some other chip might not have that assumption.",
+      "parentUuid": "1d7d2249_f2673574",
       "revId": "cbf57e013814916fd5190cbdd3fcdcd4056bf398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
