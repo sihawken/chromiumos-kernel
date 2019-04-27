@@ -831,10 +831,14 @@ static int hci_sock_release(struct socket *sock)
 	if (!sk)
 		return 0;
 
+<<<<<<< HEAD   (23ffad UPSTREAM: x86/microcode: Fix suspend to RAM with builtin mic)
 	hdev = hci_pi(sk)->hdev;
 
 	switch (hci_pi(sk)->channel) {
 	case HCI_CHANNEL_MONITOR:
+=======
+	if (hci_pi(sk)->channel == HCI_CHANNEL_MONITOR)
+>>>>>>> BRANCH (587514 Linux 4.4.179)
 		atomic_dec(&monitor_promisc);
 		break;
 	case HCI_CHANNEL_RAW:
@@ -854,6 +858,7 @@ static int hci_sock_release(struct socket *sock)
 
 	bt_sock_unlink(&hci_sk_list, sk);
 
+	hdev = hci_pi(sk)->hdev;
 	if (hdev) {
 		if (hci_pi(sk)->channel == HCI_CHANNEL_USER) {
 			/* When releasing an user channel exclusive access,
