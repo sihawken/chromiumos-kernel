@@ -141,6 +141,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	state->pending.height = drm_rect_height(&plane->state->dst);
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending.dirty = true;
+	state->pending.rotate = state->base.rotation;
 }
 
 static void mtk_plane_atomic_disable(struct drm_plane *plane,
@@ -159,6 +160,23 @@ static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
 	.atomic_disable = mtk_plane_atomic_disable,
 };
 
+/* helper to install properties which are common to planes and crtcs */
+void mtk_plane_install_properties(struct drm_plane *plane,
+				  struct drm_mode_object *obj)
+{
+	if (!plane->rotation_property)
+		drm_plane_create_rotation_property(plane,
+						   DRM_MODE_ROTATE_0,
+						   DRM_MODE_ROTATE_0 |
+						   DRM_MODE_ROTATE_180);
+
+	/* Attach the rotation property also to the crtc object */
+	if (plane->rotation_property)
+		drm_object_attach_property(obj, plane->rotation_property,
+						   DRM_MODE_ROTATE_0);
+
+}
+
 int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 		   unsigned long possible_crtcs, enum drm_plane_type type)
 {
@@ -173,6 +191,8 @@ int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 	}
 
 	drm_plane_helper_add(plane, &mtk_plane_helper_funcs);
+
+	mtk_plane_install_properties(plane, &plane->base);
 
 	return 0;
 }
