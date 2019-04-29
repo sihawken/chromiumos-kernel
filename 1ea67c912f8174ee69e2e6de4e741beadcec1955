@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fae3d1a6_d7e6983b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-04-29T19:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0eec332_5b04d1bf",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "1ea67c912f8174ee69e2e6de4e741beadcec1955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abbafb91_ffb24f69",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1ea67c912f8174ee69e2e6de4e741beadcec1955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f675ab3_95353327",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-04-29T19:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abbafb91_ffb24f69",
+      "range": {
+        "startLine": 3404,
+        "startChar": 14,
+        "endLine": 3404,
+        "endChar": 15
+      },
+      "revId": "1ea67c912f8174ee69e2e6de4e741beadcec1955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
