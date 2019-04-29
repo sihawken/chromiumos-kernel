@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4e337a1_f33b26dd",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-29T03:05:38Z",
+      "side": 1,
+      "message": "this function provide user space whether sink can support HDCP or not.",
+      "parentUuid": "e8d997c6_41f3426c",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1356,
+        "endChar": 1
+      },
+      "revId": "667544736b9328dbfb46a3dac0e6c472fbb5a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19fb1e27_0983c7e1",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 46
@@ -45,6 +69,30 @@
       "revId": "667544736b9328dbfb46a3dac0e6c472fbb5a70c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5ee0e1_517b12d2",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 2480,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-04-29T03:05:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fb1e27_0983c7e1",
+      "range": {
+        "startLine": 2480,
+        "startChar": 2,
+        "endLine": 2480,
+        "endChar": 3
+      },
+      "revId": "667544736b9328dbfb46a3dac0e6c472fbb5a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
