@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f7f91cbe_d0b8f9f6",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-29T09:09:32Z",
+      "side": 1,
+      "message": "This file shouldn\u0027t have executable bit set.\nPlease `chmod -x driver/gpu/drm/bridge/ite-it6505.c`",
+      "revId": "9a10085ec3828c14d6512e7c83e067fc82c4e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3154b95d_3374fc07",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 47
