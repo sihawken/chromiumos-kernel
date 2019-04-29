@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e7253ec_ddfa22b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-29T10:41:31Z",
+      "side": 1,
+      "message": "stuck",
+      "range": {
+        "startLine": 12,
+        "startChar": 64,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59bb2eb5_af581221",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-29T10:41:31Z",
+      "side": 1,
+      "message": "nit: Blank lines between paragraphs",
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240ac0dc_a64ed670",
+        "filename": "drivers/remoteproc/remoteproc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-29T10:41:31Z",
+      "side": 1,
+      "message": "Do we need to decrement in that path also/instead?",
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ad0e13_c429e22c",
+        "filename": "drivers/remoteproc/remoteproc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-29T10:41:31Z",
+      "side": 1,
+      "message": "Does this have the same atomic semantics? I\u0027m afraid not ,-(\n\ndec_and_test decrements _and_ tests atomically, I don\u0027t think this one has this property. I\u0027m not fully sure if this matters.",
+      "range": {
+        "startLine": 1420,
+        "startChar": 5,
+        "endLine": 1420,
+        "endChar": 27
+      },
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
