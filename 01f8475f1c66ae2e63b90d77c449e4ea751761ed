@@ -16,6 +16,24 @@
       "revId": "01f8475f1c66ae2e63b90d77c449e4ea751761ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6714d4f_a705c7c8",
+        "filename": "drivers/remoteproc/remoteproc_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-04-29T08:33:11Z",
+      "side": 1,
+      "message": "It\u0027s actually the other case that we\u0027re encountering:\nThe rproc is in RPROC_CRASHED (from failed recovery), so \"stop\" doesn\u0027t work.\nBut rproc-\u003epower is still \u003e 0 since recovery only does stop/start and not shutdown/boot, so calling rproc_boot is a no-op.",
+      "parentUuid": "f769c533_aa132e87",
+      "revId": "01f8475f1c66ae2e63b90d77c449e4ea751761ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
