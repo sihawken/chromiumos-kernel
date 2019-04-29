@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f769c533_aa132e87",
+        "filename": "drivers/remoteproc/remoteproc_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-29T08:16:02Z",
+      "side": 1,
+      "message": "Yeah, I agree that something looks weird... But how exactly do we end up with a case where the power is off, but the state is RPROC_RUNNING?\n\nMaybe it\u0027s rproc_boot that needs to be modified?",
+      "revId": "01f8475f1c66ae2e63b90d77c449e4ea751761ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
