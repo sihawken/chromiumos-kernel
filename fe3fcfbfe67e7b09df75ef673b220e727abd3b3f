@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a55a4e8_c5ad5882",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-04-29T06:57:58Z",
+      "side": 1,
+      "message": "I think this is always true.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "fe3fcfbfe67e7b09df75ef673b220e727abd3b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943961a7_eb9f6128",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-04-29T06:57:58Z",
+      "side": 1,
+      "message": "This is already done inside drm_plane_create_rotation_property().",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "fe3fcfbfe67e7b09df75ef673b220e727abd3b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
