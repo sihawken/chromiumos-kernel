@@ -435,11 +435,11 @@ static const char * const innolux_p097pfg_ssd2858_supply_names[] = {
 };
 
 static const struct drm_display_mode innolux_p097pfg_ssd2858_mode = {
-	.clock = 229000,
+	.clock = 211660,
 	.hdisplay = 1536,
-	.hsync_start = 1536 + 80,
-	.hsync_end = 1536 + 80 + 26,
-	.htotal = 1536 + 80 + 26 + 54,
+	.hsync_start = 1536 + 140,
+	.hsync_end = 1536 + 140 + 10,
+	.htotal = 1536 + 140 + 10 + 10,
 	.vdisplay = 2048,
 	.vsync_start = 2048 + 20,
 	.vsync_end = 2048 + 20 + 2,
