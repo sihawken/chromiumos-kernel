@@ -338,7 +338,8 @@ struct input_device_id {
 	kernel_ulong_t swbit[INPUT_DEVICE_ID_SW_MAX / BITS_PER_LONG + 1];
 	kernel_ulong_t propbit[INPUT_DEVICE_ID_PROP_MAX / BITS_PER_LONG + 1];
 
-	kernel_ulong_t driver_info;
+	kernel_ulong_t driver_info
+		__attribute__((aligned(sizeof(kernel_ulong_t))));;
 };
 
 /* EISA */
