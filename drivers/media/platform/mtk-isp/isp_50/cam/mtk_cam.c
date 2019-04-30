@@ -222,10 +222,22 @@ static int isp_deque_work(void *data)
 					event_data.frame_seq_no);
 		}
 
+		if (event_data.dma_status_mask & AFO_DONE_ST) {
+			isp_deque_frame(p1_dev,
+					MTK_CAM_P1_META_OUT_1,
+					event_data.meta1_vb2_index,
+					event_data.frame_seq_no);
+		}
+
 		if (event_data.irq_status_mask & SW_PASS1_DON_ST) {
 			isp_deque_frame(p1_dev,
 					MTK_CAM_P1_META_OUT_0,
 					event_data.meta0_vb2_index,
+					event_data.frame_seq_no);
+
+			isp_deque_frame(p1_dev,
+					MTK_CAM_P1_META_OUT_1,
+					event_data.meta1_vb2_index,
 					event_data.frame_seq_no);
 
 			isp_deque_request_frame(p1_dev,
@@ -325,7 +337,7 @@ irqreturn_t isp_irq_cam(int irq, void *data)
 	spin_unlock_irqrestore(&isp_dev->spinlock_irq, flags);
 
 	/* Ignore unnecessary IRQ */
-	if (irqstatus == 0)
+	if (irqstatus == 0 && dmastatus == 0)
 		return IRQ_HANDLED;
 
 	errstatus = irqstatus & INT_ST_MASK_CAM_ERR;
