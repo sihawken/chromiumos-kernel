@@ -81,9 +81,8 @@ static int max98357a_component_probe(struct snd_soc_component *component)
 {
 	struct max98357a_priv *max98357a = snd_soc_component_get_drvdata(component);
 
-	max98357a->sdmode = devm_gpiod_get_optional(component->dev,
-						"sdmode", GPIOD_OUT_LOW);
-
+	max98357a->sdmode = gpiod_get_optional(component->dev,
+					"sdmode", GPIOD_OUT_LOW);
 	if (IS_ERR(max98357a->sdmode))
 		return PTR_ERR(max98357a->sdmode);
 
@@ -98,6 +97,9 @@ static int max98357a_component_probe(struct snd_soc_component *component)
 static void max98357a_component_remove(struct snd_soc_component *component)
 {
 	struct max98357a_priv *max98357a = snd_soc_component_get_drvdata(component);
+
+	if (max98357a->sdmode)
+		gpiod_put(max98357a->sdmode);
 
 	cancel_delayed_work_sync(&max98357a->enable_sdmode_work);
 }
