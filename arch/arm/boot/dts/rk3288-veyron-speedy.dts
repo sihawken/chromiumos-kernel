@@ -141,3 +141,23 @@
 		};
 	};
 };
+
+&cpu_alert0 {
+	temperature = <65000>; /* millicelsius */
+};
+
+&cpu_alert1 {
+	temperature = <70000>; /* millicelsius */
+};
+
+&cpu_crit {
+	temperature = <90000>; /* millicelsius */
+};
+
+&gpu_alert0 {
+	temperature = <80000>; /* millicelsius */
+};
+
+&gpu_crit {
+	temperature = <90000>; /* millicelsius */
+};
