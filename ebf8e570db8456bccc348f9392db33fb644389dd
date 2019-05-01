@@ -46,6 +46,30 @@
       "revId": "ebf8e570db8456bccc348f9392db33fb644389dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f6cbea_4dfab3dd",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-05-01T18:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234e832a_0849f586",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "ebf8e570db8456bccc348f9392db33fb644389dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
