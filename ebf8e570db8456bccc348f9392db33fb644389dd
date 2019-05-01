@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03641b68_e2ccef17",
+        "filename": "drivers/platform/chrome/wilco_ec/charge_schedule.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-01T17:58:45Z",
+      "side": 1,
+      "message": "consider msg \u003d {}; to ensure \"RESERVED\" bits of message are all 0, here and in other setter.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "ebf8e570db8456bccc348f9392db33fb644389dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
