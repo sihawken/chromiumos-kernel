@@ -19,6 +19,32 @@
 #include "mtk_drm_drv.h"
 #include "mtk_drm_gem.h"
 
+#define MTK_OVL_TEST 0
+struct mtk_drm_gem_obj *test_gem;
+dma_addr_t		ovl_test_addr;
+
+void mtk_drm_gem_test(struct drm_device *dev, size_t size)
+{
+	if (!test_gem) {
+		struct mtk_drm_gem_obj *mtk_gem;
+
+		mtk_gem = mtk_drm_gem_create(dev, size, true);
+		if (IS_ERR(mtk_gem)) {
+			printk("drm gem create fail %p!\n", PTR_ERR(mtk_gem));
+			return;
+		}
+
+		test_gem = mtk_gem;
+		ovl_test_addr = mtk_gem->dma_addr;
+		printk("drm gem cookie = %p kvaddr = %p dma_addr = 0x%X size %zu\n",
+			mtk_gem->cookie,
+			mtk_gem->kvaddr,
+			mtk_gem->dma_addr,
+			size);
+		memset(mtk_gem->kvaddr, size, 0xff);
+	}
+}
+
 static struct mtk_drm_gem_obj *mtk_drm_gem_init(struct drm_device *dev,
 						unsigned long size)
 {
@@ -73,7 +99,7 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
 	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
+			 mtk_gem->cookie, mtk_gem->dma_addr,
 			 size);
 
 	return mtk_gem;
@@ -89,11 +115,15 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 	struct mtk_drm_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
 	struct mtk_drm_private *priv = obj->dev->dev_private;
 
-	if (mtk_gem->sg)
+	if (mtk_gem->sg) {
+		DRM_DEBUG_DRIVER("destory sg dma_addr 0x%X\n", mtk_gem->dma_addr);
 		drm_prime_gem_destroy(obj, mtk_gem->sg);
-	else
+	}
+	else {
+		DRM_DEBUG_DRIVER("free dma_addr 0x%X\n", mtk_gem->dma_addr);
 		dma_free_attrs(priv->dma_dev, obj->size, mtk_gem->cookie,
 			       mtk_gem->dma_addr, mtk_gem->dma_attrs);
+	}
 
 	/* release file pointer to gem object. */
 	drm_gem_object_release(obj);
@@ -114,6 +144,9 @@ int mtk_drm_gem_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
 	if (IS_ERR(mtk_gem))
 		return PTR_ERR(mtk_gem);
 
+#if MTK_OVL_TEST
+	mtk_drm_gem_test(dev, args->size);
+#endif
 	/*
 	 * allocate a id of idr table where the obj is registered
 	 * and handle has the id what user can see.
@@ -275,6 +308,9 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	if (IS_ERR(mtk_gem))
 		return PTR_ERR(mtk_gem);
 
+#if MTK_OVL_TEST
+	mtk_drm_gem_test(dev, args->size);
+#endif
 	/*
 	 * allocate a id of idr table where the obj is registered
 	 * and handle has the id what user can see.
