@@ -768,6 +768,8 @@ static int mtk_ddp_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int i;
 
+        printk("%s", __func__);
+
 	ddp = devm_kzalloc(dev, sizeof(*ddp), GFP_KERNEL);
 	if (!ddp)
 		return -ENOMEM;
