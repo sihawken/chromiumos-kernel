@@ -22,9 +22,38 @@
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
+#include "mtk_drm_debugfs.h"
 
 #define DISP_REG_OVL_INTEN			0x0004
+#define OVL_REGISTER_COMMIT_INT				BIT(0)
 #define OVL_FME_CPL_INT					BIT(1)
+#define OVL_FRAME_UNDERFLOW_INT				BIT(2)
+#define OVL_FRAME_SWRST_DONE_INT			BIT(3)
+#define OVL_FRAME_HWRST_DONE_INT			BIT(4)
+#define OVL_RDMA0_EOF_ABNORMAL_INT			BIT(5)
+#define OVL_RDMA1_EOF_ABNORMAL_INT			BIT(6)
+#define OVL_RDMA2_EOF_ABNORMAL_INT			BIT(7)
+#define OVL_RDMA3_EOF_ABNORMAL_INT			BIT(8)
+#define OVL_RDMA0_SMI_UNDERFLOW_INT			BIT(9)
+#define OVL_RDMA1_SMI_UNDERFLOW_INT			BIT(10)
+#define OVL_RDMA2_SMI_UNDERFLOW_INT			BIT(11)
+#define OVL_RDMA3_SMI_UNDERFLOW_INT			BIT(12)
+#define OVL_ABNORMAL_SOF_INT				BIT(13)
+#define OVL_START_INT					BIT(14)
+
+#define OVL_INTEN ( \
+	OVL_FME_CPL_INT | \
+	OVL_RDMA0_EOF_ABNORMAL_INT | \
+	OVL_RDMA1_EOF_ABNORMAL_INT | \
+	OVL_RDMA2_EOF_ABNORMAL_INT | \
+	OVL_RDMA3_EOF_ABNORMAL_INT | \
+	OVL_RDMA0_SMI_UNDERFLOW_INT | \
+	OVL_RDMA1_SMI_UNDERFLOW_INT | \
+	OVL_RDMA2_SMI_UNDERFLOW_INT | \
+	OVL_RDMA3_SMI_UNDERFLOW_INT | \
+	OVL_ABNORMAL_SOF_INT | \
+	OVL_START_INT)
+
 #define DISP_REG_OVL_INTSTA			0x0008
 #define DISP_REG_OVL_EN				0x000c
 #define DISP_REG_OVL_RST			0x0014
@@ -84,10 +113,13 @@ static inline struct mtk_disp_ovl *comp_to_ovl(struct mtk_ddp_comp *comp)
 	return container_of(comp, struct mtk_disp_ovl, ddp_comp);
 }
 
+extern unsigned int mtk_ovl_irq_id;
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_ovl *priv = dev_id;
 	struct mtk_ddp_comp *ovl = &priv->ddp_comp;
+	unsigned status = readl(ovl->regs + DISP_REG_OVL_INTSTA);
+	unsigned ovl_id = (ovl->id == DDP_COMPONENT_OVL0) ? 0 : 1;
 
 	/* Clear frame completion interrupt */
 	writel(0x0, ovl->regs + DISP_REG_OVL_INTSTA);
@@ -95,7 +127,27 @@ static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 	if (!priv->crtc)
 		return IRQ_NONE;
 
-	mtk_crtc_ddp_irq(priv->crtc, ovl);
+	if (mtk_ovl_irq_id | (1  << ovl_id)) {
+		if (status & OVL_FRAME_UNDERFLOW_INT)
+			MTK_DRM_DEBUG_VBL("OVL%d FRAME_UNDERFLOW\n", ovl_id);
+
+		if (status & OVL_RDMA0_EOF_ABNORMAL_INT)
+			MTK_DRM_DEBUG_VBL("OVL%d RDMA0_EOF_ABNORMAL\n", ovl_id);
+
+		if (status & OVL_RDMA0_SMI_UNDERFLOW_INT)
+			MTK_DRM_DEBUG_VBL("OVL%d RDMA0_SMI_UNDERFLOW_INT\n", ovl_id);
+
+		if (status & OVL_ABNORMAL_SOF_INT)
+			MTK_DRM_DEBUG_VBL("OVL%d ABNORMAL_SOF\n", ovl_id);
+
+		if (status & OVL_START_INT)
+			MTK_DRM_DEBUG_VBL("OVL%d START\n", ovl_id);
+
+		if (status & OVL_FME_CPL_INT)
+			MTK_DRM_DEBUG_VBL("OVL%d FME_CPL\n", ovl_id);
+	}
+	if (status & OVL_FME_CPL_INT)
+		mtk_crtc_ddp_irq(priv->crtc, ovl);
 
 	return IRQ_HANDLED;
 }
@@ -105,14 +157,18 @@ static void mtk_ovl_enable_vblank(struct mtk_ddp_comp *comp,
 {
 	struct mtk_disp_ovl *ovl = comp_to_ovl(comp);
 
+	MTK_DRM_ERROR(comp->dev, "ovl%d \n", ((comp->id == DDP_COMPONENT_OVL0) ? 0 : 1));
+
 	ovl->crtc = crtc;
 	writel(0x0, comp->regs + DISP_REG_OVL_INTSTA);
-	writel_relaxed(OVL_FME_CPL_INT, comp->regs + DISP_REG_OVL_INTEN);
+	writel_relaxed(OVL_INTEN, comp->regs + DISP_REG_OVL_INTEN);
 }
 
 static void mtk_ovl_disable_vblank(struct mtk_ddp_comp *comp)
 {
 	struct mtk_disp_ovl *ovl = comp_to_ovl(comp);
+
+	MTK_DRM_ERROR(comp->dev, "ovl%d \n", ((comp->id == DDP_COMPONENT_OVL0) ? 0 : 1));
 
 	ovl->crtc = NULL;
 	writel_relaxed(0x0, comp->regs + DISP_REG_OVL_INTEN);
@@ -139,6 +195,11 @@ static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 
 	mtk_ddp_write(cmdq_pkt, 0x1, comp, DISP_REG_OVL_RST);
 	mtk_ddp_write(cmdq_pkt, 0x0, comp, DISP_REG_OVL_RST);
+}
+
+static void mtk_ovl_set_bgclr(struct mtk_ddp_comp *comp, unsigned clr, void *handle)
+{
+	mtk_ddp_write(handle, clr, comp, DISP_REG_OVL_ROI_BGCLR);
 }
 
 static unsigned int mtk_ovl_layer_nr(struct mtk_ddp_comp *comp)
@@ -218,6 +279,10 @@ static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
 	}
 }
 
+extern unsigned int mtk_ovl_layer_disable;
+extern unsigned int mtk_ovl_layer_id;
+
+extern dma_addr_t ovl_test_addr;
 static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 				 struct mtk_plane_state *state,
 				 struct cmdq_pkt *cmdq_pkt)
@@ -231,8 +296,12 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int con;
 
+	
 	if (!pending->enable)
 		mtk_ovl_layer_off(comp, idx, cmdq_pkt);
+
+	 if (mtk_ovl_layer_disable == 1)
+		addr = ovl_test_addr;
 
 	con = ovl_fmt_convert(ovl, fmt);
 	if (idx != 0)
@@ -249,8 +318,11 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	mtk_ddp_write_relaxed(cmdq_pkt, addr, comp,
 			      DISP_REG_OVL_ADDR(ovl, idx));
 
-	if (pending->enable)
+	if (pending->enable && !(mtk_ovl_layer_id == comp->id && mtk_ovl_layer_disable > 1))
 		mtk_ovl_layer_on(comp, idx, cmdq_pkt);
+
+	if (mtk_ovl_layer_id == comp->id && mtk_ovl_layer_disable > 1)
+		mtk_ovl_set_bgclr(comp, mtk_ovl_layer_disable, cmdq_pkt);
 }
 
 static void mtk_ovl_bgclr_in_on(struct mtk_ddp_comp *comp)

@@ -211,6 +211,14 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending.dirty = true;
 
+	DRM_DEBUG_DRIVER("plane update (%d %d) cpp %d pitch %d dma_addr 0x%X\n",
+		(plane->state->src.x1 >> 16),
+		(plane->state->src.y1 >> 16),
+		fb->format->cpp[0],
+		pitch,
+		mtk_gem->dma_addr,
+		addr);
+
 	mtk_drm_crtc_plane_update(crtc, plane, state);
 }
 
