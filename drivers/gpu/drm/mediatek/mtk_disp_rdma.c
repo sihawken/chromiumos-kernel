@@ -22,9 +22,12 @@
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
+#include "mtk_drm_debugfs.h"
 
 #define DISP_REG_RDMA_INT_ENABLE		0x0000
 #define DISP_REG_RDMA_INT_STATUS		0x0004
+#define RDMA_SOF_ABNORMAL_INT				BIT(7)
+#define RDMA_FIFO_EMPTY_INT				BIT(6)
 #define RDMA_TARGET_LINE_INT				BIT(5)
 #define RDMA_FIFO_UNDERFLOW_INT				BIT(4)
 #define RDMA_EOF_ABNORMAL_INT				BIT(3)
@@ -59,6 +62,14 @@
 
 #define RDMA_MEM_GMC				0x40402020
 
+#define RDMA_INTEN ( \
+	RDMA_FRAME_START_INT | \
+	RDMA_FRAME_END_INT | \
+	RDMA_EOF_ABNORMAL_INT | \
+	RDMA_FIFO_UNDERFLOW_INT | \
+	RDMA_FIFO_EMPTY_INT | \
+	RDMA_SOF_ABNORMAL_INT)
+
 struct mtk_disp_rdma_data {
 	unsigned int fifo_size;
 };
@@ -80,16 +91,39 @@ static inline struct mtk_disp_rdma *comp_to_rdma(struct mtk_ddp_comp *comp)
 	return container_of(comp, struct mtk_disp_rdma, ddp_comp);
 }
 
+extern unsigned int mtk_rdma_irq_id;
 static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_rdma *priv = dev_id;
 	struct mtk_ddp_comp *rdma = &priv->ddp_comp;
+	unsigned status = readl(rdma->regs + DISP_REG_RDMA_INT_STATUS);
+	unsigned rdma_id = (rdma->id == DDP_COMPONENT_RDMA0) ? 0 : 1;
 
 	/* Clear frame completion interrupt */
 	writel(0x0, rdma->regs + DISP_REG_RDMA_INT_STATUS);
 
 	if (!priv->crtc)
 		return IRQ_NONE;
+
+	if (mtk_rdma_irq_id & (1  << rdma_id)) {
+		if (status & RDMA_FRAME_START_INT)
+			MTK_DRM_DEBUG_VBL("RDMA%d FRAME_START 0x%X\n", rdma_id, status);
+
+		if (status & RDMA_FRAME_END_INT)
+			MTK_DRM_DEBUG_VBL("RDMA%d FRAME_END\n", rdma_id);
+
+		if (status & RDMA_EOF_ABNORMAL_INT)
+			MTK_DRM_DEBUG_VBL("RDMA%d EOF_ABNORMAL\n", rdma_id);
+
+		if (status & RDMA_FIFO_UNDERFLOW_INT)
+			MTK_DRM_DEBUG_VBL("RDMA%d FIFO_UNDERFLOW\n", rdma_id);
+
+		if (status & RDMA_FIFO_EMPTY_INT)
+			MTK_DRM_DEBUG_VBL("RDMA%d FIFO_EMPTY\n", rdma_id);
+
+		if (status & RDMA_SOF_ABNORMAL_INT)
+			MTK_DRM_DEBUG_VBL("RDMA%d SOF_ABNORMAL\n", rdma_id);
+	}
 
 	mtk_crtc_ddp_irq(priv->crtc, rdma);
 
@@ -101,18 +135,20 @@ static void mtk_rdma_enable_vblank(struct mtk_ddp_comp *comp,
 {
 	struct mtk_disp_rdma *rdma = comp_to_rdma(comp);
 
+	MTK_DRM_ERROR(comp->dev, "rdma%d \n", ((comp->id == DDP_COMPONENT_RDMA0) ? 0 : 1));
+
 	rdma->crtc = crtc;
-	mtk_ddp_write_mask(NULL, RDMA_FRAME_END_INT, comp,
-			   DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT);
+	writel_relaxed(RDMA_INTEN, comp->regs + DISP_REG_RDMA_INT_ENABLE);
 }
 
 static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp)
 {
 	struct mtk_disp_rdma *rdma = comp_to_rdma(comp);
 
+	MTK_DRM_ERROR(comp->dev, "rdma%d \n", ((comp->id == DDP_COMPONENT_RDMA0) ? 0 : 1));
+
 	rdma->crtc = NULL;
-	mtk_ddp_write_mask(NULL, 0, comp,
-			   DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT);
+	writel_relaxed(0, comp->regs + DISP_REG_RDMA_INT_ENABLE);
 }
 
 static void mtk_rdma_start(struct mtk_ddp_comp *comp)

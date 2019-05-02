@@ -32,6 +32,7 @@
 #include "mtk_drm_drv.h"
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
+#include "mtk_drm_debugfs.h"
 
 #define DRIVER_NAME "mediatek"
 #define DRIVER_DESC "Mediatek SoC DRM"
@@ -416,6 +417,7 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.reg_data = &mt8183_mmsys_reg_data,
 };
 
+extern void mtk_drm_debugfs_init(struct mtk_drm_private *priv);
 static int mtk_drm_kms_init(struct drm_device *drm)
 {
 	struct mtk_drm_private *private = drm->dev_private;
@@ -526,6 +528,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	spin_lock_init(&private->unreference.lock);
 	init_waitqueue_head(&private->commit.crtcs_event);
 	mutex_init(&private->hw_lock);
+
+        mtk_drm_debugfs_init(private);
 
 	return 0;
 
@@ -859,7 +863,7 @@ static int mtk_drm_sys_suspend(struct device *dev)
 	int ret;
 
 	ret = drm_mode_config_helper_suspend(drm);
-	DRM_DEBUG_DRIVER("mtk_drm_sys_suspend\n");
+	MTK_DRM_DEBUG_DRIVER("mtk_drm_sys_suspend\n");
 
 	return ret;
 }
@@ -871,7 +875,7 @@ static int mtk_drm_sys_resume(struct device *dev)
 	int ret;
 
 	ret = drm_mode_config_helper_resume(drm);
-	DRM_DEBUG_DRIVER("mtk_drm_sys_resume\n");
+	MTK_DRM_DEBUG_DRIVER("mtk_drm_sys_resume\n");
 
 	return ret;
 }
