@@ -169,8 +169,12 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+	int i;
 
-	mtk_ddp_comp_enable_vblank(comp, &mtk_crtc->base, NULL);
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		comp = mtk_crtc->ddp_comp[i];
+		mtk_ddp_comp_enable_vblank(comp, &mtk_crtc->base, NULL);
+	}
 
 	return 0;
 }
@@ -179,8 +183,12 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+	int i;
 
-	mtk_ddp_comp_disable_vblank(comp, NULL);
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		comp = mtk_crtc->ddp_comp[i];
+		mtk_ddp_comp_disable_vblank(comp, NULL);
+	}
 }
 
 static int mtk_crtc_ddp_clk_enable(struct mtk_drm_crtc *mtk_crtc)
@@ -581,9 +589,13 @@ err_cleanup_crtc:
 	return ret;
 }
 
-void mtk_crtc_vblank_irq(struct drm_crtc *crtc)
+void mtk_crtc_ddp_irq(struct drm_crtc *crtc, struct mtk_ddp_comp *comp)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_ddp_comp *comp_irq = mtk_crtc->ddp_comp[0];
+
+	if (comp_irq->id != comp->id)
+		return;
 
 	drm_crtc_handle_vblank(&mtk_crtc->base);
 }
