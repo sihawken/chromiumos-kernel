@@ -554,6 +554,9 @@ void intel_psr_compute_config(struct intel_dp *intel_dp,
 	crtc_state->has_psr = true;
 	crtc_state->has_psr2 = intel_psr2_config_valid(intel_dp, crtc_state);
 	DRM_DEBUG_KMS("Enabling PSR%s\n", crtc_state->has_psr2 ? "2" : "");
+
+	crtc_state->has_psr = false;
+	crtc_state->has_psr2 = false;
 }
 
 static void intel_psr_activate(struct intel_dp *intel_dp)
