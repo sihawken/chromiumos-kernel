@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a94eae5e_402c4d41",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-05-02T03:29:55Z",
+      "side": 1,
+      "message": "redundant.",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 10
+      },
+      "revId": "b29d025e7415476878b3ca203d278abbd987a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffaa44aa_8360c975",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-05-02T03:29:55Z",
+      "side": 1,
+      "message": "redundant.",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 11
+      },
+      "revId": "b29d025e7415476878b3ca203d278abbd987a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48351309_8ad60f57",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-05-02T03:29:55Z",
+      "side": 1,
+      "message": "Space before and after \u0027*\u0027",
+      "range": {
+        "startLine": 247,
+        "startChar": 16,
+        "endLine": 247,
+        "endChar": 17
+      },
+      "revId": "b29d025e7415476878b3ca203d278abbd987a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29bd8060_e0d8e266",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-05-02T03:29:55Z",
+      "side": 1,
+      "message": "Is \u0027addr\u0027 the address of \u0027last byte\u0027 of last pixel in the bottom right corner?",
+      "range": {
+        "startLine": 248,
+        "startChar": 34,
+        "endLine": 248,
+        "endChar": 37
+      },
+      "revId": "b29d025e7415476878b3ca203d278abbd987a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f117b0f_07b21c28",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2019-05-02T03:29:55Z",
+      "side": 1,
+      "message": "Why after wmb()?",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 46
+      },
+      "revId": "b29d025e7415476878b3ca203d278abbd987a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
