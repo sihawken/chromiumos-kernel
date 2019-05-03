@@ -139,6 +139,30 @@
       "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f078be_65300e85",
+        "filename": "arch/arm64/kernel/head.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-05-03T20:40:43Z",
+      "side": 1,
+      "message": "Can you do this in early_init_dt_scan_chosen()?",
+      "parentUuid": "2b7649b3_75725938",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
