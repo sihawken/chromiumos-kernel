@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f94a3d5_617993db",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 123
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-03T04:03:29Z",
+      "side": 1,
+      "message": "It\u0027s still \u003dy here, should be \u003dm.",
+      "range": {
+        "startLine": 937,
+        "startChar": 16,
+        "endLine": 937,
+        "endChar": 17
+      },
+      "revId": "ef8f0ec3b2c0c3514ba547497205ac3198f11125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80437c7_f827f7c5",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 123
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-03T04:03:29Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 208,
+        "startChar": 16,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "ef8f0ec3b2c0c3514ba547497205ac3198f11125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
