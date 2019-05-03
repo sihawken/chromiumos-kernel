@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a18a73_01bca031",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2019-05-03T04:04:52Z",
+      "side": 1,
+      "message": "I think should be CL:1547991 : https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1547991/\nCL:15559370 only introduces the line that CL:1547991 and this normalize remove.",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "4f4214f39392751ce6247a8980de03c032480179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
