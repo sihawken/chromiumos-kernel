@@ -152,7 +152,6 @@ static const struct snd_soc_ops rk_ops = {
 };
 
 static struct snd_soc_dai_link_component rk_codecs[] = {
-	{ },
 	{
 		.name = "hdmi-audio-codec.2.auto",
 		.dai_name = "i2s-hifi",
@@ -188,7 +187,8 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 	struct snd_soc_card *card = &snd_soc_card_rk;
 	struct device_node *np = pdev->dev.of_node;
 	struct rk_drvdata *machine;
-	struct of_phandle_args args;
+
+	dev_info(&pdev->dev, "%s()\n", __func__);
 
 	machine = devm_kzalloc(&pdev->dev, sizeof(struct rk_drvdata),
 			       GFP_KERNEL);
@@ -197,50 +197,9 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 
 	card->dev = &pdev->dev;
 
-	machine->gpio_hp_det = of_get_named_gpio(np,
-		"rockchip,hp-det-gpios", 0);
-	if (!gpio_is_valid(machine->gpio_hp_det) && machine->gpio_hp_det != -ENODEV)
-		return machine->gpio_hp_det;
-
-	machine->gpio_hp_en = of_get_named_gpio(np,
-		"rockchip,hp-en-gpios", 0);
-	if (!gpio_is_valid(machine->gpio_hp_en) && machine->gpio_hp_en != -ENODEV)
-		return machine->gpio_hp_en;
-
-	if (gpio_is_valid(machine->gpio_hp_en)) {
-		ret = devm_gpio_request_one(&pdev->dev, machine->gpio_hp_en,
-					    GPIOF_OUT_INIT_LOW, "hp_en");
-		if (ret) {
-			dev_err(card->dev, "cannot get hp_en gpio\n");
-			return ret;
-		}
-	}
-
 	ret = snd_soc_of_parse_card_name(card, "rockchip,model");
 	if (ret) {
 		dev_err(card->dev, "SoC parse card name failed %d\n", ret);
-		return ret;
-	}
-
-	rk_dailink.codecs[0].of_node = of_parse_phandle(np,
-							"rockchip,audio-codec",
-							0);
-	if (!rk_dailink.codecs[0].of_node) {
-		dev_err(&pdev->dev,
-			"Property 'rockchip,audio-codec' missing or invalid\n");
-		return -EINVAL;
-	}
-//	ret = of_parse_phandle_with_fixed_args(np, "rockchip,audio-codec",
-//					       0, 0, &args);
-//	if (ret) {
-//		dev_err(&pdev->dev,
-//			"Unable to parse property 'rockchip,audio-codec'\n");
-//		return ret;
-//	}
-
-	ret = snd_soc_get_dai_name(&args, &rk_dailink.codecs[0].dai_name);
-	if (ret) {
-		dev_err(&pdev->dev, "Unable to get codec_dai_name\n");
 		return ret;
 	}
 
@@ -253,13 +212,6 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 	}
 
 	rk_dailink.platform_of_node = rk_dailink.cpu_of_node;
-
-//	ret = snd_soc_of_parse_audio_routing(card, "rockchip,routing");
-//	if (ret) {
-//		dev_err(&pdev->dev,
-//			"Unable to parse 'rockchip,routing' property\n");
-//		return ret;
-//	}
 
 	snd_soc_card_set_drvdata(card, machine);
 
