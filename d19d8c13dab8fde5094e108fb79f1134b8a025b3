@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ecfc7db6_c1745c49",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-03T00:20:39Z",
+      "side": 1,
+      "message": "oh, and please add binding documentation for this.",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "425bdbed_d2038f14",
         "filename": "arch/arm64/kernel/rng-seed.c",
         "patchSetId": 1
