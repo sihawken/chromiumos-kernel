@@ -115,6 +115,30 @@
       "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7649b3_75725938",
+        "filename": "arch/arm64/kernel/head.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-03T18:26:09Z",
+      "side": 1,
+      "message": "If we called at DT unflattening code(i.e. in drivers/of/fdt.c), fdt seems become RO only. Tried to write value to 0 after reading it but get \n```\nUnable to handle kernel write to read-only memory at virtual address ffffffbefe80bad0\nMem abort...\n```\nIs there other way to update node value? Thanks",
+      "parentUuid": "a3dc2b7a_6f854d93",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
