@@ -155,7 +155,7 @@ static const struct snd_soc_ops rk_ops = {
 
 static struct snd_soc_dai_link_component rk_codecs[] = {
 	{
-		.name = "hdmi-audio-codec.2.auto",
+		.name = "hdmi-audio-codec.3.auto",
 		.dai_name = "i2s-hifi",
 	},
 };
