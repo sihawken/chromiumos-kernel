@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6bdf979_91f4c37e",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-03T00:16:55Z",
+      "side": 1,
+      "message": "Missing copyright header",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7df582e_1d99c648",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-03T00:16:55Z",
+      "side": 1,
+      "message": "alphabetical order",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425bdbed_d2038f14",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-03T00:16:55Z",
+      "side": 1,
+      "message": "Please explain why you\u0027re clearing the data.",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de40d44_7e0f3c84",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-03T00:16:55Z",
+      "side": 1,
+      "message": "Nit, blank line before return 0;\n\nGlobally, I think this function would gain from a bit more air, and a few comments where appropriate.",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
