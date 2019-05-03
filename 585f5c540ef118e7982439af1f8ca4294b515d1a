@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b23f03b_7cbfd859",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-05-03T14:03:25Z",
+      "side": 1,
+      "message": "Is this necessary? I was figuring it could just be some extra code that looks for the DT property.",
+      "range": {
+        "startLine": 1207,
+        "startChar": 7,
+        "endLine": 1207,
+        "endChar": 15
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3175acf2_53dca1ef",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-05-03T14:03:25Z",
+      "side": 1,
+      "message": "This can be removed, it\u0027s the default already.",
+      "range": {
+        "startLine": 1209,
+        "startChar": 1,
+        "endLine": 1209,
+        "endChar": 10
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd58ff9_92eb4f54",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-05-03T14:03:25Z",
+      "side": 1,
+      "message": "Capitalize?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 34,
+        "endLine": 1212,
+        "endChar": 44
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c64c8d1_948b988b",
+        "filename": "arch/arm64/kernel/head.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-05-03T14:03:25Z",
+      "side": 1,
+      "message": "Does this need to be called this early? There\u0027s that patch on list from Kees that moves the stack canary initialization to later on in init so I think we could possibly get away with doing this outside of head.S.",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
