@@ -17,6 +17,7 @@
 //   o Add more codecs and platforms to ensure good API coverage.
 //   o Support TDM on PCM and I2S
 
+#define DEBUG 1
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
@@ -769,11 +770,17 @@ static int snd_soc_is_matching_component(
 	struct device_node *component_of_node;
 
 	component_of_node = component->dev->of_node;
+	printk(KERN_ERR "@@ %s check component_of_node: %p\n", __func__, component_of_node);
+	printk(KERN_ERR "@@ %s check component->dev->parent: %p\n", __func__, component->dev->parent);
 	if (!component_of_node && component->dev->parent)
 		component_of_node = component->dev->parent->of_node;
 
+	printk(KERN_ERR "@@ %s use component_of_node: %p\n", __func__, component_of_node);
+	printk(KERN_ERR "@@ %s check dlc->of_node: %p\n", __func__, dlc->of_node);
 	if (dlc->of_node && component_of_node != dlc->of_node)
 		return 0;
+	printk(KERN_ERR "@@ %s check dlc->name: %s\n", __func__, dlc->name);
+	printk(KERN_ERR "@@ %s check component->name: %s\n", __func__, component->name);
 	if (dlc->name && strcmp(component->name, dlc->name))
 		return 0;
 
@@ -801,8 +808,10 @@ struct snd_soc_dai *snd_soc_find_dai(
 
 	/* Find CPU DAI from registered DAIs */
 	for_each_component(component) {
+		printk(KERN_ERR "@@ %s check component: %s\n", __func__, component->name);
 		if (!snd_soc_is_matching_component(dlc, component))
 			continue;
+		printk(KERN_ERR "@@ %s pass matching test: %s\n", __func__, component->name);
 		for_each_component_dais(component, dai) {
 			if (dlc->dai_name && strcmp(dai->name, dlc->dai_name)
 			    && (!dai->driver->name

@@ -21,6 +21,8 @@
  *
  */
 
+#define DEBUG 1
+
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
@@ -216,6 +218,9 @@ static int snd_rk_mc_probe(struct platform_device *pdev)
 	snd_soc_card_set_drvdata(card, machine);
 
 	ret = devm_snd_soc_register_card(&pdev->dev, card);
+
+	dev_info(&pdev->dev, "%s register card returns %d\n", __func__, ret);
+
 	if (ret == -EPROBE_DEFER)
 		return -EPROBE_DEFER;
 	if (ret) {

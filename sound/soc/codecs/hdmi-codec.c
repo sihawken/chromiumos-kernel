@@ -12,6 +12,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.	 See the GNU
  * General Public License for more details.
  */
+#define DEBUG 1
 #include <linux/module.h>
 #include <linux/string.h>
 #include <sound/core.h>
@@ -767,6 +768,9 @@ static int hdmi_codec_probe(struct platform_device *pdev)
 	}
 
 	dai_count = hcd->i2s + hcd->spdif;
+
+	dev_dbg(dev, "%s: dai_count: %d\n", __func__, dai_count);
+
 	if (dai_count < 1 || !hcd->ops || !hcd->ops->hw_params ||
 	    !hcd->ops->audio_shutdown) {
 		dev_err(dev, "%s: Invalid parameters\n", __func__);
@@ -786,6 +790,7 @@ static int hdmi_codec_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	if (hcd->i2s) {
+		dev_dbg(dev, "%s() add i2s DAI at index %d\n", __func__, i);
 		hcp->daidrv[i] = hdmi_i2s_dai;
 		hcp->daidrv[i].playback.channels_max =
 			hcd->max_i2s_channels;
@@ -797,6 +802,7 @@ static int hdmi_codec_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(dev, hcp);
 
+	dev_dbg(dev, "%s() register DAI name %s to core\n", __func__, hcp->daidrv[0].name);
 	ret = devm_snd_soc_register_component(dev, &hdmi_driver, hcp->daidrv,
 				     dai_count);
 	if (ret) {
