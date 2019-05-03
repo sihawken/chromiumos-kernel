@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5dc5466f_fb1b781c",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-03T06:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6bdf979_91f4c37e",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7df582e_1d99c648",
         "filename": "arch/arm64/kernel/rng-seed.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c51fc5c_d2fd43a0",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-03T06:07:59Z",
+      "side": 1,
+      "message": "Other files also put linux/ before asm/",
+      "parentUuid": "d7df582e_1d99c648",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1690fbe9_ce6c3bfc",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-03T06:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecfc7db6_c1745c49",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "425bdbed_d2038f14",
         "filename": "arch/arm64/kernel/rng-seed.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d03f4e6d_4245c4f7",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-03T06:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425bdbed_d2038f14",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4de40d44_7e0f3c84",
         "filename": "arch/arm64/kernel/rng-seed.c",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009275bb_a388f113",
+        "filename": "arch/arm64/kernel/rng-seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-03T06:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de40d44_7e0f3c84",
+      "revId": "d19d8c13dab8fde5094e108fb79f1134b8a025b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
