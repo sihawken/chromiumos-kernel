@@ -91,6 +91,30 @@
       "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3dc2b7a_6f854d93",
+        "filename": "arch/arm64/kernel/head.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-05-03T14:04:46Z",
+      "side": 1,
+      "message": "Half my comment got dropped. Ideally it would be done in the DT unflattening code so that it\u0027s platform agnostic instead of arch specific.",
+      "parentUuid": "5c64c8d1_948b988b",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
