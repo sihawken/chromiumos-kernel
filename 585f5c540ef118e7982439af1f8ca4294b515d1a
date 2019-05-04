@@ -163,6 +163,30 @@
       "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aabde58_3e918ab7",
+        "filename": "arch/arm64/kernel/head.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-04T18:30:50Z",
+      "side": 1,
+      "message": "In setup_machine_fdt()(in arch/arm64/kernel/setup.c) fdt address pointer is init by __fixmap_remap_fdt(dt_phys, \u0026size, PAGE_KERNEL_RO); so after that it\u0027s read only. Also tried that even call __fixmap_remap_fdt(dt_phys, \u0026size, PAGE_KERNEL) later, fdt is still read only. So if we have to swipe value of rng-seed, it can only be done before calling setup_machine_fdt().",
+      "parentUuid": "60f078be_65300e85",
+      "range": {
+        "startLine": 439,
+        "startChar": 4,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "585f5c540ef118e7982439af1f8ca4294b515d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
