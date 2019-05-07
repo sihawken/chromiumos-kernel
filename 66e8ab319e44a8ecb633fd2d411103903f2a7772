@@ -16,6 +16,24 @@
       "revId": "66e8ab319e44a8ecb633fd2d411103903f2a7772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e19335c1_b10b5c7c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2019-05-07T17:52:54Z",
+      "side": 1,
+      "message": "The \"+1\" is a bug, see CL:1524842",
+      "parentUuid": "7babe52d_92074562",
+      "revId": "66e8ab319e44a8ecb633fd2d411103903f2a7772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
