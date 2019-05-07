@@ -448,6 +448,7 @@ static bool cros_ec_ring_process_event(
 	/* Do not populate the filter based on asynchronous events. */
 	const int async_flags = in->flags &
 		(MOTIONSENSE_SENSOR_FLAG_ODR | MOTIONSENSE_SENSOR_FLAG_FLUSH);
+	s64 now = cros_ec_get_time_ns();
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP && !async_flags) {
 		s64 a = in->timestamp;
@@ -461,7 +462,6 @@ static bool cros_ec_ring_process_event(
 			cros_ec_ring_ts_filter_update(&state->filter, b, c);
 			*current_timestamp =
 				cros_ec_ring_ts_filter(&state->filter, a);
-
 		} else {
 			s64 new_timestamp;
 			/*
@@ -505,7 +505,15 @@ static bool cros_ec_ring_process_event(
 
 	/* Regular sample */
 	out->sensor_id = in->sensor_num;
-	out->timestamp = *current_timestamp;
+	if (*current_timestamp - now > 0) {
+		dev_err(&state->core.indio_dev->dev,
+				"sensor ts(%lld) > now(%lld), delta=%lld\n",
+				*current_timestamp, now,
+				*current_timestamp - now);
+		out->timestamp = now;
+	} else {
+		out->timestamp = *current_timestamp;
+	}
 	out->flag = in->flags;
 	for (axis = CROS_EC_SENSOR_X; axis < CROS_EC_SENSOR_MAX_AXIS; axis++)
 		out->vector[axis] = in->data[axis];
@@ -585,7 +593,7 @@ static void cros_ec_ring_spread_add(
 				MOTIONSENSE_SENSOR_FLAG_FLUSH) {
 				iio_push_to_buffers(indio_dev,
 					(u8 *)batch_start);
-				next_batch_start = batch_start + 1;
+				next_batch_start = batch_start;
 				continue;
 			}
 
