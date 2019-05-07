@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7814e9d7_0d5206bf",
+        "filename": "Documentation/devicetree/bindings/chosen.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-07T04:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7cd2fcf_17859692",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "ab7c5881dfc66efaf477cd2db1d82bb84b43f8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b913784a_34c36e2e",
         "filename": "arch/arm64/kernel/setup.c",
         "patchSetId": 3
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "c029b4ef_d27a186e",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-07T04:59:05Z",
+      "side": 1,
+      "message": "upstream sent.",
+      "parentUuid": "abade3ba_63491f90",
+      "range": {
+        "startLine": 1153,
+        "startChar": 7,
+        "endLine": 1153,
+        "endChar": 25
+      },
+      "revId": "ab7c5881dfc66efaf477cd2db1d82bb84b43f8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8af9816_5450fa87",
         "filename": "drivers/of/fdt.c",
         "patchSetId": 3
@@ -85,6 +133,30 @@
       "revId": "ab7c5881dfc66efaf477cd2db1d82bb84b43f8af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029d92c8_daaf6114",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-07T04:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8af9816_5450fa87",
+      "range": {
+        "startLine": 1155,
+        "startChar": 2,
+        "endLine": 1155,
+        "endChar": 9
+      },
+      "revId": "ab7c5881dfc66efaf477cd2db1d82bb84b43f8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +203,54 @@
       "revId": "ab7c5881dfc66efaf477cd2db1d82bb84b43f8af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1101786_6feb2adf",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-07T04:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce69e0d_9a2359c3",
+      "range": {
+        "startLine": 1167,
+        "startChar": 5,
+        "endLine": 1167,
+        "endChar": 13
+      },
+      "revId": "ab7c5881dfc66efaf477cd2db1d82bb84b43f8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16c5b76e_639ac520",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-07T04:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6b33cd_c405758a",
+      "range": {
+        "startLine": 1167,
+        "startChar": 34,
+        "endLine": 1167,
+        "endChar": 38
+      },
+      "revId": "ab7c5881dfc66efaf477cd2db1d82bb84b43f8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
