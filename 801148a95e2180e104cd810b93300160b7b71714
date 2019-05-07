@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d2e555_3d4f2e80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1301214
+      },
+      "writtenOn": "2019-05-07T08:36:51Z",
+      "side": 1,
+      "message": "This patch set in kernel upstream missed a rtc node in mt6358.dtsi",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "801148a95e2180e104cd810b93300160b7b71714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
