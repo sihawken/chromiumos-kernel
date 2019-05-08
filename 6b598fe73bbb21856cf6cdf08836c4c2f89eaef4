@@ -22,6 +22,30 @@
       "revId": "6b598fe73bbb21856cf6cdf08836c4c2f89eaef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c21c61_83a6e1c7",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-05-08T23:11:26Z",
+      "side": 1,
+      "message": "Posting the answer for posterity, since Stephen and I figured it out together in person:\n1. CONFIG_BCMA\u003dm used to be in armel/common.config, representing both chromiumos-arm and chromiumos-rockchip configs.\n2. chromiumos-arm has CONFIG_BCMA_BLOCKIO\u003dy, so BCMA (as a dependency via the if BCMA in the Kconfig) becomes a y and disappears during minimization.\n3. chromiumos-rockchip then needs to take CONFIG_BCMA\u003dm, since it\u0027s no longer common. (Side note: this is probably a config it does not actually need, but the goal here is to be a no-op).",
+      "parentUuid": "17488055_ac67af6b",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 11
+      },
+      "revId": "6b598fe73bbb21856cf6cdf08836c4c2f89eaef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
