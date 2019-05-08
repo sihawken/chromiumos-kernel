@@ -40,6 +40,7 @@
 
 #define SPI_NOR_MAX_ID_LEN	6
 #define SPI_NOR_MAX_ADDR_WIDTH	4
+#define SPI_NOR_MAX_ID_STRING	(SPI_NOR_MAX_ID_LEN + 9)
 
 struct flash_info {
 	char		*name;
@@ -51,6 +52,12 @@ struct flash_info {
 	 */
 	u8		id[SPI_NOR_MAX_ID_LEN];
 	u8		id_len;
+	/*
+	 * This string stores the output format of the id
+	 * The format looks like this: spi-nor:xxxxxx\0
+	 * The max length of the string is 8 + SPI_NOR_MAX_ID_LEN + 1
+	 */
+	char		id_string[SPI_NOR_MAX_ID_STRING];
 
 	/* The size listed here is what works with SPINOR_OP_SE, which isn't
 	 * necessarily called a "sector" by the vendor.
@@ -2786,6 +2793,16 @@ static void spi_nor_resume(struct mtd_info *mtd)
 		dev_err(dev, "resume() failed\n");
 }
 
+static void spi_nor_format_id_string(const struct flash_info *info)
+{
+	char *id_string = (char *)info->id_string;
+
+	if (!snprintf(id_string, SPI_NOR_MAX_ID_STRING,
+		      "spi-nor:%*phN", info->id_len, info->id)) {
+		memset(id_string, 0, SPI_NOR_MAX_ID_STRING);
+	}
+}
+
 void spi_nor_restore(struct spi_nor *nor)
 {
 	/* restore the addressing mode */
@@ -2848,6 +2865,7 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
 			info = jinfo;
 		}
 	}
+	spi_nor_format_id_string(info);
 
 	mutex_init(&nor->lock);
 
@@ -2866,6 +2884,8 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
 
 	if (!mtd->name)
 		mtd->name = dev_name(dev);
+	mtd->partname = info->name;
+	mtd->partid = info->id_string;
 	mtd->priv = nor;
 	mtd->type = MTD_NORFLASH;
 	mtd->writesize = 1;

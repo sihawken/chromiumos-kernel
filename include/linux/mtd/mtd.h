@@ -341,6 +341,10 @@ struct mtd_info {
 	struct device dev;
 	int usecount;
 	struct mtd_debug_info dbg;
+
+	/* debugfs stuff starts here */
+	const char *partname;
+	const char *partid;
 };
 
 int mtd_ooblayout_ecc(struct mtd_info *mtd, int section,

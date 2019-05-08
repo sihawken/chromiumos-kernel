@@ -356,6 +356,71 @@ static const struct device_type mtd_devtype = {
 	.release	= mtd_release,
 };
 
+static int mtd_partid_show(struct seq_file *s, void *p)
+{
+	struct mtd_info *mtd = s->private;
+
+	if (!mtd->partid)
+		return 0;
+
+	seq_printf(s, "%s\n", mtd->partid);
+
+	return 0;
+}
+
+static int mtd_partid_dbgfs_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, mtd_partid_show, inode->i_private);
+}
+
+static const struct file_operations mtd_partid_dbg_fops = {
+	.open           = mtd_partid_dbgfs_open,
+	.read           = seq_read,
+	.llseek         = seq_lseek,
+	.release        = single_release,
+};
+
+static int mtd_partname_show(struct seq_file *s, void *p)
+{
+	struct mtd_info *mtd = s->private;
+
+	if (!mtd->partname)
+		return 0;
+
+	seq_printf(s, "%s\n", mtd->partname);
+
+	return 0;
+}
+
+static int mtd_partname_dbgfs_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, mtd_partname_show, inode->i_private);
+}
+
+static const struct file_operations mtd_partname_dbg_fops = {
+	.open           = mtd_partname_dbgfs_open,
+	.read           = seq_read,
+	.llseek         = seq_lseek,
+	.release        = single_release,
+};
+
+static int mtd_debugfs_create(struct mtd_info *mtd)
+{
+	struct dentry *root = mtd->dbg.dfs_dir;
+	struct dentry *dent_id, *dent_name;
+
+	dent_id = debugfs_create_file("partid", S_IRUSR, root, mtd,
+				      &mtd_partid_dbg_fops);
+	dent_name = debugfs_create_file("partname", S_IRUSR, root, mtd,
+					 &mtd_partname_dbg_fops);
+	if (IS_ERR_OR_NULL(dent_id) || IS_ERR_OR_NULL(dent_name)) {
+		pr_err("cannot create debugfs entry\n");
+		return -1;
+	}
+
+	return 0;
+}
+
 #ifndef CONFIG_MMU
 unsigned mtd_mmap_capabilities(struct mtd_info *mtd)
 {
@@ -574,6 +639,9 @@ int add_mtd_device(struct mtd_info *mtd)
 		mtd->dbg.dfs_dir = debugfs_create_dir(dev_name(&mtd->dev), dfs_dir_mtd);
 		if (IS_ERR_OR_NULL(mtd->dbg.dfs_dir)) {
 			pr_debug("mtd device %s won't show data in debugfs\n",
+				 dev_name(&mtd->dev));
+		} else if (mtd_debugfs_create(mtd)) {
+			pr_debug("mtd device %s can't create debugfs\n",
 				 dev_name(&mtd->dev));
 		}
 	}
