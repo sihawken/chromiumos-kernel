@@ -281,6 +281,18 @@
 		   };
 		};
 	};
+	camera_main_af: camera_main_af {
+		compatible = "dongwoon,dw9768";
+		reg = <0x0c>;
+
+		afvdd-supply = <&mt6358_vcama2_reg>;
+
+		port@0 {
+		   main_af_0: endpoint {
+		       remote-endpoint = <&dw9768_0>;
+		   };
+		};
+	};
 };
 
 &i2c3 {
@@ -438,6 +450,12 @@
 				remote-endpoint = <&ov5695_core>;
 			};
 		};
+
+        port@2 {
+            dw9768_0: endpoint {
+                remote-endpoint = <&main_af_0>;
+            };
+        };
 	};
 
 	port@2 {
@@ -520,7 +538,7 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO103__FUNC_SCL2>,
 				 <PINMUX_GPIO104__FUNC_SDA2>;
-			bias-disable;
+			mediatek,pull-up-adv = <3>;
 			mediatek,drive-strength-adv = <00>;
 		};
 	};
