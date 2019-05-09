@@ -231,7 +231,7 @@ static inline void wait_for_idle(struct rockchip_spi *rs)
 	unsigned long timeout = jiffies + msecs_to_jiffies(5);
 
 	do {
-		if (!(readl_relaxed(rs->regs + ROCKCHIP_SPI_SR) & SR_BUSY))
+		if (!(readl(rs->regs + ROCKCHIP_SPI_SR) & SR_BUSY))
 			return;
 	} while (!time_after(jiffies, timeout));
 
@@ -258,7 +258,7 @@ static inline u32 tx_max(struct rockchip_spi *rs)
 	u32 tx_left, tx_room;
 
 	tx_left = (rs->tx_end - rs->tx) / rs->n_bytes;
-	tx_room = rs->fifo_len - readl_relaxed(rs->regs + ROCKCHIP_SPI_TXFLR);
+	tx_room = rs->fifo_len - readl(rs->regs + ROCKCHIP_SPI_TXFLR);
 
 	return min(tx_left, tx_room);
 }
@@ -266,7 +266,7 @@ static inline u32 tx_max(struct rockchip_spi *rs)
 static inline u32 rx_max(struct rockchip_spi *rs)
 {
 	u32 rx_left = (rs->rx_end - rs->rx) / rs->n_bytes;
-	u32 rx_room = (u32)readl_relaxed(rs->regs + ROCKCHIP_SPI_RXFLR);
+	u32 rx_room = (u32)readl(rs->regs + ROCKCHIP_SPI_RXFLR);
 
 	return min(rx_left, rx_room);
 }
@@ -377,9 +377,17 @@ static void rockchip_spi_pio_reader(struct rockchip_spi *rs)
 	}
 }
 
+#include <linux/kgdb.h>
+static bool doug;
+
 static int rockchip_spi_pio_transfer(struct rockchip_spi *rs)
 {
 	int remain = 0;
+	ktime_t start, end;
+	ktime_t a, b;
+	int us;
+
+	start = ktime_get();
 
 	do {
 		if (rs->tx) {
@@ -392,15 +400,30 @@ static int rockchip_spi_pio_transfer(struct rockchip_spi *rs)
 			rockchip_spi_pio_reader(rs);
 		}
 
-		cpu_relax();
+		//cpu_relax();
 	} while (remain);
+
+	a = ktime_get();
 
 	/* If tx, wait until the FIFO data completely. */
 	if (rs->tx)
 		wait_for_idle(rs);
 
+	b = ktime_get();
+
 	spi_enable_chip(rs, 0);
 
+	end = ktime_get();
+	us = ktime_to_us(ktime_sub(end, start));
+	if (!rs->dma_tx.ch && us > 5000) {
+		trace_printk("DOUG: rockchip_spi_pio_transfer took %d us, a-start=%d, b-a=%d\n", us,
+			(int)ktime_to_us(ktime_sub(a, start)),
+			(int)ktime_to_us(ktime_sub(b, a))
+		);
+		if (!doug) {
+			kgdb_breakpoint();
+		}
+	}
 	return 0;
 }
 

@@ -400,6 +400,7 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 	u8 rx_byte;
 	int ret = 0, final_ret;
 	unsigned long delay;
+	ktime_t start, end;
 
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);
@@ -414,6 +415,8 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 		return -ENOMEM;
 
 	spi_bus_lock(ec_spi->spi->master);
+
+	start = ktime_get();
 
 	/*
 	 * Leave a gap between CS assertion and clocking of data to allow the
@@ -458,6 +461,8 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 			if (rx_byte == EC_SPI_PAST_END  ||
 			    rx_byte == EC_SPI_RX_BAD_DATA ||
 			    rx_byte == EC_SPI_NOT_READY) {
+				end = ktime_get();
+				dev_info(ec_dev->dev, "DOUG: rx_byte = %#x, time=%d us\n", (int)rx_byte, (int)ktime_to_us(ktime_sub(end, start)));
 				ret = -EAGAIN;
 				break;
 			}
