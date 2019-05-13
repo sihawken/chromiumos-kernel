@@ -129,7 +129,6 @@ struct ipi_message {
 
 struct mtk_fd_hw {
 	dev_t fd_devno;
-	struct device *larb_dev;
 	struct clk *fd_clk;
 	enum fd_state state;
 	wait_queue_head_t wq;
@@ -141,7 +140,6 @@ struct mtk_fd_hw {
 	atomic_t fd_user_cnt;
 	/* Ensure only one job in hw */
 	struct mutex fd_hw_lock;
-
 };
 
 int mtk_fd_hw_job_exec(struct mtk_fd_hw *fd_hw,
