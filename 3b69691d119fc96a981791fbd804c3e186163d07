@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "da654fa7_82338e2b",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-05-15T20:33:29Z",
+      "side": 1,
+      "message": "nit: old \u0026 ~ (KSTALED_USAGE_MASK | mask) is IMO more readable.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d58326c7_938fb824",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -36,6 +59,52 @@
       "writtenOn": "2019-05-14T04:24:14Z",
       "side": 1,
       "message": "This seems unfair. Also maybe there should be a cpu_relax() in there as well.",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8405e96_d4c2396e",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-05-15T20:33:29Z",
+      "side": 1,
+      "message": "why not just rcu_read_lock()?  Documentation says that _sched variants are for:\n\n\"RCU applied to scheduler and interrupt/NMI-handler tasks.\"\n\nIs there a particular property that we want from the RCU implementation here?",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 20
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb7d656_8e32bbfb",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-05-15T20:33:29Z",
+      "side": 1,
+      "message": "AFAICT, the RCU is only for the list traversal, and is in fact even dropped inside kstaled_scan_pmdp.  I think kstaled_get_ref saves us from getting into trouble.  We might as well drop RCU above this and reacquire it before kstaled_put_pmdp.  That would remove the need for doing anything special with the spinlock in kstaled_grab_ptl.  Am I missing something?",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 19
+      },
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
