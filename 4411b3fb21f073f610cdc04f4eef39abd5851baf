@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db3196f8_11f43370",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-15T06:10:13Z",
+      "side": 0,
+      "message": "I \u0027wonder\u0027 if this whole block should be pushed to later.  As far as I\u0027m aware it\u0027s not guaranteed which one firmware has an action on (screen off or entry).",
+      "revId": "4411b3fb21f073f610cdc04f4eef39abd5851baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6836b3_dc629f94",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-15T06:10:13Z",
+      "side": 0,
+      "message": "Previously this was only for debug purposes but this makes it compulsory.  If existing systems are not doing this correctly it may require a whitelist or at least just run a warning message instead.",
+      "revId": "4411b3fb21f073f610cdc04f4eef39abd5851baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
