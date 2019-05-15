@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b2b2434f_9be12870",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-05-15T21:40:50Z",
+      "side": 1,
+      "message": "Some of these fields are not obvious from reading the .h or the .c.  Would be nice to label them.  Is ticks in seconds?",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68daee5c_771e5e28",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -185,6 +208,29 @@
     },
     {
       "key": {
+        "uuid": "2bea2792_bca2c983",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-05-15T21:40:50Z",
+      "side": 1,
+      "message": "nit: could be named better.  \"should\" suggests a boolean return value.  This returns an interval.",
+      "range": {
+        "startLine": 808,
+        "startChar": 16,
+        "endLine": 808,
+        "endChar": 38
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5efa48eb_3bc057a3",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -241,6 +287,29 @@
         "startChar": 38,
         "endLine": 922,
         "endChar": 42
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2178abc_2808382c",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-05-15T21:40:50Z",
+      "side": 1,
+      "message": "tick is int.  jiffies is unsigned long, IIRC.  This seems wrong.",
+      "range": {
+        "startLine": 925,
+        "startChar": 2,
+        "endLine": 927,
+        "endChar": 12
       },
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
