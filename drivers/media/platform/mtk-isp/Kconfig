@@ -19,7 +19,7 @@ config VIDEO_MEDIATEK_ISP_DIP_SUPPORT
 	    generate two or more output image with different effect
 	    based on a single input image at the same time.
 
-config VIDEO_MEDIATEK_ISP_PASS1_SUPPORT
+config VIDEO_MEDIATEK_ISP_PASS1
 	bool "Mediatek pass 1 image processing function"
 
 	select DMA_SHARED_BUFFER
