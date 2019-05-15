@@ -1457,6 +1457,13 @@ static int iwl_trans_pcie_start_fw(struct iwl_trans *trans,
 		ret = -ERFKILL;
 
 out:
+	/* dump the registers for debugging */
+	iwl_trans_pcie_dump_regs(trans);
+
+	/* set the dumped flag back to false, so we dump when a real
+	 * issue happens */
+	trans_pcie->pcie_dbg_dumped_once = false;
+
 	mutex_unlock(&trans_pcie->mutex);
 	return ret;
 }
