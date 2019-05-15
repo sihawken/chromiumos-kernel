@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1899ddef_a0baa037",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-15T06:02:14Z",
+      "side": 1,
+      "message": "If this bit is to be up-streamed it would be important to guarantee it doesn\u0027t fail on existing systems that do S2I in the marketplace such as XPS 9380 or XPS 9370.",
+      "revId": "f333a884cc0201fc29e8e32747178981292b7d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
