@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a20a6e71_bd6576ed",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1213951
+      },
+      "writtenOn": "2019-05-16T09:07:19Z",
+      "side": 0,
+      "message": "Done. Moved it to later stage",
+      "parentUuid": "db3196f8_11f43370",
+      "revId": "4411b3fb21f073f610cdc04f4eef39abd5851baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f6836b3_dc629f94",
         "filename": "drivers/acpi/sleep.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-15T06:10:13Z",
       "side": 0,
       "message": "Previously this was only for debug purposes but this makes it compulsory.  If existing systems are not doing this correctly it may require a whitelist or at least just run a warning message instead.",
+      "revId": "4411b3fb21f073f610cdc04f4eef39abd5851baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bedb1e3c_e7cc47f3",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1213951
+      },
+      "writtenOn": "2019-05-16T09:07:19Z",
+      "side": 0,
+      "message": "I honestly have no idea why it was there. This is during wake,why should we check the function here?",
+      "parentUuid": "3f6836b3_dc629f94",
       "revId": "4411b3fb21f073f610cdc04f4eef39abd5851baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
