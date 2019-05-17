@@ -102,9 +102,16 @@ static int cros_ec_sensors_read(struct iio_dev *indio_dev,
 			 * Do not use IIO_DEGREE_TO_RAD to avoid precision
 			 * loss. Round to the nearest integer.
 			 */
+<<<<<<< HEAD   (9143a7 CHROMIUM: Bluetooth: print FW version after FW download)
 			*val = div_s64(val64 * 314159 + 500ULL, 1000);
 			*val2 = 18000 << (CROS_EC_SENSOR_BITS - 1);
 			ret = IIO_VAL_FRACTIONAL;
+=======
+			*val = 0;
+			*val2 = div_s64(val64 * 3141592653ULL,
+					180 << (CROS_EC_SENSOR_BITS - 1));
+			ret = IIO_VAL_INT_PLUS_NANO;
+>>>>>>> BRANCH (2af67d Linux 4.14.119)
 			break;
 		case MOTIONSENSE_TYPE_MAG:
 			/*
