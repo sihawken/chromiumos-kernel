@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1ed197_be245ef8",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-20T19:51:11Z",
+      "side": 1,
+      "message": "pm_debug_messages_on controlled this information being displayed previously.  I don\u0027t necessarily think it\u0027s a problem that it\u0027s not being used anymore, but wanted to make sure it was noted that this is a difference.",
+      "revId": "a237b944ffd73bc09383a6749deaae980bd66f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8587837e_d29def28",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-20T19:51:11Z",
+      "side": 1,
+      "message": "I feel that it would be worth caching this information in a return variable, but keep running.  It\u0027s possible multiple constraints fail and you\u0027ll want the data from all of these for debugging purposes.",
+      "revId": "a237b944ffd73bc09383a6749deaae980bd66f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
