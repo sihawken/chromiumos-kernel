@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23b4f086_ee46a089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-20T07:59:30Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of that change? Do we still need it on chromeos-4.19? (https://b.corp.google.com/issues/35576758)\n\nIf nobody uses the sdmode-delay property in device tree, maybe we can drop it, for now? https://chromium.googlesource.com/chromiumos/third_party/kernel/+/c09dd667c58d49481ed2d398e56e03de6531846b%5E%21/#F0\n\nIn any case, can we either upstream the patch, or drop it?",
+      "revId": "a3148921a4c01675f33d2e737785e63ca761afc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
