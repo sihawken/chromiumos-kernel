@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "42ef8ccc_5366c036",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-21T09:58:49Z",
+      "side": 1,
+      "message": "This should be done in probe instead. (And also call drm_connector_unregister in remove)",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 2
+      },
+      "revId": "a1be0a40deb9bf765e89e22738555a50f9f52914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3766702_7cbae956",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 66
