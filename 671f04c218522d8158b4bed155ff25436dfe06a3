@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c849c5a1_d2c2ae44",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-05-21T21:32:51Z",
+      "side": 1,
+      "message": "nitpick:\n\n\tif (PageAnon(page))\n\t\tmss-\u003eanonymous +\u003d size;\n\telse if (PageSwapBacked(page))\n\t\tmss-\u003epss_shmem +\u003d pss_delta;\n\telse\n\t\tmss-\u003epss_file +\u003d pss_delta;",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 2
+      },
+      "revId": "671f04c218522d8158b4bed155ff25436dfe06a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
