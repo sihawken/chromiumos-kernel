@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f80931c_a6dd4f08",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-21T14:44:17Z",
+      "side": 1,
+      "message": "This seems a bit awkward to me since it\u0027s effectively just returning an integer.\nWhy not just have a local variable in the function\nint ret \u003d 0;\n\nAnd then later on if you get to a situation that it\u0027s wrong, set ret \u003d1;\n\nAnd in the end of the function:\n\nreturn ret;",
+      "revId": "5907aeb6d90e2a47d61a7215b770e1a9fe6aae6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d0506c_b36424c0",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-21T14:44:17Z",
+      "side": 1,
+      "message": "I think you\u0027ve got this backwards - you want to always check constraints whether debugging messages are on or off with your patch.\n\nSo bring pm_debug_messages_on into that function to only show:\n\"LPI: Constraint not met; min power state:%s current power state:%s\\n\",\n\nwhen it\u0027s needed.\n\nAnd have lpi_check_constraints either return the value you care about or set a global variable.",
+      "revId": "5907aeb6d90e2a47d61a7215b770e1a9fe6aae6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6822fec5_df4d2bfe",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-21T14:44:17Z",
+      "side": 1,
+      "message": "This variable isn\u0027t actually going to be set from lpi_check_constraints anymore now.  It\u0027s not a global variable.",
+      "revId": "5907aeb6d90e2a47d61a7215b770e1a9fe6aae6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
