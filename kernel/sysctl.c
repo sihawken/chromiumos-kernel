@@ -235,6 +235,11 @@ extern struct ctl_table epoll_table[];
 int sysctl_legacy_va_layout;
 #endif
 
+#ifdef CONFIG_COREDUMP
+/* Prevent writing |core_pattern| more than once. */
+static int core_pattern_writable = 1;
+#endif
+
 /* The default sysctl tables: */
 
 static struct ctl_table sysctl_base_table[] = {
@@ -2289,7 +2294,12 @@ static int proc_dointvec_minmax_coredump(struct ctl_table *table, int write,
 static int proc_dostring_coredump(struct ctl_table *table, int write,
 		  void __user *buffer, size_t *lenp, loff_t *ppos)
 {
-	int error = proc_dostring(table, write, buffer, lenp, ppos);
+	int error = 0;
+
+	if (write && !core_pattern_writable)
+		return -EPERM;
+	error = proc_dostring(table, write, buffer, lenp, ppos);
+	core_pattern_writable = 0;
 	if (!error)
 		validate_coredump_safety();
 	return error;
