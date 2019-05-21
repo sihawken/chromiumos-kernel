@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7b5fb0_224dbe9d",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-21T22:06:56Z",
+      "side": 1,
+      "message": "This isn\u0027t true for \"almost hot\".  You\u0027re tripping the cpu and dmc at the same time.  I _think_ this is important because you want to avoid going up and down past a DMC trip point a lot.  If you throttle the CPU at the same time then you\u0027re much more likely to successfully cool the device down and end up going back and forth over the dmc point.\n\nSaid another way: for DMC you want it to slow down the rate of the system heating up but you don\u0027t want it to really be enough to fully cool the system down because if it did then you\u0027d end up ping-ponging.\n\nI would also be slightly hesitant in adding this throttling at the \"almost hot\" stage.  As per my comments above I found that the system could run pretty well at CPU 800 MHz / memory 433 and I\u0027d be a little hesitant to change that without more testing.  It might be safer to move the throttling to 333 MHz until something that\u0027s at least \"hotter\".\n\n\nOf course if the kernel\u0027s cooling framework has somehow properly implemented hysteresis in the time between when I tested in 3.14 and now then maybe all my old knowledge about this stuff is wrong / useless.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 56
+      },
+      "revId": "8f9a5ffb25f12117d75d545d4aa8992aed99e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
