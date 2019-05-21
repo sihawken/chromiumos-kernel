@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d11a47b4_991dd8c8",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-05-21T04:24:29Z",
+      "side": 1,
+      "message": "ageSwapBacked() can file/shmem apart (see mm_counter_file()).",
+      "range": {
+        "startLine": 517,
+        "startChar": 10,
+        "endLine": 517,
+        "endChar": 26
+      },
+      "revId": "6927f5f2a53f97ef9b1bf64bb36bf783fc610376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
