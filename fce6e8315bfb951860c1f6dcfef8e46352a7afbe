@@ -22,6 +22,30 @@
       "revId": "fce6e8315bfb951860c1f6dcfef8e46352a7afbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e534e74e_b3a57f48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2019-05-21T20:10:38Z",
+      "side": 1,
+      "message": "Unified image here means that there\u0027s no separate D3 image from the normal runtime image, but the D3 code is part of the normal runtime image",
+      "parentUuid": "bb608b32_e69f145d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "fce6e8315bfb951860c1f6dcfef8e46352a7afbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
