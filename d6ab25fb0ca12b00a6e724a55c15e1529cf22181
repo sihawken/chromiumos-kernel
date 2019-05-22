@@ -22,6 +22,29 @@
       "revId": "d6ab25fb0ca12b00a6e724a55c15e1529cf22181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff722aa9_8ad2c57c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-22T00:58:26Z",
+      "side": 1,
+      "message": "nit: height",
+      "range": {
+        "startLine": 882,
+        "startChar": 44,
+        "endLine": 882,
+        "endChar": 49
+      },
+      "revId": "d6ab25fb0ca12b00a6e724a55c15e1529cf22181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
