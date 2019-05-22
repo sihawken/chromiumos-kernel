@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "7b64fef7_5f3a4d86",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-22T10:42:35Z",
+      "side": 1,
+      "message": "These can be done in probe instead, since they\u0027re not related to the drm_bridge.\n(Also returning -EPROBE_DEFER doesn\u0027t work outside of _probe.)",
+      "range": {
+        "startLine": 922,
+        "startChar": 1,
+        "endLine": 937,
+        "endChar": 18
+      },
+      "revId": "6dbe3ea78f3b18fb7c24a0b1d71c2cc2872e2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "657bb89e_a0eb83cb",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 68
