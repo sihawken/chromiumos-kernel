@@ -22,6 +22,30 @@
       "revId": "8cf80d3c08748dc2466ca69730f3decad42fde1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "501eddea_f4af26a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2019-05-22T22:58:09Z",
+      "side": 1,
+      "message": "Great catch, thank you. Fixed.",
+      "parentUuid": "4d6e733b_191c08b8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "8cf80d3c08748dc2466ca69730f3decad42fde1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
