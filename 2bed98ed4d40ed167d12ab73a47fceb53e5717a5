@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f834e95_f8d35cf2",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-22T19:02:00Z",
+      "side": 1,
+      "message": "since not used outside of the if block of pm_debug_messages_on, I would recommend you move declaration into that scope (or ignore return value in this instance)",
+      "revId": "2bed98ed4d40ed167d12ab73a47fceb53e5717a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830d2f24_86749a4f",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-22T19:02:00Z",
+      "side": 1,
+      "message": "Is there still value in running this in both the wake() and sync() callbacks?  If so, you may consider to either ignore this return value or output it in a debugging message.",
+      "revId": "2bed98ed4d40ed167d12ab73a47fceb53e5717a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95d7bca_39c47986",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-22T19:02:00Z",
+      "side": 1,
+      "message": "Since acpi_sleep_run_lps0_dsm(ACPI_LPS0_ENTRY) is used 3 different times (2 failure and 1 normal) why not just use a label and \u0027goto label\u0027 in all those situations instead of code duplication?",
+      "revId": "2bed98ed4d40ed167d12ab73a47fceb53e5717a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
