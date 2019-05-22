@@ -22,6 +22,30 @@
       "revId": "8f9a5ffb25f12117d75d545d4aa8992aed99e88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de07c072_5af0fdda",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-05-22T15:21:31Z",
+      "side": 1,
+      "message": "Thanks for your comments. Let\u0027s stick for now to the 3.14 configuration with the single DMC trip point. We can evaluate later whether to add another level of throttling.",
+      "parentUuid": "4b7b5fb0_224dbe9d",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 56
+      },
+      "revId": "8f9a5ffb25f12117d75d545d4aa8992aed99e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
