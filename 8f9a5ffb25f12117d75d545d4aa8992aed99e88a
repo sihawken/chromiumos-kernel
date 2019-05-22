@@ -46,6 +46,30 @@
       "revId": "8f9a5ffb25f12117d75d545d4aa8992aed99e88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1fc1597_e8204cdb",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-22T15:24:12Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s probably safest.  Better to error on the side of not breaking anything that worked previously.",
+      "parentUuid": "de07c072_5af0fdda",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 56
+      },
+      "revId": "8f9a5ffb25f12117d75d545d4aa8992aed99e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
