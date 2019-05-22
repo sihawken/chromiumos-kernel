@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd0e33da_e480231d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-22T09:32:07Z",
+      "side": 1,
+      "message": "Need to crypto_free_shash(tfm); before this.",
+      "range": {
+        "startLine": 1856,
+        "startChar": 0,
+        "endLine": 1856,
+        "endChar": 17
+      },
+      "revId": "46a4d71a1554debfdcbc1481b6c5803ad4aca6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
