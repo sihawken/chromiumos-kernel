@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e05730e_4737ec08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-22T06:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7253ec_ddfa22b0",
+      "range": {
+        "startLine": 12,
+        "startChar": 64,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59bb2eb5_af581221",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b34e0dd_fb5fd20d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-22T06:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59bb2eb5_af581221",
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "54087513_e8849f99",
+        "filename": "drivers/remoteproc/remoteproc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-22T06:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240ac0dc_a64ed670",
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5ad0e13_c429e22c",
         "filename": "drivers/remoteproc/remoteproc_core.c",
         "patchSetId": 2
@@ -70,6 +130,30 @@
       "writtenOn": "2019-04-29T10:41:31Z",
       "side": 1,
       "message": "Does this have the same atomic semantics? I\u0027m afraid not ,-(\n\ndec_and_test decrements _and_ tests atomically, I don\u0027t think this one has this property. I\u0027m not fully sure if this matters.",
+      "range": {
+        "startLine": 1420,
+        "startChar": 5,
+        "endLine": 1420,
+        "endChar": 27
+      },
+      "revId": "e926700bf900d5db4c7b2eccddcedb38f748d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c19d211_277beb87",
+        "filename": "drivers/remoteproc/remoteproc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-22T06:33:56Z",
+      "side": 1,
+      "message": "I think atomic_dec_if_positive does decrements atomically if it\u0027s positive, and return (value - 1). https://elixir.bootlin.com/linux/latest/source/include/linux/atomic-fallback.h#L1166\nSo when multiple people calls atomic_dec_if_positive, only one of them would get a return value of 0, and would run the shutdown process.",
+      "parentUuid": "b5ad0e13_c429e22c",
       "range": {
         "startLine": 1420,
         "startChar": 5,
