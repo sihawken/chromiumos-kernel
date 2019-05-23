@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e1b7a78_6537f0f2",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-05-23T05:37:29Z",
+      "side": 1,
+      "message": "mtk_i2c_algorithm is removed?",
+      "revId": "2db13111af5d55359e0877eb5268f4d9e0e879e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
