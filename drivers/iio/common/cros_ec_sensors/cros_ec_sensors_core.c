@@ -123,7 +123,7 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 	struct cros_ec_dev *ec = dev_get_drvdata(pdev->dev.parent);
 	struct cros_ec_sensor_platform *sensor_platform = dev_get_platdata(dev);
 	u32 ver_mask = 0;
-	int ret = 0;
+	int i, ret;
 
 	platform_set_drvdata(pdev, indio_dev);
 
@@ -182,6 +182,9 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 			state->fifo_max_event_count =
 				state->resp->info_3.fifo_max_event_count;
 		}
+		/* Set sign vector, only used for backward compatibility. */
+		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
+			state->sign[i] = 1;
 	}
 
 	return 0;
@@ -450,6 +453,7 @@ static int cros_ec_sensors_read_data_unsafe(struct iio_dev *indio_dev,
 		if (ret < 0)
 			return ret;
 
+		*data *= st->sign[i];
 		data++;
 	}
 
