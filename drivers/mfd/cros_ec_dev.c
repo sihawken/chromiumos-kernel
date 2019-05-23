@@ -580,23 +580,28 @@ static void cros_ec_accel_legacy_register(struct cros_ec_dev *ec)
 	 * Check if EC supports direct memory reads and if EC has
 	 * accelerometers.
 	 */
-	if (!ec_dev->cmd_readmem)
-		return;
+	if (ec_dev->cmd_readmem) {
+		ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_ACC_STATUS, 1,
+					  &status);
+		if (ret < 0) {
+			dev_warn(ec->dev, "EC direct read error.\n");
+			return;
+		}
 
-	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_ACC_STATUS, 1, &status);
-	if (ret < 0) {
-		dev_warn(ec->dev, "EC does not support direct reads.\n");
-		return;
-	}
-
-	/* Check if EC has accelerometers. */
-	if (!(status & EC_MEMMAP_ACC_STATUS_PRESENCE_BIT)) {
-		dev_info(ec->dev, "EC does not have accelerometers.\n");
-		return;
+		/* Check if EC has accelerometers. */
+		if (!(status & EC_MEMMAP_ACC_STATUS_PRESENCE_BIT)) {
+			dev_info(ec->dev, "EC does not have accelerometers.\n");
+			return;
+		}
 	}
 
 	/*
-	 * Register 2 accelerometers
+	 * The device may still support accelerometers:
+	 * it would be an older ARM based device that do not suppor the
+	 * EC_CMD_GET_FEATURES command.
+	 *
+	 * Register 2 accelerometers, we will fail in the IIO driver if there
+	 * are no sensors.
 	 */
 	for (i = 0; i < CROS_EC_SENSOR_LEGACY_NUM; i++) {
 		cros_ec_accel_legacy_cells[i].name = "cros-ec-accel-legacy";
