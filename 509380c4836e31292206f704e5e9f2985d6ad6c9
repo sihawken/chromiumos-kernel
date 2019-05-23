@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee696e3_4fc3d6a4",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-mickey.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-23T18:41:33Z",
+      "side": 1,
+      "message": "We could keep the 3.14 comment here:\n\n\t\t * For now we won\u0027t go down to 333MHz since the thermal\n\t\t * framework doesn\u0027t properly implement hysteresis and\n\t\t * pingponging between 433 and 333 near the high end of the\n\t\t * temperature range affects speed a lot.\n\n...since it\u0027s relevant again?",
+      "revId": "509380c4836e31292206f704e5e9f2985d6ad6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
