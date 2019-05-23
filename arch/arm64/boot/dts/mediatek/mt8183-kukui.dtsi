@@ -121,8 +121,9 @@
 		compatible = "mediatek,mt8183_mt6358_ts3a227_max98357";
 		mediatek,platform = <&afe>;
 		mediatek,ec-codec = <&ec_codec>;
-		pinctrl-names = "default";
+		pinctrl-names = "default", "wov";
 		pinctrl-0 = <&aud_pins>;
+		pinctrl-1 = <&wov_pins>;
 		status = "okay";
 	};
 
@@ -382,6 +383,13 @@
 				<PINMUX_GPIO172__FUNC_TDM_DATA1_2ND>,
 				<PINMUX_GPIO173__FUNC_TDM_DATA2_2ND>,
 				<PINMUX_GPIO10__FUNC_TDM_DATA3>; /*8ch-i2s to it6505*/
+		};
+	};
+
+	wov_pins: wov_pins {
+		pins_bus {
+			pinmux = <PINMUX_GPIO142__FUNC_VOW_DAT_MISO>,
+				<PINMUX_GPIO143__FUNC_VOW_CLK_MISO>;
 		};
 	};
 
