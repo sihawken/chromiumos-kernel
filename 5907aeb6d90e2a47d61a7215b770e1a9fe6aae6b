@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79dd859c_c9fca96d",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1213951
+      },
+      "writtenOn": "2019-05-23T02:19:32Z",
+      "side": 1,
+      "message": "I m trying to understand what is benefit of using the approach you suggested rather than pass by reference. I can surely make it like that but i m trying to understand the kernel coding guidelines for any of those approaches.",
+      "parentUuid": "5f80931c_a6dd4f08",
+      "revId": "5907aeb6d90e2a47d61a7215b770e1a9fe6aae6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5d0506c_b36424c0",
         "filename": "drivers/acpi/sleep.c",
         "patchSetId": 4
