@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "318c1536_c89c2d28",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-23T05:34:03Z",
+      "side": 0,
+      "message": "Err, are you sure you want to remove all this code?",
+      "revId": "69c542b34b81657908af54f996512ca99442735d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
