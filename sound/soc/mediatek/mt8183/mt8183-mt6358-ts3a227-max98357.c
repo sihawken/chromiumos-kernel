@@ -17,6 +17,11 @@
 
 static struct snd_soc_jack headset_jack;
 
+struct mt8183_mt6358_ts3a227_max98357_priv {
+	struct pinctrl *pinctrl;
+	struct pinctrl_state *default_pins, *wov_pins;
+};
+
 /* Headset jack detection DAPM pins */
 static struct snd_soc_jack_pin headset_jack_pins[] = {
 	{
@@ -107,6 +112,35 @@ mt8183_mt6358_ts3a227_max98357_bt_sco_startup(
 
 static const struct snd_soc_ops mt8183_mt6358_ts3a227_max98357_bt_sco_ops = {
 	.startup = mt8183_mt6358_ts3a227_max98357_bt_sco_startup,
+};
+
+static int
+mt8183_mt6358_ts3a227_max98357_wov_startup(
+	struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct mt8183_mt6358_ts3a227_max98357_priv *priv =
+			snd_soc_card_get_drvdata(card);
+
+	return pinctrl_select_state(priv->pinctrl, priv->wov_pins);
+}
+
+static void
+mt8183_mt6358_ts3a227_max98357_wov_shutdown(
+	struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct mt8183_mt6358_ts3a227_max98357_priv *priv =
+			snd_soc_card_get_drvdata(card);
+
+	pinctrl_select_state(priv->pinctrl, priv->default_pins);
+}
+
+static const struct snd_soc_ops mt8183_mt6358_ts3a227_max98357_wov_ops = {
+	.startup = mt8183_mt6358_ts3a227_max98357_wov_startup,
+	.shutdown = mt8183_mt6358_ts3a227_max98357_wov_shutdown,
 };
 
 static struct snd_soc_dai_link
@@ -207,6 +241,7 @@ mt8183_mt6358_ts3a227_max98357_dai_links[] = {
 		.stream_name = "Wake on Voice",
 		.codec_dai_name = "EC Codec WoV",
 		.ignore_suspend = 1,
+		.ops = &mt8183_mt6358_ts3a227_max98357_wov_ops,
 	},
 
 	/* BE */
@@ -351,8 +386,12 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 	struct snd_soc_card *card = &mt8183_mt6358_ts3a227_max98357_card;
 	struct device_node *platform_node, *wov_codec;
 	struct snd_soc_dai_link *dai_link;
-	struct pinctrl *default_pins;
-	int i;
+	struct mt8183_mt6358_ts3a227_max98357_priv *priv;
+	int ret, i;
+
+	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
+	if (!priv)
+		return -ENOMEM;
 
 	card->dev = &pdev->dev;
 
@@ -402,13 +441,24 @@ mt8183_mt6358_ts3a227_max98357_dev_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	default_pins =
-		devm_pinctrl_get_select(&pdev->dev, PINCTRL_STATE_DEFAULT);
-	if (IS_ERR(default_pins)) {
-		dev_err(&pdev->dev, "%s set pins failed\n",
-			__func__);
-		return PTR_ERR(default_pins);
-	}
+	priv->pinctrl = devm_pinctrl_get(&pdev->dev);
+	if (IS_ERR(priv->pinctrl))
+		return PTR_ERR(priv->pinctrl);
+
+	priv->default_pins = pinctrl_lookup_state(priv->pinctrl,
+						  PINCTRL_STATE_DEFAULT);
+	if (IS_ERR(priv->default_pins))
+		return PTR_ERR(priv->default_pins);
+
+	priv->wov_pins = pinctrl_lookup_state(priv->pinctrl, "wov");
+	if (IS_ERR(priv->wov_pins))
+		return PTR_ERR(priv->wov_pins);
+
+	ret = pinctrl_select_state(priv->pinctrl, priv->default_pins);
+	if (ret)
+		return ret;
+
+	snd_soc_card_set_drvdata(card, priv);
 
 	return devm_snd_soc_register_card(&pdev->dev, card);
 }
