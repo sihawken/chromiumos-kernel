@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218df64b_fa987bd5",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-24T15:19:28Z",
+      "side": 1,
+      "message": "I tested this version of the patch on a UEFI XPS 9380 this morning, I find that this is probably too verbose now in the default situation because there are several devices not power manageable that will output this message on the first s0ix attempt.\n\nI think that you need to either change this to acpi_handle_debug or guard behind (pm_debug_messages).",
+      "revId": "d502ca48fe9448e1a659941ba6385ec59934a001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
