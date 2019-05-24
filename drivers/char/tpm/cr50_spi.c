@@ -150,7 +150,7 @@ static bool cr50_needs_waking(struct cr50_spi_phy *phy)
 
 static void cr50_wake_if_needed(struct cr50_spi_phy *phy)
 {
-	if (cr50_needs_waking(phy)) {
+	if (cr50_needs_waking(phy) || 1) {
 		/* Assert CS, wait 1 msec, deassert CS */
 		struct spi_transfer spi_cs_wake = { .delay_usecs = 1000 };
 
