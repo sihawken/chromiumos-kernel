@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b279043a_bde73499",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "These two members are also not used. Please also check all other members to see if they are used or not, and remove them if it\u0027s not used.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0752615b_2e71ff9c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "DRM_DEV_DEBUG_DRIVER.\nAlso don\u0027t need __func__ for DRM_DEV_DEBUG_DRIVER.\n\nAlso as the maintainer\u0027s comment:\n```\nAre these headers really needed in a production driver?\n```\nPlease remove all these \"start\" and \"end\" debug code.",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 17
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a264a639_ae6e3f6a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "Should use the full size of the .name buffer (DRM_DISPLAY_MODE_LEN) instead of strlen() to avoid overflow.\nAlso should use strlcpy which guarantees a terminate NULL.\n\n`strlcpy(ctx-\u003evid_info.name, adjusted_mode-\u003ename, DRM_DISPLAY_MODE_LEN);`",
+      "range": {
+        "startLine": 951,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 55
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353f7159_658bbfae",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "Also change this type to u64 for consistency.",
+      "range": {
+        "startLine": 1777,
+        "startChar": 1,
+        "endLine": 1777,
+        "endChar": 14
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccfe94bb_eea475ca",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "Can you make each line of message a single scnprintf() statement?\nThis makes the code easier to read.",
+      "range": {
+        "startLine": 2323,
+        "startChar": 4,
+        "endLine": 2323,
+        "endChar": 43
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "071e9599_7bdc73a1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "nit: space around / and %",
+      "range": {
+        "startLine": 2324,
+        "startChar": 14,
+        "endLine": 2324,
+        "endChar": 15
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39344b78_7f615325",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "Don\u0027t need to define these, just use \"\\n\" and \" \" where it\u0027s needed.",
+      "range": {
+        "startLine": 2349,
+        "startChar": 7,
+        "endLine": 2349,
+        "endChar": 35
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ee90b9_db15231b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "ARRAY_SIZE(name)",
+      "range": {
+        "startLine": 2362,
+        "startChar": 17,
+        "endLine": 2362,
+        "endChar": 29
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329d2baa_1e8fe54b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "Probably don\u0027t need all these it6505_ prefix for attributes.",
+      "range": {
+        "startLine": 2499,
+        "startChar": 22,
+        "endLine": 2499,
+        "endChar": 29
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ffcaff_31f760f3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 69
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "The aux is not registered yet, so no need to unregister here.",
+      "range": {
+        "startLine": 2561,
+        "startChar": 0,
+        "endLine": 2561,
+        "endChar": 35
+      },
+      "revId": "ccf0090dd38ceb745a87ad7a73f851ca94da14ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

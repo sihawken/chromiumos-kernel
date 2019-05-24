@@ -436,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "49c594e1_1210b3b5",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-24T11:28:36Z",
+      "side": 1,
+      "message": "Yes, but \"if (x) x \u003d 0\" is equivalent to \"x \u003d 0\"",
+      "parentUuid": "9f70bb8d_d7ec3b68",
+      "range": {
+        "startLine": 1373,
+        "startChar": 2,
+        "endLine": 1374,
+        "endChar": 3
+      },
+      "revId": "6dbe3ea78f3b18fb7c24a0b1d71c2cc2872e2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "336764c8_15ee9247",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 68
