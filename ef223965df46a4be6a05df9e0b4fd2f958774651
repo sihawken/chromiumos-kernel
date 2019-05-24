@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dda8a388_02d97204",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-05-24T00:43:39Z",
+      "side": 1,
+      "message": "I am assuming script:\n\"dd if\u003d/dev/zero of\u003d/usr/local/foobar bs\u003d1M count\u003d10240 \u0026 \nwhile true; do echo 0 \u003e /sys/devices/system/cpu/cpu1/online ; sleep 0.5 ; echo 1 \u003e/sys/devices/system/cpu/cpu1/online  ; done\"",
+      "revId": "ef223965df46a4be6a05df9e0b4fd2f958774651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9e8982_2f901ccc",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2170,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-05-24T00:43:39Z",
+      "side": 1,
+      "message": "I wonder if it fixes all the cases: it will take care of case where a queue at the beginning of all_q_list needs to queue something else a queue not yet frozen to empty itself.\nIf in a queue at the end of all_q_list the running code decides to send something to a queue already frozen, we will deadlock in blk_queue_enter.",
+      "revId": "ef223965df46a4be6a05df9e0b4fd2f958774651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
