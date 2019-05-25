@@ -72,6 +72,25 @@ static struct cr50_spi_phy *to_cr50_spi_phy(struct tpm_tis_data *data)
 	return container_of(data, struct cr50_spi_phy, priv);
 }
 
+inline static int
+dbg_spi_sync_transfer(struct spi_device *spi, struct spi_transfer *xfers,
+	unsigned int num_xfers) {
+	int ret = spi_sync_transfer(spi, xfers, num_xfers);
+	if (ret < 0) {
+		dev_warn(&spi->dev, "DBGDBG spi_sync_transfer: %d\n", ret);
+	}
+	return ret;
+}
+
+inline static int
+dbg_spi_sync_locked(struct spi_device *spi, struct spi_message *message) {
+	int ret = spi_sync_locked(spi, message);
+	if (ret < 0) {
+		dev_warn(&spi->dev, "DBGDBG spi_sync_locked: %d\n", ret);
+	}
+	return ret;
+}
+
 /*
  * The cr50 interrupt handler just signals waiting threads that the
  * interrupt was asserted.  It does not do any processing triggered
@@ -105,14 +124,18 @@ static void cr50_ensure_access_delay(struct cr50_spi_phy *phy)
 
 	if (time_in_range_open(time_now,
 			       phy->last_access_jiffies, allowed_access)) {
+		unsigned long deadline = allowed_access - time_now;
 		unsigned long remaining =
 			wait_for_completion_timeout(&phy->tpm_ready,
-						    allowed_access - time_now);
+						    deadline);
 		if (remaining == 0 && phy->irq_confirmed) {
 			dev_warn(&phy->spi_device->dev,
 				 "Timeout waiting for TPM ready IRQ");
 		}
+		dev_info(&phy->spi_device->dev,
+			 "DBGYYY %lu (%lu)\n", phy->access_delay_jiffies - remaining, deadline - remaining);
 	}
+
 	if (phy->irq_needs_confirmation) {
 		if (phy->irq_confirmed) {
 			phy->irq_needs_confirmation = false;
@@ -153,8 +176,9 @@ static void cr50_wake_if_needed(struct cr50_spi_phy *phy)
 	if (cr50_needs_waking(phy)) {
 		/* Assert CS, wait 1 msec, deassert CS */
 		struct spi_transfer spi_cs_wake = { .delay_usecs = 1000 };
+		dev_info(&phy->spi_device->dev, "DBGZZZ\n");
 
-		spi_sync_transfer(phy->spi_device, &spi_cs_wake, 1);
+		dbg_spi_sync_transfer(phy->spi_device, &spi_cs_wake, 1);
 		/* Wait for it to fully wake */
 		msleep(phy->wake_start_delay_msec);
 	}
@@ -180,19 +204,29 @@ static int cr50_spi_flow_control(struct cr50_spi_phy *phy)
 		.len = 1,
 		.cs_change = 1,
 	};
+	unsigned long count = 0;
 
 	do {
 		spi_message_init(&m);
 		spi_message_add_tail(&spi_xfer, &m);
-		ret = spi_sync_locked(phy->spi_device, &m);
+		ret = dbg_spi_sync_locked(phy->spi_device, &m);
 		if (ret < 0)
 			return ret;
+		count++;
+		if (phy->rx_buf[0] != 0x00 && phy->rx_buf[0] != 0x01) {
+			dev_info(&phy->spi_device->dev,
+			 "DBGAAA Unexpected flow char = 0x%x (at %lu)\n", phy->rx_buf[0], count);
+		}
 		if (time_after(jiffies, timeout_jiffies)) {
 			dev_warn(&phy->spi_device->dev,
 				 "Timeout during flow control\n");
+			dev_info(&phy->spi_device->dev,
+				 "DBGCCC %lu\n", count);
 			return -EBUSY;
 		}
 	} while (!(phy->rx_buf[0] & 0x01));
+	dev_info(&phy->spi_device->dev,
+		 "DBGBBB %lu\n", count);
 	return 0;
 }
 
@@ -212,6 +246,9 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	if (len > MAX_SPI_FRAMESIZE)
 		return -EINVAL;
 
+	dev_info(&phy->spi_device->dev,
+		 "DBGXXX"
+		 " (%s, 0x%x, %u)\n", tx ? "tx" : "rx", addr, len);
 	/*
 	 * Do this outside of spi_bus_lock in case cr50 is not the
 	 * only device on that spi bus.
@@ -229,13 +266,24 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	spi_message_add_tail(&spi_xfer, &m);
 
 	spi_bus_lock(phy->spi_device->master);
-	ret = spi_sync_locked(phy->spi_device, &m);
-	if (ret < 0)
+	ret = dbg_spi_sync_locked(phy->spi_device, &m);
+	if (ret < 0) {
+		dev_warn(&phy->spi_device->dev,
+			 "DBGDBG Header transfer"
+			 " (%s, 0x%x, %u) failed\n", tx ? "tx" : "rx", addr, len);
 		goto exit;
+	}
 
 	ret = cr50_spi_flow_control(phy);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_warn(&phy->spi_device->dev,
+			 "DBGDBG Flow control"
+			 " (%s, 0x%x, %u) failed\n", tx ? "tx" : "rx", addr, len);
+		dev_warn(&phy->spi_device->dev,
+			 "DBGDBG Flow control failed for header "
+			 "%x %x %x %x\n", phy->tx_buf[0], phy->tx_buf[1], phy->tx_buf[2], phy->tx_buf[3]);
 		goto exit;
+	}
 
 	spi_xfer.cs_change = 0;
 	spi_xfer.len = len;
@@ -249,7 +297,12 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	spi_message_init(&m);
 	spi_message_add_tail(&spi_xfer, &m);
 	reinit_completion(&phy->tpm_ready);
-	ret = spi_sync_locked(phy->spi_device, &m);
+	ret = dbg_spi_sync_locked(phy->spi_device, &m);
+	if (ret < 0) {
+		dev_warn(&phy->spi_device->dev,
+			 "DBGDBG Payload transfer"
+			 " (%s, 0x%x, %u) failed\n", tx ? "tx" : "rx", addr, len);
+	}
 	if (rx)
 		memcpy(rx, phy->rx_buf, len);
 
@@ -339,6 +392,7 @@ static int cr50_spi_probe(struct spi_device *dev)
 	struct cr50_spi_phy *phy;
 	int rc;
 
+	dev_err(&dev->dev, "DBGDBG cr50_spi_probe 4.14-gw\n");
 	phy = devm_kzalloc(&dev->dev, sizeof(struct cr50_spi_phy),
 			   GFP_KERNEL);
 	if (!phy)
