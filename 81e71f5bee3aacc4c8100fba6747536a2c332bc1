@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e996a46b_8d3c9421",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1213951
+      },
+      "writtenOn": "2019-05-26T19:14:01Z",
+      "side": 1,
+      "message": "If i use pm_debug_message_on its going to 3rd level of indentation.",
+      "revId": "81e71f5bee3aacc4c8100fba6747536a2c332bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfb5f8c_f0b67e10",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1213951
+      },
+      "writtenOn": "2019-05-26T19:14:01Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "81e71f5bee3aacc4c8100fba6747536a2c332bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
