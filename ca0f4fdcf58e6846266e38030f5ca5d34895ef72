@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a317ec_3838a1d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 139
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-27T07:14:37Z",
+      "side": 1,
+      "message": "Setting this to y indirectly sets CONFIG_USB_F_FS to y too. Can this also be changed to m?",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "ca0f4fdcf58e6846266e38030f5ca5d34895ef72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
