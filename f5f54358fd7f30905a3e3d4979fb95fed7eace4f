@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc01981b_1637347e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-05-28T23:36:13Z",
+      "side": 1,
+      "message": "Why not:\n\n memset(state-\u003esign, 1, CROS_EC_SENSOR_MAX_AXIS);",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 22
+      },
+      "revId": "f5f54358fd7f30905a3e3d4979fb95fed7eace4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
