@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bea9c5da_b670be5e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-05-28T01:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b3b4ec_9b9ceab9",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "6dbe3ea78f3b18fb7c24a0b1d71c2cc2872e2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae452c02_4be3b98b",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 68
@@ -460,6 +484,30 @@
     },
     {
       "key": {
+        "uuid": "ef8beb2f_c7008447",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-05-28T01:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49c594e1_1210b3b5",
+      "range": {
+        "startLine": 1373,
+        "startChar": 2,
+        "endLine": 1374,
+        "endChar": 3
+      },
+      "revId": "6dbe3ea78f3b18fb7c24a0b1d71c2cc2872e2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "336764c8_15ee9247",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 68
@@ -668,6 +716,30 @@
       "revId": "6dbe3ea78f3b18fb7c24a0b1d71c2cc2872e2c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1e3f16_7217b58f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-05-28T01:57:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741051ef_5c561f01",
+      "range": {
+        "startLine": 2489,
+        "startChar": 0,
+        "endLine": 2513,
+        "endChar": 47
+      },
+      "revId": "6dbe3ea78f3b18fb7c24a0b1d71c2cc2872e2c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
