@@ -61,8 +61,7 @@ struct panel_init_cmd {
 	.data = (char[]){__VA_ARGS__} }
 
 static const struct panel_init_cmd boe_hx_init_cmd[] = {
-	_INIT_DCS_CMD(0x10),
-	_INIT_DELAY_CMD(34),
+	_INIT_DELAY_CMD(24),
 	_INIT_DCS_CMD(0xB0, 0x05),
 	_INIT_DCS_CMD(0xB1, 0xE5),
 	_INIT_DCS_CMD(0xB3, 0x52),
@@ -366,11 +365,7 @@ static const struct panel_init_cmd boe_hx_init_cmd[] = {
 	_INIT_DCS_CMD(0xB3, 0x08),
 	_INIT_DCS_CMD(0xB0, 0x04),
 	_INIT_DCS_CMD(0xB8, 0x68),
-	_INIT_DELAY_CMD(10),
-	_INIT_DCS_CMD(0x11),
-	_INIT_DELAY_CMD(120),
-	_INIT_DCS_CMD(0x29),
-	_INIT_DELAY_CMD(20),
+	_INIT_DELAY_CMD(150),
 	{},
 };
 
@@ -423,10 +418,6 @@ static int boe_hx_panel_off(struct boe_hx_panel *boe_hx)
 
 	dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
 
-	ret = mipi_dsi_dcs_set_display_off(dsi);
-	if (ret < 0)
-		return ret;
-
 	ret = mipi_dsi_dcs_enter_sleep_mode(dsi);
 	if (ret < 0)
 		return ret;
@@ -463,12 +454,13 @@ static int boe_hx_panel_unprepare(struct drm_panel *panel)
 	}
 
 	msleep(150);
+	if (boe_hx->enable_gpio)
+		gpiod_set_value(boe_hx->enable_gpio, 0);
+	usleep_range(500, 1000);
 	regulator_disable(boe_hx->avee);
 	regulator_disable(boe_hx->avdd);
 	usleep_range(5000, 7000);
 	regulator_disable(boe_hx->pp1800);
-	if (boe_hx->enable_gpio)
-		gpiod_set_value(boe_hx->enable_gpio, 0);
 
 	boe_hx->prepared = false;
 
