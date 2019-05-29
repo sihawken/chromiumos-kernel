@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62590912_9f14f833",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327759
+      },
+      "writtenOn": "2019-05-29T20:54:00Z",
+      "side": 1,
+      "message": "acpi_s2idle_sync is called during the s2idle_loop, specifically after everything else is done",
+      "parentUuid": "aae072b0_ffcbd92e",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "fbe24144fe3c22affd0c5ecb957e6958a57d064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9531ae2_1f712259",
         "filename": "drivers/acpi/Kconfig",
         "patchSetId": 11
