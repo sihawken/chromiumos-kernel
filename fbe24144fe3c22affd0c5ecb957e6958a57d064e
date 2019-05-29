@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae072b0_ffcbd92e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-05-29T20:11:37Z",
+      "side": 1,
+      "message": "I\u0027m a little confused here. When are these DSM methods supposed to be called - specifically BEFORE S0ix entry or AFTER S0ix exit? The acpi_s2idle_sync() seems to be called at resume time i.e. after S0ix exit?",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "fbe24144fe3c22affd0c5ecb957e6958a57d064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9531ae2_1f712259",
+        "filename": "drivers/acpi/Kconfig",
+        "patchSetId": 11
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-05-29T20:11:37Z",
+      "side": 1,
+      "message": "\"Want to fail or succeed in calling\" DSM funtion? I\u0027m not sure if I understood what that meant. You may need to rephrase this.",
+      "range": {
+        "startLine": 103,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "fbe24144fe3c22affd0c5ecb957e6958a57d064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
