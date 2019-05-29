@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "049b1e9c_572586cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-05-29T21:00:51Z",
+      "side": 1,
+      "message": "\u003e acpi_s2idle_sync is called during the s2idle_loop, specifically after everything else is done\n\nRight, but it is called after s2idle_enter() returns, which means that the system is now resuming from S0ix. This is also evident because dpm_noirq_resume_devices() is being called before acpi_s2idle_sync(). If the DSM methods are supposed to be called before S0ix entry, I think they should be called before s2idle_enter() call?\n\nSo, my question still remains: are these DSM methods supposed to be call before S0ix entry or after S0ix exit?",
+      "parentUuid": "62590912_9f14f833",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "fbe24144fe3c22affd0c5ecb957e6958a57d064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9531ae2_1f712259",
         "filename": "drivers/acpi/Kconfig",
         "patchSetId": 11
