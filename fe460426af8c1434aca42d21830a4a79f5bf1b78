@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53e7024c_e43daf03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-05-29T22:46:23Z",
+      "side": 1,
+      "message": "The performance impact of this CL should be negligible, not worth measuring (if it\u0027s even noticeable).  Maintaining the extra counters takes little space, and the only extra (minimal) computation is when they are added up for /proc/vmstat.\n\nThe testing was done to look at the additional stats reported by this change, not to measure its performance impact.",
+      "parentUuid": "ab93dce1_fd6c9831",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "fe460426af8c1434aca42d21830a4a79f5bf1b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f79c112a_9e09be2c",
         "filename": "mm/memcontrol.c",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "fe460426af8c1434aca42d21830a4a79f5bf1b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e91c6b06_c552464c",
+        "filename": "mm/memcontrol.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5357,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2019-05-29T22:46:23Z",
+      "side": 1,
+      "message": "Ouch, thanks.",
+      "parentUuid": "f79c112a_9e09be2c",
+      "range": {
+        "startLine": 5356,
+        "startChar": 0,
+        "endLine": 5357,
+        "endChar": 55
+      },
+      "revId": "fe460426af8c1434aca42d21830a4a79f5bf1b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
