@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab93dce1_fd6c9831",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2019-05-29T22:17:29Z",
+      "side": 1,
+      "message": "Most of the testing in the bug are about chrome browser performance. Do you have any estimate of how this can affect server workloads?",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "fe460426af8c1434aca42d21830a4a79f5bf1b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79c112a_9e09be2c",
+        "filename": "mm/memcontrol.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5357,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2019-05-29T22:17:29Z",
+      "side": 1,
+      "message": "Looks like we are going to print pgmajfault twice here?",
+      "range": {
+        "startLine": 5356,
+        "startChar": 0,
+        "endLine": 5357,
+        "endChar": 55
+      },
+      "revId": "fe460426af8c1434aca42d21830a4a79f5bf1b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
