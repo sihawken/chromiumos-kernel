@@ -391,9 +391,8 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 
 	switch (f->type) {
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-		/* Change not allowed if any queue is streaming. */
-		if (vb2_is_streaming(&ctx->vq_src)
-		    || vb2_is_streaming(&ctx->vq_dst)) {
+		/* Change not allowed if the CAPTURE queue is streaming. */
+		if (vb2_is_streaming(&ctx->vq_dst)) {
 			ret = -EBUSY;
 			goto out;
 		}
