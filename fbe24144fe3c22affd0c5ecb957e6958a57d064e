@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e21fcc37_9417c6aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1213951
+      },
+      "writtenOn": "2019-05-30T06:09:16Z",
+      "side": 1,
+      "message": "My understanding was that dpm_noirq_resume_devices call is to deal with the spurious wake events which may have come during suspend event.In normal s2idle case resume really don\u0027t happen from there. I will check the flow again by putting some more logs and check if S2idle_enter is the last stage of entering the sleep state.\nAlso the answer for your question is:\nDSM entry method(Function 5) supposed to be call before S0ix entry.",
+      "parentUuid": "049b1e9c_572586cb",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "fbe24144fe3c22affd0c5ecb957e6958a57d064e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9531ae2_1f712259",
         "filename": "drivers/acpi/Kconfig",
         "patchSetId": 11
