@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f90342e1_ed8a99a7",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1309174
+      },
+      "writtenOn": "2019-05-30T08:33:00Z",
+      "side": 1,
+      "message": "Why do you refine the driver name?",
+      "range": {
+        "startLine": 371,
+        "startChar": 1,
+        "endLine": 371,
+        "endChar": 45
+      },
+      "revId": "ed617406a39aeca27f7c9de0fa874ee0a3197d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
