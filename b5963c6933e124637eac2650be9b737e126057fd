@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b08a5c3b_44f117dc",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-05-31T01:35:23Z",
+      "side": 1,
+      "message": "This need to be remove to be consistent with remove id below.",
+      "revId": "b5963c6933e124637eac2650be9b737e126057fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
