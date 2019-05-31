@@ -22,6 +22,8 @@
 #include "mtk-mdp3-regs.h"
 #include "mtk-img-ipi.h"
 
+//#define MTK_DIP_CTX_MODE_DEBUG_BYPASS_JOB_TRIGGER
+
 int mtk_dip_pipe_init(struct mtk_dip_pipe *dip_pipe,
 		      struct mtk_dip_dev *dip_dev,
 		      struct mtk_dip_pipe_desc *setting,
@@ -444,11 +446,17 @@ int mtk_dip_pipe_queue_buffers(struct media_request *req,
 		dip_pipe->desc->name,
 		dip_pipe->desc->id);
 
+#ifdef MTK_DIP_CTX_MODE_DEBUG_BYPASS_JOB_TRIGGER
+	mtk_dip_pipe_job_finish(dip_pipe, pipe_job_info->id,
+				VB2_BUF_STATE_DONE);
+#else
+
+
 	if (mtk_dip_pipe_job_start(dip_pipe, pipe_job_info)) {
 		mutex_unlock(&dip_pipe->lock);
 		goto FAILE_JOB_NOT_TRIGGER;
 	}
-
+#endif
 	mutex_unlock(&dip_pipe->lock);
 
 	return 0;
@@ -608,7 +616,9 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 		int sizeimage;
 
 		if (mfmt_to_fill->pixelformat ==
-			V4L2_PIX_FMT_MTISP_B10) {
+		    V4L2_PIX_FMT_MTISP_B10 ||
+		    mfmt_to_fill->pixelformat ==
+		    V4L2_PIX_FMT_MTISP_B8) {
 			bpl = mtk_dip_pass1_cal_main_stride
 				(mfmt_to_fill->width,
 				 mfmt_to_fill->pixelformat,
@@ -937,6 +947,29 @@ static int is_contig_mp_buffer(struct mtk_dip_dev_buffer *dev_buf)
 		return 1;
 }
 
+#if 1
+static unsigned int get_buffer_usage_from_name(char *buf_name) {
+	if (strcmp(buf_name, "RAW") == 0) {
+		return 0;
+	} else if (strcmp(buf_name, "MDP0") == 0) {
+		return 0;
+	} else if (strcmp(buf_name, "MDP1") == 0) {
+		return 0;
+	} else if (strcmp(buf_name, "IMG2O") == 0) {
+		return 1;
+	} else if (strcmp(buf_name, "IMG3O") == 0) {
+		return 2;
+	} else if (strcmp(buf_name, "VIPI") == 0) {
+		return 1;
+	} else if (strcmp(buf_name, "LCEI") == 0) {
+		return 2;
+	} else {
+		pr_err("gavin::Impossible buffer name !! %s\n", buf_name);
+	}
+	return 0xf;
+}
+#endif
+
 static int fill_ipi_img_param_mp(struct mtk_dip_pipe *dip_pipe,
 				 struct img_image_buffer *b,
 				 struct mtk_dip_dev_buffer *dev_buf,
@@ -1011,7 +1044,12 @@ static int fill_ipi_img_param_mp(struct mtk_dip_pipe *dip_pipe,
 		total_plane_size += b->format.plane_fmt[i].size;
 	}
 
-	b->usage = dev_buf->buffer_usage;
+	b->usage = get_buffer_usage_from_name(buf_name);//get_buffer_usage_from_name(buf_name);//dev_buf->buffer_usage;
+
+	if (b->usage == 0xf) {
+		pr_err("buf usage cannot be 0xf, for %s\n", buf_name);
+		b->usage = dev_buf->buffer_usage;
+       }
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
 		"Contiguous-mp-buf(%s),v4l2-sizeimage(%d),total-plane-size(%d)\n",
@@ -1031,6 +1069,9 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 
 	img->format.width = dev_buf->fmt.fmt.pix_mp.width;
 	img->format.height = dev_buf->fmt.fmt.pix_mp.height;
+
+
+
 
 	if (dev_buf && dev_buf->dev_fmt) {
 		img->format.colorformat =
@@ -1053,7 +1094,8 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 	img->format.plane_fmt[0].size =
 			dev_buf->fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
 
-	if (dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B10) {
+	if (dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B10 ||
+	    dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B8) {
 		bpl = mtk_dip_pass1_cal_main_stride
 			(img->format.width,
 			 dev_buf->fmt.fmt.pix_mp.pixelformat,
@@ -1072,7 +1114,13 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 
 	img->format.plane_fmt[0].stride = bpl;
 	img->iova[0] = dev_buf->isp_daddr;
-	img->usage = dev_buf->buffer_usage;
+	img->usage = get_buffer_usage_from_name(buf_name);//get_buffer_usage_from_name(buf_name);//dev_buf->buffer_usage;
+
+	if (img->usage == 0xf) {
+		pr_err("gavin:: usage cannot be 0xf, for %s\n", buf_name);
+		img->usage = dev_buf->buffer_usage;
+       }
+
 
 	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
 		"size(%d), stride(%d),ycbcr(%d),iova(%p),u(%d)\n",
@@ -1156,6 +1204,7 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	struct platform_device *pdev = dip_pipe->dip_dev->pdev;
 	int ret;
 	int out_img_buf_idx;
+	int in_img_buf_idx;
 	struct img_ipi_frameparam dip_param;
 	struct mtk_dip_dev_buffer *dev_buf_in;
 	struct mtk_dip_dev_buffer *dev_buf_out;
@@ -1191,8 +1240,6 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	memset(&dip_param, 0, sizeof(struct img_ipi_frameparam));
 
 	dip_param.index = pipe_job_info->id;
-	dip_param.num_outputs = pipe_job_info->num_img_capture_bufs;
-	dip_param.num_inputs = pipe_job_info->num_img_output_bufs;
 	dip_param.type = STREAM_ISP_IC;
 
 	/* Tuning buffer */
@@ -1216,13 +1263,18 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	dip_param.tuning_data.iova = 0;
 	}
 
+
+
 	/* Raw-in buffer */
+	in_img_buf_idx = 0;
 	dev_buf_in =
 		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT];
 	if (dev_buf_in) {
-		struct img_input *iin = &dip_param.inputs[0];
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
+
 
 		fill_input_ipi_param(dip_pipe, iin, dev_buf_in, "RAW");
+		in_img_buf_idx++;
 	}
 
 	out_img_buf_idx = 0;
@@ -1248,6 +1300,89 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 				      dev_buf_in, "MDP1");
 		out_img_buf_idx++;
 	}
+
+
+
+	/* IMG2O buffer */
+	dev_buf_out =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE];
+	if (dev_buf_out) {
+		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+
+		pr_err("gavin::start to fill IMG2 ipi param, %d\n", out_img_buf_idx);
+
+
+		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
+				      dev_buf_in,  "IMG2O");
+		out_img_buf_idx++;
+	}
+
+
+
+
+	/* IMG3O buffer */
+	dev_buf_out =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE];
+	if (dev_buf_out) {
+		struct img_output *iout = &dip_param.outputs[out_img_buf_idx];
+
+
+		pr_err("gavin::start to fill IMG3 ipi param, id =%d\n", out_img_buf_idx);
+
+
+		fill_output_ipi_param(dip_pipe, iout, dev_buf_out,
+				      dev_buf_in,  "IMG3O");
+		out_img_buf_idx++;
+	}
+
+
+
+	/* VIPI buffer */
+	dev_buf_in =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_VIPI_OUT];
+	if (dev_buf_in) {
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
+
+		pr_err("gavin::start to fill VIPI ipi param, id =%d\n", in_img_buf_idx);
+
+
+		fill_input_ipi_param(dip_pipe, iin, dev_buf_in, "VIPI");
+		in_img_buf_idx++;
+	}
+
+
+
+	/* LCEI buffer */
+	dev_buf_in =
+		pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_LCEI_OUT];
+	if (dev_buf_in) {
+		struct img_input *iin = &dip_param.inputs[in_img_buf_idx];
+
+		pr_err("gavin::start to fill LCEI ipi param, id=%d\n", in_img_buf_idx);
+
+
+		fill_input_ipi_param(dip_pipe, iin, dev_buf_in, "LCEI");
+		in_img_buf_idx++;
+	}
+
+	dip_param.num_outputs = out_img_buf_idx;
+	dip_param.num_inputs = in_img_buf_idx;
+
+
+			pr_err("gavin::num_outputs=%d, num_inputs=%d\n", out_img_buf_idx, in_img_buf_idx);
+
+
+	dev_dbg(&pdev->dev, "%s:%s: dip frame buf(frame=%d), img-in(%d), img-out(%d):\n",
+		__func__,
+		dip_pipe->desc->name,
+		pipe_job_info->id,
+		dip_param.num_inputs,
+		dip_param.num_outputs);
+
+
+
+		pr_err("gavin::start to trigger mtk_dip_hw_enqueue() \n");
+
 
 	ret = mtk_dip_hw_enqueue(&dip_pipe->dip_dev->dip_hw, &dip_param);
 

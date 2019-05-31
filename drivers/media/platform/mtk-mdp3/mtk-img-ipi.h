@@ -21,7 +21,7 @@
 
 /* ISP-MDP generic input information */
 
-#define IMG_MAX_HW_INPUTS	1
+#define IMG_MAX_HW_INPUTS	3
 
 #define IMG_MAX_HW_OUTPUTS	4
 
