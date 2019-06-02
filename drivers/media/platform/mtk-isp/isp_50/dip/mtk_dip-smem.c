@@ -84,38 +84,18 @@ static int mtk_dip_smem_get_sgtable(struct device *dev,
 				    size_t size, unsigned long attrs)
 {
 	struct mtk_dip_smem_dev *smem_dev = dev_get_drvdata(dev);
-	int n_pages_align;
-	int size_align;
-	int page_start;
-	unsigned long long offset_p;
-
 	phys_addr_t paddr = mtk_dip_smem_iova_to_phys(smem_dev, dma_addr);
+	unsigned long long offset_p = (unsigned long long)paddr -
+				      (unsigned long long)smem_dev->smem_base;
+	int page_start = offset_p >> PAGE_SHIFT;
+	size_t size_align = round_up(size, PAGE_SIZE);
+	int n_pages_align = size_align >> PAGE_SHIFT;
 
-	offset_p = (unsigned long long)paddr -
-		(unsigned long long)smem_dev->smem_base;
-
-	dev_dbg(dev, "%s: dma_addr(%pad), cpu_addr(%p), pa(%pa), size(%d)\n",
-		__func__, &dma_addr, cpu_addr, &paddr, size);
-
-	size_align = round_up(size, PAGE_SIZE);
-	n_pages_align = size_align >> PAGE_SHIFT;
-	page_start = offset_p >> PAGE_SHIFT;
-
-	dev_dbg(dev, "%s: page_start(%d), page pa(%llx), pa(%pa), aligned size(%d)\n",
+	dev_dbg(dev, "%s: d_addr(%pad), v_addr(%p), pa(%pa), s(%zd), p_start(%d), p_pa(%llx), aligned s(%zd), pages(%d)\n",
 		__func__,
-		page_start,
-		page_to_phys(*(smem_dev->smem_pages + page_start)),
-		&paddr,
-		size_align
-		);
-
-	if (!smem_dev) {
-		dev_err(dev, "can't get sgtable from smem_dev\n");
-		return -EINVAL;
-	}
-
-	dev_dbg(dev, "%s: get sgt of the smem: %d pages\n", __func__,
-		n_pages_align);
+		&dma_addr, cpu_addr, &paddr, size,
+		page_start, page_to_phys(*(smem_dev->smem_pages + page_start)),
+		size_align, n_pages_align);
 
 	return sg_alloc_table_from_pages(sgt,
 					 smem_dev->smem_pages + page_start,
