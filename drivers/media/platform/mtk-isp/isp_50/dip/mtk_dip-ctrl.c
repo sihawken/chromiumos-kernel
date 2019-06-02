@@ -16,20 +16,6 @@
 #include <linux/platform_device.h>
 #include "mtk_dip-dev.h"
 
-static void handle_buf_usage_config(struct v4l2_ctrl *ctrl)
-{
-	struct mtk_dip_video_device *node =
-		container_of(ctrl->handler,
-			     struct mtk_dip_video_device, ctrl_handler);
-
-	if (ctrl->val < MTK_DIP_V4l2_BUF_USAGE_DEFAULT ||
-	    ctrl->val >= MTK_DIP_V4l2_BUF_USAGE_NONE) {
-		pr_err("Invalid buffer usage id %d", ctrl->val);
-		return;
-	}
-	node->dev_q.buffer_usage = ctrl->val;
-}
-
 static void handle_buf_rotate_config(struct v4l2_ctrl *ctrl)
 {
 	struct mtk_dip_video_device *node =
@@ -47,9 +33,6 @@ static void handle_buf_rotate_config(struct v4l2_ctrl *ctrl)
 static int mtk_dip_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	switch (ctrl->id) {
-	case V4L2_CID_PRIVATE_SET_BUFFER_USAGE:
-		handle_buf_usage_config(ctrl);
-		break;
 	case V4L2_CID_ROTATE:
 		handle_buf_rotate_config(ctrl);
 		break;
@@ -62,18 +45,6 @@ static int mtk_dip_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 static const struct v4l2_ctrl_ops mtk_dip_video_device_ctrl_ops = {
 	.s_ctrl = mtk_dip_video_device_s_ctrl,
 };
-
-static const struct v4l2_ctrl_config mtk_dip_buf_usage_config = {
-	.ops	= &mtk_dip_video_device_ctrl_ops,
-	.id	= V4L2_CID_PRIVATE_SET_BUFFER_USAGE,
-	.name	= "MTK ISP SET BUFFER USAGE",
-	.type	= V4L2_CTRL_TYPE_INTEGER,
-	.min	= MTK_DIP_V4l2_BUF_USAGE_DEFAULT,
-	.max	= MTK_DIP_V4l2_BUF_USAGE_POSTPROC,
-	.step	= 1,
-	.def	= MTK_DIP_V4l2_BUF_USAGE_DEFAULT,
-	.flags	= V4L2_CTRL_FLAG_SLIDER | V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	};
 
 int mtk_dip_ctrl_init(struct mtk_dip_pipe *dip_pipe)
 {
@@ -101,15 +72,6 @@ int mtk_dip_ctrl_init(struct mtk_dip_pipe *dip_pipe)
 
 	for (i = 0; i < ARRAY_SIZE(img_nodes_to_be_init); i++) {
 		node = &dip_pipe->nodes[img_nodes_to_be_init[i]];
-
-		if (v4l2_ctrl_new_custom(&node->ctrl_handler,
-					 &mtk_dip_buf_usage_config,
-					 NULL) == NULL)
-			dev_err(&dip_pipe->dip_dev->pdev->dev,
-				"Node(%s) create buf_usage_config ctrl failed:(%d)",
-				node->desc->name,
-				node->ctrl_handler.error);
-
 		if (v4l2_ctrl_new_std(&dip_pipe->ctrl_handler,
 				      &mtk_dip_video_device_ctrl_ops,
 			V4L2_CID_ROTATE, 0, 270, 90, 0)	== NULL)

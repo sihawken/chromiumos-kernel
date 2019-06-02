@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 
-ifeq ($(CONFIG_VIDEO_MEDIATEK_ISP_DIP_SUPPORT),y)
+ifeq ($(CONFIG_VIDEO_MEDIATEK_ISP_DIP),y)
 obj-y += dip/
 endif
 

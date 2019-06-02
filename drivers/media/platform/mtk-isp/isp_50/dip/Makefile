@@ -13,20 +13,20 @@
 $(info $(srctree))
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-mdp3
 
-obj-y += mtk_dip-sys.o
+obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP) += mtk_dip-v4l2.o
 
 # To provide alloc context managing memory shared
 # between CPU and ISP coprocessor
 mtk_dip_smem-objs := \
 mtk_dip-smem.o
 
-obj-y += mtk_dip_smem.o
+obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP) += mtk_dip_smem.o
 
 # Utilits to provide frame-based streaming model
 # with v4l2 user interfaces
 mtk_dip_util-objs := \
 mtk_dip-dev.o \
-mtk_dip-v4l2.o \
+mtk_dip-sys.o \
 mtk_dip-ctrl.o \
 
-obj-y += mtk_dip_util.o
+obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP) += mtk_dip_util.o
