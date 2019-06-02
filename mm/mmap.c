@@ -1543,6 +1543,9 @@ unsigned long do_mmap(struct file *file, unsigned long addr,
 			vm_flags |= VM_NORESERVE;
 	}
 
+	if (flags & 0x200000)
+		vm_flags |= 0x1000000000000000LLU;
+
 	addr = mmap_region(file, addr, len, vm_flags, pgoff, uf);
 	if (!IS_ERR_VALUE(addr) &&
 	    ((vm_flags & VM_LOCKED) ||
@@ -1751,6 +1754,9 @@ unsigned long mmap_region(struct file *file, unsigned long addr,
 	vma->vm_flags = vm_flags;
 	vma->vm_page_prot = vm_get_page_prot(vm_flags);
 	vma->vm_pgoff = pgoff;
+
+	if (vm_flags & 0x1000000000000000LLU)
+		vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
 
 	if (file) {
 		if (vm_flags & VM_DENYWRITE) {
