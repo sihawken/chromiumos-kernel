@@ -5,7 +5,7 @@
 #include <linux/jump_label.h>
 #include <linux/workqueue.h>
 
-#if defined(CONFIG_JUMP_LABEL)
+#if defined(CC_HAVE_ASM_GOTO) && defined(CONFIG_JUMP_LABEL)
 struct static_key_deferred {
 	struct static_key key;
 	unsigned long timeout;
@@ -24,6 +24,9 @@ struct static_key_false_deferred {
 	struct delayed_work work;
 };
 
+#endif
+
+#ifdef HAVE_JUMP_LABEL
 #define static_key_slow_dec_deferred(x)					\
 	__static_key_slow_dec_deferred(&(x)->key, &(x)->work, (x)->timeout)
 #define static_branch_slow_dec_deferred(x)				\
@@ -60,7 +63,7 @@ extern void jump_label_update_timeout(struct work_struct *work);
 						   0),			\
 	}
 
-#else	/* !CONFIG_JUMP_LABEL */
+#else	/* !HAVE_JUMP_LABEL */
 struct static_key_deferred {
 	struct static_key  key;
 };
@@ -92,7 +95,7 @@ jump_label_rate_limit(struct static_key_deferred *key,
 {
 	STATIC_KEY_CHECK_USE(key);
 }
-#endif	/* CONFIG_JUMP_LABEL */
+#endif	/* HAVE_JUMP_LABEL */
 
 #define static_branch_deferred_inc(x)	static_branch_inc(&(x)->key)
 
