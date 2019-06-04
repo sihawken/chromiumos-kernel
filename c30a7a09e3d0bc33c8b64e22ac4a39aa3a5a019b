@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aa57443_bc94d643",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-06-04T04:05:00Z",
+      "side": 1,
+      "message": "Use int for length.",
+      "range": {
+        "startLine": 1533,
+        "startChar": 4,
+        "endLine": 1533,
+        "endChar": 15
+      },
+      "revId": "c30a7a09e3d0bc33c8b64e22ac4a39aa3a5a019b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ebd524_2f2163ef",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-06-04T04:05:00Z",
+      "side": 1,
+      "message": "%d",
+      "range": {
+        "startLine": 1541,
+        "startChar": 30,
+        "endLine": 1541,
+        "endChar": 33
+      },
+      "revId": "c30a7a09e3d0bc33c8b64e22ac4a39aa3a5a019b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8c9782_394a93a8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-06-04T04:05:00Z",
+      "side": 1,
+      "message": "I don\u0027t think you should be relying on the -\u003eav and -\u003ebv are continuous in memory. Can you just unroll the loop and use -\u003eav and -\u003ebv separately?",
+      "range": {
+        "startLine": 2310,
+        "startChar": 40,
+        "endLine": 2310,
+        "endChar": 63
+      },
+      "revId": "c30a7a09e3d0bc33c8b64e22ac4a39aa3a5a019b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
