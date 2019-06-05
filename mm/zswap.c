@@ -42,6 +42,11 @@
 #include <linux/writeback.h>
 #include <linux/pagemap.h>
 
+#include <linux/ktime.h>
+#include <linux/jiffies.h>
+#include <linux/timer.h>
+ #include <linux/time.h>
+ 
 /*********************************
 * statistics
 **********************************/
@@ -51,6 +56,8 @@ static u64 zswap_pool_total_size;
 static atomic_t zswap_stored_pages = ATOMIC_INIT(0);
 /* The number of same-value filled pages currently stored in zswap */
 static atomic_t zswap_same_filled_pages = ATOMIC_INIT(0);
+/* Total number of pages successfully to be loaded */
+static atomic_t zswap_store_entry = ATOMIC_INIT(0);
 
 /*
  * The statistics below are not protected from concurrent access for
@@ -73,6 +80,14 @@ static u64 zswap_reject_alloc_fail;
 static u64 zswap_reject_kmemcache_fail;
 /* Duplicate store was encountered (rare) */
 static u64 zswap_duplicate_entry;
+
+/* Total number of pages loaded */
+static u64 zswap_load_entry;
+/* Total number of pages fail to be loaded */
+static u64 zswap_load_failed;
+/* Total number of pages successfully to be loaded */
+static u64 zswap_load_success;
+
 
 /*********************************
 * tunables
@@ -857,6 +872,9 @@ static int zswap_writeback_entry(struct zpool *pool, unsigned long handle)
 	struct crypto_comp *tfm;
 	u8 *src, *dst;
 	unsigned int dlen;
+    ktime_t start, end;
+    s64 actual_time;
+    
 	int ret;
 	struct writeback_control wbc = {
 		.sync_mode = WB_SYNC_NONE,
@@ -894,6 +912,8 @@ static int zswap_writeback_entry(struct zpool *pool, unsigned long handle)
 
 	case ZSWAP_SWAPCACHE_NEW: /* page is locked */
 		/* decompress */
+        start = ktime_get();
+        
 		dlen = PAGE_SIZE;
 		src = (u8 *)zpool_map_handle(entry->pool->zpool, entry->handle,
 				ZPOOL_MM_RO) + sizeof(struct zswap_header);
@@ -909,6 +929,11 @@ static int zswap_writeback_entry(struct zpool *pool, unsigned long handle)
 
 		/* page is up to date */
 		SetPageUptodate(page);
+        
+        /*calculate latency*/
+        end = ktime_get();
+        actual_time = ktime_to_ns(ktime_sub(end, start));
+        pr_info("zswap - decompression time writeback: %lld\n",  (long long)actual_time);
 	}
 
 	/* move it to the tail of the inactive list after end_writeback */
@@ -1001,12 +1026,16 @@ static int zswap_frontswap_store(unsigned type, pgoff_t offset,
 	struct zswap_entry *entry, *dupentry;
 	struct crypto_comp *tfm;
 	int ret;
-	unsigned int hlen, dlen = PAGE_SIZE;
+    unsigned int hlen, dlen = PAGE_SIZE;
 	unsigned long handle, value;
-	char *buf;
+    ktime_t start, end;
+    s64 actual_time;
+    
+    char *buf;
 	u8 *src, *dst;
 	struct zswap_header zhdr = { .swpentry = swp_entry(type, offset) };
-
+    atomic_inc(&zswap_store_entry);
+    
 	/* THP isn't supported */
 	if (PageTransHuge(page)) {
 		ret = -EINVAL;
@@ -1065,14 +1094,22 @@ static int zswap_frontswap_store(unsigned type, pgoff_t offset,
 		goto freepage;
 	}
 
+	
 	/* compress */
+    start = ktime_get();
+    
 	dst = get_cpu_var(zswap_dstmem);
 	tfm = *get_cpu_ptr(entry->pool->tfm);
 	src = kmap_atomic(page);
 	ret = crypto_comp_compress(tfm, src, PAGE_SIZE, dst, &dlen);
 	kunmap_atomic(src);
 	put_cpu_ptr(entry->pool->tfm);
-	if (ret) {
+    
+    end = ktime_get();
+	actual_time = ktime_to_ns(ktime_sub(end, start));
+    pr_info("zswap - compression time: %lld\n",  (long long)actual_time);
+    
+    if (ret) {
 		ret = -EINVAL;
 		goto put_dstmem;
 	}
@@ -1118,7 +1155,6 @@ insert_entry:
 	/* update stats */
 	atomic_inc(&zswap_stored_pages);
 	zswap_update_total_size();
-
 	return 0;
 
 put_dstmem:
@@ -1143,15 +1179,20 @@ static int zswap_frontswap_load(unsigned type, pgoff_t offset,
 	u8 *src, *dst;
 	unsigned int dlen;
 	int ret;
-
+    ktime_t start, end;
+    s64 actual_time;
+  
 	/* find */
 	spin_lock(&tree->lock);
 	entry = zswap_entry_find_get(&tree->rbroot, offset);
+    zswap_load_entry++;
 	if (!entry) {
 		/* entry was written back */
+        zswap_load_failed++;
 		spin_unlock(&tree->lock);
 		return -1;
 	}
+	zswap_load_success++;
 	spin_unlock(&tree->lock);
 
 	if (!entry->length) {
@@ -1161,7 +1202,10 @@ static int zswap_frontswap_load(unsigned type, pgoff_t offset,
 		goto freeentry;
 	}
 
+	
 	/* decompress */
+    start = ktime_get();
+
 	dlen = PAGE_SIZE;
 	src = zpool_map_handle(entry->pool->zpool, entry->handle, ZPOOL_MM_RO);
 	if (zpool_evictable(entry->pool->zpool))
@@ -1172,13 +1216,16 @@ static int zswap_frontswap_load(unsigned type, pgoff_t offset,
 	put_cpu_ptr(entry->pool->tfm);
 	kunmap_atomic(dst);
 	zpool_unmap_handle(entry->pool->zpool, entry->handle);
-	BUG_ON(ret);
-
+    
+    end = ktime_get();
+    actual_time = ktime_to_ns(ktime_sub(end, start));
+    pr_info("zswap - decompression time: %lld\n",  (long long)actual_time);
+    BUG_ON(ret);
+    
 freeentry:
 	spin_lock(&tree->lock);
 	zswap_entry_put(tree, entry);
 	spin_unlock(&tree->lock);
-
 	return 0;
 }
 
@@ -1285,7 +1332,14 @@ static int __init zswap_debugfs_init(void)
 				zswap_debugfs_root, &zswap_stored_pages);
 	debugfs_create_atomic_t("same_filled_pages", 0444,
 				zswap_debugfs_root, &zswap_same_filled_pages);
-
+    debugfs_create_u64("loaded_pages", 0444,
+				zswap_debugfs_root, &zswap_load_entry);
+    debugfs_create_u64("load_miss", 0444,
+                zswap_debugfs_root, &zswap_load_failed);
+    debugfs_create_u64("load_hit", 0444,
+				zswap_debugfs_root, &zswap_load_success);
+    debugfs_create_atomic_t("total_sored_pages", 0444,
+				zswap_debugfs_root, &zswap_store_entry);
 	return 0;
 }
 
