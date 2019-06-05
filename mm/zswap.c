@@ -45,8 +45,7 @@
 #include <linux/ktime.h>
 #include <linux/jiffies.h>
 #include <linux/timer.h>
- #include <linux/time.h>
- 
+#include <linux/time.h>
 /*********************************
 * statistics
 **********************************/
@@ -874,7 +873,6 @@ static int zswap_writeback_entry(struct zpool *pool, unsigned long handle)
 	unsigned int dlen;
     ktime_t start, end;
     s64 actual_time;
-    
 	int ret;
 	struct writeback_control wbc = {
 		.sync_mode = WB_SYNC_NONE,
@@ -913,8 +911,7 @@ static int zswap_writeback_entry(struct zpool *pool, unsigned long handle)
 	case ZSWAP_SWAPCACHE_NEW: /* page is locked */
 		/* decompress */
         start = ktime_get();
-        
-		dlen = PAGE_SIZE;
+        dlen = PAGE_SIZE;
 		src = (u8 *)zpool_map_handle(entry->pool->zpool, entry->handle,
 				ZPOOL_MM_RO) + sizeof(struct zswap_header);
 		dst = kmap_atomic(page);
