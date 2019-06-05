@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0dbe810_378e49c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2019-06-05T20:16:09Z",
+      "side": 1,
+      "message": "The CQ-Depend should be the other direction (re-enabling VCE should depend on this CL). But if you were to rebase the re-enabling CL on top of this there would be no need for any CQ-Depend at all.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "7233b23a11cbe58384b580373ccd0f609c03a3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
