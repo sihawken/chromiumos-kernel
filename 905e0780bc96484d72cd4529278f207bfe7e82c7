@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34be8f05_9fb7301b",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1213951
+      },
+      "writtenOn": "2019-06-05T08:51:53Z",
+      "side": 1,
+      "message": "Calling it here seems to be the proper way. After the swait_event_exclusive the system goes to sleep and any calls after that happens in resume path. But the problem from calling here was in ec i m seeing a storm of s0ix entry logs getting printed. So i need to use a global static flag in sleep.c file to limit 1 call to _DSM entry. AT this stage i m really not sure if that is the proper way of doing it(still debugging)",
+      "revId": "905e0780bc96484d72cd4529278f207bfe7e82c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
