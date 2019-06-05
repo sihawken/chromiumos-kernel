@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9475dad8_a79dd32a",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1304283
+      },
+      "writtenOn": "2019-06-05T21:01:53Z",
+      "side": 1,
+      "message": "I don\u0027t initialize the alloc_devs in this function, but it was being done for alloc_ctxs. Do I need to fix that?",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a73ff7ed_efd6afbf",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1304283
+      },
+      "writtenOn": "2019-06-05T21:01:53Z",
+      "side": 1,
+      "message": "Do I need to add one of the timestamp src flags to this field, or is just this one flag sufficient?",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "818921a3_6c027eaf",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1304283
+      },
+      "writtenOn": "2019-06-05T21:01:53Z",
+      "side": 1,
+      "message": "#define DMA_BIT_MASK(n)\t(((n) \u003d\u003d 64) ? ~0ULL : ((1ULL\u003c\u003c(n))-1))\n\nDMA_BIT_MASK(64) was refusing to compile because 1ULL\u003c\u003c64 is UB, even though that branch of the ternary was never taken when n\u003d64. I just swapped it for what the macro would actually expand to. Is there a better way to do this?",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e1777f_96fe8ee7",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1304283
+      },
+      "writtenOn": "2019-06-05T21:01:53Z",
+      "side": 1,
+      "message": "I\u0027m unsure what to do here since bytesused no longer exists under vb2_buffer and is now only in vb2_plane (which is not a 1:1 mapping as I understand it).",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
