@@ -386,14 +386,7 @@ static int kabylake_dmic_fixup(struct snd_soc_pcm_runtime *rtd,
 	struct snd_interval *channels = hw_param_interval(params,
 				SNDRV_PCM_HW_PARAM_CHANNELS);
 
-	/*
-	 * set BE channel constraint as user FE channels
-	 */
-
-	if (params_channels(params) == 2)
-		channels->min = channels->max = 2;
-	else
-		channels->min = channels->max = 4;
+	channels->min = channels->max = 4;
 
 	return 0;
 }
@@ -423,17 +416,18 @@ static const struct snd_pcm_hw_constraint_list constraints_16000 = {
 	.list  = rates_16000,
 };
 
-static const unsigned int ch_mono[] = {
-	1,
+static const unsigned int ch_stereo[] = {
+	2,
 };
 static const struct snd_pcm_hw_constraint_list constraints_refcap = {
-	.count = ARRAY_SIZE(ch_mono),
-	.list  = ch_mono,
+	.count = ARRAY_SIZE(ch_stereo),
+	.list  = ch_stereo,
+	.mask  = 0,
 };
 
 static int kabylake_refcap_startup(struct snd_pcm_substream *substream)
 {
-	substream->runtime->hw.channels_max = 1;
+	substream->runtime->hw.channels_max = 2;
 	snd_pcm_hw_constraint_list(substream->runtime, 0,
 					SNDRV_PCM_HW_PARAM_CHANNELS,
 					&constraints_refcap);
