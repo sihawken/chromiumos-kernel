@@ -91,6 +91,10 @@
 
 		gpio = <&pio 37 GPIO_ACTIVE_HIGH>;
 	};
+
+	sound: mt8183-mt6358-ts3a227e-max98357a {
+		mediatek,headset-codec = <&ts3a227e>;
+	};
 };
 
 &i2c0 {
@@ -116,6 +120,12 @@
 		pinctrl-0 = <&touch_default>;
 
 		reset-gpios = <&pio 156 1>;
+	};
+};
+
+&i2c5 {
+	ts3a227e: ts3a227e@3b {
+		status = "okay";
 	};
 };
 
