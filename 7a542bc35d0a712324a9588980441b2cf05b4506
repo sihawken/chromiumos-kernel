@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "ef8362c7_49f4f8c6",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-06T04:17:08Z",
+      "side": 1,
+      "message": "If we set vb2_queue::dev when initializing the queue, vb2 would use that as the default for all the alloc_devs[].",
+      "parentUuid": "9475dad8_a79dd32a",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33057172_80ff45ae",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-06T04:17:08Z",
+      "side": 1,
+      "message": "We should set q-\u003edev here to the struct device associated with this device. That would be taken as the default alloc_dev for all planes.",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a73ff7ed_efd6afbf",
         "filename": "drivers/media/pci/go2001/go2001_driver.c",
         "patchSetId": 1
@@ -30,6 +65,58 @@
       "writtenOn": "2019-06-05T21:01:53Z",
       "side": 1,
       "message": "Do I need to add one of the timestamp src flags to this field, or is just this one flag sufficient?",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3d7c13_453326a6",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-06T04:17:08Z",
+      "side": 1,
+      "message": "This one alone is fine.",
+      "parentUuid": "a73ff7ed_efd6afbf",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd29810b_22d24f46",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-06T04:17:08Z",
+      "side": 1,
+      "message": "Would it perhaps be cleaner (less changes needed) if the vb2_v4l2_buffers were called src_v4l2_vb and dst_v4l2_vb and then the vb2_buffers left as src_vb and dst_vb?",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8326efd4_58fa89cf",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-06T04:17:08Z",
+      "side": 1,
+      "message": "We shouldn\u0027t use 64-bit division directly in the kernel, but rather through the do_div() macro. Most userspaces would just set this timestamp to some arbitrary integer (e.g. internal buffer index), so I\u0027d just change it to print the value in ns.",
       "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "38c29a81_a505e61d",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-06T04:17:08Z",
+      "side": 1,
+      "message": "That sounds like a preprocessor bug. I see existing drivers use DMA_BIT_MASK(64) and it should be expected to work. (it\u0027s even mentioned in an example in https://www.kernel.org/doc/Documentation/DMA-API-HOWTO.txt).",
+      "parentUuid": "818921a3_6c027eaf",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41e1777f_96fe8ee7",
         "filename": "drivers/media/pci/go2001/go2001_hw.c",
         "patchSetId": 1
@@ -64,6 +169,24 @@
       "writtenOn": "2019-06-05T21:01:53Z",
       "side": 1,
       "message": "I\u0027m unsure what to do here since bytesused no longer exists under vb2_buffer and is now only in vb2_plane (which is not a 1:1 mapping as I understand it).",
+      "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e296cc_8956ba6b",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-06T04:17:08Z",
+      "side": 1,
+      "message": "Hmm, vb2_set_plane_payload() controls bytesused, so this shouldn\u0027t have been here.",
+      "parentUuid": "41e1777f_96fe8ee7",
       "revId": "7a542bc35d0a712324a9588980441b2cf05b4506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
