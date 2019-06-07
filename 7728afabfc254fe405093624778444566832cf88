@@ -22,6 +22,29 @@
       "revId": "7728afabfc254fe405093624778444566832cf88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f1e8c2_24ab4e60",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1146415
+      },
+      "writtenOn": "2019-06-07T19:01:03Z",
+      "side": 1,
+      "message": "Can we name this to last_resume_result ?",
+      "range": {
+        "startLine": 346,
+        "startChar": 22,
+        "endLine": 346,
+        "endChar": 33
+      },
+      "revId": "7728afabfc254fe405093624778444566832cf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
