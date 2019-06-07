@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92e14694_c8cd8510",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-07T06:50:34Z",
+      "side": 1,
+      "message": "Should this go to the common config and not some particular flavor that would be used by affected boards?",
+      "revId": "edb6b0e021178f5248ab55cfcaca015bc3fbbf09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
