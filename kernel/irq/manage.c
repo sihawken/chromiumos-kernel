@@ -1745,8 +1745,10 @@ int request_threaded_irq(unsigned int irq, irq_handler_t handler,
 	struct irq_desc *desc;
 	int retval;
 
-	if (irq == IRQ_NOTCONNECTED)
+	if (irq == IRQ_NOTCONNECTED) {
+		printk(KERN_EMERG "MICAH return 1\n");
 		return -ENOTCONN;
+	}
 
 	/*
 	 * Sanity-check: shared interrupts must pass in a real dev-ID,
@@ -1759,20 +1761,28 @@ int request_threaded_irq(unsigned int irq, irq_handler_t handler,
 	 */
 	if (((irqflags & IRQF_SHARED) && !dev_id) ||
 	    (!(irqflags & IRQF_SHARED) && (irqflags & IRQF_COND_SUSPEND)) ||
-	    ((irqflags & IRQF_NO_SUSPEND) && (irqflags & IRQF_COND_SUSPEND)))
+	    ((irqflags & IRQF_NO_SUSPEND) && (irqflags & IRQF_COND_SUSPEND))) {
+	    	printk(KERN_EMERG "MICAH return 2\n");
 		return -EINVAL;
+	}
 
 	desc = irq_to_desc(irq);
-	if (!desc)
+	if (!desc) {
+		printk(KERN_EMERG "MICAH return 3\n");
 		return -EINVAL;
+	}
 
 	if (!irq_settings_can_request(desc) ||
-	    WARN_ON(irq_settings_is_per_cpu_devid(desc)))
+	    WARN_ON(irq_settings_is_per_cpu_devid(desc))) {
+	    	printk(KERN_EMERG "MICAH return 4\n");
 		return -EINVAL;
+	}
 
 	if (!handler) {
-		if (!thread_fn)
+		if (!thread_fn) {
+			printk(KERN_EMERG "MICAH return 5\n");
 			return -EINVAL;
+		}
 		handler = irq_default_primary_handler;
 	}
 

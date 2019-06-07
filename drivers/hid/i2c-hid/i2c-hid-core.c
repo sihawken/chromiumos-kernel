@@ -57,14 +57,14 @@
 #define I2C_HID_PWR_SLEEP	0x01
 
 /* debug option */
-static bool debug;
+static bool debug = true;
 module_param(debug, bool, 0444);
 MODULE_PARM_DESC(debug, "print a lot of debug information");
 
 #define i2c_hid_dbg(ihid, fmt, arg...)					  \
 do {									  \
-	if (debug)							  \
-		dev_printk(KERN_DEBUG, &(ihid)->client->dev, fmt, ##arg); \
+	if (true)							  \
+		dev_printk(KERN_EMERG, &(ihid)->client->dev, fmt, ##arg); \
 } while (0)
 
 struct i2c_hid_desc {
@@ -248,8 +248,10 @@ static int __i2c_hid_command(struct i2c_client *client,
 	if (data_len > 0)
 		clear_bit(I2C_HID_READ_PENDING, &ihid->flags);
 
-	if (ret != msg_num)
+	if (ret != msg_num) {
+		printk(KERN_EMERG "DEBUG __i2c_hid_command: %s return 1\n", __func__);
 		return ret < 0 ? ret : -EIO;
+	}
 
 	ret = 0;
 
@@ -257,11 +259,14 @@ static int __i2c_hid_command(struct i2c_client *client,
 		i2c_hid_dbg(ihid, "%s: waiting...\n", __func__);
 		if (!wait_event_timeout(ihid->wait,
 				!test_bit(I2C_HID_RESET_PENDING, &ihid->flags),
-				msecs_to_jiffies(5000)))
+				msecs_to_jiffies(5000))) {
+			printk(KERN_EMERG "DEBUG __i2c_hid_command: %s return 2 (timeout)\n", __func__);
 			ret = -ENODATA;
+		}
 		i2c_hid_dbg(ihid, "%s: finished.\n", __func__);
 	}
 
+	printk(KERN_EMERG "DEBUG __i2c_hid_command: %s return 3\n", __func__);
 	return ret;
 }
 
@@ -390,13 +395,18 @@ static int i2c_hid_set_power(struct i2c_client *client, int power_state)
 	 * The call will get a return value (EREMOTEIO) but device will be
 	 * triggered and activated. After that, it goes like a normal device.
 	 */
-	if (power_state == I2C_HID_PWR_ON &&
-	    ihid->quirks & I2C_HID_QUIRK_SET_PWR_WAKEUP_DEV) {
+	i2c_hid_dbg(ihid, "DEBUG in i2c_hid_set_power\n");
+	//if (power_state == I2C_HID_PWR_ON &&
+	//    ihid->quirks & I2C_HID_QUIRK_SET_PWR_WAKEUP_DEV) {
+	if (true) {
+	    	i2c_hid_dbg(ihid, "DEBUG in i2c_hid_set_power trying to set power\n");
 		ret = i2c_hid_command(client, &hid_set_power_cmd, NULL, 0);
 
 		/* Device was already activated */
-		if (!ret)
+		if (!ret) {
+			i2c_hid_dbg(ihid, "DEBUG in i2c_hid_set_power device was already activated\n");
 			goto set_pwr_exit;
+		}
 	}
 
 	ret = __i2c_hid_command(client, &hid_set_power_cmd, power_state,
@@ -404,7 +414,7 @@ static int i2c_hid_set_power(struct i2c_client *client, int power_state)
 
 	if (ret)
 		dev_err(&client->dev, "failed to change power setting.\n");
-
+i2c_hid_dbg(ihid, "DEBUG in i2c_hid_set_power returning\n");
 set_pwr_exit:
 	return ret;
 }
@@ -424,8 +434,11 @@ static int i2c_hid_hwreset(struct i2c_client *client)
 	mutex_lock(&ihid->reset_lock);
 
 	ret = i2c_hid_set_power(client, I2C_HID_PWR_ON);
-	if (ret)
+	if (ret) {
+		printk(KERN_EMERG "DEBUG i2c_hid_hwreset return 1\n");
 		goto out_unlock;
+	}
+	printk(KERN_EMERG "DEBUG doing \"i2c_hid_set_power(client, I2C_HID_PWR_ON)\" as part of i2c_hid_hwreset was successful\n");
 
 	/*
 	 * The HID over I2C specification states that if a DEVICE needs time
@@ -440,12 +453,14 @@ static int i2c_hid_hwreset(struct i2c_client *client)
 
 	ret = i2c_hid_command(client, &hid_reset_cmd, NULL, 0);
 	if (ret) {
+		printk(KERN_EMERG "DEBUG i2c_hid_hwreset return 2 (failed to reset device)\n");
 		dev_err(&client->dev, "failed to reset device.\n");
 		i2c_hid_set_power(client, I2C_HID_PWR_SLEEP);
 	}
 
 out_unlock:
 	mutex_unlock(&ihid->reset_lock);
+	printk(KERN_EMERG "DEBUG i2c_hid_hwreset return 3\n");
 	return ret;
 }
 
@@ -663,26 +678,30 @@ static int i2c_hid_parse(struct hid_device *hid)
 	unsigned int rsize;
 	char *rdesc;
 	int ret;
-	int tries = 3;
+	//int tries = 3;
 	char *use_override;
 
-	i2c_hid_dbg(ihid, "entering %s\n", __func__);
+	printk(KERN_EMERG "DEBUG!!! entering i2c_hid_parse\n");
+	i2c_hid_dbg(ihid, "DEBUG!!! entering %s\n", __func__);
 
 	rsize = le16_to_cpu(hdesc->wReportDescLength);
 	if (!rsize || rsize > HID_MAX_DESCRIPTOR_SIZE) {
+		printk(KERN_EMERG "DEBUG i2c_hid_parse return 1\n");
 		dbg_hid("weird size of report descriptor (%u)\n", rsize);
 		return -EINVAL;
 	}
-
+/*
 	do {
 		ret = i2c_hid_hwreset(client);
 		if (ret)
 			msleep(1000);
 	} while (tries-- > 0 && ret);
 
-	if (ret)
+	if (ret) {
+		printk(KERN_EMERG "DEBUG i2c_hid_parse return 2\n");
 		return ret;
-
+	}
+*/
 	use_override = i2c_hid_get_dmi_hid_report_desc_override(client->name,
 								&rsize);
 
@@ -693,6 +712,7 @@ static int i2c_hid_parse(struct hid_device *hid)
 		rdesc = kzalloc(rsize, GFP_KERNEL);
 
 		if (!rdesc) {
+			printk(KERN_EMERG "DEBUG i2c_hid_parse return 3\n");
 			dbg_hid("couldn't allocate rdesc memory\n");
 			return -ENOMEM;
 		}
@@ -703,6 +723,7 @@ static int i2c_hid_parse(struct hid_device *hid)
 				      rdesc, rsize);
 		if (ret) {
 			hid_err(hid, "reading report descriptor failed\n");
+			printk(KERN_EMERG "DEBUG i2c_hid_parse return 4\n");
 			kfree(rdesc);
 			return -EIO;
 		}
@@ -715,6 +736,7 @@ static int i2c_hid_parse(struct hid_device *hid)
 		kfree(rdesc);
 
 	if (ret) {
+		printk(KERN_EMERG "DEBUG i2c_hid_parse return 5\n");
 		dbg_hid("parsing report descriptor failed\n");
 		return ret;
 	}
@@ -813,7 +835,7 @@ static int i2c_hid_init_irq(struct i2c_client *client)
 	unsigned long irqflags = 0;
 	int ret;
 
-	dev_dbg(&client->dev, "Requesting IRQ: %d\n", client->irq);
+	dev_warn(&client->dev, "Requesting IRQ: %d\n", client->irq);
 
 	if (!irq_get_trigger_type(client->irq))
 		irqflags = IRQF_TRIGGER_LOW;
@@ -1065,7 +1087,7 @@ static int i2c_hid_probe(struct i2c_client *client,
 	/* Make sure there is something at this address */
 	ret = i2c_smbus_read_byte(client);
 	if (ret < 0) {
-		dev_dbg(&client->dev, "nothing at this address: %d\n", ret);
+		dev_warn(&client->dev, "nothing at this address: %d\n", ret);
 		ret = -ENXIO;
 		goto err_pm;
 	}
@@ -1101,6 +1123,7 @@ static int i2c_hid_probe(struct i2c_client *client,
 	ihid->quirks = i2c_hid_lookup_quirk(hid->vendor, hid->product);
 
 	ret = hid_add_device(hid);
+	printk(KERN_EMERG "DEBUG hid_add_device returned %d\n", ret);
 	if (ret) {
 		if (ret != -ENODEV)
 			hid_err(client, "can't add hid device: %d\n", ret);

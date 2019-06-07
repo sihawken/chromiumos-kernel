@@ -446,6 +446,7 @@ static void __init init_legacy_irqs(void)
 static inline void init_legacy_irqs(void) { }
 #endif
 
+// micah here
 int __init arch_early_irq_init(void)
 {
 	struct fwnode_handle *fn;

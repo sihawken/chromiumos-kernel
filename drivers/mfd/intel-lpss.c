@@ -387,6 +387,8 @@ int intel_lpss_probe(struct device *dev,
 	struct intel_lpss *lpss;
 	int ret;
 
+	printk(KERN_EMERG "MICAH in intel_lpss_probe, info->irq: %d\n", info->irq);
+
 	if (!info || !info->mem || info->irq <= 0)
 		return -EINVAL;
 

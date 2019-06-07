@@ -39,16 +39,20 @@ int idr_alloc_u32(struct idr *idr, void *ptr, u32 *nextid,
 	int base = idr->idr_base;
 	int id = *nextid;
 
-	if (WARN_ON_ONCE(radix_tree_is_internal_node(ptr)))
+	if (WARN_ON_ONCE(radix_tree_is_internal_node(ptr))) {
+		printk(KERN_EMERG "MICAH radix_tree_is_internal_node\n");
 		return -EINVAL;
+	}
 	if (WARN_ON_ONCE(!(idr->idr_rt.gfp_mask & ROOT_IS_IDR)))
 		idr->idr_rt.gfp_mask |= IDR_RT_MARKER;
 
 	id = (id < base) ? 0 : id - base;
 	radix_tree_iter_init(&iter, id);
 	slot = idr_get_free(&idr->idr_rt, &iter, gfp, max - base);
-	if (IS_ERR(slot))
+	if (IS_ERR(slot)) {
+		printk(KERN_EMERG "MICAH IS_ERR(slot)\n");
 		return PTR_ERR(slot);
+	}
 
 	*nextid = iter.index + base;
 	/* there is a memory barrier inside radix_tree_iter_replace() */
@@ -84,8 +88,10 @@ int idr_alloc(struct idr *idr, void *ptr, int start, int end, gfp_t gfp)
 	u32 id = start;
 	int ret;
 
-	if (WARN_ON_ONCE(start < 0))
+	if (WARN_ON_ONCE(start < 0)) {
+		printk(KERN_EMERG "MICAH in idr_alloc. start < 0\n");
 		return -EINVAL;
+	}
 
 	ret = idr_alloc_u32(idr, ptr, &id, end > 0 ? end - 1 : INT_MAX, gfp);
 	if (ret)

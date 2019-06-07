@@ -3153,14 +3153,16 @@ int hid_add_device(struct hid_device *hdev)
 {
 	static atomic_t id = ATOMIC_INIT(0);
 	int ret;
-
+printk(KERN_EMERG "DEBUG in hid_add_device 1\n");
 	if (WARN_ON(hdev->status & HID_STAT_ADDED))
 		return -EBUSY;
+printk(KERN_EMERG "DEBUG in hid_add_device 2\n");
 
 	/* we need to kill them here, otherwise they will stay allocated to
 	 * wait for coming driver */
 	if (hid_ignore(hdev))
 		return -ENODEV;
+printk(KERN_EMERG "DEBUG in hid_add_device 3\n");
 
 	/*
 	 * Check for the mandatory transport channel.
@@ -3169,16 +3171,23 @@ int hid_add_device(struct hid_device *hdev)
 		hid_err(hdev, "transport driver missing .raw_request()\n");
 		return -EINVAL;
 	 }
+printk(KERN_EMERG "DEBUG in hid_add_device 4\n");
 
 	/*
 	 * Read the device report descriptor once and use as template
 	 * for the driver-specific modifications.
 	 */
+	//micah this is the problem, why does the parse function fail
 	ret = hdev->ll_driver->parse(hdev);
-	if (ret)
+	if (ret) {
+		printk(KERN_EMERG "DEBUG returning %d\n", ret);
 		return ret;
-	if (!hdev->dev_rdesc)
+	}
+	if (!hdev->dev_rdesc) {
+		printk(KERN_EMERG "DEBUG in hid_add_device parse failed\n");
 		return -ENODEV;
+	}
+printk(KERN_EMERG "DEBUG in hid_add_device 5\n");
 
 	/*
 	 * Scan generic devices for group information
@@ -3202,11 +3211,13 @@ int hid_add_device(struct hid_device *hdev)
 				hdev->group = HID_GROUP_GENERIC_OVERRIDE;
 		}
 	}
+printk(KERN_EMERG "DEBUG in hid_add_device 6\n");
 
 	/* XXX hack, any other cleaner solution after the driver core
 	 * is converted to allow more than 20 bytes as the device name? */
 	dev_set_name(&hdev->dev, "%04X:%04X:%04X.%04X", hdev->bus,
 		     hdev->vendor, hdev->product, atomic_inc_return(&id));
+printk(KERN_EMERG "DEBUG in hid_add_device 7\n");
 
 	hid_debug_register(hdev, dev_name(&hdev->dev));
 	ret = device_add(&hdev->dev);

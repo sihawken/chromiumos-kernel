@@ -140,7 +140,7 @@ int acpi_bus_get_status(struct acpi_device *device)
 {
 	acpi_status status;
 	unsigned long long sta;
-
+printk(KERN_EMERG "MICAH in acpi_bus_get_status\n");
 	if (acpi_device_always_present(device)) {
 		acpi_set_device_status(device, ACPI_STA_DEFAULT);
 		return 0;
@@ -166,6 +166,7 @@ int acpi_bus_get_status(struct acpi_device *device)
 
 	ACPI_DEBUG_PRINT((ACPI_DB_INFO, "Device [%s] status [%08x]\n",
 			  device->pnp.bus_id, (u32)sta));
+printk(KERN_EMERG "MICAH returning 0 from acpi_bus_get_status\n");
 	return 0;
 }
 EXPORT_SYMBOL(acpi_bus_get_status);

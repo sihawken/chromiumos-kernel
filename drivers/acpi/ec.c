@@ -219,9 +219,9 @@ static int EC_FLAGS_CLEAR_ON_RESUME; /* Needs acpi_ec_clear() on boot/resume */
 #endif
 
 #define ec_log_raw(fmt, ...) \
-	pr_info(fmt "\n", ##__VA_ARGS__)
+	pr_warn(fmt "\n", ##__VA_ARGS__)
 #define ec_dbg_raw(fmt, ...) \
-	pr_debug(fmt "\n", ##__VA_ARGS__)
+	pr_warn(fmt "\n", ##__VA_ARGS__)
 #define ec_log(filter, fmt, ...) \
 	ec_log_raw(filter EC_DBG_SEP fmt EC_DBG_SEP filter, ##__VA_ARGS__)
 #define ec_dbg(filter, fmt, ...) \
@@ -230,13 +230,13 @@ static int EC_FLAGS_CLEAR_ON_RESUME; /* Needs acpi_ec_clear() on boot/resume */
 #define ec_log_drv(fmt, ...) \
 	ec_log(EC_DBG_DRV, fmt, ##__VA_ARGS__)
 #define ec_dbg_drv(fmt, ...) \
-	ec_dbg(EC_DBG_DRV, fmt, ##__VA_ARGS__)
+	ec_log(EC_DBG_DRV, fmt, ##__VA_ARGS__)
 #define ec_dbg_stm(fmt, ...) \
-	ec_dbg(EC_DBG_STM, fmt, ##__VA_ARGS__)
+	ec_log(EC_DBG_DRV, fmt, ##__VA_ARGS__)
 #define ec_dbg_req(fmt, ...) \
-	ec_dbg(EC_DBG_REQ, fmt, ##__VA_ARGS__)
+	ec_log(EC_DBG_DRV, fmt, ##__VA_ARGS__)
 #define ec_dbg_evt(fmt, ...) \
-	ec_dbg(EC_DBG_EVT, fmt, ##__VA_ARGS__)
+	ec_log(EC_DBG_DRV, fmt, ##__VA_ARGS__)
 #define ec_dbg_ref(ec, fmt, ...) \
 	ec_dbg_raw("%lu: " fmt, ec->reference_count, ## __VA_ARGS__)
 

@@ -2153,13 +2153,17 @@ void __rcu **idr_get_free(struct radix_tree_root *root,
 	shift = radix_tree_load_root(root, &child, &maxindex);
 	if (!radix_tree_tagged(root, IDR_FREE))
 		start = max(start, maxindex + 1);
-	if (start > max)
+	if (start > max) {
+		printk(KERN_EMERG "MICAH idr_get_free return 1\n");
 		return ERR_PTR(-ENOSPC);
+	}
 
 	if (start > maxindex) {
 		int error = radix_tree_extend(root, gfp, start, shift);
-		if (error < 0)
+		if (error < 0) {
+			printk(KERN_EMERG "MICAH idr_get_free return 2\n");
 			return ERR_PTR(error);
+		}
 		shift = error;
 		child = rcu_dereference_raw(root->rnode);
 	}
@@ -2170,8 +2174,10 @@ void __rcu **idr_get_free(struct radix_tree_root *root,
 			/* Have to add a child node.  */
 			child = radix_tree_node_alloc(gfp, node, root, shift,
 							offset, 0, 0);
-			if (!child)
+			if (!child) {
+				printk(KERN_EMERG "MICAH idr_get_free return 3\n");
 				return ERR_PTR(-ENOMEM);
+			}
 			all_tag_set(child, IDR_FREE);
 			rcu_assign_pointer(*slot, node_to_entry(child));
 			if (node)
@@ -2185,8 +2191,10 @@ void __rcu **idr_get_free(struct radix_tree_root *root,
 			offset = radix_tree_find_next_bit(node, IDR_FREE,
 							offset + 1);
 			start = next_index(start, node, offset);
-			if (start > max)
+			if (start > max) {
+				printk(KERN_EMERG "MICAH idr_get_free return 4\n");
 				return ERR_PTR(-ENOSPC);
+			}
 			while (offset == RADIX_TREE_MAP_SIZE) {
 				offset = node->offset + 1;
 				node = node->parent;
@@ -2208,6 +2216,7 @@ void __rcu **idr_get_free(struct radix_tree_root *root,
 	__set_iter_shift(iter, shift);
 	set_iter_tags(iter, node, offset, IDR_FREE);
 
+	//printk(KERN_EMERG "MICAH idr_get_free return 5\n");
 	return slot;
 }
 

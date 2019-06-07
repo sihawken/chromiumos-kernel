@@ -1932,6 +1932,10 @@ static void acpi_bus_attach(struct acpi_device *device)
 	acpi_handle ejd;
 	int ret;
 
+	printk(KERN_EMERG "MICAH in acpi_bus_attach for device: %p\n", device);
+	if (device && device->driver)
+		printk(KERN_EMERG "MICAH in acpi_bus_attach for device: %p\n", device);
+
 	if (ACPI_SUCCESS(acpi_bus_get_ejd(device->handle, &ejd)))
 		register_dock_dependent_device(device, ejd);
 

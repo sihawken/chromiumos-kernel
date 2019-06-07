@@ -233,6 +233,7 @@ void mp_save_irq(struct mpc_intsrc *m)
 static void alloc_ioapic_saved_registers(int idx)
 {
 	size_t size;
+	printk(KERN_EMERG "MICAH in alloc_ioapic_saved_registers\n");
 
 	if (ioapics[idx].saved_registers)
 		return;
@@ -249,6 +250,7 @@ static void free_ioapic_saved_registers(int idx)
 	ioapics[idx].saved_registers = NULL;
 }
 
+// micah here
 int __init arch_early_ioapic_init(void)
 {
 	int i;
@@ -1207,14 +1209,23 @@ static void __init setup_IO_APIC_irqs(void)
 	unsigned int ioapic, pin;
 	int idx;
 
+	printk(KERN_EMERG "MICAH MICAH in setup_IO_APIC_irqs. ioapics[0].nr_registers: %d\n", ioapics[0].nr_registers); 
+
 	apic_printk(APIC_VERBOSE, KERN_DEBUG "init IO_APIC IRQs\n");
 
+	/* micah the fact that this foreach loop only goes up to 23 is the problem.
+	 * need to figure out how to reserve 120 (or at least 51) slots in the
+	 * apic table. is this built by the firmware?
+	 */
 	for_each_ioapic_pin(ioapic, pin) {
 		idx = find_irq_entry(ioapic, pin, mp_INT);
 		if (idx < 0)
+			printk(KERN_EMERG "MICAH MICAH pin %d not connected\n", pin);
+			/*
 			apic_printk(APIC_VERBOSE,
 				    KERN_DEBUG " apic %d pin %d not connected\n",
 				    mpc_ioapic_id(ioapic), pin);
+			*/
 		else
 			pin_2_irq(idx, ioapic, pin,
 				  ioapic ? 0 : IOAPIC_MAP_ALLOC);
@@ -2333,6 +2344,7 @@ static int io_apic_get_redir_entries(int ioapic)
 	 * supported, which is one less than the total number of redir
 	 * entries.
 	 */
+	printk(KERN_EMERG "MICAH returning %d from io_apic_get_redir_entries\n", reg_01.bits.entries + 1);
 	return reg_01.bits.entries + 1;
 }
 
@@ -2656,18 +2668,22 @@ void __init ioapic_insert_resources(void)
 int mp_find_ioapic(u32 gsi)
 {
 	int i;
-
-	if (nr_ioapics == 0)
+printk(KERN_EMERG "MICAH in mp_find_ioapic\n");
+	if (nr_ioapics == 0) {
+		printk(KERN_EMERG "MICAH no_ioapcis == 0\n");
 		return -1;
+	}
 
 	/* Find the IOAPIC that manages this GSI. */
-	for_each_ioapic(i) {
+	for_each_ioapic(i) {	
 		struct mp_ioapic_gsi *gsi_cfg = mp_ioapic_gsi_routing(i);
+printk(KERN_EMERG "MICAH looking at ioapic: %d gsi_cfg->gsi_base: %u gsi_cfg->gsi_end: %u\n", i, gsi_cfg->gsi_base, gsi_cfg->gsi_end);
 		if (gsi >= gsi_cfg->gsi_base && gsi <= gsi_cfg->gsi_end)
 			return i;
 	}
 
 	printk(KERN_ERR "ERROR: Unable to locate IOAPIC for GSI %d\n", gsi);
+	dump_stack();
 	return -1;
 }
 

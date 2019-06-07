@@ -267,6 +267,8 @@ static struct kobj_type irq_kobj_type = {
 
 static void irq_sysfs_add(int irq, struct irq_desc *desc)
 {
+	printk(KERN_EMERG "MICAH in irq_sysfs_add\n");
+
 	if (irq_kobj_base) {
 		/*
 		 * Continue even in case of failure as this is nothing
@@ -282,6 +284,8 @@ static int __init irq_sysfs_init(void)
 	struct irq_desc *desc;
 	int irq;
 
+	printk(KERN_EMERG "MICAH in irq_sysfs_init\n");
+
 	/* Prevent concurrent irq alloc/free */
 	irq_lock_sparse();
 
@@ -292,8 +296,10 @@ static int __init irq_sysfs_init(void)
 	}
 
 	/* Add the already allocated interrupts */
-	for_each_irq_desc(irq, desc)
+	for_each_irq_desc(irq, desc) {
+		printk(KERN_EMERG "MICAH irq_sysfs_add %d\n", irq);
 		irq_sysfs_add(irq, desc);
+	}
 	irq_unlock_sparse();
 
 	return 0;
@@ -314,11 +320,13 @@ static RADIX_TREE(irq_desc_tree, GFP_KERNEL);
 
 static void irq_insert_desc(unsigned int irq, struct irq_desc *desc)
 {
+	printk(KERN_EMERG "MICAH! irq_insert_desc %u\n", irq);
 	radix_tree_insert(&irq_desc_tree, irq, desc);
 }
 
 struct irq_desc *irq_to_desc(unsigned int irq)
 {
+	//micah this is the one thats called
 	return radix_tree_lookup(&irq_desc_tree, irq);
 }
 EXPORT_SYMBOL(irq_to_desc);
@@ -479,6 +487,7 @@ static int irq_expand_nr_irqs(unsigned int nr)
 	return 0;
 }
 
+// micah here
 int __init early_irq_init(void)
 {
 	int i, initcnt, node = first_online_node;
@@ -686,6 +695,7 @@ EXPORT_SYMBOL_GPL(irq_free_descs);
  *
  * Returns the first irq number or error code
  */
+// MICAH THIS IS THE IMPORTANT SPOT
 int __ref
 __irq_alloc_descs(int irq, unsigned int from, unsigned int cnt, int node,
 		  struct module *owner, const struct cpumask *affinity)

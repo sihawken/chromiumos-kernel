@@ -33,7 +33,7 @@
  * apic_verbosity is defined in apic.c
  */
 #define apic_printk(v, s, a...) do {       \
-		if ((v) <= apic_verbosity) \
+		if (true) \
 			printk(s, ##a);    \
 	} while (0)
 
