@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e4e612_7134cebd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2019-06-10T10:56:56Z",
+      "side": 1,
+      "message": "Hi Vani,\n  As ODM is running my test script, referring to this CL, might need your update one more bug id b:120103014.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "ea5d5aa3b82ed08df834d3faae9b70807feea6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
