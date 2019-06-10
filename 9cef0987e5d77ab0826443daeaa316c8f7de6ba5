@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aedb5e5_1941c5f1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-06-10T10:16:46Z",
+      "side": 1,
+      "message": "module_i2c_driver(it6505_i2c_driver);",
+      "range": {
+        "startLine": 2595,
+        "startChar": 0,
+        "endLine": 2608,
+        "endChar": 25
+      },
+      "revId": "9cef0987e5d77ab0826443daeaa316c8f7de6ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
