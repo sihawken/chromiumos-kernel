@@ -34,6 +34,24 @@
       "revId": "edb6b0e021178f5248ab55cfcaca015bc3fbbf09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5698fd24_78b14ae9",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-06-10T05:35:56Z",
+      "side": 1,
+      "message": "I think it depends on what config flavor the boards would use on 4.19. We only had Broadwell on 3.14, so there wasn\u0027t any need for specific x86 flavors. I\u0027ll leave the decision to the kernel team.",
+      "parentUuid": "d0afeaef_d7b36b2e",
+      "revId": "edb6b0e021178f5248ab55cfcaca015bc3fbbf09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
