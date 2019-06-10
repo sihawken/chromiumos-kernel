@@ -748,6 +748,8 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	struct cros_ec_spi *ec_spi;
 	int err;
 
+printk("EVAN SWATS YOU DOWN\n");
+return -ENOSYS;
 	spi->bits_per_word = 8;
 	spi->mode = SPI_MODE_0;
 	spi->rt = true;
