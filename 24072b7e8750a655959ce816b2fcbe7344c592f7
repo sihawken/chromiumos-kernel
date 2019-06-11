@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dff2fd48_08dfedf8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-11T08:21:14Z",
+      "side": 1,
+      "message": "I\u0027d just use a toplevel \u0026sound { handle instead.\n\nBut maybe \"sound\" is not a great label, and should be something clearer.",
+      "revId": "24072b7e8750a655959ce816b2fcbe7344c592f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94fe8b4f_26f0b3ed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-06-11T08:21:14Z",
+      "side": 1,
+      "message": "\u0026ts3a227e \u003d\u003e status \u003d \"okay\"",
+      "revId": "24072b7e8750a655959ce816b2fcbe7344c592f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
