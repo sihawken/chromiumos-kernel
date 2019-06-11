@@ -1155,6 +1155,12 @@ int skl_delete_pipe(struct skl_sst *ctx, struct skl_pipe *pipe)
 
 		pipe->state = SKL_PIPE_PAUSED;
 	}
+	if((pipe->state == SKL_PIPE_STARTED) && (4 == pipe->ppl_id)){
+		printk(KERN_ERR "vani:force stop_pcm_trigger:%d\n",pipe->ppl_id);
+                ret = skl_stop_pipe(ctx, pipe);
+                if (ret < 0)
+                        return ret;
+	}
 
 	/* If pipe was not created in FW, do not try to delete it */
 	if (pipe->state < SKL_PIPE_CREATED)
