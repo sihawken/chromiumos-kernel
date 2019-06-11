@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71ced368_75bdd4c8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-06-11T09:16:02Z",
+      "side": 1,
+      "message": "Have browsed the upstreamed DTS.\n\nIt seems people tend to use short name \"sound\" to represent a sound card.",
+      "parentUuid": "dff2fd48_08dfedf8",
+      "revId": "24072b7e8750a655959ce816b2fcbe7344c592f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94fe8b4f_26f0b3ed",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "24072b7e8750a655959ce816b2fcbe7344c592f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d4d249_bb85e9d7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-06-11T09:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94fe8b4f_26f0b3ed",
+      "revId": "24072b7e8750a655959ce816b2fcbe7344c592f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
