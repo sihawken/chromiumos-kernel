@@ -22,6 +22,30 @@
       "revId": "ed617406a39aeca27f7c9de0fa874ee0a3197d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57dcc41_121262fb",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2019-06-12T05:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f90342e1_ed8a99a7",
+      "range": {
+        "startLine": 371,
+        "startChar": 1,
+        "endLine": 371,
+        "endChar": 45
+      },
+      "revId": "ed617406a39aeca27f7c9de0fa874ee0a3197d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
