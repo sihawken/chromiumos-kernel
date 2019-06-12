@@ -205,6 +205,7 @@ struct ath10k_sdio {
 	struct ath10k_sdio_bus_request bus_req[ATH10K_SDIO_BUS_REQUEST_MAX_NUM];
 	/* free list of bus requests */
 	struct list_head bus_req_freeq;
+	u32 bus_req_freeq_count;
 
 	/* protects access to bus_req_freeq */
 	spinlock_t lock;
@@ -213,6 +214,7 @@ struct ath10k_sdio {
 	struct ath10k_sdio_rx_request rx_req[ATH10K_SDIO_RX_REQUEST_MAX_NUM];
 	/* free list of rx requests */
 	struct list_head rx_req_freeq;
+	u32 rx_req_freeq_count;
 	/* protects access to rx_req_freeq */
 	spinlock_t rx_lock;
 

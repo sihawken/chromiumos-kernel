@@ -445,6 +445,7 @@ static struct ath10k_sdio_rx_request
 	rx_req = list_first_entry(&ar_sdio->rx_req_freeq,
 				   struct ath10k_sdio_rx_request, list);
 	list_del(&rx_req->list);
+	ar_sdio->rx_req_freeq_count--;
 
 out:
 	spin_unlock_bh(&ar_sdio->rx_lock);
@@ -457,6 +458,7 @@ static void ath10k_sdio_free_rx_req(struct ath10k *ar,
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
 
 	memset(rx_req, 0, sizeof(*rx_req));
+	ar_sdio->rx_req_freeq_count++;
 
 	spin_lock_bh(&ar_sdio->rx_lock);
 	list_add_tail(&rx_req->list, &ar_sdio->rx_req_freeq);
@@ -1370,13 +1372,14 @@ static struct ath10k_sdio_bus_request
 
 	if (list_empty(&ar_sdio->bus_req_freeq)) {
 		bus_req = NULL;
+		ath10k_dbg(ar, ATH10K_DBG_SDIO, "bus req alloc fail\n");
 		goto out;
 	}
 
 	bus_req = list_first_entry(&ar_sdio->bus_req_freeq,
 				   struct ath10k_sdio_bus_request, list);
 	list_del(&bus_req->list);
-
+	ar_sdio->bus_req_freeq_count--;
 out:
 	spin_unlock_bh(&ar_sdio->lock);
 	return bus_req;
@@ -1388,7 +1391,7 @@ static void ath10k_sdio_free_bus_req(struct ath10k *ar,
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
 
 	memset(bus_req, 0, sizeof(*bus_req));
-
+	ar_sdio->bus_req_freeq_count++;
 	spin_lock_bh(&ar_sdio->lock);
 	list_add_tail(&bus_req->list, &ar_sdio->bus_req_freeq);
 	spin_unlock_bh(&ar_sdio->lock);
