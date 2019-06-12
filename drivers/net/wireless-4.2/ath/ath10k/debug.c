@@ -3324,13 +3324,11 @@ int ath10k_debug_create(struct ath10k *ar)
 	INIT_LIST_HEAD(&ar->debug.fw_stats.peers);
 	INIT_LIST_HEAD(&ar->debug.fw_stats.peers_extd);
 
-	tx_delay_stats_size = sizeof(struct ath10k_tx_delay_stats) *
-				     IEEE80211_NUM_ACS;
+	tx_delay_stats_size = sizeof(struct ath10k_tx_delay_stats) * 8;
 	pbuf = kzalloc(tx_delay_stats_size, GFP_KERNEL);
 	if (!pbuf)
 		return -ENOMEM;
-
-	for (i = 0; i < IEEE80211_NUM_ACS; i++) {
+	for (i = 0; i < 8; i++) {
 		ar->debug.tx_delay_stats[i] = pbuf;
 		pbuf++;
 	}
@@ -3360,10 +3358,10 @@ static ssize_t ath10k_tx_delay_stats_dump(struct file *file,
 	unsigned int len = 0, buf_len = 4096;
 	ssize_t ret_cnt;
 	struct ath10k_tx_delay_stats *stats;
-	u32 ac, bin, total, counter, target, index;
+	u32 up, bin, total, counter, target, index;
 	u32 percentile[] = {5, 10, 25, 50, 75, 90, 95, 99};
-
-	char *ac_names[IEEE80211_NUM_ACS] = {"VO", "VI", "BE", "BK"};
+	char *up_names[8] = {"UP0_BE", "UP1_BK",  "UP2_BK+", "UP3_BE+",
+			     "UP4_VI", "UP5_VI+", "UP6_VO",  "UP7_V0+"};
 
 	buf = kzalloc(buf_len, GFP_KERNEL);
 	if (!buf)
@@ -3373,18 +3371,20 @@ static ssize_t ath10k_tx_delay_stats_dump(struct file *file,
 			 "Frames pending in driver: %d, max: %d,\n",
 			 ar->htt.num_pending_tx, ar->atf_max_num_pending_tx);
 
-	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
-		stats =  ar->debug.tx_delay_stats[ac];
+	for (up = 0; up < 8; up++) {
+		stats = ar->debug.tx_delay_stats[up];
 		total = 0;
 		for (bin = 0; bin <= ATH10K_DELAY_STATS_MAX_BIN; bin++)
 			total += stats->counts[bin];
 
-		/* Skip AC that has no activity to make output more concise. */
+		/* Skip User Priority that has no activity to make output more
+		 * concise.
+		 */
 		if (total == 0)
 			continue;
 		len += scnprintf(buf + len, buf_len - len,
-				 "TX latency stats for AC[%s]: %d frames\n",
-				 ac_names[ac], total);
+				 "TX latency stats for %s: %d frames\n",
+				 up_names[up], total);
 		for (counter = 0, bin = 0, index = 0;
 		     index < ARRAY_SIZE(percentile); index++) {
 			target = total * percentile[index] / 100;
@@ -3418,7 +3418,7 @@ static ssize_t ath10k_tx_delay_stats_clear(struct file *file,
 		return -EINVAL;
 
 	memset(ar->debug.tx_delay_stats[0], 0,
-	       sizeof(struct ath10k_tx_delay_stats) * IEEE80211_NUM_ACS);
+	       sizeof(struct ath10k_tx_delay_stats) * 8);
 	ar->atf_max_num_pending_tx = 0;
 	return count;
 }
@@ -3491,7 +3491,8 @@ void ath10k_txdelay_debugfs_register(struct ath10k *ar)
 {
 	struct dentry *tx_delay_histo_dir;
 	int i;
-	char *ac[IEEE80211_NUM_ACS] = {"AC_VO", "AC_VI", "AC_BE", "AC_BK"};
+	char *up[8] = {"UP0_BE", "UP1_BK",  "UP2_BK+", "UP3_BE+",
+		       "UP4_VI", "UP5_VI+", "UP6_VO",  "UP7_VO+"};
 
 	tx_delay_histo_dir = debugfs_create_dir("tx_delay_histogram",
 						ar->debug.debugfs_phy);
@@ -3500,8 +3501,8 @@ void ath10k_txdelay_debugfs_register(struct ath10k *ar)
 			"tx_delay_stats");
 		return;
 	}
-	for (i = 0; i < IEEE80211_NUM_ACS; i++) {
-		debugfs_create_file(ac[i], S_IRUGO | S_IWUSR,
+	for (i = 0; i < 8; i++) {
+		debugfs_create_file(up[i], S_IRUGO | S_IWUSR,
 				    tx_delay_histo_dir,
 				    ar->debug.tx_delay_stats[i],
 				    &fops_tx_delay_histo);
