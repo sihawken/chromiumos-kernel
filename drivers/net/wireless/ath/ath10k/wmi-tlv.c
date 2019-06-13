@@ -1518,6 +1518,8 @@ ath10k_wmi_tlv_op_gen_pdev_set_param(struct ath10k *ar, u32 param_id,
 	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi tlv pdev set param\n");
 	return skb;
 }
+extern unsigned int msdu_count_fw;
+extern unsigned int peer_count_fw;
 
 static struct sk_buff *ath10k_wmi_tlv_op_gen_init(struct ath10k *ar)
 {
@@ -1609,7 +1611,7 @@ static struct sk_buff *ath10k_wmi_tlv_op_gen_init(struct ath10k *ar)
 	cfg->rx_skip_defrag_timeout_dup_detection_check = __cpu_to_le32(0);
 	cfg->vow_config = __cpu_to_le32(0);
 	cfg->gtk_offload_max_vdev = __cpu_to_le32(2);
-	cfg->num_msdu_desc = __cpu_to_le32(ar->htt.max_num_pending_tx);
+	cfg->num_msdu_desc = msdu_count_fw;
 	cfg->max_frag_entries = __cpu_to_le32(2);
 	cfg->num_tdls_vdevs = __cpu_to_le32(TARGET_TLV_NUM_TDLS_VDEVS);
 	cfg->num_tdls_conn_table_entries = __cpu_to_le32(0x20);
@@ -1628,7 +1630,7 @@ static struct sk_buff *ath10k_wmi_tlv_op_gen_init(struct ath10k *ar)
 
 	ath10k_wmi_put_host_mem_chunks(ar, chunks);
 
-	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi tlv init\n");
+	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi tlv init peer :%d\n", cfg->num_peers);
 	return skb;
 }
 

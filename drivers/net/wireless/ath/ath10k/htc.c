@@ -18,6 +18,9 @@
 #include "core.h"
 #include "hif.h"
 #include "debug.h"
+#include <linux/sched.h>
+#include <linux/kthread.h>
+
 
 /********/
 /* Send */
@@ -62,10 +65,12 @@ void ath10k_htc_notify_tx_completion(struct ath10k_htc_ep *ep,
 				     struct sk_buff *skb)
 {
 	struct ath10k *ar = ep->htc->ar;
+	struct ath10k_htc_hdr *hdr;
 
 	ath10k_dbg(ar, ATH10K_DBG_HTC, "%s: ep %d skb %pK\n", __func__,
 		   ep->eid, skb);
 
+	hdr = (struct ath10k_htc_hdr *)skb->data;
 	ath10k_htc_restore_tx_skb(ep->htc, skb);
 
 	if (!ep->ep_ops.ep_tx_complete) {
@@ -74,9 +79,18 @@ void ath10k_htc_notify_tx_completion(struct ath10k_htc_ep *ep,
 		return;
 	}
 
+	if (hdr->flags & ATH10K_HTC_FLAG_SEND_BUNDLE) {
+		dev_kfree_skb_any(skb);
+		return;
+	}
+
 	ep->ep_ops.ep_tx_complete(ep->htc->ar, skb);
 }
 EXPORT_SYMBOL(ath10k_htc_notify_tx_completion);
+unsigned int req_credit = 0;
+module_param_named(req_credit, req_credit, uint, 0644);
+unsigned int htc_credit = 0;
+module_param_named(htc_credit, htc_credit, uint, 0644);
 
 static void ath10k_htc_prepare_tx_skb(struct ath10k_htc_ep *ep,
 				      struct sk_buff *skb)
@@ -88,12 +102,70 @@ static void ath10k_htc_prepare_tx_skb(struct ath10k_htc_ep *ep,
 	hdr->eid = ep->eid;
 	hdr->len = __cpu_to_le16(skb->len - sizeof(*hdr));
 	hdr->flags = 0;
-	if (ep->tx_credit_flow_enabled)
+	if (ep->tx_credit_flow_enabled &&
+		(ep->htc->ar->htt.eid != ep->eid || req_credit ||
+		(htc_credit == 1 && ep->htc->ar->htt.eid == ep->eid &&
+		ep->tx_credits < ep->max_ep_message_len / ep->tx_credit_size))) {
 		hdr->flags |= ATH10K_HTC_FLAG_NEED_CREDIT_UPDATE;
+		ath10k_dbg(ep->htc->ar, ATH10K_DBG_HTC,
+			   "htc ep %d need credit maxlen:%d (total %d)\n",
+			   ep->eid, ep->max_ep_message_len, ep->tx_credits);
+	}
 
 	spin_lock_bh(&ep->htc->tx_lock);
 	hdr->seq_no = ep->seq_no++;
 	spin_unlock_bh(&ep->htc->tx_lock);
+}
+
+static int ath10k_htc_consume_credit(struct ath10k_htc_ep *ep, unsigned int len, bool consume)
+{
+	int credits;
+	struct ath10k_htc *htc = ep->htc;
+	struct ath10k *ar = htc->ar;
+	enum ath10k_htc_ep_id eid = ep->eid;
+
+	if (ep->tx_credit_flow_enabled) {
+		credits = DIV_ROUND_UP(len, ep->tx_credit_size);
+		spin_lock_bh(&htc->tx_lock);
+
+		if (ep->tx_credits < credits) {
+			ath10k_dbg(ar, ATH10K_DBG_HTC,
+				   "htc insufficient credits ep %d required %d available %d consume %d\n",
+				   eid, credits, ep->tx_credits, consume);
+			spin_unlock_bh(&htc->tx_lock);
+			return -EAGAIN;
+		}
+		if (consume) {
+			ep->tx_credits -= credits;
+			ath10k_dbg(ar, ATH10K_DBG_HTC,
+				   "htc ep %d consumed %d credits (total %d)\n",
+				   eid, credits, ep->tx_credits);
+		}
+		spin_unlock_bh(&htc->tx_lock);
+	}
+
+	return 0;
+}
+
+static void ath10k_htc_release_credit(struct ath10k_htc_ep *ep, unsigned int len)
+{
+	int credits;
+	struct ath10k_htc *htc = ep->htc;
+	struct ath10k *ar = htc->ar;
+	enum ath10k_htc_ep_id eid = ep->eid;
+
+	if (ep->tx_credit_flow_enabled) {
+		credits = DIV_ROUND_UP(len, ep->tx_credit_size);
+		spin_lock_bh(&htc->tx_lock);
+		ep->tx_credits += credits;
+		ath10k_dbg(ar, ATH10K_DBG_HTC,
+			   "htc ep %d reverted %d credits back (total %d)\n",
+			   eid, credits, ep->tx_credits);
+		spin_unlock_bh(&htc->tx_lock);
+
+		if (ep->ep_ops.ep_tx_credits)
+			ep->ep_ops.ep_tx_credits(htc->ar);
+	}
 }
 
 int ath10k_htc_send(struct ath10k_htc *htc,
@@ -105,8 +177,8 @@ int ath10k_htc_send(struct ath10k_htc *htc,
 	struct ath10k_skb_cb *skb_cb = ATH10K_SKB_CB(skb);
 	struct ath10k_hif_sg_item sg_item;
 	struct device *dev = htc->ar->dev;
-	int credits = 0;
 	int ret;
+	unsigned int skb_len;
 
 	if (htc->ar->state == ATH10K_STATE_WEDGED)
 		return -ECOMM;
@@ -118,23 +190,10 @@ int ath10k_htc_send(struct ath10k_htc *htc,
 
 	skb_push(skb, sizeof(struct ath10k_htc_hdr));
 
-	if (ep->tx_credit_flow_enabled) {
-		credits = DIV_ROUND_UP(skb->len, htc->target_credit_size);
-		spin_lock_bh(&htc->tx_lock);
-		if (ep->tx_credits < credits) {
-			ath10k_dbg(ar, ATH10K_DBG_HTC,
-				   "htc insufficient credits ep %d required %d available %d\n",
-				   eid, credits, ep->tx_credits);
-			spin_unlock_bh(&htc->tx_lock);
-			ret = -EAGAIN;
-			goto err_pull;
-		}
-		ep->tx_credits -= credits;
-		ath10k_dbg(ar, ATH10K_DBG_HTC,
-			   "htc ep %d consumed %d credits (total %d)\n",
-			   eid, credits, ep->tx_credits);
-		spin_unlock_bh(&htc->tx_lock);
-	}
+	skb_len = skb->len;
+	ret = ath10k_htc_consume_credit(ep, skb_len, true);
+	if (ret)
+		goto err_pull;
 
 	ath10k_htc_prepare_tx_skb(ep, skb);
 
@@ -165,20 +224,89 @@ err_unmap:
 	if (ar->bus_param.dev_type != ATH10K_DEV_TYPE_HL)
 		dma_unmap_single(dev, skb_cb->paddr, skb->len, DMA_TO_DEVICE);
 err_credits:
-	if (ep->tx_credit_flow_enabled) {
-		spin_lock_bh(&htc->tx_lock);
-		ep->tx_credits += credits;
-		ath10k_dbg(ar, ATH10K_DBG_HTC,
-			   "htc ep %d reverted %d credits back (total %d)\n",
-			   eid, credits, ep->tx_credits);
-		spin_unlock_bh(&htc->tx_lock);
-
-		if (ep->ep_ops.ep_tx_credits)
-			ep->ep_ops.ep_tx_credits(htc->ar);
-	}
+	ath10k_htc_release_credit(ep, skb_len);
 err_pull:
 	skb_pull(skb, sizeof(struct ath10k_htc_hdr));
 	return ret;
+}
+unsigned int tx_bundle_thread = 1;
+module_param_named(tx_bundle_thread, tx_bundle_thread, uint, 0644);
+
+unsigned int tx_complete_wq = 1;
+module_param_named(tx_complete_wq, tx_complete_wq, uint, 0644);
+
+void ath10k_htc_stop_send_hl(struct ath10k_htc *htc)
+{
+	int i;
+	struct ath10k *ar = htc->ar;
+	struct ath10k_htc_ep *ep;
+	enum ath10k_htc_ep_id eid;
+	struct sk_buff *skb;
+
+	cancel_work_sync(&ar->bundle_tx_work);
+
+	for (i = ATH10K_HTC_EP_1; i <= ATH10K_HTC_EP_1; i++) {
+		ep = &ar->htc.endpoint[i];
+		eid = ep->eid;
+
+		if (tx_bundle_thread)
+			ep->exit_bundle_tx = true;
+
+		ath10k_warn(ar, "ath10k_htc_stop_send_hl: ep %pK-%p,req_count:%d\n", ep, ep, ep->tx_req_count);
+		if (ep->bundle_tx && eid == ar->htt.eid) {
+			if (tx_bundle_thread) {
+				complete(&ep->credit_complete);
+				complete(&ep->queue_complete);
+				wait_for_completion(&ep->bundle_complete);
+			}
+
+			while (true) {
+				skb = skb_dequeue(&ep->tx_req_head);
+				if (!skb)
+					break;
+
+				atomic_dec(&ep->tx_req_count);
+				skb_pull(skb, sizeof(struct htt_data_tx_desc));
+				skb_pull(skb, sizeof(struct htt_cmd_hdr));
+				ath10k_htc_notify_tx_completion(ep, skb);
+			}
+			//queue_work(ar->workqueue_tx_complete, &ar->tx_complete_work);
+		}
+	}
+}
+unsigned int bundle_queque = 1;
+module_param_named(bundle_queque, bundle_queque, uint, 0644);
+unsigned int bundle_cpu = 0;
+module_param_named(bundle_cpu, bundle_cpu, uint, 0644);
+unsigned int wake_tx = 1;
+module_param_named(wake_tx, wake_tx, uint, 0644);
+
+int ath10k_htc_send_hl(struct ath10k_htc *htc,
+		    enum ath10k_htc_ep_id eid,
+		    struct sk_buff *skb)
+{
+	struct ath10k_htc_ep *ep = &htc->endpoint[eid];
+	struct ath10k *ar = htc->ar;
+	ath10k_dbg(ar, ATH10K_DBG_HTC, "ath10k_htc_send_hl 1: ep:%pK, eid:%d, bundle_tx:%d, txcount:%d,len:%d\n",ep, eid, ep->bundle_tx, atomic_read(&ep->tx_req_count), skb->len);
+	if (ep->bundle_tx) {
+		skb_queue_tail(&ep->tx_req_head, skb);
+		atomic_inc(&ep->tx_req_count);
+
+		if (atomic_read(&ep->tx_req_count) >= bundle_queque && wake_tx) {
+			ath10k_dbg(ar, ATH10K_DBG_HTC, "ath10k_htc_send_hl 2: credit:%d,ep:%pK, eid:%d, bundle_tx:%d, txcount:%d,len:%d\n",ep->tx_credits, ep, eid, ep->bundle_tx, atomic_read(&ep->tx_req_count), skb->len);
+			if (tx_bundle_thread) {
+				complete(&ep->queue_complete);
+			} else {
+				if (bundle_cpu)
+					queue_work_on(bundle_cpu, ar->workqueue_tx, &ar->bundle_tx_work);
+				else
+					queue_work(ar->workqueue_tx, &ar->bundle_tx_work);
+			}
+		}
+		return 0;
+	} else {
+		return ath10k_htc_send(htc, eid, skb);
+	}
 }
 
 void ath10k_htc_tx_completion_handler(struct ath10k *ar, struct sk_buff *skb)
@@ -201,6 +329,8 @@ EXPORT_SYMBOL(ath10k_htc_tx_completion_handler);
 /***********/
 /* Receive */
 /***********/
+unsigned int use_credit_update = 1;
+module_param_named(use_credit_update, use_credit_update, uint, 0644);
 
 static void
 ath10k_htc_process_credit_report(struct ath10k_htc *htc,
@@ -223,14 +353,17 @@ ath10k_htc_process_credit_report(struct ath10k_htc *htc,
 			break;
 
 		ep = &htc->endpoint[report->eid];
-		ep->tx_credits += report->credits;
+
+		if (!(use_credit_update && report->eid == ATH10K_HTC_EP_1))
+			ep->tx_credits += report->credits;
 
 		ath10k_dbg(ar, ATH10K_DBG_HTC, "htc ep %d got %d credits (total %d)\n",
 			   report->eid, report->credits, ep->tx_credits);
 
 		if (ep->ep_ops.ep_tx_credits) {
 			spin_unlock_bh(&htc->tx_lock);
-			ep->ep_ops.ep_tx_credits(htc->ar);
+			if (!(use_credit_update && report->eid == ATH10K_HTC_EP_1))
+				ep->ep_ops.ep_tx_credits(htc->ar);
 			spin_lock_bh(&htc->tx_lock);
 		}
 	}
@@ -593,6 +726,398 @@ static u8 ath10k_htc_get_credit_allocation(struct ath10k_htc *htc,
 
 	return allocation;
 }
+unsigned int tx_fail_drop = 0;
+module_param_named(tx_fail_drop, tx_fail_drop, uint, 0644);
+int ath10k_txrx_tx_unref(struct ath10k_htt *htt,
+			 const struct htt_tx_done *tx_done);
+
+static void ath10k_htc_send_fail(struct ath10k_htc_ep *ep, struct sk_buff *skb)
+{
+	struct ath10k_htc *htc = ep->htc;
+	struct ath10k *ar = htc->ar;
+	struct htt_data_tx_desc *tx_desc;
+	struct htt_tx_done tx_done;
+
+	tx_desc = (struct htt_data_tx_desc *)(skb->data);
+	tx_done.msdu_id = tx_desc->id;
+	tx_done.status = HTT_TX_COMPL_STATE_DISCARD;
+
+	ath10k_txrx_tx_unref(&ar->htt, &tx_done);
+}
+
+unsigned int min_bundle_count = 8;
+module_param_named(min_bundle_count, min_bundle_count, uint, 0644);
+
+static int ath10k_htc_send_bundle(struct ath10k_htc_ep *ep, struct sk_buff *bundle_skb,
+				      struct sk_buff_head *tx_save_head)
+{
+	struct ath10k_hif_sg_item sg_item;
+	struct ath10k_htc *htc = ep->htc;
+	struct ath10k *ar = htc->ar;
+	struct sk_buff *skb;
+	int ret = 0;
+	int cn =0, i = 0,j = 0;
+	unsigned long time_left;
+	unsigned int skb_len, credit_need,credit_delta;
+
+	ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle_skb: %pK, len:%d\n", bundle_skb, bundle_skb->len);
+	skb_len = bundle_skb->len;
+	ret = ath10k_htc_consume_credit(ep, skb_len, true);
+
+	if (ret && tx_bundle_thread) {
+		if (ep->tx_credit_flow_enabled && ep->tx_credits < min_bundle_count)
+			time_left = wait_for_completion_timeout(&ep->credit_complete, 1 * HZ);
+		if (time_left == 0)
+			ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle_skb htc credit time out\n");
+		ret = ath10k_htc_consume_credit(ep, skb_len, true);
+		if (ret) {
+			if (ep->tx_credit_flow_enabled && ep->tx_credits >= min_bundle_count) {
+				credit_need = DIV_ROUND_UP(skb_len, ep->tx_credit_size);
+				//remove the others skbs
+				credit_delta = credit_need - ep->tx_credits;
+				for(i = 0;i < credit_delta;i++) {
+					skb = skb_dequeue_tail(tx_save_head);
+					if (!skb)
+						break;
+					j++;
+					skb_pull(skb, sizeof(struct ath10k_htc_hdr));
+					skb_queue_head(&ep->tx_req_head, skb);
+					atomic_inc(&ep->tx_req_count);
+				}
+				ath10k_dbg(ar, ATH10K_DBG_HTC, "credit less,need:%d,less:%d,credit_delta:%d\n",credit_need, j,credit_delta);
+				bundle_skb->len -= j * ep->tx_credit_size;
+				skb_len = bundle_skb->len;
+				ret = ath10k_htc_consume_credit(ep, skb_len, true);
+			}
+		}
+	}
+
+	if (tx_bundle_thread)
+		reinit_completion(&ep->credit_complete);
+
+	if (!ret) {
+		sg_item.transfer_id = ep->eid;
+		sg_item.transfer_context = bundle_skb;
+		sg_item.vaddr = bundle_skb->data;
+		sg_item.len = bundle_skb->len;
+
+		ret = ath10k_hif_tx_sg(htc->ar, ep->ul_pipe_id, &sg_item, 1);
+		if (ret)
+			ath10k_htc_release_credit(ep, skb_len);
+	}
+
+	if (ret) {
+		dev_kfree_skb_any(bundle_skb);
+	}
+
+	while (true) {
+		skb = skb_dequeue_tail(tx_save_head);
+		if (!skb)
+			break;
+
+		cn++;
+		if (ret) {
+			if (tx_fail_drop) {
+				ath10k_warn(ar, "tx bundle fail,:%d eid:%d, len:%d\n", ret, ep->eid, skb->len);
+				ath10k_htc_notify_tx_completion(ep, skb);
+				ath10k_htc_send_fail(ep, skb);
+				skb_pull(skb, sizeof(struct htt_data_tx_desc));
+				skb_pull(skb, sizeof(struct htt_cmd_hdr));
+			} else {
+				skb_pull(skb, sizeof(struct ath10k_htc_hdr));
+				skb_queue_head(&ep->tx_req_head, skb);
+				atomic_inc(&ep->tx_req_count);
+			}
+		} else {
+			if (tx_complete_wq) {
+				skb_queue_tail(&ep->tx_complete_head, skb);
+				atomic_inc(&ep->tx_complete_count);
+			} else {
+				ath10k_htc_notify_tx_completion(ep, skb);
+			}
+		}
+	}
+	if (!ret) {
+		queue_work(ar->workqueue_tx_complete, &ar->tx_complete_work);
+		ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle queue tx complete, eid:%d, pending complete count:%d\n", ep->eid, ep->tx_complete_count);
+	}
+
+	ath10k_dbg(ar, ATH10K_DBG_HTC,"bundle tx status:%d, eid:%d, req_count:%d, bundle_count:%d, bundle_len:%d\n",
+		ret, ep->eid, ep->tx_req_count, cn, bundle_skb->len);
+	return ret;
+}
+
+static void ath10k_htc_send_one_skb(struct ath10k_htc_ep *ep, struct sk_buff *skb)
+{
+	struct ath10k_htc *htc = ep->htc;
+	struct ath10k *ar = htc->ar;
+	int ret;
+	ath10k_dbg(ar, ATH10K_DBG_HTC, "tx one status 1:%d, eid:%d, len:%d\n",
+			ret, ep->eid, skb->len);
+
+	ret = ath10k_htc_send(htc, ep->eid, skb);
+	if(ret) {
+		if (tx_fail_drop) {
+			ath10k_warn(ar, "tx one fail:%d, eid:%d, len:%d\n", ret, ep->eid, skb->len);
+			ath10k_htc_notify_tx_completion(ep, skb);
+			ath10k_htc_send_fail(ep, skb);
+			skb_pull(skb, sizeof(struct htt_data_tx_desc));
+			skb_pull(skb, sizeof(struct htt_cmd_hdr));
+		} else {
+			//skb_pull(skb, sizeof(struct ath10k_htc_hdr));//ath10k_htc_send will skb_pull
+			skb_queue_head(&ep->tx_req_head, skb);
+			atomic_inc(&ep->tx_req_count);
+		}
+	}
+	ath10k_dbg(ar, ATH10K_DBG_HTC, "tx one status:%d, eid:%d, len:%d, tx_req_count:%d,skb:%pK\n",
+		ret, ep->eid, skb->len, ep->tx_req_count, skb);
+}
+
+unsigned int tx_bundle_count = HTC_HOST_MAX_MSG_PER_TX_BUNDLE;
+module_param_named(tx_bundle_count, tx_bundle_count, uint, 0644);
+
+unsigned int check_min_req = 0;
+module_param_named(check_min_req, check_min_req, uint, 0644);
+
+static int ath10k_htc_send_bundle_skbs(struct ath10k_htc_ep *ep)
+{
+	int ret = 0;
+	struct ath10k_htc *htc = ep->htc;
+	struct ath10k *ar = htc->ar;
+	struct sk_buff *bundle_skb,*skb;
+	struct sk_buff_head tx_save_head;
+	enum ath10k_htc_ep_id eid = ep->eid;
+	struct ath10k_htc_hdr *hdr;
+	u8 *bundle_buf;
+	int credit_pad, credit_remainder,trans_len, bundles_left = 0;
+
+	if (htc->ar->state == ATH10K_STATE_WEDGED)
+		return -ECOMM;
+
+	if (eid >= ATH10K_HTC_EP_COUNT) {
+		ath10k_warn(ar, "Invalid endpoint id: %d\n", eid);
+		return -ENOENT;
+	}
+
+	if (ep->tx_credit_flow_enabled && check_min_req && atomic_read(&ep->tx_req_count) < tx_bundle_count)
+		return 0;
+
+	if (ep->tx_credit_flow_enabled && !tx_bundle_thread && ep->tx_credits < min_bundle_count)
+		return 0;
+
+	bundles_left = tx_bundle_count * ep->tx_credit_size;
+	bundle_skb = dev_alloc_skb(bundles_left);
+
+	if (!bundle_skb) {
+		ath10k_warn(ar, "allocate bundle skb fail\n");
+		return -ENOMEM;
+	}
+
+	bundle_buf = bundle_skb->data;
+	skb_queue_head_init(&tx_save_head);
+
+	while (true) {
+		skb = skb_dequeue(&ep->tx_req_head);
+		if (!skb)
+			break;
+
+		atomic_dec(&ep->tx_req_count);
+		credit_pad = 0;
+		trans_len = skb->len + sizeof(*hdr);
+		credit_remainder = trans_len % ep->tx_credit_size;
+
+		if (credit_remainder != 0) {
+			credit_pad = ep->tx_credit_size - credit_remainder;
+			trans_len += credit_pad;
+		}
+
+		if (!tx_bundle_thread) {
+			ret = ath10k_htc_consume_credit(ep, bundle_buf + trans_len - bundle_skb->data, false);
+			if (ret) {
+				skb_queue_head(&ep->tx_req_head, skb);
+				atomic_inc(&ep->tx_req_count);
+				break;
+			}
+		}
+
+		if (bundles_left < trans_len) {
+			bundle_skb->len = bundle_buf - bundle_skb->data;
+			ret = ath10k_htc_send_bundle(ep, bundle_skb, &tx_save_head);
+
+			if (ret) {
+				skb_queue_head(&ep->tx_req_head, skb);
+				atomic_inc(&ep->tx_req_count);
+				return ret;
+			}
+
+			if (atomic_read(&ep->tx_req_count) == 0) {
+				ath10k_htc_send_one_skb(ep, skb);
+				return ret;
+			}
+
+			if (ep->tx_credit_flow_enabled && !tx_bundle_thread && ep->tx_credits < min_bundle_count) {
+				skb_queue_head(&ep->tx_req_head, skb);
+				atomic_inc(&ep->tx_req_count);
+				return 0;
+			}
+
+			bundles_left =
+				tx_bundle_count * ep->tx_credit_size;
+			bundle_skb = dev_alloc_skb(bundles_left);
+
+			if (!bundle_skb) {
+				ath10k_warn(ar, "allocate bundle skb fail\n");
+				skb_queue_head(&ep->tx_req_head, skb);
+				atomic_inc(&ep->tx_req_count);
+				return -ENOMEM;
+			}
+			bundle_buf = bundle_skb->data;
+			skb_queue_head_init(&tx_save_head);
+		}
+		
+
+		skb_push(skb, sizeof(struct ath10k_htc_hdr));
+		ath10k_htc_prepare_tx_skb(ep, skb);
+		memcpy(bundle_buf, skb->data, skb->len);
+		hdr = (struct ath10k_htc_hdr *)bundle_buf;
+		hdr->flags |= ATH10K_HTC_FLAG_SEND_BUNDLE;
+		hdr->pad_len = __cpu_to_le16(credit_pad);
+		bundle_buf += trans_len;
+		bundles_left -= trans_len;
+		skb_queue_tail(&tx_save_head, skb);
+	}
+
+	if (bundle_buf != bundle_skb->data) {
+		bundle_skb->len = bundle_buf - bundle_skb->data;
+		return ath10k_htc_send_bundle(ep, bundle_skb, &tx_save_head);
+	} else {
+		dev_kfree_skb_any(bundle_skb);
+	}
+
+	return 0;
+}
+
+static void ath10k_htc_bundle_tx_work(struct work_struct *work)
+{
+	struct ath10k *ar = container_of(work, struct ath10k, bundle_tx_work);
+	int i;
+	struct ath10k_htc_ep *ep;
+	enum ath10k_htc_ep_id eid;
+	struct sk_buff *skb;
+
+	for (i = ATH10K_HTC_EP_0; i < ATH10K_HTC_EP_COUNT; i++) {
+		ep = &ar->htc.endpoint[i];
+		eid = ep->eid;
+		if (ep->bundle_tx && eid == ar->htt.eid) {
+			ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle tx work, eid:%d, count:%d\n", ep->eid, ep->tx_req_count);
+			if ((atomic_read(&ep->tx_req_count) >=
+			    HTC_HOST_MIN_MSG_PER_TX_BUNDLE) )
+				ath10k_htc_send_bundle_skbs(ep);
+			else {
+				skb = skb_dequeue(&ep->tx_req_head);
+
+				if (!skb)
+					continue;
+				atomic_dec(&ep->tx_req_count);
+				ath10k_htc_send_one_skb(ep, skb);
+			}
+		}
+	}
+}
+
+
+static void ath10k_htc_tx_complete_work(struct work_struct *work)
+{
+	struct ath10k *ar = container_of(work, struct ath10k, tx_complete_work);
+	int i;
+	struct ath10k_htc_ep *ep;
+	enum ath10k_htc_ep_id eid;
+	struct sk_buff *skb;
+
+	for (i = ATH10K_HTC_EP_0; i < ATH10K_HTC_EP_COUNT; i++) {
+		ep = &ar->htc.endpoint[i];
+		eid = ep->eid;
+		if (ep->bundle_tx && eid == ar->htt.eid) {
+			ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle tx complete, eid:%d, pending complete count:%d\n", ep->eid, ep->tx_complete_count);
+			while (true) {
+				skb = skb_dequeue(&ep->tx_complete_head);
+				if (!skb)
+					break;
+				ath10k_htc_notify_tx_completion(ep, skb);
+				atomic_dec(&ep->tx_complete_count);
+			}
+		}
+	}
+}
+
+static int ath10k_htc_bundle_tx_thread(void * ctx)
+{
+	struct ath10k *ar = (struct ath10k *)ctx;
+	int i;
+	struct ath10k_htc_ep *ep;
+	enum ath10k_htc_ep_id eid;
+	struct sk_buff *skb;
+	unsigned long timeout;
+
+	while (true) {
+		for (i = ATH10K_HTC_EP_1; i <= ATH10K_HTC_EP_1; i++) {
+			ep = &ar->htc.endpoint[i];
+			eid = ep->eid;
+
+			if (ep->exit_bundle_tx)
+				goto exit;
+
+			if (ep->bundle_tx && eid == ar->htt.eid) {
+				ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle tx thread, eid:%d, count:%d\n", ep->eid, ep->tx_req_count);
+				if ((!check_min_req && atomic_read(&ep->tx_req_count) >=
+				    HTC_HOST_MIN_MSG_PER_TX_BUNDLE) || (check_min_req && 
+				    atomic_read(&ep->tx_req_count) >=
+				    tx_bundle_count))
+					ath10k_htc_send_bundle_skbs(ep);
+				else if (atomic_read(&ep->tx_req_count) == 0) {
+					timeout = wait_for_completion_timeout(&ep->queue_complete, 1 * HZ);
+					if (timeout == 0)
+						ath10k_dbg(ar, ATH10K_DBG_HTC, "bundle thread time out\n");
+					reinit_completion(&ep->queue_complete);
+				}
+				else {
+					skb = skb_dequeue(&ep->tx_req_head);
+					if (!skb)
+						continue;
+					atomic_dec(&ep->tx_req_count);
+					ath10k_htc_send_one_skb(ep, skb);
+				}
+
+			}
+		}
+	}
+
+exit:
+	complete(&ep->bundle_complete);
+	do_exit(0);
+}
+void ath10k_htc_setup_tx_req(struct ath10k_htc_ep *ep)
+{
+	if (ep->htc->max_msgs_per_htc_bundle >= HTC_HOST_MIN_MSG_PER_TX_BUNDLE) {
+		ep->bundle_tx = true;
+		skb_queue_head_init(&ep->tx_req_head);
+		skb_queue_head_init(&ep->tx_complete_head);
+		if (tx_bundle_thread) {
+			ep->exit_bundle_tx = false;
+			ath10k_warn(ep->htc->ar, "ath10k_htc_setup_tx_req:ep:%pK eid: %d, done:%d, bundle_tx:%d\n", 
+	ep, ep->eid, ep->credit_complete.done, ep->bundle_tx = true);
+			init_completion(&ep->credit_complete);
+			init_completion(&ep->queue_complete);
+			init_completion(&ep->bundle_complete);
+			ep->bundle_thread = kthread_create(ath10k_htc_bundle_tx_thread,
+							   ep->htc->ar, "ath10k_bundle_thread");
+			wake_up_process(ep->bundle_thread);
+			}
+	}
+	ath10k_warn(ep->htc->ar, "ath10k_htc_setup_tx_req:ep:%pK-%p eid: %d, bundle_tx:%d, txcount:%d, msg:%d\n", 
+	ep, ep, ep->eid, ep->bundle_tx, atomic_read(&ep->tx_req_count), ep->htc->max_msgs_per_htc_bundle);
+}
+extern unsigned int msdu_count;
 
 int ath10k_htc_wait_target(struct ath10k_htc *htc)
 {
@@ -662,16 +1187,24 @@ int ath10k_htc_wait_target(struct ath10k_htc *htc)
 	 */
 	if (htc->control_resp_len >=
 	    sizeof(msg->hdr) + sizeof(msg->ready_ext)) {
+		htc->alt_data_credit_size = __le16_to_cpu(msg->ready_ext.reserved) & 0x0fff;
 		htc->max_msgs_per_htc_bundle =
 			min_t(u8, msg->ready_ext.max_msgs_per_htc_bundle,
 			      max_rx_bundle_count);
 		ath10k_dbg(ar, ATH10K_DBG_HTC,
-			   "Extended ready message. RX bundle size: %d\n",
-			   htc->max_msgs_per_htc_bundle);
+			   "Extended ready message. RX bundle size: %d, htc_version:%d, alt size:%d-%d\n",
+			   htc->max_msgs_per_htc_bundle, msg->ready_ext.htc_version,
+			   htc->alt_data_credit_size, msg->ready_ext.reserved);
 	}
 
+	INIT_WORK(&ar->bundle_tx_work, ath10k_htc_bundle_tx_work);
+	INIT_WORK(&ar->tx_complete_work, ath10k_htc_tx_complete_work);
 	return 0;
 }
+unsigned int htt_credit = 1;
+module_param_named(htt_credit, htt_credit, uint, 0644);
+unsigned int htt_bus_credit = 0;
+module_param_named(htt_bus_credit, htt_bus_credit, uint, 0644);
 
 int ath10k_htc_connect_service(struct ath10k_htc *htc,
 			       struct ath10k_htc_svc_conn_req *conn_req,
@@ -725,7 +1258,9 @@ int ath10k_htc_connect_service(struct ath10k_htc *htc,
 	flags |= SM(tx_alloc, ATH10K_HTC_CONN_FLAGS_RECV_ALLOC);
 
 	/* Only enable credit flow control for WMI ctrl service */
-	if (conn_req->service_id != ATH10K_HTC_SVC_ID_WMI_CONTROL) {
+	if (!(conn_req->service_id == ATH10K_HTC_SVC_ID_WMI_CONTROL ||
+	    (conn_req->service_id == ATH10K_HTC_SVC_ID_HTT_DATA_MSG &&
+	    htc_credit == 1))) {
 		flags |= ATH10K_HTC_CONN_FLAGS_DISABLE_CREDIT_FLOW_CTRL;
 		disable_credit_flow_ctrl = true;
 	}
@@ -804,6 +1339,11 @@ setup:
 	ep->max_tx_queue_depth = conn_req->max_send_queue_depth;
 	ep->max_ep_message_len = __le16_to_cpu(resp_msg->max_msg_size);
 	ep->tx_credits = tx_alloc;
+	ep->tx_credit_size = htc->target_credit_size;
+
+	if (conn_req->service_id == ATH10K_HTC_SVC_ID_HTT_DATA_MSG &&
+		htc->alt_data_credit_size != 0)
+		ep->tx_credit_size = htc->alt_data_credit_size;
 
 	/* copy all the callbacks */
 	ep->ep_ops = conn_req->ep_ops;
@@ -816,9 +1356,12 @@ setup:
 		return status;
 
 	ath10k_dbg(ar, ATH10K_DBG_BOOT,
-		   "boot htc service '%s' ul pipe %d dl pipe %d eid %d ready\n",
+		   "boot htc service '%s' ul pipe %d dl pipe %d eid %d ready credits:%d\n",
 		   htc_service_name(ep->service_id), ep->ul_pipe_id,
-		   ep->dl_pipe_id, ep->eid);
+		   ep->dl_pipe_id, ep->eid, ep->tx_credits);
+
+	if (htt_credit && ep->eid == ATH10K_HTC_EP_1)
+		disable_credit_flow_ctrl = false;
 
 	if (disable_credit_flow_ctrl && ep->tx_credit_flow_enabled) {
 		ep->tx_credit_flow_enabled = false;
@@ -826,6 +1369,9 @@ setup:
 			   "boot htc service '%s' eid %d TX flow control disabled\n",
 			   htc_service_name(ep->service_id), assigned_eid);
 	}
+
+	if (ep->tx_credit_flow_enabled && ep->eid == ATH10K_HTC_EP_1)
+		ep->tx_credits = htt_bus_credit;
 
 	return status;
 }

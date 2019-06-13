@@ -2487,6 +2487,8 @@ void ath10k_debug_unregister(struct ath10k *ar)
 }
 
 #endif /* CONFIG_ATH10K_DEBUGFS */
+unsigned int dbg_print = 1;
+module_param_named(dbg_print, dbg_print, uint, 0644);
 
 #ifdef CONFIG_ATH10K_DEBUG
 void ath10k_dbg(struct ath10k *ar, enum ath10k_debug_mask mask,
@@ -2494,6 +2496,9 @@ void ath10k_dbg(struct ath10k *ar, enum ath10k_debug_mask mask,
 {
 	struct va_format vaf;
 	va_list args;
+
+	if (!dbg_print)
+		return;
 
 	va_start(args, fmt);
 
@@ -2517,6 +2522,9 @@ void ath10k_dbg_dump(struct ath10k *ar,
 	char linebuf[256];
 	size_t linebuflen;
 	const void *ptr;
+
+	if (!dbg_print)
+		return;
 
 	if (ath10k_debug_mask & mask) {
 		if (msg)

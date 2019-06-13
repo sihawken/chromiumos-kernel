@@ -328,6 +328,9 @@ out:
 	return ret;
 }
 
+unsigned int sdio_fail = 0;
+module_param_named(sdio_fail, sdio_fail, uint, 0644);
+
 static int ath10k_sdio_write(struct ath10k *ar, u32 addr, const void *buf, size_t len)
 {
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
@@ -343,6 +346,7 @@ static int ath10k_sdio_write(struct ath10k *ar, u32 addr, const void *buf, size_
 	if (ret) {
 		ath10k_warn(ar, "failed to write to address 0x%x: %d\n",
 			    addr, ret);
+		sdio_fail ++;
 		goto out;
 	}
 
@@ -361,6 +365,8 @@ static int ath10k_sdio_readsb(struct ath10k *ar, u32 addr, void *buf, size_t len
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
 	struct sdio_func *func = ar_sdio->func;
 	int ret;
+
+	ath10k_dbg(ar, ATH10K_DBG_SDIO, "sdio readsb addr =>\n");
 
 	sdio_claim_host(func);
 
@@ -493,6 +499,8 @@ static int ath10k_sdio_prep_async_rx_req(struct ath10k *ar,
 
 unsigned int drop_copy = 0;
 module_param_named(drop_copy, drop_copy, uint, 0644);
+unsigned int rx_thread = 0;
+module_param_named(rx_thread, rx_thread, uint, 0644);
 
 unsigned int copy_count = 1;
 module_param_named(copy_count, copy_count, uint, 0644);
@@ -551,15 +559,19 @@ static int ath10k_sdio_mbox_rx_process_packets(struct ath10k *ar,
 			goto out;
 
 		if (!pkt->trailer_only) {
-			if (!(drop_copy &&  pkt->skb->len > 1550 && pkt->skb->len < 1650)) {
-				ret = ath10k_sdio_prep_async_rx_req(ar, pkt->skb, ep);
-				if (ret)
-					kfree_skb(pkt->skb);
-				else
-					queue_work(ar_sdio->workqueue_rx,
-						   &ar_sdio->wr_async_work_rx);
+			if (!rx_thread) {
+				ep->ep_ops.ep_rx_complete(ar_sdio->ar, pkt->skb);
 			} else {
-				kfree_skb(pkt->skb);
+				if (!(drop_copy &&  pkt->skb->len > 1550 && pkt->skb->len < 1650)) {
+					ret = ath10k_sdio_prep_async_rx_req(ar, pkt->skb, ep);
+					if (ret)
+						kfree_skb(pkt->skb);
+					else
+						queue_work(ar_sdio->workqueue_rx,
+							   &ar_sdio->wr_async_work_rx);
+				} else {
+					kfree_skb(pkt->skb);
+				}
 			}
 		}
 		else
@@ -700,8 +712,10 @@ static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 		 * ATH10K_HTC_FLAG_BUNDLE_MASK flag set, all bundled
 		 * packet skb's have been allocated in the previous step.
 		 */
-		if (htc_hdr->flags & ATH10K_HTC_FLAGS_RECV_1MORE_BLOCK)
+		if (htc_hdr->flags & ATH10K_HTC_FLAGS_RECV_1MORE_BLOCK) {
+			ath10k_dbg(ar, ATH10K_DBG_SDIO, "ATH10K_HTC_FLAGS_RECV_1MORE_BLOCK\n");
 			full_len += ATH10K_HIF_MBOX_BLOCK_SIZE;
+		}
 
 		ret = ath10k_sdio_mbox_alloc_rx_pkt(&ar_sdio->rx_pkts[pkt_cnt],
 						    act_len,
@@ -712,6 +726,8 @@ static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 	}
 
 	ar_sdio->n_rx_pkts = pkt_cnt;
+	ath10k_dbg(ar, ATH10K_DBG_SDIO, "rx_alloc pkt_cnt:%d, act_len:%d, full_len:%d\n",
+		pkt_cnt, act_len, full_len);
 
 	return 0;
 
@@ -1360,6 +1376,9 @@ static int ath10k_sdio_bmi_exchange_msg(struct ath10k *ar,
 	return 0;
 }
 
+unsigned int bus_alloc_print = 0;
+module_param_named(bus_alloc_print, bus_alloc_print, uint, 0644);
+
 /* sdio async handling functions */
 
 static struct ath10k_sdio_bus_request
@@ -1368,11 +1387,16 @@ static struct ath10k_sdio_bus_request
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
 	struct ath10k_sdio_bus_request *bus_req;
 
+	if (bus_alloc_print)
+		ath10k_dbg(ar, ATH10K_DBG_SDIO, "bus req alloc free count:%d\n",
+			ar_sdio->bus_req_freeq_count);
+
 	spin_lock_bh(&ar_sdio->lock);
 
 	if (list_empty(&ar_sdio->bus_req_freeq)) {
 		bus_req = NULL;
-		ath10k_dbg(ar, ATH10K_DBG_SDIO, "bus req alloc fail\n");
+		ath10k_warn(ar, "bus req alloc fail:free count:%d\n",
+			ar_sdio->bus_req_freeq_count);
 		goto out;
 	}
 
@@ -1391,8 +1415,9 @@ static void ath10k_sdio_free_bus_req(struct ath10k *ar,
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
 
 	memset(bus_req, 0, sizeof(*bus_req));
-	ar_sdio->bus_req_freeq_count++;
+
 	spin_lock_bh(&ar_sdio->lock);
+	ar_sdio->bus_req_freeq_count++;
 	list_add_tail(&bus_req->list, &ar_sdio->bus_req_freeq);
 	spin_unlock_bh(&ar_sdio->lock);
 }
@@ -1411,6 +1436,8 @@ static void __ath10k_sdio_write_async(struct ath10k *ar,
 	int ret;
 	struct task_struct *task;
 	struct cpumask mask = {0};
+
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "__ath10k_sdio_write_async\n");
 
 	if (tx_thread_mask) {
 		task = current;
@@ -1468,6 +1495,7 @@ static void ath10k_sdio_write_async_work(struct work_struct *work)
 						   wr_async_work);
 	struct ath10k *ar = ar_sdio->ar;
 	struct ath10k_sdio_bus_request *req, *tmp_req;
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "ath10k_sdio_write_async_work\n");
 
 	spin_lock_bh(&ar_sdio->wr_async_lock);
 
@@ -1480,6 +1508,9 @@ static void ath10k_sdio_write_async_work(struct work_struct *work)
 
 	spin_unlock_bh(&ar_sdio->wr_async_lock);
 }
+
+unsigned int sdio_sync = 1;
+module_param_named(sdio_sync, sdio_sync, uint, 0644);
 
 static int ath10k_sdio_prep_async_req(struct ath10k *ar, u32 addr,
 				      struct sk_buff *skb,
@@ -1505,6 +1536,11 @@ static int ath10k_sdio_prep_async_req(struct ath10k *ar, u32 addr,
 	bus_req->htc_msg = htc_msg;
 	bus_req->comp = comp;
 
+	if (sdio_sync) {
+		__ath10k_sdio_write_async(ar, bus_req);
+		return 0;
+	}
+
 	spin_lock_bh(&ar_sdio->wr_async_lock);
 	list_add_tail(&bus_req->list, &ar_sdio->wr_asyncq);
 	spin_unlock_bh(&ar_sdio->wr_async_lock);
@@ -1515,6 +1551,8 @@ static int ath10k_sdio_prep_async_req(struct ath10k *ar, u32 addr,
 /* IRQ handler */
 unsigned int irq_thread_mask = 0;
 module_param_named(irq_thread_mask, irq_thread_mask, uint, 0644);
+unsigned int irq_tx = 1;
+module_param_named(irq_tx, irq_tx, uint, 0644);
 
 static void ath10k_sdio_irq_handler(struct sdio_func *func)
 {
@@ -1544,7 +1582,8 @@ static void ath10k_sdio_irq_handler(struct sdio_func *func)
 			break;
 	} while (time_before(jiffies, timeout) && !done);
 
-	ath10k_mac_tx_push_pending(ar);
+	if (irq_tx)
+		ath10k_mac_tx_push_pending(ar);
 
 	sdio_claim_host(ar_sdio->func);
 
@@ -1641,6 +1680,8 @@ static void ath10k_sdio_hif_power_down(struct ath10k *ar)
 
 	ar_sdio->is_disabled = true;
 }
+unsigned int sdio_cpu = 0;
+module_param_named(sdio_cpu, sdio_cpu, uint, 0644);
 
 static int ath10k_sdio_hif_tx_sg(struct ath10k *ar, u8 pipe_id,
 				 struct ath10k_hif_sg_item *items, int n_items)
@@ -1651,6 +1692,7 @@ static int ath10k_sdio_hif_tx_sg(struct ath10k *ar, u8 pipe_id,
 	int ret, i;
 
 	eid = pipe_id_to_eid(pipe_id);
+	
 
 	for (i = 0; i < n_items; i++) {
 		size_t padded_len;
@@ -1659,18 +1701,26 @@ static int ath10k_sdio_hif_tx_sg(struct ath10k *ar, u8 pipe_id,
 		skb = items[i].transfer_context;
 		padded_len = ath10k_sdio_calc_txrx_padded_len(ar_sdio,
 							      skb->len);
-		skb->len = padded_len;
 
 		/* Write TX data to the end of the mbox address space */
 		address = ar_sdio->mbox_addr[eid] + ar_sdio->mbox_size[eid] -
 			  skb->len;
+		skb->len = padded_len;
 		ret = ath10k_sdio_prep_async_req(ar, address, skb,
 						 NULL, true, eid);
 		if (ret)
 			return ret;
 	}
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "ath10k_sdio_hif_tx_sg, len:%d\n", skb->len);
 
-	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
+	if (sdio_sync) {
+		return ret;
+	}
+
+	if (sdio_cpu)
+		queue_work_on(sdio_cpu, ar_sdio->workqueue, &ar_sdio->wr_async_work);
+	else
+		queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
 
 	return 0;
 }
@@ -1847,6 +1897,31 @@ static int ath10k_sdio_hif_swap_mailbox(struct ath10k *ar)
 	}
 
 	return 0;
+}
+
+static int ath10k_sdio_get_htt_tx_complete(struct ath10k *ar)
+{
+	u32 addr, val;
+	int ret = 0;
+
+	addr = host_interest_item_address(HI_ITEM(hi_acs_flags));
+
+	ret = ath10k_sdio_hif_diag_read32(ar, addr, &val);
+	if (ret) {
+		ath10k_warn(ar,
+			    "unable to read hi_acs_flags for htt tx comple : %d\n", ret);
+		return ret;
+	}
+
+	if (val & HI_ACS_FLAGS_SDIO_REDUCE_TX_COMPL_FW_ACK) {
+		ath10k_dbg(ar, ATH10K_DBG_SDIO,
+			   "sdio reduce tx comple fw ack\n");
+		return 1;
+	} else {
+		ath10k_dbg(ar, ATH10K_DBG_SDIO,
+			   "sdio reduce tx comple fw not ack\n");
+		return 0;
+	}
 }
 
 /* HIF start/stop */
@@ -2132,6 +2207,7 @@ static const struct ath10k_hif_ops ath10k_sdio_hif_ops = {
 	.start			= ath10k_sdio_hif_start,
 	.stop			= ath10k_sdio_hif_stop,
 	.swap_mailbox		= ath10k_sdio_hif_swap_mailbox,
+	.get_htt_tx_complete	= ath10k_sdio_get_htt_tx_complete,
 	.map_service_to_pipe	= ath10k_sdio_hif_map_service_to_pipe,
 	.get_default_pipe	= ath10k_sdio_hif_get_default_pipe,
 	.send_complete_check	= ath10k_sdio_hif_send_complete_check,
@@ -2335,7 +2411,12 @@ static void ath10k_sdio_remove(struct sdio_func *func)
 		   func->num, func->vendor, func->device);
 
 	ath10k_core_unregister(ar);
+
 	ath10k_core_destroy(ar);
+	flush_workqueue(ar_sdio->workqueue);
+	destroy_workqueue(ar_sdio->workqueue);
+	flush_workqueue(ar_sdio->workqueue_rx);
+	destroy_workqueue(ar_sdio->workqueue_rx);
 }
 
 static const struct sdio_device_id ath10k_sdio_devices[] = {

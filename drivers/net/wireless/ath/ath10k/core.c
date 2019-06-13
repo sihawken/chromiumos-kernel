@@ -37,7 +37,9 @@
 #include "coredump.h"
 
 unsigned int ath10k_debug_mask;
-unsigned int msdu_count = 128;
+unsigned int msdu_count = 1024;
+unsigned int msdu_count_fw = 1024;
+
 static unsigned int ath10k_cryptmode_param;
 static bool uart_print;
 static bool skip_otp;
@@ -49,6 +51,7 @@ unsigned long ath10k_coredump_mask = BIT(ATH10K_FW_CRASH_DUMP_REGISTERS) |
 /* FIXME: most of these should be readonly */
 module_param_named(debug_mask, ath10k_debug_mask, uint, 0644);
 module_param_named(msdu_count, msdu_count, uint, 0644);
+
 module_param_named(cryptmode, ath10k_cryptmode_param, uint, 0644);
 module_param(uart_print, bool, 0644);
 module_param(skip_otp, bool, 0644);
@@ -683,6 +686,15 @@ static void ath10k_send_suspend_complete(struct ath10k *ar)
 unsigned int mbox_block_size = 256;
 module_param_named(mbox_block_size, mbox_block_size, uint, 0644);
 
+unsigned int disable_tx = 1;
+module_param_named(disable_tx, disable_tx, uint, 0644);
+
+unsigned int alt_data = 1;
+module_param_named(alt_data, alt_data, uint, 0644);
+
+unsigned int fw_log = 1;
+module_param_named(fw_log, fw_log, uint, 0644);
+
 static void ath10k_init_sdio(struct ath10k *ar, enum ath10k_firmware_mode mode)
 {
 	u32 param = 0;
@@ -695,17 +707,20 @@ static void ath10k_init_sdio(struct ath10k *ar, enum ath10k_firmware_mode mode)
 	 * is used for SDIO. disable it until fixed
 	 */
 	param &= ~HI_ACS_FLAGS_SDIO_REDUCE_TX_COMPL_SET;
-
+	if (disable_tx)
+		param |= HI_ACS_FLAGS_SDIO_REDUCE_TX_COMPL_SET;
 	/* Alternate credit size of 1544 as used by SDIO firmware is
 	 * not big enough for mac80211 / native wifi frames. disable it
 	 */
 	param &= ~HI_ACS_FLAGS_ALT_DATA_CREDIT_SIZE;
-
+	if (alt_data && mode == ATH10K_FIRMWARE_MODE_NORMAL)
+		param |= HI_ACS_FLAGS_ALT_DATA_CREDIT_SIZE;
+	
 	if (mode == ATH10K_FIRMWARE_MODE_UTF)
 		param &= ~HI_ACS_FLAGS_SDIO_SWAP_MAILBOX_SET;
 	else
 		param |= HI_ACS_FLAGS_SDIO_SWAP_MAILBOX_SET;
-
+	
 	ath10k_bmi_write32(ar, hi_acs_flags, param);
 
 	/* Explicitly set fwlog prints to zero as target may turn it on
@@ -713,6 +728,8 @@ static void ath10k_init_sdio(struct ath10k *ar, enum ath10k_firmware_mode mode)
 	 */
 	ath10k_bmi_read32(ar, hi_option_flag, &param);
 	param |= HI_OPTION_DISABLE_DBGLOG;
+	if (fw_log)
+		param &= ~HI_OPTION_DISABLE_DBGLOG;
 	ath10k_bmi_write32(ar, hi_option_flag, param);
 }
 
@@ -2102,6 +2119,8 @@ static void ath10k_core_set_coverage_class_work(struct work_struct *work)
 	if (ar->hw_params.hw_ops->set_coverage_class)
 		ar->hw_params.hw_ops->set_coverage_class(ar, -1);
 }
+unsigned int peer_count = 10;
+module_param_named(peer_count, peer_count, uint, 0644);
 
 static int ath10k_core_init_firmware_features(struct ath10k *ar)
 {
@@ -2250,8 +2269,11 @@ static int ath10k_core_init_firmware_features(struct ath10k *ar)
 		return -EINVAL;
 	}
 
+	ar->hw_params.num_peers = peer_count;
+
 	if (ar->hw_params.num_peers)
 		ar->max_num_peers = ar->hw_params.num_peers;
+	
 	else
 		ar->max_num_peers = max_num_peers;
 
@@ -2889,7 +2911,7 @@ int ath10k_core_register(struct ath10k *ar,
 			 const struct ath10k_bus_params *bus_params)
 {
 	ar->bus_param = *bus_params;
-
+	ath10k_err(ar, "ath10k_core_register ar:%pK, type:%d\n", ar, ar->bus_param.dev_type);
 	queue_work(ar->workqueue, &ar->register_work);
 
 	return 0;
@@ -3006,6 +3028,14 @@ struct ath10k *ath10k_core_create(size_t priv_size, struct device *dev,
 	if (!ar->workqueue_aux)
 		goto err_free_wq;
 
+	ar->workqueue_tx = create_singlethread_workqueue("ath10k_tx_wq");
+	if (!ar->workqueue_tx)
+		goto err_free_tx;
+
+	ar->workqueue_tx_complete = create_singlethread_workqueue("ath10k_tx_wq_complete");
+	if (!ar->workqueue_tx_complete)
+		goto err_free_tx_complete;
+
 	mutex_init(&ar->conf_mutex);
 	spin_lock_init(&ar->data_lock);
 	spin_lock_init(&ar->txqs_lock);
@@ -3045,6 +3075,11 @@ err_free_coredump:
 
 err_free_aux_wq:
 	destroy_workqueue(ar->workqueue_aux);
+err_free_tx_complete:
+	destroy_workqueue(ar->workqueue_tx_complete);
+err_free_tx:
+	destroy_workqueue(ar->workqueue_tx);
+
 err_free_wq:
 	destroy_workqueue(ar->workqueue);
 
@@ -3062,6 +3097,9 @@ void ath10k_core_destroy(struct ath10k *ar)
 
 	flush_workqueue(ar->workqueue_aux);
 	destroy_workqueue(ar->workqueue_aux);
+
+	flush_workqueue(ar->workqueue_tx);
+	destroy_workqueue(ar->workqueue_tx);
 
 	ath10k_debug_destroy(ar);
 	ath10k_coredump_destroy(ar);

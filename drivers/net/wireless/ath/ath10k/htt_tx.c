@@ -151,24 +151,41 @@ void ath10k_htt_tx_txq_update(struct ieee80211_hw *hw,
 	spin_unlock_bh(&ar->htt.tx_lock);
 }
 
+unsigned int htt_pending_print = 0;
+module_param_named(htt_pending_print, htt_pending_print, uint, 0644);
+
+unsigned int htt_lock = 0;
+module_param_named(htt_lock, htt_lock, uint, 0644);
+
 void ath10k_htt_tx_dec_pending(struct ath10k_htt *htt)
 {
 	lockdep_assert_held(&htt->tx_lock);
 
+	if (htt_pending_print)
+			ath10k_dbg(htt->ar, ATH10K_DBG_MAC, "num_pending_tx dec %u\n",
+		   htt->num_pending_tx);
+
 	htt->num_pending_tx--;
-	if (htt->num_pending_tx == htt->max_num_pending_tx - 1)
+	if (htt->num_pending_tx == htt->max_num_pending_tx - 1 && htt_lock)
 		ath10k_mac_tx_unlock(htt->ar, ATH10K_TX_PAUSE_Q_FULL);
 }
+
+unsigned int htt_pending_block = 1;
+module_param_named(htt_pending_block, htt_pending_block, uint, 0644);
 
 int ath10k_htt_tx_inc_pending(struct ath10k_htt *htt)
 {
 	lockdep_assert_held(&htt->tx_lock);
 
-	if (htt->num_pending_tx >= htt->max_num_pending_tx)
+	if (htt_pending_print)
+			ath10k_dbg(htt->ar, ATH10K_DBG_MAC, "num_pending_tx inc %u\n",
+		   htt->num_pending_tx);
+
+	if (htt_pending_block && htt->num_pending_tx >= htt->max_num_pending_tx)
 		return -EBUSY;
 
 	htt->num_pending_tx++;
-	if (htt->num_pending_tx == htt->max_num_pending_tx)
+	if (htt->num_pending_tx == htt->max_num_pending_tx && htt_lock)
 		ath10k_mac_tx_lock(htt->ar, ATH10K_TX_PAUSE_Q_FULL);
 
 	return 0;
@@ -525,6 +542,9 @@ static int ath10k_htt_tx_clean_up_pending(int msdu_id, void *skb, void *ctx)
 
 	ath10k_txrx_tx_unref(htt, &tx_done);
 
+	ath10k_warn(htt->ar, "num_pending_tx clean_up %u\n",
+		   htt->num_pending_tx);
+
 	return 0;
 }
 
@@ -542,6 +562,7 @@ void ath10k_htt_tx_destroy(struct ath10k_htt *htt)
 
 void ath10k_htt_tx_stop(struct ath10k_htt *htt)
 {
+	ath10k_htc_stop_send_hl(&htt->ar->htc);
 	idr_for_each(&htt->pending_tx, ath10k_htt_tx_clean_up_pending, htt->ar);
 	idr_destroy(&htt->pending_tx);
 }
@@ -554,8 +575,64 @@ void ath10k_htt_tx_free(struct ath10k_htt *htt)
 
 void ath10k_htt_htc_tx_complete(struct ath10k *ar, struct sk_buff *skb)
 {
+	struct ath10k_htt *htt = &ar->htt;
+	struct htt_tx_done tx_done = {0};
+	struct htt_cmd_hdr *htt_hdr;
+	struct htt_data_tx_desc *desc_hdr;
+	u16 flags1;
+
 	dev_kfree_skb_any(skb);
+	ath10k_dbg(ar, ATH10K_DBG_HTT, "ath10k_htt_htc_tx_complete %u\n",
+		   htt->num_pending_tx);
+
+	if (htt->disable_tx_comple) {
+		htt_hdr = (struct htt_cmd_hdr *)skb->data;
+		if (htt_hdr->msg_type == HTT_H2T_MSG_TYPE_TX_FRM) {
+			desc_hdr = (struct htt_data_tx_desc *)
+				(skb->data + sizeof(*htt_hdr));
+			flags1 = __le16_to_cpu(desc_hdr->flags1);
+
+			ath10k_dbg(ar, ATH10K_DBG_HTT, "ath10k_htt_htc_tx_complete msdu id:%u ,flags1:%x\n",
+				    __le16_to_cpu(desc_hdr->id), flags1);
+
+			if (flags1 & HTT_DATA_TX_DESC_FLAGS1_TX_COMPLETE)
+				return;
+
+			tx_done.status = HTT_TX_COMPL_STATE_ACK;
+			tx_done.msdu_id = __le16_to_cpu(desc_hdr->id);
+			ath10k_txrx_tx_unref(&ar->htt, &tx_done);
+		}
+	}
 }
+
+unsigned int credit_tx_check = 0;
+module_param_named(credit_tx_check, credit_tx_check, uint, 0644);
+extern unsigned int tx_bundle_count;
+extern unsigned int bundle_queque;
+extern unsigned int bundle_cpu;
+extern unsigned int tx_bundle_thread;
+extern unsigned int use_credit_update;
+
+void ath10k_htt_op_ep_tx_credits(struct ath10k *ar)
+{
+	struct ath10k_htt *htt = &ar->htt;
+	struct ath10k_htc_ep *ep = &ar->htc.endpoint[htt->eid];
+
+	if (credit_tx_check && ep->tx_credits < tx_bundle_count)
+		return;
+
+	if (atomic_read(&ep->tx_req_count) >= bundle_queque) {
+		if (tx_bundle_thread) {
+			complete(&ep->credit_complete);
+		} else {
+			if (bundle_cpu)
+				queue_work_on(bundle_cpu, ar->workqueue_tx, &ar->bundle_tx_work);
+			else
+				queue_work(ar->workqueue_tx, &ar->bundle_tx_work);
+		}
+	}
+}
+
 
 void ath10k_htt_hif_tx_complete(struct ath10k *ar, struct sk_buff *skb)
 {
@@ -1194,6 +1271,9 @@ err:
 	sizeof(struct htt_data_tx_desc) + \
 	sizeof(struct ath10k_htc_hdr))
 
+unsigned int mgmt_tx = 0;
+module_param_named(mgmt_tx, mgmt_tx, uint, 0644);
+
 static int ath10k_htt_tx_hl(struct ath10k_htt *htt, enum ath10k_hw_txrx_mode txmode,
 			    struct sk_buff *msdu)
 {
@@ -1224,6 +1304,11 @@ static int ath10k_htt_tx_hl(struct ath10k_htt *htt, enum ath10k_hw_txrx_mode txm
 		flags0 |= SM(ATH10K_HW_TXRX_MGMT,
 			     HTT_DATA_TX_DESC_FLAGS0_PKT_TYPE);
 		flags0 |= HTT_DATA_TX_DESC_FLAGS0_MAC_HDR_PRESENT;
+		if (htt->disable_tx_comple)
+			flags1 |= HTT_DATA_TX_DESC_FLAGS1_TX_COMPLETE;
+		spin_lock_bh(&ar->data_lock);
+		mgmt_tx++;
+		spin_unlock_bh(&ar->data_lock);
 		break;
 	}
 
@@ -1289,7 +1374,7 @@ static int ath10k_htt_tx_hl(struct ath10k_htt *htt, enum ath10k_hw_txrx_mode txm
 	 */
 	tx_desc->peerid = __cpu_to_le32(HTT_INVALID_PEERID);
 
-	res = ath10k_htc_send(&htt->ar->htc, htt->eid, msdu);
+	res = ath10k_htc_send_hl(&htt->ar->htc, htt->eid, msdu);
 
 out:
 	return res;

@@ -3942,6 +3942,8 @@ static bool ath10k_mac_tx_can_push(struct ieee80211_hw *hw,
 	struct ath10k_txq *artxq = (void *)txq->drv_priv;
 
 	/* No need to get locks */
+	ath10k_dbg(ar, ATH10K_DBG_MAC, "ath10k_mac_tx_can_push mode: %d\n",
+		ar->htt.tx_q_state.mode);
 
 	if (ar->htt.tx_q_state.mode == HTT_TX_MODE_SWITCH_PUSH)
 		return true;
@@ -3979,8 +3981,11 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 		return ret;
 
 	skb = ieee80211_tx_dequeue(hw, txq);
+	ath10k_dbg(htt->ar, ATH10K_DBG_MAC, "ath10k_mac_tx_push_txq skb is null:%d\n",
+		skb == NULL);
 	if (!skb) {
 		spin_lock_bh(&ar->htt.tx_lock);
+			
 		ath10k_htt_tx_dec_pending(htt);
 		spin_unlock_bh(&ar->htt.tx_lock);
 
@@ -4029,6 +4034,7 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 	return skb_len;
 }
 
+extern unsigned int tx_bundle_count;
 void ath10k_mac_tx_push_pending(struct ath10k *ar)
 {
 	struct ieee80211_hw *hw = ar->hw;
@@ -4051,13 +4057,16 @@ void ath10k_mac_tx_push_pending(struct ath10k *ar)
 				   drv_priv);
 
 		/* Prevent aggressive sta/tid taking over tx queue */
-		max = HTC_HOST_MAX_MSG_PER_TX_BUNDLE;
+		max = tx_bundle_count;
 		ret = 0;
 		while (ath10k_mac_tx_can_push(hw, txq) && max--) {
 			ret = ath10k_mac_tx_push_txq(hw, txq);
 			if (ret < 0)
 				break;
 		}
+
+		ath10k_dbg(ar, ATH10K_DBG_MAC, "ath10k_mac_tx_push_pending max: %d\n",
+			max);
 
 		list_del_init(&artxq->list);
 		if (ret != -ENOENT)
@@ -4304,6 +4313,7 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 		return;
 	}
 }
+extern unsigned int tx_bundle_count;
 
 static void ath10k_mac_op_wake_tx_queue(struct ieee80211_hw *hw,
 					struct ieee80211_txq *txq)
@@ -4313,7 +4323,7 @@ static void ath10k_mac_op_wake_tx_queue(struct ieee80211_hw *hw,
 	struct ieee80211_txq *f_txq;
 	struct ath10k_txq *f_artxq;
 	int ret = 0;
-	int max = HTC_HOST_MAX_MSG_PER_TX_BUNDLE;
+	int max = tx_bundle_count;
 
 	spin_lock_bh(&ar->txqs_lock);
 	if (list_empty(&artxq->list))
@@ -4328,6 +4338,10 @@ static void ath10k_mac_op_wake_tx_queue(struct ieee80211_hw *hw,
 		if (ret < 0)
 			break;
 	}
+
+	ath10k_dbg(ar, ATH10K_DBG_MAC, "ath10k_mac_op_wake_tx_queue max: %d\n",
+		max);
+
 	if (ret != -ENOENT)
 		list_add_tail(&f_artxq->list, &ar->txqs);
 	spin_unlock_bh(&ar->txqs_lock);
@@ -6854,12 +6868,13 @@ static void ath10k_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct ath10k *ar = hw->priv;
 	struct ath10k_vif *arvif;
 	u32 bitmap;
-
+	ath10k_warn(ar, "ath10k_flush\n");
 	if (drop) {
 		if (vif && vif->type == NL80211_IFTYPE_STATION) {
 			bitmap = ~(1 << WMI_MGMT_TID);
 			list_for_each_entry(arvif, &ar->arvifs, list) {
 				if (arvif->vdev_type == WMI_VDEV_TYPE_STA)
+					ath10k_warn(ar, "ath10k_flush call wmi_peer_flush\n");
 					ath10k_wmi_peer_flush(ar, arvif->vdev_id,
 							      arvif->bssid, bitmap);
 			}

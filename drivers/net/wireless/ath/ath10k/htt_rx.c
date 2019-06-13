@@ -1934,6 +1934,12 @@ static bool ath10k_htt_rx_pn_check_replay_hl(struct ath10k *ar,
 
 	return pn_invalid;
 }
+unsigned int print_pkt = 0;
+
+module_param_named(print_pkt, print_pkt, uint, 0644);
+unsigned int report_mic = 0;
+
+module_param_named(report_mic, report_mic, uint, 0644);
 
 static bool ath10k_htt_rx_proc_rx_ind_hl(struct ath10k_htt *htt,
 					 struct htt_rx_indication_hl *rx,
@@ -2050,12 +2056,23 @@ static bool ath10k_htt_rx_proc_rx_ind_hl(struct ath10k_htt *htt,
 				   RX_FLAG_MMIC_STRIPPED;
 	}
 
-	if (mpdu_ranges->mpdu_range_status == HTT_RX_IND_MPDU_STATUS_TKIP_MIC_ERR)
+	if (report_mic && mpdu_ranges->mpdu_range_status == HTT_RX_IND_MPDU_STATUS_TKIP_MIC_ERR)
 		rx_status->flag |= RX_FLAG_MMIC_ERROR;
 
 	if (tkip_mic_type == HTT_RX_TKIP_MIC)
 		rx_status->flag &= ~RX_FLAG_IV_STRIPPED &
 				   ~RX_FLAG_MMIC_STRIPPED;
+
+	if(rx_status->flag & RX_FLAG_MMIC_ERROR || print_pkt)
+	{
+		int i = 0;
+		ath10k_err(ar, "mic erro:==============seq:0x%x-fc:0x%x\n", hdr->seq_ctrl, hdr->frame_control);
+		for (i = 0;i < skb->len;i++)
+			{
+				ath10k_err(ar, "skb[%d]: %d-0x%x\n", i, skb->data[i], skb->data[i]);
+			}
+	}
+
 
 	ieee80211_rx_ni(ar->hw, skb);
 
@@ -2326,11 +2343,15 @@ static void ath10k_htt_rx_proc_rx_ind_ll(struct ath10k_htt *htt,
 					     num_mpdu_ranges);
 }
 
+extern unsigned int use_credit_update;
+
 static void ath10k_htt_rx_tx_compl_ind(struct ath10k *ar,
 				       struct sk_buff *skb)
 {
 	struct ath10k_htt *htt = &ar->htt;
+	struct ath10k_htc *htc = &ar->htc;
 	struct htt_resp *resp = (struct htt_resp *)skb->data;
+	struct ath10k_htc_ep *ep = &ar->htc.endpoint[htt->eid];
 	struct htt_tx_done tx_done = {};
 	int status = MS(resp->data_tx_completion.flags, HTT_DATA_TX_STATUS);
 	__le16 msdu_id;
@@ -2360,6 +2381,21 @@ static void ath10k_htt_rx_tx_compl_ind(struct ath10k *ar,
 	for (i = 0; i < resp->data_tx_completion.num_msdus; i++) {
 		msdu_id = resp->data_tx_completion.msdus[i];
 		tx_done.msdu_id = __le16_to_cpu(msdu_id);
+
+				if (0 && use_credit_update) {
+					ath10k_dbg(ar, ATH10K_DBG_HTT,
+						   "credit update data 1-1-1:\n");
+
+					spin_lock_bh(&htc->tx_lock);
+					ep->tx_credits++;
+					spin_unlock_bh(&htc->tx_lock);
+
+					ath10k_dbg(ar, ATH10K_DBG_HTT,
+						   "credit total data:%d\n",
+						   ep->tx_credits);
+
+				}
+
 
 		/* kfifo_put: In practice firmware shouldn't fire off per-CE
 		 * interrupt and main interrupt (MSI/-X range case) for the same
@@ -3227,6 +3263,9 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 		struct htt_tx_done tx_done = {};
 		int status = __le32_to_cpu(resp->mgmt_tx_completion.status);
 		int info = __le32_to_cpu(resp->mgmt_tx_completion.info);
+		struct ath10k_htt *htt = &ar->htt;
+		struct ath10k_htc *htc = &ar->htc;
+		struct ath10k_htc_ep *ep = &ar->htc.endpoint[htt->eid];
 
 		tx_done.msdu_id = __le32_to_cpu(resp->mgmt_tx_completion.desc_id);
 
@@ -3249,6 +3288,16 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 			tx_done.status = HTT_TX_COMPL_STATE_DISCARD;
 			break;
 		}
+		ath10k_dbg(ar, ATH10K_DBG_HTT,
+			   "credit update mgmt 1-1-1:\n");
+		if (use_credit_update) {
+			spin_lock_bh(&htc->tx_lock);
+			ep->tx_credits++;
+			spin_unlock_bh(&htc->tx_lock);
+		}
+		ath10k_dbg(ar, ATH10K_DBG_HTT,
+			   "credit total mgmt:%d\n",
+			   ep->tx_credits);
 
 		status = ath10k_txrx_tx_unref(htt, &tx_done);
 		if (!status) {
@@ -3324,8 +3373,43 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 		skb_queue_tail(&htt->rx_in_ord_compl_q, skb);
 		return false;
 	}
-	case HTT_T2H_MSG_TYPE_TX_CREDIT_UPDATE_IND:
+	case HTT_T2H_MSG_TYPE_TX_CREDIT_UPDATE_IND: {
+		struct ath10k_htt *htt = &ar->htt;
+		struct ath10k_htc *htc = &ar->htc;
+		struct ath10k_htc_ep *ep = &ar->htc.endpoint[htt->eid];
+		u32 *msg_word;
+		u32 htt_credit_delta_abs;
+		int htt_credit_delta;
+		int sign;
+
+#define HTT_TX_CREDIT_DELTA_ABS_M      0xffff0000
+#define HTT_TX_CREDIT_DELTA_ABS_S      16
+#define HTT_TX_CREDIT_DELTA_ABS_GET(word) \
+		    (((word) & HTT_TX_CREDIT_DELTA_ABS_M) >> HTT_TX_CREDIT_DELTA_ABS_S)
+
+#define HTT_TX_CREDIT_SIGN_BIT_M       0x00000100
+#define HTT_TX_CREDIT_SIGN_BIT_S       8
+#define HTT_TX_CREDIT_SIGN_BIT_GET(word) \
+		    (((word) & HTT_TX_CREDIT_SIGN_BIT_M) >> HTT_TX_CREDIT_SIGN_BIT_S)
+
+		msg_word = (u32 *)resp;
+		htt_credit_delta_abs = HTT_TX_CREDIT_DELTA_ABS_GET(*msg_word);
+		sign = HTT_TX_CREDIT_SIGN_BIT_GET(*msg_word) ? -1 : 1;
+		htt_credit_delta = sign * htt_credit_delta_abs;
+		ath10k_dbg(ar, ATH10K_DBG_HTT,
+			   "credit update:%d-%d-%d\n",
+			   htt_credit_delta_abs, sign, htt_credit_delta);
+		if (use_credit_update) {
+			spin_lock_bh(&htc->tx_lock);
+			ep->tx_credits += htt_credit_delta;
+			spin_unlock_bh(&htc->tx_lock);
+			ath10k_dbg(ar, ATH10K_DBG_HTT,
+				   "credit total:%d\n",
+				   ep->tx_credits);
+			ep->ep_ops.ep_tx_credits(htc->ar);
+		}
 		break;
+	}
 	case HTT_T2H_MSG_TYPE_CHAN_CHANGE: {
 		u32 phymode = __le32_to_cpu(resp->chan_change.phymode);
 		u32 freq = __le32_to_cpu(resp->chan_change.freq);
