@@ -143,6 +143,9 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev, u8 sleep_event)
 int cros_ec_register(struct cros_ec_device *ec_dev)
 {
 	struct device *dev = ec_dev->dev;
+#ifndef CONFIG_ACPI
+	struct cros_ec_dev *ec = NULL;
+#endif
 	int err = 0;
 
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
@@ -229,6 +232,18 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		dev_dbg(ec_dev->dev, "Error %d clearing sleep event to ec",
 			err);
 
+#ifndef CONFIG_ACPI
+	ec = dev_get_drvdata(&ec_dev->ec->dev);
+	if (cros_ec_check_features(ec, EC_FEATURE_USB_PD)) {
+		ec_dev->pd_notify = platform_device_register_data(ec_dev->dev,
+					"cros-ec-pd-notify", -1, NULL, 0);
+		if (IS_ERR(ec_dev->pd_notify)) {
+			dev_warn(ec->dev,
+				"failed to register pd-notify driver.\n");
+		}
+	}
+#endif
+
 	dev_info(dev, "Chrome EC device registered\n");
 
 	return 0;
@@ -239,6 +254,10 @@ int cros_ec_unregister(struct cros_ec_device *ec_dev)
 {
 	if (ec_dev->pd)
 		platform_device_unregister(ec_dev->pd);
+#ifndef CONFIG_ACPI
+	if (ec_dev->pd_notify)
+		platform_device_unregister(ec_dev->pd_notify);
+#endif
 	platform_device_unregister(ec_dev->ec);
 
 	return 0;
