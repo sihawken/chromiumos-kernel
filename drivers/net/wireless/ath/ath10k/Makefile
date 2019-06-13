@@ -42,3 +42,18 @@ ath10k_snoc-y += qmi.o \
 
 # for tracing framework to find trace.h
 CFLAGS_trace.o := -I$(src)
+CFLAGS_sdio.o := -O0
+CFLAGS_mac.o := -O0
+CFLAGS_debug.o := -O0
+CFLAGS_core.o := -O0
+CFLAGS_htc.o := -O0
+CFLAGS_htt_tx.o := -O1
+CFLAGS_htt.o := -O0
+CFLAGS_htt_rx.o := -O0
+CFLAGS_txrx.o := -O0
+CFLAGS_wmi.o := -O1
+CFLAGS_wmi-tlv.o := -O1
+CFLAGS_bmi.o := -O0
+CFLAGS_hw.o := -O0
+CFLAGS_p2p.o := -O0
+CFLAGS_swap.o := -O0
