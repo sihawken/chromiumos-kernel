@@ -555,6 +555,15 @@ struct ath10k_tx_delay_stats {
 	u32 counts[ATH10K_DELAY_STATS_MAX_BIN + 1];
 };
 
+#define ATH10K_EXP_DELAY_STATS_MAX_BIN 11
+struct ath10k_exp_tx_delay_stats {
+	/* histogram of tx delay with 12 bins. The bucket size scales
+	 * exponentially, from 1ms to 1024ms. Each bin is a counter of tx
+	 * packet with delay in that range.
+	 */
+	u32 counts[ATH10K_EXP_DELAY_STATS_MAX_BIN + 1];
+};
+
 #define ATH10K_FTMR_MAX_NUM_VDEVS 20
 
 struct ath10k_debug {
@@ -587,6 +596,7 @@ struct ath10k_debug {
 	struct ath10k_fw_crash_data *fw_crash_data;
 	struct dentry *debugfs_smartant;
 	struct ath10k_tx_delay_stats *tx_delay_stats[8];  /* per 802.1D UP */
+	struct ath10k_exp_tx_delay_stats *exp_tx_delay_stats[8];  /* per 802.1D UP */
 };
 
 enum ath10k_state {

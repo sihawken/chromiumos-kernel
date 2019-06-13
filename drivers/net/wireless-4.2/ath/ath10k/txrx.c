@@ -57,6 +57,14 @@ static inline u32 txdelay_time_to_10ms(u32 val)
 	return (u32)valns;
 }
 
+static inline u32 txdelay_time_to_ms(u32 val)
+{
+	u64 valns = ((u64)val << IEEE80211_TX_DELAY_SHIFT);
+
+	do_div(valns, NSEC_PER_MSEC);
+	return (u32)valns;
+}
+
 void ath10k_update_latency_stats(struct ath10k *ar, struct sk_buff *msdu, u8 up)
 {
 	u32	enqueue_time, now, bin;
@@ -74,6 +82,11 @@ void ath10k_update_latency_stats(struct ath10k *ar, struct sk_buff *msdu, u8 up)
 		bin = ATH10K_DELAY_STATS_MAX_BIN;
 
 	ar->debug.tx_delay_stats[up]->counts[bin]++;
+
+	bin = fls(txdelay_time_to_ms(now - enqueue_time));
+	if (bin > ATH10K_EXP_DELAY_STATS_MAX_BIN)
+		bin = ATH10K_EXP_DELAY_STATS_MAX_BIN;
+	ar->debug.exp_tx_delay_stats[up]->counts[bin]++;
 }
 
 /* Update airtime upon tx completion. It is called while holding txq_lock */
