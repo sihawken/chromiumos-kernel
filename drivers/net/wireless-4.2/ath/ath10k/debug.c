@@ -3230,7 +3230,7 @@ static ssize_t ath10k_tx_delay_stats_dump(struct file *file,
 	for (tid = 0; tid < IEEE80211_NUM_TIDS; tid++) {
 		stats = ar->debug.tx_delay_stats[tid];
 		total = 0;
-		for (bin = 0; bin <= ATH10K_DELAY_STATS_MAX_BIN; bin++)
+		for (bin = 0; bin <= ATH10K_TX_DELAY_STATS_MAX_BIN; bin++)
 			total += stats->counts[bin];
 
 		/* Skip class that has no activity to make output more
@@ -3245,13 +3245,13 @@ static ssize_t ath10k_tx_delay_stats_dump(struct file *file,
 		     index < ARRAY_SIZE(percentile); index++) {
 			target = total * percentile[index] / 100;
 			while ((counter <  target) &&
-			       (bin < ATH10K_DELAY_STATS_MAX_BIN)) {
+			       (bin <= ATH10K_TX_DELAY_STATS_MAX_BIN)) {
 				counter += stats->counts[bin];
 				bin++;
 			}
 			len += scnprintf(buf + len, buf_len - len,
 					 "P%d:\t<%dms\n", percentile[index],
-					 10 * bin);
+					 1 << (bin - 1));
 		}
 	}
 
@@ -3295,7 +3295,7 @@ static ssize_t ath10k_tx_delay_histo_dump(struct file *file,
 	struct ath10k_tx_delay_stats *stats = file->private_data;
 	struct ath10k_tx_delay_stats stats_local;
 	char *buf;
-	unsigned int len = 0, buf_len = 4096, i;
+	unsigned int len = 0, buf_len = 4096, i, bin;
 	ssize_t ret_cnt;
 
 	memcpy(&stats_local, stats, sizeof(struct ath10k_tx_delay_stats));
@@ -3304,15 +3304,15 @@ static ssize_t ath10k_tx_delay_histo_dump(struct file *file,
 		return -ENOMEM;
 
 	len += scnprintf(buf + len, buf_len - len, "TX delay histogram(ms)\n");
-	for (i = 0; i < ATH10K_DELAY_STATS_MAX_BIN; i++) {
-		len += scnprintf(buf + len, buf_len - len, "[%4u - %4u]:%8u ",
-				10 * i, 10 * (i + 1), stats_local.counts[i]);
-
+	for (bin = 0, i = 0; i < ATH10K_TX_DELAY_STATS_MAX_BIN; i++) {
+		len += scnprintf(buf + len, buf_len - len, "[%4u - %4u):%8u ",
+				 bin, (1 << i), stats_local.counts[i]);
+		bin = 1 << i;
 		if (i % 5 == 4)
 			len += scnprintf(buf + len, buf_len - len, "\n");
 	}
-	len += scnprintf(buf + len, buf_len - len, "[> 1000]:%8u ",
-				stats_local.counts[i]);
+	len += scnprintf(buf + len, buf_len - len, "[%4u -  inf):%8u ",
+			 bin, stats_local.counts[i]);
 	len += scnprintf(buf + len, buf_len - len, "\n");
 
 	ret_cnt = simple_read_from_buffer(user_buf, count, ppos, buf, len);

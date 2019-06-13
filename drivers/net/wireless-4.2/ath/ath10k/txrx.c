@@ -49,11 +49,11 @@ out:
 	spin_unlock_bh(&ar->data_lock);
 }
 
-static inline u32 txdelay_time_to_10ms(u32 val)
+static inline u32 txdelay_time_to_ms(u32 val)
 {
 	u64 valns = ((u64)val << IEEE80211_TX_DELAY_SHIFT);
 
-	do_div(valns, NSEC_PER_MSEC * 10);
+	do_div(valns, NSEC_PER_MSEC);
 	return (u32)valns;
 }
 
@@ -70,10 +70,9 @@ void ath10k_update_latency_stats(struct ath10k *ar, struct sk_buff *msdu,
 	if (enqueue_time == 0)
 		return;
 
-	bin = txdelay_time_to_10ms(now - enqueue_time);
-	if (bin > ATH10K_DELAY_STATS_MAX_BIN)
-		bin = ATH10K_DELAY_STATS_MAX_BIN;
-
+	bin = fls(txdelay_time_to_ms(now - enqueue_time));
+	if (bin > ATH10K_TX_DELAY_STATS_MAX_BIN)
+		bin = ATH10K_TX_DELAY_STATS_MAX_BIN;
 	ar->debug.tx_delay_stats[tid]->counts[bin]++;
 }
 
