@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55f17e76_7f1e05f4",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-06-14T23:31:08Z",
+      "side": 1,
+      "message": "Is this OK to start managing?",
+      "range": {
+        "startLine": 1727,
+        "startChar": 5,
+        "endLine": 1728,
+        "endChar": 25
+      },
+      "revId": "b3746aeb8b63a1f9d441c872dd1a59eef965867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
