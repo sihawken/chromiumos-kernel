@@ -32,6 +32,7 @@
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
+#include <linux/platform_data/cros_ec_sensorhub.h>
 #include <linux/platform_device.h>
 #include <linux/sort.h>
 #include <linux/slab.h>
@@ -957,24 +958,24 @@ static int cros_ec_ring_event(struct notifier_block *nb,
 	unsigned long queued_during_suspend, void *_notify)
 {
 	struct cros_ec_sensors_ring_state *state;
-	struct cros_ec_device *ec;
+	struct cros_ec_device *ec_dev;
 
 	state = container_of(nb, struct cros_ec_sensors_ring_state, notifier);
-	ec = state->core.ec;
+	ec_dev = state->core.ec;
 
-	if (ec->event_data.event_type != EC_MKBP_EVENT_SENSOR_FIFO)
+	if (ec_dev->event_data.event_type != EC_MKBP_EVENT_SENSOR_FIFO)
 		return NOTIFY_DONE;
 
-	if (ec->event_size != sizeof(ec->event_data.data.sensor_fifo)) {
-		dev_warn(ec->dev, "Invalid fifo info size\n");
+	if (ec_dev->event_size != sizeof(ec_dev->event_data.data.sensor_fifo)) {
+		dev_warn(ec_dev->dev, "Invalid fifo info size\n");
 		return NOTIFY_DONE;
 	}
 
 	if (queued_during_suspend)
 		return NOTIFY_OK;
 
-	state->fifo_info.info = ec->event_data.data.sensor_fifo.info;
-	state->fifo_timestamp[NEW_TS] = ec->last_event_time;
+	state->fifo_info.info = ec_dev->event_data.data.sensor_fifo.info;
+	state->fifo_timestamp[NEW_TS] = ec_dev->last_event_time;
 	cros_ec_ring_handler(state);
 	return NOTIFY_OK;
 }
@@ -1057,24 +1058,21 @@ static const struct iio_chan_spec cros_ec_ring_channels[] = {
 static int cros_ec_ring_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct cros_ec_dev *ec_dev = dev_get_drvdata(dev->parent);
-	struct cros_ec_device *ec_device;
+	struct cros_ec_sensorhub *sensor_hub = dev_get_drvdata(dev->parent);
+	struct cros_ec_dev *ec = sensor_hub->ec;
 	struct iio_dev *indio_dev;
 	struct iio_buffer *buffer;
 	struct cros_ec_sensors_ring_state *state;
 	int ret;
 
-	if (!ec_dev || !ec_dev->ec_dev) {
+	if (!ec || !ec->ec_dev) {
 		dev_warn(&pdev->dev, "No CROS EC device found.\n");
 		return -EINVAL;
 	}
-	ec_device = ec_dev->ec_dev;
 
 	indio_dev = devm_iio_device_alloc(&pdev->dev, sizeof(*state));
 	if (!indio_dev)
 		return -ENOMEM;
-
-	platform_set_drvdata(pdev, indio_dev);
 
 	ret = cros_ec_sensors_core_init(pdev, indio_dev, false);
 	if (ret)
@@ -1124,12 +1122,12 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	if (ret < 0)
 		return ret;
 
-	state->tight_timestamps = cros_ec_check_features(ec_dev,
+	state->tight_timestamps = cros_ec_check_features(ec,
 		EC_FEATURE_MOTION_SENSE_TIGHT_TIMESTAMPS);
 
 	/* register the notifier that will act as a top half interrupt. */
 	state->notifier.notifier_call = cros_ec_ring_event;
-	ret = blocking_notifier_chain_register(&ec_device->event_notifier,
+	ret = blocking_notifier_chain_register(&ec->ec_dev->event_notifier,
 					       &state->notifier);
 	if (ret < 0) {
 		dev_warn(&indio_dev->dev, "failed to register notifier\n");
@@ -1141,13 +1139,13 @@ static int cros_ec_ring_remove(struct platform_device *pdev)
 {
 	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
 	struct cros_ec_sensors_ring_state *state = iio_priv(indio_dev);
-	struct cros_ec_device *ec = state->core.ec;
+	struct cros_ec_device *ec_dev = state->core.ec;
 
 	/*
 	 * Disable the ring, prevent EC interrupt to the AP for nothing.
 	 */
 	cros_ec_ring_fifo_toggle(state, false);
-	blocking_notifier_chain_unregister(&ec->event_notifier,
+	blocking_notifier_chain_unregister(&ec_dev->event_notifier,
 					   &state->notifier);
 	return 0;
 }

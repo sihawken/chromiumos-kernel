@@ -25,9 +25,12 @@
 #include <linux/types.h>
 #include <linux/uaccess.h>
 
+#include <linux/platform_data/cros_ec_sensorhub.h>
+
 #define DRV_NAME		"cros-ec-sensorhub"
 
-static void cros_ec_sensors_register(struct cros_ec_dev *ec)
+static int cros_ec_sensors_register(struct device *hub,
+		struct cros_ec_dev *ec)
 {
 	int ret, i, id, sensor_num;
 	struct mfd_cell *sensor_cells;
@@ -179,13 +182,21 @@ static int cros_ec_sensorhub_probe(struct platform_device *pdev)
 {
 	struct cros_ec_dev *ec = dev_get_drvdata(pdev->dev.parent);
 	int ret;
+	struct cros_ec_sensorhub *data =
+		kzalloc(sizeof(struct cros_ec_sensorhub), GFP_KERNEL);
+
+	if (!data)
+		return -ENOMEM;
+
+	data->ec = ec;
+	dev_set_drvdata(&pdev->dev, data);
 
 	/* check whether this EC is a sensor hub. */
 	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE)) {
-		ret = cros_ec_sensors_register(ec);
+		ret = cros_ec_sensors_register(&pdev->dev, ec);
 	} else {
 		/* Workaroud for older EC firmware */
-		ret = mfd_add_hotplug_devices(ec->dev,
+		ret = mfd_add_hotplug_devices(&pdev->dev,
 				cros_ec_accel_legacy_cells,
 				ARRAY_SIZE(cros_ec_accel_legacy_cells));
 	}
