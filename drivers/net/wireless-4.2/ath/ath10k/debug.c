@@ -3314,6 +3314,8 @@ int ath10k_debug_create(struct ath10k *ar)
 {
 	size_t tx_delay_stats_size;
 	struct ath10k_tx_delay_stats *pbuf;
+	size_t exp2_tx_delay_stats_size;
+	struct ath10k_exp2_tx_delay_stats *exp2_pbuf;
 	int i;
 	ar->debug.fw_crash_data = vzalloc(sizeof(*ar->debug.fw_crash_data));
 	if (!ar->debug.fw_crash_data)
@@ -3333,6 +3335,16 @@ int ath10k_debug_create(struct ath10k *ar)
 		pbuf++;
 	}
 
+	exp2_tx_delay_stats_size =
+		sizeof(struct ath10k_exp2_tx_delay_stats) * 8;
+	exp2_pbuf = kzalloc(exp2_tx_delay_stats_size, GFP_KERNEL);
+	if (!exp2_pbuf)
+		return -ENOMEM;
+	for (i = 0; i < 8; i++) {
+		ar->debug.exp2_tx_delay_stats[i] = exp2_pbuf;
+		exp2_pbuf++;
+	}
+
 	memset(ar->debug.ftmr_enabled, -1, sizeof(ar->debug.ftmr_enabled));
 
 	return 0;
@@ -3347,6 +3359,7 @@ void ath10k_debug_destroy(struct ath10k *ar)
 
 	kfree(ar->debug.tpc_stats);
 	kfree(ar->debug.tx_delay_stats[0]);
+	kfree(ar->debug.exp2_tx_delay_stats[0]);
 }
 
 static ssize_t ath10k_tx_delay_stats_dump(struct file *file,
@@ -3431,6 +3444,107 @@ static const struct file_operations fops_tx_delay_stats = {
 	.llseek = default_llseek,
 };
 
+/* Returns start time of the transmit delay histogram stats bin. */
+static inline int exp2_bin_to_ms(int bin)
+{
+	int bin_ms;
+
+	/* The first two bins span 1ms (i.e. [0, 1), and [1, 2)) are returned
+	 * directly. All other power-of-two bucket ranges are subdived into two
+	 * bins, with the even numbered bin covering the first half of the
+	 * range and the odd numbered bin offset by 1/2 of the range.
+	 */
+	if (bin < 2)
+		return bin;
+	bin_ms = 1 << (bin / 2);
+	if (bin % 2)
+		bin_ms += bin_ms >> 1;
+	return bin_ms;
+}
+
+static ssize_t ath10k_exp2_tx_delay_stats_dump(struct file *file,
+					       char __user *user_buf,
+					       size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	char *buf;
+	unsigned int len = 0, buf_len = 4096;
+	ssize_t ret_cnt;
+	struct ath10k_exp2_tx_delay_stats *stats;
+	u32 up, bin, total, counter, target, index;
+	u32 percentile[] = {5, 10, 25, 50, 75, 90, 95, 99};
+	char *up_names[8] = {"EXP_UP0_BE",  "EXP_UP1_BK", "EXP_UP2_BK+",
+			     "EXP_UP3_BE+", "EXP_UP4_VI", "EXP_UP5_VI+",
+			     "EXP_UP6_VO",  "EXP_UP7_V0+"};
+
+	buf = kzalloc(buf_len, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	len += scnprintf(buf + len, buf_len - len,
+			 "Frames pending in driver: %d, max: %d,\n",
+			 ar->htt.num_pending_tx, ar->atf_max_num_pending_tx);
+
+	for (up = 0; up < 8; up++) {
+		stats = ar->debug.exp2_tx_delay_stats[up];
+		total = 0;
+		for (bin = 0; bin <= ATH10K_EXP2_DELAY_STATS_MAX_BIN; bin++)
+			total += stats->counts[bin];
+
+		/* Skip User Priority that has no activity to make output more
+		 * concise.
+		 */
+		if (total == 0)
+			continue;
+		len += scnprintf(buf + len, buf_len - len,
+				 "TX latency stats for %s: %d frames\n",
+				 up_names[up], total);
+		for (counter = 0, bin = 0, index = 0;
+		     index < ARRAY_SIZE(percentile); index++) {
+			target = total * percentile[index] / 100;
+			while ((counter <  target) &&
+			       (bin <= ATH10K_EXP2_DELAY_STATS_MAX_BIN)) {
+				counter += stats->counts[bin];
+				bin++;
+			}
+			len += scnprintf(buf + len, buf_len - len,
+					 "P%d:\t<%dms\n", percentile[index],
+					 exp2_bin_to_ms(bin));
+		}
+	}
+
+	ret_cnt = simple_read_from_buffer(user_buf, count, ppos, buf, len);
+	kfree(buf);
+	return ret_cnt;
+}
+
+static ssize_t ath10k_exp2_tx_delay_stats_clear(struct file *file,
+						const char __user *user_buf,
+						size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	int val, ret;
+
+	ret = kstrtoint_from_user(user_buf, count, 0, &val);
+	if (ret)
+		return ret;
+	if (val != 0)
+		return -EINVAL;
+
+	memset(ar->debug.exp2_tx_delay_stats[0], 0,
+	       sizeof(struct ath10k_exp2_tx_delay_stats) * 8);
+	ar->atf_max_num_pending_tx = 0;
+	return count;
+}
+
+static const struct file_operations fops_exp2_tx_delay_stats = {
+	.read = ath10k_exp2_tx_delay_stats_dump,
+	.write = ath10k_exp2_tx_delay_stats_clear,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 static ssize_t ath10k_tx_delay_histo_dump(struct file *file,
 					  char __user *user_buf,
 					  size_t count, loff_t *ppos)
@@ -3487,12 +3601,71 @@ static const struct file_operations fops_tx_delay_histo = {
 	.llseek = default_llseek,
 };
 
+static ssize_t ath10k_exp2_tx_delay_histo_dump(struct file *file,
+					       char __user *user_buf,
+					       size_t count, loff_t *ppos)
+{
+	struct ath10k_exp2_tx_delay_stats *stats = file->private_data;
+	struct ath10k_exp2_tx_delay_stats stats_local;
+	char *buf;
+	unsigned int len = 0, buf_len = 4096, i;
+	ssize_t ret_cnt;
+
+	memcpy(&stats_local, stats, sizeof(struct ath10k_exp2_tx_delay_stats));
+	buf = kzalloc(buf_len, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	len += scnprintf(buf + len, buf_len - len, "TX delay histogram(ms)\n");
+	for (i = 0; i < ATH10K_EXP2_DELAY_STATS_MAX_BIN; i++) {
+		len += scnprintf(buf + len, buf_len - len, "[%4d - %4d):%8u ",
+				 exp2_bin_to_ms(i), exp2_bin_to_ms(i + 1),
+				 stats_local.counts[i]);
+		if (i % 5 == 4)
+			len += scnprintf(buf + len, buf_len - len, "\n");
+	}
+	len += scnprintf(buf + len, buf_len - len, "[> %4d]:%8u ",
+			 exp2_bin_to_ms(i), stats_local.counts[i]);
+	len += scnprintf(buf + len, buf_len - len, "\n");
+
+	ret_cnt = simple_read_from_buffer(user_buf, count, ppos, buf, len);
+	kfree(buf);
+	return ret_cnt;
+}
+
+static ssize_t ath10k_exp2_tx_delay_histo_reset(struct file *file,
+						const char __user *user_buf,
+						size_t count, loff_t *ppos)
+{
+	struct ath10k_exp2_tx_delay_stats *stats = file->private_data;
+	int val, ret;
+
+	ret = kstrtoint_from_user(user_buf, count, 0, &val);
+	if (ret)
+		return ret;
+	if (val != 0)
+		return -EINVAL;
+	memset(stats, 0, sizeof(struct ath10k_exp2_tx_delay_stats));
+	return count;
+}
+
+static const struct file_operations fops_exp2_tx_delay_histo = {
+	.read = ath10k_exp2_tx_delay_histo_dump,
+	.write = ath10k_exp2_tx_delay_histo_reset,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 void ath10k_txdelay_debugfs_register(struct ath10k *ar)
 {
 	struct dentry *tx_delay_histo_dir;
 	int i;
 	char *up[8] = {"UP0_BE", "UP1_BK",  "UP2_BK+", "UP3_BE+",
 		       "UP4_VI", "UP5_VI+", "UP6_VO",  "UP7_VO+"};
+	char *exp2_up[8] = {"EXP2_UP0_BE",  "EXP2_UP1_BK", "EXP2_UP2_BK+",
+			    "EXP2_UP3_BE+", "EXP2_UP4_VI", "EXP2_UP5_VI+",
+			    "EXP2_UP6_VO",  "EXP2_UP7_VO+"};
 
 	tx_delay_histo_dir = debugfs_create_dir("tx_delay_histogram",
 						ar->debug.debugfs_phy);
@@ -3507,10 +3680,19 @@ void ath10k_txdelay_debugfs_register(struct ath10k *ar)
 				    ar->debug.tx_delay_stats[i],
 				    &fops_tx_delay_histo);
 	}
+	for (i = 0; i < 8; i++) {
+		debugfs_create_file(exp2_up[i], S_IRUGO | S_IWUSR,
+				    tx_delay_histo_dir,
+				    ar->debug.exp2_tx_delay_stats[i],
+				    &fops_exp2_tx_delay_histo);
+	}
 
 	debugfs_create_file("stats", S_IRUGO | S_IWUSR,
 			    tx_delay_histo_dir, ar,
 			    &fops_tx_delay_stats);
+	debugfs_create_file("exp2_stats", S_IRUGO | S_IWUSR,
+			    tx_delay_histo_dir, ar,
+			    &fops_exp2_tx_delay_stats);
 
 	return;
 }
