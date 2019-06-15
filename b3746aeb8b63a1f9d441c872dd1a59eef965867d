@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "92890209_8ea33551",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-15T01:46:20Z",
+      "side": 1,
+      "message": "witness maxvoter",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 4
+      },
+      "revId": "b3746aeb8b63a1f9d441c872dd1a59eef965867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55f17e76_7f1e05f4",
         "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
         "patchSetId": 8
@@ -13,6 +36,30 @@
       "writtenOn": "2019-06-14T23:31:08Z",
       "side": 1,
       "message": "Is this OK to start managing?",
+      "range": {
+        "startLine": 1727,
+        "startChar": 5,
+        "endLine": 1728,
+        "endChar": 25
+      },
+      "revId": "b3746aeb8b63a1f9d441c872dd1a59eef965867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb461c15_32b3b8bf",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-06-15T01:46:20Z",
+      "side": 1,
+      "message": "Well, it\u0027s upstream now in Bjorn\u0027s tree and has also been in all our recent sandboxes.  Oh, and we have maxvoter landed in our tree, of course.",
+      "parentUuid": "55f17e76_7f1e05f4",
       "range": {
         "startLine": 1727,
         "startChar": 5,
