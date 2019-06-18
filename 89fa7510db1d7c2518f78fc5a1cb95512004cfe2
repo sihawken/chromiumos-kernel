@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7165a2bc_b018aa86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2019-06-18T16:04:10Z",
+      "side": 1,
+      "message": "Can you add a desciption of the problem you see without the retry?\n\nHow can I be convinced that one retry solves the problem instead of making it less likely?",
+      "revId": "89fa7510db1d7c2518f78fc5a1cb95512004cfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
