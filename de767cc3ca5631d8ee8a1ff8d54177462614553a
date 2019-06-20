@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e4a2b9a_4c7307be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-06-20T21:55:28Z",
+      "side": 1,
+      "message": "bikeshedding:\n\ns/decrese/decrease/\n\nWording is double-negative: \"decrease boot performance loss\" is logically equivalent to \"improve boot performance\" which would sound much better.",
+      "revId": "de767cc3ca5631d8ee8a1ff8d54177462614553a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c386df4_cd465cd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-06-20T21:55:28Z",
+      "side": 1,
+      "message": "That is test results, not the test itself.",
+      "revId": "de767cc3ca5631d8ee8a1ff8d54177462614553a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
