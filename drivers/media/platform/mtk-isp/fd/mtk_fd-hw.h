@@ -101,8 +101,8 @@ enum fd_scp_cmd {
 };
 
 struct fd_face_result {
-	__u64 face_idx:12, type:1, x0:10, y0:10, x1:10, y1:10,
-		fcv:18, rip_dir:4, rop_dir:3, det_size:5;
+	__u64 face_idx:12, type:1, x0:10, y0:10, x1:10, y1:10, fcv1:11;
+	__u64 fcv2:7, rip_dir:4, rop_dir:3, det_size:5;
 };
 
 struct fd_user_output {
