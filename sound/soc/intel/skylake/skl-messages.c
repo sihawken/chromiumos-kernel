@@ -569,6 +569,10 @@ static void skl_setup_cpr_gateway_cfg(struct skl_sst *ctx,
 	else
 		cpr_mconfig->gtw_cfg.dma_buffer_size = 2 * mconfig->ibs;
 
+	/* Increase HWD buffer size to save data till Host wake up */
+	if(mconfig->pipe->ppl_id == 6)
+		cpr_mconfig->gtw_cfg.dma_buffer_size = 5 * mconfig->ibs;
+
 	cpr_mconfig->cpr_feature_mask = 0;
 	cpr_mconfig->gtw_cfg.config_length  = 0;
 
