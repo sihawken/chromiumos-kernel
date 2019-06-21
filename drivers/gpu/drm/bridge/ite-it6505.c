@@ -148,7 +148,6 @@ struct it6505 {
 	u8 i2s_data_seq;
 	enum aud_word_length audwordlength;
 	unsigned int en_hdcp;
-	unsigned int en_pwronoff;
 	unsigned int en_audio;
 	u8 auto_train_retry;
 	u8 train_fail_hpd;
@@ -159,8 +158,6 @@ struct it6505 {
 	u8 av[5][4];
 	u8 bv[5][4];
 	bool powered;
-	/* it6505 driver hold option */
-	unsigned int drv_hold;
 };
 
 static const struct regmap_range it6505_bridge_volatile_ranges[] = {
@@ -719,8 +716,7 @@ static void it6505_extcon_work(struct work_struct *work)
 		it6505_poweron(it6505);
 	} else {
 		drm_helper_hpd_irq_event(it6505->connector.dev);
-		if (it6505->en_pwronoff)
-			it6505_poweroff(it6505);
+		it6505_poweroff(it6505);
 	}
 	up(&it6505->sem_notifier);
 }
@@ -1803,24 +1799,13 @@ static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.disable = it6505_bridge_disable,
 };
 
-static void it6505_clear_int(struct it6505 *it6505)
-{
-	dptxwr(it6505, 0x06, 0xFF);
-	dptxwr(it6505, 0x07, 0xFF);
-	dptxwr(it6505, 0x08, 0xFF);
-}
-
 static irqreturn_t it6505_intp_threaded_handler(int unused, void *data)
 {
 	struct it6505 *it6505 = data;
 
 	down(&it6505->sem_notifier);
 
-	if (it6505->drv_hold) {
-		it6505_clear_int(it6505);
-	} else {
-		it6505_dptx_irq(it6505);
-	}
+	it6505_dptx_irq(it6505);
 
 	up(&it6505->sem_notifier);
 	return IRQ_HANDLED;
@@ -1855,24 +1840,6 @@ static int it6505_init_pdata(struct it6505 *it6505)
 	return PTR_ERR_OR_ZERO(pdata->gpiod_reset);
 }
 
-static ssize_t drv_hold_show(struct device *dev, struct device_attribute *attr,
-			     char *buf)
-{
-	struct it6505 *it6505 = dev_get_drvdata(dev);
-
-	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->drv_hold);
-}
-
-static ssize_t drv_hold_store(struct device *dev, struct device_attribute *attr,
-			      const char *buf, size_t count)
-{
-	struct it6505 *it6505 = dev_get_drvdata(dev);
-
-	if (kstrtoint(buf, 10, &it6505->drv_hold) < 0)
-		return -EINVAL;
-	return count;
-}
-
 static ssize_t print_timing_show(struct device *dev,
 				 struct device_attribute *attr, char *buf)
 {
@@ -1881,23 +1848,23 @@ static ssize_t print_timing_show(struct device *dev,
 	char *str = buf, *end = buf + PAGE_SIZE;
 
 	str += scnprintf(str, end - str, "---video timing---\n");
-	str += scnprintf(str, end - str, "PCLK:%d.%03dMHz\n", vid->clock / 1000,
-			 vid->clock % 1000);
-	str += scnprintf(str, end - str, "HTotal:%d\n", vid->htotal);
-	str += scnprintf(str, end - str, "HActive:%d\n", vid->hdisplay);
-	str += scnprintf(str, end - str, "HFrontPorch:%d\n",
+	str += scnprintf(str, end - str, "PCLK: %d.%03dMHz\n",
+			 vid->clock / 1000, vid->clock % 1000);
+	str += scnprintf(str, end - str, "HTotal: %d\n", vid->htotal);
+	str += scnprintf(str, end - str, "HActive: %d\n", vid->hdisplay);
+	str += scnprintf(str, end - str, "HFrontPorch: %d\n",
 			 vid->hsync_start - vid->hdisplay);
-	str += scnprintf(str, end - str, "HSyncWidth:%d\n",
+	str += scnprintf(str, end - str, "HSyncWidth: %d\n",
 			 vid->hsync_end - vid->hsync_start);
-	str += scnprintf(str, end - str, "HBackPorch:%d\n",
+	str += scnprintf(str, end - str, "HBackPorch: %d\n",
 			 vid->htotal - vid->hsync_end);
-	str += scnprintf(str, end - str, "VTotal:%d\n", vid->vtotal);
-	str += scnprintf(str, end - str, "VActive:%d\n", vid->vdisplay);
-	str += scnprintf(str, end - str, "VFrontPorch:%d\n",
+	str += scnprintf(str, end - str, "VTotal: %d\n", vid->vtotal);
+	str += scnprintf(str, end - str, "VActive: %d\n", vid->vdisplay);
+	str += scnprintf(str, end - str, "VFrontPorch: %d\n",
 			 vid->vsync_start - vid->vdisplay);
-	str += scnprintf(str, end - str, "VSyncWidth:%d\n",
+	str += scnprintf(str, end - str, "VSyncWidth: %d\n",
 			 vid->vsync_end - vid->vsync_start);
-	str += scnprintf(str, end - str, "VBackPorch:%d\n",
+	str += scnprintf(str, end - str, "VBackPorch: %d\n",
 			 vid->vtotal - vid->vsync_end);
 
 	return str - buf;
@@ -1968,25 +1935,6 @@ static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 	return count;
 }
 
-static ssize_t en_pwronoff_show(struct device *dev,
-				struct device_attribute *attr, char *buf)
-{
-	struct it6505 *it6505 = dev_get_drvdata(dev);
-
-	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->en_pwronoff);
-}
-
-static ssize_t en_pwronoff_store(struct device *dev,
-				 struct device_attribute *attr, const char *buf,
-				 size_t count)
-{
-	struct it6505 *it6505 = dev_get_drvdata(dev);
-
-	if (kstrtoint(buf, 10, &it6505->en_pwronoff) < 0)
-		return -EINVAL;
-	return count;
-}
-
 static ssize_t en_audio_show(struct device *dev, struct device_attribute *attr,
 			     char *buf)
 {
@@ -2019,9 +1967,9 @@ static ssize_t en_audio_store(struct device *dev, struct device_attribute *attr,
 	return count;
 }
 
-static ssize_t force_pwronoff_store(struct device *dev,
-				    struct device_attribute *attr,
-				    const char *buf, size_t count)
+static ssize_t power_status_store(struct device *dev,
+				  struct device_attribute *attr,
+				  const char *buf, size_t count)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 	int pwr;
@@ -2037,8 +1985,8 @@ static ssize_t force_pwronoff_store(struct device *dev,
 	return count;
 }
 
-static ssize_t pwr_status_show(struct device *dev,
-			       struct device_attribute *attr, char *buf)
+static ssize_t power_status_show(struct device *dev,
+				 struct device_attribute *attr, char *buf)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
@@ -2046,23 +1994,17 @@ static ssize_t pwr_status_show(struct device *dev,
 }
 
 static DEVICE_ATTR_RO(print_timing);
-static DEVICE_ATTR_RO(pwr_status);
 static DEVICE_ATTR_RO(sha_debug);
-static DEVICE_ATTR_WO(force_pwronoff);
-static DEVICE_ATTR_RW(drv_hold);
 static DEVICE_ATTR_RW(en_hdcp);
-static DEVICE_ATTR_RW(en_pwronoff);
 static DEVICE_ATTR_RW(en_audio);
+static DEVICE_ATTR_RW(power_status);
 
 static const struct attribute *it6505_attrs[] = {
-	&dev_attr_drv_hold.attr,
 	&dev_attr_print_timing.attr,
 	&dev_attr_sha_debug.attr,
 	&dev_attr_en_hdcp.attr,
-	&dev_attr_en_pwronoff.attr,
 	&dev_attr_en_audio.attr,
-	&dev_attr_force_pwronoff.attr,
-	&dev_attr_pwr_status.attr,
+	&dev_attr_power_status.attr,
 	NULL,
 };
 
@@ -2148,9 +2090,6 @@ static int it6505_i2c_probe(struct i2c_client *client,
 
 	/* thread sequence control */
 	sema_init(&it6505->sem_notifier, 1);
-	it6505->en_pwronoff = 1;
-	it6505->powered = 0;
-	it6505->drv_hold = 0;
 	err = sysfs_create_files(&client->dev.kobj, it6505_attrs);
 	if (err) {
 		drm_dp_aux_unregister(&it6505->aux);
