@@ -515,6 +515,14 @@ static __u32 get_pixel_byte_by_fmt(__u32 pix_fmt)
 		return 8;
 	case V4L2_PIX_FMT_MTISP_B10:
 	case V4L2_PIX_FMT_MTISP_F10:
+	case V4L2_PIX_FMT_MTISP_SBGGR10:
+	case V4L2_PIX_FMT_MTISP_SGBRG10:
+	case V4L2_PIX_FMT_MTISP_SGRBG10:
+	case V4L2_PIX_FMT_MTISP_SRGGB10:
+	case V4L2_PIX_FMT_MTISP_SBGGR10F:
+	case V4L2_PIX_FMT_MTISP_SGBRG10F:
+	case V4L2_PIX_FMT_MTISP_SGRBG10F:
+	case V4L2_PIX_FMT_MTISP_SRGGB10F:
 		return 10;
 	case V4L2_PIX_FMT_MTISP_B12:
 	case V4L2_PIX_FMT_MTISP_F12:
@@ -561,7 +569,11 @@ mtk_dip_pass1_align_pack_size(__u32 size,
 	case mtk_dip_pixel_mode_2:
 		return ALIGN(size, 8);
 	case mtk_dip_pixel_mode_1:
-		if (fmt == V4L2_PIX_FMT_MTISP_F10)
+		if (fmt == V4L2_PIX_FMT_MTISP_F10 || 
+		    fmt == V4L2_PIX_FMT_MTISP_SBGGR10F ||
+		    fmt == V4L2_PIX_FMT_MTISP_SGBRG10F || 
+		    fmt == V4L2_PIX_FMT_MTISP_SGRBG10F ||
+		    fmt == V4L2_PIX_FMT_MTISP_SRGGB10F)
 			return ALIGN(size, 4);
 		else
 			return ALIGN(size, 8);
@@ -610,6 +622,37 @@ mtk_dip_pass1_cal_pack_stride(__u32 width,
 	return stride;
 }
 
+static 	u32 fmts_pass1_main[] = {
+	V4L2_PIX_FMT_MTISP_B8,
+	V4L2_PIX_FMT_MTISP_B10,
+	V4L2_PIX_FMT_MTISP_SBGGR10,
+	V4L2_PIX_FMT_MTISP_SGBRG10,
+	V4L2_PIX_FMT_MTISP_SGRBG10,
+	V4L2_PIX_FMT_MTISP_SRGGB10,
+};
+		    
+static u32 fmts_pass1_pack[] = {
+	V4L2_PIX_FMT_MTISP_F8,
+	V4L2_PIX_FMT_MTISP_F10,
+	V4L2_PIX_FMT_MTISP_SBGGR10F,
+	V4L2_PIX_FMT_MTISP_SGBRG10F,
+	V4L2_PIX_FMT_MTISP_SGRBG10F,
+	V4L2_PIX_FMT_MTISP_SRGGB10F,
+};
+
+static int is_stride_need_to_align(u32 format, u32 *need_aligned_fmts,
+				   int length)
+{
+	int i;
+
+	for (i = 0; i < length; i++) {
+		if (format == need_aligned_fmts[i])
+			return true;
+	}
+
+	return false;
+}
+
 static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 			struct mtk_dip_dev_format *dev_fmt)
 {
@@ -633,18 +676,18 @@ static void set_img_fmt(struct v4l2_pix_format_mplane *mfmt_to_fill,
 	for (i = 0 ; i < mfmt_to_fill->num_planes; ++i) {
 		int bpl;
 		int sizeimage;
-
-		if (mfmt_to_fill->pixelformat ==
-		    V4L2_PIX_FMT_MTISP_B10 ||
-		    mfmt_to_fill->pixelformat ==
-		    V4L2_PIX_FMT_MTISP_B8) {
+		    
+		if (is_stride_need_to_align(mfmt_to_fill->pixelformat,
+					    fmts_pass1_main,
+		    			    ARRAY_SIZE(fmts_pass1_main))) {
 			bpl = mtk_dip_pass1_cal_main_stride
 				(mfmt_to_fill->width,
 				 mfmt_to_fill->pixelformat,
 				 mtk_dip_pixel_mode_1);
 			bpl = ALIGN(bpl, 4);
-		} else if (mfmt_to_fill->pixelformat ==
-			   V4L2_PIX_FMT_MTISP_F10) {
+		} else if (is_stride_need_to_align(mfmt_to_fill->pixelformat,
+					    fmts_pass1_pack,
+		    			    ARRAY_SIZE(fmts_pass1_pack))){
 			bpl = mtk_dip_pass1_cal_pack_stride
 				(mfmt_to_fill->width,
 				 mfmt_to_fill->pixelformat,
@@ -1087,15 +1130,17 @@ static int fill_ipi_img_param(struct mtk_dip_pipe *dip_pipe,
 	img->format.plane_fmt[0].size =
 			dev_buf->fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
 
-	if (dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B10 ||
-	    dev_buf->fmt.fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_B8) {
+	if (is_stride_need_to_align(dev_buf->fmt.fmt.pix_mp.pixelformat,
+				    fmts_pass1_main,
+				    ARRAY_SIZE(fmts_pass1_main))) {
 		bpl = mtk_dip_pass1_cal_main_stride
 			(img->format.width,
 			 dev_buf->fmt.fmt.pix_mp.pixelformat,
 			 mtk_dip_pixel_mode_1);
 		bpl = ALIGN(bpl, 4);
-	} else if (dev_buf->fmt.fmt.pix_mp.pixelformat ==
-		   V4L2_PIX_FMT_MTISP_F10) {
+	} else if (is_stride_need_to_align(dev_buf->fmt.fmt.pix_mp.pixelformat,
+					   fmts_pass1_pack,
+					   ARRAY_SIZE(fmts_pass1_pack))) {
 		bpl = mtk_dip_pass1_cal_pack_stride
 			(img->format.width,
 			 dev_buf->fmt.fmt.pix_mp.pixelformat,
