@@ -16,6 +16,24 @@
       "revId": "aee29d86038e8dd1832b0455936415c1fc23cd41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375c8774_2f3da7f2",
+        "filename": "fs/jbd2/transaction.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2579,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-06-24T17:14:04Z",
+      "side": 1,
+      "message": "Oops.\nRegarding your other comment:\n\n$ git grep EXPORT_SYMBOL fs/jbd2/transaction.c\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2__journal_start);\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2_journal_start);\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2_journal_free_reserved);\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2_journal_start_reserved);\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2__journal_restart);\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2_journal_restart);\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2_journal_inode_ranged_write);\nfs/jbd2/transaction.c:EXPORT_SYMBOL(jbd2_journal_inode_ranged_wait);\n\nAnd, yes, I do lots of test builds, as does 0day, where you can find the error as well.\nhttps://groups.google.com/forum/?pli\u003d1#!topic/cros-kernel-buildreports/4gCvzWiyFnc",
+      "parentUuid": "bd4f80e2_1f45e8bb",
+      "revId": "aee29d86038e8dd1832b0455936415c1fc23cd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
