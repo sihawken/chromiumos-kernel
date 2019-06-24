@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd4f80e2_1f45e8bb",
+        "filename": "fs/jbd2/transaction.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2579,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2019-06-24T16:15:57Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL is misspelled.\n\nAlso, in jbd2 these are all in a big block at the beginning of fs/jbd2/journal.c, which is why I missed them.\n\nTed said he was going to fix this up when he applied the patch, but he hasn\u0027t pushed his fixup yet to any of his public git trees.  Since we don\u0027t have any chromeos configs that use JBD2 as a module, I was going to wait until we pulled this in via stable tree merges.\n\nObviously you test with other configs, though, so if we need to pull them in we should probably do it how he\u0027s likely to do it (in fs/jbd2/journal.c) and then deal with merge conflicts if they come up.",
+      "revId": "aee29d86038e8dd1832b0455936415c1fc23cd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
