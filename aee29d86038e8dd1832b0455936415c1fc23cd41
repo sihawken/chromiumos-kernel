@@ -34,6 +34,24 @@
       "revId": "aee29d86038e8dd1832b0455936415c1fc23cd41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a4bc96_39801bca",
+        "filename": "fs/jbd2/transaction.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2579,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-06-24T17:18:07Z",
+      "side": 1,
+      "message": "... so, since I have no clue if and where EXPORT_SYMBOL declarations are made in jbd2, I\u0027ll rather stick with the convention and declare them where used, as done with other exports in the same file.",
+      "parentUuid": "375c8774_2f3da7f2",
+      "revId": "aee29d86038e8dd1832b0455936415c1fc23cd41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
