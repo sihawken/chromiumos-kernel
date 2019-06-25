@@ -16,6 +16,24 @@
       "revId": "b500ca2a3b64627f0233fb721dec10c0694354ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a170b8_47489865",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/iwl-drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1325326
+      },
+      "writtenOn": "2019-06-25T21:33:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "998ab28b_ce6618fb",
+      "revId": "b500ca2a3b64627f0233fb721dec10c0694354ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
