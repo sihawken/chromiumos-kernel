@@ -162,4 +162,10 @@ extern int sdio_set_host_pm_flags(struct sdio_func *func, mmc_pm_flag_t flags);
 extern void sdio_retune_crc_disable(struct sdio_func *func);
 extern void sdio_retune_crc_enable(struct sdio_func *func);
 
+<<<<<<< HEAD   (b095f0 CHROMIUM: split cros_ec_pd_update driver in two)
+=======
+extern void sdio_retune_hold_now(struct sdio_func *func);
+extern void sdio_retune_release(struct sdio_func *func);
+
+>>>>>>> BRANCH (aec300 Linux 4.19.56)
 #endif /* LINUX_MMC_SDIO_FUNC_H */
