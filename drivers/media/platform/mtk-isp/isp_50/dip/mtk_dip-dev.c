@@ -1346,7 +1346,8 @@ int mtk_dip_pipe_job_start(struct mtk_dip_pipe *dip_pipe,
 	/* We need RAW and at least MDP0 or MDP 1 buffer */
 	if (!pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT] ||
 	    (!pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE] &&
-		 !pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE])){
+		 !pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE] &&
+		 !pipe_job_info->buf_map[MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE])){
 		struct mtk_dip_dev_buffer **map = pipe_job_info->buf_map;
 
 		dev_dbg(&pdev->dev,
