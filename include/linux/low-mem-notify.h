@@ -13,12 +13,15 @@ extern unsigned long low_mem_thresholds[];
 extern unsigned int low_mem_threshold_count;
 extern unsigned int low_mem_threshold_last;
 void low_mem_notify(void);
+void low_mem_analyze_swap(unsigned long jiffies_now);
 extern const struct file_operations low_mem_notify_fops;
 extern bool low_mem_margin_enabled;
 extern unsigned long low_mem_lowest_seen_anon_mem;
 extern unsigned int low_mem_ram_vs_swap_weight;
 extern struct ratelimit_state low_mem_logging_ratelimit;
+extern unsigned long low_mem_swap_jiffies[NR_CPUS];
 extern int extra_free_kbytes;
+extern bool low_mem_swap_heavy_pressure;
 
 #ifdef CONFIG_SYSFS
 extern void low_mem_threshold_notify(void);
@@ -107,6 +110,10 @@ static inline bool low_mem_check(void)
 	if (!low_mem_margin_enabled)
 		return false;
 
+	if (unlikely(time_after(jiffies,
+	    low_mem_swap_jiffies[smp_processor_id()])))
+		low_mem_analyze_swap(jiffies);
+
 	if (unlikely(is_low_mem && !was_low_mem) &&
 	    __ratelimit(&low_mem_logging_ratelimit)) {
 		pr_info("entering low_mem (avail RAM = %lu kB, avail swap %lu kB, avail file %lu kB, anon mem: %lu kB)\n",
@@ -117,7 +124,7 @@ static inline bool low_mem_check(void)
 	}
 	was_low_mem = is_low_mem;
 
-	if (is_low_mem)
+	if (is_low_mem || low_mem_swap_heavy_pressure)
 		low_mem_notify();
 
 	for (i = 0; i < low_mem_threshold_count; i++)
