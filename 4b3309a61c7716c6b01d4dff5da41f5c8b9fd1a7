@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5de146c_db113bf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc807c0_db22431a",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61b1cbc6_445d36fa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d43a7e92_55074463",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b1cbc6_445d36fa",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "97ce7a08_a8bd1c2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e6e141_e3ad6a18",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7737f5b0_8bab201f",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 2
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "6978c73b_a79626f9",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7737f5b0_8bab201f",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b6f6f6e_781beb36",
         "filename": "drivers/net/wireless/ath/ath10k/core.h",
         "patchSetId": 2
@@ -105,6 +183,24 @@
       "writtenOn": "2019-06-26T23:48:09Z",
       "side": 1,
       "message": "Please also port Danny\u0027s recent CL that records tx_delay_stats for each TID\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1656951\n\nand changing the histogram to exponentiation scale:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1658933/7",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57445dd5_1513d312",
+        "filename": "drivers/net/wireless/ath/ath10k/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Sure, Do we need this for 0 day. Else Can I work on this after 0-day.",
+      "parentUuid": "9b6f6f6e_781beb36",
       "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "1863b9eb_19d28c2a",
+        "filename": "drivers/net/wireless/ath/ath10k/txrx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f66c923_1b12f418",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07935a07_72ca51dc",
         "filename": "include/net/mac80211.h",
         "patchSetId": 2
@@ -142,6 +256,24 @@
       "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577e0d04_2de0393c",
+        "filename": "include/net/mac80211.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07935a07_72ca51dc",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +338,48 @@
       "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44f9498_994a77f2",
+        "filename": "net/mac80211/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "I have changed the MACRO that protects, to MAC80211_TX_LATENCY. and corresponding description",
+      "parentUuid": "f901fb6b_93390d7d",
+      "range": {
+        "startLine": 328,
+        "startChar": 7,
+        "endLine": 328,
+        "endChar": 14
+      },
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4c5c00_ef310121",
+        "filename": "net/mac80211/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2019-06-27T23:40:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0f8a310_9e73d516",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
