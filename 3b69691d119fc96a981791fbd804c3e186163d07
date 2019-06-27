@@ -185,6 +185,24 @@
     },
     {
       "key": {
+        "uuid": "cf69f9e2_5a6d639f",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1345686
+      },
+      "writtenOn": "2019-06-27T18:35:47Z",
+      "side": 1,
+      "message": "I agree with the problem, but I have an alternative proposal.  Here, we have an opportunity to avoid walking every single page in the system on each iteration.  The primary reason, from reading kstaled_walk_pages for walking all the pages, is that we need to shift the usage bits.  What if we could shift them lazily.  Here are some partially thought through ideas.  I need to solidify them a bit:\n\n* store a timestamp (really, an iteration number) for when the last usage bit was set.  this obviously has a limited number of bits.\n* with the current iteration vs. timestamp you can tell how many shifts are needed\n* if a page is used, we can apply the shift based on the timestamp before tacking on the accessed bit and resetting the timestamp.  We can switch buckets at this point.\n* we can rotate the numbering of the buckets each iteration, since anything that we haven\u0027t promoted is going to automatically age.\n* before any timestamp is too far in the past, we apply the shift to all the pages and adjust their timestamps.\n\nThis means that we have to only walk all the pages when we are about to enter a new generation of timestamps.  In other cases, we can terminate our walk early when we have found enough pages to reclaim.",
+      "parentUuid": "5a8d3475_267da7a9",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e46b2a35_307f645f",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
