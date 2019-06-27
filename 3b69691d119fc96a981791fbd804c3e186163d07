@@ -203,6 +203,24 @@
     },
     {
       "key": {
+        "uuid": "36688a3c_24108ed2",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1345686
+      },
+      "writtenOn": "2019-06-27T23:41:55Z",
+      "side": 1,
+      "message": "A simplified proof of concent of the algorithm demonstrated outside of the kernel is here: cr/255503612 .  It seems to work.  I ended up shifting the buckets with list splices, as the renumbering wouldn\u0027t have worked (since each time period, bucket N has to go to bucket N/2).  But list splices are also cheap and don\u0027t involve touching all the items.",
+      "parentUuid": "cf69f9e2_5a6d639f",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e46b2a35_307f645f",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
