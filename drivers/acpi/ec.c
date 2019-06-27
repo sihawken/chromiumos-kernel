@@ -1070,6 +1070,12 @@ void acpi_ec_set_gpe_wake_mask(u8 action)
 	if (first_ec && !ec_no_wakeup)
 		acpi_set_gpe_wake_mask(NULL, first_ec->gpe, action);
 }
+void acpi_ec_set_busy_polling(bool polling_state)
+{
+	struct acpi_ec *ec = first_ec;
+	/* When set to true ec does not perform the wait polling */
+	ec->busy_polling = polling_state;
+}
 
 void acpi_ec_dispatch_gpe(void)
 {
