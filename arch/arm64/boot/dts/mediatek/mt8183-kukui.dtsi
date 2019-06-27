@@ -407,7 +407,7 @@
 				<PINMUX_GPIO141__FUNC_AUD_SYNC_MISO>,
 				<PINMUX_GPIO142__FUNC_AUD_DAT_MISO0>,
 				<PINMUX_GPIO143__FUNC_AUD_DAT_MISO1>, /*mtkaif3.0*/
-				<PINMUX_GPIO169__FUNC_TDM_BCK_2ND>,
+				/* <PINMUX_GPIO169__FUNC_TDM_BCK_2ND>, */
 				<PINMUX_GPIO170__FUNC_TDM_LRCK_2ND>,
 				<PINMUX_GPIO171__FUNC_TDM_DATA0_2ND>,
 				<PINMUX_GPIO172__FUNC_TDM_DATA1_2ND>,
@@ -701,6 +701,14 @@
 			pinmux = <PINMUX_GPIO110__FUNC_TP_URXD1_AO>,
 				 <PINMUX_GPIO112__FUNC_TP_UTXD1_AO>;
 		};
+
+		pins_scp_jtag {
+			pinmux = <PINMUX_GPIO155__FUNC_SCP_JTAG_TDI>,
+				 <PINMUX_GPIO156__FUNC_SCP_JTAG_TCK>,
+				 <PINMUX_GPIO157__FUNC_SCP_JTAG_TRSTN>,
+				 <PINMUX_GPIO165__FUNC_SCP_JTAG_TDO>,
+				 <PINMUX_GPIO169__FUNC_SCP_JTAG_TMS>;
+		};
 	};
 
 	spi_pins_0: spi0@0 {
@@ -768,7 +776,7 @@
 
 	ts3a227e_pins: ts3a227e_pins {
 		pins1 {
-			pinmux = <PINMUX_GPIO157__FUNC_GPIO157>;
+			/* pinmux = <PINMUX_GPIO157__FUNC_GPIO157>; */
 			input-enable;
 			bias-enable;
 			bias-pull-up;
@@ -978,4 +986,3 @@
 
 #include <arm/cros-ec-keyboard.dtsi>
 #include <arm/cros-ec-sbs.dtsi>
-

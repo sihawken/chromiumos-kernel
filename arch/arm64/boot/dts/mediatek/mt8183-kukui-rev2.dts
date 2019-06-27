@@ -419,13 +419,13 @@
 
 	touch_default: touchdefault {
 		pin_irq {
-			pinmux = <PINMUX_GPIO155__FUNC_GPIO155>;
+			/* pinmux = <PINMUX_GPIO155__FUNC_GPIO155>; */
 			input-enable;
 			bias-pull-up;
 		};
 
 		touch_pin_reset: pin_reset {
-			pinmux = <PINMUX_GPIO156__FUNC_GPIO156>;
+			/* pinmux = <PINMUX_GPIO156__FUNC_GPIO156>; */
 			output-low;
 		};
 	};
