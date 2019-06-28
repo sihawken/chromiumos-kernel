@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49971c92_6d6aeeec",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Done. Yes, a tick is hardcoded to one second for now.",
+      "parentUuid": "b2b2434f_9be12870",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68daee5c_771e5e28",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7935790d_4022a7de",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "This is similar to the upstream kernel so we can drop file pages faster under streaming workload. Probably doesn\u0027t apply to CrOS, so will remove it.",
+      "parentUuid": "68daee5c_771e5e28",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 56
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8503fb71_fd4246e5",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da654fa7_82338e2b",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d58326c7_938fb824",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -85,6 +157,24 @@
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ac3161_ae2b935b",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Given the small granularity of ptl (per page table page), this may be unnecessary. Will remove this.",
+      "parentUuid": "d58326c7_938fb824",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fe287de7_b8567555",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "We have two page table readers: kstaled and __get_user_pages_fast(). The latter disables irq to block tlb flush; and thus prevents page table from being freed under it.\n\nIn kstaled, we don\u0027t want to disable irq. Instead, we make sure all pmd/pte pages are freed by rcu on the writer side (see ___pte_free_tlb() and ___pmd_free_tlb()), which is similar to what CONFIG_HAVE_RCU_TABLE_FREE does.\n\ncall_rcu() doesn\u0027t not cover the gup reader, so we need to use call_rcu_sched() on the writer side. In turn, we switch to rcu_read_lock_sched() on the reader side (i.e. kstaled).",
+      "parentUuid": "d8405e96_d4c2396e",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 20
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adb7d656_8e32bbfb",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "d70551c4_b46d307b",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "You are not. Will remove kstaled_grab_ptl() as mentioned at line 163.",
+      "parentUuid": "adb7d656_8e32bbfb",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 19
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c657207e_1a968845",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "06d21e64_de2ecee3",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "For clean pages, we can drop them immediately. So no need to batch them. For swap and file pages, we want to batch them to reduce swap map frag and maximize io. As for the values, there isn\u0027t any particular reason. SWAP_BATCH (64) just seems too low to me. We do have MIN_WRITEBACK_PAGES (1024) for file pages, but it just seems too high.",
+      "parentUuid": "c657207e_1a968845",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d2cab4f_611ae65a",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -165,6 +321,24 @@
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e15b6e3_0034a143",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2cab4f_611ae65a",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -221,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "6a717726_6b91db7f",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Thanks. Will sync up on this offline.",
+      "parentUuid": "36688a3c_24108ed2",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46b2a35_307f645f",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -241,6 +433,30 @@
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a771203_4c3256ed",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "We cache isolated pages on kstaled private list during lru walk. We need to finish the cached anon pages before we move on to file pages so stats can be correctly updated. It\u0027s intended to speed up things but probably unnecessary. Will remove this part.",
+      "parentUuid": "e46b2a35_307f645f",
+      "range": {
+        "startLine": 776,
+        "startChar": 39,
+        "endLine": 776,
+        "endChar": 57
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -267,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "c9b31d23_c8b4b016",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Will remove this function.",
+      "parentUuid": "2bea2792_bca2c983",
+      "range": {
+        "startLine": 808,
+        "startChar": 16,
+        "endLine": 808,
+        "endChar": 38
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5efa48eb_3bc057a3",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -290,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "7504475f_385261ac",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Will replace kstaled_intervals[] with something more intuitive.",
+      "parentUuid": "5efa48eb_3bc057a3",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 2
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45070a56_a010a0f8",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -304,6 +568,24 @@
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c9d918_c05cd6ca",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Will remove these variables.",
+      "parentUuid": "45070a56_a010a0f8",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -330,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "f5f7031b_c709fbc5",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Our goal here is little different from prod kernel. We want to finish checking the access bit and sorting lru asap, so direct reclaim can simply consume the least used pages.\n\nIf the lru becomes stale, direct reclaim will fail during unmap due to uncleared accessed bit. kstaled will be signaled to walk pmd and sort lru again. This will be done in the next version.\n\nThe bottom line is we only deal with a couple of hundreds MBs memory for each iteration on 4GB device (64MB struct page + ~100MB page tables when there are 30+ tabs), and we cond_resched() frequently. So we shouldn\u0027t have much impact on other threads.\n\nAlso if we bring CPU out of power saving mode, we may just do whatever what we need to so as quickly as possible so CPU can go back to power saving mode.",
+      "parentUuid": "1ef573c6_1e869a18",
+      "range": {
+        "startLine": 917,
+        "startChar": 38,
+        "endLine": 922,
+        "endChar": 42
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2178abc_2808382c",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -353,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "984bc452_1641148c",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2178abc_2808382c",
+      "range": {
+        "startLine": 925,
+        "startChar": 2,
+        "endLine": 927,
+        "endChar": 12
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cfa5aed_ef127721",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -367,6 +697,24 @@
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4338af5c_ed983a1b",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cfa5aed_ef127721",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -390,6 +738,30 @@
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbfdb8a_3a68ee7c",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-06-28T18:31:54Z",
+      "side": 1,
+      "message": "Yes, \"inline\" works for extern functions. Will move these two to the header.",
+      "parentUuid": "b0f21880_3e66ab84",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1243,
+        "endChar": 6
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
