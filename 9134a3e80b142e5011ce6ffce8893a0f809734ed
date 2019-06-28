@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "e3d99f60_40d4c2a0",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af5e5492_ad54e5ef",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c126fdad_d982a6c4",
         "filename": "mm/low-mem-notify.c",
         "patchSetId": 3
@@ -91,6 +115,30 @@
       "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b08a34_707cdb21",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "still works as expected. sample_size \u003d\u003d 1 means we need to return sample/norm_factor (i.e. no running average) and that what will happen, end result will be (sample/norm_factor)/1.",
+      "parentUuid": "c126fdad_d982a6c4",
+      "range": {
+        "startLine": 104,
+        "startChar": 13,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "0a269507_b5400142",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e13f9ec_b057fbda",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5ebddca_1f1d1abc",
         "filename": "mm/low-mem-notify.c",
         "patchSetId": 3
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "95362502_10398c49",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5ebddca_1f1d1abc",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65bbb156_31fd4ed4",
         "filename": "mm/low-mem-notify.c",
         "patchSetId": 3
@@ -151,6 +247,30 @@
       "writtenOn": "2019-06-28T00:23:23Z",
       "side": 1,
       "message": "do we need to disable preemption here?",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f13a521_6f06f602",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "I tried to think of preemption scenarios that might be problematic here, and didn\u0027t find any.\nwe don\u0027t call processor_id() again later, so worst cpu X will be done by a different core, will cause some cache locality issues at worse.",
+      "parentUuid": "65bbb156_31fd4ed4",
       "range": {
         "startLine": 119,
         "startChar": 1,
@@ -186,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "452004b9_bd330c1f",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99d5c4b4_4cfe169a",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e3e4dfb_2db37802",
         "filename": "mm/low-mem-notify.c",
         "patchSetId": 3
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "7fb72c62_a2217af6",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "yes, good catch, I\u0027ve tried to minimize the critical section to improve performance, and this was done last.",
+      "parentUuid": "0e3e4dfb_2db37802",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084cb552_86b80d6d",
         "filename": "mm/low-mem-notify.c",
         "patchSetId": 3
@@ -220,6 +388,30 @@
       "writtenOn": "2019-06-28T00:23:23Z",
       "side": 1,
       "message": "not sure I understand this logic -- are we checking to see whether we\u0027ve crossed the threshold on all cores before we trigger the signal?  I\u0027m assuming the default value of 0xffff isn\u0027t being used because none of our systems have 16 cores :-)",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d97ab9_5f1e146a",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-06-28T21:20:02Z",
+      "side": 1,
+      "message": "yeah, 0xffff is deliberately more than anything we have to disable by default. Typically it would be 1/2/3",
+      "parentUuid": "084cb552_86b80d6d",
       "range": {
         "startLine": 156,
         "startChar": 0,
