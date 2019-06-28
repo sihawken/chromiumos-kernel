@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "b36ae06a_3ec411b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2019-06-28T04:46:48Z",
+      "side": 1,
+      "message": "For cherry-pick/backport CL, please keep the original Signed-off-by , then add a new line of Signed-off-by with your name.",
+      "parentUuid": "97ce7a08_a8bd1c2f",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7737f5b0_8bab201f",
         "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
         "patchSetId": 2
@@ -201,6 +219,24 @@
       "side": 1,
       "message": "Sure, Do we need this for 0 day. Else Can I work on this after 0-day.",
       "parentUuid": "9b6f6f6e_781beb36",
+      "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcaf454a_b3e1a3aa",
+        "filename": "drivers/net/wireless/ath/ath10k/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2019-06-28T04:46:48Z",
+      "side": 1,
+      "message": "It is needed, please port Danny\u0027s CL after it get merged.",
+      "parentUuid": "57445dd5_1513d312",
       "revId": "4b3309a61c7716c6b01d4dff5da41f5c8b9fd1a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
