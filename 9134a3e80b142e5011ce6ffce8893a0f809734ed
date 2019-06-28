@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e60239c9_f8a1dd01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "I think there\u0027s a bug for this already?  If not we should create one.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "517f5694_7ab410db",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "not sure I like that -- will be confusing to someone looking at memd logs or the like. Since we\u0027ve recently Changed chrome to be more responsive to pressure, maybe we should change Chrome to immediately discard whenever the signal goes high instead of doing this?  I think we can make a fairly simple change to do that.\n\nSee https://cs.chromium.org/chromium/src/chrome/browser/resource_coordinator/tab_manager_delegate_chromeos.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d668",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5e5492_ad54e5ef",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "are you expecting to change these to per-platform variables later on?\nAlso maybe some comments/documentation would be useful",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c126fdad_d982a6c4",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "what happens if sample_size is 1?  maybe that\u0027s not expected?",
+      "range": {
+        "startLine": 104,
+        "startChar": 13,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e13f9ec_b057fbda",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "nit: spaces around /",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ebddca_1f1d1abc",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "nit: same here",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bbb156_31fd4ed4",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "do we need to disable preemption here?",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d5c4b4_4cfe169a",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "use a constant?",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3e4dfb_2db37802",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "should this be done under the spinlock?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084cb552_86b80d6d",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-06-28T00:23:23Z",
+      "side": 1,
+      "message": "not sure I understand this logic -- are we checking to see whether we\u0027ve crossed the threshold on all cores before we trigger the signal?  I\u0027m assuming the default value of 0xffff isn\u0027t being used because none of our systems have 16 cores :-)",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "9134a3e80b142e5011ce6ffce8893a0f809734ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
