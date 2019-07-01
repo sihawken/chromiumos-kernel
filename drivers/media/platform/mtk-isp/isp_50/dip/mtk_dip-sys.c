@@ -35,10 +35,10 @@
 #define DIP_FLUSHING_WQ_TIMEOUT		16U
 #define DIP_MAX_ERR_COUNT		188U
 
-#define DIP_FRM_SZ			(76 * 1024)
-#define DIP_SUB_FRM_SZ			(16 * 1024)
+#define DIP_FRM_SZ			(84 * 1024)
+#define DIP_SUB_FRM_SZ			(20 * 1024)
 #define DIP_TUNING_SZ			(32 * 1024)
-#define DIP_COMP_SZ			(24 * 1024)
+#define DIP_COMP_SZ			(28 * 1024)
 #define DIP_FRAMEPARAM_SZ		(4 * 1024)
 
 #define DIP_TUNING_OFFSET		DIP_SUB_FRM_SZ
