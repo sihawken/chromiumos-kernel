@@ -34,6 +34,24 @@
       "revId": "fcab77a01ce7c66680ee89f6c28a6d01adfd79ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11b3902c_db4e0591",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-07-03T13:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed8a606_f9af7f0b",
+      "revId": "fcab77a01ce7c66680ee89f6c28a6d01adfd79ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
