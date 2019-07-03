@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23036cac_bb744b01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-03T23:29:48Z",
+      "side": 1,
+      "message": "BACKPORT: FROMLIST:\n\nto make seanbot happy",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "0c952d718f21934bdf17e08fde60e8ec3ad5ca09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281492bf_966a570e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-03T23:29:48Z",
+      "side": 1,
+      "message": "Can you clearly say that the conflict is in drivers/gpu/drm/i915/intel_dp.c, and maybe mention which upstream commit added that call?\n\nHave you tried backporting some extra patch to avoid the issue? Sounds like you can just pick 9531221df8f0cadcf4c03151e2a0204787a77b74 and be done with it.",
+      "revId": "0c952d718f21934bdf17e08fde60e8ec3ad5ca09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
