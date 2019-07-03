@@ -1494,6 +1494,11 @@ static void dwc3_gadget_ep_skip_trbs(struct dwc3_ep *dep, struct dwc3_request *r
 		trb->ctrl &= ~DWC3_TRB_CTRL_HWO;
 		dwc3_ep_inc_deq(dep);
 	}
+<<<<<<< HEAD   (54e036 FROMGIT: media: hantro: Use vb2_get_buffer)
+=======
+
+	req->num_trbs = 0;
+>>>>>>> BRANCH (1a0592 Linux 4.19.57)
 }
 
 static void dwc3_gadget_ep_cleanup_cancelled_requests(struct dwc3_ep *dep)
