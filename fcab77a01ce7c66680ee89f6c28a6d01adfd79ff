@@ -16,6 +16,24 @@
       "revId": "fcab77a01ce7c66680ee89f6c28a6d01adfd79ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed8a606_f9af7f0b",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-03T02:30:13Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a bit confusing, but basically early_init_dt_reserve_memory_arch is called in 3 places in this file (and nowhere else in the kernel). 2 of them have nomap\u003d0 (so this path won\u0027t happen), but for the last one that uses the parameter from device tree (__reserved_mem_reserve_reg), it does print an error message:\n\n[    0.000000] OF: fdt: Reserved memory: failed to reserve memory for node \u0027dip_mem_region\u0027: base 0x0000000040000000, size 26 MiB\n\n(at first I was considering moving the check to __reserved_mem_reserve_reg, actually, but this is a little bit cleaer)\n\nI can try to clarify the commit message.",
+      "parentUuid": "19a84827_862aca5d",
+      "revId": "fcab77a01ce7c66680ee89f6c28a6d01adfd79ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
