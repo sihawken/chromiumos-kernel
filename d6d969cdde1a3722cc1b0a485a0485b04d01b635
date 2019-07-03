@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b67da8d1_1319de4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2019-07-03T00:05:28Z",
+      "side": 1,
+      "message": "Can you test existing support for Huawei MU736 and ME936 modem as well to make sure this doesn\u0027t introduce some regression?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "d6d969cdde1a3722cc1b0a485a0485b04d01b635",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
