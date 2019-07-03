@@ -9,6 +9,8 @@
  * Copyright (C) 2012 Bojan Smojver <bojan@rexursive.com>
  */
 
+#define DEBUG 1
+
 #define pr_fmt(fmt) "PM: " fmt
 
 #include <linux/export.h>
