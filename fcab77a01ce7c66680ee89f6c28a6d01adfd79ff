@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19a84827_862aca5d",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-07-03T01:56:44Z",
+      "side": 1,
+      "message": "If I understand correctly, this means a bad devicetree configuration. Would this warrant an error message ? I know, in general I am known to dislike error messages, but this seems to be a case where an error message might be useful.",
+      "revId": "fcab77a01ce7c66680ee89f6c28a6d01adfd79ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
