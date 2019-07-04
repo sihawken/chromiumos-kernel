@@ -597,6 +597,10 @@
 			pinmux = <PINMUX_GPIO110__FUNC_TP_URXD1_AO>,
 				 <PINMUX_GPIO112__FUNC_TP_UTXD1_AO>;
 		};
+
+		pins_verq {
+			pinmux = <PINMUX_GPIO154__FUNC_SCP_VREQ_VAO>;
+		};
 	};
 
 	spi_pins_0: spi0@0 {
