@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5de7f971_f74ec296",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6324,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-05T00:14:29Z",
+      "side": 1,
+      "message": "This looks fragile, I can totally see a double-free happening in this case:\n\n1. Debug enabled\n2. arsta-\u003etx_stats allocated, something fails (or even in the normal case), arsta-\u003etx_stats freed.\n2. Debug disabled, something fails, arsta-\u003etx_stats is kfreed multiple times.",
+      "revId": "0ac8ad10c0b71a3c1d38a1a4cc8c6eb70116de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c306a798_eb1a3d9d",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6356,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-05T00:14:29Z",
+      "side": 1,
+      "message": "you\u0027re still leaking memory here, maybe?",
+      "revId": "0ac8ad10c0b71a3c1d38a1a4cc8c6eb70116de7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
