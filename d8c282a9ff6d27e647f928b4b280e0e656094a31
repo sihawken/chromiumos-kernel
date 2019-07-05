@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d141d0c_1586003e",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5656,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-05T00:25:11Z",
+      "side": 1,
+      "message": "So I really hope that vif-\u003ebss_conf.basic_rates can\u0027t be 0?",
+      "range": {
+        "startLine": 5656,
+        "startChar": 13,
+        "endLine": 5656,
+        "endChar": 43
+      },
+      "revId": "d8c282a9ff6d27e647f928b4b280e0e656094a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
