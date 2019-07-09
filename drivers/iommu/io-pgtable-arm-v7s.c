@@ -709,6 +709,7 @@ static size_t __arm_v7s_unmap(struct arm_v7s_io_pgtable *data,
 			} else {
 				io_pgtable_tlb_add_flush(iop, iova, blk_size,
 							 blk_size, true);
+				io_pgtable_tlb_sync(iop);
 			}
 			iova += blk_size;
 		}
