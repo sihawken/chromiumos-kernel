@@ -98,6 +98,11 @@ struct mtk_dip_hw_mdpcb_work {
 	struct img_ipi_frameparam *frameparams;
 };
 
+struct mtk_dip_hw_pm_work {
+	struct delayed_work work;
+	struct mtk_dip_hw *dip_hw;
+};
+
 struct mtk_dip_hw_clk {
 	struct clk *img_larb5;
 	struct clk *img_dip;

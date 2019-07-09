@@ -325,8 +325,8 @@ static void dip_scp_handler(void *data, unsigned int len, void *priv)
 {
 	struct img_frameparam *framejob;
 	struct img_ipi_frameparam *frameparam;
-	struct mtk_dip_hw *dip_hw;
-	struct mtk_dip_dev *dip_dev;
+	struct mtk_dip_dev *dip_dev = (struct mtk_dip_dev *)priv;
+	struct mtk_dip_hw *dip_hw = &dip_dev->dip_hw;
 	struct img_ipi_param *ipi_param;
 	unsigned long flags;
 	u32 num;
@@ -335,19 +335,22 @@ static void dip_scp_handler(void *data, unsigned int len, void *priv)
 		return;
 
 	ipi_param = (struct img_ipi_param *)data;
+	if (ipi_param->usage != IMG_IPI_FRAME) {
+		dev_dbg(&dip_dev->pdev->dev,
+			"%s: recevied SCP_IPI_DIP ACK, ipi_param.usage(%d)\n",
+			__func__, ipi_param->usage);
+		return;
+	}
+
 	frameparam = (struct img_ipi_frameparam *)ipi_param->frm_param.va;
 	framejob = dip_create_framejob(frameparam->index);
-
 	if (WARN_ONCE(!framejob, "%s: frame_no(%d) is lost\n",
 		      __func__, frameparam->frame_no))
 		return;
 
-	dip_hw = (struct mtk_dip_hw *)frameparam->drv_data;
-	dip_dev = mtk_dip_hw_to_dev(dip_hw);
-
-	wake_up(&dip_hw->composing_wq);
 	memcpy(&framejob->frameparam, frameparam, sizeof(framejob->frameparam));
 	num = atomic_dec_return(&dip_hw->num_composing);
+	wake_up(&dip_hw->composing_wq);
 
 	spin_lock_irqsave(&dip_hw->dip_gcejoblist.queuelock, flags);
 	list_add_tail(&framejob->list_entry, &dip_hw->dip_gcejoblist.queue);
@@ -718,8 +721,6 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 		"%s: scp_mem_va(%llx) ,pa(%pad)\n", __func__, scp_mem_va,
 		&scp_daddr);
 
-	scp_ipi_register(dip_hw->scp_pdev, SCP_IPI_DIP, dip_scp_handler, NULL);
-
 	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
 		u32 size_align;
 		struct mtk_dip_hw_subframe *buf;
@@ -786,22 +787,6 @@ static int mtk_dip_hw_res_init(struct mtk_dip_hw *dip_hw)
 		buf->buffer.iova = sg_dma_address(buf->table.sgl);
 		buf->tuning_buf.iova = buf->buffer.iova +
 			DIP_TUNING_OFFSET;
-
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: buf(%d), pa(%x), iova(%llx)\n",
-			__func__, i, buf->buffer.pa, buf->buffer.iova);
-
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: config_data(%d), pa(%x), va(%llx)\n",
-			__func__, i, buf->config_data.pa, buf->config_data.va);
-
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: tuning_buf(%d), pa(%x), iova(%llx)\n",
-			__func__, i, buf->tuning_buf.pa, buf->tuning_buf.iova);
-
-		dev_dbg(&dip_dev->pdev->dev,
-			"%s: frameparam(%d), pa(%x), va(%llx)\n",
-			__func__, i, buf->frameparam.pa, buf->frameparam.va);
 
 		list_add_tail(&buf->list_entry,
 			      &dip_hw->dip_freebufferlist.queue);
@@ -926,47 +911,39 @@ static int mtk_dip_hw_res_release(struct mtk_dip_hw *dip_hw)
 	return 0;
 }
 
+static bool mtk_dip_pipe_running_job_list_empty(struct mtk_dip_hw *dip_hw,
+						struct mtk_dip_hw_user_id *user_id,
+						int *num)
+{
+	mutex_lock(&dip_hw->dip_useridlist.queuelock);
+	*num = user_id->num;
+	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
+
+	return !(*num);
+}
+
 static int mtk_dip_hw_flush_by_id(struct mtk_dip_hw *dip_hw,
 				  u16 id,
-			       struct mtk_dip_hw_user_id *user_id)
+				  struct mtk_dip_hw_user_id *user_id)
 {
-	struct mtk_dip_dev *dip_dev;
-	u32 num, err_cnt;
-	int ret;
+	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
+	int num, ret;
 
-	dip_dev = mtk_dip_hw_to_dev(dip_hw);
-	err_cnt = 0;
-	do {
-		mutex_lock(&dip_hw->dip_useridlist.queuelock);
-		num = user_id->num;
-		mutex_unlock(&dip_hw->dip_useridlist.queuelock);
+	ret = wait_event_timeout
+		(dip_hw->flushing_wq,
+		 mtk_dip_pipe_running_job_list_empty(dip_hw, user_id, &num),
+		 msecs_to_jiffies(1000 / 30 * 48 * 2)
+		 );
+	if (!ret && num) {
+		dev_err(&dip_dev->pdev->dev,
+			"%s: User(%d)flushing is aborted, num(%d), timeout(%d)\n",
+			__func__, user_id, num, (1000 / 30 * 48 * 2));
+		return -EINVAL;
+	}
 
-		ret = wait_event_interruptible_timeout
-			(dip_hw->flushing_wq,
-			 (num == 0),
-			 msecs_to_jiffies(DIP_FLUSHING_WQ_TIMEOUT));
-		if (ret == -ERESTARTSYS)
-			dev_err(&dip_dev->pdev->dev,
-				"%s: interrupted by a signal, num(%d)\n",
-				__func__, num);
-		else if (ret == 0)
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s: timeout num(%d)\n", __func__, num);
-		else
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s: wakeup  num(%d)\n", __func__, num);
+	dev_dbg(&dip_dev->pdev->dev, "User(%d) flushing is done num: %d\n",
+		user_id);
 
-		err_cnt++;
-		if (num > 0 && err_cnt >= DIP_MAX_ERR_COUNT) {
-			dev_err(&dip_dev->pdev->dev,
-				"%s: flushing is aborted, num(%d), err_cnt(%d)\n",
-				__func__, num, err_cnt);
-			return -EINVAL;
-		}
-
-	} while (num > 0);
-
-	dev_dbg(&dip_dev->pdev->dev, "Flushing is done num: %d\n", num);
 	return 0;
 }
 
@@ -976,70 +953,33 @@ int mtk_dip_hw_connect(struct mtk_dip_hw *dip_hw)
 	s32 usercount;
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
 	struct img_ipi_param ipi_param;
-	phandle rproc_phandle;
 
 	mutex_lock(&dip_hw->hw_op_lock);
 	usercount = atomic_read(&dip_hw->dip_user_cnt);
 	if (!usercount) {
+		int ret;
 		struct img_ipi_frameparam frameparam;
 
-		dip_hw->scp_pdev = scp_get_pdev(dip_dev->pdev);
-		if (!dip_hw->scp_pdev) {
-			dev_err(&dip_dev->pdev->dev,
-				"%s: failed to get scp device\n",
-				__func__);
-
-			goto failed_hw_connect;
-		}
-
-		if (of_property_read_u32(dip_dev->pdev->dev.of_node,
-					 "mediatek,scp",
-					 &rproc_phandle)) {
-			dev_err(&dip_dev->pdev->dev,
-				"%s: could not get scp device\n",
-				__func__);
-			goto failed_hw_connect;
-		}
-
-		dip_hw->rproc_handle = rproc_get_by_phandle(rproc_phandle);
-		if (!dip_hw->rproc_handle) {
-			dev_err(&dip_dev->pdev->dev,
-				"%s: could not get DIP's rproc_handle\n",
-				__func__);
-			goto failed_hw_connect;
-		}
-
-		ret = rproc_boot(dip_hw->rproc_handle);
-		if (ret) {
-			dev_err(&dip_dev->pdev->dev,
-				"%s: FW load failed(rproc:%p):%d\n",
-				__func__, dip_hw->rproc_handle,	ret);
-			goto failed_hw_connect;
-		}
-
-		dev_dbg(&dip_dev->pdev->dev, "%s: FW loaded(rproc:%p)\n",
-			__func__, dip_hw->rproc_handle);
-
-		ret = pm_runtime_get_sync(dip_hw->larb_dev);
+		ret = pm_runtime_get_sync(&dip_dev->pdev->dev);
 		if (ret < 0)
 			dev_warn(&dip_dev->pdev->dev,
 				 "Failed to increment the device's usage counter (%d)\n",
 				 ret);
 
-		ret = clk_bulk_prepare_enable(MTK_DIP_CLK_NUM, dip_hw->clks);
-		if (ret) {
-			dev_err(&dip_dev->pdev->dev, "failed to enable Larb5 and clks\n");
-			goto failed_hw_connect;
-		}
-
+		scp_ipi_register(dip_hw->scp_pdev, SCP_IPI_DIP,
+				 dip_scp_handler, dip_dev);
 		memset(&frameparam, 0, sizeof(frameparam));
 		/* SCP only support 32bits address */
 		frameparam.drv_data = (u64)dip_hw;
 		frameparam.state = FRAME_STATE_INIT;
 		ipi_param.usage = IMG_IPI_INIT;
-		dip_send(dip_hw->scp_pdev, SCP_IPI_DIP,
-			 (void *)&ipi_param, sizeof(ipi_param), 0);
-		ret = mtk_dip_hw_res_init(dip_hw);
+		ret = scp_ipi_send(dip_dev->dip_hw.scp_pdev, SCP_IPI_DIP,
+				   &ipi_param, sizeof(ipi_param), 200);
+		if (ret)
+			dev_dbg(&dip_dev->pdev->dev, "%s: send SCP_IPI_DIP_FRAME failed %d\n",
+				__func__, ret);
+
+	ret = mtk_dip_hw_res_init(dip_hw);
 		if (ret)
 			goto failed_hw_connect;
 
@@ -1061,12 +1001,25 @@ failed_hw_connect:
 	return  -EINVAL;
 }
 
+static void mtk_dip_hw_pm_clk_off_work(struct work_struct *work)
+{
+	struct mtk_dip_hw_pm_work *pm_work = container_of(to_delayed_work(work),
+		struct mtk_dip_hw_pm_work, work);
+	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(pm_work->dip_hw);
+
+	dev_dbg(&dip_dev->pdev->dev, "%s: try to disable clks", __func__);
+	pm_runtime_put_autosuspend(&dip_dev->pdev->dev);
+
+	kfree(work);
+}
+
 int mtk_dip_hw_disconnect(struct mtk_dip_hw *dip_hw)
 {
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
 	s32 usercount;
 	int ret;
-
+	struct mtk_dip_hw_pm_work *pm_delay_work =
+		kzalloc(sizeof(struct mtk_dip_hw_pm_work), GFP_ATOMIC);
 	mutex_lock(&dip_hw->hw_op_lock);
 	usercount = atomic_read(&dip_hw->dip_user_cnt);
 	if (usercount > 0 && atomic_dec_and_test(&dip_hw->dip_user_cnt)) {
@@ -1076,15 +1029,15 @@ int mtk_dip_hw_disconnect(struct mtk_dip_hw *dip_hw)
 				"%s: Got some error(%d) when releasing hw resource\n",
 				__func__, ret);
 
-		clk_bulk_disable_unprepare(MTK_DIP_CLK_NUM, dip_hw->clks);
-
-		ret = pm_runtime_put_sync(dip_hw->larb_dev);
-		if (ret < 0) {
-			dev_warn(&dip_dev->pdev->dev,
-				 "Failed to decrement the device's usage counter (%d)\n",
-				 ret);
-			goto failed_hw_disconnect;
+		if (!pm_delay_work) {
+			dev_err(&dip_dev->pdev->dev,
+				"can't alloc pm_delay_work to disable dip clks\n");
 		}
+
+		pm_delay_work->dip_hw = dip_hw;
+		INIT_DELAYED_WORK(&pm_delay_work->work,
+				  mtk_dip_hw_pm_clk_off_work);
+		schedule_delayed_work(&pm_delay_work->work, 1 * HZ);
 	}
 
 	mutex_unlock(&dip_hw->hw_op_lock);
@@ -1094,10 +1047,6 @@ int mtk_dip_hw_disconnect(struct mtk_dip_hw *dip_hw)
 		__func__, atomic_read(&dip_hw->dip_user_cnt));
 
 	return 0;
-
-failed_hw_disconnect:
-	mutex_unlock(&dip_hw->hw_op_lock);
-	return  -EINVAL;
 }
 
 int mtk_dip_hw_streamon(struct mtk_dip_hw  *dip_hw, u16 id)
@@ -1272,7 +1221,8 @@ static int mtk_dip_probe(struct platform_device *pdev)
 	struct mtk_dip_hw *dip_hw;
 	struct device_node *node;
 	struct platform_device *larb_pdev;
-	int ret = 0;
+	phandle rproc_phandle;
+	int ret;
 
 	dip_dev = devm_kzalloc(&pdev->dev, sizeof(*dip_dev), GFP_KERNEL);
 	if (!dip_dev)
@@ -1306,7 +1256,30 @@ static int mtk_dip_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	pm_runtime_enable(&pdev->dev);
+	dip_hw->scp_pdev = scp_get_pdev(dip_dev->pdev);
+	if (!dip_hw->scp_pdev) {
+		dev_err(&dip_dev->pdev->dev,
+			"%s: failed to get scp device\n",
+			__func__);
+		return -EINVAL;
+	}
+
+	if (of_property_read_u32(dip_dev->pdev->dev.of_node,
+				 "mediatek,scp",
+				 &rproc_phandle)) {
+		dev_err(&dip_dev->pdev->dev,
+			"%s: could not get scp device\n",
+			__func__);
+		return -EINVAL;
+	}
+
+	dip_hw->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+	if (!dip_hw->rproc_handle) {
+		dev_err(&dip_dev->pdev->dev,
+			"%s: could not get DIP's rproc_handle\n",
+			__func__);
+		return -EINVAL;
+	}
 
 	atomic_set(&dip_hw->dip_user_cnt, 0);
 	atomic_set(&dip_hw->dip_stream_cnt, 0);
@@ -1320,6 +1293,8 @@ static int mtk_dip_probe(struct platform_device *pdev)
 	ret = mtk_dip_dev_v4l2_init(dip_dev);
 	if (ret)
 		dev_err(&pdev->dev, "v4l2 init failed(%d)\n", ret);
+
+	pm_runtime_enable(&pdev->dev);
 
 	dev_info(&pdev->dev, "DIP driver probe\n");
 
@@ -1340,18 +1315,9 @@ static int mtk_dip_remove(struct platform_device *pdev)
 static int __maybe_unused mtk_dip_pm_suspend(struct device *dev)
 {
 	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
-	int ret;
 
-	if (atomic_read(&dip_dev->dip_hw.dip_user_cnt) > 0) {
-		clk_bulk_disable_unprepare(MTK_DIP_CLK_NUM,
-					   dip_dev->dip_hw.clks);
-
-		ret = pm_runtime_put_sync(dip_dev->dip_hw.larb_dev);
-		if (ret < 0)
-			dev_warn(&dip_dev->pdev->dev,
-				 "Failed to decrement the device's usage counter (%d)\n",
-				 ret);
-	}
+	clk_bulk_disable_unprepare(MTK_DIP_CLK_NUM, dip_dev->dip_hw.clks);
+	dev_dbg(dev, "%s: disabled dip clks\n", __func__);
 
 	return 0;
 }
@@ -1359,38 +1325,45 @@ static int __maybe_unused mtk_dip_pm_suspend(struct device *dev)
 static int __maybe_unused mtk_dip_pm_resume(struct device *dev)
 {
 	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
-	int ret;
+	int ret = clk_bulk_prepare_enable(MTK_DIP_CLK_NUM,
+					  dip_dev->dip_hw.clks);
 
-	if (atomic_read(&dip_dev->dip_hw.dip_user_cnt) > 0) {
-		ret = pm_runtime_get_sync(dip_dev->dip_hw.larb_dev);
-		if (ret < 0)
-			dev_warn(&dip_dev->pdev->dev,
-				 "Failed to increment the device's usage counter (%d)\n",
-				 ret);
-
-		ret = clk_bulk_prepare_enable(MTK_DIP_CLK_NUM,
-					      dip_dev->dip_hw.clks);
-		if (ret) {
-			dev_err(&dip_dev->pdev->dev, "failed to enable Larb5 and clks\n");
-			return ret;
-		}
+	if (ret) {
+		dev_err(dev, "%s: failed to enable dip clks(%d)\n",
+			__func__, ret);
+		return ret;
 	}
+	dev_dbg(dev, "%s: enabled dip clks\n", __func__);
+
+	ret = rproc_boot(dip_dev->dip_hw.rproc_handle);
+	if (ret)
+		dev_err(dev, "%s: FW load failed(rproc:%p):%d\n",
+			__func__, dip_dev->dip_hw.rproc_handle,	ret);
+	else
+		dev_dbg(dev, "%s: FW loaded(rproc:%p)\n",
+			__func__, dip_dev->dip_hw.rproc_handle);
 
 	return 0;
 }
 
 static int __maybe_unused mtk_dip_suspend(struct device *dev)
 {
-	if (pm_runtime_suspended(dev))
+	if (pm_runtime_suspended(dev)) {
+		dev_dbg(dev, "%s: pm_runtime_suspended is true, no action\n",
+			__func__);
 		return 0;
+	}
 
 	return mtk_dip_pm_suspend(dev);
 }
 
 static int __maybe_unused mtk_dip_resume(struct device *dev)
 {
-	if (pm_runtime_suspended(dev))
+	if (pm_runtime_suspended(dev)) {
+		dev_dbg(dev, "%s: pm_runtime_suspended is true, no action\n",
+			__func__);
 		return 0;
+	}
 
 	return mtk_dip_pm_resume(dev);
 }
