@@ -19,7 +19,7 @@
 #include <linux/clk.h>
 #include "mtk-img-ipi.h"
 
-#define MTK_DIP_CLK_NUM 2
+#define MTK_DIP_CLK_NUM 6
 
 enum STREAM_TYPE_ENUM {
 	STREAM_UNKNOWN,
@@ -96,6 +96,11 @@ struct mtk_dip_hw_submit_work {
 struct mtk_dip_hw_mdpcb_work {
 	struct work_struct frame_work;
 	struct img_ipi_frameparam *frameparams;
+};
+
+struct mtk_dip_hw_pm_work {
+	struct delayed_work work;
+	struct mtk_dip_hw *dip_hw;
 };
 
 struct mtk_dip_hw_clk {
