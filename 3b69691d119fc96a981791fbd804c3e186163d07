@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "77b606ce_366fdd01",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-07-09T22:39:00Z",
+      "side": 1,
+      "message": "I\u0027m thinking the best way to solve this is to make sure all userspace apps use direct io when copying/streaming large files. It\u0027s impossible for the kernel to always make the best decision because it doesn\u0027t have all the necessary information. Will start with the files app and make sure it uses O_DIRECT.",
+      "parentUuid": "93ce7682_f8727983",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 56
+      },
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da654fa7_82338e2b",
         "filename": "mm/kstaled.c",
         "patchSetId": 4
@@ -431,6 +455,24 @@
       "side": 1,
       "message": "Thanks. Will sync up on this offline.",
       "parentUuid": "36688a3c_24108ed2",
+      "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6e74384_966e0353",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-07-09T22:39:00Z",
+      "side": 1,
+      "message": "Under high memory pressure, zram uses more pages than lru does (~2:1).\n\nWe also plan to enable memcg. When we do, we would have to frequently lock/unlock memcg/lru locks if we walk pfn (because we need to sort lru pages -- this is different from prod kernel which only bumps up the age). And we may also want to age different memcg separately (i.e. only age memcgs containing background tabs). So walking lru would be more flexible.",
+      "parentUuid": "6a717726_6b91db7f",
       "revId": "3b69691d119fc96a981791fbd804c3e186163d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
