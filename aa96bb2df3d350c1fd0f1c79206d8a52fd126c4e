@@ -22,6 +22,30 @@
       "revId": "aa96bb2df3d350c1fd0f1c79206d8a52fd126c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d7d6f4_74a6e2db",
+        "filename": "drivers/spi/spi-pxa2xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-07-10T15:29:20Z",
+      "side": 0,
+      "message": "My understanding is that remove() comes with the guarantee that all child devices will already be cleaned up and removed before it\u0027s called. So we shouldn\u0027t have to worry about this case for remove. Shutdown() is this weird special case where you can choose to implement it, but most drivers ignore it. \n\nTo your other point, I\u0027m not sure if it\u0027s possible for the EC driver to be in the middle of a transfer when the actual powerdown happens. I\u0027m hoping not... that seems like it would cause all sorts of problems for things like kexec().",
+      "parentUuid": "0fd3ad78_66862f94",
+      "range": {
+        "startLine": 1857,
+        "startChar": 11,
+        "endLine": 1857,
+        "endChar": 28
+      },
+      "revId": "aa96bb2df3d350c1fd0f1c79206d8a52fd126c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
