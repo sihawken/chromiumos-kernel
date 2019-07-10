@@ -46,6 +46,30 @@
       "revId": "aa96bb2df3d350c1fd0f1c79206d8a52fd126c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1831d87_0c5ddd55",
+        "filename": "drivers/spi/spi-pxa2xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2019-07-10T16:32:05Z",
+      "side": 0,
+      "message": "Aah interesting! Thanks for the explanation Evan!",
+      "parentUuid": "96d7d6f4_74a6e2db",
+      "range": {
+        "startLine": 1857,
+        "startChar": 11,
+        "endLine": 1857,
+        "endChar": 28
+      },
+      "revId": "aa96bb2df3d350c1fd0f1c79206d8a52fd126c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
