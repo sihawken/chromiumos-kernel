@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87a988f6_e3ff3b40",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-10T18:36:16Z",
+      "side": 1,
+      "message": "nit: be consistent about 0xa0 and 160 (in comments above) to make searching easier.",
+      "range": {
+        "startLine": 263,
+        "startChar": 42,
+        "endLine": 263,
+        "endChar": 46
+      },
+      "revId": "e9ab15721ff95c298fe889abeb9fe75d78305ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02611050_0d16c015",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-10T18:36:16Z",
+      "side": 1,
+      "message": "nit: since you\u0027re not erroring out, maybe change to warn?",
+      "range": {
+        "startLine": 267,
+        "startChar": 3,
+        "endLine": 267,
+        "endChar": 13
+      },
+      "revId": "e9ab15721ff95c298fe889abeb9fe75d78305ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
