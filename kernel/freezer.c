@@ -101,7 +101,12 @@ static void fake_signal_wake_up(struct task_struct *p)
 	unsigned long flags;
 
 	if (lock_task_sighand(p, &flags)) {
-		signal_wake_up(p, 0);
+		/* Wake up both interruptable and uninterrupable tasks.
+		 * For uninterruptable tasks, this will cause spurious
+		 * wake-ups, but any waiting code should already be handling
+		 * these.
+		 */
+		signal_wake_up_state(p, TASK_NORMAL);
 		unlock_task_sighand(p, &flags);
 	}
 }
