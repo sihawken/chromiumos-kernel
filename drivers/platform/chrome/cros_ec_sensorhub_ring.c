@@ -1,5 +1,5 @@
 /*
- * cros_ec_sensors_ring - Driver for Chrome OS EC Sensor hub FIFO.
+ * cros_ec_sensorhub_ring - Driver for Chrome OS EC Sensor hub FIFO.
  *
  * Copyright (C) 2015 Google, Inc
  *
@@ -19,14 +19,7 @@
 
 #include <linux/delay.h>
 #include <linux/device.h>
-#include <linux/iio/buffer.h>
-#include <linux/iio/common/cros_ec_sensors_core.h>
 #include <linux/iio/iio.h>
-#include <linux/iio/kfifo_buf.h>
-#include <linux/iio/trigger.h>
-#include <linux/iio/triggered_buffer.h>
-#include <linux/iio/trigger_consumer.h>
-#include <linux/iio/sysfs.h>
 #include <linux/kernel.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/module.h>
@@ -37,134 +30,13 @@
 #include <linux/sort.h>
 #include <linux/slab.h>
 
-#define DRV_NAME "cros-ec-ring"
-
-/*
- * The ring is a FIFO that return sensor information from
- * the single EC FIFO.
- * There are always 5 channels returned:
- * | ID | FLAG | X | Y | Z | Timestamp |
- * ID is the EC sensor id
- * FLAG are extra information provided by the EC.
- */
-
-enum {
-	CHANNEL_SENSOR_ID,
-	CHANNEL_SENSOR_FLAG,
-	CHANNEL_X,
-	CHANNEL_Y,
-	CHANNEL_Z,
-	CHANNEL_TIMESTAMP,
-	MAX_CHANNEL,
-};
-
-enum {
-	LAST_TS,
-	NEW_TS,
-	ALL_TS
-};
-
-#define CROS_EC_SENSOR_MAX 16
-
-struct __ec_todo_packed cros_ec_fifo_info {
-	struct ec_response_motion_sense_fifo_info info;
-	uint16_t lost[CROS_EC_SENSOR_MAX];
-};
-
-struct cros_ec_sensors_ring_sample {
-	uint8_t sensor_id;
-	uint8_t flag;
-	int16_t  vector[CROS_EC_SENSOR_MAX_AXIS];
-	s64      timestamp;
-} __packed;
-
-/* State used for cros_ec_ring_fix_overflow */
-struct cros_ec_sensors_ec_overflow_state {
-	s64 offset;
-	s64 last;
-};
-
-/* Precision of fixed point for the m values from the filter */
-#define M_PRECISION (1 << 23)
-
-/* Length of the filter, how long to remember entries for */
-#define TS_HISTORY_SIZE 64
-
-/* Only activate the filter once we have at least this many elements. */
-#define TS_HISTORY_THRESHOLD 8
-
-/*
- * If we don't have any history entries for this long, empty the filter to
- * make sure there are no big discontinuities.
- */
-#define TS_HISTORY_BORED_US 500000
-
-struct cros_ec_sensors_ts_filter_state {
-	s64 x_offset, y_offset;
-	s64 x_history[TS_HISTORY_SIZE]; /* stored relative to x_offset */
-	s64 y_history[TS_HISTORY_SIZE]; /* stored relative to y_offset */
-	s64 m_history[TS_HISTORY_SIZE]; /* stored as *M_PRECISION */
-	int history_len;
-
-	s64 temp_buf[TS_HISTORY_SIZE];
-
-	s64 median_m;
-	s64 median_error;
-};
-
-#define FUTURE_TS_ANALYTICS_COUNT_MAX 100
-
-/* State data for ec_sensors iio driver. */
-struct cros_ec_sensors_ring_state {
-	/* Shared by all sensors */
-	struct cros_ec_sensors_core_state core;
-
-	/* Notifier to kick to the interrupt */
-	struct notifier_block notifier;
-
-	/* Preprocessed ring to send to kfifo */
-	struct cros_ec_sensors_ring_sample *ring;
-
-	s64    fifo_timestamp[ALL_TS];
-	struct cros_ec_fifo_info fifo_info;
-	int    fifo_size;
-
-	/* Used for timestamp spreading calculations when a batch shows up */
-	s64 penultimate_batch_timestamp[CROS_EC_SENSOR_MAX];
-	int penultimate_batch_len[CROS_EC_SENSOR_MAX];
-	s64 last_batch_timestamp[CROS_EC_SENSOR_MAX];
-	int last_batch_len[CROS_EC_SENSOR_MAX];
-	s64 newest_sensor_event[CROS_EC_SENSOR_MAX];
-
-	struct cros_ec_sensors_ec_overflow_state overflow_a;
-	struct cros_ec_sensors_ec_overflow_state overflow_b;
-
-	struct cros_ec_sensors_ts_filter_state filter;
-
-	/*
-	 * The timestamps reported from the EC have low jitter.
-	 * Timestamps also come before every sample.
-	 * Set either by feature bits coming from the EC or userspace.
-	 */
-	bool tight_timestamps;
-
-	/*
-	 * Statistics used to compute shaved time. This occures when
-	 * timestamp interpolation from EC time to AP time accidentally
-	 * puts timestamps in the future. These timestamps are clamped
-	 * to `now` and these count/total_ns maintain the statistics for
-	 * how much time was removed in a given period..
-	 */
-	s32 future_timestamp_count;
-	s64 future_timestamp_total_ns;
-};
-
+#if 0
 static ssize_t cros_ec_ring_attr_tight_timestamps_show(
 						struct device *dev,
 						struct device_attribute *attr,
 						char *buf)
 {
-	struct cros_ec_sensors_ring_state *state =
+	struct cros_ec_sensorhub *state =
 		iio_priv(dev_to_iio_dev(dev));
 
 	return sprintf(buf, "%d\n", state->tight_timestamps);
@@ -175,7 +47,7 @@ static ssize_t cros_ec_ring_attr_tight_timestamps_store(
 						struct device_attribute *attr,
 						const char *buf, size_t len)
 {
-	struct cros_ec_sensors_ring_state *state =
+	struct cros_ec_sensorhub *state =
 		iio_priv(dev_to_iio_dev(dev));
 	int ret;
 
@@ -200,19 +72,65 @@ static const struct attribute_group cros_ec_ring_attribute_group = {
 static const struct iio_info ec_sensors_info = {
 	.attrs = &cros_ec_ring_attribute_group,
 };
+#endif
 
-static int cros_ec_ring_fifo_toggle(struct cros_ec_sensors_ring_state *state,
-				    bool on)
+static inline int cros_sensorhub_send_sample(
+		struct cros_ec_sensorhub *sensorhub,
+		struct cros_ec_sensors_ring_sample *sample)
+{
+	int id = sample->sensor_id;
+	cros_ec_sensorhub_push_data_cb_t cb;
+	struct iio_dev *indio_dev;
+
+	if (id > CROS_EC_SENSOR_MAX)
+		return -EINVAL;
+
+	cb = sensorhub->push_data[id].push_data_cb;
+	if (!cb)
+		return 0;
+
+	indio_dev = sensorhub->push_data[id].indio_dev;
+
+	return cb(indio_dev, sample->vector, sample->timestamp);
+}
+
+int cros_ec_sensorhub_register_push_data(
+		struct cros_ec_sensorhub *sensorhub,
+		u8 sensor_num,
+		struct iio_dev *indio_dev,
+		cros_ec_sensorhub_push_data_cb_t cb)
+{
+	if (sensor_num > CROS_EC_SENSOR_MAX)
+		return -EINVAL;
+	if (sensorhub->push_data[sensor_num].indio_dev != NULL)
+		return -EINVAL;
+
+	sensorhub->push_data[sensor_num].indio_dev = indio_dev;
+	sensorhub->push_data[sensor_num].push_data_cb = cb;
+	return 0;
+}
+EXPORT_SYMBOL_GPL(cros_ec_sensorhub_register_push_data);
+
+int cros_ec_sensorhub_ring_fifo_toggle(
+		struct cros_ec_sensorhub *sensorhub,
+		bool on)
 {
 	int i, ret;
 
-	mutex_lock(&state->core.cmd_lock);
+	mutex_lock(&sensorhub->cmd_lock);
 	for (i = 0; i < CROS_EC_SENSOR_MAX; i++)
-		state->last_batch_len[i] = 0;
-	state->core.param.cmd = MOTIONSENSE_CMD_FIFO_INT_ENABLE;
-	state->core.param.fifo_int_enable.enable = on;
-	ret = cros_ec_motion_send_host_cmd(&state->core, 0);
-	mutex_unlock(&state->core.cmd_lock);
+		sensorhub->last_batch_len[i] = 0;
+	sensorhub->params->cmd = MOTIONSENSE_CMD_FIFO_INT_ENABLE;
+	sensorhub->params->fifo_int_enable.enable = on;
+
+	sensorhub->msg->outsize = sizeof(struct ec_params_motion_sense);
+	sensorhub->msg->insize = sizeof(struct ec_response_motion_sense);
+
+	ret = cros_ec_cmd_xfer_status(sensorhub->ec->ec_dev, sensorhub->msg);
+	/* We expect to receive a payload of 4 bytes, ignore. */
+	if (ret > 0)
+		ret = 0;
+	mutex_unlock(&sensorhub->cmd_lock);
 	return ret;
 }
 
@@ -424,17 +342,17 @@ static void cros_ec_ring_fix_overflow(s64 *ts,
 }
 
 static void cros_ec_ring_check_for_past_timestamp(
-				struct cros_ec_sensors_ring_state *state,
+				struct cros_ec_sensorhub *sensorhub,
 				struct cros_ec_sensors_ring_sample *sample)
 {
 	const u8 sensor_id = sample->sensor_id;
 
 	// if this event is earlier than one we saw before...
-	if (state->newest_sensor_event[sensor_id] > sample->timestamp)
+	if (sensorhub->newest_sensor_event[sensor_id] > sample->timestamp)
 		// mark it for spreading
-		sample->timestamp = state->last_batch_timestamp[sensor_id];
+		sample->timestamp = sensorhub->last_batch_timestamp[sensor_id];
 	else
-		state->newest_sensor_event[sensor_id] = sample->timestamp;
+		sensorhub->newest_sensor_event[sensor_id] = sample->timestamp;
 }
 
 /*
@@ -451,7 +369,7 @@ static void cros_ec_ring_check_for_past_timestamp(
  * out: outgoing event to user space (includes a')
  */
 static bool cros_ec_ring_process_event(
-				struct cros_ec_sensors_ring_state *state,
+				struct cros_ec_sensorhub *sensorhub,
 				const struct cros_ec_fifo_info *fifo_info,
 				const s64 fifo_timestamp,
 				s64 *current_timestamp,
@@ -469,13 +387,15 @@ static bool cros_ec_ring_process_event(
 		s64 b = fifo_info->info.timestamp;
 		s64 c = fifo_timestamp;
 
-		cros_ec_ring_fix_overflow(&a, 1LL << 32, &state->overflow_a);
-		cros_ec_ring_fix_overflow(&b, 1LL << 32, &state->overflow_b);
+		cros_ec_ring_fix_overflow(&a, 1LL << 32,
+				&sensorhub->overflow_a);
+		cros_ec_ring_fix_overflow(&b, 1LL << 32,
+				&sensorhub->overflow_b);
 
-		if (state->tight_timestamps) {
-			cros_ec_ring_ts_filter_update(&state->filter, b, c);
+		if (sensorhub->tight_timestamps) {
+			cros_ec_ring_ts_filter_update(&sensorhub->filter, b, c);
 			*current_timestamp =
-				cros_ec_ring_ts_filter(&state->filter, a);
+				cros_ec_ring_ts_filter(&sensorhub->filter, a);
 		} else {
 			s64 new_timestamp;
 			/*
@@ -493,8 +413,8 @@ static bool cros_ec_ring_process_event(
 	}
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_ODR) {
-		state->last_batch_len[in->sensor_num] =
-			state->penultimate_batch_len[in->sensor_num] = 0;
+		sensorhub->last_batch_len[in->sensor_num] =
+			sensorhub->penultimate_batch_len[in->sensor_num] = 0;
 		/*
 		 * ODR change is only useful for the sensor_ring, it does not
 		 * convey information to clients.
@@ -506,7 +426,7 @@ static bool cros_ec_ring_process_event(
 		out->sensor_id = in->sensor_num;
 		out->timestamp = *current_timestamp;
 		out->flag = in->flags;
-		state->last_batch_len[out->sensor_id] = 0;
+		sensorhub->last_batch_len[out->sensor_id] = 0;
 		/*
 		 * No other payload information provided with
 		 * flush ack.
@@ -524,26 +444,27 @@ static bool cros_ec_ring_process_event(
 		 * This fix is needed to overcome the timestamp filter putting
 		 * events in the future.
 		 */
-		state->future_timestamp_total_ns += *current_timestamp - now;
-		if (++state->future_timestamp_count ==
+		sensorhub->future_timestamp_total_ns +=
+			*current_timestamp - now;
+		if (++sensorhub->future_timestamp_count ==
 				FUTURE_TS_ANALYTICS_COUNT_MAX) {
-			s64 avg = div_s64(state->future_timestamp_total_ns,
-					state->future_timestamp_count);
-			dev_warn(&state->core.indio_dev->dev,
+			s64 avg = div_s64(sensorhub->future_timestamp_total_ns,
+					sensorhub->future_timestamp_count);
+			dev_warn(sensorhub->dev,
 					"100 timestamps in the future, %lldns shaved on average\n",
 					avg);
-			state->future_timestamp_count = 0;
-			state->future_timestamp_total_ns = 0;
+			sensorhub->future_timestamp_count = 0;
+			sensorhub->future_timestamp_total_ns = 0;
 		}
 		out->timestamp = now;
 	} else {
 		out->timestamp = *current_timestamp;
 	}
 	out->flag = in->flags;
-	for (axis = CROS_EC_SENSOR_X; axis < CROS_EC_SENSOR_MAX_AXIS; axis++)
+	for (axis = 0; axis < 3; axis++)
 		out->vector[axis] = in->data[axis];
-	if (state->tight_timestamps)
-		cros_ec_ring_check_for_past_timestamp(state, out);
+	if (sensorhub->tight_timestamps)
+		cros_ec_ring_check_for_past_timestamp(sensorhub, out);
 	return true;
 }
 
@@ -578,16 +499,15 @@ static bool cros_ec_ring_process_event(
  * in between S2 and S3. This simplifies the following code.
  */
 static void cros_ec_ring_spread_add(
-				struct cros_ec_sensors_ring_state *state,
+				struct cros_ec_sensorhub *sensorhub,
 				unsigned long sensor_mask,
 				struct cros_ec_sensors_ring_sample *last_out)
 {
-	struct iio_dev *indio_dev = state->core.indio_dev;
 	struct cros_ec_sensors_ring_sample *batch_start, *next_batch_start;
 	int id;
 
 	for_each_set_bit(id, &sensor_mask, BITS_PER_LONG) {
-		for (batch_start = state->ring; batch_start < last_out;
+		for (batch_start = sensorhub->ring; batch_start < last_out;
 		     batch_start = next_batch_start) {
 			/*
 			 * For each batch (where all samples have the same
@@ -610,31 +530,31 @@ static void cros_ec_ring_spread_add(
 			}
 
 			/*
-			 * Send out flush packets, but do not start a batch
+			 * TODO(gwendal): can not send out flush packets
+			 * anymore.
+			 * Do not start a batch
 			 * from a flush, as it happens asynchronously to the
 			 * regular flow of events.
 			 */
 			if (batch_start->flag &
 				MOTIONSENSE_SENSOR_FLAG_FLUSH) {
-				iio_push_to_buffers(indio_dev,
-					(u8 *)batch_start);
 				next_batch_start = batch_start + 1;
 				continue;
 			}
 
 			if (batch_start->timestamp <=
-				state->last_batch_timestamp[id]) {
+				sensorhub->last_batch_timestamp[id]) {
 
 				batch_timestamp =
-					state->last_batch_timestamp[id];
-				batch_len = state->last_batch_len[id];
+					sensorhub->last_batch_timestamp[id];
+				batch_len = sensorhub->last_batch_len[id];
 
 				sample_idx = batch_len;
 
-				state->last_batch_timestamp[id] =
-					state->penultimate_batch_timestamp[id];
-				state->last_batch_len[id] =
-					state->penultimate_batch_len[id];
+				sensorhub->last_batch_timestamp[id] =
+				  sensorhub->penultimate_batch_timestamp[id];
+				sensorhub->last_batch_len[id] =
+				  sensorhub->penultimate_batch_len[id];
 			} else {
 				/*
 				 * Push first sample in the batch to the,
@@ -642,8 +562,6 @@ static void cros_ec_ring_spread_add(
 				 * rest will follow later on.
 				 */
 				sample_idx = batch_len = 1;
-				iio_push_to_buffers(indio_dev,
-					(u8 *)batch_start);
 				batch_start++;
 			}
 
@@ -669,8 +587,8 @@ static void cros_ec_ring_spread_add(
 				goto done_with_this_batch;
 
 			/* Can we calculate period? */
-			if (state->last_batch_len[id] == 0) {
-				dev_warn(&indio_dev->dev, "Sensor %d: lost %d samples when spreading\n",
+			if (sensorhub->last_batch_len[id] == 0) {
+				dev_warn(sensorhub->dev, "Sensor %d: lost %d samples when spreading\n",
 						id, batch_len - 1);
 				goto done_with_this_batch;
 				/*
@@ -682,13 +600,13 @@ static void cros_ec_ring_spread_add(
 			}
 
 			sample_period = div_s64(batch_timestamp -
-					state->last_batch_timestamp[id],
-					state->last_batch_len[id]);
-			dev_dbg(&indio_dev->dev,
+					sensorhub->last_batch_timestamp[id],
+					sensorhub->last_batch_len[id]);
+			dev_dbg(sensorhub->dev,
 					"Adjusting %d samples, sensor %d last_batch @%lld (%d samples) batch_timestamp=%lld => period=%lld\n",
 					batch_len, id,
-					state->last_batch_timestamp[id],
-					state->last_batch_len[id],
+					sensorhub->last_batch_timestamp[id],
+					sensorhub->last_batch_len[id],
 					batch_timestamp,
 					sample_period);
 
@@ -708,17 +626,17 @@ static void cros_ec_ring_spread_add(
 					sample_period * sample_idx;
 				sample_idx++;
 
-				iio_push_to_buffers(indio_dev, (u8 *)s);
+				cros_sensorhub_send_sample(sensorhub, s);
 			}
 
 done_with_this_batch:
-			state->penultimate_batch_timestamp[id] =
-				state->last_batch_timestamp[id];
-			state->penultimate_batch_len[id] =
-				state->last_batch_len[id];
+			sensorhub->penultimate_batch_timestamp[id] =
+				sensorhub->last_batch_timestamp[id];
+			sensorhub->penultimate_batch_len[id] =
+				sensorhub->last_batch_len[id];
 
-			state->last_batch_timestamp[id] = batch_timestamp;
-			state->last_batch_len[id] = batch_len;
+			sensorhub->last_batch_timestamp[id] = batch_timestamp;
+			sensorhub->last_batch_len[id] = batch_len;
 
 			next_batch_start = batch_end + 1;
 		}
@@ -750,24 +668,23 @@ done_with_this_batch:
  * We know have [TS1+1/3, TS1+2/3, current timestamp]
  */
 static void cros_ec_ring_spread_add_legacy(
-				struct cros_ec_sensors_ring_state *state,
+				struct cros_ec_sensorhub *sensorhub,
 				unsigned long sensor_mask,
 				s64 current_timestamp,
 				struct cros_ec_sensors_ring_sample *last_out)
 {
 	struct cros_ec_sensors_ring_sample *out;
-	struct iio_dev *indio_dev = state->core.indio_dev;
 	int i;
 
 	for_each_set_bit(i, &sensor_mask, BITS_PER_LONG) {
 		s64 older_timestamp;
 		s64 timestamp;
 		struct cros_ec_sensors_ring_sample *older_unprocess_out =
-			state->ring;
+			sensorhub->ring;
 		struct cros_ec_sensors_ring_sample *next_out;
 		int count = 1;
 
-		for (out = state->ring; out < last_out; out = next_out) {
+		for (out = sensorhub->ring; out < last_out; out = next_out) {
 			s64 time_period;
 
 			next_out = out + 1;
@@ -816,98 +733,105 @@ static void cros_ec_ring_spread_add_legacy(
 	}
 
 	/* push the event into the kfifo */
-	for (out = state->ring; out < last_out; out++)
-		iio_push_to_buffers(indio_dev, (u8 *)out);
+	for (out = sensorhub->ring; out < last_out; out++)
+		cros_sensorhub_send_sample(sensorhub, out);
 }
 
 /*
- * cros_ec_ring_handler - the trigger handler function
+ * cros_ec_sensorhub_ring_handler - the trigger handler function
  *
- * @state: device information.
+ * @sensorhub: device information.
  *
  * Called by the notifier, process the EC sensor FIFO queue.
  */
-static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
+static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
 {
-	struct iio_dev *indio_dev = state->core.indio_dev;
-	struct cros_ec_fifo_info *fifo_info = &state->fifo_info;
+	struct cros_ec_fifo_info *fifo_info = &sensorhub->fifo_info;
+	struct cros_ec_dev *ec = sensorhub->ec;
 	s64    fifo_timestamp, current_timestamp;
 	int    i, j, number_data, ret;
 	unsigned long sensor_mask = 0;
 	struct ec_response_motion_sensor_data *in;
 	struct cros_ec_sensors_ring_sample *out, *last_out;
 
-	mutex_lock(&state->core.cmd_lock);
+	mutex_lock(&sensorhub->cmd_lock);
 	/* Get FIFO information */
-	fifo_timestamp = state->fifo_timestamp[NEW_TS];
+	fifo_timestamp = sensorhub->fifo_timestamp[NEW_TS];
 	/* Copy elements in the main fifo */
 	if (fifo_info->info.total_lost) {
 		/* Need to retrieve the number of lost vectors per sensor */
-		state->core.param.cmd = MOTIONSENSE_CMD_FIFO_INFO;
-		if (cros_ec_motion_send_host_cmd(&state->core, 0)) {
-			mutex_unlock(&state->core.cmd_lock);
+		sensorhub->params->cmd = MOTIONSENSE_CMD_FIFO_INFO;
+		sensorhub->msg->outsize = 1;
+		sensorhub->msg->insize =
+			sizeof(struct ec_response_motion_sense_fifo_info) +
+			sizeof(u16) * CROS_EC_SENSOR_MAX;
+
+		if (cros_ec_cmd_xfer_status(ec->ec_dev, sensorhub->msg) < 0) {
+			mutex_unlock(&sensorhub->cmd_lock);
 			return;
 		}
-		memcpy(fifo_info, &state->core.resp->fifo_info,
+		memcpy(fifo_info, &sensorhub->resp->fifo_info,
 		       sizeof(*fifo_info));
 		fifo_timestamp = cros_ec_get_time_ns();
 	}
-	if (fifo_info->info.count > state->fifo_size ||
-	    fifo_info->info.size != state->fifo_size) {
-		dev_warn(&indio_dev->dev,
+	if (fifo_info->info.count > sensorhub->fifo_size ||
+	    fifo_info->info.size != sensorhub->fifo_size) {
+		dev_warn(sensorhub->dev,
 			 "Mismatch EC data: count %d, size %d - expected %d",
 			 fifo_info->info.count, fifo_info->info.size,
-			 state->fifo_size);
-		mutex_unlock(&state->core.cmd_lock);
+			 sensorhub->fifo_size);
+		mutex_unlock(&sensorhub->cmd_lock);
 		return;
 	}
 
-	current_timestamp = state->fifo_timestamp[LAST_TS];
-	out = state->ring;
+	current_timestamp = sensorhub->fifo_timestamp[LAST_TS];
+	out = sensorhub->ring;
 	for (i = 0; i < fifo_info->info.count; i += number_data) {
-		state->core.param.cmd = MOTIONSENSE_CMD_FIFO_READ;
-		state->core.param.fifo_read.max_data_vector =
+		sensorhub->params->cmd = MOTIONSENSE_CMD_FIFO_READ;
+		sensorhub->params->fifo_read.max_data_vector =
 			fifo_info->info.count - i;
-		ret = cros_ec_motion_send_host_cmd(&state->core,
-			       sizeof(state->core.resp->fifo_read) +
-			       state->core.param.fifo_read.max_data_vector *
-			       sizeof(struct ec_response_motion_sensor_data));
-		if (ret != EC_RES_SUCCESS) {
-			dev_warn(&indio_dev->dev, "Fifo error: %d\n", ret);
+		sensorhub->msg->outsize =
+			sizeof(struct ec_params_motion_sense);
+		sensorhub->msg->insize =
+			sizeof(sensorhub->resp->fifo_read) +
+			sensorhub->params->fifo_read.max_data_vector *
+			  sizeof(struct ec_response_motion_sensor_data);
+		ret = cros_ec_cmd_xfer_status(ec->ec_dev, sensorhub->msg);
+		if (ret < 0) {
+			dev_warn(sensorhub->dev, "Fifo error: %d\n", ret);
 			break;
 		}
-		number_data =
-			state->core.resp->fifo_read.number_data;
+		number_data = sensorhub->resp->fifo_read.number_data;
 		if (number_data == 0) {
-			dev_dbg(&indio_dev->dev, "Unexpected empty FIFO\n");
+			dev_dbg(sensorhub->dev, "Unexpected empty FIFO\n");
 			break;
 		} else if (number_data > fifo_info->info.count - i) {
-			dev_warn(&indio_dev->dev,
+			dev_warn(sensorhub->dev,
 				 "Invalid EC data: too many entry received: %d, expected %d",
 				 number_data, fifo_info->info.count - i);
 			break;
 		} else if (out + number_data >
-			   state->ring + fifo_info->info.count) {
-			dev_warn(&indio_dev->dev,
+			   sensorhub->ring + fifo_info->info.count) {
+			dev_warn(sensorhub->dev,
 				 "Too many samples: %d (%zd data) to %d entries for expected %d entries",
-				 i, out - state->ring, i + number_data,
+				 i, out - sensorhub->ring, i + number_data,
 				 fifo_info->info.count);
 			break;
 		}
-		for (in = state->core.resp->fifo_read.data, j = 0;
+		for (in = sensorhub->resp->fifo_read.data, j = 0;
 		     j < number_data; j++, in++) {
 			if (cros_ec_ring_process_event(
-					state, fifo_info, fifo_timestamp,
+					sensorhub, fifo_info, fifo_timestamp,
 					&current_timestamp, in, out)) {
 				sensor_mask |= (1 << in->sensor_num);
 				out++;
 			}
 		}
 	}
-	mutex_unlock(&state->core.cmd_lock);
+	mutex_unlock(&sensorhub->cmd_lock);
 	last_out = out;
 
-	if (out == state->ring)
+	if (out == sensorhub->ring)
 		/* Unexpected empty FIFO. */
 		goto ring_handler_end;
 
@@ -917,15 +841,9 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 	 * the AP is slow to respond to the IRQ, the EC may have added new
 	 * samples. Use the FIFO info timestamp as last timestamp then.
 	 */
-	if (!state->tight_timestamps &&
+	if (!sensorhub->tight_timestamps &&
 	    (last_out-1)->timestamp == current_timestamp)
 		current_timestamp = fifo_timestamp;
-
-	/* Check if buffer is set properly. */
-	if (!indio_dev->active_scan_mask ||
-	    (bitmap_empty(indio_dev->active_scan_mask,
-			  indio_dev->masklength)))
-		goto ring_handler_end;
 
 	/* Warn on lost samples. */
 	for_each_set_bit(i, &sensor_mask, BITS_PER_LONG) {
@@ -933,10 +851,10 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 			int lost = fifo_info->lost[i];
 
 			if (lost) {
-				dev_warn(&indio_dev->dev,
+				dev_warn(sensorhub->dev,
 					"Sensor %d: lost: %d out of %d\n", i,
 					lost, fifo_info->info.total_lost);
-				state->last_batch_len[i] = 0;
+				sensorhub->last_batch_len[i] = 0;
 			}
 		}
 	}
@@ -944,24 +862,24 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 	/*
 	 * Spread samples in case of batching, then add them to the ringbuffer.
 	 */
-	if (state->tight_timestamps)
-		cros_ec_ring_spread_add(state, sensor_mask, last_out);
+	if (sensorhub->tight_timestamps)
+		cros_ec_ring_spread_add(sensorhub, sensor_mask, last_out);
 	else
-		cros_ec_ring_spread_add_legacy(state, sensor_mask,
+		cros_ec_ring_spread_add_legacy(sensorhub, sensor_mask,
 					       current_timestamp, last_out);
 
 ring_handler_end:
-	state->fifo_timestamp[LAST_TS] = current_timestamp;
+	sensorhub->fifo_timestamp[LAST_TS] = current_timestamp;
 }
 
-static int cros_ec_ring_event(struct notifier_block *nb,
+static int cros_ec_sensorhub_event(struct notifier_block *nb,
 	unsigned long queued_during_suspend, void *_notify)
 {
-	struct cros_ec_sensors_ring_state *state;
+	struct cros_ec_sensorhub *sensorhub;
 	struct cros_ec_device *ec_dev;
 
-	state = container_of(nb, struct cros_ec_sensors_ring_state, notifier);
-	ec_dev = state->core.ec;
+	sensorhub = container_of(nb, struct cros_ec_sensorhub, notifier);
+	ec_dev = sensorhub->ec->ec_dev;
 
 	if (ec_dev->event_data.event_type != EC_MKBP_EVENT_SENSOR_FIFO)
 		return NOTIFY_DONE;
@@ -974,201 +892,71 @@ static int cros_ec_ring_event(struct notifier_block *nb,
 	if (queued_during_suspend)
 		return NOTIFY_OK;
 
-	state->fifo_info.info = ec_dev->event_data.data.sensor_fifo.info;
-	state->fifo_timestamp[NEW_TS] = ec_dev->last_event_time;
-	cros_ec_ring_handler(state);
+	sensorhub->fifo_info.info = ec_dev->event_data.data.sensor_fifo.info;
+	sensorhub->fifo_timestamp[NEW_TS] = ec_dev->last_event_time;
+	cros_ec_sensorhub_ring_handler(sensorhub);
 	return NOTIFY_OK;
 }
 
-/*
- * When the EC is suspending, we must stop sending interrupt,
- * we may use the same interrupt line for waking up the device.
- * Tell the EC to stop sending non-interrupt event on the iio ring.
- */
-static int __maybe_unused cros_ec_ring_prepare(struct device *dev)
+int cros_ec_sensorhub_ring_add(struct cros_ec_sensorhub *sensorhub)
 {
-	struct platform_device *pdev = to_platform_device(dev);
-	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
-
-	return cros_ec_ring_fifo_toggle(iio_priv(indio_dev), false);
-}
-
-static void __maybe_unused cros_ec_ring_complete(struct device *dev)
-{
-	struct platform_device *pdev = to_platform_device(dev);
-	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
-
-	cros_ec_ring_fifo_toggle(iio_priv(indio_dev), true);
-}
-
-/*
- * Once we are ready to receive data, enable the interrupt
- * that allow EC to indicate events are available.
- */
-static int cros_ec_ring_postenable(struct iio_dev *indio_dev)
-{
-	return cros_ec_ring_fifo_toggle(iio_priv(indio_dev), true);
-}
-
-static int cros_ec_ring_predisable(struct iio_dev *indio_dev)
-{
-	return cros_ec_ring_fifo_toggle(iio_priv(indio_dev), false);
-}
-
-static const struct iio_buffer_setup_ops cros_ec_ring_buffer_ops = {
-	.postenable = cros_ec_ring_postenable,
-	.predisable = cros_ec_ring_predisable,
-};
-
-#define CROS_EC_RING_ID(_id, _name)		\
-{						\
-	.type = IIO_ACCEL,			\
-	.scan_index = _id,			\
-	.scan_type = {				\
-		.sign = 'u',			\
-		.realbits = 8,			\
-		.storagebits = 8,		\
-	},					\
-	.extend_name = _name,			\
-}
-
-#define CROS_EC_RING_AXIS(_axis)		\
-{						\
-	.type = IIO_ACCEL,			\
-	.modified = 1,				\
-	.channel2 = IIO_MOD_##_axis,		\
-	.scan_index = CHANNEL_##_axis,		\
-	.scan_type = {				\
-		.sign = 's',			\
-		.realbits = 16,			\
-		.storagebits = 16,		\
-	},					\
-	.extend_name = "ring",			\
-}
-
-static const struct iio_chan_spec cros_ec_ring_channels[] = {
-	CROS_EC_RING_ID(CHANNEL_SENSOR_ID, "id"),
-	CROS_EC_RING_ID(CHANNEL_SENSOR_FLAG, "flag"),
-	CROS_EC_RING_AXIS(X),
-	CROS_EC_RING_AXIS(Y),
-	CROS_EC_RING_AXIS(Z),
-	IIO_CHAN_SOFT_TIMESTAMP(CHANNEL_TIMESTAMP)
-};
-
-static int cros_ec_ring_probe(struct platform_device *pdev)
-{
-	struct device *dev = &pdev->dev;
-	struct cros_ec_sensorhub *sensor_hub = dev_get_drvdata(dev->parent);
-	struct cros_ec_dev *ec = sensor_hub->ec;
-	struct iio_dev *indio_dev;
-	struct iio_buffer *buffer;
-	struct cros_ec_sensors_ring_state *state;
+	struct cros_ec_dev *ec = sensorhub->ec;
 	int ret;
 
-	if (!ec || !ec->ec_dev) {
-		dev_warn(&pdev->dev, "No CROS EC device found.\n");
-		return -EINVAL;
-	}
-
-	indio_dev = devm_iio_device_alloc(&pdev->dev, sizeof(*state));
-	if (!indio_dev)
-		return -ENOMEM;
-
-	ret = cros_ec_sensors_core_init(pdev, indio_dev, false);
-	if (ret)
-		return ret;
-
-	state = iio_priv(indio_dev);
-	/*
-	 * Disable the ring in case it was left enabled previously.
-	 */
-	ret = cros_ec_ring_fifo_toggle(state, false);
-	if (ret)
-		return ret;
-
 	/* Retrieve FIFO information */
-	state->core.param.cmd = MOTIONSENSE_CMD_FIFO_INFO;
-	/* If it fails, just assume the FIFO is not supported.
-	 * For other errors, the other sensor drivers would have noticed
-	 * already.
-	 */
-	if (cros_ec_motion_send_host_cmd(&state->core, 0))
-		return -ENODEV;
+	sensorhub->msg->version = 2;
+	sensorhub->params->cmd = MOTIONSENSE_CMD_FIFO_INFO;
+	sensorhub->msg->outsize = 1;
+	sensorhub->msg->insize =
+		sizeof(struct ec_response_motion_sense_fifo_info) +
+		sizeof(u16) * CROS_EC_SENSOR_MAX;
 
-	/* Allocate the full fifo.
-	 * We need to copy the whole FIFO to set timestamps properly *
-	 */
-	state->fifo_size = state->core.resp->fifo_info.size;
-	state->ring = devm_kcalloc(&pdev->dev, state->fifo_size,
-			sizeof(*state->ring), GFP_KERNEL);
-	if (!state->ring)
-		return -ENOMEM;
-
-	state->fifo_timestamp[LAST_TS] = cros_ec_get_time_ns();
-
-	indio_dev->channels = cros_ec_ring_channels;
-	indio_dev->num_channels = ARRAY_SIZE(cros_ec_ring_channels);
-	indio_dev->info = &ec_sensors_info;
-	indio_dev->modes = INDIO_BUFFER_SOFTWARE;
-
-	buffer = devm_iio_kfifo_allocate(indio_dev->dev.parent);
-	if (!buffer)
-		return -ENOMEM;
-
-	iio_device_attach_buffer(indio_dev, buffer);
-	indio_dev->setup_ops = &cros_ec_ring_buffer_ops;
-
-	ret = devm_iio_device_register(indio_dev->dev.parent, indio_dev);
+	ret = cros_ec_cmd_xfer_status(ec->ec_dev, sensorhub->msg);
 	if (ret < 0)
 		return ret;
 
-	state->tight_timestamps = cros_ec_check_features(ec,
+	/*
+	 * Allocate the full fifo.
+	 * We need to copy the whole FIFO to set timestamps properly *
+	 */
+	sensorhub->fifo_size = sensorhub->resp->fifo_info.size;
+	sensorhub->ring = devm_kcalloc(sensorhub->dev, sensorhub->fifo_size,
+			sizeof(*sensorhub->ring), GFP_KERNEL);
+	if (!sensorhub->ring)
+		return -ENOMEM;
+
+	sensorhub->fifo_timestamp[LAST_TS] = cros_ec_get_time_ns();
+
+	sensorhub->tight_timestamps = cros_ec_check_features(ec,
 		EC_FEATURE_MOTION_SENSE_TIGHT_TIMESTAMPS);
 
+
 	/* register the notifier that will act as a top half interrupt. */
-	state->notifier.notifier_call = cros_ec_ring_event;
+	sensorhub->notifier.notifier_call = cros_ec_sensorhub_event;
 	ret = blocking_notifier_chain_register(&ec->ec_dev->event_notifier,
-					       &state->notifier);
+					       &sensorhub->notifier);
 	if (ret < 0) {
-		dev_warn(&indio_dev->dev, "failed to register notifier\n");
+		dev_warn(sensorhub->dev, "failed to register notifier\n");
+		return ret;
 	}
+
+	/*
+	 * Start collection samples.
+	 */
+	ret = cros_ec_sensorhub_ring_fifo_toggle(sensorhub, true);
 	return ret;
 }
 
-static int cros_ec_ring_remove(struct platform_device *pdev)
+int cros_ec_sensorhub_ring_remove(struct cros_ec_sensorhub *sensorhub)
 {
-	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
-	struct cros_ec_sensors_ring_state *state = iio_priv(indio_dev);
-	struct cros_ec_device *ec_dev = state->core.ec;
+	struct cros_ec_device *ec_dev = sensorhub->ec->ec_dev;
 
 	/*
 	 * Disable the ring, prevent EC interrupt to the AP for nothing.
 	 */
-	cros_ec_ring_fifo_toggle(state, false);
+	cros_ec_sensorhub_ring_fifo_toggle(sensorhub, false);
 	blocking_notifier_chain_unregister(&ec_dev->event_notifier,
-					   &state->notifier);
+					   &sensorhub->notifier);
 	return 0;
 }
 
-#ifdef CONFIG_PM_SLEEP
-static const struct dev_pm_ops cros_ec_ring_pm_ops = {
-	.prepare = cros_ec_ring_prepare,
-	.complete = cros_ec_ring_complete
-};
-#else
-static const struct dev_pm_ops cros_ec_ring_pm_ops = { };
-#endif
-
-static struct platform_driver cros_ec_ring_platform_driver = {
-	.driver = {
-		.name	= DRV_NAME,
-		.pm	= &cros_ec_ring_pm_ops,
-	},
-	.probe		= cros_ec_ring_probe,
-	.remove		= cros_ec_ring_remove,
-};
-module_platform_driver(cros_ec_ring_platform_driver);
-
-MODULE_DESCRIPTION("ChromeOS EC sensor hub ring driver");
-MODULE_ALIAS("platform:" DRV_NAME);
-MODULE_LICENSE("GPL v2");
