@@ -266,6 +266,7 @@ static int cros_ec_sensors_remove(struct platform_device *pdev)
 {
 	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
 
+	cros_ec_sensors_core_clean(pdev);
 	iio_device_unregister(indio_dev);
 	return 0;
 }
