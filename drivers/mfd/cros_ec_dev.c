@@ -405,26 +405,27 @@ static void cros_ec_class_release(struct device *dev)
 	kfree(to_cros_ec_dev(dev));
 }
 
-static void cros_ec_sensors_register(struct cros_ec_dev *ec)
+/*
+ * Return the number of MEMS sensors supported.
+ * Return < 0 in case of error.
+ */
+static int cros_ec_get_sensor_count(struct cros_ec_dev *ec)
 {
 	/*
 	 * Issue a command to get the number of sensor reported.
 	 * Build an array of sensors driver and register them all.
 	 */
-	int ret, i, id, sensor_num;
-	struct mfd_cell *sensor_cells;
-	struct cros_ec_sensor_platform *sensor_platforms;
-	int sensor_type[MOTIONSENSE_TYPE_MAX];
+	int ret, sensor_count;
 	struct ec_params_motion_sense *params;
 	struct ec_response_motion_sense *resp;
 	struct cros_ec_command *msg;
 
 	msg = kzalloc(sizeof(struct cros_ec_command) +
-		      max(sizeof(*params), sizeof(*resp)), GFP_KERNEL);
+			max(sizeof(*params), sizeof(*resp)), GFP_KERNEL);
 	if (msg == NULL)
-		return;
+		return -ENOMEM;
 
-	msg->version = 2;
+	msg->version = 1;
 	msg->command = EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset;
 	msg->outsize = sizeof(*params);
 	msg->insize = sizeof(*resp);
@@ -433,14 +434,54 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 	params->cmd = MOTIONSENSE_CMD_DUMP;
 
 	ret = cros_ec_cmd_xfer(ec->ec_dev, msg);
-	if (ret < 0 || msg->result != EC_RES_SUCCESS) {
-		dev_warn(ec->dev, "cannot get EC sensor information: %d/%d\n",
-			 ret, msg->result);
-		goto error;
+	if (ret < 0) {
+		sensor_count = ret;
+	} else if (msg->result != EC_RES_SUCCESS) {
+		sensor_count = -EPROTO;
+	} else {
+		resp = (struct ec_response_motion_sense *)msg->data;
+		sensor_count = resp->dump.sensor_count;
+	}
+	kfree(msg);
+
+	return sensor_count;
+}
+
+
+static void cros_ec_sensors_register(struct cros_ec_dev *ec)
+{
+	/*
+	 * Issue a command to get the number of sensor reported.
+	 * Build an array of sensors driver and register them all.
+	 */
+	int ret, i, sensor_num, id = 0;
+	struct mfd_cell *sensor_cells;
+	struct cros_ec_sensor_platform *sensor_platforms;
+	int sensor_type[MOTIONSENSE_TYPE_MAX] = { 0 };
+	struct ec_params_motion_sense *params;
+	struct ec_response_motion_sense *resp;
+	struct cros_ec_command *msg;
+
+	sensor_num = cros_ec_get_sensor_count(ec);
+	if (sensor_num <= 0) {
+		dev_err(ec->dev,
+			"Unable to retrieve sensor information (err:%d)\n",
+			sensor_num);
+		return;
 	}
 
+	msg = kzalloc(sizeof(struct cros_ec_command) +
+			max(sizeof(*params), sizeof(*resp)), GFP_KERNEL);
+	if (msg == NULL)
+		return;
+
+	msg->version = 2;
+	msg->command = EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset;
+	msg->outsize = sizeof(*params);
+	msg->insize = sizeof(*resp);
+	params = (struct ec_params_motion_sense *)msg->data;
 	resp = (struct ec_response_motion_sense *)msg->data;
-	sensor_num = resp->dump.sensor_count;
+
 	/*
 	 * Allocate 2 extra sensors if lid angle sensor and/or FIFO are needed.
 	 */
@@ -496,7 +537,6 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 			continue;
 		}
 		sensor_platforms[id].sensor_num = i;
-		sensor_cells[id].id = sensor_type[resp->info.type];
 		sensor_cells[id].platform_data = &sensor_platforms[id];
 		sensor_cells[id].pdata_size =
 			sizeof(struct cros_ec_sensor_platform);
@@ -518,7 +558,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 		id++;
 	}
 
-	ret = mfd_add_devices(ec->dev, 0, sensor_cells, id,
+	ret = mfd_add_devices(ec->dev, PLATFORM_DEVID_AUTO, sensor_cells, id,
 			      NULL, 0, NULL);
 	if (ret)
 		dev_err(ec->dev, "failed to add EC sensors\n");
