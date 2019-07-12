@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fe27feb_899401c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-12T19:14:54Z",
+      "side": 1,
+      "message": "drop WIP",
+      "revId": "425b7c32033a195105107eb2da29a646b8bbe91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddbe76b9_ede6c6aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-12T19:14:54Z",
+      "side": 1,
+      "message": "It\u0027s quite unusual to have a disabled node for a real HW device... Can you add a comment to explain that some of the kukui variants have a headphone jack?",
+      "revId": "425b7c32033a195105107eb2da29a646b8bbe91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
