@@ -246,6 +246,7 @@ source "drivers/gpu/drm/i915/Kconfig"
 config DRM_VGEM
 	tristate "Virtual GEM provider"
 	depends on DRM
+	depends on ARM || ARM64 || (!ARCH_HAS_SYNC_DMA_FOR_DEVICE && !ARCH_HAS_SYNC_DMA_FOR_CPU)
 	help
 	  Choose this option to get a virtual graphics memory manager,
 	  as used by Mesa's software renderer for enhanced performance.
