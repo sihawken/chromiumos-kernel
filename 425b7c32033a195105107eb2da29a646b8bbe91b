@@ -51,6 +51,24 @@
       "revId": "425b7c32033a195105107eb2da29a646b8bbe91b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aabb58a_d1acd1bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-15T22:14:06Z",
+      "side": 1,
+      "message": "It\u0027s common to have nodes in mt8183.dtsi that are disabled (e.g. I2C busses that are part of the SoC anyway.\n\nIt\u0027s uncommon to have a node in mt8183-kukui.dtsi that is disabled, especially this one that describes an actual HW device (TS3A227E chip) that may, or may not, be available, depending on the variant.\n\nI think it\u0027s ok, but please add a (short) comment.",
+      "parentUuid": "35c17325_cb2fdaa2",
+      "revId": "425b7c32033a195105107eb2da29a646b8bbe91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
