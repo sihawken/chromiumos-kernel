@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83d6706e_4eba165b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-07-15T12:48:09Z",
+      "side": 1,
+      "message": "Could we start to merge this CL?  There is an email complained about the Fixes should not split into multiple lines (https://lore.kernel.org/lkml/20190517211202.326f8e41@canb.auug.org.au/T/#m1c2a3fcdf97cd952e7006a2c1370d44d1171181e), but maintainer did not reply me for further actions we need to take.  Perhaps, we could ignore the complained email!?",
+      "revId": "9e02e2fa5ac02267da41b929606397116e780bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
