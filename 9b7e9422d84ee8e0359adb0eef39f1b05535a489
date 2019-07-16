@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de032086_c5b63a72",
+        "filename": "drivers/soc/mediatek/mtk-scpsys-ext.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-16T05:53:13Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfccbb8_bfbb3b09",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-16T05:53:13Z",
+      "side": 1,
+      "message": "So this is what helps to reproduce the issue with larger probability, right?",
+      "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52ec3811_bd6d5a24",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-16T05:53:13Z",
+      "side": 1,
+      "message": "And this is the real fix?",
+      "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
