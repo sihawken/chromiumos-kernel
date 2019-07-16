@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3cc5b7a8_daa2aabe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-07-16T08:04:42Z",
+      "side": 1,
+      "message": "Absolutely. Sorry for having been negligent here. \u003e_\u003c",
+      "parentUuid": "966a8c21_83cd37bf",
+      "revId": "33ea3f75b489e0d0459c1cb281f91952a2de733b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1afaf041_03466054",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "33ea3f75b489e0d0459c1cb281f91952a2de733b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9fcddd9_4665ef20",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-07-16T08:04:42Z",
+      "side": 1,
+      "message": "We do. Since we are not sure that we allocated them though, I will do the allocation using devm_kzalloc.",
+      "parentUuid": "1afaf041_03466054",
+      "revId": "33ea3f75b489e0d0459c1cb281f91952a2de733b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
