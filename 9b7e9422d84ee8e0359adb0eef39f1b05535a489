@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "67232a37_a4377501",
+        "filename": "drivers/soc/mediatek/mtk-scpsys-ext.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-16T05:59:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this actually is related to the LOCKUP issue, but is a bug I saw while reading the code, and I uploaded this CL in whatever state I used for reboot testing. I\u0027ll clean up this after I do more testing to see what really fix the issue.",
+      "parentUuid": "de032086_c5b63a72",
+      "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bfccbb8_bfbb3b09",
         "filename": "drivers/soc/mediatek/mtk-scpsys.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-16T05:53:13Z",
       "side": 1,
       "message": "So this is what helps to reproduce the issue with larger probability, right?",
+      "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b5fb26_7efb90c9",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-16T05:59:48Z",
+      "side": 1,
+      "message": "Yes, I\u0027m currently trying reboot test without this.",
+      "parentUuid": "9bfccbb8_bfbb3b09",
       "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18ff183_1b501beb",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-16T05:59:48Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "52ec3811_bd6d5a24",
+      "revId": "9b7e9422d84ee8e0359adb0eef39f1b05535a489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
