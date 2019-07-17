@@ -34,6 +34,24 @@
       "revId": "d580a01e8b1b8b2ebf4cf69a6b764e9d493bffc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b84974b_a55e514d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-07-17T21:20:31Z",
+      "side": 1,
+      "message": "That\u0027s fine, but also unnecessary.  The purpose of the\nCq-Depend is to coordinate ordering across multiple CLs\nsitting in the submit queue.  In this case chromium:1700245\nis not sitting in the submit queue, it\u0027s already integrated\ninto the committed codebase.",
+      "parentUuid": "e80f3fee_051ae94d",
+      "revId": "d580a01e8b1b8b2ebf4cf69a6b764e9d493bffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
