@@ -23,6 +23,7 @@ EXPORT_SYMBOL(rtw_debug_mask);
 bool rtw_bf_support = true;
 bool rtw_disable_msi;
 EXPORT_SYMBOL(rtw_disable_msi);
+EXPORT_SYMBOL(rtw_fw_lps_deep_mode);
 
 module_param_named(support_lps, rtw_fw_support_lps, bool, 0644);
 module_param_named(lps_deep_mode, rtw_fw_lps_deep_mode, uint, 0444);
