@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb79cab2_dfdfcc28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-07-17T19:30:33Z",
+      "side": 1,
+      "message": "Similar comment as I had on an earlier cherrypick CL,\nI\u0027m not sure there\u0027s value in propagating the Cq-Depend\nsince it\u0027s a bit misleading (i.e. this CL does not\nactually directly depend on chromium:1700245).",
+      "revId": "d580a01e8b1b8b2ebf4cf69a6b764e9d493bffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
