@@ -16,6 +16,24 @@
       "revId": "d580a01e8b1b8b2ebf4cf69a6b764e9d493bffc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80f3fee_051ae94d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1268068
+      },
+      "writtenOn": "2019-07-17T21:11:29Z",
+      "side": 1,
+      "message": "It\u0027s been take care of in this CL. Cq-Depend points to the CL in release-R76-12239.B-chromeos-4.14-gw branch.\n\nPlease let me know if I misunderstood it.",
+      "parentUuid": "bb79cab2_dfdfcc28",
+      "revId": "d580a01e8b1b8b2ebf4cf69a6b764e9d493bffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
