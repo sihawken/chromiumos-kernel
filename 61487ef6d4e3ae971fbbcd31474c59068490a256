@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "092b01bc_95b4805e",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2019-07-17T01:47:19Z",
+      "side": 1,
+      "message": "I couldn\u0027t find the change to accelgyro.h to change the perform_calib() prototype.",
+      "range": {
+        "startLine": 2531,
+        "startChar": 4,
+        "endLine": 2531,
+        "endChar": 17
+      },
+      "revId": "61487ef6d4e3ae971fbbcd31474c59068490a256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
