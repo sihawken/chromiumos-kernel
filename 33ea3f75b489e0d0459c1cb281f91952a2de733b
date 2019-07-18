@@ -69,6 +69,24 @@
       "revId": "33ea3f75b489e0d0459c1cb281f91952a2de733b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a240db06_f2e039f4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-18T03:17:18Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that render the -\u003edma_params pointer invalid after the driver removes? We probably want to save the information on whether we allocated it or not somewhere in driver data.",
+      "parentUuid": "c9fcddd9_4665ef20",
+      "revId": "33ea3f75b489e0d0459c1cb281f91952a2de733b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2220d84f_e616691b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-18T03:17:18Z",
+      "side": 1,
+      "message": "nit: Perhaps you want to use dma_dev here?",
+      "range": {
+        "startLine": 330,
+        "startChar": 28,
+        "endLine": 330,
+        "endChar": 38
+      },
+      "revId": "0b46b23dcc0d50825e49f5850b9786dd577afbe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43fb74b7_a0855697",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-07-18T03:17:18Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 332,
+        "startChar": 10,
+        "endLine": 332,
+        "endChar": 20
+      },
+      "revId": "0b46b23dcc0d50825e49f5850b9786dd577afbe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
