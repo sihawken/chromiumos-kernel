@@ -87,6 +87,24 @@
       "revId": "33ea3f75b489e0d0459c1cb281f91952a2de733b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ecacdff_eb351122",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-07-18T07:00:40Z",
+      "side": 1,
+      "message": "Since the devm_kzalloc is performed with dma_dev as its first parameter, the dma_params will live for as long as the dma_dev that owns them so it should be ok. Or am I missing something?",
+      "parentUuid": "a240db06_f2e039f4",
+      "revId": "33ea3f75b489e0d0459c1cb281f91952a2de733b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
