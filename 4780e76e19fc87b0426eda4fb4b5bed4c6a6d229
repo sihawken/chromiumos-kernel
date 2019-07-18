@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "89b0e077_af414e59",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-18T08:42:32Z",
+      "side": 1,
+      "message": "Can we reuse the -\u003elock here?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 31
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c78c0a42_16c933ee",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 87
@@ -133,6 +156,75 @@
         "startChar": 51,
         "endLine": 1312,
         "endChar": 11
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41bfbef_95fe98ea",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-18T08:42:32Z",
+      "side": 1,
+      "message": "Should this be in dptx_sys_chg instead?",
+      "range": {
+        "startLine": 1672,
+        "startChar": 0,
+        "endLine": 1672,
+        "endChar": 50
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aec1154_44867b18",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-18T08:42:32Z",
+      "side": 1,
+      "message": "Same here, should this be in dptx_sys_chg instead?",
+      "range": {
+        "startLine": 1679,
+        "startChar": 0,
+        "endLine": 1679,
+        "endChar": 50
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d15faf9_1655183a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-18T08:42:32Z",
+      "side": 1,
+      "message": "Why do we need to wait for bridge_enable here?",
+      "range": {
+        "startLine": 1680,
+        "startChar": 2,
+        "endLine": 1686,
+        "endChar": 3
       },
       "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
