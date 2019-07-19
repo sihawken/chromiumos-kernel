@@ -22,6 +22,23 @@
       "revId": "f799de17d66cd0e175e67ca81a7adcb7a063fc83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "842309b1_89717063",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-19T08:22:01Z",
+      "side": 1,
+      "message": "Also, normally config changes have this format:\n    The change is generated from the following commands:\n    \n    cat \u003c\u003cEOF | tee -a \\\n       chromeos/config/arm64/chromiumos-arm64.flavour.config \\\n       chromeos/config/arm64/chromiumos-mediatek.flavour.config\n       CONFIG_GENERIC_ADC_THERMAL\u003dy\n    EOF\n    \n    ./chromeos/scripts/kernelconfig olddefconfig\n\nAnd please enable for arm64 too (if not already on)",
+      "revId": "f799de17d66cd0e175e67ca81a7adcb7a063fc83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
