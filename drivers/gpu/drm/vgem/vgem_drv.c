@@ -495,27 +495,25 @@ static struct drm_driver vgem_driver = {
 	.minor	= DRIVER_MINOR,
 };
 
-static int __init vgem_init(void)
+static int vgem_pdev_probe(struct platform_device *pdev)
 {
 	int ret;
+
+	if (WARN_ON(vgem_device))
+		return -ENXIO;
 
 	vgem_device = kzalloc(sizeof(*vgem_device), GFP_KERNEL);
 	if (!vgem_device)
 		return -ENOMEM;
 
-	vgem_device->platform =
-		platform_device_register_simple("vgem", -1, NULL, 0);
-	if (IS_ERR(vgem_device->platform)) {
-		ret = PTR_ERR(vgem_device->platform);
-		goto out_free;
-	}
+	vgem_device->platform = pdev;
 
 	dma_coerce_mask_and_coherent(&vgem_device->platform->dev,
 				     DMA_BIT_MASK(64));
 	ret = drm_dev_init(&vgem_device->drm, &vgem_driver,
 			   &vgem_device->platform->dev);
 	if (ret)
-		goto out_unregister;
+		goto out_free;
 
 	/* Final step: expose the device/driver to userspace */
 	ret  = drm_dev_register(&vgem_device->drm, 0);
@@ -526,17 +524,48 @@ static int __init vgem_init(void)
 
 out_fini:
 	drm_dev_fini(&vgem_device->drm);
-out_unregister:
-	platform_device_unregister(vgem_device->platform);
 out_free:
 	kfree(vgem_device);
+	vgem_device = NULL;
 	return ret;
+}
+
+static int vgem_pdev_remove(struct platform_device *pdev)
+{
+	struct drm_device *drm = &vgem_device->drm;
+
+	drm_dev_unregister(drm);
+	drm_dev_put(drm);
+
+	kfree(vgem_device);
+	vgem_device = NULL;
+
+	return 0;
+}
+
+static const struct of_device_id vgem_of_match[] = {
+	{ .compatible = "linux,vgem", },
+	{},
+};
+MODULE_DEVICE_TABLE(of, vgem_of_match);
+
+static struct platform_driver vgem_platform_driver = {
+	.probe	= vgem_pdev_probe,
+	.remove	= vgem_pdev_remove,
+	.driver	= {
+		.name	= "vgem",
+		.of_match_table = vgem_of_match,
+	},
+};
+
+static int __init vgem_init(void)
+{
+	return platform_driver_register(&vgem_platform_driver);
 }
 
 static void __exit vgem_exit(void)
 {
-	drm_dev_unregister(&vgem_device->drm);
-	drm_dev_put(&vgem_device->drm);
+	platform_driver_unregister(&vgem_platform_driver);
 }
 
 module_init(vgem_init);
