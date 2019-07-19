@@ -280,9 +280,10 @@ static void sync_and_unpin(struct drm_vgem_gem_object *bo)
 static struct page **pin_and_sync(struct drm_vgem_gem_object *bo)
 {
 	struct drm_device *dev = bo->base.dev;
-	int npages = bo->base.size >> PAGE_SHIFT;
+	int i, npages = bo->base.size >> PAGE_SHIFT;
 	struct page **pages;
 	struct sg_table *sgt;
+	struct scatterlist *sg;
 
 	WARN_ON(!mutex_is_locked(&bo->pages_lock));
 
@@ -302,6 +303,9 @@ static struct page **pin_and_sync(struct drm_vgem_gem_object *bo)
 		mutex_unlock(&bo->pages_lock);
 		return ERR_CAST(bo->table);
 	}
+
+	for_each_sg(sgt->sgl, sg, sgt->nents, i)
+		sg_dma_address(sg) = page_to_phys(sg_page(sg));
 
 	/*
 	 * Flush the object from the CPU cache so that importers
