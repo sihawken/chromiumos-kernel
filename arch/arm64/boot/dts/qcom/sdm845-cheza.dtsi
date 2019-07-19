@@ -144,6 +144,10 @@
 			};
 		};
 	};
+
+	vgem {
+		compatible = "linux,vgem";
+	};
 };
 
 /*
