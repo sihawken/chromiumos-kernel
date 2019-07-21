@@ -367,8 +367,11 @@ int udl_drop_usb(struct drm_device *dev)
 void udl_fini(struct drm_device *dev)
 {
 	struct udl_device *udl = to_udl(dev);
+<<<<<<< HEAD   (aea241 FROMLIST: Bluetooth: btusb: hci_event: handle msbc audio ove)
 
 	drm_kms_helper_poll_fini(dev);
+=======
+>>>>>>> BRANCH (ff3347 Linux 4.14.134)
 
 	if (udl->urbs.count)
 		udl_free_urb_list(dev);
