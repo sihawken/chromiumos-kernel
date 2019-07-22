@@ -9,13 +9,9 @@ increase the performance of the camera application.
 Required properties:
 - compatible: Must be "mediatek,mt8183-camisp" for MT8183.
 - reg: Physical base address of the camera function block registers and
-  length of memory mapped region. Must contain an entry for each entry
-  in reg-names.
-- reg-names: Must include the following entries:
-  "cam_sys": Camsys base function block
-  "cam_uni": Camera UNI function block
-  "cam_a": Single camera ISP P1 hardware module A
-  "cam_b": Single camera ISP P1 hardware module B
+  length of memory mapped region. Must contain an entry in reg-names.
+- reg-names: Must include the following entry:
+  "cam": Single camera ISP P1 hardware module.
 - interrupts: Interrupt number to the CPU.
 - iommus: Shall point to the respective IOMMU block with master port
   as argument, see Documentation/devicetree/bindings/iommu/mediatek,iommu.txt
@@ -27,6 +23,8 @@ Required properties:
 - mediatek,larb: Must contain the local arbiters in the current SoCs, see
   Documentation/devicetree/bindings/memory-controllers/mediatek,smi-larb.txt
   for details.
+- power-domains: a phandle to the power domain, see
+  Documentation/devicetree/bindings/power/power_domain.txt for details.
 - mediatek,scp : The node of system control processor (SCP), see
   Documentation/devicetree/bindings/remoteproc/mtk,scp.txt for details.
 
@@ -35,23 +33,16 @@ SoC specific DT entry:
 
 		camisp: camisp@1a000000 {
 			compatible = "mediatek,mt8183-camisp", "syscon";
-			reg = <0 0x1a000000 0 0x1000>,
-			      <0 0x1a003000 0 0x1000>,
-			      <0 0x1a004000 0 0x2000>,
-			      <0 0x1a006000 0 0x2000>;
-			reg-names = "cam_sys",
-				    "cam_uni",
-				    "cam_a",
-				    "cam_b";
-			interrupts = <GIC_SPI 253 IRQ_TYPE_LEVEL_LOW>,
-				     <GIC_SPI 254 IRQ_TYPE_LEVEL_LOW>,
-				     <GIC_SPI 255 IRQ_TYPE_LEVEL_LOW>;
+			reg = <0 0x1a006000 0 0x2000>;
+			reg-names = "cam";
+			interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_LOW>;
 			iommus = <&iommu M4U_PORT_CAM_IMGO>;
 			clocks = <&camsys CLK_CAM_CAM>,
-				 <&camsys CLK_CAM_CAMTG>;
+					<&camsys CLK_CAM_CAMTG>;
 			clock-names = "camsys_cam_cgpdn",
-				      "camsys_camtg_cgpdn";
+					"camsys_camtg_cgpdn";
 			mediatek,larb = <&larb3>,
 					<&larb6>;
+			power-domains = <&scpsys MT8183_POWER_DOMAIN_CAM>;
 			mediatek,scp = <&scp>;
 		};
