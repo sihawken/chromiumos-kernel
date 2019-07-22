@@ -129,7 +129,11 @@ static int udl_usb_probe(struct usb_interface *interface,
 	return 0;
 
 err_free:
+<<<<<<< HEAD   (1f8589 CHROMIUM: device_jail: drop custom filesystem)
 	drm_dev_put(&udl->drm);
+=======
+	drm_dev_unref(&udl->drm);
+>>>>>>> BRANCH (ff3347 Linux 4.14.134)
 	return r;
 }
 
