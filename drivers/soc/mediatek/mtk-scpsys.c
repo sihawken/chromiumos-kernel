@@ -1201,6 +1201,10 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.ctl_offs = 0x0338,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
+		.bp_table = {
+			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0, 0x258,
+					BIT(21), BIT(21)),
+		},
 	},
 	[MT8183_POWER_DOMAIN_MFG_CORE0] = {
 		.name = "mfg_core0",
@@ -1224,8 +1228,8 @@ static const struct scp_domain_data scp_domain_data_mt8183[] = {
 		.sram_pdn_ack_bits = GENMASK(12, 12),
 		.bp_table = {
 			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0, 0x258,
-				BIT(19) | BIT(20) | BIT(21),
-				BIT(19) | BIT(20) | BIT(21)),
+				BIT(19) | BIT(20),
+				BIT(19) | BIT(20)),
 			BUS_PROT(IFR_TYPE, 0x2a0, 0x2a4, 0, 0x228,
 				BIT(21) | BIT(22), BIT(21) | BIT(22)),
 		},
