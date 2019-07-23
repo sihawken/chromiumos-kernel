@@ -41,13 +41,15 @@
 		clock-output-names = "clk32k";
 	};
 
-	lcd_pp3300: regulator@1 {
+	panel_fixed_3v3: regulator@1 {
 		compatible = "regulator-fixed";
-		regulator-name = "lcd_pp3300";
+		regulator-name = "panel_fixed_3v3";
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
-		regulator-always-on;
-		regulator-boot-on;
+		enable-active-high;
+		gpio = <&pio 35 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&panel_fixed_pins>;
 	};
 
 	bl_pp5000: regulator@2 {
@@ -71,6 +73,28 @@
 		regulator-name = "mmc1_io";
 		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <1800000>;
+	};
+
+	pp1200_mipibrdg: pp1200-mipibrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1200_mipibrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1200_mipibrdg_en>;
+
+		enable-active-high;
+
+		gpio = <&pio 54 GPIO_ACTIVE_HIGH>;
+	};
+
+	vddio_mipibrdg: vddio-mipibrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "vddio_mipibrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&vddio_mipibrdg_en>;
+
+		enable-active-high;
+
+		gpio = <&pio 37 GPIO_ACTIVE_HIGH>;
 	};
 
 	reserved_memory: reserved-memory {
@@ -127,6 +151,19 @@
 		/* Toggle WIFI_ENABLE to reset the chip. */
 		reset-gpios = <&pio 119 1>;
 	};
+
+	panel: panel {
+		compatible = "auo,b116xw03";
+		power-supply = <&panel_fixed_3v3>;
+		ddc-i2c-bus = <&i2c4>;
+		backlight = <&backlight_lcd0>;
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&ps8640_out>;
+			};
+		};
+	};
 };
 
 &afe {
@@ -172,28 +209,10 @@
 
 &dsi0 {
 	status = "okay";
-	#address-cells = <1>;
-	#size-cells = <0>;
-	panel: panel@0 {
-		compatible = "innolux,p079zca";
-		reg = <0>;
-		enable-gpios = <&pio 45 0>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&panel_pins_default>;
-		power-supply = <&lcd_pp3300>;
-		backlight = <&backlight_lcd0>;
-		status = "okay";
-		port {
-			panel_in: endpoint {
-				remote-endpoint = <&dsi_out>;
-			};
-		};
-	};
-
 	ports {
 		port {
 			dsi_out: endpoint {
-				remote-endpoint = <&panel_in>;
+				remote-endpoint = <&ps8640_in>;
 			};
 		};
 	};
@@ -252,6 +271,35 @@
 	pinctrl-0 = <&i2c4_pins>;
 	status = "okay";
 	clock-frequency = <100000>;
+
+	ps8640: edp-bridge@18 {
+		compatible = "parade,ps8640";
+		reg = <0x8>;
+		sleep-gpios = <&pio 45 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 73 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ps8640_pins>;
+		vdd12-supply = <&pp1200_mipibrdg>;
+		vdd33-supply = <&vddio_mipibrdg>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			ps8640_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			ps8640_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
 };
 
 &i2c5 {
@@ -572,11 +620,38 @@
 		};
 	};
 
+	panel_fixed_pins: panel_fixed_pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO35__FUNC_GPIO35>;
+		};
+	};
+
 	panel_pins_default: panel_pins_default {
 		panel_reset {
 			pinmux = <PINMUX_GPIO45__FUNC_GPIO45>;
 			output-low;
 			bias-pull-up;
+		};
+	};
+
+	ps8640_pins: ps8640_pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO45__FUNC_LCM_RST>,
+				 <PINMUX_GPIO73__FUNC_GPIO73>;
+		};
+	};
+
+	pp1200_mipibrdg_en: pp1200-mipibrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
+			output-low;
+		};
+	};
+
+	vddio_mipibrdg_en: vddio_mipibrdg_en {
+		pins1 {
+			pinmux = <PINMUX_GPIO37__FUNC_GPIO37>;
+			output-low;
 		};
 	};
 
