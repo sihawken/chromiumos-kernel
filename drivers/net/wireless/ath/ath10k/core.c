@@ -34,6 +34,7 @@ static bool skip_otp;
 static bool rawmode;
 static bool disable_tx_comp = true;
 static bool alt_data = true;
+static bool fast_dump = true;
 
 unsigned long ath10k_coredump_mask = BIT(ATH10K_FW_CRASH_DUMP_REGISTERS) |
 				     BIT(ATH10K_FW_CRASH_DUMP_CE_DATA);
@@ -44,6 +45,7 @@ module_param_named(cryptmode, ath10k_cryptmode_param, uint, 0644);
 module_param(uart_print, bool, 0644);
 module_param(disable_tx_comp, bool, 0644);
 module_param(alt_data, bool, 0644);
+module_param(fast_dump, bool, 0644);
 module_param(skip_otp, bool, 0644);
 module_param(rawmode, bool, 0644);
 module_param_named(coredump_mask, ath10k_coredump_mask, ulong, 0444);
@@ -727,6 +729,13 @@ static void ath10k_init_sdio(struct ath10k *ar, enum ath10k_firmware_mode mode)
 	ath10k_bmi_read32(ar, hi_option_flag, &param);
 	param |= HI_OPTION_DISABLE_DBGLOG;
 	ath10k_bmi_write32(ar, hi_option_flag, param);
+
+	if (fast_dump) {
+		ath10k_bmi_read32(ar, hi_option_flag2, &param);
+		param |= HI_OPTION_SDIO_CRASH_DUMP_ENHANCEMENT_HOST;
+		ar->fast_dump = true;
+		ath10k_bmi_write32(ar, hi_option_flag2, param);
+	}
 }
 
 static int ath10k_init_configure_target(struct ath10k *ar)
@@ -1809,6 +1818,8 @@ static void ath10k_core_get_fw_name(struct ath10k *ar, char *fw_name,
 	case ATH10K_BUS_SNOC:
 		scnprintf(fw_name, fw_name_len, "%s-%d.bin",
 			  ATH10K_FW_FILE_BASE, fw_api);
+		break;
+	default:
 		break;
 	}
 }

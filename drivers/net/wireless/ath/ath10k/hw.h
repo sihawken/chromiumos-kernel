@@ -11,6 +11,7 @@
 #include "targaddrs.h"
 
 enum ath10k_bus {
+	ATH10K_BUS_UNDEF,
 	ATH10K_BUS_PCI,
 	ATH10K_BUS_AHB,
 	ATH10K_BUS_SDIO,
