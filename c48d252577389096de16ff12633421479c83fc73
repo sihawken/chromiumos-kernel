@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c56f33ca_f6b0c3a3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-07-23T02:08:40Z",
+      "side": 1,
+      "message": "To clarify, is this internal to the SoC? If not, this probably belongs in mt8183-kukui.dtsi.",
+      "revId": "c48d252577389096de16ff12633421479c83fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
