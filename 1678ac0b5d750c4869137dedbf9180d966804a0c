@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17266d72_9eb7d836",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2019-07-23T23:54:52Z",
+      "side": 1,
+      "message": "Please add:\n\nBUG\u003db:131190469\nTEST\u003d\"echo xxx \u003e xxx\"",
+      "revId": "1678ac0b5d750c4869137dedbf9180d966804a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
