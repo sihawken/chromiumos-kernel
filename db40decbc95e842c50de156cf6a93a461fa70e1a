@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "092aaf9a_5fea25de",
+        "filename": "drivers/video/tegra/host/gk20a/mm_gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-24T17:57:44Z",
+      "side": 1,
+      "message": "This is checking for NULL which implies that it\u0027s expected...",
+      "range": {
+        "startLine": 1524,
+        "startChar": 11,
+        "endLine": 1524,
+        "endChar": 20
+      },
+      "revId": "db40decbc95e842c50de156cf6a93a461fa70e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788e1825_755847e7",
+        "filename": "drivers/video/tegra/host/gk20a/mm_gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-24T17:57:44Z",
+      "side": 1,
+      "message": "Presumably this could return NULL sometime?  ...and then if one of the \"for\" loops iterates again then boom?",
+      "range": {
+        "startLine": 1527,
+        "startChar": 5,
+        "endLine": 1527,
+        "endChar": 35
+      },
+      "revId": "db40decbc95e842c50de156cf6a93a461fa70e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
