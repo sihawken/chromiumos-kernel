@@ -39,6 +39,30 @@
       "revId": "1678ac0b5d750c4869137dedbf9180d966804a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3452e80_5f7a8bff",
+        "filename": "net/mac80211/debugfs_netdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2019-07-24T22:43:07Z",
+      "side": 1,
+      "message": "I think it is OK for debugfs entry to use the order mapped from 802.1D precedence (be, bk, vi, vo), instead of using the value defined in canonical name of IEEE80211_AC_XX",
+      "parentUuid": "311abf00_4fc46299",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 358,
+        "endChar": 8
+      },
+      "revId": "1678ac0b5d750c4869137dedbf9180d966804a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
