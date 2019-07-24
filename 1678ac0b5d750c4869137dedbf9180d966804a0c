@@ -16,6 +16,29 @@
       "revId": "1678ac0b5d750c4869137dedbf9180d966804a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "311abf00_4fc46299",
+        "filename": "net/mac80211/debugfs_netdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1180209
+      },
+      "writtenOn": "2019-07-24T06:07:59Z",
+      "side": 1,
+      "message": "0 is for VO\n1 is for VI\n2 is for BK \n3 is for BE\n\nwhich is as per Mac80211.h",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 358,
+        "endChar": 8
+      },
+      "revId": "1678ac0b5d750c4869137dedbf9180d966804a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
