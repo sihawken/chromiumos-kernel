@@ -87,6 +87,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"IT6505_HPD_L",
 		"I2S3_TDM_D3",
@@ -95,6 +96,7 @@
 		"DPI_D0",
 		"DPI_D1",
 		"DPI_D2",
+
 		"DPI_D3",
 		"DPI_D4",
 		"DPI_D5",
@@ -103,6 +105,7 @@
 		"DPI_D8",
 		"DPI_D9",
 		"DPI_D10",
+
 		"DPI_D11",
 		"DPI_HSYNC",
 		"DPI_VSYNC",
@@ -111,6 +114,7 @@
 		"AP_MSDC1_CLK",
 		"AP_MSDC1_DAT3",
 		"AP_MSDC1_CMD",
+
 		"AP_MSDC1_DAT0",
 		"AP_MSDC1_DAT2",
 		"AP_MSDC1_DAT1",
@@ -119,6 +123,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"OTG_EN",
 		"DRVBUS",
@@ -127,6 +132,7 @@
 		"LCM_RST_1V8",
 		"AP_CTS_WIFI_RTS",
 		"AP_RTS_WIFI_CTS",
+
 		"SOC_I2C5_1V8_SCL",
 		"SOC_I2C5_1V8_SDA",
 		"SOC_I2C3_1V8_SCL",
@@ -135,6 +141,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -143,6 +150,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -151,6 +159,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -159,6 +168,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"SOC_I2C1_1V8_SDA",
 		"SOC_I2C0_1V8_SDA",
@@ -167,6 +177,7 @@
 		"AP_SPI_H1_MISO",
 		"AP_SPI_H1_CS_L",
 		"AP_SPI_H1_MOSI",
+
 		"AP_SPI_H1_CLK",
 		"I2S5_BCK",
 		"I2S5_LRCK",
@@ -175,6 +186,7 @@
 		"MT8183_KPCOL0",
 		"SPI_AP_EC_MISO",
 		"UART_DBG_TX_AP_RX",
+
 		"UART_AP_TX_DBG_RX",
 		"I2S2_MCK",
 		"I2S2_BCK",
@@ -183,6 +195,7 @@
 		"I2S2_LRCK",
 		"I2S2_DI",
 		"SOC_I2C2_1V8_SCL",
+
 		"SOC_I2C2_1V8_SDA",
 		"SOC_I2C4_1V8_SCL",
 		"SOC_I2C4_1V8_SDA",
@@ -191,6 +204,7 @@
 		"SDA8",
 		"FCAM_PWDN_L",
 		"",
+
 		"",
 		"",
 		"",
@@ -199,6 +213,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -207,6 +222,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -215,6 +231,7 @@
 		"",
 		"",
 		"",
+
 		"I2S_PMIC",
 		"I2S_PMIC",
 		"I2S_PMIC",
@@ -223,6 +240,7 @@
 		"I2S_PMIC",
 		"I2S_PMIC",
 		"I2S_PMIC",
+
 		"",
 		"",
 		"",
@@ -231,6 +249,7 @@
 		"",
 		/*
 		 * AP_FLASH_WP_L is crossystem ABI. Rev1 schematics
+
 		 * call it BIOS_FLASH_WP_R_L.
 		 */
 		"AP_FLASH_WP_L",
@@ -239,6 +258,7 @@
 		"H1_INT_OD_L",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -247,6 +267,7 @@
 		"AP_SPI_FLASH_MISO",
 		"AP_SPI_FLASH_CS_L",
 		"AP_SPI_FLASH_MOSI",
+
 		"AP_SPI_FLASH_CLK",
 		"DA7219_IRQ",
 		"",
@@ -255,6 +276,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -263,6 +285,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
@@ -271,6 +294,7 @@
 		"",
 		"",
 		"",
+
 		"",
 		"",
 		"",
