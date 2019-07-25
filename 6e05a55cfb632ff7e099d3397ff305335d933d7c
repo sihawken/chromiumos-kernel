@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "934b41ab_4a354242",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3483,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-07-25T20:19:13Z",
+      "side": 1,
+      "message": "please add a check for ret:\nif (ret)\n    return ret;",
+      "revId": "6e05a55cfb632ff7e099d3397ff305335d933d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "733d5a73_a4405665",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
