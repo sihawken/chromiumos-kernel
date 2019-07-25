@@ -387,7 +387,7 @@ void btintel_retry_fw_download(struct hci_dev *hdev)
 	/* Send Intel Reset command. This will result in
 	 * re-enumeration of BT controller.
 	 */
-	static const u8 reset_param[] = { 0x00, 0x01, 0x00, 0x00,
+	static const u8 reset_param[] = { 0x01, 0x01, 0x01, 0x00,
 					0x00, 0x00, 0x00, 0x00 };
 	struct sk_buff *skb;
 
