@@ -6023,6 +6023,15 @@ void intel_enable_ipc(struct drm_i915_private *dev_priv)
 {
 	u32 val;
 
+<<<<<<< HEAD   (e649ca UPSTREAM: include/asm-generic/bug.h: fix "cut here" for WARN)
+=======
+	/* Display WA #0477 WaDisableIPC: skl,glk */
+	if (IS_SKYLAKE(dev_priv) || IS_GEMINILAKE(dev_priv)) {
+		dev_priv->ipc_enabled = false;
+		return;
+	}
+
+>>>>>>> CHANGE (9b4629 CHROMIUM: drm/i915/glk: Apply IPC workaround for Geminilake)
 	val = I915_READ(DISP_ARB_CTL2);
 
 	if (dev_priv->ipc_enabled)
