@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "637f853d_b3dc21bf",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-07-25T09:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a2c258_830cb3bd",
+      "range": {
+        "startLine": 1311,
+        "startChar": 51,
+        "endLine": 1312,
+        "endChar": 11
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f41bfbef_95fe98ea",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 87
@@ -232,6 +256,30 @@
     },
     {
       "key": {
+        "uuid": "d3eca1d9_267da2d4",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-07-25T09:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d15faf9_1655183a",
+      "range": {
+        "startLine": 1680,
+        "startChar": 2,
+        "endLine": 1686,
+        "endChar": 3
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c4365c7_1c10d781",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 87
@@ -252,6 +300,30 @@
       "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491330de_85985d6b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-07-25T09:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c4365c7_1c10d781",
+      "range": {
+        "startLine": 2031,
+        "startChar": 22,
+        "endLine": 2031,
+        "endChar": 28
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +350,30 @@
     },
     {
       "key": {
+        "uuid": "c5b37096_9570fde7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-07-25T09:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9754d1_5114f271",
+      "range": {
+        "startLine": 2277,
+        "startChar": 55,
+        "endLine": 2277,
+        "endChar": 57
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "595b2a78_ee3eb74f",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 87
@@ -298,6 +394,30 @@
       "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acff201e_1766eac8",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-07-25T09:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595b2a78_ee3eb74f",
+      "range": {
+        "startLine": 2440,
+        "startChar": 8,
+        "endLine": 2440,
+        "endChar": 12
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
