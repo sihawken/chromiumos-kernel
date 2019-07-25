@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "733d5a73_a4405665",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3486,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-07-25T01:10:44Z",
+      "side": 1,
+      "message": "The firmware need be updated with the rts_threshold via a WMI command, please check:\nath10k_mac_set_rts()",
+      "revId": "6e05a55cfb632ff7e099d3397ff305335d933d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
