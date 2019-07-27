@@ -8,11 +8,13 @@
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/io.h>
+#include <linux/mfd/syscon.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/regmap.h>
 #include <soc/mediatek/smi.h>
 #include <dt-bindings/memory/mt2701-larb-port.h>
 
@@ -47,6 +49,9 @@
 /* All are MMU0 defaultly. Only specialize mmu1 here. */
 #define F_MMU1_LARB(larbid)		(0x1 << SMI_BUS_LARB_SHIFT(larbid))
 
+#define SMI_DCM				0x300
+
+#define MMSYS_HW_DCM_1ST_DIS_SET0        (0x124)
 enum mtk_smi_gen {
 	MTK_SMI_GEN1,
 	MTK_SMI_GEN2
@@ -73,6 +78,7 @@ struct mtk_smi {
 	void __iomem			*smi_ao_base; /* only for gen1 */
 	void __iomem			*base;	      /* only for gen2 */
 	const struct mtk_smi_common_plat *plat;
+	struct regmap			*mmsys;
 };
 
 struct mtk_smi_larb { /* larb: local arbiter */
@@ -398,6 +404,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
 static int mtk_smi_common_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
+	struct device_node *mmsys_node;
 	struct mtk_smi *common;
 	struct resource *res;
 	int ret;
@@ -451,6 +458,16 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
 		if (IS_ERR(common->base))
 			return PTR_ERR(common->base);
 	}
+	mmsys_node = of_parse_phandle(dev->of_node, "mediatek,mmsys", 0);
+	if (!mmsys_node ) {
+                dev_err(dev, "Failed to find mmsys\n");
+                return -EINVAL;
+        }
+	common->mmsys = syscon_node_to_regmap(mmsys_node);
+	if (IS_ERR(common->mmsys)) {
+		dev_err(dev, "mmsys node is not exist\n");
+		return PTR_ERR(common->mmsys);
+	}
 	pm_runtime_enable(dev);
 	platform_set_drvdata(pdev, common);
 	return 0;
@@ -476,6 +493,8 @@ static int __maybe_unused mtk_smi_common_resume(struct device *dev)
 
 	if (common->plat->gen == MTK_SMI_GEN2 && bus_sel)
 		writel(bus_sel, common->base + SMI_BUS_SEL);
+	regmap_write(common->mmsys, MMSYS_HW_DCM_1ST_DIS_SET0, 0x780000);
+	writel(0x4f0, common->base + SMI_DCM);
 	return 0;
 }
 
