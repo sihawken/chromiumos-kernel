@@ -52,11 +52,20 @@ static int cros_ec_sensors_register(struct device *dev,
 	msg->insize = sizeof(struct ec_response_motion_sense);
 	msg->outsize = sizeof(struct ec_params_motion_sense);
 
+
+#if IS_ENABLED(CONFIG_IIO_CROS_EC_SENSORS_RING)
+	/*
+	 * Allocate 2 extra sensors if lid angle sensor and/or FIFO are needed.
+	 */
+	sensor_cells = kcalloc(sensor_num + 2, sizeof(struct mfd_cell),
+			       GFP_KERNEL);
+#else
 	/*
 	 * Allocate 1 extra sensors if lid angle sensor is needed.
 	 */
 	sensor_cells = kcalloc(sensor_num + 1, sizeof(struct mfd_cell),
 			       GFP_KERNEL);
+#endif
 	if (!sensor_cells)
 		return -ENOMEM;
 
@@ -121,6 +130,13 @@ static int cros_ec_sensors_register(struct device *dev,
 
 	if (sensor_type[MOTIONSENSE_TYPE_ACCEL] >= 2)
 		ec->has_kb_wake_angle = true;
+
+#if IS_ENABLED(CONFIG_IIO_CROS_EC_SENSORS_RING)
+	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO)) {
+		sensor_cells[id].name = "cros-ec-ring";
+		id++;
+	}
+#endif
 
 	if (cros_ec_check_features(ec,
 				EC_FEATURE_REFINED_TABLET_MODE_HYSTERESIS)) {

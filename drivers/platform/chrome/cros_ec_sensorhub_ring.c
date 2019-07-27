@@ -81,6 +81,7 @@ static inline int cros_sensorhub_send_sample(
 	int id = sample->sensor_id;
 	cros_ec_sensorhub_push_data_cb_t cb;
 	struct iio_dev *indio_dev;
+	int ret;
 
 	if (id > CROS_EC_SENSOR_MAX)
 		return -EINVAL;
@@ -91,7 +92,18 @@ static inline int cros_sensorhub_send_sample(
 
 	indio_dev = sensorhub->push_data[id].indio_dev;
 
-	return cb(indio_dev, sample->vector, sample->timestamp);
+	ret = cb(indio_dev, sample->vector, sample->timestamp);
+#if IS_ENABLED(CONFIG_IIO_CROS_EC_SENSORS_RING)
+	indio_dev = sensorhub->push_data[CROS_EC_SENSOR_BROADCAST].indio_dev;
+	if (ret == 0 && indio_dev) {
+		cros_ec_sensorhub_push_samples_cb_t cb =
+			(cros_ec_sensorhub_push_samples_cb_t)
+			sensorhub->push_data[id].push_data_cb;
+
+		ret = cb(indio_dev, sample);
+	}
+#endif
+	return ret;
 }
 
 int cros_ec_sensorhub_register_push_data(
@@ -107,6 +119,7 @@ int cros_ec_sensorhub_register_push_data(
 
 	sensorhub->push_data[sensor_num].indio_dev = indio_dev;
 	sensorhub->push_data[sensor_num].push_data_cb = cb;
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(cros_ec_sensorhub_register_push_data);
@@ -119,6 +132,29 @@ void cros_ec_sensorhub_unregister_push_data(
 	sensorhub->push_data[sensor_num].push_data_cb = NULL;
 }
 EXPORT_SYMBOL_GPL(cros_ec_sensorhub_unregister_push_data);
+
+#if IS_ENABLED(CONFIG_IIO_CROS_EC_SENSORS_RING)
+int cros_ec_sensorhub_register_push_sample(
+		struct cros_ec_sensorhub *sensor_hub,
+		struct iio_dev *indio_dev,
+		cros_ec_sensorhub_push_samples_cb_t cb)
+{
+	return cros_ec_sensorhub_register_push_data(
+			sensor_hub,
+			CROS_EC_SENSOR_BROADCAST,
+			indio_dev,
+			(cros_ec_sensorhub_push_data_cb_t)cb);
+}
+EXPORT_SYMBOL_GPL(cros_ec_sensorhub_register_push_sample);
+
+void cros_ec_sensorhub_unregister_push_sample(
+		struct cros_ec_sensorhub *sensor_hub)
+{
+	cros_ec_sensorhub_unregister_push_data(sensor_hub,
+			CROS_EC_SENSOR_BROADCAST);
+}
+EXPORT_SYMBOL_GPL(cros_ec_sensorhub_unregister_push_sample);
+#endif
 
 int cros_ec_sensorhub_ring_fifo_toggle(
 		struct cros_ec_sensorhub *sensorhub,
