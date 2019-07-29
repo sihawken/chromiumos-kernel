@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4675f72e_7a8cd140",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-29T07:56:18Z",
+      "side": 1,
+      "message": "Use dptx_getsinkhpd for this (and several others) \"read register 0xd and check bit 1\" sequence.\nAlso should we have a function that combines the check and dptx_sys_chg(it6505, SYS_UNPLUG); ?",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 26
+      },
+      "revId": "5128d204ee6c326d5929cfcb88713c457e70b5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee41072_3d24f14f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-29T07:56:18Z",
+      "side": 1,
+      "message": "Should probably use the existing drm_connector property (https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/drm_connector.c#L937) for this.",
+      "revId": "5128d204ee6c326d5929cfcb88713c457e70b5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
