@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fecb8b7_b62ebc7c",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-edp.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T18:37:58Z",
+      "side": 1,
+      "message": "You need to remove this one since we already landed CL:1693736.  Otherwise, you\u0027re regressing.\n\nStill waiting on Heiko to know if he wants me to re-send that one or if he\u0027ll just apply it.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "f99a1527d4df82f80dfffc9d5fa5f41ce81bf3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
