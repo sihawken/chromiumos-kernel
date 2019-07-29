@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "1face019_e87fbcd0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-07-29T08:56:49Z",
+      "side": 1,
+      "message": "This would end up in an infinite loop if the training failed and the state ends up with SYS_TRAINFAIL for some reason.",
+      "revId": "5128d204ee6c326d5929cfcb88713c457e70b5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ee41072_3d24f14f",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 90
