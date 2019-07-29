@@ -12,6 +12,24 @@
 #include <linux/timer.h>
 
 #define CMDQ_NO_TIMEOUT		0xffffffffu
+#define GCE_SPR0		0
+#define GCE_SPR1		1
+#define GCE_SPR2		2
+#define GCE_SPR3		3
+#define GCE_GPRR2		34
+#define GCE_GPRR3		35
+#define GCE_GPRR4		36
+#define GCE_GPRR5		37
+#define GCE_GPRR6		38
+#define GCE_GPRR7		39
+#define GCE_GPRR8		40
+#define GCE_GPRR9		41
+#define GCE_GPRR10		42
+#define GCE_GPRR11		43
+#define GCE_GPRR12		44
+#define GCE_GPRR13		45
+#define GCE_GPRR14		46
+#define GCE_GPRR15		47
 
 struct cmdq_pkt;
 
@@ -163,4 +181,8 @@ int cmdq_dev_get_client_reg(struct device *dev,
 			    struct cmdq_client_reg *client_reg, int idx);
 
 int cmdq_dump_pkt(struct device *dev, struct cmdq_pkt *pkt);
+int cmdq_pkt_read(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u16 dst_reg_idx);
+int cmdq_pkt_store_reg(struct cmdq_pkt *pkt, u16 indirect_dst_reg_idx,
+		       u16 src_reg_idx, u32 mask);
+int cmdq_pkt_assign_command(struct cmdq_pkt *pkt, u16 reg_idx, u32 value);
 #endif	/* __MTK_CMDQ_H__ */

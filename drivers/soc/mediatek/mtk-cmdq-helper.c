@@ -173,6 +173,69 @@ static struct cmdq_instruction *cmdq_pkt_append_command(struct cmdq_pkt *pkt)
 	return pkt->va_base + pkt->cmd_buf_size - CMDQ_INST_SIZE;
 }
 
+int cmdq_pkt_read(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u16 dst_reg_idx)
+{
+	struct cmdq_instruction *inst;
+
+	inst = cmdq_pkt_append_command(pkt);
+	if (!inst)
+		return -ENOMEM;
+
+	inst->op = CMDQ_CODE_READ_S;
+	inst->value = offset << 16;
+	inst->offset = dst_reg_idx;
+	inst->subsys = 0x80 | subsys; /* 0'1000 | subsys  */
+
+	return 0;
+}
+EXPORT_SYMBOL(cmdq_pkt_read);
+
+int cmdq_pkt_store_reg(struct cmdq_pkt *pkt, u16 indirect_dst_reg_idx,
+		       u16 src_reg_idx, u32 mask)
+{
+	struct cmdq_instruction *inst;
+	enum cmdq_code op = CMDQ_CODE_WRITE_S;
+
+	if (mask != 0xffffffff) {
+		inst = cmdq_pkt_append_command(pkt);
+
+		if (!inst)
+			return -ENOMEM;
+		inst->op = CMDQ_CODE_MASK;
+		inst->mask = ~mask;
+		op = CMDQ_CODE_WRITE_S_W_MASK;
+	}
+
+	inst = cmdq_pkt_append_command(pkt);
+	if (!inst)
+		return -ENOMEM;
+
+	inst->op = op;
+	inst->value = src_reg_idx << 16;
+	inst->offset = indirect_dst_reg_idx;
+	inst->subsys = 0xc0; /* 0'11000000  */
+
+	return 0;
+}
+EXPORT_SYMBOL(cmdq_pkt_store_reg);
+
+int cmdq_pkt_assign_command(struct cmdq_pkt *pkt, u16 reg_idx, u32 value)
+{
+        struct cmdq_instruction *inst;
+
+	inst = cmdq_pkt_append_command(pkt);
+	if (!inst)
+                return -ENOMEM;
+
+        inst->op = CMDQ_CODE_LOGIC;
+	inst->value = value;
+	inst->offset = reg_idx;
+	inst->subsys = 0x80; /* 0'10000000  */
+
+	return 0;
+}
+EXPORT_SYMBOL(cmdq_pkt_assign_command);
+
 int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u32 value)
 {
 	struct cmdq_instruction *inst;
