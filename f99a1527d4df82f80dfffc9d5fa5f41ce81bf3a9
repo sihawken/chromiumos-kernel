@@ -22,6 +22,30 @@
       "revId": "f99a1527d4df82f80dfffc9d5fa5f41ce81bf3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c75e7a7_c3f25cc1",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-edp.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-07-29T18:46:31Z",
+      "side": 1,
+      "message": "good catch, will fix",
+      "parentUuid": "1fecb8b7_b62ebc7c",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "f99a1527d4df82f80dfffc9d5fa5f41ce81bf3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
