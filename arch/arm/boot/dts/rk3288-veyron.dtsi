@@ -138,6 +138,11 @@
 		regulator-max-microvolt = <1350000>;
 		regulator-ramp-delay = <4000>;
 	};
+
+	/* HACK JUST FOR DOWNSTREAM CHROME OS.  Not for upstream */
+	vgem {
+		compatible = "linux,vgem";
+	};
 };
 
 /*
