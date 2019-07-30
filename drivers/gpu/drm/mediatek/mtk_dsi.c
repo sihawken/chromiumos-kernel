@@ -244,7 +244,7 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 	u32 ui, cycle_time;
 	struct mtk_phy_timing *timing = &dsi->phy_timing;
 
-	ui = 1000000000 / dsi->data_rate;
+	ui = DIV_ROUND_UP(1000000000, dsi->data_rate);
 	cycle_time = div_u64(8000000000ULL, dsi->data_rate);
 
 	timing->lpx = NS_TO_CYCLE(60, cycle_time);
