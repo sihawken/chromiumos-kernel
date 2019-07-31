@@ -1639,16 +1639,13 @@ static void rproc_coredump(struct rproc *rproc)
 }
 
 /**
- * rproc_trigger_recovery() - recover a remoteproc
+ * rproc_reboot() - reboot an offline remoteproc
  * @rproc: the remote processor
  *
- * The recovery is done by resetting all the virtio devices, that way all the
- * rpmsg drivers will be reseted along with the remote processor making the
- * remoteproc functional again.
- *
- * This function can sleep, so it cannot be called from atomic context.
+ * Reboot an offline remote processor that has previously been booted by
+ * attempting to reload its firmware and if successful, starting it again.
  */
-int rproc_trigger_recovery(struct rproc *rproc)
+static int rproc_reboot(struct rproc *rproc)
 {
 	const struct firmware *firmware_p;
 	struct device *dev = &rproc->dev;
@@ -1658,33 +1655,71 @@ int rproc_trigger_recovery(struct rproc *rproc)
 	if (ret)
 		return ret;
 
-	/* State could have changed before we got the mutex */
-	if (rproc->state != RPROC_CRASHED)
-		goto unlock_mutex;
+	if (rproc->state != RPROC_OFFLINE) {
+		mutex_unlock(&rproc->lock);
+
+		return 0;	/* Ignore request unless offline */
+	}
+
+	/* Reload firmware before restarting (it might have become corrupted) */
+	ret = request_firmware(&firmware_p, rproc->firmware, dev);
+	if (ret) {
+		dev_err(dev, "re-request_firmware failed: %d\n", ret);
+		mutex_unlock(&rproc->lock);
+
+		return ret;
+	}
+
+	ret = rproc_start(rproc, firmware_p);
+
+	mutex_unlock(&rproc->lock);
+
+	release_firmware(firmware_p);
+
+	if (ret)
+		dev_err(dev, "remoteproc restart failed: %d\n", ret);
+
+	return ret;
+}
+
+/**
+ * rproc_recover() - recover a crashed remoteproc
+ * @rproc: the remote processor
+ *
+ * Begin the recovery process on a remote processor if it is in
+ * crashed state.  The recovery process consists of:
+ *   - stopping the remote processor, and if successful:
+ *       - performing a core dump
+ *       - rebooting the remote processor
+ * Nothing is done if the remote processor is not crashed.
+ */
+int rproc_recover(struct rproc *rproc)
+{
+	struct device *dev = &rproc->dev;
+	int ret;
+
+	ret = mutex_lock_interruptible(&rproc->lock);
+	if (ret)
+		return ret;
+
+	/* Make sure we're still in CRASHED state */
+	if (rproc->state != RPROC_CRASHED) {
+		mutex_unlock(&rproc->lock);
+
+		return 0;	/* Ignore request if not crashed */
+	}
 
 	dev_err(dev, "recovering %s\n", rproc->name);
 
 	ret = rproc_stop(rproc, true);
-	if (ret)
-		goto unlock_mutex;
+	if (!ret)
+		rproc_coredump(rproc);
 
-	/* generate coredump */
-	rproc_coredump(rproc);
-
-	/* load firmware */
-	ret = request_firmware(&firmware_p, rproc->firmware, dev);
-	if (ret < 0) {
-		dev_err(dev, "request_firmware failed: %d\n", ret);
-		goto unlock_mutex;
-	}
-
-	/* boot the remote processor up again */
-	ret = rproc_start(rproc, firmware_p);
-
-	release_firmware(firmware_p);
-
-unlock_mutex:
 	mutex_unlock(&rproc->lock);
+
+	if (!ret)
+		ret = rproc_reboot(rproc);
+
 	return ret;
 }
 
@@ -1716,7 +1751,7 @@ static void rproc_crash_handler_work(struct work_struct *work)
 	mutex_unlock(&rproc->lock);
 
 	if (!rproc->recovery_disabled)
-		rproc_trigger_recovery(rproc);
+		rproc_recover(rproc);
 }
 
 /**

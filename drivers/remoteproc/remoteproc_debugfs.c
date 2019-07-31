@@ -140,12 +140,12 @@ rproc_recovery_write(struct file *filp, const char __user *user_buf,
 	if (!strncmp(buf, "enabled", count)) {
 		/* change the flag and begin the recovery process if needed */
 		rproc->recovery_disabled = false;
-		rproc_trigger_recovery(rproc);
+		rproc_recover(rproc);
 	} else if (!strncmp(buf, "disabled", count)) {
 		rproc->recovery_disabled = true;
 	} else if (!strncmp(buf, "recover", count)) {
 		/* begin the recovery process without changing the flag */
-		rproc_trigger_recovery(rproc);
+		rproc_recover(rproc);
 	} else {
 		return -EINVAL;
 	}
