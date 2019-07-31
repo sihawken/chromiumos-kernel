@@ -507,6 +507,7 @@ struct rproc {
 	struct work_struct crash_handler;
 	unsigned int crash_cnt;
 	bool recovery_disabled;
+	bool coredump_disabled;
 	bool reboot_disabled;
 	int max_notifyid;
 	struct resource_table *table_ptr;

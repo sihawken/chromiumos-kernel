@@ -1562,7 +1562,7 @@ EXPORT_SYMBOL(rproc_coredump_add_custom_segment);
  * This function will generate an ELF header for the registered segments
  * and create a devcoredump device associated with rproc.
  */
-static int rproc_coredump(struct rproc *rproc)
+int rproc_coredump(struct rproc *rproc)
 {
 	struct rproc_dump_segment *segment;
 	struct elf32_phdr *phdr;
@@ -1737,9 +1737,11 @@ int rproc_recover(struct rproc *rproc)
 	if (ret)
 		return ret;
 
-	ret = rproc_coredump(rproc);
-	if (ret)
-		return ret;
+	if (!rproc->coredump_disabled) {
+		ret = rproc_coredump(rproc);
+		if (ret)
+			return ret;
+	}
 
 	if (!rproc->reboot_disabled)
 		ret = rproc_reboot(rproc);
