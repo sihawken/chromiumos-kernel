@@ -184,6 +184,61 @@ static const struct file_operations rproc_crash_ops = {
 	.llseek = generic_file_llseek,
 };
 
+/* Expose reboot flag via debugfs */
+static ssize_t rproc_reboot_read(struct file *filp, char __user *userbuf,
+				   size_t count, loff_t *ppos)
+{
+	struct rproc *rproc = filp->private_data;
+	char *buf = rproc->reboot_disabled ? "disabled\n" : "enabled\n";
+
+	return simple_read_from_buffer(userbuf, count, ppos, buf, strlen(buf));
+}
+
+/*
+ * The 'reboot' debugfs entry provides control over whether a remoteproc
+ * will automatically reboot during recovery.  If this entry contains
+ * "disabled", the remote processor will remain offline following
+ * recovery.  If it contains "enabled" it will automatically reboot.
+ * Any other value will return an error.
+ */
+static ssize_t
+rproc_reboot_write(struct file *filp, const char __user *user_buf,
+		     size_t count, loff_t *ppos)
+{
+	struct rproc *rproc = filp->private_data;
+	char buf[10];
+	int ret;
+
+	if (count < 1 || count > sizeof(buf))
+		return -EINVAL;
+
+	ret = copy_from_user(buf, user_buf, count);
+	if (ret)
+		return -EFAULT;
+
+	/* remove end of line */
+	if (buf[count - 1] == '\n')
+		buf[count - 1] = '\0';
+
+	if (!strncmp(buf, "enabled", count))
+		rproc->reboot_disabled = false;
+	else if (!strncmp(buf, "disabled", count))
+		rproc->reboot_disabled = true;
+	else if (!strncmp(buf, "reboot", count))
+		rproc_reboot(rproc);
+	else
+		return -EINVAL;
+
+	return count;
+}
+
+static const struct file_operations rproc_reboot_ops = {
+	.read = rproc_reboot_read,
+	.write = rproc_reboot_write,
+	.open = simple_open,
+	.llseek = generic_file_llseek,
+};
+
 /* Expose resource table content via debugfs */
 static int rproc_rsc_table_show(struct seq_file *seq, void *p)
 {
@@ -356,6 +411,8 @@ void rproc_create_debug_dir(struct rproc *rproc)
 			    rproc, &rproc_recovery_ops);
 	debugfs_create_file("crash", 0200, rproc->dbg_dir,
 			    rproc, &rproc_crash_ops);
+	debugfs_create_file("reboot", 0600, rproc->dbg_dir,
+			    rproc, &rproc_reboot_ops);
 	debugfs_create_file("resource_table", 0400, rproc->dbg_dir,
 			    rproc, &rproc_rsc_table_ops);
 	debugfs_create_file("carveout_memories", 0400, rproc->dbg_dir,

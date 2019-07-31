@@ -1645,7 +1645,7 @@ static void rproc_coredump(struct rproc *rproc)
  * Reboot an offline remote processor that has previously been booted by
  * attempting to reload its firmware and if successful, starting it again.
  */
-static int rproc_reboot(struct rproc *rproc)
+int rproc_reboot(struct rproc *rproc)
 {
 	const struct firmware *firmware_p;
 	struct device *dev = &rproc->dev;
@@ -1717,7 +1717,7 @@ int rproc_recover(struct rproc *rproc)
 
 	mutex_unlock(&rproc->lock);
 
-	if (!ret)
+	if (!ret && !rproc->reboot_disabled)
 		ret = rproc_reboot(rproc);
 
 	return ret;
