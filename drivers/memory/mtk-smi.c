@@ -8,13 +8,18 @@
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/io.h>
+#include <linux/mfd/syscon.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/regmap.h>
 #include <soc/mediatek/smi.h>
 #include <dt-bindings/memory/mt2701-larb-port.h>
+
+#include "smi_reg.h"
+#include "smi_conf.h"
 
 /* mt8173 */
 #define SMI_LARB_MMU_EN		0xf00
@@ -42,11 +47,12 @@
 #define F_MMU_EN		BIT(0)
 
 /* SMI COMMON */
-#define SMI_BUS_SEL			0x220
+/* #define SMI_BUS_SEL			0x220 */
 #define SMI_BUS_LARB_SHIFT(larbid)	((larbid) << 1)
 /* All are MMU0 defaultly. Only specialize mmu1 here. */
 #define F_MMU1_LARB(larbid)		(0x1 << SMI_BUS_LARB_SHIFT(larbid))
 
+#define MMSYS_HW_DCM_1ST_DIS_SET0        (0x124)
 enum mtk_smi_gen {
 	MTK_SMI_GEN1,
 	MTK_SMI_GEN2
@@ -56,6 +62,9 @@ struct mtk_smi_common_plat {
 	enum mtk_smi_gen gen;
 	bool             has_gals;
 	u32              bus_sel; /* Balance some larbs to enter mmu0 or mmu1 */
+	struct mtk_smi_pair *bwc_conf;
+	struct mtk_smi_pair *bwc_sce;
+
 };
 
 struct mtk_smi_larb_gen {
@@ -63,6 +72,10 @@ struct mtk_smi_larb_gen {
 	void (*config_port)(struct device *);
 	unsigned int larb_direct_to_common_mask;
 	bool             has_gals;
+	struct mtk_smi_pair **bwc_conf;
+	unsigned int         *bwc_conf_cnt;
+	struct mtk_smi_pair ***bwc_sce;
+	unsigned int         *bwc_sce_cnt;
 };
 
 struct mtk_smi {
@@ -73,6 +86,7 @@ struct mtk_smi {
 	void __iomem			*smi_ao_base; /* only for gen1 */
 	void __iomem			*base;	      /* only for gen2 */
 	const struct mtk_smi_common_plat *plat;
+	struct regmap			*mmsys;
 };
 
 struct mtk_smi_larb { /* larb: local arbiter */
@@ -228,6 +242,10 @@ static const struct mtk_smi_larb_gen mtk_smi_larb_mt8183 = {
 	.config_port                = mtk_smi_larb_config_port_gen2_general,
 	.larb_direct_to_common_mask = BIT(2) | BIT(3) | BIT(7),
 				      /* IPU0 | IPU1 | CCU */
+	.bwc_conf = smi_conf_pair,
+	.bwc_conf_cnt = smi_conf_pair_num,
+	.bwc_sce = smi_scen_pair,
+	.bwc_sce_cnt = smi_scen_pair_num,
 };
 
 static const struct of_device_id mtk_smi_larb_of_ids[] = {
@@ -324,12 +342,31 @@ static int __maybe_unused mtk_smi_larb_resume(struct device *dev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 	const struct mtk_smi_larb_gen *larb_gen = larb->larb_gen;
-	int ret;
+	struct mtk_smi_pair *pair;
+	int ret, i;
 
 	ret = mtk_smi_clk_enable(&larb->smi);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable clock(%d).\n", ret);
 		return ret;
+	}
+
+	for (i = 0; i < larb_gen->bwc_conf_cnt[larb->larbid]; i++) {
+		pair = larb_gen->bwc_conf[larb->larbid] + i;
+		writel(pair->val, larb->base + pair->off);
+	}
+
+	for (i = 0; i < larb_gen->bwc_sce_cnt[larb->larbid]; i++) {
+		pair = larb_gen->bwc_sce[larb->larbid][1] + i;
+		writel(pair->val, larb->base + pair->off);
+	}
+	if (larb->larbid == 0) { /* GP EN */
+		u32 reg;
+		for (i = 0; i < 5; i++) {
+			reg = readl_relaxed(larb->base + SMI_LARB_NONSEC_CON(i));
+			reg |= 0x2;
+			writel(reg, larb->base + SMI_LARB_NONSEC_CON(i));
+		}
 	}
 
 	/* Configure the basic setting for this larb */
@@ -373,6 +410,8 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8183 = {
 	.has_gals = true,
 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(5) |
 		    F_MMU1_LARB(7),
+	.bwc_conf = smi_comm_conf_pair,
+	.bwc_sce = smi_comm_icfp_pair,
 };
 
 static const struct of_device_id mtk_smi_common_of_ids[] = {
@@ -398,6 +437,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
 static int mtk_smi_common_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
+	struct device_node *mmsys_node;
 	struct mtk_smi *common;
 	struct resource *res;
 	int ret;
@@ -451,6 +491,16 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
 		if (IS_ERR(common->base))
 			return PTR_ERR(common->base);
 	}
+	mmsys_node = of_parse_phandle(dev->of_node, "mediatek,mmsys", 0);
+	if (!mmsys_node ) {
+                dev_err(dev, "Failed to find mmsys\n");
+                return -EINVAL;
+        }
+	common->mmsys = syscon_node_to_regmap(mmsys_node);
+	if (IS_ERR(common->mmsys)) {
+		dev_err(dev, "mmsys node is not exist\n");
+		return PTR_ERR(common->mmsys);
+	}
 	pm_runtime_enable(dev);
 	platform_set_drvdata(pdev, common);
 	return 0;
@@ -466,7 +516,8 @@ static int __maybe_unused mtk_smi_common_resume(struct device *dev)
 {
 	struct mtk_smi *common = dev_get_drvdata(dev);
 	u32 bus_sel = common->plat->bus_sel;
-	int ret;
+	struct mtk_smi_pair *pair;
+	int ret, i;
 
 	ret = mtk_smi_clk_enable(common);
 	if (ret) {
@@ -474,8 +525,19 @@ static int __maybe_unused mtk_smi_common_resume(struct device *dev)
 		return ret;
 	}
 
+	for (i = 0; i < SMI_COMM_CONF_NUM; i++) {
+		pair = common->plat->bwc_conf + i;
+		writel(pair->val, common->base + pair->off);
+	}
+
+	for (i = 0; i < SMI_LARB_NUM; i++) {
+		pair = common->plat->bwc_sce + i;
+		writel(pair->val, common->base + pair->off);
+	}
+
 	if (common->plat->gen == MTK_SMI_GEN2 && bus_sel)
 		writel(bus_sel, common->base + SMI_BUS_SEL);
+	regmap_write(common->mmsys, MMSYS_HW_DCM_1ST_DIS_SET0, 0x780000);
 	return 0;
 }
 

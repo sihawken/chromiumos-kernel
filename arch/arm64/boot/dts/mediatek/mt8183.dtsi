@@ -1775,6 +1775,7 @@
 				 <&mmsys CLK_MM_GALS_COMM1>;
 			clock-names = "apb", "smi", "gals0", "gals1";
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+			mediatek,mmsys = <&mmsys>;
 		};
 
 		mdp_ccorr: mdp_ccorr@1401c000 {
