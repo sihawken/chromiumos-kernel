@@ -562,7 +562,11 @@ copy_exit:
 		return -EBUSY;
 
 	/* is_valid check must proceed before copy of the cache entry. */
+<<<<<<< HEAD   (7d402a Merge "CHROMIUM: Merge 'v4.19.62' into chromeos-4.19" into c)
 	virt_rmb();
+=======
+	smp_rmb();
+>>>>>>> BRANCH (9a9de3 Linux 4.19.63)
 
 	ptr = cache_ent->caps_cache;
 

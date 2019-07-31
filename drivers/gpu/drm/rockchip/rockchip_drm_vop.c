@@ -1024,8 +1024,13 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 	struct vop *vop = to_vop(crtc);
 
 	adjusted_mode->clock =
+<<<<<<< HEAD   (7d402a Merge "CHROMIUM: Merge 'v4.19.62' into chromeos-4.19" into c)
 		DIV_ROUND_UP(clk_round_rate(vop->dclk,
 					    adjusted_mode->clock * 1000), 1000);
+=======
+		DIV_ROUND_UP(clk_round_rate(vop->dclk, mode->clock * 1000),
+			     1000);
+>>>>>>> BRANCH (9a9de3 Linux 4.19.63)
 
 	return true;
 }

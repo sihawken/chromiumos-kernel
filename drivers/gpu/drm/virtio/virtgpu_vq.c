@@ -594,7 +594,11 @@ static void virtio_gpu_cmd_capset_cb(struct virtio_gpu_device *vgdev,
 			memcpy(cache_ent->caps_cache, resp->capset_data,
 			       cache_ent->size);
 			/* Copy must occur before is_valid is signalled. */
+<<<<<<< HEAD   (7d402a Merge "CHROMIUM: Merge 'v4.19.62' into chromeos-4.19" into c)
 			virt_wmb();
+=======
+			smp_wmb();
+>>>>>>> BRANCH (9a9de3 Linux 4.19.63)
 			atomic_set(&cache_ent->is_valid, 1);
 			break;
 		}
