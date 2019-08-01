@@ -268,7 +268,7 @@ static struct img_ipi_frameparam *convert_to_fparam(struct cmdq_cb_data *data)
 	if (fjob->sequence == -1) {
 		pr_err("%s: Invalid cmdq_cb_data(%p)\n",
 		       __func__, data);
-		ipi_fparam = NULL;
+		return NULL;
 	} else {
 		ipi_fparam = &fjob->fparam.frameparam;
 		dip_hw = (struct mtk_dip_hw *)ipi_fparam->drv_data;
@@ -307,6 +307,7 @@ static void dip_mdp_cb_func(struct cmdq_cb_data data)
 
 	dip_hw = (struct mtk_dip_hw *)frameparam->drv_data;
 	dip_dev = mtk_dip_hw_to_dev(dip_hw);
+	dev_dbg(&dip_dev->pdev->dev, "%s\n", __func__);
 
 	mdpcb_work = kzalloc(sizeof(*mdpcb_work), GFP_ATOMIC);
 
@@ -373,21 +374,16 @@ static int dip_runner_func(void *data)
 	struct mtk_dip_hw_user_id *user_id;
 	unsigned long flags;
 	bool found;
-	u32 queuecnt, num;
+	u32 num;
 	int ret;
 
 	dip_hw = (struct mtk_dip_hw *)data;
 	dip_dev = mtk_dip_hw_to_dev(dip_hw);
 
 	while (1) {
-		spin_lock_irqsave(&dip_hw->dip_gcejoblist.queuelock, flags);
-		queuecnt = dip_hw->dip_gcejoblist.queue_cnt;
-		spin_unlock_irqrestore(&dip_hw->dip_gcejoblist.queuelock,
-				       flags);
-
 		ret = wait_event_interruptible_timeout
 			(dip_hw->dip_runner_thread.wq,
-			 queuecnt || kthread_should_stop(),
+			 dip_hw->dip_gcejoblist.queue_cnt || kthread_should_stop(),
 			 msecs_to_jiffies(DIP_COMPOSER_THREAD_TIMEOUT));
 
 		if (kthread_should_stop())
@@ -401,7 +397,7 @@ static int dip_runner_func(void *data)
 				"%s: interrupted by a signal\n", __func__);
 		}
 
-		if (queuecnt > 0) {
+		if (dip_hw->dip_gcejoblist.queue_cnt > 0) {
 			spin_lock_irqsave(&dip_hw->dip_gcejoblist.queuelock,
 					  flags);
 			framejob = list_first_entry
@@ -511,8 +507,6 @@ static void dip_submit_worker(struct work_struct *work)
 	u32 len, num;
 	int ret;
 
-	num  = atomic_read(&dip_hw->num_composing);
-
 	mutex_lock(&dip_hw->dip_worklist.queuelock);
 	dip_work = list_first_entry(&dip_hw->dip_worklist.queue,
 				    struct mtk_dip_hw_work, list_entry);
@@ -540,11 +534,12 @@ static void dip_submit_worker(struct work_struct *work)
 	}
 	mutex_unlock(&dip_hw->dip_useridlist.queuelock);
 
-	while (num >= DIP_COMPOSING_MAX_NUM) {
+	while (atomic_read(&dip_hw->num_composing) >= DIP_COMPOSING_MAX_NUM) {
 		ret = wait_event_interruptible_timeout
 			(dip_hw->composing_wq,
-			 (num < DIP_COMPOSING_MAX_NUM),
+			 (atomic_read(&dip_hw->num_composing) < DIP_COMPOSING_MAX_NUM),
 			 msecs_to_jiffies(DIP_COMPOSING_WQ_TIMEOUT));
+		num  = atomic_read(&dip_hw->num_composing);
 		if (ret == -ERESTARTSYS)
 			dev_err(&dip_dev->pdev->dev,
 				"%s: interrupted by a signal\n", __func__);
@@ -557,8 +552,6 @@ static void dip_submit_worker(struct work_struct *work)
 			dev_dbg(&dip_dev->pdev->dev,
 				"%s: wakeup frame_no(%d),num(%d)\n",
 				__func__, dip_work->frameparams.frame_no, num);
-
-		num = atomic_read(&dip_hw->num_composing);
 	};
 
 	mutex_lock(&dip_hw->dip_freebufferlist.queuelock);

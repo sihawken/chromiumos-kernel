@@ -336,7 +336,7 @@ int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *dip_pipe,
 		if (!dev_buf) {
 			continue;
 		} else {
-			dev_buf->vbb.vb2_buf.timestamp = ktime_get_ns();
+			dev_buf->vbb.vb2_buf.timestamp = timestamp;
 			mtk_dip_v4l2_buffer_done(&dev_buf->vbb.vb2_buf,
 						 vbf_state);
 		}
