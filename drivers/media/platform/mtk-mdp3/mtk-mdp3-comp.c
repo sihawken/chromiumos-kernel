@@ -768,6 +768,61 @@ static int config_isp_subfrm(struct mdp_comp_ctx *ctx,
 	return 0;
 }
 
+static void create_smi_debug_cmds(struct mdp_cmd *cmd, u32 dump_addr)
+{
+	/* SMI debug dump */
+	int smi_common_reg_offset[] = {0x9400, 0x9404, 0x9408, 0x940c, 0x9410,
+				       0x9414, 0x9418, 0x941c, 0x9440 };
+	int larb5_reg_offset[] = {0x1000, 0x10b0, 0x10b4, 0x10b8, 0x10bc,
+				  0x1060, 0x1200,
+				  0x1280, 0x1280, 0x1280, 0x1280, 0x1280};
+	int i;
+
+	/*
+	 * Smi-common: base: 0x14019000  (SUBSYS_1401XXXX:2)
+	 * axi debug reg:  0x400, 0x404, 0x408,0x40c, 0x410, 0x414, 0x418, 0x41c, 0x440.
+	 */
+	for (i = 0; i < 9; i++ ) {
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, dump_addr);
+		cmdq_pkt_read(cmd->pkt, 2, smi_common_reg_offset[i],
+			      GCE_GPRR2); /* SUBSYS_1401XXXX: 2 */
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+		dump_addr += sizeof(u32);
+	}
+
+	/*	Dump Larb5: base: 0x15021000 (SUBSYS_1502XXXX:4 )
+	 *	   a. Fifo status: 0x0, 0xb0, 0xb4, 0xb8, 0xbc
+	 *	   b. outstanding enable: 0x60
+	 *		 value:  0x200 (only dump the first port: IMGI)
+	 *		 monitor : 0x280 (dump 5 Times)
+	 */
+	for (i = 0; i < 12; i++ ) {
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, dump_addr);
+		cmdq_pkt_read(cmd->pkt, 4, larb5_reg_offset[i],
+			      GCE_GPRR2); /* SUBSYS_1502XXXX: 4 */
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+		dump_addr += sizeof(u32);
+	}
+
+}
+
+static void create_dip_debug_cmds(struct mdp_cmd *cmd, u32 dump_addr)
+{
+	/*
+	 * Base: 0x15020000 (SUBSYS_1502XXXX:4 )
+	 */
+	int dip_dbg_reg_offset[] = {0x2510, 0x2514, 0x7500, 0x7504};
+	int i;
+
+	for (i = 0; i < 4; i++ ) {
+		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, dump_addr);
+		cmdq_pkt_read(cmd->pkt, 4, dip_dbg_reg_offset[i],
+			      GCE_GPRR2); /* SUBSYS_1502XXXX: 4 */
+		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+		dump_addr += sizeof(u32);
+	}
+}
+
 static int wait_isp_event(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 {
 	const struct isp_data *isp = &ctx->param->isp;
@@ -818,6 +873,13 @@ static int wait_isp_event(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 		cmdq_pkt_assign_command(cmd->pkt, GCE_SPR0, mdp_dev->pa + (16 + cur_tile_number + 8)*sizeof(u32));
 		cmdq_pkt_read(cmd->pkt, 1, 0x4014, GCE_GPRR2);
 		cmdq_pkt_store_reg(cmd->pkt, GCE_SPR0, GCE_GPRR2, 0xffffffff);
+
+		create_smi_debug_cmds(cmd, mdp_dev->pa +
+				      MDP_CMDQ_DEBUG_DUMP_OFFSET_SMI + 
+				      cur_tile_number * MDP_CMDQ_DEBUG_DUMP_REGION_SZ);
+		create_dip_debug_cmds(cmd, mdp_dev->pa + 
+				      MDP_CMDQ_DEBUG_DUMP_OFFSET_DIP +
+				      cur_tile_number * MDP_CMDQ_DEBUG_DUMP_REGION_SZ);
 
 		break;
 	case ISP_DRV_DIP_CQ_THRE1:

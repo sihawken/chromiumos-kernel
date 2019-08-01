@@ -372,6 +372,63 @@ static void mdp_auto_release_work(struct work_struct *work)
 	kfree(cb_param);
 }
 
+static void smi_cmdq_debug_dump(int idx, void *dump_addr) {
+	int smi_common_reg_addr[] = {0x14019400, 0x14019404, 0x14019408,
+				     0x1401940c, 0x14019410, 0x14019414,
+				     0x14019418, 0x1401941c, 0x14019440};
+	int larb5_reg_addr[] = {0x15021000, 0x150210b0, 0x150210b4,
+				0x150210b8, 0x150210bc, 0x15021060,
+				0x15021200, 0x15021280, 0x15021280,
+				0x15021280, 0x15021280,	0x15021280};
+
+	pr_info("SMI-COMMON: t:%d: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		idx,
+		smi_common_reg_addr[0], *(u32 *)(dump_addr),
+		smi_common_reg_addr[1], *(u32 *)(dump_addr + 1 * sizeof(u32)),
+		smi_common_reg_addr[2], *(u32 *)(dump_addr + 2 * sizeof(u32)),
+		smi_common_reg_addr[3], *(u32 *)(dump_addr + 3 * sizeof(u32)),
+		smi_common_reg_addr[4], *(u32 *)(dump_addr + 4 * sizeof(u32)));
+
+	pr_info("SMI-COMMON: t:%d: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		idx,
+		smi_common_reg_addr[5], *(u32 *)(dump_addr + 5 * sizeof(u32)),
+		smi_common_reg_addr[6], *(u32 *)(dump_addr + 6 * sizeof(u32)),
+		smi_common_reg_addr[7], *(u32 *)(dump_addr + 7 * sizeof(u32)),
+		smi_common_reg_addr[8], *(u32 *)(dump_addr + 8 * sizeof(u32)));
+
+	pr_info("Larb 5: t:%d: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		idx,
+		larb5_reg_addr[0], *(u32 *)(dump_addr + 9 * sizeof(u32)),
+		larb5_reg_addr[1], *(u32 *)(dump_addr + 10 * sizeof(u32)),
+		larb5_reg_addr[2], *(u32 *)(dump_addr + 11 * sizeof(u32)),
+		larb5_reg_addr[3], *(u32 *)(dump_addr + 12 * sizeof(u32)),
+		larb5_reg_addr[4], *(u32 *)(dump_addr + 13 * sizeof(u32)));
+
+	pr_info("Larb 5: t:%d: [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		idx,
+		larb5_reg_addr[5], *(u32 *)(dump_addr + 14 * sizeof(u32)),
+		larb5_reg_addr[6], *(u32 *)(dump_addr + 15 * sizeof(u32)));
+
+	pr_info("Larb 5 Mon: t:%d: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		idx,
+		larb5_reg_addr[7], *(u32 *)(dump_addr + 16 * sizeof(u32)),
+		larb5_reg_addr[8], *(u32 *)(dump_addr + 17 * sizeof(u32)),
+		larb5_reg_addr[9], *(u32 *)(dump_addr + 18 * sizeof(u32)),
+		larb5_reg_addr[10], *(u32 *)(dump_addr + 19 * sizeof(u32)),
+		larb5_reg_addr[11], *(u32 *)(dump_addr + 20 * sizeof(u32)));
+}
+
+static void dip_cmdq_debug_dump(int idx, void *dump_addr) {
+	int dip_dbg_reg_addr[] = {0x15022510, 0x15022514, 0x15027500, 0x15027504};
+
+	pr_info("DIP: t:%d: [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x, [0x%08x]0x%08x\n",
+		idx,
+		dip_dbg_reg_addr[0], *(u32 *)(dump_addr),
+		dip_dbg_reg_addr[1], *(u32 *)(dump_addr + 1 * sizeof(u32)),
+		dip_dbg_reg_addr[2], *(u32 *)(dump_addr + 2 * sizeof(u32)),
+		dip_dbg_reg_addr[3], *(u32 *)(dump_addr + 3 * sizeof(u32)));
+}
+
 void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
@@ -389,17 +446,60 @@ void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	if ((mm99c[0] != *(u32 *)(mdp->va + (16 + 0)*sizeof(u32))) ||
 	    (mm99c[1] != *(u32 *)(mdp->va + (16 + 1)*sizeof(u32))) ||
 	    (mm99c[2] != *(u32 *)(mdp->va + (16 + 2)*sizeof(u32)))) {
-		for (i = 0; i<3; i++) {
-			pr_err("%s:tile[%d]0x15020180:%#lx=%#x\n", __func__, i, mdp->va + i * sizeof(u32), *(u32 *)(mdp->va + i * sizeof(u32)));
-			pr_err("%s:tile[%d]0x15020184:%#lx=%#x\n", __func__, i, mdp->va + (i+4)*sizeof(u32), *(u32 *)(mdp->va + (i+4)*sizeof(u32)));
-			//pr_err("%s:tile[%d]0x15020188:%#lx=%#x\n", __func__, i, mdp->va + (i+8)*sizeof(u32), *(u32 *)(mdp->va + (i+8)*sizeof(u32)));
-			//pr_err("%s:tile[%d]0x1502018c:%#lx=%#x\n", __func__, i, mdp->va + (i+12)*sizeof(u32), *(u32 *)(mdp->va + (i+12)*sizeof(u32)));
-			pr_err("%s:tile[%d]0x1400099c:%#lx=%#x\n", __func__, i, mdp->va + (16 + i)*sizeof(u32), *(u32 *)(mdp->va + (16 + i)*sizeof(u32)));
-			pr_err("%s:tile[%d]0x14004010:%#lx=%#x\n", __func__, i, mdp->va + (16 + i + 4)*sizeof(u32), *(u32 *)(mdp->va + (16 + i + 4)*sizeof(u32)));
-			pr_err("%s:tile[%d]0x14004014:%#lx=%#x\n", __func__, i, mdp->va + (16 + i + 8)*sizeof(u32), *(u32 *)(mdp->va + (16 + i + 8)*sizeof(u32)));
-			mm99c[i] = *(u32 *)(mdp->va + (16 + i)*sizeof(u32));
-		}
+	    pr_info("***** Resolution change !! *******\n");
 	}
+
+	for (i = 0; i < 3; i++) {
+		unsigned int dip_crop_pixel_cnt = 0;
+		unsigned int dip_crop_sz_x;
+		unsigned int dip_crop_sz_y;
+		unsigned int dip_pixel_cnt;
+		unsigned int mmsys_pixel_cnt_reg;
+		unsigned int mdp_rsz_pixel_cnt_reg;
+		unsigned int mmsys_pixel_cnt;
+		unsigned int mdp_rsz_pixel_cnt;
+
+		pr_err("%s:tile[%d]0x15020180:%#lx=%#x\n", __func__, i, mdp->va + i * sizeof(u32), *(u32 *)(mdp->va + i * sizeof(u32)));
+		pr_err("%s:tile[%d]0x15020184:%#lx=%#x\n", __func__, i, mdp->va + (i+4)*sizeof(u32), *(u32 *)(mdp->va + (i+4)*sizeof(u32)));
+		pr_err("%s:tile[%d]0x15020188:%#lx=%#x\n", __func__, i, mdp->va + (i+8)*sizeof(u32), *(u32 *)(mdp->va + (i+8)*sizeof(u32)));
+		pr_err("%s:tile[%d]0x1502018c:%#lx=%#x\n", __func__, i, mdp->va + (i+12)*sizeof(u32), *(u32 *)(mdp->va + (i+12)*sizeof(u32)));
+		pr_err("%s:tile[%d]0x1400099c:%#lx=%#x\n", __func__, i, mdp->va + (16 + i)*sizeof(u32), *(u32 *)(mdp->va + (16 + i)*sizeof(u32)));
+		pr_err("%s:tile[%d]0x14004010:%#lx=%#x\n", __func__, i, mdp->va + (16 + i + 4)*sizeof(u32), *(u32 *)(mdp->va + (16 + i + 4)*sizeof(u32)));
+		pr_err("%s:tile[%d]0x14004014:%#lx=%#x\n", __func__, i, mdp->va + (16 + i + 8)*sizeof(u32), *(u32 *)(mdp->va + (16 + i + 8)*sizeof(u32)));
+
+		smi_cmdq_debug_dump(i, mdp->va + MDP_CMDQ_DEBUG_DUMP_OFFSET_SMI +
+				    i * MDP_CMDQ_DEBUG_DUMP_REGION_SZ);
+		dip_cmdq_debug_dump(i, mdp->va + MDP_CMDQ_DEBUG_DUMP_OFFSET_DIP +
+				    i * MDP_CMDQ_DEBUG_DUMP_REGION_SZ);
+
+		dip_pixel_cnt = *(u32 *)(mdp->va + (i + 4)*sizeof(u32));
+		dip_crop_sz_x = *(u32 *)(mdp->va + MDP_CMDQ_DEBUG_DUMP_OFFSET_DIP +
+				i * MDP_CMDQ_DEBUG_DUMP_REGION_SZ + 2 * sizeof(u32));
+		dip_crop_sz_y = *(u32 *)(mdp->va + MDP_CMDQ_DEBUG_DUMP_OFFSET_DIP +
+				i * MDP_CMDQ_DEBUG_DUMP_REGION_SZ + 3 * sizeof(u32));
+		dip_crop_pixel_cnt = ((dip_crop_sz_x >> 16) - (dip_crop_sz_x & 0xFFFF)) *
+				     ((dip_crop_sz_y >> 16) - (dip_crop_sz_y & 0xFFFF));
+
+		mmsys_pixel_cnt_reg = *(u32 *)(mdp->va + (16 + i) * sizeof(u32));
+		mdp_rsz_pixel_cnt_reg = *(u32 *)(mdp->va + (16 + i + 4) * sizeof(u32));
+		mmsys_pixel_cnt = (mmsys_pixel_cnt_reg >> 16) * (mmsys_pixel_cnt_reg & 0xFFFF);
+		mdp_rsz_pixel_cnt = (mdp_rsz_pixel_cnt_reg >> 16) * (mdp_rsz_pixel_cnt_reg & 0xFFFF);
+
+		if (dip_crop_pixel_cnt != dip_pixel_cnt)
+			pr_err("ERROR!! dip_crop_pixel_cnt(%d) != dip_pixel_cnt(%d)\n",
+			       dip_crop_pixel_cnt, dip_pixel_cnt);
+
+		if (dip_pixel_cnt != mmsys_pixel_cnt)
+			pr_err("ERROR!! dip_pixel_cnt(%d) != mmsys_pixel_cnt(%d)\n",
+			       dip_pixel_cnt, mmsys_pixel_cnt);
+
+		if (mmsys_pixel_cnt != mdp_rsz_pixel_cnt)
+			pr_err("ERROR!! mmsys_pixel_cnt(%d) != mdp_rsz_pixel_cnt(%d)\n",
+			       mmsys_pixel_cnt, mdp_rsz_pixel_cnt);
+
+		mm99c[i] = *(u32 *)(mdp->va + (16 + i)*sizeof(u32));
+	}
+
 #ifdef MDP_DEBUG
 	if (data.sta == CMDQ_CB_ERROR) {
 		struct mdp_func_struct *p_func = mdp_get_func();
