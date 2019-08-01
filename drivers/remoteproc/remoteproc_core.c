@@ -1764,8 +1764,8 @@ static void rproc_crash_handler_work(struct work_struct *work)
 
 	mutex_lock(&rproc->lock);
 
-	if (rproc->state == RPROC_CRASHED || rproc->state == RPROC_OFFLINE) {
-		/* handle only the first crash detected */
+	/* Ignore the notification if the remote processor isn't running. */
+	if (rproc->state != RPROC_RUNNING) {
 		mutex_unlock(&rproc->lock);
 		return;
 	}
