@@ -143,12 +143,12 @@ static int mdp_probe(struct platform_device *pdev)
 	mdp->gce_dev = &gce_pdev->dev;
 	pr_err("%s:\n", __func__);
 
-	pVA = dma_alloc_coherent(mdp->gce_dev, 32*sizeof(u32), &PA, GFP_KERNEL);
+	pVA = dma_alloc_coherent(mdp->gce_dev, 4096 * sizeof(u32), &PA, GFP_KERNEL);
 	if (pVA) {
 		pr_err("%s:[%d]va=%#lx PA=%pad\n", __func__, 0, pVA, &PA);
 		mdp->va = pVA;
 		mdp->pa = PA;
-		memset(pVA, 0xab, 32*sizeof(u32));
+		memset(pVA, 0xab, 4096 * sizeof(u32));
 		pr_err("\e[31m %s:0x%lx=%#x 0x%lx=%#x \e[0m\n", __func__, (u32 *)mdp->va, *(u32 *)mdp->va, (u32 *)(mdp->va + sizeof(u32)), *(u32 *)(mdp->va + sizeof(u32)));
 	}
 
