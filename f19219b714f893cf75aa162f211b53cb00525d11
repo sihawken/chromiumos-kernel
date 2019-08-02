@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6ead459_75ba0c52",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-08-02T03:29:40Z",
+      "side": 1,
+      "message": "I really don\u0027t like the idea of overloading cpu_tsc_khz and, worse, changing its type from unsigned long to long. It would be bad enough if the special value was defined as ULONG_MAX, but declaring the variable long creates inconsistencies, might have all kinds of unintended side effects, and seems to be completely unnecessary.",
+      "revId": "f19219b714f893cf75aa162f211b53cb00525d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
