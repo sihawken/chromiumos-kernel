@@ -1682,7 +1682,7 @@ static int q6v5_probe(struct platform_device *pdev)
 	qproc->sysmon = qcom_add_sysmon_subdev(rproc, "modem", 0x12);
 	if (IS_ERR(qproc->sysmon)) {
 		ret = PTR_ERR(qproc->sysmon);
-		goto detach_proxy_pds;
+		goto remove_subdevs;
 	}
 
 	/* Set SIDs to S2CR BYPASS in no-ac case*/
@@ -1713,6 +1713,7 @@ static int q6v5_probe(struct platform_device *pdev)
 			goto unregister_child_pdev;
 		}
 		of_node_put(np);
+		np = NULL;
 	}
 
 	ret = rproc_add(rproc);
@@ -1720,19 +1721,24 @@ static int q6v5_probe(struct platform_device *pdev)
 		if (crypto_pdev)
 			goto detach_iommu;
 		else
-			goto detach_proxy_pds;
+			goto remove_sysmon_subdev;
 	}
 
 	return 0;
 
 detach_iommu:
-	if (crypto_pdev) {
-		iommu_group_remove_device(&crypto_pdev->dev);
-	}
+	iommu_group_remove_device(&crypto_pdev->dev);
 unregister_child_pdev:
 	platform_device_unregister(crypto_pdev);
 put_crypto_np:
-	of_node_put(np);
+	if (np)
+		of_node_put(np);
+remove_sysmon_subdev:
+	qcom_remove_sysmon_subdev(qproc->sysmon);
+remove_subdevs:
+	qcom_remove_ssr_subdev(qproc->rproc, &qproc->ssr_subdev);
+	qcom_remove_smd_subdev(qproc->rproc, &qproc->smd_subdev);
+	qcom_remove_glink_subdev(qproc->rproc, &qproc->glink_subdev);
 detach_proxy_pds:
 	q6v5_pds_detach(qproc, qproc->proxy_pds, qproc->proxy_pd_count);
 detach_active_pds:
@@ -1747,8 +1753,9 @@ static int q6v5_remove(struct platform_device *pdev)
 {
 	struct q6v5 *qproc = platform_get_drvdata(pdev);
 	struct platform_device *crypto_pdev = qproc->crypto_pdev;
+	struct rproc *rproc = qproc->rproc;
 
-	rproc_del(qproc->rproc);
+	rproc_del(rproc);
 
 	if (crypto_pdev) {
 		iommu_group_remove_device(&crypto_pdev->dev);
@@ -1756,14 +1763,14 @@ static int q6v5_remove(struct platform_device *pdev)
 	}
 
 	qcom_remove_sysmon_subdev(qproc->sysmon);
-	qcom_remove_glink_subdev(qproc->rproc, &qproc->glink_subdev);
-	qcom_remove_smd_subdev(qproc->rproc, &qproc->smd_subdev);
-	qcom_remove_ssr_subdev(qproc->rproc, &qproc->ssr_subdev);
+	qcom_remove_ssr_subdev(rproc, &qproc->ssr_subdev);
+	qcom_remove_smd_subdev(rproc, &qproc->smd_subdev);
+	qcom_remove_glink_subdev(rproc, &qproc->glink_subdev);
 
-	q6v5_pds_detach(qproc, qproc->active_pds, qproc->active_pd_count);
 	q6v5_pds_detach(qproc, qproc->proxy_pds, qproc->proxy_pd_count);
+	q6v5_pds_detach(qproc, qproc->active_pds, qproc->active_pd_count);
 
-	rproc_free(qproc->rproc);
+	rproc_free(rproc);
 
 	return 0;
 }
