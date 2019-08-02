@@ -16,6 +16,24 @@
       "revId": "f19219b714f893cf75aa162f211b53cb00525d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e35fdd2_232151fa",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2019-08-02T07:23:28Z",
+      "side": 1,
+      "message": "Fair enough. I\u0027ll change it.",
+      "parentUuid": "c6ead459_75ba0c52",
+      "revId": "f19219b714f893cf75aa162f211b53cb00525d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
