@@ -27,6 +27,7 @@
 #include "hantro_v4l2.h"
 #include "hantro.h"
 #include "hantro_hw.h"
+#include "hantro_vp8.h"
 
 #define DRIVER_NAME "hantro-vpu"
 
@@ -267,25 +268,64 @@ queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq)
 static int hantro_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct hantro_ctx *ctx;
+	struct hantro_dev *dev;
 
 	ctx = container_of(ctrl->handler,
 			   struct hantro_ctx, ctrl_handler);
+	dev = ctx->dev;
 
-	vpu_debug(1, "s_ctrl: id = %d, val = %d\n", ctrl->id, ctrl->val);
+	vpu_debug(4, "s_ctrl: id = %d, val = %d\n", ctrl->id, ctrl->val);
 
 	switch (ctrl->id) {
 	case V4L2_CID_JPEG_COMPRESSION_QUALITY:
 		ctx->jpeg_quality = ctrl->val;
 		break;
+	case V4L2_CID_PRIVATE_HANTRO_HEADER:
+	case V4L2_CID_PRIVATE_HANTRO_REG_PARAMS:
+	case V4L2_CID_PRIVATE_HANTRO_HW_PARAMS:
+	case V4L2_CID_MPEG_VIDEO_FRAME_RC_ENABLE:
+	case V4L2_CID_MPEG_VIDEO_BITRATE:
+		/* Nothing to do here. The control is used directly. */
+		break;
 	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+
 		return -EINVAL;
 	}
 
 	return 0;
 }
 
+static int hantro_enc_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct hantro_ctx *ctx;
+	struct hantro_dev *dev;
+	int ret = 0;
+
+	ctx = container_of(ctrl->handler, struct hantro_ctx, ctrl_handler);
+	dev = ctx->dev;
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	switch (ctrl->id) {
+	case V4L2_CID_PRIVATE_HANTRO_RET_PARAMS:
+		memcpy(ctrl->p_new.p, ctx->vp8_enc.priv_dst.cpu,
+		       HANTRO_VP8_RET_PARAMS_SIZE);
+		break;
+
+	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+		ret = -EINVAL;
+	}
+
+	return ret;
+}
+
 static const struct v4l2_ctrl_ops hantro_ctrl_ops = {
 	.s_ctrl = hantro_s_ctrl,
+	.g_volatile_ctrl = hantro_enc_g_volatile_ctrl,
 };
 
 static const struct hantro_ctrl controls[] = {
@@ -300,9 +340,62 @@ static const struct hantro_ctrl controls[] = {
 			.ops = &hantro_ctrl_ops,
 		},
 	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id	= V4L2_CID_PRIVATE_HANTRO_HEADER,
+			.name = "Hantro Private Header",
+			.is_private = 1,
+			.elem_size = HANTRO_VP8_HEADER_SIZE,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_PRIVATE_HANTRO_REG_PARAMS,
+			.name = "Hantro Private Reg Params",
+			.is_private = 1,
+			.elem_size = sizeof(struct hantro_vp8_enc_reg_params),
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_PRIVATE_HANTRO_HW_PARAMS,
+			.name = "Hantro Private Hw Params",
+			.is_private = 1,
+			.elem_size = HANTRO_VP8_HW_PARAMS_SIZE,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_PRIVATE_HANTRO_RET_PARAMS,
+			.name = "Rk3288 Private Ret Params",
+			.is_private = 1,
+			.flags = V4L2_CTRL_FLAG_VOLATILE | V4L2_CTRL_FLAG_READ_ONLY,
+			.elem_size = HANTRO_VP8_RET_PARAMS_SIZE,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_VIDEO_FRAME_RC_ENABLE,
+			.type = V4L2_CTRL_TYPE_BOOLEAN,
+			.min = 0,
+			.max = 1,
+			.step = 1,
+			.def = 0,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_VIDEO_BITRATE,
+			.type = V4L2_CTRL_TYPE_INTEGER,
+			.min = 10000,
+			.max = 288000000,
+			.step = 1,
+			.def = 2097152,
+		}
+	}, {
 		.codec = HANTRO_MPEG2_DECODER,
 		.cfg = {
-			.id = V4L2_CID_MPEG_VIDEO_MPEG2_SLICE_PARAMS,
+		    .id = V4L2_CID_MPEG_VIDEO_MPEG2_SLICE_PARAMS,
 		},
 	}, {
 		.codec = HANTRO_MPEG2_DECODER,

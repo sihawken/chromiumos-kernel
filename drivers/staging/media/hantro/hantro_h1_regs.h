@@ -40,6 +40,7 @@
 #define     H1_REG_ENC_PIC_INTER			(0x0 << 3)
 #define     H1_REG_ENC_PIC_INTRA			(0x1 << 3)
 #define     H1_REG_ENC_PIC_MVCINTER			(0x2 << 3)
+#define     H1_REG_ENC_CTRL_KEYFRAME_BIT	BIT(3)
 #define     H1_REG_ENC_CTRL_ENC_MODE_H264		(0x3 << 1)
 #define     H1_REG_ENC_CTRL_ENC_MODE_JPEG		(0x2 << 1)
 #define     H1_REG_ENC_CTRL_ENC_MODE_VP8		(0x1 << 1)

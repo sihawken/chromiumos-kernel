@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Hantro VPU codec driver
+ * Hantro VP8 encoder.
  *
- * Copyright (C) 2018 Rockchip Electronics Co., Ltd.
+ * Copyright 2019 Google LLC
  */
 
 #include "hantro.h"
-
+#include "hantro_vp8.h"
 /*
  * probs table with packed
  */
@@ -30,6 +30,30 @@ struct vp8_prob_tbl_packed {
 	u8 prob_coeffs[4][8][3][11];
 	u8 padding3[96];
 };
+
+/*
+ * DMA coherent helpers.
+ */
+int hantro_aux_buf_alloc(struct hantro_dev *vpu,
+						 struct hantro_aux_buf *buf, size_t size)
+{
+	buf->cpu = dma_alloc_coherent(vpu->dev, size, &buf->dma, GFP_KERNEL);
+	if (!buf->cpu)
+		return -ENOMEM;
+
+	buf->size = size;
+	return 0;
+}
+
+void hantro_aux_buf_free(struct hantro_dev *vpu,
+						 struct hantro_aux_buf *buf)
+{
+	dma_free_coherent(vpu->dev, buf->size, buf->cpu, buf->dma);
+
+	buf->cpu = NULL;
+	buf->dma = 0;
+	buf->size = 0;
+}
 
 void hantro_vp8_prob_update(struct hantro_ctx *ctx,
 			    const struct v4l2_ctrl_vp8_frame_header *hdr)
@@ -125,6 +149,78 @@ void hantro_vp8_prob_update(struct hantro_ctx *ctx,
 			}
 		}
 	}
+}
+
+int hantro_vp8_enc_init(struct hantro_ctx *ctx)
+{
+	struct hantro_dev *vpu = ctx->dev;
+	size_t height = ctx->src_fmt.height;
+	size_t width = ctx->src_fmt.width;
+	size_t ref_buf_size;
+	size_t mv_size;
+	int ret;
+
+	ret = hantro_aux_buf_alloc(vpu, &ctx->vp8_enc.ctrl_buf,
+				sizeof(struct hantro_vp8_enc_ctrl_buf));
+	if (ret)
+		return ret;
+
+	mv_size = DIV_ROUND_UP(width, 16) * DIV_ROUND_UP(height, 16) / 4;
+	ret = hantro_aux_buf_alloc(vpu, &ctx->vp8_enc.mv_buf, mv_size);
+	if (ret)
+		goto err_ctrl_buf;
+
+	ref_buf_size = ref_luma_size(width, height) * 3 / 2;
+	ret = hantro_aux_buf_alloc(vpu, &ctx->vp8_enc.ext_buf, 2 * ref_buf_size);
+	if (ret)
+		goto err_mv_buf;
+
+	ret = hantro_aux_buf_alloc(vpu, &ctx->vp8_enc.priv_src,
+			HANTRO_VP8_HW_PARAMS_SIZE);
+	if (ret)
+		goto err_ext_buf;
+
+	ret = hantro_aux_buf_alloc(vpu, &ctx->vp8_enc.priv_dst,
+			HANTRO_VP8_RET_PARAMS_SIZE);
+	if (ret)
+		goto err_src_buf;
+
+	return 0;
+
+err_src_buf:
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.priv_src);
+err_ext_buf:
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.ext_buf);
+err_mv_buf:
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.mv_buf);
+err_ctrl_buf:
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.ctrl_buf);
+
+	return ret;
+}
+
+void hantro_vp8_enc_done(struct hantro_ctx *ctx,
+			  enum vb2_buffer_state result)
+{
+	struct hantro_vp8_enc_ctrl_buf *ctrl_buf = ctx->vp8_enc.ctrl_buf.cpu;
+
+	/* Read length information of this run from utility buffer. */
+	ctx->vp8_enc.buf_data.ext_hdr_size = ctrl_buf->ext_hdr_size;
+	ctx->vp8_enc.buf_data.dct_size = ctrl_buf->dct_size;
+
+	//rk3288_vpu_run_done(ctx, result);
+}
+
+
+void hantro_vp8_enc_exit(struct hantro_ctx *ctx)
+{
+	struct hantro_dev *vpu = ctx->dev;
+
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.priv_dst);
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.priv_src);
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.ext_buf);
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.mv_buf);
+	hantro_aux_buf_free(vpu, &ctx->vp8_enc.ctrl_buf);
 }
 
 int hantro_vp8_dec_init(struct hantro_ctx *ctx)
