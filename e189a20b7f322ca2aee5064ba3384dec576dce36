@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c70565f8_eab3d68c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 91
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-08-02T06:25:53Z",
+      "side": 1,
+      "message": "Probably should name with it6505_ prefix instead of ite_dp to be consistent with other function.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 11,
+        "endLine": 1217,
+        "endChar": 17
+      },
+      "revId": "e189a20b7f322ca2aee5064ba3384dec576dce36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49110345_b5f82a10",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 91
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-08-02T06:25:53Z",
+      "side": 1,
+      "message": "Return this error and handle the error in probe.",
+      "range": {
+        "startLine": 1323,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 9
+      },
+      "revId": "e189a20b7f322ca2aee5064ba3384dec576dce36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
