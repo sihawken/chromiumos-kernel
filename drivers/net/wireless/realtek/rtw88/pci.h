@@ -139,6 +139,7 @@
 enum rtw_pci_aspm_L1_mode {
 	RTW_PCIE_ASPM_L1_DISABLE,
 	RTW_PCIE_ASPM_L1_ENABLE,
+	RTW_PCIE_ASPM_L1_DYNAMIC,
 };
 
 /* one element is reserved to know if the ring is closed */

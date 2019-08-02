@@ -1225,6 +1225,14 @@ void rtw_pci_config_aspm_L1(struct rtw_dev *rtwdev)
 	}
 }
 
+static void rtw_pci_link_ps(struct rtw_dev *rtwdev, bool enter)
+{
+	if (rtw_pcie_support_aspm_L1 != RTW_PCIE_ASPM_L1_DYNAMIC)
+		return;
+
+	__rtw_pci_config_aspm_L1(rtwdev, enter);
+}
+
 #ifdef CONFIG_PM
 static int rtw_pci_suspend(struct pci_dev *pdev, pm_message_t state)
 {
@@ -1310,6 +1318,7 @@ static struct rtw_hci_ops rtw_pci_ops = {
 	.start = rtw_pci_start,
 	.stop = rtw_pci_stop,
 	.deep_ps = rtw_pci_deep_ps,
+	.link_ps = rtw_pci_link_ps,
 
 	.read8 = rtw_pci_read8,
 	.read16 = rtw_pci_read16,
