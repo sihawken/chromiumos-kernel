@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c61361_f70a0ea0",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-08-03T15:17:13Z",
+      "side": 1,
+      "message": "We need to exclude the mesh interface here, which has RTS always enabled.",
+      "revId": "075b121f2f10df2514a5317fe09ac2749e571a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
