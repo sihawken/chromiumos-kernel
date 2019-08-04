@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "63d1230b_b2ce676c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-08-04T16:05:26Z",
+      "side": 1,
+      "message": "change to:\nCHORIMUM: ath10k: Adding debugfs upport for RTS threshold",
+      "revId": "075b121f2f10df2514a5317fe09ac2749e571a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e08d3058_4edb9e57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-08-04T16:05:26Z",
+      "side": 1,
+      "message": "Please change this:\nAdding a driver specific debugfs entry to configure RTS threshold for ath10k. The \"rts_threhold\" in cfg80211\u0027s debugfs is read only.",
+      "revId": "075b121f2f10df2514a5317fe09ac2749e571a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19c61361_f70a0ea0",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 3
@@ -13,6 +47,24 @@
       "writtenOn": "2019-08-03T15:17:13Z",
       "side": 1,
       "message": "We need to exclude the mesh interface here, which has RTS always enabled.",
+      "revId": "075b121f2f10df2514a5317fe09ac2749e571a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f56d5fc_61ac3ce2",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-08-04T16:05:26Z",
+      "side": 1,
+      "message": "For mesh interface, it is hardcoded to 1:\nhttps://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.18/drivers/net/wireless-4.2/ath/ath10k/mac.c?q\u003dath10k_mac_set_rts\u0026g\u003d0\u0026l\u003d5264\nPlease add a check here for \"vif-\u003etype !\u003d NL80211_IFTYPE_MESH_POINT\" to exclude mesh interface.",
+      "parentUuid": "19c61361_f70a0ea0",
       "revId": "075b121f2f10df2514a5317fe09ac2749e571a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
