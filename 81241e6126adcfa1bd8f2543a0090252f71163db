@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e23d36e_e5762ea3",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-08-05T07:58:12Z",
+      "side": 1,
+      "message": "When does the tsc frequency change? What happens after that? Would it be refined again in the end?",
+      "revId": "81241e6126adcfa1bd8f2543a0090252f71163db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
