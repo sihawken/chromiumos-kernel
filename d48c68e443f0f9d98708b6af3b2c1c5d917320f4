@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b92d9749_52038840",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1312069
+      },
+      "writtenOn": "2019-08-05T06:21:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d14ef13f_d3824093",
+      "revId": "d48c68e443f0f9d98708b6af3b2c1c5d917320f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a80ab99_84c978cc",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d48c68e443f0f9d98708b6af3b2c1c5d917320f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53eff35_b45ea04e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2448,
+      "author": {
+        "id": 1312069
+      },
+      "writtenOn": "2019-08-05T06:21:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a80ab99_84c978cc",
+      "revId": "d48c68e443f0f9d98708b6af3b2c1c5d917320f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
