@@ -112,6 +112,11 @@ static const struct cros_ec_bs_map cros_ec_keyb_bs[] = {
 		.code		= SW_TABLET_MODE,
 		.bit		= EC_MKBP_TABLET_MODE,
 	},
+	{
+		.ev_type	= EV_SW,
+		.code		= SW_DOUBLE_TAP,
+		.bit		= EC_MKBP_DOUBLE_TAP,
+	},
 };
 
 typedef void (*cros_ec_keyb_work_fn)(struct cros_ec_keyb *ckdev,
