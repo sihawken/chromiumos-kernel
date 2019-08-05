@@ -1562,7 +1562,7 @@ EXPORT_SYMBOL(rproc_coredump_add_custom_segment);
  * This function will generate an ELF header for the registered segments
  * and create a devcoredump device associated with rproc.
  */
-static void rproc_coredump(struct rproc *rproc)
+static int rproc_coredump(struct rproc *rproc)
 {
 	struct rproc_dump_segment *segment;
 	struct elf32_phdr *phdr;
@@ -1572,9 +1572,21 @@ static void rproc_coredump(struct rproc *rproc)
 	void *data;
 	void *ptr;
 	int phnum = 0;
+	int ret;
 
 	if (list_empty(&rproc->dump_segments))
-		return;
+		return 0;
+
+	/* Get the mutex to prevent state change while dumping */
+	ret = mutex_lock_interruptible(&rproc->lock);
+	if (ret)
+		return ret;
+
+	if (rproc->state != RPROC_OFFLINE) {
+		mutex_unlock(&rproc->lock);
+
+		return 0;	/* Ignore request unless offline */
+	}
 
 	data_size = sizeof(*ehdr);
 	list_for_each_entry(segment, &rproc->dump_segments, node) {
@@ -1584,8 +1596,11 @@ static void rproc_coredump(struct rproc *rproc)
 	}
 
 	data = vmalloc(data_size);
-	if (!data)
-		return;
+	if (!data) {
+		mutex_unlock(&rproc->lock);
+
+		return -ENOMEM;
+	}
 
 	ehdr = data;
 
@@ -1636,6 +1651,10 @@ static void rproc_coredump(struct rproc *rproc)
 	}
 
 	dev_coredumpv(&rproc->dev, data, data_size, GFP_KERNEL);
+
+	mutex_unlock(&rproc->lock);
+
+	return 0;
 }
 
 /**
@@ -1712,12 +1731,17 @@ int rproc_recover(struct rproc *rproc)
 	dev_err(dev, "recovering %s\n", rproc->name);
 
 	ret = rproc_stop(rproc, true);
-	if (!ret)
-		rproc_coredump(rproc);
 
 	mutex_unlock(&rproc->lock);
 
-	if (!ret && !rproc->reboot_disabled)
+	if (ret)
+		return ret;
+
+	ret = rproc_coredump(rproc);
+	if (ret)
+		return ret;
+
+	if (!rproc->reboot_disabled)
 		ret = rproc_reboot(rproc);
 
 	return ret;
