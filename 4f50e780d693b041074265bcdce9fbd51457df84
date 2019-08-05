@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8367a7a1_62965eee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2019-08-05T21:43:23Z",
+      "side": 1,
+      "message": "General git commit recommendation is to not end the subject\nline with a period.\nhttps://chris.beams.io/posts/git-commit/\n  4. Do not end the subject line with a period\n     https://chris.beams.io/posts/git-commit/#end",
+      "revId": "4f50e780d693b041074265bcdce9fbd51457df84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
