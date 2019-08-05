@@ -394,8 +394,8 @@ void btintel_retry_fw_download(struct hci_dev *hdev)
 	skb = __hci_cmd_sync(hdev, 0xfc01, sizeof(reset_param),
 				reset_param, HCI_INIT_TIMEOUT);
 	if (IS_ERR(skb)) {
-		bt_dev_err(hdev, "Sending Intel Reset failed (%ld)",
-				PTR_ERR(skb));
+		bt_dev_err(hdev, "FW download error recovery failed:
+				(%ld)", PTR_ERR(skb));
 		return;
 	}
 	bt_dev_info(hdev, "Intel reset sent to retry FW download");
