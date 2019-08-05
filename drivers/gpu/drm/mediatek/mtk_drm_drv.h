@@ -60,7 +60,12 @@ struct mtk_drm_private {
 		struct drm_atomic_state *state;
 		struct work_struct work;
 		struct mutex lock;
+		uint32_t crtcs;
+		wait_queue_head_t crtcs_event;
+		uint32_t flush_for_cursor;
 	} commit;
+
+	struct mutex hw_lock;
 
 	struct drm_atomic_state *suspend_state;
 };
