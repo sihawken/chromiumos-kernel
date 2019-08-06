@@ -201,9 +201,10 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 	int todo;
 
 	BUG_ON(ec_dev->din_size < EC_MSG_PREAMBLE_COUNT);
+	WARN_ON(!mutex_is_locked(&ec_dev->lock));
 
 	/* Receive data until we see the header byte */
-	deadline = jiffies + msecs_to_jiffies(EC_MSG_DEADLINE_MS);
+	deadline = jiffies + msecs_to_jiffies(ec_dev->msg_deadline_ms);
 	while (true) {
 		unsigned long start_jiffies = jiffies;
 
@@ -309,9 +310,10 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 	int todo;
 
 	BUG_ON(ec_dev->din_size < EC_MSG_PREAMBLE_COUNT);
+	WARN_ON(!mutex_is_locked(&ec_dev->lock));
 
 	/* Receive data until we see the header byte */
-	deadline = jiffies + msecs_to_jiffies(EC_MSG_DEADLINE_MS);
+	deadline = jiffies + msecs_to_jiffies(ec_dev->msg_deadline_ms);
 	while (true) {
 		unsigned long start_jiffies = jiffies;
 
@@ -779,6 +781,8 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	ec_dev->dout_size = sizeof(struct ec_host_request);
 
 	ec_spi->last_transfer_ns = ktime_get_ns();
+
+	ec_dev->msg_deadline_ms = EC_MSG_DEADLINE_MS;
 
 	err = cros_ec_spi_devm_high_pri_alloc(dev, ec_spi);
 	if (err)

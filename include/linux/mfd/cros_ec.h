@@ -173,6 +173,7 @@ struct cros_ec_device {
 	u32 host_event_wake_mask;
 	u32 last_resume_result;
 	s64 last_event_time;
+	u16 msg_deadline_ms;
 };
 
 /**

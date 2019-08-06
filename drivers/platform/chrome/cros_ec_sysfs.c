@@ -322,18 +322,52 @@ static ssize_t kb_wake_angle_store(struct device *dev,
 	return count;
 }
 
+static ssize_t msg_deadline_ms_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	int ret;
+	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
+	struct cros_ec_device *ec_dev = ec->ec_dev;
+
+	mutex_lock(&ec_dev->lock);
+	ret = scnprintf(buf, PAGE_SIZE, "%d\n", ec_dev->msg_deadline_ms);
+	mutex_unlock(&ec_dev->lock);
+
+	return ret;
+}
+
+static ssize_t msg_deadline_ms_store(struct device *dev,
+				     struct device_attribute *attr,
+				     const char *buf, size_t count)
+{
+	int ret;
+	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
+	struct cros_ec_device *ec_dev = ec->ec_dev;
+
+	mutex_lock(&ec_dev->lock);
+	ret = kstrtou16(buf, 0, &ec_dev->msg_deadline_ms);
+	mutex_unlock(&ec_dev->lock);
+
+	if (ret)
+		return ret;
+
+	return count;
+}
+
 /* Module initialization */
 
 static DEVICE_ATTR_RW(reboot);
 static DEVICE_ATTR_RO(version);
 static DEVICE_ATTR_RO(flashinfo);
 static DEVICE_ATTR_RW(kb_wake_angle);
+static DEVICE_ATTR_RW(msg_deadline_ms);
 
 static struct attribute *__ec_attrs[] = {
 	&dev_attr_kb_wake_angle.attr,
 	&dev_attr_reboot.attr,
 	&dev_attr_version.attr,
 	&dev_attr_flashinfo.attr,
+	&dev_attr_msg_deadline_ms.attr,
 	NULL,
 };
 
@@ -342,8 +376,20 @@ static umode_t cros_ec_ctrl_visible(struct kobject *kobj,
 {
 	struct device *dev = container_of(kobj, struct device, kobj);
 	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
+	struct cros_ec_platform *ec_platform = dev_get_platdata(ec->dev);
+	const char *name = ec_platform->ec_name;
 
 	if (a == &dev_attr_kb_wake_angle.attr && !ec->has_kb_wake_angle)
+		return 0;
+
+	/*
+	 * Limit msg deadline manipulation to the fingerprint MCU. For
+	 * security reasons it will always be on its own bus, so we don't have
+	 * to worry about long-running commands blocking other devices.
+	 */
+	if (a == &dev_attr_msg_deadline_ms.attr &&
+	    strncmp(name, CROS_EC_DEV_FP_NAME, sizeof(CROS_EC_DEV_FP_NAME)) !=
+		    0)
 		return 0;
 
 	return a->mode;

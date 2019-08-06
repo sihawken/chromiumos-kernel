@@ -173,11 +173,14 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 
 	mutex_init(&ec_dev->lock);
 
+	mutex_lock(&ec_dev->lock);
 	err = cros_ec_query_all(ec_dev);
 	if (err) {
 		dev_err(dev, "Cannot identify the EC: error %d\n", err);
+		mutex_unlock(&ec_dev->lock);
 		return err;
 	}
+	mutex_unlock(&ec_dev->lock);
 
 	if (ec_dev->irq > 0) {
 		err = devm_request_threaded_irq(dev, ec_dev->irq,
