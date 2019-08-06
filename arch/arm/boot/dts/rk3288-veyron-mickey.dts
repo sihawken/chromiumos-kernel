@@ -168,6 +168,7 @@
 	};
 };
 
+<<<<<<< HEAD   (676c9f Merge "CHROMIUM: Merge 'v4.19.64' into chromeos-4.19" into c)
 &dmc {
 	rockchip,odt-disable-freq = <333000000>;
 	rockchip,dmc-disable-freq = <433000000>;
@@ -247,6 +248,8 @@
 	};
 };
 
+=======
+>>>>>>> BRANCH (cc4c81 Linux 4.19.65)
 &i2c2 {
 	status = "disabled";
 };
