@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "8f1742eb_f8bf9f35",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-08-07T08:19:39Z",
+      "side": 1,
+      "message": "Then why is dptx_init needed here?",
+      "parentUuid": "0733bdcf_31ee4e62",
+      "range": {
+        "startLine": 538,
+        "startChar": 2,
+        "endLine": 538,
+        "endChar": 29
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "468f5a46_4ab37c34",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 87
