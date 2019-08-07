@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24d9345d_da2c6b32",
+        "filename": "include/linux/ieee80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-08-07T00:05:31Z",
+      "side": 1,
+      "message": "For the record, this change *does* affect all drivers because it\u0027s used in the nl80211/cfg80211 interface too.",
+      "range": {
+        "startLine": 1551,
+        "startChar": 0,
+        "endLine": 1552,
+        "endChar": 21
+      },
+      "revId": "cfb5f46960e45828940f4f8142761bd1f602c942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
