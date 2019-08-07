@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "8b088a2a_2afcb6b0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-08-07T08:23:47Z",
+      "side": 1,
+      "message": "when unplug hdmi cable and type-c remains plug.The chip remains power on and I want to let chip reset.",
+      "parentUuid": "8f1742eb_f8bf9f35",
+      "range": {
+        "startLine": 538,
+        "startChar": 2,
+        "endLine": 538,
+        "endChar": 29
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "468f5a46_4ab37c34",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 87
