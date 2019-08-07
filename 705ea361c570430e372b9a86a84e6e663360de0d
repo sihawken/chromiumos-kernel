@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e3ca5ce_ed7f6487",
+        "filename": "net/bluetooth/lib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-08-07T08:43:59Z",
+      "side": 1,
+      "message": "This line actually gave me warning and prevent me to upload the CL.\nIs it ok to use printk because this is a patch about enabling debug logs?\n\nWARNING: Prefer [subsystem eg: netdev]_dbg([subsystem]dev, ... then dev_dbg(dev, ... then \n         pr_debug(...  to printk(KERN_DEBUG ...\n            #95: FILE: net/bluetooth/lib.c:201:\n            +\tprintk(KERN_DEBUG \"%pV\", \u0026vaf);\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n            \nYour patch has style problems, please review.\n            \nNOTE: Ignored message types: FILE_PATH_CHANGES GERRIT_CHANGE_ID\n            \nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 7
+      },
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
