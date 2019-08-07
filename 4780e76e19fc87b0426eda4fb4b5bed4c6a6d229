@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0733bdcf_31ee4e62",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-08-07T08:12:24Z",
+      "side": 1,
+      "message": "dptx_init will let the mask off. If we don\u0027t mask on, will not receive irq event",
+      "parentUuid": "81254c38_986fd23a",
+      "range": {
+        "startLine": 538,
+        "startChar": 2,
+        "endLine": 538,
+        "endChar": 29
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "468f5a46_4ab37c34",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 87
@@ -281,6 +305,30 @@
       "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3efab9ed_2eaa4506",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 87
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2019-08-07T08:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be50798b_fc4bce93",
+      "range": {
+        "startLine": 1006,
+        "startChar": 47,
+        "endLine": 1006,
+        "endChar": 53
+      },
+      "revId": "4780e76e19fc87b0426eda4fb4b5bed4c6a6d229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
