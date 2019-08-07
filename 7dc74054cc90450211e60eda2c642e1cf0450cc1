@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fcd8d1a_53098d6f",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-08-07T10:29:28Z",
+      "side": 1,
+      "message": "typo, s/NUMS_MEM_ID/SCP_NUMS_MEM_ID/",
+      "range": {
+        "startLine": 531,
+        "startChar": 19,
+        "endLine": 531,
+        "endChar": 30
+      },
+      "revId": "7dc74054cc90450211e60eda2c642e1cf0450cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
