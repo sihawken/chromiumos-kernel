@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cae243ce_af021d13",
+        "filename": "drivers/clk/mediatek/clk-mt8183.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-08T00:42:13Z",
+      "side": 1,
+      "message": "I guess this should be a separate patch",
+      "revId": "80ff40910503884ee653fe79748dbf4a988d3dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b826c5f_4c189853",
+        "filename": "drivers/usb/mtu3/mtu3_host.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-08T00:42:13Z",
+      "side": 1,
+      "message": "Please add a comma at the end of the line",
+      "revId": "80ff40910503884ee653fe79748dbf4a988d3dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
