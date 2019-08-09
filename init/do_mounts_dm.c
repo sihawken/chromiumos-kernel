@@ -441,6 +441,7 @@ static void __init dm_setup_drives(void)
 		DMINFO("dm-%d is ready", dev->minor);
 	}
 	dm_setup_cleanup(devices);
+	kfree(table);
 	return;
 
 export_fail:
@@ -448,6 +449,7 @@ resume_fail:
 table_bind_fail:
 setup_md_queue_fail:
 suspend_fail:
+	kfree(table);
 table_complete_fail:
 add_target_fail:
 	dm_unlock_md_type(md);
