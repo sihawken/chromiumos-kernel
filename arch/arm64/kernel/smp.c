@@ -812,13 +812,18 @@ void arch_irq_work_raise(void)
  */
 static void ipi_cpu_stop(unsigned int cpu)
 {
-	set_cpu_online(cpu, false);
+	bool unstopped = true;
 
 	local_daif_mask();
 	sdei_mask_local_cpu();
 
-	while (1)
+	while (1) {
 		cpu_relax();
+		if (unstopped) {
+			set_cpu_unstopped(cpu, false);
+			unstopped = false;
+		}
+	}
 }
 
 #ifdef CONFIG_KEXEC_CORE
@@ -947,10 +952,10 @@ void smp_send_stop(void)
 
 	/* Wait up to one second for other CPUs to stop */
 	timeout = USEC_PER_SEC;
-	while (num_online_cpus() > 1 && timeout--)
+	while (num_unstopped_cpus() > 1 && timeout--)
 		udelay(1);
 
-	if (num_online_cpus() > 1)
+	if (num_unstopped_cpus() > 1)
 		pr_warning("SMP: failed to stop secondary CPUs %*pbl\n",
 			   cpumask_pr_args(cpu_online_mask));
 
