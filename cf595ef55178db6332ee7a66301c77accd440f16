@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c2a0d1_28598c42",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-14T03:06:18Z",
+      "side": 1,
+      "message": "Below code is in mtk crtc,\n\n\tfor (i \u003d 0; i \u003c mtk_crtc-\u003eddp_comp_nr; i++) {\n\t\tstruct mtk_ddp_comp *comp \u003d mtk_crtc-\u003eddp_comp[i];\n\n\t\tmtk_ddp_comp_config(comp, width, height, vrefresh, bpc);\n\t\tmtk_ddp_comp_start(comp);\n\t}\n\nconfig() first and then start(), so start() means to trigger hardware to work. But config need power, so I would like to separate power control from start(). I think the simple way is just to pm_runtime_* on component in crtc.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 38
+      },
+      "revId": "cf595ef55178db6332ee7a66301c77accd440f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
