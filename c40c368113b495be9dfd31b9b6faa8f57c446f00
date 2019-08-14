@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b52866_1a04536f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-14T03:50:43Z",
+      "side": 1,
+      "message": "I would like to move this to before component_add() because component_add() may trigger drm to work.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 24
+      },
+      "revId": "c40c368113b495be9dfd31b9b6faa8f57c446f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c667e7c_965f89f2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-14T03:50:43Z",
+      "side": 1,
+      "message": "I would like to move this to before component_add() because component_add() may trigger drm to work.",
+      "range": {
+        "startLine": 329,
+        "startChar": 1,
+        "endLine": 329,
+        "endChar": 24
+      },
+      "revId": "c40c368113b495be9dfd31b9b6faa8f57c446f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6919db8_ced0fa02",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-14T03:50:43Z",
+      "side": 1,
+      "message": "May use DRM_DEV_ERROR() to distinguish which component is failed.",
+      "range": {
+        "startLine": 405,
+        "startChar": 2,
+        "endLine": 405,
+        "endChar": 11
+      },
+      "revId": "c40c368113b495be9dfd31b9b6faa8f57c446f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f5baa0_9926a6b8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-14T03:50:43Z",
+      "side": 1,
+      "message": "Here need undo pm_runtime_get_sync().",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 9
+      },
+      "revId": "c40c368113b495be9dfd31b9b6faa8f57c446f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0954bd1_7daa9b6c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-14T03:50:43Z",
+      "side": 1,
+      "message": "May use DRM_DEV_ERROR() to distinguish which component is failed.",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 11
+      },
+      "revId": "c40c368113b495be9dfd31b9b6faa8f57c446f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
