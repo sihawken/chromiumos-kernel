@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d89159a1_d884e679",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-08-15T23:12:37Z",
+      "side": 1,
+      "message": "this doesn\u0027t look like it should be a module paramter at all. It says \"firmware supports\" -- shouldn\u0027t you be able to detect that from the firmware itself? Or else, if it\u0027s not really a property of the firmware, then this variable name is wrong.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "1ffb1005f79b80a74422eba051cb67f467b5172a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
