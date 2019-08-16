@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92626964_90ff1bac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1324411
+      },
+      "writtenOn": "2019-08-16T19:10:02Z",
+      "side": 1,
+      "message": "Please elaborate about testing done by realtek for this change",
+      "revId": "3aa52cfcf8c3a9d8950f8c3d6d1a68638f10d3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
