@@ -68,23 +68,19 @@ enum fd_state {
 	FD_CBD,
 };
 
-enum fd_img_format {
-	FMT_VYUY = 2,
-	FMT_UYVY,
-	FMT_YVYU,
-	FMT_YUYV,
-	FMT_UNKNOWN
-};
+#define MTK_FD_HW_FMT_VYUY			2
+#define MTK_FD_HW_FMT_UYVY			3
+#define MTK_FD_HW_FMT_YVYU			4
+#define MTK_FD_HW_FMT_YUYV			5
+#define MTK_FD_HW_FMT_UNKNOWN			6
+
+#define MTK_FD_IPI_CMD_INIT			0
+#define MTK_FD_IPI_CMD_ENQUEUE			1
 
 struct fd_buffer {
 	__u32 scp_addr;	/* used by SCP */
 	__u32 dma_addr;	/* used by DMA HW */
 } __packed;
-
-enum fd_scp_cmd {
-	FD_CMD_INIT,
-	FD_CMD_ENQUEUE,
-};
 
 struct fd_face_result {
   uint64_t face_idx : 12, type : 1, x0 : 10, y0 : 10, x1 : 10, y1 : 10, fcv : 18,
@@ -132,7 +128,7 @@ struct mtk_fd_hw {
 	struct fd_buffer scp_mem;
 	wait_queue_head_t wq;
 	void __iomem *fd_base;
-	atomic_t fd_user_cnt;
+	u32 fd_stream_count;
 	enum fd_state state;
 	u32 fd_irq_result;
 	/* Ensure only one job in hw */
@@ -140,7 +136,7 @@ struct mtk_fd_hw {
 };
 
 struct mtk_fd_dev {
-	struct platform_device *pdev;
+	struct device *dev;
 	struct v4l2_device v4l2_dev;
 	struct v4l2_m2m_dev *m2m_dev;
 	struct media_device mdev;

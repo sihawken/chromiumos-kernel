@@ -25,11 +25,6 @@
 
 #include "mtk_fd.h"
 
-static struct v4l2_meta_format fw_param_fmts = {
-	.dataformat = V4L2_META_FMT_MTFD,
-	.buffersize = SZ_1K * 30,
-};
-
 static const struct v4l2_pix_format_mplane in_img_fmts[] = {
 	{
 		.width = MTK_FD_OUTPUT_MAX_WIDTH,
@@ -77,49 +72,10 @@ static inline struct mtk_fd_ctx *fh_to_ctx(struct v4l2_fh *fh)
 	return container_of(fh, struct mtk_fd_ctx, fh);
 }
 
-static int mtk_fd_load_scp(struct mtk_fd_hw *fd_hw)
-{
-	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-	struct device *dev = &fd_dev->pdev->dev;
-	phandle rproc_phandle;
-	int ret;
-
-	/* init scp */
-	fd_hw->scp_pdev = scp_get_pdev(fd_dev->pdev);
-	if (!fd_hw->scp_pdev) {
-		dev_err(dev, "Failed to get scp device\n");
-		return -ENODEV;
-	}
-
-	if (of_property_read_u32(fd_dev->pdev->dev.of_node, "mediatek,scp",
-				 &rproc_phandle)) {
-		dev_err(dev, "Failed not get scp device\n");
-		return -EINVAL;
-	}
-
-	fd_hw->rproc_handle = rproc_get_by_phandle(rproc_phandle);
-	if (!fd_hw->rproc_handle) {
-		dev_err(dev, "Failed not get FD's rproc_handle\n");
-		return -EINVAL;
-	}
-
-	ret = rproc_boot(fd_hw->rproc_handle);
-	if (ret < 0) {
-		/**
-		 * Return 0 if downloading firmware successfully,
-		 * otherwise it is failed
-		 */
-		dev_err(dev, "Failed to boot rproc\n");
-		return ret;
-	}
-
-	return ret;
-}
-
 static dma_addr_t mtk_fd_hw_alloc_rs_dma_addr(struct mtk_fd_hw *fd_hw)
 {
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-	struct device *dev = &fd_dev->pdev->dev;
+	struct device *dev = fd_dev->dev;
 	void *va;
 	dma_addr_t dma_handle;
 
@@ -140,7 +96,7 @@ static int mtk_fd_send_ipi_init(struct mtk_fd_hw *fd_hw)
 	struct ipi_message fd_init_msg;
 	dma_addr_t rs_dma_addr;
 
-	fd_init_msg.cmd_id = FD_CMD_INIT;
+	fd_init_msg.cmd_id = MTK_FD_IPI_CMD_INIT;
 
 	fd_init_msg.init_param.fd_manager.scp_addr = fd_hw->scp_mem.scp_addr;
 	fd_init_msg.init_param.fd_manager.dma_addr = fd_hw->scp_mem.dma_addr;
@@ -160,13 +116,13 @@ static void mtk_fd_free_dma_handle(struct mtk_fd_dev *fd_dev)
 	uint32_t pg_size = PAGE_ALIGN(scp_get_reserved_mem_size(SCP_FD_MEM_ID));
 
 	if (!IS_ERR(fd_dev->fd_rs_dma_buf)) {
-		dma_free_coherent(&fd_dev->pdev->dev, RS_MAX_BUF_SIZE,
+		dma_free_coherent(fd_dev->dev, RS_MAX_BUF_SIZE,
 				  fd_dev->fd_rs_dma_buf,
 				  fd_dev->fd_rs_dma_handle);
 	}
 
 	if (fd_dev->fd_smem_dma_handle) {
-		dma_unmap_page_attrs(&fd_dev->pdev->dev,
+		dma_unmap_page_attrs(fd_dev->dev,
 				     fd_dev->fd_hw.scp_mem.dma_addr,
 				     pg_size,
 				     DMA_BIDIRECTIONAL,
@@ -178,15 +134,10 @@ static int mtk_fd_hw_enable(struct mtk_fd_hw *fd_hw)
 {
 	int ret;
 
-	ret = mtk_fd_load_scp(fd_hw);
-	if (ret)
-		return ret;
-
 	ret = mtk_fd_send_ipi_init(fd_hw);
 	if (ret) {
 		struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-		rproc_shutdown(fd_hw->rproc_handle);
-		rproc_put(fd_hw->rproc_handle);
+
 		if (!IS_ERR(fd_dev->fd_rs_dma_buf))
 			mtk_fd_free_dma_handle(fd_dev);
 		return ret;
@@ -197,21 +148,28 @@ static int mtk_fd_hw_enable(struct mtk_fd_hw *fd_hw)
 static int mtk_fd_hw_connect(struct mtk_fd_hw *fd_hw)
 {
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-	s32 usercount;
+	int ret;
 
-	mutex_lock(&fd_hw->fd_hw_lock);
-	usercount = atomic_inc_return(&fd_hw->fd_user_cnt);
-	if (usercount == 1) {
-		pm_runtime_get_sync(&fd_dev->pdev->dev);
+	ret = rproc_boot(fd_hw->rproc_handle);
+	if (ret < 0) {
+		/**
+		 * Return 0 if downloading firmware successfully,
+		 * otherwise it is failed
+		 */
+		dev_err(fd_dev->dev, "Failed to boot rproc\n");
+		return ret;
+	}
+
+	fd_hw->fd_stream_count++;
+	if (fd_hw->fd_stream_count == 1) {
 		if (mtk_fd_hw_enable(fd_hw)) {
-			pm_runtime_put_sync(&fd_dev->pdev->dev);
-			atomic_dec_return(&fd_hw->fd_user_cnt);
+			//atomic_dec_return(&fd_hw->fd_user_cnt);
+			rproc_shutdown(fd_hw->rproc_handle);
+			rproc_put(fd_hw->rproc_handle);
 			mutex_unlock(&fd_hw->fd_hw_lock);
 			return -EINVAL;
 		}
 	}
-	mutex_unlock(&fd_hw->fd_hw_lock);
-
 	return 0;
 }
 
@@ -219,7 +177,7 @@ static int mtk_fd_wait_irq(struct mtk_fd_hw *fd_hw)
 {
 	int timeout;
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-	struct device *dev = &fd_dev->pdev->dev;
+	struct device *dev = fd_dev->dev;
 
 	timeout = wait_event_interruptible_timeout
 		(fd_hw->wq, (fd_hw->fd_irq_result & FD_IRQ_MASK),
@@ -243,21 +201,15 @@ static void mtk_fd_hw_disconnect(struct mtk_fd_hw *fd_hw)
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
 	s32 usercount;
 
-	mutex_lock(&fd_hw->fd_hw_lock);
-	atomic_dec_return(&fd_hw->fd_user_cnt);
-	usercount = atomic_read(&fd_hw->fd_user_cnt);
+	fd_hw->fd_stream_count--;
+	pr_info("usercount :%d\n",fd_hw->fd_stream_count);
 	if (usercount == 0) {
-		if (fd_hw->state == FD_ENQ)
-			mtk_fd_wait_irq(fd_hw);
-
 		if (!IS_ERR(fd_dev->fd_rs_dma_buf))
 			mtk_fd_free_dma_handle(fd_dev);
 
-		pm_runtime_put_sync(&fd_dev->pdev->dev);
 		rproc_shutdown(fd_hw->rproc_handle);
 		rproc_put(fd_hw->rproc_handle);
 	}
-	mutex_unlock(&fd_hw->fd_hw_lock);
 }
 
 static void mtk_fd_hw_job_finish(struct mtk_fd_hw *fd_hw,
@@ -266,30 +218,15 @@ static void mtk_fd_hw_job_finish(struct mtk_fd_hw *fd_hw,
 {
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
 	struct mtk_fd_ctx *ctx;
-	struct device *dev = &fd_dev->pdev->dev;
-	//struct vb2_buffer *src_vb, *dst_vb;
 	struct vb2_v4l2_buffer *src_vbuf = NULL, *dst_vbuf = NULL;
 
 	ctx = v4l2_m2m_get_curr_priv(fd_dev->m2m_dev);
-	if (!ctx) {
-		dev_err(dev, "Instance released before end of transaction\n");
-		return;
-	}
 
 	src_vbuf = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
-	if (WARN_ON(!src_vbuf))
-		return;
-	//src_vbuf = to_vb2_v4l2_buffer(src_vb);
-
 	dst_vbuf = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
-	if (WARN_ON(!dst_vbuf))
-		return;
-	//dst_vbuf = to_vb2_v4l2_buffer(dst_vb);
 
-	dst_vbuf->vb2_buf.timestamp = src_vbuf->vb2_buf.timestamp;
-	dst_vbuf->timecode = src_vbuf->timecode;
-	dst_vbuf->flags &= ~V4L2_BUF_FLAG_TSTAMP_SRC_MASK;
-	dst_vbuf->flags |= src_vbuf->flags & V4L2_BUF_FLAG_TSTAMP_SRC_MASK;
+	v4l2_m2m_buf_copy_metadata(src_vbuf, dst_vbuf,
+				   V4L2_BUF_FLAG_TSTAMP_SRC_MASK);
 
 	v4l2_m2m_buf_done(src_vbuf, vb_state);
 	v4l2_m2m_buf_done(dst_vbuf, vb_state);
@@ -305,21 +242,22 @@ static int mtk_fd_hw_job_exec(struct mtk_fd_hw *fd_hw,
 	int ret;
 	u32 num;
 
-	if (fd_param->user_param.src_img_fmt == FMT_UNKNOWN)
-		goto param_err;
+	if (fd_param->user_param.src_img_fmt == MTK_FD_HW_FMT_UNKNOWN)
+		goto err_job_finish;
 
 	mutex_lock(&fd_hw->fd_hw_lock);
+	pm_runtime_get_sync((mtk_fd_hw_to_dev(fd_hw)->dev));
 	fd_hw->state = FD_ENQ;
-	fd_ipi_msg.cmd_id = FD_CMD_ENQUEUE;
+	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_ENQUEUE;
 	memcpy(&fd_ipi_msg.hw_param, fd_param, sizeof(fd_ipi_msg.hw_param));
 	ret = scp_ipi_send(fd_hw->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
 			   sizeof(fd_ipi_msg), 0);
 	if (ret)
-		goto buf_err;
+		goto err_unlock_mutex;
 
 	ret = mtk_fd_wait_irq(fd_hw);
 	if (ret)
-		goto buf_err;
+		goto err_unlock_mutex;
 
 	num = readl(fd_hw->fd_base + FD_RESULT);
 	/* Disable FD ISR */
@@ -328,14 +266,22 @@ static int mtk_fd_hw_job_exec(struct mtk_fd_hw *fd_hw,
 	fd_output = (struct fd_user_output *)output_vaddr;
 	fd_output->number = num;
 	fd_hw->state = FD_CBD;
+
+	{
+		struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
+		struct device *dev = fd_dev->dev;
+
+		dev_info(dev, "fd_num:%d\n", num);
+	}
 	mutex_unlock(&fd_hw->fd_hw_lock);
+	pm_runtime_put((mtk_fd_hw_to_dev(fd_hw)->dev));
 
 	mtk_fd_hw_job_finish(fd_hw, fd_param, VB2_BUF_STATE_DONE);
 	return 0;
 
-buf_err:
+err_unlock_mutex:
 	mutex_unlock(&fd_hw->fd_hw_lock);
-param_err:
+err_job_finish:
 	mtk_fd_hw_job_finish(fd_hw, fd_param, VB2_BUF_STATE_ERROR);
 	return ret;
 }
@@ -344,7 +290,10 @@ static int mtk_fd_vb2_buf_out_validate(struct vb2_buffer *vb)
 {
 	struct vb2_v4l2_buffer *v4l2_buf = to_vb2_v4l2_buffer(vb);
 
-	v4l2_buf->field = V4L2_FIELD_NONE;
+	if (v4l2_buf->field == V4L2_FIELD_ANY)
+		v4l2_buf->field = V4L2_FIELD_NONE;
+	if (v4l2_buf->field != V4L2_FIELD_NONE)
+		return -EINVAL;
 
 	return 0;
 }
@@ -360,7 +309,7 @@ static int mtk_fd_vb2_buf_prepare(struct vb2_buffer *vb)
 	switch (vq->type) {
 	case V4L2_BUF_TYPE_META_CAPTURE:
 		if (vb2_plane_size(vb, 0) < ctx->dst_fmt.buffersize) {
-			dev_err(dev, "meta size %d is too small\n");
+			dev_dbg(dev, "meta size %d is too small\n");
 			return -EINVAL;
 		}
 		break;
@@ -371,18 +320,15 @@ static int mtk_fd_vb2_buf_prepare(struct vb2_buffer *vb)
 			vbuf->field = V4L2_FIELD_NONE;
 
 		if (vb->num_planes != 1 || vbuf->field != V4L2_FIELD_NONE) {
-			dev_err(dev, "plane or field %d not supported\n",
+			dev_dbg(dev, "plane or field %d not supported\n",
 				vb->num_planes, vbuf->field);
 			return -EINVAL;
 		}
 		if (vb2_plane_size(vb, 0) < pixfmt->plane_fmt[0].sizeimage) {
-			dev_err(dev, "plane %d is too small\n");
+			dev_dbg(dev, "plane %d is too small\n");
 			return -EINVAL;
 		}
 		break;
-	default:
-		dev_err(dev, "invalid queue type: %d\n", vq->type);
-		return -EINVAL;
 	}
 
 	return 0;
@@ -418,7 +364,10 @@ static int mtk_fd_vb2_queue_setup(struct vb2_queue *vq,
 		return -EINVAL;
 	}
 
-	if (!*num_planes) {
+	if (*num_planes) {
+		if (sizes[0] < size || *num_planes != 1)
+			return -EINVAL;
+	} else {
 		*num_planes = 1;
 		sizes[0] = size;
 	}
@@ -429,30 +378,25 @@ static int mtk_fd_vb2_queue_setup(struct vb2_queue *vq,
 static int mtk_fd_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 {
 	struct mtk_fd_ctx *ctx = vb2_get_drv_priv(vq);
-
-	return mtk_fd_hw_connect(&ctx->fd_dev->fd_hw);
+	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+		return mtk_fd_hw_connect(&ctx->fd_dev->fd_hw);
+	else
+		return 0;
 }
 
 static void mtk_fd_vb2_stop_streaming(struct vb2_queue *vq)
 {
 	struct mtk_fd_ctx *ctx = vb2_get_drv_priv(vq);
-	//struct vb2_buffer *vb;
 	struct vb2_v4l2_buffer *vb;
+	struct v4l2_m2m_ctx *m2m_ctx = ctx->fh.m2m_ctx;
 
-	if (V4L2_TYPE_IS_OUTPUT(vq->type))
-		vb = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
-	else
-		vb = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
-
-	while (vb) {
+	while ((vb = v4l2_m2m_buf_remove(V4L2_TYPE_IS_OUTPUT(vq->type)?
+					  &m2m_ctx->out_q_ctx :
+					  &m2m_ctx->cap_q_ctx)))
 		v4l2_m2m_buf_done(vb, VB2_BUF_STATE_ERROR);
-		if (V4L2_TYPE_IS_OUTPUT(vq->type))
-			vb = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
-		else
-			vb = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
-	}
 
-	mtk_fd_hw_disconnect(&ctx->fd_dev->fd_hw);
+	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+		mtk_fd_hw_disconnect(&ctx->fd_dev->fd_hw);
 }
 
 static void mtk_fd_vb2_request_complete(struct vb2_buffer *vb)
@@ -460,6 +404,78 @@ static void mtk_fd_vb2_request_complete(struct vb2_buffer *vb)
 	struct mtk_fd_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
 
 	v4l2_ctrl_request_complete(vb->req_obj.req, &ctx->hdl);
+}
+
+static void mtk_fd_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
+				  const struct v4l2_pix_format_mplane *sfmt)
+{
+	dfmt->width = sfmt->width;
+	dfmt->height = sfmt->height;
+	dfmt->pixelformat = sfmt->pixelformat;
+	dfmt->field = sfmt->field;
+	dfmt->colorspace = V4L2_COLORSPACE_BT2020;//sfmt->colorspace;
+	dfmt->num_planes = sfmt->num_planes;
+
+	/* Use default */
+	dfmt->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+	dfmt->quantization = V4L2_QUANTIZATION_DEFAULT;
+	dfmt->xfer_func =
+		V4L2_MAP_XFER_FUNC_DEFAULT(dfmt->colorspace);
+	dfmt->plane_fmt[0].bytesperline = dfmt->width * 2;
+	dfmt->plane_fmt[0].sizeimage =
+		dfmt->height * dfmt->plane_fmt[0].bytesperline;
+}
+
+static const struct v4l2_pix_format_mplane *mtk_fd_find_fmt(u32 format)
+{
+	unsigned int i;
+	const struct v4l2_pix_format_mplane *dev_fmt;
+
+	for (i = 0; i < NUM_FORMATS; i++) {
+		dev_fmt = &in_img_fmts[i];
+		if (dev_fmt->pixelformat == format)
+			return dev_fmt;
+	}
+
+	return NULL;
+}
+
+static int mtk_fd_m2m_querycap(struct file *file, void *fh,
+			       struct v4l2_capability *cap)
+{
+	struct mtk_fd_dev *fd_dev = video_drvdata(file);
+	struct device *dev = fd_dev->dev;
+
+	strscpy(cap->driver, dev_driver_string(dev), sizeof(cap->driver));
+	strscpy(cap->card, dev_driver_string(dev), sizeof(cap->card));
+	snprintf(cap->bus_info, sizeof(cap->bus_info), "platform:%s",
+		 dev_name(fd_dev->dev));
+
+	return 0;
+}
+
+static int mtk_fd_m2m_enum_fmt_out_mp(struct file *file, void *fh,
+				      struct v4l2_fmtdesc *f)
+{
+	if ((f->index >= 0) && (f->index < NUM_FORMATS)) {
+		f->pixelformat = in_img_fmts[f->index].pixelformat;
+		return 0;
+	}
+
+	return -EINVAL;
+}
+#if 0
+static void init_ctx_fmt(struct mtk_fd_ctx *ctx)
+{
+	const struct v4l2_pix_format_mplane *fmt;
+
+	/* Initialize M2M source fmt */
+	fmt = &in_img_fmts[0];
+	mtk_fd_fill_pixfmt_mp(&ctx->src_fmt, fmt);
+
+	/* Initialize M2M destination fmt */
+	ctx->dst_fmt.buffersize = sizeof(struct fd_user_output);
+	ctx->dst_fmt.dataformat = V4L2_META_FMT_MTFD_RESULT;
 }
 
 static void mtk_fd_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
@@ -482,50 +498,7 @@ static void mtk_fd_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
 		dfmt->height * dfmt->plane_fmt[0].bytesperline;
 	memset(dfmt->reserved, 0, sizeof(dfmt->reserved));
 }
-
-static const struct v4l2_pix_format_mplane *mtk_fd_find_fmt(u32 format)
-{
-	unsigned int i;
-	const struct v4l2_pix_format_mplane *dev_fmt;
-
-	for (i = 0; i < NUM_FORMATS; i++) {
-		dev_fmt = &in_img_fmts[i];
-		if (dev_fmt->pixelformat == format)
-			return dev_fmt;
-	}
-
-	return NULL;
-}
-
-static int mtk_fd_m2m_querycap(struct file *file, void *fh,
-			       struct v4l2_capability *cap)
-{
-	struct mtk_fd_dev *fd_dev = video_drvdata(file);
-	struct device *dev = &fd_dev->pdev->dev;
-
-	strscpy(cap->driver, dev->driver->name, sizeof(cap->driver));
-	strscpy(cap->card, fd_dev->vfd.name, sizeof(cap->card));
-	snprintf(cap->bus_info, sizeof(cap->bus_info), "platform:%s",
-		 dev_name(&fd_dev->pdev->dev));
-
-	return 0;
-}
-
-static int mtk_fd_m2m_enum_fmt_out_mp(struct file *file, void *fh,
-				      struct v4l2_fmtdesc *f)
-{
-	int i;
-
-	for (i = 0; i < NUM_FORMATS; ++i) {
-		if (i == f->index) {
-			f->pixelformat = in_img_fmts[i].pixelformat;
-			return 0;
-		}
-	}
-
-	return -EINVAL;
-}
-
+#endif
 static int mtk_fd_m2m_try_fmt_out_mp(struct file *file,
 				     void *fh,
 				     struct v4l2_format *f)
@@ -557,11 +530,10 @@ static int mtk_fd_m2m_try_fmt_out_mp(struct file *file,
 			       MTK_FD_OUTPUT_MIN_HEIGHT,
 			       MTK_FD_OUTPUT_MAX_HEIGHT);
 
+	/* 2 bytes per pixel */
 	pix_mp->plane_fmt[0].bytesperline = pix_mp->width * 2;
 	pix_mp->plane_fmt[0].sizeimage =
 		pix_mp->plane_fmt[0].bytesperline * pix_mp->height;
-	memset(pix_mp->plane_fmt[0].reserved, 0,
-	       sizeof(pix_mp->plane_fmt[0].reserved));
 
 	return 0;
 }
@@ -583,7 +555,7 @@ static int mtk_fd_m2m_s_fmt_out_mp(struct file *file, void *fh,
 	struct vb2_queue *vq = v4l2_m2m_get_vq(ctx->fh.m2m_ctx, f->type);
 
 	/* Change not allowed if queue is streaming. */
-	if (vb2_is_streaming(vq) || vb2_is_busy(vq)) {
+	if (vb2_is_streaming(vq)) {
 		dev_err(ctx->dev, "vb2_is_streaming or vb2_is_busy");
 		return -EBUSY;
 	}
@@ -602,7 +574,7 @@ static int mtk_fd_m2m_enum_fmt_meta_cap(struct file *file, void *fh,
 
 	strscpy(f->description, "Face detection result",
 		sizeof(f->description));
-	f->pixelformat = fw_param_fmts.dataformat;
+	f->pixelformat = V4L2_META_FMT_MTFD_RESULT;
 	f->flags = 0;
 
 	return 0;
@@ -611,8 +583,8 @@ static int mtk_fd_m2m_enum_fmt_meta_cap(struct file *file, void *fh,
 static int mtk_fd_m2m_g_fmt_meta_cap(struct file *file, void *fh,
 				     struct v4l2_format *f)
 {
-	f->fmt.meta.dataformat = fw_param_fmts.dataformat;
-	f->fmt.meta.buffersize = fw_param_fmts.buffersize;
+	f->fmt.meta.dataformat = V4L2_META_FMT_MTFD_RESULT;
+	f->fmt.meta.buffersize = sizeof(struct fd_user_output);
 
 	return 0;
 }
@@ -631,7 +603,6 @@ static const struct vb2_ops mtk_fd_vb2_ops = {
 
 static const struct v4l2_ioctl_ops mtk_fd_v4l2_video_out_ioctl_ops = {
 	.vidioc_querycap = mtk_fd_m2m_querycap,
-	//.vidioc_enum_fmt_vid_out_mplane = mtk_fd_m2m_enum_fmt_out_mp,
 	.vidioc_enum_fmt_vid_out = mtk_fd_m2m_enum_fmt_out_mp,
 	.vidioc_g_fmt_vid_out_mplane = mtk_fd_m2m_g_fmt_out_mp,
 	.vidioc_s_fmt_vid_out_mplane = mtk_fd_m2m_s_fmt_out_mp,
@@ -753,10 +724,6 @@ static int mtk_fd_dev_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MTK_FD_EXTRA_MODEL:
 		ctx->user_param.fd_extra_model = ctrl->val;
 		break;
-	default:
-		dev_dbg(ctx->dev, "%s: unexpected control: 0x%x:%d",
-			__func__, ctrl->id, ctrl->val);
-		return -EINVAL;
 	}
 
 	return 0;
@@ -769,66 +736,66 @@ static const struct v4l2_ctrl_ops mtk_fd_dev_ctrl_ops = {
 
 struct v4l2_ctrl_config mtk_fd_controls[] = {
 	{
-	.ops = &mtk_fd_dev_ctrl_ops,
-	.id = V4L2_CID_MTK_FD_SCALE_IMG_WIDTH,
-	.name = "FD scale image widths",
-	.type = V4L2_CTRL_TYPE_U16,
-	.min = MTK_FD_OUTPUT_MIN_WIDTH,
-	.max = MTK_FD_OUTPUT_MAX_WIDTH,
-	.step = 1,
-	.def = MTK_FD_OUTPUT_MAX_WIDTH,
-	.dims = { FD_SCALE_NUM },
+		.ops = &mtk_fd_dev_ctrl_ops,
+		.id = V4L2_CID_MTK_FD_SCALE_IMG_WIDTH,
+		.name = "FD scale image widths",
+		.type = V4L2_CTRL_TYPE_U16,
+		.min = MTK_FD_OUTPUT_MIN_WIDTH,
+		.max = MTK_FD_OUTPUT_MAX_WIDTH,
+		.step = 1,
+		.def = MTK_FD_OUTPUT_MAX_WIDTH,
+		.dims = { FD_SCALE_NUM },
 	},
 	{
-	.ops = &mtk_fd_dev_ctrl_ops,
-	.id = V4L2_CID_MTK_FD_SCALE_IMG_HEIGHT,
-	.name = "FD scale image heights",
-	.type = V4L2_CTRL_TYPE_U16,
-	.min = MTK_FD_OUTPUT_MIN_HEIGHT,
-	.max = MTK_FD_OUTPUT_MAX_HEIGHT,
-	.step = 1,
-	.def = MTK_FD_OUTPUT_MAX_HEIGHT,
-	.dims = { FD_SCALE_NUM },
+		.ops = &mtk_fd_dev_ctrl_ops,
+		.id = V4L2_CID_MTK_FD_SCALE_IMG_HEIGHT,
+		.name = "FD scale image heights",
+		.type = V4L2_CTRL_TYPE_U16,
+		.min = MTK_FD_OUTPUT_MIN_HEIGHT,
+		.max = MTK_FD_OUTPUT_MAX_HEIGHT,
+		.step = 1,
+		.def = MTK_FD_OUTPUT_MAX_HEIGHT,
+		.dims = { FD_SCALE_NUM },
 	},
 	{
-	.ops = &mtk_fd_dev_ctrl_ops,
-	.id = V4L2_CID_MTK_FD_SCALE_IMG_NUM,
-	.name = "FD scale size counts",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.min = 0,
-	.max = FACE_SIZE_NUM_MAX,
-	.step = 1,
-	.def = 0,
+		.ops = &mtk_fd_dev_ctrl_ops,
+		.id = V4L2_CID_MTK_FD_SCALE_IMG_NUM,
+		.name = "FD scale size counts",
+		.type = V4L2_CTRL_TYPE_INTEGER,
+		.min = 0,
+		.max = FACE_SIZE_NUM_MAX,
+		.step = 1,
+		.def = 0,
 	},
 	{
-	.ops = &mtk_fd_dev_ctrl_ops,
-	.id = V4L2_CID_MTK_FD_DETECT_POSE,
-	.name = "FD detect face pose",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.min = 0,
-	.max = 3,
-	.step = 1,
-	.def = 0,
+		.ops = &mtk_fd_dev_ctrl_ops,
+		.id = V4L2_CID_MTK_FD_DETECT_POSE,
+		.name = "FD detect face pose",
+		.type = V4L2_CTRL_TYPE_INTEGER,
+		.min = 0,
+		.max = 3,
+		.step = 1,
+		.def = 0,
 	},
 	{
-	.ops = &mtk_fd_dev_ctrl_ops,
-	.id = V4L2_CID_MTK_FD_DETECT_SPEEDUP,
-	.name = "FD detection speedup",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.min = 0,
-	.max = FD_MAX_SPEEDUP,
-	.step = 1,
-	.def = 0,
+		.ops = &mtk_fd_dev_ctrl_ops,
+		.id = V4L2_CID_MTK_FD_DETECT_SPEEDUP,
+		.name = "FD detection speedup",
+		.type = V4L2_CTRL_TYPE_INTEGER,
+		.min = 0,
+		.max = FD_MAX_SPEEDUP,
+		.step = 1,
+		.def = 0,
 	},
 	{
-	.ops = &mtk_fd_dev_ctrl_ops,
-	.id = V4L2_CID_MTK_FD_EXTRA_MODEL,
-	.name = "FD use extra model",
-	.type = V4L2_CTRL_TYPE_BOOLEAN,
-	.min = 0,
-	.max = 1,
-	.step = 1,
-	.def = 0,
+		.ops = &mtk_fd_dev_ctrl_ops,
+		.id = V4L2_CID_MTK_FD_EXTRA_MODEL,
+		.name = "FD use extra model",
+		.type = V4L2_CTRL_TYPE_BOOLEAN,
+		.min = 0,
+		.max = 1,
+		.step = 1,
+		.def = 0,
 	},
 };
 
@@ -861,15 +828,15 @@ static unsigned int get_fd_img_fmt(unsigned int fourcc)
 {
 	switch (fourcc) {
 	case V4L2_PIX_FMT_VYUY:
-		return FMT_VYUY;
+		return MTK_FD_HW_FMT_VYUY;
 	case V4L2_PIX_FMT_YUYV:
-		return FMT_YUYV;
+		return MTK_FD_HW_FMT_YUYV;
 	case V4L2_PIX_FMT_YVYU:
-		return FMT_YVYU;
+		return MTK_FD_HW_FMT_YVYU;
 	case V4L2_PIX_FMT_UYVY:
-		return FMT_UYVY;
+		return MTK_FD_HW_FMT_UYVY;
 	default:
-		return FMT_UNKNOWN;
+		return MTK_FD_HW_FMT_UNKNOWN;
 	}
 }
 
@@ -882,8 +849,8 @@ static void init_ctx_fmt(struct mtk_fd_ctx *ctx)
 	mtk_fd_fill_pixfmt_mp(&ctx->src_fmt, fmt);
 
 	/* Initialize M2M destination fmt */
-	ctx->dst_fmt.buffersize = fw_param_fmts.buffersize;
-	ctx->dst_fmt.dataformat = fw_param_fmts.dataformat;
+	ctx->dst_fmt.buffersize = sizeof(struct fd_user_output);
+	ctx->dst_fmt.dataformat = V4L2_META_FMT_MTFD_RESULT;
 }
 
 /*
@@ -901,7 +868,7 @@ static int mtk_vfd_open(struct file *filp)
 		return -ENOMEM;
 
 	ctx->fd_dev = fd_dev;
-	ctx->dev = &fd_dev->pdev->dev;
+	ctx->dev = fd_dev->dev;
 
 	v4l2_fh_init(&ctx->fh, vdev);
 	filp->private_data = &ctx->fh;
@@ -911,23 +878,23 @@ static int mtk_vfd_open(struct file *filp)
 	ret = mtk_fd_ctrls_setup(ctx);
 	if (ret) {
 		dev_err(ctx->dev, "Failed to set up controls:%d\n", ret);
-		goto err_fh_ctrl;
+		goto err_fh_exit;
 	}
 
 	ctx->fh.m2m_ctx = v4l2_m2m_ctx_init(fd_dev->m2m_dev, ctx,
 					    &mtk_fd_queue_init);
 	if (IS_ERR(ctx->fh.m2m_ctx)) {
 		ret = PTR_ERR(ctx->fh.m2m_ctx);
-		goto err_init_ctx;
+		goto err_free_ctrl_handler;
 	}
 
 	v4l2_fh_add(&ctx->fh);
 
 	return 0;
 
-err_init_ctx:
+err_free_ctrl_handler:
 	v4l2_ctrl_handler_free(&ctx->hdl);
-err_fh_ctrl:
+err_fh_exit:
 	v4l2_fh_exit(&ctx->fh);
 	kfree(ctx);
 
@@ -957,6 +924,10 @@ static const struct v4l2_file_operations fd_video_fops = {
 	.poll = v4l2_m2m_fop_poll,
 	.unlocked_ioctl = video_ioctl2,
 	.mmap = v4l2_m2m_fop_mmap,
+#ifdef CONFIG_COMPAT
+	.compat_ioctl32 = v4l2_compat_ioctl32,
+#endif
+
 };
 
 static void mtk_fd_device_run(void *priv)
@@ -992,12 +963,7 @@ static struct v4l2_m2m_ops fd_m2m_ops = {
 
 static int mtk_fd_request_validate(struct media_request *req)
 {
-	unsigned int count;
-
-	count = vb2_request_buffer_cnt(req);
-	if (!count)
-		return -ENOENT;
-	else if (count > 1)
+	if (vb2_request_buffer_cnt(req) > 1)
 		return -EINVAL;
 
 	return vb2_request_validate(req);
@@ -1012,19 +978,20 @@ static int mtk_fd_video_device_register(struct mtk_fd_dev *fd_dev)
 {
 	struct video_device *vfd = &fd_dev->vfd;
 	struct v4l2_m2m_dev *m2m_dev = fd_dev->m2m_dev;
-	struct device *dev = &fd_dev->pdev->dev;
-	int function, ret;
+	struct device *dev = fd_dev->dev;
+	int ret;
 
 	vfd->fops = &fd_video_fops;
 	vfd->release = video_device_release;
 	vfd->lock = &fd_dev->vfd_lock;
 	vfd->v4l2_dev = &fd_dev->v4l2_dev;
 	vfd->vfl_dir = VFL_DIR_M2M;
-	vfd->device_caps = V4L2_CAP_STREAMING  | V4L2_CAP_VIDEO_OUTPUT_MPLANE |
+	vfd->device_caps = V4L2_CAP_STREAMING | V4L2_CAP_VIDEO_OUTPUT_MPLANE |
 		V4L2_CAP_META_CAPTURE;
 	vfd->ioctl_ops = &mtk_fd_v4l2_video_out_ioctl_ops;
 
-	strscpy(vfd->name, "MTK-FD-V4L2", sizeof(vfd->name));
+	strscpy(vfd->name, dev_driver_string(dev), sizeof(vfd->name));
+	pr_info("DEV_STR:%s\n", dev_driver_string(dev));
 	video_set_drvdata(vfd, fd_dev);
 
 	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
@@ -1033,8 +1000,8 @@ static int mtk_fd_video_device_register(struct mtk_fd_dev *fd_dev)
 		goto err_free_dev;
 	}
 
-	function = MEDIA_ENT_F_PROC_VIDEO_DECODER;
-	ret = v4l2_m2m_register_media_controller(m2m_dev, vfd, function);
+	ret = v4l2_m2m_register_media_controller(m2m_dev, vfd,
+					MEDIA_ENT_F_PROC_VIDEO_STATISTICS);
 	if (ret) {
 		dev_err(dev, "Failed to init mem2mem media controller\n");
 		goto err_unreg_video;
@@ -1051,7 +1018,7 @@ err_free_dev:
 static int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd_dev)
 {
 	struct media_device *mdev = &fd_dev->mdev;
-	struct device *dev = &fd_dev->pdev->dev;
+	struct device *dev = fd_dev->dev;
 	int ret;
 
 	ret = v4l2_device_register(dev, &fd_dev->v4l2_dev);
@@ -1064,11 +1031,11 @@ static int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd_dev)
 	if (IS_ERR(fd_dev->m2m_dev)) {
 		dev_err(dev, "Failed to init mem2mem device\n");
 		ret = PTR_ERR(fd_dev->m2m_dev);
-		goto fail_m2m_dev;
+		goto err_unreg_v4l2_dev;
 	}
 
 	mdev->dev = dev;
-	strscpy(mdev->model, "MTK-FD-V4L2", sizeof(mdev->model));
+	strscpy(mdev->model, dev_driver_string(dev), sizeof(mdev->model));
 	snprintf(mdev->bus_info, sizeof(mdev->bus_info),
 		 "platform:%s", dev_name(dev));
 	media_device_init(mdev);
@@ -1078,25 +1045,25 @@ static int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd_dev)
 	ret = mtk_fd_video_device_register(fd_dev);
 	if (ret) {
 		dev_err(dev, "Failed to register video device\n");
-		goto err_vdev;
+		goto err_cleanup_mdev;
 	}
 
 	ret = media_device_register(mdev);
 	if (ret) {
 		dev_err(dev, "Failed to register mem2mem media device\n");
-		goto fail_mdev;
+		goto err_unreg_vdev;
 	}
 
 	return 0;
 
-fail_mdev:
+err_unreg_vdev:
 	v4l2_m2m_unregister_media_controller(fd_dev->m2m_dev);
 	video_unregister_device(&fd_dev->vfd);
 	video_device_release(&fd_dev->vfd);
-err_vdev:
+err_cleanup_mdev:
 	media_device_cleanup(mdev);
 	v4l2_m2m_release(fd_dev->m2m_dev);
-fail_m2m_dev:
+err_unreg_v4l2_dev:
 	v4l2_device_unregister(&fd_dev->v4l2_dev);
 	return ret;
 }
@@ -1113,10 +1080,12 @@ static void mtk_fd_dev_v4l2_release(struct mtk_fd_dev *fd_dev)
 
 static irqreturn_t mtk_fd_irq(int irq, void *data)
 {
-	struct mtk_fd_hw *fd_hw = (struct mtk_fd_hw *)data;
+	struct mtk_fd_dev *fd_dev = (struct mtk_fd_dev *)data;
+	struct mtk_fd_hw *fd_hw = &fd_dev->fd_hw;
 
 	fd_hw->fd_irq_result = readl(fd_hw->fd_base + FD_INT);
 	wake_up_interruptible(&fd_hw->wq);
+
 	return IRQ_HANDLED;
 }
 
@@ -1124,18 +1093,18 @@ static int mtk_fd_hw_get_scp_mem(struct mtk_fd_hw *fd_hw,
 				 struct fd_buffer *scp_mem)
 {
 	struct mtk_fd_dev *fd_dev = mtk_fd_hw_to_dev(fd_hw);
-	struct device *dev = &fd_dev->pdev->dev;
+	struct device *dev = fd_dev->dev;
 	dma_addr_t addr;
 	u32 size;
 
 	scp_mem->scp_addr = scp_get_reserved_mem_phys(SCP_FD_MEM_ID);
 	size = scp_get_reserved_mem_size(SCP_FD_MEM_ID);
 	if (!scp_mem->scp_addr || !size)
-		return -EPROBE_DEFER;
+		return -ENOMEM;
 
 	/* get dma addr address */
 	addr = dma_map_page_attrs(dev, phys_to_page(scp_mem->scp_addr), 0,
-				  size, DMA_BIDIRECTIONAL,
+				  size, DMA_TO_DEVICE,
 				  DMA_ATTR_SKIP_CPU_SYNC);
 	if (dma_mapping_error(dev, addr)) {
 		scp_mem->scp_addr = 0;
@@ -1153,6 +1122,7 @@ static int mtk_fd_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mtk_fd_hw *fd_hw;
 	struct resource *res;
+	phandle rproc_phandle;
 	int irq;
 	int ret;
 
@@ -1162,41 +1132,59 @@ static int mtk_fd_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(dev, fd_dev);
 	fd_hw = &fd_dev->fd_hw;
-	fd_dev->pdev = pdev;
+	fd_dev->dev = dev;
 
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0) {
-		dev_err(dev, "no IRQ:%d resource info\n", irq);
+		dev_err(dev, "Failed to get irq by platform: %d\n", irq);
 		return irq;
 	}
 	ret = devm_request_irq(dev, irq, mtk_fd_irq, IRQF_SHARED,
 			       dev_driver_string(dev),
-			       fd_hw);
+			       fd_dev);
 	if (ret) {
-		dev_err(dev, "req_irq fail:%d\n", irq);
+		dev_err(dev, "Failed to request irq\n");
 		return ret;
 	}
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	fd_hw->fd_base = devm_ioremap_resource(dev, res);
 	if (IS_ERR(fd_hw->fd_base)) {
-		dev_err(dev, "unable to get fd reg base\n");
+		dev_err(dev, "Failed to get fd reg base\n");
 		return PTR_ERR(fd_hw->fd_base);
 	}
 
 	fd_hw->fd_clk = devm_clk_get(dev, "fd");
 	if (IS_ERR(fd_hw->fd_clk)) {
-		dev_err(dev, "cannot get fd_clk_img_fd clock\n");
+		dev_err(dev, "Failed to get fd_clk_img_fd clock\n");
 		return PTR_ERR(fd_hw->fd_clk);
+	}
+
+	/* init scp */
+	fd_hw->scp_pdev = scp_get_pdev(pdev);
+	if (!fd_hw->scp_pdev) {
+		dev_err(dev, "Failed to get scp device\n");
+		return -ENODEV;
+	}
+
+	if (of_property_read_u32(fd_dev->dev->of_node, "mediatek,scp",
+				 &rproc_phandle)) {
+		dev_err(dev, "Failed to get scp device\n");
+		return -EINVAL;
+	}
+
+	fd_hw->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+	if (!fd_hw->rproc_handle) {
+		dev_err(dev, "Failed to get FD's rproc_handle\n");
+		return -EINVAL;
 	}
 
 	ret = mtk_fd_hw_get_scp_mem(fd_hw, &fd_hw->scp_mem);
 	if (ret) {
-		dev_err(dev, "scp memory init failed: %d\n", ret);
+		dev_err(dev, "Failed to init scp memory: %d\n", ret);
 		return ret;
 	}
 
-	atomic_set(&fd_hw->fd_user_cnt, 0);
 	init_waitqueue_head(&fd_hw->wq);
 	mutex_init(&fd_dev->vfd_lock);
 	mutex_init(&fd_hw->fd_hw_lock);
@@ -1204,14 +1192,17 @@ static int mtk_fd_probe(struct platform_device *pdev)
 
 	ret = mtk_fd_dev_v4l2_init(fd_dev);
 	if (ret) {
-		mutex_destroy(&fd_dev->fd_hw.fd_hw_lock);
-		mutex_destroy(&fd_dev->vfd_lock);
-		pm_runtime_disable(&pdev->dev);
-		dev_err(dev, "v4l2 init failed: %d\n", ret);
-		return ret;
+		dev_err(dev, "Failed to init v4l2 device: %d\n", ret);
+		goto err_destroy_mutex;
 	}
 
 	return 0;
+
+err_destroy_mutex:
+	mutex_destroy(&fd_dev->fd_hw.fd_hw_lock);
+	mutex_destroy(&fd_dev->vfd_lock);
+	pm_runtime_disable(fd_dev->dev);
+	return ret;
 }
 
 static int mtk_fd_remove(struct platform_device *pdev)
