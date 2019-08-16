@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "eced0125_f8082d2b",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-08-16T20:56:53Z",
+      "side": 1,
+      "message": "BTW, you\u0027re using this global in too many places. I\u0027ll file a bug for this, but you should stash this in the driver structures at init time, rather than referring back to the global everywhere.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 55
+      },
+      "revId": "1ffb1005f79b80a74422eba051cb67f467b5172a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d89159a1_d884e679",
         "filename": "drivers/net/wireless/realtek/rtw88/main.c",
         "patchSetId": 3
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "It\u0027s not a property of the firmware. Maybe we could change it to \"rtw_support_fw_lps\" to be clear.",
       "parentUuid": "d89159a1_d884e679",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "1ffb1005f79b80a74422eba051cb67f467b5172a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38ef511_30fa7cc5",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-08-16T20:56:53Z",
+      "side": 1,
+      "message": "Per the other parts of this conversation, I think this parameter should be dropped entirely. \u0027lps_deep_mode\u0027 might still be a valid parameter.",
+      "parentUuid": "ef9670cd_4b7ff17f",
       "range": {
         "startLine": 22,
         "startChar": 0,
