@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e0fd4140_895a8d7d",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345686
+      },
+      "writtenOn": "2019-08-19T21:11:28Z",
+      "side": 1,
+      "message": "I think, it might be more intuitive if we invert the terminology and make the head be the coldest pages and tail be the hottest pages.  If we think of this as a FIFO, the producer produces at the tail end and the consumer consumes at the head end.  It\u0027s very confusing to see consumption at the tail.  Just my $0.02.",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e06dee92_9356f458",
         "filename": "mm/kstaled.c",
         "patchSetId": 6
