@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e06dee92_9356f458",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1345686
+      },
+      "writtenOn": "2019-08-19T20:33:42Z",
+      "side": 1,
+      "message": "Please explain the intent behind this expression in a comment.  Specifically, we are multiplying the high watermark by the multiplier here, not just the delta (contrasting with line 917 where multiplier is applied to delta).  Is this intentional?  Should we use one parameter for such different purposes?",
+      "range": {
+        "startLine": 964,
+        "startChar": 3,
+        "endLine": 964,
+        "endChar": 12
+      },
+      "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
