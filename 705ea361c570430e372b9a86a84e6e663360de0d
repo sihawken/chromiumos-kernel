@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "584ad150_87caca58",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-20T03:34:34Z",
+      "side": 1,
+      "message": "i\u0027m not sure why you need this at all.  there\u0027s already a CONFIG_DYNAMIC_DEBUG option in the kernel.  why isn\u0027t that sufficient ?  it\u0027s good enough for everyone else in the kernel.",
+      "parentUuid": "6762e08e_9824e847",
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e3ca5ce_ed7f6487",
         "filename": "net/bluetooth/lib.c",
         "patchSetId": 2
