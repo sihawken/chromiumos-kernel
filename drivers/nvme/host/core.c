@@ -2092,6 +2092,15 @@ static const struct nvme_core_quirk_entry core_quirks[] = {
 	},
 	{
 		/*
+		 * This Kingston firmware version has a race condition
+		 * associated with actions related to suspend to idle.
+		 */
+		.vid = 0x2646,
+		.fr = "E8FK11.T",
+		.quirks = NVME_QUIRK_SIMPLE_SUSPEND,
+	},
+	{
+		/*
 		 * This LiteON CL1-3D*-Q11 firmware version has a race condition
 		 * associated with actions related to suspend to idle.  LiteON
 		 * has resolved the problem in future firmware.
