@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "30104651_429ac53e",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-08-20T05:21:10Z",
+      "side": 1,
+      "message": "we want to enable/disable the logs also in prod environment. Afaik I cant do that with CONFIG_DYNAMIC_DEBUG.",
+      "parentUuid": "584ad150_87caca58",
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e3ca5ce_ed7f6487",
         "filename": "net/bluetooth/lib.c",
         "patchSetId": 2
