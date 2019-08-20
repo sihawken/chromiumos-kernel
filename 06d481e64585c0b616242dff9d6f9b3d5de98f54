@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feccae90_f59a0519",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-20T11:00:09Z",
+      "side": 1,
+      "message": "unnecessary sentence.",
+      "range": {
+        "startLine": 15,
+        "startChar": 58,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "06d481e64585c0b616242dff9d6f9b3d5de98f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef1d372_a7894685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-20T11:00:09Z",
+      "side": 1,
+      "message": "offline",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "06d481e64585c0b616242dff9d6f9b3d5de98f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f660e199_06dfc154",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-20T11:00:09Z",
+      "side": 1,
+      "message": "but",
+      "range": {
+        "startLine": 18,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "06d481e64585c0b616242dff9d6f9b3d5de98f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0bf0d02_cd76e2bb",
+        "filename": "arch/x86/kernel/smp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-20T11:00:09Z",
+      "side": 1,
+      "message": "drop this",
+      "revId": "06d481e64585c0b616242dff9d6f9b3d5de98f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "501ae765_0fb1c801",
+        "filename": "include/linux/cpumask.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-20T11:00:09Z",
+      "side": 1,
+      "message": "You need to add documentation",
+      "revId": "06d481e64585c0b616242dff9d6f9b3d5de98f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3246e78d_80af470f",
+        "filename": "include/linux/cpumask.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-20T11:00:09Z",
+      "side": 1,
+      "message": "unstopped is a strange name, but I get the problem, you want a variable that is 0 by default... Maybe Stephen has creative suggestions...",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "06d481e64585c0b616242dff9d6f9b3d5de98f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
