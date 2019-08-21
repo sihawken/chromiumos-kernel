@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dabcc113_157684fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-21T10:39:50Z",
+      "side": 1,
+      "message": "Please attach to existing bug about thermal, or file a new one.",
+      "revId": "c48d252577389096de16ff12633421479c83fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c56f33ca_f6b0c3a3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 16
