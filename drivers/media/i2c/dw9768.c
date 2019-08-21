@@ -12,7 +12,6 @@
 #include <media/v4l2-device.h>
 #include <media/v4l2-subdev.h>
 
-#define DW9768_VOLTAGE_ANALOG			2800000
 #define DW9768_NAME				"dw9768"
 #define DW9768_MAX_FOCUS_POS			1023
 /*
@@ -31,19 +30,13 @@
 
 #define DW9768_REG_VALUE_16BIT			2
 
+static const char *dw9768_supplies[] = { "vdd", "vin" };
+
 /* dw9768 device structure */
 struct dw9768_device {
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_subdev sd;
-	struct regulator *analog_regulator;
-	/*
-	 * Serialize control access, get/set format, get selection
-	 * and start streaming.
-	 */
-	struct mutex power_lock;
-
-	int power_count;
-	bool standby;
+	struct regulator_bulk_data supplies[ARRAY_SIZE(dw9768_supplies)];
 };
 
 static inline struct dw9768_device *to_dw9768_vcm(struct v4l2_ctrl *ctrl)
@@ -94,7 +87,7 @@ static int dw9768_i2c_write(struct dw9768_device *dw9768_dev, u8 *data,
 		retry_cnt--;
 	} while (retry_cnt != 0);
 
-	if (retry_cnt == 0)	{
+	if (WARN_ON(retry_cnt == 0)) {
 		dev_err(&client->dev, "i2c write fail(%d)\n", ret);
 		return -EIO;
 	}
@@ -159,49 +152,50 @@ static int dw9768_init(struct dw9768_device *dw9768_dev)
 /*
  * Power handling
  */
-static int dw9768_power_off(struct dw9768_device *dw9768_dev, bool standby)
+static int dw9768_vcm_runtime_suspend(struct device *dev)
 {
-	struct i2c_client *client = v4l2_get_subdevdata(&dw9768_dev->sd);
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+	struct dw9768_device *dw9768_dev = sd_to_dw9768_vcm(sd);
 	int ret;
 
-	/*
-	 * Go to standby first as real power off my be denied by the hardware
-	 * (single power line control for both dw9768_dev and sensor).
-	 */
-	if (standby) {
-		dw9768_dev->standby = true;
-		ret = dw9768_release(dw9768_dev);
-		if (ret)
-			dev_err(&client->dev, "dw9768_release failed!\n");
-	}
-	ret = regulator_disable(dw9768_dev->analog_regulator);
+	ret = dw9768_release(dw9768_dev);
+	if (ret)
+		return ret;
+
+	ret = regulator_bulk_disable(ARRAY_SIZE(dw9768_dev->supplies),
+				     dw9768_dev->supplies);
 	if (ret)
 		return ret;
 
 	return 0;
 }
 
-static int dw9768_power_on(struct dw9768_device *dw9768_dev, bool restore)
+static int dw9768_vcm_runtime_resume(struct device *dev)
 {
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+	struct dw9768_device *dw9768_dev = sd_to_dw9768_vcm(sd);
 	int ret;
 
-	ret = regulator_enable(dw9768_dev->analog_regulator);
+	ret = regulator_bulk_enable(ARRAY_SIZE(dw9768_dev->supplies),
+				    dw9768_dev->supplies);
 	if (ret < 0)
 		return ret;
 
-	if (restore) {
-		/* Restore the hardware settings. */
-		dw9768_dev->standby = false;
-		ret = dw9768_init(dw9768_dev);
-		if (ret < 0)
-			goto fail;
-	}
+	/*
+	 * TODO(b/139784289): The datasheet mentions t_OPR, but does not give
+	 * any specific value. Do we need to wait here?
+	 */
+
+	/* Restore the hardware settings. */
+	ret = dw9768_init(dw9768_dev);
+	if (ret < 0)
+		goto fail;
 
 	return 0;
 
 fail:
-	dw9768_dev->standby = true;
-	regulator_disable(dw9768_dev->analog_regulator);
+	regulator_bulk_disable(ARRAY_SIZE(dw9768_dev->supplies),
+			       dw9768_dev->supplies);
 
 	return ret;
 }
@@ -246,42 +240,24 @@ static const struct v4l2_ctrl_ops dw9768_vcm_ctrl_ops = {
 	.s_ctrl = dw9768_set_ctrl,
 };
 
-static int
-dw9768_set_power(struct v4l2_subdev *subdev, int on)
-{
-	struct dw9768_device *dw9768_dev = sd_to_dw9768_vcm(subdev);
-	int ret = 0;
-
-	mutex_lock(&dw9768_dev->power_lock);
-
-	/*
-	 * If the power count is modified from 0 to != 0 or from != 0 to 0,
-	 * update the power state.
-	 */
-	if (dw9768_dev->power_count == !on) {
-		ret = on ? dw9768_power_on(dw9768_dev, true) :
-			dw9768_power_off(dw9768_dev, true);
-		if (ret < 0)
-			goto done;
-	}
-
-	/* Update the power count. */
-	dw9768_dev->power_count += on ? 1 : -1;
-	WARN_ON(dw9768_dev->power_count < 0);
-
-done:
-	mutex_unlock(&dw9768_dev->power_lock);
-	return ret;
-}
-
 static int dw9768_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
-	return dw9768_set_power(sd, 1);
+	int ret;
+
+	ret = pm_runtime_get_sync(sd->dev);
+	if (ret < 0) {
+		pm_runtime_put_noidle(sd->dev);
+		return ret;
+	}
+
+	return 0;
 }
 
 static int dw9768_close(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
-	return dw9768_set_power(sd, 0);
+	pm_runtime_put(sd->dev);
+
+	return 0;
 }
 
 static const struct v4l2_subdev_internal_ops dw9768_int_ops = {
@@ -324,27 +300,22 @@ static int dw9768_probe(struct i2c_client *client)
 	struct device *dev = &client->dev;
 	struct dw9768_device *dw9768_dev;
 	int rval;
+	int i;
 
 	dw9768_dev = devm_kzalloc(&client->dev, sizeof(*dw9768_dev),
 				  GFP_KERNEL);
 	if (!dw9768_dev)
 		return -ENOMEM;
 
-	dw9768_dev->analog_regulator = devm_regulator_get(dev, "afvdd");
-	if (IS_ERR(dw9768_dev->analog_regulator)) {
-		dev_err(dev, "cannot get analog regulator\n");
-		return PTR_ERR(dw9768_dev->analog_regulator);
-	}
-
-	rval = regulator_set_voltage(dw9768_dev->analog_regulator,
-				     DW9768_VOLTAGE_ANALOG,
-				     DW9768_VOLTAGE_ANALOG);
+	for (i = 0; i < ARRAY_SIZE(dw9768_dev->supplies); ++i)
+		dw9768_dev->supplies[i].supply = dw9768_supplies[i];
+	rval = devm_regulator_bulk_get(&client->dev,
+				       ARRAY_SIZE(dw9768_dev->supplies),
+				       dw9768_dev->supplies);
 	if (rval < 0) {
-		dev_err(dev, "cannot set analog voltage\n");
+		dev_err(dev, "Failed to get regulators\n");
 		return rval;
 	}
-
-	mutex_init(&dw9768_dev->power_lock);
 
 	v4l2_i2c_subdev_init(&dw9768_dev->sd, client, &dw9768_ops);
 	dw9768_dev->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
@@ -364,14 +335,11 @@ static int dw9768_probe(struct i2c_client *client)
 	if (rval < 0)
 		goto err_cleanup;
 
-	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
-	pm_runtime_idle(dev);
 
 	return 0;
 
 err_cleanup:
-	mutex_destroy(&dw9768_dev->power_lock);
 	dw9768_subdev_cleanup(dw9768_dev);
 	dev_err(dev, "Probe failed: %d\n", rval);
 	return rval;
@@ -395,14 +363,10 @@ static int dw9768_remove(struct i2c_client *client)
  */
 static int __maybe_unused dw9768_vcm_suspend(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct dw9768_device *dw9768_dev = sd_to_dw9768_vcm(sd);
-
-	if (!dw9768_dev->power_count)
+	if (pm_runtime_suspended(dev))
 		return 0;
 
-	return dw9768_power_off(dw9768_dev, false);
+	return pm_runtime_force_suspend(dev);
 }
 
 /*
@@ -413,14 +377,10 @@ static int __maybe_unused dw9768_vcm_suspend(struct device *dev)
  */
 static int __maybe_unused dw9768_vcm_resume(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
-	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	struct dw9768_device *dw9768_dev = sd_to_dw9768_vcm(sd);
-
-	if (!dw9768_dev->power_count)
+	if (pm_runtime_suspended(dev))
 		return 0;
 
-	return dw9768_power_on(dw9768_dev, true);
+	return pm_runtime_force_resume(dev);
 }
 
 static const struct i2c_device_id dw9768_id_table[] = {
@@ -437,7 +397,7 @@ MODULE_DEVICE_TABLE(of, dw9768_of_table);
 
 static const struct dev_pm_ops dw9768_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(dw9768_vcm_suspend, dw9768_vcm_resume)
-	SET_RUNTIME_PM_OPS(dw9768_vcm_suspend, dw9768_vcm_resume, NULL)
+	SET_RUNTIME_PM_OPS(dw9768_vcm_runtime_suspend, dw9768_vcm_runtime_resume, NULL)
 };
 
 static struct i2c_driver dw9768_i2c_driver = {
