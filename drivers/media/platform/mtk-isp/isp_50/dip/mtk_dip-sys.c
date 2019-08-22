@@ -225,7 +225,6 @@ static void mtk_dip_notify(void *data)
 		"%s: frame_no(%d) is finished\n",
 		__func__, framejob->frameparam.frame_no);
 	dip_free_framejob(framejob);
-	clk_bulk_disable_unprepare(MTK_DIP_CLK_NUM, dip_hw->clks);
 
 	num = atomic_dec_return(&dip_hw->num_running);
 	dev_dbg(&dip_dev->pdev->dev, "%s: running cnt(%d)\n", __func__, num);
@@ -480,11 +479,6 @@ static int dip_runner_func(void *data)
 			 * Pass the framejob to MDP driver
 			 */
 			framejob->frameparam.state = FRAME_STATE_COMPOSING;
-
-			ret = clk_bulk_prepare_enable(MTK_DIP_CLK_NUM,
-						      dip_hw->clks);
-			if (ret)
-				dev_err(&dip_dev->pdev->dev, "failed to enable dip clks\n");
 
 			mdp_cmdq_sendtask
 				(dip_hw->mdp_pdev,
@@ -998,24 +992,11 @@ failed_hw_connect:
 	return  -EINVAL;
 }
 
-static void mtk_dip_hw_pm_clk_off_work(struct work_struct *work)
-{
-	struct mtk_dip_hw_pm_work *pm_work = container_of(to_delayed_work(work),
-		struct mtk_dip_hw_pm_work, work);
-	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(pm_work->dip_hw);
-
-	dev_dbg(&dip_dev->pdev->dev, "%s: try to disable clks", __func__);
-	pm_runtime_put_autosuspend(&dip_dev->pdev->dev);
-
-	kfree(work);
-}
-
 int mtk_dip_hw_disconnect(struct mtk_dip_hw *dip_hw)
 {
 	struct mtk_dip_dev *dip_dev = mtk_dip_hw_to_dev(dip_hw);
 	s32 usercount;
 	int ret;
-	struct mtk_dip_hw_pm_work *pm_delay_work;
 
 	dev_dbg(&dip_dev->pdev->dev,
 		"%s: dip_hw disconnecting, usercount(%d)\n",
@@ -1024,36 +1005,13 @@ int mtk_dip_hw_disconnect(struct mtk_dip_hw *dip_hw)
 	mutex_lock(&dip_hw->hw_op_lock);
 	usercount = atomic_read(&dip_hw->dip_user_cnt);
 	if (usercount > 0 && atomic_dec_and_test(&dip_hw->dip_user_cnt)) {
-		int delay_ms = 1000 * 5;
-
 		ret = mtk_dip_hw_res_release(dip_hw);
 		if (ret)
 			dev_err(&dip_dev->pdev->dev,
 				"%s: Got some error(%d) when releasing hw resource\n",
 				__func__, ret);
 
-		pm_delay_work = kzalloc(sizeof(*pm_delay_work), GFP_KERNEL);
-		if (!pm_delay_work) {
-			pm_runtime_put_autosuspend(&dip_dev->pdev->dev);
-		} else {
-			pm_delay_work->dip_hw = dip_hw;
-			INIT_DELAYED_WORK(&pm_delay_work->work,
-					  mtk_dip_hw_pm_clk_off_work);
-
-			if (dip_hw->abnormal_stop) {
-				delay_ms = 1000 * 10;
-				dip_hw->abnormal_stop = false;
-				dev_err(&dip_dev->pdev->dev,
-					"%s: hold power %dms for abonorml stopping HW\n",
-					__func__, delay_ms);
-			}
-
-			schedule_delayed_work(&pm_delay_work->work,
-					      delay_ms * 1000 / HZ);
-			dev_dbg(&dip_dev->pdev->dev,
-				"%s: delay %dms for power off\n",
-				__func__, delay_ms);
-		}
+		pm_runtime_put(&dip_dev->pdev->dev);
 	}
 
 	dev_dbg(&dip_dev->pdev->dev,
@@ -1332,6 +1290,10 @@ static int mtk_dip_remove(struct platform_device *pdev)
 
 static int __maybe_unused mtk_dip_pm_suspend(struct device *dev)
 {
+	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
+
+	clk_bulk_disable_unprepare(MTK_DIP_CLK_NUM,
+				   dip_dev->dip_hw.clks);
 	return 0;
 }
 
@@ -1370,9 +1332,6 @@ static int __maybe_unused mtk_dip_pm_resume(struct device *dev)
 			"%s: send SCP_IPI_DIP_FRAME failed %d\n",
 			__func__, ret);
 
-	clk_bulk_disable_unprepare(MTK_DIP_CLK_NUM,
-				   dip_dev->dip_hw.clks);
-
 	return 0;
 }
 
@@ -1400,7 +1359,7 @@ static int __maybe_unused mtk_dip_resume(struct device *dev)
 
 static const struct dev_pm_ops mtk_dip_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(mtk_dip_suspend, mtk_dip_resume)
-	SET_RUNTIME_PM_OPS(mtk_dip_suspend, mtk_dip_resume, NULL)
+	SET_RUNTIME_PM_OPS(mtk_dip_pm_suspend, mtk_dip_pm_resume, NULL)
 };
 
 static const struct of_device_id mtk_dip_of_match[] = {
