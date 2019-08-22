@@ -164,6 +164,30 @@
       "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1365aa_c5fddcc6",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-08-22T19:04:29Z",
+      "side": 1,
+      "message": "My gov on Octopus shows we missed the deadline twice out of 1138 loops. We could print something when it happens, or use two different threads for pmd walk and reclaim if we worry about the consequences. Currently I\u0027m not mainly because we have direct aging/reclaim to fall back, and for worst case scenarios, we have allocation throttle, tab discard and oom kill.\n\nhttps://paste.googleplex.com/6026362705936384",
+      "parentUuid": "6ecd954c_6fcc772b",
+      "range": {
+        "startLine": 1032,
+        "startChar": 6,
+        "endLine": 1032,
+        "endChar": 13
+      },
+      "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
