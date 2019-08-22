@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5a42fd5_e0dfaff1",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-08-22T00:01:03Z",
+      "side": 1,
+      "message": "I agree, but had to follow the existing code for consistency. If we invert the names, what kswapd/lru calls tail/head will be what kstaled/fifo calls head/tail.",
+      "parentUuid": "e0fd4140_895a8d7d",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e06dee92_9356f458",
         "filename": "mm/kstaled.c",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-19T20:33:42Z",
       "side": 1,
       "message": "Please explain the intent behind this expression in a comment.  Specifically, we are multiplying the high watermark by the multiplier here, not just the delta (contrasting with line 917 where multiplier is applied to delta).  Is this intentional?  Should we use one parameter for such different purposes?",
+      "range": {
+        "startLine": 964,
+        "startChar": 3,
+        "endLine": 964,
+        "endChar": 12
+      },
+      "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405e8d04_83b6be2e",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-08-22T00:01:03Z",
+      "side": 1,
+      "message": "Yes, I need to clarify how this \"multiplier\" works in the next version. Here are what we need basically:\n\n1) some factor tied in with memory consumption speed (safety factor?), to control how proactively we estimate whether we need to reclaim (soon) for two purposes:\n  a) to make sure we have cold pages when the time comes\n  b) to actually trigger reclaim in advance\nObviously b) should be less proactive less than a).\n\n2) for a), we also need to make sure we have enough cold pages. It seems to me it\u0027s okay to use the same factor because the relation between 1)a) and 2) is linear. But I agree their meanings are not identical.\n\nWDYT?",
+      "parentUuid": "e06dee92_9356f458",
       "range": {
         "startLine": 964,
         "startChar": 3,
