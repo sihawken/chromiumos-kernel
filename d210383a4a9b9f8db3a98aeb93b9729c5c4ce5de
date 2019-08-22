@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "806eb33f_e69e6f4c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:34:37Z",
+      "side": 1,
+      "message": "drop this",
+      "revId": "d210383a4a9b9f8db3a98aeb93b9729c5c4ce5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5572aeaa_9c222a95",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T01:34:37Z",
+      "side": 1,
+      "message": "if (crtc)\n\t\t\tcrtc_mask |\u003d (1 \u003c\u003c drm_crtc_index(crtc));\n\n?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "d210383a4a9b9f8db3a98aeb93b9729c5c4ce5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
