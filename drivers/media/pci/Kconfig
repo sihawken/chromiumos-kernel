@@ -55,5 +55,7 @@ endif
 
 source "drivers/media/pci/intel/ipu3/Kconfig"
 
+source "drivers/media/pci/virtio-venc/Kconfig"
+
 endif #MEDIA_PCI_SUPPORT
 endif #PCI
