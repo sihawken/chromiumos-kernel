@@ -16,6 +16,24 @@
       "revId": "da529b5e180113442ac63864ef7bf2a74a1b5ef2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e538cf42_b3a51466",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1294516
+      },
+      "writtenOn": "2019-08-23T20:22:37Z",
+      "side": 1,
+      "message": "We did not add any new configuration.\n\nReboot mode has a dependency on POWER_RESET",
+      "parentUuid": "f994e22d_8fc03b21",
+      "revId": "da529b5e180113442ac63864ef7bf2a74a1b5ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
