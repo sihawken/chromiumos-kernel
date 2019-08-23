@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f994e22d_8fc03b21",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2019-08-23T19:37:49Z",
+      "side": 1,
+      "message": "Is this a new configuration change?",
+      "revId": "da529b5e180113442ac63864ef7bf2a74a1b5ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
