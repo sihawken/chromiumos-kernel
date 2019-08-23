@@ -16,6 +16,52 @@
       "revId": "69949fc3d6008a251a2f8dd4130a6ec7f6fa0c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce921d8f_bb2ed4ef",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-23T09:03:18Z",
+      "side": 1,
+      "message": "I think this function may wait for a long time, why this is inside a spin_lock?",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "69949fc3d6008a251a2f8dd4130a6ec7f6fa0c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81062dfa_8286d322",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-08-23T09:03:18Z",
+      "side": 1,
+      "message": "I do not like this function in spin_lock.",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 19
+      },
+      "revId": "69949fc3d6008a251a2f8dd4130a6ec7f6fa0c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
