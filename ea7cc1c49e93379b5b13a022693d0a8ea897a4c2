@@ -212,6 +212,30 @@
       "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16fbf1cc_a2fb9a09",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-08-26T01:35:00Z",
+      "side": 1,
+      "message": "I\u0027ll this one and some other counters we might need it.\n\nMeanwhile, I\u0027ll just post a version that doesn\u0027t have the counters but has addressed the other comment you made above. Please take a look and let me know if it makes sense. Thanks.",
+      "parentUuid": "1daeb867_bf42e7ef",
+      "range": {
+        "startLine": 1032,
+        "startChar": 6,
+        "endLine": 1032,
+        "endChar": 13
+      },
+      "revId": "ea7cc1c49e93379b5b13a022693d0a8ea897a4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
