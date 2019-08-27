@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d003c97d_cede049f",
+        "filename": "drivers/net/wireless/ath/ath10k/htt_rx.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-27T04:49:15Z",
+      "side": 1,
+      "message": "ARGH, this patch is wrong. if (printk_ratelimit()) should be within the if block.",
+      "revId": "639daa54f182469ae467abda99ada1da06fe9798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
