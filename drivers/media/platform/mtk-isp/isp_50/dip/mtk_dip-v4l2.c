@@ -227,32 +227,26 @@ static int mtk_dip_link_setup(struct media_entity *entity,
 	struct mtk_dip_pipe *pipe =
 		container_of(entity, struct mtk_dip_pipe, subdev.entity);
 	u32 pad = local->index;
-	int count;
 
 	WARN_ON(entity->obj_type != MEDIA_ENTITY_TYPE_V4L2_SUBDEV);
-	WARN_ON(pad >= pipe->num_nodes);
+	WARN_ON(pad >= pipe->desc->total_queues);
 
 	mutex_lock(&pipe->lock);
-	if (!vb2_start_streaming_called(&pipe->nodes[pad].dev_q.vbq)) {
-		int enable = flags & MEDIA_LNK_FL_ENABLED;
-		int node_enabled =
-			pipe->nodes[pad].flags & MEDIA_LNK_FL_ENABLED;
 
-		if (enable && !node_enabled)
-			atomic_inc_return(&pipe->cnt_nodes_not_streaming);
+	if (flags & MEDIA_LNK_FL_ENABLED)
+		pipe->nodes_enabled |= 1 << pad;
+	else
+		pipe->nodes_enabled &= ~(1 << pad);
 
-		if (!enable && node_enabled)
-			atomic_dec_return(&pipe->cnt_nodes_not_streaming);
-	}
-	pipe->nodes[pad].flags &= ~(MEDIA_LNK_FL_ENABLED);
-	pipe->nodes[pad].flags |= MEDIA_LNK_FL_ENABLED & flags;
-	count = atomic_read(&pipe->cnt_nodes_not_streaming);
-	mutex_unlock(&pipe->lock);
+	pipe->nodes[pad].flags &= ~MEDIA_LNK_FL_ENABLED;
+	pipe->nodes[pad].flags |= flags & MEDIA_LNK_FL_ENABLED;
 
 	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s: link setup, flags(0x%x), (%s)%d -->(%s)%d, cnt_nodes_ns(%d)\n",
+		"%s: link setup, flags(0x%x), (%s)%d -->(%s)%d, nodes_enabled(0x%x)\n",
 		pipe->desc->name, flags, local->entity->name, local->index,
-		remote->entity->name, remote->index, count);
+		remote->entity->name, remote->index, pipe->nodes_enabled);
+
+	mutex_unlock(&pipe->lock);
 
 	return 0;
 }
@@ -267,7 +261,7 @@ static int mtk_dip_vb2_buf_prepare(struct vb2_buffer *vb)
 	int i;
 
 	if (vb->vb2_queue->type == V4L2_BUF_TYPE_META_CAPTURE ||
-	    vb->vb2_queue->type == V4L2_BUF_TYPE_META_OUTPUT){
+	    vb->vb2_queue->type == V4L2_BUF_TYPE_META_OUTPUT) {
 		if (vb->planes[0].length < fmt->fmt.meta.buffersize) {
 			dev_dbg(dev,
 				"%s:%s:%s: size error(user:%d, required:%d)\n",
@@ -501,8 +495,18 @@ static int mtk_dip_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 {
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
-	int cnt_node_ns;
 	int ret;
+
+	mutex_lock(&pipe->lock);
+	if (!pipe->nodes_streaming) {
+		ret = media_pipeline_start(&node->vdev.entity, &pipe->pipeline);
+		if (ret < 0) {
+			dev_err(&pipe->dip_dev->pdev->dev,
+				"%s:%s: media_pipeline_start failed(%d)\n",
+				pipe->desc->name, node->desc->name, ret);
+			goto fail_return_bufs;
+		}
+	}
 
 	if (!(node->flags & MEDIA_LNK_FL_ENABLED)) {
 		dev_err(&pipe->dip_dev->pdev->dev,
@@ -510,38 +514,28 @@ static int mtk_dip_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 			pipe->desc->name, node->desc->name);
 
 		ret = -ENOLINK;
-		goto fail_return_bufs;
-	}
-
-	mutex_lock(&pipe->lock);
-	cnt_node_ns = atomic_dec_return(&pipe->cnt_nodes_not_streaming);
-	mutex_unlock(&pipe->lock);
-
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s:%s cnt_nodes_not_streaming(%d)\n",
-		__func__, pipe->desc->name, node->desc->name, cnt_node_ns);
-
-	if (cnt_node_ns)
-		return 0;
-
-	ret = media_pipeline_start(&node->vdev.entity, &pipe->pipeline);
-	if (ret < 0) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"%s:%s: media_pipeline_start failed(%d)\n",
-			pipe->desc->name, node->desc->name, ret);
-
-		goto fail_return_bufs;
-	}
-
-	/* Start streaming of the whole pipeline */
-	ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 1);
-	if (ret < 0) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"%s:%s: sub dev s_stream(1) failed(%d)\n",
-			pipe->desc->name, node->desc->name, ret);
-
 		goto fail_stop_pipeline;
 	}
+
+	pipe->nodes_streaming |= 1 << node->desc->id;
+	if (pipe->nodes_streaming == pipe->nodes_enabled) {
+		/* Start streaming of the whole pipeline */
+		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 1);
+		if (ret < 0) {
+			dev_err(&pipe->dip_dev->pdev->dev,
+				"%s:%s: sub dev s_stream(1) failed(%d)\n",
+				pipe->desc->name, node->desc->name, ret);
+
+			goto fail_stop_pipeline;
+		}
+	}
+
+	dev_dbg(&pipe->dip_dev->pdev->dev,
+		"%s:%s:%s nodes_streaming(0x%x), nodes_enable(0x%x)\n",
+		__func__, pipe->desc->name, node->desc->name,
+		pipe->nodes_streaming, pipe->nodes_enabled);
+
+	mutex_unlock(&pipe->lock);
 
 	return 0;
 
@@ -550,6 +544,7 @@ fail_stop_pipeline:
 
 fail_return_bufs:
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_QUEUED);
+	mutex_unlock(&pipe->lock);
 
 	return ret;
 }
@@ -559,8 +554,8 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
 	int ret;
-	int count;
-	int is_pipe_streamon;
+
+	mutex_lock(&pipe->lock);
 
 	if (WARN_ON(!(node->flags & MEDIA_LNK_FL_ENABLED))) {
 		mutex_lock(&pipe->dip_dev->dip_hw.hw_op_lock);
@@ -568,26 +563,30 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 		mutex_unlock(&pipe->dip_dev->dip_hw.hw_op_lock);
 	}
 
-	mutex_lock(&pipe->lock);
-	count = atomic_inc_return(&pipe->cnt_nodes_not_streaming);
-	is_pipe_streamon = pipe->streaming;
-	mutex_unlock(&pipe->lock);
-
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s:%s cnt_nodes_not_streaming(%d), is_pipe_streamon(%d)\n",
-		__func__, pipe->desc->name, node->desc->name, count,
-		is_pipe_streamon);
-
-	if (count && is_pipe_streamon) {
+	/*
+	 * We can check with pipe->nodes_streaming and pipe->nodes_enabled
+	 * if the legacy user lib removed all dynamic link operations
+	 */
+	if (pipe->streaming) {
 		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 0);
 		if (ret)
 			dev_err(&pipe->dip_dev->pdev->dev,
 				"%s:%s: sub dev s_stream(0) failed(%d)\n",
 				pipe->desc->name, node->desc->name, ret);
-		media_pipeline_stop(&node->vdev.entity);
 	}
 
+	pipe->nodes_streaming &= ~(1 << node->desc->id);
+	if (!pipe->nodes_streaming)
+		media_pipeline_stop(&node->vdev.entity);
+
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_ERROR);
+
+	dev_dbg(&pipe->dip_dev->pdev->dev,
+		"%s:%s:%s nodes_streaming(0x%x), nodes_enable(0x%x)\n",
+		__func__, pipe->desc->name, node->desc->name,
+		pipe->nodes_streaming, pipe->nodes_enabled);
+
+	mutex_unlock(&pipe->lock);
 }
 
 static void mtk_dip_vb2_request_complete(struct vb2_buffer *vb)
@@ -668,7 +667,7 @@ static int mtk_dip_videoc_try_fmt(struct file *file, void *fh,
 		try_fmt.fmt.pix_mp.colorspace = V4L2_COLORSPACE_DEFAULT;
 	}
 
-	mtk_dip_pipe_set_img_fmt(pipe, node, &try_fmt.fmt.pix_mp, dev_fmt);
+	mtk_dip_pipe_try_fmt(pipe, node, &try_fmt.fmt.pix_mp, dev_fmt);
 
 	*f = try_fmt;
 
@@ -1221,7 +1220,7 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 
 	/* Initialize subdev media entity */
 	pipe->subdev_pads = devm_kcalloc(&pipe->dip_dev->pdev->dev,
-					 pipe->num_nodes,
+					 pipe->desc->total_queues,
 					 sizeof(*pipe->subdev_pads),
 					 GFP_KERNEL);
 	if (!pipe->subdev_pads) {
@@ -1231,7 +1230,7 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 		goto err_release_ctrl;
 	}
 	ret = media_entity_pads_init(&pipe->subdev.entity,
-				     pipe->num_nodes,
+				     pipe->desc->total_queues,
 				     pipe->subdev_pads);
 	if (ret) {
 		dev_err(&pipe->dip_dev->pdev->dev,
@@ -1250,7 +1249,7 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 	pipe->subdev.ctrl_handler = NULL;
 	pipe->subdev.internal_ops = &mtk_dip_subdev_internal_ops;
 
-	for (i = 0; i < pipe->num_nodes; i++)
+	for (i = 0; i < pipe->desc->total_queues; i++)
 		pipe->subdev_pads[i].flags =
 			V4L2_TYPE_IS_OUTPUT(pipe->nodes[i].desc->buf_type) ?
 			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
@@ -1279,7 +1278,7 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 	}
 
 	/* Create video nodes and links */
-	for (i = 0; i < pipe->num_nodes; i++) {
+	for (i = 0; i < pipe->desc->total_queues; i++) {
 		ret = mtk_dip_video_device_v4l2_register(pipe,
 							 &pipe->nodes[i]);
 		if (ret)
@@ -1307,7 +1306,7 @@ void mtk_dip_pipe_v4l2_unregister(struct mtk_dip_pipe *pipe)
 {
 	unsigned int i;
 
-	for (i = 0; i < pipe->num_nodes; i++) {
+	for (i = 0; i < pipe->desc->total_queues; i++) {
 		video_unregister_device(&pipe->nodes[i].vdev);
 		vb2_queue_release(&pipe->nodes[i].dev_q.vbq);
 		media_entity_cleanup(&pipe->nodes[i].vdev.entity);
@@ -1450,6 +1449,71 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.mdp_color = MDP_COLOR_NV12,
 		.depth = { 12 },
 		.row_depth = { 8 },
+		.num_planes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR8,
+		.mdp_color = MDP_COLOR_BAYER8_BGGR,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG8,
+		.mdp_color = MDP_COLOR_BAYER8_GBRG,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG8,
+		.mdp_color = MDP_COLOR_BAYER8_GRBG,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB8,
+		.mdp_color = MDP_COLOR_BAYER8_RGGB,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR8F,
+		.mdp_color = MDP_COLOR_FULLG8_BGGR,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG8F,
+		.mdp_color = MDP_COLOR_FULLG8_GBRG,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG8F,
+		.mdp_color = MDP_COLOR_FULLG8_GRBG,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB8F,
+		.mdp_color = MDP_COLOR_FULLG8_RGGB,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 8,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SBGGR10,
@@ -1457,6 +1521,7 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.hw_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGBRG10,
@@ -1464,6 +1529,7 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.hw_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGRBG10,
@@ -1471,6 +1537,7 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.hw_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SRGGB10,
@@ -1478,6 +1545,7 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.hw_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SBGGR10F,
@@ -1485,6 +1553,7 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 15 },
 		.row_depth = { 15 },
 		.num_planes = 1,
+		.hw_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGBRG10F,
@@ -1492,6 +1561,7 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 15 },
 		.row_depth = { 15 },
 		.num_planes = 1,
+		.hw_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGRBG10F,
@@ -1499,6 +1569,7 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 15 },
 		.row_depth = { 15 },
 		.num_planes = 1,
+		.hw_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SRGGB10F,
@@ -1506,11 +1577,136 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 		.depth = { 15 },
 		.row_depth = { 15 },
 		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR12,
+		.mdp_color = MDP_COLOR_BAYER12_BGGR,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG12,
+		.mdp_color = MDP_COLOR_BAYER12_GBRG,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG12,
+		.mdp_color = MDP_COLOR_BAYER12_GRBG,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB12,
+		.mdp_color = MDP_COLOR_BAYER12_RGGB,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR12F,
+		.mdp_color = MDP_COLOR_FULLG12_BGGR,
+		.depth = { 18 },
+		.row_depth = { 18 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG12F,
+		.mdp_color = MDP_COLOR_FULLG12_GBRG,
+		.depth = { 18 },
+		.row_depth = { 18 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG12F,
+		.mdp_color = MDP_COLOR_FULLG12_GRBG,
+		.depth = { 18 },
+		.row_depth = { 18 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB12F,
+		.mdp_color = MDP_COLOR_FULLG12_RGGB,
+		.depth = { 18 },
+		.row_depth = { 18 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR14,
+		.depth = { 14 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG14,
+		.depth = { 14 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG14,
+		.depth = { 14 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB14,
+		.depth = { 14 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.hw_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR14F,
+		.mdp_color = MDP_COLOR_FULLG14_BGGR,
+		.depth = { 21 },
+		.row_depth = { 21 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG14F,
+		.mdp_color = MDP_COLOR_FULLG14_GBRG,
+		.depth = { 21 },
+		.row_depth = { 21 },
+		.num_planes = 1,
+		.hw_align = 8,
+
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG14F,
+		.mdp_color = MDP_COLOR_FULLG14_GRBG,
+		.depth = { 21 },
+		.row_depth = { 21 },
+		.num_planes = 1,
+		.hw_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB14F,
+		.mdp_color = MDP_COLOR_FULLG14_RGGB,
+		.depth = { 21 },
+		.row_depth = { 21 },
+		.num_planes = 1,
+		.hw_align = 8,
 	},
 	{
 		.format	= V4L2_PIX_FMT_YUV420M,
 		.mdp_color	= MDP_COLOR_I420,
-		.colorspace = V4L2_COLORSPACE_BT2020,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
@@ -1518,7 +1714,6 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 	{
 		.format	= V4L2_PIX_FMT_YVU420M,
 		.mdp_color	= MDP_COLOR_YV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
@@ -1526,7 +1721,6 @@ static const struct mtk_dip_dev_format in_fmts[] = {
 	{
 		.format	= V4L2_PIX_FMT_NV12M,
 		.mdp_color	= MDP_COLOR_NV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
@@ -1572,7 +1766,6 @@ static const struct mtk_dip_dev_format mdp_fmts[] = {
 	{
 		.format	= V4L2_PIX_FMT_YUV420M,
 		.mdp_color	= MDP_COLOR_I420,
-		.colorspace = V4L2_COLORSPACE_BT2020,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
@@ -1580,7 +1773,6 @@ static const struct mtk_dip_dev_format mdp_fmts[] = {
 	{
 		.format	= V4L2_PIX_FMT_YVU420M,
 		.mdp_color	= MDP_COLOR_YV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
@@ -1588,7 +1780,6 @@ static const struct mtk_dip_dev_format mdp_fmts[] = {
 	{
 		.format	= V4L2_PIX_FMT_NV12M,
 		.mdp_color	= MDP_COLOR_NV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
@@ -1664,7 +1855,7 @@ static const struct v4l2_frmsizeenum out_frmsizeenum = {
 };
 
 static const struct mtk_dip_video_device_desc
-output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
+queues_setting[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM] = {
 	{
 		.id = MTK_DIP_VIDEO_NODE_ID_RAW_OUT,
 		.name = "Raw Input",
@@ -1731,81 +1922,6 @@ output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
 		.description = "LCEI image source",
 	},
-};
-
-static const struct mtk_dip_video_device_desc
-reprocess_output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_RAW_OUT,
-		.name = "Raw Input",
-		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.smem_alloc = 0,
-		.flags = MEDIA_LNK_FL_ENABLED,
-		.fmts = in_fmts,
-		.num_fmts = ARRAY_SIZE(in_fmts),
-		.default_fmt_idx = 3,
-		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
-		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
-		.dma_port = 0,
-		.frmsizeenum = &in_frmsizeenum,
-		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
-		.description = "Source image to be process",
-
-	},
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_TUNING_OUT,
-		.name = "Tuning",
-		.cap = V4L2_CAP_META_OUTPUT | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
-		.smem_alloc = 1,
-		.flags = 0,
-		.fmts = fw_param_fmts,
-		.num_fmts = 1,
-		.default_fmt_idx = 0,
-		.dma_port = 0,
-		.frmsizeenum = &in_frmsizeenum,
-		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
-		.description = "Tuning data for image enhancement",
-	},
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_VIPI_OUT,
-		.name = "Vipi Input",
-		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.smem_alloc = 0,
-		.flags = MEDIA_LNK_FL_DYNAMIC,
-		.fmts = img3_fmts,
-		.num_fmts = ARRAY_SIZE(img3_fmts),
-		.default_fmt_idx = 1,
-		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
-		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
-		.dma_port = 1,
-		.frmsizeenum = &out_frmsizeenum,
-		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
-		.description = "Vipi image source",
-	},
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_LCEI_OUT,
-		.name = "LCEI Input",
-		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.smem_alloc = 0,
-		.flags = MEDIA_LNK_FL_DYNAMIC,
-		.fmts = lcei_fmts,
-		.num_fmts = ARRAY_SIZE(lcei_fmts),
-		.default_fmt_idx = 0,
-		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
-		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
-		.dma_port = 2,
-		.frmsizeenum = &out_frmsizeenum,
-		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
-		.description = "LCEI image source",
-	},
-};
-
-static const struct mtk_dip_video_device_desc
-capture_queues_setting[MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM] = {
 	{
 		.id = MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE,
 		.name = "MDP0",
@@ -1876,6 +1992,149 @@ capture_queues_setting[MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM] = {
 		.description = "Output quality enhanced image",
 
 	},
+
+};
+
+static const struct mtk_dip_video_device_desc
+reprocess_queues_setting[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM] = {
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_RAW_OUT,
+		.name = "Raw Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_ENABLED,
+		.fmts = in_fmts,
+		.num_fmts = ARRAY_SIZE(in_fmts),
+		.default_fmt_idx = 3,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.dma_port = 0,
+		.frmsizeenum = &in_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.description = "Source image to be process",
+
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_TUNING_OUT,
+		.name = "Tuning",
+		.cap = V4L2_CAP_META_OUTPUT | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
+		.smem_alloc = 1,
+		.flags = 0,
+		.fmts = fw_param_fmts,
+		.num_fmts = 1,
+		.default_fmt_idx = 0,
+		.dma_port = 0,
+		.frmsizeenum = &in_frmsizeenum,
+		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
+		.description = "Tuning data for image enhancement",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_VIPI_OUT,
+		.name = "Vipi Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.dma_port = 1,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.description = "Vipi image source",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_LCEI_OUT,
+		.name = "LCEI Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = lcei_fmts,
+		.num_fmts = ARRAY_SIZE(lcei_fmts),
+		.default_fmt_idx = 0,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.dma_port = 2,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.description = "LCEI image source",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE,
+		.name = "MDP0",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.dma_port = 0,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.description = "Output quality enhanced image",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE,
+		.name = "MDP1",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.dma_port = 0,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.description = "Output quality enhanced image",
+
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE,
+		.name = "IMG2",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = img2_fmts,
+		.num_fmts = ARRAY_SIZE(img2_fmts),
+		.default_fmt_idx = 0,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.dma_port = 1,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.description = "Output quality enhanced image",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE,
+		.name = "IMG3",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.dma_port = 2,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.description = "Output quality enhanced image",
+
+	},
+
 };
 
 static const struct mtk_dip_pipe_desc
@@ -1883,29 +2142,21 @@ pipe_settings[MTK_DIP_PIPE_ID_TOTAL_NUM] = {
 	{
 		.name = MTK_DIP_DEV_DIP_PREVIEW_NAME,
 		.id = MTK_DIP_PIPE_ID_PREVIEW,
-		.master = MTK_DIP_VIDEO_NODE_ID_NO_MASTER,
-		.output_queue_descs = output_queues_setting,
-		.total_output_queues = MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM,
-		.capture_queue_descs = capture_queues_setting,
-		.total_capture_queues = MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM,
+		.queue_descs = queues_setting,
+		.total_queues = ARRAY_SIZE(queues_setting),
 	},
 	{
 		.name = MTK_DIP_DEV_DIP_CAPTURE_NAME,
 		.id = MTK_DIP_PIPE_ID_CAPTURE,
-		.master = MTK_DIP_VIDEO_NODE_ID_NO_MASTER,
-		.output_queue_descs = output_queues_setting,
-		.total_output_queues = MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM,
-		.capture_queue_descs = capture_queues_setting,
-		.total_capture_queues = MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM,
+		.queue_descs = queues_setting,
+		.total_queues = ARRAY_SIZE(queues_setting),
+
 	},
 	{
 		.name = MTK_DIP_DEV_DIP_REPROCESS_NAME,
 		.id = MTK_DIP_PIPE_ID_REPROCESS,
-		.master = MTK_DIP_VIDEO_NODE_ID_NO_MASTER,
-		.output_queue_descs = reprocess_output_queues_setting,
-		.total_output_queues = MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM,
-		.capture_queue_descs = capture_queues_setting,
-		.total_capture_queues = MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM,
+		.queue_descs = reprocess_queues_setting,
+		.total_queues = ARRAY_SIZE(reprocess_queues_setting),
 	},
 };
 
@@ -2040,10 +2291,9 @@ static int mtk_dip_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	atomic_set(&dip_hw->dip_stream_cnt, 0);
-	atomic_set(&dip_hw->dip_enque_cnt, 0);
+	dip_hw->dip_stream_cnt = 0;
+	atomic_set(&dip_hw->dip_enqueue_cnt, 0);
 	atomic_set(&dip_hw->num_composing, 0);
-	atomic_set(&dip_hw->num_running, 0);
 	mutex_init(&dip_hw->hw_op_lock);
 	/* Limited by the co-processor side's stack size */
 	sema_init(&dip_hw->sem, DIP_COMPOSING_MAX_NUM);
@@ -2112,17 +2362,6 @@ static int __maybe_unused mtk_dip_pm_resume(struct device *dev)
 	return ret;
 }
 
-static int mtk_dip_get_scp_job_num(struct mtk_dip_dev *dip_dev)
-{
-	int num;
-
-	mutex_lock(&dip_dev->dip_hw.hw_op_lock);
-	num = atomic_read(&dip_dev->dip_hw.num_composing);
-	mutex_unlock(&dip_dev->dip_hw.hw_op_lock);
-
-	return num;
-}
-
 static int __maybe_unused mtk_dip_suspend(struct device *dev)
 {
 	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
@@ -2134,9 +2373,10 @@ static int __maybe_unused mtk_dip_suspend(struct device *dev)
 		return 0;
 	}
 
-	ret = wait_event_timeout(dip_dev->dip_hw.flushing_hw_wq,
-				 !(num = mtk_dip_get_scp_job_num(dip_dev)),
-				 msecs_to_jiffies(200));
+	ret = wait_event_timeout
+		(dip_dev->dip_hw.flushing_waitq,
+		 !(num = atomic_read(&dip_dev->dip_hw.num_composing)),
+		 msecs_to_jiffies(1000 / 30 * DIP_COMPOSING_MAX_NUM * 3));
 	if (!ret && num) {
 		dev_err(dev, "%s: flushing SCP job timeout, num(%d)\n",
 			__func__, num);

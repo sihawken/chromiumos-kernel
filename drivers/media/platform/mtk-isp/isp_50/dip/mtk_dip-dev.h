@@ -29,18 +29,11 @@
 #define MTK_DIP_VIDEO_NODE_ID_TUNING_OUT		1
 #define MTK_DIP_VIDEO_NODE_ID_VIPI_OUT			2
 #define MTK_DIP_VIDEO_NODE_ID_LCEI_OUT			3
-#define MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM		4
-
 #define MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE		4
 #define MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE		5
 #define MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE		6
 #define MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE		7
-#define MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM		4
-#define MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM \
-	(MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM + \
-	MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM)
-
-#define MTK_DIP_VIDEO_NODE_ID_NO_MASTER			-1
+#define MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM 8
 
 #define MTK_DIP_OUTPUT_MIN_WIDTH		2U
 #define MTK_DIP_OUTPUT_MIN_HEIGHT		2U
@@ -73,15 +66,12 @@ enum mtk_dip_pixel_mode {
 struct mtk_dip_dev_format {
 	u32 format;
 	u32 mdp_color;
-	u32 colorspace;
 	u8 depth[VIDEO_MAX_PLANES];
 	u8 row_depth[VIDEO_MAX_PLANES];
 	u8 num_planes;
-	u8 walign;
-	u8 halign;
-	u8 salign;
 	u32 flags;
 	u32 buffer_size;
+	u8 hw_align;
 };
 
 struct mtk_dip_pipe_job_info {
@@ -117,12 +107,9 @@ struct mtk_dip_dev_buffer {
 
 struct mtk_dip_pipe_desc {
 	char *name;
-	int master;
 	int id;
-	const struct mtk_dip_video_device_desc *output_queue_descs;
-	int total_output_queues;
-	const struct mtk_dip_video_device_desc *capture_queue_descs;
-	int total_capture_queues;
+	const struct mtk_dip_video_device_desc *queue_descs;
+	int total_queues;
 };
 
 struct mtk_dip_video_device_desc {
@@ -159,7 +146,6 @@ struct mtk_dip_video_device {
 	struct v4l2_ctrl_handler ctrl_handler;
 	u32 flags;
 	const struct mtk_dip_video_device_desc *desc;
-	atomic_t sequence;
 	struct list_head buf_list;
 	struct v4l2_rect crop;
 	struct v4l2_rect compose;
@@ -171,8 +157,8 @@ struct mtk_dip_video_device {
 struct mtk_dip_pipe {
 	struct mtk_dip_dev *dip_dev;
 	struct mtk_dip_video_device nodes[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM];
-	int num_nodes;
-	atomic_t cnt_nodes_not_streaming;
+	unsigned int nodes_streaming;
+	unsigned int nodes_enabled;
 	int streaming;
 	struct media_pad *subdev_pads;
 	struct media_pipeline pipeline;
@@ -242,22 +228,23 @@ struct mtk_dip_pipe_job_info *
 mtk_dip_pipe_get_running_job_info(struct mtk_dip_pipe *pipe,
 				  int pipe_job_id);
 
+void mtk_dip_pipe_remove_job_info(struct mtk_dip_request *req);
+
 int mtk_dip_pipe_next_job_id(struct mtk_dip_pipe *pipe);
 
 void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
 			    struct mtk_dip_pipe_job_info *pipe_job_info);
 
-int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *pipe,
-			    unsigned int pipe_job_info_id,
-			    enum vb2_buffer_state state);
+void mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
+			     enum vb2_buffer_state vbf_state);
 
 const struct mtk_dip_dev_format *
 mtk_dip_pipe_find_fmt(struct mtk_dip_pipe *pipe,
 		      struct mtk_dip_video_device *node,
 		      u32 format);
 
-void mtk_dip_pipe_set_img_fmt(struct mtk_dip_pipe *pipe,
-			      struct mtk_dip_video_device *node,
+void mtk_dip_pipe_try_fmt(struct mtk_dip_pipe *pipe,
+			  struct mtk_dip_video_device *node,
 			      struct v4l2_pix_format_mplane *mfmt_to_fill,
 			      const struct mtk_dip_dev_format *dev_fmt);
 
