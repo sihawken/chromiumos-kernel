@@ -19,28 +19,20 @@
 #include <media/v4l2-event.h>
 #include "mtk_dip-dev.h"
 #include "mtk_dip-hw.h"
-#include "mtk-mdp3-regs.h"
+#include "mtk-mdp3-cmdq.h"
 
 static int mtk_dip_subdev_open(struct v4l2_subdev *sd,
 			       struct v4l2_subdev_fh *fh)
 {
+	int i;
 	struct mtk_dip_pipe *pipe = mtk_dip_subdev_to_pipe(sd);
 
-	dev_dbg(&pipe->dip_dev->pdev->dev, "%s:%s: pipe(%d) open\n",
-		__func__, pipe->desc->name, pipe->desc->id);
-
-	pipe->fh = fh;
-
-	return 0;
-}
-
-static int mtk_dip_subdev_close(struct v4l2_subdev *sd,
-				struct v4l2_subdev_fh *fh)
-{
-	struct mtk_dip_pipe *pipe = mtk_dip_subdev_to_pipe(sd);
-
-	dev_dbg(&pipe->dip_dev->pdev->dev, "%s:%s: pipe(%d) close\n",
-		__func__, pipe->desc->name, pipe->desc->id);
+	for (i = 0; i < pipe->desc->total_queues; i++) {
+		*v4l2_subdev_get_try_format(&pipe->subdev, fh->pad, i) =
+			pipe->nodes[i].pad_fmt;
+		*v4l2_subdev_get_try_crop(&pipe->subdev, fh->pad, i) =
+			pipe->nodes[i].crop;
+	}
 
 	return 0;
 }
@@ -53,20 +45,16 @@ static int mtk_dip_subdev_s_stream(struct v4l2_subdev *sd,
 
 	if (enable) {
 		ret = mtk_dip_hw_streamon(pipe);
-		if (ret) {
-			dev_err(&pipe->dip_dev->pdev->dev,
+		if (ret)
+			dev_err(pipe->dip_dev->dev,
 				"%s:%s: pipe(%d) streamon failed\n",
 				__func__, pipe->desc->name, pipe->desc->id);
-		}
-
-		return ret;
-	}
-
-	ret = mtk_dip_hw_streamoff(pipe);
-	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"%s:%s: pipe(%d) streamon off with errors\n",
-			__func__, pipe->desc->name, pipe->desc->id);
+	} else {
+		ret = mtk_dip_hw_streamoff(pipe);
+		if (ret)
+			dev_err(pipe->dip_dev->dev,
+				"%s:%s: pipe(%d) streamon off with errors\n",
+				__func__, pipe->desc->name, pipe->desc->id);
 	}
 
 	return ret;
@@ -78,8 +66,10 @@ static int mtk_dip_subdev_get_fmt(struct v4l2_subdev *sd,
 {
 	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
 	struct v4l2_mbus_framefmt *mf;
-
 	u32 pad = fmt->pad;
+
+	if (pad == MTK_DIP_VIDEO_NODE_ID_TUNING_OUT)
+		return -EINVAL;
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
 		fmt->format = dip_pipe->nodes[pad].pad_fmt;
@@ -87,11 +77,6 @@ static int mtk_dip_subdev_get_fmt(struct v4l2_subdev *sd,
 		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
 		fmt->format = *mf;
 	}
-
-	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"get(try:%d) node:%s(pad:%d)fmt: %dx%d",
-		fmt->which, dip_pipe->nodes[pad].desc->name, pad,
-		fmt->format.width, fmt->format.height);
 
 	return 0;
 }
@@ -103,10 +88,10 @@ static int mtk_dip_subdev_set_fmt(struct v4l2_subdev *sd,
 	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
 	struct v4l2_mbus_framefmt *mf;
 	u32 pad = fmt->pad;
+	struct mtk_dip_video_device *node = &dip_pipe->nodes[pad];
 
-	dev_dbg(&dip_pipe->dip_dev->pdev->dev, "set(try:%d) node:%s(pad:%d)fmt: %dx%d",
-		fmt->which, dip_pipe->nodes[pad].desc->name, pad,
-		fmt->format.width, fmt->format.height);
+	if (pad == MTK_DIP_VIDEO_NODE_ID_TUNING_OUT)
+		return -EINVAL;
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
 		mf = v4l2_subdev_get_try_format(sd, cfg, pad);
@@ -114,23 +99,14 @@ static int mtk_dip_subdev_set_fmt(struct v4l2_subdev *sd,
 		mf = &dip_pipe->nodes[pad].pad_fmt;
 
 	fmt->format.code = mf->code;
-
-	/* Clamp the w and h based on the hardware capabilities */
-	if (dip_pipe->subdev_pads[pad].flags & MEDIA_PAD_FL_SOURCE) {
-		fmt->format.width = clamp(fmt->format.width,
-					  MTK_DIP_CAPTURE_MIN_WIDTH,
-					  MTK_DIP_CAPTURE_MAX_WIDTH);
-		fmt->format.height = clamp(fmt->format.height,
-					   MTK_DIP_CAPTURE_MIN_HEIGHT,
-					   MTK_DIP_CAPTURE_MAX_HEIGHT);
-	} else {
-		fmt->format.width = clamp(fmt->format.width,
-					  MTK_DIP_OUTPUT_MIN_WIDTH,
-					  MTK_DIP_OUTPUT_MAX_WIDTH);
-		fmt->format.height = clamp(fmt->format.height,
-					   MTK_DIP_OUTPUT_MIN_WIDTH,
-					   MTK_DIP_OUTPUT_MAX_WIDTH);
-	}
+	fmt->format.width =
+		clamp_val(fmt->format.width,
+			  node->desc->frmsizeenum->stepwise.min_width,
+			  node->desc->frmsizeenum->stepwise.max_width);
+	fmt->format.height =
+		clamp_val(fmt->format.height,
+			  node->desc->frmsizeenum->stepwise.min_height,
+			  node->desc->frmsizeenum->stepwise.max_height);
 
 	*mf = fmt->format;
 
@@ -144,14 +120,9 @@ static int mtk_dip_subdev_get_selection(struct v4l2_subdev *sd,
 	struct v4l2_rect *try_sel, *r;
 	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
 
-	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"get subdev %s sel which %d target 0x%4x rect [%dx%d]",
-		dip_pipe->desc->name, sel->which, sel->target,
-		sel->r.width, sel->r.height);
-
 	if (sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE &&
 	    sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE) {
-		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		dev_dbg(dip_pipe->dip_dev->dev,
 			"g_select failed(%s:%d):not support\n",
 			dip_pipe->nodes[sel->pad].desc->name, sel->pad);
 		return -EINVAL;
@@ -163,7 +134,7 @@ static int mtk_dip_subdev_get_selection(struct v4l2_subdev *sd,
 		r = &dip_pipe->nodes[sel->pad].crop;  /* effective resolution */
 		break;
 	default:
-		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		dev_dbg(dip_pipe->dip_dev->dev,
 			"s_select failed(%s:%d):target(%d) not support\n",
 			dip_pipe->nodes[sel->pad].desc->name, sel->pad,
 			sel->target);
@@ -185,14 +156,9 @@ static int mtk_dip_subdev_set_selection(struct v4l2_subdev *sd,
 	struct v4l2_rect *rect, *try_sel;
 	struct mtk_dip_pipe *dip_pipe = mtk_dip_subdev_to_pipe(sd);
 
-	dev_dbg(&dip_pipe->dip_dev->pdev->dev,
-		"set subdev %s sel which %d target 0x%4x rect [%dx%d]",
-		dip_pipe->desc->name, sel->which, sel->target,
-		sel->r.width, sel->r.height);
-
 	if (sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE &&
 	    sel->pad != MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE) {
-		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		dev_dbg(dip_pipe->dip_dev->dev,
 			"g_select failed(%s:%d):not support\n",
 			dip_pipe->nodes[sel->pad].desc->name, sel->pad);
 		return -EINVAL;
@@ -204,7 +170,7 @@ static int mtk_dip_subdev_set_selection(struct v4l2_subdev *sd,
 		rect = &dip_pipe->nodes[sel->pad].crop;
 		break;
 	default:
-		dev_dbg(&dip_pipe->dip_dev->pdev->dev,
+		dev_dbg(dip_pipe->dip_dev->dev,
 			"s_select failed(%s:%d):target(%d) not support\n",
 			dip_pipe->nodes[sel->pad].desc->name, sel->pad,
 			sel->target);
@@ -227,57 +193,60 @@ static int mtk_dip_link_setup(struct media_entity *entity,
 	struct mtk_dip_pipe *pipe =
 		container_of(entity, struct mtk_dip_pipe, subdev.entity);
 	u32 pad = local->index;
-	int count;
 
 	WARN_ON(entity->obj_type != MEDIA_ENTITY_TYPE_V4L2_SUBDEV);
-	WARN_ON(pad >= pipe->num_nodes);
+	WARN_ON(pad >= pipe->desc->total_queues);
 
 	mutex_lock(&pipe->lock);
-	if (!vb2_start_streaming_called(&pipe->nodes[pad].dev_q.vbq)) {
-		int enable = flags & MEDIA_LNK_FL_ENABLED;
-		int node_enabled =
-			pipe->nodes[pad].flags & MEDIA_LNK_FL_ENABLED;
 
-		if (enable && !node_enabled)
-			atomic_inc_return(&pipe->cnt_nodes_not_streaming);
+	if (flags & MEDIA_LNK_FL_ENABLED)
+		pipe->nodes_enabled |= 1 << pad;
+	else
+		pipe->nodes_enabled &= ~(1 << pad);
 
-		if (!enable && node_enabled)
-			atomic_dec_return(&pipe->cnt_nodes_not_streaming);
-	}
-	pipe->nodes[pad].flags &= ~(MEDIA_LNK_FL_ENABLED);
-	pipe->nodes[pad].flags |= MEDIA_LNK_FL_ENABLED & flags;
-	count = atomic_read(&pipe->cnt_nodes_not_streaming);
+	pipe->nodes[pad].flags &= ~MEDIA_LNK_FL_ENABLED;
+	pipe->nodes[pad].flags |= flags & MEDIA_LNK_FL_ENABLED;
+
 	mutex_unlock(&pipe->lock);
-
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s: link setup, flags(0x%x), (%s)%d -->(%s)%d, cnt_nodes_ns(%d)\n",
-		pipe->desc->name, flags, local->entity->name, local->index,
-		remote->entity->name, remote->index, count);
 
 	return 0;
 }
 
-static int mtk_dip_vb2_buf_prepare(struct vb2_buffer *vb)
+static int mtk_dip_vb2_meta_buf_prepare(struct vb2_buffer *vb)
 {
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vb->vb2_queue);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vb->vb2_queue);
-	struct device *dev = &pipe->dip_dev->pdev->dev;
+	struct device *dev = pipe->dip_dev->dev;
+	const struct v4l2_format *fmt = &node->vdev_fmt;
+
+	if (vb->planes[0].length < fmt->fmt.meta.buffersize) {
+		dev_dbg(dev,
+			"%s:%s:%s: size error(user:%d, required:%d)\n",
+			__func__, pipe->desc->name, node->desc->name,
+			vb->planes[0].length, fmt->fmt.meta.buffersize);
+		return -EINVAL;
+	}
+
+	if (vb->planes[0].bytesused != fmt->fmt.meta.buffersize) {
+		dev_err(dev,
+			"%s:%s:%s: bytesused(%d) must be %d\n",
+			__func__, pipe->desc->name, node->desc->name,
+			vb->planes[0].bytesused,
+			fmt->fmt.meta.buffersize);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int mtk_dip_vb2_video_buf_prepare(struct vb2_buffer *vb)
+{
+	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vb->vb2_queue);
+	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vb->vb2_queue);
+	struct device *dev = pipe->dip_dev->dev;
 	const struct v4l2_format *fmt = &node->vdev_fmt;
 	unsigned int size;
 	int i;
-
-	if (vb->vb2_queue->type == V4L2_BUF_TYPE_META_CAPTURE ||
-	    vb->vb2_queue->type == V4L2_BUF_TYPE_META_OUTPUT){
-		if (vb->planes[0].length < fmt->fmt.meta.buffersize) {
-			dev_dbg(dev,
-				"%s:%s:%s: size error(user:%d, required:%d)\n",
-				__func__, pipe->desc->name, node->desc->name,
-				vb->planes[0].length, fmt->fmt.meta.buffersize);
-			return -EINVAL;
-		} else {
-			return 0;
-		}
-	}
 
 	for (i = 0; i < vb->num_planes; i++) {
 		size = fmt->fmt.pix_mp.plane_fmt[i].sizeimage;
@@ -306,99 +275,62 @@ static int mtk_dip_vb2_buf_out_validate(struct vb2_buffer *vb)
 	return 0;
 }
 
-static int mtk_dip_vb2_queue_buf_init(struct vb2_buffer *vb)
+static int mtk_dip_vb2_meta_buf_init(struct vb2_buffer *vb)
 {
-	struct vb2_v4l2_buffer *b = to_vb2_v4l2_buffer(vb);
 	struct mtk_dip_dev_buffer *dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vb->vb2_queue);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vb->vb2_queue);
-	int i;
+	phys_addr_t buf_paddr;
 
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s:%s: buf type(%d), idx(%d), mem(%d)\n",
-		__func__, pipe->desc->name, node->desc->name, b->vb2_buf.type,
-		b->vb2_buf.index, b->vb2_buf.memory);
-
-	for (i = 0; i < vb->num_planes; i++) {
-		if (node->desc->smem_alloc) {
-			void *cpu_addr;
-			phys_addr_t buf_paddr;
-
-			dev_buf->scp_daddr[i] =
-				vb2_dma_contig_plane_dma_addr(vb, i);
-			cpu_addr = vb2_plane_vaddr(vb, i);
-			if (!cpu_addr) {
-				dev_err(&pipe->dip_dev->pdev->dev,
-					"%s:%s: vb2_plane_vaddr NULL: s_daddr(%pad)\n",
-					pipe->desc->name, node->desc->name,
-					&dev_buf->scp_daddr[i]);
-				return -EINVAL;
-			}
-
-			/*
-			 * We got the incorrect physical address mapped when
-			 * using dma_map_single() so I used dma_map_page_attrs()
-			 * directly to workaround here. Please see the detail in
-			 * mtk_dip-sys.c
-			 */
-			buf_paddr = dev_buf->scp_daddr[i];
-			dev_buf->isp_daddr[i] =
-				dma_map_page_attrs(&pipe->dip_dev->pdev->dev,
-						   phys_to_page(buf_paddr),
-						   0, vb->planes[i].length,
-						   DMA_BIDIRECTIONAL,
-						   DMA_ATTR_SKIP_CPU_SYNC);
-			if (dma_mapping_error(&pipe->dip_dev->pdev->dev,
-					      dev_buf->isp_daddr[i])) {
-				dev_err(&pipe->dip_dev->pdev->dev,
-					"%s:%s: failed to map buffer: s_daddr(%pad)\n",
-					pipe->desc->name, node->desc->name,
-					&dev_buf->scp_daddr[i]);
-				return -EINVAL;
-			}
-		} else {
-			dev_buf->scp_daddr[i] = 0;
-			dev_buf->isp_daddr[i] =
-				vb2_dma_contig_plane_dma_addr(vb, i);
-		}
-
-		dev_dbg(&pipe->dip_dev->pdev->dev,
-			"%s:%s: buf type(%d), idx(%d), mem(%d), p(%d) i_daddr(%pad), s_daddr(%pad)\n",
-			pipe->desc->name, node->desc->name, b->vb2_buf.type,
-			b->vb2_buf.index, b->vb2_buf.memory, i,
-			&dev_buf->isp_daddr[i], &dev_buf->scp_daddr[i]);
+	dev_buf->scp_daddr[0] = vb2_dma_contig_plane_dma_addr(vb, 0);
+	buf_paddr = dev_buf->scp_daddr[0];
+	dev_buf->isp_daddr[0] =	dma_map_resource(pipe->dip_dev->dev,
+						 buf_paddr,
+						 vb->planes[0].length,
+						 DMA_BIDIRECTIONAL,
+						 DMA_ATTR_SKIP_CPU_SYNC);
+	if (dma_mapping_error(pipe->dip_dev->dev,
+			      dev_buf->isp_daddr[0])) {
+		dev_err(pipe->dip_dev->dev,
+			"%s:%s: failed to map buffer: s_daddr(%pad)\n",
+			pipe->desc->name, node->desc->name,
+			&dev_buf->scp_daddr[0]);
+		return -EINVAL;
 	}
 
 	return 0;
 }
 
-static void mtk_dip_vb2_queue_buf_cleanup(struct vb2_buffer *vb)
+static int mtk_dip_vb2_video_buf_init(struct vb2_buffer *vb)
+{
+	struct mtk_dip_dev_buffer *dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
+	int i;
+
+	for (i = 0; i < vb->num_planes; i++) {
+		dev_buf->scp_daddr[i] = 0;
+		dev_buf->isp_daddr[i] =	vb2_dma_contig_plane_dma_addr(vb, i);
+	}
+
+	return 0;
+}
+
+static void mtk_dip_vb2_queue_meta_buf_cleanup(struct vb2_buffer *vb)
 {
 	struct mtk_dip_dev_buffer *dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vb->vb2_queue);
-	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vb->vb2_queue);
-	int i;
 
-	if (!node->desc->smem_alloc)
-		return;
-
-	for (i = 0; i < vb->num_planes; i++) {
-		if (node->desc->smem_alloc)
-			dma_unmap_page_attrs(&pipe->dip_dev->pdev->dev,
-					     dev_buf->isp_daddr[i],
-					     vb->planes[i].length,
-					     DMA_BIDIRECTIONAL,
-					     DMA_ATTR_SKIP_CPU_SYNC);
-	}
+	dma_unmap_resource(pipe->dip_dev->dev, dev_buf->isp_daddr[0],
+			   vb->planes[0].length, DMA_BIDIRECTIONAL,
+			   DMA_ATTR_SKIP_CPU_SYNC);
 }
 
 static void mtk_dip_vb2_buf_queue(struct vb2_buffer *vb)
 {
-	struct vb2_v4l2_buffer *b = to_vb2_v4l2_buffer(vb);
 	struct mtk_dip_dev_buffer *dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
-	struct mtk_dip_request *req = (struct mtk_dip_request *)vb->request;
+	struct mtk_dip_request *req = mtk_dip_media_req_to_dip_req(vb->request);
 	struct mtk_dip_video_device *node =
 		mtk_dip_vbq_to_node(vb->vb2_queue);
+	struct mtk_dip_dev *dip_dev = dip_dev;
 	int buf_count;
 
 	dev_buf->fmt = node->vdev_fmt;
@@ -407,12 +339,6 @@ static void mtk_dip_vb2_buf_queue(struct vb2_buffer *vb)
 	dev_buf->rotation = node->rotation;
 	dev_buf->crop.c = node->crop;
 	dev_buf->compose = node->compose;
-
-	dev_dbg(&req->dip_pipe->dip_dev->pdev->dev,
-		"%s:%s: buf type(%d), idx(%d), mem(%d), i_daddr(%pad), s_daddr(%pad)\n",
-		req->dip_pipe->desc->name, node->desc->name, b->vb2_buf.type,
-		b->vb2_buf.index, b->vb2_buf.memory, &dev_buf->isp_daddr,
-		&dev_buf->scp_daddr);
 
 	spin_lock(&node->buf_list_lock);
 	list_add_tail(&dev_buf->list, &node->buf_list);
@@ -424,59 +350,56 @@ static void mtk_dip_vb2_buf_queue(struct vb2_buffer *vb)
 		mtk_dip_pipe_try_enqueue(req->dip_pipe);
 		mutex_unlock(&req->dip_pipe->lock);
 	}
-
-	dev_dbg(&req->dip_pipe->dip_dev->pdev->dev,
-		"%s:%s:%s:%s:buf_count(%d)\n",
-		__func__, req->dip_pipe->desc->name, node->desc->name,
-		req->req.debug_str, buf_count);
 }
 
-static int mtk_dip_vb2_queue_setup(struct vb2_queue *vq,
-				   unsigned int *num_buffers,
-				   unsigned int *num_planes,
-				   unsigned int sizes[],
-				   struct device *alloc_devs[])
+static int mtk_dip_vb2_meta_queue_setup(struct vb2_queue *vq,
+					unsigned int *num_buffers,
+					unsigned int *num_planes,
+					unsigned int sizes[],
+					struct device *alloc_devs[])
 {
-	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
 	const struct v4l2_format *fmt = &node->vdev_fmt;
 	unsigned int size;
-	int i;
 
 	if (!*num_planes) {
 		*num_planes = 1;
 		sizes[0] = fmt->fmt.pix_mp.plane_fmt[0].sizeimage;
 	}
 
-	if (node->desc->id == MTK_DIP_VIDEO_NODE_ID_TUNING_OUT) {
-		vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
-		size = fmt->fmt.meta.buffersize;
-		*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
-		sizes[0] = size;
+	vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
+	size = fmt->fmt.meta.buffersize;
+	*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
+	sizes[0] = size;
 
-		dev_dbg(&pipe->dip_dev->pdev->dev,
-			"%s:%s:%s: n_p(%d), n_b(%d), s[%d](%u)\n",
-			__func__, pipe->desc->name, node->desc->name,
-			*num_planes, *num_buffers, 0, sizes[0]);
+	return 0;
+}
 
-	} else {
-		for (i = 0; i < *num_planes; i++) {
-			if (sizes[i] < fmt->fmt.pix_mp.plane_fmt[i].sizeimage) {
-				dev_dbg(&pipe->dip_dev->pdev->dev,
-					"%s:%s:%s: invalid buf: %u < %u\n",
-					__func__, pipe->desc->name,
-					node->desc->name, sizes[0], size);
-					return -EINVAL;
-			}
+static int mtk_dip_vb2_video_queue_setup(struct vb2_queue *vq,
+					 unsigned int *num_buffers,
+					 unsigned int *num_planes,
+					 unsigned int sizes[],
+					 struct device *alloc_devs[])
+{
+	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
+	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
+	const struct v4l2_format *fmt = &node->vdev_fmt;
+	int i;
+
+	if (!*num_planes)
+		*num_planes = 1;
+
+	for (i = 0; i < *num_planes; i++) {
+		if (sizes[i] < fmt->fmt.pix_mp.plane_fmt[i].sizeimage) {
+			dev_dbg(pipe->dip_dev->dev,
+				"%s:%s:%s: invalid buf: %u < %u\n",
+				__func__, pipe->desc->name,
+				node->desc->name, sizes[i],
+				fmt->fmt.pix_mp.plane_fmt[i].sizeimage);
 			sizes[i] = fmt->fmt.pix_mp.plane_fmt[i].sizeimage;
-			*num_buffers = clamp_val(*num_buffers, 1,
-						 VB2_MAX_FRAME);
-
-			dev_dbg(&pipe->dip_dev->pdev->dev,
-				"%s:%s:%s: n_p(%d), n_b(%d), s[%d](%u)\n",
-				__func__, pipe->desc->name, node->desc->name,
-				*num_planes, *num_buffers, i, sizes[i]);
 		}
+
+		*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
 	}
 
 	return 0;
@@ -491,8 +414,7 @@ static void mtk_dip_return_all_buffers(struct mtk_dip_pipe *pipe,
 	spin_lock(&node->buf_list_lock);
 	list_for_each_entry_safe(b, b0, &node->buf_list, list) {
 		list_del(&b->list);
-		if (b->vbb.vb2_buf.state == VB2_BUF_STATE_ACTIVE)
-			vb2_buffer_done(&b->vbb.vb2_buf, state);
+		vb2_buffer_done(&b->vbb.vb2_buf, state);
 	}
 	spin_unlock(&node->buf_list_lock);
 }
@@ -501,47 +423,42 @@ static int mtk_dip_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 {
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
-	int cnt_node_ns;
 	int ret;
 
+	mutex_lock(&pipe->lock);
+	if (!pipe->nodes_streaming) {
+		ret = media_pipeline_start(&node->vdev.entity, &pipe->pipeline);
+		if (ret < 0) {
+			dev_err(pipe->dip_dev->dev,
+				"%s:%s: media_pipeline_start failed(%d)\n",
+				pipe->desc->name, node->desc->name, ret);
+			goto fail_return_bufs;
+		}
+	}
+
 	if (!(node->flags & MEDIA_LNK_FL_ENABLED)) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"%s:%s: stream on failed, node is not enabled\n",
 			pipe->desc->name, node->desc->name);
 
 		ret = -ENOLINK;
-		goto fail_return_bufs;
-	}
-
-	mutex_lock(&pipe->lock);
-	cnt_node_ns = atomic_dec_return(&pipe->cnt_nodes_not_streaming);
-	mutex_unlock(&pipe->lock);
-
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s:%s cnt_nodes_not_streaming(%d)\n",
-		__func__, pipe->desc->name, node->desc->name, cnt_node_ns);
-
-	if (cnt_node_ns)
-		return 0;
-
-	ret = media_pipeline_start(&node->vdev.entity, &pipe->pipeline);
-	if (ret < 0) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"%s:%s: media_pipeline_start failed(%d)\n",
-			pipe->desc->name, node->desc->name, ret);
-
-		goto fail_return_bufs;
-	}
-
-	/* Start streaming of the whole pipeline */
-	ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 1);
-	if (ret < 0) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"%s:%s: sub dev s_stream(1) failed(%d)\n",
-			pipe->desc->name, node->desc->name, ret);
-
 		goto fail_stop_pipeline;
 	}
+
+	pipe->nodes_streaming |= 1 << node->desc->id;
+	if (pipe->nodes_streaming == pipe->nodes_enabled) {
+		/* Start streaming of the whole pipeline */
+		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 1);
+		if (ret < 0) {
+			dev_err(pipe->dip_dev->dev,
+				"%s:%s: sub dev s_stream(1) failed(%d)\n",
+				pipe->desc->name, node->desc->name, ret);
+
+			goto fail_stop_pipeline;
+		}
+	}
+
+	mutex_unlock(&pipe->lock);
 
 	return 0;
 
@@ -550,6 +467,7 @@ fail_stop_pipeline:
 
 fail_return_bufs:
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_QUEUED);
+	mutex_unlock(&pipe->lock);
 
 	return ret;
 }
@@ -559,35 +477,28 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
 	int ret;
-	int count;
-	int is_pipe_streamon;
-
-	if (WARN_ON(!(node->flags & MEDIA_LNK_FL_ENABLED))) {
-		mutex_lock(&pipe->dip_dev->dip_hw.hw_op_lock);
-		pipe->dip_dev->dip_hw.abnormal_stop = true;
-		mutex_unlock(&pipe->dip_dev->dip_hw.hw_op_lock);
-	}
 
 	mutex_lock(&pipe->lock);
-	count = atomic_inc_return(&pipe->cnt_nodes_not_streaming);
-	is_pipe_streamon = pipe->streaming;
-	mutex_unlock(&pipe->lock);
 
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s:%s cnt_nodes_not_streaming(%d), is_pipe_streamon(%d)\n",
-		__func__, pipe->desc->name, node->desc->name, count,
-		is_pipe_streamon);
-
-	if (count && is_pipe_streamon) {
+	/*
+	 * We can check with pipe->nodes_streaming and pipe->nodes_enabled
+	 * if the legacy user lib removed all dynamic link operations
+	 */
+	if (pipe->streaming) {
 		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 0);
 		if (ret)
-			dev_err(&pipe->dip_dev->pdev->dev,
+			dev_err(pipe->dip_dev->dev,
 				"%s:%s: sub dev s_stream(0) failed(%d)\n",
 				pipe->desc->name, node->desc->name, ret);
-		media_pipeline_stop(&node->vdev.entity);
 	}
 
+	pipe->nodes_streaming &= ~(1 << node->desc->id);
+	if (!pipe->nodes_streaming)
+		media_pipeline_stop(&node->vdev.entity);
+
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_ERROR);
+
+	mutex_unlock(&pipe->lock);
 }
 
 static void mtk_dip_vb2_request_complete(struct vb2_buffer *vb)
@@ -621,55 +532,19 @@ static int mtk_dip_videoc_try_fmt(struct file *file, void *fh,
 	const struct mtk_dip_dev_format *dev_fmt;
 	struct v4l2_format try_fmt;
 
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s\n", __func__);
-
 	memset(&try_fmt, 0, sizeof(try_fmt));
-	try_fmt.type = node->dev_q.vbq.type;
+
 	dev_fmt = mtk_dip_pipe_find_fmt(pipe, node,
 					f->fmt.pix_mp.pixelformat);
-
 	if (!dev_fmt) {
 		dev_fmt = &node->desc->fmts[node->desc->default_fmt_idx];
-		dev_dbg(&pipe->dip_dev->pdev->dev,
+		dev_dbg(pipe->dip_dev->dev,
 			"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
 			__func__, pipe->desc->name, node->desc->name,
 			f->fmt.pix_mp.pixelformat, dev_fmt->format);
 	}
 
-	if (V4L2_TYPE_IS_OUTPUT(node->desc->buf_type)) {
-		try_fmt.fmt.pix_mp.width = clamp_val(f->fmt.pix_mp.width,
-						     MTK_DIP_OUTPUT_MIN_WIDTH,
-						     MTK_DIP_OUTPUT_MAX_WIDTH);
-		try_fmt.fmt.pix_mp.height =
-			clamp_val(f->fmt.pix_mp.height,
-				  MTK_DIP_OUTPUT_MIN_HEIGHT,
-				  MTK_DIP_OUTPUT_MAX_HEIGHT);
-	} else {
-		try_fmt.fmt.pix_mp.width = clamp_val(f->fmt.pix_mp.width,
-						     MTK_DIP_CAPTURE_MIN_WIDTH,
-						     MTK_DIP_CAPTURE_MAX_WIDTH);
-		try_fmt.fmt.pix_mp.height =
-			clamp_val(f->fmt.pix_mp.height,
-				  MTK_DIP_CAPTURE_MIN_HEIGHT,
-				  MTK_DIP_CAPTURE_MAX_HEIGHT);
-	}
-
-	node->dev_q.dev_fmt = dev_fmt;
-	try_fmt.fmt.pix_mp.num_planes = f->fmt.pix_mp.num_planes;
-	try_fmt.fmt.pix_mp.quantization = f->fmt.pix_mp.quantization;
-	try_fmt.fmt.pix_mp.colorspace = f->fmt.pix_mp.colorspace;
-	try_fmt.fmt.pix_mp.field = V4L2_FIELD_NONE;
-
-	/* Only MDP 0 and MDP 1 allow the color space change */
-	if (node->desc->id != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE &&
-	    node->desc->id != MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE) {
-		try_fmt.fmt.pix_mp.quantization = V4L2_QUANTIZATION_FULL_RANGE;
-		try_fmt.fmt.pix_mp.colorspace = V4L2_COLORSPACE_DEFAULT;
-	}
-
-	mtk_dip_pipe_set_img_fmt(pipe, node, &try_fmt.fmt.pix_mp, dev_fmt);
-
+	mtk_dip_pipe_try_fmt(pipe, node, &try_fmt, f, dev_fmt);
 	*f = try_fmt;
 
 	return 0;
@@ -690,21 +565,29 @@ static int mtk_dip_videoc_s_fmt(struct file *file, void *fh,
 {
 	struct mtk_dip_video_device *node = mtk_dip_file_to_node(file);
 	struct mtk_dip_pipe *pipe = video_drvdata(file);
-	int ret;
+	const struct mtk_dip_dev_format *dev_fmt;
 
-	if (pipe->streaming)
+	if (pipe->streaming || vb2_is_busy(&node->dev_q.vbq))
 		return -EBUSY;
 
-	ret = mtk_dip_videoc_try_fmt(file, fh, f);
-	if (ret) {
-		dev_warn(&pipe->dip_dev->pdev->dev,
-			 "%s failed to try img fmt: %d\n",
-			 __func__, ret);
+	dev_fmt = mtk_dip_pipe_find_fmt(pipe, node,
+					f->fmt.pix_mp.pixelformat);
+	if (!dev_fmt) {
+		dev_fmt = &node->desc->fmts[node->desc->default_fmt_idx];
+		dev_dbg(pipe->dip_dev->dev,
+			"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
+			__func__, pipe->desc->name, node->desc->name,
+			f->fmt.pix_mp.pixelformat, dev_fmt->format);
 	}
 
+	memset(&node->vdev_fmt, 0, sizeof(node->vdev_fmt));
+
+	mtk_dip_pipe_try_fmt(pipe, node, &node->vdev_fmt, f, dev_fmt);
+	*f = node->vdev_fmt;
+
+	node->dev_q.dev_fmt = dev_fmt;
 	node->vdev_fmt = *f;
-	/* reset crop setting of nodes */
-	node->crop.left = 0;
+	node->crop.left = 0; /* reset crop setting of nodes */
 	node->crop.top = 0;
 	node->crop.width = f->fmt.pix_mp.width;
 	node->crop.height = f->fmt.pix_mp.height;
@@ -712,7 +595,8 @@ static int mtk_dip_videoc_s_fmt(struct file *file, void *fh,
 	node->compose.top = 0;
 	node->compose.width = f->fmt.pix_mp.width;
 	node->compose.height = f->fmt.pix_mp.height;
-	return ret;
+
+	return 0;
 }
 
 static int mtk_dip_videoc_enum_framesizes(struct file *file, void *priv,
@@ -786,47 +670,27 @@ static int mtk_dip_videoc_g_meta_fmt(struct file *file, void *fh,
 	return 0;
 }
 
-static int handle_buf_rotate_config(struct v4l2_ctrl *ctrl)
+static int mtk_dip_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct mtk_dip_video_device *node =
 		container_of(ctrl->handler,
 			     struct mtk_dip_video_device, ctrl_handler);
 
-	if (node->desc->id != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE) {
-		pr_debug("[%s] doesn't support rotation\n",
-			 node->desc->name);
-	}
-
-	if (ctrl->val != 0 && ctrl->val != 90 &&
-	    ctrl->val != 180 && ctrl->val != 270) {
-		pr_err("Invalid buffer rotation %d", ctrl->val);
+	if (ctrl->id != V4L2_CID_ROTATE) {
+		pr_debug("[%s] doesn't support ctrl(%d)\n",
+			 node->desc->name, ctrl->id);
 		return -EINVAL;
 	}
+
 	node->rotation = ctrl->val;
 
 	return 0;
-}
-
-static int mtk_dip_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-
-	switch (ctrl->id) {
-	case V4L2_CID_ROTATE:
-		ret = handle_buf_rotate_config(ctrl);
-		break;
-	default:
-		break;
-	}
-
-	return ret;
 }
 
 /******************** function pointers ********************/
 
 static const struct v4l2_subdev_internal_ops mtk_dip_subdev_internal_ops = {
 	.open = mtk_dip_subdev_open,
-	.close = mtk_dip_subdev_close,
 };
 
 static const struct v4l2_subdev_video_ops mtk_dip_subdev_video_ops = {
@@ -853,25 +717,31 @@ static const struct media_entity_operations mtk_dip_media_ops = {
 
 static struct media_request *mtk_dip_request_alloc(struct media_device *mdev)
 {
-	return kzalloc(sizeof(struct mtk_dip_request), GFP_KERNEL);
+	struct mtk_dip_request *dip_req;
+
+	dip_req = kzalloc(sizeof(*dip_req), GFP_KERNEL);
+
+	return &dip_req->req;
 }
 
 static void mtk_dip_request_free(struct media_request *req)
 {
-	kfree(req);
+	struct mtk_dip_request *dip_req = mtk_dip_media_req_to_dip_req(req);
+
+	kfree(dip_req);
 }
 
 static int mtk_dip_vb2_request_validate(struct media_request *req)
 {
 	struct media_request_object *obj;
 	struct mtk_dip_dev *dip_dev = mtk_dip_mdev_to_dev(req->mdev);
-	struct mtk_dip_request *dip_req = (struct mtk_dip_request *)req;
+	struct mtk_dip_request *dip_req = mtk_dip_media_req_to_dip_req(req);
 	struct mtk_dip_pipe *pipe = NULL;
 	struct mtk_dip_pipe *pipe_prev = NULL;
-	struct mtk_dip_dev_buffer **map = dip_req->job_info.buf_map;
+	struct mtk_dip_dev_buffer **map = dip_req->buf_map;
 	int buf_count = 0;
 
-	memset(map, 0, sizeof(dip_req->job_info.buf_map));
+	memset(map, 0, sizeof(dip_req->buf_map));
 
 	list_for_each_entry(obj, &req->objects, list) {
 		struct vb2_buffer *vb;
@@ -885,8 +755,8 @@ static int mtk_dip_vb2_request_validate(struct media_request *req)
 		node = mtk_dip_vbq_to_node(vb->vb2_queue);
 		pipe = vb2_get_drv_priv(vb->vb2_queue);
 		if (pipe_prev && pipe != pipe_prev) {
-			dev_warn(&dip_dev->pdev->dev,
-				 "%s:%s:%s:found buf of different pipes(%p,%p)\n",
+			dev_dbg(dip_dev->dev,
+				"%s:%s:%s:found buf of different pipes(%p,%p)\n",
 				__func__, node->desc->name,
 				req->debug_str, pipe, pipe_prev);
 			return -EINVAL;
@@ -894,35 +764,23 @@ static int mtk_dip_vb2_request_validate(struct media_request *req)
 
 		pipe_prev = pipe;
 		dev_buf = mtk_dip_vb2_buf_to_dev_buf(vb);
-		dip_req->job_info.buf_map[node->desc->id] = dev_buf;
+		dip_req->buf_map[node->desc->id] = dev_buf;
 		buf_count++;
-
-		dev_dbg(&pipe->dip_dev->pdev->dev,
-			"%s:%s: added buf(%p) to pipe-job(%p), buf_count(%d)\n",
-			pipe->desc->name, node->desc->name, dev_buf,
-			dip_req->job_info, buf_count);
 	}
 
 	if (!pipe) {
-		dev_warn(&dip_dev->pdev->dev,
-			 "%s: no buffer in the request(%p)\n",
-			 req->debug_str, req);
+		dev_dbg(dip_dev->dev,
+			"%s: no buffer in the request(%p)\n",
+			req->debug_str, req);
 
-		return vb2_request_validate(req);
+		return -EINVAL;
 	}
 
-	/*
-	 * Workaround to pass V4L2 comliance test since it can't know
-	 * which buffer is required and may enqueue only 1 buffer.
-	 * It seems that we should return an error here and let the
-	 * user to enqueue required buffer instead of showing a debug
-	 * message only.
-	 */
 	if (!map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT] ||
 	    (!map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE] &&
 	     !map[MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE] &&
 	     !map[MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE])) {
-		dev_dbg(&dip_dev->pdev->dev,
+		dev_dbg(dip_dev->dev,
 			"won't trigger hw job: raw(%p), mdp0(%p), mdp1(%p), img3(%p)\n",
 			map[MTK_DIP_VIDEO_NODE_ID_RAW_OUT],
 			map[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE],
@@ -932,24 +790,28 @@ static int mtk_dip_vb2_request_validate(struct media_request *req)
 	}
 
 	atomic_set(&dip_req->buf_count, buf_count);
-	dip_req->job_info.id = mtk_dip_pipe_next_job_id(pipe);
+	dip_req->id = mtk_dip_pipe_next_job_id(pipe);
 	dip_req->dip_pipe = pipe;
-	mtk_dip_pipe_debug_job(pipe, &dip_req->job_info);
-
-	spin_lock(&pipe->job_lock);
-	list_add_tail(&dip_req->job_info.list, &pipe->pipe_job_pending_list);
-	pipe->num_pending_jobs++;
-	dev_dbg(&dip_dev->pdev->dev,
-		"%s:%s: current num of pending jobs(%d)\n",
-		__func__, pipe->desc->name, pipe->num_pending_jobs);
-	spin_unlock(&pipe->job_lock);
 
 	return vb2_request_validate(req);
 }
 
+static void mtk_dip_vb2_request_queue(struct media_request *req)
+{
+	struct mtk_dip_request *dip_req = mtk_dip_media_req_to_dip_req(req);
+	struct mtk_dip_pipe *pipe = dip_req->dip_pipe;
+
+	spin_lock(&pipe->job_lock);
+	list_add_tail(&dip_req->list, &pipe->pipe_job_pending_list);
+	pipe->num_pending_jobs++;
+	spin_unlock(&pipe->job_lock);
+
+	vb2_request_queue(req);
+}
+
 static const struct media_device_ops mtk_dip_media_req_ops = {
 	.req_validate = mtk_dip_vb2_request_validate,
-	.req_queue = vb2_request_queue,
+	.req_queue = mtk_dip_vb2_request_queue,
 	.req_alloc = mtk_dip_request_alloc,
 	.req_free = mtk_dip_request_free,
 };
@@ -958,13 +820,26 @@ static const struct v4l2_ctrl_ops mtk_dip_video_device_ctrl_ops = {
 	.s_ctrl = mtk_dip_video_device_s_ctrl,
 };
 
-static const struct vb2_ops mtk_dip_vb2_ops = {
+static const struct vb2_ops mtk_dip_vb2_meta_ops = {
 	.buf_queue = mtk_dip_vb2_buf_queue,
-	.queue_setup = mtk_dip_vb2_queue_setup,
-	.buf_init = mtk_dip_vb2_queue_buf_init,
-	.buf_prepare  = mtk_dip_vb2_buf_prepare,
+	.queue_setup = mtk_dip_vb2_meta_queue_setup,
+	.buf_init = mtk_dip_vb2_meta_buf_init,
+	.buf_prepare  = mtk_dip_vb2_meta_buf_prepare,
 	.buf_out_validate = mtk_dip_vb2_buf_out_validate,
-	.buf_cleanup = mtk_dip_vb2_queue_buf_cleanup,
+	.buf_cleanup = mtk_dip_vb2_queue_meta_buf_cleanup,
+	.start_streaming = mtk_dip_vb2_start_streaming,
+	.stop_streaming = mtk_dip_vb2_stop_streaming,
+	.wait_prepare = vb2_ops_wait_prepare,
+	.wait_finish = vb2_ops_wait_finish,
+	.buf_request_complete = mtk_dip_vb2_request_complete,
+};
+
+static const struct vb2_ops mtk_dip_vb2_video_ops = {
+	.buf_queue = mtk_dip_vb2_buf_queue,
+	.queue_setup = mtk_dip_vb2_video_queue_setup,
+	.buf_init = mtk_dip_vb2_video_buf_init,
+	.buf_prepare  = mtk_dip_vb2_video_buf_prepare,
+	.buf_out_validate = mtk_dip_vb2_buf_out_validate,
 	.start_streaming = mtk_dip_vb2_start_streaming,
 	.stop_streaming = mtk_dip_vb2_stop_streaming,
 	.wait_prepare = vb2_ops_wait_prepare,
@@ -984,13 +859,13 @@ static const struct v4l2_file_operations mtk_dip_v4l2_fops = {
 };
 
 int mtk_dip_dev_media_register(struct device *dev,
-			       struct media_device *media_dev,
-			       const char *model)
+			       struct media_device *media_dev)
 {
 	int ret;
 
 	media_dev->dev = dev;
-	strlcpy(media_dev->model, model, sizeof(media_dev->model));
+	strlcpy(media_dev->model, MTK_DIP_DEV_DIP_MEDIA_MODEL_NAME,
+		sizeof(media_dev->model));
 	snprintf(media_dev->bus_info, sizeof(media_dev->bus_info),
 		 "platform:%s", dev_name(dev));
 	media_dev->hw_revision = 0;
@@ -1002,32 +877,10 @@ int mtk_dip_dev_media_register(struct device *dev,
 		dev_err(dev, "failed to register media device (%d)\n", ret);
 		media_device_unregister(media_dev);
 		media_device_cleanup(media_dev);
+		return ret;
 	}
 
-	dev_dbg(dev, "Registered media device: %s, %p", media_dev->model,
-		media_dev);
-
-	return ret;
-}
-
-int mtk_dip_dev_v4l2_register(struct device *dev,
-			      struct media_device *media_dev,
-			      struct v4l2_device *v4l2_dev)
-{
-	int ret;
-
-	v4l2_dev->mdev = media_dev;
-	v4l2_dev->ctrl_handler = NULL;
-
-	ret = v4l2_device_register(dev, v4l2_dev);
-	if (ret) {
-		dev_err(dev, "failed to register V4L2 device (%d)\n", ret);
-		v4l2_device_unregister(v4l2_dev);
-	}
-
-	dev_dbg(dev, "Registered v4l2 device: %p", v4l2_dev);
-
-	return ret;
+	return 0;
 }
 
 static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
@@ -1038,19 +891,31 @@ static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
 	struct media_link *link;
 	int ret;
 
-	/* Initialize miscellaneous variables */
 	mutex_init(&node->dev_q.lock);
 
-	/* Initialize formats to default values */
 	vdev->device_caps = node->desc->cap;
 	vdev->ioctl_ops = node->desc->ops;
 	node->vdev_fmt.type = node->desc->buf_type;
 	mtk_dip_pipe_load_default_fmt(pipe, node, &node->vdev_fmt);
 
-	/* Initialize media entities */
+	node->pad_fmt.width = node->vdev_fmt.fmt.pix_mp.width;
+	node->pad_fmt.height = node->vdev_fmt.fmt.pix_mp.height;
+	node->pad_fmt.code = MEDIA_BUS_FMT_FIXED;
+	node->pad_fmt.field = node->vdev_fmt.fmt.pix_mp.field;
+	node->pad_fmt.colorspace = node->vdev_fmt.fmt.pix_mp.colorspace;
+	node->pad_fmt.quantization = node->vdev_fmt.fmt.pix_mp.quantization;
+	node->crop.left = 0;
+	node->crop.top = 0;
+	node->crop.width = node->vdev_fmt.fmt.pix_mp.width;
+	node->crop.height = node->vdev_fmt.fmt.pix_mp.height;
+	node->compose.left = 0;
+	node->compose.top = 0;
+	node->compose.width = node->vdev_fmt.fmt.pix_mp.width;
+	node->compose.height = node->vdev_fmt.fmt.pix_mp.height;
+
 	ret = media_entity_pads_init(&vdev->entity, 1, &node->vdev_pad);
 	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"failed initialize media entity (%d)\n", ret);
 		goto err_mutex_destroy;
 	}
@@ -1058,28 +923,26 @@ static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
 	node->vdev_pad.flags = V4L2_TYPE_IS_OUTPUT(node->desc->buf_type) ?
 		MEDIA_PAD_FL_SOURCE : MEDIA_PAD_FL_SINK;
 
-	/* Initialize vbq */
 	vbq->type = node->vdev_fmt.type;
 	vbq->io_modes = VB2_MMAP | VB2_DMABUF;
-	vbq->ops = &mtk_dip_vb2_ops;
+	vbq->ops = node->desc->vb2_ops;
 	vbq->mem_ops = &vb2_dma_contig_memops;
 	vbq->supports_requests = true;
 	vbq->buf_struct_size = sizeof(struct mtk_dip_dev_buffer);
-	vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+	vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	vbq->min_buffers_needed = 0;
 	vbq->drv_priv = pipe;
 	vbq->lock = &node->dev_q.lock;
 
 	ret = vb2_queue_init(vbq);
 	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"%s:%s:%s: failed to init vb2 queue(%d)\n",
 			__func__, pipe->desc->name, node->desc->name,
 			ret);
 		goto err_media_entity_cleanup;
 	}
 
-	/* Initialize vdev */
 	snprintf(vdev->name, sizeof(vdev->name), "%s %s", pipe->desc->name,
 		 node->desc->name);
 	vdev->entity.name = vdev->name;
@@ -1088,38 +951,29 @@ static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
 	vdev->release = video_device_release_empty;
 	vdev->fops = &mtk_dip_v4l2_fops;
 	vdev->lock = &node->dev_q.lock;
-	vdev->ctrl_handler = &node->ctrl_handler;
+	if (node->desc->supports_ctrls)
+		vdev->ctrl_handler = &node->ctrl_handler;
+	else
+		vdev->ctrl_handler = NULL;
 	vdev->v4l2_dev = &pipe->dip_dev->v4l2_dev;
 	vdev->queue = &node->dev_q.vbq;
 	vdev->vfl_dir = V4L2_TYPE_IS_OUTPUT(node->desc->buf_type) ?
 		VFL_DIR_TX : VFL_DIR_RX;
 
-	if (node->desc->smem_alloc) {
-		vdev->queue->dev = &pipe->dip_dev->dip_hw.scp_pdev->dev;
-		dev_dbg(&pipe->dip_dev->pdev->dev,
-			"%s:%s: select smem_vb2_alloc_ctx(%p)\n",
-			pipe->desc->name, node->desc->name,
-			vdev->queue->dev);
-	} else {
-		vdev->queue->dev = &pipe->dip_dev->pdev->dev;
-		dev_dbg(&pipe->dip_dev->pdev->dev,
-			"%s:%s: select default_vb2_alloc_ctx(%p)\n",
-			pipe->desc->name, node->desc->name,
-			&pipe->dip_dev->pdev->dev);
-	}
+	if (node->desc->smem_alloc)
+		vdev->queue->dev = &pipe->dip_dev->scp_pdev->dev;
+	else
+		vdev->queue->dev = pipe->dip_dev->dev;
 
 	video_set_drvdata(vdev, pipe);
 
 	ret = video_register_device(vdev, VFL_TYPE_GRABBER, -1);
 	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"failed to register video device (%d)\n", ret);
 		goto err_vb2_queue_release;
 	}
-	dev_dbg(&pipe->dip_dev->pdev->dev, "registered vdev: %s\n",
-		vdev->name);
 
-	/* Create link between video node and the subdev pad */
 	if (V4L2_TYPE_IS_OUTPUT(node->desc->buf_type))
 		ret = media_create_pad_link(&vdev->entity, 0,
 					    &pipe->subdev.entity,
@@ -1172,34 +1026,46 @@ err_mutex_destroy:
 
 static int mtk_dip_pipe_v4l2_ctrl_init(struct mtk_dip_pipe *dip_pipe)
 {
-	struct mtk_dip_video_device *node;
-	int i;
+	int i, ret;
+	struct mtk_dip_video_device *ctrl_node;
 
-	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++)
-		v4l2_ctrl_handler_init(&dip_pipe->nodes[i].ctrl_handler,
-				       V4L2_CID_MTK_DIP_MAX);
+	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++) {
+		ctrl_node = &dip_pipe->nodes[i];
+		if (!ctrl_node->desc->supports_ctrls)
+			continue;
 
-	/* Only MDP 0 support rotate in MT8183 */
-	node = &dip_pipe->nodes[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE];
-	if (v4l2_ctrl_new_std(&node->ctrl_handler,
-			      &mtk_dip_video_device_ctrl_ops,
-			      V4L2_CID_ROTATE, 0, 270, 90, 0) == NULL) {
-		dev_err(&dip_pipe->dip_dev->pdev->dev,
-			"%s create rotate ctrl failed:(%d)",
-			node->desc->name, node->ctrl_handler.error);
-
-		return -EPROBE_DEFER;
+		v4l2_ctrl_handler_init(&ctrl_node->ctrl_handler, 1);
+		v4l2_ctrl_new_std(&ctrl_node->ctrl_handler,
+				  &mtk_dip_video_device_ctrl_ops,
+				  V4L2_CID_ROTATE, 0, 270, 90, 0);
+		ret = ctrl_node->ctrl_handler.error;
+		if (ret) {
+			dev_err(dip_pipe->dip_dev->dev,
+				"%s create rotate ctrl failed:(%d)",
+				ctrl_node->desc->name, ret);
+			goto err_free_ctrl_handlers;
+		}
 	}
 
 	return 0;
+
+err_free_ctrl_handlers:
+	for (; i >= 0; i--) {
+		ctrl_node = &dip_pipe->nodes[i];
+		if (!ctrl_node->desc->supports_ctrls)
+			continue;
+		v4l2_ctrl_handler_free(&ctrl_node->ctrl_handler);
+	}
+
+	return ret;
 }
 
 static void mtk_dip_pipe_v4l2_ctrl_release(struct mtk_dip_pipe *dip_pipe)
 {
-	int i;
+	struct mtk_dip_video_device *ctrl_node =
+		&dip_pipe->nodes[MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE];
 
-	for (i = 0; i < MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM; i++)
-		v4l2_ctrl_handler_free(&dip_pipe->nodes[i].ctrl_handler);
+	v4l2_ctrl_handler_free(&ctrl_node->ctrl_handler);
 }
 
 int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
@@ -1210,7 +1076,7 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 
 	ret = mtk_dip_pipe_v4l2_ctrl_init(pipe);
 	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"%s: failed(%d) to initialize ctrls\n",
 			pipe->desc->name, ret);
 
@@ -1220,21 +1086,21 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 	pipe->streaming = 0;
 
 	/* Initialize subdev media entity */
-	pipe->subdev_pads = devm_kcalloc(&pipe->dip_dev->pdev->dev,
-					 pipe->num_nodes,
+	pipe->subdev_pads = devm_kcalloc(pipe->dip_dev->dev,
+					 pipe->desc->total_queues,
 					 sizeof(*pipe->subdev_pads),
 					 GFP_KERNEL);
 	if (!pipe->subdev_pads) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"failed to alloc pipe->subdev_pads (%d)\n", ret);
 		ret = -ENOMEM;
 		goto err_release_ctrl;
 	}
 	ret = media_entity_pads_init(&pipe->subdev.entity,
-				     pipe->num_nodes,
+				     pipe->desc->total_queues,
 				     pipe->subdev_pads);
 	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"failed initialize subdev media entity (%d)\n", ret);
 		goto err_free_subdev_pads;
 	}
@@ -1250,7 +1116,7 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 	pipe->subdev.ctrl_handler = NULL;
 	pipe->subdev.internal_ops = &mtk_dip_subdev_internal_ops;
 
-	for (i = 0; i < pipe->num_nodes; i++)
+	for (i = 0; i < pipe->desc->total_queues; i++)
 		pipe->subdev_pads[i].flags =
 			V4L2_TYPE_IS_OUTPUT(pipe->nodes[i].desc->buf_type) ?
 			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
@@ -1262,24 +1128,13 @@ int mtk_dip_pipe_v4l2_register(struct mtk_dip_pipe *pipe,
 	ret = v4l2_device_register_subdev(&pipe->dip_dev->v4l2_dev,
 					  &pipe->subdev);
 	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
+		dev_err(pipe->dip_dev->dev,
 			"failed initialize subdev (%d)\n", ret);
 		goto err_media_entity_cleanup;
 	}
 
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"register subdev: %s, ctrl_handler %p\n",
-		 pipe->subdev.name, pipe->subdev.ctrl_handler);
-
-	ret = v4l2_device_register_subdev_nodes(&pipe->dip_dev->v4l2_dev);
-	if (ret) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"failed to register subdevs (%d)\n", ret);
-		goto err_unregister_subdev;
-	}
-
 	/* Create video nodes and links */
-	for (i = 0; i < pipe->num_nodes; i++) {
+	for (i = 0; i < pipe->desc->total_queues; i++) {
 		ret = mtk_dip_video_device_v4l2_register(pipe,
 							 &pipe->nodes[i]);
 		if (ret)
@@ -1295,7 +1150,7 @@ err_media_entity_cleanup:
 	media_entity_cleanup(&pipe->subdev.entity);
 
 err_free_subdev_pads:
-	devm_kfree(&pipe->dip_dev->pdev->dev, pipe->subdev_pads);
+	devm_kfree(pipe->dip_dev->dev, pipe->subdev_pads);
 
 err_release_ctrl:
 	mtk_dip_pipe_v4l2_ctrl_release(pipe);
@@ -1307,7 +1162,7 @@ void mtk_dip_pipe_v4l2_unregister(struct mtk_dip_pipe *pipe)
 {
 	unsigned int i;
 
-	for (i = 0; i < pipe->num_nodes; i++) {
+	for (i = 0; i < pipe->desc->total_queues; i++) {
 		video_unregister_device(&pipe->nodes[i].vdev);
 		vb2_queue_release(&pipe->nodes[i].dev_q.vbq);
 		media_entity_cleanup(&pipe->nodes[i].vdev.entity);
@@ -1316,9 +1171,6 @@ void mtk_dip_pipe_v4l2_unregister(struct mtk_dip_pipe *pipe)
 
 	v4l2_device_unregister_subdev(&pipe->subdev);
 	media_entity_cleanup(&pipe->subdev.entity);
-	v4l2_device_unregister(&pipe->dip_dev->v4l2_dev);
-	media_device_unregister(&pipe->dip_dev->mdev);
-	media_device_cleanup(&pipe->dip_dev->mdev);
 	mtk_dip_pipe_v4l2_ctrl_release(pipe);
 }
 
@@ -1330,11 +1182,6 @@ static const struct v4l2_ioctl_ops mtk_dip_v4l2_video_out_ioctl_ops = {
 	.vidioc_querycap = mtk_dip_videoc_querycap,
 
 	.vidioc_enum_framesizes = mtk_dip_videoc_enum_framesizes,
-	.vidioc_enum_fmt_vid_cap = mtk_dip_videoc_enum_fmt,
-	.vidioc_g_fmt_vid_cap_mplane = mtk_dip_videoc_g_fmt,
-	.vidioc_s_fmt_vid_cap_mplane = mtk_dip_videoc_s_fmt,
-	.vidioc_try_fmt_vid_cap_mplane = mtk_dip_videoc_try_fmt,
-
 	.vidioc_enum_fmt_vid_out = mtk_dip_videoc_enum_fmt,
 	.vidioc_g_fmt_vid_out_mplane = mtk_dip_videoc_g_fmt,
 	.vidioc_s_fmt_vid_out_mplane = mtk_dip_videoc_s_fmt,
@@ -1363,11 +1210,6 @@ static const struct v4l2_ioctl_ops mtk_dip_v4l2_video_cap_ioctl_ops = {
 	.vidioc_s_fmt_vid_cap_mplane = mtk_dip_videoc_s_fmt,
 	.vidioc_try_fmt_vid_cap_mplane = mtk_dip_videoc_try_fmt,
 
-	.vidioc_enum_fmt_vid_out = mtk_dip_videoc_enum_fmt,
-	.vidioc_g_fmt_vid_out_mplane = mtk_dip_videoc_g_fmt,
-	.vidioc_s_fmt_vid_out_mplane = mtk_dip_videoc_s_fmt,
-	.vidioc_try_fmt_vid_out_mplane = mtk_dip_videoc_try_fmt,
-
 	.vidioc_reqbufs = vb2_ioctl_reqbufs,
 	.vidioc_create_bufs = vb2_ioctl_create_bufs,
 	.vidioc_prepare_buf = vb2_ioctl_prepare_buf,
@@ -1384,11 +1226,6 @@ static const struct v4l2_ioctl_ops mtk_dip_v4l2_video_cap_ioctl_ops = {
 
 static const struct v4l2_ioctl_ops mtk_dip_v4l2_meta_out_ioctl_ops = {
 	.vidioc_querycap = mtk_dip_videoc_querycap,
-
-	.vidioc_enum_fmt_meta_cap = mtk_dip_meta_enum_format,
-	.vidioc_g_fmt_meta_cap = mtk_dip_videoc_g_meta_fmt,
-	.vidioc_s_fmt_meta_cap = mtk_dip_videoc_g_meta_fmt,
-	.vidioc_try_fmt_meta_cap = mtk_dip_videoc_g_meta_fmt,
 
 	.vidioc_enum_fmt_meta_out = mtk_dip_meta_enum_format,
 	.vidioc_g_fmt_meta_out = mtk_dip_videoc_g_meta_fmt,
@@ -1416,230 +1253,443 @@ static const struct mtk_dip_dev_format fw_param_fmts[] = {
 static const struct mtk_dip_dev_format lcei_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_MTISP_SBGGR8,
-		.mdp_color = MDP_COLOR_BAYER8,
+		.mdp_color = DIP_MCOLOR_BAYER8,
 		.depth = { 8 },
 		.row_depth = { 8 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 };
 
 static const struct mtk_dip_dev_format in_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_VYUY,
-		.mdp_color = MDP_COLOR_VYUY,
+		.mdp_color = DIP_MCOLOR_VYUY,
 		.depth	 = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YUYV,
-		.mdp_color = MDP_COLOR_YUYV,
+		.mdp_color = DIP_MCOLOR_YUYV,
 		.depth	 = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YVYU,
-		.mdp_color = MDP_COLOR_YVYU,
+		.mdp_color = DIP_MCOLOR_YVYU,
 		.depth	 = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_NV12,
-		.mdp_color = MDP_COLOR_NV12,
+		.mdp_color = DIP_MCOLOR_NV12,
 		.depth = { 12 },
 		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR8,
+		.mdp_color = DIP_MCOLOR_BAYER8_BGGR,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG8,
+		.mdp_color = DIP_MCOLOR_BAYER8_GBRG,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG8,
+		.mdp_color = DIP_MCOLOR_BAYER8_GRBG,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB8,
+		.mdp_color = DIP_MCOLOR_BAYER8_RGGB,
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR8F,
+		.mdp_color = DIP_MCOLOR_FULLG8_BGGR,
+		.depth = { 12 },
+		.row_depth = { 8},
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG8F,
+		.mdp_color = DIP_MCOLOR_FULLG8_GBRG,
+		.depth = { 12 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG8F,
+		.mdp_color = DIP_MCOLOR_FULLG8_GRBG,
+		.depth = { 12 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB8F,
+		.mdp_color = DIP_MCOLOR_FULLG8_RGGB,
+		.depth = { 12 },
+		.row_depth = { 8 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SBGGR10,
-		.mdp_color = MDP_COLOR_BAYER10_BGGR,
+		.mdp_color = DIP_MCOLOR_BAYER10_BGGR,
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGBRG10,
-		.mdp_color = MDP_COLOR_BAYER10_GBRG,
+		.mdp_color = DIP_MCOLOR_BAYER10_GBRG,
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGRBG10,
-		.mdp_color = MDP_COLOR_BAYER10_GRBG,
+		.mdp_color = DIP_MCOLOR_BAYER10_GRBG,
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SRGGB10,
-		.mdp_color = MDP_COLOR_BAYER10_RGGB,
+		.mdp_color = DIP_MCOLOR_BAYER10_RGGB,
 		.depth = { 10 },
 		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SBGGR10F,
-		.mdp_color = MDP_COLOR_FULLG10_BGGR,
+		.mdp_color = DIP_MCOLOR_FULLG10_BGGR,
 		.depth = { 15 },
-		.row_depth = { 15 },
+		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGBRG10F,
-		.mdp_color = MDP_COLOR_FULLG10_GBRG,
+		.mdp_color = DIP_MCOLOR_FULLG10_GBRG,
 		.depth = { 15 },
-		.row_depth = { 15 },
+		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SGRBG10F,
-		.mdp_color = MDP_COLOR_FULLG10_GRBG,
+		.mdp_color = DIP_MCOLOR_FULLG10_GRBG,
 		.depth = { 15 },
-		.row_depth = { 15 },
+		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
 	},
 	{
 		.format = V4L2_PIX_FMT_MTISP_SRGGB10F,
-		.mdp_color = MDP_COLOR_FULLG10_RGGB,
+		.mdp_color = DIP_MCOLOR_FULLG10_RGGB,
 		.depth = { 15 },
-		.row_depth = { 15 },
+		.row_depth = { 10 },
 		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR12,
+		.mdp_color = DIP_MCOLOR_BAYER12_BGGR,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG12,
+		.mdp_color = DIP_MCOLOR_BAYER12_GBRG,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG12,
+		.mdp_color = DIP_MCOLOR_BAYER12_GRBG,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB12,
+		.mdp_color = DIP_MCOLOR_BAYER12_RGGB,
+		.depth = { 12 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 4,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR12F,
+		.mdp_color = DIP_MCOLOR_FULLG12_BGGR,
+		.depth = { 18 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG12F,
+		.mdp_color = DIP_MCOLOR_FULLG12_GBRG,
+		.depth = { 18 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG12F,
+		.mdp_color = DIP_MCOLOR_FULLG12_GRBG,
+		.depth = { 18 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB12F,
+		.mdp_color = DIP_MCOLOR_FULLG12_RGGB,
+		.depth = { 18 },
+		.row_depth = { 12 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SBGGR14F,
+		.mdp_color = DIP_MCOLOR_FULLG14_BGGR,
+		.depth = { 21 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGBRG14F,
+		.mdp_color = DIP_MCOLOR_FULLG14_GBRG,
+		.depth = { 21 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SGRBG14F,
+		.mdp_color = DIP_MCOLOR_FULLG14_GRBG,
+		.depth = { 21 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_SRGGB14F,
+		.mdp_color = DIP_MCOLOR_FULLG14_RGGB,
+		.depth = { 21 },
+		.row_depth = { 14 },
+		.num_planes = 1,
+		.num_cplanes = 1,
+		.pass_1_align = 8,
 	},
 	{
 		.format	= V4L2_PIX_FMT_YUV420M,
-		.mdp_color	= MDP_COLOR_I420,
-		.colorspace = V4L2_COLORSPACE_BT2020,
+		.mdp_color	= DIP_MCOLOR_I420,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
+		.num_cplanes = 1,
 	},
 	{
 		.format	= V4L2_PIX_FMT_YVU420M,
-		.mdp_color	= MDP_COLOR_YV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
+		.mdp_color	= DIP_MCOLOR_YV12,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
+		.num_cplanes = 1,
 	},
 	{
 		.format	= V4L2_PIX_FMT_NV12M,
-		.mdp_color	= MDP_COLOR_NV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
+		.mdp_color	= DIP_MCOLOR_NV12,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
+		.num_cplanes = 1,
 	},
 };
 
 static const struct mtk_dip_dev_format mdp_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_VYUY,
-		.mdp_color = MDP_COLOR_VYUY,
+		.mdp_color = DIP_MCOLOR_VYUY,
 		.depth = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YUYV,
-		.mdp_color = MDP_COLOR_YUYV,
+		.mdp_color = DIP_MCOLOR_YUYV,
 		.depth = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YVYU,
-		.mdp_color = MDP_COLOR_YVYU,
+		.mdp_color = DIP_MCOLOR_YVYU,
 		.depth = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YVU420,
-		.mdp_color = MDP_COLOR_YV12,
+		.mdp_color = DIP_MCOLOR_YV12,
 		.depth = { 12 },
 		.row_depth = { 8 },
 		.num_planes = 1,
+		.num_cplanes = 3,
 	},
 	{
 		.format = V4L2_PIX_FMT_NV12,
-		.mdp_color = MDP_COLOR_NV12,
+		.mdp_color = DIP_MCOLOR_NV12,
 		.depth = { 12 },
 		.row_depth = { 8 },
 		.num_planes = 1,
+		.num_cplanes = 2,
 	},
 	{
 		.format	= V4L2_PIX_FMT_YUV420M,
-		.mdp_color	= MDP_COLOR_I420,
-		.colorspace = V4L2_COLORSPACE_BT2020,
+		.mdp_color	= DIP_MCOLOR_I420,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
+		.num_cplanes = 1,
 	},
 	{
 		.format	= V4L2_PIX_FMT_YVU420M,
-		.mdp_color	= MDP_COLOR_YV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
+		.mdp_color	= DIP_MCOLOR_YV12,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
 		.num_planes	= 3,
+		.num_cplanes = 1,
 	},
 	{
 		.format	= V4L2_PIX_FMT_NV12M,
-		.mdp_color	= MDP_COLOR_NV12,
-		.colorspace = V4L2_COLORSPACE_BT2020,
+		.mdp_color	= DIP_MCOLOR_NV12,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
+		.num_cplanes = 1,
 	}
 };
 
 static const struct mtk_dip_dev_format img2_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_YUYV,
-		.mdp_color = MDP_COLOR_YUYV,
+		.mdp_color = DIP_MCOLOR_YUYV,
 		.depth = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 };
 
 static const struct mtk_dip_dev_format img3_fmts[] = {
 	{
 		.format = V4L2_PIX_FMT_VYUY,
-		.mdp_color = MDP_COLOR_VYUY,
+		.mdp_color = DIP_MCOLOR_VYUY,
 		.depth = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YUYV,
-		.mdp_color = MDP_COLOR_YUYV,
+		.mdp_color = DIP_MCOLOR_YUYV,
 		.depth = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YVYU,
-		.mdp_color = MDP_COLOR_YVYU,
+		.mdp_color = DIP_MCOLOR_YVYU,
 		.depth = { 16 },
 		.row_depth = { 16 },
 		.num_planes = 1,
+		.num_cplanes = 1,
 	},
 	{
 		.format = V4L2_PIX_FMT_YVU420,
-		.mdp_color = MDP_COLOR_YV12,
+		.mdp_color = DIP_MCOLOR_YV12,
 		.depth = { 12 },
 		.row_depth = { 8 },
 		.num_planes = 1,
+		.num_cplanes = 3,
 	},
 	{
 		.format = V4L2_PIX_FMT_NV12,
-		.mdp_color = MDP_COLOR_NV12,
+		.mdp_color = DIP_MCOLOR_NV12,
 		.depth = { 12 },
 		.row_depth = { 8 },
 		.num_planes = 1,
+		.num_cplanes = 2,
 	}
 };
 
@@ -1664,7 +1714,7 @@ static const struct v4l2_frmsizeenum out_frmsizeenum = {
 };
 
 static const struct mtk_dip_video_device_desc
-output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
+queues_setting[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM] = {
 	{
 		.id = MTK_DIP_VIDEO_NODE_ID_RAW_OUT,
 		.name = "Raw Input",
@@ -1680,6 +1730,7 @@ output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
 		.dma_port = 0,
 		.frmsizeenum = &in_frmsizeenum,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.description = "Main image source",
 	},
 	{
@@ -1690,11 +1741,12 @@ output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
 		.smem_alloc = 1,
 		.flags = 0,
 		.fmts = fw_param_fmts,
-		.num_fmts = 1,
+		.num_fmts = ARRAY_SIZE(fw_param_fmts),
 		.default_fmt_idx = 0,
 		.dma_port = 0,
 		.frmsizeenum = &in_frmsizeenum,
 		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_meta_ops,
 		.description = "Tuning data",
 	},
 	{
@@ -1710,8 +1762,10 @@ output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
 		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
 		.dma_port = 1,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.frmsizeenum = &in_frmsizeenum,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.description = "Vipi image source",
 	},
 	{
@@ -1729,89 +1783,16 @@ output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
 		.dma_port = 2,
 		.frmsizeenum = &in_frmsizeenum,
 		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.description = "LCEI image source",
 	},
-};
-
-static const struct mtk_dip_video_device_desc
-reprocess_output_queues_setting[MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM] = {
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_RAW_OUT,
-		.name = "Raw Input",
-		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.smem_alloc = 0,
-		.flags = MEDIA_LNK_FL_ENABLED,
-		.fmts = in_fmts,
-		.num_fmts = ARRAY_SIZE(in_fmts),
-		.default_fmt_idx = 3,
-		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
-		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
-		.dma_port = 0,
-		.frmsizeenum = &in_frmsizeenum,
-		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
-		.description = "Source image to be process",
-
-	},
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_TUNING_OUT,
-		.name = "Tuning",
-		.cap = V4L2_CAP_META_OUTPUT | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
-		.smem_alloc = 1,
-		.flags = 0,
-		.fmts = fw_param_fmts,
-		.num_fmts = 1,
-		.default_fmt_idx = 0,
-		.dma_port = 0,
-		.frmsizeenum = &in_frmsizeenum,
-		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
-		.description = "Tuning data for image enhancement",
-	},
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_VIPI_OUT,
-		.name = "Vipi Input",
-		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.smem_alloc = 0,
-		.flags = MEDIA_LNK_FL_DYNAMIC,
-		.fmts = img3_fmts,
-		.num_fmts = ARRAY_SIZE(img3_fmts),
-		.default_fmt_idx = 1,
-		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
-		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
-		.dma_port = 1,
-		.frmsizeenum = &out_frmsizeenum,
-		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
-		.description = "Vipi image source",
-	},
-	{
-		.id = MTK_DIP_VIDEO_NODE_ID_LCEI_OUT,
-		.name = "LCEI Input",
-		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
-		.smem_alloc = 0,
-		.flags = MEDIA_LNK_FL_DYNAMIC,
-		.fmts = lcei_fmts,
-		.num_fmts = ARRAY_SIZE(lcei_fmts),
-		.default_fmt_idx = 0,
-		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
-		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
-		.dma_port = 2,
-		.frmsizeenum = &out_frmsizeenum,
-		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
-		.description = "LCEI image source",
-	},
-};
-
-static const struct mtk_dip_video_device_desc
-capture_queues_setting[MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM] = {
 	{
 		.id = MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE,
 		.name = "MDP0",
 		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
 		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
 		.smem_alloc = 0,
+		.supports_ctrls = true,
 		.flags = MEDIA_LNK_FL_DYNAMIC,
 		.fmts = mdp_fmts,
 		.num_fmts = ARRAY_SIZE(mdp_fmts),
@@ -1821,6 +1802,7 @@ capture_queues_setting[MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM] = {
 		.dma_port = 0,
 		.frmsizeenum = &out_frmsizeenum,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -1838,6 +1820,7 @@ capture_queues_setting[MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM] = {
 		.dma_port = 0,
 		.frmsizeenum = &out_frmsizeenum,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.description = "Output quality enhanced image",
 
 	},
@@ -1856,6 +1839,7 @@ capture_queues_setting[MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM] = {
 		.dma_port = 1,
 		.frmsizeenum = &out_frmsizeenum,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.description = "Output quality enhanced image",
 	},
 	{
@@ -1873,9 +1857,162 @@ capture_queues_setting[MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM] = {
 		.dma_port = 2,
 		.frmsizeenum = &out_frmsizeenum,
 		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
 		.description = "Output quality enhanced image",
 
 	},
+
+};
+
+static const struct mtk_dip_video_device_desc
+reprocess_queues_setting[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM] = {
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_RAW_OUT,
+		.name = "Raw Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_ENABLED,
+		.fmts = in_fmts,
+		.num_fmts = ARRAY_SIZE(in_fmts),
+		.default_fmt_idx = 3,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.dma_port = 0,
+		.frmsizeenum = &in_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
+		.description = "Source image to be process",
+
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_TUNING_OUT,
+		.name = "Tuning",
+		.cap = V4L2_CAP_META_OUTPUT | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
+		.smem_alloc = 1,
+		.flags = 0,
+		.fmts = fw_param_fmts,
+		.num_fmts = ARRAY_SIZE(fw_param_fmts),
+		.default_fmt_idx = 0,
+		.dma_port = 0,
+		.frmsizeenum = &in_frmsizeenum,
+		.ops = &mtk_dip_v4l2_meta_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_meta_ops,
+		.description = "Tuning data for image enhancement",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_VIPI_OUT,
+		.name = "Vipi Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.dma_port = 1,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
+		.description = "Vipi image source",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_LCEI_OUT,
+		.name = "LCEI Input",
+		.cap = V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = lcei_fmts,
+		.num_fmts = ARRAY_SIZE(lcei_fmts),
+		.default_fmt_idx = 0,
+		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
+		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
+		.dma_port = 2,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_out_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
+		.description = "LCEI image source",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE,
+		.name = "MDP0",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.supports_ctrls = true,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.dma_port = 0,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
+		.description = "Output quality enhanced image",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE,
+		.name = "MDP1",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = mdp_fmts,
+		.num_fmts = ARRAY_SIZE(mdp_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_HEIGHT,
+		.dma_port = 0,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
+		.description = "Output quality enhanced image",
+
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_IMG2_CAPTURE,
+		.name = "IMG2",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = img2_fmts,
+		.num_fmts = ARRAY_SIZE(img2_fmts),
+		.default_fmt_idx = 0,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.dma_port = 1,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
+		.description = "Output quality enhanced image",
+	},
+	{
+		.id = MTK_DIP_VIDEO_NODE_ID_IMG3_CAPTURE,
+		.name = "IMG3",
+		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_STREAMING,
+		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+		.smem_alloc = 0,
+		.flags = MEDIA_LNK_FL_DYNAMIC,
+		.fmts = img3_fmts,
+		.num_fmts = ARRAY_SIZE(img3_fmts),
+		.default_fmt_idx = 1,
+		.default_width = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.default_height = MTK_DIP_CAPTURE_MAX_WIDTH,
+		.dma_port = 2,
+		.frmsizeenum = &out_frmsizeenum,
+		.ops = &mtk_dip_v4l2_video_cap_ioctl_ops,
+		.vb2_ops = &mtk_dip_vb2_video_ops,
+		.description = "Output quality enhanced image",
+
+	},
+
 };
 
 static const struct mtk_dip_pipe_desc
@@ -1883,31 +2020,29 @@ pipe_settings[MTK_DIP_PIPE_ID_TOTAL_NUM] = {
 	{
 		.name = MTK_DIP_DEV_DIP_PREVIEW_NAME,
 		.id = MTK_DIP_PIPE_ID_PREVIEW,
-		.master = MTK_DIP_VIDEO_NODE_ID_NO_MASTER,
-		.output_queue_descs = output_queues_setting,
-		.total_output_queues = MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM,
-		.capture_queue_descs = capture_queues_setting,
-		.total_capture_queues = MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM,
+		.queue_descs = queues_setting,
+		.total_queues = ARRAY_SIZE(queues_setting),
 	},
 	{
 		.name = MTK_DIP_DEV_DIP_CAPTURE_NAME,
 		.id = MTK_DIP_PIPE_ID_CAPTURE,
-		.master = MTK_DIP_VIDEO_NODE_ID_NO_MASTER,
-		.output_queue_descs = output_queues_setting,
-		.total_output_queues = MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM,
-		.capture_queue_descs = capture_queues_setting,
-		.total_capture_queues = MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM,
+		.queue_descs = queues_setting,
+		.total_queues = ARRAY_SIZE(queues_setting),
+
 	},
 	{
 		.name = MTK_DIP_DEV_DIP_REPROCESS_NAME,
 		.id = MTK_DIP_PIPE_ID_REPROCESS,
-		.master = MTK_DIP_VIDEO_NODE_ID_NO_MASTER,
-		.output_queue_descs = reprocess_output_queues_setting,
-		.total_output_queues = MTK_DIP_VIDEO_NODE_ID_OUT_TOTAL_NUM,
-		.capture_queue_descs = capture_queues_setting,
-		.total_capture_queues = MTK_DIP_VIDEO_NODE_ID_CAPTURE_TOTAL_NUM,
+		.queue_descs = reprocess_queues_setting,
+		.total_queues = ARRAY_SIZE(reprocess_queues_setting),
 	},
 };
+
+static void mtk_dip_dev_media_unregister(struct mtk_dip_dev *dip_dev)
+{
+	media_device_unregister(&dip_dev->mdev);
+	media_device_cleanup(&dip_dev->mdev);
+}
 
 static int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev)
 {
@@ -1916,31 +2051,30 @@ static int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev)
 	int i;
 	int ret;
 
-	ret = mtk_dip_dev_media_register(&dip_dev->pdev->dev,
-					 media_dev,
-					 MTK_DIP_DEV_DIP_MEDIA_MODEL_NAME);
+	ret = mtk_dip_dev_media_register(dip_dev->dev, media_dev);
 	if (ret) {
-		dev_err(&dip_dev->pdev->dev,
+		dev_err(dip_dev->dev,
 			"%s: media device register failed(%d)\n",
 			__func__, ret);
 		return ret;
 	}
 
-	ret = mtk_dip_dev_v4l2_register(&dip_dev->pdev->dev,
-					media_dev,
-					v4l2_dev);
+	v4l2_dev->mdev = media_dev;
+	v4l2_dev->ctrl_handler = NULL;
+
+	ret = v4l2_device_register(dip_dev->dev, v4l2_dev);
 	if (ret) {
-		dev_err(&dip_dev->pdev->dev,
+		dev_err(dip_dev->dev,
 			"%s: v4l2 device register failed(%d)\n",
 			__func__, ret);
 		goto err_release_media_device;
 	}
 
 	for (i = 0; i < MTK_DIP_PIPE_ID_TOTAL_NUM; i++) {
-		ret = mtk_dip_pipe_init(&dip_dev->dip_pipe[i], dip_dev,
-					&pipe_settings[i], media_dev, v4l2_dev);
+		ret = mtk_dip_pipe_init(dip_dev, &dip_dev->dip_pipe[i],
+					&pipe_settings[i]);
 		if (ret) {
-			dev_err(&dip_dev->pdev->dev,
+			dev_err(dip_dev->dev,
 				"%s: Pipe id(%d) init failed(%d)\n",
 				dip_dev->dip_pipe[i].desc->name,
 				i, ret);
@@ -1948,17 +2082,23 @@ static int mtk_dip_dev_v4l2_init(struct mtk_dip_dev *dip_dev)
 		}
 	}
 
+	ret = v4l2_device_register_subdev_nodes(&dip_dev->v4l2_dev);
+	if (ret) {
+		dev_err(dip_dev->dev,
+			"failed to register subdevs (%d)\n", ret);
+		goto err_release_pipe;
+	}
+
 	return 0;
 
 err_release_pipe:
-	for (i = i - 1; i >= 0; i--)
+	for (i--; i >= 0; i--)
 		mtk_dip_pipe_release(&dip_dev->dip_pipe[i]);
 
 	v4l2_device_unregister(v4l2_dev);
 
 err_release_media_device:
-	media_device_unregister(media_dev);
-	media_device_cleanup(media_dev);
+	mtk_dip_dev_media_unregister(dip_dev);
 
 	return ret;
 }
@@ -1975,12 +2115,92 @@ void mtk_dip_dev_v4l2_release(struct mtk_dip_dev *dip_dev)
 	media_device_cleanup(&dip_dev->mdev);
 }
 
+static int mtk_dip_res_init(struct platform_device *pdev,
+			    struct mtk_dip_dev *dip_dev)
+{
+	int ret;
+
+	dip_dev->mdp_pdev = mdp_get_plat_device(pdev);
+	if (!dip_dev->mdp_pdev) {
+		dev_err(dip_dev->dev,
+			"%s: failed to get MDP device\n",
+			__func__);
+		return -EINVAL;
+	}
+
+	dip_dev->mdpcb_wq =
+		alloc_ordered_workqueue("%s",
+					__WQ_LEGACY | WQ_MEM_RECLAIM |
+					WQ_FREEZABLE,
+					"mdp_callback");
+	if (!dip_dev->mdpcb_wq) {
+		dev_err(dip_dev->dev,
+			"%s: unable to alloc mdpcb workqueue\n", __func__);
+		ret = -ENOMEM;
+		goto destroy_mdpcb_wq;
+	}
+
+	dip_dev->composer_wq =
+		alloc_ordered_workqueue("%s",
+					__WQ_LEGACY | WQ_MEM_RECLAIM |
+					WQ_FREEZABLE,
+					"dip_composer");
+	if (!dip_dev->composer_wq) {
+		dev_err(dip_dev->dev,
+			"%s: unable to alloc composer workqueue\n", __func__);
+		ret = -ENOMEM;
+		goto destroy_dip_composer_wq;
+	}
+
+	dip_dev->mdp_wq =
+		alloc_ordered_workqueue("%s",
+					__WQ_LEGACY | WQ_MEM_RECLAIM |
+					WQ_FREEZABLE,
+					"dip_runner");
+	if (!dip_dev->mdp_wq) {
+		dev_err(dip_dev->dev,
+			"%s: unable to alloc dip_runner\n", __func__);
+		ret = -ENOMEM;
+		goto destroy_dip_runner_wq;
+	}
+
+	init_waitqueue_head(&dip_dev->flushing_waitq);
+
+	return 0;
+
+destroy_dip_runner_wq:
+	destroy_workqueue(dip_dev->mdp_wq);
+
+destroy_dip_composer_wq:
+	destroy_workqueue(dip_dev->composer_wq);
+
+destroy_mdpcb_wq:
+	destroy_workqueue(dip_dev->mdpcb_wq);
+
+	return ret;
+}
+
+static void mtk_dip_res_release(struct mtk_dip_dev *dip_dev)
+{
+	flush_workqueue(dip_dev->mdp_wq);
+	destroy_workqueue(dip_dev->mdp_wq);
+	dip_dev->mdp_wq = NULL;
+
+	flush_workqueue(dip_dev->mdpcb_wq);
+	destroy_workqueue(dip_dev->mdpcb_wq);
+	dip_dev->mdpcb_wq = NULL;
+
+	flush_workqueue(dip_dev->composer_wq);
+	destroy_workqueue(dip_dev->composer_wq);
+	dip_dev->composer_wq = NULL;
+
+	atomic_set(&dip_dev->num_composing, 0);
+	atomic_set(&dip_dev->dip_enqueue_cnt, 0);
+}
+
 static int mtk_dip_probe(struct platform_device *pdev)
 {
 	struct mtk_dip_dev *dip_dev;
-	struct mtk_dip_hw *dip_hw;
-	struct device_node *node;
-	struct platform_device *larb_pdev;
 	phandle rproc_phandle;
 	int ret;
 
@@ -1988,77 +2208,84 @@ static int mtk_dip_probe(struct platform_device *pdev)
 	if (!dip_dev)
 		return -ENOMEM;
 
-	dip_dev->pdev = pdev;
+	dip_dev->dev = &pdev->dev;
 	dev_set_drvdata(&pdev->dev, dip_dev);
-	dip_hw = &dip_dev->dip_hw;
-
-	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larb", 0);
-	if (!node) {
-		dev_err(&pdev->dev, "No mediatek,larb found");
-		return -EINVAL;
-	}
-
-	larb_pdev = of_find_device_by_node(node);
-	if (!larb_pdev) {
-		dev_err(&pdev->dev, "No mediatek,larb device found");
-		return -EINVAL;
-	}
-
-	dip_hw->clks[0].id = "larb5";
-	dip_hw->clks[1].id = "dip";
-
-	ret = devm_clk_bulk_get(&pdev->dev, MTK_DIP_CLK_NUM,
-				dip_hw->clks);
+	dip_dev->dip_stream_cnt = 0;
+	dip_dev->clks[0].id = "larb5";
+	dip_dev->clks[1].id = "dip";
+	dip_dev->num_clks = ARRAY_SIZE(dip_dev->clks);
+	ret = devm_clk_bulk_get(&pdev->dev, dip_dev->num_clks, dip_dev->clks);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to get LARB5 and DIP clks:%d\n",
 			ret);
 		return ret;
 	}
 
-	dip_hw->scp_pdev = scp_get_pdev(dip_dev->pdev);
-	if (!dip_hw->scp_pdev) {
-		dev_err(&dip_dev->pdev->dev,
+	dip_dev->scp_pdev = scp_get_pdev(pdev);
+	if (!dip_dev->scp_pdev) {
+		dev_err(dip_dev->dev,
 			"%s: failed to get scp device\n",
 			__func__);
 		return -EINVAL;
 	}
 
-	if (of_property_read_u32(dip_dev->pdev->dev.of_node,
-				 "mediatek,scp",
+	if (of_property_read_u32(dip_dev->dev->of_node, "mediatek,scp",
 				 &rproc_phandle)) {
-		dev_err(&dip_dev->pdev->dev,
+		dev_err(dip_dev->dev,
 			"%s: could not get scp device\n",
 			__func__);
 		return -EINVAL;
 	}
 
-	dip_hw->rproc_handle = rproc_get_by_phandle(rproc_phandle);
-	if (!dip_hw->rproc_handle) {
-		dev_err(&dip_dev->pdev->dev,
+	dip_dev->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+	if (!dip_dev->rproc_handle) {
+		dev_err(dip_dev->dev,
 			"%s: could not get DIP's rproc_handle\n",
 			__func__);
 		return -EINVAL;
 	}
 
-	atomic_set(&dip_hw->dip_stream_cnt, 0);
-	atomic_set(&dip_hw->dip_enque_cnt, 0);
-	atomic_set(&dip_hw->num_composing, 0);
-	atomic_set(&dip_hw->num_running, 0);
-	mutex_init(&dip_hw->hw_op_lock);
+	atomic_set(&dip_dev->dip_enqueue_cnt, 0);
+	atomic_set(&dip_dev->num_composing, 0);
+	mutex_init(&dip_dev->hw_op_lock);
 	/* Limited by the co-processor side's stack size */
-	sema_init(&dip_hw->sem, DIP_COMPOSING_MAX_NUM);
+	sema_init(&dip_dev->sem, DIP_COMPOSING_MAX_NUM);
 
-	ret = mtk_dip_hw_working_buf_pool_init(dip_hw);
+	ret = mtk_dip_hw_working_buf_pool_init(dip_dev);
 	if (ret) {
 		dev_err(&pdev->dev, "working buffer init failed(%d)\n", ret);
 		return ret;
 	}
 
 	ret = mtk_dip_dev_v4l2_init(dip_dev);
-	if (ret)
+	if (ret) {
+		mtk_dip_hw_working_buf_pool_release(dip_dev);
 		dev_err(&pdev->dev, "v4l2 init failed(%d)\n", ret);
 
+		goto err_release_working_buf_pool;
+	}
+
+	ret = mtk_dip_res_init(pdev, dip_dev);
+	if (ret) {
+		dev_err(dip_dev->dev,
+			"%s: mtk_dip_res_init failed(%d)\n", __func__, ret);
+
+		ret = -EBUSY;
+		goto err_release_deinit_v4l2;
+	}
+
+	pm_runtime_set_autosuspend_delay(&pdev->dev, 1000 / 30 *
+					 DIP_COMPOSING_MAX_NUM * 3 *
+					 USEC_PER_MSEC);
+	pm_runtime_use_autosuspend(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
+
+	return 0;
+
+err_release_deinit_v4l2:
+	mtk_dip_dev_v4l2_release(dip_dev);
+err_release_working_buf_pool:
+	mtk_dip_hw_working_buf_pool_release(dip_dev);
 
 	return ret;
 }
@@ -2067,10 +2294,49 @@ static int mtk_dip_remove(struct platform_device *pdev)
 {
 	struct mtk_dip_dev *dip_dev = dev_get_drvdata(&pdev->dev);
 
-	mtk_dip_hw_working_buf_pool_release(&dip_dev->dip_hw);
-	mtk_dip_dev_v4l2_release(dip_dev);
+	mtk_dip_res_release(dip_dev);
 	pm_runtime_disable(&pdev->dev);
-	mutex_destroy(&dip_dev->dip_hw.hw_op_lock);
+	mtk_dip_dev_v4l2_release(dip_dev);
+	mtk_dip_hw_working_buf_pool_release(dip_dev);
+	mutex_destroy(&dip_dev->hw_op_lock);
+
+	return 0;
+}
+
+static int __maybe_unused mtk_dip_runtime_suspend(struct device *dev)
+{
+	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
+
+	rproc_shutdown(dip_dev->rproc_handle);
+	clk_bulk_disable_unprepare(dip_dev->num_clks,
+				   dip_dev->clks);
+
+	return 0;
+}
+
+static int __maybe_unused mtk_dip_runtime_resume(struct device *dev)
+{
+	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
+	int ret;
+
+	ret = clk_bulk_prepare_enable(dip_dev->num_clks,
+				      dip_dev->clks);
+	if (ret) {
+		dev_err(dip_dev->dev,
+			"%s: failed to enable dip clks(%d)\n",
+			__func__, ret);
+		return ret;
+	}
+
+	ret = rproc_boot(dip_dev->rproc_handle);
+	if (ret) {
+		dev_err(dev, "%s: FW load failed(rproc:%p):%d\n",
+			__func__, dip_dev->rproc_handle,	ret);
+		clk_bulk_disable_unprepare(dip_dev->num_clks,
+					   dip_dev->clks);
+
+		return ret;
+	}
 
 	return 0;
 }
@@ -2078,65 +2344,15 @@ static int mtk_dip_remove(struct platform_device *pdev)
 static int __maybe_unused mtk_dip_pm_suspend(struct device *dev)
 {
 	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
-
-	clk_bulk_disable_unprepare(MTK_DIP_CLK_NUM, dip_dev->dip_hw.clks);
-
-	dev_dbg(dev, "%s: disabled dip clks\n", __func__);
-
-	return 0;
-}
-
-static int __maybe_unused mtk_dip_pm_resume(struct device *dev)
-{
-	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
-	int ret;
-
-	ret = clk_bulk_prepare_enable(MTK_DIP_CLK_NUM,
-				      dip_dev->dip_hw.clks);
-	if (ret)
-		dev_err(&dip_dev->pdev->dev,
-			"%s: failed to enable dip clks(%d)\n",
-			__func__, ret);
-
-	dev_dbg(dev, "%s: enabled dip clks\n", __func__);
-
-	ret = rproc_boot(dip_dev->dip_hw.rproc_handle);
-
-	if (ret)
-		dev_err(dev, "%s: FW load failed(rproc:%p):%d\n",
-			__func__, dip_dev->dip_hw.rproc_handle,	ret);
-	else
-		dev_dbg(dev, "%s: FW loaded(rproc:%p)\n",
-			__func__, dip_dev->dip_hw.rproc_handle);
-
-	return ret;
-}
-
-static int mtk_dip_get_scp_job_num(struct mtk_dip_dev *dip_dev)
-{
-	int num;
-
-	mutex_lock(&dip_dev->dip_hw.hw_op_lock);
-	num = atomic_read(&dip_dev->dip_hw.num_composing);
-	mutex_unlock(&dip_dev->dip_hw.hw_op_lock);
-
-	return num;
-}
-
-static int __maybe_unused mtk_dip_suspend(struct device *dev)
-{
-	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
 	int ret, num;
 
-	if (pm_runtime_suspended(dev)) {
-		dev_dbg(dev, "%s: pm_runtime_suspended is true, no action\n",
-			__func__);
+	if (pm_runtime_suspended(dev))
 		return 0;
-	}
 
-	ret = wait_event_timeout(dip_dev->dip_hw.flushing_hw_wq,
-				 !(num = mtk_dip_get_scp_job_num(dip_dev)),
-				 msecs_to_jiffies(200));
+	ret = wait_event_timeout
+		(dip_dev->flushing_waitq,
+		 !(num = atomic_read(&dip_dev->num_composing)),
+		 msecs_to_jiffies(1000 / 30 * DIP_COMPOSING_MAX_NUM * 3));
 	if (!ret && num) {
 		dev_err(dev, "%s: flushing SCP job timeout, num(%d)\n",
 			__func__, num);
@@ -2144,23 +2360,31 @@ static int __maybe_unused mtk_dip_suspend(struct device *dev)
 		return -EBUSY;
 	}
 
-	return mtk_dip_pm_suspend(dev);
+	ret = pm_runtime_force_suspend(dev);
+	if (ret)
+		return ret;
+
+	return 0;
 }
 
-static int __maybe_unused mtk_dip_resume(struct device *dev)
+static int __maybe_unused mtk_dip_pm_resume(struct device *dev)
 {
-	if (pm_runtime_suspended(dev)) {
-		dev_dbg(dev, "%s: pm_runtime_suspended is true, no action\n",
-			__func__);
-		return 0;
-	}
+	int ret;
 
-	return mtk_dip_pm_resume(dev);
+	if (pm_runtime_suspended(dev))
+		return 0;
+
+	ret = pm_runtime_force_resume(dev);
+	if (ret)
+		return ret;
+
+	return 0;
 }
 
 static const struct dev_pm_ops mtk_dip_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(mtk_dip_suspend, mtk_dip_resume)
-	SET_RUNTIME_PM_OPS(mtk_dip_suspend, mtk_dip_resume, NULL)
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_dip_pm_suspend, mtk_dip_pm_resume)
+	SET_RUNTIME_PM_OPS(mtk_dip_runtime_suspend, mtk_dip_runtime_resume,
+			   NULL)
 };
 
 static const struct of_device_id mtk_dip_of_match[] = {
