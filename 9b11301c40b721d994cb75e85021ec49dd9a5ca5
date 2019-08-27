@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2575418f_2dc45c4b",
+        "filename": "drivers/net/wireless/ath/ath10k/htt_rx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-27T01:45:51Z",
+      "side": 1,
+      "message": "https://elixir.bootlin.com/linux/latest/source/include/linux/printk.h#L178\n\nMaybe use __ratelimit, so something like this:\nhttps://elixir.bootlin.com/linux/latest/source/include/linux/printk.h#L418",
+      "revId": "9b11301c40b721d994cb75e85021ec49dd9a5ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
