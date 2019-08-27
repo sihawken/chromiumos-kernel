@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "76a9d5e2_11762326",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-08-27T15:45:45Z",
+      "side": 1,
+      "message": "Mike, Archie found a historical document against enabling CONFIG_DYNAMIC_DEBUG in production. Is that still the case? Or do you think enabling CONFIG_DYNAMIC_DEBUG could be approved nowadays?",
+      "parentUuid": "30104651_429ac53e",
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e3ca5ce_ed7f6487",
         "filename": "net/bluetooth/lib.c",
         "patchSetId": 2
