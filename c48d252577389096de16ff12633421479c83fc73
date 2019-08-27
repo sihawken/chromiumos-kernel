@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15369787_0950d234",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1303328
+      },
+      "writtenOn": "2019-08-27T02:37:28Z",
+      "side": 1,
+      "message": "This is not a bug.\nSo should I remove \"BUG\u003dnone\"?",
+      "parentUuid": "dabcc113_157684fe",
+      "revId": "c48d252577389096de16ff12633421479c83fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c56f33ca_f6b0c3a3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 16
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "^^",
       "parentUuid": "c56f33ca_f6b0c3a3",
+      "revId": "c48d252577389096de16ff12633421479c83fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8bd0c5_d2737e52",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1303328
+      },
+      "writtenOn": "2019-08-27T02:37:28Z",
+      "side": 1,
+      "message": "It is external ntc sensor used.\nI will move it to mt8183-kukui.dtsi.",
+      "parentUuid": "680c4d11_d50c5ea4",
       "revId": "c48d252577389096de16ff12633421479c83fc73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
