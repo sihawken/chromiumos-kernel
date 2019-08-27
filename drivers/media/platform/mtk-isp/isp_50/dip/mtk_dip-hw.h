@@ -13,11 +13,9 @@
 #include <linux/clk.h>
 #include "mtk-img-ipi.h"
 
-#define DIP_COMPOSER_THREAD_TIMEOUT	16U
-#define DIP_COMPOSING_MAX_NUM		3
-#define DIP_MAX_ERR_COUNT		188U
-#define DIP_FLUSHING_WQ_TIMEOUT		(16U * DIP_MAX_ERR_COUNT)
+#define MTK_DIP_CLK_NUM			2
 
+#define DIP_COMPOSING_MAX_NUM		3
 #define DIP_FRM_SZ			(84 * 1024)
 #define DIP_SUB_FRM_SZ			(20 * 1024)
 #define DIP_TUNING_SZ			(32 * 1024)
@@ -28,34 +26,110 @@
 #define DIP_COMP_OFFSET			(DIP_TUNING_OFFSET + DIP_TUNING_SZ)
 #define DIP_FRAMEPARAM_OFFSET		(DIP_COMP_OFFSET + DIP_COMP_SZ)
 #define DIP_SUB_FRM_DATA_NUM		32
-#define DIP_SCP_WORKINGBUF_OFFSET	(5 * 1024 * 1024)
-#define DIP_V4l2_META_BUF_OFFSET	(DIP_SCP_WORKINGBUF_OFFSET + \
-					 DIP_SUB_FRM_DATA_NUM * DIP_FRM_SZ)
 
-#define MTK_DIP_CLK_NUM 2
+/*
+ * MDP native color code
+ * Plane count: 1, 2, 3
+ * H-subsample: 0, 1, 2
+ * V-subsample: 0, 1
+ * Color group: 0-RGB, 1-YUV, 2-raw
+ */
+#define DIP_MDP_COLOR(PACKED, LOOSE, VIDEO, PLANE, HF, VF, BITS, GROUP, SWAP, \
+	ID) \
+	(((PACKED) << 27) | ((LOOSE) << 26) | ((VIDEO) << 23) |\
+	((PLANE) << 21) | ((HF) << 19) | ((VF) << 18) | ((BITS) << 8) |\
+	((GROUP) << 6) | ((SWAP) << 5) | ((ID) << 0))
 
-enum STREAM_TYPE_ENUM {
-	STREAM_UNKNOWN,
-	STREAM_BITBLT,
-	STREAM_GPU_BITBLT,
-	STREAM_DUAL_BITBLT,
-	STREAM_2ND_BITBLT,
-	STREAM_ISP_IC,
-	STREAM_ISP_VR,
-	STREAM_ISP_ZSD,
-	STREAM_ISP_IP,
-	STREAM_ISP_VSS,
-	STREAM_ISP_ZSD_SLOW,
-	STREAM_WPE,
-	STREAM_WPE2,
+#define DIP_MCOLOR_IS_BLOCK_MODE(c)	((0x00800000 & (c)) >> 23)
+#define DIP_MCOLOR_GET_PLANE_COUNT(c)	((0x00600000 & (c)) >> 21)
+#define DIP_MCOLOR_GET_H_SUBSAMPLE(c)	((0x00180000 & (c)) >> 19)
+#define DIP_MCOLOR_GET_V_SUBSAMPLE(c)	((0x00040000 & (c)) >> 18)
+#define DIP_MCOLOR_BITS_PER_PIXEL(c)	((0x0003ff00 & (c)) >>  8)
+#define DIP_MCOLOR_GET_GROUP(c)		((0x000000c0 & (c)) >>  6)
+#define DIP_MCOLOR_IS_RGB(c)		(DIP_MCOLOR_GET_GROUP(c) == 0)
+#define DIP_MCOLOR_IS_YUV(c)		(DIP_MCOLOR_GET_GROUP(c) == 1)
+#define DIP_MCOLOR_IS_UV_COPLANE(c)	((DIP_MCOLOR_GET_PLANE_COUNT(c) == \
+					  2) && \
+					 DIP_MCOLOR_IS_YUV(c))
+
+enum DIP_MDP_COLOR {
+	DIP_MCOLOR_UNKNOWN	= 0,
+
+	DIP_MCOLOR_FULLG8_RGGB = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 8, 2, 0, 21),
+	DIP_MCOLOR_FULLG8_GRBG = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 8, 2, 0, 21),
+	DIP_MCOLOR_FULLG8_GBRG = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 8, 2, 0, 21),
+	DIP_MCOLOR_FULLG8_BGGR = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 8, 2, 0, 21),
+	DIP_MCOLOR_FULLG8      = DIP_MCOLOR_FULLG8_BGGR,
+
+	DIP_MCOLOR_FULLG10_RGGB = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 10, 2, 0, 21),
+	DIP_MCOLOR_FULLG10_GRBG = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 10, 2, 0, 21),
+	DIP_MCOLOR_FULLG10_GBRG = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 10, 2, 0, 21),
+	DIP_MCOLOR_FULLG10_BGGR = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 10, 2, 0, 21),
+	DIP_MCOLOR_FULLG10	= DIP_MCOLOR_FULLG10_BGGR,
+
+	DIP_MCOLOR_FULLG12_RGGB = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 12, 2, 0, 21),
+	DIP_MCOLOR_FULLG12_GRBG = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 12, 2, 0, 21),
+	DIP_MCOLOR_FULLG12_GBRG = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 12, 2, 0, 21),
+	DIP_MCOLOR_FULLG12_BGGR = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 12, 2, 0, 21),
+	DIP_MCOLOR_FULLG12	= DIP_MCOLOR_FULLG12_BGGR,
+
+	DIP_MCOLOR_FULLG14_RGGB = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 14, 2, 0, 21),
+	DIP_MCOLOR_FULLG14_GRBG = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 14, 2, 0, 21),
+	DIP_MCOLOR_FULLG14_GBRG = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 14, 2, 0, 21),
+	DIP_MCOLOR_FULLG14_BGGR = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 14, 2, 0, 21),
+	DIP_MCOLOR_FULLG14	= DIP_MCOLOR_FULLG14_BGGR,
+
+	DIP_MCOLOR_BAYER8_RGGB  = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 8, 2, 0, 20),
+	DIP_MCOLOR_BAYER8_GRBG  = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 8, 2, 0, 20),
+	DIP_MCOLOR_BAYER8_GBRG  = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 8, 2, 0, 20),
+	DIP_MCOLOR_BAYER8_BGGR  = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 8, 2, 0, 20),
+	DIP_MCOLOR_BAYER8	= DIP_MCOLOR_BAYER8_BGGR,
+
+	DIP_MCOLOR_BAYER10_RGGB = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 10, 2, 0, 20),
+	DIP_MCOLOR_BAYER10_GRBG = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 10, 2, 0, 20),
+	DIP_MCOLOR_BAYER10_GBRG = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 10, 2, 0, 20),
+	DIP_MCOLOR_BAYER10_BGGR = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 10, 2, 0, 20),
+	DIP_MCOLOR_BAYER10	= DIP_MCOLOR_BAYER10_BGGR,
+
+	DIP_MCOLOR_BAYER12_RGGB = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 12, 2, 0, 20),
+	DIP_MCOLOR_BAYER12_GRBG = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 12, 2, 0, 20),
+	DIP_MCOLOR_BAYER12_GBRG = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 12, 2, 0, 20),
+	DIP_MCOLOR_BAYER12_BGGR = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 12, 2, 0, 20),
+	DIP_MCOLOR_BAYER12	= DIP_MCOLOR_BAYER12_BGGR,
+
+	DIP_MCOLOR_BAYER14_RGGB = DIP_MDP_COLOR(0, 0, 0, 1, 0, 0, 14, 2, 0, 20),
+	DIP_MCOLOR_BAYER14_GRBG = DIP_MDP_COLOR(0, 0, 0, 1, 0, 1, 14, 2, 0, 20),
+	DIP_MCOLOR_BAYER14_GBRG = DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 14, 2, 0, 20),
+	DIP_MCOLOR_BAYER14_BGGR = DIP_MDP_COLOR(0, 0, 0, 1, 1, 1, 14, 2, 0, 20),
+	DIP_MCOLOR_BAYER14	= DIP_MCOLOR_BAYER14_BGGR,
+
+	DIP_MCOLOR_UYVY		= DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 16, 1, 0, 4),
+	DIP_MCOLOR_VYUY		= DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 16, 1, 1, 4),
+	DIP_MCOLOR_YUYV		= DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 16, 1, 0, 5),
+	DIP_MCOLOR_YVYU		= DIP_MDP_COLOR(0, 0, 0, 1, 1, 0, 16, 1, 1, 5),
+
+	DIP_MCOLOR_I420		= DIP_MDP_COLOR(0, 0, 0, 3, 1, 1,  8, 1, 0, 8),
+	DIP_MCOLOR_YV12		= DIP_MDP_COLOR(0, 0, 0, 3, 1, 1,  8, 1, 1, 8),
+
+	DIP_MCOLOR_NV12		= DIP_MDP_COLOR(0, 0, 0, 2, 1, 1,  8, 1, 0, 12),
 };
 
-enum mtk_dip_hw_user_state {
-	DIP_STATE_INIT	= 0,
-	DIP_STATE_OPENED,
-	DIP_STATE_STREAMON,
-	DIP_STATE_STREAMOFF
-};
+#define FRAME_STATE_INIT		0
+#define FRAME_STATE_HW_TIMEOUT		1
+
+#define STREAM_UNKNOWN		0
+#define STREAM_BITBLT		1
+#define STREAM_GPU_BITBLT	2
+#define STREAM_DUAL_BITBLT	3
+#define STREAM_2ND_BITBLT	4
+#define STREAM_ISP_IC		5
+#define STREAM_ISP_VR		6
+#define STREAM_ISP_ZSD		7
+#define STREAM_ISP_IP		8
+#define STREAM_ISP_VSS		9
+#define STREAM_ISP_ZSD_SLOW	10
+#define STREAM_WPE		11
+#define STREAM_WPE2		12
 
 struct mtk_dip_hw_working_buf {
 	dma_addr_t scp_daddr;
@@ -72,90 +146,11 @@ struct mtk_dip_hw_subframe {
 	struct list_head list_entry;
 };
 
-struct mtk_dip_hw_pm_work {
-	struct delayed_work work;
-	struct mtk_dip_hw *dip_hw;
-};
-
-enum frame_state {
-	FRAME_STATE_INIT = 0,
-	FRAME_STATE_COMPOSING,
-	FRAME_STATE_RUNNING,
-	FRAME_STATE_DONE,
-	FRAME_STATE_STREAMOFF,
-	FRAME_STATE_ERROR,
-	FRAME_STATE_HW_TIMEOUT
-};
-
 struct mtk_dip_hw_working_buf_list {
 	struct list_head list;
 	u32 cnt;
 	spinlock_t lock; /* protect the list and cnt */
-
 };
-
-struct mtk_dip_hw {
-	struct clk_bulk_data clks[MTK_DIP_CLK_NUM];
-	struct workqueue_struct *composer_wq;
-	struct workqueue_struct *mdp_wq;
-	wait_queue_head_t working_buf_wq;
-	wait_queue_head_t flushing_wq;
-	wait_queue_head_t flushing_hw_wq;
-	atomic_t num_composing;	/* increase after ipi */
-	/* increase after calling MDP driver */
-	atomic_t num_running;
-	/*MDP/GCE callback workqueue */
-	struct workqueue_struct *mdpcb_workqueue;
-	/* for MDP driver  */
-	struct platform_device *mdp_pdev;
-	/* for SCP driver  */
-	struct platform_device *scp_pdev;
-	struct rproc *rproc_handle;
-	struct mtk_dip_hw_working_buf_list dip_freebufferlist;
-	struct mtk_dip_hw_working_buf_list dip_usedbufferlist;
-	dma_addr_t working_buf_mem_scp_daddr;
-	void *working_buf_mem_vaddr;
-	dma_addr_t working_buf_mem_isp_daddr;
-	int working_buf_mem_size;
-	struct mtk_dip_hw_subframe working_buf[DIP_SUB_FRM_DATA_NUM];
-	/* increase after enqueue */
-	atomic_t dip_enque_cnt;
-	/* increase after stream on, decrease when stream off */
-	atomic_t dip_stream_cnt;
-	int abnormal_stop;
-	/* To serialize request opertion to DIP co-procrosser and hadrware */
-	struct mutex hw_op_lock;
-	/* To restrict the max number of request be send to SCP */
-	struct semaphore sem;
-};
-
-static inline void
-mtk_dip_wbuf_to_ipi_img_sw_addr(struct img_sw_addr *ipi_addr,
-				struct mtk_dip_hw_working_buf *wbuf)
-{
-	ipi_addr->va = (u64)wbuf->vaddr;
-	ipi_addr->pa = (u32)wbuf->scp_daddr;
-}
-
-static inline void
-mtk_dip_wbuf_to_ipi_img_addr(struct img_addr *ipi_addr,
-			     struct mtk_dip_hw_working_buf *wbuf)
-{
-	ipi_addr->va = (u64)wbuf->vaddr;
-	ipi_addr->pa = (u32)wbuf->scp_daddr;
-	ipi_addr->iova = (u32)wbuf->isp_daddr;
-}
-
-static inline void
-mtk_dip_wbuf_to_ipi_tuning_addr(struct tuning_addr *ipi_addr,
-				struct mtk_dip_hw_working_buf *wbuf)
-{
-	ipi_addr->pa = (u32)wbuf->scp_daddr;
-	ipi_addr->iova = (u32)wbuf->isp_daddr;
-}
-
-int mtk_dip_hw_working_buf_pool_init(struct mtk_dip_hw *dip_hw);
-void mtk_dip_hw_working_buf_pool_release(struct mtk_dip_hw *dip_hw);
 
 #endif /* _MTK_DIP_HW_H_ */
 
