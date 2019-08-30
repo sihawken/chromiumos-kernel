@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f935d37_3c48ced4",
+        "filename": "drivers/of/fdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-08-30T08:40:48Z",
+      "side": 1,
+      "message": "can\u0027t be void* here since we still can\u0027t malloc at this stage. mm_init hasn\u0027t called yet. So we can only use fixed size array.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 4,
+        "endLine": 1099,
+        "endChar": 44
+      },
+      "revId": "b16a40c8068f567fd6b95298eaf67091bd2b923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22be69c2_652e7e57",
+        "filename": "include/linux/random.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-08-30T08:40:48Z",
+      "side": 1,
+      "message": "rename variable to be less generic.",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "b16a40c8068f567fd6b95298eaf67091bd2b923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
