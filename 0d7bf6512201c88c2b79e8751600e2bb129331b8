@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c25bbbf_5e2bf553",
+        "filename": "include/linux/random.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-08-30T13:17:22Z",
+      "side": 1,
+      "message": "The variables are declared in drivers/of/fdt.c, meaning they are unconditional. Why is this function declared here and not in drivers/of/fdt.c ? If it was declared there, the variables could be kept static, and only a reference to the function would have to be declared here.\nSorry if I missed the respective upstream discussion. What am I missing ?",
+      "revId": "0d7bf6512201c88c2b79e8751600e2bb129331b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
