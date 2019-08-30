@@ -46,6 +46,30 @@
       "revId": "34c4288009ac56bf9fcb22b55fccbad5935bae89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e3dfce_f7ac18d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-08-30T15:36:00Z",
+      "side": 1,
+      "message": "Fine to remove it.  I guess it could be used by anyone trying to identify a broad class of devices, but it would make more sense if we actually had:\n\n google,gru-scarlet-rev0, google,gru-scarlet, google,gru, rockchip,rk3399\n\n...and then gru had:\n\n google,gru-gru-rev0, google,gru-gru, google,gru, rockchip,rk3399\n\n...since we haven\u0027t historically had the baseboard name there then I agree it makes much less sense.",
+      "parentUuid": "888d59e3_55250b54",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "34c4288009ac56bf9fcb22b55fccbad5935bae89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
