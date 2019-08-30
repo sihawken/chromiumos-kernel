@@ -22,6 +22,30 @@
       "revId": "34c4288009ac56bf9fcb22b55fccbad5935bae89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888d59e3_55250b54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-30T05:49:33Z",
+      "side": 1,
+      "message": "Well it seems like we had that on scarlet, for example, but yeah, I\u0027m not fully sure if this is useful in any way.\n\nv4.4/arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-r0.dts\n        compatible \u003d \"google,scarlet-rev0\", \"google,scarlet\",\n                     \"google,gru\", \"rockchip,rk3399\";",
+      "parentUuid": "653fab30_25e2ae31",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "34c4288009ac56bf9fcb22b55fccbad5935bae89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
