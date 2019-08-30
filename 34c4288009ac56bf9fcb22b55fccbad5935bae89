@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653fab30_25e2ae31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-08-30T05:01:08Z",
+      "side": 1,
+      "message": "Sounds perfectly sane to never have the lead board compatible in all the followers. Why do we do that? I have zero experience with this situation so from my perspective it doesn\u0027t make sense.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "34c4288009ac56bf9fcb22b55fccbad5935bae89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
