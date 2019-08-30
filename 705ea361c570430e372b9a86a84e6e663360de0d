@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b9eb842_183357ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-08-30T18:24:57Z",
+      "side": 1,
+      "message": "Sorry, silly case of stupid ctrl+c",
+      "parentUuid": "2c58f208_fcf41538",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6762e08e_9824e847",
         "filename": "include/net/bluetooth/bluetooth.h",
         "patchSetId": 2
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "Mike, Archie found a historical document against enabling CONFIG_DYNAMIC_DEBUG in production. Is that still the case? Or do you think enabling CONFIG_DYNAMIC_DEBUG could be approved nowadays?",
       "parentUuid": "30104651_429ac53e",
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc616e7_fb49c7a6",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-08-30T18:24:57Z",
+      "side": 1,
+      "message": "leaving this as-is for now per discussion with Yoni.",
+      "parentUuid": "76a9d5e2_11762326",
       "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
