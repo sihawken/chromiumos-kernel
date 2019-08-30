@@ -136,6 +136,9 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
+	//for lcd mipi si
+	mtk_mipi_tx_set_bits(mipi_tx, 0x10, 0xb << 6);
+	dev_info(mipi_tx->dev,"readl(0x10)=0x%x\n",readl(mipi_tx->regs + 0x10));
 }
 
 static void mtk_mipi_tx_power_off_signal(struct phy *phy)
