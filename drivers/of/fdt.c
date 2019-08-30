@@ -1137,9 +1137,11 @@ int __init early_init_dt_scan_chosen(unsigned long node, const char *uname,
 
 	pr_debug("Command line is: %s\n", (char*)data);
 
-	rng_seed = of_get_flat_dt_prop(node, "rng-seed", &l);
-	if (rng_seed && l > 0) {
-		add_bootloader_randomness(rng_seed, l);
+	rng_seed = of_get_flat_dt_prop(node, "rng-seed", &bootloader_rng_len);
+	if (bootloader_rng_len > 0) {
+		if (bootloader_rng_len > RNG_MAX_LEN)
+			bootloader_rng_len = RNG_MAX_LEN;
+		memcpy(bootloader_rng, rng_seed, bootloader_rng_len);
 
 		/* try to clear seed so it won't be found. */
 		fdt_nop_property(initial_boot_params, node, "rng-seed");
