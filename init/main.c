@@ -529,6 +529,9 @@ static void __init mm_init(void)
 	pti_init();
 }
 
+char bootloader_rng[RNG_MAX_LEN] __initdata;
+int bootloader_rng_len __initdata;
+
 asmlinkage __visible void __init start_kernel(void)
 {
 	char *command_line;
@@ -641,10 +644,13 @@ asmlinkage __visible void __init start_kernel(void)
 	 * - setup_arch() for any UEFI RNG entropy and boot cmdline access
 	 * - timekeeping_init() for ktime entropy used in rand_initialize()
 	 * - rand_initialize() to get any arch-specific entropy like RDRAND
+	 * - adding any bootloader entropy
 	 * - add_latent_entropy() to get any latent entropy
 	 * - adding command line entropy
 	 */
 	rand_initialize();
+	if (bootloader_rng_len > 0)
+		add_bootloader_randomness(bootloader_rng, bootloader_rng_len);
 	add_latent_entropy();
 	add_device_randomness(command_line, strlen(command_line));
 	boot_init_stack_canary();
