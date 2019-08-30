@@ -16,6 +16,24 @@
       "revId": "0d7bf6512201c88c2b79e8751600e2bb129331b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0948eb_10910a98",
+        "filename": "include/linux/random.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-08-30T15:11:43Z",
+      "side": 1,
+      "message": "Hi,\n\nSorry, the variable should be declared at a more common space, eg. drivers/char/random.c, so that not only fdt-based system but maybe(?) other system can also working on this. As for the function, I think declare here or in drivers/char/random.c should be both fine.\n\nOriginally entropy was added to pool directly after read, so we don\u0027t need to declare more functions or global variables (personally I prefer this way). But if we want to let the entropy to be added in same place, ie. together with add_latent_entropy(), add_device_randomness(cmdline).. in init/main. We have to store the entropy in some buffer first, since they would be delete in fdt after read, then added to entropy pool later. Based on Kees\u0027 comment: https://patchwork.kernel.org/patch/11108583/#22852065. I hope I didn\u0027t understand it wrong.",
+      "parentUuid": "5c25bbbf_5e2bf553",
+      "revId": "0d7bf6512201c88c2b79e8751600e2bb129331b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
