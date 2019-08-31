@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38520dfd_d3bc8623",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 166
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-31T13:12:42Z",
+      "side": 1,
+      "message": "This patch also seems to enable these options:\n\nCONFIG_MEDIA_CONTROLLER\u003dy\nCONFIG_MTK_CMDQ_DEBUG\u003dy\nCONFIG_MTK_CMDQ_DEBUG_SOC\u003d8183\nCONFIG_USB_MTU3_DEBUG\u003dy",
+      "revId": "c83fcd0655de01d4afe92f9107520ac609bb77b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
