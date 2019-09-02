@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1006a02a_515a5cc8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1303328
+      },
+      "writtenOn": "2019-09-02T04:10:34Z",
+      "side": 1,
+      "message": "From auxadc owner comment, the input range 1500mV~1800mV will not be sensed.\nSo the input range convert to auxadc range will be also not sensed for the value over 4096.",
+      "parentUuid": "be35934d_1c056956",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 17
+      },
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30580217_2301866a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 54
