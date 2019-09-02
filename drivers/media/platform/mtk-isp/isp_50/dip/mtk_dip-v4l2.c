@@ -596,10 +596,10 @@ static int mtk_dip_videoc_querycap(struct file *file, void *fh,
 {
 	struct mtk_dip_pipe *pipe = video_drvdata(file);
 
-	strlcpy(cap->driver, pipe->desc->name,
-		sizeof(cap->driver));
-	strlcpy(cap->card, pipe->desc->name,
-		sizeof(cap->card));
+	snprintf(cap->driver, sizeof(cap->driver), "%s %s",
+		 dev_driver_string(pipe->dip_dev->dev), pipe->desc->name);
+	snprintf(cap->card, sizeof(cap->card), "%s %s",
+		 dev_driver_string(pipe->dip_dev->dev), pipe->desc->name);
 	snprintf(cap->bus_info, sizeof(cap->bus_info),
 		 "platform:%s", dev_name(pipe->dip_dev->mdev.dev));
 
@@ -956,7 +956,7 @@ int mtk_dip_dev_media_register(struct device *dev,
 	int ret;
 
 	media_dev->dev = dev;
-	strlcpy(media_dev->model, MTK_DIP_DEV_DIP_MEDIA_MODEL_NAME,
+	strlcpy(media_dev->model, dev_driver_string(dev),
 		sizeof(media_dev->model));
 	snprintf(media_dev->bus_info, sizeof(media_dev->bus_info),
 		 "platform:%s", dev_name(dev));
@@ -1038,7 +1038,8 @@ static int mtk_dip_video_device_v4l2_register(struct mtk_dip_pipe *pipe,
 		goto err_media_entity_cleanup;
 	}
 
-	snprintf(vdev->name, sizeof(vdev->name), "%s %s", pipe->desc->name,
+	snprintf(vdev->name, sizeof(vdev->name), "%s %s %s",
+		 dev_driver_string(pipe->dip_dev->dev), pipe->desc->name,
 		 node->desc->name);
 	vdev->entity.name = vdev->name;
 	vdev->entity.function = MEDIA_ENT_F_IO_V4L;
@@ -2128,20 +2129,20 @@ reprocess_queues_setting[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM] = {
 static const struct mtk_dip_pipe_desc
 pipe_settings[MTK_DIP_PIPE_ID_TOTAL_NUM] = {
 	{
-		.name = MTK_DIP_DEV_DIP_PREVIEW_NAME,
+		.name = "preview",
 		.id = MTK_DIP_PIPE_ID_PREVIEW,
 		.queue_descs = queues_setting,
 		.total_queues = ARRAY_SIZE(queues_setting),
 	},
 	{
-		.name = MTK_DIP_DEV_DIP_CAPTURE_NAME,
+		.name = "capture",
 		.id = MTK_DIP_PIPE_ID_CAPTURE,
 		.queue_descs = queues_setting,
 		.total_queues = ARRAY_SIZE(queues_setting),
 
 	},
 	{
-		.name = MTK_DIP_DEV_DIP_REPROCESS_NAME,
+		.name = "reprocess",
 		.id = MTK_DIP_PIPE_ID_REPROCESS,
 		.queue_descs = reprocess_queues_setting,
 		.total_queues = ARRAY_SIZE(reprocess_queues_setting),
@@ -2520,7 +2521,7 @@ static struct platform_driver mtk_dip_driver = {
 	.probe   = mtk_dip_probe,
 	.remove  = mtk_dip_remove,
 	.driver  = {
-		.name = "camera-dip",
+		.name = "mtk-cam-dip",
 		.pm = &mtk_dip_pm_ops,
 		.of_match_table = of_match_ptr(mtk_dip_of_match),
 	}
