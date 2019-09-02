@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be35934d_1c056956",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T01:55:35Z",
+      "side": 1,
+      "message": "What\u0027s the point of these values? The ADC won\u0027t be able to output anything larger than 4096, anyway, right?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 17
+      },
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30580217_2301866a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T01:55:35Z",
+      "side": 1,
+      "message": "This value looks wrong.",
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
