@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e13a29a_f3c0ce94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2019-09-02T10:00:54Z",
+      "side": 1,
+      "message": "Hi Yongqiang,\n\nCould you improve the commit message..\n\nI expect something like this: \n\nDisplay use the mmsys device to call pm_rumtime_get_sync. this patch add larb0\u0027s device. then it will enable the correpsonding clock automatically by the device link.",
+      "revId": "d3eccf4e01877f11eed24ad8cda1882ffb9ae3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
