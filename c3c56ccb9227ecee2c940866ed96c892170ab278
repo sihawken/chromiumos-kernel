@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5e2553f_d20c32db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T10:19:50Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:1781262",
+      "revId": "c3c56ccb9227ecee2c940866ed96c892170ab278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
