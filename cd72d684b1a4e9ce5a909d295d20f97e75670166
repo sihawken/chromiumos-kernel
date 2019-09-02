@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "e6a1bb1e_a4007e84",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1303328
+      },
+      "writtenOn": "2019-09-02T07:02:38Z",
+      "side": 1,
+      "message": "I will fix in next version. Thanks.",
+      "parentUuid": "7aa6140e_6af77963",
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ae0eeba_59a1ed91",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 54
@@ -95,6 +113,30 @@
       "writtenOn": "2019-09-02T05:11:03Z",
       "side": 1,
       "message": "Same above.",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87612a5c_c7c9167b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1303328
+      },
+      "writtenOn": "2019-09-02T07:02:38Z",
+      "side": 1,
+      "message": "I will fix in next version. Thanks.",
+      "parentUuid": "7ae0eeba_59a1ed91",
       "range": {
         "startLine": 205,
         "startChar": 5,
