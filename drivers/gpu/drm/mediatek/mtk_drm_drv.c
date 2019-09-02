@@ -509,6 +509,7 @@ static struct drm_driver mtk_drm_driver = {
 	.gem_prime_import_sg_table = mtk_gem_prime_import_sg_table,
 	.gem_prime_mmap = mtk_drm_gem_mmap_buf,
         .gem_prime_vmap = mtk_drm_gem_vmap_buf,
+    .gem_prime_vunmap = mtk_drm_gem_vunmap_buf,
 	.ioctls = mtk_ioctls,
 	.num_ioctls = ARRAY_SIZE(mtk_ioctls),
 	.fops = &mtk_drm_fops,

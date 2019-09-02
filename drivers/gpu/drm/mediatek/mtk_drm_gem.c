@@ -198,6 +198,9 @@ void *mtk_drm_gem_vmap_buf(struct drm_gem_object *obj)
 	return mtk_gem->cookie;
 }
 
+void mtk_drm_gem_vunmap_buf(struct drm_gem_object *gobj, void *vaddr) {
+}
+
 int mtk_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma)
 {
 	struct drm_gem_object *obj;

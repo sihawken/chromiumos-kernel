@@ -53,6 +53,7 @@ int mtk_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma);
 int mtk_drm_gem_mmap_buf(struct drm_gem_object *obj,
 			 struct vm_area_struct *vma);
 void *mtk_drm_gem_vmap_buf(struct drm_gem_object *obj);
+void mtk_drm_gem_vunmap_buf(struct drm_gem_object *gobj, void *vaddr);
 struct sg_table *mtk_gem_prime_get_sg_table(struct drm_gem_object *obj);
 struct drm_gem_object *mtk_gem_prime_import_sg_table(struct drm_device *dev,
 			struct dma_buf_attachment *attach, struct sg_table *sg);
