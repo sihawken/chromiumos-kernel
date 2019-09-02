@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8027bc4f_29415c18",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T07:05:48Z",
+      "side": 1,
+      "message": "Ok so I\u0027ll delete everything \u003e 4096 (except for the last one so that we can still interpolate.",
+      "parentUuid": "1006a02a_515a5cc8",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 17
+      },
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30580217_2301866a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 54
@@ -102,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "dddfcbe0_029b831f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T07:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa6140e_6af77963",
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ae0eeba_59a1ed91",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
         "patchSetId": 54
@@ -146,6 +188,30 @@
       "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08047de8_b89c8ede",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 54
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-02T07:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ae0eeba_59a1ed91",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "cd72d684b1a4e9ce5a909d295d20f97e75670166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
