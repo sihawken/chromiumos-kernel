@@ -22,6 +22,30 @@
       "revId": "1a5057fea1b9c378c32275a41a32e96ea3daea35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a157d30e_df38896c",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-09-03T19:09:23Z",
+      "side": 1,
+      "message": "That\u0027s why we have CL:1783258\n\nIn general we prefer to pick the original FROMLIST/FROMGIT/UPSTREAM CL and apply custom changes on top of that.",
+      "parentUuid": "bb068260_e7da65d5",
+      "range": {
+        "startLine": 73,
+        "startChar": 80,
+        "endLine": 73,
+        "endChar": 86
+      },
+      "revId": "1a5057fea1b9c378c32275a41a32e96ea3daea35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
