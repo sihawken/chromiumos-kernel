@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3cb9c35_fe8c79f2",
+        "filename": "net/bluetooth/lib.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-03T23:59:30Z",
+      "side": 1,
+      "message": "of course!",
+      "parentUuid": "66f7fc0a_4c5bbcc6",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "d04d126d2187b1a3eac1e298c3f48d04a4c3918a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d580bd2_d73ddce3",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-09-03T20:44:21Z",
       "side": 1,
       "message": "this seems unrelated to this CL, did you intentionally add this?",
+      "revId": "d04d126d2187b1a3eac1e298c3f48d04a4c3918a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91b6558_8ae8ec93",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6652,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-03T23:59:30Z",
+      "side": 1,
+      "message": "This seems to be something that I should have merged into one of the previous CLs that I wrote, but I failed to commit --amend it.\nLet me get it out from this CL.",
+      "parentUuid": "0d580bd2_d73ddce3",
       "revId": "d04d126d2187b1a3eac1e298c3f48d04a4c3918a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
