@@ -49,7 +49,7 @@
 
 #define DISP_DITHER_EN				0x0000
 #define DITHER_EN				BIT(0)
-#define DISP_DITHER_CFG                        0x0020
+#define DISP_DITHER_CFG				0x0020
 #define DITHER_RELAY_MODE			BIT(0)
 #define DISP_DITHER_SIZE			0x0030
 
@@ -83,17 +83,6 @@
 #define DITHER_OVFLW_BIT_G(x)			(((x) & 0x7) << 8)
 #define DITHER_ADD_LSHIFT_G(x)			(((x) & 0x7) << 4)
 #define DITHER_ADD_RSHIFT_G(x)			(((x) & 0x7) << 0)
-
-void mtk_ddp_write_mask(unsigned int value,
-			struct mtk_ddp_comp *comp,
-			unsigned int offset,
-			unsigned int mask)
-{
-	unsigned int tmp = readl(comp->regs + offset);
-
-	tmp = (tmp & ~mask) | (value & mask);
-	writel(tmp, comp->regs + offset);
-}
 
 void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
 		    unsigned int CFG)
@@ -310,8 +299,8 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_OD1]	= { MTK_DISP_OD,	1, &ddp_od },
 	[DDP_COMPONENT_OVL0]	= { MTK_DISP_OVL,	0, NULL },
 	[DDP_COMPONENT_OVL1]	= { MTK_DISP_OVL,	1, NULL },
-	[DDP_COMPONENT_OVL0_2L]	= { MTK_DISP_OVL_2L,	0, NULL },
-	[DDP_COMPONENT_OVL1_2L]	= { MTK_DISP_OVL_2L,	1, NULL },
+	[DDP_COMPONENT_OVL_2L0]	= { MTK_DISP_OVL_2L,	0, NULL },
+	[DDP_COMPONENT_OVL_2L1]	= { MTK_DISP_OVL_2L,	1, NULL },
 	[DDP_COMPONENT_PWM0]	= { MTK_DISP_PWM,	0, NULL },
 	[DDP_COMPONENT_PWM1]	= { MTK_DISP_PWM,	1, NULL },
 	[DDP_COMPONENT_PWM2]	= { MTK_DISP_PWM,	2, NULL },
@@ -336,14 +325,6 @@ int mtk_ddp_comp_get_id(struct device_node *node,
 	}
 
 	return -EINVAL;
-}
-
-enum mtk_ddp_comp_type mtk_ddp_comp_get_type(enum mtk_ddp_comp_id comp_id)
-{
-	if (comp_id < DDP_COMPONENT_ID_MAX)
-		return mtk_ddp_matches[comp_id].type;
-
-	return MTK_DDP_COMP_TYPE_MAX;
 }
 
 int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
@@ -385,7 +366,6 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;
 	if (type != MTK_DISP_OVL &&
-	    type != MTK_DISP_OVL_2L &&
 	    type != MTK_DISP_RDMA &&
 	    type != MTK_DISP_WDMA)
 		return 0;
