@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66f7fc0a_4c5bbcc6",
+        "filename": "net/bluetooth/lib.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-09-03T20:44:21Z",
+      "side": 1,
+      "message": "nit: to make it as close as the original pr_debug, how about:\nKERN_DEBUG pr_fmt(\"%pV\")\n\nthat way pr_fmt is still customizable",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 24
+      },
+      "revId": "d04d126d2187b1a3eac1e298c3f48d04a4c3918a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d580bd2_d73ddce3",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6652,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-09-03T20:44:21Z",
+      "side": 1,
+      "message": "this seems unrelated to this CL, did you intentionally add this?",
+      "revId": "d04d126d2187b1a3eac1e298c3f48d04a4c3918a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
