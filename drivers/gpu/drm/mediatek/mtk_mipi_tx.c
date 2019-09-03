@@ -65,12 +65,6 @@ unsigned long mtk_mipi_tx_pll_recalc_rate(struct clk_hw *hw,
 static int mtk_mipi_tx_power_on(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
-	int ret;
-
-	/* Power up core and enable PLL */
-	ret = clk_prepare_enable(mipi_tx->pll);
-	if (ret < 0)
-		return ret;
 
 	/* Enable DSI Lane LDO outputs, disable pad tie low */
 	mipi_tx->driver_data->mipi_tx_enable_signal(phy);
@@ -83,9 +77,6 @@ static int mtk_mipi_tx_power_off(struct phy *phy)
 
 	/* Enable pad tie low, disable DSI Lane LDO outputs */
 	mipi_tx->driver_data->mipi_tx_disable_signal(phy);
-
-	/* Disable PLL and power down core */
-	clk_disable_unprepare(mipi_tx->pll);
 
 	return 0;
 }

@@ -184,6 +184,7 @@ static const struct clk_ops mtk_mipi_tx_pll_ops = {
 static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
+	int i;
 
 	/* BG_LPF_EN / BG_CORE_EN */
 	writel(RG_DSI_PAD_TIEL_SEL | RG_DSI_BG_CORE_EN,
@@ -206,6 +207,8 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 	mtk_mipi_tx_config_calibration_data(mipi_tx);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
+	for (i = 0; i < 0x530; i = i + 4)
+		dev_warn(mipi_tx->dev, "mipi_tx->reg[0x%x]=0x%x\n", i, readl(mipi_tx->regs + i));
 }
 
 static void mtk_mipi_tx_power_off_signal(struct phy *phy)

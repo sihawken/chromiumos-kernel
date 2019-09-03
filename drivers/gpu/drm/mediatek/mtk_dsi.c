@@ -34,6 +34,8 @@
 #include "mtk_drm_ddp_comp.h"
 
 #define DSI_START		0x00
+#define START				BIT(0)
+#define SLEEPOUT_START			BIT(2)
 
 #define DSI_INTEN		0x08
 
@@ -43,11 +45,16 @@
 #define TE_RDY_INT_FLAG			BIT(2)
 #define VM_DONE_INT_FLAG		BIT(3)
 #define EXT_TE_RDY_INT_FLAG		BIT(4)
+#define VM_CMD_DONE_INT_FLAG		BIT(5)
+#define SLEEPOUT_DONE_INT_FLAG		BIT(6)
+#define TE_TIMEOUT_INT_FLAG		BIT(7)
+#define SLEEPIN_ULPS_INT_FLAG		BIT(15)
 #define DSI_BUSY			BIT(31)
 
 #define DSI_CON_CTRL		0x10
 #define DSI_RESET			BIT(0)
 #define DSI_EN				BIT(1)
+#define DPHY_RESET			BIT(2)
 
 #define DSI_MODE_CTRL		0x14
 #define MODE				(3)
@@ -57,6 +64,7 @@
 #define BURST_MODE			3
 #define FRM_MODE			BIT(16)
 #define MIX_MODE			BIT(17)
+#define SLEEP_MODE			BIT(20)
 
 #define DSI_TXRX_CTRL		0x18
 #define VC_NUM				BIT(1)
@@ -99,6 +107,8 @@
 #define DSI_RACK		0x84
 #define RACK				BIT(0)
 
+#define DSI_TIME_CON0		0xa0
+
 #define DSI_PHY_LCCON		0x104
 #define LC_HS_TX_EN			BIT(0)
 #define LC_ULPM_EN			BIT(1)
@@ -108,6 +118,7 @@
 #define LD0_HS_TX_EN			BIT(0)
 #define LD0_ULPM_EN			BIT(1)
 #define LD0_WAKEUP_EN			BIT(2)
+#define LD0_ULPM_AS_L0			BIT(3)
 
 #define DSI_PHY_TIMECON0	0x110
 #define LPX				(0xff << 0)
@@ -301,10 +312,10 @@ static void mtk_dsi_reset_all(struct mtk_dsi *dsi)
 
 static void mtk_dsi_reset_engine(struct mtk_dsi *dsi)
 {
-	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_RESET, DSI_RESET);
-	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_RESET, 0);
+	mtk_dsi_mask(dsi, DSI_CON_CTRL, DPHY_RESET | DSI_RESET, DPHY_RESET | DSI_RESET);
+	mtk_dsi_mask(dsi, DSI_CON_CTRL, DPHY_RESET | DSI_RESET, 0);
 }
-
+/*
 static void mtk_dsi_clk_ulp_mode_enter(struct mtk_dsi *dsi)
 {
 	mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_HS_TX_EN, 0);
@@ -330,6 +341,7 @@ static void mtk_dsi_lane0_ulp_mode_leave(struct mtk_dsi *dsi)
 	mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_WAKEUP_EN, LD0_WAKEUP_EN);
 	mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_WAKEUP_EN, 0);
 }
+*/
 
 static bool mtk_dsi_clk_hs_state(struct mtk_dsi *dsi)
 {
@@ -550,7 +562,7 @@ static void mtk_dsi_set_cmd_mode(struct mtk_dsi *dsi)
 
 static void mtk_dsi_set_interrupt_enable(struct mtk_dsi *dsi)
 {
-	u32 inten = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG;
+	u32 inten = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG | SLEEPOUT_DONE_INT_FLAG | SLEEPIN_ULPS_INT_FLAG;
 
 	writel(inten, dsi->regs + DSI_INTEN);
 }
@@ -588,7 +600,7 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 {
 	struct mtk_dsi *dsi = dev_id;
 	u32 status, tmp;
-	u32 flag = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG;
+	u32 flag = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG | SLEEPOUT_DONE_INT_FLAG | SLEEPIN_ULPS_INT_FLAG;
 
 	status = readl(dsi->regs + DSI_INTSTA) & flag;
 
@@ -617,6 +629,36 @@ static s32 mtk_dsi_switch_to_cmd_mode(struct mtk_dsi *dsi, u8 irq_flag, u32 t)
 	} else {
 		return 0;
 	}
+}
+
+static void mtk_dsi_ulps_mode_enter(struct mtk_dsi *dsi)
+{
+	mtk_dsi_irq_data_clear(dsi, SLEEPIN_ULPS_INT_FLAG);
+	mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_ULPM_AS_L0, LD0_ULPM_AS_L0);
+	mtk_dsi_mask(dsi, DSI_PHY_LCCON, LC_ULPM_EN, LC_ULPM_EN);
+	usleep_range(10, 100);
+	mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_ULPM_EN, LD0_ULPM_EN);
+
+	if (!mtk_dsi_wait_for_irq_done(dsi, SLEEPIN_ULPS_INT_FLAG, 500)) {
+		DRM_ERROR("failed to mtk_dsi_ulps_mode_enter\n");
+	}
+}
+
+static void mtk_dsi_ulps_mode_leave(struct mtk_dsi *dsi)
+{
+	mtk_dsi_mask(dsi, DSI_PHY_LD0CON, LD0_ULPM_AS_L0, LD0_ULPM_AS_L0);
+	mtk_dsi_irq_data_clear(dsi, SLEEPOUT_DONE_INT_FLAG);
+	mtk_dsi_rxtx_control(dsi);
+	mtk_dsi_mask(dsi, DSI_MODE_CTRL, SLEEP_MODE, SLEEP_MODE);
+	mtk_dsi_mask(dsi, DSI_TIME_CON0, 0xffff, dsi->data_rate / 1000 / (1024 * 8) + 1);
+	mtk_dsi_mask(dsi, DSI_START, SLEEPOUT_START, 0);
+	mtk_dsi_mask(dsi, DSI_START, SLEEPOUT_START, SLEEPOUT_START);
+
+	if (!mtk_dsi_wait_for_irq_done(dsi, SLEEPOUT_DONE_INT_FLAG, 500)) {
+		DRM_ERROR("failed to mtk_dsi_ulps_mode_leave\n");
+	}
+	mtk_dsi_mask(dsi, DSI_MODE_CTRL, SLEEP_MODE, 0);
+	mtk_dsi_mask(dsi, DSI_START, SLEEPOUT_START, 0);
 }
 
 static int mtk_dsi_poweron(struct mtk_dsi *dsi)
@@ -651,7 +693,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		goto err_refcount;
 	}
 
-	phy_power_on(dsi->phy);
+	ret = clk_prepare_enable(dsi->hs_clk);
+		if (ret < 0) {
+			dev_err(dev, "Failed to mipitx clock: %d\n", ret);
+			goto err_phy_power_off;
+		}
+
 
 	ret = clk_prepare_enable(dsi->engine_clk);
 	if (ret < 0) {
@@ -671,17 +718,21 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		writel(FORCE_COMMIT | BYPASS_SHADOW,
 		       dsi->regs + DSI_SHADOW_DEBUG);
 
+	mtk_dsi_rxtx_control(dsi);
 	mtk_dsi_reset_engine(dsi);
 	mtk_dsi_phy_timconfig(dsi);
 
-	mtk_dsi_rxtx_control(dsi);
+	
 	mtk_dsi_ps_control_vact(dsi);
 	mtk_dsi_set_vm_cmd(dsi);
 	mtk_dsi_config_vdo_timing(dsi);
 	mtk_dsi_set_interrupt_enable(dsi);
 
-	mtk_dsi_clk_ulp_mode_leave(dsi);
-	mtk_dsi_lane0_ulp_mode_leave(dsi);
+	phy_power_on(dsi->phy);
+
+	//mtk_dsi_clk_ulp_mode_leave(dsi);
+	//mtk_dsi_lane0_ulp_mode_leave(dsi);
+	mtk_dsi_ulps_mode_leave(dsi);
 	mtk_dsi_clk_hs_mode(dsi, 0);
 
 	if (dsi->panel) {
@@ -729,21 +780,25 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 		}
 	}
 
-	mtk_dsi_reset_engine(dsi);
-	mtk_dsi_lane0_ulp_mode_enter(dsi);
-	mtk_dsi_clk_ulp_mode_enter(dsi);
+	//mtk_dsi_reset_engine(dsi);
+	//mtk_dsi_lane0_ulp_mode_enter(dsi);
+	//mtk_dsi_clk_ulp_mode_enter(dsi);
+	mtk_dsi_ulps_mode_enter(dsi);
+
+	phy_power_off(dsi->phy);
+	mtk_dsi_mask(dsi, DSI_TXRX_CTRL, LANE_NUM, 0);
 
 	mtk_dsi_disable(dsi);
 
 	clk_disable_unprepare(dsi->engine_clk);
 	clk_disable_unprepare(dsi->digital_clk);
+	clk_disable_unprepare(dsi->hs_clk);
 
-	phy_power_off(dsi->phy);
 }
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
-	int ret;
+	int ret, i;
 
 	if (dsi->enabled)
 		return;
@@ -765,6 +820,9 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 			goto err_dsi_power_off;
 		}
 	}
+
+	for (i = 0; i < 0x220; i = i + 4)
+		dev_warn(dsi->dev, "dsi->reg[0x%x]=0x%x\n", i, readl(dsi->regs + i));
 
 	dsi->enabled = true;
 
