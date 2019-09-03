@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "31d8afe4_78ed1fee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-03T01:37:34Z",
+      "side": 1,
+      "message": "I repeat, what\u0027s the point of these given that the ADC can\u0027t output those values?\n\nI get that we may want to keep the out-of-range \"(-5000) 4241\" so that we can interpolate up to 4096.",
+      "range": {
+        "startLine": 875,
+        "startChar": 30,
+        "endLine": 881,
+        "endChar": 18
+      },
+      "revId": "96494e007f831a1c0c2d96cfc479e4d3b7c3bf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edd1d3e4_00a0276b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 58
