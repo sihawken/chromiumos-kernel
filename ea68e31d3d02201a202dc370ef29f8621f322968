@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cb6fac60_a68834e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-03T22:26:45Z",
+      "side": 1,
+      "message": "chromium:990057",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "ea68e31d3d02201a202dc370ef29f8621f322968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf2533ba_d29f3df7",
         "filename": "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
         "patchSetId": 1
