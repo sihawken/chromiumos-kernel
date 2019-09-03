@@ -46,6 +46,30 @@
       "revId": "1a5057fea1b9c378c32275a41a32e96ea3daea35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb4e3a50_e3fd33a7",
+        "filename": "arch/arm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2019-09-03T19:10:10Z",
+      "side": 1,
+      "message": "Ah, I missed the next CL in stack. Thanks :)",
+      "parentUuid": "a157d30e_df38896c",
+      "range": {
+        "startLine": 73,
+        "startChar": 80,
+        "endLine": 73,
+        "endChar": 86
+      },
+      "revId": "1a5057fea1b9c378c32275a41a32e96ea3daea35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
