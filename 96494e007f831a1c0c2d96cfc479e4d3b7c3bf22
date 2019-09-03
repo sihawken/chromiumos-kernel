@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edd1d3e4_00a0276b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-03T00:20:10Z",
+      "side": 1,
+      "message": "Why do you insist on having those disabled nodes in mt8183.dtsi?\n\nMaybe some board will have 0, 1, 2, or 3 external temperature sensors?",
+      "revId": "96494e007f831a1c0c2d96cfc479e4d3b7c3bf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3444fce4_2713d5ed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-03T00:20:10Z",
+      "side": 1,
+      "message": "ditto, which do you need this here?\n\nAlso, why capital Tboard? I think tboard matches the rest of the names a bit better.",
+      "revId": "96494e007f831a1c0c2d96cfc479e4d3b7c3bf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
