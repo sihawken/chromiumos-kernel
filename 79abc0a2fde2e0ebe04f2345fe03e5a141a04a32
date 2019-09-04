@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d5d001a_7382be5d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 6772,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-04T09:34:14Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure that previously this works without these two flags, but now it doesn\u0027t.",
+      "range": {
+        "startLine": 6771,
+        "startChar": 6,
+        "endLine": 6772,
+        "endChar": 24
+      },
+      "revId": "79abc0a2fde2e0ebe04f2345fe03e5a141a04a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
