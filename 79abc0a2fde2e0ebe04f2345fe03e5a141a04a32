@@ -22,6 +22,30 @@
       "revId": "79abc0a2fde2e0ebe04f2345fe03e5a141a04a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee3086c_06e7dc0f",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 6772,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-09-04T18:44:53Z",
+      "side": 1,
+      "message": "Do you know what the error code/message is?",
+      "parentUuid": "2d5d001a_7382be5d",
+      "range": {
+        "startLine": 6771,
+        "startChar": 6,
+        "endLine": 6772,
+        "endChar": 24
+      },
+      "revId": "79abc0a2fde2e0ebe04f2345fe03e5a141a04a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
