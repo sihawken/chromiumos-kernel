@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e45f38ea_1389efb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-04T05:42:48Z",
+      "side": 1,
+      "message": "BUG\u003db:126008328 for this whole stack, please.",
+      "revId": "e66fdeaa7a8a780a58a5cd99ed432a2165646df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
