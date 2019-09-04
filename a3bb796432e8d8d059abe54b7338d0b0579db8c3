@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "962d24fd_43a5c393",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-04T08:55:41Z",
+      "side": 1,
+      "message": "Please follow some consistent naming convention. If using FIXUP: the rest of the subject should be the same as the original commit being fixed up.\n\nHowever here I\u0027d just call it:\n\nCHROMIUM: media: mtk-isp: Fix crash if seninf is not present",
+      "revId": "a3bb796432e8d8d059abe54b7338d0b0579db8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
