@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "b1261f09_40a9e7ac",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-04T08:34:46Z",
+      "side": 1,
+      "message": "What are these 2 ISP memory areas? Are they for exclusive use of the ISP (P1?) firmware and not used by the P1 kernel driver?",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 2
+      },
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1514d6_909df61c",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-04T08:34:46Z",
+      "side": 1,
+      "message": "Same here. Is this for exclusive use of the DIP firmware and not used by the DIP kernel driver?",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 3
+      },
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66ca224_a0918b25",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-04T08:34:46Z",
+      "side": 1,
+      "message": "Similarly here. Is this for exclusive use of the FD firmware and not used by the FD kernel driver?",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 3
+      },
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb7870fa_613b9954",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 4
