@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb7870fa_613b9954",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-04T07:16:15Z",
+      "side": 1,
+      "message": "Hmm, this doesn\u0027t seem to match what we talked about before. If we allocate all the reserved memory here, how would the DMA API calls in P1/DIP be able to allocate the memory from there?",
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
