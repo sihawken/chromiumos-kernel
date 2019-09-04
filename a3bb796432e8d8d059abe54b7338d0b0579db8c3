@@ -16,6 +16,24 @@
       "revId": "a3bb796432e8d8d059abe54b7338d0b0579db8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e3c026_71515f69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2019-09-04T09:08:04Z",
+      "side": 1,
+      "message": "But this patch will be added into next version of P1 V4L2 driver.\n\nIs it bettet to call it:\nFIXUP: FROMLIST: media: platform: Add Mediatek ISP P1 V4L2 device driver\nand add descriptions in commit message?\n\nI think it is convenient to refresh P1 upstream patches of next version in v4.19, right?",
+      "parentUuid": "962d24fd_43a5c393",
+      "revId": "a3bb796432e8d8d059abe54b7338d0b0579db8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
