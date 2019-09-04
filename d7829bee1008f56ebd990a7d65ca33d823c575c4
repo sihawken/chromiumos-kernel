@@ -16,6 +16,24 @@
       "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e137a8f_bf44466d",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-04T08:31:31Z",
+      "side": 1,
+      "message": "Ah, okay, I think I\u0027m starting to understand what\u0027s happening here. The memory allocated here is the reserved pool for internal SCP usage and not for other kernel drivers. Is that right?",
+      "parentUuid": "eb7870fa_613b9954",
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
