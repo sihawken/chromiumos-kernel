@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82825ee0_a4266110",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1331204
+      },
+      "writtenOn": "2019-09-04T09:14:26Z",
+      "side": 1,
+      "message": "This is a legacy method for reserved memory. We will remove this and change to use dma_alloc_coherent with reserved memory in SCP device driver.",
+      "parentUuid": "b1261f09_40a9e7ac",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 2
+      },
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a1514d6_909df61c",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4df14188_d58bc414",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1331204
+      },
+      "writtenOn": "2019-09-04T09:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1514d6_909df61c",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 3
+      },
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b66ca224_a0918b25",
         "filename": "drivers/remoteproc/mtk_scp.c",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35abbfa_6706912f",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1331204
+      },
+      "writtenOn": "2019-09-04T09:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66ca224_a0918b25",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 3
+      },
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +172,24 @@
       "side": 1,
       "message": "Ah, okay, I think I\u0027m starting to understand what\u0027s happening here. The memory allocated here is the reserved pool for internal SCP usage and not for other kernel drivers. Is that right?",
       "parentUuid": "eb7870fa_613b9954",
+      "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de54fde_af184636",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1331204
+      },
+      "writtenOn": "2019-09-04T09:14:26Z",
+      "side": 1,
+      "message": "Yes, we should only allocate DMA memory for internal SCP usage, not not for other kernel driver. Need to fix here.",
+      "parentUuid": "3e137a8f_bf44466d",
       "revId": "d7829bee1008f56ebd990a7d65ca33d823c575c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
