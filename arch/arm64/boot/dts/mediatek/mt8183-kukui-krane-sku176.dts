@@ -23,6 +23,10 @@
 		"google,krane", "mediatek,mt8183";
 };
 
+&it6505dptx{
+	/delete-property/ no-laneswap;
+};
+
 &panel {
 	status = "okay";
 	compatible = "boe,tv101wum-nl6";
