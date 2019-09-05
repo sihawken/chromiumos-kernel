@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d7c672_652b36af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-05T08:47:23Z",
+      "side": 1,
+      "message": "Please treat all this patch as newly written code that hasn\u0027t already been reviewed. I found a pretty scary bug in particular in an error branch of the original patch. See what happens there when i \u003d\u003d 0 and  sb_getblk() returns NULL: https://screenshot.googleplex.com/9gHDKuJYFaf",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "89dac884a8e7717694a7682d4cd70405d218dce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
