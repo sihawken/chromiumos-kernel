@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b2ae016_93f94f0b",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2019-09-05T02:28:13Z",
+      "side": 1,
+      "message": "should this change be in the previous CL (CL:1736050) instead?",
+      "revId": "6b4f55245aed74a264d2019d9ca54760f2395d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
