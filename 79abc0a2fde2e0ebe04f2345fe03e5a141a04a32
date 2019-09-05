@@ -46,6 +46,30 @@
       "revId": "79abc0a2fde2e0ebe04f2345fe03e5a141a04a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e4e6c3a_9834e63a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 6772,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-05T00:06:59Z",
+      "side": 1,
+      "message": "No error is triggered, it just won\u0027t call the set_kernel_debug function",
+      "parentUuid": "dee3086c_06e7dc0f",
+      "range": {
+        "startLine": 6771,
+        "startChar": 6,
+        "endLine": 6772,
+        "endChar": 24
+      },
+      "revId": "79abc0a2fde2e0ebe04f2345fe03e5a141a04a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
