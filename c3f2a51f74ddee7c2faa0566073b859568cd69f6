@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76793831_9e9f05ce",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-05T16:40:38Z",
+      "side": 1,
+      "message": "Unnecessary bytes_to_copy initialization.",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b3eefa_fe6828dc",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-05T16:40:38Z",
+      "side": 1,
+      "message": "If we can\u0027t lock the buffer, we just ignore it ? Does this make sense ?",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ceef541_2275330d",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-05T16:40:38Z",
+      "side": 1,
+      "message": "This is already checked above.",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49dfcd07_cf6edad6",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-05T16:40:38Z",
+      "side": 1,
+      "message": "Either it is unnecessary to initialize error here, or it is necessary to initialize it above.",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3ece40_4e5dfccb",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-05T16:40:38Z",
+      "side": 1,
+      "message": "Would it be more efficient to initialize the structure directly ?",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9835032e_6e9fe855",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-05T16:40:38Z",
+      "side": 1,
+      "message": "Why not return the actual error ?",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
