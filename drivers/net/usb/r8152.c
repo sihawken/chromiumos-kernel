@@ -14,6 +14,7 @@
 #include <linux/etherdevice.h>
 #include <linux/mii.h>
 #include <linux/ethtool.h>
+#include <linux/firmware.h>
 #include <linux/usb.h>
 #include <linux/crc32.h>
 #include <linux/if_vlan.h>
@@ -700,6 +701,83 @@ struct tx_agg {
 	u32 skb_len;
 };
 
+/* Realtek hardware has the ability to patch firmware by programming banks of
+ * certain registers. The values programmed to these registers, as well as the
+ * specific register addresses, vary with each hardware version. Therefore,
+ * we define a simple format of a firmware patch file which can be used to store
+ * and retrieve these register and data values in a programmatic fashion,
+ * without having to add and maintain large byte arrays for each hardware
+ * version.
+ *
+ * The firmware format is designed to be compatible with the various versions
+ * of r815x chips. Here is a description of the format:
+ *
+ * <byte 0>                 : Hardware version number.
+ * <bytes 1-2>              : Patch section ID.
+ * <bytes 3-6>              : Size of the data in this section (n).
+ * <bytes 7, 7 + n - 1>     : Reg address and data values for this section.
+ * <bytes 7 + n, 7 + n + 1> : Next patch section ID.
+ * <......>
+ *
+ * NOTE: Patch section ID must always be one of rtl_fw_patch_section.
+ *       Hardare version number must be one of rtl_version.
+ *
+ * Currently supported patch sections:
+ * PLA  : (FIXME) Add description here of what this bank of registers is,
+ *        what are the valid register ranges, etc..
+ * SRAM : (FIXME) Add description here of what this bank of registers is,
+ *        what are the valid register ranges, etc..
+ *
+ * The firmware patch files are created from the driver source code released
+ * by Realtek (v2.12.0) on www.realtek.com.
+ *
+ * It is assumed that the developer creating the firmware file for a specific
+ * hardware version ensures that the file is parsed correctly, and also ensures
+ * that special register writes/reads are handled in the specific hardware
+ * version's firmware handling code.
+ *
+ * The firmware patch files are expected to be in Little Endian format.
+ *
+ * Lastly, firmware patch files are expected to be stored in the default search
+ * path locations for request_firmware().
+ *
+ * TODO: Realtek needs to provide a public key (and a signature of a specific
+ * format) so that firmware patch blobs can be verified before parsing.
+ */
+struct rtl_firmware {
+	char *filename;
+	u8 *buf;
+	u32 size;
+	u16 pre_ram_key_addr;
+	u16 pre_ram_patch_key;
+	u16 post_ram_key_addr;
+};
+
+/* List of firmware patch sections supported.
+ * PLA:
+ * The format of this section is as follows:
+ * <bytes 0-1> : Register1 address
+ * <bytes 2-3> : Data1
+ * <bytes 4-5> : Register 2 address
+ * <bytes 6-7> : Data2
+ * ......
+ *
+ * SRAM:
+ * The format of this section is as follows:
+ * <bytes 0-1> : Register1 address
+ * <bytes 2-3> : Data1
+ * <bytes 4-5> : Register 2 address
+ * <bytes 6-7> : Data2
+ * ......
+ *
+ * NOTE: If support for more sections is added, add a description of the
+ * expected data format here.
+ */
+enum rtl_fw_patch_section {
+	PLA = 0,
+	SRAM,
+};
+
 struct r8152 {
 	unsigned long flags;
 	struct usb_device *udev;
@@ -744,6 +822,7 @@ struct r8152 {
 	u8 version;
 	u8 duplex;
 	u8 autoneg;
+	struct rtl_firmware fw;
 };
 
 enum rtl_version {
@@ -3181,6 +3260,183 @@ static int r8153_patch_request(struct r8152 *tp, bool request)
 	}
 }
 
+static int r8153_program_word_registers(struct r8152 *tp, u8 *buf, u32 size,
+					u16 section)
+{
+	u16 addr, data;
+	u32 i = 0;
+
+	while (i < size) {
+		addr = __le16_to_cpup((__le16 *)&buf[i]);
+		i += 2;
+		data = __le16_to_cpup((__le16 *)&buf[i]);
+		i += 2;
+		switch (section) {
+		case SRAM:
+			sram_write(tp, addr, data);
+			break;
+		case PLA:
+			ocp_write_word(tp, MCU_TYPE_PLA, addr, data);
+			break;
+		default:
+			netif_err(tp, drv, tp->netdev,
+				  "Invalid section:%x\n", section);
+			return -1;
+		}
+	}
+
+	return 0;
+}
+
+static void r8153_post_ram_code(struct r8152 *tp, u16 key_addr)
+{
+	u16 data;
+
+	/* FIXME: Explain this code */
+	sram_write(tp, 0x0000, 0x0000);
+
+	/* FIXME: Explain what this register is. */
+	data = ocp_reg_read(tp, 0xb82e);
+	data &= ~0x0001;
+	ocp_reg_write(tp, 0xb82e, data);
+
+	sram_write(tp, key_addr, 0x0000);
+
+	r8153_patch_request(tp, false);
+	ocp_write_word(tp, MCU_TYPE_PLA, PLA_OCP_GPHY_BASE, tp->ocp_base);
+}
+
+static int r8153_pre_ram_code(struct r8152 *tp, u16 key_addr, u16 patch_key)
+{
+	if (r8153_patch_request(tp, true))
+		return -1;
+
+	sram_write(tp, key_addr, patch_key);
+	/* FIXME: Have to explain this register */
+	sram_write(tp, 0xb82e, 0x0001);
+
+	return 0;
+}
+
+static inline bool check_valid_offset(struct r8152 *tp, u32 offset,
+				      u32 num_bytes, u32 limit)
+{
+	if (offset + num_bytes > limit) {
+		netif_err(tp, drv, tp->netdev,
+			  "Invalid offset for FW patch; offset:%u, len:%u\n",
+			  offset, num_bytes);
+		return false;
+	}
+	return true;
+}
+
+static void r8153_firmware(struct r8152 *tp)
+{
+	const struct firmware *fw;
+	int ret;
+	u8 version;
+	u16 section;
+	u32 offset, ocp_data, section_size;
+
+	/* Set pre and post ram values based on version. */
+	switch (tp->version) {
+	case RTL_VER_05:
+		tp->fw.pre_ram_key_addr = 0x8146;
+		tp->fw.pre_ram_patch_key = 0x7001;
+		tp->fw.post_ram_key_addr = 0x8146;
+		tp->fw.filename = "r8153_patch.bin";
+		break;
+	default:
+		netif_err(tp, drv, tp->netdev, "Unsupported version: %x\n",
+			  tp->version);
+		return;
+	}
+
+	ret = request_firmware(&fw, tp->fw.filename, &tp->udev->dev);
+	if (ret) {
+		netif_err(tp, drv, tp->netdev, "Firmware request failed.\n");
+		return;
+	}
+
+	if (fw->size == 0) {
+		netif_err(tp, drv, tp->netdev, "Empty firmware patch file.\n");
+		return;
+	}
+	tp->fw.size = fw->size;
+
+	tp->fw.buf = kzalloc(fw->size, GFP_KERNEL);
+	if (!tp->fw.buf) {
+		release_firmware(fw);
+		return;
+	}
+
+	memcpy(tp->fw.buf, fw->data, fw->size);
+	release_firmware(fw);
+
+	version = tp->fw.buf[0];
+	if (version != tp->version) {
+		netif_err(tp, drv, tp->netdev, "Incorrect fw patch version.\n");
+		goto free_mem;
+	}
+
+	/* FIXME: Realtek needs to tell us what this piece of code does. */
+	/* TODO: This is possibly only applicable for RTL_VER_05 */
+	if (tp->version == RTL_VER_05) {
+		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, 0xcfca);
+		ocp_data &= ~0x4000;
+		ocp_write_word(tp, MCU_TYPE_USB, 0xcfca, ocp_data);
+	}
+
+	if (r8153_pre_ram_code(tp, tp->fw.pre_ram_key_addr,
+			       tp->fw.pre_ram_patch_key))
+		goto error;
+
+	/* Iterate over sections of the firmware patch file. */
+	offset = 1;
+	while (offset < tp->fw.size) {
+		if (!check_valid_offset(tp, offset, 2, tp->fw.size))
+			break;
+		section = __le16_to_cpup((__le16 *)&tp->fw.buf[offset]);
+		offset += 2;
+
+		/* Currently only the PLA and SRAM sections are supported. */
+		if (section != PLA && section != SRAM) {
+			netif_err(tp, drv, tp->netdev,
+				  "Invalid section found");
+			break;
+		}
+
+		if (!check_valid_offset(tp, offset, 4, tp->fw.size))
+			break;
+		section_size = __le32_to_cpup((__le32 *)&tp->fw.buf[offset]);
+		offset += 4;
+
+		if (!check_valid_offset(tp, offset, section_size, tp->fw.size))
+			break;
+		if (r8153_program_word_registers(tp, &tp->fw.buf[offset],
+						 section_size, section)) {
+			netif_err(tp, drv, tp->netdev,
+				  "Error writing SRAM FW patch registers\n");
+			break;
+		}
+		offset += section_size;
+	}
+
+	/* Program the post RAM section */
+	r8153_post_ram_code(tp, tp->fw.post_ram_key_addr);
+	netif_info(tp, drv, tp->netdev, "Found the right FW patch versionB.\n");
+
+error:
+	if (tp->version == RTL_VER_05) {
+		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, 0xcfca);
+		ocp_data |= 0x4000;
+		ocp_write_word(tp, MCU_TYPE_USB, 0xcfca, ocp_data);
+	}
+
+free_mem:
+	kfree(tp->fw.buf);
+}
+
 static void r8153_aldps_en(struct r8152 *tp, bool enable)
 {
 	u16 data;
@@ -3259,6 +3515,8 @@ static void r8153_hw_phy_cfg(struct r8152 *tp)
 	/* disable EEE before updating the PHY parameters */
 	r8153_eee_en(tp, false);
 	ocp_reg_write(tp, OCP_EEE_ADV, 0);
+
+	r8153_firmware(tp);
 
 	if (tp->version == RTL_VER_03) {
 		data = ocp_reg_read(tp, OCP_EEE_CFG);
