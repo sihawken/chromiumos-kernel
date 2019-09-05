@@ -34,6 +34,24 @@
       "revId": "a3bb796432e8d8d059abe54b7338d0b0579db8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60fe139e_bd70451e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-05T04:14:00Z",
+      "side": 1,
+      "message": "The FIXUP convention makes it difficult to see what\u0027s happening in the patch from the subject. For refreshes, we\u0027ll likely add incremental patches as well, as otherwise we would have to revert a lot of old commits. Given that, I\u0027d suggest sticking with CHROMIUM.",
+      "parentUuid": "91e3c026_71515f69",
+      "revId": "a3bb796432e8d8d059abe54b7338d0b0579db8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
