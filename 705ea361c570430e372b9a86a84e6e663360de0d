@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "12c8d7b7_08d0dd2d",
+        "filename": "net/bluetooth/lib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-06T07:51:21Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "e4fc9705_6ad5e0fa",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e3ca5ce_ed7f6487",
         "filename": "net/bluetooth/lib.c",
         "patchSetId": 2
@@ -207,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "b167db73_0ef85c9d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6652,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-06T07:51:21Z",
+      "side": 1,
+      "message": "yes, this has been removed in the later patch",
+      "parentUuid": "6e83a831_2a2c64f0",
+      "range": {
+        "startLine": 6652,
+        "startChar": 0,
+        "endLine": 6652,
+        "endChar": 26
+      },
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d1fbe4b_b01fa269",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 2
@@ -224,6 +272,24 @@
     },
     {
       "key": {
+        "uuid": "02c62a35_711e3568",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6668,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-06T07:51:21Z",
+      "side": 1,
+      "message": "ok, will print it inside bt_set_debug().\nI might as well remove the current_kernel_debug_level check from bluez side and move it here instead. Bluez shouldn\u0027t know the current kernel debug level I guess.\n\nBtw this BT_DBG() is a mistake: It will print nothing as this function is called without passing adapter to mgmt.",
+      "parentUuid": "9d1fbe4b_b01fa269",
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7fa9010_f1cf9e87",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 2
@@ -235,6 +301,30 @@
       "writtenOn": "2019-09-05T10:38:02Z",
       "side": 1,
       "message": "hdev-\u003eid ?",
+      "range": {
+        "startLine": 6672,
+        "startChar": 30,
+        "endLine": 6672,
+        "endChar": 45
+      },
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b1aa134_a49d5a2d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6672,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-06T07:51:21Z",
+      "side": 1,
+      "message": "there will be no id because the adapter is not passed into the mgmt call.",
+      "parentUuid": "b7fa9010_f1cf9e87",
       "range": {
         "startLine": 6672,
         "startChar": 30,
