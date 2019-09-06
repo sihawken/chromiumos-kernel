@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d90a2261_f13aed1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-06T01:07:19Z",
+      "side": 1,
+      "message": "\"WIP: \" prefix",
+      "revId": "6367814fd8925e5e4ea08b1dd7632ad3b184858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6283a575_da1413f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-06T01:07:19Z",
+      "side": 1,
+      "message": "suggest to remove the blank line",
+      "revId": "6367814fd8925e5e4ea08b1dd7632ad3b184858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8365bc1d_1338128c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-09-06T01:07:19Z",
+      "side": 1,
+      "message": "I know this commit should be refreshed later.  But having a sign-off is still better.",
+      "revId": "6367814fd8925e5e4ea08b1dd7632ad3b184858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
