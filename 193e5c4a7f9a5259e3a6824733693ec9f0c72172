@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95fcc021_89a2fa5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2019-09-06T21:17:58Z",
+      "side": 1,
+      "message": "Should this be d182215d2fb9e58a7637efc937fa11dc15cf7a84? See [1].\n\nCan you help with checking the commit number among all your cherry-picks?\n\n[1] https://kernel.googlesource.com/pub/scm/linux/kernel/git/bluetooth/bluetooth-next/+/d182215d2fb9e58a7637efc937fa11dc15cf7a84",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "193e5c4a7f9a5259e3a6824733693ec9f0c72172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
