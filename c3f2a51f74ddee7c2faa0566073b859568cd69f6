@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3802aba6_243263e9",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "FYI I was finding it difficult to reason about the usage of these fields as well as how |length| above was being used both as an input and output. I got rid of this which greatly simplified the code IMO.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76793831_9e9f05ce",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 6
@@ -16,6 +39,47 @@
       "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6510e88e_89342f3e",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76793831_9e9f05ce",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd666c9b_fdba4224",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "FYI I moved the put_bh call to the caller so that they all happen there. This function was also implicitly relying on |req_length| covering all the bh array which was a little fragile. In case that assumption broke bh\u0027s would get leaked.",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 27
+      },
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -36,6 +100,47 @@
     },
     {
       "key": {
+        "uuid": "763a4c39_c6207f23",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "Good catch. That doesn\u0027t make sense to me at least. I changed this to lock_buffer() instead which waits until the lock becomes available instead of failing.\n\nOn a side note I removed all the if (bh) checks since create_buffer_head_array() guarantees that no bh is null in the array on successful completion and we don\u0027t ever reassign them.",
+      "parentUuid": "b5b3eefa_fe6828dc",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a96911_a7b17016",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "FYI I changed this so that all the bh\u0027s in the array get a put_bh(). I believe all the ones before |i| were leaked otherwise.",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ceef541_2275330d",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 6
@@ -50,6 +155,47 @@
       "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "933270d2_6ea94c91",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ceef541_2275330d",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248ce05a_7b2c5d56",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "FYI I moved this to squashfs_process_blocks() where it belongs.",
+      "range": {
+        "startLine": 352,
+        "startChar": 17,
+        "endLine": 352,
+        "endChar": 20
+      },
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +216,24 @@
     },
     {
       "key": {
+        "uuid": "7951decb_493c8416",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49dfcd07_cf6edad6",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df3ece40_4e5dfccb",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 6
@@ -81,6 +245,24 @@
       "writtenOn": "2019-09-05T16:40:38Z",
       "side": 1,
       "message": "Would it be more efficient to initialize the structure directly ?",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee32f03_d749966b",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "The compiler produces the same output when using memset (https://paste.googleplex.com/5665713362567168) and initializing all the fields manually (https://paste.googleplex.com/5669232941465600) modulo operands being different for the mov instructions.\n\nI like the memset for being shorter and less error-prone IMO but I\u0027m not married to it. I can change it to manual initialization if you feel strongly.",
+      "parentUuid": "df3ece40_4e5dfccb",
       "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -101,6 +283,24 @@
       "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c32d4f_bdc99efb",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-06T06:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9835032e_6e9fe855",
+      "revId": "c3f2a51f74ddee7c2faa0566073b859568cd69f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
