@@ -185,6 +185,30 @@
     },
     {
       "key": {
+        "uuid": "6f1178a1_3b0114ec",
+        "filename": "net/bluetooth/lib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2019-09-06T08:24:10Z",
+      "side": 1,
+      "message": "the uploader become mad at me if this is initialized to false:\nERROR: do not initialise statics to false\n\nSo for now it will stay uninitialized.",
+      "parentUuid": "12c8d7b7_08d0dd2d",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "705ea361c570430e372b9a86a84e6e663360de0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e3ca5ce_ed7f6487",
         "filename": "net/bluetooth/lib.c",
         "patchSetId": 2
