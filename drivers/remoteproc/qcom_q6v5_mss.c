@@ -1008,10 +1008,10 @@ static void q6v5_mba_reclaim(struct q6v5 *qproc)
 
 	q6v5_reset_assert(qproc);
 
-	q6v5_clk_disable(qproc->dev, qproc->reset_clks,
-			 qproc->reset_clk_count);
 	q6v5_clk_disable(qproc->dev, qproc->active_clks,
 			 qproc->active_clk_count);
+	q6v5_clk_disable(qproc->dev, qproc->reset_clks,
+			 qproc->reset_clk_count);
 	q6v5_regulator_disable(qproc, qproc->active_regs,
 			       qproc->active_reg_count);
 	q6v5_pds_disable(qproc, qproc->active_pds, qproc->active_pd_count);
