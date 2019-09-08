@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd80526e_7defba73",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-08T15:09:20Z",
+      "side": 1,
+      "message": "The use of pmd_t requires including asm/pgtable.h. This may not be necessary on x86_64, but the missing include results in a large number of test builds failures.",
+      "revId": "a02dab8500ca25dfd062b45d3500e0f772501efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
