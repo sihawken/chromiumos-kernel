@@ -16,6 +16,24 @@
       "revId": "36bc82f1caace31997a995f2a0e548ab46a00fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71dbe862_91d2634d",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-09-09T06:17:04Z",
+      "side": 1,
+      "message": "Yes, it\u0027s fine, even it\u0027s \"typedef unsigned long pmd_t;\", for gcc and clang. (But ideally, we hide the type inside a struct.)",
+      "parentUuid": "74602b2c_f9ad3829",
+      "revId": "36bc82f1caace31997a995f2a0e548ab46a00fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
