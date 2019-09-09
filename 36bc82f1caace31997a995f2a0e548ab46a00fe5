@@ -34,6 +34,24 @@
       "revId": "36bc82f1caace31997a995f2a0e548ab46a00fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d996bea6_bb338957",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-09-09T06:25:58Z",
+      "side": 1,
+      "message": "Just double checking... don\u0027t want to cause more trouble.\n\n$ cat t.c\n#include \u003cstdio.h\u003e\n\ntypedef unsigned long pmd_t;\n\nstruct pmd_t;\n\nint main(void)\n{\n\tstatic pmd_t pmd;\n\n\tpmd_t *pmdp \u003d \u0026pmd;\n\n\tprintf(\"%ld %lu %p\\n\", sizeof(pmd), pmd, pmdp);\n\n\treturn 0;\n}\n\n$ gcc -O2 -W -Wall t.c\n$ ./a.out\n8 0 0x560520b93038\n\n$ clang -O2 -W -Wall t.c\n$ ./a.out\n8 0 0x404038",
+      "parentUuid": "71dbe862_91d2634d",
+      "revId": "36bc82f1caace31997a995f2a0e548ab46a00fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
