@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74602b2c_f9ad3829",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T05:19:55Z",
+      "side": 1,
+      "message": "Some architectures use a typedef to declare pmd_t.",
+      "revId": "36bc82f1caace31997a995f2a0e548ab46a00fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
