@@ -367,6 +367,7 @@ static int mtk_dip_vb2_meta_queue_setup(struct vb2_queue *vq,
 	if (sizes[0] <= 0)
 		sizes[0] = fmt->fmt.meta.buffersize;
 
+	vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
 	*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
 
 	return 0;
