@@ -52,6 +52,24 @@
       "revId": "36bc82f1caace31997a995f2a0e548ab46a00fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7f6ef2_4f425004",
+        "filename": "include/linux/kstaled.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-09-09T06:32:54Z",
+      "side": 1,
+      "message": "And there are other ways to fix the problem if you don\u0027t feel comfortable with depending on this compiler specific behavior.",
+      "parentUuid": "d996bea6_bb338957",
+      "revId": "36bc82f1caace31997a995f2a0e548ab46a00fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
