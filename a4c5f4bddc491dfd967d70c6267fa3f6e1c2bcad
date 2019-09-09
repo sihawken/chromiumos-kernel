@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01e5dd10_fb4775f1",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T21:05:00Z",
+      "side": 1,
+      "message": "Does it make sense to continue waiting here ?",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5acc51_e6a10f63",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T21:05:00Z",
+      "side": 1,
+      "message": "if / else both with {}",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11845471_550474b1",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T21:05:00Z",
+      "side": 1,
+      "message": "Is this always in host byte order ? Reason for asking is that the code below assumes little endian. Also, if / else should both use {}.",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126ee276_8af160c8",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T21:05:00Z",
+      "side": 1,
+      "message": "should be blk_status_t error",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb3edae_77dbff4f",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T21:05:00Z",
+      "side": 1,
+      "message": "Multiple assignments in one line are discouraged.",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013a7fdd_476e7f20",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-09T21:05:00Z",
+      "side": 1,
+      "message": "index is u64 -\u003e %llx",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
