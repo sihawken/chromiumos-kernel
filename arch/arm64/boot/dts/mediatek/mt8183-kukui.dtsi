@@ -180,7 +180,7 @@
 		#thermal-sensor-cells = <0>;
 		io-channels = <&auxadc 1>;
 		io-channel-names = "sensor-channel";
-		temperature-lookup-table = <    (-5000) 4241
+		temperature-lookup-table = <	(-5000) 4241
 						0 4063
 						5000 3856
 						10000 3621
