@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "ef1474bc_101559a9",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T02:11:07Z",
+      "side": 1,
+      "message": "Ah, of course. I had completely missed your point by only looking at the code below. This should be fixed now. Great catch, thanks.\n\nI think the casts to unsigned char present in the original version were also missing. I changed this to use a ternary operator after struggling with the 80 char limit although replacing unsigned char with u8 also saved some space.",
+      "parentUuid": "a317b093_c1197f81",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "126ee276_8af160c8",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 9
