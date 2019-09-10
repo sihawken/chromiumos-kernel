@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ca227584_89a6e59d",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-10T01:36:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afb09201_397977bd",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb5acc51_e6a10f63",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 9
@@ -104,6 +122,24 @@
       "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a317b093_c1197f81",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-10T01:36:44Z",
+      "side": 1,
+      "message": "My point was ... if the data is little endian, the above code is wrong and will fail on big endian systems. Yes, the original code assumes little endian as well, but it doesn\u0027t use a single 16-bit access to read the data. You need to use something like le16_to_cpup(), or do a manual conversion like the original code.",
+      "parentUuid": "0403443b_ed594d6e",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
