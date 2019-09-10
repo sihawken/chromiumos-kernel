@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "afb09201_397977bd",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T00:59:11Z",
+      "side": 1,
+      "message": "It seems to me a bit safer/more predictable if squashfs_process_blocks() always guarantees on completion that all the BIO requests completed. We are decrementing the buffer heads\u0027 refcount at the end of the function in particular which could theoretically be problematic if they were to be accessed by BIO after the decrement. Does that make sense?",
+      "parentUuid": "01e5dd10_fb4775f1",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb5acc51_e6a10f63",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee1059e_be15c581",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T00:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5acc51_e6a10f63",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0403443b_ed594d6e",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T00:59:11Z",
+      "side": 1,
+      "message": "Mksquashfs uses the following macros to convert all written integers to little endian on big endian platforms: https://github.com/plougher/squashfs-tools/blob/master/squashfs-tools/squashfs_swap.h\n\nThe original version of the file also assumes little endian on line 65-66 FYI.",
+      "parentUuid": "11845471_550474b1",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "126ee276_8af160c8",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 9
@@ -67,6 +121,24 @@
       "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7603ed16_abea361a",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T00:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126ee276_8af160c8",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1ab3c678_4d409483",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T00:59:11Z",
+      "side": 1,
+      "message": "Done. It turns out |length| wasn\u0027t even read below.",
+      "parentUuid": "cbb3edae_77dbff4f",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "013a7fdd_476e7f20",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75cc2315_ebc98699",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T00:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "013a7fdd_476e7f20",
+      "revId": "a4c5f4bddc491dfd967d70c6267fa3f6e1c2bcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
