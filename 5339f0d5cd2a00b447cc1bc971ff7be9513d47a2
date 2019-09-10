@@ -16,6 +16,24 @@
       "revId": "5339f0d5cd2a00b447cc1bc971ff7be9513d47a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec80e92_450748d9",
+        "filename": "drivers/gpu/drm/i915/intel_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1241302
+      },
+      "writtenOn": "2019-09-10T09:57:37Z",
+      "side": 1,
+      "message": "I can make DRM_ERROR to DRM_DEBUG_KMS in the next patchset for the time being.\n\nParallely as mentioned in the bug, i am also looking into specs if there is any other way to resolve this issue.",
+      "parentUuid": "b3a17282_a5c696bf",
+      "revId": "5339f0d5cd2a00b447cc1bc971ff7be9513d47a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
