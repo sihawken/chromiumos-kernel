@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "334b9de9_58a3d1ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2019-09-10T22:44:34Z",
+      "side": 1,
+      "message": "Thanks for this suggestion -- We can land this for now and then I\u0027ll implement the worker thread.",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "21fd055dc95ce0d66013a56c75ea96b86e993653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
