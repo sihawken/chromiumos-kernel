@@ -2214,8 +2214,12 @@ static int btusb_setup_intel_new(struct hci_dev *hdev)
 	 * loaded.
 	 */
 	err = btintel_read_version(hdev, &ver);
-	if (err)
+	if (err) {
+		BT_ERR("%s: Intel Read version failed (%d)",
+			hdev->name, err);
+		btintel_retry_fw_download(hdev);
 		return err;
+	}
 
 	/* The hardware platform number has a fixed value of 0x37 and
 	 * for now only accept this single value.
@@ -2502,6 +2506,7 @@ static int btusb_setup_intel_new(struct hci_dev *hdev)
 	if (err) {
 		BT_ERR("%s: Firmware loading timeout", hdev->name);
 		err = -ETIMEDOUT;
+		btintel_retry_fw_download(hdev);
 		goto done;
 	}
 
@@ -2529,8 +2534,12 @@ done:
 
 	skb = __hci_cmd_sync(hdev, 0xfc01, sizeof(reset_param), reset_param,
 			     HCI_INIT_TIMEOUT);
-	if (IS_ERR(skb))
+	if (IS_ERR(skb)) {
+		BT_ERR("%s  Intel Soft Reset switching to operational FW
+			failed", hdev->name);
+		btintel_retry_fw_download(hdev);
 		return PTR_ERR(skb);
+	}
 
 	kfree_skb(skb);
 
@@ -2554,6 +2563,7 @@ done:
 
 	if (err) {
 		BT_ERR("%s: Device boot timeout", hdev->name);
+		btintel_retry_fw_download(hdev);
 		return -ETIMEDOUT;
 	}
 
