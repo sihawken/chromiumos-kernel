@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1960879_6cc11820",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-10T05:08:37Z",
+      "side": 1,
+      "message": "JFYI I just noticed while looking at the commits touching this file that this patch initially written in 2017 was dropping this check here made by commit d51258 upstream in July 2018 so I\u0027m adding this back. I also verified that no other changes in this file were being dropped.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "047af8f0dbab4ca4ade6e3cbe2ae356d376e81dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
