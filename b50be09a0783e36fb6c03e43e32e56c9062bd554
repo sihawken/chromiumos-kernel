@@ -45,6 +45,30 @@
       "revId": "b50be09a0783e36fb6c03e43e32e56c9062bd554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb9aa92_81b372e4",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2019-09-10T20:23:53Z",
+      "side": 1,
+      "message": "even per-cpu, two different threads that allocate pages (__alloc_pages_nodemask) are a race condition on the per cpu data structure and the per_cpu vm_events",
+      "parentUuid": "069a7e29_d2e70de3",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "b50be09a0783e36fb6c03e43e32e56c9062bd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
