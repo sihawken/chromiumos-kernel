@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3a17282_a5c696bf",
+        "filename": "drivers/gpu/drm/i915/intel_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1130290
+      },
+      "writtenOn": "2019-09-10T09:28:04Z",
+      "side": 1,
+      "message": "I think now all the DRM_ERROR logs where it is mentioned \"disabling PSR\" will not hold true.\nBecause we have removed that piece of code.\nSo should\u0027nt we fix those as well otherwise it will be confusing.",
+      "revId": "5339f0d5cd2a00b447cc1bc971ff7be9513d47a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
