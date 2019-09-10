@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688dc7ab_80fbb37a",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2019-09-10T19:29:33Z",
+      "side": 1,
+      "message": "Why are these initialized?",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "b50be09a0783e36fb6c03e43e32e56c9062bd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069a7e29_d2e70de3",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2019-09-10T19:29:33Z",
+      "side": 1,
+      "message": "Do we really need to be holding a lock for such a long time when mostly working on per-cpu data structures? Am I missing something? To me it would seem we could reduce the critical section quite a bit.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "b50be09a0783e36fb6c03e43e32e56c9062bd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
