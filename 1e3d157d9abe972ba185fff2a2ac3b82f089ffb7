@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4297a6f_e0bf3457",
+        "filename": "include/drm/bridge/dw_hdmi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-12T16:23:41Z",
+      "side": 1,
+      "message": "A better conflict resolution would be to put this _above_ dw_hdmi_audio_enable.  That will make diffs vs. upstream smaller.",
+      "revId": "1e3d157d9abe972ba185fff2a2ac3b82f089ffb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
