@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2f8bcb8_1b105b57",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "Reverse christmas tree order of variables is preferred in many upstream subsystems. It might make sense to use it to ease acceptance.",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1064c1d7_42b67d6b",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "That triple indirection seems awkward. Is it really necessary ? I don\u0027t immediately see why. bh \u003d NULL can be set at the call site if needed (I don\u0027t think it is).",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08d70e58_b9d233b1",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "bh_array and thus *bh_ptr is NULL here. Waiting on its elements would result in a crash, and freeing it is obviously not necessary. Why goto cleanup and not just return ?",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b09be716_e87339fa",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "kcalloc with one element seems a bit pointless. Why not just kzalloc ?",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d64a3fcc_70f4ad13",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "if bio_req is NULL, bio will be NULL as well. Thus, it is unnecessary to check if bio_req is NULL.",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcac34e5_1a2011cd",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "bio is guaranteed to be NULL here, thus calling kfree(bio) is unnecessary.",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb8ba7cf_657ba389",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "Is it guaranteed that devblksize_log2 \u003e\u003d 9 ?",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d980119_ea63e575",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "i was not updated after \"bh \u003d \u0026bh_array[i];\". bh_array also did not change. Unless I am missing something,\n              bio_req-\u003ebh \u003d bh;\nshould work just as well.",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8094daf6_6b540d9f",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-12T19:21:02Z",
+      "side": 1,
+      "message": "In case of an error, this will wait on buffers which have not been submitted. Is this ok ?",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
