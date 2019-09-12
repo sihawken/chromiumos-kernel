@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3d1c4a2b_013add07",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-12T02:04:07Z",
+      "side": 1,
+      "message": "FYI I ran into some issues when testing this patch in the upstream master kernel with a debian live CD image and found the code still too difficult to debug/reason about so I ended up further rewriting/simplifying which removed \u003e60 additional lines.\n\nI found it a bit convoluted in particular that squashfs_bio_submit() and squashfs_process_blocks() were calling each other and also thought that the request struct was obfuscating function inputs/outputs.\nThe patch is now simpler in my opinion and closer to the original version. It also works both on Debian with an upstream kernel and on ChromeOS (tested with both GZIP and LZ4-HC images). I also updated the CL description to more closely match what I\u0027m thinking of sending to the LKML.\n\nSorry about the back and forth by the way. Thanks.",
+      "range": {
+        "startLine": 160,
+        "startChar": 9,
+        "endLine": 160,
+        "endChar": 46
+      },
+      "revId": "047af8f0dbab4ca4ade6e3cbe2ae356d376e81dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1960879_6cc11820",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 13
