@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f87c2f7_db5e8e75",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-13T18:05:02Z",
+      "side": 1,
+      "message": "I know this is what\u0027s in the RK code, but it would probably be worth tuning.  I notice that the generic ARM platform code uses AUTO_SUSPEND_DELAY which seems to be defined as 100.\n\nPresumably you\u0027d want to run power and performance tests with a few numbers to see which one gives you the best results?\n\n...although unless you actually do something besides suspend the devfreq device when you runtime suspend, I\u0027d guess maybe it doesn\u0027t matter?  Oh, I guess you do probably also automatically turn off the power domain specified in the device tree too, so maybe it would matter?",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f89474_53f9d361",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-13T18:05:02Z",
+      "side": 1,
+      "message": "It seems weird to me that this is here instead of a callback pointed to by power_runtime_on_callback.  Specifically the point of pm_runtime w/ autosuspend is to take slow operations (like i2c transactions to talk to regulators) and only do them if the device is off for a period of time.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44ae4e4_3e8dbed7",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-13T18:05:02Z",
+      "side": 1,
+      "message": "I\u0027m not really sure how all these are related, but it seems weird to track them all separately.  Do you ever power off some of the cores and not others?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1502253_6c21af71",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-13T18:05:02Z",
+      "side": 1,
+      "message": "Are these just simple clocks turned on by setting a bit in the GPU?  If so you might get a tiny speedup by doing all the prepares at probe time (or in the pm runtime callback) and just doing the enable here.  It will mean you won\u0027t add contention for the global clock prepare lock.",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69491031_b16875bc",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-13T18:05:02Z",
+      "side": 1,
+      "message": "Similar to above, I\u0027d expect this to be in pm_callback_runtime_off.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
