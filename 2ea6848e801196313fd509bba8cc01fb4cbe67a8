@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35dd14a4_6f412c6e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-13T20:58:11Z",
+      "side": 1,
+      "message": "There is no combination \"auto + noirq\".  You would have had to add it to the set of defines in \"include/linux/pm.h\" and then used it somewhere.  You didn\u0027t because the concept doesn\u0027t exist in Linux that I know of.",
+      "range": {
+        "startLine": 3489,
+        "startChar": 5,
+        "endLine": 3489,
+        "endChar": 27
+      },
+      "revId": "2ea6848e801196313fd509bba8cc01fb4cbe67a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d41bc81_ba65f55b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3493,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-13T20:58:11Z",
+      "side": 1,
+      "message": "Do you actually need \"is_reset\"?  Just always set it to 1 here and always to 0 in resume?",
+      "range": {
+        "startLine": 3493,
+        "startChar": 2,
+        "endLine": 3493,
+        "endChar": 24
+      },
+      "revId": "2ea6848e801196313fd509bba8cc01fb4cbe67a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
