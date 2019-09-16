@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "c6bf8856_adcbb0c4",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-09-16T08:02:38Z",
+      "side": 1,
+      "message": "Nick said it\u0027s because their power domain are different.",
+      "parentUuid": "bac73fcd_a9f4d712",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1502253_6c21af71",
         "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
         "patchSetId": 1
