@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7946686f_0258b4b2",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T18:36:38Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem like a terribly useful #define.  Why would you ever turn it off?  Presumably this is because the codebase is old.  Upstream got rid of a similar option:\n\n 464ed18ebdb6 (\"PM: Eliminate CONFIG_PM_RUNTIME\")\n\nIn theory someone could turn off \"CONFIG_PM\", but not sure how much we care...",
+      "parentUuid": "34efef30_ec37e2e6",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e44ae4e4_3e8dbed7",
         "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Nick said it\u0027s because their power domain are different.",
       "parentUuid": "bac73fcd_a9f4d712",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "a75fa5182e7503de6b1f17bcc6f6e599c2ff9563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a043aec_c1d4a6cd",
+        "filename": "drivers/gpu/arm/midgard/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-09-16T18:36:38Z",
+      "side": 1,
+      "message": "Somehow it still feels like they could be tied together, but I don\u0027t personally know how to do that.",
+      "parentUuid": "c6bf8856_adcbb0c4",
       "range": {
         "startLine": 94,
         "startChar": 0,
