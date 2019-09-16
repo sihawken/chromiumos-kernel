@@ -678,19 +678,19 @@ void mtk_dip_pipe_ipi_params_config(struct mtk_dip_request *req)
 		(pipe, &dip_param->inputs[buf_in_idx++],
 		 buf_in, "RAW");
 
-	/* VIPI buffer (optional input) */
-	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_VIPI_OUT])
+	/* NR buffer (optional input) */
+	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_NR_OUT])
 		mtk_dip_fill_input_ipi_param
 			(pipe, &dip_param->inputs[buf_in_idx++],
-			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_VIPI_OUT],
-			 "VIPI");
+			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_NR_OUT],
+			 "NR");
 
-	/* LCEI buffer (optional input)*/
-	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_LCEI_OUT])
+	/* Shading buffer (optional input)*/
+	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_SHADING_OUT])
 		mtk_dip_fill_input_ipi_param
 			(pipe, &dip_param->inputs[buf_in_idx++],
-			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_LCEI_OUT],
-			 "LCEI");
+			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_SHADING_OUT],
+			 "Shading");
 
 	/* MDP buffers */
 	buf_out_idx = 0;
