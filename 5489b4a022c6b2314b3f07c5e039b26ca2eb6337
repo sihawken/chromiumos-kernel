@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86f85c27_d57e90c1",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f8bcb8_1b105b57",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1064c1d7_42b67d6b",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b5d493_9d910daa",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1064c1d7_42b67d6b",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c4430e0b_0cda80ba",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "Oops, done. Thanks for catching that.",
+      "parentUuid": "08d70e58_b9d233b1",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b09be716_e87339fa",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 16
@@ -67,6 +121,24 @@
       "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e81249b8_b0ff5ab6",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09be716_e87339fa",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "652842d5_5fac65d5",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d64a3fcc_70f4ad13",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcac34e5_1a2011cd",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 16
@@ -101,6 +191,24 @@
       "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be9db89_c97b29a4",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcac34e5_1a2011cd",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "be2c6b83_a72c1011",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "I changed this to \u0027(block + i) * (msblk-\u003edevblksize \u003e\u003e 9)\u0027 so that this is no longer a concern I believe.",
+      "parentUuid": "bb8ba7cf_657ba389",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d980119_ea63e575",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 16
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "40c36acf_e45609d0",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing but squashfs_bio_end_io() currently expects |bh| to be an array which it can iterate on from i to i + bio_req-\u003enr_buffers which is the amount of buffer heads handled by that single BIO request. I am now passing |bh_array| and setting a new |bh_start| field in the struct to make this more explicit.",
+      "parentUuid": "7d980119_ea63e575",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8094daf6_6b540d9f",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 16
@@ -152,6 +296,24 @@
       "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78653b36_ad51cec7",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-09-17T01:37:49Z",
+      "side": 1,
+      "message": "I think this is OK. wait_on_buffer() is a no-op if the buffer isn\u0027t locked and merely waits until it becomes unlocked otherwise. I also verified this is OK by adding a call locally to wait_on_buffer() at the very beginning of the loop\u0027s body before locking the buffer.",
+      "parentUuid": "8094daf6_6b540d9f",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
