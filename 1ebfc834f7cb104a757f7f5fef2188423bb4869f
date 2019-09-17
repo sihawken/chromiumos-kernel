@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01d41df_ab4fb2a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-17T06:19:11Z",
+      "side": 1,
+      "message": "For any kernel CLs related to kukui camera please add BUG\u003db:111289971 too.",
+      "revId": "1ebfc834f7cb104a757f7f5fef2188423bb4869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
