@@ -39,7 +39,11 @@ int memcmp(const void *s1, const void *s2, size_t len)
  */
 int bcmp(const void *s1, const void *s2, size_t len)
 {
+<<<<<<< HEAD   (673c07 CHROMIUM: iwl7000: Temporarily disable fall through warning.)
        return memcmp(s1, s2, len);
+=======
+	return memcmp(s1, s2, len);
+>>>>>>> BRANCH (db2d0b Linux 4.19.73)
 }
 
 int strcmp(const char *str1, const char *str2)

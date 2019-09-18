@@ -41,6 +41,16 @@ CFLAGS_REMOVE_purgatory.o	+= -fstack-protector-strong
 CFLAGS_REMOVE_string.o		+= -fstack-protector-strong
 CFLAGS_REMOVE_kexec-purgatory.o	+= -fstack-protector-strong
 endif
+<<<<<<< HEAD   (673c07 CHROMIUM: iwl7000: Temporarily disable fall through warning.)
+=======
+
+ifdef CONFIG_RETPOLINE
+CFLAGS_REMOVE_sha256.o		+= $(RETPOLINE_CFLAGS)
+CFLAGS_REMOVE_purgatory.o	+= $(RETPOLINE_CFLAGS)
+CFLAGS_REMOVE_string.o		+= $(RETPOLINE_CFLAGS)
+CFLAGS_REMOVE_kexec-purgatory.o	+= $(RETPOLINE_CFLAGS)
+endif
+>>>>>>> BRANCH (db2d0b Linux 4.19.73)
 
 $(obj)/purgatory.ro: $(PURGATORY_OBJS) FORCE
 		$(call if_changed,ld)
