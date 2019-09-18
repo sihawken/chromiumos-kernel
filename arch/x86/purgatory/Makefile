@@ -41,6 +41,16 @@ CFLAGS_REMOVE_purgatory.o	+= -fstack-protector-strong
 CFLAGS_REMOVE_string.o		+= -fstack-protector-strong
 CFLAGS_REMOVE_kexec-purgatory.o	+= -fstack-protector-strong
 endif
+<<<<<<< HEAD   (78bdcc CHROMIUM: Merge 'v4.19.65' into release-R77-12371.B-chromeos)
+=======
+
+ifdef CONFIG_RETPOLINE
+CFLAGS_REMOVE_sha256.o		+= $(RETPOLINE_CFLAGS)
+CFLAGS_REMOVE_purgatory.o	+= $(RETPOLINE_CFLAGS)
+CFLAGS_REMOVE_string.o		+= $(RETPOLINE_CFLAGS)
+CFLAGS_REMOVE_kexec-purgatory.o	+= $(RETPOLINE_CFLAGS)
+endif
+>>>>>>> BRANCH (ee809c Linux 4.19.72)
 
 $(obj)/purgatory.ro: $(PURGATORY_OBJS) FORCE
 		$(call if_changed,ld)

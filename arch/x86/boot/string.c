@@ -39,7 +39,11 @@ int memcmp(const void *s1, const void *s2, size_t len)
  */
 int bcmp(const void *s1, const void *s2, size_t len)
 {
+<<<<<<< HEAD   (78bdcc CHROMIUM: Merge 'v4.19.65' into release-R77-12371.B-chromeos)
        return memcmp(s1, s2, len);
+=======
+	return memcmp(s1, s2, len);
+>>>>>>> BRANCH (ee809c Linux 4.19.72)
 }
 
 int strcmp(const char *str1, const char *str2)
