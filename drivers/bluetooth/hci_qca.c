@@ -68,6 +68,7 @@
 enum qca_flags {
 	QCA_IBS_ENABLED,
 	QCA_DROP_VENDOR_EVENT,
+	QCA_SUSPEND,
 };
 
 /* HCI_IBS transmit side sleep protocol states */
@@ -832,9 +833,12 @@ static int qca_enqueue(struct hci_uart *hu, struct sk_buff *skb)
 		/* Save packet for later */
 		skb_queue_tail(&qca->tx_wait_q, skb);
 
-		qca->tx_ibs_state = HCI_IBS_TX_WAKING;
-		/* Schedule a work queue to wake up device */
-		queue_work(qca->workqueue, &qca->ws_awake_device);
+		if (!test_bit(QCA_SUSPEND, &qca->flags)) {
+			qca->tx_ibs_state = HCI_IBS_TX_WAKING;
+			/* Schedule a work queue to wake up device */
+			queue_work(qca->workqueue, &qca->ws_awake_device);
+		}
+
 		break;
 
 	case HCI_IBS_TX_WAKING:
@@ -870,10 +874,12 @@ static int qca_ibs_sleep_ind(struct hci_dev *hdev, struct sk_buff *skb)
 static int qca_ibs_wake_ind(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
 
 	BT_DBG("hu %p recv hci ibs cmd 0x%x", hu, HCI_IBS_WAKE_IND);
 
-	device_want_to_wakeup(hu);
+	if (!test_bit(QCA_SUSPEND, &qca->flags))
+		device_want_to_wakeup(hu);
 
 	kfree_skb(skb);
 	return 0;
@@ -882,10 +888,12 @@ static int qca_ibs_wake_ind(struct hci_dev *hdev, struct sk_buff *skb)
 static int qca_ibs_wake_ack(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
 
 	BT_DBG("hu %p recv hci ibs cmd 0x%x", hu, HCI_IBS_WAKE_ACK);
 
-	device_woke_up(hu);
+	if (!test_bit(QCA_SUSPEND, &qca->flags))
+		device_woke_up(hu);
 
 	kfree_skb(skb);
 	return 0;
@@ -1589,6 +1597,80 @@ static void qca_serdev_remove(struct serdev_device *serdev)
 	hci_uart_unregister_device(&qcadev->serdev_hu);
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int qca_suspend(struct device *dev)
+{
+	struct hci_dev *hdev = container_of(dev, struct hci_dev, dev);
+	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
+	unsigned long flags;
+
+	BT_DBG("hu %p want to suspend", hu);
+
+	set_bit(QCA_SUSPEND, &qca->flags);
+
+	spin_lock_irqsave_nested(&qca->hci_ibs_lock,
+				 flags, SINGLE_DEPTH_NESTING);
+
+	switch (qca->rx_ibs_state) {
+	case HCI_IBS_RX_AWAKE:
+		/* Update state */
+		qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
+		/* Vote off rx clock under workqueue */
+		queue_work(qca->workqueue, &qca->ws_rx_vote_off);
+		break;
+
+	case HCI_IBS_RX_ASLEEP:
+		break;
+
+	default:
+		BT_ERR("Spurious rx state %d", qca->rx_ibs_state);
+		return -EINVAL;
+	}
+
+	switch (qca->tx_ibs_state) {
+	case HCI_IBS_TX_WAKING:
+		del_timer(&qca->wake_retrans_timer);
+
+	case HCI_IBS_TX_AWAKE:
+		/* go to SLEEP */
+		if (send_hci_ibs_cmd(HCI_IBS_SLEEP_IND, hu) < 0) {
+			BT_ERR("Failed to send SLEEP to device");
+			return -EIO;
+		}
+		qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
+		qca->ibs_sent_slps++;
+		queue_work(qca->workqueue, &qca->ws_tx_vote_off);
+		break;
+
+	case HCI_IBS_TX_ASLEEP:
+		break;
+
+	default:
+		BT_ERR("Spurious tx state %d", qca->tx_ibs_state);
+		return -EINVAL;
+	}
+
+	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
+
+	return 0;
+}
+
+static int qca_resume(struct device *dev)
+{
+	struct hci_dev *hdev = container_of(dev, struct hci_dev, dev);
+	struct hci_uart *hu = hci_get_drvdata(hdev);
+	struct qca_data *qca = hu->priv;
+
+	clear_bit(QCA_SUSPEND, &qca->flags);
+	return 0;
+}
+#endif
+
+static const struct dev_pm_ops qca_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(qca_suspend, qca_resume)
+};
+
 static const struct of_device_id qca_bluetooth_of_match[] = {
 	{ .compatible = "qcom,qca6174-bt" },
 	{ .compatible = "qcom,wcn3990-bt", .data = &qca_soc_data_wcn3990},
@@ -1603,6 +1685,7 @@ static struct serdev_device_driver qca_serdev_driver = {
 	.driver = {
 		.name = "hci_uart_qca",
 		.of_match_table = qca_bluetooth_of_match,
+		.pm = &qca_pm_ops,
 	},
 };
 
