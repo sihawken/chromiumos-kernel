@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65828fb7_649e77bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-19T02:46:13Z",
+      "side": 1,
+      "message": "FIXUP: FROMLIST",
+      "revId": "02173177efa65bb4f3052f8cab2b2d1d96a0d28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6403cfcd_a126a861",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-19T02:46:13Z",
+      "side": 1,
+      "message": "And explain that this is the difference between FROMLIST vX and v6.",
+      "revId": "02173177efa65bb4f3052f8cab2b2d1d96a0d28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
