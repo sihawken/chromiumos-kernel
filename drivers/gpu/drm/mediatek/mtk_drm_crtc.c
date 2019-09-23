@@ -252,8 +252,6 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 	struct drm_crtc *crtc = crtc_state->crtc;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
-
 	if (mtk_crtc->pending_needs_vblank) {
 		/* cmdq_vblank_event must be read after cmdq_needs_event */
 		smp_rmb();
@@ -518,7 +516,6 @@ void mtk_drm_crtc_plane_update(struct drm_crtc *crtc, struct drm_plane *plane,
 	unsigned int local_layer;
 	unsigned int plane_index = plane - mtk_crtc->planes;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
 	if (mtk_crtc->cmdq_client) {
 		if (plane_index >= comp_layer_nr) {
 			comp = mtk_crtc->ddp_comp[1];
@@ -629,10 +626,6 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	struct mtk_cmdq_cb_data *cb_data;
 	unsigned int pending_planes = 0;
 	int i;
-
-	DRM_DEBUG_DRIVER("[CRTC:%u] [STATE:%p(%p)->%p(%p)]\n", crtc->base.id,
-			 old_crtc_state, old_crtc_state->state,
-			 crtc_state, crtc_state->state);
 
 	if (IS_ENABLED(CONFIG_MTK_CMDQ) && mtk_crtc->cmdq_client) {
 		drm_atomic_state_get(old_atomic_state);
