@@ -2,10 +2,10 @@ config VIDEO_MEDIATEK_ISP_PASS1
 	tristate "Mediatek ISP Pass 1 driver"
 	depends on VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API
 	depends on ARCH_MEDIATEK
+	depends on MTK_SCP
 	select V4L2_FWNODE
 	select VIDEOBUF2_VMALLOC
 	select VIDEOBUF2_DMA_CONTIG
-	select MTK_SCP
 	default n
 	help
 		Pass 1 driver controls 3A (auto-focus, exposure,
@@ -18,13 +18,13 @@ config VIDEO_MEDIATEK_ISP_PASS1
 
 config VIDEO_MEDIATEK_ISP_DIP
 	tristate "Mediatek Digital Image Processing function"
+	depends on MTK_SCP
+	depends on MEDIA_CONTROLLER
 	select VIDEO_V4L2_SUBDEV_API
 	select VIDEOBUF2_DMA_CONTIG
 	select VIDEOBUF2_CORE
 	select VIDEOBUF2_V4L2
 	select VIDEOBUF2_MEMOPS
-	select MEDIA_CONTROLLER
-	select MTK_SCP
 
 	default n
 	help

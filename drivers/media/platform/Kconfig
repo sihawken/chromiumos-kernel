@@ -253,7 +253,7 @@ config VIDEO_MEDIATEK_MDP3
 	select V4L2_MEM2MEM_DEV
 	select VIDEO_MEDIATEK_VPU
 	select MTK_CMDQ
-	select MTK_SCP
+	depends on MTK_SCP
 	default n
 	help
 	    It is a v4l2 driver and present in Mediatek MT8183 SoC.
@@ -270,8 +270,8 @@ config VIDEO_MEDIATEK_VCODEC
 	select VIDEOBUF2_DMA_CONTIG
 	select V4L2_MEM2MEM_DEV
 	select VIDEO_MEDIATEK_VPU
-	select MTK_SCP
-	select MEDIA_CONTROLLER
+	depends on MTK_SCP
+	depends on MEDIA_CONTROLLER
 	help
 	    Mediatek video codec driver provides HW capability to
 	    encode and decode in a range of video formats

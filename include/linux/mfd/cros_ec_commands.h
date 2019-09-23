@@ -13,8 +13,8 @@
 #ifndef __CROS_EC_COMMANDS_H
 #define __CROS_EC_COMMANDS_H
 
-
-
+#include <linux/types.h>
+#include <linux/bits.h>
 
 #define BUILD_ASSERT(_cond)
 
