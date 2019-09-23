@@ -6443,6 +6443,21 @@ intel_dp_drrs_init(struct intel_connector *connector,
 	return downclock_mode;
 }
 
+static bool check_helios_auo_edp_panel(struct intel_dp *intel_dp,
+				struct intel_connector *intel_connector)
+{
+	struct drm_i915_private *dev_priv = dp_to_i915(intel_dp);
+
+	if(IS_CML_GT2(dev_priv)) {
+		if (intel_connector->edid->mfg_id[0] == 0x6 &&
+		    intel_connector->edid->mfg_id[1] == 0xaf &&
+		    intel_connector->edid->prod_code[0] == 0x3d &&
+		    intel_connector->edid->prod_code[1] == 0x62)
+			return true;
+	}
+	return false;
+}
+
 static bool intel_edp_init_connector(struct intel_dp *intel_dp,
 				     struct intel_connector *intel_connector)
 {
@@ -6503,6 +6518,8 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
 		edid = ERR_PTR(-ENOENT);
 	}
 	intel_connector->edid = edid;
+
+	dev_priv->psr.is_helios_auo_panel = check_helios_auo_edp_panel(intel_dp, intel_connector);
 
 	/* prefer fixed mode from EDID if available */
 	list_for_each_entry(scan, &connector->probed_modes, head) {

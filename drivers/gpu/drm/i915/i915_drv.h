@@ -641,6 +641,7 @@ struct i915_psr {
 	bool sink_not_reliable;
 	bool irq_aux_error;
 	u16 su_x_granularity;
+	bool is_helios_auo_panel;
 };
 
 enum intel_pch {
@@ -2491,6 +2492,16 @@ intel_info(const struct drm_i915_private *dev_priv)
 				 (dev_priv)->info.gt == 3)
 #define IS_CNL_WITH_PORT_F(dev_priv)   (IS_CANNONLAKE(dev_priv) && \
 					(INTEL_DEVID(dev_priv) & 0x0004) == 0x0004)
+
+#define IS_CML_GT2(dev_priv) (INTEL_DEVID(dev_priv) == 0x9B41 || \
+				  INTEL_DEVID(dev_priv) == 0x9BCA || \
+				  INTEL_DEVID(dev_priv) == 0x9BCB || \
+				  INTEL_DEVID(dev_priv) == 0x9BCC || \
+				  INTEL_DEVID(dev_priv) == 0x9BC0 || \
+				  INTEL_DEVID(dev_priv) == 0x9BC5 || \
+				  INTEL_DEVID(dev_priv) == 0x9BC8 || \
+				  INTEL_DEVID(dev_priv) == 0x9BC4 || \
+				  INTEL_DEVID(dev_priv) == 0x9BC2)
 
 #define IS_ALPHA_SUPPORT(intel_info) ((intel_info)->is_alpha_support)
 

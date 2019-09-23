@@ -72,6 +72,9 @@ static bool psr_global_enabled(u32 debug)
 static bool intel_psr2_enabled(struct drm_i915_private *dev_priv,
 			       const struct intel_crtc_state *crtc_state)
 {
+	if (dev_priv->psr.is_helios_auo_panel)
+		return false;
+
 	switch (dev_priv->psr.debug & I915_PSR_DEBUG_MODE_MASK) {
 	case I915_PSR_DEBUG_DISABLE:
 	case I915_PSR_DEBUG_FORCE_PSR1:
@@ -310,6 +313,9 @@ void intel_psr_init_dpcd(struct intel_dp *intel_dp)
 
 	WARN_ON(dev_priv->psr.dp);
 	dev_priv->psr.dp = intel_dp;
+
+	if (IS_CML_GT2(dev_priv) && (intel_dp->psr_dpcd[1] & DP_PSR_NO_TRAIN_ON_EXIT))
+		return;
 
 	if (INTEL_GEN(dev_priv) >= 9 &&
 	    (intel_dp->psr_dpcd[0] == DP_PSR2_WITH_Y_COORD_IS_SUPPORTED)) {
