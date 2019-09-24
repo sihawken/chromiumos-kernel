@@ -21,12 +21,14 @@
 #include <linux/device.h>
 #include <linux/iio/buffer.h>
 #include <linux/iio/common/cros_ec_sensors_core.h>
+#include <linux/iio/events.h>
 #include <linux/iio/iio.h>
 #include <linux/iio/kfifo_buf.h>
 #include <linux/iio/trigger.h>
 #include <linux/iio/triggered_buffer.h>
 #include <linux/iio/trigger_consumer.h>
 #include <linux/iio/sysfs.h>
+#include <linux/input.h>
 #include <linux/kernel.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
@@ -53,6 +55,7 @@ enum {
 	CHANNEL_Y,
 	CHANNEL_Z,
 	CHANNEL_TIMESTAMP,
+	CHANNEL_DOUBLE_TAP,
 	MAX_CHANNEL,
 };
 
@@ -157,6 +160,14 @@ struct cros_ec_sensors_ring_state {
 	s64 future_timestamp_total_ns;
 };
 
+static const struct iio_event_spec cros_ec_double_tap_events[] = {
+	{
+		.type = IIO_EV_TYPE_THRESH,
+		.dir = IIO_EV_DIR_EITHER,
+		.mask_separate = BIT(IIO_EV_INFO_ENABLE),
+	},
+};
+
 static ssize_t cros_ec_ring_attr_tight_timestamps_show(
 						struct device *dev,
 						struct device_attribute *attr,
@@ -195,8 +206,43 @@ static const struct attribute_group cros_ec_ring_attribute_group = {
 	.attrs = cros_ec_ring_attributes,
 };
 
+static int double_tap_read_raw(struct iio_dev *indio_dev,
+			   const struct iio_chan_spec *chan,
+			   int *val, int *val2, long mask)
+{
+	return 0;
+}
+
+static int double_tap_write_raw(struct iio_dev *indio_dev,
+			    const struct iio_chan_spec *chan,
+			    int val, int val2, long mask)
+{
+	return 0;
+}
+
+static int double_tap_read_event_config(struct iio_dev *indio_dev,
+				    const struct iio_chan_spec *chan,
+				    enum iio_event_type type,
+				    enum iio_event_direction dir)
+{
+	return 0;
+}
+
+static int double_tap_write_event_config(struct iio_dev *indio_dev,
+				     const struct iio_chan_spec *chan,
+				     enum iio_event_type type,
+				     enum iio_event_direction dir,
+				     int state)
+{
+	return 0;
+}
+
 static const struct iio_info ec_sensors_info = {
 	.attrs = &cros_ec_ring_attribute_group,
+	.read_raw = &double_tap_read_raw,
+	.write_raw = &double_tap_write_raw,
+	.read_event_config = &double_tap_read_event_config,
+	.write_event_config = &double_tap_write_event_config,
 };
 
 static int cros_ec_ring_fifo_toggle(struct cros_ec_sensors_ring_state *state,
@@ -435,6 +481,15 @@ static void cros_ec_ring_check_for_past_timestamp(
 		state->newest_sensor_event[sensor_id] = sample->timestamp;
 }
 
+static void push_double_tap_events(struct iio_dev *indio_dev)
+{
+	u64 ev;
+
+	ev = IIO_UNMOD_EVENT_CODE(IIO_COUNT, CHANNEL_DOUBLE_TAP,
+				  IIO_EV_TYPE_THRESH, IIO_EV_DIR_RISING);
+	iio_push_event(indio_dev, ev, iio_get_time_ns(indio_dev));
+}
+
 /*
  * cros_ec_ring_process_event: process one EC FIFO event
  *
@@ -514,6 +569,11 @@ static bool cros_ec_ring_process_event(
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP)
 		/* If we just have a timestamp, skip this entry. */
 		return false;
+
+	if (in->activity & MOTIONSENSE_ACTIVITY_DOUBLE_TAP) {
+		push_double_tap_events(state->core.indio_dev);
+		return false;
+	}
 
 	/* Regular sample */
 	out->sensor_id = in->sensor_num;
@@ -1044,13 +1104,27 @@ static const struct iio_buffer_setup_ops cros_ec_ring_buffer_ops = {
 	.extend_name = "ring",			\
 }
 
+#define CROS_EC_RING_DOUBLE_TAP(_id)					\
+{									\
+	.type = IIO_COUNT,						\
+	.scan_index = _id,						\
+	.event_spec = cros_ec_double_tap_events,			\
+	.num_event_specs = ARRAY_SIZE(cros_ec_double_tap_events),	\
+	.scan_type = {							\
+		.sign = 'u',						\
+		.realbits = 16,						\
+		.storagebits = 16,					\
+	},								\
+}
+
 static const struct iio_chan_spec cros_ec_ring_channels[] = {
 	CROS_EC_RING_ID(CHANNEL_SENSOR_ID, "id"),
 	CROS_EC_RING_ID(CHANNEL_SENSOR_FLAG, "flag"),
 	CROS_EC_RING_AXIS(X),
 	CROS_EC_RING_AXIS(Y),
 	CROS_EC_RING_AXIS(Z),
-	IIO_CHAN_SOFT_TIMESTAMP(CHANNEL_TIMESTAMP)
+	IIO_CHAN_SOFT_TIMESTAMP(CHANNEL_TIMESTAMP),
+	CROS_EC_RING_DOUBLE_TAP(CHANNEL_DOUBLE_TAP),
 };
 
 static int cros_ec_ring_probe(struct platform_device *pdev)
