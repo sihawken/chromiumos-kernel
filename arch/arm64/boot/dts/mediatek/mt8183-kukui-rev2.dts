@@ -191,6 +191,10 @@
 	};
 };
 
+&it6505dptx {
+	/delete-property/ no-laneswap;
+};
+
 &panel {
 	compatible = "innolux,p097pfg_ssd2858";
 	reg = <0>;
