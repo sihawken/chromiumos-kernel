@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbd711a6_88370fc1",
+        "filename": "Documentation/devicetree/bindings/input/cros-cbas.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2019-09-27T17:32:42Z",
+      "side": 1,
+      "message": "This is really Linux implementation detail. From the hardware POV this is literally device to indicate that EC signals \"base attached\" state.\n\nDoesn\u0027t it need to go into EC bindings and be a subnode of EC device?",
+      "revId": "b9ddf05c4db7d258b575ab214385ba62c8ff056e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
