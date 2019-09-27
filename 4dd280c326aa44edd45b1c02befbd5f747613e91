@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bd872337_8544a00f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2019-09-27T12:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f71b8db6_843e0bae",
+      "revId": "4dd280c326aa44edd45b1c02befbd5f747613e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c4d588_7aa7bb81",
         "filename": "Documentation/devicetree/bindings/input/cros-cbas.txt",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "4dd280c326aa44edd45b1c02befbd5f747613e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18f90aa1_082f2242",
+        "filename": "Documentation/devicetree/bindings/input/cros-cbas.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2019-09-27T12:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c4d588_7aa7bb81",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "4dd280c326aa44edd45b1c02befbd5f747613e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6c1f5255_cdaeb1eb",
+        "filename": "Documentation/devicetree/bindings/input/cros-cbas.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2019-09-27T12:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314d1572_950a5528",
+      "range": {
+        "startLine": 3,
+        "startChar": 8,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "4dd280c326aa44edd45b1c02befbd5f747613e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d513c3d_08e772b1",
         "filename": "Documentation/devicetree/bindings/input/cros-cbas.txt",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2019-09-27T08:12:30Z",
       "side": 1,
       "message": "I think you need to show an example below.\n\nAnd also, some subsystems are switching to YAML for dt, so maybe you should use that for upstreaming.",
+      "revId": "4dd280c326aa44edd45b1c02befbd5f747613e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f0e2a1_70fd3045",
+        "filename": "Documentation/devicetree/bindings/input/cros-cbas.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2019-09-27T12:35:41Z",
+      "side": 1,
+      "message": "Okay YAML for upstreaming,\nAnd this has just a compatible property, so I don\u0027t think this needs an example.",
+      "parentUuid": "7d513c3d_08e772b1",
       "revId": "4dd280c326aa44edd45b1c02befbd5f747613e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
