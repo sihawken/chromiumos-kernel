@@ -217,11 +217,23 @@ void migrate_to_reboot_cpu(void)
 	/* The boot cpu is always logical cpu 0 */
 	int cpu = reboot_cpu;
 
-	cpu_hotplug_disable();
-
 	/* Make certain the cpu I'm about to reboot on is online */
 	if (!cpu_online(cpu))
 		cpu = cpumask_first(cpu_online_mask);
+
+	/* Hotplug other cpus if possible */
+	if (IS_ENABLED(CONFIG_HOTPLUG_CPU)) {
+		struct cpumask mask;
+		int i;
+
+		cpumask_copy(&mask, cpu_online_mask);
+		cpumask_clear_cpu(cpu, &mask);
+
+		for_each_cpu(i, &mask)
+			cpu_down(i);
+	}
+
+	cpu_hotplug_disable();
 
 	/* Prevent races with other tasks migrating this task */
 	current->flags |= PF_NO_SETAFFINITY;
