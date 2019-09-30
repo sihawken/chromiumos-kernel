@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f938deb9_d968a641",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2019-09-30T23:29:40Z",
+      "side": 1,
+      "message": "I think EPERM is for operations that could make sense, but the permissions weren\u0027t correct. In this instance, the file is unsuitable for reading is how \"EINVAL\" is described in the man page for read(2).",
+      "range": {
+        "startLine": 649,
+        "startChar": 10,
+        "endLine": 649,
+        "endChar": 15
+      },
+      "revId": "e2e917a4fc0ce5223b1b68a978b95256d09bd411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af329d6_ebe3dcf9",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2019-09-30T23:29:40Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 763,
+        "endChar": 16
+      },
+      "revId": "e2e917a4fc0ce5223b1b68a978b95256d09bd411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
