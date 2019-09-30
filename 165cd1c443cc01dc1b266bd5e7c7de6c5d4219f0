@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c4a366b_094b2468",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-09-30T22:25:35Z",
+      "side": 1,
+      "message": "This should be a new DT entry I think. Just reusing the one from cros-ec-pd-update right now.",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
