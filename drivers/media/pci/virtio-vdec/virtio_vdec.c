@@ -114,26 +114,28 @@ static void debug_v4l2_format(const struct v4l2_format *f)
 static void debug_vdec_host_req_print(const struct virtio_vdec_host_req *req)
 {
 	static const char *const req2str[] = {
-		"QUERY",
 		"OPEN",
 		"SET_BUFFER_COUNT",
 		"REGISTER_BUFFER",
+		"BITSTREAM_BUFFER",
 		"STREAM_INFO",
 		"FRAME_BUFFER",
-		"BITSTREAM_BUFFER",
 		"DRAINED",
 		"FLUSHED",
 		"CLOSE",
+		"EOS",
 	};
 
 	vdec_debug("incoming host_req: {");
 
-	if (req->type <= VIRTIO_VDEC_HOST_REQ_CLOSE)
-		vdec_debug("  type : %s", req2str[req->type]);
-	else if (req->type == VIRTIO_VDEC_HOST_REQ_EOS)
-		vdec_debug("  type : EOS");
-	else if (req->type == VIRTIO_VDEC_HOST_REQ_NOTIFY_ERROR)
-		vdec_debug("  type : NOTIFY_ERROR");
+	if (req->type == VIRTIO_VDEC_HOST_REQ_UNDEFINED)
+		vdec_debug("  type : UNDEFINED");
+	if (req->type == VIRTIO_VDEC_HOST_REQ_QUERY)
+		vdec_debug("  type : QUERY");
+	else if (req->type <= VIRTIO_VDEC_HOST_REQ_EOS)
+		vdec_debug("  type : %s", req2str[req->type - VIRTIO_VDEC_HOST_REQ_OPEN]);
+	else if (req->type == VIRTIO_VDEC_HOST_REQ_NOTIFY_GLOBAL_ERROR)
+		vdec_debug("  type : NOTIFY_GLOBAL_ERROR");
 	else
 		vdec_debug("  type : unknown(%d)\nBUG!!!!", req->type);
 
@@ -145,19 +147,19 @@ static void debug_vdec_host_req_print(const struct virtio_vdec_host_req *req)
 			&req->query;
 
 		vdec_debug("  host_req_query {");
-		vdec_debug("    coded_formats:");
-		for (i = 0; i < ARRAY_SIZE(req_query->coded_formats); ++i) {
-			if (!req_query->coded_formats[i].mask)
+		vdec_debug("    bitstream_formats:");
+		for (i = 0; i < ARRAY_SIZE(req_query->bitstream_formats); ++i) {
+			if (!req_query->bitstream_formats[i].mask)
 				continue;
-			debug_fourcc2str(req_query->coded_formats[i].fourcc,
+			debug_fourcc2str(req_query->bitstream_formats[i].fourcc,
 					 fourcc);
 			vdec_debug("      (%d): %s", i, fourcc);
 		}
-		vdec_debug("    raw_formats:");
-		for (i = 0; i < ARRAY_SIZE(req_query->raw_formats); ++i) {
-			if (!req_query->raw_formats[i].mask)
+		vdec_debug("    frame_formats:");
+		for (i = 0; i < ARRAY_SIZE(req_query->frame_formats); ++i) {
+			if (!req_query->frame_formats[i].mask)
 				continue;
-			debug_fourcc2str(req_query->raw_formats[i].fourcc,
+			debug_fourcc2str(req_query->frame_formats[i].fourcc,
 					 fourcc);
 			vdec_debug("      (%d): %s", i, fourcc);
 		}
@@ -170,6 +172,40 @@ static void debug_vdec_host_req_print(const struct virtio_vdec_host_req *req)
 	vdec_debug("  result: %u", req->result);
 	vdec_debug("}");
 }
+
+static void debug_vdec_guest_req_print(const struct virtio_vdec_guest_req *req)
+{
+	static const char *const req2str[] = {
+		"OPEN",
+		"SET_BUFFER_COUNT",
+		"REGISTER_BUFFER",
+		"BITSTREAM_BUFFER",
+		"ACK_STREAM_INFO",
+		"FRAME_BUFFER",
+		"DRAIN",
+		"FLUSH",
+		"CLOSE",
+	};
+
+	vdec_debug("sending guest_req: {");
+
+	if (req->type == VIRTIO_VDEC_GUEST_REQ_UNDEFINED)
+		vdec_debug("  type : UNDEFINED");
+	if (req->type == VIRTIO_VDEC_GUEST_REQ_QUERY)
+		vdec_debug("  type : QUERY");
+	else if (req->type <= VIRTIO_VDEC_GUEST_REQ_CLOSE)
+		vdec_debug("  type : %s", req2str[req->type - VIRTIO_VDEC_GUEST_REQ_OPEN]);
+	else
+		vdec_debug("  type : unknown(%d)\nBUG!!!!", req->type);
+
+	vdec_debug("}");
+}
+
+typedef u32 vdec_bitstream_handle;
+
+struct vdec_frame_handles {
+	u32 handles[VIRTIO_VDEC_MAX_PLANES];
+};
 
 /**
  * struct vdec_host_req_subscription - Used to specify a host request to be
@@ -185,8 +221,6 @@ struct vdec_host_req_subscription {
 	 * For VIRTIO_VDEC_HOST_REQ_SET_BUFFER_COUNT
 	 */
 	u32 buffer_type;
-	/* For VIRTIO_VDEC_HOST_REQ_REGISTER_BUFFER */
-	u32 buffer_index;
 };
 
 static void
@@ -273,8 +307,8 @@ struct virtio_vdec {
 	struct virtio_device *virt_dev;
 	struct video_device dec_vdev;
 	struct v4l2_device v4l2_dev;
-	struct virtio_vdec_format_desc coded_formats[VIRTIO_VDEC_NUM_FORMATS];
-	struct virtio_vdec_format_desc raw_formats[VIRTIO_VDEC_NUM_FORMATS];
+	struct virtio_vdec_format_desc bitstream_formats[VIRTIO_VDEC_NUM_FORMATS];
+	struct virtio_vdec_format_desc frame_formats[VIRTIO_VDEC_NUM_FORMATS];
 	/* lock for video device and  vb2 queue */
 	struct mutex vdec_lock;
 	/* Input Queue: Host -> Guest */
@@ -392,7 +426,14 @@ struct virtio_vdec_ctx {
 
 /* TODO(keiichiw): Use dynamic list? */
 #define VIRTIO_VDEC_MAX_BUFFER_COUNT 30
-	/* TODO(keiichiw): Can we assume that 0 is an invalid handle? */
+	/*
+	 * (out|cap)buf_resource_handle is a table mapping an index to a resource handle.
+	 *
+	 * TODO(keiichiw): We currently assume that a same buffer resource handle among
+	 * all planes in a CAPTURE buffer.
+	 *
+	 * TODO(keiichiw): Can we assume that 0 is an invalid handle?
+	 */
 	u32 outbuf_resource_handle[VIRTIO_VDEC_MAX_BUFFER_COUNT];
 	u32 capbuf_resource_handle[VIRTIO_VDEC_MAX_BUFFER_COUNT];
 
@@ -478,9 +519,9 @@ find_format(struct virtio_vdec *dev, u32 fourcc, bool coded_format)
 	int i;
 
 	if (coded_format)
-		formats = dev->coded_formats;
+		formats = dev->bitstream_formats;
 	else
-		formats = dev->raw_formats;
+		formats = dev->frame_formats;
 
 	for (i = 0; i < VIRTIO_VDEC_NUM_FORMATS; i++) {
 		struct virtio_vdec_format_desc *fmt = &formats[i];
@@ -543,10 +584,10 @@ static void process_host_req_query_locked(struct virtio_vdec *dev,
 		return;
 	}
 
-	memcpy(dev->coded_formats, &req->query.coded_formats,
-	       sizeof(dev->coded_formats));
-	memcpy(dev->raw_formats, &req->query.raw_formats,
-	       sizeof(dev->raw_formats));
+	memcpy(dev->bitstream_formats, &req->query.bitstream_formats,
+	       sizeof(dev->bitstream_formats));
+	memcpy(dev->frame_formats, &req->query.frame_formats,
+	       sizeof(dev->frame_formats));
 }
 
 static void vdec_set_capture_format(struct virtio_vdec_ctx *ctx, struct v4l2_pix_format_mplane *pix_mp)
@@ -660,12 +701,37 @@ static void vdec_vb2_buffer_done_locked(struct virtio_vdec_ctx *ctx,
 	vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
 }
 
+static int vdec_lookup_index_from_handle_locked(struct virtio_vdec_ctx *ctx,
+						bool output_buffer, int handle)
+{
+	u32 *handle_table;
+	int i;
+
+	WARN_ON(!mutex_is_locked(&ctx->dev->vdec_lock));
+
+	if (output_buffer)
+		handle_table = ctx->outbuf_resource_handle;
+	else
+		handle_table = ctx->capbuf_resource_handle;
+
+	for (i = 0; i < VIRTIO_VDEC_MAX_BUFFER_COUNT; ++i) {
+		if (handle_table[i] == handle)
+			return i;
+	}
+
+	vdec_err(ctx->dev, "Invalid handle for %s: %d",
+		 output_buffer ? "OUTPUT" : "CAPTURE",
+		 handle);
+
+	return -1;
+}
+
 static void process_host_req_buffer_locked(struct virtio_vdec *dev,
 					   struct virtio_vdec_host_req *h_req,
 					   bool output_buffer)
 {
 	struct virtio_vdec_ctx *ctx;
-	int buffer_id;
+	u32 index;
 	u64 timestamp;
 	struct list_head *queue;
 	struct virtio_vdec_buf *cur, *next;
@@ -684,13 +750,16 @@ static void process_host_req_buffer_locked(struct virtio_vdec *dev,
 	vdec_debug("ctx found: id=%d", h_req->instance_id);
 
 	if (output_buffer) {
-		buffer_id = h_req->bitstream_buffer.index;
+		index = vdec_lookup_index_from_handle_locked(ctx, true,
+							     h_req->bitstream_buffer.handle);
 		timestamp = 0; /* Don't need timestamp for OUTPUT buffer*/
 		queue = &ctx->src_queue;
 
 		vdec_debug("delete from src_queue");
 	} else {
-		buffer_id = h_req->frame_buffer.index;
+		/* TODO(keiichiw): Assuming a same handle is used for all planes */
+		index = vdec_lookup_index_from_handle_locked(ctx, false,
+							     h_req->frame_buffer.handles[0]);
 		timestamp = h_req->frame_buffer.cookie;
 		queue = &ctx->dst_queue;
 
@@ -698,13 +767,13 @@ static void process_host_req_buffer_locked(struct virtio_vdec *dev,
 	}
 
 	list_for_each_entry_safe(cur, next, queue, list) {
-		if (cur->vb.vb2_buf.index == buffer_id) {
+		if (cur->vb.vb2_buf.index == index) {
 			list_del_init(&cur->list);
 			break;
 		}
 	}
 
-	vdec_vb2_buffer_done_locked(ctx, output_buffer, buffer_id, timestamp);
+	vdec_vb2_buffer_done_locked(ctx, output_buffer, index, timestamp);
 }
 
 static void process_host_req_drained_locked(struct virtio_vdec *dev,
@@ -782,6 +851,7 @@ static void process_host_req_locked(struct virtio_vdec *dev,
 		break;
 	case VIRTIO_VDEC_HOST_REQ_OPEN:
 	case VIRTIO_VDEC_HOST_REQ_CLOSE:
+	case VIRTIO_VDEC_HOST_REQ_REGISTER_BUFFER:
 	case VIRTIO_VDEC_HOST_REQ_SET_BUFFER_COUNT:
 	case VIRTIO_VDEC_HOST_REQ_FLUSHED:
 		/* Do nothing */
@@ -955,6 +1025,7 @@ static int vdec_send_request(struct virtio_vdec *dev,
 
 	mutex_lock(&dev->vq_out_lock);
 
+	debug_vdec_guest_req_print(req);
 	vdec_debug("req: size=%ld, fourcc=%d", sizeof(*req),
 		   req->open.coded_fourcc);
 
@@ -1097,9 +1168,6 @@ static int vdec_send_request_register_buffer(struct virtio_vdec_ctx *ctx,
 	struct virtio_vdec_guest_req_register_buffer *req_buf;
 	int i;
 
-	vdec_debug("Send request: REGISTER_BUFFER %s: id=%d, index=%d",
-		   buftype2str(buf_type), ctx->instance_id, vb->index);
-
 	req = vdec_allocate_guest_req(VIRTIO_VDEC_GUEST_REQ_REGISTER_BUFFER,
 				      ctx->instance_id);
 	if (req == NULL)
@@ -1107,7 +1175,6 @@ static int vdec_send_request_register_buffer(struct virtio_vdec_ctx *ctx,
 
 	req_buf = &req->register_buffer;
 	req_buf->type = buf_type;
-	req_buf->index = vb->index;
 
 	req_buf->num_planes = vb->num_planes;
 	for (i = 0; i < vb->num_planes; ++i) {
@@ -1121,6 +1188,9 @@ static int vdec_send_request_register_buffer(struct virtio_vdec_ctx *ctx,
 		req_buf->planes[i].offset = 0;
 	}
 
+	vdec_debug("Send request: REGISTER_BUFFER %s: id=%d, index=%d",
+		   buftype2str(buf_type), ctx->instance_id, vb->index);
+
 	return vdec_send_request(ctx->dev, req);
 }
 
@@ -1128,13 +1198,12 @@ static int vdec_send_request_ack_stream_info(struct virtio_vdec_ctx *ctx)
 {
 	struct virtio_vdec_guest_req *req;
 
-	vdec_debug("Send request: ACK_STREAM_INFO: id=%d", ctx->instance_id);
-
 	req = vdec_allocate_guest_req(VIRTIO_VDEC_GUEST_REQ_ACK_STREAM_INFO,
 				      ctx->instance_id);
 	if (req == NULL)
 		return -ENOMEM;
 
+	vdec_debug("Send request: ACK_STREAM_INFO: id=%d", ctx->instance_id);
 	return vdec_send_request(ctx->dev, req);
 }
 
@@ -1149,15 +1218,15 @@ static int vdec_send_request_bitstream_buffer(struct virtio_vdec_ctx *ctx,
 	if (req == NULL)
 		return -ENOMEM;
 
-	bb = &req->bitstream;
-	bb->index = vb->index;
+	bb = &req->bitstream_buffer;
+	bb->handle = ctx->outbuf_resource_handle[vb->index];
 	bb->offset = vb->planes[0].data_offset;
 	bb->length = vb->planes[0].bytesused;
 	bb->cookie = vb->timestamp / NSEC_PER_SEC;
 
 	vdec_debug(
-		"Send request: BITSTREAM_BUFFER: id=%d, index=%d offset=%d length=%d, cookie=%lld",
-		ctx->instance_id, bb->index, bb->offset, bb->length,
+		"Send request: BITSTREAM_BUFFER: id=%d, handle=%d offset=%d length=%d, cookie=%lld",
+		ctx->instance_id, bb->handle, bb->offset, bb->length,
 		bb->cookie);
 
 	return vdec_send_request(ctx->dev, req);
@@ -1167,8 +1236,9 @@ static int vdec_send_request_frame_buffer(struct virtio_vdec_ctx *ctx,
 					  struct vb2_buffer *vb)
 {
 	struct virtio_vdec_guest_req *req;
-	struct virtio_vdec_guest_req_frame_buffer *fb;
+	struct virtio_vdec_guest_req_frame_buffer *frame_buffer;
 	struct v4l2_pix_format_mplane *dst_fmt = &ctx->dst_fmt;
+	int handle;
 	int i;
 
 	WARN_ON(!mutex_is_locked(&ctx->dev->vdec_lock));
@@ -1181,14 +1251,15 @@ static int vdec_send_request_frame_buffer(struct virtio_vdec_ctx *ctx,
 	if (req == NULL)
 		return -ENOMEM;
 
-	fb = &req->fb;
-	fb->index = vb->index;
+	frame_buffer = &req->frame_buffer;
+	handle = ctx->capbuf_resource_handle[vb->index];
 
 	for (i = 0; i < dst_fmt->num_planes; ++i) {
-		fb->planes[i].offset = vb->planes[i].data_offset;
-		fb->planes[i].stride = dst_fmt->width;
+		frame_buffer->planes[i].handle = handle;
+		frame_buffer->planes[i].offset = vb->planes[i].data_offset;
+		frame_buffer->planes[i].stride = dst_fmt->width;
 		// We don't use length for framebuffer request
-		//fb->planes[i].length = vb2_get_plane_payload(vb, i);
+		//frame_buffer->planes[i].length = vb2_get_plane_payload(vb, i);
 	}
 
 	return vdec_send_request(ctx->dev, req);
@@ -1232,9 +1303,9 @@ get_default_format(struct virtio_vdec *const dev, const bool coded_format)
 	struct virtio_vdec_format_desc *formats;
 
 	if (coded_format)
-		formats = dev->coded_formats;
+		formats = dev->bitstream_formats;
 	else
-		formats = dev->raw_formats;
+		formats = dev->frame_formats;
 	for (i = 0; i < VIRTIO_VDEC_NUM_FORMATS; ++i) {
 		if (formats[i].mask)
 			return &formats[i];
@@ -1288,9 +1359,9 @@ static int vidioc_enum_fmt(struct file *file, struct v4l2_fmtdesc *f,
 	int i, j = 0;
 
 	if (coded_format)
-		formats = dev->coded_formats;
+		formats = dev->bitstream_formats;
 	else
-		formats = dev->raw_formats;
+		formats = dev->frame_formats;
 	for (i = 0; i < VIRTIO_VDEC_NUM_FORMATS; ++i) {
 		if (!formats[i].mask)
 			continue;

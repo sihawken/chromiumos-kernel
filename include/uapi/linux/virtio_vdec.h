@@ -34,11 +34,15 @@
 #ifndef _LINUX_VIRTIO_VDEC_H
 #define _LINUX_VIRTIO_VDEC_H
 #include <linux/types.h>
-#define VIRTIO_VDEC_VQ_IN 0
-#define VIRTIO_VDEC_VQ_OUT 1
+
+#define VIRTIO_VDEC_VQ_OUT 0
+#define VIRTIO_VDEC_VQ_IN 1
 #define VIRTIO_VDEC_QUEUE_COUNT 2
 #define VIRTIO_VDEC_NUM_FORMATS 32
-#define VIRTIO_VDEC_NUM_PLANES 3
+
+/* Same with VIDEO_MAX_PLANES in videodev2.h */
+#define VIRTIO_VDEC_MAX_PLANES 8
+
 /*
  * Query
  */
@@ -47,83 +51,97 @@ struct virtio_vdec_range {
 	__le32 max;
 	__le32 step;
 };
+
 struct virtio_vdec_format_desc {
 	__le32 fourcc;
 	/*
-	 * For coded formats: Bit (1 << N) corresponds to raw_formats[N].
-	 * For raw formats:   Bit (1 << N) corresponds to coded_formats[N].
+	 * For bitstream formats: Bit (1 << N) corresponds to frame_formats[N].
+	 * For frame formats:   Bit (1 << N) corresponds to bitstream_formats[N].
 	 * entry is invalid if 0
 	 */
 	__le32 mask;
 	/*
-	 * For coded formats: Stream coded resolution.
-	 * For raw formats:   Frame buffer resolution.
+	 * For bitstream formats: Stream coded resolution.
+	 * For frame formats:   Frame buffer resolution.
 	 */
 	struct virtio_vdec_range width;
 	struct virtio_vdec_range height;
 };
-struct virtio_vdec_guest_req_query {
-	__le32 reserved[2];
-};
+
 struct virtio_vdec_host_req_query {
-	struct virtio_vdec_format_desc coded_formats[VIRTIO_VDEC_NUM_FORMATS];
-	struct virtio_vdec_format_desc raw_formats[VIRTIO_VDEC_NUM_FORMATS];
+	struct virtio_vdec_format_desc bitstream_formats[VIRTIO_VDEC_NUM_FORMATS];
+	struct virtio_vdec_format_desc frame_formats[VIRTIO_VDEC_NUM_FORMATS];
 };
+
 /*
  * Open
  */
 struct virtio_vdec_guest_req_open {
 	__le32 coded_fourcc;
 };
+
 /*
- * Buffer registration
+ * Set Buffer Count
  */
-#define VIRTIO_VDEC_GUEST_REQ_BUFFER_TYPE_BITSTREAM 0
-#define VIRTIO_VDEC_GUEST_REQ_BUFFER_TYPE_FRAME 1
+
+enum virtio_vdec_buffer_type {
+	VIRTIO_VDEC_GUEST_REQ_BUFFER_TYPE_BITSTREAM = 0,
+	VIRTIO_VDEC_GUEST_REQ_BUFFER_TYPE_FRAME = 1,
+};
+
 struct virtio_vdec_guest_req_set_buffer_count {
 	__le32 type;
 	__le32 buffer_count;
 };
+
 struct virtio_vdec_host_req_set_buffer_count {
 	__le32 type;
 	__le32 buffer_count;
 };
-#define VIRTIO_VDEC_NUM_PLANES 3
+
+/*
+ * Register Buffer
+ */
+
 struct virtio_vdec_guest_req_register_buffer {
 	__le32 type;
-	__le32 index;
 	__le32 num_planes;
 	struct virtio_vdec_plane {
 		__le32 handle;
 		__le32 offset;
 		__le32 length;
-	} planes[VIRTIO_VDEC_NUM_PLANES];
+	} planes[VIRTIO_VDEC_MAX_PLANES];
 };
+
 struct virtio_vdec_host_req_register_buffer {
 	__le32 type;
-	__le32 index;
+	__le32 handles[VIRTIO_VDEC_MAX_PLANES];
 };
+
 /*
  * Decode
  */
+
 struct virtio_vdec_guest_req_frame_buffer {
-	__le32 index;
 	struct virtio_vdec_frame_buffer_plane {
-		/* starts from the offset set at buffer registration time */
+		__le32 handle;
 		__le32 offset;
 		__le32 stride;
 		__le32 length; /* length of plane data */
-	} planes[VIRTIO_VDEC_NUM_PLANES];
+	} planes[VIRTIO_VDEC_MAX_PLANES];
 };
+
 struct virtio_vdec_guest_req_bitstream_buffer {
-	__le32 index;
+	__le32 handle;
 	__le32 offset;
 	__le32 length; /* length of valid data */
 	__le64 cookie;
 };
+
 /*
  * Stream info
  */
+
 struct virtio_vdec_host_req_stream_info {
 	__le32 raw_fourcc;
 	__le32 fb_width;
@@ -137,73 +155,95 @@ struct virtio_vdec_host_req_stream_info {
 		__le32 height;
 	} crop;
 };
+
 struct virtio_vdec_host_req_frame_buffer {
-	__le32 index;
+	__le32 handles[VIRTIO_VDEC_MAX_PLANES];
 	__le64 cookie;
 };
+
 struct virtio_vdec_host_req_bitstream_buffer {
-	__le32 index;
+	__le32 handle;
 };
+
 /*
- * Request & Response
+ * Guest/Host Requests
  */
+
+enum virtio_vdec_guest_req_type {
+	VIRTIO_VDEC_GUEST_REQ_UNDEFINED = 0,
+
+	/* Global */
+	VIRTIO_VDEC_GUEST_REQ_QUERY = 0x0100,
+
+	/* Per instance */
+	VIRTIO_VDEC_GUEST_REQ_OPEN = 0x0200,
+	VIRTIO_VDEC_GUEST_REQ_SET_BUFFER_COUNT,
+	VIRTIO_VDEC_GUEST_REQ_REGISTER_BUFFER,
+	VIRTIO_VDEC_GUEST_REQ_BITSTREAM_BUFFER,
+	VIRTIO_VDEC_GUEST_REQ_ACK_STREAM_INFO,
+	VIRTIO_VDEC_GUEST_REQ_FRAME_BUFFER,
+	VIRTIO_VDEC_GUEST_REQ_DRAIN,
+	VIRTIO_VDEC_GUEST_REQ_FLUSH,
+	VIRTIO_VDEC_GUEST_REQ_CLOSE,
+};
+
 struct virtio_vdec_guest_req {
-#define VIRTIO_VDEC_GUEST_REQ_QUERY 0		 /* global*/
-#define VIRTIO_VDEC_GUEST_REQ_OPEN 1		 /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_SET_BUFFER_COUNT 2 /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_REGISTER_BUFFER 3  /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_ACK_STREAM_INFO 4  /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_FRAME_BUFFER 5     /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_BITSTREAM_BUFFER 6 /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_DRAIN 7		 /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_FLUSH 8		 /* per-instance */
-#define VIRTIO_VDEC_GUEST_REQ_CLOSE 9		 /* per-instance */
 	__le32 type;
 	__le32 instance_id;
 	__le32 reserved;
 	union {
-		struct virtio_vdec_guest_req_query query;
 		struct virtio_vdec_guest_req_open open;
 		struct virtio_vdec_guest_req_set_buffer_count set_buffer_count;
 		struct virtio_vdec_guest_req_register_buffer register_buffer;
-		struct virtio_vdec_guest_req_frame_buffer fb;
-		struct virtio_vdec_guest_req_bitstream_buffer bitstream;
+		struct virtio_vdec_guest_req_bitstream_buffer bitstream_buffer;
+		struct virtio_vdec_guest_req_frame_buffer frame_buffer;
 	};
 };
+
+enum virtio_vdec_host_req_type {
+	VIRTIO_VDEC_HOST_REQ_UNDEFINED = 0,
+
+	/* Global */
+	VIRTIO_VDEC_HOST_REQ_QUERY = 0x0100,
+
+	/* Per instance */
+	VIRTIO_VDEC_HOST_REQ_OPEN = 0x0200,
+	VIRTIO_VDEC_HOST_REQ_SET_BUFFER_COUNT,
+	VIRTIO_VDEC_HOST_REQ_REGISTER_BUFFER,
+	VIRTIO_VDEC_HOST_REQ_BITSTREAM_BUFFER,
+	VIRTIO_VDEC_HOST_REQ_STREAM_INFO,
+	VIRTIO_VDEC_HOST_REQ_FRAME_BUFFER,
+	VIRTIO_VDEC_HOST_REQ_DRAINED,
+	VIRTIO_VDEC_HOST_REQ_FLUSHED,
+	VIRTIO_VDEC_HOST_REQ_CLOSE,
+	VIRTIO_VDEC_HOST_REQ_EOS,
+
+	/* Global Error response */
+	VIRTIO_VDEC_HOST_REQ_NOTIFY_GLOBAL_ERROR = 0x1100,
+};
+
+enum virtio_vdec_host_req_result {
+	/* Success */
+	VIRTIO_VDEC_HOST_REQ_RESULT_SUCCESS = 0,
+
+	/* Error */
+	VIRTIO_VDEC_HOST_REQ_RESULT_ERROR_UNSPEC = 0x1000,
+	VIRTIO_VDEC_HOST_REQ_RESULT_ERROR_INVALID_REQUEST,
+	VIRTIO_VDEC_HOST_REQ_RESULT_ERROR_INVALID_INSTANCE_ID,
+};
+
 struct virtio_vdec_host_req {
-#define VIRTIO_VDEC_HOST_REQ_QUERY 0
-#define VIRTIO_VDEC_HOST_REQ_OPEN 1
-#define VIRTIO_VDEC_HOST_REQ_SET_BUFFER_COUNT 2
-#define VIRTIO_VDEC_HOST_REQ_REGISTER_BUFFER 3
-/* Stream information (resolution, etc.) */
-#define VIRTIO_VDEC_HOST_REQ_STREAM_INFO 4
-/* Frame buffer with decoded frame */
-#define VIRTIO_VDEC_HOST_REQ_FRAME_BUFFER 5
-/* Bitstream buffer that was already decoded */
-#define VIRTIO_VDEC_HOST_REQ_BITSTREAM_BUFFER 6
-/* The decoder completed a drain requested by the driver */
-#define VIRTIO_VDEC_HOST_REQ_DRAINED 7
-/* The decoder completed a flush requested by the driver */
-#define VIRTIO_VDEC_HOST_REQ_FLUSHED 8
-#define VIRTIO_VDEC_HOST_REQ_CLOSE 9
-/* The frame returned contained an embedded End Of Stream mark */
-#define VIRTIO_VDEC_HOST_REQ_EOS 64
-/* Error that is not associated with any guest request */
-#define VIRTIO_VDEC_HOST_REQ_NOTIFY_ERROR 128
-	__le32 type; /* VIRTIO_VDEC_HOST_REQ_* */
-/* TODO(keiichiw): more precise errors */
-#define VIRTIO_VDEC_HOST_REQ_RESULT_SUCCESS 0
-#define VIRTIO_VDEC_HOST_REQ_RESULT_ERROR 1
-	__le32 result;
+	__le32 type;     /* VIRTIO_VDEC_HOST_REQ_* */
+	__le32 result;   /* VIRTIO_VDEC_HOST_REQ_RESULT_ */
 	__le32 instance_id;
 	__le32 reserved; /* for 64-bit alignment */
 	union {
 		struct virtio_vdec_host_req_query query;
 		struct virtio_vdec_host_req_set_buffer_count set_buffer_count;
 		struct virtio_vdec_host_req_register_buffer register_buffer;
+		struct virtio_vdec_host_req_bitstream_buffer bitstream_buffer;
 		struct virtio_vdec_host_req_stream_info stream_info;
 		struct virtio_vdec_host_req_frame_buffer frame_buffer;
-		struct virtio_vdec_host_req_bitstream_buffer bitstream_buffer;
 	};
 };
 #endif /* _LINUX_VIRTIO_VDEC_H */
