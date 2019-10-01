@@ -247,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "effcbf5e_483fc987",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-10-01T02:56:45Z",
+      "side": 1,
+      "message": "Doesn\u0027t make me much more happy, but can you use SECTOR_SHIFT instead of 9 ?",
+      "parentUuid": "be2c6b83_a72c1011",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d980119_ea63e575",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 16
@@ -282,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "628dbe08_af79b286",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-10-01T02:56:45Z",
+      "side": 1,
+      "message": "I was wrong. I tought bh \u003d \u0026bh_array[i] but it is bh \u003d bh_array[i]",
+      "parentUuid": "40c36acf_e45609d0",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8094daf6_6b540d9f",
         "filename": "fs/squashfs/block.c",
         "patchSetId": 16
@@ -311,6 +347,24 @@
       "side": 1,
       "message": "I think this is OK. wait_on_buffer() is a no-op if the buffer isn\u0027t locked and merely waits until it becomes unlocked otherwise. I also verified this is OK by adding a call locally to wait_on_buffer() at the very beginning of the loop\u0027s body before locking the buffer.",
       "parentUuid": "8094daf6_6b540d9f",
+      "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75665f19_f34ef4c8",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-10-01T02:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78653b36_ad51cec7",
       "revId": "5489b4a022c6b2314b3f07c5e039b26ca2eb6337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
