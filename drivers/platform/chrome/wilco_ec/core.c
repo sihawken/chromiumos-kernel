@@ -19,6 +19,7 @@
 #include <linux/platform_device.h>
 
 #include "../cros_ec_lpc_mec.h"
+#include "keyboard_leds.h"
 
 #define DRV_NAME "wilco-ec"
 
@@ -36,41 +37,6 @@ static struct resource *wilco_get_resource(struct platform_device *pdev,
 
 	return devm_request_region(dev, res->start, resource_size(res),
 				   dev_name(dev));
-}
-
-/**
- * wilco_ec_keyboard_backlight_exists() - Is the keyboad backlight supported?
- * @ec: EC device to query.
- * @exists: Return value to fill in.
- *
- * Return: 0 on success, negative error code on failure.
- */
-static int wilco_ec_keyboard_backlight_exists(struct wilco_ec_device *ec,
-					      bool *exists)
-{
-	struct wilco_ec_kbbl_msg request;
-	struct wilco_ec_kbbl_msg response;
-	struct wilco_ec_message msg;
-	int ret;
-
-	memset(&request, 0, sizeof(request));
-	request.command = WILCO_EC_COMMAND_KBBL;
-	request.subcmd = WILCO_KBBL_SUBCMD_GET_FEATURES;
-
-	memset(&msg, 0, sizeof(msg));
-	msg.type = WILCO_EC_MSG_LEGACY;
-	msg.request_data = &request;
-	msg.request_size = sizeof(request);
-	msg.response_data = &response;
-	msg.response_size = sizeof(response);
-
-	ret = wilco_ec_mailbox(ec, &msg);
-	if (ret < 0)
-		return ret;
-
-	*exists = response.status != 0xFF;
-
-	return 0;
 }
 
 static int wilco_ec_probe(struct platform_device *pdev)
@@ -124,7 +90,7 @@ static int wilco_ec_probe(struct platform_device *pdev)
 	}
 
 	/* Register child dev to be found by the keyboard backlight driver. */
-	ret = wilco_ec_keyboard_backlight_exists(ec, &kbbl_exists);
+	ret = wilco_keyboard_leds_exist(ec, &kbbl_exists);
 	if (ret) {
 		dev_err(ec->dev,
 			"Failed checking keyboard backlight support: %d", ret);
@@ -132,12 +98,13 @@ static int wilco_ec_probe(struct platform_device *pdev)
 	}
 	if (kbbl_exists) {
 		ec->kbbl_pdev = platform_device_register_data(dev,
-						"wilco-kbd-backlight",
+						"chromeos-keyboard-leds",
 						PLATFORM_DEVID_AUTO, NULL, 0);
 		if (IS_ERR(ec->kbbl_pdev)) {
-			dev_err(dev,
-				"Failed to create keyboard backlight pdev\n");
 			ret = PTR_ERR(ec->kbbl_pdev);
+			dev_err(dev,
+				"Failed to create keyboard backlight pdev: %d\n",
+				ret);
 			goto unregister_rtc;
 		}
 	}
@@ -218,7 +185,7 @@ static int wilco_ec_remove(struct platform_device *pdev)
 }
 
 static const struct acpi_device_id wilco_ec_acpi_device_ids[] = {
-	{ "GOOG000C", 0 },
+	{ ACPI_WILCO_EC_ID, 0 },
 	{ }
 };
 MODULE_DEVICE_TABLE(acpi, wilco_ec_acpi_device_ids);
