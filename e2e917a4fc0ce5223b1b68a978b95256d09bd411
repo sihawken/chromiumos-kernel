@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c68c321c_7a288463",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2019-10-01T00:32:11Z",
+      "side": 1,
+      "message": "Somebody suggested for operations that could make sense but permission weren\u0027t correct, the right return value should be EACESS. But I agree this is confusing, change to EINVAL as you suggested.",
+      "parentUuid": "f938deb9_d968a641",
+      "range": {
+        "startLine": 649,
+        "startChar": 10,
+        "endLine": 649,
+        "endChar": 15
+      },
+      "revId": "e2e917a4fc0ce5223b1b68a978b95256d09bd411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af329d6_ebe3dcf9",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e2e917a4fc0ce5223b1b68a978b95256d09bd411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01f7f57_6d86222b",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2019-10-01T00:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af329d6_ebe3dcf9",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 763,
+        "endChar": 16
+      },
+      "revId": "e2e917a4fc0ce5223b1b68a978b95256d09bd411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
