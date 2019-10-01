@@ -2,6 +2,103 @@
   "comments": [
     {
       "key": {
+        "uuid": "afb9865e_f3b0e5e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "nit: Try using the imperative form in commit messages (https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#describe-your-changes). So, just \"Introduce...\" instead of \"Let\u0027s introduce...\").",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50d98e24_6e3fdc15",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "I\u0027m looking at other files in this folder, and they don\u0027t have this header line, so drop this, and move L16 to here?",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b4be8d_bf34eb8b",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "Check for errors, and perhaps even return NOTIFY_BAD or an appropriate return value?",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dded6a43_bafd7428",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "No need for else, if you\u0027re unconditionally returning from within the if.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 2
+      },
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a8df00_fd9fb68d",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "If we fail to register a notifier, is there any point in succeeding from the probe?",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 49
+      },
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c4a366b_094b2468",
         "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
         "patchSetId": 1
@@ -13,6 +110,86 @@
       "writtenOn": "2019-09-30T22:25:35Z",
       "side": 1,
       "message": "This should be a new DT entry I think. Just reusing the one from cros-ec-pd-update right now.",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4f127a_cf15a69f",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "Please update the name to reflect this is the power delivery *notifier* driver.",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5cc14bb_92ccbd3d",
+        "filename": "include/linux/platform_data/cros_ec_usbpd_notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "nit: Power Delivery Notifier Driver",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d4afdd5_5d08e771",
+        "filename": "include/linux/platform_data/cros_ec_usbpd_notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "nit: remove extra \"to\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 46,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c109dc6c_c6c2bc0c",
+        "filename": "include/linux/platform_data/cros_ec_usbpd_notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-01T08:31:59Z",
+      "side": 1,
+      "message": "typo: corresponds",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 45
+      },
       "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
