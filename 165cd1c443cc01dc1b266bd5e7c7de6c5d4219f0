@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f62c883_776cbdb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afb9865e_f3b0e5e7",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50d98e24_6e3fdc15",
         "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6e1b933d_3d26a268",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d98e24_6e3fdc15",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b4be8d_bf34eb8b",
         "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "973a464e_f727b1ca",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b4be8d_bf34eb8b",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "8d130be1_0a4606dd",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dded6a43_bafd7428",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 2
+      },
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45a8df00_fd9fb68d",
         "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
         "patchSetId": 1
@@ -96,6 +174,30 @@
       "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7927d97c_35075c5a",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a8df00_fd9fb68d",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 49
+      },
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "ad17b503_4214f8d6",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4f127a_cf15a69f",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5cc14bb_92ccbd3d",
         "filename": "include/linux/platform_data/cros_ec_usbpd_notify.h",
         "patchSetId": 1
@@ -147,6 +267,24 @@
       "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01353b17_61621b70",
+        "filename": "include/linux/platform_data/cros_ec_usbpd_notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5cc14bb_92ccbd3d",
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -193,6 +331,54 @@
       "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b95a30_80399bec",
+        "filename": "include/linux/platform_data/cros_ec_usbpd_notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d4afdd5_5d08e771",
+      "range": {
+        "startLine": 24,
+        "startChar": 46,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40dabe8f_c5d08e6f",
+        "filename": "include/linux/platform_data/cros_ec_usbpd_notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-10-01T15:58:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c109dc6c_c6c2bc0c",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "165cd1c443cc01dc1b266bd5e7c7de6c5d4219f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
