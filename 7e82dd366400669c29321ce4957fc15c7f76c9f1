@@ -22,6 +22,30 @@
       "revId": "7e82dd366400669c29321ce4957fc15c7f76c9f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd682d1f_7f9651a4",
+        "filename": "drivers/staging/media/hantro/hantro_g1_h264_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-10-02T20:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d448b3_dfc98ab7",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "7e82dd366400669c29321ce4957fc15c7f76c9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
