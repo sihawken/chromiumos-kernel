@@ -20,9 +20,10 @@
  * GNU General Public License for more details.
  */
 
+#include "rockchip_vpu_common.h"
 #include "rockchip_vpu_hw.h"
 #include "rk3399_vpu_regs.h"
-#include "rockchip_vpu_common.h"
+
 
 #define DEC_8190_ALIGN_MASK	0x07U
 
@@ -294,7 +295,7 @@ static inline void vp8d_reg_write(struct rockchip_vpu_dev *vpu,
 }
 
 /* dump hw params for debug */
-#ifdef DEBUG
+#ifndef DEBUG
 static void rk3399_vp8d_dump_hdr(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_vp8_frame_hdr *hdr = ctx->run.vp8d.frame_hdr;
@@ -434,6 +435,11 @@ static void rk3399_vp8d_prob_update(struct rockchip_vpu_ctx *ctx)
 			}
 		}
 	}
+
+	print_hex_dump(KERN_DEBUG, "ctx->hw.vp8d.prob_tbl.cpu: ",
+		DUMP_PREFIX_OFFSET, 16, 1, ctx->hw.vp8d.prob_tbl.cpu,
+		55 + (4 * 8 * 3), true);
+
 }
 
 /*
@@ -691,8 +697,10 @@ static void rk3399_vp8d_cfg_buffers(struct rockchip_vpu_ctx *ctx)
 	reg = VDPU_REG_FWD_PIC1_SEGMENT_BASE(ctx->hw.vp8d.segment_map.dma);
 	if (hdr->sgmnt_hdr.flags & V4L2_VP8_SEGMNT_HDR_FLAG_ENABLED) {
 		reg |= VDPU_REG_FWD_PIC1_SEGMENT_E;
-		if (hdr->sgmnt_hdr.flags & V4L2_VP8_SEGMNT_HDR_FLAG_UPDATE_MAP)
+		if (hdr->sgmnt_hdr.flags & V4L2_VP8_SEGMNT_HDR_FLAG_UPDATE_MAP) {
+			vpu_debug(4, "SEGMENT HDR FLAG UPDATE_MAP is set\n");
 			reg |= VDPU_REG_FWD_PIC1_SEGMENT_UPD_E;
+		}
 	}
 	vdpu_write_relaxed(vpu, reg, VDPU_REG_VP8_SEGMENT_VAL);
 
@@ -764,6 +772,9 @@ void rk3399_vpu_vp8d_run(struct rockchip_vpu_ctx *ctx)
 	u32 reg;
 
 	rk3399_vp8d_dump_hdr(ctx);
+	print_hex_dump(KERN_DEBUG, "ctx->hw.vp8d.segment_map.cpu: ",
+		DUMP_PREFIX_OFFSET, 16, 1, ctx->hw.vp8d.segment_map.cpu,
+		ctx->hw.vp8d.segment_map.size, true);
 
 	/* reset segment_map buffer in keyframe */
 	if (!hdr->key_frame && ctx->hw.vp8d.segment_map.cpu)
