@@ -16,6 +16,24 @@
       "revId": "30b1402826a10c9738cf0f18e6aaf2a789250314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38b2958_20406eca",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-10-03T17:49:59Z",
+      "side": 1,
+      "message": "So I think you\u0027re saying that we should do the opposite: submit the inverse of this patch upstream?",
+      "parentUuid": "71ce4207_21e2406b",
+      "revId": "30b1402826a10c9738cf0f18e6aaf2a789250314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
