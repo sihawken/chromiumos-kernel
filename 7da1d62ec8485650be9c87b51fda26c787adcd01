@@ -16,6 +16,24 @@
       "revId": "7da1d62ec8485650be9c87b51fda26c787adcd01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb03074_3bcdec15",
+        "filename": "drivers/staging/media/hantro/hantro_g1_h264_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-10-03T22:44:38Z",
+      "side": 1,
+      "message": "We did it to match the condition in 3.14",
+      "parentUuid": "30b47f9b_47514419",
+      "revId": "7da1d62ec8485650be9c87b51fda26c787adcd01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
