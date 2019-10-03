@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b47f9b_47514419",
+        "filename": "drivers/staging/media/hantro/hantro_g1_h264_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1274657
+      },
+      "writtenOn": "2019-10-03T22:00:21Z",
+      "side": 1,
+      "message": "I understand this change, using profile_idc to decide to write mv,\nhowever can you explain why G1_REG_DEC_CTRL0_PICORD_COUNT_E is now set under such condition?",
+      "revId": "7da1d62ec8485650be9c87b51fda26c787adcd01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
