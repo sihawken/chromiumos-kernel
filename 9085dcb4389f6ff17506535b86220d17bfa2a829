@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6e9b7f3_14d37abd",
+        "filename": "drivers/platform/chrome/cros_ec_usbpd_notify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-10-04T22:39:18Z",
+      "side": 1,
+      "message": "I *think* we can just set the |remove| function pointer to NULL (based on: https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.19/drivers/acpi/bus.c?rcl\u003dda6e9a5dbb81f0ce039a2079aa79366a5889d516\u0026l\u003d919, but I may be misinterpreting here).",
+      "revId": "9085dcb4389f6ff17506535b86220d17bfa2a829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
