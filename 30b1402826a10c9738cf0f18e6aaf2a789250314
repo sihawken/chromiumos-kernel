@@ -34,6 +34,24 @@
       "revId": "30b1402826a10c9738cf0f18e6aaf2a789250314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e229ec_2469dd31",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-04T05:37:41Z",
+      "side": 1,
+      "message": "Just to close the loop, this revision missed removing the lines here.",
+      "parentUuid": "d38b2958_20406eca",
+      "revId": "30b1402826a10c9738cf0f18e6aaf2a789250314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
