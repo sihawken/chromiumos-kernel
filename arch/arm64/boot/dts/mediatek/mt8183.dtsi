@@ -1561,6 +1561,11 @@
 			reg = <0 0x14000000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
+			mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST 1>,
+				 <&gce 1 CMDQ_THR_PRIO_HIGHEST 1>;
+			mediatek,gce-events = <CMDQ_EVENT_MUTEX_STREAM_DONE0>,
+					      <CMDQ_EVENT_MUTEX_STREAM_DONE1>;
 		};
 
 		mdp_camin@14000000 {
@@ -1688,17 +1693,6 @@
 		mdp_path1_sout@14006000 {
 			compatible = "mediatek,mt8183-mdp-path";
 			mediatek,mdp-id = <1>;
-		};
-
-		display_components: dispsys@14000000 {
-			compatible = "mediatek,mt8183-display";
-			reg = <0 0x14000000 0 0x1000>;
-			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
-			mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST 1>,
-				 <&gce 1 CMDQ_THR_PRIO_HIGHEST 1>;
-			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
-			mediatek,gce-events = <CMDQ_EVENT_MUTEX_STREAM_DONE0>,
-					      <CMDQ_EVENT_MUTEX_STREAM_DONE1>;
 		};
 
 		ovl0: ovl@14008000 {
