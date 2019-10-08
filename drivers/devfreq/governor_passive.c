@@ -392,7 +392,6 @@ static int cpufreq_passive_unregister(struct devfreq_passive_data **p_data)
 static int devfreq_passive_event_handler(struct devfreq *devfreq,
 				unsigned int event, void *data)
 {
-	struct device *dev = devfreq->dev.parent;
 	struct devfreq_passive_data *p_data
 			= (struct devfreq_passive_data *)devfreq->data;
 	struct devfreq *parent = (struct devfreq *)p_data->parent;
@@ -407,6 +406,7 @@ static int devfreq_passive_event_handler(struct devfreq *devfreq,
 		if (!p_data->this)
 			p_data->this = devfreq;
 
+<<<<<<< HEAD   (8a670a Revert "drm/i915: Restore sane defaults for KMS on GEM error)
 		if (p_data->parent_type == DEVFREQ_PARENT_DEV) {
 			nb->notifier_call = devfreq_passive_notifier_call;
 			ret = devm_devfreq_register_notifier(dev, parent, nb,
@@ -416,8 +416,14 @@ static int devfreq_passive_event_handler(struct devfreq *devfreq,
 		} else {
 			ret = -EINVAL;
 		}
+=======
+		nb->notifier_call = devfreq_passive_notifier_call;
+		ret = devfreq_register_notifier(parent, nb,
+					DEVFREQ_TRANSITION_NOTIFIER);
+>>>>>>> BRANCH (58fce2 Linux 4.19.78)
 		break;
 	case DEVFREQ_GOV_STOP:
+<<<<<<< HEAD   (8a670a Revert "drm/i915: Restore sane defaults for KMS on GEM error)
 		if (p_data->parent_type == DEVFREQ_PARENT_DEV)
 			devm_devfreq_unregister_notifier(dev, parent, nb,
 						DEVFREQ_TRANSITION_NOTIFIER);
@@ -425,6 +431,10 @@ static int devfreq_passive_event_handler(struct devfreq *devfreq,
 			cpufreq_passive_unregister(&p_data);
 		else
 			ret = -EINVAL;
+=======
+		WARN_ON(devfreq_unregister_notifier(parent, nb,
+					DEVFREQ_TRANSITION_NOTIFIER));
+>>>>>>> BRANCH (58fce2 Linux 4.19.78)
 		break;
 	default:
 		break;

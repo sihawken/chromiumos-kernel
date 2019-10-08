@@ -184,8 +184,17 @@ static int tpm_class_shutdown(struct device *dev)
 	struct tpm_chip *chip = container_of(dev, struct tpm_chip, dev);
 
 	down_write(&chip->ops_sem);
+<<<<<<< HEAD   (8a670a Revert "drm/i915: Restore sane defaults for KMS on GEM error)
 	if (chip->flags & TPM_CHIP_FLAG_TPM2)
+=======
+	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
+>>>>>>> BRANCH (58fce2 Linux 4.19.78)
 		tpm2_shutdown(chip, TPM2_SU_CLEAR);
+<<<<<<< HEAD   (8a670a Revert "drm/i915: Restore sane defaults for KMS on GEM error)
+=======
+		chip->ops = NULL;
+	}
+>>>>>>> BRANCH (58fce2 Linux 4.19.78)
 	chip->ops = NULL;
 	up_write(&chip->ops_sem);
 
