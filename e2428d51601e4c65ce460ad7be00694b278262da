@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7de27eca_02e6e74d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1131774
+      },
+      "writtenOn": "2019-10-08T11:07:12Z",
+      "side": 1,
+      "message": "Upstream discussion proposed to use platform based probing for all SoCs. I worked on that this weekend and was running into the following problem:\n\nAs not all components are present when mtk_drm_probe gets called, this leads to probe and remove the corresponding clock platform_driver. But the MTK clock infrastructure does not have any functions to unregister the clocks in the remove. So we get errors about sysfs entries already registered when mtk_drm_probe is called again and registers again the platform_device.\n\nOne way to solve this is to only create the platform device after component_master_add_with_match() succeeds. But at least on my Chromebook R13 that left me with a black screen (and unfortunately I don\u0027t have any serial console output).\n\nDon\u0027t you see the same issue? I tried with v5.4-rc1",
+      "revId": "e2428d51601e4c65ce460ad7be00694b278262da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
