@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed839972_7944f962",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351107
+      },
+      "writtenOn": "2019-10-08T01:59:22Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "e24aaa6c_393ad11d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "e4c7cc66fae37a0ece87b8e5259c33d87ef43273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b34e8d5_e4361182",
         "filename": "drivers/gpu/drm/i915/intel_guc.h",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "e4c7cc66fae37a0ece87b8e5259c33d87ef43273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddd293a8_a8881872",
+        "filename": "drivers/gpu/drm/i915/intel_guc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1351107
+      },
+      "writtenOn": "2019-10-08T01:59:22Z",
+      "side": 1,
+      "message": "It was not removed. Struct members wq_lock and wq_rsvd were added later and then \nbackported to 4.4: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/df8210954b3b238fc6c5ab6ecacf73e6660b7567%5E%21/#F1\nI had to merge current changes with that patch.",
+      "parentUuid": "2b34e8d5_e4361182",
+      "revId": "e4c7cc66fae37a0ece87b8e5259c33d87ef43273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
