@@ -894,8 +894,8 @@ int i915_guc_submission_init(struct drm_i915_private *dev_priv)
 	bitmap_clear(guc->doorbell_bitmap, 0, GUC_MAX_DOORBELLS);
 	i915_guc_submission_disable(dev_priv);
 
-	if (!i915.enable_guc_submission)
-		return 0; /* not enabled  */
+	/* chromium:965320 - Init GuC even if submission disabled
+	 * Removed check for i915.enable_guc_submission parameter */
 
 	if (guc->ctx_pool_vma)
 		return 0; /* already allocated */

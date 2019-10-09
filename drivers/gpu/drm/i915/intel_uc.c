@@ -100,11 +100,12 @@ int intel_uc_init_hw(struct drm_i915_private *dev_priv)
 	/* We need to notify the guc whenever we change the GGTT */
 	i915_ggtt_enable_guc(dev_priv);
 
-	if (i915.enable_guc_submission) {
-		ret = i915_guc_submission_init(dev_priv);
-		if (ret)
-			goto err;
-	}
+	/* chromium:965320 - Init GuC even if submission disabled
+	 * Removed check for i915.enable_guc_submission parameter */
+	ret = i915_guc_submission_init(dev_priv);
+	if (ret)
+		goto err;
+	/* chromium:965320 end */
 
 	/* init WOPCM */
 	I915_WRITE(GUC_WOPCM_SIZE, intel_guc_wopcm_size(dev_priv));
