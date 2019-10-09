@@ -22,6 +22,30 @@
       "revId": "d89bfc64fc98273c0a4d9f03ec4fbbdcc1b3e2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c72850_3fb1d0fa",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2186,
+      "author": {
+        "id": 1246570
+      },
+      "writtenOn": "2019-10-09T06:58:24Z",
+      "side": 1,
+      "message": "This function will be called when the usb driver is loaded (hci_dev_do_open). So this can\u0027t be called multiple times.",
+      "parentUuid": "cc589c87_c77f102c",
+      "range": {
+        "startLine": 2186,
+        "startChar": 2,
+        "endLine": 2186,
+        "endChar": 27
+      },
+      "revId": "d89bfc64fc98273c0a4d9f03ec4fbbdcc1b3e2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
