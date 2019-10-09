@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "674255a9_e6baaa32",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1285340
+      },
+      "writtenOn": "2019-10-09T09:10:36Z",
+      "side": 1,
+      "message": "Please don\u0027t merge this change, the btsoc won\u0027t support IBS sleep is the patch/nvm not downloaded.",
+      "revId": "b741ee81bdfe130af026d98e13b6915b3095cece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
