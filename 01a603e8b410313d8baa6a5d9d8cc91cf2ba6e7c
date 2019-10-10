@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7d7b742_7a207299",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-10T07:19:58Z",
+      "side": 1,
+      "message": "The problem is that we don\u0027t go through vidioc_try_fmt() here and thus we can end up with the following scenario:\n- Open the decoder.\n- Set OUTPUT format. CAPTURE format is reset to match OUTPUT format, but that happens via this custom code path which lacks the extra size handling, so sizeimage ends up too small.\n- Get CAPTURE format.\n- Decode.\n- Kaboom.\n\nI\u0027d suggest unifying as much code as possible between try_/s_fmt and format initialization/reset.",
+      "revId": "01a603e8b410313d8baa6a5d9d8cc91cf2ba6e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
