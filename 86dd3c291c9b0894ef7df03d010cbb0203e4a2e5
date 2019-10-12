@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ac8b5d2_4e8febda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-12T00:43:37Z",
+      "side": 1,
+      "message": "As requested by Claire on hangouts, please add the fact that MPDU error 5 are gone with this change.",
+      "revId": "86dd3c291c9b0894ef7df03d010cbb0203e4a2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
