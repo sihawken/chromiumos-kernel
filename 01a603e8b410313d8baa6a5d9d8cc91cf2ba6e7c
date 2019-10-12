@@ -16,6 +16,24 @@
       "revId": "01a603e8b410313d8baa6a5d9d8cc91cf2ba6e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a347699b_05d5dab4",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1274657
+      },
+      "writtenOn": "2019-10-12T12:32:01Z",
+      "side": 1,
+      "message": "This happens when setting CAPTURE (h264) first, then OUTPUT (nv12), right? I think we might be able to call try_fmt (-ish) to the reset path, so the reset format is not an illegal one.",
+      "parentUuid": "f7d7b742_7a207299",
+      "revId": "01a603e8b410313d8baa6a5d9d8cc91cf2ba6e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
