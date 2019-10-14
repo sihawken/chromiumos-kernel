@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52045e65_299c4d24",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-14T23:26:05Z",
+      "side": 1,
+      "message": "print the value of \u0027desc_rate\u0027?",
+      "range": {
+        "startLine": 93,
+        "startChar": 51,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "a90eb00ec4e284c9905b63a75da6388994f43bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2aa4441_4e41e98a",
+        "filename": "drivers/net/wireless/realtek/rtw88/rx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-14T23:26:05Z",
+      "side": 1,
+      "message": "you\u0027re pretty much never going to hit this now. That\u0027s mostly good, but rtw_desc_to_mcsrate() doesn\u0027t really handle \"too large\" of -\u003erate. Would be good to clear up the edge case handling here.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "a90eb00ec4e284c9905b63a75da6388994f43bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
