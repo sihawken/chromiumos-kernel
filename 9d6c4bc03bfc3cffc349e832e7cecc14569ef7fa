@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d779dbd_3b5842f5",
+        "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-14T22:49:12Z",
+      "side": 1,
+      "message": "you should probably avoid passing around \u0027control\u0027 like this - you really only want the \u0027sta\u0027 entry, which is what you report stats against.",
+      "range": {
+        "startLine": 391,
+        "startChar": 29,
+        "endLine": 391,
+        "endChar": 36
+      },
+      "revId": "9d6c4bc03bfc3cffc349e832e7cecc14569ef7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60325d5d_a92631d3",
+        "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-14T22:49:12Z",
+      "side": 1,
+      "message": "you don\u0027t actually have to pass this pointer, if you\u0027re not using it",
+      "range": {
+        "startLine": 432,
+        "startChar": 44,
+        "endLine": 432,
+        "endChar": 52
+      },
+      "revId": "9d6c4bc03bfc3cffc349e832e7cecc14569ef7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
