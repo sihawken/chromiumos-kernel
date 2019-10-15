@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "04bea32b_8cdfe40c",
+        "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-15T17:32:17Z",
+      "side": 1,
+      "message": "I\u0027m just saying, rtw_tx_pkt_info_update() doesn\u0027t actually use the \u0027control\u0027 -- it only uses the \u0027sta\u0027. So you don\u0027t actually need to construct an artificial \u0027control\u0027.",
+      "parentUuid": "26a92a59_8679b3f1",
+      "range": {
+        "startLine": 391,
+        "startChar": 29,
+        "endLine": 391,
+        "endChar": 36
+      },
+      "revId": "9d6c4bc03bfc3cffc349e832e7cecc14569ef7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60325d5d_a92631d3",
         "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
         "patchSetId": 11
