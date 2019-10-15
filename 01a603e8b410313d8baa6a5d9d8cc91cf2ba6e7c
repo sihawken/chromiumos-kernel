@@ -34,6 +34,24 @@
       "revId": "01a603e8b410313d8baa6a5d9d8cc91cf2ba6e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24078023_5f4d06b5",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-15T03:18:03Z",
+      "side": 1,
+      "message": "Did you mean OUTPUT(h264) first, then CAPTURE(nv12)? That particular path would work because it would trigger the try_fmt code. However, just setting OUTPUT(h264) and then getting CAPTURE(default pixelformat or one set earlier) will fail.",
+      "parentUuid": "a347699b_05d5dab4",
+      "revId": "01a603e8b410313d8baa6a5d9d8cc91cf2ba6e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
