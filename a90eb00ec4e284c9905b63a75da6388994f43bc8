@@ -45,6 +45,30 @@
       "revId": "a90eb00ec4e284c9905b63a75da6388994f43bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99eb6bbb_e4b56508",
+        "filename": "drivers/net/wireless/realtek/rtw88/rx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-10-15T02:57:33Z",
+      "side": 1,
+      "message": "True, would never hit here, can remove them",
+      "parentUuid": "b2aa4441_4e41e98a",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "a90eb00ec4e284c9905b63a75da6388994f43bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
