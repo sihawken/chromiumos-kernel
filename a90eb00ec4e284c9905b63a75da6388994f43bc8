@@ -69,6 +69,30 @@
       "revId": "a90eb00ec4e284c9905b63a75da6388994f43bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031caf50_5b5e4c79",
+        "filename": "drivers/net/wireless/realtek/rtw88/rx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-15T17:28:00Z",
+      "side": 1,
+      "message": "Ah, I do see the memset() on rx_status, so I guess the edge case doesn\u0027t really need to be caught. So yes, just remove this \u0027else\u0027, or rearrange the if/else-if\u0027s such that the MCS case comes last.",
+      "parentUuid": "99eb6bbb_e4b56508",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "a90eb00ec4e284c9905b63a75da6388994f43bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
