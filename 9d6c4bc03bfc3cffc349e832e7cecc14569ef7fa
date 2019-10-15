@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26a92a59_8679b3f1",
+        "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-10-15T02:53:07Z",
+      "side": 1,
+      "message": "I think that\u0027s actually MAC80211\u0027s problem, as it also meant to pass \u0027sta\u0027, and created a \u0027control\u0027 to contain the \u0027sta\u0027. But the later code such as ieee80211_tx_dequeue(), didn\u0027t pass the \u0027control\u0027, but put \u0027sta\u0027 in the ieee80211_txq.",
+      "parentUuid": "5d779dbd_3b5842f5",
+      "range": {
+        "startLine": 391,
+        "startChar": 29,
+        "endLine": 391,
+        "endChar": 36
+      },
+      "revId": "9d6c4bc03bfc3cffc349e832e7cecc14569ef7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60325d5d_a92631d3",
         "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
         "patchSetId": 11
