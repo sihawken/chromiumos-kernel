@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1bdf6adc_50b42fcc",
+        "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-10-16T03:55:43Z",
+      "side": 1,
+      "message": "But that means I need to add a wrapper in rtw_tx() to eliminate the \u0027control\u0027, or just pass \u0027sta\u0027 instead. And I think I can modify it later, as I am going to refine the TX routines to be able to do some kinds of \"Burst Dump\". That should allow interfaces to put multiple SKBs at once to save some transfer overhead.",
+      "parentUuid": "04bea32b_8cdfe40c",
+      "range": {
+        "startLine": 391,
+        "startChar": 29,
+        "endLine": 391,
+        "endChar": 36
+      },
+      "revId": "9d6c4bc03bfc3cffc349e832e7cecc14569ef7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60325d5d_a92631d3",
         "filename": "drivers/net/wireless/realtek/rtw88/tx.c",
         "patchSetId": 11
