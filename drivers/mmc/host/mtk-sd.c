@@ -724,7 +724,7 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
 	u32 tune_reg = host->dev_comp->pad_tune_reg;
 
 	if (!hz) {
-		dev_dbg(host->dev, "set mclk to 0\n");
+		dev_info(host->dev, "set mclk to 0\n");
 		host->mclk = 0;
 		host->mmc->actual_clock = 0;
 		sdr_clr_bits(host->base + MSDC_CFG, MSDC_CFG_CKPDN);
@@ -847,7 +847,7 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
 		sdr_set_field(host->base + tune_reg,
 			      MSDC_PAD_TUNE_CMDRRDLY,
 			      host->hs400_cmd_int_delay);
-	dev_dbg(host->dev, "sclk: %d, timing: %d\n", host->mmc->actual_clock,
+	dev_info(host->dev, "sclk: %d, timing: %d\n", host->mmc->actual_clock,
 		timing);
 }
 
@@ -979,8 +979,9 @@ static int msdc_auto_cmd_done(struct msdc_host *host, int events,
 static void msdc_track_cmd_data(struct msdc_host *host,
 				struct mmc_command *cmd, struct mmc_data *data)
 {
-	if (host->error)
-		dev_dbg(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
+	//if (host->error)
+	if (cmd->opcode < 10)
+		dev_info(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
 			__func__, cmd->opcode, cmd->arg, host->error);
 }
 
@@ -1136,6 +1137,8 @@ static void msdc_start_command(struct msdc_host *host,
 	sdr_set_bits(host->base + MSDC_INTEN, cmd_ints_mask);
 	spin_unlock_irqrestore(&host->lock, flags);
 
+	if (cmd->opcode < 10)
+		pr_err("--mmc cmd:%d, arg:0x%x\n", cmd->opcode, cmd->arg);
 	writel(cmd->arg, host->base + SDC_ARG);
 	writel(rawcmd, host->base + SDC_CMD);
 }
@@ -1299,6 +1302,7 @@ static int msdc_ops_switch_volt(struct mmc_host *mmc, struct mmc_ios *ios)
 	struct msdc_host *host = mmc_priv(mmc);
 	int ret = 0;
 
+	dev_info(host->dev, "+++++msdc switch voltage\n");
 	if (!IS_ERR(mmc->supply.vqmmc)) {
 		if (ios->signal_voltage != MMC_SIGNAL_VOLTAGE_330 &&
 		    ios->signal_voltage != MMC_SIGNAL_VOLTAGE_180) {
@@ -1308,16 +1312,18 @@ static int msdc_ops_switch_volt(struct mmc_host *mmc, struct mmc_ios *ios)
 
 		ret = mmc_regulator_set_vqmmc(mmc, ios);
 		if (ret) {
-			dev_dbg(host->dev, "Regulator set error %d (%d)\n",
+			dev_info(host->dev, "Regulator set error %d (%d)\n",
 				ret, ios->signal_voltage);
 		} else {
 			/* Apply different pinctrl settings for different signal voltage */
+			dev_info(host->dev, "switch pinctrl: %d\n", ios->signal_voltage);
 			if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_180)
 				pinctrl_select_state(host->pinctrl, host->pins_uhs);
 			else
 				pinctrl_select_state(host->pinctrl, host->pins_default);
 		}
 	}
+	dev_info(host->dev, "----msdc switch voltage\n");
 	return ret;
 }
 
@@ -1435,11 +1441,14 @@ static void msdc_init_hw(struct msdc_host *host)
 	u32 val;
 	u32 tune_reg = host->dev_comp->pad_tune_reg;
 
+	dev_err(host->dev, "+++msdc start init hw\n");
 	/* Configure to MMC/SD mode, clock free running */
 	sdr_set_bits(host->base + MSDC_CFG, MSDC_CFG_MODE | MSDC_CFG_CKPDN);
 
 	/* Reset */
+	dev_err(host->dev, "+++msdc reset hw\n");
 	msdc_reset_hw(host);
+	dev_err(host->dev, "----msdc reset hw done\n");
 
 	/* Disable card detection */
 	sdr_clr_bits(host->base + MSDC_PS, MSDC_PS_CDEN);
@@ -1550,7 +1559,7 @@ static void msdc_init_hw(struct msdc_host *host)
 		host->def_tune_para.pad_tune = readl(host->base + tune_reg);
 		host->saved_tune_para.pad_tune = readl(host->base + tune_reg);
 	}
-	dev_dbg(host->dev, "init hardware done!");
+	dev_info(host->dev, "---msdc init hardware done!");
 }
 
 static void msdc_deinit_hw(struct msdc_host *host)
@@ -1601,6 +1610,7 @@ static void msdc_ops_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 	struct msdc_host *host = mmc_priv(mmc);
 	int ret;
 
+	dev_err(host->dev, "+++msdc set ios\n");
 	msdc_set_buswidth(host, ios->bus_width);
 
 	/* Suspend/Resume will do power off/on */
@@ -1640,6 +1650,7 @@ static void msdc_ops_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 
 	if (host->mclk != ios->clock || host->timing != ios->timing)
 		msdc_set_mclk(host, ios->timing, ios->clock);
+	dev_err(host->dev, "---msdc set ios\n");
 }
 
 static u32 test_delay_bit(u32 delay, u32 bit)
