@@ -52,6 +52,24 @@
       "revId": "e2428d51601e4c65ce460ad7be00694b278262da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76af7557_2755eadc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-10-16T05:03:33Z",
+      "side": 1,
+      "message": "@Matthias, where are your patches?",
+      "parentUuid": "ba8f8c6e_d3df4857",
+      "revId": "e2428d51601e4c65ce460ad7be00694b278262da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
