@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16760855_cc1344bd",
+        "filename": "drivers/net/wireless/realtek/rtw88/pci.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-16T16:43:28Z",
+      "side": 1,
+      "message": "Seriously? No, please don\u0027t do this. There are standard PCI config registers for configuring ASPM modes. Don\u0027t add module parameters to duplicate them.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 82
+      },
+      "revId": "50a882e803e4897b8226a363abf23148bf9467d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
