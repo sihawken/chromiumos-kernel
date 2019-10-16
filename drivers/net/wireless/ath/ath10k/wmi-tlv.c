@@ -1635,13 +1635,8 @@ static struct sk_buff *ath10k_wmi_tlv_op_gen_init(struct ath10k *ar)
 	cfg->ast_skid_limit = __cpu_to_le32(ar->hw_params.ast_skid_limit);
 	cfg->num_wds_entries = __cpu_to_le32(ar->hw_params.num_wds_entries);
 
-	if (test_bit(WMI_SERVICE_RX_FULL_REORDER, ar->wmi.svc_map)) {
-		cfg->num_offload_peers = __cpu_to_le32(TARGET_TLV_NUM_VDEVS);
-		cfg->num_offload_reorder_bufs = __cpu_to_le32(TARGET_TLV_NUM_VDEVS);
-	} else {
-		cfg->num_offload_peers = __cpu_to_le32(0);
-		cfg->num_offload_reorder_bufs = __cpu_to_le32(0);
-	}
+	cfg->num_offload_peers = __cpu_to_le32(TARGET_TLV_NUM_VDEVS);
+	cfg->num_offload_reorder_bufs = __cpu_to_le32(TARGET_TLV_NUM_VDEVS);
 
 	cfg->num_peer_keys = __cpu_to_le32(2);
 	if (ar->hw_params.num_peers)
