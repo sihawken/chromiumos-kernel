@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b49542fa_051405bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-16T12:01:51Z",
+      "side": 1,
+      "message": "Missing:\n\nBUG\u003d\nTEST\u003d",
+      "revId": "dfa66861a3ac95c06cc3f89d3c617473a7148028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e74a93cf_f06fa995",
+        "filename": "drivers/net/wireless/ath/ath10k/bmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-16T12:01:51Z",
+      "side": 1,
+      "message": "TBH, I think this can be folded in ath10k_bmi_lz_data. It\u0027s ok to use kzmalloc for the small buffers too.",
+      "revId": "dfa66861a3ac95c06cc3f89d3c617473a7148028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089bde22_3f1cd422",
+        "filename": "drivers/net/wireless/ath/ath10k/bmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-16T12:01:51Z",
+      "side": 1,
+      "message": "This looks like an incredibly complicated way to say\nBMI_MAX_LARGE_DATA_SIZE",
+      "range": {
+        "startLine": 366,
+        "startChar": 11,
+        "endLine": 366,
+        "endChar": 70
+      },
+      "revId": "dfa66861a3ac95c06cc3f89d3c617473a7148028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb84bde_3e0fb617",
+        "filename": "drivers/net/wireless/ath/ath10k/bmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-16T12:01:51Z",
+      "side": 1,
+      "message": "I\u0027d just use this above. But, if not, this needs to be buf_len.",
+      "range": {
+        "startLine": 372,
+        "startChar": 22,
+        "endLine": 372,
+        "endChar": 45
+      },
+      "revId": "dfa66861a3ac95c06cc3f89d3c617473a7148028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d6a487_29b276b1",
+        "filename": "drivers/net/wireless/ath/ath10k/bmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-16T12:01:51Z",
+      "side": 1,
+      "message": "This leaks memory (cmd)",
+      "revId": "dfa66861a3ac95c06cc3f89d3c617473a7148028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fadd363_e1e153da",
+        "filename": "drivers/net/wireless/ath/ath10k/hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-16T12:01:51Z",
+      "side": 1,
+      "message": "Would it be better to say what\u0027s the max BMI size instead, to be more flexible in the future?",
+      "revId": "dfa66861a3ac95c06cc3f89d3c617473a7148028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
