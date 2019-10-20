@@ -23,6 +23,7 @@
 #include <linux/export.h>
 #include <drm/drmP.h>
 #include <drm/drm_framebuffer.h>
+#include <drm/drm_gem.h>
 
 #include "drm_crtc_internal.h"
 
@@ -479,6 +480,81 @@ int drm_mode_getfb(struct drm_device *dev,
 
 	return ret;
 }
+
+/**
+ * drm_mode_getfb2 - get extended FB info
+ * @dev: drm device for the ioctl
+ * @data: data pointer for the ioctl
+ * @file_priv: drm file for the ioctl call
+ *
+ * Lookup the FB given its ID and return info about it.
+ *
+ * Called by the user via ioctl.
+ *
+ * Returns:
+ * Zero on success, negative errno on failure.
+ */
+int drm_mode_getfb2(struct drm_device *dev,
+		   void *data, struct drm_file *file_priv)
+{
+	struct drm_mode_fb_cmd2 *r = data;
+	struct drm_framebuffer *fb;
+	int ret, i;
+
+	if (!drm_core_check_feature(dev, DRIVER_MODESET))
+		return -EINVAL;
+
+	fb = drm_framebuffer_lookup(dev, r->fb_id);
+	if (!fb)
+		return -ENOENT;
+
+	r->height = fb->height;
+	r->width = fb->width;
+	r->pixel_format = fb->format->format;
+
+	for (i = 0; i < 4; ++i) {
+		r->pitches[i] = fb->pitches[i];
+		r->offsets[i] = fb->offsets[i];
+	}
+
+	if (dev->mode_config.allow_fb_modifiers) {
+		r->flags |= DRM_MODE_FB_MODIFIERS;
+		r->modifier[0] = fb->modifier;
+	} else {
+		r->flags = 0;
+		r->modifier[0] = 0;
+	}
+	if (fb->funcs->create_handle) {
+		if (drm_is_current_master(file_priv) ||
+		    capable(CAP_SYS_ADMIN) ||
+		    drm_is_control_client(file_priv)) {
+			ret = fb->funcs->create_handle(fb, file_priv,
+						       r->handles);
+		} else {
+			/* GET_FB() is an unprivileged ioctl so we must not
+			 * return a buffer-handle to non-master processes! For
+			 * backwards-compatibility reasons, we cannot make
+			 * GET_FB() privileged, so just return an invalid handle
+			 * for non-masters
+			 */
+			*r->handles = 0;
+			ret = 0;
+		}
+	} else {
+		ret = -ENODEV;
+	}
+
+	drm_framebuffer_unreference(fb);
+
+	/* Use the same handle for all extra planes if they're in use */
+	for (i = 1; i < 4; ++i) {
+		if (r->pitches[i] || r->offsets[i])
+			r->handles[i] = r->handles[0];
+	}
+
+	return ret;
+}
+
 
 /**
  * drm_mode_dirtyfb_ioctl - flush frontbuffer rendering on an FB
