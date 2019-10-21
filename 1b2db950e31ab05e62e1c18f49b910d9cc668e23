@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e775d59_c4ca0a43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-10-21T12:05:34Z",
+      "side": 1,
+      "message": "Hmm, according to Sean, there are context conflicts in drivers/iommu/io-pgtable-arm.c.",
+      "revId": "1b2db950e31ab05e62e1c18f49b910d9cc668e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
