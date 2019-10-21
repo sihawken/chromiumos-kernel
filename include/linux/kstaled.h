@@ -3,6 +3,9 @@
 #ifndef _LINUX_KSTALED_H
 #define _LINUX_KSTALED_H
 
+#include <linux/completion.h>
+#include <linux/kref.h>
+#include <linux/rculist.h>
 #include <linux/mm_types.h>
 #include <asm/pgtable.h>
 
@@ -50,7 +53,30 @@ struct zone;
 #define KSTALED_AGE_PGOFF	(LAST_CPUPID_PGOFF - KSTALED_AGE_WIDTH)
 #define KSTALED_AGE_MASK	(KSTALED_MAX_AGE << KSTALED_AGE_PGOFF)
 
+struct kstaled_mmu;
+
+struct kstaled_mmu_ops {
+	int (*pgtbl_scan)(struct kstaled_mmu *mmu, struct page *pgtbl);
+};
+
+struct kstaled_mmu {
+	/* link connecting it to the MMU list */
+	struct list_head link;
+	/* operations for this MMU */
+	struct kstaled_mmu_ops *ops;
+	struct kref ref;
+	struct rcu_head rcu_head;
+	/* lock protecting pgtbl_list */
+	spinlock_t pgtbl_list_lock;
+	/* list of pagetable pages */
+	struct list_head pgtbl_list;
+	struct completion completion;
+};
+
 struct kstaled_struct {
+	/* list of MMUs protected by its lock */
+	struct list_head mmu_list;
+	spinlock_t mmu_list_lock;
 	/* pmd page list protected by spin lock */
 	struct list_head pmdp_list;
 	spinlock_t pmdp_list_lock;
@@ -81,6 +107,33 @@ void kstaled_enable_throttle(void);
 void kstaled_disable_throttle(void);
 bool kstaled_throttle_alloc(struct zone *zone, int order, gfp_t gfp_mask);
 bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask);
+bool kstaled_get_page_ref(struct page *page);
+void kstaled_put_page_ref(struct page *page);
+void
+kstaled_register_mmu(struct kstaled_mmu *mmu, struct kstaled_mmu_ops *ops);
+void kstaled_unregister_mmu(struct kstaled_mmu *mmu);
+
+static inline void kstaled_add_pgtbl(struct kstaled_mmu *mmu,
+				     struct page *page)
+{
+	VM_BUG_ON_PAGE(page->mapping, page);
+
+	spin_lock(&mmu->pgtbl_list_lock);
+	list_add_tail_rcu(&page->pmdp_list, &mmu->pgtbl_list);
+	spin_unlock(&mmu->pgtbl_list_lock);
+}
+
+static inline void kstaled_del_pgtbl(struct kstaled_mmu *mmu,
+				     struct page *page)
+{
+	spin_lock(&mmu->pgtbl_list_lock);
+	list_del_rcu(&page->pmdp_list);
+	spin_unlock(&mmu->pgtbl_list_lock);
+
+	/* This overlaps with pmdp_list */
+	page->mapping = NULL;
+}
+
 
 #else /* CONFIG_KSTALED */
 

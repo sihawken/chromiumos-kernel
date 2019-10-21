@@ -29,6 +29,7 @@
 #include <linux/swait.h>
 #include <linux/refcount.h>
 #include <linux/nospec.h>
+#include <linux/kstaled.h>
 #include <asm/signal.h>
 
 #include <linux/kvm.h>

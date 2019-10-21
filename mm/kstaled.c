@@ -41,6 +41,7 @@ unsigned long node_shrink_list(struct pglist_data *node, struct list_head *list,
 			       unsigned long isolated, bool file, gfp_t gfp_mask);
 unsigned long node_shrink_slab(struct pglist_data *node, unsigned long scanned,
 			       unsigned long total, gfp_t gfp_mask);
+static void kstaled_free_mmu(struct kref *ref);
 
 static inline unsigned kstaled_next_age(unsigned long age)
 {
@@ -369,13 +370,98 @@ static inline bool kstaled_put_ref(struct page *page)
 
 	return cnt;
 }
+enum kstaled_chkpg_status {
+	CKPG_CONTINUE,
+	CKPG_SKIP_ONE,
+	CKPG_SKIP_ALL,
+};
+
+static
+enum kstaled_chkpg_status
+kstaled_check_page(struct page *page, bool pmd)
+{
+	if (!PageLRU(page) && !PageReclaim(page))
+		return CKPG_SKIP_ONE;
+
+	VM_BUG_ON_PAGE(PageHuge(page), page);
+	VM_BUG_ON_PAGE(PageTail(page), page);
+	VM_BUG_ON_PAGE(!page_count(page), page);
+
+	if (PageUnevictable(page) || PageMlocked(page))
+		return CKPG_SKIP_ALL;
+
+	if (!PageAnon(page) && mapping_unevictable(page->mapping))
+		return CKPG_SKIP_ALL;
+
+	return CKPG_CONTINUE;
+}
+
+/*
+ * Borrowed from prodkernel
+ *
+ * Gets a reference on the page, which may be a regular or a compound page.
+ * Returns false in either of the following cases:
+ * - The page has already reached 0 ref-count
+ * - kstaled doesn't really care about tracking the page's age
+ */
+bool kstaled_get_page_ref(struct page *page)
+{
+	struct page *head;
+
+start:
+	head = compound_head(page);
+
+
+	if (!PageLRU(head) || !get_page_unless_zero(head))
+		return false;
+
+	/*
+	 * Check if the page is still part of the same compound page, or is a
+	 * non-compound page. If it is a compound page, the reference on the
+	 * head page will prevent it from getting split.
+	 */
+	if (compound_head(page) == head) {
+		if (kstaled_check_page(head, false) != CKPG_CONTINUE) {
+			/* kstaled doesn't care about this page. */
+			put_page(head);
+			return false;
+		}
+
+		return true;
+	}
+
+	/*
+	 * The page was a compound-tail, but it got split up and is now either a
+	 * non-compound page, or part of a compound page of a different order.
+	 * Let's try again from the start.
+	 */
+	put_page(head);
+	goto start;
+}
+EXPORT_SYMBOL_GPL(kstaled_get_page_ref);
+
+void kstaled_put_page_ref(struct page *page)
+{
+	put_page(page);
+}
+EXPORT_SYMBOL_GPL(kstaled_put_page_ref);
+
+static int __kstaled_update_age(struct page *page, unsigned int head)
+{
+	unsigned int age;
+
+	age = kstaled_xchg_age(page, head);
+	if (head && age != head && PageLRU(page))
+		return hpage_nr_pages(page);
+
+	return 0;
+}
 
 static int kstaled_check_pte(pte_t *ptep, unsigned head, int *hot)
 {
 	int i;
 	struct page *page;
 	unsigned long npages;
-	unsigned age;
 	pte_t pte = *ptep;
 	int accessed = 0;
 
@@ -388,25 +474,25 @@ static int kstaled_check_pte(pte_t *ptep, unsigned head, int *hot)
 	VM_BUG_ON(!pfn_valid(pte_pfn(pte)));
 
 	page = compound_head(pte_page(pte));
-	if (!PageLRU(page) && !PageReclaim(page))
-		return 1;
 
 	npages = hpage_nr_pages(page);
-
-	VM_BUG_ON_PAGE(PageHuge(page), page);
-	VM_BUG_ON_PAGE(PageTail(page), page);
-	VM_BUG_ON_PAGE(!page_count(page), page);
-	VM_BUG_ON_PAGE(!page_mapped(page), page);
-	VM_BUG_ON_PAGE(!PageAnon(page) && !page->mapping, page);
 	VM_BUG_ON_PAGE(pte_page(pte) - page >= npages, page);
 
 	npages -= pte_page(pte) - page;
 
-	if (PageUnevictable(page) || PageMlocked(page))
+	switch (kstaled_check_page(page, false)) {
+	case CKPG_SKIP_ONE:
+		return 1;
+	case CKPG_SKIP_ALL:
 		return npages;
+	case CKPG_CONTINUE:
+		break;
+	default:
+		VM_BUG_ON(1);
+	}
 
-	if (!PageAnon(page) && mapping_unevictable(page->mapping))
-		return npages;
+	VM_BUG_ON_PAGE(!page_mapped(page), page);
+	VM_BUG_ON_PAGE(!PageAnon(page) && !page->mapping, page);
 
 	for (i = 0; i < npages; i++)
 		accessed += ptep_test_and_clear_young(NULL, 0, ptep + i);
@@ -414,9 +500,7 @@ static int kstaled_check_pte(pte_t *ptep, unsigned head, int *hot)
 	if (!accessed)
 		return npages;
 
-	age = kstaled_xchg_age(page, head);
-	if (head && age != head && PageLRU(page))
-		*hot += hpage_nr_pages(page);
+	*hot += __kstaled_update_age(page, head);
 
 	return npages;
 }
@@ -473,7 +557,6 @@ static int kstaled_check_ptep(pmd_t *pmdp, unsigned head)
 static int kstaled_check_pmd(pmd_t *pmdp, unsigned head)
 {
 	struct page *page;
-	unsigned age;
 	pmd_t pmd = *pmdp;
 
 	lockdep_assert_held(ptlock_ptr(virt_to_page(pmdp)));
@@ -490,30 +573,19 @@ static int kstaled_check_pmd(pmd_t *pmdp, unsigned head)
 	}
 
 	page = pmd_page(pmd);
-	if (!PageLRU(page) && !PageReclaim(page))
+
+	if (kstaled_check_page(page, true) != CKPG_CONTINUE)
 		return 0;
 
-	VM_BUG_ON_PAGE(PageHuge(page), page);
-	VM_BUG_ON_PAGE(!PageTransHuge(page), page);
-	VM_BUG_ON_PAGE(!page_count(page), page);
 	VM_BUG_ON_PAGE(!page_mapped(page), page);
+	VM_BUG_ON_PAGE(!PageTransHuge(page), page);
 	VM_BUG_ON_PAGE(!PageAnon(page) && !page->mapping, page);
 	VM_BUG_ON_PAGE(!PageAnon(page) && !PageSwapBacked(page), page);
-
-	if (PageUnevictable(page) || PageMlocked(page))
-		return 0;
-
-	if (!PageAnon(page) && mapping_unevictable(page->mapping))
-		return 0;
 
 	if (!pmdp_test_and_clear_young(NULL, 0, pmdp))
 		return 0;
 
-	age = kstaled_xchg_age(page, head);
-	if (!head || age == head || !PageLRU(page))
-		return 0;
-
-	return hpage_nr_pages(page);
+	return __kstaled_update_age(page, head);
 }
 
 static int kstaled_scan_pmdp(struct page *page, unsigned head)
@@ -545,7 +617,11 @@ static void kstaled_walk_pmdp(struct kstaled_struct *kstaled)
 {
 	struct page *page;
 	unsigned head = kstaled->head;
+	struct kstaled_mmu *mmu;
+
 	unsigned long hot = 0;
+	unsigned long vm_hot = 0;
+	unsigned long delta;
 	struct pglist_data *node = kstaled_node(kstaled);
 
 	VM_BUG_ON(!current_is_kswapd());
@@ -560,11 +636,24 @@ static void kstaled_walk_pmdp(struct kstaled_struct *kstaled)
 		kstaled_put_pmdp(page);
 	}
 
+	list_for_each_entry_rcu(mmu, &kstaled->mmu_list, link) {
+		if (!kref_get_unless_zero(&mmu->ref))
+			continue;
+		list_for_each_entry_rcu(page, &mmu->pgtbl_list, pmdp_list) {
+			delta = mmu->ops->pgtbl_scan(mmu, page);
+			vm_hot += delta;
+			hot += delta;
+		}
+		kref_put(&mmu->ref, kstaled_free_mmu);
+	}
+
 	rcu_read_unlock_sched();
 
 	inc_node_state(node, KSTALED_BACKGROUND_AGING);
 	if (hot)
 		mod_node_page_state(node, KSTALED_BACKGROUND_HOT, hot);
+	if (vm_hot)
+		mod_node_page_state(node, KSTALED_VM_BACKGROUND_HOT, vm_hot);
 
 	trace_kstaled_aging(node->node_id, true, hot);
 }
@@ -1108,6 +1197,53 @@ static struct attribute_group kstaled_attr_group = {
 	.attrs = kstaled_attrs,
 };
 
+void
+kstaled_register_mmu(struct kstaled_mmu *mmu, struct kstaled_mmu_ops *ops)
+{
+	struct pglist_data *node = NODE_DATA(first_memory_node);
+	struct kstaled_struct *kstaled = &node->kstaled;
+
+	kref_init(&mmu->ref);
+	spin_lock_init(&mmu->pgtbl_list_lock);
+	INIT_LIST_HEAD(&mmu->pgtbl_list);
+	mmu->ops = ops;
+
+	spin_lock(&kstaled->mmu_list_lock);
+	list_add_tail_rcu(&mmu->link, &kstaled->mmu_list);
+	spin_unlock(&kstaled->mmu_list_lock);
+}
+EXPORT_SYMBOL_GPL(kstaled_register_mmu);
+
+static void __kstaled_free_mmu(struct rcu_head *head)
+{
+	struct kstaled_mmu *mmu = container_of(head,
+					struct kstaled_mmu, rcu_head);
+
+	complete(&mmu->completion);
+}
+
+static void kstaled_free_mmu(struct kref *ref)
+{
+	struct kstaled_mmu *mmu = container_of(ref,
+					struct kstaled_mmu, ref);
+
+	call_rcu_sched(&mmu->rcu_head, __kstaled_free_mmu);
+}
+
+void kstaled_unregister_mmu(struct kstaled_mmu *mmu)
+
+{	struct pglist_data *node = NODE_DATA(first_memory_node);
+	struct kstaled_struct *kstaled = &node->kstaled;
+
+	spin_lock(&kstaled->mmu_list_lock);
+	init_completion(&mmu->completion);
+	list_del_rcu(&mmu->link);
+	kref_put(&mmu->ref, kstaled_free_mmu);
+	spin_unlock(&kstaled->mmu_list_lock);
+	wait_for_completion(&mmu->completion);
+}
+EXPORT_SYMBOL_GPL(kstaled_unregister_mmu);
+
 static int __init kstaled_module_init(void)
 {
 	int err;
@@ -1115,6 +1251,8 @@ static int __init kstaled_module_init(void)
 	struct pglist_data *node = NODE_DATA(first_memory_node);
 	struct kstaled_struct *kstaled = &node->kstaled;
 
+	INIT_LIST_HEAD(&kstaled->mmu_list);
+	spin_lock_init(&kstaled->mmu_list_lock);
 	INIT_LIST_HEAD(&kstaled->pmdp_list);
 	spin_lock_init(&kstaled->pmdp_list_lock);
 	init_waitqueue_head(&kstaled->throttled);
@@ -1291,24 +1429,13 @@ inline void kstaled_update_age(struct page *page)
 {
 	struct kstaled_struct *kstaled = kstaled_of_page(page);
 	struct pglist_data *node = kstaled_node(kstaled);
-	unsigned age, head = READ_ONCE(kstaled->head);
+	unsigned int head = READ_ONCE(kstaled->head);
 	int npages = hpage_nr_pages(page);
 
-	if (!PageLRU(page) && !PageReclaim(page))
+	if (kstaled_check_page(page, false) != CKPG_CONTINUE)
 		return;
 
-	VM_BUG_ON_PAGE(PageHuge(page), page);
-	VM_BUG_ON_PAGE(PageTail(page), page);
-	VM_BUG_ON_PAGE(!page_count(page), page);
-
-	if (PageUnevictable(page) || PageMlocked(page))
-		return;
-
-	if (!PageAnon(page) && mapping_unevictable(page->mapping))
-		return;
-
-	age = kstaled_xchg_age(page, head);
-	if (head && age != head && PageLRU(page))
+	if (__kstaled_update_age(page, head) != 0)
 		mod_node_page_state(node, KSTALED_DIRECT_HOT, npages);
 }
 

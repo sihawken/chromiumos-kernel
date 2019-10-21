@@ -294,6 +294,10 @@ struct kvm_mmu_page {
 	gfn_t *gfns;
 	bool unsync;
 	int root_count;          /* Currently serving as active root */
+#ifdef CONFIG_KSTALED
+	atomic_t ref_count;
+	struct rcu_head rcu_head;
+#endif
 	unsigned int unsync_children;
 	struct kvm_rmap_head parent_ptes; /* rmap pointers to parent sptes */
 
@@ -877,6 +881,10 @@ struct kvm_arch {
 	bool x2apic_broadcast_quirk_disabled;
 
 	bool guest_can_read_msr_platform_info;
+
+#ifdef CONFIG_KSTALED
+	struct kstaled_mmu kstaled_mmu;
+#endif
 };
 
 struct kvm_vm_stat {
