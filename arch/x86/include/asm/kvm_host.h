@@ -296,6 +296,11 @@ struct kvm_mmu_page {
 	bool unsync;
 	bool lpage_disallowed; /* Can't be replaced by an equiv large page */
 	int root_count;          /* Currently serving as active root */
+#ifdef CONFIG_KSTALED
+	atomic_t ref_count;
+	struct rcu_head rcu_head;
+	struct kstaled_mmu_page kstaled_mmu_page;
+#endif
 	unsigned int unsync_children;
 	struct kvm_rmap_head parent_ptes; /* rmap pointers to parent sptes */
 
@@ -882,6 +887,9 @@ struct kvm_arch {
 	bool guest_can_read_msr_platform_info;
 
 	struct task_struct *nx_lpage_recovery_thread;
+#ifdef CONFIG_KSTALED
+	struct kstaled_mmu kstaled_mmu;
+#endif
 };
 
 struct kvm_vm_stat {

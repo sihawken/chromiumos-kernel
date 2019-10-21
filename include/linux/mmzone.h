@@ -21,6 +21,8 @@
 #include <linux/mm_types.h>
 #include <linux/kstaled.h>
 #include <asm/page.h>
+#include <linux/completion.h>
+#include <linux/kref.h>
 
 /* Free memory management - zoned buddy allocator.  */
 #ifndef CONFIG_FORCE_MAX_ZONEORDER
@@ -189,6 +191,7 @@ enum node_stat_item {
 	KSTALED_RECLAIM_STALLS,
 	KSTALED_BACKGROUND_AGING,
 	KSTALED_BACKGROUND_HOT,
+	KSTALED_VM_BACKGROUND_HOT,
 	KSTALED_DIRECT_AGING,
 	KSTALED_DIRECT_HOT,
 	KSTALED_SHARED_AGING,
@@ -629,6 +632,9 @@ extern struct page *mem_map;
 
 struct kstaled_struct {
 #ifdef CONFIG_KSTALED
+	/* list of MMUs protected by its lock */
+	struct list_head mmu_list;
+	spinlock_t mmu_list_lock;
 	/* mm_struct list protected by spin lock */
 	struct list_head mm_list;
 	spinlock_t mm_list_lock;

@@ -40,6 +40,7 @@ unsigned long node_shrink_list(struct pglist_data *node, struct list_head *list,
 			       unsigned long isolated, bool file, gfp_t gfp_mask);
 unsigned long node_shrink_slab(struct pglist_data *node, unsigned long scanned,
 			       unsigned long total, gfp_t gfp_mask);
+static void kstaled_free_mmu(struct kref *ref);
 
 static inline unsigned kstaled_next_age(unsigned long age)
 {
@@ -376,6 +377,49 @@ static bool kstaled_vma_reclaimable(struct vm_area_struct *vma)
 	       !mapping_unevictable(vma->vm_file->f_mapping);
 }
 
+/*
+ * Gets a reference on the page, which may be a regular or a compound page.
+ * Returns head page if a reference is successfully obtained
+ * Returns NULL if
+ * - The page has already reached 0 ref-count
+ * - kstaled doesn't really care about tracking the page's age
+ */
+struct page *kstaled_get_page_ref(struct page *page)
+{
+	struct page *head;
+
+start:
+	head = compound_head(page);
+
+
+	if (!PageLRU(head) || PageUnevictable(head) ||
+	    !get_page_unless_zero(head))
+		return NULL;
+
+	/*
+	 * Check if the page is still part of the same compound page, or is a
+	 * non-compound page. If it is a compound page, the reference on the
+	 * head page will prevent it from getting split.
+	 */
+	if (compound_head(page) == head)
+		return head;
+
+	/*
+	 * The page was a compound-tail, but it got split up and is now either a
+	 * non-compound page, or part of a compound page of a different order.
+	 * Let's try again from the start.
+	 */
+	put_page(head);
+	goto start;
+}
+EXPORT_SYMBOL_GPL(kstaled_get_page_ref);
+
+void kstaled_put_page_ref(struct page *page)
+{
+	put_page(page);
+}
+EXPORT_SYMBOL_GPL(kstaled_put_page_ref);
+
 static int kstaled_should_skip_vma(unsigned long start, unsigned long end,
 				   struct mm_walk *walk)
 {
@@ -498,7 +542,12 @@ static unsigned long kstaled_walk_pgtable(struct mm_struct *mm, unsigned head)
 static void kstaled_walk_mm(struct kstaled_struct *kstaled)
 {
 	struct mm_struct *mm;
+	struct kstaled_mmu_page *page;
+	struct kstaled_mmu *mmu;
+
 	unsigned long hot = 0;
+	unsigned long vm_hot = 0;
+	unsigned long delta;
 	struct pglist_data *node = kstaled_node(kstaled);
 
 	VM_BUG_ON(!current_is_kswapd());
@@ -516,11 +565,24 @@ static void kstaled_walk_mm(struct kstaled_struct *kstaled)
 		mmput_async(mm);
 	}
 
+	list_for_each_entry_rcu(mmu, &kstaled->mmu_list, link) {
+		if (!kref_get_unless_zero(&mmu->ref))
+			continue;
+		list_for_each_entry_rcu(page, &mmu->pgtbl_list, link) {
+			delta = mmu->ops->pgtbl_scan(mmu, page);
+			vm_hot += delta;
+			hot += delta;
+		}
+		kref_put(&mmu->ref, kstaled_free_mmu);
+	}
+
 	rcu_read_unlock();
 
 	inc_node_state(node, KSTALED_BACKGROUND_AGING);
 	if (hot)
 		mod_node_page_state(node, KSTALED_BACKGROUND_HOT, hot);
+	if (vm_hot)
+		mod_node_page_state(node, KSTALED_VM_BACKGROUND_HOT, vm_hot);
 
 	trace_kstaled_aging(node->node_id, true, hot);
 }
@@ -1041,6 +1103,53 @@ static struct attribute_group kstaled_attr_group = {
 	.attrs = kstaled_attrs,
 };
 
+void
+kstaled_register_mmu(struct kstaled_mmu *mmu, struct kstaled_mmu_ops *ops)
+{
+	struct pglist_data *node = NODE_DATA(first_memory_node);
+	struct kstaled_struct *kstaled = &node->kstaled;
+
+	kref_init(&mmu->ref);
+	spin_lock_init(&mmu->pgtbl_list_lock);
+	INIT_LIST_HEAD(&mmu->pgtbl_list);
+	mmu->ops = ops;
+
+	spin_lock(&kstaled->mmu_list_lock);
+	list_add_tail_rcu(&mmu->link, &kstaled->mmu_list);
+	spin_unlock(&kstaled->mmu_list_lock);
+}
+EXPORT_SYMBOL_GPL(kstaled_register_mmu);
+
+static void __kstaled_free_mmu(struct rcu_head *head)
+{
+	struct kstaled_mmu *mmu = container_of(head,
+					struct kstaled_mmu, rcu_head);
+
+	complete(&mmu->completion);
+}
+
+static void kstaled_free_mmu(struct kref *ref)
+{
+	struct kstaled_mmu *mmu = container_of(ref,
+					struct kstaled_mmu, ref);
+
+	call_rcu(&mmu->rcu_head, __kstaled_free_mmu);
+}
+
+void kstaled_unregister_mmu(struct kstaled_mmu *mmu)
+
+{	struct pglist_data *node = NODE_DATA(first_memory_node);
+	struct kstaled_struct *kstaled = &node->kstaled;
+
+	spin_lock(&kstaled->mmu_list_lock);
+	init_completion(&mmu->completion);
+	list_del_rcu(&mmu->link);
+	kref_put(&mmu->ref, kstaled_free_mmu);
+	spin_unlock(&kstaled->mmu_list_lock);
+	wait_for_completion(&mmu->completion);
+}
+EXPORT_SYMBOL_GPL(kstaled_unregister_mmu);
+
 static int __init kstaled_module_init(void)
 {
 	int err;
@@ -1050,6 +1159,8 @@ static int __init kstaled_module_init(void)
 
 	INIT_LIST_HEAD(&kstaled->mm_list);
 	spin_lock_init(&kstaled->mm_list_lock);
+	INIT_LIST_HEAD(&kstaled->mmu_list);
+	spin_lock_init(&kstaled->mmu_list_lock);
 	init_waitqueue_head(&kstaled->throttled);
 	kstaled_init_ring(kstaled);
 
@@ -1337,4 +1448,18 @@ bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask)
 	interrupted = kstaled_throttle_alloc(zone, order, gfp_mask);
 
 	return fatal_signal_pending(current) || interrupted;
+}
+
+void kstaled_add_pgtbl(struct kstaled_mmu *mmu, struct kstaled_mmu_page *page)
+{
+	spin_lock(&mmu->pgtbl_list_lock);
+	list_add_tail_rcu(&page->link, &mmu->pgtbl_list);
+	spin_unlock(&mmu->pgtbl_list_lock);
+}
+
+void kstaled_del_pgtbl(struct kstaled_mmu *mmu, struct kstaled_mmu_page *page)
+{
+	spin_lock(&mmu->pgtbl_list_lock);
+	list_del_rcu(&page->link);
+	spin_unlock(&mmu->pgtbl_list_lock);
 }

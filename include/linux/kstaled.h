@@ -4,6 +4,8 @@
 #define _LINUX_KSTALED_H
 
 #include <linux/types.h>
+#include <linux/kref.h>
+#include <linux/completion.h>
 
 struct page;
 struct page_vma_mapped_walk;
@@ -51,6 +53,32 @@ struct zone;
 #define KSTALED_AGE_PGOFF	(LAST_CPUPID_PGOFF - KSTALED_AGE_WIDTH)
 #define KSTALED_AGE_MASK	(KSTALED_MAX_AGE << KSTALED_AGE_PGOFF)
 
+struct kstaled_mmu;
+
+struct kstaled_mmu_page {
+	struct list_head link;
+};
+
+
+struct kstaled_mmu_ops {
+	int (*pgtbl_scan)(struct kstaled_mmu *mmu,
+			  struct kstaled_mmu_page *pgtbl);
+};
+
+struct kstaled_mmu {
+	/* link connecting it to the MMU list */
+	struct list_head link;
+	/* operations for this MMU */
+	struct kstaled_mmu_ops *ops;
+	struct kref ref;
+	struct rcu_head rcu_head;
+	/* lock protecting pgtbl_list */
+	spinlock_t pgtbl_list_lock;
+	/* list of pagetable pages */
+	struct list_head pgtbl_list;
+	struct completion completion;
+};
+
 bool kstaled_is_enabled(void);
 bool kstaled_ring_inuse(struct pglist_data *node);
 void kstaled_add_mm(struct mm_struct *mm);
@@ -64,6 +92,15 @@ void kstaled_enable_throttle(void);
 void kstaled_disable_throttle(void);
 bool kstaled_throttle_alloc(struct zone *zone, int order, gfp_t gfp_mask);
 bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask);
+struct page *kstaled_get_page_ref(struct page *page);
+void kstaled_put_page_ref(struct page *page);
+void
+kstaled_register_mmu(struct kstaled_mmu *mmu, struct kstaled_mmu_ops *ops);
+void kstaled_unregister_mmu(struct kstaled_mmu *mmu);
+
+void kstaled_add_pgtbl(struct kstaled_mmu *mmu, struct kstaled_mmu_page *page);
+void kstaled_del_pgtbl(struct kstaled_mmu *mmu, struct kstaled_mmu_page *page);
+
 
 #else /* CONFIG_KSTALED */
 
