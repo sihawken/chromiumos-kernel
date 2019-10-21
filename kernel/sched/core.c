@@ -4002,8 +4002,11 @@ recheck:
 	if (user && !capable(CAP_SYS_NICE)) {
 		if (fair_policy(policy)) {
 			if (attr->sched_nice < task_nice(p) &&
-			    !can_nice(p, attr->sched_nice))
+			    !can_nice(p, attr->sched_nice)) {
+				printk("%s: %d:%d EPERM fair_policy() attr->sched_nice < task_nice(p) &&"
+				       "!can_nice()\n", __func__, p->tgid, p->pid);
 				return -EPERM;
+			}
 		}
 
 		if (rt_policy(policy)) {
@@ -4011,13 +4014,22 @@ recheck:
 					task_rlimit(p, RLIMIT_RTPRIO);
 
 			/* can't set/change the rt policy */
-			if (policy != p->policy && !rlim_rtprio)
+			if (policy != p->policy && !rlim_rtprio) {
+				printk("%s: %d:%d EPERM policy != p->policy &&"
+				       "!rlim_rtprio %lu()\n",
+				       __func__, p->tgid, p->pid, rlim_rtprio);
 				return -EPERM;
+			}
 
 			/* can't increase priority */
 			if (attr->sched_priority > p->rt_priority &&
-			    attr->sched_priority > rlim_rtprio)
+			    attr->sched_priority > rlim_rtprio) {
+				printk("%s: %d:%d EPERM attr->sched_priority %d > p->rt_priority %d &&"
+				       "attr->sched_priority > rlim_rtprio %lu()\n",
+				       __func__, p->tgid, p->pid, attr->sched_priority, p->rt_priority,
+				       rlim_rtprio);
 				return -EPERM;
+			}
 		}
 
 		 /*
@@ -4039,18 +4051,27 @@ recheck:
 		}
 
 		/* can't change other user's priorities */
-		if (!check_same_owner(p))
+		if (!check_same_owner(p)) {
+				printk("%s: %d:%d EPERM !check_same_owner(p)\n",
+				       __func__, p->tgid, p->pid);			
 			return -EPERM;
+		}
 
 		/* Normal users shall not reset the sched_reset_on_fork flag */
-		if (p->sched_reset_on_fork && !reset_on_fork)
+		if (p->sched_reset_on_fork && !reset_on_fork) {
+			printk("%s: %d:%d EPERM reset_on_fork\n",
+			       __func__, p->tgid, p->pid);
 			return -EPERM;
+		}
 	}
 
 	if (user) {
 		retval = security_task_setscheduler(p);
-		if (retval)
+		if (retval) {
+			printk("%s: %d:%d security_task_setscheduler returned %d\n",
+			       __func__, p->tgid, p->pid, retval);
 			return retval;
+		}
 	}
 
 	/*
@@ -4098,6 +4119,9 @@ change:
 				task_group(p)->rt_bandwidth.rt_runtime == 0 &&
 				!task_group_is_autogroup(task_group(p))) {
 			task_rq_unlock(rq, p, &flags);
+						       
+			printk("%s: %d:%d EPERM rt_bandwidth_enabled()\n",
+			       __func__, p->tgid, p->pid);
 			return -EPERM;
 		}
 #endif
