@@ -460,7 +460,7 @@ void mtk_drm_crtc_cursor_update(struct drm_crtc *crtc, struct drm_plane *plane,
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	const struct drm_plane_helper_funcs *plane_helper_funcs =
 			plane->helper_private;
-	int i;
+	int i, ret;
 
 	if (!mtk_crtc->enabled)
 		return;
@@ -479,9 +479,13 @@ void mtk_drm_crtc_cursor_update(struct drm_crtc *crtc, struct drm_plane *plane,
 		cmdq_pkt_wfe(mtk_crtc_state->cmdq_handle, mtk_crtc->cmdq_event);
 		plane_helper_funcs->atomic_update(plane, plane_state);
 		cb_data = kmalloc(sizeof(*cb_data), GFP_KERNEL);
-		cb_data->cmdq_handle = mtk_crtc_state->cmdq_handle;
-		cmdq_pkt_flush_async(mtk_crtc_state->cmdq_handle,
-				     ddp_cmdq_cursor_cb, cb_data);
+		if (cb_data) {
+			cb_data->cmdq_handle = mtk_crtc_state->cmdq_handle;
+			ret = cmdq_pkt_flush_async(mtk_crtc_state->cmdq_handle,
+					ddp_cmdq_cursor_cb, cb_data);
+			if (ret)
+				kfree(cb_data);
+		}
 	} else {
 		plane_helper_funcs->atomic_update(plane, plane_state);
 
@@ -628,7 +632,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 	struct mtk_cmdq_cb_data *cb_data;
 	unsigned int pending_planes = 0;
-	int i;
+	int i, ret;
 
 	DRM_DEBUG_DRIVER("[CRTC:%u] [STATE:%p(%p)->%p(%p)]\n", crtc->base.id,
 			 old_crtc_state, old_crtc_state->state,
@@ -637,9 +641,14 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	if (IS_ENABLED(CONFIG_MTK_CMDQ) && mtk_crtc->cmdq_client) {
 		drm_atomic_state_get(old_atomic_state);
 		cb_data = kmalloc(sizeof(*cb_data), GFP_KERNEL);
-		cb_data->state = old_crtc_state;
-		cb_data->cmdq_handle = cmdq_handle;
-		cmdq_pkt_flush_async(cmdq_handle, ddp_cmdq_cb, cb_data);
+		if (cb_data) {
+			cb_data->state = old_crtc_state;
+			cb_data->cmdq_handle = cmdq_handle;
+			ret = cmdq_pkt_flush_async(cmdq_handle, ddp_cmdq_cb,
+						   cb_data);
+			if (ret)
+				kfree(cb_data);
+		}
 
 		return;
 	}

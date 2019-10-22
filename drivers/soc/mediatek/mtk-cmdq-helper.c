@@ -156,6 +156,9 @@ static int cmdq_pkt_append_command(struct cmdq_pkt *pkt,
 {
 	struct cmdq_instruction *cmd_ptr;
 
+	if (IS_ERR(pkt))
+		return -EINVAL;
+
 	if (unlikely(pkt->cmd_buf_size + CMDQ_INST_SIZE > pkt->buf_size)) {
 		/*
 		 * In the case of allocated buffer size (pkt->buf_size) is used
@@ -319,7 +322,12 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 {
 	int err;
 	unsigned long flags = 0;
-	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
+	struct cmdq_client *client;
+
+	if (IS_ERR(pkt))
+		return -EINVAL;
+
+	client = (struct cmdq_client *)pkt->cl;
 
 	err = cmdq_pkt_finalize(pkt);
 	if (err < 0)
@@ -341,7 +349,9 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 		spin_unlock_irqrestore(&client->lock, flags);
 	}
 
-	mbox_send_message(client->chan, pkt);
+	err = mbox_send_message(client->chan, pkt);
+	if (err < 0)
+		return err;
 	/* We can send next packet immediately, so just call txdone. */
 	mbox_client_txdone(client->chan, 0);
 
