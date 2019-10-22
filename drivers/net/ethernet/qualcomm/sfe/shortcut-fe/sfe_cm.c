@@ -127,6 +127,59 @@ static inline void sfe_cm_incr_exceptions(sfe_cm_exception_t except)
 	spin_unlock_bh(&sc->lock);
 }
 
+#define SFE_IPV6_EXT_HDR_HOP 0
+#define SFE_IPV6_EXT_HDR_ROUTING 43
+#define SFE_IPV6_EXT_HDR_FRAG 44
+#define SFE_IPV6_EXT_HDR_ESP 50
+#define SFE_IPV6_EXT_HDR_AH 51
+#define SFE_IPV6_EXT_HDR_NONE 59
+#define SFE_IPV6_EXT_HDR_DST 60
+#define SFE_IPV6_EXT_HDR_MH 135
+
+/*
+ * sfe_ipv6_is_ext_hdr()
+ *	check if we recognize ipv6 extension header
+ */
+static inline bool sfe_ipv6_is_ext_hdr(u8 nexthdr)
+{
+	return (nexthdr == SFE_IPV6_EXT_HDR_HOP) ||
+		(nexthdr == SFE_IPV6_EXT_HDR_ROUTING) ||
+		(nexthdr == SFE_IPV6_EXT_HDR_FRAG) ||
+		(nexthdr == SFE_IPV6_EXT_HDR_AH) ||
+		(nexthdr == SFE_IPV6_EXT_HDR_DST) ||
+		(nexthdr == SFE_IPV6_EXT_HDR_MH);
+}
+
+static inline __u8 sfe_ipv6_ulp(struct sk_buff *skb, __be16 *src_port,
+				__be16 *dst_port) {
+	struct ipv6hdr *iph;
+	__u8 nexthdr;
+	int ihl = sizeof(struct ipv6hdr);
+	struct udphdr *udph;
+
+	pskb_may_pull(skb, ihl);
+	iph = (struct ipv6hdr *)skb_network_header(skb);
+	nexthdr = iph->nexthdr;
+	while (sfe_ipv6_is_ext_hdr(nexthdr)) {
+		struct ipv6_opt_hdr *ext_hdr;
+		unsigned int ext_hdr_len;
+
+		ext_hdr = (struct ipv6_opt_hdr *)(skb->data + ihl);
+		ext_hdr_len = ext_hdr->hdrlen;
+		ext_hdr_len <<= 3;
+		ext_hdr_len += sizeof(struct ipv6_opt_hdr);
+		ihl += ext_hdr_len;
+		pskb_may_pull(skb, ihl + sizeof(struct ipv6_opt_hdr));
+		nexthdr = ext_hdr->nexthdr;
+	}
+	if (nexthdr == 17 || nexthdr == 6) {
+		udph = (struct udphdr *)(skb->data + ihl);
+		*src_port = udph->source;
+		*dst_port = udph->dest;
+	}
+	return nexthdr;
+}
+
 /*
  * sfe_cm_recv()
  *	Handle packet receives.
@@ -154,11 +207,40 @@ static int sfe_cm_recv(struct sk_buff *skb)
 	 */
 	if (likely(htons(ETH_P_IP) == skb->protocol)) {
 		struct in_device *in_dev;
+		struct iphdr *iph;
+		struct udphdr *udph;
+		__be16 src_port = 0;
+		__be16 dst_port = 0;
+
+		pskb_may_pull(skb, sizeof(struct iphdr));
+		iph = ip_hdr(skb);
+		if (iph->protocol == 17 || iph->protocol == 6) {
+			udph = (struct udphdr *)(iph + 1);
+			src_port = udph->source;
+			dst_port = udph->dest;
+		}
+#if 0
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			printk("recv: Start device %s: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       dev->name, ntohs(iph->id), iph->protocol,
+			       &iph->saddr, ntohs(src_port), &iph->daddr,
+			       ntohs(dst_port));
+		}
+#endif
+
 		/*
 		 * Does our input device support IP processing?
 		 */
 		in_dev = (struct in_device *)dev->ip_ptr;
 		if (unlikely(!in_dev)) {
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				printk("recv: no IP processing for device: %s. slow forward: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       dev->name, ntohs(iph->id), iph->protocol,
+				       &iph->saddr, ntohs(src_port),
+				       &iph->daddr, ntohs(dst_port));
+			}
 			DEBUG_TRACE("no IP processing for device: %s\n", dev->name);
 			return 0;
 		}
@@ -168,6 +250,15 @@ static int sfe_cm_recv(struct sk_buff *skb)
 		 * interesting here!
 		 */
 		if (unlikely(!in_dev->ifa_list)) {
+#if 0
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				printk("recv: no IP address for device %s: slow forward: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       dev->name, ntohs(iph->id), iph->protocol,
+				       &iph->saddr, ntohs(src_port),
+				       &iph->daddr, ntohs(dst_port));
+			}
+#endif
 			DEBUG_TRACE("no IP address for device: %s\n", dev->name);
 			return 0;
 		}
@@ -177,12 +268,36 @@ static int sfe_cm_recv(struct sk_buff *skb)
 
 	if (likely(htons(ETH_P_IPV6) == skb->protocol)) {
 		struct inet6_dev *in_dev;
+		struct ipv6hdr *iph;
+		__u8 nexthdr;
+		__be16 src_port = 0;
+		__be16 dst_port = 0;
+
+		pskb_may_pull(skb, sizeof(struct ipv6hdr));
+		iph = (struct ipv6hdr *)skb_network_header(skb);
+		nexthdr = sfe_ipv6_ulp(skb, &src_port, &dst_port);
+#if 0
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			printk("recv: Start device %s: nh:%d s:%pI6:%u d:%pI6:%u\n",
+			       dev->name, nexthdr,
+			       &iph->saddr, ntohs(src_port), &iph->daddr,
+			       ntohs(dst_port));
+		}
+#endif
 
 		/*
 		 * Does our input device support IPv6 processing?
 		 */
 		in_dev = (struct inet6_dev *)dev->ip6_ptr;
 		if (unlikely(!in_dev)) {
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				printk("recv: no IP processing for device %s: nh:%d s:%pI6:%u d:%pI6:%u\n",
+				       dev->name, nexthdr,
+				       &iph->saddr, ntohs(src_port),
+				       &iph->daddr, ntohs(dst_port));
+			}
 			DEBUG_TRACE("no IPv6 processing for device: %s\n", dev->name);
 			return 0;
 		}
@@ -192,6 +307,15 @@ static int sfe_cm_recv(struct sk_buff *skb)
 		 * interesting here!
 		 */
 		if (unlikely(list_empty(&in_dev->addr_list))) {
+#if 0
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				printk("recv: no IP address for device %s: nh:%d s:%pI6:%u d:%pI6:%u\n",
+				       dev->name, nexthdr,
+				       &iph->saddr, ntohs(src_port),
+				       &iph->daddr, ntohs(dst_port));
+			}
+#endif
 			DEBUG_TRACE("no IPv6 address for device: %s\n", dev->name);
 			return 0;
 		}
@@ -286,6 +410,22 @@ ret_fail:
 	return false;
 }
 
+static void trace_post_routing(char *msg, __be16 id, __u8 protocol,
+			       sfe_ip_addr_t *src_ip, __be16 src_port,
+			       sfe_ip_addr_t *dst_ip, __be16 dst_port,
+			       int is_v4) {
+	if (is_v4) {
+		printk("%s: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+		       msg, ntohs(id), protocol, &src_ip->ip, ntohs(src_port),
+		       &dst_ip->ip, ntohs(dst_port));
+
+	} else {
+		printk("%s: p:%d s:%pI6:%u d:%pI6:%u\n",
+		       msg, protocol, &src_ip->ip6, ntohs(src_port),
+		       &dst_ip->ip6, ntohs(dst_port));
+	}
+}
+
 /*
  * sfe_cm_post_routing()
  *	Called for packets about to leave the box - either locally generated or forwarded from another interface
@@ -304,16 +444,62 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	struct nf_conntrack_tuple orig_tuple;
 	struct nf_conntrack_tuple reply_tuple;
 	SFE_NF_CONN_ACCT(acct);
+	struct iphdr *iph;
+	struct ipv6hdr *iph6;
+	struct udphdr *udph;
+	__be16 id;
+	__u8 protocol;
+	sfe_ip_addr_t saddr;
+	sfe_ip_addr_t daddr;
+	__be16 src_port = 0;
+	__be16 dst_port = 0;
+
+	if (is_v4) {
+		iph = ip_hdr(skb);
+		id = iph->id;
+		saddr.ip = iph->saddr;
+		daddr.ip = iph->daddr;
+		protocol = iph->protocol;
+		if (protocol == 17 || protocol == 6) {
+			udph = (struct udphdr *)(iph + 1);
+			src_port = udph->source;
+			dst_port = udph->dest;
+		}
+	} else {
+		iph6 = (struct ipv6hdr *)skb_network_header(skb);
+		id = 0;
+		saddr.ip6[0] = *((struct sfe_ipv6_addr *)&iph6->saddr);
+		daddr.ip6[0] = *((struct sfe_ipv6_addr *)&iph6->daddr);
+		protocol = sfe_ipv6_ulp(skb, &src_port, &dst_port);
+	}
 
 	/*
 	 * Don't process broadcast or multicast packets.
 	 */
 	if (unlikely(skb->pkt_type == PACKET_BROADCAST)) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip broadcast",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip broadcast: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_PACKET_BROADCAST);
 		DEBUG_TRACE("broadcast, ignoring\n");
 		return NF_ACCEPT;
 	}
 	if (unlikely(skb->pkt_type == PACKET_MULTICAST)) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip multicast",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip multicast: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_PACKET_MULTICAST);
 		DEBUG_TRACE("multicast, ignoring\n");
 		return NF_ACCEPT;
@@ -333,6 +519,15 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	 * Don't process locally generated packets.
 	 */
 	if (skb->sk) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip local out",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip local out: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_LOCAL_OUT);
 		DEBUG_TRACE("skip local out packet\n");
 		return NF_ACCEPT;
@@ -343,6 +538,15 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	 */
 	in = dev_get_by_index(&init_net, skb->skb_iif);
 	if (!in) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip packet not forwarding",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip packet not forwarding: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_NO_IIF);
 		DEBUG_TRACE("packet not forwarding\n");
 		return NF_ACCEPT;
@@ -355,6 +559,15 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	 */
 	ct = nf_ct_get(skb, &ctinfo);
 	if (unlikely(!ct)) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip no conntrack connection",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip no conntrack connection: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_NO_CT);
 		DEBUG_TRACE("no conntrack connection, ignoring\n");
 		return NF_ACCEPT;
@@ -364,6 +577,15 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	 * Don't process untracked connections.
 	 */
 	if (unlikely(nf_ct_is_untracked(ct))) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip untracked connection",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip untracked connection: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_CT_NO_TRACK);
 		DEBUG_TRACE("untracked connection\n");
 		return NF_ACCEPT;
@@ -374,6 +596,15 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	 * So we don't process unconfirmed connections.
 	 */
 	if (!nf_ct_is_confirmed(ct)) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip unconfirmed connection",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip unconfirmed connection: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_CT_NO_CONFIRM);
 		DEBUG_TRACE("unconfirmed connection\n");
 		return NF_ACCEPT;
@@ -383,6 +614,15 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	 * Don't process connections that require support from a 'helper' (typically a NAT ALG).
 	 */
 	if (unlikely(nfct_help(ct))) {
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			trace_post_routing("post_routing: skip conntrack helper",
+					   id, protocol, &saddr, src_port,
+					   &daddr, dst_port, is_v4);
+			printk("post_routing: skip conntrack helper: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &iph->saddr,
+			       ntohs(src_port), &iph->daddr, ntohs(dst_port));
+		}
 		sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_CT_IS_ALG);
 		DEBUG_TRACE("connection has helper\n");
 		return NF_ACCEPT;
@@ -399,6 +639,17 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 			 * Connection hits slow path at least 256 times, so it must be not able to accelerate.
 			 * But we also give it a chance to walk through ECM every 256 packets
 			 */
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				trace_post_routing("post_routing: skip acceleration",
+						   id, protocol, &saddr,
+						   src_port, &daddr, dst_port,
+						   is_v4);
+				printk("post_routing: skip acceleration: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       ntohs(iph->id), iph->protocol,
+				       &iph->saddr, ntohs(src_port),
+				       &iph->daddr, ntohs(dst_port));
+			}
 			return NF_ACCEPT;
 		}
 	}
@@ -412,6 +663,13 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	orig_tuple = ct->tuplehash[IP_CT_DIR_ORIGINAL].tuple;
 	reply_tuple = ct->tuplehash[IP_CT_DIR_REPLY].tuple;
 	sic.protocol = (s32)orig_tuple.dst.protonum;
+	if (sic.protocol == 17) {
+		src_port = orig_tuple.src.u.udp.port;
+		dst_port = orig_tuple.dst.u.udp.port;
+	} else if (sic.protocol == 6) {
+		src_port = orig_tuple.src.u.tcp.port;
+		dst_port = orig_tuple.dst.u.tcp.port;
+	}
 
 	sic.flags = 0;
 
@@ -426,6 +684,13 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 		 */
 		if (ip_hdr(skb)->protocol == IPPROTO_ICMP &&
 		    ip_hdr(skb)->protocol != sic.protocol) {
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				printk("post_routing: suppress flow create for ICMP error: p:%d s:%pI4:%u d:%pI4:%u\n",
+				       sic.protocol, &orig_tuple.src.u3.ip,
+				       ntohs(src_port), &orig_tuple.dst.u3.ip,
+				       ntohs(dst_port));
+			}
 			sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_UNKNOW_PROTOCOL);
 			DEBUG_TRACE("CT flow encapsulated in ICMP error payload\n");
 			return NF_ACCEPT;
@@ -506,6 +771,17 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 		sic.dest_td_end = ct->proto.tcp.seen[1].td_end;
 		sic.dest_td_max_end = ct->proto.tcp.seen[1].td_maxend;
 		sic.flow_accel_delay_pkts = sfe_cm_tcp_flow_accel_delay_pkts;
+#if 0
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dst_port) == TRACE_PORT) {
+			printk("post_routing: tcp window - src.td_window_scale: %u, td_max_window: %u, td_end: 0x%x, td_max_end: 0x%x\n",
+			       sic.src_td_window_scale, sic.src_td_max_window,
+			       sic.src_td_end, sic.src_td_max_end);
+			printk("post_routing: tcp window - dst.td_window_scale: %u, td_max_window: %u, td_end: 0x%x, td_max_end: 0x%x\n",
+			       sic.dest_td_window_scale, sic.dest_td_max_window,
+			       sic.dest_td_end, sic.dest_td_max_end);
+		}
+#endif
 
 		if (nf_ct_tcp_no_window_check
 		    || (ct->proto.tcp.seen[0].flags & IP_CT_TCP_FLAG_BE_LIBERAL)
@@ -517,6 +793,17 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 		 * Don't try to manage a non-established connection.
 		 */
 		if (!test_bit(IPS_ASSURED_BIT, &ct->status)) {
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				trace_post_routing("post_routing: non-established tcp connection",
+						   id, protocol, &saddr,
+						   src_port, &daddr, dst_port,
+						   is_v4);
+				printk("post_routing: non-established tcp connection: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       ntohs(iph->id), iph->protocol,
+				       &iph->saddr, ntohs(src_port),
+				       &iph->daddr, ntohs(dst_port));
+			}
 			sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_TCP_NOT_ASSURED);
 			DEBUG_TRACE("non-established connection\n");
 			return NF_ACCEPT;
@@ -529,6 +816,17 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 		 */
 		spin_lock_bh(&ct->lock);
 		if (ct->proto.tcp.state != TCP_CONNTRACK_ESTABLISHED) {
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dst_port) == TRACE_PORT) {
+				trace_post_routing("post_routing: tcp terminating",
+						   id, protocol, &saddr,
+						   src_port, &daddr, dst_port,
+						   is_v4);
+				printk("post_routing: tcp terminating: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       ntohs(iph->id), iph->protocol,
+				       &iph->saddr, ntohs(src_port),
+				       &iph->daddr, ntohs(dst_port));
+			}
 			spin_unlock_bh(&ct->lock);
 			sfe_cm_incr_exceptions(SFE_CM_EXCEPTION_TCP_NOT_ESTABLISHED);
 			DEBUG_TRACE("connection in termination state: %#x, s: %pI4:%u, d: %pI4:%u\n",
@@ -765,11 +1063,25 @@ static int sfe_cm_conntrack_event(struct notifier_block *this,
 		sid.src_ip.ip = (__be32)orig_tuple.src.u3.ip;
 		sid.dest_ip.ip = (__be32)orig_tuple.dst.u3.ip;
 
+		if (ntohs(sid.src_port) == TRACE_PORT ||
+		    ntohs(sid.dest_port) == TRACE_PORT) {
+			printk("conntrack_event: destroy: p:%d s:%pI4:%u d:%pI4:%u\n",
+			       sid.protocol, &sid.src_ip.ip,
+			       ntohs(sid.src_port), &sid.dest_ip.ip,
+			       ntohs(sid.dest_port));
+		}
 		sfe_ipv4_destroy_rule(&sid);
 	} else if (likely(nf_ct_l3num(ct) == AF_INET6)) {
 		sid.src_ip.ip6[0] = *((struct sfe_ipv6_addr *)&orig_tuple.src.u3.in6);
 		sid.dest_ip.ip6[0] = *((struct sfe_ipv6_addr *)&orig_tuple.dst.u3.in6);
 
+		if (ntohs(sid.src_port) == TRACE_PORT ||
+		    ntohs(sid.dest_port) == TRACE_PORT) {
+			printk("conntrack_event: destroy: p:%d s:%pI6:%u d:%pI6:%u\n",
+			       sid.protocol, &sid.src_ip.ip6,
+			       ntohs(sid.src_port), &sid.dest_ip.ip6,
+			       ntohs(sid.dest_port));
+		}
 		sfe_ipv6_destroy_rule(&sid);
 	} else {
 		DEBUG_TRACE("ignoring non-IPv4 and non-IPv6 connection\n");
