@@ -20,6 +20,10 @@
  */
 #define DEBUG_LEVEL 2
 
+#define TRACE_PORT 5001
+#define TRACE_PKTS_INITIAL 10
+#define TRACE_PKTS_INTERVAL 10000
+
 #if (DEBUG_LEVEL < 1)
 #define DEBUG_ERROR(s, ...)
 #else
