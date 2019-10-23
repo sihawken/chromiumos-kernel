@@ -118,6 +118,7 @@ static bool ath10k_mac_bitrate_is_cck(int bitrate)
 
 static u8 ath10k_mac_bitrate_to_rate(int bitrate)
 {
+	printk("ath10k_mac_bitrate_to_rate called\n");
 	return DIV_ROUND_UP(bitrate, 5) |
 	       (ath10k_mac_bitrate_is_cck(bitrate) ? BIT(7) : 0);
 }
