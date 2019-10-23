@@ -132,7 +132,8 @@ struct mtk_fd_dev {
 	void *scp_mem_virt_addr;
 
 	u32 fd_stream_count;
-	struct completion fd_irq_done;
+	struct completion fd_job_finished;
+	struct delayed_work job_timeout_work;
 };
 
 struct mtk_fd_ctx {
