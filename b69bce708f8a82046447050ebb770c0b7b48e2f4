@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b5b398b_df47c452",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-10-23T08:00:50Z",
+      "side": 1,
+      "message": "This hunk is missing:\n\n \tfor_each_card_prelinks(card, i, dai_link) {\n-\t\tif (dai_link-\u003eplatforms-\u003ename)\n-\t\t\tcontinue;\n+\t\tif (!dai_link-\u003eplatforms-\u003ename)\n+\t\t\tdai_link-\u003eplatforms-\u003eof_node \u003d platform_node;",
+      "revId": "b69bce708f8a82046447050ebb770c0b7b48e2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
