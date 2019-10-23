@@ -16,6 +16,24 @@
       "revId": "b69bce708f8a82046447050ebb770c0b7b48e2f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab877f63_d41e2597",
+        "filename": "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-10-23T08:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5b398b_df47c452",
+      "revId": "b69bce708f8a82046447050ebb770c0b7b48e2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
