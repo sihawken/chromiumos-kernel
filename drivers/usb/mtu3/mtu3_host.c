@@ -198,6 +198,9 @@ int ssusb_host_disable(struct ssusb_mtk *ssusb, bool suspend)
 	if (ret)
 		dev_err(ssusb->dev, "ip sleep failed!!!\n");
 
+	/*wait for wakeup signal toggle done after usb enter ip sleep status*/
+	udelay(500);
+
 	return ret;
 }
 
