@@ -17,6 +17,7 @@
 //   o Add more codecs and platforms to ensure good API coverage.
 //   o Support TDM on PCM and I2S
 
+#define DEBUG
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
@@ -897,6 +898,8 @@ static int soc_bind_dai_link(struct snd_soc_card *card,
 			 dai_link->cpus->dai_name);
 		goto _err_defer;
 	}
+	dev_dbg(card->dev, "ASoC:   cpu '%s' '%s'\n", rtd->cpu_dai->component->name,
+		rtd->cpu_dai->name);
 	snd_soc_rtdcom_add(rtd, rtd->cpu_dai->component);
 
 	/* Find CODEC from registered CODECs */
@@ -908,6 +911,8 @@ static int soc_bind_dai_link(struct snd_soc_card *card,
 				 codecs->dai_name);
 			goto _err_defer;
 		}
+		dev_dbg(card->dev, "ASoC:   codec '%s' '%s'\n", rtd->codec_dais[i]->component->name,
+			rtd->codec_dais[i]->name);
 		snd_soc_rtdcom_add(rtd, rtd->codec_dais[i]->component);
 	}
 
@@ -920,6 +925,7 @@ static int soc_bind_dai_link(struct snd_soc_card *card,
 						   component))
 			continue;
 
+		dev_dbg(card->dev, "ASoC:   platform '%s'\n", component->name);
 		snd_soc_rtdcom_add(rtd, component);
 	}
 
@@ -1434,6 +1440,8 @@ static int soc_probe_component(struct snd_soc_card *card,
 	    !try_module_get(component->dev->driver->owner))
 		return -ENODEV;
 
+	dev_dbg(component->dev, "ASoC: probing component '%s'\n", component->name);
+
 	component->card = card;
 	dapm->card = card;
 	INIT_LIST_HEAD(&component->card_list);
@@ -1464,6 +1472,8 @@ static int soc_probe_component(struct snd_soc_card *card,
 	}
 
 	if (component->driver->probe) {
+		dev_dbg(component->dev, "ASoC: component '%s' probe()\n",
+			component->name);
 		ret = component->driver->probe(component);
 		if (ret < 0) {
 			dev_err(component->dev,
@@ -1478,6 +1488,7 @@ static int soc_probe_component(struct snd_soc_card *card,
 
 	/* machine specific init */
 	if (component->init) {
+		dev_dbg(component->dev, "ASoC: component '%s' init()\n", component->name);
 		ret = component->init(component);
 		if (ret < 0) {
 			dev_err(component->dev,
@@ -1505,6 +1516,8 @@ err_probe:
 	if (ret < 0)
 		soc_cleanup_component(component);
 
+	dev_dbg(component->dev, "ASoC: probing component '%s' done \n",
+		component->name);
 	return ret;
 }
 
@@ -1572,7 +1585,9 @@ static int soc_probe_dai(struct snd_soc_dai *dai, int order)
 		return 0;
 
 	if (dai->driver->probe) {
-		int ret = dai->driver->probe(dai);
+		int ret;
+		dev_dbg(dai->dev, "ASoC: dai '%s' probe()\n", dai->name);
+		ret = dai->driver->probe(dai);
 
 		if (ret < 0) {
 			dev_err(dai->dev, "ASoC: failed to probe DAI %s: %d\n",
@@ -1594,8 +1609,11 @@ static int soc_link_dai_pcm_new(struct snd_soc_dai **dais, int num_dais,
 	for (i = 0; i < num_dais; ++i) {
 		struct snd_soc_dai_driver *drv = dais[i]->driver;
 
-		if (drv->pcm_new)
+		if (drv->pcm_new) {
+			dev_dbg(dais[i]->dev, "ASoC: dai '%s' pcm_new()\n",
+				dais[i]->name);
 			ret = drv->pcm_new(rtd, dais[i]);
+		}
 		if (ret < 0) {
 			dev_err(dais[i]->dev,
 				"ASoC: Failed to bind %s with pcm device\n",
@@ -1617,8 +1635,8 @@ static int soc_probe_link_dais(struct snd_soc_card *card,
 	struct snd_soc_dai *codec_dai;
 	int i, ret, num;
 
-	dev_dbg(card->dev, "ASoC: probe %s dai link %d late %d\n",
-			card->name, rtd->num, order);
+	dev_dbg(card->dev, "ASoC: probing dai link '%s' order %d\n", dai_link->name,
+		order);
 
 	/* set default power off timeout */
 	rtd->pmdown_time = pmdown_time;
@@ -1640,6 +1658,7 @@ static int soc_probe_link_dais(struct snd_soc_card *card,
 
 	/* do machine specific initialization */
 	if (dai_link->init) {
+		dev_dbg(card->dev, "ASoC: dai link '%s' init()\n", dai_link->name);
 		ret = dai_link->init(rtd);
 		if (ret < 0) {
 			dev_err(card->dev, "ASoC: failed to init %s: %d\n",
@@ -1708,6 +1727,7 @@ static int soc_probe_link_dais(struct snd_soc_card *card,
 				  codec2codec_close_delayed_work);
 	}
 
+	dev_dbg(card->dev, "ASoC: probing dai link '%s' done\n", dai_link->name);
 	return 0;
 }
 
@@ -2174,6 +2194,7 @@ static int snd_soc_instantiate_card(struct snd_soc_card *card)
 
 	/* initialise the sound card only once */
 	if (card->probe) {
+		dev_dbg(card->dev, "ASoC: card '%s' probe()\n", card->name);
 		ret = card->probe(card);
 		if (ret < 0)
 			goto probe_end;
@@ -2264,6 +2285,7 @@ static int snd_soc_instantiate_card(struct snd_soc_card *card)
 	}
 
 	if (card->late_probe) {
+		dev_dbg(card->dev, "ASoC: card '%s' late_probe()\n", card->name);
 		ret = card->late_probe(card);
 		if (ret < 0) {
 			dev_err(card->dev, "ASoC: %s late_probe() failed: %d\n",
@@ -2650,6 +2672,7 @@ int snd_soc_dai_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 {
 	if (dai->driver->ops->set_fmt == NULL)
 		return -ENOTSUPP;
+	dev_dbg(dai->dev, "ASoC: dai '%s' set_fmt()\n", dai->name);
 	return dai->driver->ops->set_fmt(dai, fmt);
 }
 EXPORT_SYMBOL_GPL(snd_soc_dai_set_fmt);
@@ -2713,10 +2736,11 @@ int snd_soc_dai_set_tdm_slot(struct snd_soc_dai *dai,
 	dai->tx_mask = tx_mask;
 	dai->rx_mask = rx_mask;
 
-	if (dai->driver->ops->set_tdm_slot)
+	if (dai->driver->ops->set_tdm_slot) {
+		dev_dbg(dai->dev, "ASoC: dai '%s' set_tdm_slot()\n", dai->name);
 		return dai->driver->ops->set_tdm_slot(dai, tx_mask, rx_mask,
 				slots, slot_width);
-	else
+	} else
 		return -ENOTSUPP;
 }
 EXPORT_SYMBOL_GPL(snd_soc_dai_set_tdm_slot);
@@ -2737,10 +2761,11 @@ int snd_soc_dai_set_channel_map(struct snd_soc_dai *dai,
 	unsigned int tx_num, unsigned int *tx_slot,
 	unsigned int rx_num, unsigned int *rx_slot)
 {
-	if (dai->driver->ops->set_channel_map)
+	if (dai->driver->ops->set_channel_map) {
+		dev_dbg(dai->dev, "ASoC: dai '%s' set_channel_map()\n", dai->name);
 		return dai->driver->ops->set_channel_map(dai, tx_num, tx_slot,
 			rx_num, rx_slot);
-	else
+	} else
 		return -EINVAL;
 }
 EXPORT_SYMBOL_GPL(snd_soc_dai_set_channel_map);
@@ -2794,12 +2819,14 @@ EXPORT_SYMBOL_GPL(snd_soc_dai_set_tristate);
 int snd_soc_dai_digital_mute(struct snd_soc_dai *dai, int mute,
 			     int direction)
 {
-	if (dai->driver->ops->mute_stream)
+	if (dai->driver->ops->mute_stream) {
+		dev_dbg(dai->dev, "ASoC: dai '%s' mute_stream()\n", dai->name);
 		return dai->driver->ops->mute_stream(dai, mute, direction);
-	else if (direction == SNDRV_PCM_STREAM_PLAYBACK &&
-		 dai->driver->ops->digital_mute)
+	} else if (direction == SNDRV_PCM_STREAM_PLAYBACK &&
+		 dai->driver->ops->digital_mute) {
+		dev_dbg(dai->dev, "ASoC: dai '%s' digital_mute()\n", dai->name);
 		return dai->driver->ops->digital_mute(dai, mute);
-	else
+	} else
 		return -ENOTSUPP;
 }
 EXPORT_SYMBOL_GPL(snd_soc_dai_digital_mute);
@@ -3031,7 +3058,8 @@ static struct snd_soc_dai *soc_add_dai(struct snd_soc_component *component,
 	list_add_tail(&dai->list, &component->dai_list);
 	component->num_dai++;
 
-	dev_dbg(dev, "ASoC: Registered DAI '%s'\n", dai->name);
+	dev_dbg(dev, "ASoC: Registered DAI '%s' to component '%s'\n", dai->name,
+		component->name);
 	return dai;
 }
 
@@ -3119,6 +3147,8 @@ static void snd_soc_component_seq_notifier(struct snd_soc_dapm_context *dapm,
 {
 	struct snd_soc_component *component = dapm->component;
 
+	dev_dbg(component->dev, "ASoC: component '%s' seq_notifier()\n",
+		component->name);
 	component->driver->seq_notifier(component, type, subseq);
 }
 
@@ -3127,6 +3157,8 @@ static int snd_soc_component_stream_event(struct snd_soc_dapm_context *dapm,
 {
 	struct snd_soc_component *component = dapm->component;
 
+	dev_dbg(component->dev, "ASoC: component '%s' stream_event()\n",
+		component->name);
 	return component->driver->stream_event(component, event);
 }
 
@@ -3135,6 +3167,8 @@ static int snd_soc_component_set_bias_level(struct snd_soc_dapm_context *dapm,
 {
 	struct snd_soc_component *component = dapm->component;
 
+	dev_dbg(component->dev, "ASoC: component '%s' set_bias_level()\n",
+		component->name);
 	return component->driver->set_bias_level(component, level);
 }
 
@@ -3237,6 +3271,7 @@ static void snd_soc_component_add(struct snd_soc_component *component)
 	list_add(&component->list, &component_list);
 	INIT_LIST_HEAD(&component->dobj_list);
 
+	dev_dbg(component->dev, "ASoC: Registered component '%s'\n", component->name);
 	mutex_unlock(&client_mutex);
 }
 

@@ -8,7 +8,12 @@
 // Author: Liam Girdwood <liam.r.girdwood@linux.intel.com>
 //
 
+#define DEBUG
+#undef DEBUG_TPLG_TOKEN_PARSE
 #include <linux/firmware.h>
+#include <sound/pcm.h>
+#include <sound/soc.h>
+#include <sound/soc-dapm.h>
 #include <sound/tlv.h>
 #include <sound/pcm_params.h>
 #include <uapi/sound/sof/tokens.h>
@@ -727,12 +732,84 @@ static const struct sof_topology_token led_tokens[] = {
 	 get_token_u32, offsetof(struct snd_sof_led_control, direction), 0},
 };
 
+struct sof_token_map {
+	u32 token;
+	const char *name;
+};
+
+static const struct sof_token_map token_map[] = {
+	{SOF_TKN_BUF_SIZE, "BUF_SIZE"},
+	{SOF_TKN_BUF_CAPS, "BUF_CAPS"},
+	{SOF_TKN_DAI_TYPE, "DAI_TYPE"},
+	{SOF_TKN_DAI_INDEX, "DAI_INDEX"},
+	{SOF_TKN_DAI_DIRECTION, "DAI_DIRECTION"},
+	{SOF_TKN_SCHED_PERIOD, "SCHED_PERIOD"},
+	{SOF_TKN_SCHED_PRIORITY, "SCHED_PRIORITY"},
+	{SOF_TKN_SCHED_MIPS, "SCHED_MIPS"},
+	{SOF_TKN_SCHED_CORE, "SCHED_CORE"},
+	{SOF_TKN_SCHED_FRAMES, "SCHED_FRAMES"},
+	{SOF_TKN_SCHED_TIME_DOMAIN, "SCHED_TIME_DOMAIN"},
+	{SOF_TKN_VOLUME_RAMP_STEP_TYPE, "VOLUME_RAMP_STEP_TYPE"},
+	{SOF_TKN_VOLUME_RAMP_STEP_MS, "VOLUME_RAMP_STEP_MS"},
+	{SOF_TKN_SRC_RATE_IN, "SRC_RATE_IN"},
+	{SOF_TKN_SRC_RATE_OUT, "SRC_RATE_OUT"},
+	{SOF_TKN_PCM_DMAC_CONFIG, "PCM_DMAC_CONFIG"},
+	{SOF_TKN_COMP_PERIOD_SINK_COUNT, "COMP_PERIOD_SINK_COUNT"},
+	{SOF_TKN_COMP_PERIOD_SOURCE_COUNT, "COMP_PERIOD_SOURCE_COUNT"},
+	{SOF_TKN_COMP_FORMAT, "COMP_FORMAT"},
+	{SOF_TKN_INTEL_SSP_CLKS_CONTROL, "INTEL_SSP_CLKS_CONTROL"},
+	{SOF_TKN_INTEL_SSP_MCLK_ID, "INTEL_SSP_MCLK_ID"},
+	{SOF_TKN_INTEL_SSP_SAMPLE_BITS, "INTEL_SSP_SAMPLE_BITS"},
+	{SOF_TKN_INTEL_SSP_FRAME_PULSE_WIDTH, "INTEL_SSP_FRAME_PULSE_WIDTH"},
+	{SOF_TKN_INTEL_SSP_QUIRKS, "INTEL_SSP_QUIRKS"},
+	{SOF_TKN_INTEL_SSP_TDM_PADDING_PER_SLOT, "INTEL_SSP_TDM_PADDING_PER_SLOT"},
+	{SOF_TKN_INTEL_DMIC_DRIVER_VERSION, "INTEL_DMIC_DRIVER_VERSION"},
+	{SOF_TKN_INTEL_DMIC_CLK_MIN, "INTEL_DMIC_CLK_MIN"},
+	{SOF_TKN_INTEL_DMIC_CLK_MAX, "INTEL_DMIC_CLK_MAX"},
+	{SOF_TKN_INTEL_DMIC_DUTY_MIN, "INTEL_DMIC_DUTY_MIN"},
+	{SOF_TKN_INTEL_DMIC_DUTY_MAX, "INTEL_DMIC_DUTY_MAX"},
+	{SOF_TKN_INTEL_DMIC_NUM_PDM_ACTIVE, "INTEL_DMIC_NUM_PDM_ACTIVE"},
+	{SOF_TKN_INTEL_DMIC_SAMPLE_RATE, "INTEL_DMIC_SAMPLE_RATE"},
+	{SOF_TKN_INTEL_DMIC_FIFO_WORD_LENGTH, "INTEL_DMIC_FIFO_WORD_LENGTH"},
+	{SOF_TKN_INTEL_DMIC_UNMUTE_RAMP_TIME_MS, "INTEL_DMIC_UNMUTE_RAMP_TIME_MS"},
+	{SOF_TKN_INTEL_DMIC_PDM_CTRL_ID, "INTEL_DMIC_PDM_CTRL_ID"},
+	{SOF_TKN_INTEL_DMIC_PDM_MIC_A_Enable, "INTEL_DMIC_PDM_MIC_A_Enable"},
+	{SOF_TKN_INTEL_DMIC_PDM_MIC_B_Enable, "INTEL_DMIC_PDM_MIC_B_Enable"},
+	{SOF_TKN_INTEL_DMIC_PDM_POLARITY_A, "INTEL_DMIC_PDM_POLARITY_A"},
+	{SOF_TKN_INTEL_DMIC_PDM_POLARITY_B, "INTEL_DMIC_PDM_POLARITY_B"},
+	{SOF_TKN_INTEL_DMIC_PDM_CLK_EDGE, "INTEL_DMIC_PDM_CLK_EDGE"},
+	{SOF_TKN_INTEL_DMIC_PDM_SKEW, "INTEL_DMIC_PDM_SKEW"},
+	{SOF_TKN_TONE_SAMPLE_RATE, "TONE_SAMPLE_RATE"},
+	{SOF_TKN_PROCESS_TYPE, "PROCESS_TYPE"},
+	{SOF_TKN_IMX_SAI_FIRST_TOKEN, "IMX_SAI_FIRST_TOKEN"},
+	{SOF_TKN_IMX_ESAI_MCLK_ID, "IMX_ESAI_MCLK_ID"},
+	{SOF_TKN_STREAM_PLAYBACK_COMPATIBLE_D0I3, "STREAM_PLAYBACK_COMPATIBLE_D0I3"},
+	{SOF_TKN_STREAM_CAPTURE_COMPATIBLE_D0I3, "STREAM_CAPTURE_COMPATIBLE_D0I3"},
+	{SOF_TKN_MUTE_LED_USE, "MUTE_LED_USE"},
+	{SOF_TKN_MUTE_LED_DIRECTION, "MUTE_LED_DIRECTION"},
+};
+
+const char *sof_get_token_name(u32 token)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(token_map); i++) {
+		if (token == token_map[i].token)
+			return token_map[i].name;
+	}
+
+	return NULL;
+}
+
 static void sof_parse_uuid_tokens(struct snd_soc_component *scomp,
 				  void *object,
 				  const struct sof_topology_token *tokens,
 				  int count,
 				  struct snd_soc_tplg_vendor_array *array)
 {
+#ifdef DEBUG_TPLG_TOKEN_PARSE
+	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
+#endif
 	struct snd_soc_tplg_vendor_uuid_elem *elem;
 	int i, j;
 
@@ -750,6 +827,15 @@ static void sof_parse_uuid_tokens(struct snd_soc_component *scomp,
 			if (tokens[j].token != le32_to_cpu(elem->token))
 				continue;
 
+#ifdef DEBUG_TPLG_TOKEN_PARSE
+			dev_dbg(sdev->dev, "tglg: token '%s' found, uuid %02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x\n",
+				sof_get_token_name(tokens[j].token), elem->uuid[0],
+				elem->uuid[1], elem->uuid[2], elem->uuid[3], elem->uuid[4],
+				elem->uuid[5], elem->uuid[6], elem->uuid[7], elem->uuid[8],
+				elem->uuid[9], elem->uuid[10], elem->uuid[11], elem->uuid[12],
+				elem->uuid[13], elem->uuid[14], elem->uuid[15]);
+#endif
+
 			/* matched - now load token */
 			tokens[j].get_token(elem, object, tokens[j].offset,
 					    tokens[j].size);
@@ -763,6 +849,9 @@ static void sof_parse_string_tokens(struct snd_soc_component *scomp,
 				    int count,
 				    struct snd_soc_tplg_vendor_array *array)
 {
+#ifdef DEBUG_TPLG_TOKEN_PARSE
+	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
+#endif
 	struct snd_soc_tplg_vendor_string_elem *elem;
 	int i, j;
 
@@ -779,6 +868,11 @@ static void sof_parse_string_tokens(struct snd_soc_component *scomp,
 			/* match token id */
 			if (tokens[j].token != le32_to_cpu(elem->token))
 				continue;
+
+#ifdef DEBUG_TPLG_TOKEN_PARSE
+			dev_dbg(sdev->dev, "tglg: token '%s' found, string '%s'\n",
+				sof_get_token_name(tokens[j].token), (const char *)elem->string);
+#endif
 
 			/* matched - now load token */
 			tokens[j].get_token(elem, object, tokens[j].offset,
@@ -850,6 +944,21 @@ static void sof_parse_word_tokens(struct snd_soc_component *scomp,
 				offset = 0;
 				break;
 			}
+
+#ifdef DEBUG_TPLG_TOKEN_PARSE
+			switch (tokens[j].type) {
+			case SND_SOC_TPLG_TUPLE_TYPE_WORD:
+				dev_dbg(sdev->dev, "tglg: token '%s' found, value %u\n",
+					sof_get_token_name(tokens[j].token), (u32)le32_to_cpu(elem->value));
+				break;
+			case SND_SOC_TPLG_TUPLE_TYPE_SHORT:
+				dev_dbg(sdev->dev, "tglg: token '%s' found, value %u\n",
+					sof_get_token_name(tokens[j].token), (u16)le32_to_cpu(elem->value));
+				break;
+			default:
+				break;
+			}
+#endif
 
 			/* load token */
 			tokens[j].get_token(elem, object,
@@ -1134,7 +1243,7 @@ static int sof_control_load(struct snd_soc_component *scomp, int index,
 	struct snd_sof_control *scontrol;
 	int ret = -EINVAL;
 
-	dev_dbg(sdev->dev, "tplg: load control type %d name : %s\n",
+	dev_dbg(sdev->dev, "tplg: load control type %d name '%s'\n",
 		hdr->type, hdr->name);
 
 	scontrol = kzalloc(sizeof(*scontrol), GFP_KERNEL);
@@ -1236,13 +1345,13 @@ static int sof_connect_dai_widget(struct snd_soc_component *scomp,
 		case snd_soc_dapm_dai_out:
 			rtd->cpu_dai->capture_widget = w;
 			dai->name = rtd->dai_link->name;
-			dev_dbg(sdev->dev, "tplg: connected widget %s -> DAI link %s\n",
+			dev_dbg(sdev->dev, "ASoC: attach widget '%s' to dai '%s'\n",
 				w->name, rtd->dai_link->name);
 			break;
 		case snd_soc_dapm_dai_in:
 			rtd->cpu_dai->playback_widget = w;
 			dai->name = rtd->dai_link->name;
-			dev_dbg(sdev->dev, "tplg: connected widget %s -> DAI link %s\n",
+			dev_dbg(sdev->dev, "ASoC: attach widget '%s' to dai '%s'\n",
 				w->name, rtd->dai_link->name);
 			break;
 		default:
@@ -1298,10 +1407,6 @@ static int sof_widget_load_dai(struct snd_soc_component *scomp, int index,
 		return ret;
 	}
 
-	dev_dbg(sdev->dev, "dai %s: type %d index %d\n",
-		swidget->widget->name, comp_dai.type, comp_dai.dai_index);
-	sof_dbg_comp_config(scomp, &comp_dai.config);
-
 	ret = sof_ipc_tx_message(sdev->ipc, comp_dai.comp.hdr.cmd,
 				 &comp_dai, sizeof(comp_dai), r, sizeof(*r));
 
@@ -1347,9 +1452,6 @@ static int sof_widget_load_buffer(struct snd_soc_component *scomp, int index,
 		kfree(buffer);
 		return ret;
 	}
-
-	dev_dbg(sdev->dev, "buffer %s: size %d caps 0x%x\n",
-		swidget->widget->name, buffer->size, buffer->caps);
 
 	swidget->private = buffer;
 
@@ -1428,9 +1530,6 @@ static int sof_widget_load_pcm(struct snd_soc_component *scomp, int index,
 			le32_to_cpu(private->size));
 		goto err;
 	}
-
-	dev_dbg(sdev->dev, "loaded host %s\n", swidget->widget->name);
-	sof_dbg_comp_config(scomp, &host->config);
 
 	swidget->private = host;
 
@@ -1524,9 +1623,6 @@ static int sof_widget_load_pipeline(struct snd_soc_component *scomp,
 
 	pipeline->sched_id = comp_swidget->comp_id;
 
-	dev_dbg(sdev->dev, "tplg: pipeline id %d comp %d scheduling comp id %d\n",
-		pipeline->pipeline_id, pipeline->comp_id, pipeline->sched_id);
-
 	ret = sof_parse_tokens(scomp, pipeline, sched_tokens,
 			       ARRAY_SIZE(sched_tokens), private->array,
 			       le32_to_cpu(private->size));
@@ -1535,10 +1631,6 @@ static int sof_widget_load_pipeline(struct snd_soc_component *scomp,
 			private->size);
 		goto err;
 	}
-
-	dev_dbg(sdev->dev, "pipeline %s: period %d pri %d mips %d core %d frames %d\n",
-		swidget->widget->name, pipeline->period, pipeline->priority,
-		pipeline->period_mips, pipeline->core, pipeline->frames_per_sched);
 
 	swidget->private = pipeline;
 
@@ -1587,8 +1679,6 @@ static int sof_widget_load_mixer(struct snd_soc_component *scomp, int index,
 		return ret;
 	}
 
-	sof_dbg_comp_config(scomp, &mixer->config);
-
 	swidget->private = mixer;
 
 	ret = sof_ipc_tx_message(sdev->ipc, mixer->comp.hdr.cmd, mixer,
@@ -1633,8 +1723,6 @@ static int sof_widget_load_mux(struct snd_soc_component *scomp, int index,
 		kfree(mux);
 		return ret;
 	}
-
-	sof_dbg_comp_config(scomp, &mux->config);
 
 	swidget->private = mux;
 
@@ -1698,8 +1786,6 @@ static int sof_widget_load_pga(struct snd_soc_component *scomp, int index,
 			le32_to_cpu(private->size));
 		goto err;
 	}
-
-	sof_dbg_comp_config(scomp, &volume->config);
 
 	swidget->private = volume;
 
@@ -1768,10 +1854,6 @@ static int sof_widget_load_src(struct snd_soc_component *scomp, int index,
 		goto err;
 	}
 
-	dev_dbg(sdev->dev, "src %s: source rate %d sink rate %d\n",
-		swidget->widget->name, src->source_rate, src->sink_rate);
-	sof_dbg_comp_config(scomp, &src->config);
-
 	swidget->private = src;
 
 	ret = sof_ipc_tx_message(sdev->ipc, src->comp.hdr.cmd, src,
@@ -1826,10 +1908,6 @@ static int sof_widget_load_siggen(struct snd_soc_component *scomp, int index,
 			le32_to_cpu(private->size));
 		goto err;
 	}
-
-	dev_dbg(sdev->dev, "tone %s: frequency %d amplitude %d\n",
-		swidget->widget->name, tone->frequency, tone->amplitude);
-	sof_dbg_comp_config(scomp, &tone->config);
 
 	swidget->private = tone;
 
@@ -1987,8 +2065,6 @@ static int sof_process_load(struct snd_soc_component *scomp, int index,
 		goto err;
 	}
 
-	sof_dbg_comp_config(scomp, &process->config);
-
 	/*
 	 * found private data in control, so copy it.
 	 * get possible component controls - get size of all pdata,
@@ -2141,8 +2217,8 @@ static int sof_widget_ready(struct snd_soc_component *scomp, int index,
 	swidget->private = NULL;
 	memset(&reply, 0, sizeof(reply));
 
-	dev_dbg(sdev->dev, "tplg: ready widget id %d pipe %d type %d name : %s stream %s\n",
-		swidget->comp_id, index, swidget->id, tw->name,
+	dev_dbg(sdev->dev, "tplg: ready widget id %d pipe %d %s name '%s' sname '%s'\n",
+		swidget->comp_id, index, snd_soc_dapm_get_widget_type(w->id), tw->name,
 		strnlen(tw->sname, SNDRV_CTL_ELEM_ID_NAME_MAXLEN) > 0
 			? tw->sname : "none");
 
@@ -2212,8 +2288,8 @@ static int sof_widget_ready(struct snd_soc_component *scomp, int index,
 	case snd_soc_dapm_dai_link:
 	case snd_soc_dapm_kcontrol:
 	default:
-		dev_warn(sdev->dev, "warning: widget type %d name %s not handled\n",
-			 swidget->id, tw->name);
+		dev_warn(sdev->dev, "warning: widget %s name '%s' not handled\n",
+			 snd_soc_dapm_get_widget_type(swidget->id), tw->name);
 		break;
 	}
 
@@ -2377,7 +2453,7 @@ static int sof_dai_load(struct snd_soc_component *scomp, int index,
 	spcm->stream[SNDRV_PCM_STREAM_CAPTURE].comp_id = COMP_ID_UNASSIGNED;
 
 	spcm->pcm = *pcm;
-	dev_dbg(sdev->dev, "tplg: load pcm %s\n", pcm->dai_name);
+	dev_dbg(sdev->dev, "tplg: load pcm '%s'\n", pcm->dai_name);
 
 	dai_drv->dobj.private = spcm;
 	list_add(&spcm->list, &sdev->pcm_list);
@@ -2582,13 +2658,6 @@ static int sof_link_ssp_load(struct snd_soc_component *scomp, int index,
 	config->ssp.rx_slots = le32_to_cpu(hw_config->rx_slots);
 	config->ssp.tx_slots = le32_to_cpu(hw_config->tx_slots);
 
-	dev_dbg(sdev->dev, "tplg: config SSP%d fmt 0x%x mclk %d bclk %d fclk %d width (%d)%d slots %d mclk id %d quirks %d\n",
-		config->dai_index, config->format,
-		config->ssp.mclk_rate, config->ssp.bclk_rate,
-		config->ssp.fsync_rate, config->ssp.sample_valid_bits,
-		config->ssp.tdm_slot_width, config->ssp.tdm_slots,
-		config->ssp.mclk_id, config->ssp.quirks);
-
 	/* validate SSP fsync rate and channel count */
 	if (config->ssp.fsync_rate < 8000 || config->ssp.fsync_rate > 192000) {
 		dev_err(sdev->dev, "error: invalid fsync rate for SSP%d\n",
@@ -2713,7 +2782,7 @@ static int sof_link_dmic_load(struct snd_soc_component *scomp, int index,
 	struct sof_ipc_fw_ready *ready = &sdev->fw_ready;
 	struct sof_ipc_fw_version *v = &ready->version;
 	u32 size;
-	int ret, j;
+	int ret;
 
 	/*
 	 * config is only used for the common params in dmic_params structure
@@ -2769,33 +2838,6 @@ static int sof_link_dmic_load(struct snd_soc_component *scomp, int index,
 
 	/* set IPC header size */
 	ipc_config->hdr.size = size;
-
-	/* debug messages */
-	dev_dbg(sdev->dev, "tplg: config DMIC%d driver version %d\n",
-		ipc_config->dai_index, ipc_config->dmic.driver_ipc_version);
-	dev_dbg(sdev->dev, "pdmclk_min %d pdm_clkmax %d duty_min %hd\n",
-		ipc_config->dmic.pdmclk_min, ipc_config->dmic.pdmclk_max,
-		ipc_config->dmic.duty_min);
-	dev_dbg(sdev->dev, "duty_max %hd fifo_fs %d num_pdms active %d\n",
-		ipc_config->dmic.duty_max, ipc_config->dmic.fifo_fs,
-		ipc_config->dmic.num_pdm_active);
-	dev_dbg(sdev->dev, "fifo word length %hd\n",
-		ipc_config->dmic.fifo_bits);
-
-	for (j = 0; j < ipc_config->dmic.num_pdm_active; j++) {
-		dev_dbg(sdev->dev, "pdm %hd mic a %hd mic b %hd\n",
-			ipc_config->dmic.pdm[j].id,
-			ipc_config->dmic.pdm[j].enable_mic_a,
-			ipc_config->dmic.pdm[j].enable_mic_b);
-		dev_dbg(sdev->dev, "pdm %hd polarity a %hd polarity b %hd\n",
-			ipc_config->dmic.pdm[j].id,
-			ipc_config->dmic.pdm[j].polarity_mic_a,
-			ipc_config->dmic.pdm[j].polarity_mic_b);
-		dev_dbg(sdev->dev, "pdm %hd clk_edge %hd skew %hd\n",
-			ipc_config->dmic.pdm[j].id,
-			ipc_config->dmic.pdm[j].clk_edge,
-			ipc_config->dmic.pdm[j].skew);
-	}
 
 	if (SOF_ABI_VER(v->major, v->minor, v->micro) < SOF_ABI_VER(3, 0, 1)) {
 		/* this takes care of backwards compatible handling of fifo_bits_b */
@@ -3177,10 +3219,6 @@ static int sof_route_load(struct snd_soc_component *scomp, int index,
 	connect->hdr.size = sizeof(*connect);
 	connect->hdr.cmd = SOF_IPC_GLB_TPLG_MSG | SOF_IPC_TPLG_COMP_CONNECT;
 
-	dev_dbg(sdev->dev, "sink %s control %s source %s\n",
-		route->sink, route->control ? route->control : "none",
-		route->source);
-
 	/* source component */
 	source_swidget = snd_sof_find_swidget(sdev, (char *)route->source);
 	if (!source_swidget) {
@@ -3220,6 +3258,10 @@ static int sof_route_load(struct snd_soc_component *scomp, int index,
 		goto err;
 
 	connect->sink_id = sink_swidget->comp_id;
+
+	dev_dbg(sdev->dev, "tplg: sink '%s' id %d control '%s' source '%s' id %d\n",
+		route->sink, connect->sink_id, route->control ? route->control : "none",
+		route->source, connect->source_id);
 
 	/*
 	 * For virtual routes, both sink and source are not

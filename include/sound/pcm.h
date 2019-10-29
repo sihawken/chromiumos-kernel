@@ -1349,6 +1349,7 @@ static inline void snd_pcm_limit_isa_dma_size(int dma, size_t *max)
 #define PCM_RUNTIME_CHECK(sub) snd_BUG_ON(!(sub) || !(sub)->runtime)
 
 const char *snd_pcm_format_name(snd_pcm_format_t format);
+int snd_pcm_format_name_str(char *buf, __u32 formats);
 
 /**
  * snd_pcm_stream_str - Get a string naming the direction of a stream

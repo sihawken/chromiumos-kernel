@@ -10,6 +10,7 @@
 // Authors: Liam Girdwood <lrg@ti.com>
 //          Mark Brown <broonie@opensource.wolfsonmicro.com>
 
+#define DEBUG
 #include <linux/kernel.h>
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -470,6 +471,8 @@ static int soc_pcm_components_open(struct snd_pcm_substream *substream,
 		    !component->driver->ops->open)
 			continue;
 
+		dev_dbg(component->dev, "ASoC: component '%s' open()\n",
+			component->name);
 		ret = component->driver->ops->open(substream);
 		if (ret < 0) {
 			dev_err(component->dev,
@@ -536,6 +539,7 @@ static int soc_pcm_open(struct snd_pcm_substream *substream)
 
 	/* startup the audio subsystem */
 	if (cpu_dai->driver->ops->startup) {
+		dev_dbg(cpu_dai->dev, "ASoC: dai '%s' startup()\n", cpu_dai->name);
 		ret = cpu_dai->driver->ops->startup(substream, cpu_dai);
 		if (ret < 0) {
 			dev_err(cpu_dai->dev, "ASoC: can't open interface"
@@ -550,6 +554,8 @@ static int soc_pcm_open(struct snd_pcm_substream *substream)
 
 	for_each_rtd_codec_dai(rtd, i, codec_dai) {
 		if (codec_dai->driver->ops->startup) {
+			dev_dbg(codec_dai->dev, "ASoC: dai '%s' startup()\n",
+				codec_dai->name);
 			ret = codec_dai->driver->ops->startup(substream,
 							      codec_dai);
 			if (ret < 0) {
@@ -567,6 +573,7 @@ static int soc_pcm_open(struct snd_pcm_substream *substream)
 	}
 
 	if (rtd->dai_link->ops->startup) {
+		dev_dbg(rtd->dev, "ASoC: dai link '%s' startup()\n", rtd->dai_link->name);
 		ret = rtd->dai_link->ops->startup(substream);
 		if (ret < 0) {
 			pr_err("ASoC: %s startup failed: %d\n",
@@ -801,6 +808,7 @@ static int soc_pcm_prepare(struct snd_pcm_substream *substream)
 	mutex_lock_nested(&rtd->pcm_mutex, rtd->pcm_subclass);
 
 	if (rtd->dai_link->ops->prepare) {
+		dev_dbg(rtd->dev, "ASoC: dai link '%s' prepare()\n", rtd->dai_link->name);
 		ret = rtd->dai_link->ops->prepare(substream);
 		if (ret < 0) {
 			dev_err(rtd->card->dev, "ASoC: machine prepare error:"
@@ -816,6 +824,8 @@ static int soc_pcm_prepare(struct snd_pcm_substream *substream)
 		    !component->driver->ops->prepare)
 			continue;
 
+		dev_dbg(component->dev, "ASoC: component '%s' prepare()\n",
+			component->name);
 		ret = component->driver->ops->prepare(substream);
 		if (ret < 0) {
 			dev_err(component->dev,
@@ -826,6 +836,8 @@ static int soc_pcm_prepare(struct snd_pcm_substream *substream)
 
 	for_each_rtd_codec_dai(rtd, i, codec_dai) {
 		if (codec_dai->driver->ops->prepare) {
+			dev_dbg(codec_dai->dev, "ASoC: dai '%s' prepare()\n",
+				codec_dai->name);
 			ret = codec_dai->driver->ops->prepare(substream,
 							      codec_dai);
 			if (ret < 0) {
@@ -838,6 +850,7 @@ static int soc_pcm_prepare(struct snd_pcm_substream *substream)
 	}
 
 	if (cpu_dai->driver->ops->prepare) {
+		dev_dbg(cpu_dai->dev, "ASoC: dai '%s' prepare()\n", cpu_dai->name);
 		ret = cpu_dai->driver->ops->prepare(substream, cpu_dai);
 		if (ret < 0) {
 			dev_err(cpu_dai->dev,
@@ -886,6 +899,8 @@ int soc_dai_hw_params(struct snd_pcm_substream *substream,
 
 	/* perform any topology hw_params fixups before DAI  */
 	if (rtd->dai_link->be_hw_params_fixup) {
+		dev_dbg(rtd->dev, "ASoC: dai link '%s' be_hw_params_fixup()\n",
+			rtd->dai_link->name);
 		ret = rtd->dai_link->be_hw_params_fixup(rtd, params);
 		if (ret < 0) {
 			dev_err(rtd->dev,
@@ -896,6 +911,8 @@ int soc_dai_hw_params(struct snd_pcm_substream *substream,
 	}
 
 	if (dai->driver->ops->hw_params) {
+		dev_dbg(dai->dev, "ASoC: dai '%s' hw_params()\n",
+			dai->name);
 		ret = dai->driver->ops->hw_params(substream, params, dai);
 		if (ret < 0) {
 			dev_err(dai->dev, "ASoC: can't set %s hw params: %d\n",
@@ -947,6 +964,7 @@ static int soc_pcm_hw_params(struct snd_pcm_substream *substream,
 
 	mutex_lock_nested(&rtd->pcm_mutex, rtd->pcm_subclass);
 	if (rtd->dai_link->ops->hw_params) {
+		dev_dbg(rtd->dev, "ASoC: dai link '%s' hw_params()\n", rtd->dai_link->name);
 		ret = rtd->dai_link->ops->hw_params(substream, params);
 		if (ret < 0) {
 			dev_err(rtd->card->dev, "ASoC: machine hw_params"
@@ -1020,6 +1038,8 @@ static int soc_pcm_hw_params(struct snd_pcm_substream *substream,
 		    !component->driver->ops->hw_params)
 			continue;
 
+		dev_dbg(component->dev, "ASoC: component '%s' hw_params()\n",
+			component->name);
 		ret = component->driver->ops->hw_params(substream, params);
 		if (ret < 0) {
 			dev_err(component->dev,
@@ -1134,6 +1154,7 @@ static int soc_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
 
 	for_each_rtd_codec_dai(rtd, i, codec_dai) {
 		if (codec_dai->driver->ops->trigger) {
+			dev_dbg(codec_dai->dev, "ASoC: dai '%s' trigger()\n", codec_dai->name);
 			ret = codec_dai->driver->ops->trigger(substream,
 							      cmd, codec_dai);
 			if (ret < 0)
@@ -1148,18 +1169,21 @@ static int soc_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
 		    !component->driver->ops->trigger)
 			continue;
 
+		dev_dbg(component->dev, "ASoC: component '%s' trigger()\n", component->name);
 		ret = component->driver->ops->trigger(substream, cmd);
 		if (ret < 0)
 			return ret;
 	}
 
 	if (cpu_dai->driver->ops->trigger) {
+		dev_dbg(cpu_dai->dev, "ASoC: dai '%s' trigger()\n", cpu_dai->name);
 		ret = cpu_dai->driver->ops->trigger(substream, cmd, cpu_dai);
 		if (ret < 0)
 			return ret;
 	}
 
 	if (rtd->dai_link->ops->trigger) {
+		dev_dbg(rtd->dev, "ASoC: dai link '%s' trigger()\n", rtd->dai_link->name);
 		ret = rtd->dai_link->ops->trigger(substream, cmd);
 		if (ret < 0)
 			return ret;
@@ -1178,6 +1202,8 @@ static int soc_pcm_bespoke_trigger(struct snd_pcm_substream *substream,
 
 	for_each_rtd_codec_dai(rtd, i, codec_dai) {
 		if (codec_dai->driver->ops->bespoke_trigger) {
+			dev_dbg(codec_dai->dev, "ASoC: dai '%s' bespoke_trigger()\n",
+				codec_dai->name);
 			ret = codec_dai->driver->ops->bespoke_trigger(substream,
 								cmd, codec_dai);
 			if (ret < 0)
@@ -1186,6 +1212,7 @@ static int soc_pcm_bespoke_trigger(struct snd_pcm_substream *substream,
 	}
 
 	if (cpu_dai->driver->ops->bespoke_trigger) {
+		dev_dbg(cpu_dai->dev, "ASoC: dai '%s' bespoke_trigger()\n", cpu_dai->name);
 		ret = cpu_dai->driver->ops->bespoke_trigger(substream, cmd, cpu_dai);
 		if (ret < 0)
 			return ret;
@@ -1676,6 +1703,7 @@ int dpcm_be_dai_startup(struct snd_soc_pcm_runtime *fe, int stream)
 		}
 
 		be->dpcm[stream].state = SND_SOC_DPCM_STATE_OPEN;
+		dev_dbg(be->dev, "ASoC: open BE %s done\n", be->dai_link->name);
 		count++;
 	}
 
@@ -1977,6 +2005,7 @@ static int dpcm_fe_dai_startup(struct snd_pcm_substream *fe_substream)
 	struct snd_pcm_runtime *runtime = fe_substream->runtime;
 	int stream = fe_substream->stream, ret = 0;
 
+	dev_dbg(fe->dev, "ASoC: open FE %s\n", fe->dai_link->name);
 	dpcm_set_fe_update_state(fe, stream, SND_SOC_DPCM_UPDATE_FE);
 
 	ret = dpcm_be_dai_startup(fe, fe_substream->stream);
@@ -1984,8 +2013,6 @@ static int dpcm_fe_dai_startup(struct snd_pcm_substream *fe_substream)
 		dev_err(fe->dev,"ASoC: failed to start some BEs %d\n", ret);
 		goto be_err;
 	}
-
-	dev_dbg(fe->dev, "ASoC: open FE %s\n", fe->dai_link->name);
 
 	/* start the DAI frontend */
 	ret = soc_pcm_open(fe_substream);
@@ -2007,6 +2034,7 @@ static int dpcm_fe_dai_startup(struct snd_pcm_substream *fe_substream)
 	}
 
 	dpcm_set_fe_update_state(fe, stream, SND_SOC_DPCM_UPDATE_NO);
+	dev_dbg(fe->dev, "ASoC: open FE %s done\n", fe->dai_link->name);
 	return 0;
 
 unwind:
@@ -2170,6 +2198,8 @@ int dpcm_be_dai_hw_params(struct snd_soc_pcm_runtime *fe, int stream)
 
 		/* perform any hw_params fixups */
 		if (be->dai_link->be_hw_params_fixup) {
+			dev_dbg(be->dev, "ASoC: dai link '%s' be_hw_params_fixup()\n",
+				be->dai_link->name);
 			ret = be->dai_link->be_hw_params_fixup(be,
 					&dpcm->hw_params);
 			if (ret < 0) {
@@ -2204,6 +2234,7 @@ int dpcm_be_dai_hw_params(struct snd_soc_pcm_runtime *fe, int stream)
 		}
 
 		be->dpcm[stream].state = SND_SOC_DPCM_STATE_HW_PARAMS;
+		dev_dbg(be->dev, "ASoC: hw_params BE %s done\n", be->dai_link->name);
 	}
 	return 0;
 
@@ -2240,6 +2271,9 @@ static int dpcm_fe_dai_hw_params(struct snd_pcm_substream *substream,
 	int ret, stream = substream->stream;
 
 	mutex_lock_nested(&fe->card->mutex, SND_SOC_CARD_CLASS_RUNTIME);
+	dev_dbg(fe->dev, "ASoC: hw_params FE %s rate %d chan %x fmt %d\n",
+			fe->dai_link->name, params_rate(params),
+			params_channels(params), params_format(params));
 	dpcm_set_fe_update_state(fe, stream, SND_SOC_DPCM_UPDATE_FE);
 
 	memcpy(&fe->dpcm[substream->stream].hw_params, params,
@@ -2249,10 +2283,6 @@ static int dpcm_fe_dai_hw_params(struct snd_pcm_substream *substream,
 		dev_err(fe->dev,"ASoC: hw_params BE failed %d\n", ret);
 		goto out;
 	}
-
-	dev_dbg(fe->dev, "ASoC: hw_params FE %s rate %d chan %x fmt %d\n",
-			fe->dai_link->name, params_rate(params),
-			params_channels(params), params_format(params));
 
 	/* call hw_params on the frontend */
 	ret = soc_pcm_hw_params(substream, params);
@@ -2264,6 +2294,7 @@ static int dpcm_fe_dai_hw_params(struct snd_pcm_substream *substream,
 
 out:
 	dpcm_set_fe_update_state(fe, stream, SND_SOC_DPCM_UPDATE_NO);
+	dev_dbg(fe->dev, "ASoC: hw_params FE %s done\n", fe->dai_link->name);
 	mutex_unlock(&fe->card->mutex);
 	return ret;
 }
@@ -2280,6 +2311,8 @@ static int dpcm_do_trigger(struct snd_soc_dpcm *dpcm,
 	if (ret < 0)
 		dev_err(dpcm->be->dev,"ASoC: trigger BE failed %d\n", ret);
 
+	dev_dbg(dpcm->be->dev, "ASoC: trigger BE %s cmd %d done\n",
+			dpcm->be->dai_link->name, cmd);
 	return ret;
 }
 
@@ -2395,18 +2428,25 @@ static int dpcm_dai_trigger_fe_be(struct snd_pcm_substream *substream,
 			return ret;
 
 		ret = dpcm_be_dai_trigger(fe, substream->stream, cmd);
+
+		dev_dbg(fe->dev, "ASoC: pre trigger FE %s cmd %d done\n",
+			fe->dai_link->name, cmd);
+
 		return ret;
 	}
+
+	dev_dbg(fe->dev, "ASoC: post trigger FE %s cmd %d\n",
+		fe->dai_link->name, cmd);
 
 	/* call trigger on the frontend after the backend. */
 	ret = dpcm_be_dai_trigger(fe, substream->stream, cmd);
 	if (ret < 0)
 		return ret;
 
-	dev_dbg(fe->dev, "ASoC: post trigger FE %s cmd %d\n",
-		fe->dai_link->name, cmd);
-
 	ret = soc_pcm_trigger(substream, cmd);
+
+	dev_dbg(fe->dev, "ASoC: post trigger FE %s cmd %d done\n",
+		fe->dai_link->name, cmd);
 
 	return ret;
 }
@@ -2462,6 +2502,9 @@ static int dpcm_fe_dai_do_trigger(struct snd_pcm_substream *substream, int cmd)
 				fe->dai_link->name, cmd);
 
 		ret = soc_pcm_bespoke_trigger(substream, cmd);
+
+		dev_dbg(fe->dev, "ASoC: bespoke trigger FE %s cmd %d done\n", fe->dai_link->name,
+			cmd);
 		break;
 	default:
 		dev_err(fe->dev, "ASoC: invalid trigger cmd %d for %s\n", cmd,
@@ -2545,6 +2588,7 @@ int dpcm_be_dai_prepare(struct snd_soc_pcm_runtime *fe, int stream)
 		}
 
 		be->dpcm[stream].state = SND_SOC_DPCM_STATE_PREPARE;
+		dev_dbg(be->dev, "ASoC: prepare BE %s done\n", be->dai_link->name);
 	}
 	return ret;
 }
@@ -2586,6 +2630,7 @@ static int dpcm_fe_dai_prepare(struct snd_pcm_substream *substream)
 
 out:
 	dpcm_set_fe_update_state(fe, stream, SND_SOC_DPCM_UPDATE_NO);
+	dev_dbg(fe->dev, "ASoC: prepare FE %s done\n", fe->dai_link->name);
 	mutex_unlock(&fe->card->mutex);
 
 	return ret;
@@ -2606,6 +2651,7 @@ static int soc_pcm_ioctl(struct snd_pcm_substream *substream,
 			continue;
 
 		/* FIXME: use 1st ioctl */
+		dev_dbg(component->dev, "ASoC: component '%s' ioctl()\n", component->name);
 		return component->driver->ops->ioctl(substream, cmd, arg);
 	}
 
@@ -3240,6 +3286,8 @@ int soc_new_pcm(struct snd_soc_pcm_runtime *rtd, int num)
 		if (!component->driver->pcm_new)
 			continue;
 
+		dev_dbg(component->dev, "ASoC: component '%s' pcm_new()\n",
+			component->name);
 		ret = component->driver->pcm_new(rtd);
 		if (ret < 0) {
 			dev_err(component->dev,
