@@ -29,6 +29,7 @@
 #include <sound/core.h>
 #include <sound/minors.h>
 #include <sound/pcm.h>
+#include <sound/pcm_params.h>
 #include <sound/timer.h>
 #include <sound/control.h>
 #include <sound/info.h>
@@ -239,6 +240,19 @@ const char *snd_pcm_format_name(snd_pcm_format_t format)
 	return snd_pcm_format_names[(__force unsigned int)format];
 }
 EXPORT_SYMBOL_GPL(snd_pcm_format_name);
+
+int snd_pcm_format_name_str(char *buf, __u32 formats)
+{
+	int i, cnt = 0;
+
+	for (i = 0; i < 32; i++) {
+		if (MASK_BIT(i) & formats)
+			cnt += sprintf(buf + cnt, " %s", snd_pcm_format_name(i));
+	}
+
+	return cnt;
+}
+EXPORT_SYMBOL_GPL(snd_pcm_format_name_str);
 
 #ifdef CONFIG_SND_VERBOSE_PROCFS
 

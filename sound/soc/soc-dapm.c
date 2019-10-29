@@ -17,6 +17,7 @@
 //    o Delayed power down of audio subsystem to reduce pops between a quick
 //      device reopen.
 
+#define DEBUG
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/async.h>
@@ -144,6 +145,65 @@ static int dapm_down_seq[] = {
 	[snd_soc_dapm_regulator_supply] = 14,
 	[snd_soc_dapm_post] = 15,
 };
+
+struct dapm_widget_type_map {
+	enum snd_soc_dapm_type type;
+	const char *name;
+};
+
+static const struct dapm_widget_type_map widget_type_map[] = {
+	{snd_soc_dapm_input, "input"},
+	{snd_soc_dapm_output, "output"},
+	{snd_soc_dapm_mux, "mux"},
+	{snd_soc_dapm_demux, "demux"},
+	{snd_soc_dapm_mixer, "mixer"},
+	{snd_soc_dapm_mixer_named_ctl, "mixer_named_ctl"},
+	{snd_soc_dapm_pga, "pga"},
+	{snd_soc_dapm_out_drv, "out_drv"},
+	{snd_soc_dapm_adc, "adc"},
+	{snd_soc_dapm_dac, "dac"},
+	{snd_soc_dapm_micbias, "micbias"},
+	{snd_soc_dapm_mic, "mic"},
+	{snd_soc_dapm_hp, "hp"},
+	{snd_soc_dapm_spk, "spk"},
+	{snd_soc_dapm_line, "line"},
+	{snd_soc_dapm_switch, "switch"},
+	{snd_soc_dapm_vmid, "vmid"},
+	{snd_soc_dapm_pre, "pre"},
+	{snd_soc_dapm_post, "post"},
+	{snd_soc_dapm_supply, "supply"},
+	{snd_soc_dapm_pinctrl, "pinctrl"},
+	{snd_soc_dapm_regulator_supply, "regulator_supply"},
+	{snd_soc_dapm_clock_supply, "clock_supply"},
+	{snd_soc_dapm_aif_in, "aif_in"},
+	{snd_soc_dapm_aif_out, "aif_out"},
+	{snd_soc_dapm_siggen, "siggen"},
+	{snd_soc_dapm_sink, "sink"},
+	{snd_soc_dapm_dai_in, "dai_in"},
+	{snd_soc_dapm_dai_out, "dai_out"},
+	{snd_soc_dapm_dai_link, "dai_link"},
+	{snd_soc_dapm_kcontrol, "kcontrol"},
+	{snd_soc_dapm_buffer, "buffer"},
+	{snd_soc_dapm_scheduler, "scheduler"},
+	{snd_soc_dapm_effect, "effect"},
+	{snd_soc_dapm_src, "src"},
+	{snd_soc_dapm_asrc, "asrc"},
+	{snd_soc_dapm_encoder, "encoder"},
+	{snd_soc_dapm_decoder, "decoder"},
+};
+
+const char *snd_soc_dapm_get_widget_type(enum snd_soc_dapm_type type)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(widget_type_map); i++) {
+		if (type == widget_type_map[i].type)
+			return widget_type_map[i].name;
+	}
+
+	return NULL;
+}
+EXPORT_SYMBOL_GPL(snd_soc_dapm_get_widget_type);
 
 static void dapm_assert_locked(struct snd_soc_dapm_context *dapm)
 {
@@ -1603,6 +1663,8 @@ static void dapm_seq_run(struct snd_soc_card *card,
 		sort = dapm_down_seq;
 
 	list_for_each_entry_safe(w, n, list, power_list) {
+		dev_dbg(w->dapm->dev, "ASoC: powering %s %s widget '%s'\n", power_up ? "up" : "down",
+			snd_soc_dapm_get_widget_type(w->id), w->name);
 		ret = 0;
 
 		/* Do we need to apply any queued changes? */
@@ -2231,6 +2293,11 @@ static void soc_dapm_connect_path(struct snd_soc_dapm_path *path,
 	if (path->connect == connect)
 		return;
 
+	dev_dbg(path->source->dapm->dev, "ASoC: %s path %s '%s' -> %s '%s'\n",
+		connect ? "connecting" : "disconnecting", snd_soc_dapm_get_widget_type(path->source->id),
+		path->source->name, snd_soc_dapm_get_widget_type(path->sink->id),
+		path->sink->name);
+
 	path->connect = connect;
 	dapm_mark_dirty(path->source, reason);
 	dapm_mark_dirty(path->sink, reason);
@@ -2856,6 +2923,29 @@ static int snd_soc_dapm_add_path(struct snd_soc_dapm_context *dapm,
 
 	if (dapm->card->instantiated && path->connect)
 		dapm_path_invalidate(path);
+
+	switch (wsource->id) {
+	case snd_soc_dapm_aif_in:
+	case snd_soc_dapm_aif_out:
+	case snd_soc_dapm_dai_in:
+	case snd_soc_dapm_dai_out:
+		switch (wsink->id) {
+		case snd_soc_dapm_aif_in:
+		case snd_soc_dapm_aif_out:
+		case snd_soc_dapm_dai_in:
+		case snd_soc_dapm_dai_out:
+			dev_dbg(dapm->dev, "ASoC: adding path %s '%s' -> %s '%s'\n",
+				snd_soc_dapm_get_widget_type(wsource->id),
+				wsource->name, snd_soc_dapm_get_widget_type(wsink->id),
+				wsink->name);
+			break;
+		default:
+			break;
+		}
+		break;
+	default:
+		break;
+	}
 
 	return 0;
 err:
@@ -3697,6 +3787,27 @@ snd_soc_dapm_new_control_unlocked(struct snd_soc_dapm_context *dapm,
 		w->endpoints[dir] = -1;
 	}
 
+	switch (w->id) {
+	case snd_soc_dapm_aif_in:
+	case snd_soc_dapm_aif_out:
+	case snd_soc_dapm_dai_in:
+	case snd_soc_dapm_dai_out:
+		if (dapm->component)
+			dev_dbg(dapm->dev, "ASoC: adding widget %s '%s' to component '%s'\n",
+				snd_soc_dapm_get_widget_type(w->id), w->name,
+				dapm->component->name);
+		else if (dapm->card)
+			dev_dbg(dapm->dev, "ASoC: adding widget %s '%s' to card '%s'\n",
+				snd_soc_dapm_get_widget_type(w->id), w->name,
+				dapm->card->name);
+		else /* should not happen */
+			dev_dbg(dapm->dev, "ASoC: adding widget %s '%s'\n",
+				snd_soc_dapm_get_widget_type(w->id), w->name);
+		break;
+	default:
+		break;
+	}
+
 	/* machine layer sets up unconnected pins and insertions */
 	w->connected = 1;
 	return w;
@@ -4100,7 +4211,6 @@ snd_soc_dapm_new_dai(struct snd_soc_card *card, struct snd_soc_pcm_runtime *rtd,
 	} else {
 		w_param_text = NULL;
 	}
-	dev_dbg(card->dev, "ASoC: adding %s widget\n", link_name);
 
 	w = snd_soc_dapm_new_control_unlocked(&card->dapm, &template);
 	if (IS_ERR(w)) {
@@ -4137,12 +4247,12 @@ int snd_soc_dapm_new_dai_widgets(struct snd_soc_dapm_context *dapm,
 		template.name = dai->driver->playback.stream_name;
 		template.sname = dai->driver->playback.stream_name;
 
-		dev_dbg(dai->dev, "ASoC: adding %s widget\n",
-			template.name);
-
 		w = snd_soc_dapm_new_control_unlocked(dapm, &template);
 		if (IS_ERR(w))
 			return PTR_ERR(w);
+
+		dev_dbg(dai->dev, "ASoC: attach widget '%s' to dai '%s'\n",
+			w->name, dai->name);
 
 		w->priv = dai;
 		dai->playback_widget = w;
@@ -4153,12 +4263,12 @@ int snd_soc_dapm_new_dai_widgets(struct snd_soc_dapm_context *dapm,
 		template.name = dai->driver->capture.stream_name;
 		template.sname = dai->driver->capture.stream_name;
 
-		dev_dbg(dai->dev, "ASoC: adding %s widget\n",
-			template.name);
-
 		w = snd_soc_dapm_new_control_unlocked(dapm, &template);
 		if (IS_ERR(w))
 			return PTR_ERR(w);
+
+		dev_dbg(dai->dev, "ASoC: attach widget '%s' to dai '%s'\n",
+			w->name, dai->name);
 
 		w->priv = dai;
 		dai->capture_widget = w;
@@ -4173,6 +4283,8 @@ int snd_soc_dapm_link_dai_widgets(struct snd_soc_card *card)
 	struct snd_soc_dapm_widget *src, *sink;
 	struct snd_soc_dai *dai;
 
+	dev_dbg(card->dev, "ASoC: linking dai link widgets\n");
+
 	/* For each DAI widget... */
 	list_for_each_entry(dai_w, &card->widgets, list) {
 		switch (dai_w->id) {
@@ -4185,7 +4297,7 @@ int snd_soc_dapm_link_dai_widgets(struct snd_soc_card *card)
 
 		/* let users know there is no DAI to link */
 		if (!dai_w->priv) {
-			dev_dbg(card->dev, "dai widget %s has no DAI\n",
+			dev_dbg(card->dev, "ASoC: dai widget '%s' has no DAI\n",
 				dai_w->name);
 			continue;
 		}
@@ -4215,10 +4327,11 @@ int snd_soc_dapm_link_dai_widgets(struct snd_soc_card *card)
 				src = w;
 				sink = dai_w;
 			}
-			dev_dbg(dai->dev, "%s -> %s\n", src->name, sink->name);
 			snd_soc_dapm_add_path(w->dapm, src, sink, NULL, NULL);
 		}
 	}
+
+	dev_dbg(card->dev, "ASoC: linking dai link widgets done\n");
 
 	return 0;
 }
@@ -4231,6 +4344,8 @@ static void dapm_connect_dai_link_widgets(struct snd_soc_card *card,
 	struct snd_soc_dapm_widget *playback = NULL, *capture = NULL;
 	struct snd_soc_dapm_widget *codec, *playback_cpu, *capture_cpu;
 	int i;
+
+	dev_dbg(card->dev, "ASoC: connecting dai link widgets\n");
 
 	if (rtd->dai_link->params) {
 		playback_cpu = cpu_dai->capture_widget;
@@ -4264,7 +4379,7 @@ static void dapm_connect_dai_link_widgets(struct snd_soc_card *card,
 						      playback, NULL, NULL);
 			}
 
-			dev_dbg(rtd->dev, "connected DAI link %s:%s -> %s:%s\n",
+			dev_dbg(rtd->dev, "ASoC: connected DAI link '%s':'%s' -> '%s':'%s'\n",
 				cpu_dai->component->name, playback_cpu->name,
 				codec_dai->component->name, codec->name);
 
@@ -4294,7 +4409,7 @@ static void dapm_connect_dai_link_widgets(struct snd_soc_card *card,
 						      capture_cpu, NULL, NULL);
 			}
 
-			dev_dbg(rtd->dev, "connected DAI link %s:%s -> %s:%s\n",
+			dev_dbg(rtd->dev, "ASoC: connected DAI link '%s':'%s' -> '%s':'%s'\n",
 				codec_dai->component->name, codec->name,
 				cpu_dai->component->name, capture_cpu->name);
 
@@ -4302,6 +4417,8 @@ static void dapm_connect_dai_link_widgets(struct snd_soc_card *card,
 					      NULL, NULL);
 		}
 	}
+
+	dev_dbg(card->dev, "ASoC: connecting dai link widgets done\n");
 }
 
 static void soc_dapm_dai_stream_event(struct snd_soc_dai *dai, int stream,

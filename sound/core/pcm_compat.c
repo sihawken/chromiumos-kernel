@@ -661,6 +661,7 @@ static long snd_pcm_ioctl_compat(struct file *file, unsigned int cmd, unsigned l
 	substream = pcm_file->substream;
 	if (! substream)
 		return -ENOTTY;
+	dev_dbg(&substream->pstr->dev, "%s:", __func__);
 
 	/*
 	 * When PCM is used on 32bit mode, we need to disable

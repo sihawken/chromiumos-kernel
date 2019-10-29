@@ -20,6 +20,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/slab.h>
 #include <linux/sched/signal.h>
 #include <linux/time.h>
@@ -1733,6 +1734,13 @@ static int snd_pcm_lib_ioctl_channel_info(struct snd_pcm_substream *substream,
 		snd_BUG();
 		break;
 	}
+
+	dev_dbg(&substream->pstr->dev, "channel_info\n");
+	dev_dbg(&substream->pstr->dev, "  channel %u\n", info->channel);
+	dev_dbg(&substream->pstr->dev, "  offset %ld\n", info->offset);
+	dev_dbg(&substream->pstr->dev, "  first %u\n", info->first);
+	dev_dbg(&substream->pstr->dev, "  step %u\n", info->step);
+
 	return 0;
 }
 

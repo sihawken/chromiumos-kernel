@@ -19,6 +19,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/threads.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
@@ -922,6 +923,9 @@ static int snd_ctl_elem_write(struct snd_card *card, struct snd_ctl_file *file,
 	kctl = snd_ctl_find_id(card, &control->id);
 	if (kctl == NULL)
 		return -ENOENT;
+
+	dev_dbg(card->dev, "%s: name '%s' value [%ld:%ld]\n", __func__,
+		kctl->id.name, control->value.integer.value[0], control->value.integer.value[1]);
 
 	index_offset = snd_ctl_get_ioff(kctl, &control->id);
 	vd = &kctl->vd[index_offset];

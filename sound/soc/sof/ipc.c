@@ -11,6 +11,8 @@
 // by platform driver code.
 //
 
+#define DEBUG
+#define DEBUG_NO_IPC_TX_SUCCEEDED_MESSAGE
 #include <linux/mutex.h>
 #include <linux/types.h>
 
@@ -51,6 +53,113 @@ struct sof_ipc_ctrl_data_params {
 	u8 *src;
 	u8 *dst;
 };
+
+struct sof_ipc_cmd_map {
+	uint32_t cmd;
+	const char *name;
+};
+
+static const struct sof_ipc_cmd_map ipc_tplg_cmd_map[] = {
+	{SOF_IPC_TPLG_COMP_NEW, "TPLG_COMP_NEW"},
+	{SOF_IPC_TPLG_COMP_FREE, "TPLG_COMP_FREE"},
+	{SOF_IPC_TPLG_COMP_CONNECT, "TPLG_COMP_CONNECT"},
+	{SOF_IPC_TPLG_PIPE_NEW, "TPLG_PIPE_NEW"},
+	{SOF_IPC_TPLG_PIPE_FREE, "TPLG_PIPE_FREE"},
+	{SOF_IPC_TPLG_PIPE_CONNECT, "TPLG_PIPE_CONNECT"},
+	{SOF_IPC_TPLG_PIPE_COMPLETE, "TPLG_PIPE_COMPLETE"},
+	{SOF_IPC_TPLG_BUFFER_NEW, "TPLG_BUFFER_NEW"},
+	{SOF_IPC_TPLG_BUFFER_FREE, "TPLG_BUFFER_FREE"},
+};
+
+static const struct sof_ipc_cmd_map ipc_pm_cmd_map[] = {
+	{SOF_IPC_PM_CTX_SAVE, "PM_CTX_SAVE"},
+	{SOF_IPC_PM_CTX_RESTORE, "PM_CTX_RESTORE"},
+	{SOF_IPC_PM_CTX_SIZE, "PM_CTX_SIZE"},
+	{SOF_IPC_PM_CLK_SET, "PM_CLK_SET"},
+	{SOF_IPC_PM_CLK_GET, "PM_CLK_GET"},
+	{SOF_IPC_PM_CLK_REQ, "PM_CLK_REQ"},
+	{SOF_IPC_PM_CORE_ENABLE, "PM_CORE_ENABLE"},
+};
+
+static const struct sof_ipc_cmd_map ipc_comp_cmd_map[] = {
+	{SOF_IPC_COMP_SET_VALUE, "COMP_SET_VALUE"},
+	{SOF_IPC_COMP_GET_VALUE, "COMP_GET_VALUE"},
+	{SOF_IPC_COMP_SET_DATA, "COMP_SET_DATA"},
+	{SOF_IPC_COMP_GET_DATA, "COMP_GET_DATA"},
+	{SOF_IPC_COMP_NOTIFICATION, "COMP_NOTIFICATION"},
+};
+
+static const struct sof_ipc_cmd_map ipc_stream_cmd_map[] = {
+	{SOF_IPC_STREAM_PCM_PARAMS, "STREAM_PCM_PARAMS"},
+	{SOF_IPC_STREAM_PCM_PARAMS_REPLY, "STREAM_PCM_PARAMS_REPLY"},
+	{SOF_IPC_STREAM_PCM_FREE, "STREAM_PCM_FREE"},
+	{SOF_IPC_STREAM_TRIG_START, "STREAM_TRIG_START"},
+	{SOF_IPC_STREAM_TRIG_STOP, "STREAM_TRIG_STOP"},
+	{SOF_IPC_STREAM_TRIG_PAUSE, "STREAM_TRIG_PAUSE"},
+	{SOF_IPC_STREAM_TRIG_RELEASE, "STREAM_TRIG_RELEASE"},
+	{SOF_IPC_STREAM_TRIG_DRAIN, "STREAM_TRIG_DRAIN"},
+	{SOF_IPC_STREAM_TRIG_XRUN, "STREAM_TRIG_XRUN"},
+	{SOF_IPC_STREAM_POSITION, "STREAM_POSITION"},
+	{SOF_IPC_STREAM_VORBIS_PARAMS, "STREAM_VORBIS_PARAMS"},
+	{SOF_IPC_STREAM_VORBIS_FREE, "STREAM_VORBIS_FREE"},
+};
+
+static const struct sof_ipc_cmd_map ipc_dai_cmd_map[] = {
+	{SOF_IPC_DAI_CONFIG, "DAI_CONFIG"},
+	{SOF_IPC_DAI_LOOPBACK, "DAI_LOOPBACK"},
+};
+
+static const char *ipc_fw_ready_cmd = "FW_READY";
+
+const char *sof_get_ipc_cmd_name(uint32_t cmd)
+{
+	const struct sof_ipc_cmd_map *map;
+	int count = 0, i;
+
+	switch (cmd & SOF_GLB_TYPE_MASK) {
+	case SOF_IPC_GLB_REPLY:
+		break;
+	case SOF_IPC_GLB_COMPOUND:
+		break;
+	case SOF_IPC_GLB_TPLG_MSG:
+		map = ipc_tplg_cmd_map;
+		count = ARRAY_SIZE(ipc_tplg_cmd_map);
+		break;
+	case SOF_IPC_GLB_PM_MSG:
+		map = ipc_pm_cmd_map;
+		count = ARRAY_SIZE(ipc_pm_cmd_map);
+		break;
+	case SOF_IPC_GLB_COMP_MSG:
+		map = ipc_comp_cmd_map;
+		count = ARRAY_SIZE(ipc_comp_cmd_map);
+		break;
+	case SOF_IPC_GLB_STREAM_MSG:
+		map = ipc_stream_cmd_map;
+		count = ARRAY_SIZE(ipc_stream_cmd_map);
+		break;
+	case SOF_IPC_FW_READY:
+		return ipc_fw_ready_cmd; /* no command */
+	case SOF_IPC_GLB_DAI_MSG:
+		map = ipc_dai_cmd_map;
+		count = ARRAY_SIZE(ipc_dai_cmd_map);
+		break;
+	case SOF_IPC_GLB_TRACE_MSG:
+		break;
+	case SOF_IPC_GLB_GDB_DEBUG:
+		break;
+	case SOF_IPC_GLB_TEST_MSG:
+		break;
+	default:
+		break;
+	}
+
+	for (i = 0; i < count; i++) {
+		if ((cmd & SOF_CMD_TYPE_MASK) == map[i].cmd)
+			return map[i].name;
+	}
+
+	return NULL;
+}
 
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_DEBUG_VERBOSE_IPC)
 static void ipc_log_header(struct device *dev, u8 *text, u32 cmd)
@@ -197,9 +306,421 @@ static void ipc_log_header(struct device *dev, u8 *text, u32 cmd)
 static inline void ipc_log_header(struct device *dev, u8 *text, u32 cmd)
 {
 	if ((cmd & SOF_GLB_TYPE_MASK) != SOF_IPC_GLB_TRACE_MSG)
-		dev_dbg(dev, "%s: 0x%x\n", text, cmd);
+		dev_dbg(dev, "%s: 0x%x %s\n", text, cmd, sof_get_ipc_cmd_name(cmd));
 }
 #endif
+
+struct sof_comp_type_map {
+	enum sof_comp_type type;
+	const char *name;
+};
+
+static const struct sof_comp_type_map comp_type_map[] = {
+	{SOF_COMP_NONE, "NONE"},
+	{SOF_COMP_HOST, "HOST"},
+	{SOF_COMP_DAI, "DAI"},
+	{SOF_COMP_SG_HOST, "SG_HOST"},
+	{SOF_COMP_SG_DAI, "SG_DAI"},
+	{SOF_COMP_VOLUME, "VOLUME"},
+	{SOF_COMP_MIXER, "MIXER"},
+	{SOF_COMP_MUX, "MUX"},
+	{SOF_COMP_SRC, "SRC"},
+	{SOF_COMP_SPLITTER, "SPLITTER"},
+	{SOF_COMP_TONE, "TONE"},
+	{SOF_COMP_SWITCH, "SWITCH"},
+	{SOF_COMP_BUFFER, "BUFFER"},
+	{SOF_COMP_EQ_IIR, "EQ_IIR"},
+	{SOF_COMP_EQ_FIR, "EQ_FIR"},
+	{SOF_COMP_KEYWORD_DETECT, "KEYWORD_DETECT"},
+	{SOF_COMP_KPB, "KPB"},
+	{SOF_COMP_SELECTOR, "SELECTOR"},
+	{SOF_COMP_DEMUX, "DEMUX"},
+	{SOF_COMP_FILEREAD, "FILEREAD"},
+	{SOF_COMP_FILEWRITE, "FILEWRITE"},
+};
+
+const char *sof_get_comp_type_name(enum sof_comp_type type)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(comp_type_map); i++) {
+		if (type == comp_type_map[i].type)
+			return comp_type_map[i].name;
+	}
+
+	return NULL;
+}
+
+struct sof_ipc_frame_map {
+	enum sof_ipc_frame frame;
+	const char *name;
+};
+
+static const struct sof_ipc_frame_map ipc_frame_map[] = {
+	{SOF_IPC_FRAME_S16_LE, "S16_LE"},
+	{SOF_IPC_FRAME_S24_4LE, "S24_4LE"},
+	{SOF_IPC_FRAME_S32_LE, "S32_LE"},
+	{SOF_IPC_FRAME_FLOAT, "FLOAT"},
+};
+
+const char *sof_get_ipc_frame_name(enum sof_ipc_frame frame)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(ipc_frame_map); i++) {
+		if (frame == ipc_frame_map[i].frame)
+			return ipc_frame_map[i].name;
+	}
+
+	return NULL;
+}
+
+struct sof_ipc_stream_direction_map {
+	enum sof_ipc_stream_direction dir;
+	const char *name;
+};
+
+static const struct sof_ipc_stream_direction_map ipc_stream_direction_map[] = {
+	{SOF_IPC_STREAM_PLAYBACK, "PLAYBACK"},
+	{SOF_IPC_STREAM_CAPTURE, "CAPTURE"},
+};
+
+const char *sof_get_ipc_stream_direction_name(enum sof_ipc_stream_direction dir)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(ipc_stream_direction_map); i++) {
+		if (dir == ipc_stream_direction_map[i].dir)
+			return ipc_stream_direction_map[i].name;
+	}
+
+	return NULL;
+}
+
+struct sof_ipc_dai_type_map {
+	enum sof_ipc_dai_type type;
+	const char *name;
+};
+
+static const struct sof_ipc_dai_type_map ipc_dai_type_map[] = {
+	{SOF_DAI_INTEL_NONE, "NONE"},
+	{SOF_DAI_INTEL_SSP, "SSP"},
+	{SOF_DAI_INTEL_DMIC, "DMIC"},
+	{SOF_DAI_INTEL_HDA, "HDA"},
+	{SOF_DAI_INTEL_SOUNDWIRE, "SOUNDWIRE"},
+};
+
+const char *sof_get_ipc_dai_type_name(enum sof_ipc_dai_type type)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(ipc_dai_type_map); i++) {
+		if (type == ipc_dai_type_map[i].type)
+			return ipc_dai_type_map[i].name;
+	}
+
+	return NULL;
+}
+
+struct sof_volume_ramp_map {
+	enum sof_volume_ramp ramp;
+	const char *name;
+};
+
+static const struct sof_volume_ramp_map volume_ramp_map[] = {
+	{SOF_VOLUME_LINEAR, "LINEAR"},
+	{SOF_VOLUME_LOG, "LOG"},
+	{SOF_VOLUME_LINEAR_ZC, "LINEAR_ZC"},
+	{SOF_VOLUME_LOG_ZC, "LOG_ZC"},
+};
+
+const char *sof_get_volume_ramp_name(enum sof_volume_ramp ramp)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(volume_ramp_map); i++) {
+		if (ramp == volume_ramp_map[i].ramp)
+			return volume_ramp_map[i].name;
+	}
+
+	return NULL;
+}
+
+struct sof_rates_map {
+	u32 rate;
+	const char *name;
+};
+
+static const struct sof_rates_map rates_map[] = {
+	{SOF_RATE_8000, "8000"},
+	{SOF_RATE_11025, "11025"},
+	{SOF_RATE_12000, "12000"},
+	{SOF_RATE_16000, "16000"},
+	{SOF_RATE_22050, "22050"},
+	{SOF_RATE_24000, "24000"},
+	{SOF_RATE_32000, "32000"},
+	{SOF_RATE_44100, "44100"},
+	{SOF_RATE_48000, "48000"},
+	{SOF_RATE_64000, "64000"},
+	{SOF_RATE_88200, "88200"},
+	{SOF_RATE_96000, "96000"},
+	{SOF_RATE_176400, "176400"},
+	{SOF_RATE_192000, "192000"},
+};
+
+static int sof_dbg_rates(char *buf, size_t size, u32 rate)
+{
+	int i, count = 0;
+
+	for (i = 0; i < ARRAY_SIZE(rates_map); i++) {
+		if (rate & rates_map[i].rate)
+			count += snprintf(buf + count, size - count, " %s", rates_map[i].name);
+	}
+
+	return count;
+}
+
+struct sof_comp_process_type_map {
+	enum sof_ipc_process_type type;
+	const char *name;
+};
+
+static const struct sof_comp_process_type_map comp_process_type_map[] = {
+	{SOF_PROCESS_NONE, "NONE"},
+	{SOF_PROCESS_EQFIR, "EQFIR"},
+	{SOF_PROCESS_EQIIR, "EQIIR"},
+	{SOF_PROCESS_KEYWORD_DETECT, "KEYWORD_DETECT"},
+	{SOF_PROCESS_KPB, "KPB"},
+	{SOF_PROCESS_CHAN_SELECTOR, "CHAN_SELECTOR"},
+	{SOF_PROCESS_MUX, "MUX"},
+	{SOF_PROCESS_DEMUX, "DEMUX"},
+};
+
+const char *sof_get_comp_process_type_name(enum sof_ipc_process_type type)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(comp_process_type_map); i++) {
+		if (type == comp_process_type_map[i].type)
+			return comp_process_type_map[i].name;
+	}
+
+	return NULL;
+}
+
+struct sof_mem_caps_map {
+	u32 cap;
+	const char *name;
+};
+
+static const struct sof_mem_caps_map mem_caps_map[] = {
+	{SOF_MEM_CAPS_RAM, "RAM"},
+	{SOF_MEM_CAPS_ROM, "ROM"},
+	{SOF_MEM_CAPS_EXT, "EXT"},
+	{SOF_MEM_CAPS_LP, "LP"},
+	{SOF_MEM_CAPS_HP, "HP"},
+	{SOF_MEM_CAPS_DMA, "DMA"},
+	{SOF_MEM_CAPS_CACHE, "CACHE"},
+	{SOF_MEM_CAPS_EXEC, "EXEC"},
+};
+
+static int sof_dbg_mem_caps(char *buf, size_t size, u32 cap)
+{
+	int i, count = 0;
+
+	for (i = 0; i < ARRAY_SIZE(mem_caps_map); i++) {
+		if (cap & mem_caps_map[i].cap)
+			count += snprintf(buf + count, size - count, " %s", mem_caps_map[i].name);
+	}
+
+	return count;
+}
+
+static int sof_dbg_comp(char *buf, size_t size, struct sof_ipc_comp *comp)
+{
+	return snprintf(buf, size, " comp: id %u type %s pipe %u", comp->id, sof_get_comp_type_name(comp->type), comp->pipeline_id);
+}
+
+static int sof_dbg_comp_config(char *buf, size_t size, struct sof_ipc_comp_config *config)
+{
+	return snprintf(buf, size, " cfg: periods snk %u src %u fmt %u %s xrun %u",
+			config->periods_sink, config->periods_source, config->frame_fmt,
+			sof_get_ipc_frame_name(config->frame_fmt), config->xrun_action);
+}
+
+#define DEBUG_BUF_SIZE 256
+static void ipc_log_msg_data_tplg_msg(struct snd_sof_dev *sdev, u8 *text, uint32_t cmd, void *msg_data)
+{
+	struct sof_ipc_comp *comp;
+	struct sof_ipc_comp_host *comp_host;
+	struct sof_ipc_comp_dai *comp_dai;
+	struct sof_ipc_comp_volume *comp_volume;
+	struct sof_ipc_comp_mixer *comp_mixer;
+	struct sof_ipc_comp_mux *comp_mux;
+	struct sof_ipc_comp_src *comp_src;
+	struct sof_ipc_comp_tone *comp_tone;
+	struct sof_ipc_comp_process *comp_process;
+	struct sof_ipc_buffer *buffer;
+	char buf[DEBUG_BUF_SIZE];
+	int count = 0;
+
+	count = snprintf(buf, DEBUG_BUF_SIZE, "%s: 0x%x cmd: %s", text, cmd, sof_get_ipc_cmd_name(cmd));
+
+	switch (cmd & SOF_CMD_TYPE_MASK) {
+	case SOF_IPC_TPLG_COMP_NEW:
+		comp = (struct sof_ipc_comp *)msg_data;
+
+		switch (comp->type) {
+		case SOF_COMP_HOST:
+			comp_host = (struct sof_ipc_comp_host *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_host->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_host->config);
+			snprintf(buf + count, DEBUG_BUF_SIZE - count, " host: dir %u %s no_irq %u dmac_cfg %u",
+				 comp_host->direction, sof_get_ipc_stream_direction_name(comp_host->direction),
+				 comp_host->no_irq, comp_host->dmac_config);
+			break;
+		case SOF_COMP_DAI:
+			comp_dai = (struct sof_ipc_comp_dai *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_dai->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_dai->config);
+			snprintf(buf + count, DEBUG_BUF_SIZE - count, " dai: dir %u %s index %u type %u %s",
+				 comp_dai->direction, sof_get_ipc_stream_direction_name(comp_dai->direction),
+				 comp_dai->dai_index, comp_dai->type, sof_get_ipc_dai_type_name(comp_dai->type));
+			break;
+		case SOF_COMP_VOLUME:
+			comp_volume = (struct sof_ipc_comp_volume *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_volume->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_volume->config);
+			snprintf(buf + count, DEBUG_BUF_SIZE - count, " volume: channels %u min %u max %u ramp %u %s init ramp %u",
+				 comp_volume->channels, comp_volume->min_value, comp_volume->max_value,
+				 comp_volume->ramp, sof_get_volume_ramp_name(comp_volume->ramp),
+				 comp_volume->initial_ramp);
+			break;
+		case SOF_COMP_MIXER:
+			comp_mixer = (struct sof_ipc_comp_mixer *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_mixer->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_mixer->config);
+			break;
+		case SOF_COMP_MUX:
+			comp_mux = (struct sof_ipc_comp_mux *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_mux->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_mux->config);
+
+			if (comp_mux->comp.hdr.size > sizeof(struct sof_ipc_comp_mux)) {
+				/* It's a process */
+				comp_process = (struct sof_ipc_comp_process *)msg_data;
+				snprintf(buf + count, DEBUG_BUF_SIZE - count, " process: size %u type %u %s",
+					 comp_process->size, comp_process->type,
+					 sof_get_comp_process_type_name(comp_process->type));
+			}
+			break;
+		case SOF_COMP_SRC:
+			comp_src = (struct sof_ipc_comp_src *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_src->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_src->config);
+			count += snprintf(buf + count, DEBUG_BUF_SIZE - count, " src: rate src %u snk %u mask 0x%x",
+					  comp_src->source_rate, comp_src->sink_rate, comp_src->rate_mask);
+			sof_dbg_rates(buf + count, DEBUG_BUF_SIZE - count, comp_src->rate_mask);
+			break;
+		case SOF_COMP_TONE:
+			comp_tone = (struct sof_ipc_comp_tone *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_tone->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_tone->config);
+			snprintf(buf + count, DEBUG_BUF_SIZE - count, " tone: rate %u freq %u ampl %u freq mult %u ampl mult %u length %u period %u repeats %u ramp step %u",
+				 comp_tone->sample_rate, comp_tone->frequency, comp_tone->amplitude,
+				 comp_tone->freq_mult, comp_tone->ampl_mult, comp_tone->length,
+				 comp_tone->period, comp_tone->repeats, comp_tone->ramp_step);
+			break;
+		case SOF_COMP_EQ_IIR:
+		case SOF_COMP_EQ_FIR:
+		case SOF_COMP_KEYWORD_DETECT:
+		case SOF_COMP_KPB:
+		case SOF_COMP_SELECTOR:
+		/*case SOF_COMP_MUX:*/
+		case SOF_COMP_DEMUX:
+			comp_process = (struct sof_ipc_comp_process *)msg_data;
+
+			count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &comp_process->comp);
+			count += sof_dbg_comp_config(buf + count, DEBUG_BUF_SIZE - count, &comp_process->config);
+			snprintf(buf + count, DEBUG_BUF_SIZE - count, " process: size %u type %u %s",
+				 comp_process->size, comp_process->type, sof_get_comp_process_type_name(comp_process->type));
+			break;
+		default:
+			break;
+		}
+		break;
+	case SOF_IPC_TPLG_COMP_FREE:
+		break;
+	case SOF_IPC_TPLG_COMP_CONNECT:
+		break;
+	case SOF_IPC_TPLG_PIPE_NEW:
+		break;
+	case SOF_IPC_TPLG_PIPE_FREE:
+		break;
+	case SOF_IPC_TPLG_PIPE_CONNECT:
+		break;
+	case SOF_IPC_TPLG_PIPE_COMPLETE:
+		break;
+	case SOF_IPC_TPLG_BUFFER_NEW:
+		buffer = (struct sof_ipc_buffer *)msg_data;
+
+		count += sof_dbg_comp(buf + count, DEBUG_BUF_SIZE - count, &buffer->comp);
+		count += snprintf(buf + count, DEBUG_BUF_SIZE - count, " buffer: size %u caps 0x%x",
+				  buffer->size, buffer->caps);
+		sof_dbg_mem_caps(buf + count, DEBUG_BUF_SIZE - count, buffer->caps);
+		break;
+	case SOF_IPC_TPLG_BUFFER_FREE:
+		break;
+	default:
+		break;
+	}
+
+	dev_dbg(sdev->dev, "%s\n", buf);
+
+	return;
+}
+
+static void ipc_log_msg_data(struct snd_sof_dev *sdev, u8 *text, uint32_t cmd, void *msg_data)
+{
+	switch (cmd & SOF_GLB_TYPE_MASK) {
+	case SOF_IPC_GLB_REPLY:
+		break;
+	case SOF_IPC_GLB_COMPOUND:
+		break;
+	case SOF_IPC_GLB_TPLG_MSG:
+		ipc_log_msg_data_tplg_msg(sdev, text, cmd, msg_data);
+		break;
+	case SOF_IPC_GLB_PM_MSG:
+		//ipc_log_msg_data_pm_msg(sdev, text, cmd, msg_data);
+		break;
+	case SOF_IPC_GLB_COMP_MSG:
+		break;
+	case SOF_IPC_GLB_STREAM_MSG:
+		break;
+	case SOF_IPC_FW_READY:
+		break;
+	case SOF_IPC_GLB_DAI_MSG:
+		//ipc_log_msg_data_dai_msg(sdev, text, cmd, msg_data);
+		break;
+	case SOF_IPC_GLB_TRACE_MSG:
+		break;
+	case SOF_IPC_GLB_GDB_DEBUG:
+		break;
+	case SOF_IPC_GLB_TEST_MSG:
+		break;
+	default:
+		break;
+	}
+
+	return;
+}
 
 /* wait for IPC message reply */
 static int tx_wait_done(struct snd_sof_ipc *ipc, struct snd_sof_ipc_msg *msg,
@@ -228,8 +749,10 @@ static int tx_wait_done(struct snd_sof_ipc *ipc, struct snd_sof_ipc_msg *msg,
 		if (ret < 0)
 			dev_err(sdev->dev, "error: ipc error for 0x%x size %zu\n",
 				hdr->cmd, msg->reply_size);
+#ifndef DEBUG_NO_IPC_TX_SUCCEEDED_MESSAGE
 		else
 			ipc_log_header(sdev->dev, "ipc tx succeeded", hdr->cmd);
+#endif
 	}
 
 	return ret;
@@ -282,7 +805,7 @@ static int sof_ipc_tx_message_unlocked(struct snd_sof_ipc *ipc, u32 header,
 		return ret;
 	}
 
-	ipc_log_header(sdev->dev, "ipc tx", msg->header);
+	ipc_log_msg_data(sdev, "ipc tx", msg->header, msg_data);
 
 	/* now wait for completion */
 	if (!ret)
