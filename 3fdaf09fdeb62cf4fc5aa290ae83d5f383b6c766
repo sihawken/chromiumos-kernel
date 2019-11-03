@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "823557fe_7929f21a",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-03T18:52:30Z",
+      "side": 1,
+      "message": "Just curious: why are we interested in hmm pages? IIUC, hmm pages are not on lru.",
+      "range": {
+        "startLine": 1885,
+        "startChar": 43,
+        "endLine": 1885,
+        "endChar": 47
+      },
+      "revId": "3fdaf09fdeb62cf4fc5aa290ae83d5f383b6c766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
