@@ -2592,6 +2592,7 @@ err_obj:
 	i915_gem_object_put(obj);
 err:
 	DRM_DEBUG_DRIVER("Failed to allocate space for semaphores, disabling\n");
+	printk("failed to alloc space for semaphores\n");
 	i915.semaphores = 0;
 }
 

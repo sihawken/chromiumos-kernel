@@ -4043,6 +4043,7 @@ retry:
 		goto retry;
 
 	err = 0;
+	trace_printk("%s: handle 0x%x busy 0x%x\n", __func__, args->handle, args->busy);
 out:
 	rcu_read_unlock();
 	return err;
@@ -4064,6 +4065,8 @@ i915_gem_madvise_ioctl(struct drm_device *dev, void *data,
 	struct drm_i915_gem_object *obj;
 	int err;
 
+	trace_printk("%s: args->madv 0x%x\n", __func__, args->madv);
+	
 	switch (args->madv) {
 	case I915_MADV_DONTNEED:
 	case I915_MADV_WILLNEED:
@@ -4630,8 +4633,10 @@ bool intel_sanitize_semaphores(struct drm_i915_private *dev_priv, int value)
 		return false;
 
 	/* TODO: make semaphores and Execlists play nicely together */
-	if (i915.enable_execlists)
+	if (i915.enable_execlists) {
+		printk("disabling semaphores because execlists\n");
 		return false;
+	}
 
 	if (value >= 0)
 		return value;

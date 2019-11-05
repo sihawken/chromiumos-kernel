@@ -1486,6 +1486,8 @@ eb_select_engine(struct drm_i915_private *dev_priv,
 	if (user_ring_id == I915_EXEC_BSD && HAS_BSD2(dev_priv)) {
 		unsigned int bsd_idx = args->flags & I915_EXEC_BSD_MASK;
 
+		trace_printk("%s: BSD && HAS_BSD2\n", __func__);
+		
 		if (bsd_idx == I915_EXEC_BSD_DEFAULT) {
 			bsd_idx = gen8_dispatch_bsd_engine(dev_priv, file);
 		} else if (bsd_idx >= I915_EXEC_BSD_RING1 &&
@@ -1501,6 +1503,8 @@ eb_select_engine(struct drm_i915_private *dev_priv,
 		engine = dev_priv->engine[_VCS(bsd_idx)];
 	} else {
 		engine = dev_priv->engine[user_ring_map[user_ring_id]];
+		trace_printk("%s: flags 0x%lx BSD && !HAS_BSD2 engine = %d\n", __func__,
+			     args->flags, user_ring_map[user_ring_id]);
 	}
 
 	if (!engine) {
@@ -1649,6 +1653,7 @@ i915_gem_do_execbuffer(struct drm_device *dev,
 	int out_fence_fd = -1;
 	int ret;
 
+	trace_printk("%s: args->flags 0x%x\n", __func__, args->flags);
 	if (!i915_gem_check_execbuffer(args))
 		return -EINVAL;
 
@@ -1773,7 +1778,7 @@ i915_gem_do_execbuffer(struct drm_device *dev,
 
 	if (eb.engine->needs_cmd_parser && eb.batch_len) {
 		struct i915_vma *vma;
-
+		trace_printk("%s: doing eb_parse\n", __func__);
 		vma = eb_parse(&eb, drm_is_current_master(file));
 		if (IS_ERR(vma)) {
 			ret = PTR_ERR(vma);
@@ -1863,6 +1868,7 @@ i915_gem_do_execbuffer(struct drm_device *dev,
 
 	ret = execbuf_submit(&eb);
 err_request:
+	trace_printk("%s: doing __i915_add_request\n", __func__);
 	__i915_add_request(eb.request, ret == 0);
 	add_to_client(eb.request, file);
 
