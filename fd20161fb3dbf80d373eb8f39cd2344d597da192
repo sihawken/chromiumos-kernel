@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "483038d8_aac108f9",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "Formatting. I would sugegst to run your patch through checkpatch.",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1bec02_e39eae68",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "Would DIV_ROUND_UP make sense here ?",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708b18b7_1e46821b",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "Upstream might possibly prefer reverse christmas tree order for variable declarations.",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a6672c_b3a7ef40",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "Formatting",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ffaaa8_3f331793",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "Up to here might as well use a constant instead of length.",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a6026f5_42ef649f",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "... because length (\u003d\u003d2) is overwritten here.",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cb9f1a_4acb2944",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "Not sure if this label still makes sense. We\u0027ll see what upstream has to say.",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89bea2d_f263029d",
+        "filename": "fs/squashfs/zstd_wrapper.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T02:29:07Z",
+      "side": 1,
+      "message": "Oops.",
+      "revId": "fd20161fb3dbf80d373eb8f39cd2344d597da192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
