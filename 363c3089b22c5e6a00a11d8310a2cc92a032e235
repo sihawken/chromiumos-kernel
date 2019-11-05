@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb965518_46a3464b",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-11-05T05:53:17Z",
+      "side": 1,
+      "message": "Interesting, I\u0027m somehow not getting this warning here but did get it before in other places, such as in the decompressor files where I\u0027m adding variable declarations in the loops. I added a blank line in any case.",
+      "parentUuid": "eea89f19_22139ab3",
+      "revId": "363c3089b22c5e6a00a11d8310a2cc92a032e235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c6de5d1_fec9fae7",
         "filename": "fs/squashfs/lzo_wrapper.c",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "363c3089b22c5e6a00a11d8310a2cc92a032e235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa5d1fb_017b06e0",
+        "filename": "fs/squashfs/lzo_wrapper.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002750
+      },
+      "writtenOn": "2019-11-05T05:53:17Z",
+      "side": 1,
+      "message": "It doesn\u0027t appear to, from what I can see at least. I\u0027m invoking it with git show HEAD | ./scripts/checkpatch.pl FYI. I\u0027m somehow getting \u0027bad magic number in \u0027httplib2\u0027: b\u0027\\x03\\xf3\\r\\n\u0027\u0027 when the repo hooks are invoked so I had to invoke checkpatch manually. I removed the space here and in the other files FYI.",
+      "parentUuid": "9c6de5d1_fec9fae7",
+      "revId": "363c3089b22c5e6a00a11d8310a2cc92a032e235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
