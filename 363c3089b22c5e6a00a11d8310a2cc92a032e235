@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eea89f19_22139ab3",
+        "filename": "fs/squashfs/block.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T05:32:14Z",
+      "side": 1,
+      "message": "This should get you a checkpatch warning (empty line between declarations and code).",
+      "revId": "363c3089b22c5e6a00a11d8310a2cc92a032e235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c6de5d1_fec9fae7",
+        "filename": "fs/squashfs/lzo_wrapper.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-05T05:32:14Z",
+      "side": 1,
+      "message": "doesn\u0027t checkpatch complain about that space after the typecast ?",
+      "revId": "363c3089b22c5e6a00a11d8310a2cc92a032e235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
