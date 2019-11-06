@@ -27,6 +27,7 @@
 
 #define POLL_TIMEOUT        1000
 #define STARTUP_TIME        1
+#define DVFS_DEBUG
 
 struct dvfsrc_opp {
 	u32 vcore_opp;
@@ -74,6 +75,7 @@ static void dvfsrc_write(struct mtk_dvfsrc *dvfs, u32 offset, u32 val)
 	writel(val, dvfs->regs + dvfs->dvd->regs[offset]);
 }
 
+#ifndef DVFS_DEBUG
 enum dvfsrc_regs {
 	DVFSRC_SW_REQ,
 	DVFSRC_SW_REQ2,
@@ -89,6 +91,59 @@ static const int mt8183_regs[] = {
 	[DVFSRC_SW_BW] =	0x160,
 	[DVFSRC_LAST] =		0x308,
 };
+#else
+enum dvfsrc_regs {
+	DVFSRC_BASIC_CONTROL,
+	DVFSRC_SW_REQ,
+	DVFSRC_SW_REQ2,
+	DVFSRC_EMI_REQUEST,
+	DVFSRC_EMI_REQUEST2,
+	DVFSRC_EMI_REQUEST3,
+	DVFSRC_EMI_QOS0,
+	DVFSRC_EMI_QOS1,
+	DVFSRC_EMI_QOS2,
+	DVFSRC_EMI_MD2SPM0,
+	DVFSRC_EMI_MD2SPM1,
+	DVFSRC_VCORE_REQUEST,
+	DVFSRC_VCORE_REQUEST2,
+	DVFSRC_VCORE_MD2SPM0,
+	DVFSRC_INT,
+	DVFSRC_INT_EN,
+	DVFSRC_INT_CLR,
+	DVFSRC_TIMEOUT_NEXTREQ,
+	DVFSRC_LEVEL,
+	DVFSRC_SW_BW,
+	DVFSRC_QOS_EN,
+	DVFSRC_FORCE,
+	DVFSRC_LAST,
+};
+
+static int mt8183_regs[] = {
+	[DVFSRC_BASIC_CONTROL] =	0x0,
+	[DVFSRC_SW_REQ] =		0x4,
+	[DVFSRC_SW_REQ2] =		0x8,
+	[DVFSRC_EMI_REQUEST] =		0xC,
+	[DVFSRC_EMI_REQUEST2] =		0x10,
+	[DVFSRC_EMI_REQUEST3] =		0x14,
+	[DVFSRC_EMI_QOS0] =		0x24,
+	[DVFSRC_EMI_QOS1] =		0x28,
+	[DVFSRC_EMI_QOS2] =		0x2C,
+	[DVFSRC_EMI_MD2SPM0] =		0x30,
+	[DVFSRC_EMI_MD2SPM1] =		0x34,
+	[DVFSRC_VCORE_REQUEST] =	0x48,
+	[DVFSRC_VCORE_REQUEST2] =	0x4C,
+	[DVFSRC_VCORE_MD2SPM0] =	0x68,
+	[DVFSRC_INT] =			0x98,
+	[DVFSRC_INT_EN] =		0x9C,
+	[DVFSRC_INT_CLR] =		0xA0,
+	[DVFSRC_TIMEOUT_NEXTREQ] =	0xD8,
+	[DVFSRC_LEVEL] =		0xDC,
+	[DVFSRC_SW_BW] =		0x160,
+	[DVFSRC_QOS_EN] =		0x180,
+	[DVFSRC_FORCE] =		0x300,
+	[DVFSRC_LAST] =		0x308,
+};
+#endif
 
 static const struct dvfsrc_opp *get_current_opp(struct mtk_dvfsrc *dvfsrc)
 {
@@ -171,11 +226,104 @@ static void mt8183_set_vcore_level(struct mtk_dvfsrc *dvfsrc, u32 level)
 	dvfsrc_write(dvfsrc, DVFSRC_SW_REQ2, level << 2);
 }
 
+#ifdef DVFS_DEBUG
+static void get_dvfsrc_reg(struct mtk_dvfsrc *dvfsrc, char *p)
+{
+	char *buff_end = p + PAGE_SIZE;
+	int level;
+	const struct dvfsrc_opp *opp;
+
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_SW_REQ2",
+			dvfsrc_read(dvfsrc, DVFSRC_SW_REQ2));
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_FORCE",
+			dvfsrc_read(dvfsrc, DVFSRC_FORCE));
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_VCORE_REQUEST",
+			dvfsrc_read(dvfsrc, DVFSRC_VCORE_REQUEST));
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_VCORE_REQUEST2",
+			dvfsrc_read(dvfsrc, DVFSRC_VCORE_REQUEST2));
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_EMI_REQUEST",
+			dvfsrc_read(dvfsrc, DVFSRC_EMI_REQUEST));
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_EMI_REQUEST2",
+			dvfsrc_read(dvfsrc, DVFSRC_EMI_REQUEST2));
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_EMI_REQUEST3",
+			dvfsrc_read(dvfsrc, DVFSRC_EMI_REQUEST3));
+	p += snprintf(p, buff_end - p, "%-24s: %3d (100MB/s)\n",
+			"DVFSRC_EMI_QOS0 THRES",
+			dvfsrc_read(dvfsrc, DVFSRC_EMI_QOS0));
+	p += snprintf(p, buff_end - p, "%-24s: %3d (100MB/s)\n",
+			"DVFSRC_EMI_QOS1 THRES",
+			dvfsrc_read(dvfsrc, DVFSRC_EMI_QOS1));
+	p += snprintf(p, buff_end - p, "%-24s: %3d (100MB/s)\n",
+			"DVFSRC_SW_BW (Test)",
+			dvfsrc_read(dvfsrc, DVFSRC_SW_BW));
+	level = dvfsrc->dvd->get_current_level(dvfsrc);
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_LEVEL",
+			dvfsrc_read(dvfsrc, DVFSRC_LEVEL));
+	p += snprintf(p, buff_end - p, "%-24s: 0x%x\n",
+			"DVFSRC_SW_REQ",
+			dvfsrc_read(dvfsrc, DVFSRC_SW_REQ));
+	p += snprintf(p, buff_end - p, "get_current_level: %d,\t", level);
+	opp = &dvfsrc->dvd->opps[dvfsrc->dram_type][level];
+	p += snprintf(p, buff_end - p, "vcore_opp: %d, dram_opp: %d\n",
+		      opp->vcore_opp, opp->dram_opp);
+}
+
+static ssize_t dvfsrc_opp_show(struct device *dev,
+			       struct device_attribute *attr,
+			       char *buf)
+{
+	struct mtk_dvfsrc *dvfsrc = dev_get_drvdata(dev);
+	char *p = buf;
+
+	if (!dvfsrc)
+		return sprintf(buf, "Failed to access dvfsrc\n");
+
+	get_dvfsrc_reg(dvfsrc, p);
+
+	return p - buf;
+}
+
+static ssize_t dvfsrc_opp_store(struct device *dev,
+				struct device_attribute *attr,
+				const char *buf, size_t count)
+{
+	unsigned int level;
+	int err;
+
+	err = kstrtou32(buf, 10, &level);
+	if (err < 0) {
+		dev_err(dev, "Error reading user input %s %d\n", buf, err);
+		return err;
+	}
+
+	if (level > 3) {
+		dev_err(dev, "Inpute outside of valid range %d\n", level);
+		return -EINVAL;
+	}
+
+	mtk_dvfsrc_send_request(dev, MTK_DVFSRC_CMD_OPP_REQUEST, level);
+	return count;
+}
+
+static DEVICE_ATTR(dvfsrc_opp, S_IWUSR | S_IRUGO | S_IROTH, dvfsrc_opp_show,
+		   dvfsrc_opp_store);
+#endif
+
 void mtk_dvfsrc_send_request(const struct device *dev, u32 cmd, u64 data)
 {
 	int ret, state;
 	struct mtk_dvfsrc *dvfsrc = dev_get_drvdata(dev);
-
+#ifdef DVFS_DEBUG
+	char buf[1024];
+#endif
 	dev_dbg(dvfsrc->dev, "cmd: %d, data: %llu\n", cmd, data);
 
 	mutex_lock(&dvfsrc->lock);
@@ -214,7 +362,12 @@ void mtk_dvfsrc_send_request(const struct device *dev, u32 cmd, u64 data)
 	}
 
 	dvfsrc->dvd->wait_for_opp_level(dvfsrc, data);
-
+#ifdef DVFS_DEBUG
+	dev_err(dvfsrc->dev, "cmd: %d, data: %llu\n", cmd, data);
+	memset(buf, '\0', sizeof(buf));
+	get_dvfsrc_reg(dvfsrc, buf);
+	dev_err(dvfsrc->dev, "%s\n", buf);
+#endif
 out:
 	mutex_unlock(&dvfsrc->lock);
 }
@@ -328,7 +481,11 @@ static int mtk_dvfsrc_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, dvfsrc);
 	pstate_notifier_register(dvfsrc);
-
+#ifdef DVFS_DEBUG
+	ret = device_create_file(dvfsrc->dev, &dev_attr_dvfsrc_opp);
+	if (ret < 0)
+		return ret;
+#endif
 	return devm_of_platform_populate(&pdev->dev);
 }
 
