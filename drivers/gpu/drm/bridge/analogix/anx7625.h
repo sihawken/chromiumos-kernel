@@ -349,15 +349,17 @@ struct s_edid_data {
 struct anx7625_device_node {
 	struct device_node *mipi_dsi_host_node;
 	struct device_node *mipi_dpi_host_node;
-	struct device_node *panel_node;
+	struct device_node *extcon_node;
+	struct device_node *internal_panel_node;
+	struct device_node *edp_node;
 };
 
 struct anx7625_platform_data {
 	struct gpio_desc *gpio_p_on;
 	struct gpio_desc *gpio_reset;
+	struct gpio_desc *gpio_intr_hpd;
 	struct drm_panel *panel;
-	int intp_irq;
-	u32 panel_flags;
+	int hpd_irq;
 	u32 low_power_mode;
 	u32 dsi_supported;
 	u32 internal_panel;

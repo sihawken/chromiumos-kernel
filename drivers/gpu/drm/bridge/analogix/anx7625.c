@@ -790,7 +790,7 @@ static int edid_read(struct anx7625_data *ctx,
 						     AP_AUX_BUFF_START,
 						     MAX_DPCD_BUFFER_SIZE,
 						     pblock_buf);
-			if (!ret)
+			if (ret >= 0)
 				break;
 		}
 	}
@@ -840,7 +840,7 @@ static int segments_edid_read(struct anx7625_data *ctx,
 			ret = anx7625_reg_block_read(ctx, ctx->i2c.rx_p0_client,
 						     AP_AUX_BUFF_START,
 						     MAX_DPCD_BUFFER_SIZE, buf);
-			if (!ret)
+			if (ret >= 0)
 				break;
 		}
 	}
@@ -1119,28 +1119,43 @@ static int anx7625_extcon_notifier_init(struct anx7625_data *ctx)
 	return 0;
 }
 
-static void anx7625_init_gpio(struct anx7625_data *platform)
+static int anx7625_init_gpio(struct anx7625_data *platform)
 {
 	struct device *dev = &platform->client->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "anx7625 init gpio\n");
 
-	/* gpio for chip power enable */
-	platform->pdata.gpio_p_on =
-		devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW);
-	/* gpio for chip reset */
-	platform->pdata.gpio_reset =
-		devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-
-	if (platform->pdata.gpio_p_on && platform->pdata.gpio_reset) {
-		platform->pdata.low_power_mode = 1;
+	if (platform->pdata.low_power_mode) {
+		/* gpio for chip power down */
+		platform->pdata.gpio_p_on =
+			devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
+		if (IS_ERR(platform->pdata.gpio_p_on)) {
+			DRM_DEV_ERROR(dev, "failed to request pon gpio\n");
+			goto out;
+		}
+		/* gpio for chip reset */
+		platform->pdata.gpio_reset =
+			devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+		if (IS_ERR(platform->pdata.gpio_reset)) {
+			DRM_DEV_ERROR(dev, "failed to request reset gpio\n");
+			goto out;
+		}
 		DRM_DEV_DEBUG_DRIVER(dev, "low power mode, pon %d, reset %d.\n",
 				     desc_to_gpio(platform->pdata.gpio_p_on),
 				     desc_to_gpio(platform->pdata.gpio_reset));
-	} else {
-		platform->pdata.low_power_mode = 0;
-		DRM_DEV_DEBUG_DRIVER(dev, "not low power mode.\n");
 	}
+
+	platform->pdata.gpio_intr_hpd =
+		devm_gpiod_get_optional(dev, "hpd", GPIOD_IN);
+
+	DRM_DEV_DEBUG_DRIVER(dev, "hpd gpio %d.\n",
+			     (!platform->pdata.gpio_intr_hpd) ? 0 :
+			     desc_to_gpio(platform->pdata.gpio_intr_hpd));
+
+	return 0;
+out:
+
+	return -ENOENT;
 }
 
 static void anx7625_stop_dp_work(struct anx7625_data *ctx)
@@ -1337,62 +1352,66 @@ static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
 static int anx7625_parse_dt(struct device *dev,
 			    struct anx7625_platform_data *pdata)
 {
+	int ret;
 	struct device_node *np = dev->of_node;
+	struct device_node *mipi_host_node;
 	struct device_node *panel_node, *out_ep;
 
-	of_property_read_u32(dev->of_node, "panel_flags",
-			     &pdata->panel_flags);
-	DRM_DEV_DEBUG_DRIVER(dev, "panel_flags : %d\n", pdata->panel_flags);
-
-	if (pdata->panel_flags == 1)
-		pdata->internal_panel = 1;
-	else if (pdata->panel_flags == 2)
-		pdata->extcon_supported = 1;
-	DRM_DEV_DEBUG_DRIVER(dev, "%s support extcon, %s internal panel\n",
-			     pdata->extcon_supported ? "" : "not",
-			     pdata->internal_panel ? "has" : "no");
+	ret = of_property_read_u32(dev->of_node, "low-power-mode",
+				   &pdata->low_power_mode);
+	if (ret)
+		pdata->low_power_mode = 1; /* default low power mode */
 
 	pdata->node.mipi_dsi_host_node = of_graph_get_remote_node(np, 0, 0);
 	if (pdata->node.mipi_dsi_host_node) {
 		of_node_put(pdata->node.mipi_dsi_host_node);
 		pdata->dsi_supported = 1;
-		DRM_DEV_DEBUG_DRIVER(dev, "found dsi host node.\n");
+		mipi_host_node = pdata->node.mipi_dsi_host_node;
 	} else {
 		pdata->node.mipi_dpi_host_node =
 			of_graph_get_remote_node(np, 1, 0);
-
-		if (pdata->node.mipi_dpi_host_node) {
+		if (!pdata->node.mipi_dpi_host_node)
+			DRM_ERROR("cannot resolve any MIPI host node.\n");
+		else
 			of_node_put(pdata->node.mipi_dpi_host_node);
-			DRM_DEV_DEBUG_DRIVER(dev, "found dpi host node.\n");
-		}
+
+		mipi_host_node = pdata->node.mipi_dpi_host_node;
 	}
 
-	DRM_DEV_DEBUG_DRIVER(dev, "dsi_supported : %d\n", pdata->dsi_supported);
+	DRM_DEV_DEBUG_DRIVER(dev, "low_power_mode : %d, dsi_supported : %d\n",
+			     pdata->low_power_mode, pdata->dsi_supported);
+	DRM_DEV_DEBUG_DRIVER(dev, "mipi host node %s exist\n",
+			     (!mipi_host_node) ? "not" : "has");
 
-	pdata->node.panel_node = of_graph_get_port_by_id(np, 2);
-	if (pdata->node.panel_node) {
-		of_node_put(pdata->node.panel_node);
-		out_ep = of_get_child_by_name(pdata->node.panel_node,
+	pdata->node.extcon_node = of_graph_get_port_by_id(np, 2);
+	pdata->node.internal_panel_node = of_graph_get_port_by_id(np, 3);
+	pdata->node.edp_node = of_graph_get_port_by_id(np, 4);
+	if (pdata->node.extcon_node)
+		pdata->extcon_supported = 1;
+
+	if (pdata->node.internal_panel_node) {
+		pdata->internal_panel = 1;
+		of_node_put(pdata->node.internal_panel_node);
+		out_ep = of_get_child_by_name(pdata->node.internal_panel_node,
 					      "endpoint");
-		if (!out_ep) {
+		if (out_ep) {
+			panel_node = of_graph_get_remote_port_parent(out_ep);
+			of_node_put(out_ep);
+
+			pdata->panel = of_drm_find_panel(panel_node);
+			DRM_DEV_DEBUG_DRIVER(dev, "get panel node.\n");
+			of_node_put(panel_node);
+			if (IS_ERR_OR_NULL(pdata->panel))
+				return -EPROBE_DEFER;
+		} else {
 			DRM_DEV_DEBUG_DRIVER(dev, "cannot get endpoint.\n");
 			return -EPROBE_DEFER;
 		}
-
-		panel_node = of_graph_get_remote_port_parent(out_ep);
-		of_node_put(out_ep);
-
-		pdata->panel = of_drm_find_panel(panel_node);
-		DRM_DEV_DEBUG_DRIVER(dev, "get panel node.\n");
-		of_node_put(panel_node);
-		if (IS_ERR_OR_NULL(pdata->panel))
-			return -EPROBE_DEFER;
-	} else {
-		if (pdata->internal_panel) {
-			DRM_ERROR("failed to get internal panel.\n");
-			return -EPROBE_DEFER;
-		}
 	}
+
+	DRM_DEV_DEBUG_DRIVER(dev, "%s support extcon, %s internal panel\n",
+			     pdata->extcon_supported ? "" : "not",
+			     pdata->internal_panel ? "has" : "no");
 
 	return 0;
 }
@@ -1902,22 +1921,19 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		goto free_platform;
 	}
 
-	anx7625_init_gpio(platform);
-
 	/* to access global platform data */
 	platform->client = client;
 	i2c_set_clientdata(client, platform);
 
 	if (platform->pdata.extcon_supported) {
 		/* get extcon device from DTS */
-		ret = -EINVAL;
 		platform->extcon = extcon_get_edev_by_phandle(dev, 0);
-		if (PTR_ERR(platform->extcon) == -EPROBE_DEFER)
-			goto free_platform;
 
 		if (IS_ERR(platform->extcon)) {
-			DRM_DEV_ERROR(dev,
-				      "can not get extcon device!");
+			ret = PTR_ERR(platform->extcon);
+			if (ret != -EPROBE_DEFER)
+				DRM_DEV_ERROR(dev,
+					      "can not get extcon device!");
 			goto free_platform;
 		}
 
@@ -1930,29 +1946,55 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	mutex_init(&platform->lock);
 
-	platform->pdata.intp_irq = client->irq;
-	if (platform->pdata.intp_irq) {
+	ret = anx7625_init_gpio(platform);
+	if (ret) {
+		DRM_DEV_ERROR(dev, "failed to initialize gpio\n");
+		goto free_platform;
+	}
+
+	if (platform->pdata.gpio_intr_hpd) {
 		INIT_WORK(&platform->work, anx7625_work_func);
 		platform->workqueue = create_workqueue("anx7625_work");
 		if (!platform->workqueue) {
 			DRM_DEV_ERROR(dev, "failed to create work queue\n");
 			ret = -ENOMEM;
-			goto free_platform;
+			goto free_wq;
 		}
 
-		ret = devm_request_threaded_irq(dev, platform->pdata.intp_irq,
+		platform->pdata.hpd_irq =
+			gpiod_to_irq(platform->pdata.gpio_intr_hpd);
+		if (platform->pdata.hpd_irq < 0) {
+			DRM_DEV_ERROR(dev, "failed to get gpio irq\n");
+			goto free_wq;
+		}
+
+		ret = devm_request_threaded_irq(dev, platform->pdata.hpd_irq,
 						NULL, anx7625_intr_hpd_isr,
 						IRQF_TRIGGER_FALLING |
 						IRQF_ONESHOT,
-						"anx7625-intp", platform);
-		if (ret) {
+						"anx7625-hpd", platform);
+		if (ret < 0) {
 			DRM_DEV_ERROR(dev, "failed to request irq\n");
+			goto free_wq;
+		}
+
+		ret = irq_set_irq_wake(platform->pdata.hpd_irq, 1);
+		if (ret < 0) {
+			DRM_DEV_ERROR(dev, "Request irq for hpd");
+			DRM_DEV_ERROR(dev, "interrupt wake set fail\n");
+			goto free_wq;
+		}
+
+		ret = enable_irq_wake(platform->pdata.hpd_irq);
+		if (ret < 0) {
+			DRM_DEV_ERROR(dev, "Enable irq for HPD");
+			DRM_DEV_ERROR(dev, "interrupt wake enable fail\n");
 			goto free_wq;
 		}
 	}
 
-	if (anx7625_register_i2c_dummy_clients(platform, client) != 0) {
-		ret = -ENOMEM;
+	ret = anx7625_register_i2c_dummy_clients(platform, client);
+	if (ret < 0) {
 		DRM_ERROR("Failed to reserve I2C bus.\n");
 		goto free_wq;
 	}
@@ -1963,12 +2005,13 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	}
 
 	/* add work function */
-	if (platform->pdata.intp_irq)
+	if (platform->pdata.gpio_intr_hpd)
 		queue_work(platform->workqueue, &platform->work);
 
 	platform->bridge.funcs = &anx7625_bridge_funcs;
-	if (IS_ENABLED(CONFIG_OF))
-		platform->bridge.of_node = client->dev.of_node;
+#if IS_ENABLED(CONFIG_OF)
+	platform->bridge.of_node = client->dev.of_node;
+#endif
 	drm_bridge_add(&platform->bridge);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "probe done\n");
@@ -1991,7 +2034,7 @@ static int anx7625_i2c_remove(struct i2c_client *client)
 
 	drm_bridge_remove(&platform->bridge);
 
-	if (platform->pdata.intp_irq)
+	if (platform->pdata.gpio_intr_hpd)
 		destroy_workqueue(platform->workqueue);
 
 	if (platform->pdata.extcon_supported) {
