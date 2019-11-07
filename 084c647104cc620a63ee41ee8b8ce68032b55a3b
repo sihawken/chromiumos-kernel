@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebfc6e5f_7ee9f28a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T08:17:59Z",
+      "side": 1,
+      "message": "This is a problem on its own. V4L2 has _always_ some formats set on all the queues and the driver must not assume that the userspace will set something again. This is the root problem with this driver that needs to be fixed instead.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "084c647104cc620a63ee41ee8b8ce68032b55a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "523dde61_7dabc428",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T08:17:59Z",
+      "side": 1,
+      "message": "We don\u0027t need to save this in our local data. We can query the vb2 queue at any time using vb2_is_busy().",
+      "revId": "084c647104cc620a63ee41ee8b8ce68032b55a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
