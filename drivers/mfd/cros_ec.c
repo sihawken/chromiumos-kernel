@@ -122,6 +122,20 @@ static int get_next_event_xfer(struct cros_ec_device *ec_dev,
 	return ret;
 }
 
+static int cros_ec_requery_all(struct cros_ec_device *ec_dev)
+{
+	int ret;
+
+	mutex_lock(&ec_dev->lock);
+	ret = cros_ec_query_all(ec_dev);
+	mutex_unlock(&ec_dev->lock);
+
+	if (ret)
+		dev_err(ec_dev->dev, "Failed to query EC protocol version\n");
+
+	return ret;
+}
+
 int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 {
 	struct {
@@ -131,6 +145,8 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 	struct cros_ec_command *msg = &buf.msg;
 	struct ec_response_get_next_event_v1 *event = &buf.event;
 	const int cmd_version = ec_dev->mkbp_event_supported - 1;
+	size_t response_size;
+	int ret;
 
 	BUILD_BUG_ON(sizeof(union ec_response_get_next_data_v1) != 16);
 
@@ -142,11 +158,27 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 	}
 
 	if (cmd_version == 0)
-		return get_next_event_xfer(ec_dev, msg, event, 0,
-				  sizeof(struct ec_response_get_next_event));
+		response_size = sizeof(struct ec_response_get_next_event);
+	else
+		response_size = sizeof(struct ec_response_get_next_event_v1);
 
-	return get_next_event_xfer(ec_dev, msg, event, cmd_version,
-				sizeof(struct ec_response_get_next_event_v1));
+	ret = get_next_event_xfer(ec_dev, msg, event, cmd_version,
+				  response_size);
+
+	/*
+	 * If the result is EC_RES_INVALID_VERSION, the EC might have
+	 * transitioned from RW to RO, and the protocol version is not valid
+	 * anymore, so re-query.
+	 */
+	if (msg->result == EC_RES_INVALID_VERSION
+		&& cros_ec_requery_all(ec_dev) == 0) {
+		int updated_cmd_version = ec_dev->mkbp_event_supported - 1;
+
+		ret = get_next_event_xfer(ec_dev, msg, event,
+					  updated_cmd_version, response_size);
+	}
+
+	return ret;
 }
 EXPORT_SYMBOL(cros_ec_get_next_event);
 
@@ -225,6 +257,11 @@ static bool ec_handle_event(struct cros_ec_device *ec_dev)
 				ec_dev->event_data.event_type &
 					EC_MKBP_HAS_MORE_EVENTS;
 			host_event = cros_ec_get_host_event(ec_dev);
+
+			if (host_event & EC_HOST_EVENT_MASK(
+				EC_HOST_EVENT_INTERFACE_READY))
+				/* EC may have transitioned between RO/RW. */
+				cros_ec_requery_all(ec_dev);
 
 			/*
 			 * Sensor events need to be parsed by the sensor
