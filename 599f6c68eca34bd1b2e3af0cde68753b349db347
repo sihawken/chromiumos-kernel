@@ -22,6 +22,30 @@
       "revId": "599f6c68eca34bd1b2e3af0cde68753b349db347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faed84ba_e8fddd40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2019-11-07T02:41:40Z",
+      "side": 1,
+      "message": "We did actually encounter this, but I don\u0027t remember clearly. Just know it\u0027s BRCM\u0027s AP. When it happens, the over all throughput could have a 50% degrade.",
+      "parentUuid": "330820f6_2b181c81",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "599f6c68eca34bd1b2e3af0cde68753b349db347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
