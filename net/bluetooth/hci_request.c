@@ -688,7 +688,7 @@ static void add_to_white_list(struct hci_request *req,
 	hci_req_add(req, HCI_OP_LE_ADD_TO_WHITE_LIST, sizeof(cp), &cp);
 }
 
-static u8 update_white_list(struct hci_request *req)
+static u8 update_white_list(struct hci_request *req, bool allow_rpa)
 {
 	struct hci_dev *hdev = req->hdev;
 	struct hci_conn_params *params;
@@ -719,7 +719,8 @@ static u8 update_white_list(struct hci_request *req)
 			continue;
 		}
 
-		if (hci_find_irk_by_addr(hdev, &b->bdaddr, b->bdaddr_type)) {
+		if (!allow_rpa &&
+		    hci_find_irk_by_addr(hdev, &b->bdaddr, b->bdaddr_type)) {
 			/* White list can not be used with RPAs */
 			return 0x00;
 		}
@@ -747,8 +748,8 @@ static u8 update_white_list(struct hci_request *req)
 			return 0x00;
 		}
 
-		if (hci_find_irk_by_addr(hdev, &params->addr,
-					 params->addr_type)) {
+		if (!allow_rpa && hci_find_irk_by_addr(hdev, &params->addr,
+						       params->addr_type)) {
 			/* White list can not be used with RPAs */
 			return 0x00;
 		}
@@ -771,8 +772,8 @@ static u8 update_white_list(struct hci_request *req)
 			return 0x00;
 		}
 
-		if (hci_find_irk_by_addr(hdev, &params->addr,
-					 params->addr_type)) {
+		if (!allow_rpa && hci_find_irk_by_addr(hdev, &params->addr,
+						       params->addr_type)) {
 			/* White list can not be used with RPAs */
 			return 0x00;
 		}
@@ -797,6 +798,7 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 	struct hci_dev *hdev = req->hdev;
 	u8 own_addr_type;
 	u8 filter_policy;
+	bool allow_rpa = false;
 
 	/* Set require_privacy to false since no SCAN_REQ are send
 	 * during passive scanning. Not using an non-resolvable address
@@ -808,11 +810,24 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 				      &own_addr_type))
 		return;
 
+	/* According to Volume 2, Part E, Section 7.8.10, directed
+	 * advertisements which are addressed to this device can be accepted
+	 * even when the whitelist is set if the initiator address can be
+	 * resolved (filter policy = 0x1). When the privacy feature is enabled,
+	 * we need to change the filter policy so that directed advertisements
+	 * are acepted even when the initiator address can't be resolved (filter
+	 * policy = 0x3). Thus, allow rpa if privacy is unset or the
+	 * LE_EXT_SCAN_POLICY is available.
+	 */
+	if (!hci_dev_test_flag(hdev, HCI_PRIVACY) ||
+	    (hdev->le_features[0] & HCI_LE_EXT_SCAN_POLICY))
+		allow_rpa = true;
+
 	/* Adding or removing entries from the white list must
 	 * happen before enabling scanning. The controller does
 	 * not allow white list modification while scanning.
 	 */
-	filter_policy = update_white_list(req);
+	filter_policy = update_white_list(req, allow_rpa);
 
 	/* When the controller is using random resolvable addresses and
 	 * with that having LE privacy enabled, then controllers with
