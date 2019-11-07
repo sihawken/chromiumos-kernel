@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a95a8320_7f940c36",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-07T11:30:32Z",
+      "side": 1,
+      "message": "Are you sure about this? If yes, shouldn\u0027t Extended profile be removed as well, since it\u0027s a superset of Baseline?",
+      "revId": "4e352b5530a212860d2ee0fc6645bb0932e2f29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
