@@ -46,6 +46,30 @@
       "revId": "599f6c68eca34bd1b2e3af0cde68753b349db347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5592b498_2fd76c9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-11-07T04:13:00Z",
+      "side": 1,
+      "message": "Hmm, I feel like I need to learn more about this. Let\u0027s have a separate conversation about this, not on Gerrit.",
+      "parentUuid": "faed84ba_e8fddd40",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "599f6c68eca34bd1b2e3af0cde68753b349db347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
