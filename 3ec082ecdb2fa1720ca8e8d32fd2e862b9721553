@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66f8b81f_0be105d3",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-07T23:41:33Z",
+      "side": 1,
+      "message": "} { no needed for single lines.",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b38697_80bc5348",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-07T23:41:33Z",
+      "side": 1,
+      "message": "I am guessing you trigger a new query_all because the EC transition from RW to RO and mkbp_event_supported is not valid anymore. Document.",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b495f3b1_9713255e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-07T23:41:33Z",
+      "side": 1,
+      "message": "+ cros_ec_query_all assumes mutex_lock \u0026ec_dev-\u003elock is acquired.\n\n+ cros_ec_query_all can fail",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ae1952_a6365d1a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-07T23:41:33Z",
+      "side": 1,
+      "message": "You need to retry get_next_event_xfer on success.",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
