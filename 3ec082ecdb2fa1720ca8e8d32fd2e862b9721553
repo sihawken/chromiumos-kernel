@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ccfe7ee9_d5b2a8db",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-08T00:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f8b81f_0be105d3",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25b38697_80bc5348",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d260652e_105986cb",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-08T00:47:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25b38697_80bc5348",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a1cb11f6_3aeb34e4",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-08T00:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b495f3b1_9713255e",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08ae1952_a6365d1a",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d73b80_5c6f2aa2",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-08T00:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ae1952_a6365d1a",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
