@@ -789,7 +789,7 @@ static int edid_read(struct anx7625_data *ctx,
 						     AP_AUX_BUFF_START,
 						     MAX_DPCD_BUFFER_SIZE,
 						     pblock_buf);
-			if (!ret)
+			if (ret > 0)
 				break;
 		}
 	}
@@ -839,7 +839,7 @@ static int segments_edid_read(struct anx7625_data *ctx,
 			ret = anx7625_reg_block_read(ctx, ctx->i2c.rx_p0_client,
 						     AP_AUX_BUFF_START,
 						     MAX_DPCD_BUFFER_SIZE, buf);
-			if (!ret)
+			if (ret > 0)
 				break;
 		}
 	}
@@ -1901,11 +1901,11 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		goto free_platform;
 	}
 
-	anx7625_init_gpio(platform);
-
 	/* to access global platform data */
 	platform->client = client;
 	i2c_set_clientdata(client, platform);
+
+	anx7625_init_gpio(platform);
 
 	if (platform->pdata.extcon_supported) {
 		/* get extcon device from DTS */
