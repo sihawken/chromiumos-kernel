@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "577e1ae2_0f9dda93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-08T08:44:12Z",
+      "side": 1,
+      "message": "Forgot to update the subject?",
+      "revId": "3ba4f9652fa51191cb401a1155c07afb81654ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
