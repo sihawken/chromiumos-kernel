@@ -16,6 +16,24 @@
       "revId": "85d3c55ac3683ff8a44b9043955e924b51aa2521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41109c64_3bda7213",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2019-11-08T02:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2902f77_55e0e502",
+      "revId": "85d3c55ac3683ff8a44b9043955e924b51aa2521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
