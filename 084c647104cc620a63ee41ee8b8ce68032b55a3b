@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "e372e7af_d8af8bf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-08T13:30:27Z",
+      "side": 1,
+      "message": "I don\u0027t see an explanation why it\u0027s okay to remove those checks, though. Would the rest of the driver still behave correctly (or at least not crash) if the userspace tries to start streaming / set selection / set controls without explicitly setting the format first?",
+      "parentUuid": "31a85a45_f156d27c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "084c647104cc620a63ee41ee8b8ce68032b55a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "523dde61_7dabc428",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 2
