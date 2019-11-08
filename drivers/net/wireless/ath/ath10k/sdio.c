@@ -578,7 +578,7 @@ static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 			goto err;
 		}
 
-		if (htc_hdr->flags & ATH10K_HTC_FLAG_BUNDLE_MASK) {
+		if (htc_hdr->flags & (ATH10K_HTC_FLAG_BUNDLE_MASK | ATH10K_HTC_BUNDLE_EXTRA_MASK)) {
 			/* HTC header indicates that every packet to follow
 			 * has the same padded length so that it can be
 			 * optimally fetched as a full bundle.
