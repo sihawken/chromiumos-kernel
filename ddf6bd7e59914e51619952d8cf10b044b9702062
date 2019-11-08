@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d5fda00_2271ea9d",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-11-08T19:00:58Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s worth adding a comment saying that we assume that any features that we\u0027re enabling in Chrome OS will still be able to be enabled with this compiler.\n\nNOTE also that if we\u0027re doing this we could fully remove the whole:\n\n\tset -- \\\n\t\tLD\u003d\"${cross}-ld\" \\\n\t\tCC\u003d\"${ccompiler}\" \\\n\t\tCXX\u003d\"${cross}-g++\"\n\n...below and just use whatever the kernel would have used anyway?",
+      "revId": "ddf6bd7e59914e51619952d8cf10b044b9702062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3035a982_db36644e",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-11-08T19:00:58Z",
+      "side": 1,
+      "message": "I really hope we never hit this, but I guess it doesn\u0027t hurt to be safe.",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "ddf6bd7e59914e51619952d8cf10b044b9702062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
