@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "930ca67a_0aec2266",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-11-08T04:29:39Z",
+      "side": 1,
+      "message": "The driver is checking if the format is set when setting the control and selection rectangles.\nLooking at the specification for both [1][2], checking the format check is not required.\n\n[1] https://linuxtv.org/downloads/v4l-dvb-apis/uapi/v4l/vidioc-g-ctrl.html\n[2] https://linuxtv.org/downloads/v4l-dvb-apis/uapi/v4l/vidioc-g-selection.html",
+      "parentUuid": "ebfc6e5f_7ee9f28a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "084c647104cc620a63ee41ee8b8ce68032b55a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "523dde61_7dabc428",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2019-11-07T08:17:59Z",
       "side": 1,
       "message": "We don\u0027t need to save this in our local data. We can query the vb2 queue at any time using vb2_is_busy().",
+      "revId": "084c647104cc620a63ee41ee8b8ce68032b55a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321a64aa_a6a4db8d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-11-08T04:29:39Z",
+      "side": 1,
+      "message": "The buffers are checked internally in the v4l2 framework when streamon is all called.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-3.18/drivers/media/v4l2-core/videobuf2-core.c#2221\nCalling vb2_is_busy() in unnecessary.",
+      "parentUuid": "523dde61_7dabc428",
       "revId": "084c647104cc620a63ee41ee8b8ce68032b55a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
