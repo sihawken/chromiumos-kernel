@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "bce7e3ac_574792cc",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-08T00:53:16Z",
+      "side": 1,
+      "message": "Added a comment in patch set 4.",
+      "parentUuid": "d260652e_105986cb",
+      "revId": "3ec082ecdb2fa1720ca8e8d32fd2e862b9721553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b495f3b1_9713255e",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
