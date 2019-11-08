@@ -35,10 +35,9 @@ usage() {
 build_one() {
 	local arch=$1
 	local kernarch
-	local binutils_patch
 	local prefix
 	local compiler
-	local mid
+	local cross
 
 	# Map debian archs to kernel archs.
 	case "${arch}" in
@@ -50,18 +49,38 @@ build_one() {
 	echo "***************************************"
 	echo "* Processing ${arch} (${kernarch}) ... "
 
-	if [[ "${arch}" == "arm64" ]]; then
-		prefix=aarch64
-		compiler=clang
-		cross="${prefix}-cros-linux-gnu"
-	elif [[ "${arch}" == "x86_64" ]]; then
-		prefix=x86_64
-		compiler=clang
-		cross="${prefix}-cros-linux-gnu"
-	elif [[ "${arch}" == "armel" ]]; then
-		prefix=armv7a
-		compiler=gcc
-		cross="${prefix}-cros-linux-gnueabihf"
+	if [[ -e /etc/cros_chroot_version ]]; then
+		if [[ "${arch}" == "arm64" ]]; then
+			prefix=aarch64
+			compiler=clang
+			cross="${prefix}-cros-linux-gnu"
+		elif [[ "${arch}" == "x86_64" ]]; then
+			prefix=x86_64
+			compiler=clang
+			cross="${prefix}-cros-linux-gnu"
+		elif [[ "${arch}" == "armel" ]]; then
+			prefix=armv7a
+			compiler=gcc
+			cross="${prefix}-cros-linux-gnueabihf"
+		fi
+	else
+		if [[ "${arch}" == "arm64" ]]; then
+			prefix=aarch64
+			compiler=gcc
+			cross="${prefix}-linux-gnu"
+		elif [[ "${arch}" == "x86_64" ]]; then
+			prefix="x86_64"
+			compiler=gcc
+			cross="${prefix}-linux-gnu"
+		elif [[ "${arch}" == "armel" ]]; then
+			prefix=arm
+			compiler=gcc
+			cross="${prefix}-linux-gnueabihf"
+		fi
+	fi
+
+	if ! which "${cross}-${compiler}" >/dev/null; then
+		die "${cross}-${compiler} not found"
 	fi
 
 	set -- \
@@ -176,10 +195,6 @@ main() {
 		esac
 	done
 	shift $(( OPTIND - 1 ))
-
-	if [[ ! -e /etc/cros_chroot_version ]]; then
-		die "You must run this command inside the chroot"
-	fi
 
 	# Process the remaining args.
 	local mode=$1
