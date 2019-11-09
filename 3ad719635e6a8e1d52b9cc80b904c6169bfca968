@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b0d22e5_ec07c82e",
+        "filename": "net/mac80211/sta_info.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-11-09T00:46:51Z",
+      "side": 1,
+      "message": "we don\u0027t have this commit, so that doesn\u0027t really even make sense:\n\ncommit 2b9a7e1bac24df8ddb0713ad1e5807a7243bcab0\nAuthor: Johannes Berg \u003cjohannes.berg@intel.com\u003e\nDate:   Mon Nov 17 11:35:23 2014 +0100\n\n    mac80211: allow drivers to provide most station statistics\n\n\nNot sure you need to adjust the comments, really, but just an observation.",
+      "range": {
+        "startLine": 1742,
+        "startChar": 4,
+        "endLine": 1742,
+        "endChar": 20
+      },
+      "revId": "3ad719635e6a8e1d52b9cc80b904c6169bfca968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
