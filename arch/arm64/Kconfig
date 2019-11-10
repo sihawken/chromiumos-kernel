@@ -98,7 +98,10 @@ config ARM64
 	select SYSCTL_EXCEPTION_TRACE
 	select HAVE_CONTEXT_TRACKING
 	select HAVE_ARM_SMCCC
+<<<<<<< HEAD   (51350d CHROMIUM: bluetooth: Enable filter duplicated adv offload.)
 	select THREAD_INFO_IN_TASK
+=======
+>>>>>>> BRANCH (1b8629 Linux 4.4.200)
 	help
 	  ARM 64-bit (AArch64) Linux support.
 
