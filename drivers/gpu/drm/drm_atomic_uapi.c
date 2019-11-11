@@ -447,6 +447,7 @@ static int drm_atomic_crtc_set_property(struct drm_crtc *crtc,
 					val,
 					sizeof(struct drm_color_ctm), -1,
 					&replaced);
+		DRM_DEBUG_ATOMIC("ctm property 0x%p blob id %d replaced %d\n", property, val, replaced);
 		state->color_mgmt_changed |= replaced;
 		return ret;
 	} else if (property == config->gamma_lut_property) {
@@ -929,8 +930,12 @@ int drm_atomic_set_property(struct drm_atomic_state *state,
 	struct drm_mode_object *ref;
 	int ret;
 
-	if (!drm_property_change_valid_get(prop, prop_value, &ref))
+	if (!drm_property_change_valid_get(prop, prop_value, &ref)) {
+		DRM_ERROR("drm_property_change_valid_get fail\n");
 		return -EINVAL;
+	}
+
+	DRM_DEBUG_ATOMIC("obj type 0x%X\n", obj->type);
 
 	switch (obj->type) {
 	case DRM_MODE_OBJECT_CONNECTOR: {
@@ -953,12 +958,14 @@ int drm_atomic_set_property(struct drm_atomic_state *state,
 
 		crtc_state = drm_atomic_get_crtc_state(state, crtc);
 		if (IS_ERR(crtc_state)) {
+			DRM_ERROR("crtc_state 0x%p is error\n", crtc_state);
 			ret = PTR_ERR(crtc_state);
 			break;
 		}
 
 		ret = drm_atomic_crtc_set_property(crtc,
 				crtc_state, prop, prop_value);
+		DRM_DEBUG_ATOMIC("set crtc prop ret %d\n", ret);
 		break;
 	}
 	case DRM_MODE_OBJECT_PLANE: {
@@ -976,6 +983,7 @@ int drm_atomic_set_property(struct drm_atomic_state *state,
 		break;
 	}
 	default:
+		DRM_ERROR("obj type %d\n", obj->type);
 		ret = -EINVAL;
 		break;
 	}
@@ -1344,6 +1352,10 @@ retry:
 				ret = -EFAULT;
 				goto out;
 			}
+
+			if (!strcmp(prop->name, "CTM"))
+				DRM_DEBUG_ATOMIC("property flags 0x%X %s prop_id %d prop_value %d\n",
+				prop->flags, prop->name, prop_id, prop_value);
 
 			ret = drm_atomic_set_property(state, obj, prop,
 						      prop_value);

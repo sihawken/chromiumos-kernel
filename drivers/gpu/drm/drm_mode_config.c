@@ -330,6 +330,7 @@ static int drm_mode_create_standard_properties(struct drm_device *dev)
 	if (!prop)
 		return -ENOMEM;
 	dev->mode_config.ctm_property = prop;
+	pr_info("create ctm_property 0x%p id %d\n", prop, prop->base.id);
 
 	prop = drm_property_create(dev,
 			DRM_MODE_PROP_BLOB,
