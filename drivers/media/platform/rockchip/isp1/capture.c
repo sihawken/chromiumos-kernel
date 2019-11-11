@@ -1179,7 +1179,9 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 
 	memset(ispbuf->buff_addr, 0, sizeof(ispbuf->buff_addr));
 	for (i = 0; i < isp_fmt->mplanes; i++)
-		ispbuf->buff_addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
+		ispbuf->buff_addr[i] =
+			vb2_dma_contig_plane_dma_addr(vb, i) +
+			vb->planes[i].data_offset;
 
 	if (isp_fmt->mplanes == 1) {
 		for (i = 0; i < isp_fmt->cplanes - 1; i++) {
