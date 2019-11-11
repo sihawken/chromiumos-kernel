@@ -22,6 +22,30 @@
       "revId": "3ad719635e6a8e1d52b9cc80b904c6169bfca968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb29a578_e4184a10",
+        "filename": "net/mac80211/sta_info.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2019-11-11T18:20:28Z",
+      "side": 1,
+      "message": "Yeah, I noticed that. I decided it probably be best if I modified as little as possible.",
+      "parentUuid": "3b0d22e5_ec07c82e",
+      "range": {
+        "startLine": 1742,
+        "startChar": 4,
+        "endLine": 1742,
+        "endChar": 20
+      },
+      "revId": "3ad719635e6a8e1d52b9cc80b904c6169bfca968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
