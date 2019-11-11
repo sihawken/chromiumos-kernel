@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c48f7e6_20ff1504",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-11T17:55:34Z",
+      "side": 1,
+      "message": "you need a goto  :-). cmd_version is outdated, mkbp_event_supported may have changed after cros_ec_query_all.",
+      "revId": "69373aefbc217ad5620abf17cce3cbe9c7b15774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
