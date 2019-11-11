@@ -2008,6 +2008,10 @@ static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 		if (ret == -EIO)
 			dev_err(host->dev, "Tune data fail!\n");
 	}
+	if (host->hs400_mode &&
+	    host->dev_comp->hs400_tune)
+		    msdc_set_mclk(host, MMC_TIMING_MMC_HS200,
+					MMC_HIGH_DDR_MAX_DTR);
 
 tune_done:
 	host->saved_tune_para.iocon = readl(host->base + MSDC_IOCON);
