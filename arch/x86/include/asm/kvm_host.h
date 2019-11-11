@@ -478,10 +478,7 @@ struct kvm_vcpu_arch {
 	struct pvclock_vcpu_time_info hv_clock;
 	unsigned int hw_tsc_khz;
 	struct gfn_to_hva_cache pv_time;
-	struct gfn_to_hva_cache pv_timekeeper_g2h;
-	struct pvclock_timekeeper pv_timekeeper;
 	bool pv_time_enabled;
-	bool pv_timekeeper_enabled;
 	/* set guest stopped flag in pvclock flags field */
 	bool pvclock_set_guest_stopped_request;
 
@@ -672,10 +669,13 @@ struct kvm_arch {
 
 	spinlock_t pvclock_gtod_sync_lock;
 	bool use_master_clock;
+	bool pv_timekeeper_enabled;
 	u64 master_kernel_ns;
 	cycle_t master_cycle_now;
 	struct delayed_work kvmclock_update_work;
 	struct delayed_work kvmclock_sync_work;
+	struct pvclock_timekeeper pv_timekeeper;
+	struct gfn_to_hva_cache pv_timekeeper_g2h;
 
 	struct kvm_xen_hvm_config xen_hvm_config;
 

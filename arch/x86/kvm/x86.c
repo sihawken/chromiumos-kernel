@@ -2166,12 +2166,16 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 		break;
 	}
 	case MSR_KVM_TIMEKEEPER_EN:
-		if (kvm_gfn_to_hva_cache_init(vcpu->kvm,
-		    &vcpu->arch.pv_timekeeper_g2h, data,
-		    sizeof(struct pvclock_timekeeper)))
-			vcpu->arch.pv_timekeeper_enabled = false;
-		else {
-			vcpu->arch.pv_timekeeper_enabled = true;
+		vcpu->kvm->arch.pv_timekeeper_enabled = false;
+
+		/* Enable bit */
+		if (!(data & 1))
+			break;
+
+		if (!kvm_gfn_to_hva_cache_init(vcpu->kvm,
+		    &vcpu->kvm->arch.pv_timekeeper_g2h, data & ~1ULL,
+		    sizeof(struct pvclock_timekeeper))) {
+			vcpu->kvm->arch.pv_timekeeper_enabled = true;
 			atomic_inc(&pv_timekeepers_nr);
 		}
 		break;
@@ -5862,12 +5866,14 @@ static void
 kvm_copy_into_pvtk(struct kvm_vcpu *vcpu)
 {
 	struct pvclock_timekeeper *pvtk;
+	struct kvm_arch *arch;
 	unsigned long flags;
 
-	if (!vcpu->arch.pv_timekeeper_enabled)
+	arch = &vcpu->kvm->arch;
+	if (!arch->pv_timekeeper_enabled)
 		return;
 
-	pvtk = &vcpu->arch.pv_timekeeper;
+	pvtk = &arch->pv_timekeeper;
 	if (pvclock_gtod_data.clock.vclock_mode == VCLOCK_TSC) {
 		pvtk->flags |= PVCLOCK_TIMEKEEPER_ENABLED;
 		spin_lock_irqsave(&shadow_pvtk_lock, flags);
@@ -5896,27 +5902,27 @@ kvm_copy_into_pvtk(struct kvm_vcpu *vcpu)
 	 * Make the gen count odd to indicate we are in the process of
 	 * updating.
 	 */
-	vcpu->arch.pv_timekeeper.gen++;
-	vcpu->arch.pv_timekeeper.gen |= 1;
+	arch->pv_timekeeper.gen++;
+	arch->pv_timekeeper.gen |= 1;
 
 	/*
 	 * See comment in kvm_guest_time_update() for why we have to do
 	 * multiple writes.
 	 */
-	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.pv_timekeeper_g2h,
-	    &vcpu->arch.pv_timekeeper, sizeof(vcpu->arch.pv_timekeeper.gen));
+	kvm_write_guest_cached(vcpu->kvm, &arch->pv_timekeeper_g2h,
+	    &arch->pv_timekeeper, sizeof(arch->pv_timekeeper.gen));
 
 	smp_wmb();
 
-	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.pv_timekeeper_g2h,
-	    &vcpu->arch.pv_timekeeper, sizeof(vcpu->arch.pv_timekeeper));
+	kvm_write_guest_cached(vcpu->kvm, &arch->pv_timekeeper_g2h,
+	    &arch->pv_timekeeper, sizeof(arch->pv_timekeeper));
 
 	smp_wmb();
 
-	vcpu->arch.pv_timekeeper.gen++;
+	arch->pv_timekeeper.gen++;
 
-	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.pv_timekeeper_g2h,
-	    &vcpu->arch.pv_timekeeper, sizeof(vcpu->arch.pv_timekeeper.gen));
+	kvm_write_guest_cached(vcpu->kvm, &arch->pv_timekeeper_g2h,
+	    &arch->pv_timekeeper, sizeof(arch->pv_timekeeper.gen));
 }
 
 static void
@@ -7490,7 +7496,7 @@ void kvm_arch_vcpu_free(struct kvm_vcpu *vcpu)
 
 	kvmclock_reset(vcpu);
 
-	if (vcpu->arch.pv_timekeeper_enabled)
+	if (vcpu->kvm->arch.pv_timekeeper_enabled)
 		atomic_dec(&pv_timekeepers_nr);
 
 	kvm_x86_ops->vcpu_free(vcpu);
