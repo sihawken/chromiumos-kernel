@@ -1204,6 +1204,30 @@ void kstaled_direct_aging(struct page_vma_mapped_walk *pvmw)
 	if (!kstaled_vma_reclaimable(pvmw->vma))
 		return;
 
+	if (!pvmw->pte) {
+		VM_BUG_ON_PAGE(!pmd_trans_huge(*pvmw->pmd), pvmw->page);
+		VM_BUG_ON_PAGE(pvmw->ptl !=
+			       pmd_lockptr(pvmw->vma->vm_mm, pvmw->pmd),
+			       pvmw->page);
+		lockdep_assert_held(pvmw->ptl);
+
+		if (pmd_trans_huge(*pvmw->pmd) &&
+		    pmdp_test_and_clear_young(pvmw->vma, pvmw->address,
+					      pvmw->pmd)) {
+			unsigned age = kstaled_xchg_age(pvmw->page, head);
+
+			if (head && age != head && PageLRU(pvmw->page))
+				hot = hpage_nr_pages(pvmw->page);
+		}
+
+		page_vma_mapped_walk_done(pvmw);
+
+		inc_node_state(node, KSTALED_THP_AGING);
+		mod_node_page_state(node, KSTALED_THP_HOT,
+				    hpage_nr_pages(pvmw->page));
+		goto done;
+	}
+
 	VM_BUG_ON_PAGE(pmd_trans_huge(*pvmw->pmd), pvmw->page);
 	VM_BUG_ON_PAGE(pvmw->ptl !=
 		       pte_lockptr(pvmw->vma->vm_mm, pvmw->pmd), pvmw->page);
@@ -1227,6 +1251,12 @@ void kstaled_direct_aging(struct page_vma_mapped_walk *pvmw)
 		spin_unlock(ptl);
 	}
 
+	if (page_mapcount(pvmw->page) > 1) {
+		inc_node_state(node, KSTALED_SHARED_AGING);
+		mod_node_page_state(node, KSTALED_SHARED_HOT,
+				    hpage_nr_pages(pvmw->page));
+	}
+done:
 	inc_node_state(node, KSTALED_DIRECT_AGING);
 	if (hot)
 		mod_node_page_state(node, KSTALED_DIRECT_HOT, hot);

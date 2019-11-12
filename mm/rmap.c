@@ -772,6 +772,10 @@ static bool page_referenced_one(struct page *page, struct vm_area_struct *vma,
 		}
 
 		if (pvmw.pte) {
+			if (kstaled_is_enabled() && pte_young(*pvmw.pte)) {
+				kstaled_direct_aging(&pvmw);
+				return false;
+			}
 			if (ptep_clear_flush_young_notify(vma, address,
 						pvmw.pte)) {
 				/*
@@ -786,6 +790,12 @@ static bool page_referenced_one(struct page *page, struct vm_area_struct *vma,
 					referenced++;
 			}
 		} else if (IS_ENABLED(CONFIG_TRANSPARENT_HUGEPAGE)) {
+#ifdef CONFIG_TRANSPARENT_HUGEPAGE
+			if (kstaled_is_enabled() && pmd_young(*pvmw.pmd)) {
+				kstaled_direct_aging(&pvmw);
+				return false;
+			}
+#endif
 			if (pmdp_clear_flush_young_notify(vma, address,
 						pvmw.pmd))
 				referenced++;
