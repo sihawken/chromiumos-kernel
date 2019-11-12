@@ -44,6 +44,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/pm_wakeirq.h>
 #include <linux/property.h>
+#include <linux/regulator/consumer.h>
 #include <linux/rwsem.h>
 #include <linux/slab.h>
 
@@ -387,6 +388,18 @@ static int i2c_device_probe(struct device *dev)
 	if (status)
 		goto err_clear_wakeup_irq;
 
+	client->supplies[0].supply = "bus";
+	status =  devm_regulator_bulk_get(dev, 1, client->supplies);
+	if (status)
+		goto err_clear_wakeup_irq;
+
+	status = regulator_bulk_enable(1, client->supplies);
+	if (status) {
+		dev_err(dev, "Failed to enable power regulators\n");
+		goto err_clear_wakeup_irq;
+	}
+	pm_runtime_set_active(dev);
+
 	/*
 	 * When there are no more users of probe(),
 	 * rename probe_new to probe.
@@ -427,6 +440,10 @@ static int i2c_device_remove(struct device *dev)
 		status = driver->remove(client);
 	}
 
+	pm_runtime_disable(dev);
+	if (pm_runtime_status_suspended(dev))
+		regulator_bulk_disable(1, client->supplies);
+
 	dev_pm_domain_detach(&client->dev, true);
 
 	dev_pm_clear_wake_irq(&client->dev);
@@ -438,6 +455,24 @@ static int i2c_device_remove(struct device *dev)
 
 	return status;
 }
+
+static int i2c_resume(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	return regulator_bulk_enable(1, client->supplies);
+}
+
+static int i2c_suspend(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	return regulator_bulk_disable(1, client->supplies);
+}
+
+static const struct dev_pm_ops i2c_device_pm = {
+	SET_SYSTEM_SLEEP_PM_OPS(i2c_suspend, i2c_resume)
+};
 
 static void i2c_device_shutdown(struct device *dev)
 {
@@ -496,6 +531,7 @@ struct bus_type i2c_bus_type = {
 	.probe		= i2c_device_probe,
 	.remove		= i2c_device_remove,
 	.shutdown	= i2c_device_shutdown,
+	.pm		= &i2c_device_pm,
 };
 EXPORT_SYMBOL_GPL(i2c_bus_type);
 
