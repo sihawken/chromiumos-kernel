@@ -3,6 +3,7 @@
  * VirtIO Video Decoder
  *
  * Copyright 2019 Google LLC.
+ *
  */
 
 #include <linux/delay.h>
