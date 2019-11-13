@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "503f9c4e_79f4c8cd",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-13T21:03:20Z",
+      "side": 1,
+      "message": "The usual way to call a function without lock, you can either prefix cros_ec_query_all with __ or add use_lock in cros_ec_query_all, like in drivers/base/power/domain.c, genpd_sync_power_on().\n\nMove that function just after cros_ec_query_all",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca388eee_ac0e1fe3",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-13T21:03:20Z",
+      "side": 1,
+      "message": "not needed.",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d201a438_0a221f85",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-13T21:03:20Z",
+      "side": 1,
+      "message": "this is not enough [and a duplicate of lines 147]. You need to memzero bug as well. Add a loop or goto.",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e7629eb_8e4e82c7",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-13T21:03:20Z",
+      "side": 1,
+      "message": "does not fell right here, put it in a block notifier chain. [We could add it on protocol failure, remove when we get one interface_ready event, maybe.]",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5004d07_e74da57e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-13T21:03:20Z",
+      "side": 1,
+      "message": "regarding features, we could register a notifier that will react on host_event set to interface_ready.\n\nBut the problem is deeper: given we are past probe time, we will not register functions that are only available in RW if a EC is seen in RO mode at kernel loading time.",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
