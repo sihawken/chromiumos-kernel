@@ -18,6 +18,7 @@
 #include <linux/sched/task_stack.h>
 #include <linux/swap.h>
 #include <linux/compaction.h>
+#include <linux/low-mem-notify.h>
 
 #include "internal.h"
 
@@ -1331,6 +1332,8 @@ bool kstaled_direct_reclaim(struct zone *zone, int order, gfp_t gfp_mask)
 
 	if (kstaled_shrink_slab(kstaled, gfp_mask))
 		return true;
+
+	low_mem_check();
 
 	/* unlimited retries if the thread has disabled throttle */
 	if (kstaled_throttle_disabled(current))
