@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5a217db_28ed3a08",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-13T22:37:39Z",
+      "side": 1,
+      "message": "Since we don\u0027t need the error log now, I don\u0027t want to make up a function that just wraps cros_ec_query_all with locks - it\u0027s probably not as flexible as just acquiring/releasing locks when we need to. So I\u0027m deleting this function.",
+      "parentUuid": "503f9c4e_79f4c8cd",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca388eee_ac0e1fe3",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a27b2682_b39b451f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-13T22:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca388eee_ac0e1fe3",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d201a438_0a221f85",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a498100e_83533927",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-13T22:37:39Z",
+      "side": 1,
+      "message": "I guess you meant \"buf\" when you said \"bug\". Done.",
+      "parentUuid": "d201a438_0a221f85",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
