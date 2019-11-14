@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "e2e76857_865e928c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1345639
+      },
+      "writtenOn": "2019-11-14T01:30:35Z",
+      "side": 1,
+      "message": "The purpose of adding this requery was to utilize newer versions of protocol in RW when transitioning from RO to RW, and we don\u0027t have a protocol failure in this case.\n\nDo you want me to add cros_ec_query_all() call to the chain ec_dev-\u003eevent_notifier?",
+      "parentUuid": "0e7629eb_8e4e82c7",
+      "revId": "5b89de5583601967a4fa0247d12f41f55d4883ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5004d07_e74da57e",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 5
