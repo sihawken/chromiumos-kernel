@@ -33,6 +33,24 @@
       "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878f1cff_b04d5ae0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-14T05:17:27Z",
+      "side": 1,
+      "message": "We need both options, we\u0027re going to rebase MT8173 to 4.19.",
+      "parentUuid": "8d7232d7_6ee2a74f",
+      "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
