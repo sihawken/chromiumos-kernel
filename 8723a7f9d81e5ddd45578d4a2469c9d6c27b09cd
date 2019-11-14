@@ -51,6 +51,24 @@
       "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760d8c5c_acfe7c31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-14T06:55:19Z",
+      "side": 1,
+      "message": "Yeah, so looks like this is a no-go. Other fixes are good though.",
+      "parentUuid": "878f1cff_b04d5ae0",
+      "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
