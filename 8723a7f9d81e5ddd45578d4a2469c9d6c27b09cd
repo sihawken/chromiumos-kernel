@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "393c85f2_df8e9a17",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-14T05:11:16Z",
+      "side": 1,
+      "message": "These nodes are not bool, but references to the rproc node.",
+      "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7232d7_6ee2a74f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-14T05:11:16Z",
+      "side": 1,
+      "message": "This makes the FW driver only work with SCP. MT8173 can still use VPU, so for upstream (and potential kernel uprevs) it would be nice to keep both options.",
+      "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
