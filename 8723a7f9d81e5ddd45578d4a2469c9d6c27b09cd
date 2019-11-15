@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6dd02e5f_43fc4e96",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-15T09:05:00Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d rather have the code make it clear what we are accessing. We have no guarantee that in the future more strict type-checking will be done on the DT.",
+      "parentUuid": "4c78f04d_50a45216",
+      "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7232d7_6ee2a74f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
         "patchSetId": 3
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I think the VPU part doesn\u0027t use the -\u003erproc field at all? It\u0027s set to NULL in the mtk_vcodec_fw_select. So this should not affect MT8173 at all.\n\n(It use mtk_vcodec_vpu_load_firmware instead of mtk_vcodec_scp_load_firmware)",
       "parentUuid": "760d8c5c_acfe7c31",
+      "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d8b6b3_8c00c76d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-15T09:05:00Z",
+      "side": 1,
+      "message": "That\u0027s technically correct, but there is not reason to store the scp here either. Especially if you look at my other comment.",
+      "parentUuid": "420e8f62_872cff74",
       "revId": "8723a7f9d81e5ddd45578d4a2469c9d6c27b09cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
