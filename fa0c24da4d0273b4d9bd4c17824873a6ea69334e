@@ -34,6 +34,24 @@
       "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e58630c_e6cbbc2f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-15T09:43:23Z",
+      "side": 1,
+      "message": "In that case the CL that changes the SCP interface should also update all its callers, otherwise build will be broken on Kukui.",
+      "parentUuid": "965e4ad1_94a69954",
+      "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
