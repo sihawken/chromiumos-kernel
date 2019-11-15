@@ -397,10 +397,15 @@ static inline void msm_wait_for_xmitr(struct uart_port *port)
 		if (msm_read(port, UART_ISR) & UART_ISR_TX_READY)
 			break;
 		udelay(1);
+<<<<<<< HEAD   (bf46b1 UPSTREAM: clk: qcom: gcc-qcs404: Use floor ops for sdcc clks)
 		if (!timeout--) {
 			WARN_ONCE(1, "msm_serial TX not ready");
 			break;
 		}
+=======
+		if (!timeout--)
+			break;
+>>>>>>> BRANCH (1b3992 Merge "CHROMIUM: Merge 'v4.14.153' into chromeos-4.14" into )
 	}
 	msm_write(port, UART_CR_CMD_RESET_TX_READY, UART_CR);
 }

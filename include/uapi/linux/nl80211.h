@@ -5253,6 +5253,11 @@ enum nl80211_feature_flags {
  *	fairness for transmitted packets and has enabled airtime fairness
  *	scheduling.
  *
+ * @NL80211_EXT_FEATURE_CAN_REPLACE_PTK0: Driver/device confirm that they are
+ *      able to rekey an in-use key correctly. Userspace must not rekey PTK keys
+ *      if this flag is not set. Ignoring this can leak clear text packets and/or
+ *      freeze the connection.
+ *
  * @NUM_NL80211_EXT_FEATURES: number of extended features.
  * @MAX_NL80211_EXT_FEATURES: highest extended feature index.
  */
@@ -5274,6 +5279,7 @@ enum nl80211_ext_feature_index {
 	NL80211_EXT_FEATURE_FILS_SK_OFFLOAD,
 	NL80211_EXT_FEATURE_4WAY_HANDSHAKE_STA_PSK,
 	NL80211_EXT_FEATURE_4WAY_HANDSHAKE_STA_1X,
+<<<<<<< HEAD   (bf46b1 UPSTREAM: clk: qcom: gcc-qcs404: Use floor ops for sdcc clks)
 	NL80211_EXT_FEATURE_FILS_MAX_CHANNEL_TIME,
 	NL80211_EXT_FEATURE_ACCEPT_BCAST_PROBE_RESP,
 	NL80211_EXT_FEATURE_OCE_PROBE_REQ_HIGH_TX_RATE,
@@ -5305,6 +5311,9 @@ enum nl80211_ext_feature_index {
 	NL80211_EXT_FEATURE_PER_TID_TX_BITRATE_MASK,
 	NL80211_EXT_FEATURE_PER_STA_TX_BITRATE_MASK,
 	NL80211_EXT_FEATURE_STA_TX_PWR,
+=======
+	NL80211_EXT_FEATURE_CAN_REPLACE_PTK0,
+>>>>>>> BRANCH (1b3992 Merge "CHROMIUM: Merge 'v4.14.153' into chromeos-4.14" into )
 
 	/* add new features before the definition below */
 	NUM_NL80211_EXT_FEATURES,
