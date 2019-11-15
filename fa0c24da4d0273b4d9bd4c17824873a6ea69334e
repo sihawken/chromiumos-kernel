@@ -70,6 +70,24 @@
       "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c150933_805f0496",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-15T11:39:03Z",
+      "side": 1,
+      "message": "Cq-Depend won\u0027t be enough, because there will be at least one point in the git history where the kernel won\u0027t compile, which will break git bisect. Actually the CQ should not even let that pass.\n\nSo yes, when submitting a CL series, you need to make sure that the kernel compiles at each step, even if this means altering the patches you pick up from upstream.",
+      "parentUuid": "c7f021cd_4a3f5225",
+      "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
