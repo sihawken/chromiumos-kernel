@@ -65,6 +65,8 @@ Required properties for host-controller nodes with device nodes:
 - #address-cells: shall be 1
 - #size-cells: shall be 0
 
+Optional properties for hub nodes with device nodes:
+- interval: bInterval value should be override hub's endpoint descriptor.
 
 Example:
 
@@ -75,6 +77,7 @@ Example:
 	hub@1 {		/* hub connected to port 1 */
 		compatible = "usb5e3,608";
 		reg = <1>;
+		interval = <8>;
 	};
 
 	device@2 {	/* device connected to port 2 */
