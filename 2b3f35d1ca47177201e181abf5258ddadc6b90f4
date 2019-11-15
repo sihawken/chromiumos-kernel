@@ -16,6 +16,24 @@
       "revId": "2b3f35d1ca47177201e181abf5258ddadc6b90f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8b5c20_fee01bf4",
+        "filename": "Documentation/devicetree/bindings/usb/usb-device.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2019-11-15T08:11:40Z",
+      "side": 1,
+      "message": "yep, that\u0027s better.",
+      "parentUuid": "dba00c3f_bd107ad8",
+      "revId": "2b3f35d1ca47177201e181abf5258ddadc6b90f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
