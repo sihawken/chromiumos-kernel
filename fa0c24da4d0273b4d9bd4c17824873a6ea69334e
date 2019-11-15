@@ -52,6 +52,24 @@
       "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f021cd_4a3f5225",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-15T09:55:35Z",
+      "side": 1,
+      "message": "Should I do them all in one CL? Or should I add a Cq-Depend to make sure all these CLs are committed together?",
+      "parentUuid": "3e58630c_e6cbbc2f",
+      "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
