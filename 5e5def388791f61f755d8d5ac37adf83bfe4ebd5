@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eef8fdf_00d8c58b",
+        "filename": "Documentation/devicetree/bindings/usb/usb-device.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-11-15T04:59:49Z",
+      "side": 1,
+      "message": "That\u0027s not going to work, you need to figure out something that is abstract (in theory, the device tree should device the hardware).\n\nMaybe something like quirk-broken-port-ped in usb/usb-xhci.txt?\n\nWe\u0027ll need 1 property per kernel quirk (that we care about).",
+      "revId": "5e5def388791f61f755d8d5ac37adf83bfe4ebd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
