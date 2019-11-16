@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0f6d569a_326ef7bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-11-16T04:26:22Z",
+      "side": 1,
+      "message": "Add CHROMIUM, even better send a patch upstream.\nYou will have to merge into other kernel as well.",
+      "revId": "a1e41c517a04342ba07aaa5d78d56bf037d8c6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f5b388b_df71d06a",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 7
