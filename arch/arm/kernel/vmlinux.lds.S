@@ -62,6 +62,7 @@ SECTIONS
 		_stext = .;		/* Text and read-only data	*/
 		ARM_TEXT
 	}
+	.fixup : { *(.fixup) }
 
 #ifdef CONFIG_DEBUG_ALIGN_RODATA
 	. = ALIGN(1<<SECTION_SHIFT);
