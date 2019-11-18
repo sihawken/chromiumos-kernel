@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7d60ed9_8124e0a4",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2019-11-18T02:12:40Z",
+      "side": 1,
+      "message": "This modification is not necessary in the same patch with controller part. In addition, why do you automatically do this for client? Does client expect that channel is free in cmdq_pkt_flush_async?",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 34
+      },
+      "revId": "375064f02dccecc36e58dcc1e42aff0f8b71c4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
