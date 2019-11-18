@@ -88,6 +88,24 @@
       "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4639f4b2_b4264c4d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-11-18T03:39:55Z",
+      "side": 1,
+      "message": "CL:1920451\n\nBut I just realized that doesn\u0027t work either, since the revert SCP CL (CL:1911844) definitely would break the build.\n\nSo there\u0027s three way to solve this:\n1. Revert all drivers that use SCP API and reapply them in correct order.\n   Makes sure the build always success, but result in a long chain of unnecessary commits.\n\n2. Only apply the diff for SCP commit from V20 to V21.\n   Making the build always success means that I have to squash the change of CL:1911845 and CL:1911846 together, since V21 changes of CL:1911846 depends on V21 changes of CL:1911845. And also all caller that use the API would need to be changed in the same CL.\n\n3. Accept that there would be some point that build can fail because of refreshing patches FROMLIST, and `git bisect skip`.\n   Current commit, kernel won\u0027t build in some commit but each commit is smaller and easier to review.",
+      "parentUuid": "1c150933_805f0496",
+      "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
