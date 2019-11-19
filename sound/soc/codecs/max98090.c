@@ -2126,6 +2126,8 @@ static void max98090_pll_work(struct work_struct *work)
 	struct max98090_priv *max98090 =
 		container_of(work, struct max98090_priv, pll_work);
 	struct snd_soc_codec *codec = max98090->codec;
+	unsigned int pll;
+	int i;
 
 	if (!snd_soc_codec_is_active(codec))
 		return;
@@ -2138,8 +2140,15 @@ static void max98090_pll_work(struct work_struct *work)
 	snd_soc_update_bits(codec, M98090_REG_DEVICE_SHUTDOWN,
 			    M98090_SHDNN_MASK, M98090_SHDNN_MASK);
 
-	/* Give PLL time to lock */
-	msleep(10);
+	for (i = 0; i < 10; ++i) {
+		/* Check lock status */
+		pll = snd_soc_read(codec, M98090_REG_DEVICE_STATUS);
+		if (!(pll & M98090_ULK_MASK))
+			goto leave;
+
+		/* Give PLL time to lock */
+		usleep_range(1000, 1200);
+	}
 }
 
 static void max98090_jack_work(struct work_struct *work)
