@@ -124,6 +124,24 @@
       "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1475e2_393d6357",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-19T06:17:55Z",
+      "side": 1,
+      "message": "How about this: submit the diff for SCP commit from v20 to v21 (using the CHROMIUM header, and linking to the upstream patch for reference), and in the same patch update all users of this driver to use the new API?",
+      "parentUuid": "da8902b0_42c963d4",
+      "revId": "fa0c24da4d0273b4d9bd4c17824873a6ea69334e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
