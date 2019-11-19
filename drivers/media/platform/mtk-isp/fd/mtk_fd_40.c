@@ -93,7 +93,7 @@ static int mtk_fd_send_ipi_init(struct mtk_fd_dev *fd)
 	fd_init_msg.fd_init_param.rs_dma_addr = fd->rs_dma_handle;
 
 	return scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_init_msg,
-			    sizeof(fd_init_msg), MTK_FD_IPI_SEND_TIMEOUT);
+			    sizeof(fd_init_msg), MTK_FD_IPI_SEND_ASYNC);
 }
 
 static void mtk_fd_free_dma_handle(struct mtk_fd_dev *fd)
@@ -162,7 +162,13 @@ static void mtk_fd_ipi_handler(void *data, unsigned int len, void *priv)
 			mtk_fd_hw_done(fd, VB2_BUF_STATE_ERROR);
 		}
 		return;
+	case MTK_FD_IPI_CMD_EXIT_ACK:
+		if (fd_ack->ret_code)
+			dev_err(dev, "Failed to exit FD HW\n");
+		return;
 	case MTK_FD_IPI_CMD_RESET_ACK:
+		if (fd_ack->ret_code)
+			dev_err(dev, "Failed to reset FD HW\n");
 		return;
 	}
 }
@@ -203,10 +209,20 @@ err_rproc_shutdown:
 	return ret;
 }
 
+static void mtk_fd_exit_hw(struct mtk_fd_dev *fd)
+{
+	struct ipi_message fd_ipi_msg;
+
+	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_EXIT;
+	if (scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
+			 sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_ASYNC))
+		dev_err(fd->dev, "FD EXIT HW error\n");
+}
+
 static void mtk_fd_hw_disconnect(struct mtk_fd_dev *fd)
 {
 	fd->fd_stream_count--;
-
+	mtk_fd_exit_hw(fd);
 	rproc_shutdown(fd->rproc_handle);
 }
 
@@ -225,7 +241,7 @@ static int mtk_fd_hw_job_exec(struct mtk_fd_dev *fd,
 	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_ENQUEUE;
 	memcpy(&fd_ipi_msg.fd_enq_param, fd_param, sizeof(struct fd_enq_param));
 	ret = scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
-			   sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT);
+			   sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_ASYNC);
 	if (ret) {
 		mtk_fd_hw_done(fd, VB2_BUF_STATE_ERROR);
 		return ret;
@@ -350,7 +366,7 @@ static void mtk_fd_reset_hw(struct mtk_fd_dev *fd)
 
 	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_RESET;
 	if (scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
-			 sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT))
+			 sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_ASYNC))
 		dev_err(fd->dev, "FD Reset HW error\n");
 }
 
