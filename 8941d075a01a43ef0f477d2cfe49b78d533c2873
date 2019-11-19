@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5595f294_61c81a16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T08:58:10Z",
+      "side": 1,
+      "message": "Could you explain the reasoning behing that? Shouldn\u0027t the hardware stop writing the metadata when it runs out of buffers?\n\nI think we should return any buffers written with a successful state and increment the seqno for any frame that was dropped due to the ring buffer being full.",
+      "revId": "8941d075a01a43ef0f477d2cfe49b78d533c2873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f244f8_ebdbeabf",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T08:58:10Z",
+      "side": 1,
+      "message": "Why is it possible to assume so?",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "8941d075a01a43ef0f477d2cfe49b78d533c2873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64e13e0_125a8ab8",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-19T08:58:10Z",
+      "side": 1,
+      "message": "Is 0xFFFFFFFF always an invalid sequence value? Perhaps we should just have a separate block of code to handle returning of the buffer and avoid using magic values?",
+      "revId": "8941d075a01a43ef0f477d2cfe49b78d533c2873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
