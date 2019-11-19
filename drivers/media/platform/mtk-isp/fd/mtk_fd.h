@@ -32,8 +32,10 @@
 #define MTK_FD_IPI_CMD_INIT_ACK			1
 #define MTK_FD_IPI_CMD_ENQUEUE			2
 #define MTK_FD_IPI_CMD_ENQ_ACK			3
-#define MTK_FD_IPI_CMD_RESET			4
-#define MTK_FD_IPI_CMD_RESET_ACK		5
+#define MTK_FD_IPI_CMD_EXIT			4
+#define MTK_FD_IPI_CMD_EXIT_ACK			5
+#define MTK_FD_IPI_CMD_RESET			6
+#define MTK_FD_IPI_CMD_RESET_ACK		7
 
 #define MTK_FD_REG_OFFSET_HW_ENABLE		0x4
 #define MTK_FD_REG_OFFSET_INT_EN		0x15c
@@ -133,6 +135,7 @@ struct mtk_fd_dev {
 
 	u32 fd_stream_count;
 	struct completion fd_job_finished;
+	struct completion hw_exit_timeout_finished;
 	struct delayed_work job_timeout_work;
 };
 

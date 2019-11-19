@@ -169,7 +169,14 @@ static void mtk_fd_ipi_handler(void *data, unsigned int len, void *priv)
 			mtk_fd_hw_done(fd, VB2_BUF_STATE_ERROR);
 		}
 		return;
+	case MTK_FD_IPI_CMD_EXIT_ACK:
+		if (fd_ack->ret_code)
+			dev_err(dev, "Failed to exit FD HW\n");
+		complete_all(&fd->hw_exit_timeout_finished);
+		return;
 	case MTK_FD_IPI_CMD_RESET_ACK:
+		if (fd_ack->ret_code)
+			dev_err(dev, "Failed to reset FD HW\n");
 		return;
 	}
 }
@@ -210,6 +217,16 @@ err_rproc_shutdown:
 	return ret;
 }
 
+static void mtk_fd_exit_hw(struct mtk_fd_dev *fd)
+{
+	struct ipi_message fd_ipi_msg;
+
+	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_EXIT;
+	if (scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
+			 sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT))
+		dev_err(fd->dev, "FD EXIT HW error\n");
+}
+
 static void mtk_fd_hw_disconnect(struct mtk_fd_dev *fd)
 {
 	fd->fd_stream_count--;
@@ -218,7 +235,10 @@ static void mtk_fd_hw_disconnect(struct mtk_fd_dev *fd)
 		if (!IS_ERR(fd->rs_dma_buf))
 			mtk_fd_free_dma_handle(fd);
 	}
-
+	reinit_completion(&fd->hw_exit_timeout_finished);
+	mtk_fd_exit_hw(fd);
+	wait_for_completion_timeout(&fd->hw_exit_timeout_finished,
+				    msecs_to_jiffies(MTK_FD_HW_TIMEOUT));
 	rproc_shutdown(fd->rproc_handle);
 }
 
@@ -1112,6 +1132,7 @@ static int mtk_fd_probe(struct platform_device *pdev)
 
 	mutex_init(&fd->vfd_lock);
 	init_completion(&fd->fd_job_finished);
+	init_completion(&fd->hw_exit_timeout_finished);
 	INIT_DELAYED_WORK(&fd->job_timeout_work, mtk_fd_job_timeout_work);
 	pm_runtime_enable(dev);
 
