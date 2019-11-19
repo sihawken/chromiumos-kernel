@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "122fde9a_e97e8949",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-19T07:03:05Z",
+      "side": 1,
+      "message": "nit: this is a separate fix that is unrelated to this one. Can you separate this into another FIXUP CL for mtk-vcodec?",
+      "revId": "92eb69813e6179423535879946b812b6e9d98887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05805326_6a728b8d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-19T07:03:05Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "92eb69813e6179423535879946b812b6e9d98887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

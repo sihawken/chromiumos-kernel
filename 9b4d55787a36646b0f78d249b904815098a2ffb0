@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a505f89c_56aab3f4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-11-19T07:03:05Z",
+      "side": 0,
+      "message": "Stray line removal",
+      "revId": "9b4d55787a36646b0f78d249b904815098a2ffb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
