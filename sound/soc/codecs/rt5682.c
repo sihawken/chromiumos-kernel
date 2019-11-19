@@ -2519,15 +2519,15 @@ static void rt5682_calibrate(struct rt5682_priv *rt5682)
 
 	regmap_write(rt5682->regmap, RT5682_HP_CALIB_CTRL_1, 0xfc00);
 
-	for (count = 0; count < 60; count++) {
+	for (count = 0; count < 6; count++) {
 		regmap_read(rt5682->regmap, RT5682_HP_CALIB_STA_1, &value);
 		if (!(value & 0x8000))
 			break;
 
-		usleep_range(10000, 10005);
+		usleep_range(100000, 100050);
 	}
 
-	if (count >= 60)
+	if (count >= 6)
 		pr_err("HP Calibration Failure\n");
 
 	/* restore settings */
