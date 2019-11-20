@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b5e86ffc_609a8ce3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-11-20T14:08:43Z",
+      "side": 1,
+      "message": "This is missing a CHROMIUM: tag.",
+      "revId": "b7c3a6343ba9ff17284fcee2cb3701691258d584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c9ba0f9_3b2a3770",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 2
