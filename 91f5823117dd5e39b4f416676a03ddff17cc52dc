@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e1010f6_5f2ee012",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-20T04:46:47Z",
+      "side": 1,
+      "message": "Actually I just realized: Do we really need to handle the special case of fbc_cnt \u003d\u003d 0 here? Could we just have the general loop below return any buffers that have buf-\u003eseq_no \u003c\u003d seq_no?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6bd6277_6422c7a7",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-20T04:46:47Z",
+      "side": 1,
+      "message": "Doesn\u0027t the sequence number need some adjustment here? From my understanding, we should probably add (seq_no - buf-\u003eseq_no) to frame_seq_no to obtain the sequence number of the frame that the buffer contains metadata for. Or did I get that wrong?",
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae4a9627_90ccb238",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-11-20T04:46:47Z",
+      "side": 1,
+      "message": "As we discussed, this shouldn\u0027t be an error anymore.",
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
