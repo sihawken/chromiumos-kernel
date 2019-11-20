@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d630f51e_c728a526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2019-11-20T14:45:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e86ffc_609a8ce3",
+      "revId": "b7c3a6343ba9ff17284fcee2cb3701691258d584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c9ba0f9_3b2a3770",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 2
