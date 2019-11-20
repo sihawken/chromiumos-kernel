@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c9ba0f9_3b2a3770",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11351,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2019-11-20T12:57:46Z",
+      "side": 1,
+      "message": "Note that I have really no idea what I\u0027m doing here, but I get kernel crashes without this fixup.\n\nThis seems somewhat legit though: The code can deal with ring \u003d\u003d NULL already (several of the branches lead to this result). use_mmio_flip()  will return true in that case and the ring ptr will not be used further (intel_queue_mmio_flip below ignores the ring parameter it receives).\n\nAlternatively we could consider to keep the BCS ring enabled, but cut off userspace access.",
+      "range": {
+        "startLine": 11351,
+        "startChar": 0,
+        "endLine": 11351,
+        "endChar": 57
+      },
+      "revId": "b7c3a6343ba9ff17284fcee2cb3701691258d584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
