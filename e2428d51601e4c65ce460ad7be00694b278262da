@@ -88,6 +88,23 @@
       "revId": "e2428d51601e4c65ce460ad7be00694b278262da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8f709b_863733f6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1131774
+      },
+      "writtenOn": "2019-11-20T11:30:43Z",
+      "side": 1,
+      "message": "Sorry for the late reply. You can find the hacked-up/wip branch for that here:\nhttps://github.com/mbgg/linux/commits/mmsys-v8\nMy plan is to work on that on Friday, hope nothing urgent gets in my way.",
+      "revId": "e2428d51601e4c65ce460ad7be00694b278262da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
