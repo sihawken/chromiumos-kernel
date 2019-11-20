@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0c7812ac_98b0ac80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-20T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbfaf697_221cb0a5",
+      "revId": "8941d075a01a43ef0f477d2cfe49b78d533c2873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3f244f8_ebdbeabf",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 3
@@ -84,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "b60f9bc3_89b78ad5",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-20T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e5874c_d139421c",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "8941d075a01a43ef0f477d2cfe49b78d533c2873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c64e13e0_125a8ab8",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 3
@@ -116,6 +158,24 @@
       "revId": "8941d075a01a43ef0f477d2cfe49b78d533c2873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85bb61d2_d4f2361a",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-20T01:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b992fd7_226d8a23",
+      "revId": "8941d075a01a43ef0f477d2cfe49b78d533c2873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
