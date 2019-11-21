@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "08a25015_e3a65a64",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-21T06:18:50Z",
+      "side": 1,
+      "message": "Nice. It is a good idea.",
+      "parentUuid": "6cf657d3_97ab9652",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6bd6277_6422c7a7",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 6
@@ -120,6 +144,24 @@
       "side": 1,
       "message": "buf-\u003evbb.sequence is a sequence number of the hardware frame, so it should be always the same for the same physical frame regardless of buffer type.",
       "parentUuid": "2df9f5ec_ae55be21",
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfeed4f_91c7ae88",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-21T06:18:50Z",
+      "side": 1,
+      "message": "For this question, I am discussing with our 3A colleagues. I will feedback soon.",
+      "parentUuid": "793dca0a_7396d1e8",
       "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
