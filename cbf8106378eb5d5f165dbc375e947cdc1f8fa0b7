@@ -22,6 +22,30 @@
       "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a020fb_745429a2",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3361,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2019-11-22T16:38:53Z",
+      "side": 1,
+      "message": "Also, wouldn\u0027t it need to be lower or equal to val?",
+      "parentUuid": "6a6a86dc_7b69e9a4",
+      "range": {
+        "startLine": 3361,
+        "startChar": 0,
+        "endLine": 3361,
+        "endChar": 38
+      },
+      "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
