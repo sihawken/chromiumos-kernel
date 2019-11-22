@@ -16,6 +16,24 @@
       "revId": "3a0225d32af166d6d673db8eaa721c5395bd06e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93c6c6fe_2d107eb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2019-11-22T21:31:33Z",
+      "side": 1,
+      "message": "Em, this is old commit message since this is a cherry picked commit.\nShould I can add another TEST line or just modify this line?",
+      "parentUuid": "68838d48_5fde9c85",
+      "revId": "3a0225d32af166d6d673db8eaa721c5395bd06e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
