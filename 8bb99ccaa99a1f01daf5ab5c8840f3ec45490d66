@@ -16,6 +16,24 @@
       "revId": "8bb99ccaa99a1f01daf5ab5c8840f3ec45490d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df706b32_9b686f23",
+        "filename": "chromeos/scripts/splitconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-11-22T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbfd59e0_7b55be3b",
+      "revId": "8bb99ccaa99a1f01daf5ab5c8840f3ec45490d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
