@@ -46,6 +46,30 @@
       "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "122a4bfc_ea3b1921",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3361,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2019-11-22T17:00:41Z",
+      "side": 1,
+      "message": "Specifically, something like this:\n\n\tserver-\u003eio \u003d bt_io_listen(NULL, confirm_cb, server, NULL, \u0026err,\n\t\t\t\tBT_IO_OPT_SOURCE_BDADDR,\n\t\t\t\tbtd_adapter_get_address(server-\u003eadapter),\n\t\t\t\tBT_IO_OPT_PSM, AVDTP_PSM,\n\t\t\t\tBT_IO_OPT_SEC_LEVEL, BT_IO_SEC_MEDIUM,\n\t\t\t\tBT_IO_OPT_MASTER, true,\n\t\t\t\t*******BT_IO_OPT_MTU, \u003cmtu goes here\u003e*****\n\t\t\t\tBT_IO_OPT_INVALID);",
+      "parentUuid": "d4a020fb_745429a2",
+      "range": {
+        "startLine": 3361,
+        "startChar": 0,
+        "endLine": 3361,
+        "endChar": 38
+      },
+      "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
