@@ -22,6 +22,30 @@
       "revId": "3d13d260c199edd444491f46d999a355276e9897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976883d6_5dce6b73",
+        "filename": "chromeos/scripts/splitconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-22T20:17:21Z",
+      "side": 1,
+      "message": "currently our linter/style guide enforces it.  we\u0027ll be removing it at some point.  not sure if `cros lint` is used here though, so maybe it won\u0027t matter.",
+      "parentUuid": "856399c3_822ded64",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "3d13d260c199edd444491f46d999a355276e9897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
