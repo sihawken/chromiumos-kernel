@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbfd59e0_7b55be3b",
+        "filename": "chromeos/scripts/splitconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-11-22T19:45:40Z",
+      "side": 1,
+      "message": "you can drop .keys()",
+      "revId": "8bb99ccaa99a1f01daf5ab5c8840f3ec45490d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
