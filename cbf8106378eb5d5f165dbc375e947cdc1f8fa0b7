@@ -94,6 +94,30 @@
       "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a09738_0a1ae689",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3361,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2019-11-25T15:02:44Z",
+      "side": 1,
+      "message": "Correct, this would go into the usermode bluez which also simplifies the process as we would not need to CP into all kernel versions.",
+      "parentUuid": "06ee9855_9ac2f73b",
+      "range": {
+        "startLine": 3361,
+        "startChar": 0,
+        "endLine": 3361,
+        "endChar": 38
+      },
+      "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
