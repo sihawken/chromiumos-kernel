@@ -10,6 +10,7 @@
 #include "msm_drv.h"
 #include "msm_kms.h"
 #include "dp_drm.h"
+#include "dp_debug.h"
 
 struct dp_connector {
 	struct drm_connector base;
@@ -107,8 +108,10 @@ static enum drm_mode_status dp_connector_mode_valid(
 		struct drm_display_mode *mode)
 {
 	struct msm_dp *dp_disp;
+	struct dp_debug *debug;
 
 	dp_disp = to_dp_connector(connector)->dp_display;
+	debug = dp_display_get_debug(dp_disp);
 
 	mode->vrefresh = drm_mode_vrefresh(mode);
 
