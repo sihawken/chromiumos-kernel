@@ -3756,34 +3756,6 @@ intel_ddi_init_hdmi_connector(struct intel_digital_port *intel_dig_port)
 	return connector;
 }
 
-static bool intel_ddi_a_force_4_lanes(struct intel_digital_port *dport)
-{
-	struct drm_i915_private *dev_priv = to_i915(dport->base.base.dev);
-
-	if (dport->base.port != PORT_A)
-		return false;
-
-	if (dport->saved_port_bits & DDI_A_4_LANES)
-		return false;
-
-	/* Broxton/Geminilake: Bspec says that DDI_A_4_LANES is the only
-	 *                     supported configuration
-	 */
-	if (IS_GEN9_LP(dev_priv))
-		return true;
-
-	/* Cannonlake: Most of SKUs don't support DDI_E, and the only
-	 *             one who does also have a full A/E split called
-	 *             DDI_F what makes DDI_E useless. However for this
-	 *             case let's trust VBT info.
-	 */
-	if (IS_CANNONLAKE(dev_priv) &&
-	    !intel_bios_is_port_present(dev_priv, PORT_E))
-		return true;
-
-	return false;
-}
-
 static int
 intel_ddi_max_lanes(struct intel_digital_port *intel_dport)
 {
@@ -3807,8 +3779,7 @@ intel_ddi_max_lanes(struct intel_digital_port *intel_dport)
 	 * wasn't lit up at boot.  Force this bit set when needed
 	 * so we use the proper lane count for our calculations.
 	 */
-	if (intel_ddi_a_force_4_lanes(intel_dport)) {
-		DRM_DEBUG_KMS("Forcing DDI_A_4_LANES for port A\n");
+	if (true) {
 		intel_dport->saved_port_bits |= DDI_A_4_LANES;
 		max_lanes = 4;
 	}
