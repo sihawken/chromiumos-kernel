@@ -576,7 +576,10 @@ static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 		tablep = iopte_deref(pte, data);
 	} else if (unmap_idx >= 0) {
 		io_pgtable_tlb_add_flush(&data->iop, iova, size, size, true);
+<<<<<<< HEAD   (e72f5f LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 		io_pgtable_tlb_sync(&data->iop);
+=======
+>>>>>>> BRANCH (142607 Linux 4.19.86)
 		return size;
 	}
 

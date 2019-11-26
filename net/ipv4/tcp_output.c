@@ -179,6 +179,7 @@ static inline void tcp_event_ack_sent(struct sock *sk, unsigned int pkts,
 	inet_csk_clear_xmit_timer(sk, ICSK_TIME_DACK);
 }
 
+<<<<<<< HEAD   (e72f5f LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 
 u32 tcp_default_init_rwnd(const struct sock *sk, u32 mss)
 {
@@ -194,6 +195,8 @@ u32 tcp_default_init_rwnd(const struct sock *sk, u32 mss)
 	return init_rwnd;
 }
 
+=======
+>>>>>>> BRANCH (142607 Linux 4.19.86)
 /* Determine a window scaling and initial window to offer.
  * Based on the assumption that the given amount of space
  * will be offered. Store the results in the tp structure.
@@ -228,7 +231,10 @@ void tcp_select_initial_window(const struct sock *sk, int __space, __u32 mss,
 	if (sock_net(sk)->ipv4.sysctl_tcp_workaround_signed_windows)
 		(*rcv_wnd) = min(space, MAX_TCP_WINDOW);
 	else
-		(*rcv_wnd) = space;
+		(*rcv_wnd) = min_t(u32, space, U16_MAX);
+
+	if (init_rcv_wnd)
+		*rcv_wnd = min(*rcv_wnd, init_rcv_wnd * mss);
 
 	(*rcv_wscale) = 0;
 	if (wscale_ok) {
@@ -241,11 +247,14 @@ void tcp_select_initial_window(const struct sock *sk, int __space, __u32 mss,
 			(*rcv_wscale)++;
 		}
 	}
+<<<<<<< HEAD   (e72f5f LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 
 	if (!init_rcv_wnd) /* Use default unless specified otherwise */
 		init_rcv_wnd = tcp_default_init_rwnd(sk, mss);
 	*rcv_wnd = min(*rcv_wnd, init_rcv_wnd * mss);
 
+=======
+>>>>>>> BRANCH (142607 Linux 4.19.86)
 	/* Set the clamp no higher than max representable value */
 	(*window_clamp) = min_t(__u32, U16_MAX << (*rcv_wscale), *window_clamp);
 }

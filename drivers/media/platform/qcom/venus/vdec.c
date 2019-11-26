@@ -877,7 +877,11 @@ static void vdec_buf_done(struct venus_inst *inst, unsigned int buf_type,
 
 	if (type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 		vb = &vbuf->vb2_buf;
+<<<<<<< HEAD   (e72f5f LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 		vb2_set_plane_payload(vb, 0, bytesused);
+=======
+		vb2_set_plane_payload(vb, 0, bytesused ? : opb_sz);
+>>>>>>> BRANCH (142607 Linux 4.19.86)
 		vb->planes[0].data_offset = data_offset;
 		vb->timestamp = timestamp_us * NSEC_PER_USEC;
 		vbuf->sequence = inst->sequence_cap++;

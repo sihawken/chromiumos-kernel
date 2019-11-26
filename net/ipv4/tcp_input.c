@@ -426,6 +426,7 @@ static void tcp_grow_window(struct sock *sk, const struct sk_buff *skb)
 	}
 }
 
+<<<<<<< HEAD   (e72f5f LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 /* 3. Tuning rcvbuf, when connection enters established state. */
 static void tcp_fixup_rcvbuf(struct sock *sk)
 {
@@ -446,6 +447,9 @@ static void tcp_fixup_rcvbuf(struct sock *sk)
 }
 
 /* 4. Try to fixup all. It is made immediately after connection enters
+=======
+/* 3. Try to fixup all. It is made immediately after connection enters
+>>>>>>> BRANCH (142607 Linux 4.19.86)
  *    established state.
  */
 void tcp_init_buffer_space(struct sock *sk)
@@ -454,12 +458,10 @@ void tcp_init_buffer_space(struct sock *sk)
 	struct tcp_sock *tp = tcp_sk(sk);
 	int maxwin;
 
-	if (!(sk->sk_userlocks & SOCK_RCVBUF_LOCK))
-		tcp_fixup_rcvbuf(sk);
 	if (!(sk->sk_userlocks & SOCK_SNDBUF_LOCK))
 		tcp_sndbuf_expand(sk);
 
-	tp->rcvq_space.space = tp->rcv_wnd;
+	tp->rcvq_space.space = min_t(u32, tp->rcv_wnd, TCP_INIT_CWND * tp->advmss);
 	tcp_mstamp_refresh(tp);
 	tp->rcvq_space.time = tp->tcp_mstamp;
 	tp->rcvq_space.seq = tp->copied_seq;
@@ -485,7 +487,7 @@ void tcp_init_buffer_space(struct sock *sk)
 	tp->snd_cwnd_stamp = tcp_jiffies32;
 }
 
-/* 5. Recalculate window clamp after socket hit its memory bounds. */
+/* 4. Recalculate window clamp after socket hit its memory bounds. */
 static void tcp_clamp_window(struct sock *sk)
 {
 	struct tcp_sock *tp = tcp_sk(sk);

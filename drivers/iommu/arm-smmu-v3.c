@@ -568,7 +568,10 @@ struct arm_smmu_device {
 	int				gerr_irq;
 	int				combined_irq;
 	u32				sync_nr;
+<<<<<<< HEAD   (e72f5f LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 	u8				prev_cmd_opcode;
+=======
+>>>>>>> BRANCH (142607 Linux 4.19.86)
 
 	unsigned long			ias; /* IPA */
 	unsigned long			oas; /* PA */
@@ -973,6 +976,7 @@ static int __arm_smmu_cmdq_issue_sync_msi(struct arm_smmu_device *smmu)
 	};
 
 	spin_lock_irqsave(&smmu->cmdq.lock, flags);
+<<<<<<< HEAD   (e72f5f LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 
 	/* Piggy-back on the previous command if it's a SYNC */
 	if (smmu->prev_cmd_opcode == CMDQ_OP_CMD_SYNC) {
@@ -983,6 +987,11 @@ static int __arm_smmu_cmdq_issue_sync_msi(struct arm_smmu_device *smmu)
 		arm_smmu_cmdq_insert_cmd(smmu, cmd);
 	}
 
+=======
+	ent.sync.msidata = ++smmu->sync_nr;
+	arm_smmu_cmdq_build_cmd(cmd, &ent);
+	arm_smmu_cmdq_insert_cmd(smmu, cmd);
+>>>>>>> BRANCH (142607 Linux 4.19.86)
 	spin_unlock_irqrestore(&smmu->cmdq.lock, flags);
 
 	return __arm_smmu_sync_poll_msi(smmu, ent.sync.msidata);
