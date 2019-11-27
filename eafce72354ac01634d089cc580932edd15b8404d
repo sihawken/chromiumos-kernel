@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53093ccb_f7c66776",
+        "filename": "arch/x86/kvm/mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6183,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-27T21:52:50Z",
+      "side": 1,
+      "message": "kstaled_update_age()",
+      "range": {
+        "startLine": 6183,
+        "startChar": 4,
+        "endLine": 6183,
+        "endChar": 27
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455c7ffd_0f5d66c6",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-27T21:52:50Z",
+      "side": 1,
+      "message": "To be consistent with the other places, we might not need this function anymore.\n\nWe might only want to keep PageUnevictable() and move it 414. (PageMlocked() and mapping_unevictable() will be moved to unevictable lru eventually, so no need to check them).",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 1
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1132650b_e590821a",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-27T21:52:50Z",
+      "side": 1,
+      "message": "It\u0027s possible for a host huge page to be mapped as kvm small pages. So we need to return (host) head page here because age is only set on head and kstaled_update_age() expects it this way.",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 25
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0571bf1_8197810e",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-27T21:52:50Z",
+      "side": 1,
+      "message": "But in case we do want to keep this function, we need to pass head here.",
+      "range": {
+        "startLine": 423,
+        "startChar": 26,
+        "endLine": 423,
+        "endChar": 30
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a5725f_9295b5f6",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-27T21:52:50Z",
+      "side": 1,
+      "message": "Nitpick: it seems to me having all the kvm changes wrapped within kvm and adding a new mmu_notifier_ops for kstaled to call is cleaner. The mmu notifier not only takes care of register/unregister but also uses kvm-\u003esrcu/kvm-\u003eusers_count to prevent kvm from being freed.",
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a367600e_5ed3cd6e",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-27T21:52:50Z",
+      "side": 1,
+      "message": "On 4.19, call_rcu_sched is call_rcu. But this isn\u0027t true on earlier kernels. So we might want to just use call_rcu() to match rcu_read_lock() lock at line 580.",
+      "range": {
+        "startLine": 1161,
+        "startChar": 9,
+        "endLine": 1161,
+        "endChar": 15
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
