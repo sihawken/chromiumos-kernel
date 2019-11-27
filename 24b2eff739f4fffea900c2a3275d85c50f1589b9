@@ -46,6 +46,30 @@
       "revId": "24b2eff739f4fffea900c2a3275d85c50f1589b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "652d5042_18881d80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-11-27T00:55:41Z",
+      "side": 1,
+      "message": "Yup corrected this in the next patch. I probably introduced that typo while I was updating the commit message locally.",
+      "parentUuid": "2bd05e6a_27da62cb",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "24b2eff739f4fffea900c2a3275d85c50f1589b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
