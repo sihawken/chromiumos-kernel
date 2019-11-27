@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c8607831_c4a55af5",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-27T22:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "455c7ffd_0f5d66c6",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 1
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1132650b_e590821a",
         "filename": "mm/kstaled.c",
         "patchSetId": 3
@@ -68,6 +92,30 @@
       "revId": "eafce72354ac01634d089cc580932edd15b8404d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfaae99c_083b8d93",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-27T22:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1132650b_e590821a",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 25
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "7fa8455f_f66404eb",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-27T22:41:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0571bf1_8197810e",
+      "range": {
+        "startLine": 423,
+        "startChar": 26,
+        "endLine": 423,
+        "endChar": 30
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a5725f_9295b5f6",
         "filename": "mm/kstaled.c",
         "patchSetId": 3
@@ -105,6 +177,24 @@
       "writtenOn": "2019-11-27T21:52:50Z",
       "side": 1,
       "message": "Nitpick: it seems to me having all the kvm changes wrapped within kvm and adding a new mmu_notifier_ops for kstaled to call is cleaner. The mmu notifier not only takes care of register/unregister but also uses kvm-\u003esrcu/kvm-\u003eusers_count to prevent kvm from being freed.",
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69cdaac9_a371cc99",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-27T22:41:30Z",
+      "side": 1,
+      "message": "I like the idea, and in theory it should be easy.  I\u0027ll investigate.  Might end up being a separate change, depending on how hairy it is.",
+      "parentUuid": "30a5725f_9295b5f6",
       "revId": "eafce72354ac01634d089cc580932edd15b8404d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -131,6 +221,30 @@
       "revId": "eafce72354ac01634d089cc580932edd15b8404d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d1c81b_67ae8900",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-27T22:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a367600e_5ed3cd6e",
+      "range": {
+        "startLine": 1161,
+        "startChar": 9,
+        "endLine": 1161,
+        "endChar": 15
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
