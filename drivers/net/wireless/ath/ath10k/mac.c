@@ -6241,7 +6241,14 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 
 	if (sta && sta->tdls)
 		ath10k_wmi_peer_set_param(ar, arvif->vdev_id, sta->addr,
+<<<<<<< HEAD   (f1c0ce CHROMIUM: Bluetooth: btusb: Implement hdev->prevent_wake)
 					  WMI_PEER_AUTHORIZE, 1);
+=======
+					  ar->wmi.peer_param->authorize, 1);
+	else if (sta && cmd == SET_KEY && (key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
+		ath10k_wmi_peer_set_param(ar, arvif->vdev_id, peer_addr,
+					  ar->wmi.peer_param->authorize, 1);
+>>>>>>> CHANGE (3e91e4 UPSTREAM: ath10k: set WMI_PEER_AUTHORIZE after a firmware cr)
 
 exit:
 	mutex_unlock(&ar->conf_mutex);
