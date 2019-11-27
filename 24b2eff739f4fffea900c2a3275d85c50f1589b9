@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bd05e6a_27da62cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-27T00:53:09Z",
+      "side": 1,
+      "message": "Did the original commit really say \"r8151?\n\nIn any case, due to differences from upstream, \"FROMGIT\" might need to be replaced with \"BACKPORT\". Consider it at least to remind me later that -4.4 version is still slightly different.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "24b2eff739f4fffea900c2a3275d85c50f1589b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
