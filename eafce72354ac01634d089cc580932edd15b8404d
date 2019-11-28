@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2317e3a6_39e31aec",
+        "filename": "arch/x86/kvm/mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6183,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-28T01:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53093ccb_f7c66776",
+      "range": {
+        "startLine": 6183,
+        "startChar": 4,
+        "endLine": 6183,
+        "endChar": 27
+      },
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "455c7ffd_0f5d66c6",
         "filename": "mm/kstaled.c",
         "patchSetId": 3
@@ -195,6 +219,24 @@
       "side": 1,
       "message": "I like the idea, and in theory it should be easy.  I\u0027ll investigate.  Might end up being a separate change, depending on how hairy it is.",
       "parentUuid": "30a5725f_9295b5f6",
+      "revId": "eafce72354ac01634d089cc580932edd15b8404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a8498c_e0213141",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-11-28T01:55:08Z",
+      "side": 1,
+      "message": "Done 😊",
+      "parentUuid": "69cdaac9_a371cc99",
       "revId": "eafce72354ac01634d089cc580932edd15b8404d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
