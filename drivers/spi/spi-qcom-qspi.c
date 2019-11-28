@@ -2,6 +2,7 @@
 // Copyright (c) 2017-2018, The Linux foundation. All rights reserved.
 
 #include <linux/clk.h>
+#include <linux/interconnect.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/module.h>
@@ -139,7 +140,8 @@ struct qcom_qspi {
 	struct device *dev;
 	struct clk_bulk_data *clks;
 	struct qspi_xfer xfer;
-	/* Lock to protect xfer and IRQ accessed registers */
+	struct icc_path *icc_path[2];
+	/* Lock to protect data accessed by IRQs */
 	spinlock_t lock;
 };
 
@@ -458,6 +460,18 @@ static int qcom_qspi_probe(struct platform_device *pdev)
 	if (ret)
 		goto exit_probe_master_put;
 
+	ctrl->icc_path[0] = of_icc_get(dev, "qspi-memory");
+	if (IS_ERR(ctrl->icc_path[0])) {
+		ret = PTR_ERR(ctrl->icc_path[0]);
+		goto exit_probe_master_put;
+	}
+
+	ctrl->icc_path[1] = of_icc_get(dev, "qspi-config");
+	if (IS_ERR(ctrl->icc_path[1])) {
+		ret = PTR_ERR(ctrl->icc_path[1]);
+		goto exit_probe_master_put;
+	}
+
 	ret = platform_get_irq(pdev, 0);
 	if (ret < 0)
 		goto exit_probe_master_put;
@@ -514,6 +528,9 @@ static int __maybe_unused qcom_qspi_runtime_suspend(struct device *dev)
 
 	clk_bulk_disable_unprepare(QSPI_NUM_CLKS, ctrl->clks);
 
+	icc_set_bw(ctrl->icc_path[0], 0, 0);
+	icc_set_bw(ctrl->icc_path[1], 0, 0);
+
 	return 0;
 }
 
@@ -521,6 +538,9 @@ static int __maybe_unused qcom_qspi_runtime_resume(struct device *dev)
 {
 	struct spi_master *master = dev_get_drvdata(dev);
 	struct qcom_qspi *ctrl = spi_master_get_devdata(master);
+
+	icc_set_bw(ctrl->icc_path[0], 100000, 100000);
+	icc_set_bw(ctrl->icc_path[1], 100000, 100000);
 
 	return clk_bulk_prepare_enable(QSPI_NUM_CLKS, ctrl->clks);
 }
