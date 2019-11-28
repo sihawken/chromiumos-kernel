@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "d6aedec9_c46a9d03",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-28T11:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a25015_e3a65a64",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6bd6277_6422c7a7",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 6
@@ -168,6 +192,24 @@
     },
     {
       "key": {
+        "uuid": "2b7200aa_938e0e2a",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-28T11:43:16Z",
+      "side": 1,
+      "message": "Sorry for late reply. I just updated the patch again. Please kindly help us to review. Is it correct as you expect?",
+      "parentUuid": "8cfeed4f_91c7ae88",
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae4a9627_90ccb238",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 6
@@ -200,6 +242,24 @@
       "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cfdb914_5a3e4ce3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-11-28T11:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e439cdc8_3227fe27",
+      "revId": "91f5823117dd5e39b4f416676a03ddff17cc52dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
