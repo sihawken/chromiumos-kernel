@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cd6f800_b20bb0b1",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2019-11-28T09:15:01Z",
+      "side": 0,
+      "message": "Nitpick: unrelated change?",
+      "revId": "9db44685934a2e4bc9180ea2de87a6c429672395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
