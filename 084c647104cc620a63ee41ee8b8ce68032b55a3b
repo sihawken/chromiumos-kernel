@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "67484605_2825c4be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-02T10:31:39Z",
+      "side": 1,
+      "message": "Added a default format when the driver is opened as it actually didn\u0027t set one.",
+      "parentUuid": "0f53e308_04e5b551",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "084c647104cc620a63ee41ee8b8ce68032b55a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "523dde61_7dabc428",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 2
