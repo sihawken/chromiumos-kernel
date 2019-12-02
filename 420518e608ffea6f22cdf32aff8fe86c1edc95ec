@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e37f0607_c8c4e8c0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-02T09:20:16Z",
+      "side": 1,
+      "message": "We need to check if a flush is not in progress already. Otherwise a second attempt to call V4L2_DEC_CMD_STOP would end up queuing the same vb2_buffer struct and corrupting the list.",
+      "revId": "420518e608ffea6f22cdf32aff8fe86c1edc95ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db269db7_5e4a1c7f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-02T09:20:16Z",
+      "side": 1,
+      "message": "We need to check if the flush has completed before calling this and error out if not. Otherwise we end up with a race when a sequence of successful V4L2_DEC_CMD_STOP and V4L2_DEC_CMD_START would not resume the encoder.",
+      "revId": "420518e608ffea6f22cdf32aff8fe86c1edc95ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
