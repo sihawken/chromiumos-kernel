@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "73b13d1b_6e624214",
+        "filename": "arch/x86/kvm/mmu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd4a1fe_52d8fd3b",
+      "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b394d56_2a4cf582",
         "filename": "arch/x86/kvm/mmu.c",
         "patchSetId": 7
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "0e4ad51c_bea7aa90",
+        "filename": "arch/x86/kvm/mmu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 6379,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f63a41_81d32585",
+      "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89e27fe9_c270b366",
         "filename": "include/linux/mmu_notifier.h",
         "patchSetId": 7
@@ -67,6 +103,24 @@
       "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eff08fc_cb03a4e2",
+        "filename": "include/linux/mmu_notifier.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e27fe9_c270b366",
+      "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "bff962ce_00b2ff71",
+        "filename": "include/linux/mmzone.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00018f8b_00364790",
+      "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14fb3a70_6e19d098",
         "filename": "include/linux/mmzone.h",
         "patchSetId": 7
@@ -101,6 +173,24 @@
       "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96d9cd3_561552be",
+        "filename": "include/linux/mmzone.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fb3a70_6e19d098",
+      "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "ac98736d_9f7b6f4b",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcdd091d_b031b7de",
+      "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a69e3062_95a8b083",
         "filename": "virt/kvm/kvm_main.c",
         "patchSetId": 7
@@ -135,6 +243,24 @@
       "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9009d7ef_ea831bd5",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a69e3062_95a8b083",
+      "revId": "e0d4089ec9a4ada8cde4f632d00894143a916679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

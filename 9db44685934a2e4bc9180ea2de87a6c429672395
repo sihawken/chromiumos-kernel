@@ -16,6 +16,24 @@
       "revId": "9db44685934a2e4bc9180ea2de87a6c429672395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fedc57bf_f1f89150",
+        "filename": "mm/kstaled.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2019-12-02T19:20:44Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4cd6f800_b20bb0b1",
+      "revId": "9db44685934a2e4bc9180ea2de87a6c429672395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
