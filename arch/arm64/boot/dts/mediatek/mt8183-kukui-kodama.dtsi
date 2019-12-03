@@ -93,7 +93,7 @@
 		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-rates = <0>, <24000000>;
 
-		reset-gpios = <&pio 111 1>;
+		reset-gpios = <&pio 111 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
 
