@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "7507292a_bfb21276",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:25:07Z",
+      "side": 1,
+      "message": "Please add BUG\u003d appropriate for this issue and also chromium:901264 for tracking patches related to the data offset hack.",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9e65bb_25f8ca44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:25:07Z",
+      "side": 1,
+      "message": "Would it be possible to test this more properly?",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dddb0266_ef83bc9e",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:25:07Z",
+      "side": 1,
+      "message": "Could you add a TODO comment like crrev.com/c/1905189?",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2003126a_1965e49b",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 3
