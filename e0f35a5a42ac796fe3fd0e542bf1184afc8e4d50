@@ -34,6 +34,24 @@
       "revId": "e0f35a5a42ac796fe3fd0e542bf1184afc8e4d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1dc7f3_7b1fb97f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:18:15Z",
+      "side": 0,
+      "message": "I think that whether clock is continuous or not is completely separate from hs vod adjust. They are in the same register, but separate things.\n\nAlso, why would hs-vod-adjust \u003d 0x15 make the clock non-continuous? The two fields are in different bits and 0x15 is in range for 5 bits of hs-vod-adjust.\n\nWhat setting was the SI testing on Krane done with?",
+      "parentUuid": "a3ceb96f_12883faa",
+      "revId": "e0f35a5a42ac796fe3fd0e542bf1184afc8e4d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
