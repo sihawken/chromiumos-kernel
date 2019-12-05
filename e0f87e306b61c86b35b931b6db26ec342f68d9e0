@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046ebce1_87edfb1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:44:58Z",
+      "side": 1,
+      "message": "I think it\u0027s just enough to say that \"as queues in V4L2 are expected to always have some format set.\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 57
+      },
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d461425_e36c933d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:44:58Z",
+      "side": 1,
+      "message": "Is it safe not to zero the struct here?",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f75ba2d_24923539",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:44:58Z",
+      "side": 1,
+      "message": "1 is not a valid value for V4L2_PIX_FMT_YUV420M. But I think we don\u0027t really need to set it here, as mtk_mdp_m2m_s_fmt_mplane() would adjust it to the right value.",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e290e14e_f75a52c8",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:44:58Z",
+      "side": 1,
+      "message": "There is no need to set the 3 above either, as mtk_mdp_m2m_s_fmt_mplane() should adjust them to whatever supported.",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b7e914_a28bc5d9",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T08:44:58Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest just leaving it at what it was at, when the first mtk_mdp_m2m_s_fmt_mplane() returned. As it would be kind of more logical behavior to just initially start with a simple copy operation.",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
