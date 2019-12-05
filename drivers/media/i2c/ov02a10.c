@@ -34,9 +34,7 @@
  * Bit[1:0] P VHI adjust
  */
 #define REG_HS_MODE_BLC					0x9d
-
 #define CLOCK_HS_MODE_ENABLE				BIT(7)
-#define CLOCK_HS_VOD_ADJUST	(BIT(6) | BIT(5) | BIT(4) | BIT(3) | BIT(2))
 
 /* Bit[2:0] MIPI transmission speed select */
 #define TX_SPEED_AREA_SEL				0xa1
@@ -74,8 +72,9 @@
 #define OV02A10_REG_TEST_PATTERN			0xb6
 #define OV02A10_TEST_PATTERN_ENABLE			BIT(0)
 
-#define OV02A10_LINK_FREQ_390MHZ			390000000ULL
-#define OV02A10_ECLK_FREQ				24000000
+#define HZ_PER_MHZ					1000000L
+#define OV02A10_LINK_FREQ_390MHZ			(390 * HZ_PER_MHZ)
+#define OV02A10_ECLK_FREQ				(24 * HZ_PER_MHZ)
 #define OV02A10_DATA_LANES				1
 #define OV02A10_BITS_PER_SAMPLE				10
 
@@ -109,7 +108,6 @@ struct ov02a10_mode {
 struct ov02a10 {
 	u32			eclk_freq;
 	u32                     mipi_clock_tx_speed;
-	u32                     mipi_clock_hs_vod_adjust_cnt;
 
 	struct clk		*eclk;
 	struct gpio_desc	*pd_gpio;
@@ -218,7 +216,7 @@ static const struct ov02a10_reg ov02a10_1600x1200_regs[] = {
 	{0x19, 0xf1},
 	{0x29, 0x01},
 	{0xfd, 0x01},
-	{0x9d, 0xd6},
+	{0x9d, 0x16},
 	{0xa0, 0x29},
 	{0xa1, 0x03},
 	{0xad, 0x62},
@@ -255,7 +253,7 @@ static const char * const ov02a10_test_pattern_menu[] = {
 };
 
 static const s64 link_freq_menu_items[] = {
-	OV02A10_LINK_FREQ_390MHZ
+	OV02A10_LINK_FREQ_390MHZ,
 };
 
 static u64 to_pixel_rate(u32 f_index)
@@ -306,12 +304,12 @@ static int ov02a10_read_smbus(struct ov02a10 *ov02a10, unsigned char reg,
 	int ret;
 
 	ret = i2c_smbus_read_byte_data(client, reg);
-	if (ret >= 0) {
-		*val = (unsigned char)ret;
-		ret = 0;
-	}
+	if (ret < 0)
+		return ret;
 
-	return ret;
+	*val = (unsigned char)ret;
+
+	return 0;
 }
 
 static int ov02a10_mod_reg(struct ov02a10 *ov02a10, u8 reg, u8 mask, u8 val)
@@ -530,12 +528,6 @@ static int __ov02a10_start_stream(struct ov02a10 *ov02a10)
 	ret = ov02a10_mod_reg(ov02a10, REG_HS_MODE_BLC, CLOCK_HS_MODE_ENABLE,
 			      ov02a10->mipi_clock_hs_mode_enable ?
 			      CLOCK_HS_MODE_ENABLE : 0);
-	if (ret < 0)
-		return ret;
-
-	/* Set clock lane HS VOD adjust to DT property */
-	ret = ov02a10_mod_reg(ov02a10, REG_HS_MODE_BLC, CLOCK_HS_VOD_ADJUST,
-			      ov02a10->mipi_clock_hs_vod_adjust_cnt << 2);
 	if (ret < 0)
 		return ret;
 
@@ -933,7 +925,6 @@ static int ov02a10_probe(struct i2c_client *client)
 	struct ov02a10 *ov02a10;
 	unsigned int rotation;
 	unsigned int clock_lane_tx_speed;
-	unsigned int hs_vod_adjust_cnt;
 	unsigned int i;
 	int ret;
 
@@ -966,15 +957,6 @@ static int ov02a10_probe(struct i2c_client *client)
 				 rotation);
 		}
 	}
-
-	/* Optional indication of HS VOD adjust */
-	ret = fwnode_property_read_u32(dev_fwnode(dev),
-				       "ovti,hs-vod-adjust",
-				       &hs_vod_adjust_cnt);
-	if (!ret)
-		ov02a10->mipi_clock_hs_vod_adjust_cnt = hs_vod_adjust_cnt;
-	else
-		dev_warn(dev, "failed to get hs vod adjust, using default\n");
 
 	/* Optional indication of mipi TX speed */
 	ret = fwnode_property_read_u32(dev_fwnode(dev),
