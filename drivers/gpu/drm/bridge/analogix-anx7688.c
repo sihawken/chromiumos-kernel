@@ -1,21 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-only
 /*
  * ANX7688 HDMI->DP bridge driver
  *
  * Copyright (C) 2016 Google, Inc.
- *
- * This software is licensed under the terms of the GNU General Public
- * License version 2, as published by the Free Software Foundation, and
- * may be copied, distributed, and modified under those terms.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
  */
 
+#include <linux/gpio.h>
 #include <linux/i2c.h>
+#include <linux/interrupt.h>
 #include <linux/module.h>
+#include <linux/of_gpio.h>
+#include <linux/regmap.h>
 #include <drm/drm_crtc.h>
+#include <drm/drm_crtc_helper.h>
 
 /* Register addresses */
 #define VENDOR_ID_REG 0x00
@@ -35,38 +32,14 @@
 struct anx7688 {
 	struct drm_bridge bridge;
 	struct i2c_client *client;
+	struct regmap *regmap;
+
+	struct gpio_desc *gpiod_detect;
+	int detect_irq;
+	int hdmi_mode;
 
 	bool filter;
 };
-
-static int anx7688_read(struct i2c_client *client, u8 reg, u8 *data,
-			u16 data_len)
-{
-	int ret;
-	struct i2c_msg msgs[] = {
-		{
-		 .addr = client->addr,
-		 .flags = 0,
-		 .len = 1,
-		 .buf = &reg,
-		 },
-		{
-		 .addr = client->addr,
-		 .flags = I2C_M_RD,
-		 .len = data_len,
-		 .buf = data,
-		 }
-	};
-
-	ret = i2c_transfer(client->adapter, msgs, 2);
-
-	if (ret == 2)
-		return 0;
-	if (ret < 0)
-		return ret;
-	else
-		return -EIO;
-}
 
 static inline struct anx7688 *bridge_to_anx7688(struct drm_bridge *bridge)
 {
@@ -83,11 +56,15 @@ static bool anx7688_bridge_mode_fixup(struct drm_bridge *bridge,
 	int totalbw, requiredbw;
 	int ret;
 
+	/* In HDMI mode, no need to do anx mode fixup */
+	if (anx7688->hdmi_mode)
+		return true;
+
 	if (!anx7688->filter)
 		return true;
 
 	/* Read both regs 0x85 (bandwidth) and 0x86 (lane count). */
-	ret = anx7688_read(anx7688->client, DP_BANDWIDTH_REG, regs, 2);
+	ret = regmap_bulk_read(anx7688->regmap, DP_BANDWIDTH_REG, regs, 2);
 	if (ret < 0) {
 		dev_err(&anx7688->client->dev,
 			"Failed to read bandwidth/lane count\n");
@@ -127,15 +104,37 @@ static const struct drm_bridge_funcs anx7688_bridge_funcs = {
 	.mode_fixup	= anx7688_bridge_mode_fixup,
 };
 
+static irqreturn_t gpio_display_mux_det_threaded_handler(int unused, void *data)
+{
+	struct anx7688 *anx7688 = data;
+
+	anx7688->hdmi_mode = gpiod_get_value(anx7688->gpiod_detect);
+	dev_dbg(&anx7688->client->dev, "Interrupt %d!\n", anx7688->hdmi_mode);
+
+	/* anx7688 bridge is not yet added. */
+	if (anx7688->bridge.dev == NULL)
+		return IRQ_HANDLED;
+
+	drm_kms_helper_hotplug_event(anx7688->bridge.dev);
+
+	return IRQ_HANDLED;
+}
+
+static const struct regmap_config anx7688_regmap_config = {
+	.reg_bits = 8,
+	.val_bits = 8,
+};
+
 static int anx7688_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
 {
 	struct anx7688 *anx7688;
+	struct device *dev = &client->dev;
 	int ret;
 	u8 buffer[4];
 	u16 vendor, device, fwversion;
 
-	anx7688 = devm_kzalloc(&client->dev, sizeof(*anx7688), GFP_KERNEL);
+	anx7688 = devm_kzalloc(dev, sizeof(*anx7688), GFP_KERNEL);
 	if (!anx7688)
 		return -ENOMEM;
 
@@ -146,30 +145,32 @@ static int anx7688_i2c_probe(struct i2c_client *client,
 	anx7688->client = client;
 	i2c_set_clientdata(client, anx7688);
 
+	anx7688->regmap =
+		devm_regmap_init_i2c(client, &anx7688_regmap_config);
+
 	/* Read both vendor and device id (4 bytes). */
-	ret = anx7688_read(client, VENDOR_ID_REG, buffer, 4);
+	ret = regmap_bulk_read(anx7688->regmap, VENDOR_ID_REG, buffer, 4);
 	if (ret) {
-		dev_err(&client->dev, "Failed to read chip vendor/device id\n");
+		dev_err(dev, "Failed to read chip vendor/device id\n");
 		return ret;
 	}
 
 	vendor = (u16)buffer[1] << 8 | buffer[0];
 	device = (u16)buffer[3] << 8 | buffer[2];
 	if (vendor != VENDOR_ID || device != DEVICE_ID) {
-		dev_err(&client->dev,
-			"Invalid vendor/device id %04x/%04x\n",
+		dev_err(dev, "Invalid vendor/device id %04x/%04x\n",
 			vendor, device);
 		return -ENODEV;
 	}
 
-	ret = anx7688_read(client, FW_VERSION_REG, buffer, 2);
+	ret = regmap_bulk_read(anx7688->regmap, FW_VERSION_REG, buffer, 2);
 	if (ret) {
-		dev_err(&client->dev, "Failed to read firmware version\n");
+		dev_err(dev, "Failed to read firmware version\n");
 		return ret;
 	}
 
 	fwversion = (u16)buffer[0] << 8 | buffer[1];
-	dev_info(&client->dev, "ANX7688 firwmare version %02x.%02x\n",
+	dev_info(dev, "ANX7688 firwmare version %02x.%02x\n",
 		 buffer[0], buffer[1]);
 
 	/* FW version >= 0.85 supports bandwidth/lane count registers */
@@ -177,9 +178,34 @@ static int anx7688_i2c_probe(struct i2c_client *client,
 		anx7688->filter = true;
 	} else {
 		/* Warn, but not fail, for backwards compatibility. */
-		dev_warn(&client->dev,
+		dev_warn(dev,
 			 "Old ANX7688 FW version (%02x.%02x), not filtering\n",
 			 buffer[0], buffer[1]);
+	}
+
+	/* Optional mux-detect-gpios */
+	anx7688->gpiod_detect = devm_gpiod_get(dev, "mux-detect", GPIOD_IN);
+	if (IS_ERR(anx7688->gpiod_detect)) {
+		ret = PTR_ERR(anx7688->gpiod_detect);
+		dev_dbg(dev, "no gpio assigned, ret %d\n", ret);
+		anx7688->hdmi_mode = 0;
+	} else {
+		anx7688->detect_irq = gpiod_to_irq(anx7688->gpiod_detect);
+		if (anx7688->detect_irq < 0) {
+			dev_err(dev, "Failed to get output irq %d\n",
+				anx7688->detect_irq);
+			return -ENODEV;
+		}
+
+		ret = devm_request_threaded_irq(dev, anx7688->detect_irq, NULL,
+				gpio_display_mux_det_threaded_handler,
+				IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING |
+				IRQF_ONESHOT,
+				"gpio-display-mux-det", anx7688);
+		if (ret) {
+			dev_err(dev, "Failed to request MUX_DET threaded irq\n");
+			return ret;
+		}
 	}
 
 	anx7688->bridge.funcs = &anx7688_bridge_funcs;

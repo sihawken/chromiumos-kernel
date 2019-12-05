@@ -15,10 +15,13 @@ Required properties:
 Optional properties:
 
  - Video port for HDMI input, using the DT bindings defined in [1].
+ - mux-detect-gpios    : External GPIO mux supports 1 input and 2 output:
+   ANX7688 and HDMI.
+ - pinctrl-0, pinctrl-names: the pincontrol settings to configure GPIO mux.
 
 [1]: Documentation/devicetree/bindings/media/video-interfaces.txt
 
-Example:
+Example 1:
 
 	anx7688: anx7688@2c {
 		compatible = "analogix,anx7688";
@@ -30,3 +33,38 @@ Example:
 			};
 		};
 	};
+
+Example 2:
+
+	anx7688: anx7688@2c {
+		compatible = "analogix,anx7688";
+		status = "okay";
+		reg = <0x2c>;
+		ddc-i2c-bus = <&hdmiddc0>;
+
+		mux-detect-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hdmi_mux_pins>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 { /* input */
+				reg = <0>;
+
+				anx7688_in: endpoint {
+					remote-endpoint = <&hdmi_out_anx>;
+				};
+			};
+
+			port@1 { /* output */
+				reg = <1>;
+
+				anx7688_out: endpoint {
+					remote-endpoint = <&hdmi_connector_in>;
+				};
+			};
+		};
+	};
+

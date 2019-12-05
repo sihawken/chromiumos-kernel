@@ -171,53 +171,15 @@
 		};
 	};
 
-	hdmi_mux: hdmi_mux {
-		compatible = "gpio-display-mux";
-		status = "okay";
-		detect-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&hdmi_mux_pins>;
-		ddc-i2c-bus = <&hdmiddc0>;
-
-		ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			port@0 { /* input */
-				reg = <0>;
-
-				hdmi_mux_in: endpoint {
-					remote-endpoint = <&hdmi0_out>;
-				};
-			};
-
-			port@1 { /* output */
-				reg = <1>;
-
-				#address-cells = <1>;
-				#size-cells = <0>;
-
-				hdmi_mux_out_anx: endpoint@0 {
-					reg = <0>;
-					remote-endpoint = <&anx7688_in>;
-				};
-
-				hdmi_mux_out_hdmi: endpoint@1 {
-					reg = <1>;
-					remote-endpoint = <&hdmi_connector_in>;
-				};
-			};
-		};
-	};
-
 	hdmicon: connector {
 		compatible = "hdmi-connector";
 		label = "hdmi";
 		type = "a";
+		ddc-i2c-bus = <&hdmiddc0>;
 
 		port {
 			hdmi_connector_in: endpoint {
-				remote-endpoint = <&hdmi_mux_out_hdmi>;
+				remote-endpoint = <&anx7688_out>;
 			};
 		};
 	};
@@ -295,8 +257,8 @@
 		port@1 {
 			reg = <1>;
 
-			hdmi0_out: endpoint {
-				remote-endpoint = <&hdmi_mux_in>;
+			hdmi_out_anx: endpoint {
+				remote-endpoint = <&anx7688_in>;
 			};
 		};
 	};
@@ -1105,10 +1067,30 @@
 				compatible = "analogix,anx7688";
 				status = "okay";
 				reg = <0x2c>;
+				ddc-i2c-bus = <&hdmiddc0>;
 
-				port {
-					anx7688_in: endpoint {
-						remote-endpoint = <&hdmi_mux_out_anx>;
+				mux-detect-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&hdmi_mux_pins>;
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 { /* input */
+						reg = <0>;
+
+						anx7688_in: endpoint {
+							remote-endpoint = <&hdmi_out_anx>;
+						};
+					};
+
+					port@1 { /* output */
+						reg = <1>;
+
+						anx7688_out: endpoint {
+							remote-endpoint = <&hdmi_connector_in>;
+						};
 					};
 				};
 			};
