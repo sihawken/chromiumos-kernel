@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4f05079_dbe25e85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T04:36:07Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d",
+      "revId": "07e5d2ac2736360bb9bc51f1aef53edf8d8239ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84644cdc_9cc2ffac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T04:36:07Z",
+      "side": 1,
+      "message": "huh this is odd. IMHO this should be in mt8173.dtsi (like the OPP tables).",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 3
+      },
+      "revId": "07e5d2ac2736360bb9bc51f1aef53edf8d8239ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a39fed_e5b577e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-05T04:36:07Z",
+      "side": 1,
+      "message": "Missing:\n\t\t\t#cooling-min-level \u003d \u003c0\u003e;\n\t\t\t#cooling-max-level \u003d \u003c3\u003e;\n\nWhat\u0027s that?",
+      "revId": "07e5d2ac2736360bb9bc51f1aef53edf8d8239ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
