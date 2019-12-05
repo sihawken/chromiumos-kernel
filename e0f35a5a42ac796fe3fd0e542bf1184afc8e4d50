@@ -16,6 +16,24 @@
       "revId": "e0f35a5a42ac796fe3fd0e542bf1184afc8e4d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ceb96f_12883faa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2019-12-05T07:37:32Z",
+      "side": 0,
+      "message": "That\u0027s okay. Clock mode is closely tied to hs-vod-adjust for our setting.\nIn fact, they are controlled by register REG_HS_MODE_BLC(0x9d).\nMore details are as belows.\n/* Bit[7] clock HS mode enable\n * 0: Clock continue\n * 1: Clock HS\n * Bit[6:2] HS VOD adjust\n */\nFor instance, when hs-vod-adjust is 0x15, then clock mode would be HS enabled mode(noncontinuous mode); while continuous mode for 0x05.",
+      "parentUuid": "5a488ee4_7624cfe0",
+      "revId": "e0f35a5a42ac796fe3fd0e542bf1184afc8e4d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
