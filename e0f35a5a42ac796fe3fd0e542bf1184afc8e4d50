@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a488ee4_7624cfe0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-krane.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T07:05:12Z",
+      "side": 0,
+      "message": "The description mentions only removing hs-vod-adjust. Is it okay to use continuous clock on krane?",
+      "revId": "e0f35a5a42ac796fe3fd0e542bf1184afc8e4d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
