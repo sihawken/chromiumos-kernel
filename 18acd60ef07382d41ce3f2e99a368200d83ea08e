@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cee3003_4270f98e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T09:22:49Z",
+      "side": 1,
+      "message": "The FIXUP tag is meant to be used only for simple fix-ups, such as build fixes or sync-up from latest fromlist patch or final upstream commit. For specific changes that we want to include before sending upstream, we use only the CHROMIUM prefix.\n\nAlso, please separate driver changes and dts changes and use appropriate subject prefixes for the files changed, i.e.\n - media: i2c: ov02a10: for ov02a10;\n - ARM64: dts: mt8183-kukui: for dts changes.",
+      "revId": "18acd60ef07382d41ce3f2e99a368200d83ea08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c617548_9d31edef",
+        "filename": "drivers/media/i2c/ov02a10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T09:22:49Z",
+      "side": 1,
+      "message": "Unrelated changes.",
+      "revId": "18acd60ef07382d41ce3f2e99a368200d83ea08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a1c9a8_979e59c3",
+        "filename": "drivers/media/i2c/ov02a10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T09:22:49Z",
+      "side": 1,
+      "message": "Unrelated change.",
+      "revId": "18acd60ef07382d41ce3f2e99a368200d83ea08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45c12191_3991a15a",
+        "filename": "drivers/media/i2c/ov02a10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-05T09:22:49Z",
+      "side": 1,
+      "message": "Unrelated change.",
+      "revId": "18acd60ef07382d41ce3f2e99a368200d83ea08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
