@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "fd64eebe_f4ef2266",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1361523
+      },
+      "writtenOn": "2019-12-05T09:07:54Z",
+      "side": 1,
+      "message": "\u003e This isn\u0027t the correct thing to do. sizes[] here is expected to be just the sizes of the planes.\n\nDriver will receive QBUF failed when framework try to verify plane size of output video buffer.\n\n/*                                                                              \n * __verify_length() - Verify that the bytesused value for each plane fits in   \n * the plane length and that the data offset doesn\u0027t exceed the bytesused value.\n */                                                                             \nstatic int __verify_length(struct vb2_buffer *vb, const struct v4l2_buffer *b)  \n\nTo support RAW input with YV12M format, U plane data_offset (\u003d Y plane size) will be less than its plane size which cause the verification failed. Is there any other suggestion to avoid this checking error?",
+      "parentUuid": "2003126a_1965e49b",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dff9148b_6034cf0b",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 3
