@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fedb74d_3958952d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-06T04:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046ebce1_87edfb1f",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 57
+      },
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d461425_e36c933d",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870ce77b_232f2393",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-06T04:59:57Z",
+      "side": 1,
+      "message": "Indeed. Probably not safe.",
+      "parentUuid": "4d461425_e36c933d",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "77e46d90_fe906472",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-06T04:59:57Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "6f75ba2d_24923539",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e290e14e_f75a52c8",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 8
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "c7c55570_9fbe99a8",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-06T04:59:57Z",
+      "side": 1,
+      "message": "Also removed.",
+      "parentUuid": "e290e14e_f75a52c8",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12b7e914_a28bc5d9",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 8
@@ -90,6 +168,24 @@
       "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f3f54e_e6123680",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-06T04:59:57Z",
+      "side": 1,
+      "message": "Removed that line to keep the same pixel format.",
+      "parentUuid": "12b7e914_a28bc5d9",
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
