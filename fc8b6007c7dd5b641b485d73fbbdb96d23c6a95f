@@ -52,6 +52,24 @@
       "revId": "fc8b6007c7dd5b641b485d73fbbdb96d23c6a95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ff714e_637f449c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T02:10:02Z",
+      "side": 1,
+      "message": "It\u0027s ok. Just a bit confusing when I was trying to understand.\n\nAnd now since everybody inherits this I\u0027m not sure why you wouldn\u0027t fold it back into mt8183-kukui.dtsi.",
+      "parentUuid": "f93113ad_efb2d6fb",
+      "revId": "fc8b6007c7dd5b641b485d73fbbdb96d23c6a95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
