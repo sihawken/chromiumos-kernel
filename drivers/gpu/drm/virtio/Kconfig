@@ -8,3 +8,10 @@ config DRM_VIRTIO_GPU
 	   QEMU based VMMs (like KVM or Xen).
 
 	   If unsure say M.
+
+config DRM_VIRTIO_GPU_LOOPBACK
+	bool
+	depends on DRM_VIRTIO_GPU
+	help
+            This modifies the virtio virtual GPU driver to use the loopback mode
+            which does not rely on VMM to provide the virtio service.

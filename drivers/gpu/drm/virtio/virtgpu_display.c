@@ -40,13 +40,13 @@
 #define YRES_MAX  8192
 
 static const struct drm_crtc_funcs virtio_gpu_crtc_funcs = {
-	.set_config             = drm_atomic_helper_set_config,
-	.destroy                = drm_crtc_cleanup,
+	.set_config		= drm_atomic_helper_set_config,
+	.destroy		= drm_crtc_cleanup,
 
-	.page_flip              = drm_atomic_helper_page_flip,
-	.reset                  = drm_atomic_helper_crtc_reset,
+	.page_flip		= drm_atomic_helper_page_flip,
+	.reset			= drm_atomic_helper_crtc_reset,
 	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
-	.atomic_destroy_state   = drm_atomic_helper_crtc_destroy_state,
+	.atomic_destroy_state	= drm_atomic_helper_crtc_destroy_state,
 };
 
 static int
@@ -62,8 +62,29 @@ virtio_gpu_framebuffer_surface_dirty(struct drm_framebuffer *fb,
 	return virtio_gpu_surface_dirty(virtio_gpu_fb, clips, num_clips);
 }
 
+#ifdef CONFIG_DRM_VIRTIO_GPU_LOOPBACK
+static int
+virtio_gpu_framebuffer_create_handle(struct drm_framebuffer *fb,
+				     struct drm_file *file_priv,
+				     unsigned int *handle)
+{
+	struct virtio_gpu_framebuffer *virtio_gpu_fb
+		= to_virtio_gpu_framebuffer(fb);
+
+	if (virtio_gpu_fb->base.obj[0])
+		return drm_gem_handle_create(file_priv,
+					virtio_gpu_fb->base.obj[0], handle);
+	DRM_WARN("no obj");
+	return -ENODEV;
+}
+#endif
+
 static const struct drm_framebuffer_funcs virtio_gpu_fb_funcs = {
+#ifdef CONFIG_DRM_VIRTIO_GPU_LOOPBACK
+	.create_handle = virtio_gpu_framebuffer_create_handle,
+#else
 	.create_handle = drm_gem_fb_create_handle,
+#endif
 	.destroy = drm_gem_fb_destroy,
 	.dirty = virtio_gpu_framebuffer_surface_dirty,
 };
@@ -213,7 +234,7 @@ static enum drm_mode_status virtio_gpu_conn_mode_valid(struct drm_connector *con
 
 static const struct drm_encoder_helper_funcs virtio_gpu_enc_helper_funcs = {
 	.mode_set   = virtio_gpu_enc_mode_set,
-	.enable     = virtio_gpu_enc_enable,
+	.enable	    = virtio_gpu_enc_enable,
 	.disable    = virtio_gpu_enc_disable,
 };
 

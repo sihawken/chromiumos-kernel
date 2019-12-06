@@ -37,9 +37,14 @@ static struct drm_driver driver;
 
 static int virtio_gpu_modeset = -1;
 
+#ifdef DRM_VIRTIO_GPU_LOOPBACK
+struct drm_device *dev;
+#endif
+
 MODULE_PARM_DESC(modeset, "Disable/Enable modesetting");
 module_param_named(modeset, virtio_gpu_modeset, int, 0400);
 
+#ifndef CONFIG_DRM_VIRTIO_GPU_LOOPBACK
 static int virtio_gpu_probe(struct virtio_device *vdev)
 {
 	if (vgacon_text_force() && virtio_gpu_modeset == -1)
@@ -95,6 +100,41 @@ static struct virtio_driver virtio_gpu_driver = {
 module_virtio_driver(virtio_gpu_driver);
 
 MODULE_DEVICE_TABLE(virtio, id_table);
+#else
+static int __init virtio_gpu_init(void)
+{
+	int ret;
+
+	if (vgacon_text_force() && virtio_gpu_modeset == -1)
+		return -EINVAL;
+
+	if (virtio_gpu_modeset == 0)
+		return -EINVAL;
+
+	dev = drm_dev_alloc(&driver, NULL);
+	if (!dev)
+		return -ENOMEM;
+
+	ret = drm_dev_register(dev, 0);
+	if (ret)
+		goto err_free;
+	DRM_INFO("Initialized %s %d.%d.%d %s on minor %d\n", driver.name,
+		 driver.major, driver.minor, driver.patchlevel,
+		 driver.date, dev->primary->index);
+	return 0;
+err_free:
+	drm_dev_unref(dev);
+	return ret;
+}
+
+
+static void virtio_gpu_exit(void)
+{
+	if (dev)
+		drm_put_dev(dev);
+}
+#endif
+
 MODULE_DESCRIPTION("Virtio GPU driver");
 MODULE_LICENSE("GPL and additional rights");
 MODULE_AUTHOR("Dave Airlie <airlied@redhat.com>");
@@ -150,3 +190,8 @@ static struct drm_driver driver = {
 	.minor = DRIVER_MINOR,
 	.patchlevel = DRIVER_PATCHLEVEL,
 };
+
+#ifdef DRM_VIRTIO_GPU_LOOPBACK
+module_init(virtio_gpu_init);
+module_exit(virtio_gpu_exit);
+#endif

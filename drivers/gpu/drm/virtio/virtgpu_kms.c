@@ -95,6 +95,7 @@ static void virtio_gpu_init_vq(struct virtio_gpu_queue *vgvq,
 	INIT_WORK(&vgvq->dequeue_work, work_func);
 }
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 static void virtio_gpu_get_capsets(struct virtio_gpu_device *vgdev,
 				   int num_capsets)
 {
@@ -124,23 +125,32 @@ static void virtio_gpu_get_capsets(struct virtio_gpu_device *vgdev,
 	}
 	vgdev->num_capsets = num_capsets;
 }
+#endif
 
 int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 {
+
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	static vq_callback_t *callbacks[] = {
 		virtio_gpu_ctrl_ack, virtio_gpu_cursor_ack
 	};
 	static const char * const names[] = { "control", "cursor" };
+#endif
 
 	struct virtio_gpu_device *vgdev;
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	/* this will expand later */
 	struct virtqueue *vqs[2];
 	u32 num_scanouts, num_capsets;
+#else
+	u32 num_scanouts = 1;
+#endif
 	int ret;
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	if (!virtio_has_feature(dev_to_virtio(dev->dev), VIRTIO_F_VERSION_1))
 		return -ENODEV;
-
+#endif
 	vgdev = kzalloc(sizeof(struct virtio_gpu_device), GFP_KERNEL);
 	if (!vgdev)
 		return -ENOMEM;
@@ -166,15 +176,17 @@ int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 	INIT_WORK(&vgdev->config_changed_work,
 		  virtio_gpu_config_changed_work_func);
 
-#ifdef __LITTLE_ENDIAN
+#if defined(__LITTLE_ENDIAN) || !defined(CONFIG_VIRTIO_GPU_LOOPBACK)
 	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_VIRGL))
 		vgdev->has_virgl_3d = true;
 	DRM_INFO("virgl 3d acceleration %s\n",
 		 vgdev->has_virgl_3d ? "enabled" : "not supported by host");
 #else
+	vgdev->has_virgl_3d = false;
 	DRM_INFO("virgl 3d acceleration not supported by guest\n");
 #endif
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	ret = virtio_find_vqs(vgdev->vdev, 2, vqs, callbacks, names, NULL);
 	if (ret) {
 		DRM_ERROR("failed to find virt queues\n");
@@ -187,6 +199,7 @@ int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 		DRM_ERROR("failed to alloc vbufs\n");
 		goto err_vbufs;
 	}
+#endif
 
 	ret = virtio_gpu_ttm_init(vgdev);
 	if (ret) {
@@ -194,6 +207,7 @@ int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 		goto err_ttm;
 	}
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	/* get display info */
 	virtio_cread(vgdev->vdev, struct virtio_gpu_config,
 		     num_scanouts, &num_scanouts);
@@ -204,19 +218,27 @@ int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 		ret = -EINVAL;
 		goto err_scanouts;
 	}
+#else
+	vgdev->num_scanouts = num_scanouts;
+#endif
 	DRM_INFO("number of scanouts: %d\n", num_scanouts);
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	virtio_cread(vgdev->vdev, struct virtio_gpu_config,
 		     num_capsets, &num_capsets);
 	DRM_INFO("number of cap sets: %d\n", num_capsets);
+#endif
 
 	ret = virtio_gpu_modeset_init(vgdev);
 	if (ret)
 		goto err_modeset;
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	virtio_device_ready(vgdev->vdev);
+#endif
 	vgdev->vqs_ready = true;
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	if (num_capsets)
 		virtio_gpu_get_capsets(vgdev, num_capsets);
 	virtio_gpu_cmd_get_display_info(vgdev);
@@ -224,7 +246,20 @@ int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 			   5 * HZ);
 	if (virtio_gpu_fbdev)
 		virtio_gpu_fbdev_init(vgdev);
+#else
+	DRM_INFO("we here %s %d\n", __FILE__, __LINE__);
 
+	vgdev->outputs[0].info.r.x = 0;
+	vgdev->outputs[0].info.r.y = 0;
+	vgdev->outputs[0].info.r.width = 1024;
+	vgdev->outputs[0].info.r.height = 768;
+	vgdev->outputs[0].info.enabled = 1;
+
+	if (virtio_gpu_fbdev) {
+		virtio_gpu_fbdev_init(vgdev);
+		DRM_INFO("we here %s %d\n", __FILE__, __LINE__);
+	}
+#endif
 	return 0;
 
 err_modeset:

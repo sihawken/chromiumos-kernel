@@ -134,6 +134,7 @@ static void *virtio_gpu_alloc_cmd(struct virtio_gpu_device *vgdev,
 	return vbuf->buf;
 }
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 static struct virtio_gpu_update_cursor*
 virtio_gpu_alloc_cursor(struct virtio_gpu_device *vgdev,
 			struct virtio_gpu_vbuffer **vbuffer_p)
@@ -151,6 +152,7 @@ virtio_gpu_alloc_cursor(struct virtio_gpu_device *vgdev,
 	return (struct virtio_gpu_update_cursor *)vbuf->buf;
 }
 
+#endif
 static void *virtio_gpu_alloc_cmd_resp(struct virtio_gpu_device *vgdev,
 				       virtio_gpu_resp_cb cb,
 				       struct virtio_gpu_vbuffer **vbuffer_p,
@@ -348,6 +350,7 @@ again:
 	return rc;
 }
 
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 static int virtio_gpu_queue_cursor(struct virtio_gpu_device *vgdev,
 				   struct virtio_gpu_vbuffer *vbuf)
 {
@@ -382,6 +385,7 @@ retry:
 	return ret;
 }
 
+#endif
 /* just create gem objects for userspace and long lived objects,
    just use dma_alloced pages for the queue objects? */
 
@@ -392,6 +396,7 @@ void virtio_gpu_cmd_create_resource(struct virtio_gpu_device *vgdev,
 				    uint32_t width,
 				    uint32_t height)
 {
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	struct virtio_gpu_resource_create_2d *cmd_p;
 	struct virtio_gpu_vbuffer *vbuf;
 
@@ -405,11 +410,13 @@ void virtio_gpu_cmd_create_resource(struct virtio_gpu_device *vgdev,
 	cmd_p->height = cpu_to_le32(height);
 
 	virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
+#endif
 }
 
 void virtio_gpu_cmd_unref_resource(struct virtio_gpu_device *vgdev,
 				   uint32_t resource_id)
 {
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	struct virtio_gpu_resource_unref *cmd_p;
 	struct virtio_gpu_vbuffer *vbuf;
 
@@ -420,12 +427,14 @@ void virtio_gpu_cmd_unref_resource(struct virtio_gpu_device *vgdev,
 	cmd_p->resource_id = cpu_to_le32(resource_id);
 
 	virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
+#endif
 }
 
 static void virtio_gpu_cmd_resource_inval_backing(struct virtio_gpu_device *vgdev,
 						  uint32_t resource_id,
 						  struct virtio_gpu_fence **fence)
 {
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	struct virtio_gpu_resource_detach_backing *cmd_p;
 	struct virtio_gpu_vbuffer *vbuf;
 
@@ -436,6 +445,7 @@ static void virtio_gpu_cmd_resource_inval_backing(struct virtio_gpu_device *vgde
 	cmd_p->resource_id = cpu_to_le32(resource_id);
 
 	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
+#endif
 }
 
 void virtio_gpu_cmd_set_scanout(struct virtio_gpu_device *vgdev,
@@ -443,6 +453,7 @@ void virtio_gpu_cmd_set_scanout(struct virtio_gpu_device *vgdev,
 				uint32_t width, uint32_t height,
 				uint32_t x, uint32_t y)
 {
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	struct virtio_gpu_set_scanout *cmd_p;
 	struct virtio_gpu_vbuffer *vbuf;
 
@@ -458,6 +469,7 @@ void virtio_gpu_cmd_set_scanout(struct virtio_gpu_device *vgdev,
 	cmd_p->r.y = cpu_to_le32(y);
 
 	virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
+#endif
 }
 
 void virtio_gpu_cmd_resource_flush(struct virtio_gpu_device *vgdev,
@@ -465,6 +477,7 @@ void virtio_gpu_cmd_resource_flush(struct virtio_gpu_device *vgdev,
 				   uint32_t x, uint32_t y,
 				   uint32_t width, uint32_t height)
 {
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	struct virtio_gpu_resource_flush *cmd_p;
 	struct virtio_gpu_vbuffer *vbuf;
 
@@ -479,6 +492,7 @@ void virtio_gpu_cmd_resource_flush(struct virtio_gpu_device *vgdev,
 	cmd_p->r.y = cpu_to_le32(y);
 
 	virtio_gpu_queue_ctrl_buffer(vgdev, vbuf);
+#endif
 }
 
 void virtio_gpu_cmd_transfer_to_host_2d(struct virtio_gpu_device *vgdev,
@@ -488,6 +502,7 @@ void virtio_gpu_cmd_transfer_to_host_2d(struct virtio_gpu_device *vgdev,
 					__le32 x, __le32 y,
 					struct virtio_gpu_fence **fence)
 {
+#ifdef CONFIG_VIRTIO_GPU_LOOPBACK
 	struct virtio_gpu_transfer_to_host_2d *cmd_p;
 	struct virtio_gpu_vbuffer *vbuf;
 	bool use_dma_api = !virtio_has_iommu_quirk(vgdev->vdev);
@@ -509,8 +524,10 @@ void virtio_gpu_cmd_transfer_to_host_2d(struct virtio_gpu_device *vgdev,
 	cmd_p->r.y = y;
 
 	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
+#endif
 }
 
+#ifdef CONFIG_VIRTIO_GPU_LOOPBACK
 static void
 virtio_gpu_cmd_resource_attach_backing(struct virtio_gpu_device *vgdev,
 				       uint32_t resource_id,
@@ -533,6 +550,8 @@ virtio_gpu_cmd_resource_attach_backing(struct virtio_gpu_device *vgdev,
 
 	virtio_gpu_queue_fenced_ctrl_buffer(vgdev, vbuf, &cmd_p->hdr, fence);
 }
+
+#endif
 
 static void virtio_gpu_cmd_get_display_info_cb(struct virtio_gpu_device *vgdev,
 					       struct virtio_gpu_vbuffer *vbuf)
@@ -903,9 +922,11 @@ int virtio_gpu_object_attach(struct virtio_gpu_device *vgdev,
 		ents[si].padding = 0;
 	}
 
+#ifdef CONFIG_VIRTIO_GPU_LOOPBACK
 	virtio_gpu_cmd_resource_attach_backing(vgdev, resource_id,
 					       ents, nents,
 					       fence);
+#endif
 	obj->hw_res_handle = resource_id;
 	return 0;
 }
@@ -935,11 +956,15 @@ void virtio_gpu_object_detach(struct virtio_gpu_device *vgdev,
 void virtio_gpu_cursor_ping(struct virtio_gpu_device *vgdev,
 			    struct virtio_gpu_output *output)
 {
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	struct virtio_gpu_vbuffer *vbuf;
 	struct virtio_gpu_update_cursor *cur_p;
+#endif
 
 	output->cursor.pos.scanout_id = cpu_to_le32(output->index);
+#ifndef CONFIG_VIRTIO_GPU_LOOPBACK
 	cur_p = virtio_gpu_alloc_cursor(vgdev, &vbuf);
 	memcpy(cur_p, &output->cursor, sizeof(output->cursor));
 	virtio_gpu_queue_cursor(vgdev, vbuf);
+#endif
 }
