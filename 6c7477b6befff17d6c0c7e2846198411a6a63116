@@ -16,6 +16,24 @@
       "revId": "6c7477b6befff17d6c0c7e2846198411a6a63116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca59a14a_63d40952",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-12-06T01:52:31Z",
+      "side": 0,
+      "message": "Ack, need to add a common layer without headset-codec.",
+      "parentUuid": "4a095c73_d06f967a",
+      "revId": "6c7477b6befff17d6c0c7e2846198411a6a63116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
