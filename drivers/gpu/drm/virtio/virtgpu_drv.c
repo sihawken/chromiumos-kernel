@@ -37,63 +37,45 @@ static struct drm_driver driver;
 
 static int virtio_gpu_modeset = -1;
 
+struct drm_device *dev;
+
 MODULE_PARM_DESC(modeset, "Disable/Enable modesetting");
 module_param_named(modeset, virtio_gpu_modeset, int, 0400);
 
-static int virtio_gpu_probe(struct virtio_device *vdev)
+static int __init virtio_gpu_init(void)
 {
+	int ret;
+
 	if (vgacon_text_force() && virtio_gpu_modeset == -1)
 		return -EINVAL;
 
 	if (virtio_gpu_modeset == 0)
 		return -EINVAL;
 
-	return drm_virtio_init(&driver, vdev);
+	dev = drm_dev_alloc(&driver, NULL);
+	if (!dev)
+		return -ENOMEM;
+
+	ret = drm_dev_register(dev, 0);
+	if (ret)
+		goto err_free;
+
+	DRM_INFO("Initialized %s %d.%d.%d %s on minor %d\n", driver.name,
+		 driver.major, driver.minor, driver.patchlevel,
+		 driver.date, dev->primary->index);
+
+	return 0;
+
+err_free:
+	drm_dev_unref(dev);
+	return ret;
 }
 
-static void virtio_gpu_remove(struct virtio_device *vdev)
+static void virtio_gpu_exit(void)
 {
-	struct drm_device *dev = vdev->priv;
-	drm_put_dev(dev);
+	if (dev) drm_put_dev(dev);
 }
 
-static void virtio_gpu_config_changed(struct virtio_device *vdev)
-{
-	struct drm_device *dev = vdev->priv;
-	struct virtio_gpu_device *vgdev = dev->dev_private;
-
-	schedule_work(&vgdev->config_changed_work);
-}
-
-static struct virtio_device_id id_table[] = {
-	{ VIRTIO_ID_GPU, VIRTIO_DEV_ANY_ID },
-	{ 0 },
-};
-
-static unsigned int features[] = {
-#ifdef __LITTLE_ENDIAN
-	/*
-	 * Gallium command stream send by virgl is native endian.
-	 * Because of that we only support little endian guests on
-	 * little endian hosts.
-	 */
-	VIRTIO_GPU_F_VIRGL,
-#endif
-};
-static struct virtio_driver virtio_gpu_driver = {
-	.feature_table = features,
-	.feature_table_size = ARRAY_SIZE(features),
-	.driver.name = KBUILD_MODNAME,
-	.driver.owner = THIS_MODULE,
-	.id_table = id_table,
-	.probe = virtio_gpu_probe,
-	.remove = virtio_gpu_remove,
-	.config_changed = virtio_gpu_config_changed
-};
-
-module_virtio_driver(virtio_gpu_driver);
-
-MODULE_DEVICE_TABLE(virtio, id_table);
 MODULE_DESCRIPTION("Virtio GPU driver");
 MODULE_LICENSE("GPL and additional rights");
 MODULE_AUTHOR("Dave Airlie <airlied@redhat.com>");
@@ -150,3 +132,6 @@ static struct drm_driver driver = {
 	.minor = DRIVER_MINOR,
 	.patchlevel = DRIVER_PATCHLEVEL,
 };
+
+module_init(virtio_gpu_init);
+module_exit(virtio_gpu_exit);

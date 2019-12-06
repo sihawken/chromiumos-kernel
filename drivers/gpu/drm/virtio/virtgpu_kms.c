@@ -95,51 +95,13 @@ static void virtio_gpu_init_vq(struct virtio_gpu_queue *vgvq,
 	INIT_WORK(&vgvq->dequeue_work, work_func);
 }
 
-static void virtio_gpu_get_capsets(struct virtio_gpu_device *vgdev,
-				   int num_capsets)
-{
-	int i, ret;
-
-	vgdev->capsets = kcalloc(num_capsets,
-				 sizeof(struct virtio_gpu_drv_capset),
-				 GFP_KERNEL);
-	if (!vgdev->capsets) {
-		DRM_ERROR("failed to allocate cap sets\n");
-		return;
-	}
-	for (i = 0; i < num_capsets; i++) {
-		virtio_gpu_cmd_get_capset_info(vgdev, i);
-		ret = wait_event_timeout(vgdev->resp_wq,
-					 vgdev->capsets[i].id > 0, 5 * HZ);
-		if (ret == 0) {
-			DRM_ERROR("timed out waiting for cap set %d\n", i);
-			kfree(vgdev->capsets);
-			vgdev->capsets = NULL;
-			return;
-		}
-		DRM_INFO("cap set %d: id %d, max-version %d, max-size %d\n",
-			 i, vgdev->capsets[i].id,
-			 vgdev->capsets[i].max_version,
-			 vgdev->capsets[i].max_size);
-	}
-	vgdev->num_capsets = num_capsets;
-}
-
 int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 {
-	static vq_callback_t *callbacks[] = {
-		virtio_gpu_ctrl_ack, virtio_gpu_cursor_ack
-	};
-	static const char * const names[] = { "control", "cursor" };
 
 	struct virtio_gpu_device *vgdev;
 	/* this will expand later */
-	struct virtqueue *vqs[2];
-	u32 num_scanouts, num_capsets;
+	u32 num_scanouts = 1;
 	int ret;
-
-	if (!virtio_has_feature(dev_to_virtio(dev->dev), VIRTIO_F_VERSION_1))
-		return -ENODEV;
 
 	vgdev = kzalloc(sizeof(struct virtio_gpu_device), GFP_KERNEL);
 	if (!vgdev)
@@ -167,74 +129,46 @@ int virtio_gpu_driver_load(struct drm_device *dev, unsigned long flags)
 		  virtio_gpu_config_changed_work_func);
 
 #ifdef __LITTLE_ENDIAN
-	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_VIRGL))
-		vgdev->has_virgl_3d = true;
+	vgdev->has_virgl_3d = false;
 	DRM_INFO("virgl 3d acceleration %s\n",
 		 vgdev->has_virgl_3d ? "enabled" : "not supported by host");
 #else
 	DRM_INFO("virgl 3d acceleration not supported by guest\n");
 #endif
 
-	ret = virtio_find_vqs(vgdev->vdev, 2, vqs, callbacks, names, NULL);
-	if (ret) {
-		DRM_ERROR("failed to find virt queues\n");
-		goto err_vqs;
-	}
-	vgdev->ctrlq.vq = vqs[0];
-	vgdev->cursorq.vq = vqs[1];
-	ret = virtio_gpu_alloc_vbufs(vgdev);
-	if (ret) {
-		DRM_ERROR("failed to alloc vbufs\n");
-		goto err_vbufs;
-	}
-
 	ret = virtio_gpu_ttm_init(vgdev);
 	if (ret) {
 		DRM_ERROR("failed to init ttm %d\n", ret);
 		goto err_ttm;
 	}
-
-	/* get display info */
-	virtio_cread(vgdev->vdev, struct virtio_gpu_config,
-		     num_scanouts, &num_scanouts);
-	vgdev->num_scanouts = min_t(uint32_t, num_scanouts,
-				    VIRTIO_GPU_MAX_SCANOUTS);
-	if (!vgdev->num_scanouts) {
-		DRM_ERROR("num_scanouts is zero\n");
-		ret = -EINVAL;
-		goto err_scanouts;
-	}
+	vgdev->num_scanouts = num_scanouts;
 	DRM_INFO("number of scanouts: %d\n", num_scanouts);
-
-	virtio_cread(vgdev->vdev, struct virtio_gpu_config,
-		     num_capsets, &num_capsets);
-	DRM_INFO("number of cap sets: %d\n", num_capsets);
 
 	ret = virtio_gpu_modeset_init(vgdev);
 	if (ret)
 		goto err_modeset;
 
-	virtio_device_ready(vgdev->vdev);
 	vgdev->vqs_ready = true;
 
-	if (num_capsets)
-		virtio_gpu_get_capsets(vgdev, num_capsets);
-	virtio_gpu_cmd_get_display_info(vgdev);
-	wait_event_timeout(vgdev->resp_wq, !vgdev->display_info_pending,
-			   5 * HZ);
-	if (virtio_gpu_fbdev)
+        DRM_INFO("we here %s %d\n", __FILE__, __LINE__);
+
+        vgdev->outputs[0].info.r.x = 0;
+        vgdev->outputs[0].info.r.y = 0;
+        vgdev->outputs[0].info.r.width = 1024;
+        vgdev->outputs[0].info.r.height = 768;
+        vgdev->outputs[0].info.enabled = 1;
+
+	if (virtio_gpu_fbdev) {
 		virtio_gpu_fbdev_init(vgdev);
+                DRM_INFO("we here %s %d\n", __FILE__, __LINE__);
+        }
 
 	return 0;
 
 err_modeset:
-err_scanouts:
 	virtio_gpu_ttm_fini(vgdev);
 err_ttm:
 	virtio_gpu_free_vbufs(vgdev);
-err_vbufs:
-	vgdev->vdev->config->del_vqs(vgdev->vdev);
-err_vqs:
 	kfree(vgdev);
 	return ret;
 }
