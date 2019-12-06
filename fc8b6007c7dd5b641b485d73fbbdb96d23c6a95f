@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a89a1b79_1355bd73",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:47:18Z",
+      "side": 1,
+      "message": "well, it\u0027s audio with mt6358/max98357, right? Put that in the name?\n\nOtherwise it\u0027s confusing because jacuzzi inherits from kukui, but cannot use this fragment...",
+      "revId": "fc8b6007c7dd5b641b485d73fbbdb96d23c6a95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
