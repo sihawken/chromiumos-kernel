@@ -70,6 +70,24 @@
       "revId": "fc8b6007c7dd5b641b485d73fbbdb96d23c6a95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd590127_7a5acdbb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-12-06T04:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ff714e_637f449c",
+      "revId": "fc8b6007c7dd5b641b485d73fbbdb96d23c6a95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
