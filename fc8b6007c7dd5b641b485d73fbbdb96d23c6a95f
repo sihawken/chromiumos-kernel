@@ -16,6 +16,24 @@
       "revId": "fc8b6007c7dd5b641b485d73fbbdb96d23c6a95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c3aad8_7518c3df",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:52:21Z",
+      "side": 1,
+      "message": "Oh, I see, the compatible is overridden in the boards that use da2719...",
+      "parentUuid": "a89a1b79_1355bd73",
+      "revId": "fc8b6007c7dd5b641b485d73fbbdb96d23c6a95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
