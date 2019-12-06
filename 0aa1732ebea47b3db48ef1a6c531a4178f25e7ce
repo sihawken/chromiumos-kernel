@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5424df22_6bb9b7e5",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T06:07:09Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "db5214ac_78543b0f",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 27
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea4ee6db_12e6a8e8",
         "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "side": 0,
       "message": "CONFIG_NFT_NAT\u003dy is inherited from the defconfig (checked for both x86_64 and arm64 via `grep .config CONFIG_NFT_NAT` after generating .config from the x86_64 defconfig and arm64 defconfigs).",
       "parentUuid": "ea4ee6db_12e6a8e8",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 25
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d22e9fc3_6a27c53a",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T06:07:09Z",
+      "side": 0,
+      "message": "They were in the collapsed section of the diff. My bad.",
+      "parentUuid": "46650ea6_0bc3dfb0",
       "range": {
         "startLine": 215,
         "startChar": 0,
@@ -163,6 +211,30 @@
       "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "607eb290_e59d112e",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T06:07:09Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "23f01be0_0ea56a6d",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 23
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
