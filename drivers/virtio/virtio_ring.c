@@ -939,6 +939,9 @@ static struct virtqueue *vring_create_virtqueue_split(
 		return NULL;
 	}
 
+	pr_warn("vring offset %ld\n",
+		 (unsigned long) &to_vvq((struct virtqueue *)NULL)->split.vring >> 2);
+
 	/* TODO: allocate each queue chunk individually */
 	for (; num && vring_size(num, vring_align) > PAGE_SIZE; num /= 2) {
 		queue = vring_alloc_queue(vdev, vring_size(num, vring_align),
