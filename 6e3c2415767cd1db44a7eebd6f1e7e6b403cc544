@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05e6a528_613527d1",
+        "filename": "include/net/inet_sock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T01:32:34Z",
+      "side": 1,
+      "message": "This depends on 10feb428a5045d5eb18a5d755fbb8f0cc9645626 which hasn\u0027t been backported to 3.14.\n\nBased on b/73424026 I\u0027ll stop pulling on this thread.",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 43
+      },
+      "revId": "6e3c2415767cd1db44a7eebd6f1e7e6b403cc544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
