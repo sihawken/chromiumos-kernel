@@ -3796,6 +3796,7 @@ static int gfx_v9_0_kcq_resume(struct amdgpu_device *adev)
 	struct amdgpu_ring *ring = NULL;
 	int r = 0, i;
 
+	return 0;
 	gfx_v9_0_cp_compute_enable(adev, true);
 
 	for (i = 0; i < adev->gfx.num_compute_rings; i++) {
@@ -3915,6 +3916,7 @@ static int gfx_v9_0_kcq_disable(struct amdgpu_device *adev)
 	int r, i;
 	struct amdgpu_ring *kiq_ring = &adev->gfx.kiq.ring;
 
+	return 0;
 	r = amdgpu_ring_alloc(kiq_ring, 6 * adev->gfx.num_compute_rings);
 	if (r)
 		DRM_ERROR("Failed to lock KIQ (%d).\n", r);
