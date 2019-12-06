@@ -550,7 +550,7 @@ static int __init cros_ec_lpc_init(void)
 	if (!cros_ec_lpc_acpi_device_found &&
 	    !dmi_check_system(cros_ec_lpc_dmi_table)) {
 		pr_err(DRV_NAME ": unsupported system.\n");
-		return -ENODEV;
+		//return -ENODEV;
 	}
 
 	cros_ec_lpc_mec_init(EC_HOST_CMD_REGION0,

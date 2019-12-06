@@ -1148,6 +1148,8 @@ static int atkbd_connect(struct serio *serio, struct serio_driver *drv)
 	INIT_DELAYED_WORK(&atkbd->event_work, atkbd_event_work);
 	mutex_init(&atkbd->mutex);
 
+	serio->id.type = 6;
+
 	switch (serio->id.type) {
 
 	case SERIO_8042_XL:
