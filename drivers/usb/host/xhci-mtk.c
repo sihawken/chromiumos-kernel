@@ -31,6 +31,7 @@
 
 #include "xhci.h"
 #include "xhci-mtk.h"
+#include "xhci-mtk-test.h"
 
 /* ip_pw_ctrl0 register */
 #define CTRL0_IP_SW_RST	BIT(0)
@@ -640,6 +641,7 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	ret = usb_add_hcd(xhci->shared_hcd, irq, IRQF_SHARED);
 	if (ret)
 		goto dealloc_usb2_hcd;
+	mu3h_hqa_create_attr(dev);
 
 	return 0;
 
@@ -691,6 +693,7 @@ static int xhci_mtk_remove(struct platform_device *dev)
 	xhci_mtk_ldos_disable(mtk);
 	pm_runtime_put_sync(&dev->dev);
 	pm_runtime_disable(&dev->dev);
+	mu3h_hqa_remove_attr(&dev->dev);
 
 	return 0;
 }
