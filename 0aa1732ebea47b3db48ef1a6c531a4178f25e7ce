@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "46650ea6_0bc3dfb0",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2019-12-06T05:48:27Z",
+      "side": 0,
+      "message": "CONFIG_NFT_NAT\u003dy is inherited from the defconfig (checked for both x86_64 and arm64 via `grep .config CONFIG_NFT_NAT` after generating .config from the x86_64 defconfig and arm64 defconfigs).",
+      "parentUuid": "ea4ee6db_12e6a8e8",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 25
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bff7edde_6f26b8e4",
         "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "b613ed8e_aa38e739",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2019-12-06T05:48:27Z",
+      "side": 0,
+      "message": "CONFIG_NF_NAT_MASQUERADE\u003dy is also in defconfigs for both platforms.",
+      "parentUuid": "bff7edde_6f26b8e4",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e814e8_12390f60",
         "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
         "patchSetId": 3
@@ -82,6 +130,30 @@
       "writtenOn": "2019-12-06T05:41:41Z",
       "side": 0,
       "message": "CONFIG_NFT_REDIR\u003dy",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 23
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f01be0_0ea56a6d",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2019-12-06T05:48:27Z",
+      "side": 0,
+      "message": "Ditto.",
+      "parentUuid": "b4e814e8_12390f60",
       "range": {
         "startLine": 217,
         "startChar": 0,
