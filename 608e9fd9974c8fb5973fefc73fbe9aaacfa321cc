@@ -152,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "4d4337ed_1741e9fb",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1361523
+      },
+      "writtenOn": "2019-12-06T08:35:26Z",
+      "side": 1,
+      "message": "This is used to identify allocated image buffer supports contig multiple planes or not. In addition, num_planes means number of color space of each plane.\n\nPixel format V4L2_PIX_FMT_YVU420 will be set with num_cplanes\u003d3 for non-M multiple plane image buffers.\nPixel format V4L2_PIX_FMT_YVU420\u0027M\u0027 will be set with num_cplanes\u003d1 and num_planes\u003d3 for M multiple plane image buffer.",
+      "parentUuid": "5f28f851_4202c466",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f25bbba9_9a0b5d3a",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 3
@@ -163,6 +181,24 @@
       "writtenOn": "2019-12-05T08:05:34Z",
       "side": 1,
       "message": "NV12M has 2 color planes.",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9d3896_bfcfa7e9",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1361523
+      },
+      "writtenOn": "2019-12-06T08:35:26Z",
+      "side": 1,
+      "message": "This is used to identify allocated image buffer supports contig multiple planes or not. In addition, num_planes means number of color space of each plane.\n\nPixel format V4L2_PIX_FMT_NV12 will be set with num_cplanes\u003d2 for non-M multiple plane image buffers.\nPixel format V4L2_PIX_FMT_NV12\u0027M\u0027 will be set with num_cplanes\u003d1 and num_planes\u003d2 for M multiple plane image buffer.",
+      "parentUuid": "f25bbba9_9a0b5d3a",
       "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
