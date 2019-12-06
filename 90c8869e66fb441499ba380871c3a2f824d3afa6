@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "993c00fb_e12bfc1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:06:02Z",
+      "side": 1,
+      "message": "individual",
+      "range": {
+        "startLine": 7,
+        "startChar": 50,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "90c8869e66fb441499ba380871c3a2f824d3afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcf8427_c4b49d10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:06:02Z",
+      "side": 1,
+      "message": "Needs to be tested on krane",
+      "revId": "90c8869e66fb441499ba380871c3a2f824d3afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbcfcd7_22bd9c52",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-ts3a227e.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:06:02Z",
+      "side": 1,
+      "message": "LLC",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "90c8869e66fb441499ba380871c3a2f824d3afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb558551_ba3afd7c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-ts3a227e.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:06:02Z",
+      "side": 1,
+      "message": "p \u003e i, so please reorder.",
+      "revId": "90c8869e66fb441499ba380871c3a2f824d3afa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

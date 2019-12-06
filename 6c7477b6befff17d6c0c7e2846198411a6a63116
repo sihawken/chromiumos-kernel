@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a095c73_d06f967a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-12-06T01:06:02Z",
+      "side": 0,
+      "message": "This removes the node from krane, right?\n\nI suspect audio is broken on krane after this change.",
+      "revId": "6c7477b6befff17d6c0c7e2846198411a6a63116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
