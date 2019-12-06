@@ -35,6 +35,8 @@ struct virqfd *global_31_unmask = NULL;
 bool global_31_is_masked = false;
 static DEFINE_SPINLOCK(global_31_irqlock);
 
+struct eventfd_ctx *global_1_trigger;
+
 /*
  * INTx
  */
@@ -112,6 +114,15 @@ static int vfio_pci_intx_unmask_handler_nodev_touchscreen(void *opaque, void *un
         }
         spin_unlock_irqrestore(&global_31_irqlock, flags);
         return 0;
+}
+
+static irqreturn_t vfio_intx_handler_nodev_ps2k(int irq, void *dev_id)
+{
+        // should be doing disable_irq_nosync here or no??
+
+        eventfd_signal(global_1_trigger, 1);
+
+        return IRQ_HANDLED;
 }
 
 /*
@@ -304,6 +315,34 @@ static int vfio_intx_set_signal_nodev_touchscreen(int fd)
         ret = request_irq(31, vfio_intx_handler_nodev_touchscreen, 0, "touchscreen-irq-31", (void*)12345678);
         if (ret) {
                 global_31_trigger = NULL;
+                eventfd_ctx_put(trigger);
+                return ret;
+        }
+
+        return 0;
+}
+
+static int vfio_intx_set_signal_nodev_ps2k(int fd)
+{
+        struct eventfd_ctx *trigger;
+        int ret;
+
+	if (fd < 0) /* Disable only */
+                return 0;
+
+        printk(KERN_EMERG "MICAH in vfio_intx_set_signal_nodev_ps2k\n");
+
+        trigger = eventfd_ctx_fdget(fd);
+        if (IS_ERR(trigger)) {
+                return PTR_ERR(trigger);
+        }
+
+        global_1_trigger = trigger;
+
+        ret = request_irq(1, vfio_intx_handler_nodev_ps2k, IRQF_SHARED, "ps2k-irq-31", (void*)12345678);
+        if (ret) {
+	        printk(KERN_EMERG "MICAH request_irq failed!\n");
+                global_1_trigger = NULL;
                 eventfd_ctx_put(trigger);
                 return ret;
         }
@@ -634,6 +673,14 @@ static int vfio_pci_set_intx_trigger_nodev_touchscreen(uint32_t flags, void *dat
         return vfio_intx_set_signal_nodev_touchscreen(fd);
 }
 
+static int vfio_pci_set_intx_trigger_nodev_ps2k(uint32_t flags, void *data)
+{
+        int32_t fd;
+        fd = *(int32_t *)data;
+
+        return vfio_intx_set_signal_nodev_ps2k(fd);
+}
+
 static int vfio_pci_set_intx_trigger(struct vfio_pci_device *vdev,
 				     unsigned index, unsigned start,
 				     unsigned count, uint32_t flags, void *data)
@@ -837,6 +884,9 @@ int vfio_pci_set_irqs_ioctl(struct vfio_pci_device *vdev, uint32_t flags,
                 case VFIO_IRQ_SET_NODEV_UNMASK_SCREEN:
                         printk(KERN_EMERG "MICAH case VFIO_IRQ_SET_NODEV_UNMASK_SCREEN\n");
                         return vfio_pci_set_intx_unmask_nodev_touchscreen(flags, data);
+		case VFIO_IRQ_SET_NODEV_PS2K:
+                        printk(KERN_EMERG "MICAH case VFIO_IRQ_SET_NODEV_PS2K\n");
+                        return vfio_pci_set_intx_trigger_nodev_ps2k(flags, data);
 		}
 		break;
 	case VFIO_PCI_MSI_IRQ_INDEX:

@@ -1532,6 +1532,9 @@ static int __init i8042_probe(struct platform_device *dev)
 {
 	int error;
 
+	if (true)
+		return -5;
+
 	i8042_platform_device = dev;
 
 	if (i8042_reset == I8042_RESET_ALWAYS) {
@@ -1605,6 +1608,9 @@ static int __init i8042_init(void)
 {
 	struct platform_device *pdev;
 	int err;
+
+	if (true)
+		return -1;
 
 	dbg_init();
 

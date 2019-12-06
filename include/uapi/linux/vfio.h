@@ -406,6 +406,7 @@ struct vfio_irq_set {
 #define VFIO_IRQ_SET_NODEV_UNMASK_PAD	(1 << 7)
 #define VFIO_IRQ_SET_NODEV_SCREEN	(1 << 8) /* Don't associate with device */
 #define VFIO_IRQ_SET_NODEV_UNMASK_SCREEN (1 << 9)
+#define VFIO_IRQ_SET_NODEV_PS2K (1 << 10)
 	__u32	index;
 	__u32	start;
 	__u32	count;
@@ -422,7 +423,8 @@ struct vfio_irq_set {
 					 VFIO_IRQ_SET_NODEV_PAD | \
 					 VFIO_IRQ_SET_NODEV_UNMASK_PAD | \
 					 VFIO_IRQ_SET_NODEV_SCREEN | \
-					 VFIO_IRQ_SET_NODEV_UNMASK_SCREEN)
+					 VFIO_IRQ_SET_NODEV_UNMASK_SCREEN | \
+					 VFIO_IRQ_SET_NODEV_PS2K)
 /**
  * VFIO_DEVICE_RESET - _IO(VFIO_TYPE, VFIO_BASE + 11)
  *
