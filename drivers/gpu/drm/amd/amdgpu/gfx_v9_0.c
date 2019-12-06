@@ -3815,6 +3815,7 @@ static int gfx_v9_0_kcq_resume(struct amdgpu_device *adev)
 			goto done;
 	}
 
+	return 0;
 	r = gfx_v9_0_kiq_kcq_enable(adev);
 done:
 	return r;
@@ -3862,10 +3863,10 @@ static int gfx_v9_0_cp_resume(struct amdgpu_device *adev)
 			return r;
 	}
 
-	for (i = 0; i < adev->gfx.num_compute_rings; i++) {
+	/*for (i = 0; i < adev->gfx.num_compute_rings; i++) {
 		ring = &adev->gfx.compute_ring[i];
 		amdgpu_ring_test_helper(ring);
-	}
+	}*/
 
 	gfx_v9_0_enable_gui_idle_interrupt(adev, true);
 
@@ -3933,6 +3934,7 @@ static int gfx_v9_0_kcq_disable(struct amdgpu_device *adev)
 		amdgpu_ring_write(kiq_ring, 0);
 		amdgpu_ring_write(kiq_ring, 0);
 	}
+	return 0;
 	r = amdgpu_ring_test_helper(kiq_ring);
 	if (r)
 		DRM_ERROR("KCQ disable failed\n");
