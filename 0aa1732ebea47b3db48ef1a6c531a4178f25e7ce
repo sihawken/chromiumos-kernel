@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db5214ac_78543b0f",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T05:41:41Z",
+      "side": 0,
+      "message": "This was merged into netfilter core, ok to drop.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 27
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea4ee6db_12e6a8e8",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T05:41:41Z",
+      "side": 0,
+      "message": "This was merged into CONFIG_NFT_NAT",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 25
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff7edde_6f26b8e4",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T05:41:41Z",
+      "side": 0,
+      "message": "Now CONFIG_NF_NAT_MASQUERADE\u003dy",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e814e8_12390f60",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T05:41:41Z",
+      "side": 0,
+      "message": "CONFIG_NFT_REDIR\u003dy",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 23
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb592ac6_d6c9dffb",
+        "filename": "arch/arm64/configs/chromiumos-container-vm-arm64_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2019-12-06T05:41:41Z",
+      "side": 0,
+      "message": "Merged above, ok to drop.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 23
+      },
+      "revId": "0aa1732ebea47b3db48ef1a6c531a4178f25e7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
