@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4a40404_cc27be68",
+        "filename": "drivers/hwmon/max31730.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1385200
+      },
+      "writtenOn": "2019-12-07T00:12:48Z",
+      "side": 1,
+      "message": "@",
+      "range": {
+        "startLine": 5,
+        "startChar": 42,
+        "endLine": 5,
+        "endChar": 43
+      },
+      "revId": "24695913c60d62c8edec7c82faccebccb538a4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
