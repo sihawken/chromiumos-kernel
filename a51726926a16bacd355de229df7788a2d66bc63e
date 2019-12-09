@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2fd52f3_072b8044",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-12-09T11:12:07Z",
+      "side": 1,
+      "message": "After this CL it seems like this method is only used once, in mtk_mdp_core.c, in order to set the error flag. How about removing it and setting the error flag directly in mtk_mdp_core.c? Since we are removing the clear method I\u0027d like to see some symmetry here. :)",
+      "revId": "a51726926a16bacd355de229df7788a2d66bc63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
