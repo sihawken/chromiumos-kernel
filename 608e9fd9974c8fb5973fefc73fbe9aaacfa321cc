@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "23bb7fe9_b7658847",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-10T05:41:45Z",
+      "side": 1,
+      "message": "I suspect this may be a userspace bug. What\u0027s exactly the setup there? Is it possibly an MMAP buffer allocated from DIP and imported to P1? If so, note that for m formats MMAP buffers are allocated in separate memory buffers, so offsets for each plane are 0.",
+      "parentUuid": "fd64eebe_f4ef2266",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dff9148b_6034cf0b",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 3
@@ -218,6 +236,24 @@
       "side": 1,
       "message": "This is used to identify allocated image buffer supports contig multiple planes or not. In addition, num_planes means number of color space of each plane.\n\nPixel format V4L2_PIX_FMT_YVU420 will be set with num_cplanes\u003d3 for non-M multiple plane image buffers.\nPixel format V4L2_PIX_FMT_YVU420\u0027M\u0027 will be set with num_cplanes\u003d1 and num_planes\u003d3 for M multiple plane image buffer.",
       "parentUuid": "5f28f851_4202c466",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578299ec_3d7273b3",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-10T05:41:45Z",
+      "side": 1,
+      "message": "Okay, thanks for clarifying. Note that\u0027s not what we normally mean by color planes in other drivers and it\u0027s misleading, so I\u0027d suggest cleaning it up in a separate CL. It should be easy as I only see .num_cplanes being used in mtk_dip_is_contig_mp_buffer() to check for !(.num_cplanes \u003d\u003d 1) and it could instead use (.num_planes \u003d\u003d 1).\n\nIt also seems like there is a bug in mtk_dip_pipe_try_fmt(), because for non-M formats it would returns sizeimage equals to the size of the first plane only, while it must be the total size of all planes for non-M formats.",
+      "parentUuid": "4d4337ed_1741e9fb",
       "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
