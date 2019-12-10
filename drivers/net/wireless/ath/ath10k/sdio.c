@@ -299,10 +299,16 @@ static int ath10k_sdio_read(struct ath10k *ar, u32 addr, void *buf, size_t len)
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
 	struct sdio_func *func = ar_sdio->func;
 	int ret;
+	struct timeval tv1, tv2;
+	u64 ns;
 
 	sdio_claim_host(func);
 
+	do_gettimeofday(&tv1);
 	ret = sdio_memcpy_fromio(func, buf, addr, len);
+	do_gettimeofday(&tv2);
+	ns = (tv2.tv_sec - tv1.tv_sec) * 1000 * 1000 +(tv2.tv_usec - tv1.tv_usec);
+
 	if (ret) {
 		ath10k_warn(ar, "failed to read from address 0x%x: %d\n",
 			    addr, ret);
@@ -311,6 +317,8 @@ static int ath10k_sdio_read(struct ath10k *ar, u32 addr, void *buf, size_t len)
 
 	ath10k_dbg(ar, ATH10K_DBG_SDIO, "sdio read addr 0x%x buf 0x%p len %zu\n",
 		   addr, buf, len);
+	ath10k_dbg(ar, ATH10K_DBG_SDIO, "sdio read addr 0x%x len %zu, speed:%d, Mbps, time:%d, ns\n", addr, len, len * 8 / ns, ns);
+
 	ath10k_dbg_dump(ar, ATH10K_DBG_SDIO_DUMP, NULL, "sdio read ", buf, len);
 
 out:
@@ -324,13 +332,19 @@ static int ath10k_sdio_write(struct ath10k *ar, u32 addr, const void *buf, size_
 	struct ath10k_sdio *ar_sdio = ath10k_sdio_priv(ar);
 	struct sdio_func *func = ar_sdio->func;
 	int ret;
+	struct timeval tv1, tv2;
+	u64 ns;
 
 	sdio_claim_host(func);
 
 	/* For some reason toio() doesn't have const for the buffer, need
 	 * an ugly hack to workaround that.
 	 */
+	do_gettimeofday(&tv1);
 	ret = sdio_memcpy_toio(func, addr, (void *)buf, len);
+	do_gettimeofday(&tv2);
+	ns = (tv2.tv_sec - tv1.tv_sec) * 1000 * 1000 +(tv2.tv_usec - tv1.tv_usec);
+
 	if (ret) {
 		ath10k_warn(ar, "failed to write to address 0x%x: %d\n",
 			    addr, ret);
@@ -339,6 +353,8 @@ static int ath10k_sdio_write(struct ath10k *ar, u32 addr, const void *buf, size_
 
 	ath10k_dbg(ar, ATH10K_DBG_SDIO, "sdio write addr 0x%x buf 0x%p len %zu\n",
 		   addr, buf, len);
+	ath10k_dbg(ar, ATH10K_DBG_SDIO, "sdio write addr 0x%x len %zu, speed:%d, Mbps, time:%d, ns\n", addr, len, len * 8 / ns, ns);
+
 	ath10k_dbg_dump(ar, ATH10K_DBG_SDIO_DUMP, NULL, "sdio write ", buf, len);
 
 out:
