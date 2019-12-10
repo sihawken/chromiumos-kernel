@@ -16,6 +16,24 @@
       "revId": "a51726926a16bacd355de229df7788a2d66bc63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e422f21_8d83ad26",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-10T01:56:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2fd52f3_072b8044",
+      "revId": "a51726926a16bacd355de229df7788a2d66bc63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
