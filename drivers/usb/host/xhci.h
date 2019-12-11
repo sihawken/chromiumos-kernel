@@ -309,9 +309,13 @@ struct xhci_op_regs {
 #define XDEV_INACTIVE	(0x6 << 5)
 #define XDEV_POLLING	(0x7 << 5)
 #define XDEV_RECOVERY	(0x8 << 5)
+<<<<<<< HEAD   (828c37 HACK: CHROMIUM: nvme: add WD 256G SSD to support nvme quirk )
 #define XDEV_HOT_RESET	(0x9 << 5)
 #define XDEV_COMP_MODE	(0xa << 5)
 #define XDEV_TEST_MODE	(0xb << 5)
+=======
+#define XDEV_COMP_MODE  (0xa << 5)
+>>>>>>> CHANGE (dc1f94 FROMGIT: xhci: fix USB3 device initiated resume race with ro)
 #define XDEV_RESUME	(0xf << 5)
 
 /* true: port has power (see HCC_PPC) */

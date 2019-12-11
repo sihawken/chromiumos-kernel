@@ -1608,6 +1608,7 @@ static void handle_port_status(struct xhci_hcd *xhci,
 		usb_hcd_resume_root_hub(hcd);
 	}
 
+<<<<<<< HEAD   (828c37 HACK: CHROMIUM: nvme: add WD 256G SSD to support nvme quirk )
 	if (hcd->speed >= HCD_USB3 &&
 	    (portsc & PORT_PLS_MASK) == XDEV_INACTIVE) {
 		slot_id = xhci_find_slot_id_by_port(hcd, xhci, hcd_portnum + 1);
@@ -1617,6 +1618,9 @@ static void handle_port_status(struct xhci_hcd *xhci,
 	}
 
 	if ((portsc & PORT_PLC) && (portsc & PORT_PLS_MASK) == XDEV_RESUME) {
+=======
+	if ((temp & PORT_PLC) && (temp & PORT_PLS_MASK) == XDEV_RESUME) {
+>>>>>>> CHANGE (dc1f94 FROMGIT: xhci: fix USB3 device initiated resume race with ro)
 		xhci_dbg(xhci, "port resume event for port %d\n", port_id);
 
 		cmd_reg = readl(&xhci->op_regs->command);
@@ -1631,9 +1635,18 @@ static void handle_port_status(struct xhci_hcd *xhci,
 			 * so we can tell the difference between the end of
 			 * device and host initiated resume.
 			 */
+<<<<<<< HEAD   (828c37 HACK: CHROMIUM: nvme: add WD 256G SSD to support nvme quirk )
 			bus_state->port_remote_wakeup |= 1 << hcd_portnum;
 			xhci_test_and_clear_bit(xhci, port, PORT_PLC);
 			xhci_set_link_state(xhci, port, XDEV_U0);
+=======
+			bus_state->port_remote_wakeup |= 1 << faked_port_index;
+			xhci_test_and_clear_bit(xhci, port_array,
+					faked_port_index, PORT_PLC);
+			usb_hcd_start_port_resume(&hcd->self, faked_port_index);
+			xhci_set_link_state(xhci, port_array, faked_port_index,
+						XDEV_U0);
+>>>>>>> CHANGE (dc1f94 FROMGIT: xhci: fix USB3 device initiated resume race with ro)
 			/* Need to wait until the next link state change
 			 * indicates the device is actually in U0.
 			 */
@@ -1672,9 +1685,15 @@ static void handle_port_status(struct xhci_hcd *xhci,
 		slot_id = xhci_find_slot_id_by_port(hcd, xhci, hcd_portnum + 1);
 		if (slot_id && xhci->devs[slot_id])
 			xhci_ring_device(xhci, slot_id);
+<<<<<<< HEAD   (828c37 HACK: CHROMIUM: nvme: add WD 256G SSD to support nvme quirk )
 		if (bus_state->port_remote_wakeup & (1 << hcd_portnum)) {
 			bus_state->port_remote_wakeup &= ~(1 << hcd_portnum);
 			xhci_test_and_clear_bit(xhci, port, PORT_PLC);
+=======
+		if (bus_state->port_remote_wakeup & (1 << faked_port_index)) {
+			xhci_test_and_clear_bit(xhci, port_array,
+					faked_port_index, PORT_PLC);
+>>>>>>> CHANGE (dc1f94 FROMGIT: xhci: fix USB3 device initiated resume race with ro)
 			usb_wakeup_notification(hcd->self.root_hub,
 					hcd_portnum + 1);
 			bogus_port_status = true;
