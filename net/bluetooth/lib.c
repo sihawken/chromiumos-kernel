@@ -204,7 +204,7 @@ void bt_dbg(const char *format, ...)
 }
 EXPORT_SYMBOL(bt_dbg);
 
-void bt_err_ratelimited(const char *format, ...)
+void bt_warn_ratelimited(const char *format, ...)
 {
 	struct va_format vaf;
 	va_list args;
@@ -214,7 +214,16 @@ void bt_err_ratelimited(const char *format, ...)
 	vaf.fmt = format;
 	vaf.va = &args;
 
-	pr_err_ratelimited("%pV", &vaf);
+	pr_warn_ratelimited("%pV", &vaf);
+
+	va_end(args);
+}
+EXPORT_SYMBOL(bt_warn_ratelimited);
+
+void bt_err_ratelimited(const char *format, ...)
+{
+	struct va_format vaf;
+	va_list args;
 
 	va_end(args);
 }
