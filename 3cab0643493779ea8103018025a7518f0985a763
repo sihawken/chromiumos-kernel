@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "172b552c_a483e1fd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-11T23:09:03Z",
+      "side": 1,
+      "message": "I responded upstream, but this wasn\u0027t documented.  Still, since this patch has already landed in the Qualcomm maintainer tree it should be OK to land in our tree and it should still work.",
+      "range": {
+        "startLine": 930,
+        "startChar": 17,
+        "endLine": 930,
+        "endChar": 35
+      },
+      "revId": "3cab0643493779ea8103018025a7518f0985a763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6de455a_acc0f728",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-12-11T23:09:03Z",
+      "side": 1,
+      "message": "I responded upstream, but it seems like we could take the \"critical\" interrupt too.  I guess a future patch will.",
+      "range": {
+        "startLine": 934,
+        "startChar": 3,
+        "endLine": 935,
+        "endChar": 29
+      },
+      "revId": "3cab0643493779ea8103018025a7518f0985a763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
