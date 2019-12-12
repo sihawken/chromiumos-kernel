@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "009ccc38_5ffa5231",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1361523
+      },
+      "writtenOn": "2019-12-12T10:18:24Z",
+      "side": 1,
+      "message": "As discussion, correct plane length will setup from userspace, and revert this change at patch set 5.",
+      "parentUuid": "7844e572_cca16f99",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dff9148b_6034cf0b",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 3
