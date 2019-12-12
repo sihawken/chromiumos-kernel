@@ -708,6 +708,7 @@ ap_ts_i2c: &i2c14 {
 		vddrf-supply = <&src_pp1300_l17a>;
 		vddch0-supply = <&pp3300_l25a_ch0_wcn3990>;
 		max-speed = <3200000>;
+		clocks = <&sleep_clk>;
 	};
 };
 
