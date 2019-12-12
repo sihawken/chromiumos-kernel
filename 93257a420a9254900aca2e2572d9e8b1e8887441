@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "28d6ea4a_0c92c29f",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Try to move this below the Cros EC transport drivers",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a953586_a8e98553",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Use GPL-2.0-only",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50605368_8246515e",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Actually you should use:  Copyright (C) 2019 Google, LLC",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c27694c_f1c02f92",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "And remove the license boiler plate.",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c65a158_a4c120a9",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "I might be wrong but I think this include is not needed. Also see that I\u0027m trying to get rid of this include. See https://patchwork.kernel.org/patch/11271445/",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7780edaa_6c6b753d",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "It\u0027d be really nice have documented in kernel-doc format at least these functions that are exported.",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3f5a65c_eeef6a95",
         "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
         "patchSetId": 6
@@ -19,6 +121,115 @@
         "endLine": 73,
         "endChar": 35
       },
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44744439_df50f688",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Right, I was wrong, it is fine like it is. Sorry about that.",
+      "parentUuid": "f3f5a65c_eeef6a95",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0948f073_91058bf0",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Same here, use GPL-2.0-only",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60482bfc_67e93bac",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Remove \"cros_ec_pd -\", first doesn\u0027t match with the name of the file so it\u0027s wrong and secondly is a source of incoherence if at same point the file is renamed. So, just remove.",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8c306b_e6177055",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Same, Copyright (C) 2019 Google, LLC",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03065aa9_4beb23f4",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "And remove the license boiler plate. Is redundand to the SPDX tag and source of mismatches",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa762fd_5ebad97b",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-12T10:01:53Z",
+      "side": 1,
+      "message": "Ah, it is documented here, nice. Move the docs to the .c file. And double check that has no errors via kernel-doc script. At least is missing the Return entry.",
       "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
