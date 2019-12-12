@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3f5a65c_eeef6a95",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-12T02:15:50Z",
+      "side": 1,
+      "message": "the upstream maintainer commented that we can add an |acpi_match_table| to |struct platform_driver| (L138) and then get rid of the CONFIG_ACPI ifdef.\n\nThat sounds fine, but it isn\u0027t clear to me how to define the |notify| function then? I couldn\u0027t find examples of this in the upstream source.\n\nBenson, Guenter, would you have any suggestions?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
