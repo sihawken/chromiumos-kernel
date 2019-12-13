@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "2f7fc810_1278073d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-13T05:21:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "009ccc38_5ffa5231",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dff9148b_6034cf0b",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 3
@@ -332,6 +350,24 @@
       "side": 1,
       "message": "We\u0027ll fix naming problem in other CL.\n\nFor non-M formats image, multiple plane data arrange inside one plane within single buffer. As the comment below in mtk_dip_fill_ipi_img_param_mp(), the first plane includes total image data, and will be separated when filling ipi_img parameters.\n\n/*\n * We use dip_mdp_fmt_get_plane_size() to get the plane sizes of\n * non-M multiple plane image buffers. In this case,\n * pix_mp-\u003eplane_fmt[0].sizeimage is the total size of all\n * b-\u003eformat.plane_fmt[i].\n */",
       "parentUuid": "578299ec_3d7273b3",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a0fa936_8393ca79",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-13T05:21:02Z",
+      "side": 1,
+      "message": "The comment say so, but I don\u0027t see that done in the code. Could you point me to the code that makes plane_fmt[0].sizeimage equal the total size of all the color planes?",
+      "parentUuid": "3b2caea0_d66d3b59",
       "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
