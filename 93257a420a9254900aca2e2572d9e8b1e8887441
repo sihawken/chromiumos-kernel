@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "4df01586_316931ee",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a953586_a8e98553",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50605368_8246515e",
         "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
         "patchSetId": 6
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "19942363_e7826c44",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50605368_8246515e",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c27694c_f1c02f92",
         "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
         "patchSetId": 6
@@ -67,6 +103,24 @@
       "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb78cf3_d7a9238e",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c27694c_f1c02f92",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -101,6 +155,24 @@
       "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce6b1d2_9d3ca068",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done\n\nAs noted in the comments, documented in the header file.",
+      "parentUuid": "7780edaa_6c6b753d",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +223,30 @@
     },
     {
       "key": {
+        "uuid": "1e85db3f_bee3a55f",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "No worries. Thanks for the clarification.",
+      "parentUuid": "44744439_df50f688",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0948f073_91058bf0",
         "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
         "patchSetId": 6
@@ -165,6 +261,24 @@
       "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44afee8a_69c56b12",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0948f073_91058bf0",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "15c933f9_d72568c6",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60482bfc_67e93bac",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a8c306b_e6177055",
         "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
         "patchSetId": 6
@@ -199,6 +331,24 @@
       "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34960a1_32cbce44",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a8c306b_e6177055",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -219,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "740ce6ac_b3038142",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03065aa9_4beb23f4",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faa762fd_5ebad97b",
         "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
         "patchSetId": 6
@@ -233,6 +401,24 @@
       "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7c89c2_efd69f68",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa762fd_5ebad97b",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
