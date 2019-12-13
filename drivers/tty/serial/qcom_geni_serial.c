@@ -426,7 +426,10 @@ static void qcom_geni_serial_console_write(struct console *co, const char *s,
 	bool locked = true;
 	unsigned long flags;
 	u32 geni_status;
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	u32 irq_en;
+=======
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 
 	WARN_ON(co->index < 0 || co->index >= GENI_UART_CONS_PORTS);
 
@@ -440,7 +443,11 @@ static void qcom_geni_serial_console_write(struct console *co, const char *s,
 	else
 		spin_lock_irqsave(&uport->lock, flags);
 
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	geni_status = readl(uport->membase + SE_GENI_STATUS);
+=======
+	geni_status = readl_relaxed(uport->membase + SE_GENI_STATUS);
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 
 	/* Cancel the current write to log the fault */
 	if (!locked) {
@@ -453,6 +460,7 @@ static void qcom_geni_serial_console_write(struct console *co, const char *s,
 			writel(M_CMD_ABORT_EN, uport->membase +
 							SE_GENI_M_IRQ_CLEAR);
 		}
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 		writel(M_CMD_CANCEL_EN, uport->membase + SE_GENI_M_IRQ_CLEAR);
 	} else if ((geni_status & M_GENI_CMD_ACTIVE) && !port->tx_remaining) {
 		/*
@@ -466,6 +474,16 @@ static void qcom_geni_serial_console_write(struct console *co, const char *s,
 			writel(irq_en | M_TX_FIFO_WATERMARK_EN,
 					uport->membase + SE_GENI_M_IRQ_EN);
 		}
+=======
+		writel_relaxed(M_CMD_CANCEL_EN, uport->membase +
+							SE_GENI_M_IRQ_CLEAR);
+	} else if ((geni_status & M_GENI_CMD_ACTIVE) && !port->tx_remaining) {
+		/*
+		 * It seems we can't interrupt existing transfers if all data
+		 * has been sent, in which case we need to look for done first.
+		 */
+		qcom_geni_serial_poll_tx_done(uport);
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 	}
 
 	__qcom_geni_serial_console_write(uport, s, count);
@@ -682,7 +700,11 @@ static void qcom_geni_serial_handle_tx(struct uart_port *uport, bool done,
 	unsigned int chunk;
 	int tail;
 
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	status = readl(uport->membase + SE_GENI_TX_FIFO_STATUS);
+=======
+	status = readl_relaxed(uport->membase + SE_GENI_TX_FIFO_STATUS);
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 
 	/* Complete the current tx command before taking newly added data */
 	if (active)
@@ -700,18 +722,25 @@ static void qcom_geni_serial_handle_tx(struct uart_port *uport, bool done,
 	avail *= port->tx_bytes_pw;
 
 	tail = xmit->tail;
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	chunk = min(avail, pending);
+=======
+	chunk = min3(avail, pending, (size_t)(UART_XMIT_SIZE - tail));
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 	if (!chunk)
 		goto out_write_wakeup;
 
 	if (!port->tx_remaining) {
 		qcom_geni_serial_setup_tx(uport, pending);
 		port->tx_remaining = pending;
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 
 		irq_en = readl(uport->membase + SE_GENI_M_IRQ_EN);
 		if (!(irq_en & M_TX_FIFO_WATERMARK_EN))
 			writel(irq_en | M_TX_FIFO_WATERMARK_EN,
 					uport->membase + SE_GENI_M_IRQ_EN);
+=======
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 	}
 
 	remaining = chunk;
@@ -736,6 +765,7 @@ static void qcom_geni_serial_handle_tx(struct uart_port *uport, bool done,
 		port->tx_remaining -= tx_bytes;
 	}
 
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	xmit->tail = tail;
 
 	/*
@@ -746,6 +776,9 @@ static void qcom_geni_serial_handle_tx(struct uart_port *uport, bool done,
 	writel(M_TX_FIFO_WATERMARK_EN,
 			uport->membase + SE_GENI_M_IRQ_CLEAR);
 
+=======
+	xmit->tail = tail & (UART_XMIT_SIZE - 1);
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 out_write_wakeup:
 	if (!port->tx_remaining) {
 		irq_en = readl(uport->membase + SE_GENI_M_IRQ_EN);
@@ -760,10 +793,16 @@ out_write_wakeup:
 
 static irqreturn_t qcom_geni_serial_isr(int isr, void *dev)
 {
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	u32 m_irq_en;
 	u32 m_irq_status;
 	u32 s_irq_status;
 	u32 geni_status;
+=======
+	unsigned int m_irq_status;
+	unsigned int s_irq_status;
+	unsigned int geni_status;
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 	struct uart_port *uport = dev;
 	unsigned long flags;
 	bool drop_rx = false;
@@ -774,12 +813,21 @@ static irqreturn_t qcom_geni_serial_isr(int isr, void *dev)
 		return IRQ_NONE;
 
 	spin_lock_irqsave(&uport->lock, flags);
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	m_irq_status = readl(uport->membase + SE_GENI_M_IRQ_STATUS);
 	s_irq_status = readl(uport->membase + SE_GENI_S_IRQ_STATUS);
 	geni_status = readl(uport->membase + SE_GENI_STATUS);
 	m_irq_en = readl(uport->membase + SE_GENI_M_IRQ_EN);
 	writel(m_irq_status, uport->membase + SE_GENI_M_IRQ_CLEAR);
 	writel(s_irq_status, uport->membase + SE_GENI_S_IRQ_CLEAR);
+=======
+	m_irq_status = readl_relaxed(uport->membase + SE_GENI_M_IRQ_STATUS);
+	s_irq_status = readl_relaxed(uport->membase + SE_GENI_S_IRQ_STATUS);
+	geni_status = readl_relaxed(uport->membase + SE_GENI_STATUS);
+	m_irq_en = readl_relaxed(uport->membase + SE_GENI_M_IRQ_EN);
+	writel_relaxed(m_irq_status, uport->membase + SE_GENI_M_IRQ_CLEAR);
+	writel_relaxed(s_irq_status, uport->membase + SE_GENI_S_IRQ_CLEAR);
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 
 	if (WARN_ON(m_irq_status & M_ILLEGAL_CMD_EN))
 		goto out_unlock;
@@ -789,7 +837,12 @@ static irqreturn_t qcom_geni_serial_isr(int isr, void *dev)
 		tty_insert_flip_char(tport, 0, TTY_OVERRUN);
 	}
 
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	if (m_irq_status & m_irq_en & (M_TX_FIFO_WATERMARK_EN | M_CMD_DONE_EN))
+=======
+	if (m_irq_status & (M_TX_FIFO_WATERMARK_EN | M_CMD_DONE_EN) &&
+	    m_irq_en & (M_TX_FIFO_WATERMARK_EN | M_CMD_DONE_EN))
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 		qcom_geni_serial_handle_tx(uport, m_irq_status & M_CMD_DONE_EN,
 					geni_status & M_GENI_CMD_ACTIVE);
 

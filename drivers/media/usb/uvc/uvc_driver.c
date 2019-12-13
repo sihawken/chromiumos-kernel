@@ -396,6 +396,7 @@ static struct uvc_streaming *uvc_stream_by_id(struct uvc_device *dev, int id)
 
 static void uvc_stream_delete(struct uvc_streaming *stream)
 {
+<<<<<<< HEAD   (657bcc UPSTREAM: udmabuf: set read/write flag when exporting)
 	if (stream->async_wq)
 		destroy_workqueue(stream->async_wq);
 
@@ -430,6 +431,31 @@ static struct uvc_streaming *uvc_stream_new(struct uvc_device *dev,
 		uvc_stream_delete(stream);
 		return NULL;
 	}
+=======
+	mutex_destroy(&stream->mutex);
+
+	usb_put_intf(stream->intf);
+
+	kfree(stream->format);
+	kfree(stream->header.bmaControls);
+	kfree(stream);
+}
+
+static struct uvc_streaming *uvc_stream_new(struct uvc_device *dev,
+					    struct usb_interface *intf)
+{
+	struct uvc_streaming *stream;
+
+	stream = kzalloc(sizeof(*stream), GFP_KERNEL);
+	if (stream == NULL)
+		return NULL;
+
+	mutex_init(&stream->mutex);
+
+	stream->dev = dev;
+	stream->intf = usb_get_intf(intf);
+	stream->intfnum = intf->cur_altsetting->desc.bInterfaceNumber;
+>>>>>>> BRANCH (312017 Linux 4.19.89)
 
 	return stream;
 }
