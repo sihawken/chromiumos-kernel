@@ -374,6 +374,24 @@
     },
     {
       "key": {
+        "uuid": "e93b4924_07f0e58c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1361523
+      },
+      "writtenOn": "2019-12-13T06:36:26Z",
+      "side": 1,
+      "message": "sizeimage is calculated in mtk_dip_pipe_try_fmt() at mtk_dip-dev.c\nsizeimage \u003d DIV_ROUND_UP(stride * fmt-\u003efmt.pix_mp.height * dfmt-\u003edepth[i], dfmt-\u003erow_depth[i]);\n\nSince non-M image format define \"depth[0]\" with depth includes all plane, we then set the first plane sizeimage with total image data size.\n\nFor example:\n.format \u003d V4L2_PIX_FMT_YVU420,\n.depth \u003d { 12 },   // includes Y(8), U(2) and V(2)",
+      "parentUuid": "3a0fa936_8393ca79",
+      "revId": "608e9fd9974c8fb5973fefc73fbe9aaacfa321cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f25bbba9_9a0b5d3a",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 3
