@@ -352,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "161c7e6c_23534141",
+        "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-12-16T00:34:01Z",
+      "side": 1,
+      "message": "No (C), actually.",
+      "parentUuid": "b34960a1_32cbce44",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03065aa9_4beb23f4",
         "filename": "include/linux/platform_data/cros_ec_pd_notify.h",
         "patchSetId": 6
