@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5799a751_d2667084",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1311626
+      },
+      "writtenOn": "2019-12-16T05:44:34Z",
+      "side": 1,
+      "message": "Done.\nThe changes have probably been replaced when uploading new code without changing the commit message.",
+      "parentUuid": "4fdccce2_d3d51003",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 57
+      },
+      "revId": "e0f87e306b61c86b35b931b6db26ec342f68d9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d461425_e36c933d",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 8
