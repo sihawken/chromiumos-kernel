@@ -34,6 +34,9 @@
 #define VIRTIO_BALLOON_F_MUST_TELL_HOST	0 /* Tell before reclaiming pages */
 #define VIRTIO_BALLOON_F_STATS_VQ	1 /* Memory Stats virtqueue */
 #define VIRTIO_BALLOON_F_DEFLATE_ON_OOM	2 /* Deflate balloon on OOM */
+/* Deflate balloon on OOM, not on memory pressure like that lying flag above */
+#define VIRTIO_BALLOON_F_DEFLATE_ON_OOM_FOR_REALS	3
+// TODO: master is up to 4 flags already
 
 /* Size of a PFN in the balloon interface. */
 #define VIRTIO_BALLOON_PFN_SHIFT 12
