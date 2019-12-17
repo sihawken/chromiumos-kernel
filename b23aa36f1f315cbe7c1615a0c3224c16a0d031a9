@@ -37,6 +37,87 @@
     },
     {
       "key": {
+        "uuid": "2021de8d_3723f314",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam-hw.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-17T09:35:38Z",
+      "side": 1,
+      "message": "I think it makes sense, but please make it a separate patch.",
+      "parentUuid": "8489470b_e21b730c",
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ef796f_6b2baa58",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-17T09:35:38Z",
+      "side": 1,
+      "message": "The buffers in the queue are in order, so if we run into a buffer with higher sequence than the last to dequeue, couldn\u0027t we just break instead?",
+      "range": {
+        "startLine": 140,
+        "startChar": 38,
+        "endLine": 140,
+        "endChar": 58
+      },
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc660d4_1a0c4bea",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-17T09:35:38Z",
+      "side": 1,
+      "message": "Since this is a per queue attribute and 1 node corresponds to 1 queue, couldn\u0027t we just check this at the very beginning of this function?",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86d34b1d_40a828db",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-17T09:35:38Z",
+      "side": 1,
+      "message": "Do we need this special case? Couldn\u0027t we also handle it using the general case below the if block? dev_dbg() should be enough for either case.",
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b59e9512_f9ca5688",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 10
@@ -66,6 +147,24 @@
       "side": 1,
       "message": "This is a coding style revised for one new line between two functions.",
       "parentUuid": "b59e9512_f9ca5688",
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36e4692_cd17d3e2",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-17T09:35:38Z",
+      "side": 1,
+      "message": "Bibby is right. Please avoid making style changes in patches that do functional changes, as it makes more difficult to manage patches, because there is a bigger chance of conflicts and also if we revert the functional change because of a regression we would also revert the innocent style change.",
+      "parentUuid": "22c5f3d0_015398ac",
       "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
