@@ -369,6 +369,7 @@ static void mtk_vdec_worker(struct work_struct *work)
 		if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 2)
 			vb2_set_plane_payload(&dst_buf_info->vb.vb2_buf, 1, 0);
 		dst_buf->flags |= V4L2_BUF_FLAG_LAST;
+		ctx->is_flushing = false;
 		v4l2_m2m_buf_done(&dst_buf_info->vb, VB2_BUF_STATE_DONE);
 		clean_free_buffer(ctx);
 		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);

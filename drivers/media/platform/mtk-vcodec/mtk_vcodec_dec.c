@@ -83,6 +83,10 @@ static int vidioc_decoder_cmd(struct file *file, void *priv,
 	if (ctx->dev->vdec_pdata->uses_stateless_api)
 		return v4l2_m2m_ioctl_stateless_decoder_cmd(file, priv, cmd);
 
+	/* Calling START or STOP is invalid if a flush is in progress */
+	if (ctx->is_flushing)
+		return -EBUSY;
+
 	mtk_v4l2_debug(1, "decoder cmd=%u", cmd->cmd);
 	dst_vq = v4l2_m2m_get_vq(ctx->m2m_ctx,
 				V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
@@ -98,6 +102,7 @@ static int vidioc_decoder_cmd(struct file *file, void *priv,
 			mtk_v4l2_debug(1, "Capture stream is off. No need to flush.");
 			return 0;
 		}
+		ctx->is_flushing = true;
 		v4l2_m2m_buf_queue(ctx->m2m_ctx, &ctx->empty_flush_buf);
 		v4l2_m2m_try_schedule(ctx->m2m_ctx);
 		break;
