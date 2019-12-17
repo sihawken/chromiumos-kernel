@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09b56054_01220354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-17T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f05079_dbe25e85",
+      "revId": "07e5d2ac2736360bb9bc51f1aef53edf8d8239ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84644cdc_9cc2ffac",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 8
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "36903a3b_3fda7060",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-17T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84644cdc_9cc2ffac",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 3
+      },
+      "revId": "07e5d2ac2736360bb9bc51f1aef53edf8d8239ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94a39fed_e5b577e3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 8
@@ -56,6 +98,24 @@
       "revId": "07e5d2ac2736360bb9bc51f1aef53edf8d8239ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c739b336_8484b7c6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-12-17T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a39fed_e5b577e3",
+      "revId": "07e5d2ac2736360bb9bc51f1aef53edf8d8239ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
