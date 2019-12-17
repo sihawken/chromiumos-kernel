@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8489470b_e21b730c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam-hw.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-12-17T03:28:46Z",
+      "side": 1,
+      "message": "Just add more guard timer to make sure SCP IPI ack command is received or not.\nIf this timer is too short, the timeout may be triggered by CPU loading, not \"no ack from SCP\".",
+      "parentUuid": "50415d9d_1cded230",
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b59e9512_f9ca5688",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2019-12-17T02:09:48Z",
       "side": 1,
       "message": "unnecessary change.",
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c5f3d0_015398ac",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-12-17T03:28:46Z",
+      "side": 1,
+      "message": "This is a coding style revised for one new line between two functions.",
+      "parentUuid": "b59e9512_f9ca5688",
       "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
