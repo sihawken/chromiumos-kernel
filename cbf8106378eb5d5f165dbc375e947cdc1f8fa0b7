@@ -118,6 +118,30 @@
       "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eacd858_b4745545",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3361,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2019-12-17T09:20:52Z",
+      "side": 1,
+      "message": "Gone through the code even thought we set the OMTU from user space(bleutoothd), but due to the code mentioned below in the function \"l2cap_parse_conf_req\" overrides the use space OMTU. So i think required kernel changes as well. \n\ncase L2CAP_CONF_MTU:\n\t\t\tif (olen !\u003d 2)\n\t\t\t\tbreak;\n\t\t\tif (val \u003c L2CAP_DEFAULT_MIN_MTU) {\n\t\t\t\t*result \u003d L2CAP_CONF_UNACCEPT;\n\t\t\t\tchan-\u003eimtu \u003d L2CAP_DEFAULT_MIN_MTU;\n\t\t\t} else\n\t\t\t\tchan-\u003eimtu \u003d val;\n\nBtw i have posted a query on the open source mailing list for the suggestion. \n\nHowever, can we test the current patch and get the results",
+      "parentUuid": "e0a09738_0a1ae689",
+      "range": {
+        "startLine": 3361,
+        "startChar": 0,
+        "endLine": 3361,
+        "endChar": 38
+      },
+      "revId": "cbf8106378eb5d5f165dbc375e947cdc1f8fa0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
