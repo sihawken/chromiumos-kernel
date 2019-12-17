@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "51b11f4a_e577951a",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-17T01:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d6ea4a_0c92c29f",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a953586_a8e98553",
         "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
         "patchSetId": 6
@@ -138,6 +156,24 @@
       "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21942f9_66c83983",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-17T01:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c65a158_a4c120a9",
+      "revId": "93257a420a9254900aca2e2572d9e8b1e8887441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
