@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "192326ef_50603b3a",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam-hw.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-12-18T01:22:33Z",
+      "side": 1,
+      "message": "This is a new patch link.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1973330",
+      "parentUuid": "a76b5d5f_1fb5bd2c",
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38ef796f_6b2baa58",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 10
@@ -267,6 +285,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "a36e4692_cd17d3e2",
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "255a7ce2_3cd4c570",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-12-18T01:22:33Z",
+      "side": 1,
+      "message": "This change will be postponed to upstream patch firstly.",
+      "parentUuid": "3b871984_dd7ba78b",
       "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
