@@ -209,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "d17a8c61_aa0744b9",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1306927
+      },
+      "writtenOn": "2019-12-18T07:41:57Z",
+      "side": 1,
+      "message": "For this function, it is added for hybrid mode for 3A buffers. Is it included in below HACK patch.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/12a1f0529ed07cbd7ee28c45d79356210be304cf. If 3A HAL changes to use request mode, we need to revert this HACK patch. So we think it is not necessary to add this check for request mode. How do you think?",
+      "parentUuid": "d44dddfa_8cecc778",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86d34b1d_40a828db",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 10
