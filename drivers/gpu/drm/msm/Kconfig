@@ -74,6 +74,7 @@ config DRM_MSM_DP_PLL
 config DRM_MSM_DP_10NM_PLL
 	bool "Enable DP 10nm PLL driver in MSM DRM (used by SDM845)"
 	depends on DRM_MSM_DP_PLL
+	default y
 	help
 	  Choose this option if DP PLL on SDM845 is used on the platform.
 
