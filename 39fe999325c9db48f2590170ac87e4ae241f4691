@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e91164d0_36a3720e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-18T23:21:06Z",
+      "side": 1,
+      "message": "This is a pre-review for sending the patch upstream (I will backport it once it\u0027s merged). So I think we can add the tags then, since this CL won\u0027t be merged directly.",
+      "parentUuid": "1c83d4e0_a06807f4",
+      "revId": "39fe999325c9db48f2590170ac87e4ae241f4691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63ffeeae_9684c6d4",
         "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
         "patchSetId": 9
