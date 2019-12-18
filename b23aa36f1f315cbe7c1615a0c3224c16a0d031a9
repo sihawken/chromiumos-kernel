@@ -185,6 +185,30 @@
     },
     {
       "key": {
+        "uuid": "d44dddfa_8cecc778",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-18T07:27:45Z",
+      "side": 1,
+      "message": "I can see that the check was removed, which is a half of my suggestion, but is it ensured that this function isn\u0027t called for this node when in request mode?",
+      "parentUuid": "34bc27fd_ce745706",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86d34b1d_40a828db",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 10
