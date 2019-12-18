@@ -993,6 +993,8 @@ struct ath10k {
 	atomic_t restart_count;
 
 	bool nlo_enabled;
+	u32 tx_power_2g_limit;
+	u32 tx_power_5g_limit;
 	bool p2p;
 
 	struct {
