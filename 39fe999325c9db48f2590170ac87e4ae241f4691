@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c83d4e0_a06807f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-12-18T23:16:54Z",
+      "side": 1,
+      "message": "Add prefix according to:\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you",
+      "revId": "39fe999325c9db48f2590170ac87e4ae241f4691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ffeeae_9684c6d4",
+        "filename": "drivers/platform/chrome/cros_ec_pd_notify.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-12-18T23:16:54Z",
+      "side": 1,
+      "message": "From previous reviews upstream, you may want to consider using devm_add_action_or_reset() to queue blocking_notifier_chain_unregister, so that you don\u0027t need remove entry point.",
+      "revId": "39fe999325c9db48f2590170ac87e4ae241f4691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
