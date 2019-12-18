@@ -233,6 +233,30 @@
     },
     {
       "key": {
+        "uuid": "d9532930_c953f9f8",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-18T13:48:58Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware that the hack CL breaks request support. I assumed it only added out-of-request handling *in addition* to request handling.\n\nIf so, the driver is completely broken now, because it claims it supports requests, but in fact they wouldn\u0027t work. We should also set supports_requests to false to corresponding vb2 queues, so that the driver returns an error when one tries to use requests with them.\n\nIt can be done in a separate CL, though.",
+      "parentUuid": "d17a8c61_aa0744b9",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "b23aa36f1f315cbe7c1615a0c3224c16a0d031a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86d34b1d_40a828db",
         "filename": "drivers/media/platform/mtk-isp/isp_50/cam/mtk_cam.c",
         "patchSetId": 10
