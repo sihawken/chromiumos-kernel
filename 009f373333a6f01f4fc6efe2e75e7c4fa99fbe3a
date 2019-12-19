@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "841ff900_06be9c7a",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T08:10:58Z",
+      "side": 1,
+      "message": "Please use round_down().",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 55
+      },
+      "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2539cb3_870ecfbe",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T08:10:58Z",
+      "side": 1,
+      "message": "dev_dbg()",
+      "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41815432_95742d8e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T08:10:58Z",
+      "side": 1,
+      "message": "If there was an I2C failure, it\u0027s unlikely that the next transfer would succeed, so we can just return an error immediately.",
+      "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734c5a8b_813b04ee",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T08:10:58Z",
+      "side": 1,
+      "message": "Should we also restore the current position to hardware in dw9768_init()?",
+      "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
