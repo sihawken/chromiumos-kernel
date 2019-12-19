@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59555e36_b434af55",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-19T03:58:31Z",
+      "side": 1,
+      "message": "How is the access to this field synchronized?",
+      "revId": "72a0f1214843f1f6c127b21375a3fe182cb30811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
