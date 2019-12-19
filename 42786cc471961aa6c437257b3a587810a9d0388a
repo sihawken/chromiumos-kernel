@@ -16,6 +16,24 @@
       "revId": "42786cc471961aa6c437257b3a587810a9d0388a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651973d8_5b21af9c",
+        "filename": "include/linux/pid_namespace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T22:54:47Z",
+      "side": 1,
+      "message": "We could look into security blobs once the multi-LSM support is added. I think that was in 5+, right?\n\nWe are using the container-id patch too, this link to the namespace allow us to identify attach sessions such as kubectl exec.",
+      "parentUuid": "b36a4578_5225aabc",
+      "revId": "42786cc471961aa6c437257b3a587810a9d0388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
