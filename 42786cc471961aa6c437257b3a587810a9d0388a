@@ -34,6 +34,24 @@
       "revId": "42786cc471961aa6c437257b3a587810a9d0388a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0baaa86_2590b008",
+        "filename": "include/linux/pid_namespace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1318127
+      },
+      "writtenOn": "2019-12-19T23:28:42Z",
+      "side": 1,
+      "message": "Closing.",
+      "parentUuid": "651973d8_5b21af9c",
+      "revId": "42786cc471961aa6c437257b3a587810a9d0388a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
