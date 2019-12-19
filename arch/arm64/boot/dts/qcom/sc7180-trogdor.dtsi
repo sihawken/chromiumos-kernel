@@ -519,6 +519,35 @@ hp_i2c: &i2c9 {
 	status = "okay";
 };
 
+&sdhc_1 {
+	status = "ok";
+
+	pinctrl-names = "default";
+	/* TODO: Or use sdc1_on/off? */
+	pinctrl-0 = <&sdc1_clk>, <&sdc1_cmd>, <&sdc1_data>, <&sdc1_rclk>;
+	vmmc-supply = <&mcp_vcc>;
+	vqmmc-supply = <&mcp_vccq>;
+
+	max-frequency = <100000000>;
+
+	/* TODO: Confirm below */
+	/delete-property/ mmc-hs200-1_8v;
+	/delete-property/ mmc-hs400-1_8v;
+	/delete-property/ mmc-hs400-enhanced-strobe;
+};
+
+&sdhc_2 {
+	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdc2_clk>, <&sdc2_cmd>, <&sdc2_data>, <&sd_cd_od>;
+
+	vmmc-supply = <&pp2950_l9c>;
+	vqmmc-supply = <&ppvar_l6c>;
+
+	cd-gpios = <&tlmm 69 GPIO_ACTIVE_LOW>;
+};
+
 ap_ec_spi: &spi0 {
 	status = "okay";
 	cros_ec: ec@0 {
