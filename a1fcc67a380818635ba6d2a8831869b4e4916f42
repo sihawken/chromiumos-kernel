@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1e1047a_02e23003",
+        "filename": "drivers/gpu/drm/i915/intel_acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1325305
+      },
+      "writtenOn": "2019-12-20T15:37:47Z",
+      "side": 1,
+      "message": "I don\u0027t think I want to delay this patch any longer, but as a follow on it might be worth calling the _DOD method to get a list of connector addresses. Then we can find the conn_addr by iterating over that list looking for a match only considering the address bits (and ACPI_DEVICE_ID_SCHEME).",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 3
+      },
+      "revId": "a1fcc67a380818635ba6d2a8831869b4e4916f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
