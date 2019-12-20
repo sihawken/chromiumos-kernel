@@ -16,6 +16,24 @@
       "revId": "a87ca24300d8736569095d53110f8bec1e436980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9985e6d_986845f9",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T11:54:47Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a9c67fa7_b90ae6a3",
+      "revId": "a87ca24300d8736569095d53110f8bec1e436980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
