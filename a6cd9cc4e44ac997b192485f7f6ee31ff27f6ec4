@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1587196d_479a7e69",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1235339
+      },
+      "writtenOn": "2019-12-20T02:14:11Z",
+      "side": 1,
+      "message": "missing the \u0027;\u0027 here.",
+      "revId": "a6cd9cc4e44ac997b192485f7f6ee31ff27f6ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
