@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94efb90a_e60ef03e",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T05:50:26Z",
+      "side": 1,
+      "message": "We should set the PD bit in the register too.",
+      "revId": "642ac931beff8ea5fa37f3467360fe28915db877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9c19fe_a112c47f",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T05:50:26Z",
+      "side": 1,
+      "message": "We have to initialize the control registers first before moving the motor.",
+      "revId": "642ac931beff8ea5fa37f3467360fe28915db877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
