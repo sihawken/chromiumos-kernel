@@ -73,6 +73,24 @@
       "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac9f150_756b6acf",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1322204
+      },
+      "writtenOn": "2019-12-20T01:46:34Z",
+      "side": 1,
+      "message": "From my perspective, de9768_init() is to init vcm register to set actuator mode,\nand it should not obtain the focus distance that late determined by 3A when opening camera app,\nas that time focus has not started to move.",
+      "parentUuid": "734c5a8b_813b04ee",
+      "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
