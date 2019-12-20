@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc42c9d5_0d5e34b4",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T02:22:01Z",
+      "side": 1,
+      "message": "\"Install time\" sounds strange. How about MOVE_DELAY_US? Also CTRL_STEPS could be renamed to MOVE_STEPS and moved one line below to group related definitions together.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "7de93747abb15a22081140f817d708078a48423b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b24d67_4a8404e5",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T02:22:01Z",
+      "side": 1,
+      "message": "We can save the v4l2_ctrl pointer instead and read the value directly from the control to avoid redundancy.",
+      "revId": "7de93747abb15a22081140f817d708078a48423b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1031d9e5_9a15055d",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T02:22:01Z",
+      "side": 1,
+      "message": "Why is the register value changed from 0 to 2?",
+      "revId": "7de93747abb15a22081140f817d708078a48423b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d16a0e82_78cfaa07",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T02:22:01Z",
+      "side": 1,
+      "message": "Since this is just one register write, please implement it directly with just single register writes in the release function, without an array.",
+      "revId": "7de93747abb15a22081140f817d708078a48423b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f6c03d_17e33919",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T02:22:01Z",
+      "side": 1,
+      "message": "Is there any need to use the _once variant?",
+      "revId": "7de93747abb15a22081140f817d708078a48423b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

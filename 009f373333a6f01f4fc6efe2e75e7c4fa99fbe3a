@@ -91,6 +91,24 @@
       "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270110ca_404b78b4",
+        "filename": "drivers/media/i2c/dw9768.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-12-20T02:22:01Z",
+      "side": 1,
+      "message": "That\u0027s however not compliant to the API, because the control value would be different from the hardware setting. Moreover, driver .s_ctrl callback is not invoked if the control value set from the userspace is the same as the current value, so we could end up in the case that the position couldn\u0027t be configured correctly.",
+      "parentUuid": "eac9f150_756b6acf",
+      "revId": "009f373333a6f01f4fc6efe2e75e7c4fa99fbe3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
