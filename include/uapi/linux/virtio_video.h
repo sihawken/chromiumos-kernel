@@ -30,285 +30,179 @@
  * SUCH DAMAGE.
  */
 
-#ifndef _UAPI_VIRTIO_VIDEO_H
-#define	_UAPI_VIRTIO_VIDEO_H
+#ifndef _UAPI_LINUX_VIRTIO_VIDEO_H
+#define _UAPI_LINUX_VIRTIO_VIDEO_H
 
 #include <linux/types.h>
 #include <linux/virtio_config.h>
 
-/* Maximum number of planes associated with a resource. */
-#define VIRTIO_VIDEO_MAX_PLANES 8
+/*
+ * Image formats
+ */
 
-/* Maximum size of get params response */
-#define VIRTIO_VIDEO_MAXSIZE_GET_PARAMS 1024
+enum virtio_video_format {
+	VIRTIO_VIDEO_FORMAT_UNDEFINED = 0,
 
-enum virtio_video_func_type {
-	VIRTIO_VIDEO_FUNC_UNDEFINED = 0,
+	/* Raw formats */
+	VIRTIO_VIDEO_FORMAT_RAW_MIN = 1,
+	VIRTIO_VIDEO_FORMAT_ARGB8888 =
+	VIRTIO_VIDEO_FORMAT_RAW_MIN, /* [31:0] A:R:G:B 8:8:8:8 little endian */
+	VIRTIO_VIDEO_FORMAT_BGRA8888, /* [31:0] B:G:R:A 8:8:8:8 little endian */
+	VIRTIO_VIDEO_FORMAT_NV12, /* 12  Y/CbCr 4:2:0  */
+	VIRTIO_VIDEO_FORMAT_YUV420, /* 12  YUV 4:2:0     */
+	VIRTIO_VIDEO_FORMAT_YVU420, /* 12  YVU 4:2:0     */
+	VIRTIO_VIDEO_FORMAT_RAW_MAX = VIRTIO_VIDEO_FORMAT_YVU420,
 
-	VIRTIO_VIDEO_FUNC_ENCODER = 0x0100,
-	VIRTIO_VIDEO_FUNC_DECODER,
-	VIRTIO_VIDEO_FUNC_PROCESSOR,
-	VIRTIO_VIDEO_FUNC_CAPTURE,
-	VIRTIO_VIDEO_FUNC_OUTPUT,
+	/* Coded formats */
+	VIRTIO_VIDEO_FORMAT_CODED_MIN = 0x1000,
+	VIRTIO_VIDEO_FORMAT_MPEG2 =
+		VIRTIO_VIDEO_FORMAT_CODED_MIN, /* MPEG-2 Part 2 */
+	VIRTIO_VIDEO_FORMAT_MPEG4, /* MPEG-4 Part 2 */
+	VIRTIO_VIDEO_FORMAT_H264, /* H.264 */
+	VIRTIO_VIDEO_FORMAT_HEVC, /* HEVC aka H.265*/
+	VIRTIO_VIDEO_FORMAT_VP8, /* VP8 */
+	VIRTIO_VIDEO_FORMAT_VP9, /* VP9 */
+	VIRTIO_VIDEO_FORMAT_CODED_MAX = VIRTIO_VIDEO_FORMAT_VP9,
 };
+
+enum virtio_video_profile {
+	VIRTIO_VIDEO_PROFILE_UNDEFINED = 0,
+
+	/* H.264 */
+	VIRTIO_VIDEO_PROFILE_H264_MIN = 0x100,
+	VIRTIO_VIDEO_PROFILE_H264_BASELINE = VIRTIO_VIDEO_PROFILE_H264_MIN,
+	VIRTIO_VIDEO_PROFILE_H264_MAIN,
+	VIRTIO_VIDEO_PROFILE_H264_EXTENDED,
+	VIRTIO_VIDEO_PROFILE_H264_HIGH,
+	VIRTIO_VIDEO_PROFILE_H264_HIGH10PROFILE,
+	VIRTIO_VIDEO_PROFILE_H264_HIGH422PROFILE,
+	VIRTIO_VIDEO_PROFILE_H264_HIGH444PREDICTIVEPROFILE,
+	VIRTIO_VIDEO_PROFILE_H264_SCALABLEBASELINE,
+	VIRTIO_VIDEO_PROFILE_H264_SCALABLEHIGH,
+	VIRTIO_VIDEO_PROFILE_H264_STEREOHIGH,
+	VIRTIO_VIDEO_PROFILE_H264_MULTIVIEWHIGH,
+	VIRTIO_VIDEO_PROFILE_H264_MAX = VIRTIO_VIDEO_PROFILE_H264_MULTIVIEWHIGH,
+
+	/* HEVC */
+	VIRTIO_VIDEO_PROFILE_HEVC_MIN = 0x200,
+	VIRTIO_VIDEO_PROFILE_HEVC_MAIN = VIRTIO_VIDEO_PROFILE_HEVC_MIN,
+	VIRTIO_VIDEO_PROFILE_HEVC_MAIN10,
+	VIRTIO_VIDEO_PROFILE_HEVC_MAIN_STILL_PICTURE,
+	VIRTIO_VIDEO_PROFILE_HEVC_MAX =
+		VIRTIO_VIDEO_PROFILE_HEVC_MAIN_STILL_PICTURE,
+
+	/* VP8 */
+	VIRTIO_VIDEO_PROFILE_VP8_MIN = 0x300,
+	VIRTIO_VIDEO_PROFILE_VP8_ANY = VIRTIO_VIDEO_PROFILE_VP8_MIN,
+	VIRTIO_VIDEO_PROFILE_VP8_MAX = VIRTIO_VIDEO_PROFILE_VP8_ANY,
+
+	/* VP9 */
+	VIRTIO_VIDEO_PROFILE_VP9_MIN = 0x400,
+	VIRTIO_VIDEO_PROFILE_VP9_PROFILE0 = VIRTIO_VIDEO_PROFILE_VP9_MIN,
+	VIRTIO_VIDEO_PROFILE_VP9_PROFILE1,
+	VIRTIO_VIDEO_PROFILE_VP9_PROFILE2,
+	VIRTIO_VIDEO_PROFILE_VP9_PROFILE3,
+	VIRTIO_VIDEO_PROFILE_VP9_MAX = VIRTIO_VIDEO_PROFILE_VP9_PROFILE3,
+};
+
+/*
+ * Config
+ */
+
+struct virtio_video_config {
+	__le32 max_cap_len;
+};
+
+/*
+ * Controls
+ */
 
 enum virtio_video_ctrl_type {
 	VIRTIO_VIDEO_CTRL_UNDEFINED = 0,
 
-	/* request */
-	VIRTIO_VIDEO_T_GET_FUNCS = 0x0100,
+	/* Request */
+	VIRTIO_VIDEO_T_GET_CAPABILITY = 0x0100,
 	VIRTIO_VIDEO_T_STREAM_CREATE,
 	VIRTIO_VIDEO_T_STREAM_DESTROY,
-	VIRTIO_VIDEO_T_STREAM_START,
-	VIRTIO_VIDEO_T_STREAM_STOP,
 	VIRTIO_VIDEO_T_STREAM_DRAIN,
 	VIRTIO_VIDEO_T_RESOURCE_CREATE,
 	VIRTIO_VIDEO_T_RESOURCE_DESTROY,
-	VIRTIO_VIDEO_T_RESOURCE_ATTACH_BACKING,
-	VIRTIO_VIDEO_T_RESOURCE_DETACH_BACKING,
 	VIRTIO_VIDEO_T_RESOURCE_QUEUE,
 	VIRTIO_VIDEO_T_QUEUE_CLEAR,
 	VIRTIO_VIDEO_T_SET_PARAMS,
 	VIRTIO_VIDEO_T_GET_PARAMS,
-	VIRTIO_VIDEO_T_SET_CONTROL,
 
-	/* response */
-	VIRTIO_VIDEO_S_OK = 0x0200,
+	/* Response */
+	VIRTIO_VIDEO_S_OK_NODATA = 0x0200,
+	VIRTIO_VIDEO_S_OK_GET_CAPABILITY,
 	VIRTIO_VIDEO_S_OK_RESOURCE_QUEUE,
 	VIRTIO_VIDEO_S_OK_GET_PARAMS,
 
 	VIRTIO_VIDEO_S_ERR_UNSPEC = 0x0300,
 	VIRTIO_VIDEO_S_ERR_OUT_OF_MEMORY,
-	VIRTIO_VIDEO_S_ERR_INVALID_FUNCTION_ID,
 	VIRTIO_VIDEO_S_ERR_INVALID_RESOURCE_ID,
 	VIRTIO_VIDEO_S_ERR_INVALID_STREAM_ID,
 	VIRTIO_VIDEO_S_ERR_INVALID_PARAMETER,
 };
 
-enum virtio_video_event_type {
-	VIRTIO_VIDEO_EVENT_T_UNDEFINED = 0,
-
-	VIRTIO_VIDEO_EVENT_T_RESOLUTION_CHANGED = 0x0100,
-	VIRTIO_VIDEO_EVENT_T_CONFIGURED,
-};
-
-enum virtio_video_buffer_flag {
-	VIRTIO_VIDEO_BUFFER_F_ERR	= 0x0001,
-	VIRTIO_VIDEO_BUFFER_F_EOS	= 0x0002,
-	VIRTIO_VIDEO_BUFFER_IFRAME	= 0x0004,
-	VIRTIO_VIDEO_BUFFER_PFRAME	= 0x0008,
-	VIRTIO_VIDEO_BUFFER_BFRAME	= 0x0010,
-};
-
-enum virtio_video_desc_type {
-	VIRTIO_VIDEO_DESC_UNDEFINED = 0,
-
-	VIRTIO_VIDEO_DESC_FRAME_RATE = 0x0100,
-	VIRTIO_VIDEO_DESC_FRAME_SIZE,
-	VIRTIO_VIDEO_DESC_PIX_FORMAT,
-	VIRTIO_VIDEO_DESC_PLANE_FORMAT,
-	VIRTIO_VIDEO_DESC_CONTROL,
-	VIRTIO_VIDEO_DESC_EXTRAS,
-	VIRTIO_VIDEO_DESC_CAP,
-	VIRTIO_VIDEO_DESC_FUNC,
-	VIRTIO_VIDEO_DESC_PARAMS,
-	VIRTIO_VIDEO_DESC_DEFAULTS,
-};
-
-enum virtio_video_pin_type {
-	VIRTIO_VIDEO_PIN_UNDEFINED = 0,
-
-	VIRTIO_VIDEO_PIN_INPUT = 0x0100,
-	VIRTIO_VIDEO_PIN_OUTPUT,
-};
-
-enum virtio_video_channel_type {
-	VIRTIO_VIDEO_CHANNEL_UNDEFINED = 0,
-
-	VIRTIO_VIDEO_CHANNEL_Y = 0x0100,
-	VIRTIO_VIDEO_CHANNEL_U,
-	VIRTIO_VIDEO_CHANNEL_V,
-	VIRTIO_VIDEO_CHANNEL_UV,
-	VIRTIO_VIDEO_CHANNEL_VU,
-	VIRTIO_VIDEO_CHANNEL_YUV,
-	VIRTIO_VIDEO_CHANNEL_YVU,
-	VIRTIO_VIDEO_CHANNEL_BGR,
-	VIRTIO_VIDEO_CHANNEL_BGRX,
-};
-
-enum virtio_video_control_type {
-	VIRTIO_VIDEO_CONTROL_UNDEFINED = 0,
-
-	VIRTIO_VIDEO_CONTROL_BITRATE = 0x100,
-	VIRTIO_VIDEO_CONTROL_PROFILE,
-	VIRTIO_VIDEO_CONTROL_LEVEL,
-};
-
-enum virtio_video_scope_type {
-	VIRTIO_VIDEO_SCOPE_UNDEFINED = 0,
-
-	VIRTIO_VIDEO_SCOPE_GLOBAL = 0x0100,
-	VIRTIO_VIDEO_SCOPE_STREAM,
-};
-
-enum virtio_video_cap_type {
-	VIRTIO_VIDEO_CAP_UNDEFINED = 0,
-
-	VIRTIO_VIDEO_CAP_PIN_FORMATS = 0x0100,
-	VIRTIO_VIDEO_CAP_CONTROL,
-};
-
 struct virtio_video_ctrl_hdr {
 	__le32 type;
 	__le32 stream_id;
-	__le32 function_id;
-	__u8 padding[4];
 };
 
-struct virtio_video_desc {
-	__le32 type; /* One of VIRTIO_VIDEO_DESC_* types */
-	__le16 length;
-	__u8 padding[2];
+/* VIRTIO_VIDEO_T_GET_CAPABILITY */
+enum virtio_video_queue_type {
+	VIRTIO_VIDEO_QUEUE_TYPE_UNDEFINED = 0,
+
+	VIRTIO_VIDEO_QUEUE_TYPE_INPUT = 0x100,
+	VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT,
 };
 
-struct virtio_video_frame_rate {
-	struct virtio_video_desc desc;
-	__le32 min_rate;
-	__le32 max_rate;
+struct virtio_video_get_capability {
+	struct virtio_video_ctrl_hdr hdr;
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
+	__u8 paddings[4];
+};
+
+struct virtio_video_format_range {
+	__le32 min;
+	__le32 max;
 	__le32 step;
-	__u8 padding[4];
+	__u8 paddings[4];
 };
 
-struct virtio_video_frame_size {
-	struct virtio_video_desc desc;
-	__le32 min_width;
-	__le32 max_width;
-	__le32 step_width;
-	__le32 min_height;
-	__le32 max_height;
-	__le32 step_height;
+struct virtio_video_format_desc {
+	__le32 format; /* One of VIRTIO_VIDEO_FORMAT_* types */
+	__le32 profile; /* One of VIRTIO_VIDEO_PROFILE_* types */
+	__le64 mask;
+	struct virtio_video_format_range width;
+	struct virtio_video_format_range height;
 	__le32 num_rates;
 	__u8 padding[4];
-	/* Followed by struct virtio_video_frame_rate frame_rates[]; */
+	/* Followed by struct virtio_video_format_range frame_rates[] */
 };
 
-struct virtio_video_pix_format {
-	struct virtio_video_desc desc;
-	__le32 pixel_format;
-	__le32 num_sizes;
-	/* Followed by struct virtio_video_frame_size frame_sizes[]; */
-};
-
-struct virtio_video_frame_format {
-	__le32 pin_type; /* One of VIRTIO_VIDEO_PIN_* types */
-	__le32 num_formats;
-	/* Followed by struct virtio_video_pix_format pix_formats[]; */
-};
-
-struct virtio_video_extras {
-	struct virtio_video_desc desc;
-};
-
-struct virtio_video_plane_format {
-	struct virtio_video_desc desc;
-	__le32 channel; /* One of VIRTIO_VIDEO_CHANNEL_* types */
-	__le32 plane_size;
-	__le32 stride;
-	__le32 padding;
-};
-
-struct virtio_video_control {
-	struct virtio_video_desc desc;
-	__le32 control_type;  /* One of VIRTO_VIDEO_CONTROL_* types */
-	__le32 step;
-	__le64 min;
-	__le64 max;
-	__le64 def;
-};
-
-struct virtio_video_controls {
-	__le32 num_controls;
-	__u8 padding[4];
-	/* Followed by struct virtio_video_control control[]; */
-};
-
-struct virtio_video_capability {
-	struct virtio_video_desc desc;
-	__le32 cap_type; /* One of VIRTIO_VIDEO_CAP_* types */
-	__le32 cap_id;
-	union {
-		struct virtio_video_frame_format frame_format;
-		struct virtio_video_controls controls;
-	} u;
-};
-
-struct virtio_video_params {
-	struct virtio_video_desc desc;
-	__le32 pin_type; /* One of VIRTIO_VIDEO_PIN_* types */
-	__le32 scope; /* One of VIRTIO_VIDEO_SCOPE_* types */
-	__le32 frame_rate;
-	__le32 frame_width;
-	__le32 frame_height;
-	__le32 pixel_format;
-	__le32 min_buffers;
-	__le32 num_planes;
-	struct virtio_video_plane_format plane_formats[VIRTIO_VIDEO_MAX_PLANES];
-	struct virtio_video_extras extra;
-
-};
-
-struct virtio_video_function {
-	struct virtio_video_desc desc;
-	__le32 function_type; /* One of VIRTIO_VIDEO_FUNC_* types */
-	__le32 function_id;
-	struct virtio_video_params in_params;
-	struct virtio_video_params out_params;
-	__le32 num_caps;
-	__u8 padding[4];
-	/* Followed by struct virtio_video_capability video_caps[]; */
-};
-
-struct virtio_video_config {
-	__u32 num_functions;
-	__u32 total_functions_size;
-};
-
-struct virtio_video_mem_entry {
-	__le64 addr;
-	__le32 length;
-	__u8 padding[4];
-};
-
-struct virtio_video_event {
-	__le32 event_type;
-	__le32 function_id;
-	__le32 stream_id;
-	__u8 padding[4];
-};
-
-/* VIRTIO_VIDEO_T_GET_FUNCS */
-struct virtio_video_get_functions {
+struct virtio_video_get_capability_resp {
 	struct virtio_video_ctrl_hdr hdr;
+	__le32 num_descs;
+	__u8 padding[4];
+	/* Followed by struct virtio_video_format_desc descs[] */
 };
 
 /* VIRTIO_VIDEO_T_STREAM_CREATE */
+enum virtio_video_mem_type {
+	VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES,
+};
+
 struct virtio_video_stream_create {
 	struct virtio_video_ctrl_hdr hdr;
-	char debug_name[64];
+	__le32 in_mem_type; /* One of VIRTIO_VIDEO_MEM_TYPE_* types */
+	__le32 out_mem_type; /* One of VIRTIO_VIDEO_MEM_TYPE_* types */
+	__u8 tag[64];
 };
 
 /* VIRTIO_VIDEO_T_STREAM_DESTROY */
 struct virtio_video_stream_destroy {
-	struct virtio_video_ctrl_hdr hdr;
-};
-
-/* VIRTIO_VIDEO_T_STREAM_START */
-struct virtio_video_stream_start {
-	struct virtio_video_ctrl_hdr hdr;
-};
-
-/* VIRTIO_VIDEO_T_STREAM_STOP */
-struct virtio_video_stream_stop {
 	struct virtio_video_ctrl_hdr hdr;
 };
 
@@ -318,10 +212,19 @@ struct virtio_video_stream_drain {
 };
 
 /* VIRTIO_VIDEO_T_RESOURCE_CREATE */
+struct virtio_video_mem_entry {
+	__le64 addr;
+	__le32 length;
+	__u8 padding[4];
+};
+
 struct virtio_video_resource_create {
 	struct virtio_video_ctrl_hdr hdr;
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
 	__le32 resource_id;
-	__u8 padding[4];
+	__le32 num_entries;
+	__u8 paddings[4];
+	/* Followed by struct virtio_video_mem_entry entries[] */
 };
 
 /* VIRTIO_VIDEO_T_RESOURCE_DESTROY */
@@ -331,36 +234,78 @@ struct virtio_video_resource_destroy {
 	__u8 padding[4];
 };
 
-/* VIRTIO_VIDEO_T_RESOURCE_ATTACH_BACKING */
-struct virtio_video_resource_attach_backing {
-	struct virtio_video_ctrl_hdr hdr;
-	__le32 resource_id;
-	__le32 nr_entries;
-};
-
-/* VIRTIO_VIDEO_T_RESOURCE_DETACH_BACKING*/
-struct virtio_video_resource_detach_backing {
-	struct virtio_video_ctrl_hdr hdr;
-	__le32 resource_id;
-	__u8 padding[4];
-};
-
 /* VIRTIO_VIDEO_T_RESOURCE_QUEUE */
+#define VIRTIO_VIDEO_MAX_PLANES                                                \
+	8 /* Maximum number of planes associated with a resource. */
+
 struct virtio_video_resource_queue {
 	struct virtio_video_ctrl_hdr hdr;
-	__le64 timestamp;
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
 	__le32 resource_id;
-	__le32 pin_type;
-	__le32 data_size[VIRTIO_VIDEO_MAX_PLANES];
-	__u8 nr_data_size;
-	__u8 padding[7];
+	__le64 timestamp;
+	__le32 num_data_sizes;
+	__le32 data_sizes[VIRTIO_VIDEO_MAX_PLANES];
+};
+
+enum virtio_video_buffer_flag {
+	VIRTIO_VIDEO_BUFFER_F_ERR = 0x0001,
+	VIRTIO_VIDEO_BUFFER_F_EOS = 0x0002,
+
+	/* Encoder only */
+	VIRTIO_VIDEO_BUFFER_IFRAME = 0x0004,
+	VIRTIO_VIDEO_BUFFER_PFRAME = 0x0008,
+	VIRTIO_VIDEO_BUFFER_BFRAME = 0x0010,
+};
+
+struct virtio_video_resource_queue_resp {
+	struct virtio_video_ctrl_hdr hdr;
+	__le64 timestamp;
+	__le32 flags; /* One of VIRTIO_VIDEO_BUFFER_* flags */
+	__le32 size; /* Encoded size */
 };
 
 /* VIRTIO_VIDEO_QUEUE_CLEAR */
 struct virtio_video_queue_clear {
 	struct virtio_video_ctrl_hdr hdr;
-	__le32 pin_type;
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
 	__u8 padding[4];
+};
+
+/* VIRTIO_VIDEO_T_GET_PARAMS */
+struct virtio_video_plane_format {
+	__le32 plane_size;
+	__le32 stride;
+};
+
+struct virtio_video_crop {
+	__le32 left;
+	__le32 top;
+	__le32 width;
+	__le32 height;
+};
+
+struct virtio_video_params {
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
+	__le32 fourcc; /* One of VIRTIO_VIDEO_FOURCC_* types */
+	__le32 frame_width;
+	__le32 frame_height;
+	__le32 min_buffers;
+	__le32 max_buffers;
+	struct virtio_video_crop crop;
+	__le32 frame_rate;
+	__le32 num_planes;
+	struct virtio_video_plane_format plane_formats[VIRTIO_VIDEO_MAX_PLANES];
+};
+
+struct virtio_video_get_params {
+	struct virtio_video_ctrl_hdr hdr;
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
+	__u8 paddings[4];
+};
+
+struct virtio_video_get_params_resp {
+	struct virtio_video_ctrl_hdr hdr;
+	struct virtio_video_params params;
 };
 
 /* VIRTIO_VIDEO_T_SET_PARAMS */
@@ -369,88 +314,23 @@ struct virtio_video_set_params {
 	struct virtio_video_params params;
 };
 
-/* VIRTIO_VIDEO_T_GET_PARAMS */
-struct virtio_video_get_params {
-	struct virtio_video_ctrl_hdr hdr;
-	__le32 pin_type; /* One of VIRTIO_VIDEO_PIN_* types */
-	__le32 scope; /* One of VIRTIO_VIDEO_SCOPE_* types */
+/*
+ * Events
+ */
+
+enum virtio_video_event_type {
+	VIRTIO_VIDEO_EVENT_T_UNDEFINED = 0,
+
+	/* For all devices */
+	VIRTIO_VIDEO_EVENT_T_RESOLUTION_CHANGED = 0x0100,
+
+	/* For decoder only */
+	VIRTIO_VIDEO_EVENT_T_DECODER_RESOLUTION_CHANGED = 0x0200,
 };
 
-struct virtio_video_resource_queue_resp {
-	struct virtio_video_ctrl_hdr hdr;
-	__le64 timestamp;
-	__le32 flags; /* One of VIRTIO_VIDEO_BUFFER_* flags */
-	__le32 size;  /* Encoded size */
+struct virtio_video_event {
+	__le32 event_type; /* One of VIRTIO_VIDEO_EVENT_T_* types */
+	__le32 stream_id;
 };
 
-struct virtio_video_get_params_resp {
-	struct virtio_video_ctrl_hdr hdr;
-	struct virtio_video_params params;
-};
-
-/* VIRTIO_VIDEO_T_SET_CONTROL */
-struct virtio_video_set_control {
-	struct virtio_video_ctrl_hdr hdr;
-	__le64 val;
-	__le32 type;  /* One of VIRTO_VIDEO_CONTROL_* types */
-	__u8 padding[4];
-};
-
-enum virtio_video_pix_format_type {
-	VIRTIO_VIDEO_PIX_FMT_UNKNOWN = 0,
-
-	VIRTIO_VIDEO_PIX_FMT_H264 = 0x100,
-	VIRTIO_VIDEO_PIX_FMT_NV12,
-	VIRTIO_VIDEO_PIX_FMT_NV21,
-	VIRTIO_VIDEO_PIX_FMT_I420,
-	VIRTIO_VIDEO_PIX_FMT_I422,
-	VIRTIO_VIDEO_PIX_FMT_XBGR,
-	VIRTIO_VIDEO_PIX_FMT_H265,
-	VIRTIO_VIDEO_PIX_FMT_MPEG4,
-	VIRTIO_VIDEO_PIX_FMT_MPEG2,
-};
-
-enum virtio_video_profile_type {
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_UNDEFINED = 0,
-
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_BASELINE	= 0x100,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_BASELINE,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_MAIN,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_EXTENDED,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_HIGH,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_HIGH_10,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_HIGH_422,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_HIGH_444_PREDICTIVE,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_HIGH_10_INTRA,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_HIGH_422_INTRA,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_HIGH_444_INTRA,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_CAVLC_444_INTRA,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_SCALABLE_BASELINE,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_SCALABLE_HIGH,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_SCALABLE_HIGH_INTRA,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_STEREO_HIGH,
-	VIRTIO_MPEG_VIDEO_H264_PROFILE_MULTIVIEW_HIGH,
-};
-
-enum virtio_video_level_type {
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_UNDEFINED = 0,
-
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_1_0 = 0x100,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_1B,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_1_1,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_1_2,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_1_3,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_2_0,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_2_1,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_2_2,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_3_0,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_3_1,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_3_2,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_4_0,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_4_1,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_4_2,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_5_0,
-	VIRTIO_MPEG_VIDEO_H264_LEVEL_5_1,
-};
-
-#endif /* _UAPI_VIRTIO_VIDEO_H */
+#endif /* _UAPI_LINUX_VIRTIO_VIDEO_H */
