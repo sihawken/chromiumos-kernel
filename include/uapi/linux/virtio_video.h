@@ -127,6 +127,7 @@ enum virtio_video_ctrl_type {
 	VIRTIO_VIDEO_T_STREAM_DRAIN,
 	VIRTIO_VIDEO_T_RESOURCE_CREATE,
 	VIRTIO_VIDEO_T_RESOURCE_DESTROY,
+	VIRTIO_VIDEO_T_RESOURCE_IMPORT,
 	VIRTIO_VIDEO_T_RESOURCE_QUEUE,
 	VIRTIO_VIDEO_T_QUEUE_CLEAR,
 	VIRTIO_VIDEO_T_SET_PARAMS,
@@ -192,6 +193,7 @@ struct virtio_video_get_capability_resp {
 /* VIRTIO_VIDEO_T_STREAM_CREATE */
 enum virtio_video_mem_type {
 	VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES,
+	VIRTIO_VIDEO_MEM_TYPE_IMPORT_BUFFERS,
 };
 
 struct virtio_video_stream_create {
@@ -234,10 +236,26 @@ struct virtio_video_resource_destroy {
 	__u8 padding[4];
 };
 
-/* VIRTIO_VIDEO_T_RESOURCE_QUEUE */
-#define VIRTIO_VIDEO_MAX_PLANES                                                \
-	8 /* Maximum number of planes associated with a resource. */
+/* VIRTIO_VIDEO_T_RESOURCE_IMPORT */
+struct virtio_video_resource_plane_info {
+	__le32 handle;
+	__le32 offset;
+	__le32 length;
+};
 
+/* Maximum number of planes associated with a resource. */
+#define VIRTIO_VIDEO_MAX_PLANES 8
+
+struct virtio_video_resource_import {
+	struct virtio_video_ctrl_hdr hdr;
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
+	__le32 resource_id;
+	__le32 num_planes;
+	__u8 padding[4];
+	struct virtio_video_resource_plane_info plane_info[VIRTIO_VIDEO_MAX_PLANES];
+};
+
+/* VIRTIO_VIDEO_T_RESOURCE_QUEUE */
 struct virtio_video_resource_queue {
 	struct virtio_video_ctrl_hdr hdr;
 	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
