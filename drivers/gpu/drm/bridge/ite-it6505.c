@@ -1055,7 +1055,6 @@ static enum drm_connector_status it6505_detect(struct drm_connector *connector,
 	if (!it6505->powered)
 		goto it6505_no_powered;
 
-	it6505_aux_on(it6505);
 	dpcd600 = dptx_dpcdrd(it6505, DP_SET_POWER);
 	dpcd_debug_print(it6505, DP_SET_POWER, "");
 
@@ -1116,7 +1115,6 @@ static void it6505_extcon_work(struct work_struct *work)
 		it6505_poweron(it6505);
 		if (!dptx_getsinkhpd(it6505))
 			it6505_lane_off(it6505);
-		it6505_aux_on(it6505);
 	} else {
 		if (it6505->en_pwronoff) {
 			DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
