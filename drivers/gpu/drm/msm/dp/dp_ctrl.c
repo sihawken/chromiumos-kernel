@@ -1129,8 +1129,8 @@ static int dp_ctrl_setup_main_link(struct dp_ctrl_private *ctrl, bool train)
 	dp_catalog_ctrl_mainlink_ctrl(ctrl->catalog, true);
 
 	ret = dp_link_psm_config(ctrl->link, &ctrl->panel->link_info, false);
-	if (ret)
-		return ret;
+	//if (ret)
+	//	return ret;
 
 	if (ctrl->link->sink_request & DP_TEST_LINK_PHY_TEST_PATTERN)
 		return ret;
