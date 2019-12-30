@@ -22,6 +22,30 @@
       "revId": "07e2f49641cf18d814c74f2842d970cd77d4ec96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00d30f99_746f859a",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2019-12-30T21:00:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292e5bad_aad71001",
+      "range": {
+        "startLine": 366,
+        "startChar": 1,
+        "endLine": 366,
+        "endChar": 20
+      },
+      "revId": "07e2f49641cf18d814c74f2842d970cd77d4ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
