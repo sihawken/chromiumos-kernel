@@ -1025,6 +1025,11 @@ static void handle_hpd_irq(void *param)
 	struct drm_device *dev = connector->dev;
 	enum dc_connection_type new_connection_type = dc_connection_none;
 
+	/* Some monitors/dongles need around 200ms to be ready for communication
+	 * after those devices drive HPD signal high.
+	 */
+	msleep(300);
+
 	/* In case of failure or MST no need to update connector status or notify the OS
 	 * since (for MST case) MST does this in it's own context.
 	 */
