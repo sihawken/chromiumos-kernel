@@ -288,6 +288,14 @@ void mtk_dip_pipe_try_fmt(struct mtk_dip_pipe *pipe,
 
 		stride = mtk_dip_pipe_get_stride(pipe, &fmt->fmt.pix_mp,
 						 dfmt, i, node->desc->name);
+
+		/* For reprocessing pipeline, mdp output 64-bytes aligned
+		   NV12 data format as dip input. Dip driver try to handle
+		   specific alignment to avoid unexpected result. */
+		if (node->desc->id == MTK_DIP_VIDEO_NODE_ID_RAW_OUT &&
+			dfmt->format == V4L2_PIX_FMT_NV12M)
+			stride = ALIGN(stride, 64);
+
 		if (dfmt->pass_1_align)
 			sizeimage = stride * fmt->fmt.pix_mp.height;
 		else
