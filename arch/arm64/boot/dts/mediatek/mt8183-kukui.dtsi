@@ -445,6 +445,10 @@
 	no-sd;
 	assigned-clocks = <&topckgen CLK_TOP_MUX_MSDC30_1>;
 	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL_D2>;
+
+	qca_wifi: qca_wifi {
+		compatible = "qcom,ath10k";
+	};
 };
 
 &mt6358_vdram2_reg {
