@@ -29,6 +29,8 @@
 #include <drm/drm_edid.h>
 #include <drm/drm_print.h>
 
+#include <sound/hdmi-codec.h>
+
 #define AUDIO_SELECT I2S
 #define AUDIO_TYPE LPCM
 #define AUDIO_SAMPLE_RATE AUD48K
@@ -1479,6 +1481,80 @@ static void it6505_set_audio(struct it6505 *it6505)
 	dptx_set_bits(it6505, 0xB8, 0x80, 0x80);
 	dptx_set_bits(it6505, 0xB8, 0x80, 0x00);
 	dptx_set_bits(it6505, 0xD3, 0x20, 0x00);
+}
+
+static int it6505_audio_set_hw_params(struct it6505 *it6505,
+				      struct hdmi_codec_params *params)
+{
+	unsigned int channel_count = params->cea.channels;
+	struct device *dev = &it6505->client->dev;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "setting %d Hz, %d bit, %d channels\n",
+			     params->sample_rate, params->sample_width,
+			     channel_count);
+
+	if (!it6505->bridge.encoder)
+		return -ENODEV;
+
+	switch (params->sample_rate) {
+	case 24000:
+		it6505->aud_fs = AUD24K;
+		break;
+	case 32000:
+		it6505->aud_fs = AUD32K;
+		break;
+	case 44100:
+		it6505->aud_fs = AUD44P1K;
+		break;
+	case 48000:
+		it6505->aud_fs = AUD48K;
+		break;
+	case 88200:
+		it6505->aud_fs = AUD88P2K;
+		break;
+	case 96000:
+		it6505->aud_fs = AUD96K;
+		break;
+	case 176400:
+		it6505->aud_fs = AUD176P4K;
+		break;
+	case 192000:
+		it6505->aud_fs = AUD192K;
+		break;
+	default:
+		DRM_DEV_DEBUG_DRIVER(dev, "sample rate: %d Hz not support",
+				     params->sample_rate);
+		return -EINVAL;
+	}
+
+	switch (params->sample_width) {
+	case 16:
+		it6505->audwordlength = AUD16BIT;
+		break;
+	case 18:
+		it6505->audwordlength = AUD18BIT;
+		break;
+	case 20:
+		it6505->audwordlength = AUD20BIT;
+		break;
+	case 24:
+	case 32:
+		it6505->audwordlength = AUD24BIT;
+		break;
+	default:
+		DRM_DEV_DEBUG_DRIVER(dev, "wordlength: %d bit not support",
+				     params->sample_width);
+		return -EINVAL;
+	}
+
+	if (channel_count == 0 || channel_count % 2) {
+		DRM_DEV_DEBUG_DRIVER(dev, "channel number: %d not support",
+				     channel_count);
+		return -EINVAL;
+	}
+	it6505->aud_ch = channel_count;
+
+	return 0;
 }
 
 static void it6505_delayed_audio(struct work_struct *work)
