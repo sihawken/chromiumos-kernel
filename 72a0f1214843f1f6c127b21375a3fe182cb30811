@@ -16,6 +16,24 @@
       "revId": "72a0f1214843f1f6c127b21375a3fe182cb30811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf00988_9c65b25c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-06T09:28:20Z",
+      "side": 1,
+      "message": "Sorry for the delay. You\u0027re right - this should be fixed in the next version.",
+      "parentUuid": "59555e36_b434af55",
+      "revId": "72a0f1214843f1f6c127b21375a3fe182cb30811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
