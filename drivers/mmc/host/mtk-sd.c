@@ -212,6 +212,8 @@
 #define MSDC_PATCH_BIT_SPCPUSH    (0x1 << 29)	/* RW */
 #define MSDC_PATCH_BIT_DECRCTMO   (0x1 << 30)	/* RW */
 
+#define MSDC_PATCH_BIT1_CMDTA     (0x7 << 3)    /*RW*/
+#define MSDC_PATCH_BIT1_WRTA      (0x7 << 0)    /*RW*/
 #define MSDC_PAD_TUNE_DATWRDLY    (0x1f <<  0)	/* RW */
 #define MSDC_PAD_TUNE_DATRRDLY    (0x1f <<  8)	/* RW */
 #define MSDC_PAD_TUNE_CMDRDLY     (0x1f << 16)  /* RW */
@@ -227,6 +229,16 @@
 #define EMMC50_CFG_PADCMD_LATCHCK (0x1 << 0)   /* RW */
 #define EMMC50_CFG_CRCSTS_EDGE    (0x1 << 3)   /* RW */
 #define EMMC50_CFG_CFCSTS_SEL     (0x1 << 4)   /* RW */
+
+
+/*MT8173 E2 top register 0x10000404 */
+#define MSDC1_DAT0_DELAY (0x1f << 10)
+#define MSDC1_DAT1_DELAY (0x1f << 15)
+#define MSDC1_DAT2_DELAY (0x1f << 20)
+#define MSDC1_DAT3_DELAY (0x1f << 25)
+
+/* MT8173 E2 top regiter 0x10000408 */
+#define MSDC1_CMD_DELAY (0x1f << 25)
 
 #define REQ_CMD_EIO  (0x1 << 0)
 #define REQ_CMD_TMO  (0x1 << 1)
@@ -320,6 +332,7 @@ struct msdc_host {
 	int error;
 
 	void __iomem *base;		/* host base address */
+	void __iomem *top_base;         /*top base address*/
 
 	struct msdc_dma dma;	/* dma channel */
 	u64 dma_mask;
@@ -342,9 +355,11 @@ struct msdc_host {
 	bool clock_on;
 	unsigned char timing;
 	bool vqmmc_enabled;
+	u32 host_id;
 	u32 hs400_ds_delay;
 	u32 hs200_cmd_int_delay;	/* cmd internal delay for HS200/SDR104 */
 	u32 hs400_cmd_int_delay;	/* cmd internal delay for HS400 */
+	u32 hs200_cmd_resp_sel;
 	bool hs400_cmd_resp_sel_rising;	/* cmd response sample selection for HS400 */
 	u32 sdr104_clk_delay;
 	bool hs400_mode;	/* current eMMC will run at hs400 mode */
@@ -1274,6 +1289,16 @@ static void msdc_init_hw(struct msdc_host *host)
 
 	host->def_tune_para.iocon = readl(host->base + MSDC_IOCON);
 	host->def_tune_para.pad_tune = readl(host->base + MSDC_PAD_TUNE);
+
+	if(host->host_id == 1) {
+		/*SD use data tune*/
+		sdr_set_bits(host->top_base, BIT(31));/*SD select data tune*/
+		sdr_set_field(host->top_base +8, MSDC1_CMD_DELAY, 0);
+		sdr_set_field(host->top_base +4, MSDC1_DAT0_DELAY, 0);
+		sdr_set_field(host->top_base +4, MSDC1_DAT1_DELAY, 0);
+		sdr_set_field(host->top_base +4, MSDC1_DAT2_DELAY, 0);
+		sdr_set_field(host->top_base +4, MSDC1_DAT3_DELAY, 0);
+	}
 	dev_dbg(host->dev, "init hardware done!");
 }
 
@@ -1387,7 +1412,6 @@ static struct msdc_delay_phase get_best_delay(struct msdc_host *host, u32 delay)
 		delay_phase.final_phase = final_phase;
 		return delay_phase;
 	}
-
 	while (start < PAD_DELAY_MAX) {
 		len = get_delay_len(delay, start);
 		if (len_final < len) {
@@ -1411,6 +1435,66 @@ static struct msdc_delay_phase get_best_delay(struct msdc_host *host, u32 delay)
 	delay_phase.start = start_final;
 	delay_phase.final_phase = final_phase;
 	return delay_phase;
+}
+
+static int msdc_send_tuning(struct mmc_host *host, u32 opcode, int *cmd_error)
+{
+	struct mmc_request mrq = {NULL};
+	struct mmc_command cmd = {0};
+	struct mmc_data data = {0};
+	struct scatterlist sg;
+
+	struct mmc_ios *ios = &host->ios;
+	int size, err = 0;
+
+	u8 *data_buf;
+
+	if(ios->bus_width == MMC_BUS_WIDTH_8)
+		size = 128;
+	else if(ios->bus_width == MMC_BUS_WIDTH_4)
+		size = 64;
+	else
+		return -EINVAL;
+
+	data_buf = kzalloc(size, GFP_KERNEL);
+	if(!data_buf)
+	     return -ENOMEM;
+
+        mrq.cmd = &cmd;
+        mrq.data = &data;
+
+	cmd.opcode = opcode;
+	cmd.flags = MMC_RSP_R1 | MMC_CMD_ADTC;
+
+
+	data.blksz = size;
+	data.blocks = 1;
+	data.flags = MMC_DATA_READ;
+
+	data.timeout_ns = 150 * NSEC_PER_MSEC;
+
+	data.sg = &sg;
+	data.sg_len = 1;
+	sg_init_one(&sg, data_buf, size);
+
+	mmc_wait_for_req(host, &mrq);
+
+	if(cmd_error)
+		*cmd_error = cmd.error;
+
+	if(cmd.error) {
+		err = cmd.error;
+		goto out;
+	}
+	if(data.error){
+		err = data.error;
+		goto out;
+	}
+
+out:
+    kfree(data_buf);
+    return err;
+
 }
 
 static int msdc_tune_response(struct mmc_host *mmc, u32 opcode)
@@ -1614,6 +1698,87 @@ skip_fall:
 	return final_delay == 0xff ? -EIO : 0;
 }
 
+static int sd_tune_response(struct mmc_host *mmc, u32 opcode)
+{
+	struct msdc_host *host = mmc_priv(mmc);
+	u32 cmd_delay = 0;
+	struct msdc_delay_phase final_cmd_delay = {0};
+	u8 final_delay;
+	u32 tune_reg = MSDC_PAD_TUNE;
+        int cmd_err;
+	int i, j;
+
+	if(mmc->ios.timing == MMC_TIMING_UHS_SDR104) {
+		/*set cmd ta to 4 */
+		sdr_set_field(host->base + MSDC_PATCH_BIT1, MSDC_PATCH_BIT1_CMDTA, 4);
+		sdr_set_field(host->base + tune_reg, MSDC_PAD_TUNE_CMDRDLY,
+			host->hs200_cmd_int_delay);
+		sdr_set_field(host->base + MSDC_IOCON, MSDC_IOCON_RSPL,
+			host->hs200_cmd_resp_sel);
+	}
+	for(i = 0; i < PAD_DELAY_MAX; i++) {
+		sdr_set_field(host->top_base +8, MSDC1_CMD_DELAY, i);
+		for(j = 0; j < 3; j++) {
+			msdc_send_tuning(mmc, opcode, &cmd_err);
+			if(!cmd_err) {
+			    cmd_delay |= (1 << i);
+			} else {
+			    cmd_delay &= ~(1 << i);
+			    break;
+			}
+		}
+	}
+	final_cmd_delay = get_best_delay(host, cmd_delay);
+        final_delay = final_cmd_delay.final_phase;
+	sdr_set_field(host->top_base + 8, MSDC1_CMD_DELAY, final_delay);
+
+	dev_err(host->dev, "Final cmd pad delay: 0x%x\n", final_delay);
+	return 0xff == final_delay? -EIO: 0;
+
+}
+
+static int sd_tune_data(struct mmc_host *mmc, u32 opcode)
+{
+    struct msdc_host *host = mmc_priv(mmc);
+    u32 data_delay = 0;
+    struct msdc_delay_phase final_data_delay = {0,};
+    u8 final_delay;
+    u32 tune_reg = MSDC_PAD_TUNE;
+    int i, ret = 0;
+    u32 edge = host->hs200_cmd_resp_sel;
+
+    sdr_set_field(host->base + MSDC_PATCH_BIT, MSDC_INT_DAT_LATCH_CK_SEL, 1);
+    if(mmc->ios.timing == MMC_TIMING_UHS_SDR104) {
+			/*use same latch edge as response*/
+	sdr_set_field(host->base + MSDC_IOCON, MSDC_IOCON_DSPL, edge);
+	sdr_set_field(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL, edge);
+	sdr_set_field(host->base + MSDC_PATCH_BIT1, MSDC_PATCH_BIT1_WRTA, 4);
+	/*write internal delay is the same as cmd internal delay*/
+	sdr_set_field(host->base + tune_reg, MSDC_PAD_TUNE_DATWRDLY,
+		      host->hs200_cmd_int_delay);
+    }
+
+    for(i = 0; i < PAD_DELAY_MAX; i++) {
+			sdr_set_field(host->top_base + 4, MSDC1_DAT0_DELAY, i);
+			sdr_set_field(host->top_base + 4, MSDC1_DAT1_DELAY, i);
+			sdr_set_field(host->top_base + 4, MSDC1_DAT2_DELAY, i);
+			sdr_set_field(host->top_base + 4, MSDC1_DAT3_DELAY, i);
+	ret = msdc_send_tuning(mmc, opcode, NULL);
+	if(!ret)
+			data_delay |= (1 << i);
+    }
+
+    final_data_delay = get_best_delay(host, data_delay);
+    final_delay = final_data_delay.final_phase;
+    sdr_set_field(host->top_base + 4, MSDC1_DAT0_DELAY, final_delay);
+    sdr_set_field(host->top_base + 4, MSDC1_DAT1_DELAY, final_delay);
+    sdr_set_field(host->top_base + 4, MSDC1_DAT2_DELAY, final_delay);
+    sdr_set_field(host->top_base + 4, MSDC1_DAT3_DELAY, final_delay);
+
+    dev_err(host->dev, "edge: %d, data pad delay: 0x%x\n", edge, data_delay);
+    return 0xff == final_delay ? -EIO: 0;
+
+}
 static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 {
 	struct msdc_host *host = mmc_priv(mmc);
@@ -1621,14 +1786,21 @@ static int msdc_execute_tuning(struct mmc_host *mmc, u32 opcode)
 
 	if (host->hs400_mode)
 		ret = hs400_tune_response(mmc, opcode);
-	else
+	else if(host->host_id == 0)
 		ret = msdc_tune_response(mmc, opcode);
+	else
+		ret = sd_tune_response(mmc, opcode);
+
 	if (ret == -EIO) {
 		dev_err(host->dev, "Tune response fail!\n");
 		goto out;
 	}
 	if (host->hs400_mode == false) {
-		ret = msdc_tune_data(mmc, opcode);
+		if(host->host_id == 0)
+			ret = msdc_tune_data(mmc, opcode);
+		else
+			ret = sd_tune_data(mmc, opcode);
+
 		if (ret == -EIO)
 			dev_err(host->dev, "Tune data fail!\n");
 	}
@@ -1728,6 +1900,8 @@ static void msdc_of_property_parse(struct platform_device *pdev,
 	of_property_read_u32(pdev->dev.of_node, "mediatek,hs400-cmd-int-delay",
 			     &host->hs400_cmd_int_delay);
 
+	of_property_read_u32(pdev->dev.of_node, "mediatek,cmd-resp-sel",
+			&host->hs200_cmd_resp_sel);
 	host->hs400_cmd_resp_sel_rising =
 		of_property_read_bool(pdev->dev.of_node,
 				      "mediatek,hs400-cmd-resp-sel-rising");
@@ -1761,6 +1935,16 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	host->base = devm_ioremap_resource(&pdev->dev, res);
 	if (IS_ERR(host->base)) {
 		ret = PTR_ERR(host->base);
+		goto host_free;
+	}
+	host->top_base = of_iomap(pdev->dev.of_node, 1);
+	if(WARN_ON(!host->top_base)) {
+	     ret = -EINVAL;
+	     goto host_free;
+	}
+	if(of_property_read_u32(pdev->dev.of_node, "host_id", &host->host_id)) {
+		dev_err(&pdev->dev, "Please add host_id at DTS!.\n");
+		ret = -EINVAL;
 		goto host_free;
 	}
 

@@ -424,6 +424,7 @@
 	vqmmc-supply = <&mt6397_vio18_reg>;
 	assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>;
 	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL_D2>;
+	host_id = <0>;
 	non-removable;
 };
 
@@ -437,10 +438,13 @@
 	cap-sd-highspeed;
 	sd-uhs-sdr50;
 	sd-uhs-sdr104;
+	mediatek,hs200-cmd-int-delay = <4>;
+	mediatek,cmd-resp-sel = <0>; /*0:rising, 1:falling*/
 	cd-gpios = <&pio 1 GPIO_ACTIVE_HIGH>;
 	wp-gpios = <&pio 42 GPIO_ACTIVE_HIGH>;
 	vmmc-supply = <&mt6397_vmch_reg>;
 	vqmmc-supply = <&mt6397_vmc_reg>;
+	host_id = <1>;
 };
 
 &mmc3 {
