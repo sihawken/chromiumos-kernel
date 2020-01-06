@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "453cf06b_67fd0f14",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-06T13:31:47Z",
+      "side": 1,
+      "message": "Sorry I missed this before - the flush actually ends when the userspace dequeues the last buffer, not when the driver gives it back to vb2. The difference is important because the userspace dequeuing the last buffer is actually the time when the last_buffer_dequeued flag is set. If we allow the START command to be called before that, it would clear the flag before it is set and thus end up with the encoder stopped in the end.",
+      "revId": "1e3636bcafc823d9a9b41a58e136cbdbe6086e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
