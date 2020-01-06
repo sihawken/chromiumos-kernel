@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "33da90f6_8744accb",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-01-06T18:06:50Z",
+      "side": -1,
+      "message": "Looks we totally revert\ne2f540c05c32 (\"FROMLIST: loop: Better discard support for block devices\").\n\nThat is good.",
+      "parentUuid": "80c71a12_234fc114",
+      "revId": "2bbed2a31d4b7517fc6e78d3e2f2c1208bf7d6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b970e6bd_eb6ad135",
         "filename": "include/linux/cpufreq.h",
         "patchSetId": 2
