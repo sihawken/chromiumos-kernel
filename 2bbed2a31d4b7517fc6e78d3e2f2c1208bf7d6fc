@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffcbefcf_ad35d6ee",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-01-06T17:32:18Z",
+      "side": -1,
+      "message": "I did not see changes from here in\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/drivers/block/loop.c?id\u003dv4.19.92\u0026id2\u003dv4.19.91\n\nWhere are those changes from?",
+      "revId": "2bbed2a31d4b7517fc6e78d3e2f2c1208bf7d6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b970e6bd_eb6ad135",
+        "filename": "include/linux/cpufreq.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-01-06T17:32:18Z",
+      "side": -1,
+      "message": "This is from https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/include/linux/cpufreq.h?id\u003dv4.19.92\u0026id2\u003dv4.19.91 \nfor future reference.",
+      "revId": "2bbed2a31d4b7517fc6e78d3e2f2c1208bf7d6fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
