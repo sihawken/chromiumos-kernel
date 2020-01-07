@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53d36cdf_70c21ef8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-07T11:15:30Z",
+      "side": 0,
+      "message": "This move is voluntary (and necessary).\n\nWe need to include mtk_vcodec_enc.h in order to get the layout of mtk_video_enc_buf, and that structure relies on mtk_enc_params being defined, so it needs to be moved before it.\n\nAnd actually, it makes more sense to have a struct named mtk_enc_params defined in mtk_vcodec_enc.h.",
+      "revId": "4c1b743b671310aca4fa3659fe9409021a566ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
