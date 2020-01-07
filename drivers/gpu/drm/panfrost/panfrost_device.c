@@ -5,6 +5,7 @@
 #include <linux/clk.h>
 #include <linux/reset.h>
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 
 #include "panfrost_device.h"
@@ -41,6 +42,8 @@ static int panfrost_clk_init(struct panfrost_device *pfdev)
 {
 	int err;
 	unsigned long rate;
+	struct clk *extra;
+	//struct clk *extra2;
 
 	pfdev->clock = devm_clk_get(pfdev->dev, NULL);
 	if (IS_ERR(pfdev->clock)) {
@@ -55,7 +58,22 @@ static int panfrost_clk_init(struct panfrost_device *pfdev)
 	if (err)
 		return err;
 
-	pfdev->bus_clock = devm_clk_get_optional(pfdev->dev, "bus");
+	extra = devm_clk_get_optional(pfdev->dev, "clk_mux");
+	if (IS_ERR(extra)) {
+		dev_err(pfdev->dev, "get extra failed %ld\n",
+			PTR_ERR(extra));
+		return PTR_ERR(extra);
+	}
+	if (extra) {
+		rate = clk_get_rate(extra);
+		dev_info(pfdev->dev, "extra rate = %lu\n", rate);
+
+		err = clk_prepare_enable(extra);
+		if (err)
+			goto disable_clock;
+	}
+
+	pfdev->bus_clock = devm_clk_get_optional(pfdev->dev, "subsys_mfg_cg");
 	if (IS_ERR(pfdev->bus_clock)) {
 		dev_err(pfdev->dev, "get bus_clock failed %ld\n",
 			PTR_ERR(pfdev->bus_clock));
@@ -71,9 +89,14 @@ static int panfrost_clk_init(struct panfrost_device *pfdev)
 			goto disable_clock;
 	}
 
+	err = clk_set_parent(extra, pfdev->clock);
+
+	dev_info(pfdev->dev, "all up %d", err);
+
 	return 0;
 
 disable_clock:
+	dev_err(pfdev->dev, "error");
 	clk_disable_unprepare(pfdev->clock);
 
 	return err;
@@ -122,18 +145,21 @@ int panfrost_device_init(struct panfrost_device *pfdev)
 
 	spin_lock_init(&pfdev->as_lock);
 
+	dev_info(pfdev->dev, "clk init\n");
 	err = panfrost_clk_init(pfdev);
 	if (err) {
 		dev_err(pfdev->dev, "clk init failed %d\n", err);
 		return err;
 	}
 
+	dev_info(pfdev->dev, "reg init\n");
 	err = panfrost_regulator_init(pfdev);
 	if (err) {
 		dev_err(pfdev->dev, "regulator init failed %d\n", err);
 		goto err_out0;
 	}
 
+	dev_info(pfdev->dev, "reset init\n");
 	err = panfrost_reset_init(pfdev);
 	if (err) {
 		dev_err(pfdev->dev, "reset init failed %d\n", err);
@@ -148,18 +174,22 @@ int panfrost_device_init(struct panfrost_device *pfdev)
 		goto err_out2;
 	}
 
+	dev_info(pfdev->dev, "gpu init\n");
 	err = panfrost_gpu_init(pfdev);
 	if (err)
 		goto err_out2;
 
+	dev_info(pfdev->dev, "mmu init\n");
 	err = panfrost_mmu_init(pfdev);
 	if (err)
 		goto err_out3;
 
+	dev_info(pfdev->dev, "job init\n");
 	err = panfrost_job_init(pfdev);
 	if (err)
 		goto err_out4;
 
+	dev_info(pfdev->dev, "perfcnt init\n");
 	err = panfrost_perfcnt_init(pfdev);
 	if (err)
 		goto err_out5;
