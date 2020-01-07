@@ -16,6 +16,24 @@
       "revId": "1e3636bcafc823d9a9b41a58e136cbdbe6086e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80960cf_6af1383c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-07T11:07:42Z",
+      "side": 1,
+      "message": "I\u0027m the one who should apologize, sorry for missing that again.\n\nOn the bright side, this means we don\u0027t need to lock anything anymore since is_flushing is now only accessed through ioctls which are serialized thanks to video_ioctl2.\n\nI also noticed there was something fundamentally wrong in my attempt to use the same flush buffer for decoder and encoder - namely, that an upcast to the MTK driver buffer is necessary even when flushing. So I had to change how we are doing this - would you mind taking another look at the 3 CLs in the relation chain?",
+      "parentUuid": "453cf06b_67fd0f14",
+      "revId": "1e3636bcafc823d9a9b41a58e136cbdbe6086e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
