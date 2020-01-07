@@ -1080,9 +1080,9 @@
 	vcci-supply = <&mt6358_vproc12_reg>;
 };
 
-//&svs_gpu {
-//	vgpu-spply = <&mt6358_vgpu_reg>;
-//};
+&svs_gpu {
+	vgpu-spply = <&mt6358_vgpu_reg>;
+};
 
 &thermal_zones {
 	Tboard1 {

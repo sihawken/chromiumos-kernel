@@ -337,12 +337,10 @@ int panfrost_gpu_init(struct panfrost_device *pfdev)
 {
 	int err, irq;
 
-	dev_info(pfdev->dev, "soft reset");
 	err = panfrost_gpu_soft_reset(pfdev);
 	if (err)
 		return err;
 
-	dev_info(pfdev->dev, "init features");
 	panfrost_gpu_init_features(pfdev);
 
 	dma_set_mask_and_coherent(pfdev->dev,
@@ -359,9 +357,7 @@ int panfrost_gpu_init(struct panfrost_device *pfdev)
 		return err;
 	}
 
-	dev_info(pfdev->dev, "init quirks");
 	panfrost_gpu_init_quirks(pfdev);
-	dev_info(pfdev->dev, "power on");
 	panfrost_gpu_power_on(pfdev);
 
 	return 0;

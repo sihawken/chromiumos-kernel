@@ -849,11 +849,11 @@
 				operating-points-v2 = <&cci_opp>;
 			};
 
-//			svs_gpu: svs_gpu {
-//				compatible = "mediatek,mt8183-svs-gpu";
-//				power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_2D>;
-//				operating-points-v2 = <&gpu_opp_table>;
-//			};
+			svs_gpu: svs_gpu {
+				compatible = "mediatek,mt8183-svs-gpu";
+				power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_2D>;
+				operating-points-v2 = <&gpu_opp_table>;
+			};
 		};
 
 		thermal: thermal@1100b000 {
@@ -1423,10 +1423,7 @@
 				"clk_sub_parent",
 				"subsys_mfg_cg";
 
-			power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_CORE0
-				&scpsys MT8183_POWER_DOMAIN_MFG_CORE1
-				&scpsys MT8183_POWER_DOMAIN_MFG_2D
-				&scpsys MT8183_POWER_DOMAIN_MFG_ASYNC>;
+			power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_CORE0>;
 
 			#cooling-cells = <2>;
 			cooling-min-level = <0>;
