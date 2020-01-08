@@ -202,4 +202,6 @@ source "drivers/fpga/Kconfig"
 
 source "drivers/pkglist/Kconfig"
 
+source "drivers/mausb_host/Kconfig"
+
 endmenu
