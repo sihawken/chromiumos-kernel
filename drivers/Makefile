@@ -177,3 +177,6 @@ obj-$(CONFIG_NVMEM)		+= nvmem/
 obj-$(CONFIG_FPGA)		+= fpga/
 
 obj-$(CONFIG_PKGLIST)		+= pkglist/
+
+# MA-USB driver
+obj-$(CONFIG_HOST_MAUSB)        += mausb_host/
