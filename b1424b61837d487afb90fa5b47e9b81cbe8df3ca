@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b87461_fa854e31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-08T08:31:01Z",
+      "side": 1,
+      "message": "nit: Could we do the rename in a prerequisite patch to separate refactoring from functional changes?",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f5027a_230f0538",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-08T08:31:01Z",
+      "side": 1,
+      "message": "It\u0027s still possible to dequeue a buffer with the LAST flag in a resolution change sequence that could be triggered by one of the OUTPUT buffers pending before the flush was triggered. The resolution change has to complete and then flush continue.",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13aeae62_1e91a057",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-08T08:31:01Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t wrap strings.",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c78275_cbe29a8c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-08T08:31:01Z",
+      "side": 1,
+      "message": "If there is a flush ongoing, we may get the flush OUTPUT buffer here. I think we need to keep it there in the queue, so that when the worker is called next time, an empty CAPTURE buffer is returned to the userspace.\n(ref: https://hverkuil.home.xs4all.nl/codec-api/uapi/v4l/dev-encoder.html#drain)",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
