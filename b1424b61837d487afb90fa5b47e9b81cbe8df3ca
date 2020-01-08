@@ -67,6 +67,24 @@
       "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72501abc_5cd524b3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-08T09:31:16Z",
+      "side": 1,
+      "message": "Also we can\u0027t call v4l2_m2m_buf_done() on the empty buffer, because it\u0027s not a correct vb2_buffer.",
+      "parentUuid": "e1c78275_cbe29a8c",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
