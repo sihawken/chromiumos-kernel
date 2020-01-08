@@ -145,6 +145,8 @@ source "drivers/usb/misc/Kconfig"
 
 source "drivers/usb/atm/Kconfig"
 
+source "drivers/usb/mausb_host/Kconfig"
+
 endif # USB
 
 source "drivers/usb/phy/Kconfig"

@@ -6902,6 +6902,13 @@ W:	http://linuxtv.org
 S:	Maintained
 F:	drivers/media/radio/radio-maxiradio*
 
+MA USB HOST DRIVER
+M:	Vladimir Stankovic <vladimir.stankovic@displaylink.com>
+L:	mausb-host-devel@displaylink.com
+W:	https://www.displaylink.com/
+S:	Maintained
+F:	drivers/usb/mausb_host/*
+
 MCP4531 MICROCHIP DIGITAL POTENTIOMETER DRIVER
 M:	Peter Rosin <peda@axentia.se>
 L:	linux-iio@vger.kernel.org
