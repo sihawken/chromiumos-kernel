@@ -77,6 +77,37 @@ int msm_wait_fence(struct msm_fence_context *fctx, uint32_t fence,
 	return ret;
 }
 
+int msm_wait_iova(struct msm_fence_context *fctx,
+		struct drm_gem_object *obj, uint64_t offset,
+		uint64_t value, ktime_t *timeout) {
+	unsigned long remaining_jiffies = timeout_to_jiffies(timeout);
+	void *vaddr;
+	uint64_t *data;
+	int ret;
+
+	vaddr = msm_gem_get_vaddr(obj);
+	if (IS_ERR(vaddr))
+		return PTR_ERR(vaddr);
+	if (offset + sizeof(*data) > obj->size)
+		return -EINVAL;
+
+	data = vaddr + offset;
+
+	/* Assumes WC mapping */
+	ret = wait_event_interruptible_timeout(fctx->event,
+			(int32_t)(*data - value) >= 0,
+			remaining_jiffies);
+
+	msm_gem_put_vaddr(obj);
+
+	if (ret == 0)
+		ret = -ETIMEDOUT;
+	else if (ret > 0)
+		ret = 0;
+
+	return ret;
+}
+
 /* called from workqueue */
 void msm_update_fence(struct msm_fence_context *fctx, uint32_t fence)
 {

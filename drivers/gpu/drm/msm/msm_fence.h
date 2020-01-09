@@ -28,6 +28,10 @@ int msm_wait_fence(struct msm_fence_context *fctx, uint32_t fence,
 		ktime_t *timeout, bool interruptible);
 void msm_update_fence(struct msm_fence_context *fctx, uint32_t fence);
 
+int msm_wait_iova(struct msm_fence_context *fctx,
+		struct drm_gem_object *obj, uint64_t offset,
+		uint64_t value, ktime_t *timeout);
+
 struct dma_fence * msm_fence_alloc(struct msm_fence_context *fctx);
 
 #endif
