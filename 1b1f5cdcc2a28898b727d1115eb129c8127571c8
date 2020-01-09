@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a370c4c_bef57624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-09T02:16:08Z",
+      "side": 1,
+      "message": "yeah, mdelay(20) is almost always a bad idea...\n\nwhat locks are being held here? you\u0027re still waiting here up to 5 milliseconds, which is an eternity in some contexts.",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffc2bcc_439ceecf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-09T02:16:08Z",
+      "side": 1,
+      "message": "I see 5*100us \u003d 5ms.",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2429767_6c93141b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-09T02:16:08Z",
+      "side": 1,
+      "message": "That sounds really bad. Do you have a guarantee that a successful wake will always happen within 5-15ms? Or do you need some other deferral mechanism, to ensure we try again later?",
+      "range": {
+        "startLine": 20,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
