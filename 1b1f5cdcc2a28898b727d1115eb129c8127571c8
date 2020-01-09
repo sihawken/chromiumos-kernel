@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "866d7dae_e7f6bb5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-09T17:28:38Z",
+      "side": 1,
+      "message": "\u003e I have just checked that we do have interrupt to signal driver. But it\u0027s not used even by other realtek drivers, maybe it\u0027s not a recommended flow, or has some other issues. I can further check if there\u0027s any restrictions about the interrupt.\n\nYes, I\u0027d like to see better answers than just \"maybe.\"\n\n\u003e And I think it\u0027s not feasible to implement the interrupt now, which requires to switch the contexts and re-construct the current code structure, which is a alot of work to do.\n\nSure, that\u0027s not my current request. It\u0027s just that once a piece of code proves problematic, and the fix isn\u0027t really a full solution, it\u0027s best to consider next (medium-term, not short-term) steps.\n\nI\u0027ll probably file a follow-up bug after we resolve the current one.",
+      "parentUuid": "80e0d458_6c05f228",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ffc2bcc_439ceecf",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Hardware guys said that it will wake in 3ms always, but it\u0027s better to reserve more time in case they don\u0027t. So here the driver will retry 3 times.\n\nDeferral function sounds good, but when the device is not woken in 3ms, and then even failed 3 times, usually means it\u0027s broken and cannot be working anymore (At least I don\u0027t see it so far).",
       "parentUuid": "c2429767_6c93141b",
+      "range": {
+        "startLine": 20,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f080cd48_2b0d75ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-01-09T17:28:38Z",
+      "side": 1,
+      "message": "OK...and is there any way to recover at that point? Chip reset?",
+      "parentUuid": "dcea22d2_79eddec2",
       "range": {
         "startLine": 20,
         "startChar": 33,
