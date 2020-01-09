@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0db52fdb_053aed98",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T09:01:31Z",
+      "side": 1,
+      "message": "It\u0027s a really smart way of distinguishing between flush and resolution change. Could we have a 1-line comment explaining this?",
+      "range": {
+        "startLine": 679,
+        "startChar": 5,
+        "endLine": 679,
+        "endChar": 36
+      },
+      "revId": "bbe6c68c24c7b5a3ab4437eac9dafaf606160001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8415e132_41640d9a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-09T09:01:31Z",
+      "side": 1,
+      "message": "Is it okay to leave the flush buffer in the OUTPUT queue?",
+      "revId": "bbe6c68c24c7b5a3ab4437eac9dafaf606160001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
