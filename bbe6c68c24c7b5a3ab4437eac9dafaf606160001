@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6197cadb_e4d1efb6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-09T09:13:15Z",
+      "side": 1,
+      "message": "Let me extend the comment above.",
+      "parentUuid": "0db52fdb_053aed98",
+      "range": {
+        "startLine": 679,
+        "startChar": 5,
+        "endLine": 679,
+        "endChar": 36
+      },
+      "revId": "bbe6c68c24c7b5a3ab4437eac9dafaf606160001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8415e132_41640d9a",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "bbe6c68c24c7b5a3ab4437eac9dafaf606160001",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d253a9_1d24029c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-09T09:13:15Z",
+      "side": 1,
+      "message": "It\u0027s definitely not. Nice catch once again.",
+      "parentUuid": "8415e132_41640d9a",
+      "revId": "bbe6c68c24c7b5a3ab4437eac9dafaf606160001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
