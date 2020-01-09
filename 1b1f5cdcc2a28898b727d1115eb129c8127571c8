@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "80e0d458_6c05f228",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2020-01-09T05:13:10Z",
+      "side": 1,
+      "message": "I have just checked that we do have interrupt to signal driver. But it\u0027s not used even by other realtek drivers, maybe it\u0027s not a recommended flow, or has some other issues. I can further check if there\u0027s any restrictions about the interrupt.\n\nAnd I think it\u0027s not feasible to implement the interrupt now, which requires to switch the contexts and re-construct the current code structure, which is a alot of work to do.",
+      "parentUuid": "b404e4eb_63f52a19",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ffc2bcc_439ceecf",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
