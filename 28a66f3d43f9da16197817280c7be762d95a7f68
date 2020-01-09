@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b45784da_9650e8a5",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2020-01-09T06:50:41Z",
+      "side": 1,
+      "message": "Are there going to be follow-up changes or CLs to use this I915_WAIT_BOOST? Right now it seems that this bitmask is defined but not actually used. This CL now essentially disables GPU boost in certain scenario (i.e. when waiting on fence, if I read the code correctly).",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 31
+      },
+      "revId": "28a66f3d43f9da16197817280c7be762d95a7f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
