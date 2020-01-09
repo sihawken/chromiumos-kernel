@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce0af0bc_af47d23a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2020-01-09T03:37:38Z",
+      "side": 1,
+      "message": "It holds rtwpci-\u003eirq_lock here, to protect the TX queue rtwpci-\u003etx_rings[queue]. Yes we could wait here up to 5 msecs, but usually the driver will success in 10 times, which is (10 * 100us \u003d 1ms). If we take the system process time into consideration, it takes like 2 ~ 3ms to leave the polling function.\n\nDo note that it\u0027s the worst case we observed, many times the driver just poll the state successfully in only one shot.",
+      "parentUuid": "2a370c4c_bef57624",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ffc2bcc_439ceecf",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "04881d7b_969e2bf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2020-01-09T03:37:38Z",
+      "side": 1,
+      "message": "There\u0027s a retry_cnt, for 3 times.\n\nSo it\u0027s 5 * 100us * 3 \u003d 15ms",
+      "parentUuid": "9ffc2bcc_439ceecf",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2429767_6c93141b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-09T02:16:08Z",
       "side": 1,
       "message": "That sounds really bad. Do you have a guarantee that a successful wake will always happen within 5-15ms? Or do you need some other deferral mechanism, to ensure we try again later?",
+      "range": {
+        "startLine": 20,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "1b1f5cdcc2a28898b727d1115eb129c8127571c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcea22d2_79eddec2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1355040
+      },
+      "writtenOn": "2020-01-09T03:37:38Z",
+      "side": 1,
+      "message": "Hardware guys said that it will wake in 3ms always, but it\u0027s better to reserve more time in case they don\u0027t. So here the driver will retry 3 times.\n\nDeferral function sounds good, but when the device is not woken in 3ms, and then even failed 3 times, usually means it\u0027s broken and cannot be working anymore (At least I don\u0027t see it so far).",
+      "parentUuid": "c2429767_6c93141b",
       "range": {
         "startLine": 20,
         "startChar": 33,
