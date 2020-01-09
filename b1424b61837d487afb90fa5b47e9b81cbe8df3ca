@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1197da66_ac32b642",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-09T07:17:06Z",
+      "side": 1,
+      "message": "Turns out renaming is not necessary as you were correct about the previous patch not being helpful.",
+      "parentUuid": "25b87461_fa854e31",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f5027a_230f0538",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "51636637_62f01b96",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-09T07:17:06Z",
+      "side": 1,
+      "message": "Ok, testing that the payload is 0 bytes should be enough to differentiate between a last buffer due to resolution change and a flush event.",
+      "parentUuid": "04f5027a_230f0538",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13aeae62_1e91a057",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2020-01-08T08:31:01Z",
       "side": 1,
       "message": "nit: Shouldn\u0027t wrap strings.",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "589d0a0f_d4e12fa9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-09T07:17:06Z",
+      "side": 1,
+      "message": "Sorry, not sure I see what the problem is?",
+      "parentUuid": "13aeae62_1e91a057",
       "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -85,6 +139,24 @@
       "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cf0713_7815634f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-09T07:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72501abc_5cd524b3",
+      "revId": "b1424b61837d487afb90fa5b47e9b81cbe8df3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

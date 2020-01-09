@@ -34,6 +34,24 @@
       "revId": "4c1b743b671310aca4fa3659fe9409021a566ad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253c0368_5aa023be",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-01-09T07:17:06Z",
+      "side": 0,
+      "message": "Turns out we don\u0027t need to move that code in the end.",
+      "parentUuid": "9dcfe0db_6fb0ad54",
+      "revId": "4c1b743b671310aca4fa3659fe9409021a566ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
