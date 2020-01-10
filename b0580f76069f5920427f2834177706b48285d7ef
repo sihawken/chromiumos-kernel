@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03c989d6_6d1858d0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-01-10T05:41:49Z",
+      "side": 1,
+      "message": "Would it make the code a bit safer if we replaced the open coded container_of with a static inline that throws a warning and returns NULL if the given buffer is the empty flush buf? Could be a follow up CL, though.",
+      "revId": "b0580f76069f5920427f2834177706b48285d7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
