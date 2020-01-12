@@ -30,7 +30,11 @@ static int mmc_prep_request(struct request_queue *q, struct request *req)
 {
 	struct mmc_queue *mq = q->queuedata;
 
+<<<<<<< HEAD   (7a4006 Merge "CHROMIUM: Merge 'v4.14.163' into chromeos-4.14" into )
 	if (!mq || mmc_card_removed(mq->card) || mmc_access_rpmb(mq))
+=======
+	if (mq && mmc_card_removed(mq->card))
+>>>>>>> BRANCH (6d0c33 Linux 4.14.164)
 		return BLKPREP_KILL;
 
 	req->rq_flags |= RQF_DONTPREP;
