@@ -357,7 +357,7 @@ void fixup_irqs(void)
 	 * So for now, retain mdelay(1) and check the IRR and then send those
 	 * interrupts to new targets as this cpu is already offlined...
 	 */
-	mdelay(1);
+	mdelay(2);
 
 	/*
 	 * We can walk the vector array of this cpu without holding

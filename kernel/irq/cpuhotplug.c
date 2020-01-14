@@ -64,7 +64,7 @@ static bool migrate_one_irq(struct irq_desc *desc)
 	 * nothing can be done here.
 	 */
 	if (!chip || !chip->irq_set_affinity) {
-		pr_debug("IRQ %u: Unable to migrate away\n", d->irq);
+		pr_err("IRQ %u: Unable to migrate away\n", d->irq);
 		return false;
 	}
 
@@ -130,7 +130,7 @@ static bool migrate_one_irq(struct irq_desc *desc)
 	 */
 	err = irq_do_set_affinity(d, affinity, false);
 	if (err) {
-		pr_warn_ratelimited("IRQ%u: set affinity failed(%d).\n",
+		pr_err("IRQ%u: set affinity failed(%d).\n",
 				    d->irq, err);
 		brokeaff = false;
 	}
@@ -165,7 +165,7 @@ void irq_migrate_all_off_this_cpu(void)
 		raw_spin_unlock(&desc->lock);
 
 		if (affinity_broken) {
-			pr_warn_ratelimited("IRQ %u: no longer affine to CPU%u\n",
+			pr_err("IRQ %u: no longer affine to CPU%u\n",
 					    irq, smp_processor_id());
 		}
 	}
