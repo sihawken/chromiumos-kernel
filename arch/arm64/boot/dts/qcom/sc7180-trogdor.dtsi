@@ -825,7 +825,7 @@ ap_spi_fp: &spi10 {
 
 	pinconf-rts-tx {
 		/* We'll drive RTS and TX, so no pull */
-		pins = "gpio39", "gpio40";
+		pins = "gpio39";
 		drive-strength = <2>;
 		bias-disable;
 	};
@@ -837,8 +837,14 @@ ap_spi_fp: &spi10 {
 		 * in tri-state (module powered off or not driving the
 		 * signal yet).
 		 */
-		pins = "gpio41";
+		pins = "gpio40";
 		bias-pull-up;
+	};
+
+	pinconf-tx {
+		pins = "gpio41";
+		drive-strength = <2>;
+		bias-disable;
 	};
 };
 
