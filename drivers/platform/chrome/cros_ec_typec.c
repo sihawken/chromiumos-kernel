@@ -1,0 +1,187 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright 2020 Google LLC
+ *
+ * This driver provides the ability to view and manage Type C ports through the
+ * Chrome OS EC.
+ */
+
+#include <linux/acpi.h>
+#include <linux/mfd/cros_ec.h>
+#include <linux/module.h>
+#include <linux/platform_device.h>
+#include <linux/platform_data/cros_ec_commands.h>
+#include <linux/platform_data/cros_ec_proto.h>
+#include <linux/usb/typec.h>
+
+#define DRV_NAME "cros-ec-typec"
+
+/* Platform-specific data for the Chrome OS EC Type C controller. */
+struct cros_typec_data {
+	struct device *dev;
+	struct cros_ec_device *ec;
+	int num_ports;
+	/* Array of ports, indexed by port number. */
+	struct typec_port *ports[EC_USB_PD_MAX_PORTS];
+};
+
+void cros_typec_parse_port_props(struct typec_capability *cap,
+				    const struct fwnode_handle *fwnode,
+				      struct device *dev)
+{
+	const char *buf;
+	int ret;
+
+	memset(cap, 0, sizeof(*cap));
+	ret = fwnode_property_read_string(fwnode, "power-role", &buf);
+	if (ret) {
+		dev_warn(dev, "power-role not found: %d\n", ret);
+	} else {
+		if (!strcmp(buf, "source"))
+			cap->type = TYPEC_PORT_SRC;
+		else if (!strcmp(buf, "sink"))
+			cap->type = TYPEC_PORT_SNK;
+		else if (!strcmp(buf, "dual"))
+			cap->type = TYPEC_PORT_DRP;
+		else
+			dev_warn(dev, "Unknown power-role: %s\n", buf);
+	}
+
+	ret = fwnode_property_read_string(fwnode, "data-role", &buf);
+	if (ret) {
+		dev_warn(dev, "data-role not found: %d\n", ret);
+	} else {
+		if (!strcmp(buf, "dfp"))
+			cap->data = TYPEC_PORT_UFP;
+		else if (!strcmp(buf, "ufp"))
+			cap->data = TYPEC_PORT_DFP;
+		else if (!strcmp(buf, "dual"))
+			cap->data = TYPEC_PORT_DRD;
+		else
+			dev_warn(dev, "Unknown data-role: %s\n", buf);
+	}
+
+	ret = fwnode_property_read_string(fwnode, "try-power-role", &buf);
+	if (ret) {
+		dev_warn(dev, "try-power-role not found: %d\n", ret);
+	} else {
+		if (!strcmp(buf, "source"))
+			cap->prefer_role = TYPEC_SOURCE;
+		else if (!strcmp(buf, "sink"))
+			cap->prefer_role = TYPEC_SINK;
+		else
+			dev_warn(dev, "Unknown try-power-role: %s\n", buf);
+	}
+}
+
+static int cros_typec_init_ports(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct acpi_device *adev, *child_adev;
+	struct typec_capability cap;
+	const struct fwnode_handle *fwnode;
+	struct cros_typec_data *typec;
+	int ret, i;
+	u32 port_num;
+
+	typec = platform_get_drvdata(pdev);
+	adev = ACPI_COMPANION(dev);
+	if (!adev) {
+		dev_err(dev, "No ACPI entry found.\n");
+		return -ENODEV;
+	}
+
+	/* FIXME: Try to write this in a way that is ACPI/DT agnostic. */
+	list_for_each_entry(child_adev, &adev->children, node) {
+		fwnode = &child_adev->fwnode;
+		if (fwnode_property_read_u32(fwnode, "port-number",
+					     &port_num)) {
+			dev_err(dev, "No port-number for port, skipping.\n");
+			continue;
+		}
+
+		dev_dbg(dev, "Registering port %d\n", port_num);
+		cros_typec_parse_port_props(&cap, fwnode, dev);
+		typec->ports[port_num] = typec_register_port(dev, &cap);
+		if (IS_ERR_OR_NULL(typec->ports[port_num])) {
+			dev_err(dev, "Failed to register port %d\n", port_num);
+			ret = PTR_ERR(typec->ports[port_num]);
+			goto unregister_ports;
+		}
+	}
+
+	return 0;
+
+unregister_ports:
+	for (i = 0; i < typec->num_ports; i++)
+		typec_unregister_port(typec->ports[i]);
+	return ret;
+}
+
+static int cros_typec_get_num_ports(struct cros_typec_data *typec)
+{
+	struct ec_response_usb_pd_ports resp;
+	int ret;
+
+	ret = cros_ec_send_cmd_msg(typec->ec, 0,
+				   /* FIXME: how to incorporate cmd_offset ?*/
+				   EC_CMD_USB_PD_PORTS, NULL,
+				   0, &resp, sizeof(resp));
+	if (ret < 0)
+		return ret;
+
+	typec->num_ports = resp.num_ports;
+
+	return 0;
+}
+
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id cros_typec_acpi_id[] = {
+	{ "GOOG0014", 0 },
+	{ /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(acpi, cros_typec_acpi_id);
+#endif
+
+static int cros_typec_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct cros_typec_data *typec;
+	int ret;
+
+	typec = devm_kzalloc(dev, sizeof(*typec), GFP_KERNEL);
+	if (!typec)
+		return -ENOMEM;
+	typec->dev = dev;
+	typec->ec = dev_get_drvdata(pdev->dev.parent);
+	platform_set_drvdata(pdev, typec);
+
+	ret = cros_typec_get_num_ports(typec);
+	if (ret < 0)
+		return ret;
+
+	if (typec->num_ports > EC_USB_PD_MAX_PORTS) {
+		dev_err(dev, "EC reported too many ports. got: %d, max: %d\n",
+			typec->num_ports, EC_USB_PD_MAX_PORTS);
+		return -EOVERFLOW;
+	}
+
+	ret = cros_typec_init_ports(pdev);
+	if (!ret)
+		return ret;
+
+	return 0;
+}
+
+static struct platform_driver cros_typec_driver = {
+	.driver	= {
+		.name	= DRV_NAME,
+		.acpi_match_table = ACPI_PTR(cros_typec_acpi_id),
+	},
+	.probe		= cros_typec_probe,
+};
+
+module_platform_driver(cros_typec_driver);
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Chrome OS EC Type C control");
