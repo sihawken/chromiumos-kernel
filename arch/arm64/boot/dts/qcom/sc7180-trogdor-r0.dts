@@ -241,3 +241,9 @@ pp1200_brij: &pp1200_l3c {};
 			  "",
 			  "";
 };
+
+&venus {
+	video-firmware {
+		iommus = <&apps_smmu 0x0c42 0x0>;
+	};
+};
