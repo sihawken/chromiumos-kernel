@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af4a134_11d2a766",
+        "filename": "drivers/hwmon/pmbus/max16601.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1385200
+      },
+      "writtenOn": "2020-01-17T02:16:12Z",
+      "side": 1,
+      "message": "Why is it not an inline function?",
+      "revId": "10f3c67f0cfc5e9784bef74d0df3c7605409b48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce194a6_e44d8746",
+        "filename": "drivers/hwmon/pmbus/max16601.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1385200
+      },
+      "writtenOn": "2020-01-17T02:16:12Z",
+      "side": 1,
+      "message": "Nitpick: seems to be able to be on same line.",
+      "revId": "10f3c67f0cfc5e9784bef74d0df3c7605409b48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
