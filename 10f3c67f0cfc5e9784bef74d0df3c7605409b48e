@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "48da6d46_e07b2dcd",
+        "filename": "drivers/hwmon/pmbus/max16601.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-01-17T16:56:31Z",
+      "side": 1,
+      "message": "This should be \"page \u003d\u003d 2\"",
+      "revId": "10f3c67f0cfc5e9784bef74d0df3c7605409b48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0af4a134_11d2a766",
         "filename": "drivers/hwmon/pmbus/max16601.c",
         "patchSetId": 9
@@ -13,6 +30,24 @@
       "writtenOn": "2020-01-17T02:16:12Z",
       "side": 1,
       "message": "Why is it not an inline function?",
+      "revId": "10f3c67f0cfc5e9784bef74d0df3c7605409b48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106d695b_8ef9c938",
+        "filename": "drivers/hwmon/pmbus/max16601.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-01-17T16:56:31Z",
+      "side": 1,
+      "message": "Personal preference, I guess, plus inline functions in source files are frowned upon in the Linux kernel. The real question is why I didn\u0027t use sign_extend32(), which exists for that very purpose and can be used for 16-bit types. I don\u0027t have an answer for _that_ question, and will change the code to use it.",
+      "parentUuid": "0af4a134_11d2a766",
       "revId": "10f3c67f0cfc5e9784bef74d0df3c7605409b48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -33,6 +68,24 @@
       "revId": "10f3c67f0cfc5e9784bef74d0df3c7605409b48e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "978c2fbb_66b703e6",
+        "filename": "drivers/hwmon/pmbus/max16601.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-01-17T16:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce194a6_e44d8746",
+      "revId": "10f3c67f0cfc5e9784bef74d0df3c7605409b48e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
