@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59b86441_9f069dff",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "A side note,\n\nthe reason this works - 3 function calls and only 1 error control - is because v4l2_ctrl_new_std() bails out immediately if passed `handler\u0027 has -\u003eerror set. So should the first v4l2_ctrl_new_std() fail the remaining two will do nothing.",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2f9924_b76187c2",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "Can mtk_jpeg_find_format() return NULL earlier?",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5ee352_bc99c5ff",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1653dc0_033c2412",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "Same here. Technically, mtk_jpeg_find_format() can return NULL. Are we OK?",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df67bdbf_902e72a1",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "Do we use this q-\u003efmt value anywhere or just override it later? Maybe this lacks some errors checks.",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e85d126_0ccf4605",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "Not sure if we use q-\u003efmt or just override it a bit later. Maybe this lacks some error checks.",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d053deb7_fce0b1fc",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "Note that `file-\u003eprivate_data\u0027 points to freed memory after this. We don\u0027t completely rollback \"the world\" here. Are we OK?",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f708941_3ad0cb73",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:10:31Z",
+      "side": 1,
+      "message": "A nitpick, of_node_put() can be moved upper, then we can remove one in the WARN_ON error branch.",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
