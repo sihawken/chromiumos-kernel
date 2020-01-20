@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97810e54_bb9d062d",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-20T08:22:27Z",
+      "side": 0,
+      "message": "A nitpick, include/linux/kernel.h defines ALIGN() macro.",
+      "revId": "24b3f9bd07380cd0bca9a70051d498b706f61e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
