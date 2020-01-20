@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2d42a3_25b898d4",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2254,
+      "author": {
+        "id": 1120544
+      },
+      "writtenOn": "2020-01-20T07:55:34Z",
+      "side": 1,
+      "message": "These two definitions should be inside the original \"else\" of the \u003e\u003d 4.20.0 block.",
+      "range": {
+        "startLine": 2250,
+        "startChar": 0,
+        "endLine": 2254,
+        "endChar": 43
+      },
+      "revId": "bf21933d14d37cb37ff51f079243a1aee9f14f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
