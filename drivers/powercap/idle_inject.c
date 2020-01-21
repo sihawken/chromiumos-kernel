@@ -284,7 +284,7 @@ static int idle_inject_should_run(unsigned int cpu)
  * Return: NULL if memory allocation fails, idle injection control device
  * pointer on success.
  */
-struct idle_inject_device *idle_inject_register(struct cpumask *cpumask)
+struct idle_inject_device *idle_inject_register(const struct cpumask *cpumask)
 {
 	struct idle_inject_device *ii_dev;
 	int cpu, cpu_rb;
@@ -354,3 +354,83 @@ static int __init idle_inject_init(void)
 	return smpboot_register_percpu_thread(&idle_inject_threads);
 }
 early_initcall(idle_inject_init);
+
+/* HACK */
+struct idle_inject_test {
+	int cpu;
+	struct idle_inject_device *iid;
+	unsigned int duration_ms;
+};
+
+static DEFINE_PER_CPU(struct idle_inject_test, idle_inject_test);
+
+static ssize_t idle_inject_test_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	struct cpu *cpu = container_of(dev, struct cpu, dev);
+	struct idle_inject_test *test = per_cpu_ptr(&idle_inject_test, cpu->dev.id);
+
+	return sprintf(buf, "%lu\n", test->iid ? test->duration_ms : 0);
+}
+
+static ssize_t idle_inject_test_store(struct device *dev,
+				     struct device_attribute *attr, const char *buf,
+				     size_t count)
+{
+	struct cpu *cpu = container_of(dev, struct cpu, dev);
+	struct idle_inject_test *test = per_cpu_ptr(&idle_inject_test, cpu->dev.id);
+	unsigned int duration;
+	int ret;
+
+	ret = kstrtou32(buf, 0, &duration);
+	if (ret)
+		return ret;
+
+	if (!duration) {
+		if (!test->iid)
+			return -ENODEV;
+		idle_inject_unregister(test->iid);
+		test->iid = NULL;
+		test->duration_ms = 0;
+
+		return count;
+	} else {
+		struct idle_inject_device *iid;
+
+		if (test->iid)
+			return -EBUSY;
+
+		iid = idle_inject_register(get_cpu_mask(cpu->dev.id));
+		if (!iid)
+			return -ENODEV;
+
+		idle_inject_set_duration(iid, duration, duration);
+
+		ret = idle_inject_start(iid);
+		if (ret)
+			goto err;
+
+		test->cpu = cpu->dev.id;
+		test->iid = iid;
+		test->duration_ms = duration;
+
+		return count;
+err:
+		idle_inject_unregister(iid);
+		return ret;
+	}
+}
+static DEVICE_ATTR_RW(idle_inject_test);
+
+static int __init idle_inject_test_init(void)
+{
+	int i;
+
+	for_each_possible_cpu(i) {
+		struct device *cpu = get_cpu_device(i);
+		if (cpu)
+			device_create_file(cpu, &dev_attr_idle_inject_test);
+	}
+	return 0;
+}
+subsys_initcall(idle_inject_test_init);
