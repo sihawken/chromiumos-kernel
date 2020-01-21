@@ -702,9 +702,16 @@ static int zr364xx_vidioc_querycap(struct file *file, void *priv,
 {
 	struct zr364xx_camera *cam = video_drvdata(file);
 
+<<<<<<< HEAD   (089924 LAKITU: merge-v4.19.96 from branch/tag: v4.19.96 into branch)
 	strscpy(cap->driver, DRIVER_DESC, sizeof(cap->driver));
 	strscpy(cap->card, cam->udev->product, sizeof(cap->card));
 	strscpy(cap->bus_info, dev_name(&cam->udev->dev),
+=======
+	strlcpy(cap->driver, DRIVER_DESC, sizeof(cap->driver));
+	if (cam->udev->product)
+		strlcpy(cap->card, cam->udev->product, sizeof(cap->card));
+	strlcpy(cap->bus_info, dev_name(&cam->udev->dev),
+>>>>>>> BRANCH (dc4ba5 Linux 4.19.97)
 		sizeof(cap->bus_info));
 	cap->device_caps = V4L2_CAP_VIDEO_CAPTURE |
 			    V4L2_CAP_READWRITE |
