@@ -754,6 +754,18 @@
 			clock-names = "gce";
 		};
 
+		dramc: dramc@1022a000 {
+			compatible = "mediatek,mt8183-dramc";
+			reg = <0 0x1022a000 0 0x2000>, /* DRAMC AO CHA */
+				<0 0x10232000 0 0x2000>, /* DRAMC AO CHB */
+				<0 0x1022c000 0 0x1000>, /* DRAMC NAO CHA */
+				<0 0x10234000 0 0x1000>, /* DRAMC NAO CHB */
+				<0 0x10228000 0 0x2000>, /* DDRPHY AO CHA */
+				<0 0x10230000 0 0x2000>, /* DDRPHY AO CHB */
+				<0 0x1022e000 0 0x1000>, /* DDRPHY NAO CHA */
+				<0 0x10236000 0 0x1000>; /* DDRPHY NAO CHB */
+		};
+
 		uart0: serial@11002000 {
 			compatible = "mediatek,mt8183-uart",
 				     "mediatek,mt6577-uart";

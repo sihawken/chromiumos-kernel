@@ -77,4 +77,10 @@ config MTK_FSOURCE
 	  Say m here if you want to include fsource support as a module. This
 	  will build a module called "mtk-fsource".
 
+config MTK_DRAMC
+	bool "MediaTek DRAMC Support"
+	default ARCH_MEDIATEK
+	help
+	  Say yes here to add support for the MediaTek DRAM control driver.
+
 endmenu
