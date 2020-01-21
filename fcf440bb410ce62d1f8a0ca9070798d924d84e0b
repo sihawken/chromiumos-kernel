@@ -135,6 +135,23 @@
       "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ea87fc_acdc25bc",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-01-21T07:21:22Z",
+      "side": 1,
+      "message": "Nit: code formatting + padding.",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
