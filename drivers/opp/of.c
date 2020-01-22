@@ -587,8 +587,10 @@ static struct dev_pm_opp *_opp_add_static_v2(struct opp_table *opp_table,
 
 	ret = _read_opp_key(new_opp, np, &rate_not_available);
 	if (ret) {
-		dev_err(dev, "%s: opp key field not found\n", __func__);
-		goto free_opp;
+		if (!opp_table->is_genpd) {
+			dev_err(dev, "%s: opp key field not found\n", __func__);
+			goto free_opp;
+		}
 	}
 
 	/* Check if the OPP supports hardware's hierarchy of versions or not */
@@ -630,7 +632,7 @@ static struct dev_pm_opp *_opp_add_static_v2(struct opp_table *opp_table,
 		if (opp_table->suspend_opp) {
 			/* Pick the OPP with higher rate as suspend OPP */
 			if (opp_compare_key(new_opp,
-					    opp_table->suspend_opp) > 1) {
+					    opp_table->suspend_opp) > 0) {
 				opp_table->suspend_opp->suspend = false;
 				new_opp->suspend = true;
 				opp_table->suspend_opp = new_opp;
