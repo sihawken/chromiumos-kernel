@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09051d18_556f13c3",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-01-22T18:37:21Z",
+      "side": 1,
+      "message": "This file\u0027s changes should be an upstream change, not chromium",
+      "revId": "6bf30c5ca06f64cd872a909d87f5fcb4d11fe6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
