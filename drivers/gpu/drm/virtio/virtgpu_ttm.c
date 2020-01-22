@@ -223,7 +223,8 @@ static int virtio_gpu_ttm_vram_unbind(struct ttm_tt *ttm)
 		virtio_gpu_get_vgdev(gtt->obj->tbo.bdev);
 	struct virtio_gpu_object *obj = gtt->obj;
 
-	virtio_gpu_cmd_resource_v2_unref(vgdev, obj->hw_res_handle, NULL);
+	virtio_gpu_cmd_unmap(vgdev, 0, obj->hw_res_handle, NULL);
+	virtio_gpu_cmd_unref_resource(vgdev, obj->hw_res_handle);
 	return 0;
 }
 
@@ -277,6 +278,7 @@ static struct ttm_tt *virtio_gpu_ttm_tt_create(struct ttm_buffer_object *bo,
 	struct virtio_gpu_device *vgdev;
 	struct virtio_gpu_object *obj;
 	struct virtio_gpu_ttm_tt *gtt;
+	uint32_t type;
 
 	vgdev = virtio_gpu_get_vgdev(bo->bdev);
 	obj = container_of(bo, struct virtio_gpu_object, tbo);
@@ -285,8 +287,9 @@ static struct ttm_tt *virtio_gpu_ttm_tt_create(struct ttm_buffer_object *bo,
 	if (gtt == NULL)
 		return NULL;
 	gtt->obj = obj;
+	type = (obj->v2_flags & VIRTGPU_RESOURCE_TYPE_MASK);
 
-	if (obj->guest_memory_type == VIRTIO_GPU_MEMORY_HOST_COHERENT) {
+	if (type == VIRTGPU_RESOURCE_TYPE_HOST) {
 		gtt->ttm.ttm.func = &virtio_gpu_vram_func;
 		if (ttm_tt_init(&gtt->ttm.ttm, bo, page_flags)) {
 			kfree(gtt);

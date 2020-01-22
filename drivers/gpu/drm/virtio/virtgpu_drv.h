@@ -59,8 +59,7 @@ struct virtio_gpu_object_params {
 	/* 3d */
 	bool virgl;
 	bool resource_v2;
-	enum virtio_gpu_memory_type guest_memory_type;
-	enum virtio_gpu_caching_type caching_type;
+	uint32_t v2_flags;
 	uint32_t target;
 	uint32_t bind;
 	uint32_t depth;
@@ -91,8 +90,7 @@ struct virtio_gpu_object {
 	struct ttm_buffer_object	tbo;
 	struct ttm_bo_kmap_obj		kmap;
 	bool created;
-	enum virtio_gpu_memory_type guest_memory_type;
-	enum virtio_gpu_caching_type caching_type;
+	uint32_t v2_flags;
 };
 #define gem_to_virtio_gpu_obj(gobj) \
 	container_of((gobj), struct virtio_gpu_object, gem_base)
@@ -189,9 +187,9 @@ struct virtio_gpu_drv_cap_cache {
 	atomic_t is_valid;
 };
 
-struct virtio_gpu_allocation_metadata_response {
+struct virtio_gpu_submit_v2_response {
 	bool callback_done;
-	struct virtio_gpu_resp_allocation_metadata info;
+	struct virtio_gpu_resp_submit_v2 info;
 	uint32_t response_data[];
 };
 
@@ -357,22 +355,29 @@ virtio_gpu_cmd_resource_create_3d(struct virtio_gpu_device *vgdev,
 				  struct virtio_gpu_fence *fence);
 void
 virtio_gpu_cmd_resource_create_v2(struct virtio_gpu_device *vgdev,
-			     uint32_t resource_id, uint32_t guest_memory_type,
-			     uint32_t caching_type, uint64_t size,
-			     uint64_t pci_addr, uint32_t nents,
-			     uint32_t args_size, void *data, uint32_t data_size,
-			     struct virtio_gpu_fence *fence);
-void
-virtio_gpu_cmd_resource_v2_unref(struct virtio_gpu_device *vgdev,
-			    uint32_t resource_id,
-			    struct virtio_gpu_fence *fence);
+				  uint32_t resource_id,
+			          uint32_t flags, uint64_t size,
+				  uint32_t nents, uint32_t args_size,
+				  void *data, uint32_t data_size,
+			          struct virtio_gpu_fence *fence);
 int
-virtio_gpu_cmd_allocation_metadata(struct virtio_gpu_device *vgdev,
-				   uint32_t request_id,
-				   uint32_t request_size,
-				   uint32_t response_size,
-				   void *request,
-				   struct virtio_gpu_fence *fence);
+virtio_gpu_cmd_submit_v2(struct virtio_gpu_device *vgdev,
+			 uint32_t request_id,
+			 uint32_t request_size,
+			 uint32_t response_size,
+			 void *request,
+			 struct virtio_gpu_fence *fence);
+void virtio_gpu_cmd_map(struct virtio_gpu_device *vgdev,
+			uint32_t ctx_id,
+			uint32_t resource_id,
+			uint64_t addr,
+			struct virtio_gpu_fence *fence);
+
+void virtio_gpu_cmd_unmap(struct virtio_gpu_device *vgdev,
+			  uint32_t ctx_id,
+			  uint32_t resource_id,
+			  struct virtio_gpu_fence *fence);
+
 void virtio_gpu_ctrl_ack(struct virtqueue *vq);
 void virtio_gpu_cursor_ack(struct virtqueue *vq);
 void virtio_gpu_fence_ack(struct virtqueue *vq);

@@ -25,6 +25,7 @@
 
 #include <linux/dma-buf.h>
 #include <drm/ttm/ttm_execbuf_util.h>
+#include <drm/virtgpu_drm.h>
 
 #include "virtgpu_drv.h"
 
@@ -81,20 +82,22 @@ static void virtio_gpu_init_ttm_placement(struct virtio_gpu_object *vgbo)
 {
 	u32 c = 1;
 	u32 ttm_caching_flags = 0;
+	u32 cache_type = (vgbo->v2_flags & VIRTGPU_RESOURCE_CACHE_MASK);
+	u32 type = (vgbo->v2_flags & VIRTGPU_RESOURCE_TYPE_MASK);
 
 	vgbo->placement.placement = &vgbo->placement_code;
 	vgbo->placement.busy_placement = &vgbo->placement_code;
 	vgbo->placement_code.fpfn = 0;
 	vgbo->placement_code.lpfn = 0;
 
-	switch (vgbo->caching_type) {
-	case VIRTIO_GPU_CACHED:
+	switch (cache_type) {
+	case VIRTGPU_RESOURCE_CACHE_CACHED:
 		ttm_caching_flags = TTM_PL_FLAG_CACHED;
 		break;
-	case VIRTIO_GPU_WRITE_COMBINE:
+	case VIRTGPU_RESOURCE_CACHE_WC:
 		ttm_caching_flags = TTM_PL_FLAG_WC;
 		break;
-	case VIRTIO_GPU_UNCACHED:
+	case VIRTGPU_RESOURCE_CACHE_UNCACHED:
 		ttm_caching_flags = TTM_PL_FLAG_UNCACHED;
 		break;
 	default:
@@ -102,17 +105,15 @@ static void virtio_gpu_init_ttm_placement(struct virtio_gpu_object *vgbo)
 	}
 
 
-	switch (vgbo->guest_memory_type) {
-	case VIRTIO_GPU_MEMORY_UNDEFINED:
-	case VIRTIO_GPU_MEMORY_TRANSFER:
-	case VIRTIO_GPU_MEMORY_SHARED_GUEST:
-		vgbo->placement_code.flags =
-			TTM_PL_MASK_CACHING | TTM_PL_FLAG_TT |
-			TTM_PL_FLAG_NO_EVICT;
-		break;
-	case VIRTIO_GPU_MEMORY_HOST_COHERENT:
+	switch (type) {
+	case VIRTGPU_RESOURCE_TYPE_HOST:
 		vgbo->placement_code.flags =
 			ttm_caching_flags | TTM_PL_FLAG_VRAM |
+			TTM_PL_FLAG_NO_EVICT;
+		break;
+	default:
+		vgbo->placement_code.flags =
+			TTM_PL_MASK_CACHING | TTM_PL_FLAG_TT |
 			TTM_PL_FLAG_NO_EVICT;
 		break;
 	}
@@ -152,8 +153,7 @@ int virtio_gpu_object_create(struct virtio_gpu_device *vgdev,
 	}
 	bo->dumb = params->dumb;
 	bo->resource_v2 = params->resource_v2;
-	bo->guest_memory_type = params->guest_memory_type;
-	bo->caching_type = params->caching_type;
+	bo->v2_flags = params->v2_flags;
 
 	if (params->virgl) {
 		virtio_gpu_cmd_resource_create_3d(vgdev, bo, params, fence);

@@ -47,8 +47,8 @@ extern "C" {
 #define DRM_VIRTGPU_WAIT     0x08
 #define DRM_VIRTGPU_GET_CAPS  0x09
 #define DRM_VIRTGPU_RESOURCE_CREATE_V2 0x0a
-#define DRM_VIRTGPU_ALLOCATION_METADATA_REQUEST  0x0b
-#define DRM_VIRTGPU_ALLOCATION_METADATA_RESPONSE 0x0c
+#define DRM_VIRTGPU_EXECBUFFER_V2_REQUEST  0x0b
+#define DRM_VIRTGPU_EXECBUFFER_V2_RESPONSE 0x0c
 
 #define VIRTGPU_EXECBUF_FENCE_FD_IN	0x01
 #define VIRTGPU_EXECBUF_FENCE_FD_OUT	0x02
@@ -74,19 +74,36 @@ struct drm_virtgpu_execbuffer {
 
 #define VIRTGPU_PARAM_3D_FEATURES 1 /* do we have 3D features in the hw */
 #define VIRTGPU_PARAM_CAPSET_QUERY_FIX 2 /* do we have the capset fix */
-#define VIRTGPU_PARAM_RESOURCE_V2 3
-#define VIRTGPU_PARAM_SHARED_GUEST 4
-#define VIRTGPU_PARAM_HOST_COHERENT 5
+#define VIRTGPU_PARAM_RESOURCE_V2 3 /* DRM_VIRTGPU_RESOURCE_CREATE_V2 */
+#define VIRTGPU_PARAM_EXECBUFFER_V2 4 /* DRM_VIRTGPU_EXECBUFFER_V2_{REQUEST, RESPONSE} */
+#define VIRTGPU_PARAM_HOST_VISIBLE 5  /* Dynamically allocated host memory shared with guest */
+#define VIRTGPU_PARAM_SHARED_GUEST 6  /* Guest system memory shared with host */
 
-#define VIRTGPU_MEMORY_UNDEFINED 0
-#define VIRTGPU_MEMORY_TRANSFER 1
-#define VIRTGPU_MEMORY_SHARED_GUEST 2
-#define VIRTGPU_MEMORY_HOST_COHERENT 3
+#define VIRTGPU_RESOURCE_TYPE_MASK       0x0000f
+#define VIRTGPU_RESOURCE_TYPE_DEFAULT_V1 0x00001
+#define VIRTGPU_RESOURCE_TYPE_DEFAULT_V2 0x00002
+#define VIRTGPU_RESOURCE_TYPE_HOST       0x00003
+#define VIRTGPU_RESOURCE_TYPE_GUEST      0x00004
+/*
+ * Error cases:
+ * HOST_VISIBLE_BIT without VIRTGPU_RESOURCE_TYPE_HOST
+ */
+#define VIRTGPU_RESOURCE_HOST_MASK            0x000f0
+#define VIRTGPU_RESOURCE_HOST_VISIBLE_BIT     0x00010
 
-#define VIRTGPU_UNDEFINED_CACHING 0
-#define VIRTGPU_CACHED 1
-#define VIRTGPU_WRITE_COMBINE 2
-#define VIRTGPU_UNCACHED 3
+#define VIRTGPU_RESOURCE_GUEST_MASK                  0x00f00
+#define VIRTGPU_RESOURCE_GUEST_SHARED_BIT            0x00100
+#define VIRTGPU_RESOURCE_GUEST_EMULATED_COHERENT_BIT 0x00200
+
+#define VIRTGPU_RESOURCE_CACHE_MASK      0x0f000
+#define VIRTGPU_RESOURCE_CACHE_CACHED    0x01000
+#define VIRTGPU_RESOURCE_CACHE_UNCACHED  0x02000
+#define VIRTGPU_RESOURCE_CACHE_WC        0x03000
+/*
+ * VIRTGPU_RESOURCE_EXPORTABLE_BIT - host resource *can* be exported as an fd.
+ */
+#define VIRTGPU_RESOURCE_EXPORT_MASK    0xf0000
+#define VIRTGPU_RESOURCE_EXPORTABLE_BIT 0x10000
 
 struct drm_virtgpu_getparam {
 	__u64 param;
@@ -163,24 +180,26 @@ struct drm_virtgpu_get_caps {
 };
 
 struct drm_virtgpu_resource_create_v2 {
-	__u32 resource_id;
-	__u32 guest_memory_type;
-	__u32 caching_type;
+	__u32 flags;
 	__u32 args_size;
-	__u32 gem_handle;
 	__u64 size;
+	__u32 bo_handle;
+	__u32 res_handle;
 	__u64 args; /* void */
 };
 
-struct drm_virtgpu_allocation_metadata_request {
+struct drm_virtgpu_execbuffer_v2_request {
 	__u32 request_id;
 	__u32 pad;
 	__u32 request_size;
 	__u32 response_size;
 	__u64 request; /* void */
+	__u64 bo_handles;
+	__u32 num_bo_handles;
+	__s32 fence_fd; /* in/out fence fd (see VIRTGPU_EXECBUF_FENCE_FD_IN/OUT) */
 };
 
-struct drm_virtgpu_allocation_metadata_response {
+struct drm_virtgpu_execbuffer_v2_response {
 	__u32 request_id;
 	__u32 pad;
 	__u32 response_size;
@@ -222,17 +241,17 @@ struct drm_virtgpu_allocation_metadata_response {
 	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_GET_CAPS, \
 	struct drm_virtgpu_get_caps)
 
-#define DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_V2 \
-	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_RESOURCE_CREATE_V2, \
-	struct drm_virtgpu_resource_create_v2)
+#define DRM_IOCTL_VIRTGPU_RESOURCE_CREATE_V2				\
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_RESOURCE_CREATE_V2,	\
+		struct drm_virtgpu_resource_create_v2)
 
-#define DRM_IOCTL_VIRTGPU_ALLOCATION_METADATA_REQUEST \
-	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_ALLOCATION_METADATA_REQUEST, \
-	struct drm_virtgpu_allocation_metadata_request)
+#define DRM_IOCTL_VIRTGPU_EXECBUFFER_V2_REQUEST			\
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_EXECBUFFER_V2_REQUEST,	\
+		 struct drm_virtgpu_execbuffer_v2_request)
 
-#define DRM_IOCTL_VIRTGPU_ALLOCATION_METADATA_RESPONSE \
-	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_ALLOCATION_METADATA_RESPONSE, \
-	struct drm_virtgpu_allocation_metadata_response)
+#define DRM_IOCTL_VIRTGPU_EXECBUFFER_V2_RESPONSE			\
+        DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_EXECBUFFER_V2_RESPONSE, \
+		 struct drm_virtgpu_execbuffer_v2_response)
 
 #if defined(__cplusplus)
 }

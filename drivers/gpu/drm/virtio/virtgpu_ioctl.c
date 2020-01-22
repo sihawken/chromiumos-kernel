@@ -265,7 +265,7 @@ static int virtio_gpu_getparam_ioctl(struct drm_device *dev, void *data,
 	case VIRTGPU_PARAM_SHARED_GUEST:
 		value = vgdev->has_shared_guest == true ? 1 : 0;
 		break;
-	case VIRTGPU_PARAM_HOST_COHERENT:
+	case VIRTGPU_PARAM_HOST_VISIBLE:
 		value = vgdev->has_host_coherent == true ? 1 : 0;
 		break;
 	default:
@@ -601,12 +601,12 @@ static int virtio_gpu_resource_create_v2_ioctl(struct drm_device *dev,
 	struct virtio_gpu_device *vgdev = dev->dev_private;
 	bool use_dma_api = !virtio_has_iommu_quirk(vgdev->vdev);
 	void __user *args = u64_to_user_ptr(rc_v2->args);
+	uint32_t type = rc_v2->flags & VIRTGPU_RESOURCE_TYPE_MASK;
 
 	ret = total_size = offset = 0;
 	params.size = rc_v2->size;
-	params.guest_memory_type = rc_v2->guest_memory_type;
+	params.v2_flags = rc_v2->flags;
 	params.resource_v2 = true;
-	params.caching_type = rc_v2->caching_type;
 
 	obj = virtio_gpu_alloc_object(dev, &params, NULL);
 	if (IS_ERR(obj))
@@ -618,7 +618,7 @@ static int virtio_gpu_resource_create_v2_ioctl(struct drm_device *dev,
 			goto err_free_obj;
         }
 
-	if (rc_v2->guest_memory_type == VIRTGPU_MEMORY_HOST_COHERENT) {
+	if (type == VIRTGPU_RESOURCE_TYPE_HOST) {
 		nents = 0;
 	} else if (use_dma_api) {
                 obj->mapped = dma_map_sg(vgdev->vdev->dev.parent,
@@ -639,7 +639,7 @@ static int virtio_gpu_resource_create_v2_ioctl(struct drm_device *dev,
 	}
 
 	ents = buf;
-	if (rc_v2->guest_memory_type == VIRTGPU_MEMORY_HOST_COHERENT) {
+	if (type == VIRTGPU_RESOURCE_TYPE_HOST) {
 		pci_addr = vgdev->caddr + obj->tbo.offset;
 	} else {
 		for_each_sg(obj->pages->sgl, sg, nents, si) {
@@ -671,10 +671,11 @@ static int virtio_gpu_resource_create_v2_ioctl(struct drm_device *dev,
 		goto err_fence_put;
 
 	virtio_gpu_cmd_resource_create_v2(vgdev, obj->hw_res_handle,
-				          rc_v2->guest_memory_type,
-				          rc_v2->caching_type, rc_v2->size,
-					  pci_addr, nents, rc_v2->args_size,
-					  buf, total_size, fence);
+				          rc_v2->flags, rc_v2->size,
+					  nents, rc_v2->args_size,
+					  buf, total_size, NULL);
+
+	virtio_gpu_cmd_map(vgdev, 0, obj->hw_res_handle, pci_addr, fence);
 
 	/*
 	 * No need to call virtio_gpu_object_reserve since the buffer is not
@@ -686,8 +687,8 @@ static int virtio_gpu_resource_create_v2_ioctl(struct drm_device *dev,
 	dma_fence_put(&fence->f);
 	drm_gem_object_put_unlocked(&obj->gem_base);
 
-	rc_v2->resource_id = obj->hw_res_handle;
-	rc_v2->gem_handle = handle;
+	rc_v2->res_handle = obj->hw_res_handle;
+	rc_v2->bo_handle = handle;
 	return 0;
 
 err_fence_put:
@@ -699,33 +700,33 @@ err_free_obj:
 	return ret;
 }
 
-static int virtio_gpu_allocation_metadata_request_ioctl(struct drm_device *dev,
-				void *data, struct drm_file *file)
+static int virtio_gpu_execbuffer_v2_request_ioctl(struct drm_device *dev,
+				                  void *data, struct drm_file *file)
 {
 	void *request;
 	uint32_t request_id = 0;
-	struct drm_virtgpu_allocation_metadata_request *amr = data;
+	struct drm_virtgpu_execbuffer_v2_request *ebr = data;
 	struct virtio_gpu_device *vgdev = dev->dev_private;
-	struct virtio_gpu_allocation_metadata_response *response;
-	void __user *params = u64_to_user_ptr(amr->request);
+	struct virtio_gpu_submit_v2_response *response;
+	void __user *params = u64_to_user_ptr(ebr->request);
 
-	if (!amr->request_size)
+	if (!ebr->request_size)
 		return -EINVAL;
 
-	request = kzalloc(amr->request_size, GFP_KERNEL);
+	request = kzalloc(ebr->request_size, GFP_KERNEL);
 	if (!request) {
 		return -ENOMEM;
 	}
 
 	if (copy_from_user(request, params,
-			   amr->request_size)) {
+			   ebr->request_size)) {
 		kfree(request);
 		return -EFAULT;
 	}
 
-	if (amr->response_size) {
-		response = kzalloc(sizeof(struct virtio_gpu_allocation_metadata_response) +
-			           amr->response_size, GFP_KERNEL);
+	if (ebr->response_size) {
+		response = kzalloc(sizeof(struct virtio_gpu_submit_v2_response) +
+			           ebr->response_size, GFP_KERNEL);
 		if (!response) {
 			kfree(request);
 			return -ENOMEM;
@@ -738,28 +739,28 @@ static int virtio_gpu_allocation_metadata_request_ioctl(struct drm_device *dev,
 				       GFP_NOWAIT);
 		spin_unlock(&vgdev->request_idr_lock);
 		idr_preload_end();
-		amr->request_id = request_id;
+		ebr->request_id = request_id;
 	}
 
-	virtio_gpu_cmd_allocation_metadata(vgdev, request_id,
-					   amr->request_size,
-					   amr->response_size,
-					   request,
-					   NULL);
+	virtio_gpu_cmd_submit_v2(vgdev, request_id,
+			         ebr->request_size,
+			         ebr->response_size,
+			         request,
+				 NULL);
 	return 0;
 }
 
-static int virtio_gpu_allocation_metadata_response_ioctl(struct drm_device *dev,
-					void *data, struct drm_file *file)
+static int virtio_gpu_execbuffer_v2_response_ioctl(struct drm_device *dev,
+					           void *data, struct drm_file *file)
 {
 	int ret = -EINVAL;
-	struct virtio_gpu_allocation_metadata_response *response;
+	struct virtio_gpu_submit_v2_response *response;
 	struct virtio_gpu_device *vgdev = dev->dev_private;
-	struct drm_virtgpu_allocation_metadata_response *rcr = data;
-	void __user *user_data = u64_to_user_ptr(rcr->response);
+	struct drm_virtgpu_execbuffer_v2_response *ebr = data;
+	void __user *user_data = u64_to_user_ptr(ebr->response);
 
 	spin_lock(&vgdev->request_idr_lock);
-	response = idr_find(&vgdev->request_idr, rcr->request_id);
+	response = idr_find(&vgdev->request_idr, ebr->request_id);
 	spin_unlock(&vgdev->request_idr_lock);
 
 	if (!response)
@@ -771,7 +772,7 @@ static int virtio_gpu_allocation_metadata_response_ioctl(struct drm_device *dev,
 		goto out_remove;
 
 	if (copy_to_user(user_data, &response->response_data,
-			 rcr->response_size)) {
+			 ebr->response_size)) {
 		ret = -EFAULT;
 		goto out_remove;
 	}
@@ -780,7 +781,7 @@ static int virtio_gpu_allocation_metadata_response_ioctl(struct drm_device *dev,
 
 out_remove:
 	spin_lock(&vgdev->request_idr_lock);
-	response = idr_remove(&vgdev->request_idr, rcr->request_id);
+	response = idr_remove(&vgdev->request_idr, ebr->request_id);
 	spin_unlock(&vgdev->request_idr_lock);
 	kfree(response);
 out:
@@ -824,12 +825,12 @@ struct drm_ioctl_desc virtio_gpu_ioctls[DRM_VIRTIO_NUM_IOCTLS] = {
 			  virtio_gpu_resource_create_v2_ioctl,
 			  DRM_AUTH | DRM_RENDER_ALLOW),
 
-	DRM_IOCTL_DEF_DRV(VIRTGPU_ALLOCATION_METADATA_REQUEST,
-			  virtio_gpu_allocation_metadata_request_ioctl,
+	DRM_IOCTL_DEF_DRV(VIRTGPU_EXECBUFFER_V2_REQUEST,
+			  virtio_gpu_execbuffer_v2_request_ioctl,
 			  DRM_AUTH | DRM_RENDER_ALLOW),
 
-	DRM_IOCTL_DEF_DRV(VIRTGPU_ALLOCATION_METADATA_RESPONSE,
-			  virtio_gpu_allocation_metadata_response_ioctl,
+	DRM_IOCTL_DEF_DRV(VIRTGPU_EXECBUFFER_V2_RESPONSE,
+			  virtio_gpu_execbuffer_v2_response_ioctl,
 			  DRM_AUTH | DRM_RENDER_ALLOW),
 
 };

@@ -42,20 +42,31 @@
 
 #define VIRTIO_GPU_F_VIRGL 0
 #define VIRTIO_GPU_F_EDID  1
+/*
+ * VIRTIO_GPU_CMD_RESOURCE_CREATE_2D_SHARED
+ * VIRTIO_GPU_CMD_RESOURCE_CREATE_V2 with GUEST_SHARED bit
+ */
+#define VIRTIO_GPU_F_RESOURCE_SHARED     2
 
 /*
- * VIRTIO_GPU_CMD_ALLOCATION_METADATA
  * VIRTIO_GPU_CMD_RESOURCE_CREATE_V2
+ * VIRTIO_GPU_CMD_RESOURCE_TRANSFER_V2
+ * VIRTIO_GPU_CMD_SET_SCANOUT_V2
+ *
  */
-#define VIRTIO_GPU_F_RESOURCE_V2         2
+#define VIRTIO_GPU_F_RESOURCE_V2         3
+
 /*
- * Ability to turn guest pages into host buffers.
+ * VIRTIO_GPU_CMD_SUBMIT_3D_V2,
+ * VIRTIO_GPU_RESP_OK_SUBMIT_3D_V2
  */
-#define VIRTIO_GPU_F_SHARED_GUEST        3
+#define VIRTIO_GPU_F_SUBMIT_CMD_V2       4
+
 /*
- * Can inject host pages into guest.
+ * VIRTIO_GPU_CMD_RESOURCE_MAP
+ * VIRTIO_GPU_CMD_RESOURCE_UMAP
  */
-#define VIRTIO_GPU_F_HOST_COHERENT       4
+#define VIRTIO_GPU_F_HOST_VISIBLE        5
 
 enum virtio_gpu_ctrl_type {
 	VIRTIO_GPU_UNDEFINED = 0,
@@ -83,8 +94,9 @@ enum virtio_gpu_ctrl_type {
 	VIRTIO_GPU_CMD_TRANSFER_FROM_HOST_3D,
 	VIRTIO_GPU_CMD_SUBMIT_3D,
 	VIRTIO_GPU_CMD_RESOURCE_CREATE_V2,
-	VIRTIO_GPU_CMD_RESOURCE_CREATE_V2_UNREF,
-	VIRTIO_GPU_CMD_ALLOCATION_METADATA,
+	VIRTIO_GPU_CMD_SUBMIT_3D_V2,
+	VIRTIO_GPU_CMD_RESOURCE_MAP,
+	VIRTIO_GPU_CMD_RESOURCE_UNMAP,
 
 	/* cursor commands */
 	VIRTIO_GPU_CMD_UPDATE_CURSOR = 0x0300,
@@ -97,7 +109,7 @@ enum virtio_gpu_ctrl_type {
 	VIRTIO_GPU_RESP_OK_CAPSET,
 	VIRTIO_GPU_RESP_OK_RESOURCE_PLANE_INFO,
 	VIRTIO_GPU_RESP_OK_EDID,
-	VIRTIO_GPU_RESP_OK_ALLOCATION_METADATA,
+	VIRTIO_GPU_RESP_OK_SUBMIT_3D_V2,
 
 	/* error responses */
 	VIRTIO_GPU_RESP_ERR_UNSPEC = 0x1200,
@@ -109,29 +121,31 @@ enum virtio_gpu_ctrl_type {
 	VIRTIO_GPU_RESP_ERR_INVALID_MEMORY_ID,
 };
 
-enum virtio_gpu_memory_type {
-	VIRTIO_GPU_MEMORY_UNDEFINED = 0,
+#define VIRTIO_GPU_RESOURCE_TYPE_MASK       0x0000f
+#define VIRTIO_GPU_RESOURCE_TYPE_DEFAULT_V1 0x00001
+#define VIRTIO_GPU_RESOURCE_TYPE_DEFAULT_V2 0x00002
+#define VIRTIO_GPU_RESOURCE_TYPE_HOST       0x00003
+#define VIRTIO_GPU_RESOURCE_TYPE_GUEST      0x00004
+/*
+ * Error cases:
+ * HOST_VISIBLE_BIT without VIRTIO_GPU_RESOURCE_TYPE_HOST
+ */
+#define VIRTIO_GPU_RESOURCE_HOST_MASK            0x000f0
+#define VIRTIO_GPU_RESOURCE_HOST_VISIBLE_BIT     0x00010
 
-	/*
-	 * Traditional virtio-gpu memory.
-	 * Has both host and guest side storage.
-	 *
-	 * VIRTIO_GPU_CMD_TRANSFER_* commands are used
-	 * to copy between guest and host storage.
-	 *
-	 * Created using VIRTIO_GPU_CMD_RESOURCE_CREATE_V2.
-	 */
-	VIRTIO_GPU_MEMORY_TRANSFER,
-	VIRTIO_GPU_MEMORY_SHARED_GUEST,
-	VIRTIO_GPU_MEMORY_HOST_COHERENT,
-};
+#define VIRTIO_GPU_RESOURCE_GUEST_MASK                  0x00f00
+#define VIRTIO_GPU_RESOURCE_GUEST_SHARED_BIT            0x00100
+#define VIRTIO_GPU_RESOURCE_GUEST_EMULATED_COHERENT_BIT 0x00200
 
-enum virtio_gpu_caching_type {
-	VIRTIO_GPU_UNDEFINED_CACHING = 0,
-	VIRTIO_GPU_CACHED,
-	VIRTIO_GPU_WRITE_COMBINE,
-	VIRTIO_GPU_UNCACHED,
-};
+#define VIRTIO_GPU_RESOURCE_CACHE_MASK      0x0f000
+#define VIRTIO_GPU_RESOURCE_CACHE_CACHED    0x01000
+#define VIRTIO_GPU_RESOURCE_CACHE_UNCACHED  0x02000
+#define VIRTIO_GPU_RESOURCE_CACHE_WC        0x03000
+/*
+ * VIRTIO_GPU_RESOURCE_EXPORTABLE_BIT - host resource *can* be exported as an fd.
+ */
+#define VIRTIO_GPU_RESOURCE_EXPORT_MASK    0xf0000
+#define VIRTIO_GPU_RESOURCE_EXPORTABLE_BIT 0x10000
 
 #define VIRTIO_GPU_FLAG_FENCE (1 << 0)
 
@@ -282,6 +296,35 @@ struct virtio_gpu_resource_create_3d {
 	__le32 padding;
 };
 
+/* VIRTIO_GPU_CMD_RESOURCE_CREATE_V2 */
+struct virtio_gpu_resource_create_v2 {
+	struct virtio_gpu_ctrl_hdr hdr;
+	__le32 resource_id;
+	__le32 flags;
+	__le64 size;
+	__le32 args_size;
+	__le32 nr_entries;
+	/*
+	 * args_size + sizeof(nr_entries * virtio_gpu_mem_entry) bytes
+	 * follow
+	 */
+};
+
+/* VIRTIO_GPU_CMD_RESOURCE_MAP */
+struct virtio_gpu_resource_map {
+	struct virtio_gpu_ctrl_hdr hdr;
+	__le32 resource_id;
+	__le32 padding;
+	__le64 addr;
+};
+
+/* VIRTIO_GPU_CMD_RESOURCE_UNMAP */
+struct virtio_gpu_resource_unmap {
+	struct virtio_gpu_ctrl_hdr hdr;
+	__le32 resource_id;
+	__le32 padding;
+};
+
 /* VIRTIO_GPU_CMD_CTX_CREATE */
 struct virtio_gpu_ctx_create {
 	struct virtio_gpu_ctrl_hdr hdr;
@@ -309,31 +352,8 @@ struct virtio_gpu_cmd_submit {
 	__le32 padding;
 };
 
-/* VIRTIO_GPU_CMD_RESOURCE_CREATE_V2 */
-struct virtio_gpu_resource_create_v2 {
-	struct virtio_gpu_ctrl_hdr hdr;
-	__le32 resource_id;
-	__le32 guest_memory_type;
-	__le32 caching_type;
-	__le32 pad;
-	__le64 size;
-	__le64 pci_addr;
-	__le32 args_size;
-	__le32 nr_entries;
-	/* ('nr_entries' * struct virtio_gpu_mem_entry) + 'args_size'
-	 * bytes follow here.
-	 */
-};
-
-/* VIRTIO_GPU_CMD_RESOURCE_CREATE_V2_UNREF */
-struct virtio_gpu_resource_v2_unref {
-	struct virtio_gpu_ctrl_hdr hdr;
-	__le32 resource_id;
-	__le32 padding;
-};
-
-/* VIRTIO_GPU_CMD_RESOURCE_CREATE_V2 */
-struct virtio_gpu_allocation_metadata {
+/* VIRTIO_GPU_CMD_SUBMIT_3D_V2 */
+struct virtio_gpu_submit_v2 {
 	struct virtio_gpu_ctrl_hdr hdr;
 	__le32 request_id;
 	__le32 pad;
@@ -342,8 +362,8 @@ struct virtio_gpu_allocation_metadata {
 	/* 'request_size' bytes go here */
 };
 
-/* VIRTIO_GPU_RESP_OK_ALLOCATION_METADATA */
-struct virtio_gpu_resp_allocation_metadata {
+/* VIRTIO_GPU_RESP_OK_SUBMIT_3D_V2 */
+struct virtio_gpu_resp_submit_v2 {
 	struct virtio_gpu_ctrl_hdr hdr;
 	__le32 request_id;
 	__le32 response_size;
