@@ -251,6 +251,25 @@
 
 		reset-gpios = <&pm6150l_gpio 3 GPIO_ACTIVE_HIGH>;
 
+		display-timings {
+			timing0: timing-0 {
+				/* originally
+				 * 268316160 Mhz,
+				 * but value below fits
+				 * better w/ downstream
+				 */
+				clock-frequency = <158695680>;
+				hactive = <1080>;
+				vactive = <2248>;
+				hfront-porch = <26>;
+				hback-porch = <36>;
+				hsync-len = <2>;
+				vfront-porch = <56>;
+				vback-porch = <4>;
+				vsync-len = <4>;
+			};
+		};
+
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
