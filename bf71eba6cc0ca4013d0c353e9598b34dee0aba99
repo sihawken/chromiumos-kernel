@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d37437a_265e3b5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-23T04:25:46Z",
+      "side": 1,
+      "message": "s/depandent/dependent/",
+      "range": {
+        "startLine": 12,
+        "startChar": 60,
+        "endLine": 12,
+        "endChar": 69
+      },
+      "revId": "bf71eba6cc0ca4013d0c353e9598b34dee0aba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e08f591_0f3f6e3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-23T04:25:46Z",
+      "side": 1,
+      "message": "Is this message about TEST on Gale from the\noriginal commit b232ebe?  I assume for this\nrevert in 4.14-gw repo would be tested on\nboard\u003dmistral.",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "bf71eba6cc0ca4013d0c353e9598b34dee0aba99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
