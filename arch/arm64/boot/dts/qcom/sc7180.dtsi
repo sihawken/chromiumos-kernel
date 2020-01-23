@@ -1549,7 +1549,7 @@
 
 			operating-points-v2 = <&gpu_opp_table>;
 
-			interconnects = <&gem_noc 35 &mc_virt 512>;
+//			interconnects = <&gem_noc 35 &mc_virt 512>;
 
 			qcom,gmu = <&gmu>;
 
