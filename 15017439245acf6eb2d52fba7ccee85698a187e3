@@ -163,6 +163,98 @@
     },
     {
       "key": {
+        "uuid": "ed9a350b_18cd1185",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "We should just use -1 or errno return codes instead of using our own enum.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425c8c1b_4f885612",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "We can probably get rid of \"TCSS\" from all the entries of this enum (I think since it\u0027s in a driver named extcon-tcss-cros-ec, it is reasonable to imply this is for the TCSS).",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 14
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69901943_6399616b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "Probably better to define this to be 0 explicitly, especially since we are going to be using it  to define a 2d array.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b80e277_4822f4e8",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "here and elsewhere: use ALT_MODE (it\u0027s shorter)",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 28
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bb520cf_6bcbf3d2",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 1
@@ -242,6 +334,76 @@
         "startChar": 0,
         "endLine": 130,
         "endChar": 2
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488d3d6a_a2040458",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "Sorry, this comment was made for tcss_requests (L124)",
+      "parentUuid": "b5cdf3bd_b3956539",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f947299_680dc37f",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "It looks like this a 2x2 matrix used, but I\u0027m trying to think if there\u0027s a more concise way to encode this way. How about the following:\n\n/*\n * Table to determine the PMC request code, given the current and next\n * TCSS mode.\n * This table can be thought of as a 2d array, with X axis denoting\n * current mode, and Y axis denoting next mode.\n * E.g If the current mode is USB, and next mode is Alternate Mode, then:\n *  req \u003d tcss_mode_req[PMC_IPC_TCSS_USB_MODE][PMC_IPC_TCSS_ALTERNATE_MODE];\n *\n * The possible TCSS modes are listed in @enum pmc_ipc_conn_mode.\n */\nstatic const uint8_t tcss_mode_req[][PMC_IPC_TCSS_TOTAL_MODES] \u003d {\n\t/* From Disconnect mode -\u003e USB mode */\n\t{ 0, TCSS_REQ_CONNECT, 0, 0, },\n\t/* From USB mode -\u003e Disconnect mode , Safe mode */\n\t{ TCSS_REQ_DISCONNECT, 0, TCSS_REQ_SAFE_MODE, TCSS_REQ_SAFE_MODE, },\n\t/* From Safe mode -\u003e Disconnect mode, Alt. mode */\n\t{ TCSS_REQ_DISCONNECT, 0, TCSS_REQ_ALT_MODE, 0, },\n\t/* From Alt. mode -\u003e Disconnect mode, alt. mode with/without HPD */\n\t{ TCSS_REQ_DISCONNECT, 0, TCSS_REQ_ALT_MODE, 0, },\n};\n\nI think the above is more concise, but encapsulates the same information and perhaps more readable.",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 69
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83dd26fb_d1eb8ba0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this comment be:\n /* From USB Mode -\u003e Disconnect Mode\n                  -\u003e Alternate Mode\n                  -\u003e Safe Mode\n   */ .....",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 52
       },
       "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -529,6 +691,98 @@
       "writtenOn": "2020-01-24T00:59:35Z",
       "side": 1,
       "message": "Use consistent naming format.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f750ae21_cc26c3c3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "Is this an accurate description of this function? We already know the next state. It sounds like what this function is doing is to find the req value needed to enter the next state.",
+      "range": {
+        "startLine": 516,
+        "startChar": 8,
+        "endLine": 516,
+        "endChar": 35
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9406d6_c9f0311a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "nit: Please use i (see later comment about reasoning)",
+      "range": {
+        "startLine": 595,
+        "startChar": 6,
+        "endLine": 595,
+        "endChar": 10
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d270908_a44ca355",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "devm_kzalloc() sets the memory to 0, so this isn\u0027t necessary.",
+      "range": {
+        "startLine": 657,
+        "startChar": 1,
+        "endLine": 657,
+        "endChar": 62
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221f9424_c67c5d84",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T07:54:18Z",
+      "side": 1,
+      "message": "Can we use i? It\u0027s idiomatic usage within a for-loop and easily understandable.",
+      "range": {
+        "startLine": 672,
+        "startChar": 6,
+        "endLine": 672,
+        "endChar": 10
+      },
       "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
