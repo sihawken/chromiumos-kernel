@@ -544,6 +544,29 @@
     },
     {
       "key": {
+        "uuid": "a8aeb1c4_9c5b21ab",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-01-24T17:37:06Z",
+      "side": 1,
+      "message": "See comment in cros_ec_commands, EC will reject version 3. Need to coordinate this with EC changes.",
+      "range": {
+        "startLine": 260,
+        "startChar": 56,
+        "endLine": 260,
+        "endChar": 57
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74e7271c_07d91011",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 1
@@ -910,6 +933,98 @@
       "writtenOn": "2020-01-24T08:52:37Z",
       "side": 1,
       "message": "The changes in this file should be split into a separate commit from the rest of this CL.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4da3a8_7601ca52",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4953,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-01-24T17:37:06Z",
+      "side": 1,
+      "message": "EC code in ToT has left the version at 2 for this structure, and will reject requests for version 3.  Need to coordinate with Vijay on  CL:2013825",
+      "range": {
+        "startLine": 4953,
+        "startChar": 7,
+        "endLine": 4953,
+        "endChar": 37
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6757430f_6ccf7691",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4960,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-01-24T17:37:06Z",
+      "side": 1,
+      "message": "This field isn\u0027t used and CL:2013825 is marking as reserved.",
+      "range": {
+        "startLine": 4960,
+        "startChar": 0,
+        "endLine": 4960,
+        "endChar": 54
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4807d80_7089c123",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4961,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-01-24T17:37:06Z",
+      "side": 1,
+      "message": "CL:2013825 changes the definition to general Type C flags (Active/Passive, optical/non-optical, legacy TBT, active link type).",
+      "range": {
+        "startLine": 4961,
+        "startChar": 9,
+        "endLine": 4961,
+        "endChar": 18
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21048914_80461a38",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5924,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-01-24T17:37:06Z",
+      "side": 1,
+      "message": "This should be split into a separate CL.",
+      "range": {
+        "startLine": 5878,
+        "startChar": 0,
+        "endLine": 5924,
+        "endChar": 0
+      },
       "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
