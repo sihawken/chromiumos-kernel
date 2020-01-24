@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+/// SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright (c) 2014-2018, The Linux Foundation. All rights reserved.
  * Copyright (C) 2013 Red Hat
@@ -1068,6 +1068,8 @@ static void dpu_encoder_virt_mode_set(struct drm_encoder *drm_enc,
 		if (phys->ops.mode_set)
 			phys->ops.mode_set(phys, mode, adj_mode);
 	}
+
+	return;
 }
 
 static void _dpu_encoder_virt_enable_helper(struct drm_encoder *drm_enc)
