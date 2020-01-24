@@ -1,0 +1,537 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05fa3809_d7da4a59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Has this been addressed? If so, kindly remove this line. If not, kindly address in future patch revisions.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 73
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b40ec711_3464c11d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "We will list the commits that need to be reverted in the bug, so we don\u0027t have to call it out here. Besides, we can leave the driver in and disable it via config if required.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d8cd0c_53658f7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 56
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46de4112_44d80eb3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Please fix this formatting to follow the kernel style guide.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca871f8d_0ffd2f04",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "This patch is already too large. Since all these #defines are just re-using the PMC_IPC_TCSS_*_REQ_RES macros, can we just use those instead?\n\nIf necessary you can create a helper macro to right shift by 1:\n\n #define TO_REQ(id)     (1 \u003c\u003c id)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8cf3a5_ec8d60e9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "If you follow the comment on L45, you can get rid of this data structure.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d8bbc8_384a3a5a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "nit: missing \":\" ?",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb520cf_6bcbf3d2",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Please add a short comment explaining what this is.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11c9caa_e61b1df2",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Please add a comment explaining what this data structure represents. It *sounds* like it\u0027s per type-c port data, but I\u0027m not sure.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d78b2b_1fce2342",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Please add a comment explaining what this struct is, and how it is different from |struct cros_ec_tcss_data|",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 2
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5cdf3bd_b3956539",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "There is a 1:1 mapping here, so we can get rid of this (see comment on L45).",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a9b74f_d079ce60",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "nit: Please add \".\" add the end of argument descriptions.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6342c209_08ae7123",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "error number on failure?",
+      "range": {
+        "startLine": 191,
+        "startChar": 25,
+        "endLine": 191,
+        "endChar": 39
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e7271c_07d91011",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "If it\u0027s only uint8_t can\u0027t we omit the mask?",
+      "range": {
+        "startLine": 307,
+        "startChar": 40,
+        "endLine": 307,
+        "endChar": 46
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74f70eb_3ca00164",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Can be coalesced into one, perhaps?:\n\n #define NICE_NAME_FOR_BIT_MASK 0x60\n\nor\n\n #define NICE_NAME_FOR_BIT_MASK_2 BIT_MASK(5) | BIT_MASK(6)\n\nand then\n\n mux_data-\u003epolarity ? NICE_NAME_FOR_BIT_MASK : 0",
+      "range": {
+        "startLine": 328,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 43
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602c9092_f4020460",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "This switch case is long enough that I think it would be better to break it out into a separate function.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009e8337_a8f62e38",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "else? What happens to |tcss_req[1]| is |mux_data-\u003edp| and |mux_data-\u003etbt| are both false? Is it just left 0?",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 27
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec46744_f29037bc",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Same comment as earlier, please coalesce the tests for |mux_data-\u003epolarity| into 1 and use a descriptive bitmask #define.",
+      "range": {
+        "startLine": 350,
+        "startChar": 6,
+        "endLine": 354,
+        "endChar": 42
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee6c90f_fe064700",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Perhaps move the \"else if\" block from L346 into this \"if\" block.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16186d0_fae35cb6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "This probably doesn\u0027t need to be there in checked in code. Or at the very least should be formatted better.",
+      "range": {
+        "startLine": 388,
+        "startChar": 1,
+        "endLine": 389,
+        "endChar": 46
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3addd90_276d416a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Please use bit-masks with descriptive names instead of just shifts. It is difficult to follow what is being checked.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf23e1ca_5958e611",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "We should follow consistent naming format (cros_ec_*) throughout the file as far as possible.",
+      "range": {
+        "startLine": 426,
+        "startChar": 19,
+        "endLine": 426,
+        "endChar": 41
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "516a41ad_357c3bd8",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Suggest renaming to :\n cros_ec_conn_mode_to_string(...)",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be24f201_2c87fed6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Do we need to send the entire struct in here?  Let\u0027s just send in the relevant enum/int.",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 17
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a806b06f_279b6e1d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1181480
+      },
+      "writtenOn": "2020-01-24T00:59:35Z",
+      "side": 1,
+      "message": "Use consistent naming format.",
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
