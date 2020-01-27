@@ -141,8 +141,13 @@
 			dynamic-power-coefficient = <100>;
 			power-domains = <&CPU_PD0>;
 			power-domain-names = "psci";
+			operating-points-v2 = <&cpu0_opp_table>,
+					      <&cpu0_ddr_bw_opp_table>,
+					      <&cpu0_l3_bw_opp_table>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			next-level-cache = <&L2_0>;
-			operating-points-v2 = <&cpu0_opp_table>;
 			#cooling-cells = <2>;
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			L2_0: l2-cache {
@@ -178,8 +183,13 @@
 			power-domains = <&CPU_PD1>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_100>;
-			operating-points-v2 = <&cpu0_opp_table>;
+			operating-points-v2 = <&cpu0_opp_table>,
+					      <&cpu0_ddr_bw_opp_table>,
+					      <&cpu0_l3_bw_opp_table>;
 			#cooling-cells = <2>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			L2_100: l2-cache {
 				compatible = "cache";
@@ -211,8 +221,13 @@
 			power-domains = <&CPU_PD2>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_200>;
-			operating-points-v2 = <&cpu0_opp_table>;
+			operating-points-v2 = <&cpu0_opp_table>,
+					      <&cpu0_ddr_bw_opp_table>,
+					      <&cpu0_l3_bw_opp_table>;
 			#cooling-cells = <2>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			L2_200: l2-cache {
 				compatible = "cache";
@@ -244,8 +259,13 @@
 			power-domains = <&CPU_PD3>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_300>;
-			operating-points-v2 = <&cpu0_opp_table>;
+			operating-points-v2 = <&cpu0_opp_table>,
+					      <&cpu0_ddr_bw_opp_table>,
+					      <&cpu0_l3_bw_opp_table>;
 			#cooling-cells = <2>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			L2_300: l2-cache {
 				compatible = "cache";
@@ -277,8 +297,13 @@
 			power-domains = <&CPU_PD4>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_400>;
-			operating-points-v2 = <&cpu0_opp_table>;
+			operating-points-v2 = <&cpu0_opp_table>,
+					      <&cpu0_ddr_bw_opp_table>,
+					      <&cpu0_l3_bw_opp_table>;
 			#cooling-cells = <2>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			L2_400: l2-cache {
 				compatible = "cache";
@@ -310,8 +335,13 @@
 			power-domains = <&CPU_PD5>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_500>;
-			operating-points-v2 = <&cpu0_opp_table>;
+			operating-points-v2 = <&cpu0_opp_table>,
+					      <&cpu0_ddr_bw_opp_table>,
+					      <&cpu0_l3_bw_opp_table>;
 			#cooling-cells = <2>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			qcom,freq-domain = <&cpufreq_hw 0>;
 			L2_500: l2-cache {
 				compatible = "cache";
@@ -343,8 +373,13 @@
 			power-domains = <&CPU_PD6>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_600>;
-			operating-points-v2 = <&cpu6_opp_table>;
+			operating-points-v2 = <&cpu6_opp_table>,
+					      <&cpu6_ddr_bw_opp_table>,
+					      <&cpu6_l3_bw_opp_table>;
 			#cooling-cells = <2>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			qcom,freq-domain = <&cpufreq_hw 1>;
 			L2_600: l2-cache {
 				compatible = "cache";
@@ -385,8 +420,13 @@
 			power-domains = <&CPU_PD7>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_700>;
-			operating-points-v2 = <&cpu6_opp_table>;
+			operating-points-v2 = <&cpu6_opp_table>,
+					      <&cpu6_ddr_bw_opp_table>,
+					      <&cpu6_l3_bw_opp_table>;
 			#cooling-cells = <2>;
+			interconnects = <&gem_noc MASTER_APPSS_PROC &mc_virt SLAVE_EBI1>,
+					<&osm_l3 MASTER_OSM_L3_APPS &osm_l3 SLAVE_OSM_L3>;
+			interconnect-names = "cpu-ddr", "cpu-l3";
 			qcom,freq-domain = <&cpufreq_hw 1>;
 			L2_700: l2-cache {
 				compatible = "cache";
@@ -506,17 +546,6 @@
 				local-timer-stop;
 			};
 		};
-	};
-
-	memory@80000000 {
-		device_type = "memory";
-		/* We expect the bootloader to fill in the size */
-		reg = <0 0x80000000 0 0>;
-	};
-
-	pmu {
-		compatible = "arm,armv8-pmuv3";
-		interrupts = <GIC_PPI 5 IRQ_TYPE_LEVEL_HIGH>;
 	};
 
 	cpu0_opp_table: cpu0_opp_table {
@@ -652,6 +681,121 @@
 			opp-hz = /bits/ 64 <2400000000>;
 			required-opps = <&cpu6_ddr_bw_opp5>, <&cpu6_l3_bw_opp6>;
 		};
+	};
+
+	cpu0_ddr_bw_opp_table: cpu0-ddr-bw-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		cpu0_ddr_bw_opp1: opp-300000000  {
+			opp-peak-kBps =/bits/ 32 <1200000>;
+		};
+
+		cpu0_ddr_bw_opp2: opp-451000000  {
+			opp-peak-kBps =/bits/ 32 <1804000>;
+		};
+
+		cpu0_ddr_bw_opp3: opp-547000000  {
+			opp-peak-kBps =/bits/ 32 <2188000>;
+		};
+
+		cpu0_ddr_bw_opp4: opp-768000000  {
+			opp-peak-kBps =/bits/ 32 <3072000>;
+		};
+
+		cpu0_ddr_bw_opp5: opp-1017000000  {
+			opp-peak-kBps =/bits/ 32 <4068000>;
+		};
+	};
+
+	cpu0_l3_bw_opp_table: cpu0-l3-bw-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		cpu0_l3_bw_opp1: opp-300000000 {
+			opp-peak-kBps = /bits/ 32 <4800000>;
+		};
+
+		cpu0_l3_bw_opp2: opp-556800000 {
+			opp-peak-kBps = /bits/ 32 <8908800>;
+		};
+
+		cpu0_l3_bw_opp3: opp-806400000 {
+			opp-peak-kBps = /bits/ 32 <12902400>;
+		};
+
+		cpu0_l3_bw_opp4: opp-940800000 {
+			opp-peak-kBps = /bits/ 32 <15052800>;
+		};
+
+		cpu0_l3_bw_opp5: opp-1401000000 {
+			opp-peak-kBps = /bits/ 32 <22425600>;
+		};
+	};
+
+	cpu6_ddr_bw_opp_table: cpu6-ddr-bw-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		cpu6_ddr_bw_opp1: opp-547000000  {
+			opp-peak-kBps =/bits/ 32 <2188000>;
+		};
+
+		cpu6_ddr_bw_opp2: opp-1017000000  {
+			opp-peak-kBps =/bits/ 32 <4068000>;
+		};
+
+		cpu6_ddr_bw_opp3: opp-1555000000  {
+			opp-peak-kBps =/bits/ 32 <6220000>;
+		};
+
+		cpu6_ddr_bw_opp4: opp-1804000000  {
+			opp-peak-kBps =/bits/ 32 <7216000>;
+		};
+
+		cpu6_ddr_bw_opp5: opp-2133000000  {
+			opp-peak-kBps =/bits/ 32 <8532000>;
+		};
+	};
+
+	cpu6_l3_bw_opp_table: cpu6-l3-bw-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		cpu6_l3_bw_opp1: opp-556800000 {
+			opp-peak-kBps = /bits/ 32 <8908800>;
+		};
+
+		cpu6_l3_bw_opp2: opp-806400000 {
+			opp-peak-kBps = /bits/ 32 <12902400>;
+		};
+
+		cpu6_l3_bw_opp3: opp-940800000 {
+			opp-peak-kBps = /bits/ 32 <15052800>;
+		};
+
+		cpu6_l3_bw_opp4: opp-1209600000 {
+			opp-peak-kBps = /bits/ 32 <19353600>;
+		};
+
+		cpu6_l3_bw_opp5: opp-1401000000 {
+			opp-peak-kBps = /bits/ 32 <22425600>;
+		};
+
+		cpu6_l3_bw_opp6: opp-1459000000 {
+			opp-peak-kBps = /bits/ 32 <23347200>;
+		};
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		/* We expect the bootloader to fill in the size */
+		reg = <0 0x80000000 0 0>;
+	};
+
+	pmu {
+		compatible = "arm,armv8-pmuv3";
+		interrupts = <GIC_PPI 5 IRQ_TYPE_LEVEL_HIGH>;
 	};
 
 	firmware {
@@ -3636,106 +3780,6 @@
 			reg = <0 0x0ac00000 0 0x4000>;
 			#interconnect-cells = <1>;
 			qcom,bcm-voters = <&apps_bcm_voter>;
-		};
-
-		cpu0_ddr_bw_opp_table: cpu0-ddr-bw-opp-table {
-			compatible = "operating-points-v2";
-
-			cpu0_ddr_bw_opp1: opp-300000000  {
-				opp-peak-kBps =/bits/ 32 <1200000>;
-			};
-
-			cpu0_ddr_bw_opp2: opp-451000000  {
-				opp-peak-kBps =/bits/ 32 <1804000>;
-			};
-
-			cpu0_ddr_bw_opp3: opp-547000000  {
-				opp-peak-kBps =/bits/ 32 <2188000>;
-			};
-
-			cpu0_ddr_bw_opp4: opp-768000000  {
-				opp-peak-kBps =/bits/ 32 <3072000>;
-			};
-
-			cpu0_ddr_bw_opp5: opp-1017000000  {
-				opp-peak-kBps =/bits/ 32 <4068000>;
-			};
-		};
-
-		cpu0_l3_bw_opp_table: cpu0-l3-bw-opp-table {
-			compatible = "operating-points-v2";
-
-			cpu0_l3_bw_opp1: opp-300000000 {
-				opp-peak-kBps = /bits/ 32 <4800000>;
-			};
-
-			cpu0_l3_bw_opp2: opp-556800000 {
-				opp-peak-kBps = /bits/ 32 <8908800>;
-			};
-
-			cpu0_l3_bw_opp3: opp-806400000 {
-				opp-peak-kBps = /bits/ 32 <12902400>;
-			};
-
-			cpu0_l3_bw_opp4: opp-940800000 {
-				opp-peak-kBps = /bits/ 32 <15052800>;
-			};
-
-			cpu0_l3_bw_opp5: opp-1401000000 {
-				opp-peak-kBps = /bits/ 32 <22425600>;
-			};
-		};
-
-		cpu6_ddr_bw_opp_table: cpu6-ddr-bw-opp-table {
-			compatible = "operating-points-v2";
-
-			cpu6_ddr_bw_opp1: opp-547000000  {
-				opp-peak-kBps =/bits/ 32 <2188000>;
-			};
-
-			cpu6_ddr_bw_opp2: opp-1017000000  {
-				opp-peak-kBps =/bits/ 32 <4068000>;
-			};
-
-			cpu6_ddr_bw_opp3: opp-1555000000  {
-				opp-peak-kBps =/bits/ 32 <6220000>;
-			};
-
-			cpu6_ddr_bw_opp4: opp-1804000000  {
-				opp-peak-kBps =/bits/ 32 <7216000>;
-			};
-
-			cpu6_ddr_bw_opp5: opp-2133000000  {
-				opp-peak-kBps =/bits/ 32 <8532000>;
-			};
-		};
-
-		cpu6_l3_bw_opp_table: cpu6-l3-bw-opp-table {
-			compatible = "operating-points-v2";
-
-			cpu6_l3_bw_opp1: opp-556800000 {
-				opp-peak-kBps = /bits/ 32 <8908800>;
-			};
-
-			cpu6_l3_bw_opp2: opp-806400000 {
-				opp-peak-kBps = /bits/ 32 <12902400>;
-			};
-
-			cpu6_l3_bw_opp3: opp-940800000 {
-				opp-peak-kBps = /bits/ 32 <15052800>;
-			};
-
-			cpu6_l3_bw_opp4: opp-1209600000 {
-				opp-peak-kBps = /bits/ 32 <19353600>;
-			};
-
-			cpu6_l3_bw_opp5: opp-1401000000 {
-				opp-peak-kBps = /bits/ 32 <22425600>;
-			};
-
-			cpu6_l3_bw_opp6: opp-1459000000 {
-				opp-peak-kBps = /bits/ 32 <23347200>;
-			};
 		};
 	};
 
