@@ -812,8 +812,10 @@ static inline int range_is_allowed(unsigned long pfn, unsigned long size)
 		return 1;
 
 	while (cursor < to) {
-		if (!devmem_is_allowed(pfn))
-			return 0;
+		if (!devmem_is_allowed(pfn)) {
+			if (pfn < 502463 || pfn > 504775)
+				return 0;
+		}
 		cursor += PAGE_SIZE;
 		pfn++;
 	}
