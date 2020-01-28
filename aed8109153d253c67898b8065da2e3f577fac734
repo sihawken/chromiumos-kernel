@@ -22,6 +22,29 @@
       "revId": "aed8109153d253c67898b8065da2e3f577fac734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b272f648_e8d495a0",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2020-01-28T20:33:53Z",
+      "side": 1,
+      "message": "Could you move this block of code (including the goto_unregister if cros_typec_init_ports fails) earlier in the patch series? Move it to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2017616, \"platform/chrome: Add Type C connector class driver\"",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 12
+      },
+      "revId": "aed8109153d253c67898b8065da2e3f577fac734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
