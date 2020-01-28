@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d0ca2c5_944c5756",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2020-01-28T20:30:23Z",
+      "side": 1,
+      "message": "If I\u0027m following this correctly, this always gets data of the v1 structure\u0027s size, even if we know that the cmd_ver is 0. Later on we cast the resp to v0, if the cmd_ver is 0.\n\nWouldn\u0027t this effectively pull extra unrelated bytes from the EC?\n\nSince we already know the cmd_ver here, can we only request sizeof(resp_v0) if we\u0027re confirmed to be v0?\n\nYou might need to keep two resp or a union of the v0 and v1 structures maybe in this function.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "aed8109153d253c67898b8065da2e3f577fac734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
