@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed0ec10f_1512c0fd",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2020-01-28T20:39:49Z",
+      "side": 0,
+      "message": "This is redundant, since init_ports already unregisters all ports on error.",
+      "revId": "e4f6c850a67024a0387e882e1847112b69370345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

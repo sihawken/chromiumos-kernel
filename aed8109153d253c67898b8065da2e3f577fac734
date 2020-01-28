@@ -45,6 +45,30 @@
       "revId": "aed8109153d253c67898b8065da2e3f577fac734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039e2f3b_567386f5",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2020-01-28T20:39:49Z",
+      "side": 1,
+      "message": "Actually, I take it back. cros_typec_init_ports already unregisters all ports on errors, so you shouldn\u0027t need to do that in the event of an error inside of cros_typec_init_ports.",
+      "parentUuid": "b272f648_e8d495a0",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 12
+      },
+      "revId": "aed8109153d253c67898b8065da2e3f577fac734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
