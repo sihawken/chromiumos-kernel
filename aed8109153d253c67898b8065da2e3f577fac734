@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe42ae28_46e72095",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-01-28T20:53:39Z",
+      "side": 1,
+      "message": "\u003e If I\u0027m following this correctly, this always gets data of the v1 structure\u0027s size, even if we know that the cmd_ver is 0. Later on we cast the resp to v0, if the cmd_ver is 0.\n\nYes, that\u0027s correct.\n\n\u003e Wouldn\u0027t this effectively pull extra unrelated bytes from the EC?\n\u003e Since we already know the cmd_ver here, can we only request sizeof(resp_v0) if we\u0027re confirmed to be v0?\n\u003e You might need to keep two resp or a union of the v0 and v1 structures maybe in this function.\n\nYes, I considered making a union. But I determined it added more code (and made things less readable).\nIs there a security issue in pulling extra bytes from EC? If not, I figured it\u0027s OK to pull a few more bytes at the expense of simpler code.\nThat said, I haven\u0027t tried this with v0 device yet, so not sure if throws an error on a device supporting on v0.",
+      "parentUuid": "9d0ca2c5_944c5756",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "aed8109153d253c67898b8065da2e3f577fac734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b272f648_e8d495a0",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5
