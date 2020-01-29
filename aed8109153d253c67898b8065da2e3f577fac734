@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fa12d4e3_4c0af6c4",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-01-29T19:53:57Z",
+      "side": 1,
+      "message": "I\u0027m leaving this as-is for now, because it is not clear to me what will happen if this runs on a device with v0 (I don\u0027t think it\u0027s currently possible to run this upstream).",
+      "parentUuid": "fe42ae28_46e72095",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "aed8109153d253c67898b8065da2e3f577fac734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b272f648_e8d495a0",
         "filename": "drivers/platform/chrome/cros_ec_typec.c",
         "patchSetId": 5
