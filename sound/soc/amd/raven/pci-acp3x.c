@@ -253,7 +253,6 @@ static int snd_acp3x_probe(struct pci_dev *pci,
 	pm_runtime_set_active(&pci->dev);
 	pm_runtime_put_noidle(&pci->dev);
 	pm_runtime_enable(&pci->dev);
-	pm_runtime_allow(&pci->dev);
 	return 0;
 
 unregister_devs:
