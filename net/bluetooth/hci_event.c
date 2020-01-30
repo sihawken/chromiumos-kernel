@@ -5863,8 +5863,11 @@ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
 		req_evt = event;
 	}
 
-	if (event == 0)
+	if (event == 0 && !hci_dev_test_flag(hdev, HCI_HW_ERR)) {
 		BT_ERR("Received unexpected HCI Event 00000000");
+		hci_dev_set_flag(hdev, HCI_HW_ERR);
+		hci_hardware_error_evt(hdev, skb);
+	}
 
 	/* If it looks like we might end up having to call
 	 * req_complete_skb, store a pristine copy of the skb since the

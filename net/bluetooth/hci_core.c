@@ -1781,6 +1781,11 @@ int hci_dev_do_close(struct hci_dev *hdev)
 
 	hci_dev_lock(hdev);
 
+	/* Clear the HW error status*/
+	if (hci_dev_test_flag(hdev, HCI_HW_ERR)) {
+		hci_dev_clear_flag(hdev, HCI_HW_ERR);
+	}
+
 	/* This will clear the HCI_LE_SCAN_CHANGE_IN_PROGRESS flag in case its
 	 * already set and exception occurred to sync host and controller state.
 	 */
