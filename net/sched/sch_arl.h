@@ -133,4 +133,5 @@ struct arl_sched_data {
 	struct Qdisc		*qdisc;
 	struct timer_list	arl_timer;
 };
+extern bool arl_is_throttling(struct arl_sched_data *q);
 #endif /* _NET_SCH_ARL */
