@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9ed89c12_d69d28fb",
+        "filename": "include/uapi/linux/pkt_sched.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf5c77d_f67b28e9",
+      "range": {
+        "startLine": 209,
+        "startChar": 9,
+        "endLine": 209,
+        "endChar": 13
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baeae095_a18866ab",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 2
@@ -624,6 +648,24 @@
     },
     {
       "key": {
+        "uuid": "0b251752_fb752cb2",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "32a2457e_5523343a",
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29b9b735_c277671d",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 2
@@ -879,6 +921,24 @@
       "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3480349_517341b6",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92520035_9a720a9e",
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1610,6 +1670,30 @@
     },
     {
       "key": {
+        "uuid": "fcee34d2_ca86c4ab",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e7eaf2_cd49140d",
+      "range": {
+        "startLine": 641,
+        "startChar": 16,
+        "endLine": 641,
+        "endChar": 30
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00108013_bee21200",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 2
@@ -1880,6 +1964,30 @@
     },
     {
       "key": {
+        "uuid": "47a60eb6_70ea7e4f",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "Yes, we\u0027re in agreement that the TCP stack RTT is smoothed.\nAnd both arl_update_latency_ct() + arl_update_latency()\nare storing smoothed RTT values into min_hrtt and lt_min_hrtt.\n\nI was trying to point out that arl_update_latency_ct() is\nstoring individual / instantaneous RTT samples into st_min_hrtt\nwhile arl_update_latency() is storing smoothed RTT samples into\nthe same structure.  The difference in sampling variance got\nme curious if it could introduce any unexpected dynamics into\nthe rate control algorithm.  I think it\u0027s unlikely.",
+      "parentUuid": "2a42ec9d_303caa58",
+      "range": {
+        "startLine": 690,
+        "startChar": 6,
+        "endLine": 690,
+        "endChar": 13
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa4350c1_1749916d",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 2
@@ -1971,6 +2079,30 @@
       "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e675979_50250e59",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "I still see non-static function declaration in the\nlatest Patchset 8.",
+      "parentUuid": "f28ff4bf_7c956c9c",
+      "range": {
+        "startLine": 782,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 38
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -2159,6 +2291,30 @@
       "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3faaef2_c1cc003e",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "I still see non-static function declaration in the\nlatest Patchset 8.",
+      "parentUuid": "2640c926_48441782",
+      "range": {
+        "startLine": 815,
+        "startChar": 17,
+        "endLine": 815,
+        "endChar": 38
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -2979,6 +3135,30 @@
     },
     {
       "key": {
+        "uuid": "fd052a8d_9ffa367c",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "I still see \u0027max_rate\u0027 present in the latest Patchset 8.",
+      "parentUuid": "63b417c9_ccb83021",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1eeb4bf_f241b3e8",
         "filename": "net/sched/sch_arl.h",
         "patchSetId": 2
@@ -3131,6 +3311,30 @@
       "side": 1,
       "message": "in tc, bps: Byte per second. kilo bits per second is named as kbits.",
       "parentUuid": "58d466f4_e4866068",
+      "range": {
+        "startLine": 63,
+        "startChar": 51,
+        "endLine": 63,
+        "endChar": 55
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d275a94a_faafc315",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "OK I guess I got a little confused by arl_dump_stats()\nmentions \"convert bw ... from KBps to Kbps\", which\nis a No-Op if standardizing on use of \u0027tc\u0027 rate syntax\n(i.e. convert bw from kilobytes per second to kilobytes\nper second).  I\u0027ll put a comment in arl_dump_stats()\n\nSince kbps, Kbps, KBps (and every other permutation of\nupper/lower case) is an alias for kilobytes per second\nin \u0027tc\u0027 then I would recommend standardizing on KBps\nin the code.  The capital \u0027B\u0027 I consider \"industry\nstandard\" when abbreviating / referring to a \u0027bytes\u0027\nquantity.\n\nOptional.",
+      "parentUuid": "564b6986_ebe461e5",
       "range": {
         "startLine": 63,
         "startChar": 51,
@@ -3324,6 +3528,30 @@
         "startChar": 16,
         "endLine": 73,
         "endChar": 27
+      },
+      "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36f8c7e5_de1b7fdd",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T01:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3a555f_8a9a7dcb",
+      "range": {
+        "startLine": 73,
+        "startChar": 45,
+        "endLine": 73,
+        "endChar": 48
       },
       "revId": "5eb8ad60a88abdee910f945a0e45f9d49ce21317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
