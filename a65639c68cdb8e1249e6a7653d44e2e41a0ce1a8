@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0922646b_bce0f256",
+        "filename": "include/uapi/linux/pkt_sched.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ff1f87_51bfcaf2",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 9
+      },
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c239bd7b_31582110",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d8e62e_cfa18436",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Yes, you are correct. Thanks for catching this. Fixed in:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2031882",
+      "parentUuid": "c239bd7b_31582110",
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,54 @@
     },
     {
       "key": {
+        "uuid": "c88064a1_5ec33198",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4794901a_7c9e1f1b",
+      "range": {
+        "startLine": 1497,
+        "startChar": 29,
+        "endLine": 1497,
+        "endChar": 41
+      },
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97e9ed4d_6e9b056b",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4794901a_7c9e1f1b",
+      "range": {
+        "startLine": 1497,
+        "startChar": 29,
+        "endLine": 1497,
+        "endChar": 41
+      },
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "142d014e_ee8cb1f1",
         "filename": "net/sched/sch_arl.h",
         "patchSetId": 8
@@ -85,6 +175,30 @@
       "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582f825e_27b0c4c5",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "142d014e_ee8cb1f1",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "c8761ac5_da3c0051",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95b8b72b_a182abaa",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a72ad44_dda375ff",
         "filename": "net/sched/sch_arl.h",
         "patchSetId": 8
@@ -134,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "feaf06ca_734be9f1",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a72ad44_dda375ff",
+      "range": {
+        "startLine": 116,
+        "startChar": 50,
+        "endLine": 116,
+        "endChar": 60
+      },
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f32c97e3_164cf9ce",
         "filename": "net/sched/sch_arl.h",
         "patchSetId": 8
@@ -154,6 +316,30 @@
       "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f3d07bf_9b235267",
+        "filename": "net/sched/sch_arl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-01-31T03:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32c97e3_164cf9ce",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "a65639c68cdb8e1249e6a7653d44e2e41a0ce1a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
