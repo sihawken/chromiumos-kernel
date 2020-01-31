@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bab08d6_9af12290",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T04:31:53Z",
+      "side": 1,
+      "message": "Consider declaring function static / file scope.",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 807,
+        "endChar": 77
+      },
+      "revId": "c818b812685c7ef3604f6e4ab5de19790f28786b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a48041_5173fbb1",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T04:31:53Z",
+      "side": 1,
+      "message": "Consider declaring function static / file scope.",
+      "range": {
+        "startLine": 837,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 58
+      },
+      "revId": "c818b812685c7ef3604f6e4ab5de19790f28786b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c245b8a9_0ba0e9f3",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-01-31T04:31:53Z",
+      "side": 1,
+      "message": "s/Covert/Convert/",
+      "range": {
+        "startLine": 1290,
+        "startChar": 4,
+        "endLine": 1290,
+        "endChar": 10
+      },
+      "revId": "c818b812685c7ef3604f6e4ab5de19790f28786b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
