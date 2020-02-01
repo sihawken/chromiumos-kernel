@@ -86,6 +86,9 @@ static void blk_mq_do_dispatch_sched(struct blk_mq_hw_ctx *hctx)
 	do {
 		struct request *rq;
 
+		if (!list_empty_careful(&hctx->dispatch))
+			break;
+
 		if (e->type->ops.mq.has_work &&
 				!e->type->ops.mq.has_work(hctx))
 			break;
@@ -132,6 +135,9 @@ static void blk_mq_do_dispatch_ctx(struct blk_mq_hw_ctx *hctx)
 
 	do {
 		struct request *rq;
+
+		if (!list_empty_careful(&hctx->dispatch))
+			break;
 
 		if (!sbitmap_any_bit_set(&hctx->ctx_map))
 			break;
