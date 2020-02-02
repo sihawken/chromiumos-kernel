@@ -28,20 +28,49 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 	size_t rlen;
 	struct dp_panel_private *panel;
 	struct drm_dp_link *link_info;
-	u8 *dpcd, major = 0, minor = 0;
-	u32 dfp_count = 0;
+	u8 *dpcd, major = 0, minor = 0, temp;
+	u32 dfp_count = 0, offset = DP_DPCD_REV;
 
 	dpcd = dp_panel->dpcd;
 
 	panel = container_of(dp_panel, struct dp_panel_private, dp_panel);
 	link_info = &dp_panel->link_info;
-	rc = drm_dp_link_probe(panel->aux->drm_aux, link_info);
-	if (rc < 0) {
-		DRM_ERROR("drm_dp_link_probe call failed: rc=%d\n", rc);
-		return rc;
+
+	rlen = drm_dp_dpcd_read(panel->aux->drm_aux, DP_TRAINING_AUX_RD_INTERVAL,
+		&temp, 1);
+	if (rlen < 0) {
+		DRM_ERROR("error reading DP_TRAINING_AUX_RD_INTERVAL, rlen=%zd\n", rlen);
+		rc = -EINVAL;
+		goto end;
 	}
+
+	/* check for EXTENDED_RECEIVER_CAPABILITY_FIELD_PRESENT */
+	if (temp & BIT(7)) {
+		DRM_DEBUG_DP("using EXTENDED_RECEIVER_CAPABILITY_FIELD\n");
+		offset = DPRX_EXTENDED_DPCD_FIELD;
+	}
+
+	rlen = drm_dp_dpcd_read(panel->aux->drm_aux, offset,
+		dpcd, (DP_RECEIVER_CAP_SIZE + 1));
+	if (rlen < (DP_RECEIVER_CAP_SIZE + 1)) {
+		DRM_ERROR("dpcd read failed, rlen=%d\n", rlen);
+		if (rlen == -ETIMEDOUT)
+			rc = rlen;
+		else
+			rc = -EINVAL;
+
+		goto end;
+	}
+
+	print_hex_dump(KERN_DEBUG, "[drm-dp] SINK DPCD: ",
+		DUMP_PREFIX_NONE, 8, 1, dp_panel->dpcd, rlen, false);
+
+	link_info->revision = dpcd[DP_DPCD_REV];
 	major = (link_info->revision >> 4) & 0x0f;
 	minor = link_info->revision & 0x0f;
+
+	link_info->rate = drm_dp_bw_code_to_link_rate(dpcd[DP_MAX_LINK_RATE]);
+	link_info->num_lanes = dpcd[DP_MAX_LANE_COUNT] & DP_MAX_LANE_COUNT_MASK;
 
 	if (link_info->num_lanes > dp_panel->max_dp_lanes)
 		link_info->num_lanes = dp_panel->max_dp_lanes;
@@ -50,20 +79,18 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 	DRM_DEBUG_DP("link_rate=%d\n", link_info->rate);
 	DRM_DEBUG_DP("lane_count=%d\n", link_info->num_lanes);
 
-	rlen = drm_dp_dpcd_read(panel->aux->drm_aux, DP_DPCD_REV,
-		dpcd, (DP_RECEIVER_CAP_SIZE + 1));
-	if (rlen < 0) {
-		DRM_ERROR("dpcd read failed, rlen=%zd\n", rlen);
-		return -EINVAL;
-	}
+	if (drm_dp_enhanced_frame_cap(dpcd))
+		link_info->capabilities |= DP_LINK_CAP_ENHANCED_FRAMING;
 
 	dfp_count = dpcd[DP_DOWN_STREAM_PORT_COUNT] &
 						DP_DOWN_STREAM_PORT_COUNT;
+
 	if (dfp_count > DP_MAX_DS_PORT_COUNT) {
 		DRM_ERROR("DS port count %d greater that max (%d) supported\n",
 			dfp_count, DP_MAX_DS_PORT_COUNT);
 		return -EINVAL;
 	}
+end:
 	return rc;
 }
 

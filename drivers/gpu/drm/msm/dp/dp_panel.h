@@ -16,6 +16,9 @@ struct edid;
 
 #define DP_MAX_DOWNSTREAM_PORTS 0x10
 
+#define DP_HBR2_LINK_RATE 540000
+#define DPRX_EXTENDED_DPCD_FIELD 0x2200
+
 struct dp_display_mode {
 	struct drm_display_mode drm_mode;
 	u32 capabilities;
