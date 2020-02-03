@@ -165,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "24a07768_710ba192",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-03T22:59:04Z",
+      "side": 1,
+      "message": "Thanks for the details.\n\nRE: Line separations\nAck\n\nRE: Copyright\nThis information is new to me. Can you please point to the source of this information?\nAs it stands internally, copyright information needs to be there in the code that comes out of Intel. I will check with Mika if there\u0027s a change in our internal Open Source policies.",
+      "parentUuid": "f4f57178_4f186fd1",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61dad16a_3c662ee6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 1
