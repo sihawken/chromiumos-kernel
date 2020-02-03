@@ -2077,6 +2077,11 @@ int dev_pm_opp_add(struct device *dev, unsigned long freq, unsigned long u_volt)
 
 	/* Fix regulator count for dynamic OPPs */
 	opp_table->regulator_count = 1;
+<<<<<<< HEAD   (bd6194 LAKITU: merge-v4.19.98 from branch/tag: v4.19.98 into branch)
+=======
+
+	ret = _opp_add_v1(opp_table, dev, freq, u_volt, true);
+>>>>>>> BRANCH (7cdefd Linux 4.19.100)
 
 	ret = _opp_add_v1(opp_table, dev, freq, u_volt, true);
 	if (ret)

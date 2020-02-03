@@ -699,8 +699,11 @@ int virtio_gpu_cmd_get_capset(struct virtio_gpu_device *vgdev,
 	struct virtio_gpu_drv_cap_cache *search_ent;
 	void *resp_buf;
 
+<<<<<<< HEAD   (bd6194 LAKITU: merge-v4.19.98 from branch/tag: v4.19.98 into branch)
 	*cache_p = NULL;
 
+=======
+>>>>>>> BRANCH (7cdefd Linux 4.19.100)
 	if (idx >= vgdev->num_capsets)
 		return -EINVAL;
 

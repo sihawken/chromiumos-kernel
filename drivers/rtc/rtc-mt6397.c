@@ -419,7 +419,10 @@ static int mtk_rtc_remove(struct platform_device *pdev)
 {
 	struct mt6397_rtc *rtc = platform_get_drvdata(pdev);
 
+<<<<<<< HEAD   (bd6194 LAKITU: merge-v4.19.98 from branch/tag: v4.19.98 into branch)
 	rtc_device_unregister(rtc->rtc_dev);
+=======
+>>>>>>> BRANCH (7cdefd Linux 4.19.100)
 	free_irq(rtc->irq, rtc);
 
 	return 0;

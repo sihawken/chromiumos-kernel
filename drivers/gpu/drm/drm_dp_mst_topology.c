@@ -1340,12 +1340,26 @@ drm_dp_mst_topology_get_port_validated(struct drm_dp_mst_topology_mgr *mgr,
 	struct drm_dp_mst_port *rport = NULL;
 
 	mutex_lock(&mgr->lock);
+<<<<<<< HEAD   (bd6194 LAKITU: merge-v4.19.98 from branch/tag: v4.19.98 into branch)
 	if (mgr->mst_primary) {
 		rport = drm_dp_mst_topology_get_port_validated_locked(
 		    mgr->mst_primary, port);
 
 		if (rport && !drm_dp_mst_topology_try_get_port(rport))
 			rport = NULL;
+=======
+	/*
+	 * Port may or may not be 'valid' but we don't care about that when
+	 * destroying the port and we are guaranteed that the port pointer
+	 * will be valid until we've finished
+	 */
+	if (current_work() == &mgr->destroy_connector_work) {
+		kref_get(&port->kref);
+		rport = port;
+	} else if (mgr->mst_primary) {
+		rport = drm_dp_mst_get_port_ref_locked(mgr->mst_primary,
+						       port);
+>>>>>>> BRANCH (7cdefd Linux 4.19.100)
 	}
 	mutex_unlock(&mgr->lock);
 	return rport;
