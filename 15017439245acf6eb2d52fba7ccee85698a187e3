@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "ab87e5d1_730e3d74",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-03T23:05:31Z",
+      "side": 1,
+      "message": "To clarify, I\u0027m not saying that the copyright statement doesn\u0027t need to be there, just that the \"(C)\" is not needed anymore.\n\nI was advised about this in during internal review for kernel driver code. I\u0027ve CC-ed Guenter who\u0027d provided this recommendation then. Perhaps it is specific to Google. Guenter, is \"(C)\" needed anymore? Or is it fine either ways, and your recommendation was specific to Google?",
+      "parentUuid": "24a07768_710ba192",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "15017439245acf6eb2d52fba7ccee85698a187e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61dad16a_3c662ee6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 1
