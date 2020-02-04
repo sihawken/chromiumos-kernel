@@ -529,6 +529,22 @@ int virtio_video_cmd_resource_create(struct virtio_video *vv,
 }
 #endif
 
+static void
+virtio_video_cmd_resource_destroy_all_cb(struct virtio_video *vv,
+					 struct virtio_video_vbuffer *vbuf)
+{
+	struct virtio_video_stream *stream = vbuf->priv;
+	struct virtio_video_resource_destroy_all *req_p =
+		(struct virtio_video_resource_destroy_all *)vbuf->buf;
+
+	if (le32_to_cpu(req_p->queue_type) == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
+		stream->src_destroyed = true;
+	else
+		stream->dst_destroyed = true;
+
+	wake_up(&vv->wq);
+}
+
 int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 					  struct virtio_video_stream *stream,
 					  enum virtio_video_queue_type qtype)
@@ -536,13 +552,18 @@ int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 	struct virtio_video_resource_destroy_all *req_p;
 	struct virtio_video_vbuffer *vbuf;
 
-	req_p = virtio_video_alloc_req(vv, &vbuf, sizeof(*req_p));
+	req_p = virtio_video_alloc_req_resp
+		(vv, &virtio_video_cmd_resource_destroy_all_cb,
+		 &vbuf, sizeof(*req_p),
+		 sizeof(struct virtio_video_cmd_hdr), NULL);
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_RESOURCE_DESTROY_ALL);
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->queue_type = cpu_to_le32(qtype);
+
+	vbuf->priv = stream;
 
 	return virtio_video_queue_cmd_buffer(vv, vbuf);
 }
@@ -587,8 +608,8 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 	req_p->queue_type = cpu_to_le32(queue_type);
 	req_p->resource_id = cpu_to_le32(virtio_vb->resource_id);
 	req_p->num_data_sizes = num_data_size;
-	req_p->timestamp =
-		cpu_to_le64(virtio_vb->v4l2_m2m_vb.vb.vb2_buf.timestamp);
+	req_p->timestamp = cpu_to_le64(
+		virtio_vb->v4l2_m2m_vb.vb.vb2_buf.timestamp / NSEC_PER_SEC);
 
 	for (i = 0; i < num_data_size; ++i)
 		req_p->data_sizes[i] = cpu_to_le32(data_size[i]);
@@ -840,6 +861,7 @@ virtio_video_cmd_set_params(struct virtio_video *vv,
 			    struct video_format_info *format_info,
 			    uint32_t queue_type)
 {
+	/* TODO(keiichiw): Don't we want to make set_params synchronous? */
 	int i;
 	struct virtio_video_set_params *req_p;
 	struct virtio_video_vbuffer *vbuf;

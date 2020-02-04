@@ -88,6 +88,7 @@ static struct virtio_video_convert_table profile_table[] = {
 		V4L2_MPEG_VIDEO_H264_PROFILE_STEREO_HIGH },
 	{ VIRTIO_VIDEO_PROFILE_H264_MULTIVIEWHIGH,
 		V4L2_MPEG_VIDEO_H264_PROFILE_MULTIVIEW_HIGH },
+	/* TODO(keiichiw): Add VP9 */
 	{ 0 },
 };
 
