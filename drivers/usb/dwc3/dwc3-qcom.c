@@ -315,7 +315,6 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom)
 static int dwc3_qcom_interconnect_init(struct dwc3_qcom *qcom)
 {
 	struct device *dev = qcom->dev;
-	struct dwc3 *dwc;
 	int ret;
 
 	if (!device_is_bound(&qcom->dwc3->dev)) {
