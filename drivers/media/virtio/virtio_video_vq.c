@@ -587,8 +587,8 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 	req_p->queue_type = cpu_to_le32(queue_type);
 	req_p->resource_id = cpu_to_le32(virtio_vb->resource_id);
 	req_p->num_data_sizes = num_data_size;
-	req_p->timestamp =
-		cpu_to_le64(virtio_vb->v4l2_m2m_vb.vb.vb2_buf.timestamp);
+	req_p->timestamp = cpu_to_le64(
+		virtio_vb->v4l2_m2m_vb.vb.vb2_buf.timestamp / NSEC_PER_SEC);
 
 	for (i = 0; i < num_data_size; ++i)
 		req_p->data_sizes[i] = cpu_to_le32(data_size[i]);
