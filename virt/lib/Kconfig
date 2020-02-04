@@ -1,2 +1,5 @@
 config IRQ_BYPASS_MANAGER
 	tristate
+
+config PLATFORM_IRQ
+	tristate

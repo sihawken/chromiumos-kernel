@@ -282,6 +282,8 @@ static int vfio_intx_set_signal_nodev_touchpad(int fd)
 
 	global_51_trigger = trigger;
 
+	printk(KERN_EMERG "MICAH in vfio_intx_set_signal_nodev_touchpad. fd: %d trigger: %x\n", fd, trigger);
+
 	printk(KERN_EMERG "MICAH requesting irq 51\n");
 	ret = request_irq(51, vfio_intx_handler_nodev_touchpad, 0, "touchpad-irq-51", (void*)12345678);
 	if (ret) {
