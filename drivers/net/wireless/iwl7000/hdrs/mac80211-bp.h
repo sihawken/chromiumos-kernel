@@ -2199,6 +2199,15 @@ cfg80211_crypto_ciphers_group(struct cfg80211_crypto_settings *crypto,
 #else
 #define cfg_he_cap(params) NULL
 
+#define NL80211_EXT_FEATURE_CAN_REPLACE_PTK0 -1
+int ieee80211_get_vht_max_nss(struct ieee80211_vht_cap *cap,
+			      enum ieee80211_vht_chanwidth bw,
+			      int mcs, bool ext_nss_bw_capable);
+#endif /* >= 4.20.0 */
+
+#if CFG80211_VERSION < KERNEL_VERSION(4,19,87) && \
+	!(CFG80211_VERSION >= KERNEL_VERSION(4,14,166) && \
+	  CFG80211_VERSION < KERNEL_VERSION(4,15,0))
 /* Layer 2 Update frame (802.2 Type 1 LLC XID Update response) */
 struct iapp_layer2_update {
 	u8 da[ETH_ALEN];	/* broadcast */
@@ -2243,13 +2252,7 @@ void cfg80211_send_layer2_update(struct net_device *dev, const u8 *addr)
 	memset(skb->cb, 0, sizeof(skb->cb));
 	netif_rx_ni(skb);
 }
-
-#define NL80211_EXT_FEATURE_CAN_REPLACE_PTK0 -1
-
-int ieee80211_get_vht_max_nss(struct ieee80211_vht_cap *cap,
-			      enum ieee80211_vht_chanwidth bw,
-			      int mcs, bool ext_nss_bw_capable);
-#endif /* >= 4.20 */
+#endif /* < 4,10,87 && !(>= 4,14,166 && < 4,15,0) */
 
 /*
  * Upstream this is on 4.16+, but it was backported to chromeos 4.4
