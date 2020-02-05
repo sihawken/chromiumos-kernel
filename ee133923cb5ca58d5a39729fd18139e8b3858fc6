@@ -34,6 +34,24 @@
       "revId": "ee133923cb5ca58d5a39729fd18139e8b3858fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab061b42_8434ff74",
+        "filename": "sound/soc/mediatek/mt8173/mt8173-rt5650.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-05T08:20:15Z",
+      "side": 1,
+      "message": "oh, right. nvm then...",
+      "parentUuid": "bdbfca67_3d71bee5",
+      "revId": "ee133923cb5ca58d5a39729fd18139e8b3858fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
