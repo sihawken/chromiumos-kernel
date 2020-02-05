@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01d47383_9027a4f8",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-05T02:59:41Z",
+      "side": 1,
+      "message": "Any reason to change this to info. I believe it was for debug. If so please change back to dev_dbg. Same for below too.",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 10
+      },
+      "revId": "18d18dfca6b75e51b23c1c638ce137030c9e92ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e439a180_57c48567",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-05T02:59:41Z",
+      "side": 1,
+      "message": "so this needs a corresponding ec change too?",
+      "range": {
+        "startLine": 492,
+        "startChar": 37,
+        "endLine": 492,
+        "endChar": 47
+      },
+      "revId": "18d18dfca6b75e51b23c1c638ce137030c9e92ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
