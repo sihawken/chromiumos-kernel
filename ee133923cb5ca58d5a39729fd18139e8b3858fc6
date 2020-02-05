@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67f19b2f_e256f997",
+        "filename": "sound/soc/mediatek/mt8173/mt8173-rt5650.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-05T07:40:07Z",
+      "side": 1,
+      "message": "h \u003c j",
+      "revId": "ee133923cb5ca58d5a39729fd18139e8b3858fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
