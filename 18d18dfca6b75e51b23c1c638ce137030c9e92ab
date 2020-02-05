@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fd9863ee_2910686a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-05T03:36:17Z",
+      "side": 1,
+      "message": "Hi Vijay,\nPlease see https://partnerissuetracker.corp.google.com/issues/140404595#comment8 for the details.",
+      "parentUuid": "8a83efdd_4a953d9e",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 10
+      },
+      "revId": "18d18dfca6b75e51b23c1c638ce137030c9e92ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e439a180_57c48567",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 5
