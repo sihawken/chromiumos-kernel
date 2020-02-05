@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8a83efdd_4a953d9e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-05T03:30:43Z",
+      "side": 1,
+      "message": "This patch/CL will be merged.",
+      "parentUuid": "1021b835_5e038d37",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 10
+      },
+      "revId": "18d18dfca6b75e51b23c1c638ce137030c9e92ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e439a180_57c48567",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 5
