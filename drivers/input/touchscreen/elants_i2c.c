@@ -46,6 +46,10 @@
 
 /* Device, Driver information */
 #define DEVICE_NAME	"elants_i2c"
+<<<<<<< HEAD   (fae0bb UPSTREAM: arm64: vdso: Explicitly add build-id option)
+=======
+#define DRV_VERSION	"1.0.10"
+>>>>>>> CHANGE (cb5674 FROMGIT: elants_i2c - Report resolution information for touc)
 
 /* Convert from rows or columns into resolution */
 #define ELAN_TS_RESOLUTION(n, m)   (((n) - 1) * (m))
@@ -1330,6 +1334,7 @@ static int elants_i2c_probe(struct i2c_client *client,
 			     0, MT_TOOL_PALM, 0, 0);
 	input_abs_set_res(ts->input, ABS_MT_POSITION_X, ts->x_res);
 	input_abs_set_res(ts->input, ABS_MT_POSITION_Y, ts->y_res);
+	input_abs_set_res(ts->input, ABS_MT_TOUCH_MAJOR, 1);
 
 	error = input_register_device(ts->input);
 	if (error) {
