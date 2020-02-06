@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c96b7895_0dd066d9",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-02-06T19:34:42Z",
+      "side": 1,
+      "message": "Is this the resolution for all touch screen devices that this driver handles now, and will handle in the future? It would seem more robust to me if it was retrieved from the firmware, in the same way that `x_res` and `y_res` are.",
+      "revId": "9a716603febfe8cca7ad1db50f6153519ce51600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
