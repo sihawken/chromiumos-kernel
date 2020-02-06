@@ -710,6 +710,7 @@ static int mdp_m2m_release(struct file *file)
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(file->private_data);
 	struct mdp_dev *mdp = video_drvdata(file);
 
+	v4l2_m2m_ctx_release(ctx->m2m_ctx);
 	flush_workqueue(mdp->job_wq);
 	mutex_lock(&mdp->m2m_lock);
 	if (mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT)) {
@@ -717,7 +718,6 @@ static int mdp_m2m_release(struct file *file)
 		mdp_vpu_put_locked(mdp);
 	}
 
-	v4l2_m2m_ctx_release(ctx->m2m_ctx);
 	v4l2_ctrl_handler_free(&ctx->ctrl_handler);
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
