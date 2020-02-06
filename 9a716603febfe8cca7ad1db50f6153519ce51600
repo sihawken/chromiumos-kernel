@@ -16,6 +16,24 @@
       "revId": "9a716603febfe8cca7ad1db50f6153519ce51600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274bb017_fa19382a",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-02-06T19:40:30Z",
+      "side": 1,
+      "message": "In fact, I just looked at the `evtest` output for an ELAN touchscreen while touching it with the tip of my index finger (using the latest firmware binary provided in http://b/140707516#comment31), and `ABS_MT_TOUCH_MAJOR` maxed out at 118. With this resolution, that would imply a touch size of 118mm, which is clearly incorrect.",
+      "parentUuid": "c96b7895_0dd066d9",
+      "revId": "9a716603febfe8cca7ad1db50f6153519ce51600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
