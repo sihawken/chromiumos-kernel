@@ -288,6 +288,37 @@ static ssize_t avoid_reset_quirk_store(struct device *dev,
 }
 static DEVICE_ATTR_RW(avoid_reset_quirk);
 
+static ssize_t disconnect_suspend_quirk_show(struct device *dev,
+				      struct device_attribute *attr, char *buf)
+{
+	struct usb_device *udev;
+
+	udev = to_usb_device(dev);
+	return sprintf(buf, "%d\n", !!(udev->quirks & USB_QUIRK_DISCONNECT_SUSPEND));
+}
+
+static ssize_t disconnect_suspend_quirk_store(struct device *dev,
+				      struct device_attribute *attr,
+				      const char *buf, size_t count)
+{
+	struct usb_device	*udev = to_usb_device(dev);
+	int			val, rc;
+
+	if (sscanf(buf, "%d", &val) != 1 || val < 0 || val > 1)
+		return -EINVAL;
+	rc = usb_lock_device_interruptible(udev);
+	if (rc < 0)
+		return -EINTR;
+	if (val)
+		udev->quirks |= USB_QUIRK_DISCONNECT_SUSPEND;
+	else
+		udev->quirks &= ~USB_QUIRK_DISCONNECT_SUSPEND;
+	usb_unlock_device(udev);
+	return count;
+}
+static DEVICE_ATTR_RW(disconnect_suspend_quirk);
+
+
 static ssize_t urbnum_show(struct device *dev, struct device_attribute *attr,
 			   char *buf)
 {
@@ -823,6 +854,7 @@ static struct attribute *dev_attrs[] = {
 	&dev_attr_maxchild.attr,
 	&dev_attr_quirks.attr,
 	&dev_attr_avoid_reset_quirk.attr,
+  &dev_attr_disconnect_suspend_quirk.attr,
 	&dev_attr_authorized.attr,
 	&dev_attr_remove.attr,
 	&dev_attr_removable.attr,
