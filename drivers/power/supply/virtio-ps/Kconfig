@@ -1,0 +1,8 @@
+config VIRTIO_PS
+bool "Virtio power supply"
+depends on VIRTIO && POWER_SUPPLY
+select POWER_SUPPLY_DEBUG
+help
+   Virtual power supply driver
+
+   If unsure, say 'N'.
