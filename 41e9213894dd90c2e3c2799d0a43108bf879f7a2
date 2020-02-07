@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11664bbf_84037a41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-02-07T21:34:08Z",
+      "side": 1,
+      "message": "Better describe what is done in kernel terms, it could be something like:\n\nCHROMIUM: ASoC: soc-component: initialize return value\n\nIn some code paths the variable \u0027ret\u0027 in soc_probe_component() can be evaluated without being initialized. \n\nThis issue has been fixed in upstream by commit 4a81e8f30d0b (\"ASOC: soc-component: add snd_soc_component_get/put()\"). Pulling in all the dependencies however may be an overkill. Instead initialize the variable with 0 in the declaration.\n\nBUG\u003dchromium:1042443\nTEST\u003dtestaudio.DeviceRecord passes when the kernel is built with \u0027-ftrivial-auto-var-init\u003dpattern\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "41e9213894dd90c2e3c2799d0a43108bf879f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
