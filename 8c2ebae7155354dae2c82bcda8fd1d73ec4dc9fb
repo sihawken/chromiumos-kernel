@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "409bd447_ed95186b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-07T21:53:33Z",
+      "side": 1,
+      "message": "I think this format increases the readability of the code versus the expanded format.\nI will add a comment to explain this a bit further.",
+      "parentUuid": "cee1f101_01e30cf9",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 73
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c602b18d_e5b0383c",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 6
