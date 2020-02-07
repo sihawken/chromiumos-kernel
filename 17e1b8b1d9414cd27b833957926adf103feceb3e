@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdb6c15b_0e665c3e",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-07T22:28:17Z",
+      "side": 1,
+      "message": "The upstream stable release has \"return 0;\" here instead. I suspect backport damage (from commit b193f8d2ec8), and would suggest to re-align our code with the upstream stable release instead of deviating further from it. After all, in the non-error case, there is no reason to execute lines 1457..1461 in the first place.",
+      "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
