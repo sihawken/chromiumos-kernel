@@ -52,6 +52,24 @@
       "revId": "9a716603febfe8cca7ad1db50f6153519ce51600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddccf7c3_12d8b678",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-02-07T19:26:43Z",
+      "side": 1,
+      "message": "OK. Trying with the latest firmware you sent (5614 on Mordin) this does seem to be correct. If Dmitry\u0027s OK with hard-coding this, then it\u0027s fine by me, so long as you understand that you\u0027re making a commitment to either always use this resolution on all touchscreen controllers that ever use this driver, or to update the driver if it changes.",
+      "parentUuid": "6ac9bac4_59c26f72",
+      "revId": "9a716603febfe8cca7ad1db50f6153519ce51600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
