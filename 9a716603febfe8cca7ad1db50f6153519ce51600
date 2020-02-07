@@ -34,6 +34,24 @@
       "revId": "9a716603febfe8cca7ad1db50f6153519ce51600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac9bac4_59c26f72",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1112822
+      },
+      "writtenOn": "2020-02-07T05:30:12Z",
+      "side": 1,
+      "message": "This resolution (1 unit/mm) is for all elan I2C touchscreen devices, including the touchscreen d devices in the future.\nThis information is from our firmware members.",
+      "parentUuid": "274bb017_fa19382a",
+      "revId": "9a716603febfe8cca7ad1db50f6153519ce51600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
