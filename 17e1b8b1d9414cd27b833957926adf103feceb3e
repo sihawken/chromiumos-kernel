@@ -16,6 +16,24 @@
       "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8ef029_9233c7b6",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2020-02-07T23:07:30Z",
+      "side": 1,
+      "message": "Thanks for pointer. I have verified adding return 0 also fixed the issue. Done",
+      "parentUuid": "fdb6c15b_0e665c3e",
+      "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
