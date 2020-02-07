@@ -34,6 +34,24 @@
       "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2455018_f5debb5a",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-02-07T23:31:51Z",
+      "side": 1,
+      "message": "It\u0027s not (pure) backport damage, upstream had the same code before 4a81e8f30d0b (\"ASOC: soc-component: add snd_soc_component_get/put()\").\n\nOn the \u0027positive\u0027 side CrOS v4.19 has many/most of the patches leading up to 4a81e8f30d0b, so backporting shouldn\u0027t be as prohibitive as I originally thought. It seems we roughly have the patches up to b9f2e25c599bbb (\u0027ASoC: soc-core: use soc_find_component() at snd_soc_find_dai()\u0027).\n\nIt might be enough to pick 4ff1fef10f353b (\u0027ASoC: add soc-component.c\u0027) and then the \u0027fix\u0027, however I\u0027m no audio expert.",
+      "parentUuid": "fdb6c15b_0e665c3e",
+      "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
