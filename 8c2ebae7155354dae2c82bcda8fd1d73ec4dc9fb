@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "c602b18d_e5b0383c",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-07T21:08:14Z",
+      "side": 1,
+      "message": "If we aren\u0027t going to have the suspend/resume callbacks do anything can we drop them, and set .pm \u003d NULL unconditionally?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd48c22_b5c79dba",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-07T21:08:14Z",
+      "side": 1,
+      "message": "nit: I think a stub remove can be dropped entirely.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 31
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f47f200_bd635469",
         "filename": "include/linux/platform_data/cros_ec_commands.h",
         "patchSetId": 6
