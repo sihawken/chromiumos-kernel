@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1df55f99_e2a68540",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-07T21:46:47Z",
+      "side": 1,
+      "message": "Ah, it gets filled later. Cool, thanks for clarifying.",
+      "parentUuid": "80978405_c1cbd5cb",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dd48c22_b5c79dba",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 6
@@ -116,6 +140,30 @@
       "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ee5b2d_7fbc4053",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-07T21:46:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8bcf6d7_69b44897",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 31
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
