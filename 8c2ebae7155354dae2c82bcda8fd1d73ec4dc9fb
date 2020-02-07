@@ -22,6 +22,23 @@
       "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f47f200_bd635469",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-07T20:22:25Z",
+      "side": 1,
+      "message": "Can we split the parts which update cros_ec_commands.h headers to be in sync with platform/ec in a separate CL?\n\nIt will be easier to track things later while doing reverts. (The EC headers should remain in sync regardless of whether the extcon driver is used or dropped later).",
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
