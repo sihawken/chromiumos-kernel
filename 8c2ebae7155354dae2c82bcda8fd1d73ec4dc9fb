@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "80978405_c1cbd5cb",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-07T21:41:31Z",
+      "side": 1,
+      "message": "I kept it here, as you recommended to have the skeleton code first and then add the implementations in further patches.",
+      "parentUuid": "c602b18d_e5b0383c",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7dd48c22_b5c79dba",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 6
@@ -59,6 +83,30 @@
       "writtenOn": "2020-02-07T21:08:14Z",
       "side": 1,
       "message": "nit: I think a stub remove can be dropped entirely.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 31
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8bcf6d7_69b44897",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-07T21:41:31Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "7dd48c22_b5c79dba",
       "range": {
         "startLine": 249,
         "startChar": 0,
@@ -85,6 +133,24 @@
       "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b056beff_a4533cc5",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-07T21:41:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f47f200_bd635469",
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
