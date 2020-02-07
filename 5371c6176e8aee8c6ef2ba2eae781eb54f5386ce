@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac8866f_6879ce18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-02-07T01:31:50Z",
+      "side": 1,
+      "message": "Note to self, not all nocturne have the semtech soldered on.",
+      "revId": "5371c6176e8aee8c6ef2ba2eae781eb54f5386ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
