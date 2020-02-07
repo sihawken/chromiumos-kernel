@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cee1f101_01e30cf9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-07T19:58:48Z",
+      "side": 1,
+      "message": "i still think we should keep it expanded like earlier, that will read out states neatly.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 73
+      },
+      "revId": "8c2ebae7155354dae2c82bcda8fd1d73ec4dc9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
