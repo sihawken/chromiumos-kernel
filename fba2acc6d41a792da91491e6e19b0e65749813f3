@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80a297df_d0873dd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-02-07T21:57:43Z",
+      "side": 1,
+      "message": "nit: ASoC",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "fba2acc6d41a792da91491e6e19b0e65749813f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc53cc4_620f5cb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-02-07T21:57:43Z",
+      "side": 1,
+      "message": "From the kernel POV this isn\u0027t about a hardware test failure, but about initializing a potentially uninitialized variable, hence the subject should be something like \u0027initialize return value\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "fba2acc6d41a792da91491e6e19b0e65749813f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
