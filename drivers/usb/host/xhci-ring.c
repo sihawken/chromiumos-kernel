@@ -1397,6 +1397,8 @@ time_out_completed:
 	return;
 }
 
+extern struct xhci_command *dbg_cmd;
+
 static void handle_cmd_completion(struct xhci_hcd *xhci,
 		struct xhci_event_cmd *event)
 {
@@ -1426,6 +1428,9 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 	}
 
 	cmd = list_first_entry(&xhci->cmd_list, struct xhci_command, cmd_list);
+
+	if (cmd == dbg_cmd)
+		xhci_info(xhci, "DBG: %s\n", __func__);
 
 	cancel_delayed_work(&xhci->cmd_timer);
 

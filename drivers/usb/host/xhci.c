@@ -3950,6 +3950,9 @@ static int xhci_reserve_host_control_ep_resources(struct xhci_hcd *xhci)
 }
 
 
+struct xhci_command *dbg_cmd = NULL;
+
+
 /*
  * Returns 0 if the xHC ran out of device slots, the Enable Slot command
  * timed out, or allocating memory failed.  Returns 1 on success.
@@ -3967,6 +3970,10 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
 	if (!command)
 		return 0;
 
+	dbg_cmd = command;
+
+	xhci_info(xhci, "DBG: %s\n", __func__);
+
 	spin_lock_irqsave(&xhci->lock, flags);
 	ret = xhci_queue_slot_control(xhci, command, TRB_ENABLE_SLOT, 0);
 	if (ret) {
@@ -3978,8 +3985,13 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
 	xhci_ring_cmd_db(xhci);
 	spin_unlock_irqrestore(&xhci->lock, flags);
 
+	xhci_info(xhci, "DBG: %s: waiting for completion\n", __func__);
+
 	wait_for_completion(command->completion);
+	dbg_cmd = NULL;
 	slot_id = command->slot_id;
+
+	xhci_info(xhci, "DBG: %s: done\n", __func__);
 
 	if (!slot_id || command->status != COMP_SUCCESS) {
 		xhci_err(xhci, "Error while assigning device slot ID\n");
