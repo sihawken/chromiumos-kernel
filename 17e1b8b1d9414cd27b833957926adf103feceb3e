@@ -70,6 +70,24 @@
       "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb6a741d_b2b6c232",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2020-02-08T01:05:52Z",
+      "side": 1,
+      "message": "Stable 4.14 (https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/sound/soc/soc-core.c?h\u003dv4.14.170) and 4.19 (https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/sound/soc/soc-core.c?h\u003dv4.19.102) do have return 0 before probe_err.",
+      "parentUuid": "2c24c237_c63324a9",
+      "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
