@@ -52,6 +52,24 @@
       "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c24c237_c63324a9",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2020-02-08T00:59:00Z",
+      "side": 1,
+      "message": "Thanks for the analysis. It seems 4ff1fef10f353b (\u0027ASoC: add soc-component.c\u0027) is already in cros kernel 4.14 and 4.19. By \u0027fix\u0027, do you mean a81e8f30d0b (\"ASOC: soc-component: add snd_soc_component_get/put()\")?",
+      "parentUuid": "e2455018_f5debb5a",
+      "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
