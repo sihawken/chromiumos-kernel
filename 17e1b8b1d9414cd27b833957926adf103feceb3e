@@ -88,6 +88,24 @@
       "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3d9946_ba45a088",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-02-08T01:23:43Z",
+      "side": 1,
+      "message": "\u003e 4ff1fef10f353b (\u0027ASoC: add soc-component.c\u0027) is already in cros kernel 4.14 and 4.19.\n\nI don\u0027t think so, this commit creates the file \u0027sound/soc/soc-component.c\u0027, which does not exist in the stable trees you linked.\n\n\u003e Stable 4.14 (https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/sound/soc/soc-core.c?h\u003dv4.14.170) and 4.19 (https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/sound/soc/soc-core.c?h\u003dv4.19.102) do have return 0 before probe_err.\n\nThat is because these trees don\u0027t include commit b193f8d2ec8c/b04217825b6ce8 (\"FROMGIT: ASoC: soc-core: add soc_cleanup_component()\"), which removed the return statement from our trees.",
+      "parentUuid": "eb6a741d_b2b6c232",
+      "revId": "17e1b8b1d9414cd27b833957926adf103feceb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
