@@ -604,9 +604,13 @@ static void vpu_init_ipi_handler(void *data, unsigned int len, void *priv)
 {
 	struct mtk_vpu *vpu = (struct mtk_vpu *)priv;
 	struct vpu_run *run = (struct vpu_run *)data;
+	int i;
 
 	vpu->run.signaled = run->signaled;
-	strscpy(vpu->run.fw_ver, run->fw_ver, sizeof(vpu->run.fw_ver));
+	/* Copying fw_ver must not be unaligned access */
+	for (i = 0; i < VPU_FW_VER_LEN && run->fw_ver[i]; i++)
+		vpu->run.fw_ver[i] = run->fw_ver[i];
+	vpu->run.fw_ver[i == VPU_FW_VER_LEN ? i-1 : i] = '\0';
 	vpu->run.dec_capability = run->dec_capability;
 	vpu->run.enc_capability = run->enc_capability;
 	wake_up_interruptible(&vpu->run.wq);
