@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e6bdc00_5948eb5e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "why is this needed? please review all includes...",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8660d9_a470031a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a44e4e2_bee003bc",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "unused.",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27a30a2_013d1787",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "unused.\n\nPlease review all macros.",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f7ca11_062e4332",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "Why is the remove empty?",
+      "range": {
+        "startLine": 191,
+        "startChar": 11,
+        "endLine": 191,
+        "endChar": 30
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5dcca44_d400dc66",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "I would prefer this to be checked for not NULL. dev_get_drvdata does a dereference so you will get a NULL pointer access here which is a segmentation error in a good scenario and a security violation in the nasty one.",
+      "range": {
+        "startLine": 198,
+        "startChar": 45,
+        "endLine": 198,
+        "endChar": 61
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e95ff57c_8a27ad3b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 199,
+        "startChar": 22,
+        "endLine": 199,
+        "endChar": 27
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef867a1_98b1e5e3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "Where is this memory released?",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b0489d9_26a2db13",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "where is this memory released?",
+      "range": {
+        "startLine": 209,
+        "startChar": 14,
+        "endLine": 209,
+        "endChar": 26
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2cdef7_15c5fea2",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "so you return here, but what about error handling? you have just allocated a bunch of stuff...",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc935667_29da1f7c",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "nit: This would cause an unused variable warning, please mark it as unused.",
+      "range": {
+        "startLine": 221,
+        "startChar": 32,
+        "endLine": 221,
+        "endChar": 50
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4eec59_5d1aedcb",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-10T23:29:48Z",
+      "side": 1,
+      "message": "nit: This would cause an unused variable warning, please mark it as unused.",
+      "range": {
+        "startLine": 226,
+        "startChar": 31,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
