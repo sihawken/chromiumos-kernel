@@ -12,6 +12,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/workqueue.h>
@@ -1118,6 +1119,26 @@ static int anx7625_extcon_notifier_init(struct anx7625_data *ctx)
 	return 0;
 }
 
+static int anx7625_init_regulator(struct anx7625_data *platform)
+{
+	struct device *dev = &platform->client->dev;
+	int ret;
+
+	platform->supplies[0].supply = "vdd10";
+	platform->supplies[1].supply = "vdd18";
+	platform->supplies[2].supply = "vdd33";
+
+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(platform->supplies),
+				      platform->supplies);
+	if (ret) {
+		dev_info(dev, "failed to get regulators: %d\n", ret);
+		return ret;
+	}
+	DRM_DEV_DEBUG_DRIVER(dev, "anx7625 init regulator\n");
+
+	return 0;
+}
+
 static void anx7625_init_gpio(struct anx7625_data *platform)
 {
 	struct device *dev = &platform->client->dev;
@@ -1413,6 +1434,38 @@ static inline struct anx7625_data *bridge_to_anx7625(struct drm_bridge *bridge)
 	return container_of(bridge, struct anx7625_data, bridge);
 }
 
+static void anx7625_regulator_enable(struct drm_bridge *bridge)
+{
+	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
+	struct device *dev = &ctx->client->dev;
+	int ret;
+
+	ret = regulator_bulk_enable(ARRAY_SIZE(ctx->supplies),
+				    ctx->supplies);
+	if (ret < 0)
+		DRM_ERROR("enable regulators failed : %d\n", ret);
+	else
+		DRM_DEV_DEBUG_DRIVER(dev, "enable regulators success.\n");
+
+	usleep_range(15000, 16000);
+
+	return;
+}
+
+static void anx7625_regulator_disable(struct drm_bridge *bridge)
+{
+	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
+	struct device *dev = &ctx->client->dev;
+	int ret;
+
+	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies),
+				     ctx->supplies);
+	if (ret < 0)
+		DRM_ERROR("disable regulators failed : %d\n", ret);
+	else
+		DRM_DEV_DEBUG_DRIVER(dev, "disable regulators success.\n");
+}
+
 static void anx7625_post_disable(struct drm_bridge *bridge)
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
@@ -1429,6 +1482,9 @@ static void anx7625_post_disable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to unprepare panel: %d\n", ret);
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "backlight unprepared.\n");
+
+	if (atomic_read(&ctx->panel_power) == 1)
+		anx7625_regulator_disable(bridge);
 
 	atomic_set(&ctx->panel_power, 0);
 }
@@ -1449,6 +1505,10 @@ static void anx7625_pre_enable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to prepare panel: %d\n", ret);
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "backlight prepared.\n");
+
+	if (atomic_read(&ctx->panel_power) == 0)
+		anx7625_regulator_enable(bridge);
+
 	atomic_set(&ctx->panel_power, 1);
 }
 
@@ -1908,6 +1968,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	i2c_set_clientdata(client, platform);
 
 	anx7625_init_gpio(platform);
+	anx7625_init_regulator(platform);
 
 	if (platform->pdata.extcon_supported) {
 		/* get extcon device from DTS */
