@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "731db542_7bb1644a",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-02-11T10:03:21Z",
+      "side": 1,
+      "message": "https://patchwork.kernel.org/patch/11047555/\nthe below comments from Tomasz Figa\nNo need to test handler-\u003eerror after each v4l2_ctrl_new_std(). You have to\ndo it only once after the last control was added. v4l2_ctrl_new_std() doesn\u0027t\ndo anything if handler-\u003eerror was non-zero.",
+      "parentUuid": "59b86441_9f069dff",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd2f9924_b76187c2",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ae6c2060_18c508bd",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-02-11T10:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2f9924_b76187c2",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c5ee352_bc99c5ff",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d965014_56c3c22f",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-02-11T10:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c5ee352_bc99c5ff",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "70f0260a_3b86f202",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-02-11T10:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df67bdbf_902e72a1",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e85d126_0ccf4605",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 5
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "34646fb4_88ec2fef",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-02-11T10:03:21Z",
+      "side": 1,
+      "message": "We don\u0027t quite understand the meaning of this sentence,Can you kindly detail description?",
+      "parentUuid": "d053deb7_fce0b1fc",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f708941_3ad0cb73",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 5
@@ -152,6 +242,24 @@
       "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428640f0_a1766eb7",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-02-11T10:03:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83ea87fc_acdc25bc",
+      "revId": "fcf440bb410ce62d1f8a0ca9070798d924d84e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
