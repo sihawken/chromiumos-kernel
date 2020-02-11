@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "b6fed9d3_6a99c759",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T01:34:03Z",
+      "side": 1,
+      "message": "Raj, can we:\n- Move these defines to a follow on CL where they are used (don\u0027t need to be in a skeleton) ?\n- (optional) there are enough defines here that perhaps we can just create a separate local header?",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a44e4e2_bee003bc",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
