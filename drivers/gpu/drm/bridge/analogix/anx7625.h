@@ -384,6 +384,7 @@ struct anx7625_data {
 	struct i2c_client *client;
 	struct anx7625_i2c_client i2c;
 	struct i2c_client *last_client;
+	struct regulator_bulk_data supplies[3];
 	struct s_edid_data slimport_edid_p;
 	struct work_struct work;
 	struct workqueue_struct *workqueue;
