@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b049fbdd_acc8ea7f",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Let me check on these header file inclusions",
+      "parentUuid": "2e6bdc00_5948eb5e",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af8660d9_a470031a",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
@@ -53,6 +71,42 @@
     },
     {
       "key": {
+        "uuid": "f625be10_7a39e4ef",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Started off with an initial version and added more code.\nWill add code only when used.",
+      "parentUuid": "af8660d9_a470031a",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ff7ed4_a513e643",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6fed9d3_6a99c759",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a44e4e2_bee003bc",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2020-02-10T23:29:48Z",
       "side": 1,
       "message": "unused.",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b000c249_b994866d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "2a44e4e2_bee003bc",
       "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f9d159cd_384bdf80",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f27a30a2_013d1787",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f7ca11_062e4332",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
@@ -98,6 +188,30 @@
       "writtenOn": "2020-02-10T23:29:48Z",
       "side": 1,
       "message": "Why is the remove empty?",
+      "range": {
+        "startLine": 191,
+        "startChar": 11,
+        "endLine": 191,
+        "endChar": 30
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6591c531_08c8327c",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Will fix this, as I initially started with a skeleton version that Prashant wanted.",
+      "parentUuid": "12f7ca11_062e4332",
       "range": {
         "startLine": 191,
         "startChar": 11,
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "0815121f_19f0bb25",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5dcca44_d400dc66",
+      "range": {
+        "startLine": 198,
+        "startChar": 45,
+        "endLine": 198,
+        "endChar": 61
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e95ff57c_8a27ad3b",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "553b0014_320ef457",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e95ff57c_8a27ad3b",
+      "range": {
+        "startLine": 199,
+        "startChar": 22,
+        "endLine": 199,
+        "endChar": 27
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fef867a1_98b1e5e3",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
@@ -167,6 +329,30 @@
       "writtenOn": "2020-02-10T23:29:48Z",
       "side": 1,
       "message": "Where is this memory released?",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3f808c_df578041",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "devm* calls are managed calls, in which the framework takes care of removing the allocated memory upon the module unload / removal.\nWe are leaving it to the framework to do the freeing.",
+      "parentUuid": "fef867a1_98b1e5e3",
       "range": {
         "startLine": 202,
         "startChar": 8,
@@ -202,6 +388,30 @@
     },
     {
       "key": {
+        "uuid": "f158f530_d67e21ae",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "9b0489d9_26a2db13",
+      "range": {
+        "startLine": 209,
+        "startChar": 14,
+        "endLine": 209,
+        "endChar": 26
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d2cdef7_15c5fea2",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
@@ -213,6 +423,24 @@
       "writtenOn": "2020-02-10T23:29:48Z",
       "side": 1,
       "message": "so you return here, but what about error handling? you have just allocated a bunch of stuff...",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9edac6_cecf91ac",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "7d2cdef7_15c5fea2",
       "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -242,6 +470,30 @@
     },
     {
       "key": {
+        "uuid": "106d2c33_1da9accf",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Sure.\nIn fact, will add it in a patch, when we have actual code inside these functions.",
+      "parentUuid": "dc935667_29da1f7c",
+      "range": {
+        "startLine": 221,
+        "startChar": 32,
+        "endLine": 221,
+        "endChar": 50
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b4eec59_5d1aedcb",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
@@ -253,6 +505,30 @@
       "writtenOn": "2020-02-10T23:29:48Z",
       "side": 1,
       "message": "nit: This would cause an unused variable warning, please mark it as unused.",
+      "range": {
+        "startLine": 226,
+        "startChar": 31,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b6a267_4b2ef8b6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T01:38:52Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "3b4eec59_5d1aedcb",
       "range": {
         "startLine": 226,
         "startChar": 31,
