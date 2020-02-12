@@ -83,7 +83,11 @@ static int alarmtimer_rtc_add_device(struct device *dev,
 {
 	unsigned long flags;
 	struct rtc_device *rtc = to_rtc_device(dev);
+<<<<<<< HEAD   (32e08b FROMLIST: arm64: dts: qcom: sc7180: Add A618 gpu dt blob)
 	struct platform_device *pdev;
+=======
+	struct wakeup_source *__ws;
+>>>>>>> BRANCH (d6591e Linux 5.4.19)
 	int ret = 0;
 
 	if (rtcdev)
