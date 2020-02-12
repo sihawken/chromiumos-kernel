@@ -177,6 +177,29 @@
     },
     {
       "key": {
+        "uuid": "4b159d1b_e6fa3c6e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:18:02Z",
+      "side": 1,
+      "message": "Can these be bit fields?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 20
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12f7ca11_062e4332",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
