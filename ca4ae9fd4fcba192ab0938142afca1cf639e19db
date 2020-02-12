@@ -224,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "e8f883d8_3276a976",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T21:44:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "803d9443_d3b76749",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 20
+      },
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f7ca11_062e4332",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
