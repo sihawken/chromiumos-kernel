@@ -16,6 +16,24 @@
       "revId": "cbc466c3e811fcfa6970e373e6bcc0c0774ade87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330ae050_cb8283b2",
+        "filename": "mm/hugetlb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4103,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2020-02-12T00:16:29Z",
+      "side": 1,
+      "message": "Curses! Screwed by `git add -u` one again",
+      "parentUuid": "0b784893_9a8bb616",
+      "revId": "cbc466c3e811fcfa6970e373e6bcc0c0774ade87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
