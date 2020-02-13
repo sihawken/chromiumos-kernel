@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "100b8593_f44bd122",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-13T19:19:38Z",
+      "side": 1,
+      "message": "This should be added with the patch that uses them then",
+      "parentUuid": "f625be10_7a39e4ef",
+      "revId": "ca4ae9fd4fcba192ab0938142afca1cf639e19db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a44e4e2_bee003bc",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 7
