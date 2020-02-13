@@ -1784,7 +1784,10 @@ static int pxa2xx_spi_suspend(struct device *dev)
 	status = spi_controller_suspend(drv_data->master);
 	if (status != 0)
 		return status;
-	pxa2xx_spi_write(drv_data, SSCR0, 0);
+
+	/* Disable the controller*/
+	pxa2xx_spi_write(drv_data, SSCR0,
+                         pxa2xx_spi_read(drv_data, SSCR0) & ~SSCR0_SSE);
 
 	if (!pm_runtime_suspended(dev))
 		clk_disable_unprepare(ssp->clk);
@@ -1804,6 +1807,10 @@ static int pxa2xx_spi_resume(struct device *dev)
 		if (status)
 			return status;
 	}
+
+	/* Enable the controller */
+	pxa2xx_spi_write(drv_data, SSCR0,
+                         pxa2xx_spi_read(drv_data, SSCR0) | SSCR0_SSE);
 
 	/* Restore LPSS private register bits */
 	if (is_lpss_ssp(drv_data))
