@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd0c52aa_3f65dd11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-02-14T20:33:17Z",
+      "side": 1,
+      "message": "It is Cq-Depend; I don\u0027t know if the tools understand anything else. Also, the reference should be \"chromium:2056816\".",
+      "revId": "0646b3dc7210535ba5b79da3f9d5000612707b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
