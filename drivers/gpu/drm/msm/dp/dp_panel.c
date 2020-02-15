@@ -75,6 +75,10 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 	if (link_info->num_lanes > dp_panel->max_dp_lanes)
 		link_info->num_lanes = dp_panel->max_dp_lanes;
 
+	/* Limit support upto HBR2 until HBR3 support is added */
+	if(link_info->rate >= DP_HBR2_LINK_RATE)
+		link_info->rate = DP_HBR2_LINK_RATE;
+
 	DRM_DEBUG_DP("version: %d.%d\n", major, minor);
 	DRM_DEBUG_DP("link_rate=%d\n", link_info->rate);
 	DRM_DEBUG_DP("lane_count=%d\n", link_info->num_lanes);
