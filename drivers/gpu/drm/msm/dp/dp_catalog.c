@@ -511,6 +511,20 @@ void dp_catalog_aux_setup(struct dp_catalog *dp_catalog,
 		QSERDES_COM_BIAS_EN_MUX | QSERDES_COM_CLKBUF_L_EN |
 		QSERDES_COM_EN_SYSCLK_TX_SEL);
 
+	dp_write_phy(catalog, REG_DP_PHY_PD_CTL, DP_PHY_PD_CTL_PSR_PWRDN);
+
+	wmb();
+	dp_write_phy(catalog, REG_DP_PHY_PD_CTL, DP_PHY_PD_CTL_PWRDN |
+		DP_PHY_PD_CTL_AUX_PWRDN | DP_PHY_PD_CTL_LANE_0_1_PWRDN
+		| DP_PHY_PD_CTL_LANE_2_3_PWRDN | DP_PHY_PD_CTL_PLL_PWRDN
+		| DP_PHY_PD_CTL_DP_CLAMP_EN);
+
+	dp_write_pll(catalog,
+		QSERDES_COM_BIAS_EN_CLKBUFLR_EN, QSERDES_COM_BIAS_EN |
+		QSERDES_COM_BIAS_EN_MUX | QSERDES_COM_CLKBUF_R_EN |
+		QSERDES_COM_CLKBUF_L_EN | QSERDES_COM_EN_SYSCLK_TX_SEL |
+		QSERDES_COM_CLKBUF_RX_DRIVE_L);
+
 	/* DP AUX CFG register programming */
 	for (i = 0; i < PHY_AUX_CFG_MAX; i++) {
 		DRM_DEBUG_DP("%s: offset=0x%08x, value=0x%08x\n",
