@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1af5c7d_ceac4d95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-15T01:19:45Z",
+      "side": 1,
+      "message": "That\u0027s far from enough. I know it\u0027s painful but this needs to be tested on all affected boards (including kodama).",
+      "revId": "87da9186b22feb09bba91c014cc9504af8178547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f33e13_f7311d88",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-ts3a227e.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-15T01:19:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a valid DT property, and redudant with the one below anyway?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "87da9186b22feb09bba91c014cc9504af8178547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
