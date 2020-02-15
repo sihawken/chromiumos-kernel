@@ -2596,6 +2596,7 @@
                                qcom,aux-cfg9-settings = [44 03];
 
                                qcom,max-pclk-frequency-khz = <675000>;
+                               qcom,max-lanes-for-dp = <2>;
 
                                ports {
                                        #address-cells = <1>;
