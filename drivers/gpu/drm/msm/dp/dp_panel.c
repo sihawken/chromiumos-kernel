@@ -42,6 +42,10 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 	}
 	major = (link_info->revision >> 4) & 0x0f;
 	minor = link_info->revision & 0x0f;
+
+	if (link_info->num_lanes > dp_panel->max_dp_lanes)
+		link_info->num_lanes = dp_panel->max_dp_lanes;
+
 	DRM_DEBUG_DP("version: %d.%d\n", major, minor);
 	DRM_DEBUG_DP("link_rate=%d\n", link_info->rate);
 	DRM_DEBUG_DP("lane_count=%d\n", link_info->num_lanes);

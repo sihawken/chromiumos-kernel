@@ -11,6 +11,7 @@
 #define DP_LABEL "MDSS DP DISPLAY"
 #define AUX_CFG_LEN	10
 #define DP_MAX_PIXEL_CLK_KHZ	675000
+#define DP_MAX_NUM_DP_LANES	4
 
 enum dp_pm_type {
 	DP_CORE_PM,
@@ -200,6 +201,7 @@ struct dp_parser {
 	u8 l_map[4];
 	struct dp_aux_cfg aux_cfg[AUX_CFG_LEN];
 	u32 max_pclk_khz;
+	u32 max_dp_lanes;
 
 	int (*parse)(struct dp_parser *parser);
 };

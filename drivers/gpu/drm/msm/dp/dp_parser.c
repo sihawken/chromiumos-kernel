@@ -245,6 +245,12 @@ static int dp_parser_misc(struct dp_parser *parser)
 	if (rc)
 		parser->max_pclk_khz = DP_MAX_PIXEL_CLK_KHZ;
 
+	rc = of_property_read_u32(of_node,
+		"qcom,max-lanes-for-dp", &parser->max_dp_lanes);
+
+	if (rc)
+		parser->max_dp_lanes = DP_MAX_NUM_DP_LANES;
+
 	return 0;
 }
 

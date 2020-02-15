@@ -281,6 +281,8 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 	if (dp->link->psm_enabled)
 		goto notify;
 
+	dp->panel->max_dp_lanes = dp->parser->max_dp_lanes;
+
 	rc = dp_panel_read_sink_caps(dp->panel, dp->dp_display.connector);
 	if (rc)
 		goto notify;
@@ -300,6 +302,7 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 	dp_panel_handle_sink_request(dp->panel);
 
 	dp->dp_display.max_pclk_khz = dp->parser->max_pclk_khz;
+	dp->dp_display.max_dp_lanes = dp->parser->max_dp_lanes;
 notify:
 	dp_display_send_hpd_notification(dp, true);
 
