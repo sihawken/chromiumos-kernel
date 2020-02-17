@@ -1010,6 +1010,7 @@ struct xhci_virt_device {
 	 */
 	unsigned long			flags;
 #define VDEV_PORT_ERROR			BIT(0) /* Port error, link inactive */
+#define VDEV_SUSPEND			BIT(1) /* Port will be suspended    */
 
 	/* The current max exit latency for the enabled USB3 link states. */
 	u16				current_mel;

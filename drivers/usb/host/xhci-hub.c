@@ -396,6 +396,10 @@ static int xhci_stop_device(struct xhci_hcd *xhci, int slot_id, int suspend)
 	}
 
 	spin_lock_irqsave(&xhci->lock, flags);
+
+	if (suspend)
+		virt_dev->flags |= VDEV_SUSPEND;
+
 	for (i = LAST_EP_INDEX; i > 0; i--) {
 		if (virt_dev->eps[i].ring && virt_dev->eps[i].ring->dequeue) {
 			struct xhci_command *command;
@@ -434,6 +438,7 @@ static int xhci_stop_device(struct xhci_hcd *xhci, int slot_id, int suspend)
 	}
 
 cmd_cleanup:
+	/* FIXME clear VDEV_SUSPEND in error cases */
 	xhci_free_command(xhci, cmd);
 	return ret;
 }
@@ -445,6 +450,8 @@ void xhci_ring_device(struct xhci_hcd *xhci, int slot_id)
 {
 	int i, s;
 	struct xhci_virt_ep *ep;
+
+	xhci->devs[slot_id]->flags &= ~VDEV_SUSPEND;
 
 	for (i = 0; i < LAST_EP_INDEX + 1; i++) {
 		ep = &xhci->devs[slot_id]->eps[i];

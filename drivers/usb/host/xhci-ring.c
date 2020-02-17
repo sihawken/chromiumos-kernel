@@ -405,16 +405,21 @@ void xhci_ring_ep_doorbell(struct xhci_hcd *xhci,
 		unsigned int stream_id)
 {
 	__le32 __iomem *db_addr = &xhci->dba->doorbell[slot_id];
-	struct xhci_virt_ep *ep = &xhci->devs[slot_id]->eps[ep_index];
+	struct xhci_virt_device *vdev = xhci->devs[slot_id];
+	struct xhci_virt_ep *ep = &vdev->eps[ep_index];
 	unsigned int ep_state = ep->ep_state;
 
-	/* Don't ring the doorbell for this endpoint if there are pending
+	/*
+	 * Don't ring the doorbell for this endpoint if device is being stopped
+	 * for suspend, or if there are pending
 	 * cancellations because we don't want to interrupt processing.
 	 * We don't want to restart any stream rings if there's a set dequeue
 	 * pointer command pending because the device can choose to start any
 	 * stream once the endpoint is on the HW schedule.
 	 */
-	if ((ep_state & EP_STOP_CMD_PENDING) || (ep_state & SET_DEQ_PENDING) ||
+	if ((vdev->flags & VDEV_SUSPEND) ||
+	    (ep_state & EP_STOP_CMD_PENDING) ||
+	    (ep_state & SET_DEQ_PENDING) ||
 	    (ep_state & EP_HALTED))
 		return;
 	writel(DB_VALUE(ep_index, stream_id), db_addr);
