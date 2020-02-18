@@ -43,6 +43,7 @@ int reboot_default = 1;
 int reboot_cpu;
 enum reboot_type reboot_type = BOOT_ACPI;
 int reboot_force;
+int emergency_remount_on_shutdown __read_mostly;
 
 /*
  * If set, this is used for preparing the system to power off.
@@ -415,6 +416,13 @@ static int __orderly_reboot(void)
 
 	ret = run_cmd(reboot_cmd);
 
+	/*
+	 * If userspace has indicated that some superblocks may have been left open,
+	 * we try to do an emergency_remount here.
+	 */
+	if (emergency_remount_on_shutdown)
+	  emergency_remount();
+
 	if (ret) {
 		pr_warn("Failed to start orderly reboot: forcing the issue\n");
 		emergency_sync();
@@ -429,6 +437,13 @@ static int __orderly_poweroff(bool force)
 	int ret;
 
 	ret = run_cmd(poweroff_cmd);
+
+	/*
+	 * If userspace has indicated that some superblocks may have been left open,
+	 * we try to do an emergency_remount here.
+	 */
+	if (emergency_remount_on_shutdown)
+	  emergency_remount();
 
 	if (ret && force) {
 		pr_warn("Failed to start orderly shutdown: forcing the issue\n");
