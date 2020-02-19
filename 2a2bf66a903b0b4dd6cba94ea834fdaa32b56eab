@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1d72b01_6af0961e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-02-19T19:43:50Z",
+      "side": 1,
+      "message": "Please don\u0027t add changes on top of UPSTREAM/FROMGIT/FROMLIST changes that aren\u0027t conflict resolutions. The UPSTREAM/... patch should land as is, if changes are needed they should be in a separate patch. Otherwise it would be a nightmare to track these changes (which in many cases should be submitted upstream).\n\nI re-did the backport and created a separate patch with your change, I will upload the updated stack soon.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "2a2bf66a903b0b4dd6cba94ea834fdaa32b56eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
