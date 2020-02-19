@@ -29,7 +29,7 @@
 #define REG_VOLT_LUT			0x114
 #define REG_PERF_STATE			0x920
 
-#define QCOM_ICC_TAG_ACTIVE_ONLY	1
+#define QCOM_ICC_TAG_ACTIVE_ONLY	BIT(0) | BIT(1)
 
 static unsigned long cpu_hw_rate, xo_rate;
 static struct platform_device *global_pdev;
@@ -367,6 +367,7 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	struct of_phandle_args args;
 	struct device_node *cpu_np;
 	struct device *cpu_dev;
+	struct resource *io_res;
 	int ret, index;
 
 	cpu_dev = get_cpu_device(policy->cpu);
@@ -393,9 +394,13 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		return -ENOMEM;
 
 	res->cpu_dev = cpu_dev;
-	res->base = devm_platform_ioremap_resource(global_pdev, index);
-	if (IS_ERR(res->base))
-		return PTR_ERR(res->base);
+	io_res = platform_get_resource(global_pdev, IORESOURCE_MEM, index);
+	if (!io_res)
+		return -ENODEV;
+
+	res->base = devm_ioremap(dev, io_res->start, resource_size(io_res));
+	if (!res->base)
+		return -ENOMEM;
 
 	/* HW should be in enabled state to proceed */
 	if (!(readl_relaxed(res->base + REG_ENABLE) & 0x1)) {
@@ -447,6 +452,7 @@ static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 	struct qcom_cpufreq_hw_res *res = policy->driver_data;
 	struct device *cpu_dev = get_cpu_device(policy->cpu);
 	struct opp_table **table = res->opp_table;
+	struct icc_path **path = res->path;
 	void __iomem *base = res->base;
 	int i;
 
@@ -455,6 +461,8 @@ static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 			dev_pm_opp_put_opp_table(table[i]);
 	}
 
+	icc_put(path[ICC_DDR_PATH]);
+	icc_put(path[ICC_L3_PATH]);
 	dev_pm_opp_remove_all_dynamic(cpu_dev);
 	kfree(policy->freq_table);
 	dev_pm_opp_of_cpumask_remove_table(policy->related_cpus);
