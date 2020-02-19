@@ -364,13 +364,6 @@ static void lazy_link_required_opp_table(struct opp_table *required_opp_table)
 	struct device_node *required_np, *opp_np, *required_table_np;
 	int i, ret;
 
-	/*
-	 * We only support genpd's OPPs in the "required-opps" for now,
-	 * as we don't know much about other cases.
-	 */
-	if (!required_opp_table->is_genpd)
-		return;
-
 	mutex_lock(&opp_table_lock);
 
 	list_for_each_entry_safe(opp_table, temp, &pending_opp_tables, pending) {
