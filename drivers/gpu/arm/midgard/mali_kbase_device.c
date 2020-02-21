@@ -149,6 +149,7 @@ static void kbase_device_all_as_term(struct kbase_device *kbdev)
 int kbase_device_init(struct kbase_device * const kbdev)
 {
 	int i, err;
+	u8 pa_bits;
 #ifdef CONFIG_ARM64
 	struct device_node *np = NULL;
 #endif /* CONFIG_ARM64 */
@@ -201,8 +202,10 @@ int kbase_device_init(struct kbase_device * const kbdev)
 	if (!kbdev->dev->dma_mask)
 		kbdev->dev->dma_mask = &kbdev->dev->coherent_dma_mask;
 
-	err = dma_set_mask(kbdev->dev,
-			DMA_BIT_MASK(kbdev->gpu_props.mmu.pa_bits));
+	/* FIXME: I can't figure out why this is necessary, else the compiler
+	 * complains... */
+	pa_bits = kbdev->gpu_props.mmu.pa_bits;
+	err = dma_set_mask(kbdev->dev, DMA_BIT_MASK(pa_bits));
 	if (err)
 		goto dma_set_mask_failed;
 
@@ -220,7 +223,7 @@ int kbase_device_init(struct kbase_device * const kbdev)
 		}
 	}
 	err = dma_set_max_seg_size(kbdev->dev,
-			DMA_BIT_MASK(kbdev->gpu_props.mmu.pa_bits));
+				(unsigned int)DMA_BIT_MASK(pa_bits));
 	if (err)
 		goto dma_set_mask_failed;
 
