@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1abd3bc_054ea5e1",
+        "filename": "drivers/net/wireless/realtek/rtw88/pci.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-02-21T22:24:32Z",
+      "side": 1,
+      "message": "feels like you don\u0027t need a variable + \u0027break\u0027 -- you could just \u0027return\u0027.",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 8
+      },
+      "revId": "b74bdb83d2168e8c89fa4dbf41af6f61a41c74b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
