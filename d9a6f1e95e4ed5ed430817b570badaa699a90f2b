@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f144d9dd_4b6234d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2020-02-21T07:36:46Z",
+      "side": 1,
+      "message": "missing FROMLIST tag?\n(Thank you for the quick support!)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "d9a6f1e95e4ed5ed430817b570badaa699a90f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
