@@ -52,6 +52,24 @@
       "revId": "727e81721e8bb064d5c226a4a981ea15ad14561b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f20c2c_0a83ff14",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-22T00:59:22Z",
+      "side": 1,
+      "message": "It looks like that is already in coreboot-intel-private?",
+      "parentUuid": "93e2d525_a95850b0",
+      "revId": "727e81721e8bb064d5c226a4a981ea15ad14561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
