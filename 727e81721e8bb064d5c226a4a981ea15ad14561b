@@ -34,6 +34,24 @@
       "revId": "727e81721e8bb064d5c226a4a981ea15ad14561b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e2d525_a95850b0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128515
+      },
+      "writtenOn": "2020-02-22T00:52:44Z",
+      "side": 1,
+      "message": "Raj, This is old patch, so it\u0027s not available in chrome-internal repo. The change is added in src/ec/google/chromeec/acpi/cros_ec.asl as indicated as \"Device (EXTC)\" section.",
+      "parentUuid": "c0ad1408_1e5cc806",
+      "revId": "727e81721e8bb064d5c226a4a981ea15ad14561b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
