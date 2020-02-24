@@ -22,6 +22,30 @@
       "revId": "d9a6f1e95e4ed5ed430817b570badaa699a90f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e67a3202_28d4c0d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-02-24T01:58:22Z",
+      "side": 1,
+      "message": "Thanks for remind! Fix it on patch v2.",
+      "parentUuid": "f144d9dd_4b6234d0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "d9a6f1e95e4ed5ed430817b570badaa699a90f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
