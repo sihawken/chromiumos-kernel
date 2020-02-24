@@ -511,6 +511,23 @@ static unsigned int get_dram_data_rate(struct mtk_dramc *dramc)
 	return u4DataRate;
 }
 
+struct mtk_dramc *mtk_dramc_debug;
+static ssize_t dram_datarate_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+        return get_dram_data_rate(mtk_dramc_debug);
+}
+
+static DEVICE_ATTR(datarate, S_IRUGO, dram_datarate_show, NULL);
+
+static struct attribute *dramc_attrs[] = {
+	&dev_attr_datarate.attr,
+	NULL,
+};
+
+static struct attribute_group dramc_attr_group = {
+	.attrs = dramc_attrs,
+};
+
 static int update_zqcs_callback_timer(struct timer_list *timer, u32 timeout)
 {
 	return mod_timer(timer, jiffies + msecs_to_jiffies(timeout));
@@ -663,6 +680,7 @@ tx_tracking:
 static int mtk_dramc_probe(struct platform_device *pdev)
 {
 	u32 id;
+	int ret = 0;
 	struct resource *reg;
 	struct device *dev = &pdev->dev;
 	void __iomem *reg_base[DDR_REG_GROPU_CNT] = {NULL};
@@ -728,6 +746,13 @@ static int mtk_dramc_probe(struct platform_device *pdev)
 	pr_info("[DRAMC Driver] SW_ZQCS enabled\n");
 	pr_info("[DRAMC Driver] SW_TX_TRACKING enabled\n");
 #endif
+
+	mtk_dramc_debug = dramc;
+	ret = sysfs_create_group(&dev->kobj, &dramc_attr_group);
+	if (ret) {
+		pr_warn("fail to create the read dram data rate sysfs files\n");
+	}
+
 	return 0;
 }
 
