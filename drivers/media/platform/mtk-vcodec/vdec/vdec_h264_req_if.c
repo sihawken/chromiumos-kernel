@@ -762,6 +762,11 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	}
 
 	memcpy(inst->vsi, &inst->vsi_ctx, sizeof(*inst->vsi));
+	buf[bs->size] = 0x00;
+	buf[bs->size + 1] = 0x00;
+	buf[bs->size + 2] = 0x00;
+	buf[bs->size + 3] = 0x01;
+	buf[bs->size + 4] = 0x09;
 	err = vpu_dec_start(vpu, data, 2);
 	if (err)
 		goto err_free_fb_out;
@@ -771,10 +776,9 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		err = mtk_vcodec_wait_for_done_ctx(inst->ctx,
 						   MTK_INST_IRQ_RECEIVED,
 						   WAIT_INTR_TIMEOUT_MS);
+		vpu_dec_end(vpu);
 		if (err)
 			goto err_free_fb_out;
-
-		vpu_dec_end(vpu);
 	}
 
 	memcpy(&inst->vsi_ctx, inst->vsi, sizeof(inst->vsi_ctx));
