@@ -1734,7 +1734,7 @@ static const struct rproc_hexagon_res sc7180_mss = {
 		"mss",
 		NULL
 	},
-	.need_mem_protection = true,
+	.need_mem_protection = false,
 	.has_alt_reset = false,
 	.has_halt_nav = true,
 	.version = MSS_SC7180,
