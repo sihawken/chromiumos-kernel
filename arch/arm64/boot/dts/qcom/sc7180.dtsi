@@ -1362,11 +1362,11 @@
 					  "handover", "stop-ack",
 					  "shutdown-ack";
 
-			clocks = <&gcc GCC_MSS_CFG_AHB_CBCR>,
-				 <&gcc GCC_MSS_Q6_MEMNOC_AXI_CBCR>,
-				 <&gcc GCC_MSS_NAV_AXI_CBCR>,
-				 <&gcc GCC_MSS_SNOC_AXI_CBCR>,
-				 <&gcc GCC_MSS_MFAB_AXIS_CBCR>,
+			clocks = <&gcc GCC_MSS_CFG_AHB_CLK>,
+				 <&gcc GCC_MSS_Q6_MEMNOC_AXI_CLK>,
+				 <&gcc GCC_MSS_NAV_AXI_CLK>,
+				 <&gcc GCC_MSS_SNOC_AXI_CLK>,
+				 <&gcc GCC_MSS_MFAB_AXIS_CLK>,
 				 <&mss MSS_AXI_NAV_CLK>,
 				 <&mss MSS_AXI_CRYPTO_CLK>,
 				 <&rpmhcc RPMH_CXO_CLK>;
@@ -1382,7 +1382,7 @@
 			reset-names = "mss_restart", "pdc_reset";
 
 			qcom,halt-regs = <&tcsr_mutex_regs 0x23000 0x25000 0x24000 &mpss_perph 0x20 0x0 0x0>;
-			qcom,tcsr-regs = <&tcsr_regs 0xb3e4>;
+			qcom,halt-nav-regs = <&mss 0x20 &tcsr_regs 0xb3e4>;
 
 			power-domains = <&aoss_qmp AOSS_QMP_LS_MODEM>,
 					<&rpmhpd SC7180_CX>,
