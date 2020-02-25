@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c189ecf6_7a709849",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-25T01:28:01Z",
+      "side": 1,
+      "message": "Alphabetical order",
+      "revId": "1ee9c392fc92b05c237037614f478832546143b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d42a47d_dfab9e8a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-25T01:28:01Z",
+      "side": 1,
+      "message": "Alphabetical order please",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 2
+      },
+      "revId": "1ee9c392fc92b05c237037614f478832546143b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
