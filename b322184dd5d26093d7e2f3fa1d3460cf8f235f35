@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de1003cd_ffdd926c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-02-25T17:51:08Z",
+      "side": 1,
+      "message": "Cq-Depend is usually for patches that are in a different repo.  ...and in any case that patch has landed.  Just remove this line.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "b322184dd5d26093d7e2f3fa1d3460cf8f235f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358c6b6e_1dde1ff5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-02-25T17:51:08Z",
+      "side": 1,
+      "message": "Please match Change-Id from CL:1962913 to make gerrit able to correlate these changes.\n\nChange-Id: I3d43fa8b685af7991762608cd26614289fb7c7c7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "b322184dd5d26093d7e2f3fa1d3460cf8f235f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
