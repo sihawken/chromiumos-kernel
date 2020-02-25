@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d76db88c_02c7a73b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-02-25T18:01:04Z",
+      "side": 1,
+      "message": "You mean to establish circular dependencies.  Yes, that\u0027s also a valid reason to use it.  That\u0027s not what\u0027s happening here, though.",
+      "parentUuid": "b5e8aba0_e5cb062e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "b322184dd5d26093d7e2f3fa1d3460cf8f235f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "358c6b6e_1dde1ff5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
