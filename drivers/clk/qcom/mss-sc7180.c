@@ -26,7 +26,7 @@ static struct clk_branch mss_axi_nav_clk = {
 		.hw.init = &(struct clk_init_data){
 			.name = "mss_axi_nav_clk",
 			.parent_data = &(const struct clk_parent_data){
-				.fw_name = "gcc_mss_nav_axi_clk",
+				.fw_name = "gcc_mss_nav_axi",
 			},
 			.num_parents = 1,
 			.ops = &clk_branch2_ops,
@@ -43,7 +43,7 @@ static struct clk_branch mss_axi_crypto_clk = {
 		.hw.init = &(struct clk_init_data){
 			.name = "mss_axi_crypto_clk",
 			.parent_data = &(const struct clk_parent_data){
-				.fw_name = "gcc_mss_mfab_axis_clk",
+				.fw_name = "gcc_mss_mfab_axis",
 			},
 			.num_parents = 1,
 			.ops = &clk_branch2_ops,
@@ -56,6 +56,7 @@ static const struct regmap_config mss_regmap_config = {
 	.reg_stride	= 4,
 	.val_bits	= 32,
 	.fast_io	= true,
+	.max_register	= 0x20d0,
 };
 
 static struct clk_regmap *mss_sc7180_clocks[] = {
