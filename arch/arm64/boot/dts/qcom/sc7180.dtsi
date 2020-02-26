@@ -1413,8 +1413,13 @@
 
 		mss: clock-controller@41aa000 {
 			compatible = "qcom,sc7180-mss";
-			reg = <0 0x041aa000 0 0x100>;
-			reg-names = "cc";
+			reg = <0 0x041aa000 0 0x8000>;
+			clocks = <&gcc GCC_MSS_MFAB_AXIS_CLK>,
+			         <&gcc GCC_MSS_NAV_AXI_CLK>,
+			         <&gcc GCC_MSS_CFG_AHB_CLK>;
+			clock-names = "gcc_mss_mfab_axis",
+				      "gcc_mss_nav_axi",
+				      "cfg_ahb";
 			#clock-cells = <1>;
 		};
 
