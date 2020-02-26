@@ -23,6 +23,7 @@
 #include <linux/pinctrl/pinconf.h>
 #include <linux/pinctrl/pinconf-generic.h>
 #include <linux/platform_device.h>
+#include <linux/sysfs.h>
 
 #define CHV_INTSTAT			0x300
 #define CHV_INTMASK			0x380
@@ -1375,6 +1376,32 @@ static void chv_gpio_irq_ack(struct irq_data *d)
 	raw_spin_unlock(&chv_lock);
 }
 
+/* count occurrences of INTMASK write failure */
+static int intmask_failure_cnt;
+
+static ssize_t gpiomask_failures_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	return sprintf(buf, "%d\n", intmask_failure_cnt);
+}
+
+static DEVICE_ATTR_RO(gpiomask_failures);
+
+static struct attribute *chv_pinctrl_sysfs_entries[] = {
+	&dev_attr_gpiomask_failures.attr,
+	NULL
+};
+
+static const struct attribute_group chv_pinctrl_sysfs_group = {
+	.name = "chv pinctrl group",
+	.attrs = chv_pinctrl_sysfs_entries,
+};
+
+static const struct attribute_group *chv_pinctrl_sysfs_groups[] = {
+	&chv_pinctrl_sysfs_group,
+	NULL
+};
+
 static void chv_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
@@ -1395,6 +1422,12 @@ static void chv_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 	else
 		value |= BIT(intr_line);
 	chv_writel(value, pctrl->regs + CHV_INTMASK);
+
+	/* check if write to INTMASK was successful */
+	if (value != readl(pctrl->regs + CHV_INTMASK)) {
+		/* bug occurred - increase failure count */
+		intmask_failure_cnt++;
+	}
 
 	raw_spin_unlock_irqrestore(&chv_lock, flags);
 }
@@ -1683,6 +1716,14 @@ static int chv_gpio_probe(struct chv_pinctrl *pctrl, int irq)
 
 	gpiochip_set_chained_irqchip(chip, &pctrl->irqchip, irq,
 				     chv_gpio_irq_handler);
+
+	ret = sysfs_create_groups(&pctrl->dev->kobj, chv_pinctrl_sysfs_groups);
+	if (ret) {
+		dev_err(pctrl->dev,
+			"failed to create sysfs attributes: %d\n", ret);
+		return ret;
+	}
+
 	return 0;
 }
 
