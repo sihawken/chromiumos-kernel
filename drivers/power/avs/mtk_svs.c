@@ -1346,7 +1346,6 @@ static int svs_resource_setup(struct mtk_svs *svs)
 	const struct svs_platform *svsp = svs->platform;
 	struct svs_bank *svsb;
 	struct platform_device *pdev;
-	struct device_node *np = NULL;
 	struct dev_pm_opp *opp;
 	unsigned long freq;
 	size_t opp_size;
@@ -1385,11 +1384,31 @@ static int svs_resource_setup(struct mtk_svs *svs)
 			return -ENOMEM;
 		}
 
-		for_each_child_of_node(svs->dev->of_node, np) {
-			if (of_device_is_compatible(np, svsb->of_compatible)) {
-				pdev->dev.of_node = np;
-				break;
-			}
+		/* HACK: Hard-code matches */
+		switch (svsb->sw_id) {
+		case SVS_CPU_LITTLE:
+			pdev->dev.of_node = of_get_cpu_node(0, NULL);
+			break;
+		case SVS_CPU_BIG:
+			pdev->dev.of_node = of_get_cpu_node(4, NULL);
+			break;
+		case SVS_CCI:
+			pdev->dev.of_node = of_find_compatible_node(NULL,
+						NULL, "mediatek,mt8183-cci");
+			break;
+		case SVS_GPU:
+			pdev->dev.of_node = of_find_compatible_node(NULL,
+						NULL, "mediatek,mt8183-mali");
+			break;
+		default:
+			WARN_ON(1);
+			return -EINVAL;
+		}
+		pr_info("svs got node %px\n", pdev->dev.of_node);
+		if (!pdev->dev.of_node) {
+			/* Probably want to check IS_ERR too. */
+			pr_err("%s: fail to find node\n", svsb->name);
+			return -EINVAL;
 		}
 
 		ret = platform_device_add(pdev);
@@ -1793,12 +1812,12 @@ static struct svs_bank_ops svs_mt8183_banks_ops = {
 
 static struct svs_bank svs_mt8183_banks[4] = {
 	{
-		.of_compatible		= "mediatek,mt8183-svs-cpu-little",
+		.of_compatible		= "REMOVE_ME",
 		.sw_id			= SVS_CPU_LITTLE,
 		.hw_id			= 0,
 		.ops			= &svs_mt8183_banks_ops,
 		.zone_name		= "tzts4",
-		.buck_name		= "vcpu-little",
+		.buck_name		= "proc",
 		.mtcmos_request		= false,
 		.init01_volt_flag	= SVS_INIT01_VOLT_INC_ONLY,
 		.init01_support		= true,
@@ -1832,12 +1851,12 @@ static struct svs_bank svs_mt8183_banks[4] = {
 		.ctl0			= 0x00010001,
 	},
 	{
-		.of_compatible		= "mediatek,mt8183-svs-cpu-big",
+		.of_compatible		= "REMOVE_ME",
 		.sw_id			= SVS_CPU_BIG,
 		.hw_id			= 1,
 		.ops			= &svs_mt8183_banks_ops,
 		.zone_name		= "tzts5",
-		.buck_name		= "vcpu-big",
+		.buck_name		= "proc",
 		.mtcmos_request		= false,
 		.init01_volt_flag	= SVS_INIT01_VOLT_INC_ONLY,
 		.init01_support		= true,
@@ -1871,12 +1890,12 @@ static struct svs_bank svs_mt8183_banks[4] = {
 		.ctl0			= 0x00000001,
 	},
 	{
-		.of_compatible		= "mediatek,mt8183-svs-cci",
+		.of_compatible		= "REMOVE_ME",
 		.sw_id			= SVS_CCI,
 		.hw_id			= 2,
 		.ops			= &svs_mt8183_banks_ops,
 		.zone_name		= "tzts4",
-		.buck_name		= "vcci",
+		.buck_name		= "proc",
 		.mtcmos_request		= false,
 		.init01_volt_flag	= SVS_INIT01_VOLT_INC_ONLY,
 		.init01_support		= true,
@@ -1910,12 +1929,12 @@ static struct svs_bank svs_mt8183_banks[4] = {
 		.ctl0			= 0x00100003,
 	},
 	{
-		.of_compatible		= "mediatek,mt8183-svs-gpu",
+		.of_compatible		= "REMOVE_ME",
 		.sw_id			= SVS_GPU,
 		.hw_id			= 3,
 		.ops			= &svs_mt8183_banks_ops,
 		.zone_name		= "tzts2",
-		.buck_name		= "vgpu",
+		.buck_name		= "mali",
 		.mtcmos_request		= true,
 		.init01_volt_flag	= SVS_INIT01_VOLT_INC_ONLY,
 		.init01_support		= true,

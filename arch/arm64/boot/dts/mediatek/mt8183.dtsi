@@ -842,27 +842,6 @@
 				      <&thermal_calibration>;
 			nvmem-cell-names = "svs-calibration-data",
 					   "calibration-data";
-
-			svs_cpu_little: svs_cpu_little {
-				compatible = "mediatek,mt8183-svs-cpu-little";
-				operating-points-v2 = <&cluster0_opp>;
-			};
-
-			svs_cpu_big: svs_cpu_big {
-				compatible = "mediatek,mt8183-svs-cpu-big";
-				operating-points-v2 = <&cluster1_opp>;
-			};
-
-			svs_cci: svs_cci {
-				compatible = "mediatek,mt8183-svs-cci";
-				operating-points-v2 = <&cci_opp>;
-			};
-
-			svs_gpu: svs_gpu {
-				compatible = "mediatek,mt8183-svs-gpu";
-				power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_2D>;
-				operating-points-v2 = <&gpu_opp_table>;
-			};
 		};
 
 		thermal: thermal@1100b000 {
