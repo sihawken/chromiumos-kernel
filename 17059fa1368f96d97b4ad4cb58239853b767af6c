@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67b78907_9de5a1f9",
+        "filename": "drivers/gpu/drm/udl/udl_modeset.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2020-02-27T20:56:24Z",
+      "side": 1,
+      "message": "When we do this for real, this should probably be a WARN_ON().",
+      "range": {
+        "startLine": 475,
+        "startChar": 1,
+        "endLine": 475,
+        "endChar": 7
+      },
+      "revId": "17059fa1368f96d97b4ad4cb58239853b767af6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
