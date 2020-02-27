@@ -36,7 +36,8 @@
 
 /* PMC IPC request fields */
 #define PMC_IPC_CONN_REQ_UFP				BIT(4)
-#define PMC_IPC_CONN_REQ_ORI				GENMASK(6, 5)
+#define PMC_IPC_CONN_REQ_HSL_ORI			BIT(5)
+#define PMC_IPC_CONN_REQ_SBU_ORI			BIT(6)
 #define PMC_IPC_CONN_REQ_DBG_ACC			BIT(7)
 
 #define PMC_IPC_ALTMODE_REQ_MODE_DP			BIT(4)
@@ -83,7 +84,7 @@
 #define USBC_CABLE_USB32_GEN2				0x03
 
 #define MUX_DATA_CONN_INFO(mux_data) \
-		((mux_data)->polarity ? \
+		((mux_data)->ori_cc ? \
 		 PMC_IPC_ALTMODE_REQ_MODE_DATA_CONN : 0) | \
 		((mux_data)->active_cable ? \
 		 PMC_IPC_ALTMODE_REQ_MODE_DATA_CABLE : 0) | \
@@ -107,7 +108,9 @@ struct tcss_mux {
 	bool dp;
 	bool usb;
 	bool ufp;
-	bool polarity;
+	bool ori_cc;
+	bool ori_sbu;
+	bool ori_hsl;
 	bool hpd_lvl;
 	bool hpd_irq;
 	bool dbg_acc;

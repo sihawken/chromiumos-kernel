@@ -193,14 +193,14 @@ static int cros_ec_pd_get_num_ports(struct cros_ec_tcss_info *info)
  * Return: status of cros_ec_pd_command()
  */
 static int cros_ec_usb_get_pd_mux_state(struct cros_ec_tcss_info *info,
-					struct ec_response_usb_pd_mux_info
+					struct ec_response_usb_pd_mux_info_v1
 					*resp, u8 port)
 {
 	struct ec_params_usb_pd_mux_info req;
 
 	req.port = port;
 
-	return cros_ec_pd_command(info, EC_CMD_USB_PD_MUX_INFO, 0,
+	return cros_ec_pd_command(info, EC_CMD_USB_PD_MUX_INFO, 1,
 				  &req, sizeof(req), resp, sizeof(*resp));
 }
 
@@ -260,7 +260,7 @@ static int cros_ec_tcss_get_current_state(struct cros_ec_tcss_info *info,
 					  u8 port)
 {
 	struct ec_response_usb_pd_control_v2 pd_resp;
-	struct ec_response_usb_pd_mux_info mux_resp;
+	struct ec_response_usb_pd_mux_info_v1 mux_resp;
 	struct tcss_mux *mux_info;
 	int ret;
 
@@ -307,7 +307,11 @@ static int cros_ec_tcss_get_current_state(struct cros_ec_tcss_info *info,
 
 	mux_info->usb = !!(mux_resp.flags & USB_PD_MUX_USB_ENABLED);
 
-	mux_info->polarity = !!(mux_resp.flags & USB_PD_MUX_POLARITY_INVERTED);
+	mux_info->ori_cc = !!(mux_resp.flags & USB_PD_MUX_POLARITY_INVERTED);
+
+	mux_info->ori_hsl = !!(mux_resp.flags & USB_PD_MUX_ORI_HSL);
+
+	mux_info->ori_sbu = !!(mux_resp.flags & USB_PD_MUX_ORI_SBU);
 
 	mux_info->hpd_lvl = !!(mux_resp.flags & USB_PD_MUX_HPD_LVL);
 
@@ -417,10 +421,10 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	switch (req_type) {
 	case PMC_IPC_CONN_REQ_RES:
 		tcss_req[1] = tcss_info->usb2_port |
-			      (mux_data->ufp ? PMC_IPC_CONN_REQ_UFP : 0) |
-			      (mux_data->polarity ? PMC_IPC_CONN_REQ_ORI : 0) |
-			      (mux_data->dbg_acc ?
-			       PMC_IPC_CONN_REQ_DBG_ACC : 0);
+		      (mux_data->ufp ? PMC_IPC_CONN_REQ_UFP : 0) |
+		      (mux_data->ori_hsl ? PMC_IPC_CONN_REQ_HSL_ORI : 0) |
+		      (mux_data->ori_sbu ? PMC_IPC_CONN_REQ_SBU_ORI : 0) |
+		      (mux_data->dbg_acc ? PMC_IPC_CONN_REQ_DBG_ACC : 0);
 		write_size = PMC_IPC_CONN_REQ_WRITE_SIZE_BYTE;
 	break;
 
@@ -512,7 +516,7 @@ int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 
 	dev_dbg(info->dev, "p=%d,ufp=%d,dp=%d,usb=%d,pol=%d\n",
 		port, port_data.mux_info.ufp, port_data.mux_info.dp,
-		port_data.mux_info.usb, port_data.mux_info.polarity);
+		port_data.mux_info.usb, port_data.mux_info.ori_cc);
 
 	dev_dbg(info->dev, "hpd=%d,irq=%d,mode=%d,con=%d\n",
 		port_data.mux_info.hpd_lvl, port_data.mux_info.hpd_irq,
