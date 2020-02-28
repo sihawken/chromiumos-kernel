@@ -118,6 +118,24 @@ pp1200_brij: &pp1200_l3c {};
 			  "";
 };
 
+&qup_uart3_default {
+	/* account for swapped Bluetooth TX and RX lines */
+
+	pinconf-rts-tx {
+		pins = "gpio39";
+	};
+
+	pinconf-rx {
+		pins = "gpio40";
+	};
+
+	pinconf-tx {
+		pins = "gpio41";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
 &tlmm {
 	gpio-line-names = "ESIM_MISO",
 			  "ESIM_MOSI",
@@ -246,4 +264,8 @@ pp1200_brij: &pp1200_l3c {};
 	video-firmware {
 		iommus = <&apps_smmu 0x0c42 0x0>;
 	};
+};
+
+&uart3 {
+	rx-tx-swap;
 };
