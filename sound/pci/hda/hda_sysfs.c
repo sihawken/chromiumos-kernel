@@ -220,8 +220,14 @@ static ssize_t init_verbs_show(struct device *dev,
 	const struct hda_verb *v;
 	int i, len = 0;
 	mutex_lock(&codec->user_mutex);
+<<<<<<< HEAD   (0cc22a CHROMIUM: Handle powered down adapters in suspend notifier)
 	snd_array_for_each(&codec->init_verbs, i, v) {
 		len += snprintf(buf + len, PAGE_SIZE - len,
+=======
+	for (i = 0; i < codec->init_verbs.used; i++) {
+		struct hda_verb *v = snd_array_elem(&codec->init_verbs, i);
+		len += scnprintf(buf + len, PAGE_SIZE - len,
+>>>>>>> BRANCH (78d697 Linux 4.14.172)
 				"0x%02x 0x%03x 0x%04x\n",
 				v->nid, v->verb, v->param);
 	}
@@ -270,8 +276,14 @@ static ssize_t hints_show(struct device *dev,
 	const struct hda_hint *hint;
 	int i, len = 0;
 	mutex_lock(&codec->user_mutex);
+<<<<<<< HEAD   (0cc22a CHROMIUM: Handle powered down adapters in suspend notifier)
 	snd_array_for_each(&codec->hints, i, hint) {
 		len += snprintf(buf + len, PAGE_SIZE - len,
+=======
+	for (i = 0; i < codec->hints.used; i++) {
+		struct hda_hint *hint = snd_array_elem(&codec->hints, i);
+		len += scnprintf(buf + len, PAGE_SIZE - len,
+>>>>>>> BRANCH (78d697 Linux 4.14.172)
 				"%s = %s\n", hint->key, hint->val);
 	}
 	mutex_unlock(&codec->user_mutex);
