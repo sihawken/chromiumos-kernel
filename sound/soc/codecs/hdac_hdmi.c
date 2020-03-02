@@ -10,6 +10,7 @@
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
 
+#define DEBUG
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/module.h>
@@ -1292,8 +1293,8 @@ static void hdac_hdmi_present_sense(struct hdac_hdmi_pin *pin,
 
 	if (!port->eld.monitor_present || !port->eld.eld_valid) {
 
-		dev_err(&hdev->dev, "%s: disconnect for pin:port %d:%d\n",
-						__func__, pin->nid, port->id);
+		dev_dbg(&hdev->dev, "%s: disconnect for pin:port %d:%d, pcm %d\n",
+			__func__, pin->nid, port->id, pcm ? pcm->pcm_id : -1);
 
 		/*
 		 * PCMs are not registered during device probe, so don't
@@ -1310,6 +1311,10 @@ static void hdac_hdmi_present_sense(struct hdac_hdmi_pin *pin,
 	}
 
 	if (port->eld.monitor_present && port->eld.eld_valid) {
+
+		dev_dbg(&hdev->dev, "%s: connect for pin:port %d:%d, pcm %d\n",
+			__func__, pin->nid, port->id, pcm ? pcm->pcm_id : -1);
+
 		if (pcm) {
 			hdac_hdmi_jack_report(pcm, port, true);
 			schedule_work(&port->dapm_work);

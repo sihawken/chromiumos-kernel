@@ -26,6 +26,7 @@
  *	Jesse Barnes <jesse.barnes@intel.com>
  */
 
+#define DEBUG
 #include <linux/delay.h>
 #include <linux/hdmi.h>
 #include <linux/i2c.h>
@@ -2313,6 +2314,9 @@ int intel_hdmi_compute_config(struct intel_encoder *encoder,
 		return -EINVAL;
 	}
 
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s has_audio %d\n", __func__,
+		connector->name, pipe_config->has_audio);
+
 	return 0;
 }
 
@@ -2434,6 +2438,10 @@ intel_hdmi_set_edid(struct drm_connector *connector)
 	}
 
 	cec_notifier_set_phys_addr_from_edid(intel_hdmi->cec_notifier, edid);
+
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s has_audio %d, has_hdmi_sink %d, connected %d\n",
+		__func__, connector->name, intel_hdmi->has_audio,
+		intel_hdmi->has_hdmi_sink, connected);
 
 	return connected;
 }

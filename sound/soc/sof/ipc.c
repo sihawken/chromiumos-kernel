@@ -11,6 +11,7 @@
 // by platform driver code.
 //
 
+#define DEBUG
 #include <linux/mutex.h>
 #include <linux/types.h>
 

@@ -16,6 +16,7 @@
  *			Wu Fengguang <wfg@linux.intel.com>
  */
 
+#define DEBUG
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/pci.h>
@@ -1531,6 +1532,7 @@ static void update_eld(struct hda_codec *codec,
 {
 	struct hdmi_eld *pin_eld = &per_pin->sink_eld;
 	struct hdmi_spec *spec = codec->spec;
+	struct hda_pcm *pcm = NULL;
 	struct snd_jack *pcm_jack;
 	bool old_eld_valid = pin_eld->eld_valid;
 	bool eld_changed;
@@ -1553,6 +1555,16 @@ static void update_eld(struct hda_codec *codec,
 		eld->eld_valid = false;
 		eld->eld_size = 0;
 	}
+
+	if (per_pin->pcm_idx >= 0 && per_pin->pcm_idx < spec->pcm_used)
+		pcm = get_pcm_rec(spec, per_pin->pcm_idx);
+
+	if (!eld->monitor_present || !eld->eld_valid)
+		codec_dbg(codec, "%s: disconnect for pin %d, pcm %d\n", __func__,
+			  per_pin->pin_nid, pcm ? pcm->device : -1);
+	if (eld->monitor_present && eld->eld_valid)
+		codec_dbg(codec, "%s: connect for pin %d, pcm %d\n", __func__,
+			  per_pin->pin_nid, pcm ? pcm->device : -1);
 
 	/* for monitor disconnection, save pcm_idx firstly */
 	pcm_idx = per_pin->pcm_idx;
@@ -2914,6 +2926,7 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
 	int dev_id = pipe;
 
 	pin_nid = intel_port2pin(codec, port);
+	codec_dbg(codec, "%s: for pin:%d port=%d\n", __func__, pin_nid, pipe);
 	if (!pin_nid)
 		return;
 	/* skip notification during system suspend (but not in runtime PM);

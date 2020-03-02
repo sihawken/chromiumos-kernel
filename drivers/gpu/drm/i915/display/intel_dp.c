@@ -25,6 +25,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/export.h>
 #include <linux/i2c.h>
 #include <linux/notifier.h>
@@ -1984,6 +1985,9 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 	intel_dp_drrs_compute_config(connector, pipe_config, output_bpp);
 	intel_dp_compute_vsc_sdp(intel_dp, pipe_config, conn_state);
 	intel_dp_compute_hdr_metadata_infoframe_sdp(intel_dp, pipe_config, conn_state);
+
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s has_audio %d\n", __func__,
+		connector->base.name, pipe_config->has_audio);
 
 	return 0;
 }
@@ -4418,6 +4422,10 @@ intel_dp_set_edid(struct intel_dp *intel_dp)
 	}
 
 	drm_dp_cec_set_edid(&intel_dp->aux, edid);
+
+	dev_dbg(i915->drm.dev, "%s: Connector %s has_audio %d, has_hdmi_sink %d\n",
+		__func__, connector->base.name, intel_dp->has_audio,
+		intel_dp->has_hdmi_sink);
 }
 
 static void

@@ -28,6 +28,7 @@
  * DEALINGS IN THE SOFTWARE.
  */
 
+#define DEBUG
 #include <linux/bitfield.h>
 #include <linux/hdmi.h>
 #include <linux/i2c.h>
@@ -2286,6 +2287,20 @@ static enum edid_block_status edid_block_read(void *block, unsigned int block_nu
 	return status;
 }
 
+static void print_edid(struct drm_connector *connector, char *override,
+		       u8 *edid)
+{
+	char prefix_str[32];
+
+	if (!edid)
+		return;
+
+	snprintf(prefix_str, 32, "EDID(%s%s): ", connector->name, override);
+
+	print_hex_dump_debug(prefix_str, DUMP_PREFIX_OFFSET, 16, 1, edid,
+			     (edid[0x7e] + 1) * EDID_LENGTH, false);
+}
+
 static struct edid *_drm_do_get_edid(struct drm_connector *connector,
 				     read_block_fn read_block, void *context,
 				     size_t *size)
@@ -2294,10 +2309,13 @@ static struct edid *_drm_do_get_edid(struct drm_connector *connector,
 	int i, num_blocks, invalid_blocks = 0;
 	struct edid *edid, *new;
 	size_t alloc_size = EDID_LENGTH;
+	char *overwrite = "";
 
 	edid = drm_get_override_edid(connector, &alloc_size);
-	if (edid)
+	if (edid) {
+		overwrite = "-OR";
 		goto ok;
+	}
 
 	edid = kmalloc(alloc_size, GFP_KERNEL);
 	if (!edid)
@@ -2377,6 +2395,8 @@ static struct edid *_drm_do_get_edid(struct drm_connector *connector,
 ok:
 	if (size)
 		*size = alloc_size;
+
+	print_edid(connector, "", (u8 *)edid);
 
 	return edid;
 
