@@ -16,6 +16,7 @@
  *			Wu Fengguang <wfg@linux.intel.com>
  */
 
+#define DEBUG
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/pci.h>
@@ -758,6 +759,8 @@ static void check_presence_and_report(struct hda_codec *codec, hda_nid_t nid,
 {
 	struct hdmi_spec *spec = codec->spec;
 	int pin_idx = pin_id_to_pin_index(codec, nid, dev_id);
+
+	codec_dbg(codec, "%s:\n", __func__);
 
 	if (pin_idx < 0)
 		return;
@@ -1733,6 +1736,8 @@ static void sync_eld_via_acomp(struct hda_codec *codec,
 		eld->eld_size = 0;
 	}
 
+	codec_dbg(codec, "%s: monitor_present %d\n", __func__, eld->monitor_present);
+
 	/* pcm_idx >=0 before update_eld() means it is in monitor
 	 * disconnected event. Jack must be fetched before update_eld()
 	 */
@@ -1778,6 +1783,8 @@ static bool hdmi_present_sense(struct hdmi_spec_per_pin *per_pin, int repoll)
 {
 	struct hda_codec *codec = per_pin->codec;
 	int ret;
+
+	codec_dbg(codec, "%s:\n", __func__);
 
 	/* no temporary power up/down needed for component notifier */
 	if (!codec_has_acomp(codec)) {
@@ -2894,6 +2901,8 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
 	struct hda_codec *codec = audio_ptr;
 	int pin_nid;
 	int dev_id = pipe;
+
+	codec_dbg(codec, "%s:\n", __func__);
 
 	pin_nid = intel_port2pin(codec, port);
 	if (!pin_nid)

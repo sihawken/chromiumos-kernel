@@ -21,6 +21,7 @@
  * DEALINGS IN THE SOFTWARE.
  */
 
+#define DEBUG
 #include <linux/component.h>
 #include <linux/kernel.h>
 
@@ -718,6 +719,8 @@ void intel_audio_codec_enable(struct intel_encoder *encoder,
 	enum port port = encoder->port;
 	enum pipe pipe = crtc->pipe;
 
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s\n", __func__, connector->name);
+
 	/* FIXME precompute the ELD in .compute_config() */
 	if (!connector->eld[0])
 		drm_dbg_kms(&dev_priv->drm,
@@ -751,7 +754,9 @@ void intel_audio_codec_enable(struct intel_encoder *encoder,
 			pipe = -1;
 		acomp->base.audio_ops->pin_eld_notify(acomp->base.audio_ops->audio_ptr,
 						 (int) port, (int) pipe);
-	}
+	} else
+		dev_dbg(dev_priv->drm.dev, "%s: pin_eld_notify not registered\n",
+			__func__);
 
 	intel_lpe_audio_notify(dev_priv, pipe, port, connector->eld,
 			       crtc_state->port_clock,
@@ -774,8 +779,11 @@ void intel_audio_codec_disable(struct intel_encoder *encoder,
 	struct drm_i915_private *dev_priv = to_i915(encoder->base.dev);
 	struct i915_audio_component *acomp = dev_priv->audio_component;
 	struct intel_crtc *crtc = to_intel_crtc(old_crtc_state->uapi.crtc);
+	struct drm_connector *connector = old_conn_state->connector;
 	enum port port = encoder->port;
 	enum pipe pipe = crtc->pipe;
+
+	dev_dbg(dev_priv->drm.dev, "%s: Connector %s\n", __func__, connector->name);
 
 	if (dev_priv->display.audio_codec_disable)
 		dev_priv->display.audio_codec_disable(encoder,
@@ -794,7 +802,10 @@ void intel_audio_codec_disable(struct intel_encoder *encoder,
 			pipe = -1;
 		acomp->base.audio_ops->pin_eld_notify(acomp->base.audio_ops->audio_ptr,
 						 (int) port, (int) pipe);
-	}
+	} else
+		dev_dbg(dev_priv->drm.dev, "%s: pin_eld_notify not registered\n",
+			__func__);
+
 
 	intel_lpe_audio_notify(dev_priv, pipe, port, NULL, 0, false);
 }
