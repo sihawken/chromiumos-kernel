@@ -23,7 +23,7 @@
  */
 
 #include <drm/drm_prime.h>
-#include <linux/dma-buf.h>
+
 #include "virtgpu_drv.h"
 
 int virtgpu_gem_prime_get_uuid(struct drm_gem_object *obj,
