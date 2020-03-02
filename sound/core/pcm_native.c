@@ -19,6 +19,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/mm.h>
 #include <linux/module.h>
 #include <linux/file.h>
@@ -2529,6 +2530,7 @@ static int snd_pcm_playback_open(struct inode *inode, struct file *file)
 		return err;
 	pcm = snd_lookup_minor_data(iminor(inode),
 				    SNDRV_DEVICE_TYPE_PCM_PLAYBACK);
+	dev_dbg(&pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].dev, "%s:\n", __func__);
 	err = snd_pcm_open(file, pcm, SNDRV_PCM_STREAM_PLAYBACK);
 	if (pcm)
 		snd_card_unref(pcm->card);
@@ -2543,6 +2545,7 @@ static int snd_pcm_capture_open(struct inode *inode, struct file *file)
 		return err;
 	pcm = snd_lookup_minor_data(iminor(inode),
 				    SNDRV_DEVICE_TYPE_PCM_CAPTURE);
+	dev_dbg(&pcm->streams[SNDRV_PCM_STREAM_CAPTURE].dev, "%s:\n", __func__);
 	err = snd_pcm_open(file, pcm, SNDRV_PCM_STREAM_CAPTURE);
 	if (pcm)
 		snd_card_unref(pcm->card);
@@ -2616,6 +2619,7 @@ static int snd_pcm_release(struct inode *inode, struct file *file)
 	substream = pcm_file->substream;
 	if (snd_BUG_ON(!substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 	pcm = substream->pcm;
 	mutex_lock(&pcm->open_mutex);
 	snd_pcm_release_substream(substream);
@@ -2896,6 +2900,61 @@ static int snd_pcm_forward_ioctl(struct snd_pcm_substream *substream,
 	return result < 0 ? result : 0;
 }
 
+struct ioctl_cmd_map {
+	unsigned int cmd;
+	const char *name;
+};
+
+static const struct ioctl_cmd_map cmd_map[] = {
+	{SNDRV_PCM_IOCTL_PVERSION, "PVERSION"},
+	{SNDRV_PCM_IOCTL_INFO, "INFO"},
+	{SNDRV_PCM_IOCTL_TSTAMP, "TSTAMP"},
+	{SNDRV_PCM_IOCTL_TTSTAMP, "TTSTAMP"},
+	{SNDRV_PCM_IOCTL_USER_PVERSION, "USER_PVERSION"},
+	{SNDRV_PCM_IOCTL_HW_REFINE, "HW_REFINE"},
+	{SNDRV_PCM_IOCTL_HW_PARAMS, "HW_PARAMS"},
+	{SNDRV_PCM_IOCTL_HW_FREE, "HW_FREE"},
+	{SNDRV_PCM_IOCTL_SW_PARAMS, "SW_PARAMS"},
+	{SNDRV_PCM_IOCTL_STATUS, "STATUS"},
+	{SNDRV_PCM_IOCTL_STATUS_EXT, "STATUS_EXT"},
+	{SNDRV_PCM_IOCTL_CHANNEL_INFO, "CHANNEL_INFO"},
+	{SNDRV_PCM_IOCTL_PREPARE, "PREPARE"},
+	{SNDRV_PCM_IOCTL_RESET, "RESET"},
+	{SNDRV_PCM_IOCTL_START, "START"},
+	{SNDRV_PCM_IOCTL_LINK, "LINK"},
+	{SNDRV_PCM_IOCTL_UNLINK, "UNLINK"},
+	{SNDRV_PCM_IOCTL_RESUME, "RESUME"},
+	{SNDRV_PCM_IOCTL_XRUN, "XRUN"},
+	{SNDRV_PCM_IOCTL_HWSYNC, "HWSYNC"},
+	{SNDRV_PCM_IOCTL_DELAY, "DELAY"},
+	{SNDRV_PCM_IOCTL_SYNC_PTR, "SYNC_PTR"},
+#ifdef CONFIG_SND_SUPPORT_OLD_API
+	{SNDRV_PCM_IOCTL_HW_REFINE_OLD, "HW_REFINE_OLD"},
+	{SNDRV_PCM_IOCTL_HW_PARAMS_OLD, "HW_PARAMS_OLD"},
+#endif
+	{SNDRV_PCM_IOCTL_DRAIN, "DRAIN"},
+	{SNDRV_PCM_IOCTL_DROP, "DROP"},
+	{SNDRV_PCM_IOCTL_PAUSE, "PAUSE"},
+	{SNDRV_PCM_IOCTL_WRITEI_FRAMES, "WRITEI_FRAMES"},
+	{SNDRV_PCM_IOCTL_READI_FRAMES, "READI_FRAMES"},
+	{SNDRV_PCM_IOCTL_WRITEN_FRAMES, "WRITEN_FRAMES"},
+	{SNDRV_PCM_IOCTL_READN_FRAMES, "READN_FRAMES"},
+	{SNDRV_PCM_IOCTL_REWIND, "REWIND"},
+	{SNDRV_PCM_IOCTL_FORWARD, "FORWARD"},
+};
+
+static const char *get_ioctl_cmd_name(unsigned int cmd)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(cmd_map); i++) {
+		if (cmd == cmd_map[i].cmd)
+			return cmd_map[i].name;
+	}
+
+	return NULL;
+}
+
 static int snd_pcm_common_ioctl(struct file *file,
 				 struct snd_pcm_substream *substream,
 				 unsigned int cmd, void __user *arg)
@@ -2909,6 +2968,16 @@ static int snd_pcm_common_ioctl(struct file *file,
 	res = snd_power_wait(substream->pcm->card, SNDRV_CTL_POWER_D0);
 	if (res < 0)
 		return res;
+
+	switch (cmd) {
+	case SNDRV_PCM_IOCTL_HWSYNC:
+	case SNDRV_PCM_IOCTL_DELAY:
+		/* overwhelming messages */
+		break;
+	default:
+		dev_dbg(&substream->pstr->dev, "%s: %s\n", __func__, get_ioctl_cmd_name(cmd));
+		break;
+	}
 
 	switch (cmd) {
 	case SNDRV_PCM_IOCTL_PVERSION:
@@ -3069,6 +3138,7 @@ static ssize_t snd_pcm_read(struct file *file, char __user *buf, size_t count,
 	substream = pcm_file->substream;
 	if (PCM_RUNTIME_CHECK(substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 	runtime = substream->runtime;
 	if (runtime->status->state == SNDRV_PCM_STATE_OPEN)
 		return -EBADFD;
@@ -3093,6 +3163,7 @@ static ssize_t snd_pcm_write(struct file *file, const char __user *buf,
 	substream = pcm_file->substream;
 	if (PCM_RUNTIME_CHECK(substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 	runtime = substream->runtime;
 	if (runtime->status->state == SNDRV_PCM_STATE_OPEN)
 		return -EBADFD;
@@ -3119,6 +3190,7 @@ static ssize_t snd_pcm_readv(struct kiocb *iocb, struct iov_iter *to)
 	substream = pcm_file->substream;
 	if (PCM_RUNTIME_CHECK(substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 	runtime = substream->runtime;
 	if (runtime->status->state == SNDRV_PCM_STATE_OPEN)
 		return -EBADFD;
@@ -3155,6 +3227,7 @@ static ssize_t snd_pcm_writev(struct kiocb *iocb, struct iov_iter *from)
 	substream = pcm_file->substream;
 	if (PCM_RUNTIME_CHECK(substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 	runtime = substream->runtime;
 	if (runtime->status->state == SNDRV_PCM_STATE_OPEN)
 		return -EBADFD;
@@ -3193,6 +3266,7 @@ static __poll_t snd_pcm_poll(struct file *file, poll_table *wait)
 		ok = EPOLLIN | EPOLLRDNORM;
 	if (PCM_RUNTIME_CHECK(substream))
 		return ok | EPOLLERR;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 
 	runtime = substream->runtime;
 	poll_wait(file, &runtime->sleep, wait);
@@ -3516,6 +3590,7 @@ static int snd_pcm_mmap(struct file *file, struct vm_area_struct *area)
 	substream = pcm_file->substream;
 	if (PCM_RUNTIME_CHECK(substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 
 	offset = area->vm_pgoff << PAGE_SHIFT;
 	switch (offset) {
@@ -3543,6 +3618,7 @@ static int snd_pcm_fasync(int fd, struct file * file, int on)
 	substream = pcm_file->substream;
 	if (PCM_RUNTIME_CHECK(substream))
 		return -ENXIO;
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 	runtime = substream->runtime;
 	return fasync_helper(fd, file, on, &runtime->fasync);
 }
@@ -3681,6 +3757,8 @@ static unsigned long snd_pcm_get_unmapped_area(struct file *file,
 	struct snd_pcm_substream *substream = pcm_file->substream;
 	struct snd_pcm_runtime *runtime = substream->runtime;
 	unsigned long offset = pgoff << PAGE_SHIFT;
+
+	dev_dbg(&substream->pstr->dev, "%s:\n", __func__);
 
 	switch (offset) {
 	case SNDRV_PCM_MMAP_OFFSET_STATUS:
