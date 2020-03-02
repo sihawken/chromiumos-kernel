@@ -8,6 +8,7 @@
 // Author: Liam Girdwood <liam.r.girdwood@linux.intel.com>
 //
 
+#define DEBUG
 #include "ops.h"
 #include "sof-priv.h"
 
@@ -266,8 +267,10 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 	int ret;
 
 	/* do nothing if dsp resume callbacks are not set */
-	if (!sof_ops(sdev)->resume || !sof_ops(sdev)->runtime_resume)
+	if (!sof_ops(sdev)->resume || !sof_ops(sdev)->runtime_resume) {
+		dev_dbg(sdev->dev, "dsp resume callback is not set\n");
 		return 0;
+	}
 
 	/*
 	 * if the runtime_resume flag is set, call the runtime_resume routine
@@ -338,8 +341,10 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 	int ret;
 
 	/* do nothing if dsp suspend callback is not set */
-	if (!sof_ops(sdev)->suspend)
+	if (!sof_ops(sdev)->suspend) {
+		dev_dbg(sdev->dev, "dsp suspend callback is not set\n");
 		return 0;
+	}
 
 	/* release trace */
 	snd_sof_release_trace(sdev);
@@ -393,6 +398,9 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 
 int snd_sof_runtime_suspend(struct device *dev)
 {
+	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
+
+	dev_dbg(sdev->dev, "%s:\n", __func__);
 	return sof_suspend(dev, true);
 }
 EXPORT_SYMBOL(snd_sof_runtime_suspend);
@@ -401,12 +409,16 @@ int snd_sof_runtime_idle(struct device *dev)
 {
 	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
 
+	dev_dbg(sdev->dev, "%s:\n", __func__);
 	return snd_sof_dsp_runtime_idle(sdev);
 }
 EXPORT_SYMBOL(snd_sof_runtime_idle);
 
 int snd_sof_runtime_resume(struct device *dev)
 {
+	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
+
+	dev_dbg(sdev->dev, "%s:\n", __func__);
 	return sof_resume(dev, true);
 }
 EXPORT_SYMBOL(snd_sof_runtime_resume);
@@ -468,6 +480,8 @@ int snd_sof_resume(struct device *dev)
 	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
 	int ret;
 
+	dev_dbg(sdev->dev, "%s:\n", __func__);
+
 	if (snd_sof_dsp_d0i3_on_suspend(sdev)) {
 		/* resume from D0I3 */
 		dev_dbg(sdev->dev, "DSP will exit from D0i3...\n");
@@ -496,6 +510,8 @@ int snd_sof_suspend(struct device *dev)
 {
 	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
 	int ret;
+
+	dev_dbg(sdev->dev, "%s:\n", __func__);
 
 	if (snd_sof_dsp_d0i3_on_suspend(sdev)) {
 		/* suspend to D0i3 */
