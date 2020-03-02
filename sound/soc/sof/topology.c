@@ -8,6 +8,7 @@
 // Author: Liam Girdwood <liam.r.girdwood@linux.intel.com>
 //
 
+#define DEBUG
 #include <linux/bits.h>
 #include <linux/device.h>
 #include <linux/errno.h>
