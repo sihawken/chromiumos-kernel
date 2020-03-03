@@ -52,6 +52,24 @@
       "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d944b5_2611eb92",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-03T23:47:59Z",
+      "side": 1,
+      "message": "on a new line, and no semi-colon, sorry for misleading on that one.\n\n - |+\n    #include \u003cdt-bindings/usb/pd.h\u003e\n    ...",
+      "parentUuid": "fedb5ee7_6e7dcd4f",
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
