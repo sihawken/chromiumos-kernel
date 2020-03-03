@@ -369,6 +369,7 @@ int drm_dp_link_probe(struct drm_dp_aux *aux, struct drm_dp_link *link)
 }
 EXPORT_SYMBOL(drm_dp_link_probe);
 
+#if 0
 /**
  * drm_dp_link_power_up() - power up a DisplayPort link
  * @aux: DisplayPort AUX channel
@@ -445,6 +446,7 @@ EXPORT_SYMBOL(drm_dp_link_power_down);
  *
  * Returns 0 on success or a negative error code on failure.
  */
+
 int drm_dp_link_configure(struct drm_dp_aux *aux, struct drm_dp_link *link)
 {
 	u8 values[2];
@@ -463,7 +465,7 @@ int drm_dp_link_configure(struct drm_dp_aux *aux, struct drm_dp_link *link)
 	return 0;
 }
 EXPORT_SYMBOL(drm_dp_link_configure);
-
+#endif
 /**
  * drm_dp_downstream_max_clock() - extract branch device max
  *                                 pixel rate for legacy VGA
