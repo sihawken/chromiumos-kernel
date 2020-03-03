@@ -3,8 +3,8 @@
  * Copyright (c) 2012-2019, The Linux Foundation. All rights reserved.
  */
 
-#ifndef _DP_EXTCON_H_
-#define _DP_EXTCON_H_
+#ifndef _DP_HPD_H_
+#define _DP_HPD_H_
 
 //#include <linux/usb/usbpd.h>
 
@@ -63,22 +63,19 @@ struct dp_usbpd_cb {
 };
 
 /**
- * dp_extcon_get() - setup usbpd module
+ * dp_hpd_get() - setup hpd module
  *
  * @dev: device instance of the caller
  * @cb: struct containing callback function pointers.
  *
  * This function allows the client to initialize the usbpd
- * module. The module will communicate with usb driver and
- * handles the power delivery (PD) communication with the
- * sink/usb device. This module will notify the client using
- * the callback functions about the connection and status.
+ * module. The module will communicate with HPD module.
  */
-struct dp_usbpd *dp_extcon_get(struct device *dev, struct dp_usbpd_cb *cb);
+struct dp_usbpd *dp_hpd_get(struct device *dev, struct dp_usbpd_cb *cb);
 
-void dp_extcon_put(struct dp_usbpd *pd);
+void dp_hpd_put(struct dp_usbpd *pd);
 
-int dp_extcon_register(struct dp_usbpd *dp_usbpd);
-void dp_extcon_unregister(struct dp_usbpd *dp_usbpd);
+int dp_hpd_register(struct dp_usbpd *dp_usbpd);
+void dp_hpd_unregister(struct dp_usbpd *dp_usbpd);
 
-#endif /* _DP_EXTCON_H_ */
+#endif /* _DP_HPD_H_ */

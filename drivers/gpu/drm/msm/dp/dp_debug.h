@@ -8,7 +8,7 @@
 
 #include "dp_panel.h"
 #include "dp_link.h"
-#include "dp_extcon.h"
+#include "dp_hpd.h"
 
 /**
  * struct dp_debug

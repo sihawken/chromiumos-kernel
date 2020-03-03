@@ -14,7 +14,7 @@
 
 #include "msm_drv.h"
 #include "msm_kms.h"
-#include "dp_extcon.h"
+#include "dp_hpd.h"
 #include "dp_parser.h"
 #include "dp_power.h"
 #include "dp_catalog.h"
@@ -505,7 +505,7 @@ static void dp_display_deinit_sub_modules(struct dp_display_private *dp)
 	dp_catalog_put(dp->catalog);
 	dp_parser_put(dp->parser);
 	dp_debug_put(dp->debug);
-	dp_extcon_put(dp->usbpd);
+	dp_hpd_put(dp->usbpd);
 }
 
 static int dp_init_sub_modules(struct dp_display_private *dp)
@@ -522,10 +522,10 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 	cb->disconnect = dp_display_usbpd_disconnect_cb;
 	cb->attention  = dp_display_usbpd_attention_cb;
 
-	dp->usbpd = dp_extcon_get(dev, cb);
+	dp->usbpd = dp_hpd_get(dev, cb);
 	if (IS_ERR(dp->usbpd)) {
 		rc = PTR_ERR(dp->usbpd);
-		DRM_ERROR("failed to initialize extcon, rc = %d\n", rc);
+		DRM_ERROR("failed to initialize hpd, rc = %d\n", rc);
 		dp->usbpd = NULL;
 		goto error;
 	}
@@ -616,7 +616,7 @@ error_power:
 error_catalog:
 	dp_parser_put(dp->parser);
 error_parser:
-	dp_extcon_put(dp->usbpd);
+	dp_hpd_put(dp->usbpd);
 error:
 	return rc;
 }

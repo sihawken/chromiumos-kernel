@@ -10,7 +10,7 @@
 #include <linux/iopoll.h>
 #include <linux/kernel.h>
 
-#include "dp_extcon.h"
+#include "dp_hpd.h"
 #include "dp_pll.h"
 #include "dp_pll_10nm.h"
 
