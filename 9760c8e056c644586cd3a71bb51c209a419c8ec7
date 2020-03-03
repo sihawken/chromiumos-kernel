@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c08ae44_4a5e62ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T23:56:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6eeee01_425c6882",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "9760c8e056c644586cd3a71bb51c209a419c8ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ea31b70_7bf55f77",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "03089f0f_2592a01f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T23:56:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ea31b70_7bf55f77",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "9760c8e056c644586cd3a71bb51c209a419c8ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aa35bed_531bbd8f",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-03T01:14:13Z",
       "side": 1,
       "message": "Does this mean this kernel code has to be in sync with EC code that follows v1 spec and if either of EC or kernel changed (to version 0), TCSS functionality will be broken?",
+      "range": {
+        "startLine": 203,
+        "startChar": 57,
+        "endLine": 203,
+        "endChar": 58
+      },
+      "revId": "9760c8e056c644586cd3a71bb51c209a419c8ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c5150d_207c0ca1",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T23:56:40Z",
+      "side": 1,
+      "message": "yes, need to merge after EC patch",
+      "parentUuid": "4aa35bed_531bbd8f",
       "range": {
         "startLine": 203,
         "startChar": 57,
@@ -91,6 +163,30 @@
       "revId": "9760c8e056c644586cd3a71bb51c209a419c8ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f244b01_3d520ba8",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T23:56:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69e62fe0_23ff4926",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 59
+      },
+      "revId": "9760c8e056c644586cd3a71bb51c209a419c8ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
