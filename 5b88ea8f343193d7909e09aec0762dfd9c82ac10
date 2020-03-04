@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "288c7015_443eecd1",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T17:04:12Z",
+      "side": 1,
+      "message": "Type C stuff is HeikkiK, but this is includes non-type C connectors. I\u0027m hoping someone on the ML will provide a suggestion during review.",
+      "parentUuid": "64731e56_e017df32",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f804eb4b_006383ad",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -362,6 +386,30 @@
     },
     {
       "key": {
+        "uuid": "2afddc66_c948560e",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T17:04:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48572da6_f76469f8",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbab6de_25a361b6",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -611,6 +659,30 @@
       "side": 1,
       "message": "Use maxItems but I\u0027m not sure how that works with the uint32-array ref. Probably don\u0027t need the uint32-array reference to enforce some min/max number of elements. Is it a multiple of some number of u32s? Maybe minItems to set some lower bound and maxItems for upper bound is best we can do here.",
       "parentUuid": "eb4fe117_7a2974e8",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 59
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8222a6_afa793b3",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T17:04:12Z",
+      "side": 1,
+      "message": "I think it\u0027s bound by the spec to 7. I can try maxItems:7 and minItems:1 as you suggested.",
+      "parentUuid": "4612c519_d5ebb897",
       "range": {
         "startLine": 93,
         "startChar": 0,
