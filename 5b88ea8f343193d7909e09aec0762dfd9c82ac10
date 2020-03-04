@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "9e2d8100_c080c064",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T17:40:42Z",
+      "side": 1,
+      "message": "Ok. Or maybe it will fall to gregkh.",
+      "parentUuid": "288c7015_443eecd1",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f804eb4b_006383ad",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -529,6 +553,30 @@
     },
     {
       "key": {
+        "uuid": "cb0cc634_e8f04809",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T17:40:42Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t really know.",
+      "parentUuid": "14da2308_871adaad",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1758a404_fbc1aeb5",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -719,6 +767,30 @@
     },
     {
       "key": {
+        "uuid": "56491e47_05d7a939",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T17:40:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc8222a6_afa793b3",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 59
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "204246a3_dcd45cf0",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -802,6 +874,30 @@
       "side": 1,
       "message": "Got it, thanks.\n\nMy lingering concern is how to encode the following statement, \", unless the bus is between parent node and the connector\". Is it possible to determine whether the bus is between parent node and connector?",
       "parentUuid": "66e3fb1b_00548df3",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 42
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35daf474_9cc10051",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T17:40:42Z",
+      "side": 1,
+      "message": "So that\u0027s to say that if a connector is a child of a type-c manager we shouldn\u0027t connect those with OF graph bindings? I don\u0027t know how to enforce that besides not listing \u0027ports\u0027 as a property that can exist in whatever parent node binding it is. So it\u0027s probably safe to ignore this part.",
+      "parentUuid": "b617304e_d2885802",
       "range": {
         "startLine": 112,
         "startChar": 0,
