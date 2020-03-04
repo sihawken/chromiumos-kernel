@@ -505,6 +505,30 @@
     },
     {
       "key": {
+        "uuid": "14da2308_871adaad",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T17:30:15Z",
+      "side": 1,
+      "message": "That seems to return a YAML \"is not an array\" error. I tried the following which seemed to work:\n\ndata-role:\n  description: ...\n  contains:\n    host:\n      description: ...\n    device:\n      description: ...\n    dual:\n      description: ...\n      \nIs the above acceptable? Or do we also need to add a maxItems: 1?",
+      "parentUuid": "c6d1590d_712ce578",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1758a404_fbc1aeb5",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
