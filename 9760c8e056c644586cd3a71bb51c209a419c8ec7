@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2cf2a46c_7766f353",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-04T00:24:10Z",
+      "side": 1,
+      "message": "Ok. Please add the dependency (Cq-Depend:) on the EC CL in the commit message, so this CL lands after the EC CL has landed.",
+      "parentUuid": "c0c5150d_207c0ca1",
+      "range": {
+        "startLine": 203,
+        "startChar": 57,
+        "endLine": 203,
+        "endChar": 58
+      },
+      "revId": "9760c8e056c644586cd3a71bb51c209a419c8ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69e62fe0_23ff4926",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
