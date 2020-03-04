@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "754b633e_4f4d91c0",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:14:46Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure who is the maintainer from looking at the log file, and didn\u0027t want to put a name without consent. Do you have a suggestion for an appropriate owner?",
+      "parentUuid": "4a896056_9b69938a",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f804eb4b_006383ad",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "00842a1c_165b542b",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:14:46Z",
+      "side": 1,
+      "message": "Noted. Let\u0027s go with \"USB\"",
+      "parentUuid": "15bcdb3a_88d948eb",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebada606_f1db617a",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -111,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d63d2187_b94d5ce9",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:14:46Z",
+      "side": 1,
+      "message": "Perhaps so. That said, these are optional even for the individual connectors. Perhaps as a follow up patch?",
+      "parentUuid": "ebada606_f1db617a",
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b28d1f4_282291c8",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -122,6 +188,30 @@
       "writtenOn": "2020-03-04T00:57:33Z",
       "side": 1,
       "message": "Don\u0027t think we need this. They\u0027re too generic as is.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "188f9ac7_6a439084",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:14:46Z",
+      "side": 1,
+      "message": "Will this mean a loss of information from the .txt file? I meant this to be a direct \"conversion patch\" so wanted to preserve all the descriptions as is.\n\nI\u0027m alright with removing it, just wanted to ensure whether it isn\u0027t better to remove it in a follow up patch.",
+      "parentUuid": "4b28d1f4_282291c8",
       "range": {
         "startLine": 51,
         "startChar": 0,
@@ -214,6 +304,30 @@
       "writtenOn": "2020-03-04T00:57:33Z",
       "side": 1,
       "message": "Would be nice if this was in the binding instead of just a comment.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 42
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2db8fd3_292d6c51",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:14:46Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with OF graph bindings, so I don\u0027t know how to encode this into a binding. Example?\n\nOr follow up patch? I can make it a series if that is preferred.",
+      "parentUuid": "204246a3_dcd45cf0",
       "range": {
         "startLine": 112,
         "startChar": 0,
