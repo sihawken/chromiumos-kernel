@@ -247,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "4757288e_58f54063",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:18:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fbab6de_25a361b6",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1758a404_fbc1aeb5",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -270,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "b3f5aba4_39894196",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:18:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1758a404_fbc1aeb5",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cab9ef4c_905cc006",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -281,6 +329,30 @@
       "writtenOn": "2020-03-04T00:57:33Z",
       "side": 1,
       "message": "Is there a max number of u32s?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 59
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4fe117_7a2974e8",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:18:50Z",
+      "side": 1,
+      "message": "Looking at the code, I think https://elixir.bootlin.com/linux/latest/source/include/linux/usb/pd.h#L203 is used.\n\nAny suggestions about how to specify this in the binding?",
+      "parentUuid": "cab9ef4c_905cc006",
       "range": {
         "startLine": 93,
         "startChar": 0,
