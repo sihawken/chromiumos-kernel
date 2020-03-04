@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "64731e56_e017df32",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T05:19:15Z",
+      "side": 1,
+      "message": "I\u0027m not really sure. Maybe whoever maintains the type-c and connector associated code in the linux kernel? I also wonder if this binding will be put into the devicetree binding repo instead of the kernel. Something like https://github.com/devicetree-org/dt-schema/tree/master/schemas in a connector directory.",
+      "parentUuid": "754b633e_4f4d91c0",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f804eb4b_006383ad",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -249,6 +273,24 @@
     },
     {
       "key": {
+        "uuid": "98614bea_f5e33e07",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T05:19:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d63d2187_b94d5ce9",
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b28d1f4_282291c8",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -284,6 +326,30 @@
       "side": 1,
       "message": "Will this mean a loss of information from the .txt file? I meant this to be a direct \"conversion patch\" so wanted to preserve all the descriptions as is.\n\nI\u0027m alright with removing it, just wanted to ensure whether it isn\u0027t better to remove it in a follow up patch.",
       "parentUuid": "4b28d1f4_282291c8",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48572da6_f76469f8",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T05:19:15Z",
+      "side": 1,
+      "message": "Feel free to send it with the properties included to the mailing list and see what Rob thinks.",
+      "parentUuid": "188f9ac7_6a439084",
       "range": {
         "startLine": 51,
         "startChar": 0,
@@ -367,6 +433,30 @@
     },
     {
       "key": {
+        "uuid": "c6d1590d_712ce578",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T05:19:15Z",
+      "side": 1,
+      "message": "I was thinking of using oneOf but I\u0027m not sure it will work.\n\n oneOf:\n  host:\n    description: host\n  device:\n    description: device\n  dual:\n    descriptoin: dual role device (DRD)",
+      "parentUuid": "694f73f6_6af94db2",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1758a404_fbc1aeb5",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -438,6 +528,30 @@
     },
     {
       "key": {
+        "uuid": "c06d27af_596b648d",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T05:19:15Z",
+      "side": 1,
+      "message": "Ok. I am wrong then! 😐",
+      "parentUuid": "77648363_47d61008",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cab9ef4c_905cc006",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -485,6 +599,30 @@
     },
     {
       "key": {
+        "uuid": "4612c519_d5ebb897",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T05:19:15Z",
+      "side": 1,
+      "message": "Use maxItems but I\u0027m not sure how that works with the uint32-array ref. Probably don\u0027t need the uint32-array reference to enforce some min/max number of elements. Is it a multiple of some number of u32s? Maybe minItems to set some lower bound and maxItems for upper bound is best we can do here.",
+      "parentUuid": "eb4fe117_7a2974e8",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 59
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "204246a3_dcd45cf0",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -520,6 +658,30 @@
       "side": 1,
       "message": "I\u0027m not familiar with OF graph bindings, so I don\u0027t know how to encode this into a binding. Example?\n\nOr follow up patch? I can make it a series if that is preferred.",
       "parentUuid": "204246a3_dcd45cf0",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 42
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e3fb1b_00548df3",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-03-04T05:19:15Z",
+      "side": 1,
+      "message": "\u0027ports\u0027 is just another property. So I guess something like how Documentation/devicetree/bindings/display/st,stm32-dsi.yaml makes ports a property. Also look at Documentation/devicetree/bindings/display/bridge/lvds-codec.yaml for how they make two ports required. I suppose only port@0 will be required because the other things are optional in connectors? Can we have SBU without SS? Is that spec compliant?",
+      "parentUuid": "b2db8fd3_292d6c51",
       "range": {
         "startLine": 112,
         "startChar": 0,
