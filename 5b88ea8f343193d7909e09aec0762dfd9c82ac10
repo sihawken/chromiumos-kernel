@@ -343,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "694f73f6_6af94db2",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:38:08Z",
+      "side": 1,
+      "message": "Wasn\u0027t clear how to do this from : https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/example-schema.yaml#L154. Do you have an example that you could point me to?",
+      "parentUuid": "4757288e_58f54063",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1758a404_fbc1aeb5",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
