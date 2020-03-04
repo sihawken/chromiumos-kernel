@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4c4a4a78_3782e763",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f804eb4b_006383ad",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91bd6618_ad58efa2",
         "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
         "patchSetId": 1
@@ -92,6 +116,30 @@
       "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb49be1_fa3754e0",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91bd6618_ad58efa2",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +187,30 @@
       "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28bff6c_c24a8130",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00842a1c_165b542b",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -306,6 +378,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "1758a404_fbc1aeb5",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "5b88ea8f343193d7909e09aec0762dfd9c82ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77648363_47d61008",
+        "filename": "Documentation/devicetree/bindings/connector/usb-connector.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:28:07Z",
+      "side": 1,
+      "message": "Done\n\nFWIW I followed : https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/example-schema.yaml#L154 which has them on the same line for properties.",
+      "parentUuid": "b3f5aba4_39894196",
       "range": {
         "startLine": 85,
         "startChar": 15,
