@@ -16,6 +16,24 @@
       "revId": "6a441d39ad73e9c693b389b623f3192103fb8ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30844c08_622b54b7",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-03-05T05:15:05Z",
+      "side": 1,
+      "message": "(added that comment on list, too: https://lore.kernel.org/patchwork/patch/1123211/#1398737)",
+      "parentUuid": "e09039f3_f6e179c9",
+      "revId": "6a441d39ad73e9c693b389b623f3192103fb8ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
