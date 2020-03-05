@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e09039f3_f6e179c9",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-03-05T05:07:16Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something here, but for example, on MT8173, vcodec_enc: vcodec@18002000 needs to use both larb3 and larb5, isn\u0027t the code below just adding a link for larb3?",
+      "revId": "6a441d39ad73e9c693b389b623f3192103fb8ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
