@@ -11,6 +11,7 @@
  * Intel TCSS (Type-C Sub System)
  */
 
+#include <linux/io.h>
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
@@ -108,6 +109,9 @@ static int cros_ec_pd_get_num_ports(struct cros_ec_tcss_info *info)
 				 NULL, 0, &resp, sizeof(resp));
 	if (ret < 0)
 		return ret;
+
+	if (resp.num_ports > IOM_MAX_PORTS)
+		return -EIO;
 
 	info->num_ports = resp.num_ports;
 
@@ -335,6 +339,13 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 			PMC_IPC_ALTMODE_REQ_MODE_CABLE_GEN_SHIFT);
 }
 
+static bool cros_ec_tcss_port_connected(u8 port, void __iomem *status_reg)
+{
+	void __iomem *reg = status_reg + (4 * port);
+
+	return !!(ioread32(reg) & IOM_PORT_STATUS_CONNECTED);
+}
+
 static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 			    u8 port, struct tcss_mux *mux_data)
 {
@@ -344,6 +355,7 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	bool retry_pmc_cmd = true;
 	u8 tcss_req[8] = { 0 };
 	u8 pmc_cmd_sts;
+	bool connected;
 	int ret;
 
 	tcss_req[0] = req_type | tcss_info->usb3_port << EC_USB3_PORT_SHIFT;
@@ -385,6 +397,24 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 
 retry_pmc_ipc_cmd:
 	tcss_res = 0;
+	/*
+	 * Duplicate connect (e.g firmware does TCSS mux configuration during
+	 * boot with devices connected to Type-C ports and kernel tries to
+	 * configure again) and disconnect requests are not supported in
+	 * TCSS mux configuration by IOM. Hence, bail out on duplicate
+	 * requests with success.
+	 */
+	connected = cros_ec_tcss_port_connected(port, info->iom_port_status);
+	dev_dbg(info->dev, "port %u connected status %u\n", port, connected);
+
+	if (req_type == PMC_IPC_DIS_REQ_RES && !connected) {
+		dev_dbg(info->dev, "port %u already disconnected\n", port);
+		goto success;
+	} else if (req_type == PMC_IPC_CONN_REQ_RES && connected) {
+		dev_dbg(info->dev, "port %u already connected\n", port);
+		goto success;
+	}
+
 	ret = intel_scu_ipc_dev_command(info->scu, PMC_IPC_USBC_CMD_ID, 0,
 					tcss_req, write_size, &tcss_res,
 					sizeof(tcss_res));
@@ -429,7 +459,8 @@ retry_pmc_ipc_cmd:
 				port, req_type);
 		goto retry_pmc_ipc_cmd;
 	}
-
+success:
+	return 0;
 err:
 	dev_err(dev, "PMC TCSS failed port=%d, req=%d, tcss_res=0x%x\n",
 		port, req_type, tcss_res);
@@ -533,6 +564,8 @@ static int cros_ec_tcss_remove(struct platform_device *pdev)
 	cancel_work_sync(&info->bh_work);
 	mutex_destroy(&info->lock);
 
+	iounmap(info->iom_port_status);
+
 	return 0;
 }
 
@@ -580,13 +613,21 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 	mutex_init(&info->lock);
 	INIT_WORK(&info->bh_work, cros_ec_tcss_bh_work);
 
+	info->iom_port_status = ioremap(IOM_PORT_STATUS_ADDR,
+					IOM_PORT_STATUS_LEN);
+
+	if (!info->iom_port_status) {
+		dev_err(dev, "failed to map iom port status register\n");
+		goto destroy_mutex;
+	}
+
 	/* Get Port detection events from the EC */
 	info->notifier.notifier_call = cros_ec_tcss_event;
 	ret = blocking_notifier_chain_register(&info->ec->event_notifier,
 					       &info->notifier);
 	if (ret < 0) {
 		dev_err(dev, "failed to register notifier\n");
-		goto destroy_mutex;
+		goto iom_iounmap;
 	}
 
 	mutex_lock(&info->lock);
@@ -607,13 +648,15 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 	}
 	mutex_unlock(&info->lock);
 
-return 0;
+	return 0;
 
 remove_tcss:
 	mutex_unlock(&info->lock);
 	blocking_notifier_chain_unregister(&info->ec->event_notifier,
 					   &info->notifier);
 	cancel_work_sync(&info->bh_work);
+iom_iounmap:
+	iounmap(info->iom_port_status);
 destroy_mutex:
 	mutex_destroy(&info->lock);
 
