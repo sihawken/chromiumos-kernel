@@ -1404,6 +1404,15 @@
 				qcom,remote-pid = <1>;
 				mboxes = <&apss_shared 12>;
 			};
+
+			modem-firmware {
+				// WAR: temporarily set the missing SIDS from this node
+				// MODEM:       (0x460-0x461)
+				// IPA:         (0x444-0x446)
+				iommus = <&apps_smmu 0x460 0x1>,
+					<&apps_smmu 0x444 0x3>;
+			};
+
 		};
 
 		mpss_perph: syscon@41a8000 {
