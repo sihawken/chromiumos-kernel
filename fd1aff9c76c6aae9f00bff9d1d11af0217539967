@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eff8d78_ef25d4fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-09T04:56:03Z",
+      "side": 1,
+      "message": "Please add \"FROMLIST:\" prefix and include a URL of patchwork page.\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#upstream_backport_fromlist_and-you",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "fd1aff9c76c6aae9f00bff9d1d11af0217539967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
