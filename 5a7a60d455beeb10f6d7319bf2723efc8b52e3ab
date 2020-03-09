@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd530c07_0d3f30d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2020-03-09T21:35:45Z",
+      "side": 1,
+      "message": "Put Cq-Depend: before Change-Id per:\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/contributing.md#cq-depend",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "5a7a60d455beeb10f6d7319bf2723efc8b52e3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
