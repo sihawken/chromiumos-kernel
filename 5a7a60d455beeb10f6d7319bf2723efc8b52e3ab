@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0e9b17d2_72cdbe97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-03-10T16:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fca9ce7_257db4ec",
+      "revId": "5a7a60d455beeb10f6d7319bf2723efc8b52e3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd530c07_0d3f30d1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -87,6 +105,30 @@
       "revId": "5a7a60d455beeb10f6d7319bf2723efc8b52e3ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03ede7a_1d57f2aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-03-10T16:51:30Z",
+      "side": 1,
+      "message": "The change-Id syntax also seemed to have worked.  I\u0027ve also found the documentation that deprecates the syntax so made the change.",
+      "parentUuid": "29033e83_c1581dce",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "5a7a60d455beeb10f6d7319bf2723efc8b52e3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
