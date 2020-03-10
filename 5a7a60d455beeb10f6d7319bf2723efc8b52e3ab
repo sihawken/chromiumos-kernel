@@ -63,6 +63,30 @@
       "revId": "5a7a60d455beeb10f6d7319bf2723efc8b52e3ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29033e83_c1581dce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-03-10T05:21:21Z",
+      "side": 1,
+      "message": "For instance, \"Cq-Depend: chromium:2051547\".",
+      "parentUuid": "b5d22d9f_7cf0959e",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "5a7a60d455beeb10f6d7319bf2723efc8b52e3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
