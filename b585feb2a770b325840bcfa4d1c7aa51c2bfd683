@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e20f3110_dbe85dfa",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2020-03-11T10:09:52Z",
+      "side": 1,
+      "message": "Comment is outdated, we stop when zones are at least half-way from the min to the low watermark.\n\nI was seeing OOMs if we only stopped 10 pages above min.",
+      "revId": "b585feb2a770b325840bcfa4d1c7aa51c2bfd683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
