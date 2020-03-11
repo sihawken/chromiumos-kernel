@@ -438,6 +438,15 @@
 			};
 		};
 
+		dvfsrc_test_perf {
+			compatible = "mediatek,dvfsrc_test-perf";
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_DISP>;
+			interconnects = <&ddr_emi MT6873_MASTER_MM_CAM &ddr_emi MT6873_SLAVE_DDR_EMI>;
+			interconnect-names = "mm-cam";
+			rc-vcore-supply = <&dvfsrc_vcore>;
+			pmic-vcore-supply = <&mt6359_vgpu11_buck_reg>;
+		};
+
 		systimer: timer@10017000 {
 			compatible = "mediatek,mt8192-timer",
 				     "mediatek,mt6765-timer";
