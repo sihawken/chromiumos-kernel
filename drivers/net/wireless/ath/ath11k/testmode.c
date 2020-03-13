@@ -230,7 +230,7 @@ static int ath11k_tm_cmd_get_version(struct ath11k *ar, struct nlattr *tb[])
 		   ATH11K_TESTMODE_VERSION_MINOR);
 
 	skb = cfg80211_testmode_alloc_reply_skb(ar->hw->wiphy,
-						nla_total_size(sizeof(u32) * 2));
+						nla_total_size(sizeof(u32) * 3));
 	if (!skb)
 		return -ENOMEM;
 
@@ -243,6 +243,13 @@ static int ath11k_tm_cmd_get_version(struct ath11k *ar, struct nlattr *tb[])
 
 	ret = nla_put_u32(skb, ATH11K_TM_ATTR_VERSION_MINOR,
 			  ATH11K_TESTMODE_VERSION_MINOR);
+	if (ret) {
+		kfree_skb(skb);
+		return ret;
+	}
+
+	ret = nla_put_u32(skb, ATH11K_TM_ATTR_WMI_OP_VERSION,
+			  ATH11K_FW_WMI_OP_VERSION_TLV);
 	if (ret) {
 		kfree_skb(skb);
 		return ret;
