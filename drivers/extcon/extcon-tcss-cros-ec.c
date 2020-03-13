@@ -73,6 +73,7 @@ err:
 static int cros_ec_pd_get_port_info(struct cros_ec_tcss_info *info,
 				    u8 port)
 {
+#if 0
 	struct cros_ec_tcss_data *tcss_data = &info->tcss[port];
 	struct ec_response_locate_chip resp;
 	struct ec_params_locate_chip req;
@@ -91,6 +92,11 @@ static int cros_ec_pd_get_port_info(struct cros_ec_tcss_info *info,
 	tcss_data->usb3_port = resp.reserved >> EC_USB3_PORT_SHIFT;
 
 	return ret;
+#endif
+	tcss_data->usb2_port = (ACPI_METHOD)
+	tcss_data->usb3_port = (ACPI_METHOD)
+	info->sbu_orientation = (ACPI_METHOD)
+	info->hsl_orientation = (ACPI_METHOD)
 }
 
 /**
@@ -356,6 +362,15 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 			      (mux_data->polarity ? PMC_IPC_CONN_REQ_ORI : 0) |
 			      (mux_data->dbg_acc ?
 			       PMC_IPC_CONN_REQ_DBG_ACC : 0);
+
+		if (info->sbu_orientation == ORIENTATION_FOLLOWS_CC)
+			tcss_req[1] |= mux_data->polarity ?
+					PMC_IPC_CONN_REQ_ORI_SBU : 0;
+
+		if (info->hsl_orientation == ORIENTATION_FOLLOWS_CC)
+			tcss_req[1] |= mux_data->polarity ?
+					PMC_IPC_CONN_REQ_ORI_HSL : 0;
+
 		write_size = PMC_IPC_CONN_REQ_WRITE_SIZE_BYTE;
 	break;
 
