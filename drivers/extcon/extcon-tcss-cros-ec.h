@@ -36,7 +36,8 @@
 
 /* PMC IPC request fields */
 #define PMC_IPC_CONN_REQ_UFP				BIT(4)
-#define PMC_IPC_CONN_REQ_ORI				GENMASK(6, 5)
+#define PMC_IPC_CONN_REQ_ORI_HSL			BIT(5)
+#define PMC_IPC_CONN_REQ_ORI_SBU			BIT(6)
 #define PMC_IPC_CONN_REQ_DBG_ACC			BIT(7)
 
 #define PMC_IPC_ALTMODE_REQ_MODE_DP			BIT(4)
@@ -95,6 +96,11 @@
 #define EC_USB2_PORT_MASK				0x0F
 #define EC_USB3_PORT_SHIFT				4
 
+enum sbu_hsl_orientation {
+	ORIENTATION_FIXED,
+	ORIENTATION_FOLLOWS_CC,
+};
+
 /* Connection states */
 enum pmc_ipc_conn_mode {
 	PMC_IPC_DISCONNECT_MODE = 0,
@@ -138,6 +144,8 @@ struct cros_ec_tcss_data {
 	enum pmc_ipc_conn_mode conn_mode;
 	u8 usb3_port;
 	u8 usb2_port;
+	bool sbu_orientation;
+	bool hsl_orientation;
 	struct tcss_mux mux_info;
 };
 
