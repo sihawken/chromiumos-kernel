@@ -892,17 +892,19 @@ static void arl_sample_latency_egress(struct arl_sched_data *q,
 
 	/* Only process TCP packets */
 	if (likely(htons(ETH_P_IP) == skb->protocol)) {
-		iph = ip_hdr(skb);
 		tcph = arl_get_tcp_header_ipv4(skb, &tcphdr);
 		if (!tcph)
 			return;
+		iph = ip_hdr(skb);
 		ct = arl_egress_find_ct_v4(skb, iph, tcph);
 	} else if (likely(htons(ETH_P_IPV6) == skb->protocol)) {
-		ipv6h = ipv6_hdr(skb);
 		tcph = arl_get_tcp_header_ipv6(skb, &tcphdr);
 		if (!tcph)
 			return;
+		ipv6h = ipv6_hdr(skb);
 		ct = arl_egress_find_ct_v6(skb, ipv6h, tcph);
+	} else {
+		return;
 	}
 
 	if (unlikely(!ct))
@@ -1069,6 +1071,7 @@ static void arl_sample_latency_ingress_v6(struct arl_sched_data *q,
 	tuple.dst.dir = IP_CT_DIR_REPLY;
 	tuple.dst.protonum = IPPROTO_TCP;
 
+	ipv6h = ipv6_hdr(skb);
 	tuple.src.u3.in6 = ipv6h->saddr;
 	tuple.dst.u3.in6 = ipv6h->daddr;
 	tuple.src.l3num = AF_INET6;
