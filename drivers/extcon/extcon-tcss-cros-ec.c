@@ -277,6 +277,17 @@ u8 cros_ec_tcss_get_next_state_req(struct cros_ec_tcss_data *port_data,
 	u8 ret =
 	    tcss_mode_states[prev_port_data->conn_mode][port_data->conn_mode];
 
+	/* Handle HPD state -> Disconnect state: configure HPD = 0 
+	 * in Alt mode and then configure Mux in disconnect mode */
+	if (ret & TO_REQ(PMC_IPC_DIS_REQ_RES)) {
+		if (prev_port_data->conn_mode == PMC_IPC_ALT_MODE) {
+			if (prev_port_data->next_seq | TO_REQ(PMC_IPC_HPD_REQ_RES)) {
+				ret |= TO_REQ(PMC_IPC_HPD_REQ_RES);
+				return ret;
+			}
+		}
+	}
+	
 	/* Handle HPD in Alternate Mode */
 	if (ret & TO_REQ(PMC_IPC_ALTMODE_REQ_RES)) {
 		if (prev_port_data->conn_mode == PMC_IPC_ALT_MODE) {
@@ -443,7 +454,7 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 	struct cros_ec_tcss_data *tcss_info;
 	struct cros_ec_tcss_data port_data;
 	u8 next_seq;
-	int ret, i;
+	int ret, i, p;
 
 	if (!info)
 		return -EIO;
@@ -476,9 +487,15 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 		 port_data.mux_info.tbt_usb4_cable_gen);
 
 	for (i = 0; i < ARRAY_SIZE(tcss_requests); i++) {
-		if (next_seq & tcss_requests[i]) {
+		p = i;
+		/* configure higher mode to lower mux mode 
+		 * if current mode < previous mode */
+		if (port_data.conn_mode < tcss_info->conn_mode) {
+			p = ARRAY_SIZE(tcss_requests) - 1 - i;
+		}
+		if (next_seq & tcss_requests[p]) {
 			ret = cros_ec_tcss_req(info,
-					       (ffs(tcss_requests[i]) - 1),
+					       (ffs(tcss_requests[p]) - 1),
 					       port, &port_data.mux_info);
 			if (ret)
 				break;
@@ -491,6 +508,7 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 		port_data.mux_info.hpd_irq = 0;
 		tcss_info->mux_info = port_data.mux_info;
 		tcss_info->conn_mode = port_data.conn_mode;
+		tcss_info->next_seq = next_seq;
 	}
 
 	return ret;

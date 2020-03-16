@@ -139,6 +139,7 @@ struct cros_ec_tcss_data {
 	u8 usb3_port;
 	u8 usb2_port;
 	struct tcss_mux mux_info;
+	u8 next_seq;
 };
 
 /* Driver specific structure that holds info on all its dependencies */
