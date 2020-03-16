@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836619cb_5febc718",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2020-03-16T18:47:56Z",
+      "side": 1,
+      "message": "There is possibility that ct is uninitialized, if the skb-\u003eprotocol was not properly set up.",
+      "range": {
+        "startLine": 912,
+        "startChar": 15,
+        "endLine": 912,
+        "endChar": 17
+      },
+      "revId": "b9a8827fa8bdc9f484449a5d7f7dd74cf91c08f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
