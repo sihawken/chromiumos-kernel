@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84e68239_fd682741",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-03-17T04:10:38Z",
+      "side": 1,
+      "message": "Can you provide a little more info on the root cause analysis?\n\nThe addition of this pullup does look logically more correct,\nbut I see in the existing arl_get_tcp_header_ipv{4,6}() has\na similar pullup so it seems likely the data is contiguous\nbefore \u0027iph\u0027 is ever dereferenced?  Did you observe a difference\nin behavior with these extra pullup calls?\n\nAnother confusion I looked at the referenced bug report and\nupdate #4 Raju has posted a backtrace where it appears to me\nis associated with the qdisc enqueue code path (I see the\nu32_classify() and finally arl_enqueue()).  While this CL\npatches the qdisc dequeue code path; am I misreading the\nbacktrace or it\u0027s incorrect (due to optimizer or some such)?",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 895,
+        "endChar": 50
+      },
+      "revId": "114ed9e8a93c790af7d73e73a67aef33aa33c4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3718a9a_a08cc063",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-03-17T04:10:38Z",
+      "side": 1,
+      "message": "If the pullup fails on line 895 it seems the function\nexits immediately.  Is it even possible to get to this\npoint and \u0027iph\u0027 is invalid?",
+      "range": {
+        "startLine": 899,
+        "startChar": 15,
+        "endLine": 899,
+        "endChar": 19
+      },
+      "revId": "114ed9e8a93c790af7d73e73a67aef33aa33c4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
