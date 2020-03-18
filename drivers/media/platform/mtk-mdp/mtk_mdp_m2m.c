@@ -596,8 +596,16 @@ static void mtk_mdp_m2m_buf_queue(struct vb2_buffer *vb)
 	v4l2_m2m_buf_queue(ctx->m2m_ctx, to_vb2_v4l2_buffer(vb));
 }
 
+static int mtk_mdp_m2m_queue_setup_wrapper(struct vb2_queue *vq,
+      unsigned int *num_buffers, unsigned int *num_planes,
+      unsigned int sizes[], struct device *alloc_devs[]) {
+  return mtk_mdp_m2m_queue_setup(vq, NULL,
+	num_buffers, num_planes, sizes, (void**)alloc_devs);
+
+}
+
 static struct vb2_ops mtk_mdp_m2m_qops = {
-	.queue_setup	 = mtk_mdp_m2m_queue_setup,
+	.queue_setup	 = mtk_mdp_m2m_queue_setup_wrapper,
 	.buf_prepare	 = mtk_mdp_m2m_buf_prepare,
 	.buf_queue	 = mtk_mdp_m2m_buf_queue,
 	.wait_prepare	 = mtk_mdp_ctx_unlock,
