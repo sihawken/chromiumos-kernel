@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "813f1b76_a9939451",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-03-18T02:33:39Z",
+      "side": 1,
+      "message": "I had looked at the arl_sample_latency_ingress_v4() yesterday and\nwas a little confused by the fact \u0027q\u0027, \u0027skb\u0027, and \u0027tcph\u0027 were all input\nparameters but \u0027iph\u0027 was seemingly an output parameter that was not\nactually used by the caller.  In that function I did verify \u0027iph\u0027\nwas properly initialized, but just assumed the IPv6 function was\nidentical. :-(\n\nSince the \u0027iph\u0027 in v4 function and \u0027ipv6h\u0027 in v6 function output\nis not actually used by the caller I would go one step further\nand remove those from the function signature.  Making them locals\nwill make it more obvious they need to be initialized within\nthe function, eliminates confusion on whether they\u0027re inputs\nalready initialized by caller.  Optional.",
+      "parentUuid": "09225a8e_c307d746",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 895,
+        "endChar": 50
+      },
+      "revId": "114ed9e8a93c790af7d73e73a67aef33aa33c4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3718a9a_a08cc063",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 2
