@@ -1,0 +1,39 @@
+Device tree bindings for AT / PS2 keyboard device
+
+Optional properties:
+
+	num-top-row-keys: The number of keys in the top row of the keyboard.
+	top-row-usage-codes: 
+			An ordered array of the 16 bit usage codes for the
+			top keys. Arranged in order from left to right.
+
+Example:
+
+	This is a sample ACPI _DSD node describing the properties:
+	(SCANCODE_* are #defined macros for scancodes/usage codes)
+
+        Name (_DSD, Package () {
+                ToUUID("daffd814-6eba-4d8c-8a91-bc9bbf4aa301"),
+                Package () {
+                        Package () { "ps2k-num-top-row-keys", 0x0E },
+                        Package () { "ps2k-top-row-usage-codes",
+                                Package () {
+                                        0x76, /* Esc */               /* T0 */
+                                        SCANCODE_BACK,                /* T1 */
+                                        SCANCODE_REFRESH,             /* T2 */
+                                        SCANCODE_ZOOM,                /* T3 */
+                                        SCANCODE_SCALE,               /* T4 */
+                                        SCANCODE_SNIP,                /* T5 */
+                                        SCANCODE_BRIGHTNESS_DOWN,     /* T6 */
+                                        SCANCODE_BRIGHTNESS_UP,       /* T7 */
+                                        SCANCODE_PRIVACY_SCRN_TOGGLE, /* T8 */
+                                        SCANCODE_KBD_BKLIGHT_DOWN,    /* T9 */
+                                        SCANCODE_KBD_BKLIGHT_UP,      /* T10 */
+                                        SCANCODE_VOL_MUTE,            /* T11 */
+                                        SCANCODE_VOL_DOWN,            /* T12 */
+                                        SCANCODE_VOL_UP,              /* T13 */
+                                }
+                        }
+                }
+        })
+

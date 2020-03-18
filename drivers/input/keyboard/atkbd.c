@@ -28,6 +28,7 @@
 #include <linux/libps2.h>
 #include <linux/mutex.h>
 #include <linux/dmi.h>
+#include <linux/property.h>
 
 #define DRIVER_DESC	"AT and PS/2 keyboard driver"
 
@@ -66,6 +67,8 @@ MODULE_PARM_DESC(extra, "Enable extra LEDs and keys on IBM RapidAcces, EzKey and
 static bool atkbd_terminal;
 module_param_named(terminal, atkbd_terminal, bool, 0);
 MODULE_PARM_DESC(terminal, "Enable break codes on an IBM Terminal keyboard connected via AT/PS2");
+
+#define MAX_TOP_ROW_KEYS	32
 
 /*
  * Scancode to keycode tables. These are just the default setting, and
@@ -234,6 +237,9 @@ struct atkbd {
 
 	/* Serializes reconnect(), attr->set() and event work */
 	struct mutex mutex;
+
+	uint16_t top_row_usage_codes[MAX_TOP_ROW_KEYS];
+	uint8_t num_top_row_keys;
 };
 
 /*
@@ -287,6 +293,7 @@ static struct device_attribute atkbd_attr_##_name =				\
 	__ATTR(_name, S_IRUGO, atkbd_do_show_##_name, NULL);
 
 ATKBD_DEFINE_RO_ATTR(err_count);
+ATKBD_DEFINE_RO_ATTR(num_top_row_keys);
 
 static struct attribute *atkbd_attributes[] = {
 	&atkbd_attr_extra.attr,
@@ -296,11 +303,75 @@ static struct attribute *atkbd_attributes[] = {
 	&atkbd_attr_softrepeat.attr,
 	&atkbd_attr_softraw.attr,
 	&atkbd_attr_err_count.attr,
+	&atkbd_attr_num_top_row_keys.attr,
+	NULL
+};
+
+static ssize_t atkbd_show_num_top_row_keys(struct atkbd *atkbd, char *buf)
+{
+	return sprintf(buf, "%u\n", atkbd->num_top_row_keys);
+}
+
+static umode_t atkbd_is_visible(struct kobject *kobj,
+				struct attribute *attr, int i)
+{
+	struct device *dev = container_of(kobj, struct device, kobj);
+	struct serio *serio = to_serio_port(dev);
+	struct atkbd *atkbd = serio_get_drvdata(serio);
+
+	if (attr == &atkbd_attr_num_top_row_keys.attr &&
+	    atkbd->num_top_row_keys)
+		return attr->mode;
+
+	return 0;
+}
+
+static ssize_t top_row_usage_codes_read(struct file *file, struct kobject *kobj,
+					struct bin_attribute *attr, char *buf,
+					loff_t off, size_t count)
+{
+	struct device *dev = container_of(kobj, struct device, kobj);
+	struct serio *serio = to_serio_port(dev);
+	struct atkbd *atkbd = serio_get_drvdata(serio);
+	uint8_t *ptr = (uint8_t *) atkbd->top_row_usage_codes;
+	size_t size;
+
+	if (!atkbd->num_top_row_keys)
+		return 0;
+
+	size = 2 * atkbd->num_top_row_keys - off;
+	if (count <= size)
+		size = count;
+
+	memcpy(buf, ptr + off, size);
+	return size;
+}
+
+static BIN_ATTR_RO(top_row_usage_codes, 2 * MAX_TOP_ROW_KEYS);
+
+static umode_t atkbd_is_bin_visible(struct kobject *kobj,
+				    struct bin_attribute *attr, int i)
+{
+	struct device *dev = container_of(kobj, struct device, kobj);
+	struct serio *serio = to_serio_port(dev);
+	struct atkbd *atkbd = serio_get_drvdata(serio);
+
+	if (attr == &bin_attr_top_row_usage_codes && atkbd->num_top_row_keys)
+		return attr->attr.mode;
+
+	return 0;
+}
+
+static struct bin_attribute *atkbd_bin_attributes[] = {
+	&bin_attr_top_row_usage_codes,
 	NULL
 };
 
 static struct attribute_group atkbd_attribute_group = {
 	.attrs	= atkbd_attributes,
+	.bin_attrs = atkbd_bin_attributes,
+	.is_visible = atkbd_is_visible,
+	.is_bin_visible = atkbd_is_bin_visible,
 };
 
 static const unsigned int xl_table[] = {
@@ -1125,6 +1196,36 @@ static void atkbd_set_device_attrs(struct atkbd *atkbd)
 	}
 }
 
+static void atkbd_parse_fwnode_data(struct serio *serio)
+{
+	struct atkbd *atkbd = serio_get_drvdata(serio);
+	struct device *dev = &serio->dev;
+
+	if (!dev_fwnode(dev))
+		return;
+
+	if (device_property_read_u8(dev, "ps2k-num-top-row-keys",
+				    &atkbd->num_top_row_keys))
+		return;
+
+	if (atkbd->num_top_row_keys > MAX_TOP_ROW_KEYS) {
+		dev_err(dev, "Invalid ps2k-num-top-row-keys (=%u)\n",
+			atkbd->num_top_row_keys);
+		goto err_out;
+	}
+
+	if (device_property_read_u16_array(dev, "ps2k-top-row-usage-codes",
+					   atkbd->top_row_usage_codes,
+					   atkbd->num_top_row_keys)) {
+		dev_err(dev, "Invalid ps2k-num-top-row-keys\n");
+		goto err_out;
+	}
+	return;
+err_out:
+	atkbd->num_top_row_keys = 0;
+	return;
+}
+
 /*
  * atkbd_connect() is called when the serio module finds an interface
  * that isn't handled yet by an appropriate device driver. We check if
@@ -1187,6 +1288,8 @@ static int atkbd_connect(struct serio *serio, struct serio_driver *drv)
 		atkbd->set = 2;
 		atkbd->id = 0xab00;
 	}
+
+	atkbd_parse_fwnode_data(serio);
 
 	atkbd_set_keycode_table(atkbd);
 	atkbd_set_device_attrs(atkbd);
