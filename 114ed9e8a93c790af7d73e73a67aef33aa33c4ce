@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09225a8e_c307d746",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-03-18T01:05:04Z",
+      "side": 1,
+      "message": "The crash report shows: PC is at arl_enqueue (0x1070) +0x324/0x444, which disassembly point to:\n\n                tcph \u003d arl_get_tcp_header_ipv6(skb, \u0026tcphdr);\n    1334:       e1a00005        mov     r0, r5\n    1338:       e24b106c        sub     r1, fp, #108    ; 0x6c\n    133c:       ebfffd15        bl      798 \u003carl_get_tcp_header_ipv6\u003e\n                if (!tcph)\n    1340:       e2507000        subs    r7, r0, #0\n    1344:       0a00003f        beq     1448 \u003carl_enqueue+0x3d8\u003e\n        if (!skb || !skb-\u003edev)\n    1348:       e3550000        cmp     r5, #0\n    134c:       0a00003d        beq     1448 \u003carl_enqueue+0x3d8\u003e\n    1350:       e5953014        ldr     r3, [r5, #20]\n    1354:       e3530000        cmp     r3, #0\n    1358:       0a00003a        beq     1448 \u003carl_enqueue+0x3d8\u003e\n        if (!arl_latency_sampling_enabled)\n    135c:       e59f3148        ldr     r3, [pc, #328]  ; 14ac \u003carl_enqueue+0x43c\u003e\n    1360:       e5d33000        ldrb    r3, [r3]\n    1364:       e3530000        cmp     r3, #0\n    1368:       0a000036        beq     1448 \u003carl_enqueue+0x3d8\u003e\n        memset(\u0026tuple, 0, sizeof(tuple));\n    136c:       e24b5058        sub     r5, fp, #88     ; 0x58\n    1370:       e3a01028        mov     r1, #40 ; 0x28\n    1374:       e1a00005        mov     r0, r5\n    1378:       ebfffffe        bl      0 \u003c__memzero\u003e\n        tuple.dst.dir \u003d IP_CT_DIR_REPLY;\n    137c:       e54b9031        strb    r9, [fp, #-49]  ; 0xffffffcf\n        tuple.dst.protonum \u003d IPPROTO_TCP;\n    1380:       e3a03006        mov     r3, #6\n        tuple.src.u3.in6 \u003d ipv6h-\u003esaddr;\n    1384:       e3a09000        mov     r9, #0\n        tuple.dst.protonum \u003d IPPROTO_TCP;\n    1388:       e54b3032        strb    r3, [fp, #-50]  ; 0xffffffce\n        tuple.src.u3.in6 \u003d ipv6h-\u003esaddr;\n    138c:       e2893008        add     r3, r9, #8\n        tuple.dst.u3.in6 \u003d ipv6h-\u003edaddr;\n    1390:       e24be044        sub     lr, fp, #68     ; 0x44\n        tuple.src.u3.in6 \u003d ipv6h-\u003esaddr;\n    1394:       e893000f        ldm     r3, {r0, r1, r2, r3}\n    1398:       e885000f        stm     r5, {r0, r1, r2, r3}\n        tuple.dst.u3.in6 \u003d ipv6h-\u003edaddr;\nYes, you are right. It is at arl_sample_latency_ingress_v6(). Thanks for catching this",
+      "parentUuid": "84e68239_fd682741",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 895,
+        "endChar": 50
+      },
+      "revId": "114ed9e8a93c790af7d73e73a67aef33aa33c4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3718a9a_a08cc063",
         "filename": "net/sched/sch_arl.c",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "114ed9e8a93c790af7d73e73a67aef33aa33c4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0877a294_9da12cbf",
+        "filename": "net/sched/sch_arl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-03-18T01:05:04Z",
+      "side": 1,
+      "message": "This just try to be safe to make sure iph is not get set to null in the next line by \"iph \u003d ip_hdr()\"\nTo avoid the redundant call to pskb_may_pull(), I reorder the code to set tcph first. arl_get_tcp_header_ipv4/6() will check header size.",
+      "parentUuid": "b3718a9a_a08cc063",
+      "range": {
+        "startLine": 899,
+        "startChar": 15,
+        "endLine": 899,
+        "endChar": 19
+      },
+      "revId": "114ed9e8a93c790af7d73e73a67aef33aa33c4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
