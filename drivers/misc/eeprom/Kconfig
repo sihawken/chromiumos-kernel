@@ -129,4 +129,17 @@ config EEPROM_EE1004
 	  This driver can also be built as a module.  If so, the module
 	  will be called ee1004.
 
+config EEPROM_GT9769
+        tristate "GT9769 EEPROM support"
+        depends on I2C && SYSFS
+        select NVMEM
+        select NVMEM_SYSFS
+        select REGMAP_I2C
+        help
+          Enable this driver to get read support to GT9769 EEPROM. The sysfs
+          entry will be created for that EEPROM allowing to read data.
+
+          This driver can also be built as a module.  If so, the module
+          will be called eeprom-gt9769.
+
 endmenu

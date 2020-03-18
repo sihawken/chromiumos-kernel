@@ -1,0 +1,9 @@
+Giantec Semiconductor GT9769 eeprom driver
+
+GT9769 is a camera eeprom.
+
+Mandatory properties:
+
+- compatible: "giantec,gt9769-eeprom"
+- reg: I2C slave address of eeprom
+
