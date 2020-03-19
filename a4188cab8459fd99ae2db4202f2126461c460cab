@@ -16,6 +16,24 @@
       "revId": "a4188cab8459fd99ae2db4202f2126461c460cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2916c75e_e1266c0f",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1246144
+      },
+      "writtenOn": "2020-03-19T07:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08d639d_1af7f2e8",
+      "revId": "a4188cab8459fd99ae2db4202f2126461c460cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
