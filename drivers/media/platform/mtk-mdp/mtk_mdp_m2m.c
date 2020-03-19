@@ -1,15 +1,22 @@
-// SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright (c) 2015-2016 MediaTek Inc.
  * Author: Houlong Wei <houlong.wei@mediatek.com>
  *         Ming Hsiu Tsai <minghsiu.tsai@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
  */
 
 #include <linux/device.h>
 #include <linux/errno.h>
 #include <linux/kernel.h>
 #include <linux/pm_runtime.h>
-#include <linux/slab.h>
 #include <linux/workqueue.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-ioctl.h>
@@ -38,23 +45,31 @@ struct mtk_mdp_pix_limit {
 	u16 target_rot_en_h;
 };
 
-static struct mtk_mdp_pix_align mtk_mdp_size_align = {
-	.org_w			= 16,
-	.org_h			= 16,
-	.target_w		= 2,
-	.target_h		= 2,
+/**
+ *  struct mtk_mdp_pix_align - alignement of image
+ *  @org_w: source alignment of width
+ *  @org_h: source alignment of height
+ *  @target_w: dst alignment of width
+ *  @target_h: dst alignment of height
+ */
+struct mtk_mdp_pix_align {
+	u16 org_w;
+	u16 org_h;
+	u16 target_w;
+	u16 target_h;
 };
 
 static const struct mtk_mdp_fmt mtk_mdp_formats[] = {
 	{
-		.pixelformat	= V4L2_PIX_FMT_MT21C,
+		.name		= "YUV420 MT21. 2p, Y/CbCr",
+		.pixelformat	= V4L2_PIX_FMT_MT21,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
 		.num_comp	= 2,
-		.align		= &mtk_mdp_size_align,
 		.flags		= MTK_MDP_FMT_FLAG_OUTPUT,
 	}, {
+		.name		= "YUV420 non-contig. 2p, Y/CbCr",
 		.pixelformat	= V4L2_PIX_FMT_NV12M,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
@@ -63,6 +78,7 @@ static const struct mtk_mdp_fmt mtk_mdp_formats[] = {
 		.flags		= MTK_MDP_FMT_FLAG_OUTPUT |
 				  MTK_MDP_FMT_FLAG_CAPTURE,
 	}, {
+		.name		= "YUV420 non-contig. 3p, Y/Cb/Cr",
 		.pixelformat	= V4L2_PIX_FMT_YUV420M,
 		.depth		= { 8, 2, 2 },
 		.row_depth	= { 8, 4, 4 },
@@ -71,6 +87,7 @@ static const struct mtk_mdp_fmt mtk_mdp_formats[] = {
 		.flags		= MTK_MDP_FMT_FLAG_OUTPUT |
 				  MTK_MDP_FMT_FLAG_CAPTURE,
 	}, {
+		.name		= "YVU420 contig, YCrCb",
 		.pixelformat	= V4L2_PIX_FMT_YVU420,
 		.depth		= { 12 },
 		.row_depth	= { 8 },
@@ -97,10 +114,9 @@ static struct mtk_mdp_pix_limit mtk_mdp_size_min = {
 	.target_rot_en_h	= 16,
 };
 
-/* align size for normal raster scan pixel format */
-static struct mtk_mdp_pix_align mtk_mdp_rs_align = {
-	.org_w			= 2,
-	.org_h			= 2,
+static struct mtk_mdp_pix_align mtk_mdp_size_align = {
+	.org_w			= 16,
+	.org_h			= 16,
 	.target_w		= 2,
 	.target_h		= 2,
 };
@@ -108,7 +124,7 @@ static struct mtk_mdp_pix_align mtk_mdp_rs_align = {
 static struct mtk_mdp_variant mtk_mdp_default_variant = {
 	.pix_max		= &mtk_mdp_size_max,
 	.pix_min		= &mtk_mdp_size_min,
-	.pix_align		= &mtk_mdp_rs_align,
+	.pix_align		= &mtk_mdp_size_align,
 	.h_scale_up_max		= 32,
 	.v_scale_up_max		= 32,
 	.h_scale_down_max	= 32,
@@ -192,26 +208,12 @@ static const struct mtk_mdp_fmt *mtk_mdp_try_fmt_mplane(struct mtk_mdp_ctx *ctx,
 	}
 
 	pix_mp->field = V4L2_FIELD_NONE;
-	pix_mp->pixelformat = fmt->pixelformat;
-	if (!V4L2_TYPE_IS_OUTPUT(f->type)) {
-		pix_mp->colorspace = ctx->colorspace;
-		pix_mp->xfer_func = ctx->xfer_func;
-		pix_mp->ycbcr_enc = ctx->ycbcr_enc;
-		pix_mp->quantization = ctx->quant;
-	}
-	memset(pix_mp->reserved, 0, sizeof(pix_mp->reserved));
 
 	max_w = variant->pix_max->target_rot_dis_w;
 	max_h = variant->pix_max->target_rot_dis_h;
 
-	if (fmt->align == NULL) {
-		/* use default alignment */
-		align_w = variant->pix_align->org_w;
-		align_h = variant->pix_align->org_h;
-	} else {
-		align_w = fmt->align->org_w;
-		align_h = fmt->align->org_h;
-	}
+	align_w = variant->pix_align->org_w;
+	align_h = variant->pix_align->org_h;
 
 	if (V4L2_TYPE_IS_OUTPUT(f->type)) {
 		min_w = variant->pix_min->org_w;
@@ -221,7 +223,7 @@ static const struct mtk_mdp_fmt *mtk_mdp_try_fmt_mplane(struct mtk_mdp_ctx *ctx,
 		min_h = variant->pix_min->target_rot_dis_h;
 	}
 
-	mtk_mdp_dbg(2, "[%d] type:%d, wxh:%ux%u, align:%ux%u, max:%ux%u",
+	mtk_mdp_dbg(2, "[%d] type:%d, wxh:%dx%d, align:%dx%d, max:%dx%d",
 		    ctx->id, f->type, pix_mp->width, pix_mp->height,
 		    align_w, align_h, max_w, max_h);
 	/*
@@ -235,7 +237,7 @@ static const struct mtk_mdp_fmt *mtk_mdp_try_fmt_mplane(struct mtk_mdp_ctx *ctx,
 				  &pix_mp->height, min_h, max_h, align_h);
 
 	if (org_w != pix_mp->width || org_h != pix_mp->height)
-		mtk_mdp_dbg(1, "[%d] size change:%ux%u to %ux%u", ctx->id,
+		mtk_mdp_dbg(1, "[%d] size change:%dx%d to %dx%d", ctx->id,
 			    org_w, org_h, pix_mp->width, pix_mp->height);
 	pix_mp->num_planes = fmt->num_planes;
 
@@ -247,16 +249,14 @@ static const struct mtk_mdp_fmt *mtk_mdp_try_fmt_mplane(struct mtk_mdp_ctx *ctx,
 		pix_mp->plane_fmt[i].bytesperline = bpl;
 		if (pix_mp->plane_fmt[i].sizeimage < sizeimage)
 			pix_mp->plane_fmt[i].sizeimage = sizeimage;
-		memset(pix_mp->plane_fmt[i].reserved, 0,
-		       sizeof(pix_mp->plane_fmt[i].reserved));
-		mtk_mdp_dbg(2, "[%d] p%d, bpl:%d, sizeimage:%u (%u)", ctx->id,
-			    i, bpl, pix_mp->plane_fmt[i].sizeimage, sizeimage);
+		mtk_mdp_dbg(2, "[%d] p%d, bpl:%d, sizeimage:%d", ctx->id, i,
+			    bpl, pix_mp->plane_fmt[i].sizeimage);
 	}
 
 	return fmt;
 }
 
-static struct mtk_mdp_frame *mtk_mdp_ctx_get_frame(struct mtk_mdp_ctx *ctx,
+struct mtk_mdp_frame *mtk_mdp_ctx_get_frame(struct mtk_mdp_ctx *ctx,
 					    enum v4l2_buf_type type)
 {
 	if (V4L2_TYPE_IS_OUTPUT(type))
@@ -362,20 +362,6 @@ static inline struct mtk_mdp_ctx *ctrl_to_ctx(struct v4l2_ctrl *ctrl)
 	return container_of(ctrl->handler, struct mtk_mdp_ctx, ctrl_handler);
 }
 
-void mtk_mdp_ctx_state_lock_set(struct mtk_mdp_ctx *ctx, u32 state)
-{
-	mutex_lock(&ctx->slock);
-	ctx->state |= state;
-	mutex_unlock(&ctx->slock);
-}
-
-static void mtk_mdp_ctx_state_lock_clear(struct mtk_mdp_ctx *ctx, u32 state)
-{
-	mutex_lock(&ctx->slock);
-	ctx->state &= ~state;
-	mutex_unlock(&ctx->slock);
-}
-
 static bool mtk_mdp_ctx_state_is_set(struct mtk_mdp_ctx *ctx, u32 mask)
 {
 	bool ret;
@@ -384,6 +370,20 @@ static bool mtk_mdp_ctx_state_is_set(struct mtk_mdp_ctx *ctx, u32 mask)
 	ret = (ctx->state & mask) == mask;
 	mutex_unlock(&ctx->slock);
 	return ret;
+}
+
+static void mtk_mdp_ctx_lock(struct vb2_queue *vq)
+{
+	struct mtk_mdp_ctx *ctx = vb2_get_drv_priv(vq);
+
+	mutex_lock(&ctx->mdp_dev->lock);
+}
+
+static void mtk_mdp_ctx_unlock(struct vb2_queue *vq)
+{
+	struct mtk_mdp_ctx *ctx = vb2_get_drv_priv(vq);
+
+	mutex_unlock(&ctx->mdp_dev->lock);
 }
 
 static void mtk_mdp_set_frame_size(struct mtk_mdp_frame *frame, int width,
@@ -589,14 +589,14 @@ static void mtk_mdp_m2m_buf_queue(struct vb2_buffer *vb)
 	v4l2_m2m_buf_queue(ctx->m2m_ctx, to_vb2_v4l2_buffer(vb));
 }
 
-static const struct vb2_ops mtk_mdp_m2m_qops = {
+static struct vb2_ops mtk_mdp_m2m_qops = {
 	.queue_setup	 = mtk_mdp_m2m_queue_setup,
 	.buf_prepare	 = mtk_mdp_m2m_buf_prepare,
 	.buf_queue	 = mtk_mdp_m2m_buf_queue,
+	.wait_prepare	 = mtk_mdp_ctx_unlock,
+	.wait_finish	 = mtk_mdp_ctx_lock,
 	.stop_streaming	 = mtk_mdp_m2m_stop_streaming,
 	.start_streaming = mtk_mdp_m2m_start_streaming,
-	.wait_prepare	 = vb2_ops_wait_prepare,
-	.wait_finish	 = vb2_ops_wait_finish,
 };
 
 static int mtk_mdp_m2m_querycap(struct file *file, void *fh,
@@ -605,14 +605,14 @@ static int mtk_mdp_m2m_querycap(struct file *file, void *fh,
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
 
-	strscpy(cap->driver, MTK_MDP_MODULE_NAME, sizeof(cap->driver));
-	strscpy(cap->card, mdp->pdev->name, sizeof(cap->card));
-	strscpy(cap->bus_info, "platform:mt8173", sizeof(cap->bus_info));
+	strlcpy(cap->driver, mdp->pdev->name, sizeof(cap->driver));
+	strlcpy(cap->card, mdp->pdev->name, sizeof(cap->card));
+	strlcpy(cap->bus_info, "platform:mt8173", sizeof(cap->bus_info));
 
 	return 0;
 }
 
-static int mtk_mdp_enum_fmt(struct v4l2_fmtdesc *f, u32 type)
+static int mtk_mdp_enum_fmt_mplane(struct v4l2_fmtdesc *f, u32 type)
 {
 	const struct mtk_mdp_fmt *fmt;
 
@@ -620,27 +620,26 @@ static int mtk_mdp_enum_fmt(struct v4l2_fmtdesc *f, u32 type)
 	if (!fmt)
 		return -EINVAL;
 
+	strlcpy(f->description, fmt->name, sizeof(f->description));
 	f->pixelformat = fmt->pixelformat;
 
 	return 0;
 }
 
-static int mtk_mdp_m2m_enum_fmt_vid_cap(struct file *file, void *priv,
-					struct v4l2_fmtdesc *f)
+static int mtk_mdp_m2m_enum_fmt_mplane_vid_cap(struct file *file, void *priv,
+				       struct v4l2_fmtdesc *f)
 {
-	return mtk_mdp_enum_fmt(f, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+	return mtk_mdp_enum_fmt_mplane(f, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 }
 
-static int mtk_mdp_m2m_enum_fmt_vid_out(struct file *file, void *priv,
-					struct v4l2_fmtdesc *f)
+static int mtk_mdp_m2m_enum_fmt_mplane_vid_out(struct file *file, void *priv,
+				       struct v4l2_fmtdesc *f)
 {
-	return mtk_mdp_enum_fmt(f, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	return mtk_mdp_enum_fmt_mplane(f, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 }
 
-static int mtk_mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
-				    struct v4l2_format *f)
+static int mtk_mdp_g_fmt_mplane(struct mtk_mdp_ctx *ctx, struct v4l2_format *f)
 {
-	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 	struct mtk_mdp_frame *frame;
 	struct v4l2_pix_format_mplane *pix_mp;
 	int i;
@@ -655,12 +654,6 @@ static int mtk_mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	pix_mp->field = V4L2_FIELD_NONE;
 	pix_mp->pixelformat = frame->fmt->pixelformat;
 	pix_mp->num_planes = frame->fmt->num_planes;
-	pix_mp->colorspace = ctx->colorspace;
-	pix_mp->xfer_func = ctx->xfer_func;
-	pix_mp->ycbcr_enc = ctx->ycbcr_enc;
-	pix_mp->quantization = ctx->quant;
-	mtk_mdp_dbg(2, "[%d] wxh:%dx%d", ctx->id,
-		    pix_mp->width, pix_mp->height);
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
 		pix_mp->plane_fmt[i].bytesperline = (frame->width *
@@ -674,6 +667,14 @@ static int mtk_mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	}
 
 	return 0;
+}
+
+static int mtk_mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
+				    struct v4l2_format *f)
+{
+	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
+
+	return mtk_mdp_g_fmt_mplane(ctx, f);
 }
 
 static int mtk_mdp_m2m_try_fmt_mplane(struct file *file, void *fh,
@@ -692,19 +693,17 @@ static int mtk_mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 	struct vb2_queue *vq;
 	struct mtk_mdp_frame *frame;
-	struct v4l2_pix_format_mplane *pix_mp;
-	const struct mtk_mdp_fmt *fmt;
+	struct v4l2_pix_format_mplane *pix;
 	int i;
 
 	mtk_mdp_dbg(2, "[%d] type:%d", ctx->id, f->type);
 
 	frame = mtk_mdp_ctx_get_frame(ctx, f->type);
-	fmt = mtk_mdp_try_fmt_mplane(ctx, f);
-	if (!fmt) {
-		mtk_mdp_err("[%d] try_fmt failed, type:%d", ctx->id, f->type);
+	frame->fmt = mtk_mdp_try_fmt_mplane(ctx, f);
+	if (!frame->fmt) {
+		mtk_mdp_err("try_fmt failed");
 		return -EINVAL;
 	}
-	frame->fmt = fmt;
 
 	vq = v4l2_m2m_get_vq(ctx->m2m_ctx, f->type);
 	if (vb2_is_streaming(vq)) {
@@ -712,24 +711,13 @@ static int mtk_mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 		return -EBUSY;
 	}
 
-	pix_mp = &f->fmt.pix_mp;
+	pix = &f->fmt.pix_mp;
 	for (i = 0; i < frame->fmt->num_planes; i++) {
-		frame->payload[i] = pix_mp->plane_fmt[i].sizeimage;
-		frame->pitch[i] = pix_mp->plane_fmt[i].bytesperline;
+		frame->payload[i] = pix->plane_fmt[i].sizeimage;
+		frame->pitch[i] = pix->plane_fmt[i].bytesperline;
 	}
 
-	mtk_mdp_set_frame_size(frame, pix_mp->width, pix_mp->height);
-	if (V4L2_TYPE_IS_OUTPUT(f->type)) {
-		ctx->colorspace = pix_mp->colorspace;
-		ctx->xfer_func = pix_mp->xfer_func;
-		ctx->ycbcr_enc = pix_mp->ycbcr_enc;
-		ctx->quant = pix_mp->quantization;
-	}
-
-	if (V4L2_TYPE_IS_OUTPUT(f->type))
-		mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_SRC_FMT);
-	else
-		mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_DST_FMT);
+	mtk_mdp_set_frame_size(frame, pix->width, pix->height);
 
 	mtk_mdp_dbg(2, "[%d] type:%d, frame:%dx%d", ctx->id, f->type,
 		    frame->width, frame->height);
@@ -742,13 +730,6 @@ static int mtk_mdp_m2m_reqbufs(struct file *file, void *fh,
 {
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 
-	if (reqbufs->count == 0) {
-		if (reqbufs->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_SRC_FMT);
-		else
-			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_DST_FMT);
-	}
-
 	return v4l2_m2m_reqbufs(file, ctx->m2m_ctx, reqbufs);
 }
 
@@ -756,37 +737,16 @@ static int mtk_mdp_m2m_streamon(struct file *file, void *fh,
 				enum v4l2_buf_type type)
 {
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
-	int ret;
-
-	/* The source and target color format need to be set */
-	if (V4L2_TYPE_IS_OUTPUT(type)) {
-		if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_SRC_FMT))
-			return -EINVAL;
-	} else if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT)) {
-		return -EINVAL;
-	}
-
-	if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_VPU_INIT)) {
-		ret = mtk_mdp_vpu_init(&ctx->vpu);
-		if (ret < 0) {
-			dev_err(&ctx->mdp_dev->pdev->dev,
-				"vpu init failed %d\n",
-				ret);
-			return -EINVAL;
-		}
-		mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_VPU_INIT);
-	}
 
 	return v4l2_m2m_streamon(file, ctx->m2m_ctx, type);
 }
 
-static inline bool mtk_mdp_is_target_compose(u32 target)
+static int mtk_mdp_m2m_streamoff(struct file *file, void *fh,
+			    enum v4l2_buf_type type)
 {
-	if (target == V4L2_SEL_TGT_COMPOSE_DEFAULT
-	    || target == V4L2_SEL_TGT_COMPOSE_BOUNDS
-	    || target == V4L2_SEL_TGT_COMPOSE)
-		return true;
-	return false;
+	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
+
+	return v4l2_m2m_streamoff(file, ctx->m2m_ctx, type);
 }
 
 static inline bool mtk_mdp_is_target_crop(u32 target)
@@ -799,24 +759,10 @@ static inline bool mtk_mdp_is_target_crop(u32 target)
 }
 
 static int mtk_mdp_m2m_g_selection(struct file *file, void *fh,
-				       struct v4l2_selection *s)
+				   struct v4l2_selection *s)
 {
 	struct mtk_mdp_frame *frame;
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
-	bool valid = false;
-
-	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
-		if (mtk_mdp_is_target_compose(s->target))
-			valid = true;
-	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
-		if (mtk_mdp_is_target_crop(s->target))
-			valid = true;
-	}
-	if (!valid) {
-		mtk_mdp_dbg(1, "[%d] invalid type:%d,%u", ctx->id, s->type,
-			    s->target);
-		return -EINVAL;
-	}
 
 	frame = mtk_mdp_ctx_get_frame(ctx, s->type);
 
@@ -882,6 +828,7 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 		if (s->target == V4L2_SEL_TGT_CROP)
 			valid = true;
 	}
+
 	if (!valid) {
 		mtk_mdp_dbg(1, "[%d] invalid type:%d,%u", ctx->id, s->type,
 			    s->target);
@@ -899,24 +846,21 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 		frame = &ctx->d_frame;
 
 	/* Check to see if scaling ratio is within supported range */
-	if (mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT | MTK_MDP_SRC_FMT)) {
-		if (V4L2_TYPE_IS_OUTPUT(s->type)) {
-			ret = mtk_mdp_check_scaler_ratio(variant, new_r.width,
-				new_r.height, ctx->d_frame.crop.width,
-				ctx->d_frame.crop.height,
-				ctx->ctrls.rotate->val);
-		} else {
-			ret = mtk_mdp_check_scaler_ratio(variant,
-				ctx->s_frame.crop.width,
-				ctx->s_frame.crop.height, new_r.width,
-				new_r.height, ctx->ctrls.rotate->val);
-		}
+	if (V4L2_TYPE_IS_OUTPUT(s->type))
+		ret = mtk_mdp_check_scaler_ratio(variant, new_r.width,
+			new_r.height, ctx->d_frame.crop.width,
+			ctx->d_frame.crop.height,
+			ctx->ctrls.rotate->val);
+	else
+		ret = mtk_mdp_check_scaler_ratio(variant,
+			ctx->s_frame.crop.width,
+			ctx->s_frame.crop.height, new_r.width,
+			new_r.height, ctx->ctrls.rotate->val);
 
-		if (ret) {
-			dev_info(&ctx->mdp_dev->pdev->dev,
-				"Out of scaler range");
-			return -EINVAL;
-		}
+	if (ret) {
+		dev_info(&ctx->mdp_dev->pdev->dev,
+			"Out of scaler range");
+		return -EINVAL;
 	}
 
 	s->r = new_r;
@@ -925,10 +869,42 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	return 0;
 }
 
+/*
+ * Provide vidioc_s_crop for temp solution.
+ * We want to make selection usage right. (Capture buffer with compose action,
+ * Output buffer with crop action.)
+ * The v4l_s_crop() in v4l2-ioctl.c is not suitable for mem2mem device.
+ * Sine the application use s_crop ioctl now, we need to provide this API to
+ * correct the usage for selection.
+ *
+ * This API will be removed after we use the selection API in the application.
+ */
+static int mtk_mdp_m2m_s_crop(struct file *file, void *fh,
+			      const struct v4l2_crop *cr)
+{
+	struct v4l2_selection s = {
+		.type = cr->type,
+		.r = cr->c,
+	};
+
+	if (s.type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
+		s.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
+	else if (s.type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+		s.type = V4L2_BUF_TYPE_VIDEO_OUTPUT;
+
+	if (V4L2_TYPE_IS_OUTPUT(cr->type))
+		s.target = V4L2_SEL_TGT_CROP_ACTIVE;
+	else
+		s.target = V4L2_SEL_TGT_COMPOSE_ACTIVE;
+
+	return mtk_mdp_m2m_s_selection(file, fh, &s);
+}
+
+
 static const struct v4l2_ioctl_ops mtk_mdp_m2m_ioctl_ops = {
 	.vidioc_querycap		= mtk_mdp_m2m_querycap,
-	.vidioc_enum_fmt_vid_cap	= mtk_mdp_m2m_enum_fmt_vid_cap,
-	.vidioc_enum_fmt_vid_out	= mtk_mdp_m2m_enum_fmt_vid_out,
+	.vidioc_enum_fmt_vid_cap	= mtk_mdp_m2m_enum_fmt_mplane_vid_cap,
+	.vidioc_enum_fmt_vid_out	= mtk_mdp_m2m_enum_fmt_mplane_vid_out,
 	.vidioc_g_fmt_vid_cap_mplane	= mtk_mdp_m2m_g_fmt_mplane,
 	.vidioc_g_fmt_vid_out_mplane	= mtk_mdp_m2m_g_fmt_mplane,
 	.vidioc_try_fmt_vid_cap_mplane	= mtk_mdp_m2m_try_fmt_mplane,
@@ -937,16 +913,17 @@ static const struct v4l2_ioctl_ops mtk_mdp_m2m_ioctl_ops = {
 	.vidioc_s_fmt_vid_out_mplane	= mtk_mdp_m2m_s_fmt_mplane,
 	.vidioc_reqbufs			= mtk_mdp_m2m_reqbufs,
 	.vidioc_create_bufs		= v4l2_m2m_ioctl_create_bufs,
-	.vidioc_expbuf			= v4l2_m2m_ioctl_expbuf,
+	.vidioc_expbuf                  = v4l2_m2m_ioctl_expbuf,
 	.vidioc_subscribe_event		= v4l2_ctrl_subscribe_event,
 	.vidioc_unsubscribe_event	= v4l2_event_unsubscribe,
 	.vidioc_querybuf		= v4l2_m2m_ioctl_querybuf,
 	.vidioc_qbuf			= v4l2_m2m_ioctl_qbuf,
 	.vidioc_dqbuf			= v4l2_m2m_ioctl_dqbuf,
 	.vidioc_streamon		= mtk_mdp_m2m_streamon,
-	.vidioc_streamoff		= v4l2_m2m_ioctl_streamoff,
+	.vidioc_streamoff		= mtk_mdp_m2m_streamoff,
 	.vidioc_g_selection		= mtk_mdp_m2m_g_selection,
-	.vidioc_s_selection		= mtk_mdp_m2m_s_selection
+	.vidioc_s_selection		= mtk_mdp_m2m_s_selection,
+	.vidioc_s_crop			= mtk_mdp_m2m_s_crop
 };
 
 static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
@@ -957,7 +934,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 
 	memset(src_vq, 0, sizeof(*src_vq));
 	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
-	src_vq->io_modes = VB2_MMAP | VB2_DMABUF;
+	src_vq->io_modes = VB2_MMAP | VB2_USERPTR | VB2_DMABUF;
 	src_vq->drv_priv = ctx;
 	src_vq->ops = &mtk_mdp_m2m_qops;
 	src_vq->mem_ops = &vb2_dma_contig_memops;
@@ -972,7 +949,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 
 	memset(dst_vq, 0, sizeof(*dst_vq));
 	dst_vq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-	dst_vq->io_modes = VB2_MMAP | VB2_DMABUF;
+	dst_vq->io_modes = VB2_MMAP | VB2_USERPTR | VB2_DMABUF;
 	dst_vq->drv_priv = ctx;
 	dst_vq->ops = &mtk_mdp_m2m_qops;
 	dst_vq->mem_ops = &vb2_dma_contig_memops;
@@ -989,7 +966,6 @@ static int mtk_mdp_s_ctrl(struct v4l2_ctrl *ctrl)
 	struct mtk_mdp_ctx *ctx = ctrl_to_ctx(ctrl);
 	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
 	struct mtk_mdp_variant *variant = mdp->variant;
-	u32 state = MTK_MDP_DST_FMT | MTK_MDP_SRC_FMT;
 	int ret = 0;
 
 	if (ctrl->flags & V4L2_CTRL_FLAG_INACTIVE)
@@ -1003,17 +979,15 @@ static int mtk_mdp_s_ctrl(struct v4l2_ctrl *ctrl)
 		ctx->vflip = ctrl->val;
 		break;
 	case V4L2_CID_ROTATE:
-		if (mtk_mdp_ctx_state_is_set(ctx, state)) {
-			ret = mtk_mdp_check_scaler_ratio(variant,
-					ctx->s_frame.crop.width,
-					ctx->s_frame.crop.height,
-					ctx->d_frame.crop.width,
-					ctx->d_frame.crop.height,
-					ctx->ctrls.rotate->val);
+		ret = mtk_mdp_check_scaler_ratio(variant,
+				ctx->s_frame.crop.width,
+				ctx->s_frame.crop.height,
+				ctx->d_frame.crop.width,
+				ctx->d_frame.crop.height,
+				ctx->ctrls.rotate->val);
 
-			if (ret)
-				return -EINVAL;
-		}
+		if (ret)
+			return -EINVAL;
 
 		ctx->rotation = ctrl->val;
 		break;
@@ -1061,43 +1035,21 @@ static int mtk_mdp_ctrls_create(struct mtk_mdp_ctx *ctx)
 	return 0;
 }
 
-static void mtk_mdp_set_default_params(struct mtk_mdp_ctx *ctx)
-{
-	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
-	struct mtk_mdp_frame *frame;
-
-	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-	frame->fmt = mtk_mdp_find_fmt_by_index(0,
-					V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-	frame->width = mdp->variant->pix_min->org_w;
-	frame->height = mdp->variant->pix_min->org_h;
-	frame->payload[0] = frame->width * frame->height;
-	frame->payload[1] = frame->payload[0] / 2;
-
-	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-	frame->fmt = mtk_mdp_find_fmt_by_index(0,
-					V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-	frame->width = mdp->variant->pix_min->target_rot_dis_w;
-	frame->height = mdp->variant->pix_min->target_rot_dis_h;
-	frame->payload[0] = frame->width * frame->height;
-	frame->payload[1] = frame->payload[0] / 2;
-
-}
-
 static int mtk_mdp_m2m_open(struct file *file)
 {
 	struct mtk_mdp_dev *mdp = video_drvdata(file);
 	struct video_device *vfd = video_devdata(file);
 	struct mtk_mdp_ctx *ctx = NULL;
 	int ret;
+	struct v4l2_format default_format;
+
+	if (mutex_lock_interruptible(&mdp->lock))
+		return -ERESTARTSYS;
 
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
-	if (!ctx)
-		return -ENOMEM;
-
-	if (mutex_lock_interruptible(&mdp->lock)) {
-		ret = -ERESTARTSYS;
-		goto err_lock;
+	if (!ctx) {
+		ret = -ENOMEM;
+		goto err_ctx_alloc;
 	}
 
 	mutex_init(&ctx->slock);
@@ -1114,7 +1066,11 @@ static int mtk_mdp_m2m_open(struct file *file)
 	INIT_LIST_HEAD(&ctx->list);
 
 	ctx->mdp_dev = mdp;
-	mtk_mdp_set_default_params(ctx);
+	/* Default color format */
+	ctx->s_frame.fmt = mtk_mdp_find_fmt_by_index(0,
+					V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	ctx->d_frame.fmt = mtk_mdp_find_fmt_by_index(0,
+					V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 
 	INIT_WORK(&ctx->work, mtk_mdp_m2m_worker);
 	ctx->m2m_ctx = v4l2_m2m_ctx_init(mdp->m2m_dev, ctx,
@@ -1141,8 +1097,24 @@ static int mtk_mdp_m2m_open(struct file *file)
 		}
 	}
 
+	ret = mtk_mdp_vpu_init(&ctx->vpu);
+	if (ret < 0) {
+		dev_err(&mdp->pdev->dev, "Initialize vpu failed %d\n", ret);
+		ret = -EINVAL;
+		goto err_load_vpu;
+	}
 	list_add(&ctx->list, &mdp->ctx_list);
 	mutex_unlock(&mdp->lock);
+
+	/* Default format */
+	memset(&default_format, 0, sizeof(default_format));
+	default_format.type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
+	default_format.fmt.pix_mp.width = 32;
+	default_format.fmt.pix_mp.height = 32;
+	default_format.fmt.pix_mp.pixelformat = V4L2_PIX_FMT_YUV420M;
+	mtk_mdp_m2m_s_fmt_mplane(file, &ctx->fh, &default_format);
+	default_format.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
+	mtk_mdp_m2m_s_fmt_mplane(file, &ctx->fh, &default_format);
 
 	mtk_mdp_dbg(0, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
 
@@ -1156,9 +1128,9 @@ error_m2m_ctx:
 error_ctrls:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
-	mutex_unlock(&mdp->lock);
-err_lock:
 	kfree(ctx);
+err_ctx_alloc:
+	mutex_unlock(&mdp->lock);
 
 	return ret;
 }
@@ -1195,7 +1167,7 @@ static const struct v4l2_file_operations mtk_mdp_m2m_fops = {
 	.mmap		= v4l2_m2m_fop_mmap,
 };
 
-static const struct v4l2_m2m_ops mtk_mdp_m2m_ops = {
+static struct v4l2_m2m_ops mtk_mdp_m2m_ops = {
 	.device_run	= mtk_mdp_m2m_device_run,
 };
 

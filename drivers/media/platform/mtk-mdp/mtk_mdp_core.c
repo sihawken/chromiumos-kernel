@@ -1,8 +1,16 @@
-// SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright (c) 2015-2016 MediaTek Inc.
  * Author: Houlong Wei <houlong.wei@mediatek.com>
  *         Ming Hsiu Tsai <minghsiu.tsai@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
  */
 
 #include <linux/clk.h>
@@ -17,6 +25,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/workqueue.h>
+#include <soc/mediatek/smi.h>
 
 #include "mtk_mdp_core.h"
 #include "mtk_mdp_m2m.h"
@@ -26,7 +35,7 @@
 int mtk_mdp_dbg_level;
 EXPORT_SYMBOL(mtk_mdp_dbg_level);
 
-module_param(mtk_mdp_dbg_level, int, 0644);
+module_param(mtk_mdp_dbg_level, int, S_IRUGO | S_IWUSR);
 
 static const struct of_device_id mtk_mdp_comp_dt_ids[] = {
 	{
@@ -41,8 +50,8 @@ static const struct of_device_id mtk_mdp_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8173-mdp-wrot",
 		.data = (void *)MTK_MDP_WROT
+	}, {
 	},
-	{ },
 };
 
 static const struct of_device_id mtk_mdp_of_ids[] = {
@@ -79,7 +88,9 @@ static void mtk_mdp_wdt_worker(struct work_struct *work)
 
 	list_for_each_entry(ctx, &mdp->ctx_list, list) {
 		mtk_mdp_dbg(0, "[%d] Change as state error", ctx->id);
-		mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_CTX_ERROR);
+		mutex_lock(&ctx->slock);
+		ctx->state |= MTK_MDP_CTX_ERROR;
+		mutex_unlock(&ctx->slock);
 	}
 }
 
@@ -94,7 +105,7 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp;
 	struct device *dev = &pdev->dev;
-	struct device_node *node, *parent;
+	struct device_node *node;
 	int i, ret = 0;
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
@@ -108,18 +119,8 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	mutex_init(&mdp->lock);
 	mutex_init(&mdp->vpulock);
 
-	/* Old dts had the components as child nodes */
-	node = of_get_next_child(dev->of_node, NULL);
-	if (node) {
-		of_node_put(node);
-		parent = dev->of_node;
-		dev_warn(dev, "device tree is out of date\n");
-	} else {
-		parent = dev->of_node->parent;
-	}
-
 	/* Iterate over sibling MDP function blocks */
-	for_each_child_of_node(parent, node) {
+	for_each_child_of_node(dev->of_node->parent, node) {
 		const struct of_device_id *of_id;
 		enum mtk_mdp_comp_type comp_type;
 		int comp_id;
@@ -130,16 +131,16 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 			continue;
 
 		if (!of_device_is_available(node)) {
-			dev_err(dev, "Skipping disabled component %pOF\n",
-				node);
+			dev_err(dev, "Skipping disabled component %s\n",
+				node->full_name);
 			continue;
 		}
 
 		comp_type = (enum mtk_mdp_comp_type)of_id->data;
 		comp_id = mtk_mdp_comp_get_id(dev, node, comp_type);
 		if (comp_id < 0) {
-			dev_warn(dev, "Skipping unknown component %pOF\n",
-				 node);
+			dev_warn(dev, "Skipping unknown component %s\n",
+				 node->full_name);
 			continue;
 		}
 
