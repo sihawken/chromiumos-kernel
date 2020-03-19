@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0468316a_21c24168",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-03-19T04:37:30Z",
+      "side": 1,
+      "message": "Don\u0027t do this end of file change please",
+      "revId": "60dfdcf22de2f5bc3980cbea17a17bb96ea6af78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
