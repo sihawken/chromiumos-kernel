@@ -1006,6 +1006,7 @@ static int vdec_stop_capture(struct venus_inst *inst)
 		venus_helper_free_dpb_bufs(inst);
 		break;
 	default:
+		INIT_LIST_HEAD(&inst->registeredbufs);
 		return 0;
 	}
 
