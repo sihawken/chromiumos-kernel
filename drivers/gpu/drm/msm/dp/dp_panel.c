@@ -210,8 +210,9 @@ int dp_panel_read_sink_caps(struct dp_panel *dp_panel,
 		return rc;
 	}
 
-
 	kfree(dp_panel->edid);
+	dp_panel->edid = NULL;
+
 	dp_panel->edid = drm_get_edid(connector,
 					      &panel->aux->drm_aux->ddc);
 	if (!dp_panel->edid) {
