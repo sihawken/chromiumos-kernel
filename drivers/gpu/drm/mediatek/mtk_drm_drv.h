@@ -29,6 +29,7 @@ struct mtk_mmsys_driver_data {
 	unsigned int third_len;
 
 	bool shadow_register;
+	bool has_dispsys_clk;
 };
 
 struct mtk_drm_private {
@@ -44,6 +45,8 @@ struct mtk_drm_private {
 	struct mtk_ddp_comp *ddp_comp[DDP_COMPONENT_ID_MAX];
 	const struct mtk_mmsys_driver_data *data;
 	struct drm_atomic_state *suspend_state;
+
+	struct clk *dispsys_clk[2];
 
 	bool dma_parms_allocated;
 };

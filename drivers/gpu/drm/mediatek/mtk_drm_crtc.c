@@ -56,6 +56,8 @@ struct mtk_drm_crtc {
 	unsigned int			ddp_comp_nr;
 	struct mtk_ddp_comp		**ddp_comp;
 
+	struct clk *dispsys_clk[2];
+
 	/* lock for display hardware access */
 	struct mutex			hw_lock;
 };
@@ -218,6 +220,41 @@ static void mtk_crtc_ddp_clk_disable(struct mtk_drm_crtc *mtk_crtc)
 		clk_disable_unprepare(mtk_crtc->ddp_comp[i]->clk);
 }
 
+static int mtk_crtc_dispsys_clk_enable(struct mtk_drm_crtc *mtk_crtc)
+{
+	int ret;
+	int i;
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
+	for (i = 0; i < ARRAY_SIZE(mtk_crtc->dispsys_clk); i++) {
+		if (IS_ERR(mtk_crtc->dispsys_clk[i]))
+			continue;
+		ret = clk_prepare_enable(mtk_crtc->dispsys_clk[i]);
+		if (ret) {
+			pr_err("failed to enable clock, err %d. i:%d\n",
+				ret,  i);
+			goto err;
+		}
+	}
+	return 0;
+err:
+	while (--i >= 0)
+		clk_disable_unprepare(mtk_crtc->dispsys_clk[i]);
+	return ret;
+}
+
+static void mtk_crtc_dispsys_clk_disable(struct mtk_drm_crtc *mtk_crtc)
+{
+	int i;
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
+	for (i = 0; i < ARRAY_SIZE(mtk_crtc->dispsys_clk); i++) {
+		if (IS_ERR(mtk_crtc->dispsys_clk[i]))
+			continue;
+		clk_disable_unprepare(mtk_crtc->dispsys_clk[i]);
+	}
+}
+
 static
 struct mtk_ddp_comp *mtk_drm_ddp_comp_for_plane(struct drm_crtc *crtc,
 						struct drm_plane *plane,
@@ -290,6 +327,12 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_ddp_comp_prepare(mtk_crtc->ddp_comp[i]);
 
+	ret = mtk_crtc_dispsys_clk_enable(mtk_crtc);
+	if (ret < 0) {
+		DRM_ERROR("Failed to enable component clocks: %d\n", ret);
+		goto err_pm_runtime_put;
+	}
+
 	ret = mtk_disp_mutex_prepare(mtk_crtc->mutex);
 	if (ret < 0) {
 		DRM_ERROR("Failed to enable mutex clock: %d\n", ret);
@@ -301,6 +344,9 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		DRM_ERROR("Failed to enable component clocks: %d\n", ret);
 		goto err_mutex_unprepare;
 	}
+
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
+		mtk_ddp_comp_bypass_shadow(mtk_crtc->ddp_comp[i]);
 
 	DRM_DEBUG_DRIVER("mediatek_ddp_ddp_path_setup\n");
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
@@ -375,6 +421,8 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_ddp_comp_unprepare(mtk_crtc->ddp_comp[i]);
+
+	mtk_crtc_dispsys_clk_disable(mtk_crtc);
 
 	pm_runtime_put(drm->dev);
 
@@ -791,6 +839,11 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		ret = PTR_ERR(mtk_crtc->mutex);
 		dev_err(dev, "Failed to get mutex: %d\n", ret);
 		return ret;
+	}
+
+	if (priv->data->has_dispsys_clk) {
+		for (i = 0; i < ARRAY_SIZE(priv->dispsys_clk); i++)
+			mtk_crtc->dispsys_clk[i] = priv->dispsys_clk[i];
 	}
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {

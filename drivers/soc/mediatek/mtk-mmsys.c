@@ -54,6 +54,27 @@
 #define MT8183_RDMA0_SOUT_COLOR0			0x1
 #define MT8183_RDMA1_SOUT_DSI0				0x1
 
+#define MT8192_MMSYS_OVL_MOUT_EN		0xf04
+#define DISP_OVL0_GO_BLEND				BIT(0)
+#define DISP_OVL0_GO_BG					BIT(1)
+#define DISP_OVL0_2L_GO_BLEND				BIT(2)
+#define DISP_OVL0_2L_GO_BG				BIT(3)
+#define MT8192_DISP_OVL0_2L_MOUT_EN		0xf18
+#define MT8192_DISP_OVL0_MOUT_EN		0xf1c
+#define OVL0_MOUT_EN_DISP_RDMA0				BIT(0)
+#define MT8192_DISP_RDMA0_SEL_IN		0xf2c
+#define MT8192_RDMA0_SEL_IN_OVL0_2L			0x3
+#define MT8192_DISP_RDMA0_SOUT_SEL		0xf30
+#define MT8192_DISP_CCORR0_SOUT_SEL		0xf34
+#define MT8192_CCORR0_SOUT_AAL0				0x1
+#define MT8192_DISP_AAL0_SEL_IN			0xf38
+#define MT8192_AAL0_SEL_IN_CCORR0			0x1
+#define MT8192_DISP_DITHER0_MOUT_EN		0xf3c
+#define MT8192_DITHER0_MOUT_DSI0			BIT(0)
+#define MT8192_DISP_DSI0_SEL_IN			0xf40
+#define MT8192_DSI0_SEL_IN_DITHER0			0x1
+
+
 #define OVL0_MOUT_EN_COLOR0		0x1
 #define OD_MOUT_EN_RDMA0		0x1
 #define OD1_MOUT_EN_RDMA1		BIT(16)
@@ -166,6 +187,29 @@ const struct mtk_mmsys_reg_data mt8183_mmsys_reg_data = {
 	.dsi0_sel_in_rdma1 = MT8183_DSI0_SEL_IN_RDMA1,
 };
 
+const struct mtk_mmsys_reg_data mt8192_mmsys_reg_data = {
+	.ovl0_mout_en = MT8192_DISP_OVL0_MOUT_EN,
+	.ovl0_2l_mout_en = MT8192_DISP_OVL0_2L_MOUT_EN,
+	.ovl0_2l_mout_en_rdma0 = OVL0_MOUT_EN_DISP_RDMA0,
+	.rdma0_sel_in = MT8192_DISP_RDMA0_SEL_IN,
+	.rdma0_sel_in_ovl0_2l = MT8192_RDMA0_SEL_IN_OVL0_2L,
+	.rdma0_sout_sel_in = MT8192_DISP_RDMA0_SOUT_SEL,
+	.rdma0_sout_color0 = MT8183_RDMA0_SOUT_COLOR0,
+	.ccorr0_sout_sel = MT8192_DISP_CCORR0_SOUT_SEL,
+	.ccorr0_sout_aal0 = MT8192_CCORR0_SOUT_AAL0,
+	.aal0_sel_in = MT8192_DISP_AAL0_SEL_IN,
+	.aal0_sel_in_ccorr0 = MT8192_AAL0_SEL_IN_CCORR0,
+	.dither0_mout_en = MT8192_DISP_DITHER0_MOUT_EN,
+	.dither0_mout_dsi0 = DITHER0_MOUT_IN_DSI0,
+	.rdma1_sout_sel_in = MT8183_DISP_RDMA1_SOUT_SEL_IN,
+	.rdma1_sout_dsi0 = MT8183_RDMA1_SOUT_DSI0,
+	.dpi0_sel_in = MT8183_DISP_DPI0_SEL_IN,
+	.dpi0_sel_in_rdma1 = MT8183_DPI0_SEL_IN_RDMA1,
+	.dsi0_sel_in = MT8192_DISP_DSI0_SEL_IN,
+	.dsi0_sel_in_dither0 = MT8192_DSI0_SEL_IN_DITHER0,
+	.mmsys_ovl_con = MT8192_MMSYS_OVL_MOUT_EN,
+};
+
 static const struct mtk_mmsys_driver_data mt8173_mmsys_driver_data = {
 	.clk_driver = "clk-mt8173-mm",
 	.reg_data = &mt8173_mmsys_reg_data,
@@ -206,18 +250,18 @@ static unsigned int mtk_mmsys_ddp_mout_en(const struct mtk_mmsys_reg_data *data,
 		value = OD1_MOUT_EN_RDMA1;
 	} else if (cur == DDP_COMPONENT_OVL0 && next == DDP_COMPONENT_OVL_2L0) {
 		*addr = data->ovl0_mout_en;
-		value = OVL0_MOUT_EN_OVL0_2L;
+		value = data->ovl0_mout_en_ovl0_2l;
 	} else if (cur == DDP_COMPONENT_OVL_2L0 &&
 		   next == DDP_COMPONENT_RDMA0) {
-		*addr = MT8183_DISP_OVL0_2L_MOUT_EN;
-		value = OVL0_2L_MOUT_EN_DISP_PATH0;
+		*addr = data->ovl0_2l_mout_en;
+		value = data->ovl0_2l_mout_en_rdma0;
 	} else if (cur == DDP_COMPONENT_OVL_2L1 &&
 		   next == DDP_COMPONENT_RDMA1) {
 		*addr = MT8183_DISP_OVL1_2L_MOUT_EN;
 		value = OVL1_2L_MOUT_EN_RDMA1;
 	} else if (cur == DDP_COMPONENT_DITHER && next == DDP_COMPONENT_DSI0) {
-		*addr = MT8183_DISP_DITHER0_MOUT_EN;
-		value = DITHER0_MOUT_IN_DSI0;
+		*addr = data->dither0_mout_en;
+		value = data->dither0_mout_dsi0;
 	} else {
 		value = 0;
 	}
@@ -225,6 +269,30 @@ static unsigned int mtk_mmsys_ddp_mout_en(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
+static int mtk_mmsys_ovl_mout_en(const struct mtk_mmsys_reg_data *data,
+				 enum mtk_ddp_comp_id cur,
+				 enum mtk_ddp_comp_id next,
+				 unsigned int *addr)
+{
+	int value = -1;
+
+	*addr = data->mmsys_ovl_con;
+	if (!*addr)
+		return value;
+
+	if (cur == DDP_COMPONENT_OVL0 && next == DDP_COMPONENT_OVL_2L0)
+		value = DISP_OVL0_GO_BG;
+	else if (cur == DDP_COMPONENT_OVL_2L0 && next == DDP_COMPONENT_OVL0)
+		value = DISP_OVL0_2L_GO_BG;
+	else if (cur == DDP_COMPONENT_OVL0)
+		value = DISP_OVL0_GO_BLEND;
+	else if (cur == DDP_COMPONENT_OVL_2L0)
+		value = DISP_OVL0_2L_GO_BLEND;
+	else
+		value = -1;
+
+	return value;
+}
 
 static unsigned int mtk_mmsys_ddp_sel_in(const struct mtk_mmsys_reg_data *data,
 					 enum mtk_ddp_comp_id cur,
@@ -280,11 +348,17 @@ static unsigned int mtk_mmsys_ddp_sel_in(const struct mtk_mmsys_reg_data *data,
 		value = DSI_SEL_IN_BLS;
 	} else if (cur == DDP_COMPONENT_OVL_2L0 &&
 		   next == DDP_COMPONENT_RDMA0) {
-		*addr = MT8183_DISP_PATH0_SEL_IN;
-		value = DISP_PATH0_SEL_IN_OVL0_2L;
+		*addr = data->rdma0_sel_in;
+		value = data->rdma0_sel_in_ovl0_2l;
 	} else if (cur == DDP_COMPONENT_RDMA0 && next == DDP_COMPONENT_DSI0) {
 		*addr = data->dsi0_sel_in;
-		value = DSI0_SEL_IN_RDMA0;
+		value = data->dsi0_sel_in_rdma0;
+	} else if (cur == DDP_COMPONENT_CCORR && next == DDP_COMPONENT_AAL0) {
+		*addr = data->aal0_sel_in;
+		value = data->aal0_sel_in_ccorr0;
+	} else if (cur == DDP_COMPONENT_DITHER && next == DDP_COMPONENT_DSI0) {
+		*addr = data->dsi0_sel_in;
+		value = data->dsi0_sel_in_dither0;
 	} else {
 		value = 0;
 	}
@@ -357,6 +431,9 @@ static unsigned int mtk_mmsys_ddp_sout_sel(const struct mtk_mmsys_reg_data *data
 	} else if (cur == DDP_COMPONENT_RDMA1 && next == DDP_COMPONENT_DSI0) {
 		*addr = data->rdma1_sout_sel_in;
 		value = data->rdma1_sout_dsi0;
+	} else if (cur == DDP_COMPONENT_CCORR && next == DDP_COMPONENT_AAL0) {
+		*addr = data->ccorr0_sout_sel;
+		value = data->ccorr0_sout_aal0;
 	} else {
 		value = 0;
 	}
@@ -372,7 +449,8 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 	struct mtk_mmsys_private_data *mmsys_priv = dev_get_drvdata(dev);
 	const struct mtk_mmsys_reg_data *reg_data = mmsys_priv->data->reg_data;
 	void __iomem *config_regs = mmsys_priv->config_regs;
-	unsigned int addr, value, reg;
+	unsigned int addr, reg;
+	int value;
 
 	value = mtk_mmsys_ddp_mout_en(reg_data, cur, next, &addr);
 	if (value) {
@@ -386,6 +464,12 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 
 	value = mtk_mmsys_ddp_sel_in(reg_data, cur, next, &addr);
 	if (value) {
+		reg = readl_relaxed(config_regs + addr) | value;
+		writel_relaxed(reg, config_regs + addr);
+	}
+
+	value = mtk_mmsys_ovl_mout_en(reg_data, cur, next, &addr);
+	if (value >= 0) {
 		reg = readl_relaxed(config_regs + addr) | value;
 		writel_relaxed(reg, config_regs + addr);
 	}
