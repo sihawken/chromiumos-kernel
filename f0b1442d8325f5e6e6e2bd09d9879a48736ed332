@@ -171,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "061ff412_6d9acc38",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-24T23:56:23Z",
+      "side": 1,
+      "message": "I\u0027ve addressed this in follow-up CL https://crrev.com/c/2119091",
+      "parentUuid": "af6ebc5c_76e0ce66",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f864ea01_f34050ac",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 1
