@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dcdf626_406f3713",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-03-24T06:37:56Z",
+      "side": 1,
+      "message": "This looks suspicious.\n\nTry using the newer version?",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a025b9d5_e8ad9102",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-03-24T06:37:56Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
