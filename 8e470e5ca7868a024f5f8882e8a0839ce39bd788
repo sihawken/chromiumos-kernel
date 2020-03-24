@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc67ea6e_3e0912ab",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 0,
+      "message": "This callback should be provided.",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2085ab4a_8400c953",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 0,
+      "message": "The two above too.",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edb5a653_d66a5070",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 0,
+      "message": "This is required with vb2 in 4.19.",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d90569_97691f29",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 0,
+      "message": "I suspect this driver doesn\u0027t really do anything special and the generic lock handling as enabled here by specifying the mutex and using the generic wait_prepare/finish helpers should be enough.",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af8ae28_ddd9c8de",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 0,
+      "message": "Ditto.",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66fee1cd_e1719d96",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 0,
+      "message": "Ditto.",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

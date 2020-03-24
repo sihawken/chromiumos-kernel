@@ -2,6 +2,114 @@
   "comments": [
     {
       "key": {
+        "uuid": "f2bf7d61_a2c5f0dc",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This actually breaks things, because in our dts those have dashes, not underscores.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec38058c_460cccc7",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3bcec6_089bb234",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aebc4d1_eb633a7a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af6ebc5c_76e0ce66",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary in 4.19, as larbs are expected to be added automatically by the mtk-iommu driver now. I wonder if adding larbs explicitly second time wouldn\u0027t introduce some side effects.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f864ea01_f34050ac",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This is buggy. of_device_id arrays need to be terminated with an empty entry.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dcdf626_406f3713",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 1
@@ -19,6 +127,230 @@
     },
     {
       "key": {
+        "uuid": "e73c95ab_cb9d6f03",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "Yeah, the 4.19 code is correct. vb2_dma_contig_init_ctx() doesn\u0027t exist in 4.19 and the dev field of the vb2 queue needs to be set directly. Also the max segment size needs to be configured to allow IOVA-contiguous mappings longer than the default.",
+      "parentUuid": "1dcdf626_406f3713",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af1c8d6_2510365b",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 28
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8131b05c_18dea970",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "owner is not needed in recent kernels",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1130b607_1ecd8e4a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t exist in 4.19. Instead, dev should be set in the vb2 queue directly.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8093e256_92c36365",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "There is no need to have an empty callback. It\u0027s optional.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7917ea96_239b64dc",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t introduce any functional change so could be dropped.",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 43
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3edf32f_46625662",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This is incorrect. vb2 in 4.19 expects the last argument to be an array of pointers to struct device. By default it\u0027s initialized to the struct device pointed to by vb2_queue::dev. With the code below, it gets overridden by essentially garbage.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91261441_4b21606e",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "The framework takes care of these now.",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 61
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3931b6a5_21c4a837",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This is already checked by the framework.",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 749,
+        "endChar": 2
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ff91df_e6524f4d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This is just redundant code, since the framework provides helpers that can be directly used as callbacks and the code in 4.19 used them.",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 784,
+        "endChar": 1
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608ed31c_61bf56f1",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "There are no such callbacks in 4.19.",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 71
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a025b9d5_e8ad9102",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 1
@@ -30,6 +362,81 @@
       "writtenOn": "2020-03-24T06:37:56Z",
       "side": 1,
       "message": "ditto",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62b46f36_d46a9ebb",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "There shouldn\u0027t be anything wrong with having USERPTR here. Not sure why it was removed in upstream.",
+      "parentUuid": "a025b9d5_e8ad9102",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2220ce7d_809533b2",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this go below the label? Otherwise an allocation failure would return with the mutex locked.",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f7e514_e66f134b",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "The changes here only add redundant code.",
+      "range": {
+        "startLine": 1204,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 2
+      },
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd7dc6b_172b023c",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-24T12:19:16Z",
+      "side": 1,
+      "message": "This is really buggy. First, this frees a still registered video device. Second, it calls kfree on a pointer to a member of a struct. Upstream code was correct, although it lacked the video_device_release() call after video_unregister_device(), as contrary to this old code, it actually allocated the video_device struct.",
       "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
