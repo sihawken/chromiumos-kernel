@@ -364,14 +364,20 @@ static inline struct mtk_mdp_ctx *ctrl_to_ctx(struct v4l2_ctrl *ctrl)
 
 void mtk_mdp_ctx_state_lock_set(struct mtk_mdp_ctx *ctx, u32 state)
 {
+	u32 s0;
 	mutex_lock(&ctx->slock);
+	s0 = ctx->state | state;
+	mtk_mdp_dbg(2, "[%d] %#x | %#x => %#x", ctx->id, ctx->state, state, s0);
 	ctx->state |= state;
 	mutex_unlock(&ctx->slock);
 }
 
 static void mtk_mdp_ctx_state_lock_clear(struct mtk_mdp_ctx *ctx, u32 state)
 {
+	u32 s0;
 	mutex_lock(&ctx->slock);
+	s0 = ctx->state & ~state;
+	mtk_mdp_dbg(2, "[%d] %#x & ~%#x => %#x", ctx->id, ctx->state, state, s0);
 	ctx->state &= ~state;
 	mutex_unlock(&ctx->slock);
 }
@@ -742,6 +748,8 @@ static int mtk_mdp_m2m_reqbufs(struct file *file, void *fh,
 {
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 
+	mtk_mdp_dbg(2, "[%d] %#x count: %d", ctx->id, ctx->state, reqbufs->count);
+
 	if (reqbufs->count == 0) {
 		if (reqbufs->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
 			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_SRC_FMT);
@@ -758,11 +766,18 @@ static int mtk_mdp_m2m_streamon(struct file *file, void *fh,
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 	int ret;
 
+	mtk_mdp_dbg(2, "[%d] state: %#x type: %#x", ctx->id, ctx->state, type);
+
 	/* The source and target color format need to be set */
 	if (V4L2_TYPE_IS_OUTPUT(type)) {
-		if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_SRC_FMT))
+		if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_SRC_FMT)) {
+			mtk_mdp_err("[%d] type:%d MTK_MDP_SRC_FMT", ctx->id, type);
+			dev_err(&ctx->mdp_dev->pdev->dev, "type: %#x\n", type);
 			return -EINVAL;
+		}
 	} else if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT)) {
+		mtk_mdp_err("[%d] type:%d MTK_MDP_DST_FMT", ctx->id, type);
+		dev_err(&ctx->mdp_dev->pdev->dev, "type: %#x\n", type);
 		return -EINVAL;
 	}
 
@@ -804,6 +819,8 @@ static int mtk_mdp_m2m_g_selection(struct file *file, void *fh,
 	struct mtk_mdp_frame *frame;
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 	bool valid = false;
+
+	mtk_mdp_dbg(2, "[%d] state: %#x type: %#x target: %#x", ctx->id, ctx->state, s->type, s->target);
 
 	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
 		if (mtk_mdp_is_target_compose(s->target))
@@ -874,6 +891,8 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	struct mtk_mdp_variant *variant = ctx->mdp_dev->variant;
 	int ret;
 	bool valid = false;
+
+	mtk_mdp_dbg(2, "[%d] state: %#x type: %#x target: %#x", ctx->id, ctx->state, s->type, s->target);
 
 	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
 		if (s->target == V4L2_SEL_TGT_COMPOSE)
@@ -991,6 +1010,8 @@ static int mtk_mdp_s_ctrl(struct v4l2_ctrl *ctrl)
 	struct mtk_mdp_variant *variant = mdp->variant;
 	u32 state = MTK_MDP_DST_FMT | MTK_MDP_SRC_FMT;
 	int ret = 0;
+
+	mtk_mdp_dbg(2, "[%d] state: %#x flags: %#x id: %#x", ctx->id, ctx->state, ctrl->flags, ctrl->id);
 
 	if (ctrl->flags & V4L2_CTRL_FLAG_INACTIVE)
 		return 0;
