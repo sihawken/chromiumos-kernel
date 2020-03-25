@@ -115,6 +115,9 @@ static enum drm_mode_status dp_connector_mode_valid(
 
 	mode->vrefresh = drm_mode_vrefresh(mode);
 
+	if (mode->vrefresh !=60 )
+		return MODE_BAD;
+
 	if ((dp_disp->max_pclk_khz <= 0) ||
 			(dp_disp->max_pclk_khz > DP_MAX_PIXEL_CLK_KHZ) ||
 			(mode->clock > dp_disp->max_pclk_khz))
