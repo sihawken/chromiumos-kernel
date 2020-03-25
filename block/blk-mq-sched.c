@@ -108,9 +108,12 @@ static bool blk_mq_do_dispatch_sched(struct blk_mq_hw_ctx *hctx)
 			break;
 
 		/* Put ret = true here to fix??? */
-		if (!blk_mq_get_dispatch_budget(hctx))
+		if (!blk_mq_get_dispatch_budget(hctx)) {
+			trace_printk("hctx=%px, no budget\n", hctx);
 			break;
+		}
 
+		trace_printk("hctx=%px, d_r=%pf\n", hctx, e->type->ops.dispatch_request);
 		rq = e->type->ops.dispatch_request(hctx);
 		if (!rq) {
 			blk_mq_put_dispatch_budget(hctx);
@@ -166,9 +169,12 @@ static bool blk_mq_do_dispatch_ctx(struct blk_mq_hw_ctx *hctx)
 		if (!sbitmap_any_bit_set(&hctx->ctx_map))
 			break;
 
-		if (!blk_mq_get_dispatch_budget(hctx))
+		if (!blk_mq_get_dispatch_budget(hctx)) {
+			trace_printk("hctx=%px, no budget\n", hctx);
 			break;
+		}
 
+		trace_printk("hctx=%px, calling blk_mq_dequeue_from_ctx\n", hctx);
 		rq = blk_mq_dequeue_from_ctx(hctx, ctx);
 		if (!rq) {
 			blk_mq_put_dispatch_budget(hctx);
