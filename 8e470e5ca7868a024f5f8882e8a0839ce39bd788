@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b60aaf25_bc3c11aa",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-25T09:48:48Z",
+      "side": 0,
+      "message": "I\u0027ve added the missing callbacks in https://crrev.com/c/2120074",
+      "parentUuid": "bc67ea6e_3e0912ab",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2085ab4a_8400c953",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9862312c_d98b2227",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-25T09:48:48Z",
+      "side": 0,
+      "message": "I\u0027ve added the missing callbacks in https://crrev.com/c/2120074",
+      "parentUuid": "2085ab4a_8400c953",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0a96249d_6d9be4d6",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-25T09:48:48Z",
+      "side": 0,
+      "message": "I\u0027ve re-added this in https://crrev.com/c/2120076",
+      "parentUuid": "edb5a653_d66a5070",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80d90569_97691f29",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f497219a_4e1a701c",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-25T09:48:48Z",
+      "side": 0,
+      "message": "I\u0027ve re-added this in https://crrev.com/c/2120077",
+      "parentUuid": "80d90569_97691f29",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fcbfc240_e8f44359",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-25T09:48:48Z",
+      "side": 0,
+      "message": "I\u0027ve re-added this in https://crrev.com/c/2120076",
+      "parentUuid": "8af8ae28_ddd9c8de",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66fee1cd_e1719d96",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b3f490_0e21247f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-25T09:48:48Z",
+      "side": 0,
+      "message": "I\u0027ve re-added this in https://crrev.com/c/2120077",
+      "parentUuid": "66fee1cd_e1719d96",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
