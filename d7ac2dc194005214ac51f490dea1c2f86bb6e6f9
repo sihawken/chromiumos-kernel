@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38c55839_bf6f713b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-03-25T20:19:06Z",
+      "side": 1,
+      "message": "If there is a bug associated with this change, can you help with adding it here? If not, can you help with giving some details in the revert commit message?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "d7ac2dc194005214ac51f490dea1c2f86bb6e6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
