@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b767ef9c_4da6d3c3",
+        "filename": "drivers/soc/mediatek/mtk_dramc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1392991
+      },
+      "writtenOn": "2020-03-25T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3e8d49_09c4c00e",
+      "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b56a91b_bc02c96f",
         "filename": "drivers/soc/mediatek/mtk_dramc.c",
         "patchSetId": 8
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "49c02164_3a2b081e",
+        "filename": "drivers/soc/mediatek/mtk_dramc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1392991
+      },
+      "writtenOn": "2020-03-25T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23f0466b_d3e85e1a",
+      "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1190261b_d39bd0d5",
         "filename": "drivers/soc/mediatek/mtk_dramc.c",
         "patchSetId": 8
@@ -67,6 +103,24 @@
       "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4265970d_1369843c",
+        "filename": "drivers/soc/mediatek/mtk_dramc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1392991
+      },
+      "writtenOn": "2020-03-25T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1190261b_d39bd0d5",
+      "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "88831238_6567ed86",
+        "filename": "drivers/soc/mediatek/mtk_dramc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1392991
+      },
+      "writtenOn": "2020-03-25T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cf9a9bf_7f3f6037",
+      "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ccc1bdf_5f89d1be",
         "filename": "drivers/soc/mediatek/mtk_dramc.c",
         "patchSetId": 8
@@ -98,6 +170,24 @@
       "writtenOn": "2020-03-10T00:33:21Z",
       "side": 1,
       "message": "Can this be done with the Common Clk Framework? Just reading the clk rate from there would be fine. you can set the CLK_GET_RATE_NOCACHE flag to have it read the hardware state each time we get the data rate.",
+      "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79fdd28_c921e193",
+        "filename": "drivers/soc/mediatek/mtk_dramc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1392991
+      },
+      "writtenOn": "2020-03-25T03:47:01Z",
+      "side": 1,
+      "message": "the DDR data-rate was read clk from the DDR phy register directly, I think Common Clk Framework only can read the PLL clock.\nI search the MARCO of CLK_GET_RATE_NOCACHE only be used under the folder of drivers/clk/ by clk_register or clk_hw_register_divider or other clk common API, so I think can used at current  case.",
+      "parentUuid": "1ccc1bdf_5f89d1be",
       "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "c2612e50_e171f687",
+        "filename": "drivers/soc/mediatek/mtk_dramc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1392991
+      },
+      "writtenOn": "2020-03-25T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9371ed6d_76f92910",
+      "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97cc28f8_10aaf0b2",
         "filename": "drivers/soc/mediatek/mtk_dramc.c",
         "patchSetId": 8
@@ -135,6 +243,24 @@
       "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da68c960_3dfc610f",
+        "filename": "drivers/soc/mediatek/mtk_dramc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1392991
+      },
+      "writtenOn": "2020-03-25T03:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97cc28f8_10aaf0b2",
+      "revId": "408eeb5a307c6349d9c7902bcd6b14bbb54331d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
