@@ -451,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "6f3210af_338e81a8",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-25T10:10:20Z",
+      "side": 1,
+      "message": "I\u0027ve made edits related to this in later CLs:\n\nhttps://crrev.com/c/2107945/4 - add an \"adapter\" wrapper function to normalize args between this and what is expected in 4.19\u0027s struct vb2_ops\n\nhttps://crrev.com/c/2119331/2 - remove mdp_dev-\u003ealloc_ctx and just set allocators[i] to NULL.\n\n(I imagine that neither one of these is even close to correct, my goal at the time was just to get it to build).\n\nIs the right thing to do here revert this function to the 4.19 version instead, which seems to not even use the alloc_devs argument?",
+      "parentUuid": "b3edf32f_46625662",
+      "revId": "f0b1442d8325f5e6e6e2bd09d9879a48736ed332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91261441_4b21606e",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 1
