@@ -209,6 +209,23 @@
       "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "352d323d_4f2f5f80",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-25T11:56:30Z",
+      "side": 0,
+      "message": "Removing this makes the driver not compliant with V4L2, because TRY_FMT cannot fail because of an invalid format. It must adjust the given format to one that is supported by the driver.",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

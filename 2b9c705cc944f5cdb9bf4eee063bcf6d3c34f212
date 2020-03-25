@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a97c23f_a0014f02",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-03-25T11:56:30Z",
+      "side": 1,
+      "message": "We should bail out if of_clk_get() returns an error and propagate the error up. Otherwise we might be ignoring some failures.",
+      "revId": "2b9c705cc944f5cdb9bf4eee063bcf6d3c34f212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
