@@ -16,6 +16,24 @@
       "revId": "2b9c705cc944f5cdb9bf4eee063bcf6d3c34f212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e63d9f0_a9adc628",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-26T03:59:56Z",
+      "side": 1,
+      "message": "I\u0027ve checked for \u0026 propagated an error in https://crrev.com/c/2120821",
+      "parentUuid": "9a97c23f_a0014f02",
+      "revId": "2b9c705cc944f5cdb9bf4eee063bcf6d3c34f212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
