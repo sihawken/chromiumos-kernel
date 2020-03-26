@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90c0563f_699b2a74",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1357587
+      },
+      "writtenOn": "2020-03-26T02:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92c5846_e8abb9a3",
+      "revId": "cd8edbb27f998d526a6f1215653d077f31954c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ea2a599_9a59e97f",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu.dts",
         "patchSetId": 3

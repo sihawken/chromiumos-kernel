@@ -16,6 +16,24 @@
       "revId": "60dfdcf22de2f5bc3980cbea17a17bb96ea6af78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcc0130_315b9e1a",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1357587
+      },
+      "writtenOn": "2020-03-26T02:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0468316a_21c24168",
+      "revId": "60dfdcf22de2f5bc3980cbea17a17bb96ea6af78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
