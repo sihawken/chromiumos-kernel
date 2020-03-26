@@ -226,6 +226,24 @@
       "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32ca35e_1b1e19b1",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-03-26T06:30:15Z",
+      "side": 0,
+      "message": "I\u0027ve re-added the check in https://crrev.com/c/2120826",
+      "parentUuid": "352d323d_4f2f5f80",
+      "revId": "8e470e5ca7868a024f5f8882e8a0839ce39bd788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
