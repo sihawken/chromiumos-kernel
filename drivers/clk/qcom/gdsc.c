@@ -206,7 +206,7 @@ static inline void gdsc_assert_reset_aon(struct gdsc *sc)
 
 static inline void gdsc_retain_ff_on(struct gdsc *sc)
 {
-	u32 mask = RETAIN_FF_ENABLE;
+	u32 mask = GDSC_RETAIN_FF_ENABLE;
 
 	regmap_update_bits(sc->regmap, sc->gdscr, mask, mask);
 }
