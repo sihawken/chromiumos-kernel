@@ -2713,11 +2713,12 @@ static struct sk_buff *ieee80211_build_hdr(struct ieee80211_sub_if_data *sdata,
 	 * Drop unicast frames to unauthorised stations unless they are
 	 * EAPOL frames from the local station.
 	 */
-	if (unlikely(!ieee80211_vif_is_mesh(&sdata->vif) &&
-		     (!ieee80211_viftype_ocb(sdata->vif.type)) &&
-		     !multicast && !authorized &&
-		     (cpu_to_be16(ethertype) != sdata->control_port_protocol ||
-		      !ether_addr_equal(sdata->vif.addr, skb->data + ETH_ALEN)))) {
+	if (unlikely(ieee80211_is_data(hdr->frame_control) &&
+		!ieee80211_vif_is_mesh(&tx.sdata->vif) &&
+		(!ieee80211_viftype_ocb(sdata->vif.type)) &&
+		!multicast && !authorized &&
+		(cpu_to_be16(ethertype) != sdata->control_port_protocol ||
+		!ether_addr_equal(sdata->vif.addr, skb->data + ETH_ALEN)))) {
 #ifdef CPTCFG_MAC80211_VERBOSE_DEBUG
 		net_info_ratelimited("%s: dropped frame to %pM (unauthorized port)\n",
 				    sdata->name, hdr.addr1);
