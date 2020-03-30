@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "784aface_44570ee6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-03-30T17:07:52Z",
+      "side": 1,
+      "message": "I wonder why is this added to the board files (idp, trogdor), this seems to be rather a SoC specific entry, i.e. I\u0027d expect it in sc7180.dtsi.",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1203,
+        "endChar": 2
+      },
+      "revId": "078cc515826ba36735f744d1be0f1ff63a2d67e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
