@@ -22,6 +22,30 @@
       "revId": "078cc515826ba36735f744d1be0f1ff63a2d67e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f31a46_36d6bace",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2020-03-30T18:08:13Z",
+      "side": 1,
+      "message": "That is curious...I\u0027m pretty sure I built once w/out this patch and the result was that if you don\u0027t have this patch you\u0027ll get the /dev/videoX entries for video accel...but in Chrome we look for /dev/video-[enc|dec]. This patch makes those /dev/video-[dec|enc] entries show up.  (I could be remembering that wrong though)  So if that\u0027s true, it would explain why it\u0027s a Chromium specific patch.  Although I don\u0027t know much at all about DT stuff, so I don\u0027t know if that explanation makes any sense.",
+      "parentUuid": "784aface_44570ee6",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1203,
+        "endChar": 2
+      },
+      "revId": "078cc515826ba36735f744d1be0f1ff63a2d67e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
