@@ -8,6 +8,8 @@
 #ifndef _WMI_OPS_H_
 #define _WMI_OPS_H_
 
+#include <wmi-tlv.h>
+
 struct ath10k;
 struct sk_buff;
 
@@ -441,6 +443,21 @@ ath10k_wmi_get_txbf_conf_scheme(struct ath10k *ar)
 	return ar->wmi.ops->get_txbf_conf_scheme(ar);
 }
 
+static inline void
+ath10k_wmi_idr_remove_msdu(struct idr *mgmt_pending_tx, struct sk_buff *skb)
+{
+	void *ptr;
+	struct wmi_tlv *tlv;
+	struct wmi_tlv_mgmt_tx_cmd *cmd;
+
+	ptr = (void *)skb->data;
+	tlv = ptr;
+	if (__le16_to_cpu(tlv->tag) == WMI_TLV_TAG_STRUCT_MGMT_TX_CMD) {
+		cmd = (void *)tlv->value;
+		idr_remove(mgmt_pending_tx, __le32_to_cpu(cmd->desc_id));
+	}
+}
+
 static inline int
 ath10k_wmi_mgmt_tx_send(struct ath10k *ar, struct sk_buff *msdu,
 			dma_addr_t paddr)
@@ -457,9 +474,10 @@ ath10k_wmi_mgmt_tx_send(struct ath10k *ar, struct sk_buff *msdu,
 
 	ret = ath10k_wmi_cmd_send(ar, skb,
 				  ar->wmi.cmd->mgmt_tx_send_cmdid);
-	if (ret)
+	if (ret) {
+		ath10k_wmi_idr_remove_msdu(&ar->wmi.mgmt_pending_tx, skb);
 		return ret;
-
+	}
 	return 0;
 }
 
