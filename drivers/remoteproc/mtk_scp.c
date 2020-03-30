@@ -140,22 +140,30 @@ static int scp_ipi_init(struct mtk_scp *scp)
 
 static void scp_reset_assert(const struct mtk_scp *scp)
 {
+#if 0
 	u32 val;
 
 	val = readl(scp->reg_base + MT8183_SW_RSTN);
 	val &= ~MT8183_SW_RSTN_BIT;
 	writel(val, scp->reg_base + MT8183_SW_RSTN);
+#endif
+	writel(1, scp->reg_base + 0x30004);
 }
 
 static void scp_reset_deassert(const struct mtk_scp *scp)
 {
+#if 0
 	u32 val;
 
 	val = readl(scp->reg_base + MT8183_SW_RSTN);
 	val |= MT8183_SW_RSTN_BIT;
 	writel(val, scp->reg_base + MT8183_SW_RSTN);
+#endif
+	writel(1, scp->reg_base + 0x30000);
 }
 
+static irqreturn_t scp_irq_handler(int irq, void *priv)
+__attribute__((unused));
 static irqreturn_t scp_irq_handler(int irq, void *priv)
 {
 	struct mtk_scp *scp = priv;
@@ -238,6 +246,18 @@ static int scp_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
 	return ret;
 }
 
+static void power_on_sram(void *addr)
+{
+	uint32_t mask = 0xffffffff;
+
+	while (mask) {
+		writel(mask, addr);
+		mask >>= 1;
+	}
+
+	writel(0, addr);
+}
+
 static int scp_load(struct rproc *rproc, const struct firmware *fw)
 {
 	const struct mtk_scp *scp = rproc->priv;
@@ -261,9 +281,35 @@ static int scp_load(struct rproc *rproc, const struct firmware *fw)
 	writel(0x0, scp->reg_base + MT8183_SCP_L1_SRAM_PD);
 	writel(0x0, scp->reg_base + MT8183_SCP_TCM_TAIL_SRAM_PD);
 
-	/* Turn on the power of SCP's SRAM before using it. */
-	writel(0x0, scp->reg_base + MT8183_SCP_SRAM_PDN);
+	/* clear SPM interrupt, SCP2SPM_IPC_CLR */
+	writel(0xff, scp->reg_base + 0x24094);
 
+	/* set reserved memory physical address and size to GPR1/2
+	 * (CORE0_R_GPR1, CORE0_R_GPR2)
+	 */
+	writel((unsigned int)0x50000000, scp->reg_base + 0x30044);
+	writel((unsigned int)0x300000, scp->reg_base + 0x30048);
+
+	/* R_CORE0_SW_RSTN_SET */
+	writel(1, scp->reg_base + 0x30004);
+
+	dsb(sy);
+
+	readl(scp->reg_base + 0x30004);
+
+	/* enable SRAM clock */
+	/* L2TCM_SRAM_PD_0 */
+	power_on_sram(scp->reg_base + 0x210C0);
+	/* L2TCM_SRAM_PD_1 */
+	power_on_sram(scp->reg_base + 0x210C4);
+	/* L2TCM_SRAM_PD_2 */
+	power_on_sram(scp->reg_base + 0x210C8);
+	/* L1TCM_SRAM_PDN */
+	power_on_sram(scp->reg_base + 0x2102C);
+	/* CPU0_SRAM_PD */
+	power_on_sram(scp->reg_base + 0x21080);
+
+#if 0
 	/*
 	 * Set I-cache and D-cache size before loading SCP FW.
 	 * SCP SRAM logical address may change when cache size setting differs.
@@ -271,6 +317,7 @@ static int scp_load(struct rproc *rproc, const struct firmware *fw)
 	writel(MT8183_SCP_CACHE_CON_WAYEN | MT8183_SCP_CACHESIZE_8KB,
 	       scp->reg_base + MT8183_SCP_CACHE_CON);
 	writel(MT8183_SCP_CACHESIZE_8KB, scp->reg_base + MT8183_SCP_DCACHE_CON);
+#endif
 
 	ret = scp_elf_load_segments(rproc, fw);
 	clk_disable_unprepare(scp->clk);
@@ -295,6 +342,7 @@ static int scp_start(struct rproc *rproc)
 
 	scp_reset_deassert(scp);
 
+#if 0
 	ret = wait_event_interruptible_timeout(
 					run->wq,
 					run->signaled,
@@ -309,15 +357,18 @@ static int scp_start(struct rproc *rproc)
 		dev_err(dev, "wait SCP interrupted by a signal!\n");
 		goto stop;
 	}
+#endif
 	clk_disable_unprepare(scp->clk);
 	dev_info(dev, "SCP is ready. FW version %s\n", run->fw_ver);
 
 	return 0;
 
+#if 0
 stop:
 	scp_reset_assert(scp);
 	clk_disable_unprepare(scp->clk);
 	return ret;
+#endif
 }
 
 static void *scp_da_to_va(struct rproc *rproc, u64 da, int len)
@@ -532,6 +583,7 @@ static int scp_probe(struct platform_device *pdev)
 		dev_err(dev, "unable to allocate remoteproc\n");
 		return -ENOMEM;
 	}
+	rproc->auto_boot = false;
 
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
@@ -595,6 +647,7 @@ static int scp_probe(struct platform_device *pdev)
 
 	scp_add_rpmsg_subdev(scp);
 
+#if 0
 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0), NULL,
 					scp_irq_handler, IRQF_ONESHOT,
 					pdev->name, scp);
@@ -603,6 +656,7 @@ static int scp_probe(struct platform_device *pdev)
 		dev_err(dev, "failed to request irq\n");
 		goto remove_subdev;
 	}
+#endif
 
 	ret = rproc_add(rproc);
 	if (ret)

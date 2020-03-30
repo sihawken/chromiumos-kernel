@@ -27,3 +27,8 @@
 &uart0 {
 	status = "okay";
 };
+#if 0
+&uart1 {
+	status = "okay";
+};
+#endif

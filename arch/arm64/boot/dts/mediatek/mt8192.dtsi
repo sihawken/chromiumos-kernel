@@ -190,6 +190,13 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+
+scp_mem_reserved: scp_mem_region {
+        compatible = "shared-dma-pool";
+        reg = <0 0x50000000 0 0x2900000>;
+        no-map;
+};
+
 	};
 
 	timer: timer {
@@ -264,5 +271,84 @@
 			clock-names = "baud", "bus";
 			status = "disabled";
 		};
+
+uart1: serial@11003000 {
+	compatible = "mediatek,mt8192-uart",
+		     "mediatek,mt6873-uart",
+		     "mediatek,mt6577-uart";
+	reg = <0 0x11003000 0 0x1000>;
+	interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH 0>;
+	clocks = <&clk26m>, <&clk26m>;
+	clock-names = "baud", "bus";
+	status = "disabled";
+};
+
+pio: pinctrl@10005000 {
+        compatible = "mediatek,mt8183-pinctrl";
+        reg = <0 0x10005000 0 0x1000>,
+              <0 0x11c20000 0 0x1000>,
+              <0 0x11d10000 0 0x1000>,
+              <0 0x11d30000 0 0x1000>,
+              <0 0x11d40000 0 0x1000>,
+              <0 0x11e20000 0 0x1000>,
+              <0 0x11e70000 0 0x1000>,
+              <0 0x11ea0000 0 0x1000>,
+              <0 0x11f20000 0 0x1000>,
+              <0 0x11f30000 0 0x1000>,
+              <0 0x1000b000 0 0x1000>;
+/*
+        reg-names = "gpio", "iocfg_rm", "iocfg_bm",
+                    "iocfg_bl", "iocfg_br", "iocfg_lm",
+                    "iocfg_lb", "iocfg_rt", "iocfg_lt",
+		    "iocfg_tl", "eint";
+*/
+	reg-names = "iocfg0", "iocfg1", "iocfg2",
+		    "iocfg3", "iocfg4", "iocfg5",
+		    "iocfg6", "iocfg7", "iocfg8",
+		    "iocfg9", "eint";
+        gpio-controller;
+        #gpio-cells = <2>;
+        gpio-ranges = <&pio 0 0 220>;
+        interrupt-controller;
+        interrupts = <GIC_SPI 177 IRQ_TYPE_LEVEL_HIGH>;
+        #interrupt-cells = <2>;
+};
+
+scpsys: scpsys@10001000 {
+        compatible = "mediatek,mt8192-scpsys";
+        reg = <0 0x10001000 0 0x1000>,          /* infracfg_ao */
+                <0 0x10006000 0 0x1000>,        /* spm */
+                <0 0x10000000 0 0x1000>;        /* topckgen */
+        #clock-cells = <1>;
+};
+
+#if 0
+scp: scp@10500000 {
+        compatible = "mediatek,mt8192-scp";
+        reg = <0 0x10500000 0 0x100000>,	/* sram */
+	      <0 0x10721000 0 0x1000>,          /* clk */
+              <0 0x10724000 0 0x1000>,		/* cfg */
+	      <0 0x10730000 0 0x1000>;		/* cfg core0 */
+        reg-names = "sram", "cfg", "cfg_core0";
+        interrupts = <GIC_SPI 435 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&clk26m>;
+        clock-names = "main";
+        status = "okay";
+};
+#else
+scp: scp@10500000 {
+        compatible = "mediatek,mt8183-scp";
+        reg = <0 0x10500000 0 0x80000>,
+              <0 0x10700000 0 0x100000>;
+        reg-names = "sram", "cfg";
+        /* interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>; */
+        interrupts = <GIC_SPI 435 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&clk26m>;
+        clock-names = "main";
+	memory-region = <&scp_mem_reserved>;
+        status = "okay";
+};
+#endif
+
 	};
 };
