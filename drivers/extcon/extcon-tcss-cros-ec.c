@@ -261,7 +261,7 @@ static int cros_ec_tcss_get_current_state(struct cros_ec_tcss_info *info,
 	else
 		port_data->conn_mode = PMC_IPC_DISCONNECT_MODE;
 
-	dev_dbg(info->dev, " Port=%d, Connection mode = %s\n", port,
+	dev_info(info->dev, " Port=%d, Connection mode = %s\n", port,
 		cros_ec_conn_mode_to_string(port_data));
 
 	return 0;
@@ -362,7 +362,7 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	u32 write_size, tcss_res = 0;
 	u8 tcss_req[8] = { 0 };
 	bool connected;
-	int ret;
+	int ret, i;
 
 	/*
 	 * Duplicate connect (e.g firmware does TCSS mux configuration during
@@ -421,6 +421,11 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 
 retry_pmc_ipc_cmd:
 	tcss_res = 0;
+
+	dev_info(dev, "Port=%d, Req=%d\n", port, req_type);
+	for (i = 0; i < write_size; i++)
+		dev_info(dev, "tcss_req[%d]=0x%x\n", i, tcss_req[i]);
+
 	ret = intel_scu_ipc_dev_command(info->scu, PMC_IPC_USBC_CMD_ID, 0,
 					tcss_req, write_size, &tcss_res,
 					sizeof(tcss_res));
@@ -539,11 +544,11 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 	if (!next_seq)
 		return 0;
 
-	dev_dbg(info->dev, "p=%d,ufp=%d,dp=%d,usb=%d,pol=%d\n",
+	dev_info(info->dev, "p=%d,ufp=%d,dp=%d,usb=%d,pol=%d\n",
 		port, port_data.mux_info.ufp, port_data.mux_info.dp,
 		port_data.mux_info.usb, port_data.mux_info.polarity);
 
-	dev_dbg(info->dev, "hpd=%d,irq=%d,mode=%d,con=%d\n",
+	dev_info(info->dev, "hpd=%d,irq=%d,mode=%d,con=%d\n",
 		port_data.mux_info.hpd_lvl, port_data.mux_info.hpd_irq,
 		port_data.mux_info.dp_mode, port_data.conn_mode);
 
