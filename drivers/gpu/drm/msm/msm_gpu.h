@@ -66,6 +66,12 @@ struct msm_gpu_funcs {
 	void (*gpu_set_freq)(struct msm_gpu *gpu, unsigned long freq);
 };
 
+/* opp table indices */
+enum {
+	GPU_OPP_TABLE_INDEX,
+	GPU_DDR_OPP_TABLE_INDEX,
+};
+
 struct msm_gpu {
 	const char *name;
 	struct drm_device *dev;
@@ -112,6 +118,9 @@ struct msm_gpu {
 	uint32_t fast_rate;
 
 	struct icc_path *icc_path;
+
+	/* gpu/ddr opp tables */
+	struct opp_table *opp_tables[2];
 
 	/* Hang and Inactivity Detection:
 	 */
