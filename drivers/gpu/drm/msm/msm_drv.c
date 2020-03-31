@@ -1049,6 +1049,8 @@ static int msm_pm_suspend(struct device *dev)
 		return ret;
 	}
 
+	pm_runtime_force_suspend(dev);
+
 	return 0;
 }
 
@@ -1060,6 +1062,8 @@ static int msm_pm_resume(struct device *dev)
 
 	if (WARN_ON(!priv->pm_state))
 		return -ENOENT;
+
+	pm_runtime_force_resume(dev);
 
 	ret = drm_atomic_helper_resume(ddev, priv->pm_state);
 	if (!ret)
