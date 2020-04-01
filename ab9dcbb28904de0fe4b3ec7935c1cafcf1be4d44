@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2baf5e66_48024fb7",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-04-01T23:49:13Z",
+      "side": 1,
+      "message": "Mostly cosmetic, but this is no longer being used as an atomic.  You are only using atomic_read/atomic_write, you might as well replace it with an int or a bool and access it with READ_ONCE and WRITE_ONCE.",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
