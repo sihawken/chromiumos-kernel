@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c528ef7f_d0b9938f",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-01T22:59:44Z",
+      "side": 1,
+      "message": "Thinking more about this, I think maybe we\u0027ll actually set this a lot?  This whole thing is in a loop and we have 1 budget on USB disks.  So we\u0027ll loop back around and it\u0027ll look like contention.  It won\u0027t really hurt, but next time we come around it\u0027ll look like contention...",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 40
+      },
+      "revId": "8ab9332d7ea34fd3022c996c799f96245c94a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574117f4_cbe8a306",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-01T22:59:44Z",
+      "side": 1,
+      "message": "If I move the clearing to blk_mq_run_hw_queues() I\u0027d change this to just atomic_read().",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "8ab9332d7ea34fd3022c996c799f96245c94a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0521bbfc_70a768a9",
         "filename": "block/blk-mq-sched.c",
         "patchSetId": 1
@@ -19,6 +65,46 @@
         "endLine": 146,
         "endChar": 24
       },
+      "revId": "8ab9332d7ea34fd3022c996c799f96245c94a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503f7ae0_bc27d817",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-01T22:59:44Z",
+      "side": 1,
+      "message": "Actually, maybe this should be moved to blk_mq_run_hw_queues().  Then it\u0027s truly getting cleared when we know we don\u0027t need to worry about contention?",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "8ab9332d7ea34fd3022c996c799f96245c94a607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a33a92b_13a76449",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-01T22:59:44Z",
+      "side": 1,
+      "message": "I wonder if I should clear budget contention here, actually.",
       "revId": "8ab9332d7ea34fd3022c996c799f96245c94a607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
