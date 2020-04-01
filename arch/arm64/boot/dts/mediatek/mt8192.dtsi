@@ -29,7 +29,7 @@
 
 	/* chosen */
 	chosen: chosen {
-		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/ram vmalloc=400M slub_debug=OFZPU swiotlb=noforce firmware_class.path=/vendor/firmware page_owner=on loop.max_part=7";
+		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/mmcblk0p43 rootwait earlycon=mtk8250,mmio32,0x11002000 earlyprintk=ttyS0,921600n8 ";
 		kaslr-seed = <0 0>;
 	};
 
@@ -334,7 +334,6 @@
 			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&infracfg CLK_INFRA_UART0>;
 			clock-names = "baud", "bus";
-			status = "disabled";
 		};
 
 		imp_iic_wrap_c: imp_iic_wrap_c@11007000 {
@@ -406,8 +405,10 @@
 			compatible = "mediatek,mt8192-msdc_top", "syscon";
 			reg = <0 0x11f10000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
 		};
 
+		/* Why is this duplicated?! */
 		msdc: msdc@11f60000 {
 			compatible = "mediatek,mt8192-msdc", "syscon";
 			reg = <0 0x11f60000 0 0x1000>;
@@ -421,6 +422,7 @@
 			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "source", "hclk";
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
 		};
 
 		mmc1: mmc@11f70000 {
@@ -431,7 +433,6 @@
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "source", "hclk";
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
-			status = "disabled";
 		};
 
 		ufsphy: phy@11fa0000 {
@@ -968,7 +969,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c1: i2c1@11d20000 {
@@ -981,7 +981,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c2: i2c2@11d21000 {
@@ -994,7 +993,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c3: i2c3@11cb0000 {
@@ -1007,7 +1005,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c4: i2c4@11d22000 {
@@ -1020,7 +1017,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c5: i2c5@11e00000 {
@@ -1033,7 +1029,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c6: i2c6@11f01000 {
@@ -1046,7 +1041,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c7: i2c7@11d00000 {
@@ -1059,7 +1053,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c8: i2c8@11d01000 {
@@ -1072,7 +1065,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
 		};
 
 		i2c9: i2c9@11d02000 {
@@ -1085,7 +1077,6 @@
 			clock-div = <1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
                 };
 
 		pwm0: pwm@1100e000 {
@@ -1148,7 +1139,6 @@
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;
-			status = "disabled";
 
 			usb_host0: xhci@11200000 {
 				compatible = "mediatek,mt6873-xhci",
@@ -1197,7 +1187,6 @@
 				 <&topckgen CLK_TOP_SPI_SEL>,
 				 <&infracfg CLK_INFRA_SPI1>;
 			clock-names = "parent-clk", "sel-clk", "spi-clk";
-			status = "disabled";
 		};
 
 		spi5: spi5@11019000 {
@@ -1208,7 +1197,6 @@
 				 <&topckgen CLK_TOP_SPI_SEL>,
 				 <&infracfg CLK_INFRA_SPI5>;
 			clock-names = "parent-clk", "sel-clk", "spi-clk";
-			status = "disabled";
 		};
 	};
 };
