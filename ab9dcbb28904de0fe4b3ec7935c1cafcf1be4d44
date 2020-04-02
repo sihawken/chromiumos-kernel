@@ -94,6 +94,30 @@
       "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff928399_a707f052",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2020-04-02T00:40:52Z",
+      "side": 1,
+      "message": "Atomicity is the property that when an operation is done to a value, that operation will not be interleaved with other operations on that value.  In this case, the three operations I see are:\n\n* Set value to 0\n* Set value to 1\n* Read value\n\nAnd neither of these operations can be interleaved.  READ_ONCE/WRITE_ONCE simply makes sure that the compiler doesn\u0027t take any short cuts when looking at values that may have change from other threads.  It\u0027s used in lockless code in the kernel, e.g. in the linked list implementation because it has to work with RCU.\n\nYeah, I don\u0027t know enough about the compiler aspects of bool.",
+      "parentUuid": "35399d55_ae8c6477",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
