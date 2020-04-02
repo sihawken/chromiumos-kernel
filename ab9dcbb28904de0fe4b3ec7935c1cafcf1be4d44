@@ -190,6 +190,30 @@
       "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d819444_3ad0f0a6",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-02T01:53:37Z",
+      "side": 1,
+      "message": "\u003e git grep WRITE_ONCE.*true\n\nI was hoping for documentation.  ;-)  Users don\u0027t imply correctness, especially when it might be different for different platforms.\n\n\n\u003e We are way into bike shedding\n\nTrue.  It doesn\u0027t really matter too much.  If nothing else I like the benefit that it makes it obvious that you shouldn\u0027t access this value without the wrapper because it\u0027s unsafe.\n\n\nIn any case, I\u0027ll keep it like this for now but if someone is truly passionate about me changing it, I\u0027ll change it.",
+      "parentUuid": "e131a98e_75fe5c7c",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
