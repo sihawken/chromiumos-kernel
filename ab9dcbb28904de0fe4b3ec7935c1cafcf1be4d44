@@ -214,6 +214,30 @@
       "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0cc62e_8bd0d3e2",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-02T02:54:35Z",
+      "side": 1,
+      "message": "I finally found something talking about this and sounding at least plausibly authoritative.  \n\nhttps://github.com/rust-lang/rust-memory-model/issues/43\n\nThe summary is that what I\u0027m worried about is conceivably possible and was true in some ancient architectures but everyone assumes we don\u0027t need to worry about it these days.  In any case, I still prefer atomic if just for the fact that it forces you to use accessors around this, but as I\u0027ve said I\u0027ll bend if people feel strongly.  ;-)",
+      "parentUuid": "1d819444_3ad0f0a6",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
