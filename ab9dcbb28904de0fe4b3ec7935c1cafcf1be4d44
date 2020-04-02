@@ -118,6 +118,30 @@
       "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf024ee_1968f802",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-04-02T00:41:46Z",
+      "side": 1,
+      "message": "Sorry, why not bool ? Other than that, I don\u0027t really understand why this would be a problem here but not for all the other users of READ_ONCE/WRITE_ONCE in the block code and elsewhere. I always thought there is some language guarantee that there are no \"nearby write\" issues, at least not with base types such as int/bool. If there are such issues, they must be quite subtle (such as that structures and structure members such as atomic_t.counter are safe, but variables with the same type are not).",
+      "parentUuid": "35399d55_ae8c6477",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
