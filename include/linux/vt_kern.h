@@ -135,7 +135,18 @@ extern int do_unbind_con_driver(const struct consw *csw, int first, int last,
 			     int deflt);
 int vty_init(const struct file_operations *console_fops);
 
+<<<<<<< HEAD   (5803a1 CHROMIUM: arm64: dts: mt8183-kukui-kodama: Reorder nodes)
 extern char vt_dont_switch;
+=======
+static inline bool vt_force_oops_output(struct vc_data *vc)
+{
+	if (oops_in_progress && vc->vc_panic_force_write  && panic_timeout >= 0)
+		return true;
+	return false;
+}
+
+extern bool vt_dont_switch;
+>>>>>>> BRANCH (dda0e2 Linux 4.19.114)
 extern int default_utf8;
 extern int global_cursor_default;
 

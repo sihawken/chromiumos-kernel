@@ -1338,8 +1338,8 @@ drm_dp_mst_topology_get_port_validated(struct drm_dp_mst_topology_mgr *mgr,
 				       struct drm_dp_mst_port *port)
 {
 	struct drm_dp_mst_port *rport = NULL;
-
 	mutex_lock(&mgr->lock);
+<<<<<<< HEAD   (5803a1 CHROMIUM: arm64: dts: mt8183-kukui-kodama: Reorder nodes)
 	if (mgr->mst_primary) {
 		rport = drm_dp_mst_topology_get_port_validated_locked(
 		    mgr->mst_primary, port);
@@ -1347,6 +1347,10 @@ drm_dp_mst_topology_get_port_validated(struct drm_dp_mst_topology_mgr *mgr,
 		if (rport && !drm_dp_mst_topology_try_get_port(rport))
 			rport = NULL;
 	}
+=======
+	if (mgr->mst_primary)
+		rport = drm_dp_mst_get_port_ref_locked(mgr->mst_primary, port);
+>>>>>>> BRANCH (dda0e2 Linux 4.19.114)
 	mutex_unlock(&mgr->lock);
 	return rport;
 }
