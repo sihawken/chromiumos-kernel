@@ -70,6 +70,30 @@
       "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35399d55_ae8c6477",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-02T00:12:30Z",
+      "side": 1,
+      "message": "Sure, but here I do care about being able to essentially read/write this value from multiple threads without any locking.  Is that not a purpose of atomic_t?  Do bool accessed with READ_ONCE / WRITE_ONCE guarantee that they can be accessed like this?  Specifically I guess I\u0027m worried about any side effects with nearby variables if two threads are writing at the same time with WRITE_ONCE and the variable being written is 8-bits big.\n\nI guess I could just pick a int type and assume I\u0027m fine, but it felt like atomic_t was making it more explit?\n\n...or am I just confused?",
+      "parentUuid": "bd5d768f_c86e2941",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
