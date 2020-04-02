@@ -142,6 +142,30 @@
       "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b32d4cb_db987ed1",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-02T00:58:33Z",
+      "side": 1,
+      "message": "The worry I had was this:\n\nstruct four_bytes {\n  u8 a;\n  u8 b;\n  u8 c;\n  u8 d;\n}\n\nLet\u0027s initialize them before any other testing:\nfb-\u003ea \u003d 1;\nfb-\u003eb \u003d 2;\nfb-\u003ec \u003d 3;\nfb-\u003ed \u003d 4;\n\nNow we have 2 threads.  \n\nThread 1 does:\n  WRITE_ONCE(fb-\u003ea, 10);\n\nThread 2 does:\n  WRITE_ONCE(fb-\u003eb, 20)\n\nWe start Thread 1 and Thread 2 at the exact same time on 2 cores.\n\nAre we guaranteed that we end up with fb-\u003ea\u003d10, fb-\u003eb\u003d20, fb-\u003ec\u003d3, fb-\u003ed\u003d4?\n\nSpecifically if somewhere in the system it\u0027s impossible to write 8-bits.  Let\u0027s say we have a 32-bit interface to the DRAM chip.  Somewhere in the system something has to do:\n\n  temp \u003d read_32_bits(fb)\n  temp \u003d (temp \u0026 ~0xff) | a\n  write_32_bits(fb)\n\n...because you can only read/write to memory in 32-bit chunks.  If two cores are running at the same time and there\u0027s no special logic to handle this then they could both read the initial 32-bits and then clobber each other.\n\nNow maybe all systems guarantee that they handle this OK.  I just don\u0027t know that for sure.  I\u0027m 99.9% sure that all systems handle this OK for the type \"int\", I\u0027m just slightly less sure for non-integer types.  It\u0027s probably OK, but I just don\u0027t know...  Do you know?  Do you have any pointer to documentation that says it\u0027s OK and Linux already makes this assumption?\n\nI think most users of READ_ONCE/WRITE_ONCE are dealing with ints and that seems to be what it\u0027s for mostly.  I could switch to an \"int\", but once I\u0027m switching to an int it feels like I should just use atomic as an indicator to anyone looking at this variable that it needs to be accessed in a special way...  Specifically if I declare it of type \"int\" it makes someone feel that they can just read it.  By declaring it as atomic I\u0027m saying that all accesses to this member should use a function to access it.",
+      "parentUuid": "cbf024ee_1968f802",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
