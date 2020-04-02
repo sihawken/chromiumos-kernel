@@ -1,8 +1,16 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * Copyright (c) 2015-2016 MediaTek Inc.
  * Author: Houlong Wei <houlong.wei@mediatek.com>
  *         Ming Hsiu Tsai <minghsiu.tsai@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
  */
 
 #ifndef __MTK_MDP_CORE_H__
@@ -29,22 +37,10 @@
 
 #define MTK_MDP_CTX_ERROR		BIT(5)
 
-/**
- *  struct mtk_mdp_pix_align - alignment of image
- *  @org_w: source alignment of width
- *  @org_h: source alignment of height
- *  @target_w: dst alignment of width
- *  @target_h: dst alignment of height
- */
-struct mtk_mdp_pix_align {
-	u16 org_w;
-	u16 org_h;
-	u16 target_w;
-	u16 target_h;
-};
-
+#define DEBUG
 /**
  * struct mtk_mdp_fmt - the driver's internal color format data
+ * @name: format description
  * @pixelformat: the fourcc code for this format, 0 if not applicable
  * @num_planes: number of physically non-contiguous data planes
  * @num_comp: number of logical data planes
@@ -53,16 +49,15 @@ struct mtk_mdp_pix_align {
  * @flags: flags indicating which operation mode format applies to
 	   MTK_MDP_FMT_FLAG_OUTPUT is used in OUTPUT stream
 	   MTK_MDP_FMT_FLAG_CAPTURE is used in CAPTURE stream
- * @align: pointer to a pixel alignment struct, NULL if using default value
  */
 struct mtk_mdp_fmt {
+	char	*name;
 	u32	pixelformat;
 	u16	num_planes;
 	u16	num_comp;
 	u8	depth[VIDEO_MAX_PLANES];
 	u8	row_depth[VIDEO_MAX_PLANES];
 	u32	flags;
-	struct mtk_mdp_pix_align *align;
 };
 
 /**
@@ -111,8 +106,8 @@ struct mtk_mdp_frame {
 /**
  * struct mtk_mdp_variant - image processor variant information
  * @pix_max:		maximum limit of image size
- * @pix_min:		minimum limit of image size
- * @pix_align:		alignment of image
+ * @pix_min:		minimun limit of image size
+ * @pix_align:		alignement of image
  * @h_scale_up_max:	maximum scale-up in horizontal
  * @v_scale_up_max:	maximum scale-up in vertical
  * @h_scale_down_max:	maximum scale-down in horizontal
@@ -137,6 +132,7 @@ struct mtk_mdp_variant {
  * @id:		image processor device index (0..MTK_MDP_MAX_DEVS)
  * @comp:	MDP function components
  * @m2m_dev:	v4l2 memory-to-memory device data
+ * @alloc_ctx:	videobuf2 memory allocator context
  * @ctx_list:	list of struct mtk_mdp_ctx
  * @vdev:	video device for image processor driver
  * @v4l2_dev:	V4L2 device to register video devices for.
@@ -155,8 +151,9 @@ struct mtk_mdp_dev {
 	u16				id;
 	struct mtk_mdp_comp		*comp[MTK_MDP_COMP_ID_MAX];
 	struct v4l2_m2m_dev		*m2m_dev;
+	struct vb2_alloc_ctx		*alloc_ctx;
 	struct list_head		ctx_list;
-	struct video_device		*vdev;
+	struct video_device		vdev;
 	struct v4l2_device		v4l2_dev;
 	struct workqueue_struct		*job_wq;
 	struct platform_device		*vpu_dev;
@@ -184,10 +181,6 @@ struct mtk_mdp_dev {
  * @ctrl_handler:	v4l2 controls handler
  * @ctrls		image processor control set
  * @ctrls_rdy:		true if the control handler is initialized
- * @colorspace:		enum v4l2_colorspace; supplemental to pixelformat
- * @ycbcr_enc:		enum v4l2_ycbcr_encoding, Y'CbCr encoding
- * @xfer_func:		enum v4l2_xfer_func, colorspace transfer function
- * @quant:		enum v4l2_quantization, colorspace quantization
  * @vpu:		VPU instance
  * @slock:		the mutex protecting mtp_mdp_ctx.state
  * @work:		worker for image processing
@@ -208,10 +201,6 @@ struct mtk_mdp_ctx {
 	struct v4l2_ctrl_handler	ctrl_handler;
 	struct mtk_mdp_ctrls		ctrls;
 	bool				ctrls_rdy;
-	enum v4l2_colorspace		colorspace;
-	enum v4l2_ycbcr_encoding	ycbcr_enc;
-	enum v4l2_xfer_func		xfer_func;
-	enum v4l2_quantization		quant;
 
 	struct mtk_mdp_vpu		vpu;
 	struct mutex			slock;
@@ -236,14 +225,14 @@ extern int mtk_mdp_dbg_level;
 
 #define mtk_mdp_dbg_enter()  mtk_mdp_dbg(3, "+")
 #define mtk_mdp_dbg_leave()  mtk_mdp_dbg(3, "-")
-
 #else
 
-#define mtk_mdp_dbg(level, fmt, args...) {}
+#define mtk_mdp_dbg(level, fmt, args...)
 #define mtk_mdp_err(fmt, args...)
 #define mtk_mdp_dbg_enter()
 #define mtk_mdp_dbg_leave()
 
 #endif
+#undef DEBUG
 
 #endif /* __MTK_MDP_CORE_H__ */
