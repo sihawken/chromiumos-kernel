@@ -22,6 +22,30 @@
       "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b0b350_9a390b28",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-02T00:05:05Z",
+      "side": 1,
+      "message": "I\u0027m curious about the semantics of that, especially around bool.  Are there any platforms out there where you can\u0027t atomically modify a bool?  In other words if you have an 8-bit memory access the CPU has to do a read-modify-write to change it?  ...or something similar?\n\nIs there any downside to using an atomic as I\u0027m doing it?  It doesn\u0027t seem like atomic_t has any overhead and then I know there are no issues like that...",
+      "parentUuid": "2baf5e66_48024fb7",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
