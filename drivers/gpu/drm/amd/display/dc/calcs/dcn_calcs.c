@@ -1440,16 +1440,22 @@ void dcn_bw_update_from_pplib(struct dc *dc)
 	bool res;
 	unsigned vmin0p65_idx, vmid0p72_idx, vnom0p8_idx, vmax0p9_idx;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	/* TODO: This is not the proper way to obtain fabric_and_dram_bandwidth, should be min(fclk, memclk) */
 	res = dm_pp_get_clock_levels_by_type_with_voltage(
 			ctx, DM_PP_CLOCK_TYPE_FCLK, &fclks);
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	kernel_fpu_begin();
 
-	if (res)
-		res = verify_clock_values(&fclks);
-
 	if (res) {
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
+		res = verify_clock_values(&fclks);
+	}
+
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
+	if (res) {
+		printk(KERN_CRIT"SHIRISH %s %d fclks.num_levels %d\n",__func__,__LINE__,fclks.num_levels);
 		ASSERT(fclks.num_levels);
 
 		vmin0p65_idx = 0;
@@ -1472,8 +1478,11 @@ void dcn_bw_update_from_pplib(struct dc *dc)
 			dc->dcn_soc->number_of_channels *
 			(fclks.data[vmax0p9_idx].clocks_in_khz / 1000.0)
 			* ddr4_dram_factor_single_Channel / 1000.0;
-	} else
-		BREAK_TO_DEBUGGER();
+	} else {
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
+		//BREAK_TO_DEBUGGER();
+	//printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
+	}
 
 	kernel_fpu_end();
 

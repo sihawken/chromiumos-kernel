@@ -455,21 +455,28 @@ bool dm_pp_get_clock_levels_by_type_with_voltage(
 	const struct amd_pm_funcs *pp_funcs = adev->powerplay.pp_funcs;
 	int ret;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	if (pp_funcs && pp_funcs->get_clock_by_type_with_voltage) {
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		ret = pp_funcs->get_clock_by_type_with_voltage(pp_handle,
 						dc_to_pp_clock_type(clk_type),
 						&pp_clk_info);
 		if (ret)
 			return false;
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	} else if (adev->smu.ppt_funcs && adev->smu.ppt_funcs->get_clock_by_type_with_voltage) {
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		if (smu_get_clock_by_type_with_voltage(&adev->smu,
 						       dc_to_pp_clock_type(clk_type),
 						       &pp_clk_info))
 			return false;
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	}
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	pp_to_dc_clock_levels_with_voltage(&pp_clk_info, clk_level_info, clk_type);
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	return true;
 }
 

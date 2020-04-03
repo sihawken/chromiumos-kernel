@@ -212,7 +212,8 @@ int smum_update_dpm_settings(struct pp_hwmgr *hwmgr, void *profile_setting)
 
 int smum_smc_table_manager(struct pp_hwmgr *hwmgr, uint8_t *table, uint16_t table_id, bool rw)
 {
-	if (hwmgr->smumgr_funcs->smc_table_manager)
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
+	if (hwmgr->smumgr_funcs->smc_table_manager) 
 		return hwmgr->smumgr_funcs->smc_table_manager(hwmgr, table, table_id, rw);
 
 	return -EINVAL;

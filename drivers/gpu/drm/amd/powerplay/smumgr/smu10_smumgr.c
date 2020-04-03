@@ -87,7 +87,7 @@ static int smu10_send_msg_to_smc(struct pp_hwmgr *hwmgr, uint16_t msg)
 	smu10_send_msg_to_smc_without_waiting(hwmgr, msg);
 
 	if (smu10_wait_for_response(hwmgr) == 0)
-		printk("Failed to send Message %x.\n", msg);
+		printk(">>>>Failed to send Message %x.\n", msg);
 
 	return 0;
 }
@@ -108,7 +108,7 @@ static int smu10_send_msg_to_smc_with_parameter(struct pp_hwmgr *hwmgr,
 
 
 	if (smu10_wait_for_response(hwmgr) == 0)
-		printk("Failed to send Message %x.\n", msg);
+		printk(KERN_CRIT"Failed to send Message %x.\n", msg);
 
 	return 0;
 }
@@ -120,12 +120,15 @@ static int smu10_copy_table_from_smc(struct pp_hwmgr *hwmgr,
 			(struct smu10_smumgr *)(hwmgr->smu_backend);
 	struct amdgpu_device *adev = hwmgr->adev;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	PP_ASSERT_WITH_CODE(table_id < MAX_SMU_TABLE,
 			"Invalid SMU Table ID!", return -EINVAL;);
 	PP_ASSERT_WITH_CODE(priv->smu_tables.entry[table_id].version != 0,
 			"Invalid SMU Table version!", return -EINVAL;);
 	PP_ASSERT_WITH_CODE(priv->smu_tables.entry[table_id].size != 0,
 			"Invalid SMU Table Length!", return -EINVAL;);
+		printk(KERN_CRIT"SHIRISH %s @ %d - u32(mc_addr) 0x%X l32(mc_addr) 0x%X table_id %d\n",__func__,__LINE__,upper_32_bits(priv->smu_tables.entry[table_id].mc_addr),lower_32_bits(priv->smu_tables.entry[table_id].mc_addr),priv->smu_tables.entry[table_id].table_id);
+		printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	smu10_send_msg_to_smc_with_parameter(hwmgr,
 			PPSMC_MSG_SetDriverDramAddrHigh,
 			upper_32_bits(priv->smu_tables.entry[table_id].mc_addr));
@@ -136,6 +139,7 @@ static int smu10_copy_table_from_smc(struct pp_hwmgr *hwmgr,
 			PPSMC_MSG_TransferTableSmu2Dram,
 			priv->smu_tables.entry[table_id].table_id);
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	/* flush hdp cache */
 	adev->nbio_funcs->hdp_flush(adev, NULL);
 
@@ -287,6 +291,7 @@ static int smu10_smc_table_manager(struct pp_hwmgr *hwmgr, uint8_t *table, uint1
 {
 	int ret;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	if (rw)
 		ret = smu10_copy_table_from_smc(hwmgr, table, table_id);
 	else

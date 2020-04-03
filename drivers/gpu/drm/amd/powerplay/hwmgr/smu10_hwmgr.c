@@ -413,6 +413,7 @@ static int smu10_get_clock_voltage_dependency_table(struct pp_hwmgr *hwmgr,
 	uint32_t table_size, i;
 	struct smu10_voltage_dependency_table *ptable;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	table_size = sizeof(uint32_t) + sizeof(struct smu10_voltage_dependency_table) * num_entry;
 	ptable = kzalloc(table_size, GFP_KERNEL);
 
@@ -422,6 +423,7 @@ static int smu10_get_clock_voltage_dependency_table(struct pp_hwmgr *hwmgr,
 	ptable->count = num_entry;
 
 	for (i = 0; i < ptable->count; i++) {
+		printk(KERN_CRIT"SHIRISH %s %d pclk_dependency_table->Freq %d\n",__func__,__LINE__,pclk_dependency_table->Freq);
 		ptable->entries[i].clk         = pclk_dependency_table->Freq * 100;
 		ptable->entries[i].vol         = pclk_dependency_table->Vol;
 		pclk_dependency_table++;
@@ -441,13 +443,17 @@ static int smu10_populate_clock_table(struct pp_hwmgr *hwmgr)
 	DpmClocks_t  *table = &(smu10_data->clock_table);
 	struct smu10_clock_voltage_information *pinfo = &(smu10_data->clock_vol_info);
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	result = smum_smc_table_manager(hwmgr, (uint8_t *)table, SMU10_CLOCKTABLE, true);
 
 	PP_ASSERT_WITH_CODE((0 == result),
 			"Attempt to copy clock table from smc failed",
 			return result);
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
+
 	if (0 == result && table->DcefClocks[0].Freq != 0) {
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		smu10_get_clock_voltage_dependency_table(hwmgr, &pinfo->vdd_dep_on_dcefclk,
 						NUM_DCEFCLK_DPM_LEVELS,
 						&smu10_data->clock_table.DcefClocks[0]);
@@ -461,6 +467,7 @@ static int smu10_populate_clock_table(struct pp_hwmgr *hwmgr)
 						NUM_MEMCLK_DPM_LEVELS,
 						&smu10_data->clock_table.MemClocks[0]);
 	} else {
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		smu10_get_clock_voltage_dependency_table(hwmgr, &pinfo->vdd_dep_on_dcefclk,
 						ARRAY_SIZE(VddDcfClk),
 						&VddDcfClk[0]);
@@ -1049,6 +1056,7 @@ static int smu10_get_clock_by_type_with_voltage(struct pp_hwmgr *hwmgr,
 	struct smu10_clock_voltage_information *pinfo = &(smu10_data->clock_vol_info);
 	struct smu10_voltage_dependency_table *pclk_vol_table = NULL;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	if (pinfo == NULL)
 		return -EINVAL;
 
@@ -1057,9 +1065,11 @@ static int smu10_get_clock_by_type_with_voltage(struct pp_hwmgr *hwmgr,
 		pclk_vol_table = pinfo->vdd_dep_on_mclk;
 		break;
 	case amd_pp_f_clock:
+		printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		pclk_vol_table = pinfo->vdd_dep_on_fclk;
 		break;
 	case amd_pp_dcf_clock:
+		printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 		pclk_vol_table = pinfo->vdd_dep_on_dcefclk;
 		break;
 	case amd_pp_soc_clock:
@@ -1087,6 +1097,7 @@ static int smu10_get_clock_by_type_with_voltage(struct pp_hwmgr *hwmgr,
 		}
 	}
 
+	printk(KERN_CRIT"SHIRISH %s %d clocks->num_levels %d pclk_vol_table->count %d\n",__func__,__LINE__,clocks->num_levels,pclk_vol_table->count);
 	return 0;
 }
 

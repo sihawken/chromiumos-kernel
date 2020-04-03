@@ -1153,9 +1153,11 @@ static int pp_get_clock_by_type_with_voltage(void *handle,
 	struct pp_hwmgr *hwmgr = handle;
 	int ret = 0;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	if (!hwmgr || !hwmgr->pm_en ||!clocks)
 		return -EINVAL;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	mutex_lock(&hwmgr->smu_lock);
 
 	ret = phm_get_clock_by_type_with_voltage(hwmgr, type, clocks);

@@ -438,9 +438,11 @@ int phm_get_clock_by_type_with_voltage(struct pp_hwmgr *hwmgr,
 {
 	PHM_FUNC_CHECK(hwmgr);
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	if (hwmgr->hwmgr_func->get_clock_by_type_with_voltage == NULL)
 		return -EINVAL;
 
+	printk(KERN_CRIT"SHIRISH %s %d\n",__func__,__LINE__);
 	return hwmgr->hwmgr_func->get_clock_by_type_with_voltage(hwmgr, type, clocks);
 
 }
