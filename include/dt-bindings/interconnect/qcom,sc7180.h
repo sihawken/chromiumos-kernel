@@ -158,4 +158,10 @@
 #define SLAVE_QDSS_STM			12
 #define SLAVE_TCU			13
 
+#define OPP(x, peak_value, avg_value)		\
+	opp-x	{			\
+			opp-peak-kBps	=	< peak_value > ;\
+			opp-avg-kBps	=	< avg_value > ;	\
+		}
+
 #endif

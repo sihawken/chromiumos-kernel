@@ -1005,7 +1005,36 @@
 			mmc-hs400-1_8v;
 			mmc-hs400-enhanced-strobe;
 
+			interconnects = <&aggre1_noc MASTER_EMMC
+					&mc_virt SLAVE_EBI1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_EMMC_CFG>;
+			interconnect-names = "sdhc-ddr","cpu-sdhc";
+			qcom,msm-bus,num-paths = <2>;
 			status = "disabled";
+			operating-points-v2 = <&sdcc1_ddr_opp_table>;
+			sdcc1_ddr_opp_table: sdcc1_ddr_opp_table {
+			compatible = "operating-points-v2";
+
+			sdcc1_ddr_bw_0: OPP(0, 0, 0);
+			sdcc1_ddr_bw_1: OPP(1, 1, 0);
+			sdcc1_ddr_bw_50: OPP(50, 50000,	30000);
+			sdcc1_ddr_bw_51: OPP(51, 50001,	20000);
+			sdcc1_ddr_bw_200: OPP(200, 200000, 40000);
+			sdcc1_ddr_bw_201: OPP(201, 200001, 30000);
+			sdcc1_ddr_bw_400: OPP(400, 400000, 50000);
+			sdcc1_ddr_bw_401: OPP(401, 400001, 40000);
+			sdcc1_ddr_bw_50000: OPP(50000, 50000000, 80000);
+			sdcc1_ddr_bw_50001: OPP(50001, 50000001, 40000);
+			sdcc1_ddr_bw_52000: OPP(52000, 52000000, 80000);
+			sdcc1_ddr_bw_52001: OPP(52001, 52000001, 80000);
+			sdcc1_ddr_bw_104000: OPP(104000, 104000000, 100000);
+			sdcc1_ddr_bw_104001: OPP(104001, 104000001, 100000);
+			sdcc1_ddr_bw_200000: OPP(200000, 200000000, 200000);
+			sdcc1_ddr_bw_200001: OPP(200001, 200000001, 200000);
+			sdcc1_ddr_bw_400000: OPP(400000, 400000000, 600000);
+			sdcc1_ddr_bw_400001: OPP(400001, 400000001, 900000);
+			sdcc1_ddr_bw_4096000: OPP(4096000, 4096000000, 4096000);
+			};
 		};
 
 		qupv3_id_0: geniqup@8c0000 {
@@ -2717,7 +2746,35 @@
 
 			bus-width = <4>;
 
+			interconnects = <&aggre1_noc MASTER_SDCC_2
+					&mc_virt SLAVE_EBI1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2>;
+			interconnect-names = "sdhc-ddr","cpu-sdhc";
+
 			status = "disabled";
+
+			operating-points-v2 = <&sdcc2_ddr_opp_table>;
+			sdcc2_ddr_opp_table: sdcc2_ddr_opp_table {
+			compatible = "operating-points-v2";
+
+			sdcc2_ddr_bw_0: OPP(0, 0, 0);
+			sdcc2_ddr_bw_1: OPP(1, 1, 0);
+			sdcc2_ddr_bw_50: OPP(50, 50000,	30000);
+			sdcc2_ddr_bw_51: OPP(51, 50001,	20000);
+			sdcc2_ddr_bw_200: OPP(200, 200000, 40000);
+			sdcc2_ddr_bw_201: OPP(201, 200001, 30000);
+			sdcc2_ddr_bw_400: OPP(400, 400000, 50000);
+			sdcc2_ddr_bw_401: OPP(401, 400001, 40000);
+			sdcc2_ddr_bw_50000: OPP(50000, 50000000, 80000);
+			sdcc2_ddr_bw_50001: OPP(50001, 50000001, 40000);
+			sdcc2_ddr_bw_52000: OPP(52000, 52000000, 80000);
+			sdcc2_ddr_bw_52001: OPP(52001, 52000001, 80000);
+			sdcc2_ddr_bw_101000: OPP(101000, 101000000, 100000);
+			sdcc2_ddr_bw_101001: OPP(101001, 101000001, 100000);
+			sdcc2_ddr_bw_200000: OPP(200000, 200000000, 200000);
+			sdcc2_ddr_bw_200001: OPP(200001, 200000001, 200000);
+			sdcc2_ddr_bw_4096000: OPP(4096000, 4096000000, 4096000);
+			};
 		};
 
 		qspi: spi@88dc000 {
