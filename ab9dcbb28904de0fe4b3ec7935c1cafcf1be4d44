@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d117d41_1ffba9fe",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-04T16:36:44Z",
+      "side": 1,
+      "message": "This is the type of thing I was doing in v1 of the patch, but closing all the races is tricky and I ended up doing a spinlock.  Upstream didn\u0027t like that.\n\nThe SCSI maintainers are:\n* \"James E.J. Bottomley\" \u003cjejb@linux.ibm.com\u003e (maintainer:SCSI SUBSYSTEM)\n* \"Martin K. Petersen\" \u003cmartin.petersen@oracle.com\u003e (maintainer:SCSI SUBSYSTEM)\n\n...and they have been CCed on both the v1 and v2 upstream posts.",
+      "parentUuid": "2d36d95f_d24f6ee1",
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2baf5e66_48024fb7",
         "filename": "block/blk-mq-sched.c",
         "patchSetId": 2
