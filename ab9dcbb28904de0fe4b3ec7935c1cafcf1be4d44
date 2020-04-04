@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d36d95f_d24f6ee1",
+        "filename": "block/blk-mq-sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-04-04T06:46:25Z",
+      "side": 1,
+      "message": "scsi_mq_get_budget(), called by blk_mq_get_dispatch_budget() is supposed to quick the queue with blk_mq_delay_run_hw_queue(hctx, SCSI_QUEUE_DELAY);.\n\nCurrently the conditions to do it are not met:\nif (atomic_read(\u0026sdev-\u003edevice_busy) \u003d\u003d 0 \u0026\u0026 !scsi_device_blocked(sdev))\n\nIn your example at https://lore.kernel.org/linux-block/20200402085050.v2.2.I28278ef8ea27afc0ec7e597752a6d4e58c16176f@changeid/,\nif A inc device-\u003ebusy and B enter scsi_mq_get_budget, the requeue will not kick in.\nBut if A does not end up sending any IO, we are stuck.\n\nMaybe we should call blk_mq_delay_run_hw_queue in scsi_mq_put_budget when atomic_read(\u0026sdev-\u003edevice_busy) \u003d\u003d 0 instead, because normally, we decrement device_busy when we insert the SCSI command.\n\nYou want want to let SCSI maintainers know about your patch.",
+      "revId": "ab9dcbb28904de0fe4b3ec7935c1cafcf1be4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2baf5e66_48024fb7",
         "filename": "block/blk-mq-sched.c",
         "patchSetId": 2
