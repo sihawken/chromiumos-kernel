@@ -782,6 +782,13 @@ int gsi_channel_stop(struct gsi *gsi, u32 channel_id)
 
 	gsi_channel_freeze(channel);
 
+	/* If we put a TX channel into delay mode, we don't know if/when
+	 * the modem moves it back to STARTED state.  Update our recorded
+	 * state before proceeding.
+	 */
+	if (channel->toward_ipa)
+		channel->state = gsi_channel_state(gsi, channel_id);
+
 	/* Channel could have entered STOPPED state since last call if the
 	 * STOP command timed out.  We won't stop a channel if stopping it
 	 * was successful previously (so we still want the freeze above).
