@@ -88,6 +88,24 @@
       "revId": "805559fbabe1accc345ad20f34239e52291122ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af50d9f1_b510600d",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-04-07T13:55:44Z",
+      "side": 1,
+      "message": "Never mind, my change. I think yours is better. Because _requested is supposed to not track hotplug state. It is just supposed to track what\u0027s possible and I can see how it can -ENOSPC if the cpuset v1 is used and it is empty.\n\nOnly thing is, I think your fix needs to be applied to all kernels where the backport was done.",
+      "parentUuid": "a287698d_12b18224",
+      "revId": "805559fbabe1accc345ad20f34239e52291122ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
