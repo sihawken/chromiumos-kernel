@@ -70,6 +70,24 @@
       "revId": "805559fbabe1accc345ad20f34239e52291122ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a287698d_12b18224",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-04-07T13:54:20Z",
+      "side": 1,
+      "message": "May be this is a better fix? I find this in even 4.19. I think with v2 mode it wont be a problem, but only with v1 mode and that too if CONFIG_NR_CPUS is bigger than actual CPUs. Thoughts?\n\ndiff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c\nindex d50a89ccfe994..fd162d3a0af65 100644\n--- a/kernel/cgroup/cpuset.c\n+++ b/kernel/cgroup/cpuset.c\n@@ -2416,6 +2416,8 @@ static struct notifier_block cpuset_track_online_nodes_nb \u003d {\n void __init cpuset_init_smp(void)\n {\n        cpumask_copy(top_cpuset.cpus_allowed, cpu_active_mask);\n+       cpumask_copy(top_cpuset.cpus_requested, cpu_active_mask);\n+\n        top_cpuset.mems_allowed \u003d node_states[N_MEMORY];\n        top_cpuset.old_mems_allowed \u003d top_cpuset.mems_allowed;",
+      "parentUuid": "2bcb5065_511190fa",
+      "revId": "805559fbabe1accc345ad20f34239e52291122ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
