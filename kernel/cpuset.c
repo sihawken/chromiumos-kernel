@@ -2132,6 +2132,10 @@ int __init cpuset_init(void)
 		BUG();
 
 	cpumask_setall(top_cpuset.cpus_allowed);
+<<<<<<< HEAD   (a15188 UPSTREAM: parisc: Add 64bit get_user() and put_user() for 32)
+=======
+	cpumask_copy(top_cpuset.cpus_requested, cpu_possible_mask);
+>>>>>>> CHANGE (f56b9b CHROMIUM: cpuset: initialize requested cpus for root to poss)
 	nodes_setall(top_cpuset.mems_allowed);
 	cpumask_setall(top_cpuset.effective_cpus);
 	nodes_setall(top_cpuset.effective_mems);
