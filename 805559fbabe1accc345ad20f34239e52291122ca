@@ -16,6 +16,24 @@
       "revId": "805559fbabe1accc345ad20f34239e52291122ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00a9811_70d705aa",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-04-07T06:18:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow, but I certainly don\u0027t know this code very well.  This is broken even without any hotplugs happening.  On a Celeron with only cpus 0 and 1, but config NR_CPUS\u003d4, I see 0-3 listed in the root cpuset upon boot, which is wrong because 0-3 aren\u0027t online or even in possible.  I think this is causing further confusion later when we try to add tasks to child cgroups in cpuset_can_attach() because of the !cgroups_on_dfl() is not true and so we fail to add any tasks with -ENOSPC.\n\nIf there\u0027s a better place to fix it please let me know!",
+      "parentUuid": "43730c35_32d49e42",
+      "revId": "805559fbabe1accc345ad20f34239e52291122ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
