@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c1c0e6c_f8b0d7cf",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "TCSes",
+      "range": {
+        "startLine": 196,
+        "startChar": 37,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf5d109_6e738a54",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "seems multiple spaces inbetween bit.  Caller",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 76
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e28d84_c7933cce",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "TCSes",
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8da15c0_c8da3114",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "we can change it to.\nThis is safe because we ensure any active-only transfers have finished before we use it.\n\nLets not mention WAKE_TCS only used from PM code. the reason being it is not true for other RSCes for which support is not yet added. otherwise of course when we add support for those RSCes we have to remember to remove this PM part of comment, imo, better modify it like above.",
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d80323_255b78cc",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "TCS",
+      "range": {
+        "startLine": 297,
+        "startChar": 76,
+        "endLine": 297,
+        "endChar": 79
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd748f49_d2a2354a",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "Seems multiple space before \"That\"",
+      "range": {
+        "startLine": 334,
+        "startChar": 12,
+        "endLine": 334,
+        "endChar": 14
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a66b135_9f77d14a",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "Called for ACTIVE_ONLY transfers\n\nTCS may be either ACTIVE_TCS or WAKE_TCS",
+      "range": {
+        "startLine": 394,
+        "startChar": 14,
+        "endLine": 394,
+        "endChar": 26
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be71119_185a7f17",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "TCSes",
+      "range": {
+        "startLine": 512,
+        "startChar": 30,
+        "endLine": 512,
+        "endChar": 35
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "801b6e00_711a8efa",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "TCSes",
+      "range": {
+        "startLine": 579,
+        "startChar": 24,
+        "endLine": 579,
+        "endChar": 29
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fea11b1_6ec3e486",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "TCSes",
+      "range": {
+        "startLine": 692,
+        "startChar": 30,
+        "endLine": 692,
+        "endChar": 35
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec287ff4_aad48b8f",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:24:22Z",
+      "side": 1,
+      "message": "Also add,\n\nIf its last CPU going down and AMCs are not busy then writes cached sleep and wake messages to TCSes. The firmware then takes care of triggering them when entering deepest low power modes.",
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
