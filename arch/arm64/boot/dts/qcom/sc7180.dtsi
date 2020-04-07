@@ -1818,7 +1818,7 @@
 
 			clocks = <&gcc GCC_DISP_AHB_CLK>,
 				 <&gcc GCC_DISP_HF_AXI_CLK>,
-				 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+				 <&dispcc_ahb DISP_CC_MDSS_AHB_CLK>,
 				 <&dispcc DISP_CC_MDSS_MDP_CLK>;
 			clock-names = "iface", "bus", "ahb", "core";
 
@@ -1843,7 +1843,7 @@
 				      <0 0x0aeb0000 0 0x2008>;
 				reg-names = "mdp", "vbif";
 
-				clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
+				clocks = <&dispcc_ahb DISP_CC_MDSS_AHB_CLK>,
 					 <&dispcc DISP_CC_MDSS_ROT_CLK>,
 					 <&dispcc DISP_CC_MDSS_MDP_LUT_CLK>,
 					 <&dispcc DISP_CC_MDSS_MDP_CLK>,
@@ -1889,7 +1889,7 @@
 					 <&dispcc DISP_CC_MDSS_BYTE0_INTF_CLK>,
 					 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
 					 <&dispcc DISP_CC_MDSS_ESC0_CLK>,
-					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
+					 <&dispcc_ahb DISP_CC_MDSS_AHB_CLK>,
 					 <&gcc GCC_DISP_HF_AXI_CLK>;
 				clock-names = "byte",
 					      "byte_intf",
@@ -1937,7 +1937,7 @@
 				#clock-cells = <1>;
 				#phy-cells = <0>;
 
-				clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
+				clocks = <&dispcc_ahb DISP_CC_MDSS_AHB_CLK>,
 					 <&rpmhcc RPMH_CXO_CLK>;
 				clock-names = "iface", "ref";
 
@@ -1945,8 +1945,8 @@
 			};
 		};
 
-		dispcc: clock-controller@af00000 {
-			compatible = "qcom,sc7180-dispcc";
+		dispcc_ahb: clock-controller@af00000 {
+			compatible = "qcom,sc7180-dispcc-ahb", "syscon";
 			reg = <0 0x0af00000 0 0x200000>;
 			clocks = <&rpmhcc RPMH_CXO_CLK>,
 				 <&gcc GCC_DISP_GPLL0_CLK_SRC>,
@@ -1960,6 +1960,27 @@
 				      "dsi0_phy_pll_out_dsiclk",
 				      "dp_phy_pll_link_clk",
 				      "dp_phy_pll_vco_div_clk";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
+		};
+
+		dispcc: clock-controller1@af00000 {
+			compatible = "qcom,sc7180-dispcc";
+			reg = <0 0x0af00000 0 0x200000>;
+			clocks = <&dispcc_ahb DISP_CC_MDSS_AHB_CLK>,
+				<&rpmhcc RPMH_CXO_CLK>,
+				<&gcc GCC_DISP_GPLL0_CLK_SRC>,
+				<&dsi_phy 0>,
+				<&dsi_phy 1>,
+				<0>,
+				<0>;
+			clock-names = "mdss_ahb_clk", "bi_tcxo",
+					"gcc_disp_gpll0_clk_src",
+					"dsi0_phy_pll_out_byteclk",
+					"dsi0_phy_pll_out_dsiclk",
+					"dp_phy_pll_link_clk",
+					"dp_phy_pll_vco_div_clk";
 			#clock-cells = <1>;
 			#reset-cells = <1>;
 			#power-domain-cells = <1>;
