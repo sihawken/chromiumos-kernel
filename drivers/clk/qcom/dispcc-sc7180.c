@@ -4,8 +4,12 @@
  */
 
 #include <linux/clk-provider.h>
+#include <linux/io.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
+#include <linux/pm_clock.h>
+#include <linux/pm_runtime.h>
+#include <linux/mfd/syscon.h>
 #include <linux/regmap.h>
 
 #include <dt-bindings/clock/qcom,dispcc-sc7180.h>
@@ -316,7 +320,7 @@ static struct clk_rcg2 disp_cc_mdss_vsync_clk_src = {
 
 static struct clk_branch disp_cc_mdss_ahb_clk = {
 	.halt_reg = 0x2080,
-	.halt_check = BRANCH_HALT,
+	.halt_check = BRANCH_HALT_DELAY,
 	.clkr = {
 		.enable_reg = 0x2080,
 		.enable_mask = BIT(0),
@@ -641,9 +645,13 @@ static struct gdsc *disp_cc_sc7180_gdscs[] = {
 	[MDSS_GDSC] = &mdss_gdsc,
 };
 
-static struct clk_regmap *disp_cc_sc7180_clocks[] = {
+static struct clk_regmap *disp_cc_ahb_sc7180_clocks[] = {
 	[DISP_CC_MDSS_AHB_CLK] = &disp_cc_mdss_ahb_clk.clkr,
 	[DISP_CC_MDSS_AHB_CLK_SRC] = &disp_cc_mdss_ahb_clk_src.clkr,
+	[DISP_CC_MDSS_NON_GDSC_AHB_CLK] = &disp_cc_mdss_non_gdsc_ahb_clk.clkr,
+};
+
+static struct clk_regmap *disp_cc_sc7180_clocks[] = {
 	[DISP_CC_MDSS_BYTE0_CLK] = &disp_cc_mdss_byte0_clk.clkr,
 	[DISP_CC_MDSS_BYTE0_CLK_SRC] = &disp_cc_mdss_byte0_clk_src.clkr,
 	[DISP_CC_MDSS_BYTE0_DIV_CLK_SRC] = &disp_cc_mdss_byte0_div_clk_src.clkr,
@@ -664,7 +672,6 @@ static struct clk_regmap *disp_cc_sc7180_clocks[] = {
 	[DISP_CC_MDSS_MDP_CLK] = &disp_cc_mdss_mdp_clk.clkr,
 	[DISP_CC_MDSS_MDP_CLK_SRC] = &disp_cc_mdss_mdp_clk_src.clkr,
 	[DISP_CC_MDSS_MDP_LUT_CLK] = &disp_cc_mdss_mdp_lut_clk.clkr,
-	[DISP_CC_MDSS_NON_GDSC_AHB_CLK] = &disp_cc_mdss_non_gdsc_ahb_clk.clkr,
 	[DISP_CC_MDSS_PCLK0_CLK] = &disp_cc_mdss_pclk0_clk.clkr,
 	[DISP_CC_MDSS_PCLK0_CLK_SRC] = &disp_cc_mdss_pclk0_clk_src.clkr,
 	[DISP_CC_MDSS_ROT_CLK] = &disp_cc_mdss_rot_clk.clkr,
@@ -676,7 +683,7 @@ static struct clk_regmap *disp_cc_sc7180_clocks[] = {
 	[DISP_CC_PLL0_OUT_EVEN] = &disp_cc_pll0_out_even.clkr,
 };
 
-static const struct regmap_config disp_cc_sc7180_regmap_config = {
+static struct regmap_config disp_cc_sc7180_regmap_config = {
 	.reg_bits = 32,
 	.reg_stride = 4,
 	.val_bits = 32,
@@ -692,6 +699,12 @@ static const struct qcom_cc_desc disp_cc_sc7180_desc = {
 	.num_gdscs = ARRAY_SIZE(disp_cc_sc7180_gdscs),
 };
 
+static const struct qcom_cc_desc disp_cc_ahb_sc7180_desc = {
+	.config = &disp_cc_sc7180_regmap_config,
+	.clks = disp_cc_ahb_sc7180_clocks,
+	.num_clks = ARRAY_SIZE(disp_cc_ahb_sc7180_clocks),
+};
+
 static const struct of_device_id disp_cc_sc7180_match_table[] = {
 	{ .compatible = "qcom,sc7180-dispcc" },
 	{ }
@@ -700,12 +713,40 @@ MODULE_DEVICE_TABLE(of, disp_cc_sc7180_match_table);
 
 static int disp_cc_sc7180_probe(struct platform_device *pdev)
 {
-	struct regmap *regmap;
 	struct alpha_pll_config disp_cc_pll_config = {};
+	struct regmap *regmap;
+	struct device *dev = &pdev->dev;
+	struct resource *res;
+	void __iomem *base;
+	int ret;
 
-	regmap = qcom_cc_map(pdev, &disp_cc_sc7180_desc);
-	if (IS_ERR(regmap))
-		return PTR_ERR(regmap);
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (res == NULL) {
+		dev_err(dev, "Failed to get address resource\n");
+		return -EINVAL;
+	}
+
+	base = devm_ioremap(dev, res->start, resource_size(res));
+	if (base == NULL)
+		return -ENOMEM;
+
+	disp_cc_sc7180_regmap_config.name = "dispcc";
+	regmap = devm_regmap_init_mmio(dev, base, &disp_cc_sc7180_regmap_config);
+	 if (!regmap) {
+		dev_err(dev, "Couldn't get regmap\n");
+		return -EINVAL;
+	 }
+
+	pm_runtime_enable(&pdev->dev);
+	ret = pm_clk_create(&pdev->dev);
+	if (ret)
+		return ret;
+
+	ret = pm_clk_add(&pdev->dev, "mdss_ahb_clk");
+	if (ret < 0) {
+		pm_runtime_disable(&pdev->dev);
+		return ret;
+	}
 
 	/* 1380MHz configuration */
 	disp_cc_pll_config.l = 0x47;
@@ -718,11 +759,16 @@ static int disp_cc_sc7180_probe(struct platform_device *pdev)
 	return qcom_cc_really_probe(pdev, &disp_cc_sc7180_desc, regmap);
 }
 
+static const struct dev_pm_ops disp_cc_pm_ops = {
+	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+};
+
 static struct platform_driver disp_cc_sc7180_driver = {
 	.probe = disp_cc_sc7180_probe,
 	.driver = {
 		.name = "sc7180-dispcc",
 		.of_match_table = disp_cc_sc7180_match_table,
+		.pm = &disp_cc_pm_ops,
 	},
 };
 
@@ -730,13 +776,51 @@ static int __init disp_cc_sc7180_init(void)
 {
 	return platform_driver_register(&disp_cc_sc7180_driver);
 }
-subsys_initcall(disp_cc_sc7180_init);
+subsys_initcall_sync(disp_cc_sc7180_init);
 
 static void __exit disp_cc_sc7180_exit(void)
 {
 	platform_driver_unregister(&disp_cc_sc7180_driver);
 }
 module_exit(disp_cc_sc7180_exit);
+
+static const struct of_device_id disp_cc_ahb_sc7180_match_table[] = {
+	{ .compatible = "qcom,sc7180-dispcc-ahb" },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, disp_cc_ahb_sc7180_match_table);
+
+static int disp_cc_ahb_sc7180_probe(struct platform_device *pdev)
+{
+	struct regmap *regmap;
+
+	disp_cc_sc7180_regmap_config.name = "dispcc_ahb";
+	regmap = qcom_cc_map(pdev, &disp_cc_ahb_sc7180_desc);
+	if (IS_ERR(regmap))
+		return PTR_ERR(regmap);
+
+	return qcom_cc_really_probe(pdev, &disp_cc_ahb_sc7180_desc, regmap);
+}
+
+static struct platform_driver disp_cc_ahb_sc7180_driver = {
+	.probe = disp_cc_ahb_sc7180_probe,
+	.driver = {
+		.name = "sc7180-dispcc-ahb",
+		.of_match_table = disp_cc_ahb_sc7180_match_table,
+	},
+};
+
+static int __init disp_cc_ahb_sc7180_init(void)
+{
+	return platform_driver_register(&disp_cc_ahb_sc7180_driver);
+}
+subsys_initcall(disp_cc_ahb_sc7180_init);
+
+static void __exit disp_cc_ahb_sc7180_exit(void)
+{
+	platform_driver_unregister(&disp_cc_ahb_sc7180_driver);
+}
+module_exit(disp_cc_ahb_sc7180_exit);
 
 MODULE_DESCRIPTION("QTI DISP_CC SC7180 Driver");
 MODULE_LICENSE("GPL v2");
