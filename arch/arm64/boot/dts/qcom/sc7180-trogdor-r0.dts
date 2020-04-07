@@ -268,4 +268,5 @@ pp1200_brij: &pp1200_l3c {};
 
 &uart3 {
 	rx-tx-swap;
+	cts-rts-swap;
 };
