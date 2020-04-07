@@ -106,6 +106,24 @@
       "revId": "805559fbabe1accc345ad20f34239e52291122ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55ca6f2_f20ecbc4",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-04-07T14:58:23Z",
+      "side": 1,
+      "message": "Ok thanks for the confirmation.  Yes, I will land on 4.4 as well.",
+      "parentUuid": "af50d9f1_b510600d",
+      "revId": "805559fbabe1accc345ad20f34239e52291122ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
