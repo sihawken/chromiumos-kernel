@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43730c35_32d49e42",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-04-07T03:50:33Z",
+      "side": 1,
+      "message": "Hmm, Why does hot plug not set top_cpuset correctly later during the actual hotplug on v3.18? Is that the root cause? I much prefer we fix that path.",
+      "revId": "805559fbabe1accc345ad20f34239e52291122ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
