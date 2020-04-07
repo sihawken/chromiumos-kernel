@@ -34,6 +34,24 @@
       "revId": "805559fbabe1accc345ad20f34239e52291122ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a60e8b_ef951654",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-04-07T12:38:59Z",
+      "side": 1,
+      "message": "No problem, this is certainly odd, because in upstream code, this path does setall() and the hotplug path with do adjustments, let me look into why this is behaving oddly. I\u0027ll respond here shortly.",
+      "parentUuid": "c00a9811_70d705aa",
+      "revId": "805559fbabe1accc345ad20f34239e52291122ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
