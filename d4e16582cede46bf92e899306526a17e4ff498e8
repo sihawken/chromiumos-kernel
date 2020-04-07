@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb8bb07e_c07d4aae",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c1c0e6c_f8b0d7cf",
+      "range": {
+        "startLine": 196,
+        "startChar": 37,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cf5d109_6e738a54",
         "filename": "drivers/soc/qcom/rpmh-rsc.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-07T06:24:22Z",
       "side": 1,
       "message": "seems multiple spaces inbetween bit.  Caller",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 76
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d49fca1_de7003d6",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "This is just how I learned to type.  Two spaces after a period.  I will attempt to amend this patch, but it\u0027s unlikely I\u0027ll be able to re-train myself at this point...",
+      "parentUuid": "5cf5d109_6e738a54",
       "range": {
         "startLine": 204,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "2a3c49d6_011107e3",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e28d84_c7933cce",
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8da15c0_c8da3114",
         "filename": "drivers/soc/qcom/rpmh-rsc.c",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae0bc8b4_b3f75c5a",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8da15c0_c8da3114",
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "0bdbba86_a3024503",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d80323_255b78cc",
+      "range": {
+        "startLine": 297,
+        "startChar": 76,
+        "endLine": 297,
+        "endChar": 79
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd748f49_d2a2354a",
         "filename": "drivers/soc/qcom/rpmh-rsc.c",
         "patchSetId": 1
@@ -125,6 +233,30 @@
       "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b5242e_341763ad",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd748f49_d2a2354a",
+      "range": {
+        "startLine": 334,
+        "startChar": 12,
+        "endLine": 334,
+        "endChar": 14
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "ac46bb4f_03336ae0",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a66b135_9f77d14a",
+      "range": {
+        "startLine": 394,
+        "startChar": 14,
+        "endLine": 394,
+        "endChar": 26
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3be71119_185a7f17",
         "filename": "drivers/soc/qcom/rpmh-rsc.c",
         "patchSetId": 1
@@ -171,6 +327,30 @@
       "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412eaf41_c7ea88e1",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be71119_185a7f17",
+      "range": {
+        "startLine": 512,
+        "startChar": 30,
+        "endLine": 512,
+        "endChar": 35
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "00a1ac61_09aade0c",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801b6e00_711a8efa",
+      "range": {
+        "startLine": 579,
+        "startChar": 24,
+        "endLine": 579,
+        "endChar": 29
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fea11b1_6ec3e486",
         "filename": "drivers/soc/qcom/rpmh-rsc.c",
         "patchSetId": 1
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "e356a4fa_db9e3dfa",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fea11b1_6ec3e486",
+      "range": {
+        "startLine": 692,
+        "startChar": 30,
+        "endLine": 692,
+        "endChar": 35
+      },
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec287ff4_aad48b8f",
         "filename": "drivers/soc/qcom/rpmh-rsc.c",
         "patchSetId": 1
@@ -234,6 +462,24 @@
       "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31e8c6e_7dcdb2d3",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T23:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec287ff4_aad48b8f",
+      "revId": "d4e16582cede46bf92e899306526a17e4ff498e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
