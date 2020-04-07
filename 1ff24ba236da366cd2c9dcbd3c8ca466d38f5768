@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565a2d91_467540f3",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-04-07T10:21:36Z",
+      "side": 1,
+      "message": "mtk-mdp 14001000.rdma: Unbalanced pm_runtime_enable!",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "1ff24ba236da366cd2c9dcbd3c8ca466d38f5768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
