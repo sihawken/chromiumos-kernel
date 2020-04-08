@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a974aa87_cb36d392",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1405149
+      },
+      "writtenOn": "2020-04-08T18:18:46Z",
+      "side": 1,
+      "message": "Done. I also simplified the code and sysfs interface to just show the failure count as the device reporting it is always the touchpad anyway.",
+      "parentUuid": "cb8b4060_1597cc55",
+      "revId": "726cf09ebaf58d034f8b401342fa6e6392b09155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4be8d597_76cf5f4e",
         "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "726cf09ebaf58d034f8b401342fa6e6392b09155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc93029_51145b64",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1405149
+      },
+      "writtenOn": "2020-04-08T18:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be8d597_76cf5f4e",
+      "range": {
+        "startLine": 1774,
+        "startChar": 1,
+        "endLine": 1774,
+        "endChar": 4
+      },
+      "revId": "726cf09ebaf58d034f8b401342fa6e6392b09155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
