@@ -46,6 +46,30 @@
       "revId": "078cc515826ba36735f744d1be0f1ff63a2d67e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad884cf4_883b1760",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-04-09T21:16:25Z",
+      "side": 1,
+      "message": "Ok, I found the answer in the binding: \"Firmware subnode is needed when the platform does not have TrustZone.\"(Documentation/devicetree/bindings/media/qcom,venus.txt)\n\ntrogdor doesn\u0027t have TrustZone. The entry isn\u0027t in the SoC dtsi since other sc7180 devices may have TrustZone (though if this is a clear minority it might make sense to add the node at SoC level, and have devices with TrustZone delete it).",
+      "parentUuid": "92f31a46_36d6bace",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1203,
+        "endChar": 2
+      },
+      "revId": "078cc515826ba36735f744d1be0f1ff63a2d67e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
