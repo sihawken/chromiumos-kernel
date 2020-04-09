@@ -2318,6 +2318,20 @@
 					drive-strength = <2>;
 				};
 			};
+
+			msm_dp_hotplug_ctrl: msm_dp_hotplug_ctrl {
+				pinmux {
+					pins = "gpio117";
+					function = "dp_hot";
+				};
+
+				config {
+					pins = "gpio117";
+					bias-disable;
+					input-enable;
+					drive-strength = <2>;
+				};
+			};
 		};
 
 		gpu: gpu@5000000 {
@@ -3573,6 +3587,9 @@
 
                                max-pclk-frequency-khz = <675000>;
                                max-lanes-for-dp = <2>;
+
+				pinctrl-names = "mdss_dp_hpd_ctrl";
+				pinctrl-0 = <&msm_dp_hotplug_ctrl>;
 
                                ports {
                                        #address-cells = <1>;
