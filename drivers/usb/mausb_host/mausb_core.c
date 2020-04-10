@@ -12,6 +12,7 @@
 #include <linux/net.h>
 
 #include "hcd.h"
+#include "hpal.h"
 #include "utils.h"
 
 MODULE_LICENSE("GPL");
@@ -75,12 +76,20 @@ static int mausb_host_init(void)
 	if (status < 0)
 		goto cleanup;
 
-	status = mausb_create_dev();
+	status = mausb_register_power_state_listener();
 	if (status < 0)
 		goto cleanup_hcd;
 
+	status = mausb_create_dev();
+	if (status < 0)
+		goto unregister_power_state_listener;
+
+	mausb_initialize_mss();
+
 	return 0;
 
+unregister_power_state_listener:
+	mausb_unregister_power_state_listener();
 cleanup_hcd:
 	mausb_deinit_hcd();
 cleanup:
@@ -91,6 +100,8 @@ cleanup:
 static void mausb_host_exit(void)
 {
 	mausb_pr_info("Module unloading started...");
+	mausb_unregister_power_state_listener();
+	mausb_deinitialize_mss();
 	mausb_deinit_hcd();
 	mausb_cleanup_dev(1);
 	mausb_pr_info("Module unloaded. Version=%s", MAUSB_DRIVER_VERSION);
