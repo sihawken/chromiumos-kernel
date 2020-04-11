@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9730e0f_22b723a6",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-04-11T05:11:12Z",
+      "side": 1,
+      "message": "ah, I missed this - can you please remove the spaces in the name - this is a potential breaker for sh scripts.",
+      "range": {
+        "startLine": 1396,
+        "startChar": 10,
+        "endLine": 1396,
+        "endChar": 27
+      },
+      "revId": "0c96487066217bab2a259391fd71d32ab9750bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c988349d_259a93cb",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-04-11T05:11:12Z",
+      "side": 1,
+      "message": "Please add a link to the bug (i.e. change to \"bug b:140090263 occurred\")",
+      "range": {
+        "startLine": 1428,
+        "startChar": 5,
+        "endLine": 1428,
+        "endChar": 8
+      },
+      "revId": "0c96487066217bab2a259391fd71d32ab9750bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
