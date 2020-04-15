@@ -118,6 +118,19 @@ static const struct dmi_system_id need_acpi_gpio_translation[] = {
 		       DMI_MATCH(DMI_PRODUCT_FAMILY, "Intel_Strago"),
 		},
 	},
+	{
+		/*
+		 * Some Braswell based Google Chromebooks need custom ACPI GPIO
+		 * number translation due to hardcoded GPIO numbers in firmware.
+		 * This is HP Chromebook Setzer.
+		 */
+		.ident = "Intel_Strago based HP Chromebooks Setzer",
+		.matches = {
+		       DMI_MATCH(DMI_SYS_VENDOR, "HP"),
+		       DMI_MATCH(DMI_PRODUCT_FAMILY, "Intel_Strago"),
+		       DMI_MATCH(DMI_PRODUCT_NAME, "Setzer"),
+		},
+	},
 };
 
 /**
