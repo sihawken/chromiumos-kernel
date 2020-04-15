@@ -116,6 +116,27 @@ static int rtw_dump_physical_efuse_map(struct rtw_dev *rtwdev, u8 *map)
 	return 0;
 }
 
+int rtw_read8_physical_efuse(struct rtw_dev *rtwdev, u16 addr, u8 *data)
+{
+	u32 efuse_ctl, cnt;
+
+	rtw_write32_mask(rtwdev, REG_EFUSE_CTRL, 0x3ff00, addr);
+	rtw_write32_clr(rtwdev, REG_EFUSE_CTRL, BIT_EF_FLAG);
+	cnt = 1000;
+	do {
+		mdelay(1);
+		efuse_ctl = rtw_read32(rtwdev, REG_EFUSE_CTRL);
+		if (--cnt == 0) {
+			*data = EFUSE_READ_FAIL;
+			return -EBUSY;
+		}
+	} while (!(efuse_ctl & BIT_EF_FLAG));
+
+	*data = rtw_read8(rtwdev, REG_EFUSE_CTRL);
+
+	return 0;
+}
+
 int rtw_parse_efuse_map(struct rtw_dev *rtwdev)
 {
 	struct rtw_chip_info *chip = rtwdev->chip;
