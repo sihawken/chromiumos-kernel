@@ -1,0 +1,47 @@
+config VIDEO_INTEL_IPU
+	tristate "Intel IPU driver"
+	depends on ACPI
+	depends on MEDIA_SUPPORT
+	depends on MEDIA_PCI_SUPPORT
+	select IOMMU_API
+	select IOMMU_IOVA
+	select X86_DEV_DMA_OPS if X86
+	select VIDEOBUF2_DMA_CONTIG
+	select V4L2_FWNODE
+	select PHYS_ADDR_T_64BIT
+	select COMMON_CLK
+	help
+	  This is the Intel imaging processing unit, found in Intel SoCs and
+	  used for capturing images and video from a camera sensor.
+
+	  To compile this driver, say Y here! It contains 3 modules -
+	  intel_ipu6, intel_ipu6_isys and intel_ipu6_psys.
+
+choice
+	prompt "intel ipu generation type"
+	depends on VIDEO_INTEL_IPU
+	default VIDEO_INTEL_IPU6
+	help
+	  This option selects the generation of Intel imaging processing unit
+	  to be supported. If in doubt, select default.
+
+config VIDEO_INTEL_IPU6
+	bool "Compile for IPU6 driver"
+	help
+	  Sixth generation Intel imaging processing unit found in Intel
+	  SoCs.
+
+	  To compile this driver, say Y here! Please select the proper option,
+	  it conflicts with other choice.
+
+config VIDEO_INTEL_IPU6SE
+        bool "Compile for IPU6SE driver"
+        help
+	  Slim enhanced sixth generation Intel imaging processing unit found
+	  in Intel SoC.
+
+	  To compile this driver, say Y here! Please select the proper option,
+	  it conflicts with other choice.
+
+endchoice
+
