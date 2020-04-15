@@ -1208,6 +1208,16 @@ static void __setscheduler_uclamp(struct task_struct *p,
 		uclamp_se_set(uc_se, clamp_value, false);
 	}
 
+	if (unlikely(attr->sched_flags &
+		     SCHED_FLAG_UTIL_CLAMP_LATENCY_SENSITIVE)) {
+		p->latency_sensitive =
+			(unsigned int)attr->sched_util_latency_sensitive;
+		p->use_task_latency_sensitive = true;
+	} else {
+		p->use_task_latency_sensitive = false;
+		p->latency_sensitive = 0;
+	}
+
 	if (likely(!(attr->sched_flags & SCHED_FLAG_UTIL_CLAMP)))
 		return;
 
@@ -5138,6 +5148,10 @@ static int sched_copy_attr(struct sched_attr __user *uattr, struct sched_attr *a
 
 	if ((attr->sched_flags & SCHED_FLAG_UTIL_CLAMP) &&
 	    size < SCHED_ATTR_SIZE_VER1)
+		return -EINVAL;
+
+	if ((attr->sched_flags & SCHED_FLAG_UTIL_CLAMP_LATENCY_SENSITIVE) &&
+	    size < SCHED_ATTR_SIZE_VER2)
 		return -EINVAL;
 
 	/*

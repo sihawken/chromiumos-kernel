@@ -2381,9 +2381,13 @@ static inline bool uclamp_boosted(struct task_struct *p)
 #ifdef CONFIG_UCLAMP_TASK_GROUP
 static inline bool uclamp_latency_sensitive(struct task_struct *p)
 {
-	struct cgroup_subsys_state *css = task_css(p, cpu_cgrp_id);
+	struct cgroup_subsys_state *css;
 	struct task_group *tg;
 
+	if (p->use_task_latency_sensitive)
+		return p->latency_sensitive;
+
+	css = task_css(p, cpu_cgrp_id);
 	if (!css)
 		return false;
 	tg = container_of(css, struct task_group, css);

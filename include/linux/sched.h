@@ -685,6 +685,10 @@ struct task_struct {
 	struct uclamp_se		uclamp_req[UCLAMP_CNT];
 	/* Effective clamp values used for a scheduling entity */
 	struct uclamp_se		uclamp[UCLAMP_CNT];
+	/* Latency-sensitive flag used for a scheduling entity */
+	unsigned int			latency_sensitive;
+	/* Set true iff latency_sensitive value should be used */
+	bool				use_task_latency_sensitive;
 #endif
 
 #ifdef CONFIG_PREEMPT_NOTIFIERS
