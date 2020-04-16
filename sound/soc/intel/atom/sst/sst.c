@@ -11,6 +11,7 @@
  *
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
+#define DEBUG
 #include <linux/module.h>
 #include <linux/fs.h>
 #include <linux/interrupt.h>
@@ -56,6 +57,7 @@ static irqreturn_t intel_sst_interrupt_mrfld(int irq, void *context)
 	isr.full = sst_shim_read64(drv->shim, SST_ISRX);
 
 	if (isr.part.done_interrupt) {
+		dev_dbg(drv->dev, "%s: done_interrupt, isrx 0x%llx\n", __func__, isr.full);
 		/* Clear done bit */
 		spin_lock(&drv->ipc_spin_lock);
 		header.full = sst_shim_read64(drv->shim,
@@ -74,6 +76,7 @@ static irqreturn_t intel_sst_interrupt_mrfld(int irq, void *context)
 	}
 
 	if (isr.part.busy_interrupt) {
+		dev_dbg(drv->dev, "%s: busy_interrupt, isrx 0x%llx\n", __func__, isr.full);
 		/* message from dsp so copy that */
 		spin_lock(&drv->ipc_spin_lock);
 		imr.full = sst_shim_read64(drv->shim, SST_IMRX);
@@ -193,6 +196,8 @@ void sst_process_pending_msg(struct work_struct *work)
 {
 	struct intel_sst_drv *ctx = container_of(work,
 			struct intel_sst_drv, ipc_post_msg_wq);
+
+	dev_dbg(ctx->dev, "%s: in ipc_post_msg_wq\n", __func__);
 
 	ctx->ops->post_message(ctx, NULL, false);
 }
@@ -401,6 +406,8 @@ static int intel_sst_runtime_suspend(struct device *dev)
 	int ret = 0;
 	struct intel_sst_drv *ctx = dev_get_drvdata(dev);
 
+	dev_dbg(dev, "%s: enter\n", __func__);
+
 	if (ctx->sst_state == SST_RESET) {
 		dev_dbg(dev, "LPE is already in RESET state, No action\n");
 		return 0;
@@ -425,6 +432,8 @@ static int intel_sst_suspend(struct device *dev)
 	struct intel_sst_drv *ctx = dev_get_drvdata(dev);
 	struct sst_fw_save *fw_save;
 	int i, ret = 0;
+
+	dev_dbg(dev, "%s: enter\n", __func__);
 
 	/* check first if we are already in SW reset */
 	if (ctx->sst_state == SST_RESET)
@@ -510,6 +519,8 @@ static int intel_sst_resume(struct device *dev)
 	struct sst_fw_save *fw_save = ctx->fw_save;
 	struct sst_block *block;
 	int i, ret = 0;
+
+	dev_dbg(dev, "%s: enter\n", __func__);
 
 	if (!fw_save)
 		return 0;

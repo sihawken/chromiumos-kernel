@@ -11,6 +11,7 @@
  *
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
+#define DEBUG
 #include <linux/pci.h>
 #include <linux/firmware.h>
 #include <linux/sched.h>
@@ -31,7 +32,6 @@ struct sst_block *sst_create_block(struct intel_sst_drv *ctx,
 {
 	struct sst_block *msg = NULL;
 
-	dev_dbg(ctx->dev, "Enter\n");
 	msg = kzalloc(sizeof(*msg), GFP_KERNEL);
 	if (!msg)
 		return NULL;
@@ -66,8 +66,6 @@ int sst_wake_up_block(struct intel_sst_drv *ctx, int result,
 {
 	struct sst_block *block = NULL;
 
-	dev_dbg(ctx->dev, "Enter\n");
-
 	spin_lock_bh(&ctx->block_lock);
 	list_for_each_entry(block, &ctx->block_list, node) {
 		dev_dbg(ctx->dev, "Block ipc %d, drv_id %d\n", block->msg_id,
@@ -94,7 +92,6 @@ int sst_free_block(struct intel_sst_drv *ctx, struct sst_block *freed)
 {
 	struct sst_block *block = NULL, *__block;
 
-	dev_dbg(ctx->dev, "Enter\n");
 	spin_lock_bh(&ctx->block_lock);
 	list_for_each_entry_safe(block, __block, &ctx->block_list, node) {
 		if (block == freed) {
@@ -122,8 +119,8 @@ int sst_post_message_mrfld(struct intel_sst_drv *sst_drv_ctx,
 	int retval = 0;
 	unsigned long irq_flags;
 
-	dev_dbg(sst_drv_ctx->dev, "Enter: sync: %d\n", sync);
 	spin_lock_irqsave(&sst_drv_ctx->ipc_spin_lock, irq_flags);
+	dev_dbg(sst_drv_ctx->dev, "%s: enter: sync: %d\n", __func__, sync);
 	header.full = sst_shim_read64(sst_drv_ctx->shim, SST_IPCX);
 	if (sync) {
 		while (header.p.header_high.part.busy) {
