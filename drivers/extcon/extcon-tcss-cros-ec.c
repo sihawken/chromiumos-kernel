@@ -473,13 +473,37 @@ err:
 	return -EIO;
 }
 
+static int send_cros_ec_tcss_req(struct cros_ec_tcss_info *info, u8 port,
+			u8 next_seq, struct cros_ec_tcss_data *port_data)
+{
+	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
+	int ret = 0, i, index;
+
+	for (i = 0; i < ARRAY_SIZE(tcss_requests); i++) {
+		/* check if low priority mux request needs to be sent first */
+		index = port_data->conn_mode < tcss_info->conn_mode ?
+				(ARRAY_SIZE(tcss_requests) - 1 - i) : i;
+
+		if (next_seq & tcss_requests[index]) {
+			ret = cros_ec_tcss_req(info,
+					       (ffs(tcss_requests[index]) - 1),
+					       port, &port_data->mux_info);
+			if (ret)
+				break;
+		}
+	}
+
+	return ret;
+}
+
 static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 				     bool force, u8 port)
 {
+	enum pmc_ipc_conn_mode temp_conn_mode;
 	struct cros_ec_tcss_data *tcss_info;
 	struct cros_ec_tcss_data port_data;
-	int ret, i, index;
 	u8 next_seq;
+	int ret;
 
 	if (!info)
 		return -EIO;
@@ -488,10 +512,6 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 	ret = cros_ec_tcss_get_current_state(info, &port_data, port);
 	if (ret < 0)
 		return ret;
-
-	next_seq = cros_ec_tcss_get_next_state_req(&port_data, tcss_info);
-	if (!next_seq)
-		return 0;
 
 	dev_dbg(info->dev, "p=%d,ufp=%d,dp=%d,usb=%d,pol=%d\n",
 		port, port_data.mux_info.ufp, port_data.mux_info.dp,
@@ -511,19 +531,34 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info,
 		 port_data.mux_info.tbt_usb4_cable_speed,
 		 port_data.mux_info.tbt_usb4_cable_gen);
 
-	for (i = 0; i < ARRAY_SIZE(tcss_requests); i++) {
-		/* check if low priority mux request needs to be sent first */
-		index = port_data.conn_mode < tcss_info->conn_mode ?
-				(ARRAY_SIZE(tcss_requests) - 1 - i) : i;
+	/* Handle Dual-Role Data (DRD) swap */
+	if (port_data.mux_info.ufp != tcss_info->mux_info.ufp) {
+		/* Disconnect port */
+		next_seq = TO_REQ(PMC_IPC_DIS_REQ_RES);
 
-		if (next_seq & tcss_requests[index]) {
-			ret = cros_ec_tcss_req(info,
-					       (ffs(tcss_requests[index]) - 1),
-					       port, &port_data.mux_info);
-			if (ret)
-				break;
-		}
+		/* Disconnect HPD */
+		if (tcss_info->conn_mode == PMC_IPC_ALT_MODE &&
+			(port_data.mux_info.hpd_lvl !=
+			tcss_info->mux_info.hpd_lvl))
+			next_seq |= TO_REQ(PMC_IPC_HPD_REQ_RES);
+
+		temp_conn_mode = port_data.conn_mode;
+		port_data.conn_mode = PMC_IPC_DISCONNECT_MODE;
+		ret = send_cros_ec_tcss_req(info, port, next_seq, &port_data);
+		if (ret)
+			goto tcss_req_err;
+
+		port_data.conn_mode = temp_conn_mode;
+		tcss_info->conn_mode = PMC_IPC_DISCONNECT_MODE;
 	}
+
+	next_seq = cros_ec_tcss_get_next_state_req(&port_data, tcss_info);
+	if (!next_seq)
+		return 0;
+
+	ret = send_cros_ec_tcss_req(info, port, next_seq, &port_data);
+
+tcss_req_err:
 
 	if (ret) {
 		dev_err(info->dev, "Error port=%d, error=%d\n", port, ret);
