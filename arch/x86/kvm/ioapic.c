@@ -50,6 +50,7 @@
 #else
 #define ioapic_debug(fmt, arg...)
 #endif
+
 static int ioapic_service(struct kvm_ioapic *vioapic, int irq,
 		bool line_status);
 
@@ -177,8 +178,8 @@ static int ioapic_set_irq(struct kvm_ioapic *ioapic, unsigned int irq,
 		int irq_level, bool line_status)
 {
 	union kvm_ioapic_redirect_entry entry;
-	u32 mask = 1 << irq;
-	u32 old_irr;
+	u64 mask = 1 << irq;
+	u64 old_irr;
 	int edge, ret;
 
 	entry = ioapic->redirtbl[irq];
