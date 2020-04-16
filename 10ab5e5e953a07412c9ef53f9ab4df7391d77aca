@@ -22,6 +22,30 @@
       "revId": "10ab5e5e953a07412c9ef53f9ab4df7391d77aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f157bc_61001f64",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-04-16T19:25:52Z",
+      "side": 1,
+      "message": "Ack. Thanks for catching that.",
+      "parentUuid": "884fb1ff_75550b10",
+      "range": {
+        "startLine": 467,
+        "startChar": 17,
+        "endLine": 467,
+        "endChar": 21
+      },
+      "revId": "10ab5e5e953a07412c9ef53f9ab4df7391d77aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
