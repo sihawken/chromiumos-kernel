@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "946cf49e_c146097f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-16T15:49:56Z",
+      "side": 1,
+      "message": "Maybe:\n\nCq-Depend:2143731\n\n...to depend on the fix?",
+      "revId": "634c0f7d8c6daa4941356797739be5ee8c42aa89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
