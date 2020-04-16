@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f5a3bfb_588b65e6",
+        "filename": "kernel/sched/sched.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1413078
+      },
+      "writtenOn": "2020-04-16T08:36:37Z",
+      "side": 1,
+      "message": "I believe this can be replaced with something as simple as:\n\n   // Tasks not nice to latency are latency sensitive by definition\n   if (p-\u003elatency_nice \u003c 0)\n      return true;\n\nwhile replacing the rest of this patch with the mainline proposed approach:\nhttps://lore.kernel.org/lkml/20200228090755.22829-1-parth@linux.ibm.com/\n\nAt the end, the above linked series is also introducing a sched_{set,get}attr() defined value and it\u0027s more likely to be accepted mainline than the latency_sensitive flag introduced here.\n\nMore on the reasons here:\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1041117#c33",
+      "range": {
+        "startLine": 2387,
+        "startChar": 1,
+        "endLine": 2388,
+        "endChar": 30
+      },
+      "revId": "f82ee04a2727cb6f0606b0899f2217005facaff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
