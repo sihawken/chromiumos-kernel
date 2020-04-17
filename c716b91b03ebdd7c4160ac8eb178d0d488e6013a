@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "962dbd23_882a8611",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-04-17T14:07:35Z",
+      "side": 1,
+      "message": "It\u0027s sad that the commit message doesn\u0027t explain *why* it should. Could someone figure this out and add an extra note below the (cherry picked...) line?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "c716b91b03ebdd7c4160ac8eb178d0d488e6013a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
