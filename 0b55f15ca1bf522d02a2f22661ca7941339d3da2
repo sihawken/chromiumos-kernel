@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc6a709f_7fe388a2",
+        "filename": "kernel/time/vsyscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-17T18:00:51Z",
+      "side": 1,
+      "message": "Need to make this \"!\"\n\n...I know this is deleted in a later patch, but we should make this one correct.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "0b55f15ca1bf522d02a2f22661ca7941339d3da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
