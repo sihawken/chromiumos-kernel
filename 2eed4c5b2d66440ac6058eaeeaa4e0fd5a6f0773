@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6af6d64_076ead20",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-04-17T20:57:36Z",
+      "side": 1,
+      "message": "We might consider some bailout here, just in case.\nDuring my testing it never bailed more than once but just to be safe we need something like limit for preventing deadlock (256 times in a row?).\nAlso need to check from which context irq_mask is called but guessing that from hard IRQ as this is level triggered so sleep is not an option.\nWill verify that and push update tomorrow.",
+      "range": {
+        "startLine": 1404,
+        "startChar": 15,
+        "endLine": 1404,
+        "endChar": 16
+      },
+      "revId": "2eed4c5b2d66440ac6058eaeeaa4e0fd5a6f0773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
