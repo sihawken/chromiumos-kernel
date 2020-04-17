@@ -22,6 +22,30 @@
       "revId": "0b55f15ca1bf522d02a2f22661ca7941339d3da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306e682f_3a5dafbb",
+        "filename": "kernel/time/vsyscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-04-17T19:30:32Z",
+      "side": 1,
+      "message": "This is a different check that is eventually replaced with\n\ncommit c7a18100bdffdff440c7291db6e80863fab0461e\nAuthor: Thomas Gleixner \u003ctglx@linutronix.de\u003e\nDate:   Fri Feb 7 13:39:00 2020 +0100\n\n    lib/vdso: Avoid highres update if clocksource is not VDSO capable",
+      "parentUuid": "fc6a709f_7fe388a2",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "0b55f15ca1bf522d02a2f22661ca7941339d3da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
