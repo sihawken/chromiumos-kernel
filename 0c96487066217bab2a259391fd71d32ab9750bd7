@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac426d1c_2480f73c",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-04-17T18:59:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9730e0f_22b723a6",
+      "range": {
+        "startLine": 1396,
+        "startChar": 10,
+        "endLine": 1396,
+        "endChar": 27
+      },
+      "revId": "0c96487066217bab2a259391fd71d32ab9750bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c988349d_259a93cb",
         "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "0c96487066217bab2a259391fd71d32ab9750bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d24270_1ff0530b",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-04-17T18:59:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c988349d_259a93cb",
+      "range": {
+        "startLine": 1428,
+        "startChar": 5,
+        "endLine": 1428,
+        "endChar": 8
+      },
+      "revId": "0c96487066217bab2a259391fd71d32ab9750bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
