@@ -70,6 +70,30 @@
       "revId": "0b55f15ca1bf522d02a2f22661ca7941339d3da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac49ba0_d2acdfe2",
+        "filename": "kernel/time/vsyscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-04-18T00:46:41Z",
+      "side": 1,
+      "message": "Commit 9a6b55ac4a44 negates the first check in this function where this specific call doesn\u0027t exist. The history is 9a6b55ac4a44 negates it so that we bail out of this function at the beginning. Then commit 9f24c540f7f8 (\"lib/vdso: Update coarse timekeeper unconditionally\") upstream removes the early bail out part and moves it down to here (with the result not negated). This is all the upstream code movement. Now we get the backports for stable. They backport 9a6b55ac4a44 first, and it doesn\u0027t change arm code because it doesn\u0027t exist. So we bail out early with the if (!__arch_update_vdso_data()) check. Then they backport commit 9f24c540f7f8 (\"lib/vdso: Update coarse timekeeper unconditionally\") which removes that negated check and moves it down to here without the negation.\n\nThe problem is that we\u0027re trying to bring in the arm architecture commit 20e2fc42312f (\"ARM: 8930/1: Add support for generic vDSO\") and that has the one hunk that is BADDDDDD because it isn\u0027t negated in the arm header part that this commit is landing. That\u0027s why I put this commit directly after the bad one (CL:2099524) and in between the Cq-Depend sandwich so that the badness will be small. I could have squashed this fix into that commit when picking but this seemed better.\n\nLong story short, this doesn\u0027t need to change. In fact, if it did change then the commit that I pick later (see CL:2154139) would become a BACKPORT instead of an UPSTREAM pick because the if condition would be wrong.",
+      "parentUuid": "036958a8_1e2cc678",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "0b55f15ca1bf522d02a2f22661ca7941339d3da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
