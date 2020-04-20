@@ -22,6 +22,30 @@
       "revId": "2eed4c5b2d66440ac6058eaeeaa4e0fd5a6f0773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7dcb09_e2da380b",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-04-20T14:49:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6af6d64_076ead20",
+      "range": {
+        "startLine": 1404,
+        "startChar": 15,
+        "endLine": 1404,
+        "endChar": 16
+      },
+      "revId": "2eed4c5b2d66440ac6058eaeeaa4e0fd5a6f0773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
