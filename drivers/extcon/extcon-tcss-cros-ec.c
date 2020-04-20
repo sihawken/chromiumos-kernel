@@ -347,6 +347,55 @@ static bool cros_ec_tcss_port_connected(u8 port, void __iomem *status_reg)
 	return !!(ioread32(reg) & IOM_PORT_STATUS_CONNECTED);
 }
 
+static void cros_ec_tcss_init_port_status(struct cros_ec_tcss_info *info,
+					  u8 port)
+{
+	void __iomem *reg = info->iom_port_status + (IOM_REG_LEN * port);
+	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
+	struct tcss_mux *mux_info;
+	u8 activity_type, dhpd;
+	u32 status;
+
+	status = ioread32(reg);
+	if (!(status & IOM_PORT_STATUS_CONNECTED))
+		return;
+
+	mux_info = &tcss_info->mux_info;
+
+	activity_type = (status & IOM_PORT_STATUS_ACTIVITY_TYPE_MASK) >>
+			IOM_PORT_STATUS_ACTIVITY_TYPE_SHIFT;
+
+	mux_info->dp = !!(activity_type & IOM_PORT_STATUS_ACTIVITY_TYPE_DP) |
+		       !!(activity_type & IOM_PORT_STATUS_ACTIVITY_TYPE_DP_MFD);
+	mux_info->usb = !!(activity_type &
+			   IOM_PORT_STATUS_ACTIVITY_TYPE_USB);
+	mux_info->tbt = !!(activity_type &
+			   IOM_PORT_STATUS_ACTIVITY_TYPE_TBT);
+	mux_info->usb4 = !!(activity_type &
+			    IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_USB) |
+			 !!(activity_type &
+			    IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_TBT_USB);
+	mux_info->ufp = !!(status & IOM_PORT_STATUS_UFP);
+
+	dhpd = (status & IOM_PORT_STATUS_DHPD_STATUS_MASK) >>
+	       IOM_PORT_STATUS_DHPD_STATUS_SHIFT;
+
+	mux_info->hpd_lvl = (status & IOM_PORT_STATUS_DHPD_SOURCE_TBT) &&
+			    (dhpd == IOM_PORT_STATUS_DHPD_STATUS_HPD);
+
+	if (activity_type == IOM_PORT_STATUS_ACTIVITY_TYPE_SAFE_MODE)
+		tcss_info->conn_mode = PMC_IPC_SAFE_MODE;
+	else if (mux_info->dp || mux_info->tbt || mux_info->usb4)
+		tcss_info->conn_mode = PMC_IPC_ALT_MODE;
+	else if (mux_info->usb)
+		tcss_info->conn_mode = PMC_IPC_USB_MODE;
+	else
+		tcss_info->conn_mode = PMC_IPC_DISCONNECT_MODE;
+
+	dev_dbg(info->dev, "init Port=%d, Connection mode = %s\n", port,
+		cros_ec_conn_mode_to_string(tcss_info));
+}
+
 static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 			    u8 port, struct tcss_mux *mux_data)
 {
@@ -566,13 +615,41 @@ static int cros_ec_tcss_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static int cros_ec_tcss_initial_detect(struct cros_ec_tcss_info *info)
+{
+	struct device *dev = info->dev;
+	int ret;
+	u8 i;
+
+	mutex_lock(&info->lock);
+	/* Perform initial detection */
+	for (i = 0; i < info->num_ports; i++) {
+		ret = cros_ec_pd_get_port_info(info, i);
+		if (ret < 0) {
+			dev_err(dev, "failed getting USB port info! ret = %d\n",
+				ret);
+			goto err;
+		}
+
+		cros_ec_tcss_init_port_status(info, i);
+
+		ret = cros_ec_tcss_detect_cable(info, i);
+		if (ret < 0) {
+			dev_err(dev, "failed to detect initial cable state\n");
+			goto err;
+		}
+	}
+err:
+	mutex_unlock(&info->lock);
+	return ret;
+}
+
 static int cros_ec_tcss_probe(struct platform_device *pdev)
 {
 	struct cros_ec_tcss_info *info;
 	struct cros_ec_device *ec;
 	struct device *dev;
 	int ret;
-	u8 i;
 
 	if (!pdev || !pdev->dev.parent)
 		return -ENODEV;
@@ -626,28 +703,13 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 		goto iom_iounmap;
 	}
 
-	mutex_lock(&info->lock);
-	/* Perform initial detection */
-	for (i = 0; i < info->num_ports; i++) {
-		ret = cros_ec_pd_get_port_info(info, i);
-		if (ret < 0) {
-			dev_err(dev, "failed getting USB port info! ret = %d\n",
-				ret);
-			goto remove_tcss;
-		}
-
-		ret = cros_ec_tcss_detect_cable(info, i);
-		if (ret < 0) {
-			dev_err(dev, "failed to detect initial cable state\n");
-			goto remove_tcss;
-		}
-	}
-	mutex_unlock(&info->lock);
+	ret = cros_ec_tcss_initial_detect(info);
+	if (ret < 0)
+		goto remove_tcss;
 
 	return 0;
 
 remove_tcss:
-	mutex_unlock(&info->lock);
 	cros_usbpd_unregister_notify(&info->notifier);
 	cancel_work_sync(&info->bh_work);
 iom_iounmap:
@@ -663,18 +725,10 @@ static int cros_ec_tcss_resume(struct device *dev)
 {
 	struct cros_ec_tcss_info *info = dev_get_drvdata(dev);
 	int ret;
-	u8 i;
 
-	mutex_lock(&info->lock);
-	for (i = 0; i < info->num_ports; i++) {
-		ret = cros_ec_tcss_detect_cable(info, i);
-		if (ret < 0) {
-			dev_err(dev, "cable detection failed on resume\n");
-			mutex_unlock(&info->lock);
-			return ret;
-		}
-	}
-	mutex_unlock(&info->lock);
+	ret = cros_ec_tcss_initial_detect(info);
+	if (ret < 0)
+		return ret;
 
 	return 0;
 }
