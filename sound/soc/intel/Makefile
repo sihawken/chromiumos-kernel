@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
+ccflags-y += -DDEBUG
+EXTRA_CFLAGS += -DDEBUG
+
 # Core support
 obj-$(CONFIG_SND_SOC) += common/
 
