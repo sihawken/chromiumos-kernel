@@ -22,6 +22,30 @@
       "revId": "00512f1599d6a102b13fdec63e4e93e31ed81f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64c3312_7013ce0c",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2020-04-21T17:30:20Z",
+      "side": 1,
+      "message": "Yes, this tickled me as well but as there was a poll mode it didn\u0027t make a difference.\nI can change this to atomic and add uevent as well if needed.",
+      "parentUuid": "23a48b09_9b366626",
+      "range": {
+        "startLine": 1346,
+        "startChar": 11,
+        "endLine": 1346,
+        "endChar": 30
+      },
+      "revId": "00512f1599d6a102b13fdec63e4e93e31ed81f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
