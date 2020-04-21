@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "aa72aedd_e13356f5",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-21T06:18:54Z",
+      "side": 1,
+      "message": "Just return err; to avoid unregistering before register",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 10
+      },
+      "revId": "f1b12b65ec75d2f66e6ee4d847dc41292d489631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12065ffc_e34e0f6b",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 4
