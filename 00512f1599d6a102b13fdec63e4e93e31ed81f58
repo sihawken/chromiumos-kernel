@@ -46,6 +46,30 @@
       "revId": "00512f1599d6a102b13fdec63e4e93e31ed81f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5574c5c_a5cd7e0c",
+        "filename": "drivers/pinctrl/intel/pinctrl-cherryview.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-21T19:49:43Z",
+      "side": 1,
+      "message": "Well, I\u0027m neither the compiler writer nor the architecture specifier, but in general, both compilers and architectures are allowed to do all manner of crazy things if one does not have the appropriate concurrency controls in place.\n\nIt would be trivial to replace this with atomic_t+ATOMIC_INIT() (here), atomic_read() (line 1351), and atomic_add() (line 1401).",
+      "parentUuid": "f64c3312_7013ce0c",
+      "range": {
+        "startLine": 1346,
+        "startChar": 11,
+        "endLine": 1346,
+        "endChar": 30
+      },
+      "revId": "00512f1599d6a102b13fdec63e4e93e31ed81f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
