@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95b4df4e_00f1131b",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-21T04:46:52Z",
+      "side": 1,
+      "message": "a next step would be to see if you can merge this _c.c stuff into _comp.c",
+      "revId": "af025b0fe48fe7af1e849a865c96a5e5dddbb137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
