@@ -6,6 +6,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/component.h>
 #include <linux/device.h>
 #include <linux/errno.h>
 #include <linux/interrupt.h>
@@ -90,12 +91,71 @@ static void mtk_mdp_reset_handler(void *priv)
 	queue_work(mdp->wdt_wq, &mdp->wdt_work);
 }
 
+static inline int compare_of(struct device *dev, void *data)
+{
+	return dev->of_node == data;
+}
+
+static inline void release_of(struct device *dev, void *data)
+{
+	of_node_put(data);
+}
+
+static inline int mtk_mdp_master_bind(struct device *dev)
+{
+	int status;
+	struct mtk_mdp_dev *mdp;
+        int i;
+
+	dev_info(dev, "%s(%p) enter\n", __func__, dev);
+	status = component_bind_all(dev, (void*)0xdeadbeef);
+	if (status)
+		goto err;
+
+	mdp = (struct mtk_mdp_dev *)dev_get_drvdata(dev);
+	dev_info(dev, "%s() mdp = %p\n", __func__, mdp);
+
+	status = mtk_mdp_register_m2m_device(mdp);
+	if (status) {
+		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
+		goto err;
+	}
+
+        return 0;
+
+err:
+	v4l2_device_unregister(&mdp->v4l2_dev);
+	destroy_workqueue(mdp->wdt_wq);
+	destroy_workqueue(mdp->job_wq);
+
+	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
+		mtk_mdp_comp_deinit(dev, mdp->comp[i]);
+
+	dev_dbg(dev, "bind err %d\n", status);
+	return status;
+}
+
+static inline void mtk_mdp_master_unbind(struct device *dev)
+{
+	dev_info(dev, "%s() enter\n", __func__);
+	component_unbind_all(dev, (void*)0xdeadbeef);
+}
+
+static const struct component_master_ops mtk_mdp_com_ops = {
+	.bind		= mtk_mdp_master_bind,
+	.unbind		= mtk_mdp_master_unbind,
+};
+
 static int mtk_mdp_probe(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp;
 	struct device *dev = &pdev->dev;
 	struct device_node *node, *parent;
 	int i, ret = 0;
+	struct component_match  *match = NULL;
+
+	dev_info(dev, "%s(%p) enter\n", __func__, pdev);
+	dev_info(dev, "%s dev = %p\n", __func__, dev);
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
 	if (!mdp)
@@ -119,6 +179,8 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	}
 
 	/* Iterate over sibling MDP function blocks */
+        dev_info(dev, "iterating over child nodes for %s\n", parent->name);
+        i = 0;
 	for_each_child_of_node(parent, node) {
 		const struct of_device_id *of_id;
 		enum mtk_mdp_comp_type comp_type;
@@ -126,8 +188,9 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		struct mtk_mdp_comp *comp;
 
 		of_id = of_match_node(mtk_mdp_comp_dt_ids, node);
-		if (!of_id)
+		if (!of_id) {
 			continue;
+                }
 
 		if (!of_device_is_available(node)) {
 			dev_err(dev, "Skipping disabled component %pOF\n",
@@ -145,14 +208,27 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 
 		comp = devm_kzalloc(dev, sizeof(*comp), GFP_KERNEL);
 		if (!comp) {
+			dev_warn(dev, "devm_kzalloc failed for %pOF\n",
+			         node);
 			ret = -ENOMEM;
 			goto err_comp;
 		}
 		mdp->comp[comp_id] = comp;
 
 		ret = mtk_mdp_comp_init(dev, node, comp, comp_id);
-		if (ret)
+		if (ret) {
+			dev_warn(dev, "mtk_mdp_comp_init returned %d for %pOF\n",
+				 ret, node);
 			goto err_comp;
+                }
+
+                if (comp->dev == dev)
+                  continue;
+
+		dev_info(dev, "mdp component %d is %s (%s)\n", i++,
+		         comp->dev_node->name, comp->dev_node->full_name);
+		component_match_add_release(dev, &match, release_of,
+		                            compare_of, comp->dev_node);
 	}
 
 	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
@@ -177,27 +253,36 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		goto err_dev_register;
 	}
 
+#if 0
 	ret = mtk_mdp_register_m2m_device(mdp);
 	if (ret) {
 		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
 		goto err_m2m_register;
 	}
+#endif
 
 	mdp->vpu_dev = vpu_get_plat_device(pdev);
 	vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
 			    VPU_RST_MDP);
 
+	dev_info(dev, "%s() setting platform %p drvdata=%p\n", __func__, pdev, mdp);
 	platform_set_drvdata(pdev, mdp);
+	dev_info(dev, "%s() setting %p drvdata=%p\n", __func__, dev, mdp);
+	dev_set_drvdata(dev, mdp);
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 
+	dev_info(dev, "%s() calling pm_runtime_enable()\n", __func__);
 	pm_runtime_enable(dev);
 	dev_dbg(dev, "mdp-%d registered successfully\n", mdp->id);
 
-	return 0;
+	dev_info(dev, "%s() exit ok\n", __func__);
+	return component_master_add_with_match(dev, &mtk_mdp_com_ops, match);
 
+#if 0
 err_m2m_register:
 	v4l2_device_unregister(&mdp->v4l2_dev);
+#endif
 
 err_dev_register:
 	destroy_workqueue(mdp->wdt_wq);
@@ -293,9 +378,12 @@ static struct platform_driver * const mtk_mdp_drivers[] = {
 
 static int __init mtk_mdp_init(void)
 {
-	pr_info("%s\n", __func__);
-	return platform_register_drivers(mtk_mdp_drivers,
+	int status;
+	pr_info("%s enter\n", __func__);
+	status = platform_register_drivers(mtk_mdp_drivers,
 					 ARRAY_SIZE(mtk_mdp_drivers));
+	pr_info("%s exit\n", __func__);
+	return status;
 }
 
 static void __exit mtk_mdp_exit(void)
