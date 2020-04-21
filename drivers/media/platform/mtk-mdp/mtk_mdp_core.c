@@ -6,6 +6,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/component.h>
 #include <linux/device.h>
 #include <linux/errno.h>
 #include <linux/interrupt.h>
@@ -90,12 +91,65 @@ static void mtk_mdp_reset_handler(void *priv)
 	queue_work(mdp->wdt_wq, &mdp->wdt_work);
 }
 
+static inline int compare_of(struct device *dev, void *data)
+{
+	return dev->of_node == data;
+}
+
+static inline void release_of(struct device *dev, void *data)
+{
+	of_node_put(data);
+}
+
+static inline int mtk_mdp_master_bind(struct device *dev)
+{
+	int status;
+	struct mtk_mdp_dev *mdp;
+	int i;
+
+	status = component_bind_all(dev, (void*)0xdeadbeef);
+	if (status)
+		goto err;
+
+	mdp = (struct mtk_mdp_dev *)dev_get_drvdata(dev);
+
+	status = mtk_mdp_register_m2m_device(mdp);
+	if (status) {
+		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
+		goto err;
+	}
+
+	return 0;
+
+err:
+	v4l2_device_unregister(&mdp->v4l2_dev);
+	destroy_workqueue(mdp->wdt_wq);
+	destroy_workqueue(mdp->job_wq);
+
+	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
+		mtk_mdp_comp_deinit(dev, mdp->comp[i]);
+
+	dev_dbg(dev, "bind err %d\n", status);
+	return status;
+}
+
+static inline void mtk_mdp_master_unbind(struct device *dev)
+{
+	component_unbind_all(dev, (void*)0xdeadbeef);
+}
+
+static const struct component_master_ops mtk_mdp_com_ops = {
+	.bind		= mtk_mdp_master_bind,
+	.unbind		= mtk_mdp_master_unbind,
+};
+
 static int mtk_mdp_probe(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp;
 	struct device *dev = &pdev->dev;
 	struct device_node *node, *parent;
 	int i, ret = 0;
+	struct component_match  *match = NULL;
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
 	if (!mdp)
@@ -153,6 +207,14 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		ret = mtk_mdp_comp_init(dev, node, comp, comp_id);
 		if (ret)
 			goto err_comp;
+
+		/* don't add the current device as a component because it will
+		 * be registerd as a master at the end of this function */
+		if (comp->dev == dev)
+			continue;
+
+		component_match_add_release(dev, &match, release_of,
+		                            compare_of, comp->dev_node);
 	}
 
 	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
@@ -177,27 +239,19 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		goto err_dev_register;
 	}
 
-	ret = mtk_mdp_register_m2m_device(mdp);
-	if (ret) {
-		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
-		goto err_m2m_register;
-	}
-
 	mdp->vpu_dev = vpu_get_plat_device(pdev);
 	vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
 			    VPU_RST_MDP);
 
 	platform_set_drvdata(pdev, mdp);
+	dev_set_drvdata(dev, mdp);
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 
 	pm_runtime_enable(dev);
 	dev_dbg(dev, "mdp-%d registered successfully\n", mdp->id);
 
-	return 0;
-
-err_m2m_register:
-	v4l2_device_unregister(&mdp->v4l2_dev);
+	return component_master_add_with_match(dev, &mtk_mdp_com_ops, match);
 
 err_dev_register:
 	destroy_workqueue(mdp->wdt_wq);
