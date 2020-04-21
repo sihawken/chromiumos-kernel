@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "668cd588_6d8bb01c",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-21T06:19:26Z",
+      "side": 1,
+      "message": "Just use NULL",
+      "range": {
+        "startLine": 110,
+        "startChar": 41,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "f1b12b65ec75d2f66e6ee4d847dc41292d489631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa72aedd_e13356f5",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 4
