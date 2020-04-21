@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac70c4d_a75c2992",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5182,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2020-04-21T19:01:10Z",
+      "side": 1,
+      "message": "rm",
+      "range": {
+        "startLine": 5182,
+        "startChar": 74,
+        "endLine": 5182,
+        "endChar": 75
+      },
+      "revId": "15ce456e40ea6b9184965d2a9a75b7e610b30554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c031f35a_4e894136",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5183,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2020-04-21T19:01:10Z",
+      "side": 1,
+      "message": "extra tab",
+      "range": {
+        "startLine": 5183,
+        "startChar": 2,
+        "endLine": 5183,
+        "endChar": 3
+      },
+      "revId": "15ce456e40ea6b9184965d2a9a75b7e610b30554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e9c663_ebf7a3c1",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5184,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2020-04-21T19:01:10Z",
+      "side": 1,
+      "message": "here as well",
+      "range": {
+        "startLine": 5184,
+        "startChar": 5,
+        "endLine": 5184,
+        "endChar": 6
+      },
+      "revId": "15ce456e40ea6b9184965d2a9a75b7e610b30554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c46831_e4794fda",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5186,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2020-04-21T19:01:10Z",
+      "side": 1,
+      "message": "rm",
+      "revId": "15ce456e40ea6b9184965d2a9a75b7e610b30554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
