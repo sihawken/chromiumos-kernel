@@ -928,17 +928,13 @@
 					map1 {
 						trip = <&target>;
 						cooling-device = <&cpu4
-							THERMAL_NO_LIMIT
-							14>,
+							1 THERMAL_NO_LIMIT>,
 								 <&cpu5
-							THERMAL_NO_LIMIT
-							14>,
+							1 THERMAL_NO_LIMIT>,
 								 <&cpu6
-							THERMAL_NO_LIMIT
-							14>,
+							1 THERMAL_NO_LIMIT>,
 								 <&cpu7
-							THERMAL_NO_LIMIT
-							14>;
+							1 THERMAL_NO_LIMIT>;
 						contribution = <1024>;
 					};
 				};
