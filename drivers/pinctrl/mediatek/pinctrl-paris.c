@@ -715,6 +715,9 @@ static int mtk_gpio_get_direction(struct gpio_chip *chip, unsigned int gpio)
 
 	desc = (const struct mtk_pin_desc *)&hw->soc->pins[gpio];
 
+	if (mtk_is_virt_gpio(hw, gpio))
+		return 1;
+
 	err = mtk_hw_get_value(hw, desc, PINCTRL_PIN_REG_DIR, &value);
 	if (err)
 		return err;
