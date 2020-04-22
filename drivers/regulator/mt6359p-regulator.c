@@ -797,12 +797,21 @@ static struct mt6359p_regulator_info mt6359p_regulators[] = {
 			   MT6359P_RG_LDO_VSRAM_OTHERS_SSHUB_VOSEL_SHIFT),
 };
 
+static irqreturn_t mt6359p_chr_edge(int irq, void *data)
+{
+	struct mt6397_chip *pmic = (struct mt6397_chip *)data;
+
+	dev_err(pmic->dev, "[%s] cid %x\n", __func__, pmic->chip_id);
+
+	return IRQ_HANDLED;
+}
+
 static int mt6359p_regulator_probe(struct platform_device *pdev)
 {
 	struct mt6397_chip *mt6397 = dev_get_drvdata(pdev->dev.parent);
 	struct regulator_config config = {};
 	struct regulator_dev *rdev;
-	int i;
+	int i, irq, ret;
 
 	for (i = 0; i < MT6359P_MAX_REGULATOR; i++) {
 		config.dev = &pdev->dev;
@@ -818,6 +827,15 @@ static int mt6359p_regulator_probe(struct platform_device *pdev)
 			return PTR_ERR(rdev);
 		}
 	}
+
+	irq = platform_get_irq_byname(pdev, "mt6359p-chr-edge");
+	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+					mt6359p_chr_edge, 0,
+					"mt6359p-chr-edge", mt6397);
+	if (ret)
+		pr_notice("[%s] %d, fail to register irq\n", __func__, __LINE__);
+	else
+		pr_notice("[%s] %d, success to register irq %d\n", __func__, __LINE__, irq);
 
 	return 0;
 }
