@@ -103,11 +103,24 @@ enum virtio_wl_ctrl_vfd_send_kind {
 	VIRTIO_WL_CTRL_VFD_SEND_KIND_LOCAL,
 	/* The id after this one is a virtio-gpu resource id. */
 	VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU,
+	VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU_FENCE,
+	VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU_SIGNALED_FENCE,
 };
 
 struct virtio_wl_ctrl_vfd_send_vfd {
 	__le32 kind; /* virtio_wl_ctrl_vfd_send_kind */
+	/*
+	 * For KIND_LOCAL and KIND_VIRTGPU, the id of the file. For
+	 * KIND_VIRTGPU_FENCE, the number of virtio_wl_ctrl_vfd_send_fence
+	 * entries which make up the fence. For KIND_VIRTGPU_SIGNALED_FENCE,
+	 * unused.
+	 */
 	__le32 id;
+};
+
+struct virtio_wl_ctrl_vfd_send_fence {
+	u8 uuid[16];
+	__le64 seqno;
 };
 
 struct virtio_wl_ctrl_vfd_send {
@@ -116,9 +129,13 @@ struct virtio_wl_ctrl_vfd_send {
 	__le32 vfd_count; /* struct is followed by this many IDs */
 
 	/*
-	 * If hdr.type == VIRTIO_WL_CMD_VFD_SEND_FOREIGN_ID, there is a
-	 * vfd_count array of virtio_wl_ctrl_vfd_send_vfd. Otherwise, there is a
+	 * If hdr.type != VIRTIO_WL_CMD_VFD_SEND_FOREIGN_ID, there is a
 	 * vfd_count array of vfd_ids.
+	 *
+	 * Otherwise, there is a vfd_count array of virtio_wl_ctrl_vfd_send_vfd,
+	 * followed by an array of virtio_wl_ctrl_vfd_send_fence with length
+	 * equal to the sum of the ids for any KIND_VIRTGPU_FENCE entries in the
+	 * virtio_wl_ctrl_vfd_send_vfd array.
 	 */
 
 	/* the remainder is raw data */

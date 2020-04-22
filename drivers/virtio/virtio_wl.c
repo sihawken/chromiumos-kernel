@@ -64,6 +64,7 @@
 
 #ifdef CONFIG_DRM_VIRTIO_GPU
 #define SEND_VIRTGPU_RESOURCES
+#include <linux/sync_file.h>
 #endif
 
 #define VFD_ILLEGAL_SIGN_BIT 0x80000000
@@ -717,13 +718,45 @@ static int get_dma_buf_id(struct dma_buf *dma_buf, u32 *id)
 	return ret;
 }
 
+static int encode_fence(struct dma_fence *fence,
+			struct virtio_wl_ctrl_vfd_send_vfd *vfd_id,
+			struct virtio_wl_ctrl_vfd_send_fence *fences,
+			size_t *final_fence_count)
+{
+	const char *name = fence->ops->get_driver_name(fence);
+
+	// We only support virtgpu based fences. Since all virtgpu fences are
+	// in the same context, merging sync_files will always reduce to a
+	// single virtgpu fence.
+	if (strcmp(name, "virtio_gpu") != 0)
+		return -EBADFD;
+
+	if (dma_fence_is_signaled(fence)) {
+		vfd_id->kind =
+			VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU_SIGNALED_FENCE;
+	} else {
+		vfd_id->kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU_FENCE;
+		vfd_id->id = 1;
+		fences[*final_fence_count].seqno = fence->seqno;
+		// Virtgpu does not support multiple timelines,
+		// so leave the UUID as the nil-UUID.
+		*final_fence_count = *final_fence_count + 1;
+	}
+	return 0;
+}
+
 static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
 				  struct dma_buf **virtgpu_dma_bufs,
+				  struct dma_fence **virtgpu_dma_fence,
 				  size_t vfd_count,
-				  struct virtio_wl_ctrl_vfd_send_vfd *vfd_ids)
+				  struct virtio_wl_ctrl_vfd_send_vfd *vfd_ids,
+				  struct virtio_wl_ctrl_vfd_send_fence *fences,
+				  size_t *final_fence_count)
 {
 	size_t i;
 	int ret;
+
+	*final_fence_count = 0;
 
 	for (i = 0; i < vfd_count; i++) {
 		if (vfds[i]) {
@@ -735,6 +768,13 @@ static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
 			if (ret)
 				return ret;
 			vfd_ids[i].kind = VIRTIO_WL_CTRL_VFD_SEND_KIND_VIRTGPU;
+		} else if (virtgpu_dma_fence[i]) {
+			ret = encode_fence(virtgpu_dma_fence[i],
+					   vfd_ids + i,
+					   fences,
+					   final_fence_count);
+			if (ret)
+				return ret;
 		} else {
 			return -EBADFD;
 		}
@@ -752,10 +792,15 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 	struct virtwl_vfd *vfds[VIRTWL_SEND_MAX_ALLOCS] = { 0 };
 #ifdef SEND_VIRTGPU_RESOURCES
 	struct dma_buf *virtgpu_dma_bufs[VIRTWL_SEND_MAX_ALLOCS] = { 0 };
+	struct dma_fence *virtgpu_dma_fence[VIRTWL_SEND_MAX_ALLOCS] = { 0 };
 	bool foreign_id = false;
+	size_t fence_count = 0;
+	size_t final_fence_count;
+	struct virtio_wl_ctrl_vfd_send_fence *vfd_fence_infos;
 #endif
 	size_t vfd_count = 0;
 	size_t vfd_ids_size;
+	size_t ctrl_send_alloc_size;
 	size_t ctrl_send_size;
 	struct virtio_wl_ctrl_vfd_send *ctrl_send;
 	u8 *vfd_ids;
@@ -792,20 +837,33 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 				ret = -EINVAL;
 				goto put_files;
 			} else {
-				struct dma_buf *dma_buf = ERR_PTR(-EINVAL);
+				struct dma_buf *dma_buf;
+				struct dma_fence *dma_fence;
+				bool handled = false;
+
 #ifdef SEND_VIRTGPU_RESOURCES
 				dma_buf = dma_buf_get(vfd_fds[i]);
+				dma_fence = sync_file_get_fence(vfd_fds[i]);
+				handled = !IS_ERR(dma_buf) ||
+					  !IS_ERR(dma_fence);
+
 				if (!IS_ERR(dma_buf)) {
-					fdput(vfd_file);
 					virtgpu_dma_bufs[i] = dma_buf;
-					foreign_id = true;
-					vfd_count++;
-					continue;
+				} else {
+					virtgpu_dma_fence[i] = dma_fence;
+					// See encode_vfd_ids_foreign comment
+					// on merged sync_files.
+					fence_count++;
 				}
+
+				foreign_id = true;
+				vfd_count++;
 #endif
 				fdput(vfd_file);
-				ret = PTR_ERR(dma_buf);
-				goto put_files;
+				if (!handled) {
+					ret = -EINVAL;
+					goto put_files;
+				}
 			}
 		}
 	}
@@ -821,22 +879,39 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 			       sizeof(struct virtio_wl_ctrl_vfd_send_vfd);
 	}
 #endif
-	ctrl_send_size = sizeof(*ctrl_send) + vfd_ids_size + len;
-	ctrl_send = kzalloc(ctrl_send_size, GFP_KERNEL);
+
+	ctrl_send_alloc_size = sizeof(*ctrl_send) + vfd_ids_size + len;
+	ctrl_send_size = ctrl_send_alloc_size;
+
+#ifdef SEND_VIRTGPU_RESOURCES
+	ctrl_send_alloc_size += fence_count *
+				sizeof(struct virtio_wl_ctrl_vfd_send_fence);
+#endif
+	ctrl_send = kzalloc(ctrl_send_alloc_size, GFP_KERNEL);
 	if (!ctrl_send) {
 		ret = -ENOMEM;
 		goto put_files;
 	}
 
 	vfd_ids = (u8 *)ctrl_send + sizeof(*ctrl_send);
-	out_buffer = (u8 *)ctrl_send + ctrl_send_size - len;
+	out_buffer = vfd_ids + vfd_ids_size;
 
 	ctrl_send->hdr.type = VIRTIO_WL_CMD_VFD_SEND;
 #ifdef SEND_VIRTGPU_RESOURCES
 	if (foreign_id) {
 		ctrl_send->hdr.type = VIRTIO_WL_CMD_VFD_SEND_FOREIGN_ID;
-		ret = encode_vfd_ids_foreign(vfds, virtgpu_dma_bufs, vfd_count,
-			(struct virtio_wl_ctrl_vfd_send_vfd *)vfd_ids);
+
+		vfd_fence_infos = (struct virtio_wl_ctrl_vfd_send_fence *)
+			(vfd_ids + vfd_ids_size);
+		ret = encode_vfd_ids_foreign(vfds,
+			virtgpu_dma_bufs, virtgpu_dma_fence, vfd_count,
+			(struct virtio_wl_ctrl_vfd_send_vfd *)vfd_ids,
+			vfd_fence_infos, &final_fence_count);
+
+		out_buffer += final_fence_count *
+			      sizeof(struct virtio_wl_ctrl_vfd_send_fence);
+		ctrl_send_size += final_fence_count *
+				  sizeof(struct virtio_wl_ctrl_vfd_send_fence);
 	} else {
 		ret = encode_vfd_ids(vfds, vfd_count, (__le32 *)vfd_ids);
 	}
@@ -875,6 +950,8 @@ put_files:
 #ifdef SEND_VIRTGPU_RESOURCES
 		if (virtgpu_dma_bufs[i])
 			dma_buf_put(virtgpu_dma_bufs[i]);
+		if (virtgpu_dma_fence[i])
+			dma_fence_put(virtgpu_dma_fence[i]);
 #endif
 	}
 	return ret;
