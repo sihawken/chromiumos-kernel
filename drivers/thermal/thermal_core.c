@@ -632,7 +632,8 @@ int power_actor_set_power(struct thermal_cooling_device *cdev,
 	if (ret)
 		return ret;
 
-	instance->target = state;
+	instance->target = state >= instance->upper ? instance->upper :
+			   (state < instance->lower ? instance->lower : state);
 	mutex_lock(&cdev->lock);
 	cdev->updated = false;
 	mutex_unlock(&cdev->lock);
