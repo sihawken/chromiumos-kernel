@@ -32,6 +32,25 @@
 	};
 };
 
+/* for CORE */
+&mt6359p_vgpu11_reg {
+	regulator-always-on;
+};
+
+/* for APU */
+&mt6359p_vproc1_reg {
+	regulator-always-on;
+};
+
+/* for EMMC */
+&mt6359p_vufs_reg {
+	regulator-always-on;
+};
+
+&mt6359p_vemc_reg {
+	regulator-always-on;
+};
+
 &uart0 {
 	status = "okay";
 };
