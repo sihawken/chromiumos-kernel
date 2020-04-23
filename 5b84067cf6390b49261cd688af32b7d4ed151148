@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90cfda19_295e52fc",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T04:05:32Z",
+      "side": 1,
+      "message": "can you pls confirm this?",
+      "range": {
+        "startLine": 374,
+        "startChar": 18,
+        "endLine": 375,
+        "endChar": 52
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5989f087_30f3b821",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T04:05:32Z",
+      "side": 1,
+      "message": "need to be for tbt?",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 55
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca60228_517aa9fb",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T04:05:32Z",
+      "side": 1,
+      "message": "!()\nfor TBT HPD comes from LSX.",
+      "range": {
+        "startLine": 383,
+        "startChar": 21,
+        "endLine": 383,
+        "endChar": 22
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcb2035_c8b57b75",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T04:05:32Z",
+      "side": 1,
+      "message": "not needed anymore",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d22bac6_f50039fe",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-23T04:05:32Z",
+      "side": 1,
+      "message": "need DPIN also (0x02)",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
