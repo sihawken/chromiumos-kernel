@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9d1a825_e9d23ae0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "why do you need that lock?",
+      "range": {
+        "startLine": 1759,
+        "startChar": 1,
+        "endLine": 1759,
+        "endChar": 24
+      },
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc6b7cc_fc4cdce9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "This is never used, drop it?",
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d875552_fc835acb",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "adj_hgp -\u003d 1 for consistency?",
+      "range": {
+        "startLine": 1785,
+        "startChar": 2,
+        "endLine": 1785,
+        "endChar": 20
+      },
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9483e50f_6bcd8b0e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e9bc68_4a909017",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d7d6a1_ddfaa567",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "should this be adj_hblanking/adj_hfp/adj_hbp?",
+      "range": {
+        "startLine": 1806,
+        "startChar": 37,
+        "endLine": 1806,
+        "endChar": 40
+      },
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bf9b7a_f15721bf",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "Brace on the same line",
+      "range": {
+        "startLine": 1807,
+        "startChar": 1,
+        "endLine": 1807,
+        "endChar": 2
+      },
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0caf0d3f_07d37afc",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "I think you can just return false here to reject the mode?",
+      "range": {
+        "startLine": 1808,
+        "startChar": 0,
+        "endLine": 1823,
+        "endChar": 60
+      },
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c0ddc6_98b99fcf",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T11:40:58Z",
+      "side": 1,
+      "message": "otherwise",
+      "range": {
+        "startLine": 1831,
+        "startChar": 26,
+        "endLine": 1831,
+        "endChar": 35
+      },
+      "revId": "6674e11f8e7c374dd1f03270e4af919f2d6c5751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
