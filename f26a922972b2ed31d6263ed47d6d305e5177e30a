@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af82e03_0272cd95",
+        "filename": "drivers/thermal/thermal_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-04-23T05:04:33Z",
+      "side": 1,
+      "message": "look into clamp_val: https://elixir.bootlin.com/linux/latest/source/include/linux/kernel.h#L960",
+      "revId": "f26a922972b2ed31d6263ed47d6d305e5177e30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
