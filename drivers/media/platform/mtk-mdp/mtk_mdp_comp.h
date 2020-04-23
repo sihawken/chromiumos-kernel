@@ -43,6 +43,7 @@ enum mtk_mdp_comp_id {
  * @id:		component ID
  */
 struct mtk_mdp_comp {
+	struct list_head node;
 	struct device_node	*dev_node;
 	struct clk		*clk[2];
 	void __iomem		*regs;

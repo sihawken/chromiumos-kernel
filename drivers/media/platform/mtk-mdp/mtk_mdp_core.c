@@ -56,19 +56,20 @@ MODULE_DEVICE_TABLE(of, mtk_mdp_of_ids);
 static void mtk_mdp_clock_on(struct mtk_mdp_dev *mdp)
 {
 	struct device *dev = &mdp->pdev->dev;
-	int i;
-
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_clock_on(dev, mdp->comp[i]);
+	struct mtk_mdp_comp *comp_node;
+	list_for_each_entry(comp_node, &mdp->comp_list, node) {
+		mtk_mdp_comp_clock_on(dev, comp_node);
+	}
 }
 
 static void mtk_mdp_clock_off(struct mtk_mdp_dev *mdp)
 {
 	struct device *dev = &mdp->pdev->dev;
-	int i;
 
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_clock_off(dev, mdp->comp[i]);
+	struct mtk_mdp_comp *comp_node;
+	list_for_each_entry(comp_node, &mdp->comp_list, node) {
+		mtk_mdp_comp_clock_off(dev, comp_node);
+	}
 }
 
 static void mtk_mdp_wdt_worker(struct work_struct *work)
@@ -131,10 +132,11 @@ static inline void mtk_mdp_master_unbind(struct device *dev)
 {
 	struct mtk_mdp_dev *mdp;
 
-	pm_runtime_disable(dev);
-	component_unbind_all(dev, NULL);
 	mdp = dev_get_drvdata(dev);
+
+	pm_runtime_disable(dev);
 	v4l2_device_unregister(&mdp->v4l2_dev);
+	component_unbind_all(dev, mdp);
 }
 
 static const struct component_master_ops mtk_mdp_com_ops = {
@@ -142,16 +144,24 @@ static const struct component_master_ops mtk_mdp_com_ops = {
 	.unbind		= mtk_mdp_master_unbind,
 };
 
-int mtk_mdp_register_component(struct mtk_mdp_dev *mdp,
-			       struct mtk_mdp_comp *comp,
-			       int comp_id)
+void mtk_mdp_register_component(struct mtk_mdp_dev *mdp,
+				struct mtk_mdp_comp *comp)
 {
-	if (mdp->comp[comp_id])
-		return -EBUSY;
+	INIT_LIST_HEAD(&comp->node);
+	list_add(&mdp->comp_list, &comp->node);
+}
 
-	mdp->comp[comp_id] = comp;
-
-	return 0;
+int mtk_mdp_unregister_component(struct mtk_mdp_dev *mdp,
+				 struct mtk_mdp_comp *comp)
+{
+	struct mtk_mdp_comp *comp_node, *tmp;
+	list_for_each_entry_safe(comp_node, tmp, &mdp->comp_list, node) {
+		if (comp_node == comp) {
+			list_del(&comp->node);
+			return 0;
+		}
+	}
+	return -ENODEV;
 }
 
 static int mtk_mdp_probe(struct platform_device *pdev)
@@ -170,6 +180,7 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 
 	mdp->id = pdev->id;
 	mdp->pdev = pdev;
+	INIT_LIST_HEAD(&mdp->comp_list);
 	INIT_LIST_HEAD(&mdp->ctx_list);
 
 	mutex_init(&mdp->lock);
@@ -222,7 +233,7 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 			component_match_add_release(dev, &match, release_of,
 						    compare_of, of_node_get(node));
 			continue;
-                }
+		}
 
 		dev_info(dev, "initializing self component: %pOF\n", node);
 
@@ -231,12 +242,11 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 			ret = -ENOMEM;
 			goto err_comp;
 		}
-		mtk_mdp_register_component(mdp, comp, comp_id);
-
 		ret = mtk_mdp_comp_init(dev, node, comp, comp_id);
 		if (ret)
 			goto err_comp;
 
+		mtk_mdp_register_component(mdp, comp);
 	}
 
 	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
@@ -282,8 +292,6 @@ err_alloc_wdt_wq:
 err_alloc_job_wq:
 
 err_comp:
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_deinit(dev, mdp->comp[i]);
 
 	dev_dbg(dev, "err %d\n", ret);
 	return ret;
@@ -292,7 +300,6 @@ err_comp:
 static int mtk_mdp_remove(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp = platform_get_drvdata(pdev);
-	int i;
 
 	component_master_del(&pdev->dev, &mtk_mdp_com_ops);
 
@@ -304,8 +311,8 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 	flush_workqueue(mdp->job_wq);
 	destroy_workqueue(mdp->job_wq);
 
-	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
-		mtk_mdp_comp_deinit(&pdev->dev, mdp->comp[i]);
+	if (!list_empty(&mdp->comp_list))
+		dev_err(&pdev->dev, "not all components removed\n");
 
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
 	return 0;
