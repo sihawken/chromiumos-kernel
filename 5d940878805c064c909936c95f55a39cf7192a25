@@ -46,6 +46,30 @@
       "revId": "5d940878805c064c909936c95f55a39cf7192a25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5dac74_8d1baf18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-23T17:35:00Z",
+      "side": 1,
+      "message": "I guess my comment was only to make sure this was absolutely clear. (The \"workaround\" part was not noted in the commit message, so it\u0027s not really fully conveying the intentions.)\n\nI\u0027m fine with this, as long as we actually get confident about the metric itself (and so, we can really determine whether the \"workaround\" part was doing any real work).",
+      "parentUuid": "9c49b4b1_e9dab2a1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "5d940878805c064c909936c95f55a39cf7192a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
