@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "cf681b09_834e89b3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-24T03:19:18Z",
+      "side": 1,
+      "message": "when the HPD is part of the LSx, extcon should not handle it.",
+      "parentUuid": "77ddf29a_065ad0ff",
+      "range": {
+        "startLine": 383,
+        "startChar": 21,
+        "endLine": 383,
+        "endChar": 22
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dcb2035_c8b57b75",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "cros_ec_tcss_init_port_status() just initializes port status bits in \u0026info-\u003etcss[port] without any knowledge about the request being issued subsequently. Right after calling cros_ec_tcss_init_port_status(), this function is called. Here, this check is still needed to prevent duplicate connect / disconnect requests.\nNot sure what I am missing here.",
       "parentUuid": "5dcb2035_c8b57b75",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15eeb0b_33c97a9b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-24T03:19:18Z",
+      "side": 1,
+      "message": "1. This was done as workaround to handle the early boot redundant requests.\n2. we should never come to this case if we are doing cros_ec_tcss_init_port_status() in init \u0026 Sx case.\ntcss_requests[] will ensure the next state bits are zero.\n3. if we are still hitting this case means something else went wrong in tcss_requests[]",
+      "parentUuid": "18f06157_296304cc",
       "range": {
         "startLine": 410,
         "startChar": 1,
@@ -234,6 +282,30 @@
       "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f798285_085af393",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-24T03:19:18Z",
+      "side": 1,
+      "message": "Ack\n\nplease ignore the comment",
+      "parentUuid": "ca529332_5bf44e0b",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
