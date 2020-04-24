@@ -2451,6 +2451,34 @@
 					drive-strength = <2>;
 				};
 			};
+
+			msm_dphot_init: msm-dphot-init {
+				pinmux {
+					pins = "gpio117";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio117";
+					bias-disable;
+					input-enable;
+					drive-strength = <2>;
+				};
+			};
+
+			msm_dphot_default: msm-dphot-default {
+				pinmux {
+					pins = "gpio117";
+					function = "dp_hot";
+				};
+
+				config {
+					pins = "gpio117";
+					bias-disable;
+					input-enable;
+					drive-strength = <2>;
+				};
+			};
 		};
 
 		gpu: gpu@5000000 {
@@ -4177,6 +4205,9 @@
 
                                max-pclk-frequency-khz = <675000>;
                                max-lanes-for-dp = <2>;
+				pinctrl-names = "init", "default";
+				pinctrl-0 = <&msm_dphot_init>;
+				pinctrl-1 = <&msm_dphot_default>;
 
                                ports {
                                        #address-cells = <1>;
