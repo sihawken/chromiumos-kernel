@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f97ee415_c684ba25",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-24T03:22:46Z",
+      "side": 1,
+      "message": "this is because \n1. extcon is based on info from EC. EC will have HPD info only when it comes over CC lines. \n2. For LSx: HPD disconnect should be handled inside TBT/USB4 code (I am not aware where it resides) just like HPD connect is handled",
+      "parentUuid": "cf681b09_834e89b3",
+      "range": {
+        "startLine": 383,
+        "startChar": 21,
+        "endLine": 383,
+        "endChar": 22
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dcb2035_c8b57b75",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
