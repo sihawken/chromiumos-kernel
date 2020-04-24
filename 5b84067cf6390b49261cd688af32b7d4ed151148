@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61fc2e7e_6dc21f72",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-24T01:27:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90cfda19_295e52fc",
+      "range": {
+        "startLine": 374,
+        "startChar": 18,
+        "endLine": 375,
+        "endChar": 52
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5989f087_30f3b821",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b4ec8987_a97c85d6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-24T01:27:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5989f087_30f3b821",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 55
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ca60228_517aa9fb",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-23T04:05:32Z",
       "side": 1,
       "message": "!()\nfor TBT HPD comes from LSX.",
+      "range": {
+        "startLine": 383,
+        "startChar": 21,
+        "endLine": 383,
+        "endChar": 22
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ddf29a_065ad0ff",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-24T01:27:26Z",
+      "side": 1,
+      "message": "Yes. LSx is part of TBT. If the source is TBT, this bit is set, which is what the code checks.",
+      "parentUuid": "5ca60228_517aa9fb",
       "range": {
         "startLine": 383,
         "startChar": 21,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "18f06157_296304cc",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-24T01:27:26Z",
+      "side": 1,
+      "message": "cros_ec_tcss_init_port_status() just initializes port status bits in \u0026info-\u003etcss[port] without any knowledge about the request being issued subsequently. Right after calling cros_ec_tcss_init_port_status(), this function is called. Here, this check is still needed to prevent duplicate connect / disconnect requests.\nNot sure what I am missing here.",
+      "parentUuid": "5dcb2035_c8b57b75",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d22bac6_f50039fe",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2020-04-23T04:05:32Z",
       "side": 1,
       "message": "need DPIN also (0x02)",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca529332_5bf44e0b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-24T01:27:26Z",
+      "side": 1,
+      "message": "DPIN is not supported in TGL AFIAK.\nCan you describe the use case for DPIN?",
+      "parentUuid": "3d22bac6_f50039fe",
       "range": {
         "startLine": 86,
         "startChar": 8,
