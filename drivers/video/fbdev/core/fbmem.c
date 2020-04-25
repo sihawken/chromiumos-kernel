@@ -1135,9 +1135,13 @@ static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
 	case FBIOGET_FSCREENINFO:
 		if (!lock_fb_info(info))
 			return -ENODEV;
+<<<<<<< HEAD   (c4b5c6 UPSTREAM: drm/radeon: remove init of CIK VMIDs 8-16 for amdk)
 		fix = info->fix;
 		if (info->flags & FBINFO_HIDE_SMEM_START)
 			fix.smem_start = 0;
+=======
+		memcpy(&fix, &info->fix, sizeof(fix));
+>>>>>>> BRANCH (050272 Linux 4.14.177)
 		unlock_fb_info(info);
 
 		ret = copy_to_user(argp, &fix, sizeof(fix)) ? -EFAULT : 0;
