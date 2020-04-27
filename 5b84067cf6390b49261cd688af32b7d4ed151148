@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "92f7332b_a2adb5dc",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-27T21:25:46Z",
+      "side": 1,
+      "message": "In 2. I guess you meant to say tcss_mode_states[][].\nThis makes sense now. Thanks!",
+      "parentUuid": "e15eeb0b_33c97a9b",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d22bac6_f50039fe",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 2
