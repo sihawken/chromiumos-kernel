@@ -46,6 +46,30 @@
       "revId": "312e2ac08a2e2742ae43e162e10aec9bb0af2b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7c5bd5_34d6eaac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2020-04-27T07:44:23Z",
+      "side": 1,
+      "message": "we are afraid it\u0027s not appropriate, CLK_TOP_VENC_LT_SEL is used for vp8 encoder, we can\u0027t assign it to h264, but for more details, we need check further",
+      "parentUuid": "80a0e15d_05279324",
+      "range": {
+        "startLine": 1446,
+        "startChar": 39,
+        "endLine": 1446,
+        "endChar": 58
+      },
+      "revId": "312e2ac08a2e2742ae43e162e10aec9bb0af2b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
