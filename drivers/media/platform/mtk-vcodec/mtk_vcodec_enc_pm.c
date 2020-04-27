@@ -58,7 +58,9 @@ int mtk_vcodec_init_enc_pm(struct mtk_vcodec_dev *mtkdev)
 			return PTR_ERR(clk_info->vcodec_clk);
 		}
 	}
-	pm_runtime_enable(&pdev->dev);
+	pm_runtime_set_autosuspend_delay(pm->dev, 60);
+	pm_runtime_use_autosuspend(pm->dev);
+	pm_runtime_enable(pm->dev);
 
 	return ret;
 }
@@ -68,28 +70,12 @@ void mtk_vcodec_release_enc_pm(struct mtk_vcodec_dev *mtkdev)
 	pm_runtime_disable(mtkdev->pm.dev);
 }
 
-void mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
-{
-	int ret;
-
-	ret = pm_runtime_get_sync(pm->dev);
-	if (ret)
-		mtk_v4l2_err("pm_runtime_get_sync fail %d", ret);
-}
-
-void mtk_vcodec_enc_pw_off(struct mtk_vcodec_pm *pm)
-{
-	int ret;
-
-	ret = pm_runtime_put_sync(pm->dev);
-	if (ret)
-		mtk_v4l2_err("pm_runtime_put_sync fail %d", ret);
-}
-
 void mtk_vcodec_enc_clock_on(struct mtk_vcodec_pm *pm)
 {
 	struct mtk_vcodec_clk *enc_clk = &pm->venc_clk;
 	int ret, i = 0;
+
+	pm_runtime_get_sync(pm->dev);
 
 	for (i = 0; i < enc_clk->clk_num; i++) {
 		ret = clk_prepare_enable(enc_clk->clk_info[i].vcodec_clk);
@@ -114,4 +100,7 @@ void mtk_vcodec_enc_clock_off(struct mtk_vcodec_pm *pm)
 
 	for (i = enc_clk->clk_num - 1; i >= 0; i--)
 		clk_disable_unprepare(enc_clk->clk_info[i].vcodec_clk);
+
+	pm_runtime_mark_last_busy(pm->dev);
+	pm_runtime_put_autosuspend(pm->dev);
 }

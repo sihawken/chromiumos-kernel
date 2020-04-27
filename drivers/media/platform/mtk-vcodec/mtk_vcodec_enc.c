@@ -5,12 +5,14 @@
 *         Tiffany Lin <tiffany.lin@mediatek.com>
 */
 
+#include <linux/pm_runtime.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_enc.h"
+#include "mtk_vcodec_fw.h"
 #include "mtk_vcodec_intr.h"
 #include "mtk_vcodec_util.h"
 #include "venc_drv_if.h"
@@ -870,6 +872,36 @@ static int vb2ops_venc_start_streaming(struct vb2_queue *q, unsigned int count)
 		goto err_set_param;
 	}
 
+	if (v4l2_fh_is_singular(&ctx->fh)) {
+		struct mtk_vcodec_dev *dev = ctx->dev;
+
+		ret = pm_runtime_get_sync(dev->pm.dev);
+		if (ret < 0) {
+			mtk_v4l2_err("pm_runtime_get_sync fail %d", ret);
+			goto err_set_param;
+		}
+		/*
+		 * load fireware to checks if it was loaded already and
+		 * does nothing in that case
+		 */
+		ret = mtk_vcodec_fw_load_firmware(dev->fw_handler);
+		if (ret < 0) {
+			/*
+			 * Return 0 if downloading firmware successfully,
+			 * otherwise it is failed
+			 */
+			mtk_v4l2_err("vpu_load_firmware failed!");
+			goto err_set_param;
+		}
+
+		pm_runtime_mark_last_busy(dev->pm.dev);
+		pm_runtime_put_autosuspend(dev->pm.dev);
+
+		dev->dec_capability =
+			mtk_vcodec_fw_get_venc_capa(dev->fw_handler);
+		mtk_v4l2_debug(0, "encoder capability %x", dev->enc_capability);
+	}
+
 	/* Do the initialization when both start_streaming have been called */
 	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
 		if (!vb2_start_streaming_called(&ctx->m2m_ctx->cap_q_ctx.q))
@@ -969,6 +1001,14 @@ static void vb2ops_venc_stop_streaming(struct vb2_queue *q)
 			       vb2_is_streaming(&ctx->m2m_ctx->out_q_ctx.q),
 			       vb2_is_streaming(&ctx->m2m_ctx->cap_q_ctx.q));
 		return;
+	}
+
+	if (v4l2_fh_is_singular(&ctx->fh)) {
+		int ret;
+
+		ret = pm_runtime_put_sync(ctx->dev->pm.dev);
+		if (ret < 0)
+			mtk_v4l2_err("pm_runtime_put_sync fail %d", ret);
 	}
 
 	/* Release the encoder if both streams are stopped. */
