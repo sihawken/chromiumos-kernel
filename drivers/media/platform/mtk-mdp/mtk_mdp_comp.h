@@ -18,7 +18,6 @@
 struct mtk_mdp_comp {
 	struct list_head	node;
 	struct clk		*clk[2];
-	void __iomem		*regs;
 	struct device		*dev;
 };
 

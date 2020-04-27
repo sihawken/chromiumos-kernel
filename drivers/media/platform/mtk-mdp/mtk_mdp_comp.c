@@ -115,7 +115,6 @@ int mtk_mdp_comp_init(struct mtk_mdp_comp *comp, struct device *dev)
 {
 	int i;
 	struct device_node *node = dev->of_node;
-	comp->regs = of_iomap(node, 0);
 	comp->dev = dev;
 
 	for (i = 0; i < ARRAY_SIZE(comp->clk); i++) {
