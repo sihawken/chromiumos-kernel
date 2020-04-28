@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7553e76d_586b2986",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-28T23:15:39Z",
+      "side": 1,
+      "message": "choose a name to properly reflect what\u0027s being used.",
+      "range": {
+        "startLine": 382,
+        "startChar": 1,
+        "endLine": 382,
+        "endChar": 6
+      },
+      "revId": "0c071e2dacb39fad2a970e4d84350e8a5a011502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f8eaa2_3ea59d51",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-28T23:15:39Z",
+      "side": 1,
+      "message": "These 2 macros can be renamed to be consistent.",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 49
+      },
+      "revId": "0c071e2dacb39fad2a970e4d84350e8a5a011502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
