@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0357f22a_66a9aecb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-28T02:58:06Z",
+      "side": 1,
+      "message": "how about adding info why this needed:\nlike: synchronize early boot connection**\navoid duplicate connection**",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ffd567_646f61d5",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-28T02:58:06Z",
+      "side": 1,
+      "message": "nit:\n!!(activity_type \u0026 (IOM_PORT_STATUS_ACTIVITY_TYPE_DP | IOM_PORT_STATUS_ACTIVITY_TYPE_DP_MFD))\n\nsame for below applicable lines",
+      "range": {
+        "startLine": 364,
+        "startChar": 16,
+        "endLine": 365,
+        "endChar": 66
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664ae140_78bc509e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-04-28T02:58:06Z",
+      "side": 1,
+      "message": "nit: additional () can be removed",
+      "range": {
+        "startLine": 381,
+        "startChar": 21,
+        "endLine": 382,
+        "endChar": 48
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
