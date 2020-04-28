@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "5651d19b_321d358f",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "Queries:\nis the register IOM updates properly as expected?\nis it works for RVP as well?\n  Sometime back when we tested with RVP this register is not updated. \n  Is this issue resolved now ?",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 8
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53ffd567_646f61d5",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 4
@@ -48,6 +71,75 @@
     },
     {
       "key": {
+        "uuid": "67aa9068_6bbe5a52",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "mux_info-\u003edp should be 1 if activity_type\u003d5 or 6. \nBut the above logic makes mux_info-\u003edp\u003d1 even for the activity type \u003d 4 also. \nKindly check. I think it should be similar to below:\n (activity_type \u003d\u003d IOM_PORT_STATUS_ACTIVITY_TYPE_DP) ||\n\t\t       (activity_type \u003d\u003d IOM_PORT_STATUS_ACTIVITY_TYPE_DP_MFD",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 1
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f27eb0_86e41ca6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "Seems this one also not correct, reason same as above mux_info-\u003edp comment. probably the following also need to re-checked once again",
+      "range": {
+        "startLine": 366,
+        "startChar": 1,
+        "endLine": 366,
+        "endChar": 9
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919b3dc5_73098a57",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "mux_info-\u003etbt and mux_info-\u003eusb4 becomes 1 if activity_type \u003d IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_TBT_USB\n\ni think tbt and usb4 both should not be 1, either of one only should be 1. please check",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 1
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "664ae140_78bc509e",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 4
@@ -64,6 +156,98 @@
         "startChar": 21,
         "endLine": 382,
         "endChar": 48
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f380a4c_b2b792c5",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "instead of else please make elseif and check bit31, if bit31 is 0 please make \nconnect mode \u003d disconnect mode.\nAfter that add else with dev_err\n(before adding else please check the content of the register when no device is connected \nto type C ports?)",
+      "range": {
+        "startLine": 391,
+        "startChar": 2,
+        "endLine": 391,
+        "endChar": 11
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91dbc816_ef9654a6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "Query:\nI am not seeing any bit corresponding to PMC_IPC_DISCONNECT_MODE in port status register.\nis there any such bit for disconnect mode?",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 0
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b4b425_67e0cf40",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "if possible please add port number in the debug print for which port error is occurred.",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 617,
+        "endChar": 1
+      },
+      "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b68a48ad_f0687270",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2020-04-28T12:07:38Z",
+      "side": 1,
+      "message": "as per specs it should be bit 12 to 19, is 13 correct? \nProbably 14 to 19 may not be used but better to have 12 to 19.\nif anyone checks DHPD they expect bit 12 to 19.",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 8
       },
       "revId": "50eebd71e5930dcdec2b90a01b5c7f141d80da52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
