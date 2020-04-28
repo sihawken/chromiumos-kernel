@@ -70,6 +70,30 @@
       "revId": "312e2ac08a2e2742ae43e162e10aec9bb0af2b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775ec7ec_aa76a440",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-28T16:19:59Z",
+      "side": 1,
+      "message": "So, the minimal change needed to make the tests pass is actually to just set:\n\n  assigned-clock-parents \u003d \u003c\u0026topckgen CLK_TOP_VCODECPLL\u003e\n\nThis selects 494 MHz vcodecpll_ck as the parent clock for venc, which is the same clock that is used for chromeos-3.18.\n\nNote that choosing \"CLK_TOP_VENCPLL_D2\" is actually selecting the slower 400 MHz clock, so is in theory slower than using vcodecpll_ck.",
+      "parentUuid": "ad7c5bd5_34d6eaac",
+      "range": {
+        "startLine": 1446,
+        "startChar": 39,
+        "endLine": 1446,
+        "endChar": 58
+      },
+      "revId": "312e2ac08a2e2742ae43e162e10aec9bb0af2b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
