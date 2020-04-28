@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6424a38_ee121134",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-28T02:38:58Z",
+      "side": 1,
+      "message": "Not sure how tabs are lost in this patch. Let me fix it.",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "d3693e05d3022bbfd70e20137353973ae7949cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
