@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d86abeee_625a48ef",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-28T00:57:40Z",
+      "side": 1,
+      "message": "The check for IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_USB can be dropped as I see IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_TBT_USB to be set for both TBT and USB4.\nCurrently there is no way to differentiate between TBT and USB4 using these bits, as in both cases IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_TBT_USB bit is set. This results in 2 following cases (that happen during Init and exit from S3), which should be okay.\n1) Debug statement would incorrectly print TBT mode, when it is actually USB4\n2) USB4 bit would be set when sending PMC_IPC_ALTMODE_REQ_RES request for a TBT mode. This USB4 is not used for TBT mode anyway.",
+      "parentUuid": "61fc2e7e_6dc21f72",
+      "range": {
+        "startLine": 374,
+        "startChar": 18,
+        "endLine": 375,
+        "endChar": 52
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5989f087_30f3b821",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 2
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "this is because \n1. extcon is based on info from EC. EC will have HPD info only when it comes over CC lines. \n2. For LSx: HPD disconnect should be handled inside TBT/USB4 code (I am not aware where it resides) just like HPD connect is handled",
       "parentUuid": "cf681b09_834e89b3",
+      "range": {
+        "startLine": 383,
+        "startChar": 21,
+        "endLine": 383,
+        "endChar": 22
+      },
+      "revId": "5b84067cf6390b49261cd688af32b7d4ed151148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aab2c5b_824e7f57",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-28T00:57:40Z",
+      "side": 1,
+      "message": "Ack.\nJust had a chat with Vijay to go over this.\nEC does not know about the hpd level if the information is coming from TBT IP. Hence, hpd_lvl should only be updated for non-TBT IP cases (such as DP and MFD DP).",
+      "parentUuid": "f97ee415_c684ba25",
       "range": {
         "startLine": 383,
         "startChar": 21,
