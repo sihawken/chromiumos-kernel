@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdeebfcf_4109b568",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5185,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2020-04-29T18:19:43Z",
+      "side": 1,
+      "message": "you missed this newline",
+      "range": {
+        "startLine": 5185,
+        "startChar": 0,
+        "endLine": 5185,
+        "endChar": 0
+      },
+      "revId": "26c649a08c9e0884faf84ff37b96a90457f023a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
