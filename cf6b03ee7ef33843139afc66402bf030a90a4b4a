@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e284d9b4_7644b1ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:31:45Z",
+      "side": 1,
+      "message": "The commit message should state *why* not just what.\nSo, need to add some motivation for this change.\n\nIt is ok if this justification points at how it will be used in future work.  Like: \"as preparation for ...\"  but still needs to say why a list will be better in the future world.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f786a72_4658ab97",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:31:45Z",
+      "side": 1,
+      "message": "Not here, where comp is initialized, probably in mtk_mdp_comp_init().",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88fd0be9_ae69cc51",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:31:45Z",
+      "side": 1,
+      "message": "This should probably be in a mutex() to guard against multiple components registering/unregistering in parallel.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f200b5e4_4e1503d0",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:31:45Z",
+      "side": 1,
+      "message": "To keep this patch more on point, we can leave the get_id() stuff here and remove when we move to _comp.c.\n\nAlso, from a formatting perspective, you would want to delete these lines and not leave behind an extra blank line here.",
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7bbd13d_99526c64",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:31:45Z",
+      "side": 1,
+      "message": "flip the order - init first then register.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 0
+      },
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3034cac0_a6c9b36c",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:31:45Z",
+      "side": 1,
+      "message": "Loop body should now be:\n\n { \n  mtk_mdp_register_component()\n  mtk_mdp_unregister_component()\n }",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 21
+      },
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e645a9_6529b7de",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-04-29T06:31:45Z",
+      "side": 1,
+      "message": "for line continuations, indent w/ +2 tab from previous , or tab+spaces to align with opening ( on previous line.",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 4
+      },
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
