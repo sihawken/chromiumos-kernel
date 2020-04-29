@@ -7,6 +7,9 @@
 /dts-v1/;
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/pinctrl/mt6873-pinfunc.h>
+#include <dt-bindings/clock/mt8192-clk.h>
+#include <dt-bindings/reset-controller/mt8192-resets.h>
 
 / {
 	compatible = "mediatek,mt6873";
@@ -218,4 +221,65 @@
 			status = "disabled";
 		};
 	};
+
+	pcie: pcie@11230000 {
+		compatible = "mediatek,margaux-pcie";
+		device_type = "pci";
+		reg = <0 0x11230000 0 0x2000>;
+		reg-names = "port0";
+		#address-cells = <3>;
+		#size-cells = <2>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pcie_pinmux>;
+		clocks = <&infracfg CLK_INFRA_PCIE_TL_26M>,
+			<&infracfg CLK_INFRA_PCIE_TL_96M>,
+			<&infracfg CLK_INFRA_PCIE_TL_32K>,
+			<&infracfg CLK_INFRA_PCIE_PERI_26M>,
+			<&infracfg CLK_INFRA_PCIE_TOP_H_133M>,
+			<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
+		clock-names = "sys_ck0", "sys_ck1", "sys_ck2",
+			 "sys_ck3", "axi_ck0", "pipe_ck0";
+		resets = <&infracfg
+			 MT8192_INFRACFG_AO_PEXTP_PHY_SW_RST>;
+		reset-names = "phy_rst";
+		interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
+		bus-range = <0x00 0xff>;
+		ranges = <0x82000000 0 0x12000000
+			  0x0 0x12000000 0 0x1000000>;
+
+		pcie0: pcie@0,0 {
+			device_type = "pci";
+			reg = <0x0000 0 0 0 0>;
+			#address-cells = <3>;
+			#size-cells = <2>;
+			ranges;
+			num-lanes = <1>;
+			#interrupt-cells = <1>;
+			interrupt-map-mask = <0 0 0 7>;
+			interrupt-map = <0 0 0 1 &pcie_intc0 0>,
+				   <0 0 0 2 &pcie_intc0 1>,
+				   <0 0 0 3 &pcie_intc0 2>,
+				   <0 0 0 4 &pcie_intc0 3>;
+			pcie_intc0: interrupt-controller {
+				interrupt-controller;
+				#address-cells = <0>;
+				#interrupt-cells = <1>;
+			};
+		};
+	};
 };
+
+&pio {
+	pcie_pinmux: pcie_pinmux {
+		pcie_wake {
+			pinmux = <PINMUX_GPIO63__FUNC_PCIE_WAKE_N>;
+		};
+		pcie_pereset {
+			pinmux = <PINMUX_GPIO64__FUNC_PCIE_PERESET_N>;
+		};
+		pcie_clkreq {
+			pinmux = <PINMUX_GPIO65__FUNC_PCIE_CLKREQ_N>;
+		};
+	};
+};
+
