@@ -883,12 +883,33 @@ static void loop_config_discard(struct loop_device *lo)
 			backingq->limits.max_write_zeroes_sectors);
 
 	/*
+	 * If the backing device is a block device, mirror its zeroing
+	 * capability. Set the discard sectors to the block device's zeroing
+	 * capabilities because loop discards result in blkdev_issue_zeroout(),
+	 * not blkdev_issue_discard(). This maintains consistent behavior with
+	 * file-backed loop devices: discarded regions read back as zero.
+	 */
+	if (S_ISBLK(inode->i_mode) && !lo->lo_encrypt_key_size) {
+		struct request_queue *backingq;
+
+		backingq = bdev_get_queue(inode->i_bdev);
+		blk_queue_max_discard_sectors(q,
+			backingq->limits.max_write_zeroes_sectors);
+
+		blk_queue_max_write_zeroes_sectors(q,
+			backingq->limits.max_write_zeroes_sectors);
+
+	/*
 	 * We use punch hole to reclaim the free space used by the
 	 * image a.k.a. discard. However we do not support discard if
 	 * encryption is enabled, because it may give an attacker
 	 * useful information.
 	 */
+<<<<<<< HEAD   (007093 FROMLIST: drm/panel: boe-tv101wum-n16: modify panel setting)
 	} else if ((!file->f_op->fallocate) || lo->lo_encrypt_key_size) {
+=======
+	} else if (!file->f_op->fallocate || lo->lo_encrypt_key_size) {
+>>>>>>> BRANCH (765675 Linux 4.19.119)
 		q->limits.discard_granularity = 0;
 		q->limits.discard_alignment = 0;
 		blk_queue_max_discard_sectors(q, 0);
