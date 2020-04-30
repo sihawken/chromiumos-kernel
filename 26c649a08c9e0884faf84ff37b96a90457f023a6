@@ -22,6 +22,30 @@
       "revId": "26c649a08c9e0884faf84ff37b96a90457f023a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d04809a_30cc9290",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5185,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-04-30T00:29:01Z",
+      "side": 1,
+      "message": "Eh, it matches the result of the original commit. But that line was added by another commit:\n\n9cdd00575029 ath10k: fix TDLS peer TX data failure issue on encryped AP\n\nI\u0027m fine with this.",
+      "parentUuid": "bdeebfcf_4109b568",
+      "range": {
+        "startLine": 5185,
+        "startChar": 0,
+        "endLine": 5185,
+        "endChar": 0
+      },
+      "revId": "26c649a08c9e0884faf84ff37b96a90457f023a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
