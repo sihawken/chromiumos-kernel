@@ -16,6 +16,7 @@
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include <linux/workqueue.h>
 
 #include "mtk_mdp_comp.h"
@@ -115,6 +116,8 @@ static int mtk_mdp_master_bind(struct device *dev)
 		goto err_mtk_mdp_register_m2m_device;
 	}
 
+	pm_runtime_enable(dev);
+
 	return 0;
 
 err_mtk_mdp_register_m2m_device:
@@ -131,6 +134,7 @@ static void mtk_mdp_master_unbind(struct device *dev)
 {
 	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
 
+	pm_runtime_disable(dev);
 	mtk_mdp_unregister_m2m_device(mdp);
 	component_unbind_all(dev, mdp);
 	mtk_mdp_unregister_component(mdp, &mdp->comp_self);
