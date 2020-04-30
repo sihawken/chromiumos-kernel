@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72cc8698_a5ed07e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-04-30T21:05:11Z",
+      "side": 1,
+      "message": "Can you list the commit that conflicts, so that someone following this doesn\u0027t have to figure it out for themselves. It\u0027s the one I mentioned in my previous comment.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "75d5f264e24dbe2614d541535aecabcd6661a52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
