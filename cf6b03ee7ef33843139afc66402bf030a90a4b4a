@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "302b1ce6_dc2163b9",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-05-01T04:33:19Z",
+      "side": 1,
+      "message": "Thinking about this more, the compoment bind functions which would call mtk_mdp_(un)register_comonent are all called by one thread:\n\nhttp://osscs/chromiumos/chromiumos/codesearch/+/master:src/third_party/kernel/v4.19/drivers/base/component.c;l\u003d657;drc\u003d88856074e381403ad8c9176b101aa17b81f77c3f\n\nhttp://osscs/chromiumos/chromiumos/codesearch/+/master:src/third_party/kernel/v4.19/drivers/base/component.c;l\u003d574;drc\u003d88856074e381403ad8c9176b101aa17b81f77c3f\n\nThis mutex isn\u0027t strictly necessary based on the way we use the code that it\u0027s guarding. Granted, somebody might come along in the future and use it in a different way, but now we\u0027re starting to engineer based on requirements we don\u0027t really know we have.",
+      "parentUuid": "a9a5a789_670ca8df",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "cf6b03ee7ef33843139afc66402bf030a90a4b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f200b5e4_4e1503d0",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 3
