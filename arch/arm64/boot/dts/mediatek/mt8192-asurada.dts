@@ -323,9 +323,8 @@
 			output-high;
 		};
 		/* TODO: Split and implement. */
-		wifi_bt_kill {
-			pinmux = <PINMUX_GPIO131__FUNC_GPIO131>, /* BT_KILL_L */
-				 <PINMUX_GPIO132__FUNC_GPIO132>; /* WIFI_KILL_L */
+		wifi_kill {
+			pinmux = <PINMUX_GPIO132__FUNC_GPIO132>; /* WIFI_KILL_L */
 			output-high;
 		};
 	};
@@ -528,6 +527,18 @@
 		};
 	};
 
+	bt_pins: bt-pins {
+		uart_pins {
+			pinmux = <PINMUX_GPIO94__FUNC_URXD1>,
+				 <PINMUX_GPIO95__FUNC_UTXD1>,
+				 <PINMUX_GPIO166__FUNC_UCTS1>,
+				 <PINMUX_GPIO167__FUNC_URTS1>;
+		};
+		bt_kill {
+			pinmux = <PINMUX_GPIO131__FUNC_GPIO131>; /* BT_KILL_L */
+			output-low;
+		};
+	};
 };
 
 &pwm0 {
@@ -717,4 +728,16 @@ while sleep 0.1; do echo spi0.0 > bind; done
 		interrupts = <171 IRQ_TYPE_EDGE_RISING>;
 	};
 
+};
+
+&uart1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&bt_pins>;
+
+	bluetooth {
+                compatible = "realtek,rtl8822cs-bt";
+
+		enable-gpios = <&pio 131 GPIO_ACTIVE_HIGH>;
+	};
 };

@@ -139,7 +139,7 @@ static void h5_timed_event(struct timer_list *t)
 	struct sk_buff *skb;
 	unsigned long flags;
 
-	BT_DBG("%s", hu->hdev->name);
+	pr_info("%s", hu->hdev->name);
 
 	if (h5->state == H5_UNINITIALIZED)
 		h5_link_control(hu, sync_req, sizeof(sync_req));
@@ -178,7 +178,7 @@ static void h5_peer_reset(struct hci_uart *hu)
 {
 	struct h5 *h5 = hu->priv;
 
-	BT_ERR("Peer device has reset");
+	pr_err("%s Peer device has reset", __func__);
 
 	h5->state = H5_UNINITIALIZED;
 
@@ -200,7 +200,7 @@ static int h5_open(struct hci_uart *hu)
 	struct h5 *h5;
 	const unsigned char sync[] = { 0x01, 0x7e };
 
-	BT_DBG("hu %p", hu);
+	pr_info("%s hu %p", __func__, hu);
 
 	if (hu->serdev) {
 		h5 = serdev_device_get_drvdata(hu->serdev);
@@ -238,6 +238,8 @@ static int h5_open(struct hci_uart *hu)
 static int h5_close(struct hci_uart *hu)
 {
 	struct h5 *h5 = hu->priv;
+
+	pr_info("%s hu %p", __func__, hu);
 
 	del_timer_sync(&h5->timer);
 
@@ -708,6 +710,8 @@ static struct sk_buff *h5_dequeue(struct hci_uart *hu)
 	unsigned long flags;
 	struct sk_buff *skb, *nskb;
 
+	//pr_info("%s", __func__);
+
 	if (h5->sleep != H5_AWAKE) {
 		const unsigned char wakeup_req[] = { 0x05, 0xfa };
 
@@ -715,7 +719,7 @@ static struct sk_buff *h5_dequeue(struct hci_uart *hu)
 			return NULL;
 
 		h5->sleep = H5_WAKING_UP;
-		BT_DBG("Sending wakeup request");
+		pr_info("%s Sending wakeup request", __func__);
 
 		mod_timer(&h5->timer, jiffies + HZ / 100);
 		return h5_prepare_pkt(hu, HCI_3WIRE_LINK_PKT, wakeup_req, 2);
@@ -871,6 +875,8 @@ static int h5_btrtl_setup(struct h5 *h5)
 	bool flow_control;
 	int err;
 
+	pr_info("%s", __func__);
+
 	btrtl_dev = btrtl_initialize(h5->hu->hdev, h5->id);
 	if (IS_ERR(btrtl_dev))
 		return PTR_ERR(btrtl_dev);
@@ -909,6 +915,8 @@ out_free:
 
 static void h5_btrtl_open(struct h5 *h5)
 {
+	pr_info("%s", __func__);
+
 	/* Devices always start with these fixed parameters */
 	serdev_device_set_flow_control(h5->hu->serdev, false);
 	serdev_device_set_parity(h5->hu->serdev, SERDEV_PARITY_EVEN);

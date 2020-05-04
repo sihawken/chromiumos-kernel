@@ -271,13 +271,18 @@ int hci_uart_register_device(struct hci_uart *hu,
 	int err;
 	struct hci_dev *hdev;
 
+	pr_info("%s", __func__);
 	BT_DBG("");
 
 	serdev_device_set_client_ops(hu->serdev, &hci_serdev_client_ops);
 
 	err = serdev_device_open(hu->serdev);
-	if (err)
+	if (err) {
+		pr_info("%s err1", __func__);
 		return err;
+	}
+
+	pr_info("%s 2", __func__);
 
 	err = p->open(hu);
 	if (err)
@@ -285,6 +290,8 @@ int hci_uart_register_device(struct hci_uart *hu,
 
 	hu->proto = p;
 	set_bit(HCI_UART_PROTO_READY, &hu->flags);
+
+	pr_info("%s 3", __func__);
 
 	/* Initialize and register HCI device */
 	hdev = hci_alloc_dev();
@@ -310,6 +317,8 @@ int hci_uart_register_device(struct hci_uart *hu,
 	if (hu->proto->setup)
 		hdev->manufacturer = hu->proto->manufacturer;
 
+	pr_info("%s 4", __func__);
+
 	hdev->open  = hci_uart_open;
 	hdev->close = hci_uart_close;
 	hdev->flush = hci_uart_flush;
@@ -328,25 +337,33 @@ int hci_uart_register_device(struct hci_uart *hu,
 	else
 		hdev->dev_type = HCI_PRIMARY;
 
-	if (test_bit(HCI_UART_INIT_PENDING, &hu->hdev_flags))
+	pr_info("%s 4", __func__);
+
+	if (test_bit(HCI_UART_INIT_PENDING, &hu->hdev_flags)) {
+		pr_info("%s init pending", __func__);
 		return 0;
+	}
 
 	if (hci_register_dev(hdev) < 0) {
 		BT_ERR("Can't register HCI device");
 		err = -ENODEV;
 		goto err_register;
 	}
+	pr_info("%s done", __func__);
 
 	set_bit(HCI_UART_REGISTERED, &hu->flags);
 
 	return 0;
 
 err_register:
+	pr_info("%s err4", __func__);
 	hci_free_dev(hdev);
 err_alloc:
+	pr_info("%s err3", __func__);
 	clear_bit(HCI_UART_PROTO_READY, &hu->flags);
 	p->close(hu);
 err_open:
+	pr_info("%s err2", __func__);
 	serdev_device_close(hu->serdev);
 	return err;
 }

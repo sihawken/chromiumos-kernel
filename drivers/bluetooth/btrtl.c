@@ -168,6 +168,8 @@ static const struct id_table *btrtl_match_ic(u16 lmp_subver, u16 hci_rev,
 {
 	int i;
 
+	pr_info("%s %d %d %d %d\n", __func__, lmp_subver, hci_rev, hci_ver, hci_bus);
+
 	for (i = 0; i < ARRAY_SIZE(ic_id_table); i++) {
 		if ((ic_id_table[i].match_flags & IC_MATCH_FL_LMPSUBV) &&
 		    (ic_id_table[i].lmp_subver != lmp_subver))
@@ -553,6 +555,8 @@ struct btrtl_device_info *btrtl_initialize(struct hci_dev *hdev,
 	u16 hci_rev, lmp_subver;
 	u8 hci_ver;
 	int ret;
+
+	pr_info("%s", __func__);
 
 	btrtl_dev = kzalloc(sizeof(*btrtl_dev), GFP_KERNEL);
 	if (!btrtl_dev) {
