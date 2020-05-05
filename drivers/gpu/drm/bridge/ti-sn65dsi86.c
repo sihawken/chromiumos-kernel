@@ -181,6 +181,8 @@ static int __maybe_unused ti_sn_bridge_resume(struct device *dev)
 	struct ti_sn_bridge *pdata = dev_get_drvdata(dev);
 	int ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	ret = regulator_bulk_enable(SN_REGULATOR_SUPPLY_NUM, pdata->supplies);
 	if (ret) {
 		DRM_ERROR("failed to enable supplies %d\n", ret);
@@ -196,6 +198,8 @@ static int __maybe_unused ti_sn_bridge_suspend(struct device *dev)
 {
 	struct ti_sn_bridge *pdata = dev_get_drvdata(dev);
 	int ret;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	gpiod_set_value(pdata->enable_gpio, 0);
 
@@ -517,6 +521,8 @@ static int ti_sn_bridge_calc_min_dp_rate_idx(struct ti_sn_bridge *pdata)
 	dp_rate_mhz = DIV_ROUND_UP(bit_rate_khz * DP_CLK_FUDGE_NUM,
 				   1000 * pdata->dp_lanes * DP_CLK_FUDGE_DEN);
 
+	pr_info("DOUG: dp_rate_mhz min = %u\n", dp_rate_mhz);
+
 	for (i = 1; i < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut) - 1; i++)
 		if (ti_sn_bridge_dp_rate_lut[i] > dp_rate_mhz)
 			break;
@@ -586,6 +592,8 @@ static void ti_sn_bridge_read_valid_rates(struct ti_sn_bridge *pdata,
 			      ret);
 		dpcd_val = DP_LINK_BW_5_4;
 	}
+
+	pr_info("DOUG: max rate=%d\n", dpcd_val);
 
 	switch (dpcd_val) {
 	default:
@@ -713,6 +721,7 @@ static void ti_sn_bridge_enable(struct drm_bridge *bridge)
 
 	max_dp_lanes = ti_sn_get_max_lanes(pdata);
 	pdata->dp_lanes = min(pdata->dp_lanes, max_dp_lanes);
+	pr_info("DOUG: dp_lanes=%d\n", pdata->dp_lanes);
 
 	/* DSI_A lane config */
 	val = CHA_DSI_LANES(4 - pdata->dsi->lanes);
@@ -750,6 +759,7 @@ static void ti_sn_bridge_enable(struct drm_bridge *bridge)
 	for (dp_rate_idx = ti_sn_bridge_calc_min_dp_rate_idx(pdata);
 	     dp_rate_idx < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut);
 	     dp_rate_idx++) {
+		pr_info("DOUG: rate %d, is_valid=%d\n", dp_rate_idx, rate_valid[dp_rate_idx]);
 		if (!rate_valid[dp_rate_idx])
 			continue;
 
@@ -916,6 +926,8 @@ static int ti_sn_bridge_gpio_get_direction(struct gpio_chip *chip,
 {
 	struct ti_sn_bridge *pdata = gpiochip_get_data(chip);
 
+	pr_info("DOUG: %s %d, offset=%d\n", __func__, __LINE__, offset);
+
 	/*
 	 * We already have to keep track of the direction because we use
 	 * that to figure out whether we've powered the device.  We can
@@ -932,6 +944,8 @@ static int ti_sn_bridge_gpio_get(struct gpio_chip *chip, unsigned int offset)
 	unsigned int val;
 	int ret;
 
+	pr_info("DOUG: %s %d, offset=%d\n", __func__, __LINE__, offset);
+
 	/*
 	 * When the pin is an input we don't forcibly keep the bridge
 	 * powered--we just power it on to read the pin.  NOTE: part of
@@ -947,6 +961,7 @@ static int ti_sn_bridge_gpio_get(struct gpio_chip *chip, unsigned int offset)
 	if (ret)
 		return ret;
 
+	pr_info("DOUG: %s %d, offset=%d, val=%#010x\n", __func__, __LINE__, offset, val);
 	return !!(val & BIT(SN_GPIO_INPUT_SHIFT + offset));
 }
 
@@ -956,6 +971,7 @@ static void ti_sn_bridge_gpio_set(struct gpio_chip *chip, unsigned int offset,
 	struct ti_sn_bridge *pdata = gpiochip_get_data(chip);
 	int ret;
 
+	pr_info("DOUG: %s %d, offset=%d\n", __func__, __LINE__, offset);
 	if (!test_bit(offset, pdata->gchip_output)) {
 		dev_err(pdata->dev, "Ignoring GPIO set while input\n");
 		return;
@@ -974,6 +990,7 @@ static int ti_sn_bridge_gpio_direction_input(struct gpio_chip *chip,
 	int shift = offset * 2;
 	int ret;
 
+	pr_info("DOUG: %s %d, offset=%d\n", __func__, __LINE__, offset);
 	if (!test_and_clear_bit(offset, pdata->gchip_output))
 		return 0;
 
@@ -1002,6 +1019,7 @@ static int ti_sn_bridge_gpio_direction_output(struct gpio_chip *chip,
 	int shift = offset * 2;
 	int ret;
 
+	pr_info("DOUG: %s %d, offset=%d\n", __func__, __LINE__, offset);
 	if (test_and_set_bit(offset, pdata->gchip_output))
 		return 0;
 
@@ -1024,6 +1042,7 @@ static int ti_sn_bridge_gpio_direction_output(struct gpio_chip *chip,
 
 static void ti_sn_bridge_gpio_free(struct gpio_chip *chip, unsigned int offset)
 {
+	pr_info("DOUG: %s %d, offset=%d\n", __func__, __LINE__, offset);
 	/* We won't keep pm_runtime if we're input, so switch there on free */
 	ti_sn_bridge_gpio_direction_input(chip, offset);
 }

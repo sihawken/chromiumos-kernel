@@ -302,6 +302,7 @@ static int panel_simple_prepare(struct drm_panel *panel)
 	unsigned int delay;
 	int err;
 	int hpd_asserted;
+	ktime_t start, end;
 
 	if (p->prepared)
 		return 0;
@@ -327,6 +328,7 @@ static int panel_simple_prepare(struct drm_panel *panel)
 				return err;
 		}
 
+		start = ktime_get();
 		err = readx_poll_timeout(gpiod_get_value_cansleep, p->hpd_gpio,
 					 hpd_asserted, hpd_asserted,
 					 1000, 2000000);
@@ -338,6 +340,8 @@ static int panel_simple_prepare(struct drm_panel *panel)
 				"error waiting for hpd GPIO: %d\n", err);
 			return err;
 		}
+		end = ktime_get();
+		pr_info("DOUG: HPD asserted after %d ms\n", ktime_to_ms(ktime_sub(end, start)));
 	}
 
 	p->prepared = true;
