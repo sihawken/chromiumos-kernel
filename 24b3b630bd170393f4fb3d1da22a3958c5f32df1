@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "04f95d53_a9bf628e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-05T00:31:29Z",
+      "side": 1,
+      "message": "minor nit: unnecessary parentheses?",
+      "range": {
+        "startLine": 385,
+        "startChar": 21,
+        "endLine": 385,
+        "endChar": 22
+      },
+      "revId": "24b3b630bd170393f4fb3d1da22a3958c5f32df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baae0513_d3b86341",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-05T00:31:29Z",
+      "side": 1,
+      "message": "Initialize this to 0 so that 0 is returned in the \"no-ports-connected\" case?",
+      "range": {
+        "startLine": 614,
+        "startChar": 1,
+        "endLine": 614,
+        "endChar": 9
+      },
+      "revId": "24b3b630bd170393f4fb3d1da22a3958c5f32df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b44235d_1d2da7d6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 6
@@ -19,6 +65,23 @@
         "endLine": 622,
         "endChar": 41
       },
+      "revId": "24b3b630bd170393f4fb3d1da22a3958c5f32df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db478f0_6f11ad3e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-05T00:31:29Z",
+      "side": 1,
+      "message": "Will this execute when info-\u003enum_ports \u003d\u003d 0 ? If so, is it not possible for cros_ec_tcss_initial_detect() to just return whatever stack value |ret| is initialized to in its body?",
       "revId": "24b3b630bd170393f4fb3d1da22a3958c5f32df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
