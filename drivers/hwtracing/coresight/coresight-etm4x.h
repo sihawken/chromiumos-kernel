@@ -442,6 +442,10 @@ struct etmv4_drvdata {
 	bool				nooverflow;
 	bool				atbtrig;
 	bool				lpoverride;
+	u32				strobe_window;
+	u32				strobe_period;
+	u32				strobe_window_last;
+	u32				strobe_period_last;
 	struct etmv4_config		config;
 	struct etmv4_save_state		*save_state;
 	bool				state_needs_restore;

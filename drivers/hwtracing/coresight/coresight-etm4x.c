@@ -54,6 +54,7 @@ static struct etmv4_drvdata *etmdrvdata[NR_CPUS];
 static void etm4_set_default_config(struct etmv4_config *config);
 static int etm4_set_event_filters(struct etmv4_drvdata *drvdata,
 				  struct perf_event *event);
+static int etm4_set_strobing(struct etmv4_drvdata *drvdata);
 
 static enum cpuhp_state hp_online;
 
@@ -346,6 +347,10 @@ static int etm4_parse_event_config(struct etmv4_drvdata *drvdata,
 	if (ret)
 		goto out;
 
+	ret = etm4_set_strobing(drvdata);
+	if (ret)
+		goto out;
+
 	/* Go from generic option to ETMv4 specifics */
 	if (attr->config & BIT(ETM_OPT_CYCACC)) {
 		config->cfg |= BIT(4);
@@ -489,6 +494,11 @@ static void etm4_disable_hw(void *info)
 	isb();
 	writel_relaxed(control, drvdata->base + TRCPRGCTLR);
 
+	if (drvdata->strobe_period != 0 &&
+	    drvdata->strobe_window != 0) {
+		drvdata->strobe_window_last = readl_relaxed(drvdata->base + TRCCNTVRn(0));
+		drvdata->strobe_period_last = readl_relaxed(drvdata->base + TRCCNTVRn(1));
+	}
 	coresight_disclaim_device_unlocked(drvdata->base);
 
 	CS_LOCK(drvdata->base);
@@ -1037,6 +1047,46 @@ out:
 	return ret;
 }
 
+static int etm4_set_strobing(struct etmv4_drvdata *drvdata)
+{
+	int ret = 0;
+	struct etmv4_config *config = &drvdata->config;
+
+	if (drvdata->strobe_period != 0 &&
+	    drvdata->strobe_window != 0) {
+		/* Resource selector 2 is on when counter 0 is at zero */
+		config->res_ctrl[2] = 0x20001;
+
+		/* Resource selector 3 is on when counter 1 is at zero */
+		config->res_ctrl[3] = 0x20002;
+
+		/* This means resource selector pair 1 is on when both counters
+		   0 and 1 are at zero */
+
+		/* Counter 0 counts cycles for one window */
+		config->cntrldvr[0] = drvdata->strobe_window - 1;
+		config->cntr_val[0] = drvdata->strobe_window_last;
+		/* reloads on zero, always count, never reload from other events */
+		config->cntr_ctrl[0] = 0x10001;
+
+		/* Counter 1 counts windows in one period */
+		config->cntrldvr[1] = drvdata->strobe_period - 1;
+		config->cntr_val[1] = drvdata->strobe_period_last;
+		/* config->cntr_val[1] = drvdata->strobe_period - 1; */
+		/* reloads when both counters are at zero, count when counter 0 is zero */
+		config->cntr_ctrl[1] = 0x8102;
+
+		/* Move state to 1 on counter 1 */
+		config->seq_ctrl[0] = 0x0081;
+		config->seq_ctrl[1] = 0x0000;
+
+		/* activate ViewInst while counter 1 is zero (lasts one window) */
+		config->vinst_ctrl |= 3;
+	}
+
+	return ret;
+}
+
 void etm4_config_trace_mode(struct etmv4_config *config)
 {
 	u32 addr_acc, mode;
@@ -1461,6 +1511,10 @@ static int etm4_probe(struct amba_device *adev, const struct amba_id *id)
 
 	etm4_init_trace_id(drvdata);
 	etm4_set_default(&drvdata->config);
+	drvdata->strobe_period = 0;
+	drvdata->strobe_period_last = 0;
+	drvdata->strobe_window = 0;
+	drvdata->strobe_window_last = 0;
 
 	pdata = coresight_get_platform_data(dev);
 	if (IS_ERR(pdata)) {
