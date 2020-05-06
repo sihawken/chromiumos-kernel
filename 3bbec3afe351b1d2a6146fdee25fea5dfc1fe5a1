@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e27698e7_bb5344ef",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-06T07:07:20Z",
+      "side": 1,
+      "message": "These are super unusual cases, so we should print these values out here, in addition to returning EINVAL.",
+      "range": {
+        "startLine": 114,
+        "startChar": 39,
+        "endLine": 114,
+        "endChar": 54
+      },
+      "revId": "3bbec3afe351b1d2a6146fdee25fea5dfc1fe5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b624919b_a668d7f4",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-06T07:07:20Z",
+      "side": 1,
+      "message": "I feel like this block of code and L389-L396 are doing the same thing, and so can be factored out. For example:\n\n void cros_ec_set_conn_mode(struct tcss_mux *mux, struct cros_ec_tcss_data *port, bool safe)\n{\n\tif (safe)\n\t\ttcss_info-\u003econn_mode \u003d PMC_IPC_SAFE_MODE;\n\telse if (mux-\u003edp || mux-\u003etbt || mux-\u003eusb4)\n\t\tport-\u003econn_mode \u003d PMC_IPC_ALT_MODE;\n\telse if (mux-\u003eusb)\n\t\tport-\u003econn_mode \u003d PMC_IPC_USB_MODE;\n\telse\n\t\tport-\u003econn_mode \u003d PMC_IPC_DISCONNECT_MODE;\n}\n\nThen, just call the following here:\n\n cros_ec_set_conn_mode(mux_info, port_data, !!(mux_resp.flags \u0026 USB_PD_MUX_SAFE_MODE));\n\nand call the following on L389:\n\n cros_ec_set_conn_mode(mux_info, tcss_info, activity_type \u003d\u003d IOM_PORT_STATUS_ACTIVITY_TYPE_SAFE_MODE)",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 49
+      },
+      "revId": "3bbec3afe351b1d2a6146fdee25fea5dfc1fe5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7952fa88_6148f9aa",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-05-06T07:07:20Z",
+      "side": 1,
+      "message": "minor nit: can just do this while declaring the variable on L354",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 33
+      },
+      "revId": "3bbec3afe351b1d2a6146fdee25fea5dfc1fe5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
