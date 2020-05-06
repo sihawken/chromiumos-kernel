@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a91083e_5ce7dc3d",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-05-06T14:26:03Z",
+      "side": 1,
+      "message": "As we discussed, this window is too short.  We need to understand why the 0x12/0x400 parameters did not seem to work as those would be ideal.",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "eca42d3e403eb57c169f76f6f8aca2faefe53ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
