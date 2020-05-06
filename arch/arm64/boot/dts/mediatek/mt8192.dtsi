@@ -1160,7 +1160,7 @@
 				 <&infracfg CLK_INFRA_SSUSB_XHCI>,
 				 <&infracfg CLK_INFRA_SSUSB_XHCI>;
 			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck";
-			mediatek,syscon-wakeup = <&pericfg 0x420 2>;
+			mediatek,syscon-wakeup = <&pericfg 0x420 3>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;
