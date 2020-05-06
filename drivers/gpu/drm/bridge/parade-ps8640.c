@@ -9,6 +9,7 @@
 #include <linux/i2c.h>
 #include <linux/module.h>
 #include <linux/of_graph.h>
+#include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 
 #include <drm/drm_bridge.h>
@@ -58,8 +59,10 @@ enum ps8640_vdo_control {
 };
 
 struct ps8640 {
+	struct device *dev;
 	struct drm_bridge bridge;
 	struct drm_bridge *panel_bridge;
+	struct drm_panel *panel;
 	struct mipi_dsi_device *dsi;
 	struct i2c_client *page[MAX_DEVS];
 	struct regulator_bulk_data supplies[2];
@@ -91,21 +94,23 @@ static int ps8640_bridge_vdo_control(struct ps8640 *ps_bridge,
 static void ps8640_pre_enable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	int ret;
+
+	pm_runtime_get_sync(ps_bridge->dev);
+
+	ret = ps8640_bridge_vdo_control(ps_bridge, ENABLE);
+	if (ret) {
+		DRM_ERROR("failed to enable VDO: %d\n", ret);
+	}
+
+	return;
+}
+
+static void ps8640_edid_init(struct ps8640 *ps_bridge)
+{
 	struct i2c_client *client = ps_bridge->page[PAGE2_TOP_CNTL];
 	unsigned long timeout;
 	int ret, status;
-
-	ret = regulator_bulk_enable(ARRAY_SIZE(ps_bridge->supplies),
-				    ps_bridge->supplies);
-	if (ret < 0) {
-		DRM_ERROR("cannot enable regulators %d\n", ret);
-		return;
-	}
-
-	gpiod_set_value(ps_bridge->gpio_powerdown, 0);
-	gpiod_set_value(ps_bridge->gpio_reset, 1);
-	usleep_range(2000, 2500);
-	gpiod_set_value(ps_bridge->gpio_reset, 0);
 
 	/*
 	 * Wait for the ps8640 embedded MCU to be ready
@@ -119,7 +124,7 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		status = i2c_smbus_read_byte_data(client, PAGE2_GPIO_H);
 		if (status < 0) {
 			DRM_ERROR("failed read PAGE2_GPIO_H: %d\n", status);
-			goto err_regulators_disable;
+			return;
 		}
 		if ((status & PS_GPIO9) == PS_GPIO9)
 			break;
@@ -139,20 +144,19 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 	status = i2c_smbus_read_byte_data(client, PAGE2_MCS_EN);
 	if (status < 0) {
 		DRM_ERROR("failed read PAGE2_MCS_EN: %d\n", status);
-		goto err_regulators_disable;
+		return;
 	}
 
 	ret = i2c_smbus_write_byte_data(client, PAGE2_MCS_EN,
 					status & ~MCS_EN);
 	if (ret < 0) {
 		DRM_ERROR("failed write PAGE2_MCS_EN: %d\n", ret);
-		goto err_regulators_disable;
+		return;
 	}
 
 	ret = ps8640_bridge_vdo_control(ps_bridge, ENABLE);
 	if (ret) {
 		DRM_ERROR("failed to enable VDO: %d\n", ret);
-		goto err_regulators_disable;
 	}
 
 	/* Switch access edp panel's edid through i2c */
@@ -160,14 +164,8 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 					I2C_BYPASS_EN);
 	if (ret < 0) {
 		DRM_ERROR("failed write PAGE2_I2C_BYPASS: %d\n", ret);
-		goto err_regulators_disable;
+		return;
 	}
-
-	return;
-
-err_regulators_disable:
-	regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
-			       ps_bridge->supplies);
 }
 
 static void ps8640_post_disable(struct drm_bridge *bridge)
@@ -179,12 +177,8 @@ static void ps8640_post_disable(struct drm_bridge *bridge)
 	if (ret < 0)
 		DRM_ERROR("failed to disable VDO: %d\n", ret);
 
-	gpiod_set_value(ps_bridge->gpio_reset, 1);
-	gpiod_set_value(ps_bridge->gpio_powerdown, 1);
-	ret = regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
-				     ps_bridge->supplies);
-	if (ret < 0)
-		DRM_ERROR("cannot disable regulators %d\n", ret);
+	pm_runtime_mark_last_busy(ps_bridge->dev);
+	pm_runtime_put_autosuspend(ps_bridge->dev);
 }
 
 static int ps8640_bridge_attach(struct drm_bridge *bridge,
@@ -246,9 +240,17 @@ static struct edid *ps8640_bridge_get_edid(struct drm_bridge *bridge,
 					   struct drm_connector *connector)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	struct edid *edid;
 
-	return drm_get_edid(connector,
+	pm_runtime_get_sync(ps_bridge->dev);
+
+	edid = drm_get_edid(connector,
 			    ps_bridge->page[PAGE0_DP_CNTL]->adapter);
+
+	pm_runtime_mark_last_busy(ps_bridge->dev);
+	pm_runtime_put_autosuspend(ps_bridge->dev);
+
+	return edid;
 }
 
 static const struct drm_bridge_funcs ps8640_bridge_funcs = {
@@ -256,6 +258,48 @@ static const struct drm_bridge_funcs ps8640_bridge_funcs = {
 	.get_edid = ps8640_bridge_get_edid,
 	.post_disable = ps8640_post_disable,
 	.pre_enable = ps8640_pre_enable,
+};
+
+static int __maybe_unused ps8640_resume(struct device *dev)
+{
+	struct ps8640 *ps_bridge = dev_get_drvdata(dev);
+	int ret;
+
+	ret = regulator_bulk_enable(ARRAY_SIZE(ps_bridge->supplies),
+				    ps_bridge->supplies);
+	if (ret < 0) {
+		DRM_ERROR("cannot enable regulators %d\n", ret);
+		return ret;
+	}
+
+	gpiod_set_value(ps_bridge->gpio_powerdown, 0);
+	gpiod_set_value(ps_bridge->gpio_reset, 1);
+	usleep_range(2000, 2500);
+	gpiod_set_value(ps_bridge->gpio_reset, 0);
+
+	/* edid init requires panel prepare first */
+	drm_panel_prepare(ps_bridge->panel);
+	ps8640_edid_init(ps_bridge);
+
+	return 0;
+}
+
+static int __maybe_unused ps8640_suspend(struct device *dev)
+{
+	struct ps8640 *ps_bridge = dev_get_drvdata(dev);
+	int ret;
+
+	gpiod_set_value(ps_bridge->gpio_reset, 1);
+	gpiod_set_value(ps_bridge->gpio_powerdown, 1);
+	ret = regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
+				     ps_bridge->supplies);
+	if (ret < 0)
+		DRM_ERROR("cannot disable regulators %d\n", ret);
+	return ret;
+}
+
+static const struct dev_pm_ops ps8640_pm_ops = {
+	SET_RUNTIME_PM_OPS(ps8640_suspend, ps8640_resume, NULL)
 };
 
 static int ps8640_probe(struct i2c_client *client)
@@ -277,6 +321,7 @@ static int ps8640_probe(struct i2c_client *client)
 		return ret;
 	if (!panel)
 		return -ENODEV;
+	ps_bridge->panel = panel;
 
 	ps_bridge->panel_bridge = devm_drm_panel_bridge_add(dev, panel);
 	if (IS_ERR(ps_bridge->panel_bridge))
@@ -308,6 +353,7 @@ static int ps8640_probe(struct i2c_client *client)
 	ps_bridge->bridge.type = DRM_MODE_CONNECTOR_eDP;
 
 	ps_bridge->page[PAGE0_DP_CNTL] = client;
+	ps_bridge->dev = &client->dev;
 
 	for (i = 1; i < ARRAY_SIZE(ps_bridge->page); i++) {
 		ps_bridge->page[i] = devm_i2c_new_dummy_device(&client->dev,
@@ -320,6 +366,10 @@ static int ps8640_probe(struct i2c_client *client)
 		}
 	}
 
+	pm_runtime_set_autosuspend_delay(ps_bridge->dev, 500);
+	pm_runtime_use_autosuspend(ps_bridge->dev);
+	pm_runtime_enable(ps_bridge->dev);
+
 	i2c_set_clientdata(client, ps_bridge);
 
 	drm_bridge_add(&ps_bridge->bridge);
@@ -330,6 +380,8 @@ static int ps8640_probe(struct i2c_client *client)
 static int ps8640_remove(struct i2c_client *client)
 {
 	struct ps8640 *ps_bridge = i2c_get_clientdata(client);
+
+	pm_runtime_disable(ps_bridge->dev);
 
 	drm_bridge_remove(&ps_bridge->bridge);
 
@@ -348,6 +400,7 @@ static struct i2c_driver ps8640_driver = {
 	.driver = {
 		.name = "ps8640",
 		.of_match_table = ps8640_match,
+		.pm = &ps8640_pm_ops,
 	},
 };
 module_i2c_driver(ps8640_driver);
