@@ -22,6 +22,30 @@
       "revId": "eca42d3e403eb57c169f76f6f8aca2faefe53ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e128cc27_0e8d599a",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-05-06T17:03:06Z",
+      "side": 1,
+      "message": "On b/154578882, the different values were tested and 0x12/0x190 had no power impact at all. For M83, I think we will want to use the values with lowest power impact that still work with HID devices and figure out better values for M84. (Btw, this patch will be cherry-picked to M83)\n\nSee https://b.corp.google.com/issues/154578882#comment49",
+      "parentUuid": "6a91083e_5ce7dc3d",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "eca42d3e403eb57c169f76f6f8aca2faefe53ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
