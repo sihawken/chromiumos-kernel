@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6310b1de_81b2b4db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-05-07T02:07:09Z",
+      "side": 1,
+      "message": "If you re-upstream, perhaps combine the following with the previous paragraph:\n\n\"mtk_mdp_comp_clock_on/off() now uses this pointer for both pm_runtime operations, as well as printing error messages, and thus we have dropped their explicit dev argument, which used to be used to pass in the master mdp device.\"",
+      "parentUuid": "b94f4ad2_9f59daf2",
+      "revId": "c07a866ac365f3fa17cc5b3ad541568b0d2b48d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53eea99c_6c9dbcd1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
