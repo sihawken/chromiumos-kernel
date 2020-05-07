@@ -1736,6 +1736,7 @@ static int amdgpu_device_fw_loading(struct amdgpu_device *adev)
 					return r;
 				}
 			} else {
+				printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 				r = adev->ip_blocks[i].version->funcs->hw_init(adev);
 				if (r) {
 					DRM_ERROR("hw_init of IP block <%s> failed %d\n",
@@ -1827,18 +1828,22 @@ static int amdgpu_device_ip_init(struct amdgpu_device *adev)
 	if (r)
 		goto init_failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	r = amdgpu_device_ip_hw_init_phase1(adev);
 	if (r)
 		goto init_failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	r = amdgpu_device_fw_loading(adev);
 	if (r)
 		goto init_failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	r = amdgpu_device_ip_hw_init_phase2(adev);
 	if (r)
 		goto init_failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	if (adev->gmc.xgmi.num_physical_nodes > 1)
 		amdgpu_xgmi_add_device(adev);
 	amdgpu_amdkfd_device_init(adev);
