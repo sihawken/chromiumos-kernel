@@ -1435,17 +1435,21 @@ static int psp_load_fw(struct amdgpu_device *adev)
 	int ret;
 	struct psp_context *psp = &adev->psp;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	if (amdgpu_sriov_vf(adev) && adev->in_gpu_reset) {
 		psp_ring_stop(psp, PSP_RING_TYPE__KM); /* should not destroy ring, only stop */
 		goto skip_memalloc;
 	}
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	psp->cmd = kzalloc(sizeof(struct psp_gfx_cmd_resp), GFP_KERNEL);
 	if (!psp->cmd)
 		return -ENOMEM;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	/* this fw pri bo is not used under SRIOV */
 	if (!amdgpu_sriov_vf(psp->adev)) {
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 		ret = amdgpu_bo_create_kernel(adev, PSP_1_MEG, PSP_1_MEG,
 					      AMDGPU_GEM_DOMAIN_GTT,
 					      &psp->fw_pri_bo,
@@ -1455,6 +1459,7 @@ static int psp_load_fw(struct amdgpu_device *adev)
 			goto failed;
 	}
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = amdgpu_bo_create_kernel(adev, PSP_FENCE_BUFFER_SIZE, PAGE_SIZE,
 					AMDGPU_GEM_DOMAIN_VRAM,
 					&psp->fence_buf_bo,
@@ -1463,6 +1468,7 @@ static int psp_load_fw(struct amdgpu_device *adev)
 	if (ret)
 		goto failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = amdgpu_bo_create_kernel(adev, PSP_CMD_BUFFER_SIZE, PAGE_SIZE,
 				      AMDGPU_GEM_DOMAIN_VRAM,
 				      &psp->cmd_buf_bo, &psp->cmd_buf_mc_addr,
@@ -1470,23 +1476,29 @@ static int psp_load_fw(struct amdgpu_device *adev)
 	if (ret)
 		goto failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	memset(psp->fence_buf, 0, PSP_FENCE_BUFFER_SIZE);
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = psp_ring_init(psp, PSP_RING_TYPE__KM);
 	if (ret) {
 		DRM_ERROR("PSP ring init failed!\n");
 		goto failed;
 	}
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 skip_memalloc:
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = psp_hw_start(psp);
 	if (ret)
 		goto failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = psp_np_fw_load(psp);
 	if (ret)
 		goto failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	return 0;
 
 failed:
@@ -1495,6 +1507,7 @@ failed:
 	 * ring destroy, cmd/fence/fw buffers destory,
 	 * psp->cmd destory) are delayed to psp_hw_fini
 	 */
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	return ret;
 }
 
@@ -1508,20 +1521,24 @@ static int psp_hw_init(void *handle)
 	 * This sequence is just used on hw_init only once, no need on
 	 * resume.
 	 */
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = amdgpu_ucode_init_bo(adev);
 	if (ret)
 		goto failed;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = psp_load_fw(adev);
 	if (ret) {
-		DRM_ERROR("PSP firmware loading failed\n");
+		DRM_ERROR("PSP firmware loading failed %d\n",ret);
 		goto failed;
 	}
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	mutex_unlock(&adev->firmware.mutex);
 	return 0;
 
 failed:
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	adev->firmware.load_type = AMDGPU_FW_LOAD_DIRECT;
 	mutex_unlock(&adev->firmware.mutex);
 	return -EINVAL;
