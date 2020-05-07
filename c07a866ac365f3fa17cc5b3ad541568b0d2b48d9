@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b94f4ad2_9f59daf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2020-05-07T01:11:49Z",
+      "side": 1,
+      "message": "This run on sentence doesnt make any sense to me, but then again I don\u0027t know the code. But then again I think it would still only make sense to someone who already knew what it meant. \n\nDo I even need to care here that some argument has been removed?",
+      "revId": "c07a866ac365f3fa17cc5b3ad541568b0d2b48d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
