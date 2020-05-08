@@ -22,6 +22,30 @@
       "revId": "6d991803ae06a13461afda50e10cebacfae8d684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a30555_33b2651a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1411797
+      },
+      "writtenOn": "2020-05-08T19:45:42Z",
+      "side": 1,
+      "message": "Sure, I will raise a new one with same change ID and will abandon this one.",
+      "parentUuid": "a93c5edb_7419b723",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "6d991803ae06a13461afda50e10cebacfae8d684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
