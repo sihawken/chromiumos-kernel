@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a93c5edb_7419b723",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-05-08T19:14:42Z",
+      "side": 1,
+      "message": "Not too important in this case, but it can be nice to use the same Change-Id when making the \"same\" change on different branches. So if you borrowed from this CL:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2190166\n\nYou\u0027d use Ia301b1c091b445cd372c29e2d65b7d98fae4d5cf.\n\nWhen you do that, Gerrit can associate those in the UI. See, for instance, all the \"cherry picks\" listing on this CL:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2189010\n\nOr see crosland, which can tell us exactly what OS version it landed for various kernels (and release branches):\n\nhttps://crosland.corp.google.com/cl?q\u003dchromium:2189010\n\nNB: If you do reupload this CL with a new Change-Id, it will create a new Gerrit CL. That\u0027s OK too, but just make sure to abandon one of them (so we only have 1 active CL for 5.4).",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "6d991803ae06a13461afda50e10cebacfae8d684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
