@@ -164,6 +164,10 @@ static void cros_typec_register_port_altmodes(struct cros_typec_data *typec,
 	/* All PD capable CrOS devices are assumed to support DP altmode. */
 	port->p_altmode[CROS_EC_ALTMODE_DP].svid = USB_TYPEC_DP_SID;
 	port->p_altmode[CROS_EC_ALTMODE_DP].mode = USB_TYPEC_DP_MODE;
+
+	port->state.alt = NULL;
+	port->state.mode = TYPEC_STATE_USB;
+	port->state.data = NULL;
 }
 
 static int cros_typec_init_ports(struct cros_typec_data *typec)
@@ -435,6 +439,8 @@ int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 	if (!port->partner)
 		return 0;
 
+	printk("%s():PRASH, Port: %d  Mux info: %#x\n", __func__, port_num, resp->flags);
+
 	if (resp->flags & USB_PD_MUX_POLARITY_INVERTED)
 		orientation = TYPEC_ORIENTATION_REVERSE;
 	else
@@ -444,16 +450,15 @@ int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 	if (ret)
 		return ret;
 
-	port->state.alt = NULL;
-	port->state.mode = TYPEC_STATE_USB;
-
 	if (resp->flags & USB_PD_MUX_DP_ENABLED)
 		ret = cros_typec_enable_dp(typec, port_num, pd_ctrl);
 	else if (resp->flags & USB_PD_MUX_SAFE_MODE)
 		ret = cros_typec_usb_safe_state(port);
-	else if (resp->flags & USB_PD_MUX_USB_ENABLED)
+	else if (resp->flags & USB_PD_MUX_USB_ENABLED) {
 		ret = typec_mux_set(port->mux, &port->state);
-	else {
+		port->state.alt = NULL;
+		port->state.mode = TYPEC_STATE_USB;
+	} else {
 		dev_info(typec->dev, "Unsupported mode requested.\n");
 		ret = -ENOTSUPP;
 	}
