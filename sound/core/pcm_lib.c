@@ -20,6 +20,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/slab.h>
 #include <linux/time.h>
 #include <linux/math64.h>
@@ -155,6 +156,8 @@ EXPORT_SYMBOL(snd_pcm_debug_name);
 #define XRUN_DEBUG_BASIC	(1<<0)
 #define XRUN_DEBUG_STACK	(1<<1)	/* dump also stack */
 #define XRUN_DEBUG_JIFFIESCHECK	(1<<2)	/* do jiffies check */
+#define XRUN_DEBUG_HWPTR_INT	(1<<3)	/* print hw_ptr updated in interrupt */
+#define XRUN_DEBUG_HWPTR_USR	(1<<4)	/* print hw_ptr updated in sys call */
 
 #ifdef CONFIG_SND_PCM_XRUN_DEBUG
 
@@ -281,7 +284,7 @@ static int snd_pcm_update_hw_ptr0(struct snd_pcm_substream *substream,
 				  unsigned int in_interrupt)
 {
 	struct snd_pcm_runtime *runtime = substream->runtime;
-	snd_pcm_uframes_t pos;
+	snd_pcm_uframes_t pos, pos_raw;
 	snd_pcm_uframes_t old_hw_ptr, new_hw_ptr, hw_base;
 	snd_pcm_sframes_t hdelta, delta;
 	unsigned long jdelta;
@@ -298,7 +301,7 @@ static int snd_pcm_update_hw_ptr0(struct snd_pcm_substream *substream,
 	 * The values are stored at the end of this routine after
 	 * corrections for hw_ptr position
 	 */
-	pos = substream->ops->pointer(substream);
+	pos_raw = pos = substream->ops->pointer(substream);
 	curr_jiffies = jiffies;
 	if (runtime->tstamp_mode == SNDRV_PCM_TSTAMP_ENABLE) {
 		if ((substream->ops->get_time_info) &&
@@ -455,6 +458,13 @@ static int snd_pcm_update_hw_ptr0(struct snd_pcm_substream *substream,
 	}
 
  no_delta_check:
+	if ((xrun_debug(substream, XRUN_DEBUG_HWPTR_INT) && in_interrupt) ||
+		(xrun_debug(substream, XRUN_DEBUG_HWPTR_USR) && !in_interrupt))
+		dev_dbg(&substream->pstr->dev,"[%c] pos %u hw_ptr %u appl_ptr %u avail %u\n",
+			(in_interrupt) ? 'Q' : 'P',
+			pos_raw, new_hw_ptr, runtime->control->appl_ptr,
+			substream->stream == SNDRV_PCM_STREAM_PLAYBACK ? new_hw_ptr + runtime->buffer_size - runtime->control->appl_ptr : new_hw_ptr - runtime->control->appl_ptr);
+
 	if (runtime->status->hw_ptr == new_hw_ptr) {
 		runtime->hw_ptr_jiffies = curr_jiffies;
 		update_audio_tstamp(substream, &curr_tstamp, &audio_tstamp);
