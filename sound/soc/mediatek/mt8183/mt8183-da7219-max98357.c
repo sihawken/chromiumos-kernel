@@ -6,11 +6,18 @@
 // Copyright (c) 2018 MediaTek Inc.
 // Author: Shunli Wang <shunli.wang@mediatek.com>
 
+#include <linux/input.h>
 #include <linux/module.h>
+#include <linux/pinctrl/consumer.h>
+#include <sound/jack.h>
+#include <sound/hdmi-codec.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+<<<<<<< HEAD   (f4e440 CHROMIUM: arm64: dts: mt8183-kukui-damu: set cpu_thermal sus)
 #include <sound/jack.h>
 #include <linux/pinctrl/consumer.h>
+=======
+>>>>>>> CHANGE (399045 BACKPORT: FROMGIT: ASoC: mediatek: mt8183-da7219: set headse)
 
 #include "mt8183-afe-common.h"
 #include "../../codecs/da7219-aad.h"
@@ -367,9 +374,22 @@ mt8183_da7219_max98357_headset_init(struct snd_soc_component *component)
 	if (ret)
 		return ret;
 
+<<<<<<< HEAD   (f4e440 CHROMIUM: arm64: dts: mt8183-kukui-damu: set cpu_thermal sus)
 	da7219_aad_jack_det(component, &headset_jack);
+=======
+	snd_jack_set_key(
+		priv->headset_jack.jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
+	snd_jack_set_key(
+		priv->headset_jack.jack, SND_JACK_BTN_1, KEY_VOLUMEUP);
+	snd_jack_set_key(
+		priv->headset_jack.jack, SND_JACK_BTN_2, KEY_VOLUMEDOWN);
+	snd_jack_set_key(
+		priv->headset_jack.jack, SND_JACK_BTN_3, KEY_VOICECOMMAND);
 
-	return ret;
+	da7219_aad_jack_det(component, &priv->headset_jack);
+>>>>>>> CHANGE (399045 BACKPORT: FROMGIT: ASoC: mediatek: mt8183-da7219: set headse)
+
+	return 0;
 }
 
 static int mt8183_da7219_max98357_dev_probe(struct platform_device *pdev)
