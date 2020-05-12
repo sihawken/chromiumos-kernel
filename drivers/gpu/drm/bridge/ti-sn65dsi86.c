@@ -159,20 +159,212 @@ struct ti_sn_bridge {
 #endif
 };
 
-static const struct regmap_range ti_sn_bridge_volatile_ranges[] = {
-	{ .range_min = 0, .range_max = 0xFF },
-};
+static bool ti_sn_bridge_writeable_reg(struct device *dev, unsigned int reg)
+{
+	switch(reg) {
+	/* Soft Reset - Write-only */
+	case 0x9:
+	/* Misc Clock Bits - Read/write, volatile */
+	case 0xa:
+	/* DP_PLL_EN - Read/write, cacheable */
+	case 0xd:
+	/* DSI Registers Config Only - Read/write, cacheable */
+	case 0x10 ... 0x11:
+	/* DSI Registers Config or HW updated - Read/write, volatile */
+	case 0x12 ... 0x13:
+	/* Video Registers - Read/write, cacheable */
+	case 0x20 ... 0x25:
+	case 0x2c ... 0x2d:
+	case 0x30 ... 0x31:
+	case 0x34:
+	case 0x36:
+	case 0x38:
+	case 0x3a:
+	case 0x3c ... 0x3e:
 
-static const struct regmap_access_table ti_sn_bridge_volatile_table = {
-	.yes_ranges = ti_sn_bridge_volatile_ranges,
-	.n_yes_ranges = ARRAY_SIZE(ti_sn_bridge_volatile_ranges),
-};
+	/* DisplayPort Specific Registers - Read/write, volatile */
+	case 0x56 ... 0x58:
+	case 0x5a:
+	case 0x5c:
+
+	/* DisplayPort Specific Registers - Read/write, cachable */
+	case 0x59:
+	case 0x5b:
+
+	/* GPIO Input/Output - Read/write, volatile */
+	case 0x5e:
+
+	/* GPIO Control - Read/write, cachable */
+	case 0x5f:
+
+	/* Native and I2C-Over-Aux Registers - Read/write, cacheable */
+	case 0x60 ... 0x76:
+
+	/* Native and I2C-Over-Aux Registers - Read/write, volatile */
+	case 0x77 ... 0x78:
+
+	/* Link Training Registers - Read/write, cacheable */
+	case 0x89 ... 0x92:
+	case 0x97 ... 0x99:
+
+	/* Link Training Registers - Read/write, volatile */
+	case 0x93 ... 0x96:
+
+	/* PWM Registers - Read/write, cacheable */
+	case 0xa0 ... 0xa5:
+
+	/* DP Link Training LUT - Read/write, cacheable */
+	case 0xb0 ... 0xc3:
+
+	/* PSR Registers - Read/write, cacheable */
+	case 0xc8:
+
+	/* IRQ Enable Registers - Read/write, cacheable */
+	case 0xe0 ... 0xe9:
+
+	/* IRQ Status Registers - Read/write, volatile */
+	case 0xf0 ... 0xf8:
+
+	/* Page Select Register - Read/write, cacheable */
+	case 0xff:
+
+	/* Page 7, ASSR Override - Read/write, cacheable */
+	case 0x716:
+		return true;
+	}
+
+	return false;
+}
+
+static bool ti_sn_bridge_readable_reg(struct device *dev, unsigned int reg)
+{
+	switch(reg) {
+	/* ID Registers - Read-only, cachable */
+	case 0x00 ... 0x08:
+
+	/* Misc Clock Bits - Read/write, volatile */
+	case 0xa:
+
+	/* DP_PLL_EN - Read/write, cachable */
+	case 0xd:
+
+	/* DSI Registers Config Only - Read/write, cacheable */
+	case 0x10 ... 0x11:
+
+	/* DSI Registers Config or HW updated - Read/write, volatile */
+	case 0x12 ... 0x13:
+
+	/* Video Registers - Read/write, cacheable */
+	case 0x20 ... 0x25:
+	case 0x2c ... 0x2d:
+	case 0x30 ... 0x31:
+	case 0x34:
+	case 0x36:
+	case 0x38:
+	case 0x3a:
+	case 0x3c ... 0x3e:
+
+	/* DisplayPort Specific Registers - Read-only, volatile */
+	case 0x40 ... 0x55:
+
+	/* DisplayPort Specific Registers - Read/write, volatile */
+	case 0x56 ... 0x58:
+	case 0x5a:
+	case 0x5c:
+
+	/* DisplayPort Specific Registers - Read/write, cachable */
+	case 0x59:
+	case 0x5b:
+
+	/* GPIO Input/Output - Read/write, volatile */
+	case 0x5e:
+
+	/* GPIO Control - Read/write, cachable */
+	case 0x5f:
+
+	/* Native and I2C-Over-Aux Registers - Read/write, cacheable */
+	case 0x60 ... 0x76:
+
+	/* Native and I2C-Over-Aux Registers - Read/write, volatile */
+	case 0x77 ... 0x78:
+
+	/* Native and I2C-Over-Aux Registers - Read-only, volatile */
+	case 0x79 ... 0x88:
+
+	/* Link Training Registers - Read/write, cacheable */
+	case 0x89 ... 0x92:
+	case 0x97 ... 0x99:
+
+	/* Link Training Registers - Read/write, volatile */
+	case 0x93 ... 0x96:
+
+	/* PWM Registers - Read/write, cachable */
+	case 0xa0 ... 0xa5:
+
+	/* DP Link Training LUT - Read/write, cacheable */
+	case 0xb0 ... 0xc3:
+
+	/* PSR Registers - Read/write, cacheable */
+	case 0xc8:
+
+	/* IRQ Enable Registers - Read/write, cacheable */
+	case 0xe0 ... 0xe9:
+
+	/* IRQ Status Registers - Read/write, volatile */
+	case 0xf0 ... 0xf8:
+
+	/* Page Select Register - Read/write, cacheable */
+	case 0xff:
+
+	/* Page 7, ASSR Override - Read/write, cacheable */
+	case 0x716:
+		return true;
+	}
+
+	return false;
+}
+static bool ti_sn_bridge_volatile_reg(struct device *dev, unsigned int reg)
+{
+	switch(reg) {
+	/* Misc Clock Bits - Read/write, volatile */
+	case 0xa:
+
+	/* DSI Registers Config or HW updated - Read/write, volatile */
+	case 0x12 ... 0x13:
+
+	/* DisplayPort Specific Registers - Read-only, volatile */
+	case 0x40 ... 0x55:
+
+	/* DisplayPort Specific Registers - Read/write, volatile */
+	case 0x56 ... 0x58:
+	case 0x5a:
+	case 0x5c:
+
+	/* GPIO Input/Output - Read/write, volatile */
+	case 0x5e:
+
+	/* Native and I2C-Over-Aux Registers - Read/write, volatile */
+	case 0x77 ... 0x78:
+
+	/* Native and I2C-Over-Aux Registers - Read-only, volatile */
+	case 0x79 ... 0x88:
+
+	/* Link Training Registers - Read/write, volatile */
+	case 0x93 ... 0x96:
+
+	/* IRQ Status Registers - Read/write, volatile */
+	case 0xf0 ... 0xf8:
+		return true;
+	}
+
+	return false;
+}
 
 static const struct regmap_config ti_sn_bridge_regmap_config = {
 	.reg_bits = 8,
 	.val_bits = 8,
 	.volatile_table = &ti_sn_bridge_volatile_table,
-	.cache_type = REGCACHE_NONE,
+	.cache_type = REGCACHE_RBTREE,
 };
 
 static void ti_sn_bridge_write_u16(struct ti_sn_bridge *pdata,
