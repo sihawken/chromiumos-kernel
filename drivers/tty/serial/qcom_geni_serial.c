@@ -1255,6 +1255,8 @@ static void qcom_geni_serial_pm(struct uart_port *uport,
 		geni_se_resources_on(&port->se);
 	} else if (new_state == UART_PM_STATE_OFF &&
 			old_state == UART_PM_STATE_ON) {
+		/* Drop the performance state vote */
+                dev_pm_opp_set_rate(uport->dev, 0);
 		geni_se_resources_off(&port->se);
 		geni_icc_disable(&port->se);
 	}
