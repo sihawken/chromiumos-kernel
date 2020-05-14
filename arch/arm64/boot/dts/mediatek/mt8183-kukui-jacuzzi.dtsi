@@ -91,6 +91,10 @@
 	};
 };
 
+&cpu_thermal {
+	sustainable-power = <4500>; /* milliwatts */
+};
+
 &dsi0 {
 	status = "okay";
 	/delete-node/panel@0;
