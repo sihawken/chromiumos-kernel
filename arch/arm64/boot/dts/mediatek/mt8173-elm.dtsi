@@ -16,6 +16,9 @@
 
 	backlight: backlight {
 		compatible = "pwm-backlight";
+		brightness-levels = <0 4095>;
+		num-interpolated-steps = <4095>;
+		default-brightness-level = <2303>;
 		pwms = <&pwm0 0 1000000>;
 		power-supply = <&bl_fixed_reg>;
 		enable-gpios = <&pio 95 GPIO_ACTIVE_HIGH>;
