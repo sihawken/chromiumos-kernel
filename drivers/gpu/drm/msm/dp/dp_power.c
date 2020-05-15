@@ -93,28 +93,6 @@ static int dp_power_regulator_init(struct dp_power_private *power)
 	return 0;
 }
 
-static int dp_power_pinctrl_set(struct dp_power_private *power, bool active)
-{
-	int rc = -EFAULT;
-	struct pinctrl_state *pin_state;
-	struct dp_parser *parser = power->parser;
-
-	if (!parser->combo_phy_en)
-		return 0;
-
-	pin_state = active ? parser->pinctrl.state_active
-				: parser->pinctrl.state_suspend;
-
-	rc = pinctrl_select_state(parser->pinctrl.pin, pin_state);
-	if (rc) {
-		DRM_ERROR("can not set %s pins\n",
-			active ? "dp_active" : "dp_sleep");
-		return rc;
-	}
-
-	return 0;
-}
-
 static int dp_power_clk_init(struct dp_power_private *power)
 {
 	int rc = 0;
@@ -476,12 +454,6 @@ int dp_power_init(struct dp_power *dp_power, bool flip)
 		goto exit;
 	}
 
-	rc = dp_power_pinctrl_set(power, true);
-	if (rc) {
-		DRM_ERROR("failed to set pinctrl state, %d\n", rc);
-		goto err_pinctrl;
-	}
-
 	rc = dp_power_config_gpios(power, flip);
 	if (rc) {
 		DRM_ERROR("failed to enable gpios, %d\n", rc);
@@ -499,8 +471,6 @@ int dp_power_init(struct dp_power *dp_power, bool flip)
 err_clk:
 	dp_power_disable_gpios(power);
 err_gpio:
-	dp_power_pinctrl_set(power, false);
-err_pinctrl:
 	dp_power_regulator_disable(power);
 exit:
 	pm_runtime_put_sync(&power->pdev->dev);
@@ -515,7 +485,6 @@ int dp_power_deinit(struct dp_power *dp_power)
 
 	dp_power_clk_enable(dp_power, DP_CORE_PM, false);
 	dp_power_disable_gpios(power);
-	dp_power_pinctrl_set(power, false);
 	dp_power_regulator_disable(power);
 	pm_runtime_put_sync(&power->pdev->dev);
 	return 0;

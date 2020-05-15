@@ -190,7 +190,6 @@ struct dp_parser {
 	int aux_en_gpio;
 	int aux_sel_gpio;
 	int usbplug_cc_gpio;
-	int hpd_gpio;
 	bool combo_phy_en;
 	struct dp_io io;
 	struct dp_display_data disp_data;

@@ -934,9 +934,6 @@ void msm_dp_irq_postinstall(struct msm_dp *dp_display)
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
-	if (!dp->parser->hpd_gpio)
-		return;
-
 	INIT_DELAYED_WORK(&dp->config_hpd_work, dp_display_config_hpd_work);
 	queue_delayed_work(system_wq, &dp->config_hpd_work, HZ * 10);
 }
