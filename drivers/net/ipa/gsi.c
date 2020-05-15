@@ -1404,7 +1404,6 @@ static int gsi_channel_poll(struct napi_struct *napi, int budget)
 	channel = container_of(napi, struct gsi_channel, napi);
 	while (count < budget) {
 		struct gsi_trans *trans;
-
 		count++;
 		trans = gsi_channel_poll_one(channel);
 		if (!trans)
