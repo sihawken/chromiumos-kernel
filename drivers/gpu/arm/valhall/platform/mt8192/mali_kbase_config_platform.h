@@ -16,6 +16,7 @@ struct mfg_base {
 	struct clk *clk_main_parent;
 	struct clk *clk_sub_parent;
 	struct clk *subsys_mfg_cg;
+	void __iomem *g_mfg_base;
 	bool is_powered;
 	bool reg_is_powered;
 };
