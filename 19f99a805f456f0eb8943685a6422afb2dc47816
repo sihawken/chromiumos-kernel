@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7f094ed_a4117e58",
+        "filename": "drivers/net/wireless/iwl7000/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-05-20T18:26:07Z",
+      "side": -1,
+      "message": "they\u0027re dropping this, which they should not be",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "19f99a805f456f0eb8943685a6422afb2dc47816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
