@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa413a8d_1daaaf81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-05-21T00:24:00Z",
+      "side": 1,
+      "message": "Can you mention that you\u0027re also recreating what https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2094203 did?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "fd4f17ed63af047f888a338f734b53e2b016d7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
