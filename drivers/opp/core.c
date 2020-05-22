@@ -840,6 +840,40 @@ static int _set_required_opps(struct device *dev,
 }
 
 /**
+ * dev_pm_opp_clear_bw() - clears bandwidth levels on all icc paths
+ * @dev:	device for which we do this operation
+ *
+ * This clears bandwidth votes on all icc paths associated with a device.
+ *
+ * Return: 0 on success or a negative error value.
+ */
+int dev_pm_opp_clear_bw(struct device *dev)
+{
+	struct opp_table *opp_table;
+	int ret = -EINVAL;
+	int i;
+
+	opp_table = _find_opp_table(dev);
+	if (IS_ERR(opp_table)) {
+		dev_err(dev, "%s: device opp table doesn't exist\n", __func__);
+		return PTR_ERR(opp_table);
+	}
+
+	if (opp_table->paths) {
+		for (i = 0; i < opp_table->path_count; i++) {
+			ret = icc_set_bw(opp_table->paths[i], 0, 0);
+			if (ret)
+				dev_err(dev, "Failed to clear bandwidth[%d]: %d\n",
+					i, ret);
+		}
+	}
+
+	dev_pm_opp_put_opp_table(opp_table);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(dev_pm_opp_clear_bw);
+
+/**
  * dev_pm_opp_set_bw() - sets bandwidth levels corresponding to an available opp
  * @dev:	device for which we do this operation
  * @opp:	opp based on which the bandwidth levels are to be configured
