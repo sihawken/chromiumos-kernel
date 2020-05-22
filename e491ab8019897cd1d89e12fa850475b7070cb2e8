@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7eb3b866_39ad516b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-05-22T21:55:49Z",
+      "side": 1,
+      "message": "157296071",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "e491ab8019897cd1d89e12fa850475b7070cb2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "831840b9_fea7de98",
         "filename": "sound/soc/intel/boards/kbl_rt5663_rt5514_max98927.c",
         "patchSetId": 5
