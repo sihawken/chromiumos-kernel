@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "add562fb_d6634b5b",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-22T08:55:38Z",
+      "side": 1,
+      "message": "This looks a bit odd. Can we call into some (optional) platform code instead of hard-coding things here?",
+      "revId": "f721f64b13fc15817a28b4b3d7c45c7b00591ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
