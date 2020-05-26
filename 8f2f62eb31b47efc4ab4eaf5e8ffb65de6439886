@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72340907_b7f61811",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-05-26T10:04:24Z",
+      "side": 1,
+      "message": "We probably want to remove these, it\u0027s really, really noisy when UI is up and the GPU keeps turning on and off.",
+      "revId": "8f2f62eb31b47efc4ab4eaf5e8ffb65de6439886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
