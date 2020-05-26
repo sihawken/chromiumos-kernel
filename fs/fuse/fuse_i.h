@@ -482,6 +482,7 @@ struct fuse_fs_context {
 	bool no_control:1;
 	bool no_force_umount:1;
 	bool no_mount_options:1;
+	bool init_security:1;
 	unsigned int max_read;
 	unsigned int blksize;
 	const char *subtype;
@@ -718,6 +719,9 @@ struct fuse_conn {
 
 	/* Do not show mount options */
 	unsigned int no_mount_options:1;
+
+	/* Initialize security xattrs when creating a new inode */
+	unsigned int init_security : 1;
 
 	/** The number of requests waiting for completion */
 	atomic_t num_waiting;
