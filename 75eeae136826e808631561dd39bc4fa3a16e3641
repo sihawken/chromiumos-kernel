@@ -22,6 +22,30 @@
       "revId": "75eeae136826e808631561dd39bc4fa3a16e3641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d72562_dfe88e39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2020-05-26T19:04:56Z",
+      "side": 1,
+      "message": "That makes sense.",
+      "parentUuid": "af9ba45b_d1c19e32",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 77
+      },
+      "revId": "75eeae136826e808631561dd39bc4fa3a16e3641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
