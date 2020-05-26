@@ -9,6 +9,7 @@
 #include <linux/acpi.h>
 #include <linux/errno.h>
 #include <linux/idr.h>
+#include <linux/irq.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of.h>
