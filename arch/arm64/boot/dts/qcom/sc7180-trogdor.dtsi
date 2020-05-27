@@ -681,6 +681,10 @@ hp_i2c: &i2c9 {
 	status = "disabled";
 };
 
+&qfprom_efuse {
+	vcc-supply = <&pp1800_l11a>;
+};
+
 &qupv3_id_0 {
 	status = "okay";
 };
