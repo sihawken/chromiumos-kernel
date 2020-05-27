@@ -442,7 +442,6 @@
 
 &wifi {
 	status = "okay";
-	qcom,msa-fixed-perm;
 	wifi-firmware {
 		iommus = <&apps_smmu 0xc2 0x1>;
 	};
