@@ -45,6 +45,30 @@
       "revId": "b1ac13a14204d96938ab4dc9054ce60137c76b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3930c281_7f23146a",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-05-28T16:08:53Z",
+      "side": 1,
+      "message": "cros_ec_spi driver uses HID PRP0001 and of-compatible string to match the FP device to the driver: https://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.4/drivers/platform/chrome/cros_ec_spi.c;l\u003d815?q\u003df:kernel%20f:v5.4%20f:cros_ec_spi.c\n\nI think we should do the same here. Saves us from also assigning another HID and keeps support for FP consistent.",
+      "parentUuid": "ca082fd5_9f451502",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 17
+      },
+      "revId": "b1ac13a14204d96938ab4dc9054ce60137c76b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
