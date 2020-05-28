@@ -16,6 +16,24 @@
       "revId": "a449b43bc0d5d43179a24944739717f71071cc82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c99cc84a_da0845f2",
+        "filename": "net/core/sysctl_net_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2020-05-28T00:50:36Z",
+      "side": 1,
+      "message": "Changed back to ansi style per comment.",
+      "parentUuid": "1db1c5f1_3bc5c9f7",
+      "revId": "a449b43bc0d5d43179a24944739717f71071cc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
