@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2c35566_b2c91849",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-05-28T09:09:45Z",
+      "side": 1,
+      "message": "This should be changed to 0 so battery can be probed.\nCurrently:\n[    5.519962] sbs-battery 6-000b: sbs_probe: Failed to get device status",
+      "range": {
+        "startLine": 435,
+        "startChar": 3,
+        "endLine": 435,
+        "endChar": 27
+      },
+      "revId": "6d76443dbc725c2ac81f8944e6749eca9e846da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
