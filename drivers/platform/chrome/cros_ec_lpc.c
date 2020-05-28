@@ -339,6 +339,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	struct acpi_device *adev;
 	acpi_status status;
 	struct cros_ec_device *ec_dev;
+	const char *product;
 	u8 buf[2];
 	int irq, ret;
 
@@ -428,6 +429,10 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	}
 
 	/* Revert this after we introduce Type C connector class driver. */
+	product = dmi_get_system_info(DMI_PRODUCT_NAME);
+	if (!product || strcmp(product, "Volteer"))
+		return 0;
+
 	pdev_extcon = platform_device_register_data(dev, "extcon-tcss-cros-ec",
 						    PLATFORM_DEVID_NONE, NULL,
 						    0);
