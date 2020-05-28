@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcd44ca6_904ed9b3",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-05-28T01:55:57Z",
+      "side": 1,
+      "message": "For the test: drop this.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "95b04f6b8834c7528d5e4379d487a6b3eaacb4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c3e9c6_1312f640",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-05-28T01:55:57Z",
+      "side": 1,
+      "message": "drop this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 6
+      },
+      "revId": "95b04f6b8834c7528d5e4379d487a6b3eaacb4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb530d2_0274ba2b",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-05-28T01:55:57Z",
+      "side": 1,
+      "message": "change to cros_ec_uart_of_match i.e. drop of_match_ptr()",
+      "range": {
+        "startLine": 64,
+        "startChar": 20,
+        "endLine": 64,
+        "endChar": 55
+      },
+      "revId": "95b04f6b8834c7528d5e4379d487a6b3eaacb4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
