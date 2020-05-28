@@ -932,6 +932,9 @@ void msm_dp_irq_postinstall(struct msm_dp *dp_display)
 {
 	struct dp_display_private *dp;
 
+	if(!dp_display)
+		return;
+
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
 	INIT_DELAYED_WORK(&dp->config_hpd_work, dp_display_config_hpd_work);
