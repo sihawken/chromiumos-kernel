@@ -505,6 +505,32 @@ err:
 	return -EIO;
 }
 
+static int cros_ec_tcss_dual_role_data_swap(struct cros_ec_tcss_info *info,
+				      struct cros_ec_tcss_data *curr_data,
+				      u8 port)
+{
+	struct cros_ec_tcss_data *prev_data;
+	int ret;
+
+	prev_data = &info->tcss[port];
+	/* Set HPD level = 0 before doing disconnect followed by USB mode */
+	if (prev_data->conn_mode == PMC_IPC_ALT_MODE &&
+		curr_data->mux_info.hpd_lvl != prev_data->mux_info.hpd_lvl) {
+		ret = cros_ec_tcss_req(info, PMC_IPC_HPD_REQ_RES,
+				       port, &curr_data->mux_info);
+		if (ret < 0)
+			return ret;
+	}
+	ret = cros_ec_tcss_req(info, PMC_IPC_DIS_REQ_RES, port,
+			       &curr_data->mux_info);
+	if (ret < 0)
+		return ret;
+
+	prev_data->conn_mode = PMC_IPC_DISCONNECT_MODE;
+
+	return ret;
+}
+
 static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info, u8 port)
 {
 	struct cros_ec_tcss_data *tcss_info;
@@ -519,6 +545,13 @@ static int cros_ec_tcss_detect_cable(struct cros_ec_tcss_info *info, u8 port)
 	ret = cros_ec_tcss_get_current_state(info, &port_data, port);
 	if (ret < 0)
 		return ret;
+
+	 /* Call data role swap function if the facing port is different */
+	if (tcss_info->mux_info.ufp != port_data.mux_info.ufp) {
+		ret = cros_ec_tcss_dual_role_data_swap(info, &port_data, port);
+		if (ret < 0)
+			return ret;
+	}
 
 	next_seq = cros_ec_tcss_get_next_state_req(&port_data, tcss_info);
 	if (!next_seq)
