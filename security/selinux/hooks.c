@@ -3147,9 +3147,10 @@ static int selinux_inode_setxattr(struct dentry *dentry, const char *name,
 	struct superblock_security_struct *sbsec;
 	struct common_audit_data ad;
 	u32 newsid, sid = current_sid();
+	const bool is_sehash = strcmp(name, XATTR_NAME_SEHASH) == 0;
 	int rc = 0;
 
-	if (strcmp(name, XATTR_NAME_SELINUX)) {
+	if (strcmp(name, XATTR_NAME_SELINUX) && !is_sehash) {
 		rc = cap_inode_setxattr(dentry, name, value, size, flags);
 		if (rc)
 			return rc;
@@ -3165,6 +3166,10 @@ static int selinux_inode_setxattr(struct dentry *dentry, const char *name,
 
 	if (!inode_owner_or_capable(inode))
 		return -EPERM;
+
+	/* No more checks needed for security.sehash. */
+	if (is_sehash)
+		return 0;
 
 	ad.type = LSM_AUDIT_DATA_DENTRY;
 	ad.u.dentry = dentry;
