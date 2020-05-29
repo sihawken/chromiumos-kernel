@@ -283,14 +283,7 @@ struct devfreq_simple_ondemand_data {
  * This structure stores the required cpu_state of a cpu.
  * This is auto-populated by the governor.
  */
-struct devfreq_cpu_state {
-	unsigned int freq;
-	unsigned int min_freq;
-	unsigned int max_freq;
-	unsigned int first_cpu;
-	struct device *dev;
-	struct opp_table *opp_table;
-};
+struct devfreq_cpu_state;
 
 enum devfreq_parent_dev_type {
 	DEVFREQ_PARENT_DEV,
@@ -308,9 +301,9 @@ enum devfreq_parent_dev_type {
  *			using governors except for passive governor.
  *			If the devfreq device has the specific method to decide
  *			the next frequency, should use this callback.
- * @parent_type		parent type of the device
- * @this:		the devfreq instance of own device.
- * @nb:			the notifier block for DEVFREQ_TRANSITION_NOTIFIER list
+ * @parent_type:	parent type of the device
+ * @this:	the devfreq instance of own device.
+ * @nb:		the notifier block for DEVFREQ_TRANSITION_NOTIFIER list
  * @cpu_state:		the state min/max/current frequency of all online cpu's
  *
  * The devfreq_passive_data have to set the devfreq instance of parent

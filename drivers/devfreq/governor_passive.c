@@ -19,61 +19,74 @@
 #include <linux/slab.h>
 #include "governor.h"
 
-static unsigned int xlate_cpufreq_to_devfreq(struct devfreq_passive_data *data,
+struct devfreq_cpu_state {
+	unsigned int curr_freq;
+	unsigned int min_freq;
+	unsigned int max_freq;
+	unsigned int first_cpu;
+	struct device *cpu_dev;
+	struct opp_table *opp_table;
+};
+
+static unsigned long xlate_cpufreq_to_devfreq(struct devfreq_passive_data *data,
 					     unsigned int cpu)
 {
-	unsigned int cpu_min, cpu_max, dev_min, dev_max, cpu_percent, max_state;
+	unsigned int cpu_min_freq, cpu_max_freq, cpu_curr_freq_khz, cpu_percent;
+	unsigned long dev_min_freq, dev_max_freq, dev_max_state;
+
 	struct devfreq_cpu_state *cpu_state = data->cpu_state[cpu];
 	struct devfreq *devfreq = (struct devfreq *)data->this;
-	unsigned long *freq_table = devfreq->profile->freq_table;
-	struct dev_pm_opp *opp = NULL, *cpu_opp = NULL;
-	unsigned long cpu_freq, freq;
+	unsigned long *dev_freq_table = devfreq->profile->freq_table;
+	struct dev_pm_opp *opp = NULL, *p_opp = NULL;
+	unsigned long cpu_curr_freq, freq;
 
 	if (!cpu_state || cpu_state->first_cpu != cpu ||
 	    !cpu_state->opp_table || !devfreq->opp_table)
 		return 0;
 
-	cpu_freq = cpu_state->freq * 1000;
-	cpu_opp = devfreq_recommended_opp(cpu_state->dev, &cpu_freq, 0);
-	if (IS_ERR(cpu_opp))
+	cpu_curr_freq = cpu_state->curr_freq * 1000;
+	p_opp = devfreq_recommended_opp(cpu_state->cpu_dev, &cpu_curr_freq, 0);
+	if (IS_ERR(p_opp))
 		return 0;
 
 	opp = dev_pm_opp_xlate_required_opp(cpu_state->opp_table,
-				   devfreq->opp_table, cpu_opp);
-	dev_pm_opp_put(cpu_opp);
+					    devfreq->opp_table, p_opp);
+	dev_pm_opp_put(p_opp);
 
 	if (!IS_ERR(opp)) {
 		freq = dev_pm_opp_get_freq(opp);
 		dev_pm_opp_put(opp);
-	} else {
-		/* Use Interpolation if required opps is not available */
-		cpu_min = cpu_state->min_freq;
-		cpu_max = cpu_state->max_freq;
-		cpu_freq = cpu_state->freq;
-
-		if (freq_table) {
-			/* Get minimum frequency according to sorting order */
-			max_state = freq_table[devfreq->profile->max_state - 1];
-			if (freq_table[0] < max_state) {
-				dev_min = freq_table[0];
-				dev_max = max_state;
-			} else {
-				dev_min = max_state;
-				dev_max = freq_table[0];
-			}
-		} else {
-			if (devfreq->user_max_freq_req.data.freq.qos->max_freq.target_value
-			    <= devfreq->user_min_freq_req.data.freq.qos->min_freq.target_value)
-				return 0;
-			dev_min =
-			devfreq->user_min_freq_req.data.freq.qos->min_freq.target_value;
-			dev_max =
-			devfreq->user_max_freq_req.data.freq.qos->max_freq.target_value;
-		}
-		cpu_percent = ((cpu_freq - cpu_min) * 100) / cpu_max - cpu_min;
-		freq = dev_min + mult_frac(dev_max - dev_min, cpu_percent, 100);
+		goto out;
 	}
 
+	/* Use Interpolation if required opps is not available */
+	cpu_min_freq = cpu_state->min_freq;
+	cpu_max_freq = cpu_state->max_freq;
+	cpu_curr_freq_khz = cpu_state->curr_freq;
+
+	if (dev_freq_table) {
+		/* Get minimum frequency according to sorting order */
+		dev_max_state = dev_freq_table[devfreq->profile->max_state - 1];
+		if (dev_freq_table[0] < dev_max_state) {
+			dev_min_freq = dev_freq_table[0];
+			dev_max_freq = dev_max_state;
+		} else {
+			dev_min_freq = dev_max_state;
+			dev_max_freq = dev_freq_table[0];
+		}
+	} else {
+		if (dev_pm_qos_read_value(devfreq->dev.parent, DEV_PM_QOS_MAX_FREQUENCY)
+		    <= dev_pm_qos_read_value(devfreq->dev.parent, DEV_PM_QOS_MIN_FREQUENCY))
+			return 0;
+		dev_min_freq = dev_pm_qos_read_value(devfreq->dev.parent,
+					     DEV_PM_QOS_MIN_FREQUENCY);
+		dev_max_freq = dev_pm_qos_read_value(devfreq->dev.parent,
+					     DEV_PM_QOS_MAX_FREQUENCY);
+	}
+	cpu_percent = ((cpu_curr_freq_khz - cpu_min_freq) * 100) / cpu_max_freq - cpu_min_freq;
+	freq = dev_min_freq + mult_frac(dev_max_freq - dev_min_freq, cpu_percent, 100);
+
+out:
 	return freq;
 }
 
@@ -82,7 +95,8 @@ static int get_target_freq_with_cpufreq(struct devfreq *devfreq,
 {
 	struct devfreq_passive_data *p_data =
 				(struct devfreq_passive_data *)devfreq->data;
-	unsigned int cpu, target_freq = 0;
+	unsigned int cpu;
+	unsigned long target_freq = 0;
 
 	for_each_online_cpu(cpu)
 		target_freq = max(target_freq,
@@ -265,27 +279,27 @@ static int cpufreq_passive_notifier_call(struct notifier_block *nb,
 			container_of(nb, struct devfreq_passive_data, nb);
 	struct devfreq *devfreq = (struct devfreq *)data->this;
 	struct devfreq_cpu_state *cpu_state;
-	struct cpufreq_freqs *freq = ptr;
-	unsigned int current_freq;
+	struct cpufreq_freqs *cpu_freq = ptr;
+	unsigned int curr_freq;
 	int ret;
 
-	if (event != CPUFREQ_POSTCHANGE || !freq ||
-	    !data->cpu_state[freq->policy->cpu])
+	if (event != CPUFREQ_POSTCHANGE || !cpu_freq ||
+	    !data->cpu_state[cpu_freq->policy->cpu])
 		return 0;
 
-	cpu_state = data->cpu_state[freq->policy->cpu];
-	if (cpu_state->freq == freq->new)
+	cpu_state = data->cpu_state[cpu_freq->policy->cpu];
+	if (cpu_state->curr_freq == cpu_freq->new)
 		return 0;
 
 	/* Backup current freq and pre-update cpu state freq*/
-	current_freq = cpu_state->freq;
-	cpu_state->freq = freq->new;
+	curr_freq = cpu_state->curr_freq;
+	cpu_state->curr_freq = cpu_freq->new;
 
 	mutex_lock(&devfreq->lock);
 	ret = update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
 	if (ret) {
-		cpu_state->freq = current_freq;
+		cpu_state->curr_freq = curr_freq;
 		dev_err(&devfreq->dev, "Couldn't update the frequency.\n");
 		return ret;
 	}
@@ -299,13 +313,14 @@ static int cpufreq_passive_register(struct devfreq_passive_data **p_data)
 	struct devfreq *devfreq = (struct devfreq *)data->this;
 	struct device *dev = devfreq->dev.parent;
 	struct opp_table *opp_table = NULL;
-	struct devfreq_cpu_state *state;
+	struct devfreq_cpu_state *cpu_state;
 	struct cpufreq_policy *policy;
 	struct device *cpu_dev;
 	unsigned int cpu;
 	int ret;
 
 	get_online_cpus();
+
 	data->nb.notifier_call = cpufreq_passive_notifier_call;
 	ret = cpufreq_register_notifier(&data->nb,
 					CPUFREQ_TRANSITION_NOTIFIER);
@@ -321,39 +336,48 @@ static int cpufreq_passive_register(struct devfreq_passive_data **p_data)
 			continue;
 
 		policy = cpufreq_cpu_get(cpu);
-		if (policy) {
-			state = kzalloc(sizeof(*state), GFP_KERNEL);
-			if (!state) {
-				ret = -ENOMEM;
-				goto out;
-			}
-
-			cpu_dev = get_cpu_device(cpu);
-			if (!cpu_dev) {
-				dev_err(dev, "Couldn't get cpu device.\n");
-				ret = -ENODEV;
-				goto out;
-			}
-
-			opp_table = dev_pm_opp_get_opp_table(cpu_dev);
-			if (IS_ERR(devfreq->opp_table)) {
-				ret = PTR_ERR(opp_table);
-				goto out;
-			}
-
-			state->dev = cpu_dev;
-			state->opp_table = opp_table;
-			state->first_cpu = cpumask_first(policy->related_cpus);
-			state->freq = policy->cur;
-			state->min_freq = policy->cpuinfo.min_freq;
-			state->max_freq = policy->cpuinfo.max_freq;
-			data->cpu_state[cpu] = state;
-			cpufreq_cpu_put(policy);
-		} else {
+		if (!policy) {
+			ret = -EINVAL;
+			goto out;
+		} else if (PTR_ERR(policy) == -EPROBE_DEFER) {
 			ret = -EPROBE_DEFER;
 			goto out;
+		} else if (IS_ERR(policy)) {
+			ret = PTR_ERR(policy);
+			dev_err(dev, "Couldn't get the cpufreq_poliy.\n");
+			goto out;
 		}
+
+		cpu_state = kzalloc(sizeof(*cpu_state), GFP_KERNEL);
+		if (!cpu_state) {
+			ret = -ENOMEM;
+			goto out;
+		}
+
+		cpu_dev = get_cpu_device(cpu);
+		if (!cpu_dev) {
+			dev_err(dev, "Couldn't get cpu device.\n");
+			ret = -ENODEV;
+			goto out;
+		}
+
+		opp_table = dev_pm_opp_get_opp_table(cpu_dev);
+		if (IS_ERR(devfreq->opp_table)) {
+			ret = PTR_ERR(opp_table);
+			goto out;
+		}
+
+		cpu_state->cpu_dev = cpu_dev;
+		cpu_state->opp_table = opp_table;
+		cpu_state->first_cpu = cpumask_first(policy->related_cpus);
+		cpu_state->curr_freq = policy->cur;
+		cpu_state->min_freq = policy->cpuinfo.min_freq;
+		cpu_state->max_freq = policy->cpuinfo.max_freq;
+		data->cpu_state[cpu] = cpu_state;
+
+		cpufreq_cpu_put(policy);
 	}
+
 out:
 	put_online_cpus();
 	if (ret)
@@ -392,13 +416,54 @@ static int cpufreq_passive_unregister(struct devfreq_passive_data **p_data)
 	return 0;
 }
 
+int register_parent_dev_notifier(struct devfreq_passive_data *p_data)
+{
+	struct notifier_block *nb = &p_data->nb;
+	int ret = 0;
+
+	switch (p_data->parent_type) {
+	case DEVFREQ_PARENT_DEV:
+		nb->notifier_call = devfreq_passive_notifier_call;
+		ret = devfreq_register_notifier((struct devfreq *)p_data->parent, nb,
+						DEVFREQ_TRANSITION_NOTIFIER);
+		break;
+	case CPUFREQ_PARENT_DEV:
+		ret = cpufreq_passive_register(&p_data);
+		break;
+	default:
+		ret = -EINVAL;
+		break;
+	}
+	return ret;
+}
+
+int unregister_parent_dev_notifier(struct devfreq_passive_data *p_data)
+{
+	int ret = 0;
+
+	switch (p_data->parent_type) {
+	case DEVFREQ_PARENT_DEV:
+		WARN_ON(devfreq_unregister_notifier((struct devfreq *)p_data->parent, 
+						    &p_data->nb,
+						    DEVFREQ_TRANSITION_NOTIFIER));
+		break;
+	case CPUFREQ_PARENT_DEV:
+		cpufreq_passive_unregister(&p_data);
+		break;
+	default:
+		ret = -EINVAL;
+		break;
+	}
+	return ret;
+}
+
+
 static int devfreq_passive_event_handler(struct devfreq *devfreq,
 				unsigned int event, void *data)
 {
 	struct devfreq_passive_data *p_data
 			= (struct devfreq_passive_data *)devfreq->data;
 	struct devfreq *parent = (struct devfreq *)p_data->parent;
-	struct notifier_block *nb = &p_data->nb;
 	int ret = 0;
 
 	if (p_data->parent_type == DEVFREQ_PARENT_DEV && !parent)
@@ -406,29 +471,14 @@ static int devfreq_passive_event_handler(struct devfreq *devfreq,
 
 	switch (event) {
 	case DEVFREQ_GOV_START:
-		if (!p_data->this)
-			p_data->this = devfreq;
-
-		if (p_data->parent_type == DEVFREQ_PARENT_DEV) {
-			nb->notifier_call = devfreq_passive_notifier_call;
-			ret = devfreq_register_notifier(parent, nb,
-						DEVFREQ_TRANSITION_NOTIFIER);
-		} else if (p_data->parent_type == CPUFREQ_PARENT_DEV) {
-			ret = cpufreq_passive_register(&p_data);
-		} else {
-			ret = -EINVAL;
-		}
+		ret = register_parent_dev_notifier(p_data);
 		break;
+
 	case DEVFREQ_GOV_STOP:
-		if (p_data->parent_type == DEVFREQ_PARENT_DEV)
-			WARN_ON(devfreq_unregister_notifier(parent, nb,
-						DEVFREQ_TRANSITION_NOTIFIER));
-		else if (p_data->parent_type == CPUFREQ_PARENT_DEV)
-			cpufreq_passive_unregister(&p_data);
-		else
-			ret = -EINVAL;
+		ret = unregister_parent_dev_notifier(p_data);
 		break;
 	default:
+		ret = -EINVAL;
 		break;
 	}
 
