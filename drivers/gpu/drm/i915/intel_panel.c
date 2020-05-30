@@ -1108,8 +1108,18 @@ static int intel_backlight_device_update_status(struct backlight_device *bd)
 	struct intel_connector *connector = bl_get_data(bd);
 	struct intel_panel *panel = &connector->panel;
 	struct drm_device *dev = connector->base.dev;
+	int value = bd->props.brightness;
 
 	drm_modeset_lock(&dev->mode_config.connection_mutex, NULL);
+
+	/*
+	 * If the updated value was changed while waiting for connection_mutex
+	 * (update_status is racing modeset and enable_backlight updates
+	 * brightness), restore the user's desired brightness.
+	 */
+	if (value != bd->props.brightness)
+		bd->props.brightness = value;
+
 	DRM_DEBUG_KMS("updating intel_backlight, brightness=%d/%d\n",
 		      bd->props.brightness, bd->props.max_brightness);
 	intel_panel_set_backlight(connector, bd->props.brightness,
