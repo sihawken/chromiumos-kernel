@@ -34,6 +34,24 @@
       "revId": "f721f64b13fc15817a28b4b3d7c45c7b00591ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03bec4b9_e6cae58e",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-06-01T08:19:39Z",
+      "side": 1,
+      "message": "It\u0027s OK. This is required to check if the MFG bus is in idle before power off.",
+      "parentUuid": "81c49351_be89a853",
+      "revId": "f721f64b13fc15817a28b4b3d7c45c7b00591ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
