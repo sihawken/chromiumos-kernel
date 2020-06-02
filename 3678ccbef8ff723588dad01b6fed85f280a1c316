@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc000827_2f3ba66b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-02T07:40:11Z",
+      "side": 1,
+      "message": "The main thing I\u0027m not sure which way is better now:\n\nShould these be written in device tree or should all information come from querying EC at probe time? For the second approach, then this node would only need the \"compatible\", \"regulator-name\" and \"index\" attributes (Even further, the regulator-name field can be queried from EC).\n\nAny idea are welcome.",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 30
+      },
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
