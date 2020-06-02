@@ -22,6 +22,81 @@
       "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1376cf_4546b011",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-02T23:49:48Z",
+      "side": 1,
+      "message": "Interesting.\n\nMaybe it\u0027s quite nice to have the min/max values here, as some kind of a safeguard (e.g. make sure we don\u0027t overvolt a component). But upstream may have some opinion on that, so we can see what they think (unless you have another example in device tree?)\n\nI\u0027m not sure how you\u0027d get rid of the index, though?\n\n\"regulator-name\" and \"states\" can come from the EC (and you can filter states according to min/max?)",
+      "parentUuid": "cc000827_2f3ba66b",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 30
+      },
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d5dd3f6_4cf71a61",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-02T23:49:48Z",
+      "side": 1,
+      "message": "o \u003c p ?",
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e288e56_51bb123e",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-02T23:49:48Z",
+      "side": 1,
+      "message": "enable/disable look quite similar, maybe create a helper function? (cros_ec_regulator_set_state or something?)",
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f11aa8d_f66de2af",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-02T23:49:48Z",
+      "side": 1,
+      "message": "I think the typical field to use for this kind of stuff is the \"reg\" field.\n\nOr maybe something like google,remote-regulator to match what we do with i2c tunneling...",
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
