@@ -718,7 +718,11 @@ static int qrtr_bcast_enqueue(struct qrtr_node *node, struct sk_buff *skb,
 	}
 	mutex_unlock(&qrtr_node_lock);
 
+<<<<<<< HEAD   (469ae2 UPSTREAM: drm/msm: fix unsigned comparison with less than ze)
 	qrtr_local_enqueue(node, skb, type, from, to);
+=======
+	qrtr_local_enqueue(NULL, skb);
+>>>>>>> BRANCH (c6db52 Linux 4.14.183)
 
 	return 0;
 }
