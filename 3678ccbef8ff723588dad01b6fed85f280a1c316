@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "338071b1_213569c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-03T06:09:26Z",
+      "side": 1,
+      "message": "Another simpler way to get rid of states is simply don\u0027t use the selector interface, and simply forward the regulator_set_voltage(min_uV, max_uV) to EC, and do all the handling on EC.\n\nI feel this way is better and would have a new patch set for this change.",
+      "parentUuid": "bb1376cf_4546b011",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 30
+      },
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d5dd3f6_4cf71a61",
         "filename": "drivers/regulator/cros-ec-regulator.c",
         "patchSetId": 8
