@@ -22,6 +22,30 @@
       "revId": "6d76443dbc725c2ac81f8944e6749eca9e846da0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb48788_6cfdde9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-06-03T05:51:27Z",
+      "side": 1,
+      "message": "Hi CK, can you fix this in next rebase? thanks",
+      "parentUuid": "d2c35566_b2c91849",
+      "range": {
+        "startLine": 435,
+        "startChar": 3,
+        "endLine": 435,
+        "endChar": 27
+      },
+      "revId": "6d76443dbc725c2ac81f8944e6749eca9e846da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
