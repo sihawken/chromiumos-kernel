@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "0eae4e6a_63d1b60b",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-03T05:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5dd3f6_4cf71a61",
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e288e56_51bb123e",
         "filename": "drivers/regulator/cros-ec-regulator.c",
         "patchSetId": 8
@@ -83,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "94ed8583_18de80e6",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-03T05:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e288e56_51bb123e",
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f11aa8d_f66de2af",
         "filename": "drivers/regulator/cros-ec-regulator.c",
         "patchSetId": 8
@@ -94,6 +130,24 @@
       "writtenOn": "2020-06-02T23:49:48Z",
       "side": 1,
       "message": "I think the typical field to use for this kind of stuff is the \"reg\" field.\n\nOr maybe something like google,remote-regulator to match what we do with i2c tunneling...",
+      "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc5ab2e_3e71a91a",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-03T05:39:34Z",
+      "side": 1,
+      "message": "Changed to google,remote-regulator.",
+      "parentUuid": "6f11aa8d_f66de2af",
       "revId": "3678ccbef8ff723588dad01b6fed85f280a1c316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
