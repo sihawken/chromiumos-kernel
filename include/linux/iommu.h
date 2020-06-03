@@ -87,6 +87,7 @@ struct iommu_domain_geometry {
 				 __IOMMU_DOMAIN_DMA_API |	\
 				 __IOMMU_DOMAIN_DMA_FQ)
 
+#define IOMMU_DOMAIN_NAME_LEN 32
 struct iommu_domain {
 	unsigned type;
 	const struct iommu_domain_ops *ops;
@@ -95,6 +96,7 @@ struct iommu_domain {
 	void *handler_token;
 	struct iommu_domain_geometry geometry;
 	struct iommu_dma_cookie *iova_cookie;
+	char name[IOMMU_DOMAIN_NAME_LEN];
 };
 
 static inline bool iommu_is_dma_domain(struct iommu_domain *domain)
