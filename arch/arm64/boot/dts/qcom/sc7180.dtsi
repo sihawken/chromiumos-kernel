@@ -691,11 +691,15 @@
 			opp-100000000 {
 				opp-hz = /bits/ 64 <100000000>;
 				required-opps = <&rpmhpd_opp_low_svs>;
+				opp-peak-kBps = <100000 100000>;
+				opp-avg-kBps = <100000 50000>;
 			};
 
 			opp-384000000 {
 				opp-hz = /bits/ 64 <384000000>;
 				required-opps = <&rpmhpd_opp_svs_l1>;
+				opp-peak-kBps = <600000 900000>;
+				opp-avg-kBps = <261438 300000>;
 			};
 		};
 
@@ -713,6 +717,11 @@
 			clocks = <&gcc GCC_SDCC1_APPS_CLK>,
 					<&gcc GCC_SDCC1_AHB_CLK>;
 			clock-names = "core", "iface";
+
+			interconnects = <&aggre1_noc MASTER_EMMC &mc_virt SLAVE_EBI1>,
+					<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_EMMC_CFG>;
+			interconnect-names = "sdhc-ddr","cpu-sdhc";
+
 			power-domains = <&rpmhpd SC7180_CX>;
 			operating-points-v2 = <&sdhc1_opp_table>;
 
@@ -2551,6 +2560,45 @@
 			#power-domain-cells = <1>;
 		};
 
+		sdhc2_opp_table: sdhc2-opp-table {
+			compatible = "operating-points-v2";
+
+			opp-400000 {
+				opp-hz = /bits/ 64 <400000>;
+				required-opps = <&rpmhpd_opp_low_svs>;
+				opp-peak-kBps =	<2000 20000>;
+				opp-avg-kBps = <1000 1600>;
+			};
+
+			opp-25000000 {
+				opp-hz = /bits/ 64 <25000000>;
+				required-opps = <&rpmhpd_opp_low_svs>;
+				opp-peak-kBps = <80000 60000>;
+				opp-avg-kBps = <40000 30000>;
+			};
+
+			opp-50000000 {
+				opp-hz = /bits/ 64 <50000000>;
+				required-opps = <&rpmhpd_opp_low_svs>;
+				opp-peak-kBps = <120000 80000>;
+				opp-avg-kBps = <60000 40000>;
+			};
+
+			opp-100000000 {
+				opp-hz = /bits/ 64 <100000000>;
+				required-opps = <&rpmhpd_opp_low_svs>;
+				opp-peak-kBps = <160000 100000>;
+				opp-avg-kBps = <80000 50000>;
+			};
+
+			opp-202000000 {
+				opp-hz = /bits/ 64 <202000000>;
+				required-opps = <&rpmhpd_opp_svs_l1>;
+				opp-peak-kBps = <200000	120000>;
+				opp-avg-kBps = <100000 60000>;
+			};
+		};
+
 		sdhc_2: sdhci@8804000 {
 			compatible = "qcom,sc7180-sdhci", "qcom,sdhci-msm-v5";
 			reg = <0 0x08804000 0 0x1000>;
@@ -2563,6 +2611,12 @@
 			clocks = <&gcc GCC_SDCC2_APPS_CLK>,
 					<&gcc GCC_SDCC2_AHB_CLK>;
 			clock-names = "core", "iface";
+
+			interconnects = <&aggre1_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1>,
+					<&gem_noc MASTER_APPSS_PROC &config_noc	SLAVE_SDCC_2>;
+			interconnect-names = "sdhc-ddr","cpu-sdhc";
+			power-domains = <&rpmhpd SC7180_CX>;
+			operating-points-v2 = <&sdhc2_opp_table>;
 
 			bus-width = <4>;
 
