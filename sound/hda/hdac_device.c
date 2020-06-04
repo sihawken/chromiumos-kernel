@@ -14,6 +14,8 @@
 #include <sound/pcm.h>
 #include "local.h"
 
+#define CODEC_READ_RETRY_MAX 3
+
 static void setup_fg_nodes(struct hdac_device *codec);
 static int get_codec_vendor_name(struct hdac_device *codec);
 
@@ -973,9 +975,21 @@ static unsigned int codec_read(struct hdac_device *hdac, hda_nid_t nid,
 {
 	unsigned int cmd = snd_hdac_make_cmd(hdac, nid, verb, parm);
 	unsigned int res;
+	int count;
 
-	if (snd_hdac_exec_verb(hdac, cmd, flags, &res))
+	/* Retry exec verb more times for HW compatibility */
+	for (count = 0; count < CODEC_READ_RETRY_MAX; count++) {
+		if (snd_hdac_exec_verb(hdac, cmd, flags, &res))
+			dev_dbg(&hdac->dev, "fail to exec verb, retry %d\n",
+				count);
+		else
+			break;
+	}
+
+	if (count == CODEC_READ_RETRY_MAX) {
+		dev_err(&hdac->dev, "fail to exec verb\n");
 		return -1;
+	}
 
 	return res;
 }
