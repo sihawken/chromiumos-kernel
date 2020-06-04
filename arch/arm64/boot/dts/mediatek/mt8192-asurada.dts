@@ -21,12 +21,11 @@
 
 	backlight_lcd0: backlight_lcd0 {
 		compatible = "pwm-backlight";
-		pwms = <&pwm0 0 26000>;
-		brightness-levels = <
-			0 64 128 192 256 320 384 448
-			512 576 640 704 768 832 896 960
-			1023>;
-		default-brightness-level = <9>;
+		pwms = <&pwm0 0 500000>;
+		enable-gpios = <&pio 152 0>;
+		brightness-levels = < 0 1023 >;
+		num-interpolated-steps = <1023>;
+		default-brightness-level = <576>;
 		status = "okay";
 	};
 
@@ -381,10 +380,7 @@
 
 	pwm0_pin_default: pwm0_pin_default {
 		pins_pwm {
-			//HACK: Always set backlight on
-			//pinmux = <PINMUX_GPIO40__FUNC_DISP_PWM>;
-			pinmux = <PINMUX_GPIO40__FUNC_GPIO40>;
-			output-high;
+			pinmux = <PINMUX_GPIO40__FUNC_DISP_PWM>;
 		};
 		pins_inhibit {
 			pinmux = <PINMUX_GPIO152__FUNC_GPIO152>;
