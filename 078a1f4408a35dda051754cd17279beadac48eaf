@@ -22,6 +22,30 @@
       "revId": "078a1f4408a35dda051754cd17279beadac48eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c491f3fe_7e5ea0d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2020-06-04T20:19:07Z",
+      "side": 1,
+      "message": "I technically did not modify the changes; however, the patch failed to apply because the line immediately before the changes has changed in upstream. Therefore, I have to manually port the changes.\n\nIn v5.4:\nstatic const struct x86_cpu_id deadline_match[] __initconst \u003d {\n\nIn Upstream:\nstatic const struct x86_cpu_id deadline_match[] \u003d {",
+      "parentUuid": "f91d686c_330bbf06",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "078a1f4408a35dda051754cd17279beadac48eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
