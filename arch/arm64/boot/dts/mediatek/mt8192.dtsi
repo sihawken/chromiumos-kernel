@@ -1110,9 +1110,8 @@
 			interrupts = <GIC_SPI 171 IRQ_TYPE_LEVEL_HIGH 0>;
 			#pwm-cells = <2>;
 			clocks = <&infracfg CLK_INFRA_DISP_PWM>,
-				<&topckgen CLK_TOP_DISP_PWM_SEL>,
-				<&topckgen CLK_TOP_OSC_D4>;
-			clock-names = "main", "mm", "pwm_src";
+				<&topckgen CLK_TOP_DISP_PWM_SEL>;
+			clock-names = "main", "mm";
 		};
 
 		mipi_tx0: mipi-dphy@11e50000 {
