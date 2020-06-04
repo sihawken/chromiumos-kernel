@@ -22,6 +22,30 @@
       "revId": "293546fac189dc9f759a445f7642ca0a83240cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1138b78_79d4c5b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-damu.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T13:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fd4d968_1135b4eb",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "293546fac189dc9f759a445f7642ca0a83240cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
