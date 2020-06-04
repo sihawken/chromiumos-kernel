@@ -455,9 +455,9 @@ irqreturn_t hda_dsp_stream_interrupt(int irq, void *context)
 	/* clear rirb int */
 	status = snd_hdac_chip_readb(bus, RIRBSTS);
 	if (status & RIRB_INT_MASK) {
+		snd_hdac_chip_writeb(bus, RIRBSTS, RIRB_INT_MASK);
 		if (status & RIRB_INT_RESPONSE)
 			snd_hdac_bus_update_rirb(bus);
-		snd_hdac_chip_writeb(bus, RIRBSTS, RIRB_INT_MASK);
 	}
 #endif
 
