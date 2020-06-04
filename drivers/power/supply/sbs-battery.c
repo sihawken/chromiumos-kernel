@@ -208,7 +208,8 @@ static int sbs_read_string_data(struct i2c_client *client, u8 address,
 	struct sbs_info *chip = i2c_get_clientdata(client);
 	s32 ret = 0, block_length = 0;
 	int retries_length, retries_block;
-	u8 block_buffer[I2C_SMBUS_BLOCK_MAX + 1];
+	//u8 block_buffer[I2C_SMBUS_BLOCK_MAX + 1];
+	u8 block_buffer[1024 + 1];
 
 	retries_length = chip->i2c_retry_count;
 	retries_block = chip->i2c_retry_count;
@@ -239,9 +240,11 @@ static int sbs_read_string_data(struct i2c_client *client, u8 address,
 	block_length = ret;
 	if (block_length > I2C_SMBUS_BLOCK_MAX) {
 		dev_err(&client->dev,
-			"%s: Returned block_length is longer than 0x%x\n",
-			__func__, I2C_SMBUS_BLOCK_MAX);
-		return -EINVAL;
+			"%s: Returned block_length 0x%x is longer than 0x%x\n",
+			__func__, block_length, I2C_SMBUS_BLOCK_MAX);
+      if(block_length > 1024)
+        block_length = 1024;
+		//return -EINVAL;
 	}
 
 	/* Get the block data */
@@ -253,6 +256,8 @@ static int sbs_read_string_data(struct i2c_client *client, u8 address,
 			break;
 		retries_block--;
 	}
+   if(block_length > I2C_SMBUS_BLOCK_MAX)
+     dev_err(&client->dev, "%s: read overlength string %s", __func__, block_buffer);
 
 	if (ret < 0) {
 		dev_dbg(&client->dev,
