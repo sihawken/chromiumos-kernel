@@ -25,6 +25,19 @@
 	};
 };
 
+/* for CORE */
+&mt6359_vgpu11_buck_reg {
+	regulator-always-on;
+};
+
+&mt6359_vemc_1_ldo_reg {
+	regulator-always-on;
+};
+
+&mt6359_vrf12_ldo_reg {
+	regulator-always-on;
+};
+
 &pmic {
 	interrupt-parent = <&pio>;
 	interrupts = <214 IRQ_TYPE_LEVEL_HIGH>;
