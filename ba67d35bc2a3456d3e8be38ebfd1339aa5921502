@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95e578ca_bcc9ae4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T09:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f03273_555c7afc",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "ba67d35bc2a3456d3e8be38ebfd1339aa5921502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdee9425_99a12c37",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5068d2fb_f27a019f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T09:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdee9425_99a12c37",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "ba67d35bc2a3456d3e8be38ebfd1339aa5921502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33042b75_ac822aed",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-damu.dts",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "ba67d35bc2a3456d3e8be38ebfd1339aa5921502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408b3a3b_6b5875cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-damu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-06-04T09:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33042b75_ac822aed",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "ba67d35bc2a3456d3e8be38ebfd1339aa5921502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
