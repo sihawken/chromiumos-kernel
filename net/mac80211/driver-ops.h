@@ -148,6 +148,18 @@ static inline int drv_config(struct ieee80211_local *local, u32 changed)
 	return ret;
 }
 
+static inline int drv_notify_disassoc(struct ieee80211_local *local, u16 reason)
+{
+	int ret = 0;
+
+	might_sleep();
+
+	if (local->ops->notify_disassoc)
+		ret = local->ops->notify_disassoc(&local->hw, reason);
+
+	return ret;
+}
+
 static inline void drv_bss_info_changed(struct ieee80211_local *local,
 					struct ieee80211_sub_if_data *sdata,
 					struct ieee80211_bss_conf *info,

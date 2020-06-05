@@ -2160,6 +2160,8 @@ static void ieee80211_set_disassoc(struct ieee80211_sub_if_data *sdata,
 	if (WARN_ON(!ifmgd->associated))
 		return;
 
+	drv_notify_disassoc(local ,reason);
+
 	ieee80211_stop_poll(sdata);
 
 	ifmgd->associated = NULL;
