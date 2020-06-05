@@ -445,6 +445,27 @@ int qca_set_bdaddr_rome(struct hci_dev *hdev, const bdaddr_t *bdaddr)
 }
 EXPORT_SYMBOL_GPL(qca_set_bdaddr_rome);
 
+int qca_disable_logging(struct hci_dev *hdev)
+{
+	struct sk_buff *skb;
+	u8 cmd[2];
+	int err;
+
+	cmd[0] = 0x14;
+	cmd[1] = 0x00;
+	skb = __hci_cmd_sync_ev(hdev, EDL_DISABLE_LOGGING, sizeof(cmd), cmd,
+				HCI_EV_CMD_COMPLETE, HCI_INIT_TIMEOUT);
+	if (IS_ERR(skb)) {
+		err = PTR_ERR(skb);
+		bt_dev_err(hdev, "QCA Change address command failed (%d)", err);
+		return err;
+	}
+
+	kfree_skb(skb);
+
+	return 0;
+}
+
 int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
 		   enum qca_btsoc_type soc_type, u32 soc_ver,
 		   const char *firmware_name)
@@ -512,6 +533,12 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
 		if (err < 0)
 			return err;
 	}
+	
+	err = qca_disable_logging(hdev);
+	if (err < 0) {
+		bt_dev_err(hdev, "QCA Failed to disable soC logging (%d)", err);
+		return err;
+	}
 
 	/* Perform HCI reset */
 	err = qca_send_reset(hdev);
@@ -544,7 +571,6 @@ int qca_set_bdaddr(struct hci_dev *hdev, const bdaddr_t *bdaddr)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(qca_set_bdaddr);
-
 
 MODULE_AUTHOR("Ben Young Tae Kim <ytkim@qca.qualcomm.com>");
 MODULE_DESCRIPTION("Bluetooth support for Qualcomm Atheros family ver " VERSION);
