@@ -36,7 +36,6 @@
 		ovl_2l2 = &ovl_2l2;
 		rdma0 = &rdma0;
 		rdma4 = &rdma4;
-		i2c1 = &i2c1;
 	};
 
 	/* chosen */
@@ -402,7 +401,6 @@
 			compatible = "mediatek,mt8192-audsys", "syscon";
 			reg = <0 0x11210000 0 0x1000>;
 			#clock-cells = <1>;
-			status = "disabled";
 		};
 
 	audio: audio@11210000 {
@@ -430,28 +428,28 @@
 		topckgen = <&topckgen>;
 		apmixed = <&apmixed>;
 		infracfg_ao = <&infracfg_ao>;
-		clocks = <&audio CLK_AUD_AFE>,
-			<&audio CLK_AUD_DAC>,
-			<&audio CLK_AUD_DAC_PREDIS>,
-			<&audio CLK_AUD_ADC>,
-			<&audio CLK_AUD_ADDA6_ADC>,
-			<&audio CLK_AUD_22M>,
-			<&audio CLK_AUD_24M>,
-			<&audio CLK_AUD_APLL_TUNER>,
-			<&audio CLK_AUD_APLL2_TUNER>,
-			<&audio CLK_AUD_TDM>,
-			<&audio CLK_AUD_TML>,
-			<&audio CLK_AUD_NLE>,
-			<&audio CLK_AUD_DAC_HIRES>,
-			<&audio CLK_AUD_ADC_HIRES>,
-			<&audio CLK_AUD_ADC_HIRES_TML>,
-			<&audio CLK_AUD_ADDA6_ADC_HIRES>,
-			<&audio CLK_AUD_3RD_DAC>,
-			<&audio CLK_AUD_3RD_DAC_PREDIS>,
-			<&audio CLK_AUD_3RD_DAC_TML>,
-			<&audio CLK_AUD_3RD_DAC_HIRES>,
-			<&infracfg_ao CLK_INFRA_AUDIO>,
-			<&infracfg_ao CLK_INFRA_AUDIO_26M_B>,
+		clocks = <&audsys CLK_AUD_AFE>,
+			<&audsys CLK_AUD_DAC>,
+			<&audsys CLK_AUD_DAC_PREDIS>,
+			<&audsys CLK_AUD_ADC>,
+			<&audsys CLK_AUD_ADDA6_ADC>,
+			<&audsys CLK_AUD_22M>,
+			<&audsys CLK_AUD_24M>,
+			<&audsys CLK_AUD_APLL_TUNER>,
+			<&audsys CLK_AUD_APLL2_TUNER>,
+			<&audsys CLK_AUD_TDM>,
+			<&audsys CLK_AUD_TML>,
+			<&audsys CLK_AUD_NLE>,
+			<&audsys CLK_AUD_DAC_HIRES>,
+			<&audsys CLK_AUD_ADC_HIRES>,
+			<&audsys CLK_AUD_ADC_HIRES_TML>,
+			<&audsys CLK_AUD_ADDA6_ADC_HIRES>,
+			<&audsys CLK_AUD_3RD_DAC>,
+			<&audsys CLK_AUD_3RD_DAC_PREDIS>,
+			<&audsys CLK_AUD_3RD_DAC_TML>,
+			<&audsys CLK_AUD_3RD_DAC_HIRES>,
+			<&infracfg CLK_INFRA_AUDIO>,
+			<&infracfg CLK_INFRA_AUDIO_26M_B>,
 			<&topckgen CLK_TOP_AUDIO_SEL>,
 			<&topckgen CLK_TOP_AUD_INTBUS_SEL>,
 			<&topckgen CLK_TOP_MAINPLL_D4_D4>,
@@ -616,11 +614,6 @@
 		pinctrl-33 = <&aud_dat_mosi_ch34_on>;
 		pinctrl-34 = <&aud_dat_miso_ch34_off>;
 		pinctrl-35 = <&aud_dat_miso_ch34_on>;
-	};
-
-	mt6359_snd: mt6359_snd {
-		compatible = "mediatek,mt6359-sound";
-		mediatek,pwrap-regmap = <&pwrap>;
 	};
 
 		ufshci@11270000 {
@@ -1378,33 +1371,6 @@
 			reg = <0 0x1000c000 0 0xe00>;
 			#clock-cells = <1>;
 		};
-
-		pwrap: pwrap@10026000 {
-		compatible = "mediatek,mt6873-pwrap";
-		reg = <0 0x10026000 0 0x1000>;
-		reg-names = "pwrap";
-		interrupts = <GIC_SPI 220 IRQ_TYPE_LEVEL_HIGH>;
-		#ifdef CONFIG_FPGA_EARLY_PORTING
-			clocks = <&clk26m>, <&clk26m>, <&clk26m>, <&clk26m>;
-		#else
-			clocks = <&infracfg_ao CLK_INFRA_PMIC_AP>,
-				 <&infracfg_ao CLK_INFRA_PMIC_TMR>,
-				 <&topckgen CLK_TOP_PWRAP_ULPOSC_SEL>,
-				 <&topckgen CLK_TOP_OSC_D10>;
-		#endif
-			clock-names = "spi", "wrap", "ulposc", "ulposc_osc";
-
-		main_pmic: mt6359-pmic {
-			compatible = "mediatek,mt6359-pmic";
-			interrupt-parent = <&pio>;
-			interrupts = <214 IRQ_TYPE_LEVEL_HIGH 214 0>;
-			status = "okay";
-
-			pmic_oc_debug: pmic-oc-debug {
-				compatible = "mediatek,pmic-oc-debug";
-			};
-		};
-	};
 
 		dsi0: dsi@14010000 {
 			compatible = "mediatek,mt8183-dsi";

@@ -9,6 +9,10 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 
+		mt6359codec: mt6359codec {
+			compatible = "mediatek,mt6359-sound";
+		};
+
 		mt6359pregulator: mt6359pregulator {
 			compatible = "mediatek,mt6359p-regulator";
 

@@ -45,6 +45,8 @@ enum mt6873_afe_gpio {
 	MT6873_AFE_GPIO_VOW_DAT_ON,
 	MT6873_AFE_GPIO_VOW_CLK_OFF,
 	MT6873_AFE_GPIO_VOW_CLK_ON,
+	MT6873_AFE_GPIO_CLK_MOSI_OFF,
+	MT6873_AFE_GPIO_CLK_MOSI_ON,
 	MT6873_AFE_GPIO_GPIO_NUM
 };
 
@@ -89,41 +91,13 @@ static struct audio_gpio_attr aud_gpios[MT6873_AFE_GPIO_GPIO_NUM] = {
 					       false, NULL},
 	[MT6873_AFE_GPIO_DAT_MOSI_CH34_ON] = {"aud_dat_mosi_ch34_on",
 					      false, NULL},
+	[MT6873_AFE_GPIO_CLK_MOSI_OFF] = {"aud_clk_mosi_off",
+					       false, NULL},
+	[MT6873_AFE_GPIO_CLK_MOSI_ON] = {"aud_clk_mosi_on",
+					      false, NULL},
 };
 
 static DEFINE_MUTEX(gpio_request_mutex);
-
-int mt6873_afe_gpio_init(struct mtk_base_afe *afe)
-{
-	int ret;
-	int i = 0;
-
-	aud_pinctrl = devm_pinctrl_get(afe->dev);
-	if (IS_ERR(aud_pinctrl)) {
-		ret = PTR_ERR(aud_pinctrl);
-		dev_err(afe->dev, "%s(), ret %d, cannot get aud_pinctrl!\n",
-			__func__, ret);
-		return -ENODEV;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(aud_gpios); i++) {
-		aud_gpios[i].gpioctrl = pinctrl_lookup_state(aud_pinctrl,
-							     aud_gpios[i].name);
-		if (IS_ERR(aud_gpios[i].gpioctrl)) {
-			ret = PTR_ERR(aud_gpios[i].gpioctrl);
-			dev_err(afe->dev, "%s(), pinctrl_lookup_state %s fail, ret %d\n",
-				__func__, aud_gpios[i].name, ret);
-		} else {
-			aud_gpios[i].gpio_prepare = true;
-		}
-	}
-
-	/* gpio status init */
-	mt6873_afe_gpio_request(afe, false, MT6873_DAI_ADDA, 0);
-	mt6873_afe_gpio_request(afe, false, MT6873_DAI_ADDA, 1);
-
-	return 0;
-}
 
 static int mt6873_afe_gpio_select(struct mtk_base_afe *afe,
 				  enum mt6873_afe_gpio type)
@@ -150,6 +124,41 @@ static int mt6873_afe_gpio_select(struct mtk_base_afe *afe,
 		AUDIO_AEE("can not set gpio type");
 	}
 	return ret;
+}
+
+int mt6873_afe_gpio_init(struct mtk_base_afe *afe)
+{
+	int ret;
+	int i = 0;
+
+	aud_pinctrl = devm_pinctrl_get(afe->dev);
+	if (IS_ERR(aud_pinctrl)) {
+		ret = PTR_ERR(aud_pinctrl);
+		dev_err(afe->dev, "%s(), ret %d, cannot get aud_pinctrl!\n",
+			__func__, ret);
+		return -ENODEV;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(aud_gpios); i++) {
+		aud_gpios[i].gpioctrl = pinctrl_lookup_state(aud_pinctrl,
+							     aud_gpios[i].name);
+		if (IS_ERR(aud_gpios[i].gpioctrl)) {
+			ret = PTR_ERR(aud_gpios[i].gpioctrl);
+			dev_err(afe->dev, "%s(), pinctrl_lookup_state %s fail, ret %d\n",
+				__func__, aud_gpios[i].name, ret);
+		} else {
+			aud_gpios[i].gpio_prepare = true;
+		}
+	}
+
+	mt6873_afe_gpio_select(afe,
+					    MT6873_AFE_GPIO_CLK_MOSI_ON);
+
+	/* gpio status init */
+	mt6873_afe_gpio_request(afe, false, MT6873_DAI_ADDA, 0);
+	mt6873_afe_gpio_request(afe, false, MT6873_DAI_ADDA, 1);
+
+	return 0;
 }
 
 static int mt6873_afe_gpio_adda_dl(struct mtk_base_afe *afe, bool enable)

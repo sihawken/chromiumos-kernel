@@ -211,7 +211,7 @@ static int mt6873_mt6359_i2s_hw_params(struct snd_pcm_substream *substream,
 static const struct snd_soc_ops mt6873_mt6359_i2s_ops = {
 	.hw_params = mt6873_mt6359_i2s_hw_params,
 };
-#if 0
+
 static int mt6873_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_component *component =
@@ -234,7 +234,7 @@ static int mt6873_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 	mt6873_afe_gpio_request(afe, true, MT6873_DAI_ADDA_CH34, 1);
 	mt6873_afe_gpio_request(afe, true, MT6873_DAI_ADDA_CH34, 0);
 
-	mt6359_mtkaif_calibration_enable(&rtd->codec->component);
+	mt6359_mtkaif_calibration_enable(rtd);
 
 	/* set clock protocol 2 */
 	regmap_update_bits(afe->regmap, AFE_AUD_PAD_TOP, 0xff, 0x38);
@@ -254,8 +254,7 @@ static int mt6873_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 	     phase <= afe_priv->mtkaif_calibration_num_phase &&
 	     mtkaif_calib_ok;
 	     phase++) {
-		mt6359_set_mtkaif_calibration_phase(&rtd->codec->component,
-						    phase, phase, phase);
+		mt6359_set_mtkaif_calibration_phase(rtd, phase, phase, phase);
 
 		regmap_update_bits(afe_priv->topckgen,
 				   CKSYS_AUD_TOP_CFG, 0x1, 0x1);
@@ -328,7 +327,7 @@ static int mt6873_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 			break;
 	}
 
-	mt6359_set_mtkaif_calibration_phase(&rtd->codec->component,
+	mt6359_set_mtkaif_calibration_phase(rtd,
 		(afe_priv->mtkaif_chosen_phase[0] < 0) ?
 		0 : afe_priv->mtkaif_chosen_phase[0],
 		(afe_priv->mtkaif_chosen_phase[1] < 0) ?
@@ -339,7 +338,7 @@ static int mt6873_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 	/* disable rx fifo */
 	regmap_update_bits(afe->regmap, AFE_AUD_PAD_TOP, 0xff, 0x38);
 
-	mt6359_mtkaif_calibration_disable(&rtd->codec->component);
+	mt6359_mtkaif_calibration_disable(rtd);
 
 	mt6873_afe_gpio_request(afe, false, MT6873_DAI_ADDA, 1);
 	mt6873_afe_gpio_request(afe, false, MT6873_DAI_ADDA, 0);
@@ -355,25 +354,16 @@ static int mt6873_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 
 	return 0;
 }
-#endif
+
 static int mt6873_mt6359_init(struct snd_soc_pcm_runtime *rtd)
 {
-#if 0
-	struct mt6359_codec_ops ops;
 	struct snd_soc_component *component =
 		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
 	struct mt6873_afe_private *afe_priv = afe->platform_priv;
 	struct snd_soc_dapm_context *dapm = &rtd->card->dapm;
-
-	ops.enable_dc_compensation = mt6873_enable_dc_compensation;
-	ops.set_lch_dc_compensation = mt6873_set_lch_dc_compensation;
-	ops.set_rch_dc_compensation = mt6873_set_rch_dc_compensation;
-	ops.adda_dl_gain_control = mt6873_adda_dl_gain_control;
-	mt6359_set_codec_ops(&rtd->codec->component, &ops);
-
 	/* set mtkaif protocol */
-	mt6359_set_mtkaif_protocol(&rtd->codec->component,
+	mt6359_set_mtkaif_protocol(rtd,
 				   MT6359_MTKAIF_PROTOCOL_2_CLK_P2);
 	afe_priv->mtkaif_protocol = MTKAIF_PROTOCOL_2_CLK_P2;
 
@@ -383,7 +373,6 @@ static int mt6873_mt6359_init(struct snd_soc_pcm_runtime *rtd)
 
 	/* disable ext amp connection */
 	snd_soc_dapm_disable_pin(dapm, EXT_SPK_AMP_W_NAME);
-#endif
 	return 0;
 }
 static int mt6873_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
@@ -555,14 +544,12 @@ SND_SOC_DAILINK_DEFS(hostless_src_bargein,
 /* BE */
 SND_SOC_DAILINK_DEFS(primary_codec,
 	DAILINK_COMP_ARRAY(COMP_CPU("ADDA")),
-	DAILINK_COMP_ARRAY(COMP_DUMMY()),
-	//DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif1")),
+	DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif1")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(primary_codec_ch34,
 	DAILINK_COMP_ARRAY(COMP_CPU("ADDA_CH34")),
-	DAILINK_COMP_ARRAY(COMP_DUMMY()),
-	//DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif2")),
+	DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif2")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(ap_dmic,
@@ -1354,16 +1341,9 @@ static struct snd_soc_card mt6873_mt6359_soc_card = {
 static int mt6873_mt6359_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt6873_mt6359_soc_card;
-	struct device_node *platform_node, *codec_node;
+	struct device_node *platform_node;
 	int ret, i;
 	struct snd_soc_dai_link *dai_link;
-
-//	ret = mtk_spk_update_dai_link(card, pdev, &mt6873_mt6359_i2s_ops);
-	//if (ret) {
-//		dev_err(&pdev->dev, "%s(), mtk_spk_update_dai_link error\n",
-//			__func__);
-	//	return -EINVAL;
-//	}
 
 	platform_node = of_parse_phandle(pdev->dev.of_node,
 					 "mediatek,platform", 0);
@@ -1371,20 +1351,9 @@ static int mt6873_mt6359_dev_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Property 'platform' missing or invalid\n");
 		return -EINVAL;
 	}
-
-	codec_node = of_parse_phandle(pdev->dev.of_node,
-				      "mediatek,audio-codec", 0);
-	if (!codec_node) {
-		dev_err(&pdev->dev,
-			"Property 'audio-codec' missing or invalid\n");
-		return -EINVAL;
-	}
-
 	for_each_card_prelinks(card, i, dai_link) {
 		if (!dai_link->platforms->name)
 			dai_link->platforms->of_node = platform_node;
-		if (!dai_link->codecs->name)
-			dai_link->codecs->of_node = codec_node;
 	}
 
 	card->dev = &pdev->dev;
