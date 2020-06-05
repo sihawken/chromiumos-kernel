@@ -350,6 +350,10 @@ config PGTABLE_LEVELS
 	default 3 if X86_PAE
 	default 2
 
+source "kernel/events/Kconfig"
+
+menu "Processor type and features"
+
 config CC_HAS_SANE_STACKPROTECTOR
 	bool
 	default $(success,$(srctree)/scripts/gcc-x86_64-has-stack-protector.sh $(CC)) if 64BIT
@@ -357,8 +361,6 @@ config CC_HAS_SANE_STACKPROTECTOR
 	help
 	   We have to make sure stack protector is unconditionally disabled if
 	   the compiler produces broken code.
-
-menu "Processor type and features"
 
 config ZONE_DMA
 	bool "DMA memory allocation support" if EXPERT
