@@ -319,7 +319,7 @@ static struct gdsc lpass_core_hm_gdsc = {
 	.pd = {
 		.name = "lpass_core_hm_gdsc",
 	},
-	.pwrsts = PWRSTS_OFF_ON,
+	.pwrsts = PWRSTS_ON,
 	.flags = RETAIN_FF_ENABLE,
 };
 
@@ -394,6 +394,8 @@ static int lpass_core_cc_sc7180_probe(struct platform_device *pdev)
 static int lpass_hm_core_probe(struct platform_device *pdev)
 {
 	const struct qcom_cc_desc *desc;
+
+	pr_err("DEBUG: %s...enter\n", __func__);
 
 	lpass_core_cc_sc7180_regmap_config.name = "lpass_hm_core";
 	desc = &lpass_core_hm_sc7180_desc;
