@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "013c1657_48ebfd21",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-08T05:59:20Z",
+      "side": 1,
+      "message": "nit: no tab on blank line",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "12afa9fec20be71fcd7e849e97fcafaaf7f1e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f8dab2_b2ca802e",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-08T05:59:20Z",
+      "side": 1,
+      "message": "The series looks like it stalled? Prashant: Any plans to rebase/refresh?",
+      "revId": "12afa9fec20be71fcd7e849e97fcafaaf7f1e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b91cda7f_aaa597d9",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-08T05:59:20Z",
+      "side": 1,
+      "message": "I think it\u0027s ok to cache the voltages as you currently do.",
+      "revId": "12afa9fec20be71fcd7e849e97fcafaaf7f1e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03fd8006_a9a8bdce",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-08T05:59:20Z",
+      "side": 1,
+      "message": "Looks ok, probably. We can discuss on list?",
+      "revId": "12afa9fec20be71fcd7e849e97fcafaaf7f1e774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
