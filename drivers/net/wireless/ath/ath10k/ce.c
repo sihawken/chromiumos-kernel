@@ -1308,6 +1308,11 @@ void ath10k_ce_per_engine_service(struct ath10k *ar, unsigned int ce_id)
 	struct ath10k_hw_ce_host_wm_regs *wm_regs = ar->hw_ce_regs->wm_regs;
 	u32 ctrl_addr = ce_state->ctrl_addr;
 
+	if (test_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags)) {
+		ath10k_err(ar, "Skip servicing CE due to SSR\n");
+		return;
+	}
+
 	spin_lock_bh(&ce->ce_lock);
 
 	if (ath10k_ce_engine_int_status_check(ar, ctrl_addr,
