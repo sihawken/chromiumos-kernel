@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5ccde52_6075cea0",
+        "filename": "drivers/regulator/Kconfig",
+        "patchSetId": 21
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-09T10:09:03Z",
+      "side": 1,
+      "message": "Does this need Device Tree nodes? If so, maybe it should also depend on OF?",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 19
+      },
+      "revId": "56fd04877869236432e7427e71c41d05473c4715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35915e21_76e3b2e1",
+        "filename": "drivers/regulator/Kconfig",
+        "patchSetId": 21
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-09T10:09:03Z",
+      "side": 1,
+      "message": "Can this be built as a module? I think that\u0027s the preference (looking at other cros-ec devices inside platform/chrome).",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 231,
+        "endChar": 46
+      },
+      "revId": "56fd04877869236432e7427e71c41d05473c4715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff931526_ef3eb61f",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-09T10:09:03Z",
+      "side": 1,
+      "message": "Are the corresponding headers already in the EC code base? I couldn\u0027t find them in platform/ec (code search) as of writing this.",
+      "revId": "56fd04877869236432e7427e71c41d05473c4715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
