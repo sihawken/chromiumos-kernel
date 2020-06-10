@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6674630_b214bb3d",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1291888
+      },
+      "writtenOn": "2020-06-10T09:23:34Z",
+      "side": 1,
+      "message": "Remove this new line",
+      "range": {
+        "startLine": 1905,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 0
+      },
+      "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
