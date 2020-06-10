@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a761576_1fba0aad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-10T18:29:58Z",
+      "side": 1,
+      "message": "Will the upstream driver have similar behaviour, i.e will TGL re-use ICL power management routines? If yes, we should make this change upstream too (and maybe split the PREPARE_FOR_RESET part into a separate CHROMIUM patch).",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a115c5_ac3344be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-10T18:29:58Z",
+      "side": 1,
+      "message": "This is easy in principle, but often slips through cracks in process and tracking. Please either file a separate bug (which is listed here in the BUG field) with appropriate hotlists which tracks this revert, and add a \"TOREVERT\" tag explaining when this will be reverted.",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c817eaf_d805cc02",
+        "filename": "drivers/thunderbolt/nhi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-10T18:29:58Z",
+      "side": 0,
+      "message": "Is this going to be used anywhere else? If not, the definition (which is in nhi_ops.c) should be deleted.",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "f26de98cf129ea8bdec32dc3202bb97da09e462e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
