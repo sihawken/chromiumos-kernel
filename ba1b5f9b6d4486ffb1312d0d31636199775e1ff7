@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d16152a_fcf6001c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-06-10T20:39:43Z",
+      "side": 1,
+      "message": "I do not have timeline on when this(TGL re-use ICL power management routines) will be upstreamed. I will instead modify the patch to use the existing implementation we have for TGL on Chromium tree. And this patch may anyway be reverted once we no longer need support for ES2, so it\u0027s good to separate it out.",
+      "parentUuid": "8a761576_1fba0aad",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1a115c5_ac3344be",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "65a83043_d967680d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-06-10T20:39:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1a115c5_ac3344be",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcc0b55c_c2e65930",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-10T18:32:32Z",
       "side": 1,
       "message": "Can you add more details regarding this test? Did you have any TBT and/or USB4 docks connected? If there were USB4 docks, was there a PCIe device connected to the USB4 dock (Gatkex Creek) ? Did the PCIe tunnels  remain intact across S0ix in that case?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bb2219_b33923b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-06-10T20:39:43Z",
+      "side": 1,
+      "message": "This workaround implementation mainly targets no device attached case. So the test that was executed was S0ix cycles with no device attached.",
+      "parentUuid": "bcc0b55c_c2e65930",
       "range": {
         "startLine": 17,
         "startChar": 0,
