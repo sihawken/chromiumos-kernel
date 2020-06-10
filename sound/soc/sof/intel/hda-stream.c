@@ -455,9 +455,17 @@ irqreturn_t hda_dsp_stream_interrupt(int irq, void *context)
 	/* clear rirb int */
 	status = snd_hdac_chip_readb(bus, RIRBSTS);
 	if (status & RIRB_INT_MASK) {
+		/*
+		 * Clearing the interrupt status here ensures that no
+		 * interrupt gets masked after the RIRB wp is read in
+		 * snd_hdac_bus_update_rirb. This avoids a possible
+		 * race condition where codec response in RIRB may
+		 * remain unserviced by IRQ, eventually falling back
+		 * to polling mode in azx_rirb_get_response.
+		 */
+		snd_hdac_chip_writeb(bus, RIRBSTS, RIRB_INT_MASK);
 		if (status & RIRB_INT_RESPONSE)
 			snd_hdac_bus_update_rirb(bus);
-		snd_hdac_chip_writeb(bus, RIRBSTS, RIRB_INT_MASK);
 	}
 #endif
 
