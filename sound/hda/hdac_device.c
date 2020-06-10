@@ -974,8 +974,10 @@ static unsigned int codec_read(struct hdac_device *hdac, hda_nid_t nid,
 	unsigned int cmd = snd_hdac_make_cmd(hdac, nid, verb, parm);
 	unsigned int res;
 
-	if (snd_hdac_exec_verb(hdac, cmd, flags, &res))
+	if (snd_hdac_exec_verb(hdac, cmd, flags, &res)) {
+		dev_dbg(&hdac->dev, "%s: fail to read codec\n", __func__);
 		return -1;
+	}
 
 	return res;
 }
