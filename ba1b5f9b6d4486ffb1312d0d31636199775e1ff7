@@ -188,6 +188,30 @@
       "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e1570a_aed96b3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-11T20:59:00Z",
+      "side": 1,
+      "message": "Thanks for checking this. Do we have bug for these known issues/sightings? Just want to make sure these are being tracked appropriately.",
+      "parentUuid": "7d4909a7_a21683d8",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
