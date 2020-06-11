@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "244945c0_26e5308b",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-11T23:03:50Z",
+      "side": 1,
+      "message": "and, https://patchwork.kernel.org/comment/21721923/\n\nIt is generally frowned by scheduler folks. So it is more for consistency here, you\u0027ll not find (any?) bools in this struct.",
+      "parentUuid": "8bb1ab6b_ae547799",
+      "range": {
+        "startLine": 691,
+        "startChar": 1,
+        "endLine": 691,
+        "endChar": 4
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85c4d971_1e8d91b8",
         "filename": "include/linux/sched/latsense.h",
         "patchSetId": 5
