@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "653ab987_b221cfb8",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-11T22:55:27Z",
+      "side": 1,
+      "message": "I borrowed from similar proc code in other places, I\u0027ll leave it alone if that\u0027s ok",
+      "parentUuid": "4a757cd4_9f5e63bc",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a0c3c6a_4a6bcced",
         "filename": "include/linux/sched.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-11T22:19:53Z",
       "side": 1,
       "message": "Why not a bool?",
+      "range": {
+        "startLine": 691,
+        "startChar": 1,
+        "endLine": 691,
+        "endChar": 4
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb1ab6b_ae547799",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-11T22:55:27Z",
+      "side": 1,
+      "message": "https://patchwork.kernel.org/patch/10333583/#21716573",
+      "parentUuid": "1a0c3c6a_4a6bcced",
       "range": {
         "startLine": 691,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f85f2d91_0fdcd84b",
+        "filename": "include/linux/sched/latsense.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-11T22:55:27Z",
+      "side": 1,
+      "message": "yes, will do.",
+      "parentUuid": "85c4d971_1e8d91b8",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3eac558_e0f61461",
         "filename": "kernel/sched/latsense.c",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-11T22:19:53Z",
       "side": 1,
       "message": "Do we need to resolve these before landing, or we\u0027re leaving them?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "344ce194_39091d58",
+        "filename": "kernel/sched/latsense.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-11T22:55:27Z",
+      "side": 1,
+      "message": "Yeah definitely resolving before submissions. Looking at schedtune, that relies on CGroup\u0027s DAC permissions I think. OTOH, uclamp min/max clamp (set using sched_setattr(2)) doesn\u0027t check any permissions except for SELinux ones. So I am not sure what kind of security model we need to adopt here. Perhaps we can just rely on DAC controls of procfs (The proc file is world readable, but writeable only by the user owning it) ?",
+      "parentUuid": "f3eac558_e0f61461",
       "range": {
         "startLine": 6,
         "startChar": 0,
