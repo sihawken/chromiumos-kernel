@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a757cd4_9f5e63bc",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-11T22:19:53Z",
+      "side": 1,
+      "message": "Slightly bogus, but I don\u0027t know if we care.  count is unsigned but err is negative.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a0c3c6a_4a6bcced",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-11T22:19:53Z",
+      "side": 1,
+      "message": "Why not a bool?",
+      "range": {
+        "startLine": 691,
+        "startChar": 1,
+        "endLine": 691,
+        "endChar": 4
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c4d971_1e8d91b8",
+        "filename": "include/linux/sched/latsense.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-11T22:19:53Z",
+      "side": 1,
+      "message": "The single person that includes this header file is only compiled if these configs are there.  Presumably you can just remove the guard?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3eac558_e0f61461",
+        "filename": "kernel/sched/latsense.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-11T22:19:53Z",
+      "side": 1,
+      "message": "Do we need to resolve these before landing, or we\u0027re leaving them?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "149159c067ae2a60bb9745c9a5d95e37716ce478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
