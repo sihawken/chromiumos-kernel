@@ -284,6 +284,10 @@ drm_internal_framebuffer_create(struct drm_device *dev,
 	struct drm_framebuffer *fb;
 	int ret;
 
+	DRM_DEBUG_KMS("%dx%d pitch %d fmt 0x%x, flags 0x%x handle %d\n",
+		      r->width, r->height, r->pitches[0], r->pixel_format,
+		      r->flags, r->handles[0]);
+
 	if (r->flags & ~(DRM_MODE_FB_INTERLACED | DRM_MODE_FB_MODIFIERS)) {
 		DRM_DEBUG_KMS("bad framebuffer flags 0x%08x\n", r->flags);
 		return ERR_PTR(-EINVAL);
@@ -340,6 +344,8 @@ int drm_mode_addfb2(struct drm_device *dev,
 	struct drm_mode_fb_cmd2 *r = data;
 	struct drm_framebuffer *fb;
 
+	DRM_DEBUG_KMS("\n");
+
 	if (!drm_core_check_feature(dev, DRIVER_MODESET))
 		return -EOPNOTSUPP;
 
@@ -361,6 +367,8 @@ int drm_mode_addfb2(struct drm_device *dev,
 int drm_mode_addfb2_ioctl(struct drm_device *dev,
 			  void *data, struct drm_file *file_priv)
 {
+	DRM_DEBUG_KMS("\n");
+
 #ifdef __BIG_ENDIAN
 	if (!dev->mode_config.quirk_addfb_prefer_host_byte_order) {
 		/*

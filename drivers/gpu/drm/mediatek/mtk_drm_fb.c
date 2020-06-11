@@ -89,6 +89,10 @@ struct drm_framebuffer *mtk_drm_mode_fb_create(struct drm_device *dev,
 		goto unreference;
 	}
 
+	DRM_DEBUG_DRIVER("fb %d size %d %dx%d pitch %d handle %d\n",
+			 fb->base.id, size, width, height, cmd->pitches[0],
+			 cmd->handles[0]);
+
 	return fb;
 
 unreference:
