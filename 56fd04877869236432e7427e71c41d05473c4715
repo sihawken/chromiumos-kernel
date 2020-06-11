@@ -80,6 +80,24 @@
       "revId": "56fd04877869236432e7427e71c41d05473c4715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62524ba0_051bdc58",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-11T16:20:12Z",
+      "side": 1,
+      "message": "You\u0027ll likely need to have the EC headers submitted before you can port them to the corresponding kernel headers file.",
+      "parentUuid": "bb3d71c1_9352e80e",
+      "revId": "56fd04877869236432e7427e71c41d05473c4715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
