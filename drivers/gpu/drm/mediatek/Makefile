@@ -12,6 +12,7 @@ mediatek-drm-y := mtk_disp_color.o \
 		  mtk_drm_gem.o \
 		  mtk_drm_plane.o \
 		  mtk_dsi.o \
+		  mtk_drm_debugfs.o \
 		  mtk_mipi_tx.o \
 		  mtk_mt8173_mipi_tx.o \
 		  mtk_mt8183_mipi_tx.o \

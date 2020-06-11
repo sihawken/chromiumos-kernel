@@ -1391,6 +1391,9 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 
 		crtc_mask |= drm_crtc_mask(crtc);
 		old_state->crtcs[i].last_vblank_count = drm_crtc_vblank_count(crtc);
+
+		DRM_DEBUG_VBL("last_vblank_count %lu\n",
+			      old_state->crtcs[i].last_vblank_count);
 	}
 
 	for_each_old_crtc_in_state(old_state, crtc, old_crtc_state, i) {
@@ -1402,8 +1405,10 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 					drm_crtc_vblank_count(crtc),
 				msecs_to_jiffies(50));
 
-		WARN(!ret, "[CRTC:%d:%s] vblank wait timed out\n",
-		     crtc->base.id, crtc->name);
+		WARN(!ret, "[CRTC:%d:%s] vblank wait timed out %lu %lu\n",
+		     crtc->base.id, crtc->name,
+		     old_state->crtcs[i].last_vblank_count,
+		     drm_crtc_vblank_count(crtc));
 
 		drm_crtc_vblank_put(crtc);
 	}

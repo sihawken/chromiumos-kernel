@@ -25,6 +25,7 @@
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_drm_debugfs.h"
 
 static const u32 formats[] = {
 	DRM_FORMAT_XRGB8888,
