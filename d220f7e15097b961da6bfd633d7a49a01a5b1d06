@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b4badf5_e2ce6551",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-11T18:05:04Z",
+      "side": 1,
+      "message": "Reviewed-by: Prashant Malani \u003cpmalani@chromium.org\u003e",
+      "revId": "d220f7e15097b961da6bfd633d7a49a01a5b1d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62e3c90_d8a868b3",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-11T18:05:04Z",
+      "side": 1,
+      "message": "nit: I think adding a newline here is slightly cleaner.",
+      "revId": "d220f7e15097b961da6bfd633d7a49a01a5b1d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aedc099_3c68142f",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-11T18:05:04Z",
+      "side": 1,
+      "message": "I think it\u0027s better to use ARRAY_SIZE here (https://elixir.bootlin.com/linux/v5.7.2/source/include/linux/kernel.h#L48)",
+      "range": {
+        "startLine": 175,
+        "startChar": 11,
+        "endLine": 175,
+        "endChar": 32
+      },
+      "revId": "d220f7e15097b961da6bfd633d7a49a01a5b1d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
