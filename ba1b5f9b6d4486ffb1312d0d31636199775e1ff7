@@ -140,6 +140,30 @@
       "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c056e10_b71eac23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-11T00:14:09Z",
+      "side": 1,
+      "message": "Can we please test this with a device attached? We shouldn\u0027t be regressing on tunneling, since there is already a lot of churn around USB4-related code in both coreboot and EC.",
+      "parentUuid": "75bb2219_b33923b4",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
