@@ -323,6 +323,7 @@
 &sdhc_1 {
 	status = "okay";
 
+	compatible = "qcom,sdm845-sdhci", "qcom,sdhci-msm-v5";
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&sdc1_on>;
 	pinctrl-1 = <&sdc1_off>;
