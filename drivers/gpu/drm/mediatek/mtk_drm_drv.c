@@ -34,6 +34,7 @@
 #include "mtk_drm_drv.h"
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
+#include "mtk_drm_debugfs.h"
 
 #define DRIVER_NAME "mediatek"
 #define DRIVER_DESC "Mediatek SoC DRM"
@@ -207,8 +208,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 	drm_mode_config_init(drm);
 
-	drm->mode_config.min_width = 64;
-	drm->mode_config.min_height = 64;
+	drm->mode_config.min_width = 16;
+	drm->mode_config.min_height = 16;
 
 	/*
 	 * set max width and height as default value(4096x4096).
@@ -290,6 +291,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
+
+	mtk_drm_debugfs_init(private);
 
 	return 0;
 
