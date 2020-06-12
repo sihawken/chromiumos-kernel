@@ -14,39 +14,84 @@ allOf:
 
 properties:
   compatible:
-    enum:
-      - qcom,qfprom
+    # Compatible should have both the SoC-specific compatible and the
+    # generic.  NOTE: old dts files had only the generic but should be fixed.
+    items:
+      - enum:
+          - qcom,apq8064-qfprom
+          - qcom,apq8084-qfprom
+          - qcom,msm8974-qfprom
+          - qcom,msm8916-qfprom
+          - qcom,msm8996-qfprom
+          - qcom,msm8998-qfprom
+          - qcom,qcs404-qfprom
+          - qcom,sc7180-qfprom
+          - qcom,sdm845-qfprom
+      - const: qcom,qfprom
 
   reg:
-    maxItems: 3
+    # If the QFPROM is read-only OS image then only the corrected region
+    # needs to be provided.  If the QFPROM is writable then all 3 regions
+    # must be provided.
+    oneOf:
+      - items:
+          - description: The start of the corrected region.
+      - items:
+          - description: The start of the raw region.
+          - description: The start of the config region.
+          - description: The start of the corrected region.
+
+  # Clocks must be provided if QFPROM is writable from the OS image.
+  clocks:
+    maxItems: 1
+  clock-names:
+    const: sec
+
+  # Supply reference must be provided if QFPROM is writable from the OS image.
+  vcc-supply:
+    description: Our power supply.
+
+  # Needed if any child nodes are present.
+  "#address-cells":
+    const: 1
+  "#size-cells":
+    const: 1
 
 required:
    - compatible
    - reg
-   - reg-names
-   - clocks
-   - clock-names
 
 examples:
   - |
     #include <dt-bindings/clock/qcom,gcc-sc7180.h>
 
-    qfprom@780000 {
-	compatible = "qcom,qfprom";
-	reg = <0 0x00780000 0 0x7a0>,
-	      <0 0x00782000 0 0x100>,
-	      <0 0x00784000 0 0x8ff>;
-	reg-names = "raw", "conf", "corrected";
-	clocks = <&gcc GCC_SEC_CTRL_CLK_SRC>;
-	clock-names = "secclk";
+    efuse@780000 {
+      compatible = "qcom,sc7180-qfprom", "qcom,qfprom";
+      reg = <0 0x00780000 0 0x7a0>,
+            <0 0x00782000 0 0x100>,
+            <0 0x00784000 0 0x8ff>;
+      clocks = <&gcc GCC_SEC_CTRL_CLK_SRC>;
+      clock-names = "sec";
+      #address-cells = <1>;
+      #size-cells = <1>;
 
-	qusb2p_hstx_trim: hstx-trim-primary@25b {
-		reg = <0x25b 0x1>;
-		bits = <1 3>;
-	};
+      vcc-supply = <&vreg_l11a_1p8>;
+
+      hstx-trim-primary@25b {
+             reg = <0x25b 0x1>;
+             bits = <1 3>;
+      };
     };
 
-    &qfprom {
-        vcc-supply = <&vreg_l11a_1p8>;
-    };
+  - |
+    efuse@784000 {
+      compatible = "qcom,sdm845-qfprom", "qcom,qfprom";
+      reg = <0 0x00784000 0 0x8ff>;
+      #address-cells = <1>;
+      #size-cells = <1>;
 
+      hstx-trim-primary@1eb {
+        reg = <0x1eb 0x1>;
+        bits = <1 4>;
+      };
+    };
