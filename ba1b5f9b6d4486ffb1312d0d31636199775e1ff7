@@ -236,6 +236,30 @@
       "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6aad10e_1e03f6b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-06-12T05:07:35Z",
+      "side": 1,
+      "message": "Created b/158777291 to track it separately.",
+      "parentUuid": "9ec33d3e_2eb53a58",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "ba1b5f9b6d4486ffb1312d0d31636199775e1ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
