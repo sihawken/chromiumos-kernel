@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86518914_55fa84ba",
+        "filename": "drivers/regulator/Kconfig",
+        "patchSetId": 21
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-12T08:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ccde52_6075cea0",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 19
+      },
+      "revId": "56fd04877869236432e7427e71c41d05473c4715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35915e21_76e3b2e1",
         "filename": "drivers/regulator/Kconfig",
         "patchSetId": 21
@@ -45,6 +69,30 @@
       "revId": "56fd04877869236432e7427e71c41d05473c4715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ab4878_10f31998",
+        "filename": "drivers/regulator/Kconfig",
+        "patchSetId": 21
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-12T08:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35915e21_76e3b2e1",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 231,
+        "endChar": 46
+      },
+      "revId": "56fd04877869236432e7427e71c41d05473c4715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

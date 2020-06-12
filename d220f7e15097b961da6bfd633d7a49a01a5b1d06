@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "80129910_94a31f9b",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-12T08:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c62e3c90_d8a868b3",
+      "revId": "d220f7e15097b961da6bfd633d7a49a01a5b1d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6aedc099_3c68142f",
         "filename": "drivers/regulator/cros-ec-regulator.c",
         "patchSetId": 25
@@ -56,6 +74,30 @@
       "revId": "d220f7e15097b961da6bfd633d7a49a01a5b1d06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e48786_a8246db6",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-12T08:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aedc099_3c68142f",
+      "range": {
+        "startLine": 175,
+        "startChar": 11,
+        "endLine": 175,
+        "endChar": 32
+      },
+      "revId": "d220f7e15097b961da6bfd633d7a49a01a5b1d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

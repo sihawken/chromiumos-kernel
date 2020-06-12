@@ -22,6 +22,30 @@
       "revId": "38ba14f96939cdf154ce697e27950a74c12d539e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d285d83_2b6341e2",
+        "filename": "drivers/regulator/cros-ec-regulator.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-06-12T08:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5d1a09_da523eac",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 217,
+        "endChar": 34
+      },
+      "revId": "38ba14f96939cdf154ce697e27950a74c12d539e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
