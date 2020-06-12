@@ -1176,6 +1176,134 @@ static struct mt6359_regulator_info mt6359p_regulators[] = {
 			   MT6359P_RG_LDO_VSRAM_OTHERS_SSHUB_VOSEL_SHIFT),
 };
 
+static irqreturn_t mt6359_chr_edge(int irq, void *data)
+{
+	struct mt6397_chip *pmic = (struct mt6397_chip *)data;
+
+	dev_err(pmic->dev, "[%s] cid %x\n", __func__, pmic->chip_id);
+
+	return IRQ_HANDLED;
+}
+
+#include <linux/kthread.h>
+static struct task_struct *test_kthread;
+static int test_thread_handler(void *data)
+{
+	int ret, irq, i = 0;
+	struct regulator *vtest = NULL;
+	struct platform_device *pdev = data;
+	struct device *dev = &pdev->dev;
+	struct mt6397_chip *mt6397;
+
+	pr_notice("[%s] %d\n", __func__, __LINE__);
+	msleep(5*1000);
+	mt6397 = dev_get_drvdata(pdev->dev.parent);
+	irq = platform_get_irq_byname(pdev, "mt6359-chr-edge");
+	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+					mt6359_chr_edge, 0,
+					"mt6359p-chr-edge", mt6397);
+	if (ret)
+		pr_notice("[%s] %d, fail to register irq\n", __func__, __LINE__);
+	else
+		pr_notice("[%s] %d, success to register irq %d\n", __func__, __LINE__, irq);
+
+	vtest = devm_regulator_get(dev, "vtest");
+	if (IS_ERR(vtest)) {
+		pr_notice("[%s] %d, get vtest fail\n", __func__, __LINE__);
+		return 0;
+	}
+	pr_notice("[%s] %d, vtest enable\n", __func__, __LINE__);
+	ret = regulator_enable(vtest);
+
+	msleep(20*1000);
+	while(1) {
+		if (i++ > 5)
+			return 0;
+		pr_notice("[%s] %d, vtest get voltage %d\n", __func__, __LINE__, regulator_get_voltage(vtest));
+		ret = regulator_set_voltage(vtest, regulator_get_voltage(vtest) + 12500, 1193750);
+		msleep(100);
+		pr_notice("[%s] %d, vtest get voltage %d\n", __func__, __LINE__, regulator_get_voltage(vtest));
+		msleep(1000);
+		pr_notice("[%s] %d, vtest REGULATOR_MODE_IDLE\n", __func__, __LINE__);
+		ret = regulator_set_mode(vtest, REGULATOR_MODE_IDLE);
+		msleep(1000);
+		pr_notice("[%s] %d, vtest REGULATOR_MODE_NORMAL\n", __func__, __LINE__);
+		ret = regulator_set_mode(vtest, REGULATOR_MODE_NORMAL);
+		msleep(1000);
+		pr_notice("[%s] %d, vtest get voltage %d\n", __func__, __LINE__, regulator_get_voltage(vtest));
+		ret = regulator_set_voltage(vtest, regulator_get_voltage(vtest) + 12500, 1193750);
+		msleep(100);
+		pr_notice("[%s] %d, vtest get voltage %d\n", __func__, __LINE__, regulator_get_voltage(vtest));
+		msleep(1000);
+		pr_notice("[%s] %d, vtest REGULATOR_MODE_FAST\n", __func__, __LINE__);
+		ret = regulator_set_mode(vtest, REGULATOR_MODE_FAST);
+		msleep(1000);
+		pr_notice("[%s] %d, vtest REGULATOR_MODE_NORMAL\n", __func__, __LINE__);
+		ret = regulator_set_mode(vtest, REGULATOR_MODE_NORMAL);
+		msleep(1000);
+	}
+	return 0;
+}
+
+unsigned int g_reg_addr;
+static ssize_t show_pmic_access(struct device *dev,
+				struct device_attribute *attr,
+				char *buf)
+{
+	struct mt6397_chip *mt6397 = dev_get_drvdata(dev->parent);
+	int ret;
+	unsigned int val;
+
+	ret = regmap_read(mt6397->regmap, g_reg_addr, &val);
+	pr_info("[%s] 0x%x = 0x%x\n", __func__, g_reg_addr, val);
+	return sprintf(buf, "0x%x = 0x%x\n", g_reg_addr, val);
+}
+
+static ssize_t store_pmic_access(struct device *dev,
+				 struct device_attribute *attr,
+				 const char *buf,
+				 size_t size)
+{
+	int ret = 0;
+	char *pvalue = NULL, *addr, *val;
+	unsigned int reg_value = 0;
+	unsigned int reg_address = 0;
+	struct mt6397_chip *mt6397 = dev_get_drvdata(dev->parent);
+
+	pr_info("[%s]\n", __func__);
+	if (buf != NULL && size != 0) {
+		pr_info("[%s] size is %d, buf is %s\n"
+			, __func__, (int)size, buf);
+
+		if (!mt6397) {
+			pr_info("[%s] cannot get regmap\n", __func__);
+			return size;
+		}
+
+		pvalue = (char *)buf;
+		addr = strsep(&pvalue, " ");
+		val = strsep(&pvalue, " ");
+		if (addr)
+			ret = kstrtou32(addr, 16, (unsigned int *)&reg_address);
+		if (val) {
+			ret = kstrtou32(val, 16, (unsigned int *)&reg_value);
+
+			pr_info("[%s] write PMU reg 0x%x with value 0x%x !\n"
+				, __func__, reg_address, reg_value);
+			ret = regmap_write(mt6397->regmap, reg_address, reg_value);
+		} else {
+			ret = regmap_read(mt6397->regmap, reg_address, &reg_value);
+			pr_info("[%s] read PMU reg 0x%x with value 0x%x !\n"
+				, __func__, reg_address, reg_value);
+		}
+	}
+	g_reg_addr = reg_address;
+	return size;
+}
+
+/*664*/
+static DEVICE_ATTR(pmic_access, 0664, show_pmic_access, store_pmic_access);
+
 static int mt6359_regulator_probe(struct platform_device *pdev)
 {
 	struct mt6397_chip *mt6397 = dev_get_drvdata(pdev->dev.parent);
@@ -1204,6 +1332,9 @@ static int mt6359_regulator_probe(struct platform_device *pdev)
 			return PTR_ERR(rdev);
 		}
 	}
+
+	test_kthread = kthread_run(test_thread_handler, (void *)pdev, "regulator_test");
+	device_create_file(&(pdev->dev), &dev_attr_pmic_access);
 
 	return 0;
 }
