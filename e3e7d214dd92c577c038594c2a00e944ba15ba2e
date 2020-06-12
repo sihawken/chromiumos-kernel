@@ -22,6 +22,30 @@
       "revId": "e3e7d214dd92c577c038594c2a00e944ba15ba2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633e6276_161612c7",
+        "filename": "drivers/thunderbolt/nhi_ops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-06-12T06:52:33Z",
+      "side": 1,
+      "message": "My original CL was with changes in nhi.c to use icl_nhi_ops(). I changed it based on our earlier discussion about upstreaming of nhi_ops specific change and TOREVERT of this patch.",
+      "parentUuid": "ffae1799_f25c910e",
+      "range": {
+        "startLine": 184,
+        "startChar": 23,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "e3e7d214dd92c577c038594c2a00e944ba15ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
