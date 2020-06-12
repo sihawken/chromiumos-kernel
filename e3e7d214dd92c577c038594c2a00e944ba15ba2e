@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7909971e_8db3258e",
+        "filename": "drivers/thunderbolt/nhi_ops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-06-12T17:01:09Z",
+      "side": 1,
+      "message": "Ignore my previous comment, I will make the changes as you suggested.",
+      "parentUuid": "c25ce0db_6c090aa6",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "e3e7d214dd92c577c038594c2a00e944ba15ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffae1799_f25c910e",
         "filename": "drivers/thunderbolt/nhi_ops.c",
         "patchSetId": 2
