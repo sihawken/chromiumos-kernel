@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84d7aeef_abc6aab0",
+        "filename": "drivers/nvmem/qfprom.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-13T20:26:12Z",
+      "side": 1,
+      "message": "This section is guessed based on discussion on the list.  Feel free to fix if it\u0027s wrong.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "486749032ba297bbf7a87274a731df97a72e1b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
