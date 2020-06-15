@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61c60832_d849b5a6",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-15T05:49:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7e4a98c_9b3d3e72",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "b1ac13a14204d96938ab4dc9054ce60137c76b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca082fd5_9f451502",
         "filename": "drivers/platform/chrome/cros_ec_uart.c",
         "patchSetId": 4
