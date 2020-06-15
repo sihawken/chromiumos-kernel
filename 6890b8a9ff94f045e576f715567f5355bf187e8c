@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25e8e3fb_b56d8ee4",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-06-15T19:25:46Z",
+      "side": 1,
+      "message": "This msleep() was introduced in another commit (this one should only be doing the re-arrangement). Can we also include the CL which actually introduced the msleep into the series? Otherwise it\u0027s tough to follow the audit trail for that msleep().",
+      "range": {
+        "startLine": 1023,
+        "startChar": 3,
+        "endLine": 1023,
+        "endChar": 29
+      },
+      "revId": "6890b8a9ff94f045e576f715567f5355bf187e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
