@@ -46,6 +46,30 @@
       "revId": "6890b8a9ff94f045e576f715567f5355bf187e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038cba54_780bb699",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-06-15T21:49:54Z",
+      "side": 1,
+      "message": "After pulling the latest chromeos-5.4 sources, it seems that a drop of the patch is indeed sufficient, though I need to revise this backport to match the latest re-landing of the \"Add missing link delays\" patch.\n\nI\u0027ll make a reference in the commit message about this relation:\n91097eba10d3 PCI/PM: Add missing link delays required by the PCIe spec\n0617bdede511 Revert \"PCI: Add missing link delays required by the PCIe spec\"\nc2bf1fc212f7 PCI: Add missing link delays required by the PCIe spec",
+      "parentUuid": "1d4606ac_5671c5fe",
+      "range": {
+        "startLine": 1023,
+        "startChar": 3,
+        "endLine": 1023,
+        "endChar": 29
+      },
+      "revId": "6890b8a9ff94f045e576f715567f5355bf187e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
