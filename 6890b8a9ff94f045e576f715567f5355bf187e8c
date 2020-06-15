@@ -22,6 +22,30 @@
       "revId": "6890b8a9ff94f045e576f715567f5355bf187e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4606ac_5671c5fe",
+        "filename": "drivers/pci/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-06-15T21:26:18Z",
+      "side": 1,
+      "message": "That\u0027s a good catch, upon further inspection, it seems that one of the patches I dropped (because I initially thought it was already pulled in by an update to the chromeos-5.4 kernel) was actually a re-land, and the earlier revert of the patch brings in this msleep().\n\nPatch in question:\nPCI: Add missing link delays required by the PCIe spec\n\nSo looks like I need to pull in the revert of this patch before this point, then reland the \u0027Add missing link delays\u0027 patch at the end of this series.",
+      "parentUuid": "25e8e3fb_b56d8ee4",
+      "range": {
+        "startLine": 1023,
+        "startChar": 3,
+        "endLine": 1023,
+        "endChar": 29
+      },
+      "revId": "6890b8a9ff94f045e576f715567f5355bf187e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
