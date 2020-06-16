@@ -372,8 +372,35 @@ static void cros_ec_tcss_init_port_status(struct cros_ec_tcss_info *info,
 	      (IOM_REG_LEN * (tcss_info->usb3_port - 1));
 
 	status = ioread32(reg);
-	if (!(status & IOM_PORT_STATUS_CONNECTED))
+
+	if (!(status & IOM_PORT_STATUS_CONNECTED)) {
+		/*
+		 * Mux reconfiguration is required after system suspend-resume.
+		 * For example the last Mux configuration is DP_ALT_MODE.
+		 * So after Mux configuration:
+		 *    Previous connection mode = Current connection mode =
+		 *    DP_ALT_MODE.
+		 *
+		 * Resume function calls the detect_cable for configuring the
+		 *    Mux. If the previous and current modes are same the
+		 *    detect cable function won't configure the Mux.
+		 *
+		 * After suspend the IOM port status bit 31 becomes 0 indicates
+		 * the port is in disconnect mode. Since the Mux configuration
+		 * is modified we need to update the previous connection mode
+		 * to disconnect mode.
+		 * Now detect_cable function finds in difference in connection
+		 * modes and reconfigures the Mux to last configured mode i.e.
+		 * DP_ALT_MODE.
+		 * This is being called at Init also hence should be
+		 * independent of Sx.
+		 *
+		 * Set the previous connection mode based on IOM port
+		 * connection status.
+		 */
+		tcss_info->conn_mode = PMC_IPC_DISCONNECT_MODE;
 		return;
+	}
 
 	activity_type = (status & IOM_PORT_STATUS_ACTIVITY_TYPE_MASK) >>
 			IOM_PORT_STATUS_ACTIVITY_TYPE_SHIFT;
