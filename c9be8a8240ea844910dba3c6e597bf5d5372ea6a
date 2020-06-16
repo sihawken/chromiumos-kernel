@@ -22,6 +22,29 @@
       "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fdde0d5_603266eb",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2020-06-16T08:02:11Z",
+      "side": 1,
+      "message": "Can we check for ieee80211_is_eapol only after reception of Assoc or Auth frames? which will avoid checking each and every frame and disable the check after successful EAPOL(Or EAPOL timeout?).\nIf above logic is implemented, TX perf will not be impacted.",
+      "range": {
+        "startLine": 1910,
+        "startChar": 0,
+        "endLine": 1910,
+        "endChar": 31
+      },
+      "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
