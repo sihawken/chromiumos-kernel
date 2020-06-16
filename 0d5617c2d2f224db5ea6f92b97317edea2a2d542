@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5386467_39068df5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-06-16T23:35:32Z",
+      "side": 1,
+      "message": "nit: Tiger Lake\n(\u003cString\u003e \u003cLake\u003e is the recommended format)",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "0d5617c2d2f224db5ea6f92b97317edea2a2d542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
