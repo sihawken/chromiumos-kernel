@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "2f4fcfdd_ef2a9103",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-17T19:46:34Z",
+      "side": 1,
+      "message": "nit maybe\n CHROMIUM: sched:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e3b731_d8822438",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-17T19:46:34Z",
+      "side": 1,
+      "message": "nit:\nChrome OS",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243f24c5_e17b9164",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-17T19:46:34Z",
+      "side": 1,
+      "message": "this probably needs #ifdef CONFIG_PROC_LATSENSE or it will fail to build when that is disabled",
+      "range": {
+        "startLine": 3508,
+        "startChar": 0,
+        "endLine": 3508,
+        "endChar": 74
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcca9c87_0a122868",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-17T19:46:34Z",
+      "side": 1,
+      "message": "nit:  Chromium OS ?\nI think there\u0027s a longer header somewhere maybe",
+      "range": {
+        "startLine": 3,
+        "startChar": 18,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12ad205f_5b2bad6d",
         "filename": "fs/proc/latsense.c",
         "patchSetId": 6
@@ -35,6 +127,29 @@
         "startChar": 9,
         "endLine": 57,
         "endChar": 12
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2dcd07_a4a181b4",
+        "filename": "kernel/sched/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-17T19:46:34Z",
+      "side": 1,
+      "message": "maybe the CAP_SYS_NICE check goes here?",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 4
       },
       "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
