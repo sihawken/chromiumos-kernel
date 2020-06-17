@@ -111,6 +111,24 @@
     },
     {
       "key": {
+        "uuid": "da353418_4ed2aab1",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-17T20:06:27Z",
+      "side": 1,
+      "message": "The browser process sets this and it does not have the CAP_SYS_NICE capability. How else do we restrict? The UID owning browser process is \u0027chronos\u0027 though which can write to those proc entries.",
+      "parentUuid": "12ad205f_5b2bad6d",
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e28317ba_45d54519",
         "filename": "fs/proc/latsense.c",
         "patchSetId": 6
@@ -122,6 +140,30 @@
       "writtenOn": "2020-06-17T19:30:54Z",
       "side": 1,
       "message": "kstrtoint will return -ERANGE for strings that can\u0027t be converted, should we just normalize this to return -EINVAL for all errors where kstrtoint can\u0027t convert, wdyt?",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b070f76_9d0268d7",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-17T20:06:27Z",
+      "side": 1,
+      "message": "That sounds reasonable, but I think the way I did it is consistent with other proc files such as clear_refs_write() or oom_adj_write() which return the kstrtoint error directly.",
+      "parentUuid": "e28317ba_45d54519",
       "range": {
         "startLine": 57,
         "startChar": 9,
