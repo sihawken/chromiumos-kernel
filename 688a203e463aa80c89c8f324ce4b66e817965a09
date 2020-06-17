@@ -129,6 +129,24 @@
     },
     {
       "key": {
+        "uuid": "92a93f3e_d7b30c9e",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-06-17T20:11:45Z",
+      "side": 1,
+      "message": "I see, would ptrace_may_access(p) make sense then? I\u0027m not terribly worried either way",
+      "parentUuid": "da353418_4ed2aab1",
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e28317ba_45d54519",
         "filename": "fs/proc/latsense.c",
         "patchSetId": 6
@@ -173,6 +191,30 @@
       "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18922d00_fc10e3b4",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-06-17T20:11:45Z",
+      "side": 1,
+      "message": "Got it, makes sense.",
+      "parentUuid": "5b070f76_9d0268d7",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
