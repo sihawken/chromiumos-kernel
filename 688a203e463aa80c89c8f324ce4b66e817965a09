@@ -147,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "2f01df94_6f5f474d",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-17T20:21:31Z",
+      "side": 1,
+      "message": "Cool. AFAIK, ptrace_may_access() is only used when the semantic is for the calling task to be allowed to access the target task\u0027s memory which may not fit for this particular case. Here we\u0027re just controlling its scheduling than its memory.",
+      "parentUuid": "92a93f3e_d7b30c9e",
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e28317ba_45d54519",
         "filename": "fs/proc/latsense.c",
         "patchSetId": 6
