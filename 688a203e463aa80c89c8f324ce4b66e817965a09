@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12ad205f_5b2bad6d",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-06-17T19:30:54Z",
+      "side": 1,
+      "message": "Should we be restricting this to tasks with CAP_SYS_NICE?",
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28317ba_45d54519",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-06-17T19:30:54Z",
+      "side": 1,
+      "message": "kstrtoint will return -ERANGE for strings that can\u0027t be converted, should we just normalize this to return -EINVAL for all errors where kstrtoint can\u0027t convert, wdyt?",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
