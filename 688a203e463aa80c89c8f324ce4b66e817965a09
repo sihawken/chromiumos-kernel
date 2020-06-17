@@ -238,6 +238,30 @@
       "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f44317_ffd17033",
+        "filename": "kernel/sched/latsense.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-06-17T20:12:14Z",
+      "side": 1,
+      "message": "I am not sure if any check is needed. For the old schedtune, it appears the only checks where of UID. schedtune chown\u0027s the tasks file to chronos:chronos , which is what allows browser process to write to it. The latency_sensitive proc file is writeable only by the owner (chronos) and should do the same.  cgroups.conf does:\n\n\n  schedtune_root_dir\u003d\"/sys/fs/cgroup/schedtune\"\n  if [ -d \"${schedtune_root_dir}\" ]; then\n    for cset in chrome chrome/urgent; do\n      cset_dir\u003d\"${schedtune_root_dir}/${cset}\"\n      mkdir -p \"${cset_dir}\"\n      chown chronos:chronos \"${cset_dir}/tasks\"\n    done\n  fi",
+      "parentUuid": "2b2dcd07_a4a181b4",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "688a203e463aa80c89c8f324ce4b66e817965a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
