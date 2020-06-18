@@ -22,6 +22,30 @@
       "revId": "b9005a7849216c8dc7f47045f22be6bdcfd21a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a11b05_9347f7f8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-06-18T03:04:22Z",
+      "side": 1,
+      "message": "this only enable more irq bits to check ovl irq stauts when irq happen, will not change display software flow.\ni have test this ok on mt8183.\nand i will confirm again.",
+      "parentUuid": "b3572b40_825d3c26",
+      "range": {
+        "startLine": 182,
+        "startChar": 16,
+        "endLine": 182,
+        "endChar": 25
+      },
+      "revId": "b9005a7849216c8dc7f47045f22be6bdcfd21a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
