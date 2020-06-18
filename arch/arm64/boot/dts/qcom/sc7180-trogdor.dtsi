@@ -564,6 +564,15 @@
 	vdds-supply = <&vdda_mipi_dsi0_pll>;
 };
 
+&msm_dp {
+	status = "ok";
+	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
+	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
+	pinctrl-names = "init", "default";
+	pinctrl-0 = <&dp_hot_plug_det>;
+	pinctrl-1 = <&dp_hot_plug_det_ctrl>;
+};
+
 edp_brij_i2c: &i2c2 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -1012,6 +1021,34 @@ ap_spi_fp: &spi10 {
 		pinconf {
 			pins = "gpio66";
 			bias-disable;
+		};
+	};
+
+	dp_hot_plug_det: dp-hot-plug-det {
+		pinmux {
+			pins = "gpio117";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio117";
+			bias-disable;
+			input-enable;
+			drive-strength = <2>;
+		};
+	};
+
+	dp_hot_plug_det_ctrl: dp-hot-plug-det-ctrl {
+		pinmux {
+			pins = "gpio117";
+			function = "dp_hot";
+		};
+
+		config {
+			pins = "gpio117";
+			bias-disable;
+			input-enable;
+			drive-strength = <2>;
 		};
 	};
 
