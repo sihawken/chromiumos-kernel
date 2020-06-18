@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fec61b9_1bc3aefa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-18T00:41:10Z",
+      "side": 1,
+      "message": "I\u0027d use names that reflect what the regulators control (CPU, GPU, etc.)",
+      "range": {
+        "startLine": 668,
+        "startChar": 1,
+        "endLine": 668,
+        "endChar": 9
+      },
+      "revId": "00fd4702e1ede67f5dbeb895cea1c4e49980cc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597585f9_d414c9e1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-18T00:41:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like a proper compatible string.\n\nmediatek,mt6315 should be enough?",
+      "revId": "00fd4702e1ede67f5dbeb895cea1c4e49980cc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
