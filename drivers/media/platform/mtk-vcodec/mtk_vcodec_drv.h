@@ -359,14 +359,14 @@ struct mtk_vcodec_dec_pdata {
  * @chip: chip this encoder is compatible with
  *
  * @uses_ext: whether the encoder uses the extended firmware messaging format
- * @name: whether the encoder core is vp8
+ * @name: name of the encoder as exposed to user-space
  * @min_birate: minimum supported encoding bitrate
  * @max_bitrate: maximum supported encoding bitrate
  * @capture_formats: array of supported capture formats
  * @num_capture_formats: number of entries in capture_formats
  * @output_formats: array of supported output formats
  * @num_output_formats: number of entries in output_formats
- * @core_id: stand for h264 or vp8 encode index
+ * @core_id: start offset of the core registers
  */
 struct mtk_vcodec_enc_pdata {
 	enum mtk_chip chip;

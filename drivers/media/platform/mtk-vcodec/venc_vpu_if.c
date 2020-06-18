@@ -256,8 +256,7 @@ int vpu_enc_encode(struct venc_vpu_inst *vpu, unsigned int bs_mode,
 		out.base.bs_addr = bs_buf->dma_addr;
 		out.base.bs_size = bs_buf->size;
 	}
-	if (is_ext && frame_info)
-	{
+	if (is_ext && frame_info) {
 		out.data_item = 3;
 		out.data[0] = frame_info->frm_cnt;
 		out.data[1] = frame_info->skip_frm_cnt;
