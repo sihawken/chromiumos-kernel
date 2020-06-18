@@ -16,8 +16,29 @@
 	sustainable-power = <4500>; /* milliwatts */
 };
 
+&i2c6 {
+	rt1015@28 {
+		compatible = "realtek,rt1015";
+		reg = <0x28>;
+	};
+
+	rt1015@29 {
+		compatible = "realtek,rt1015";
+		reg = <0x29>;
+	};
+};
+
+&max98357a {
+	status = "disabled";
+};
+
+
 &mt6358codec {
 	mediatek,dmic-mode = <1>; /* one-wire */
+};
+
+&sound {
+	compatible = "mediatek,mt8183_da7219_rt1015";
 };
 
 &touchscreen {
