@@ -1546,6 +1546,11 @@ static int __init i8042_probe(struct platform_device *dev)
 	if (error)
 		return error;
 
+#if 1
+	// Ignore i8042 for ManaTEE
+	return error;
+#endif
+
 #ifdef CONFIG_X86
 	if (i8042_dritek)
 		i8042_dritek_enable();
