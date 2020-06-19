@@ -2137,6 +2137,7 @@ static int cpu_enable_non_boot_scope_capabilities(void *__unused)
 	int i;
 	u16 non_boot_scope = SCOPE_ALL & ~SCOPE_BOOT_CPU;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	for_each_available_cap(i) {
 		const struct arm64_cpu_capabilities *cap = cpu_hwcaps_ptrs[i];
 
@@ -2146,9 +2147,11 @@ static int cpu_enable_non_boot_scope_capabilities(void *__unused)
 		if (!(cap->type & non_boot_scope))
 			continue;
 
+		pr_info("DOUG: %s %d, i=%d, desc=%s\n", __func__, __LINE__, i, cap->desc);
 		if (cap->cpu_enable)
 			cap->cpu_enable(cap);
 	}
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -2165,6 +2168,7 @@ static void __init enable_cpu_capabilities(u16 scope_mask)
 	scope_mask &= ARM64_CPUCAP_SCOPE_MASK;
 	boot_scope = !!(scope_mask & SCOPE_BOOT_CPU);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	for (i = 0; i < ARM64_NCAPS; i++) {
 		unsigned int num;
 
@@ -2190,6 +2194,7 @@ static void __init enable_cpu_capabilities(u16 scope_mask)
 			 */
 			caps->cpu_enable(caps);
 	}
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	/*
 	 * For all non-boot scope capabilities, use stop_machine()
@@ -2200,6 +2205,7 @@ static void __init enable_cpu_capabilities(u16 scope_mask)
 	if (!boot_scope)
 		stop_machine(cpu_enable_non_boot_scope_capabilities,
 			     NULL, cpu_online_mask);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 }
 
 /*
@@ -2468,6 +2474,7 @@ static void __init setup_system_capabilities(void)
 	 * that are not enabled already.
 	 */
 	update_cpu_capabilities(SCOPE_SYSTEM);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	enable_cpu_capabilities(SCOPE_ALL & ~SCOPE_BOOT_CPU);
 }
 
@@ -2475,22 +2482,32 @@ void __init setup_cpu_features(void)
 {
 	u32 cwg;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	setup_system_capabilities();
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	mark_const_caps_ready();
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	setup_elf_hwcaps(arm64_elf_hwcaps);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	if (system_supports_32bit_el0())
 		setup_elf_hwcaps(compat_elf_hwcaps);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	if (system_uses_ttbr0_pan())
 		pr_info("emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching\n");
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	sve_setup();
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	minsigstksz_setup();
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	/* Advertise that we have computed the system capabilities */
 	set_sys_caps_initialised();
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	/*
 	 * Check for sane CTR_EL0.CWG value.
 	 */
@@ -2498,6 +2515,7 @@ void __init setup_cpu_features(void)
 	if (!cwg)
 		pr_warn("No Cache Writeback Granule information, assuming %d\n",
 			ARCH_DMA_MINALIGN);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 }
 
 static bool __maybe_unused

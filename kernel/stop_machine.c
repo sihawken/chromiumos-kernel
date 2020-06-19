@@ -604,6 +604,7 @@ int stop_machine_cpuslocked(cpu_stop_fn_t fn, void *data,
 
 	lockdep_assert_cpus_held();
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	if (!stop_machine_initialized) {
 		/*
 		 * Handle the case where stop_machine() is called
@@ -623,6 +624,7 @@ int stop_machine_cpuslocked(cpu_stop_fn_t fn, void *data,
 		return ret;
 	}
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	/* Set the initial state and stop all online cpus. */
 	set_state(&msdata, MULTI_STOP_PREPARE);
 	return stop_cpus(cpu_online_mask, multi_cpu_stop, &msdata);

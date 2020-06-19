@@ -414,7 +414,9 @@ void __init smp_cpus_done(unsigned int max_cpus)
 {
 	pr_info("SMP: Total of %d processors activated.\n", num_online_cpus());
 	setup_cpu_features();
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	hyp_mode_check();
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	apply_alternatives_all();
 	mark_linear_text_alias_ro();
 }
