@@ -6,7 +6,7 @@
 /dts-v1/;
 #include "mt8192.dtsi"
 #include <dt-bindings/gpio/gpio.h>
-#include "mt6359p.dtsi"
+#include "mt6359.dtsi"
 
 / {
 	model = "MediaTek Asurada rev1 board";
@@ -198,7 +198,7 @@
 &gpu {
 	supply-names = "mali","mali_sram";
 	mali-supply = <&mt6315_7_vbuck1>;
-	mali_sram-supply = <&mt6359p_vsram_others_reg>;
+	mali_sram-supply = <&mt6359_vsram_others_ldo_reg>;
 	operating-points-v2 = <&gpu_opp_table>;
 	power_model@0 {
 		compatible = "arm,mali-simple-power-model";
@@ -868,29 +868,29 @@
 };
 
 /* for CORE */
-&mt6359p_vgpu11_reg {
+&mt6359_vgpu11_buck_reg {
 	regulator-always-on;
 };
 
 /* for APU */
-&mt6359p_vproc1_reg {
+&mt6359_vproc1_buck_reg {
 	regulator-always-on;
 };
 
 /* for EMMC */
-&mt6359p_vufs_reg {
+&mt6359_vufs_ldo_reg {
 	regulator-always-on;
 };
 
-&mt6359p_vemc_reg {
+&mt6359_vemc_1_ldo_reg {
 	regulator-always-on;
 };
 
-&mt6359p_vaud18_reg {
+&mt6359_vaud18_ldo_reg {
 	regulator-always-on;
 };
 
-&mt6359p_vrf12_reg {
+&mt6359_vrf12_ldo_reg {
 	regulator-always-on;
 };
 
