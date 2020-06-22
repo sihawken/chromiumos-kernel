@@ -3952,6 +3952,10 @@ L:	linux-media@vger.kernel.org
 S:	Maintained
 T:	git git://linuxtv.org/media_tree.git
 F:	Documentation/devicetree/bindings/media/i2c/chontel,ch7322.yaml
+<<<<<<< PATCH SET (2e317d BACKPORT: media: cec: i2c: ch7322: Add ch7322 CEC controller)
+F:	drivers/media/cec/i2c/ch7322.c
+=======
+>>>>>>> BASE      (91c05e UPSTREAM: media: dt-bindings: Add ch7322 media i2c device)
 
 CIRRUS LOGIC AUDIO CODEC DRIVERS
 M:	Brian Austin <brian.austin@cirrus.com>
