@@ -21,7 +21,10 @@
 #include <linux/input.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
+<<<<<<< HEAD   (19c6b2 UPSTREAM: cpufreq/intel_pstate: Fix wrong macro conversion)
 #include <linux/serial_core.h>
+=======
+>>>>>>> BRANCH (67cb01 Linux 5.4.48)
 
 #define MAX_CONFIG_LEN		40
 
@@ -43,12 +46,15 @@ static int			kgdb_tty_line;
 
 static struct platform_device *kgdboc_pdev;
 
+<<<<<<< HEAD   (19c6b2 UPSTREAM: cpufreq/intel_pstate: Fix wrong macro conversion)
 #if IS_BUILTIN(CONFIG_KGDB_SERIAL_CONSOLE)
 static struct kgdb_io		kgdboc_earlycon_io_ops;
 static struct console		*earlycon;
 static int                      (*earlycon_orig_exit)(struct console *con);
 #endif /* IS_BUILTIN(CONFIG_KGDB_SERIAL_CONSOLE) */
 
+=======
+>>>>>>> BRANCH (67cb01 Linux 5.4.48)
 #ifdef CONFIG_KDB_KEYBOARD
 static int kgdboc_reset_connect(struct input_handler *handler,
 				struct input_dev *dev,
@@ -164,8 +170,11 @@ static inline void cleanup_earlycon(void) { }
 
 static void cleanup_kgdboc(void)
 {
+<<<<<<< HEAD   (19c6b2 UPSTREAM: cpufreq/intel_pstate: Fix wrong macro conversion)
 	cleanup_earlycon();
 
+=======
+>>>>>>> BRANCH (67cb01 Linux 5.4.48)
 	if (configured != 1)
 		return;
 

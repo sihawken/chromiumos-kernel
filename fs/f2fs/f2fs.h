@@ -138,9 +138,13 @@ struct f2fs_mount_info {
 	int alloc_mode;			/* segment allocation policy */
 	int fsync_mode;			/* fsync policy */
 	bool test_dummy_encryption;	/* test dummy encryption */
+<<<<<<< HEAD   (19c6b2 UPSTREAM: cpufreq/intel_pstate: Fix wrong macro conversion)
 #ifdef CONFIG_FS_ENCRYPTION
 	bool inlinecrypt;		/* inline encryption enabled */
 #endif
+=======
+	block_t unusable_cap_perc;	/* percentage for cap */
+>>>>>>> BRANCH (67cb01 Linux 5.4.48)
 	block_t unusable_cap;		/* Amount of space allowed to be
 					 * unusable when disabling checkpoint
 					 */
