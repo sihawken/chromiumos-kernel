@@ -2008,7 +2008,16 @@ static int snd_pcm_link(struct snd_pcm_substream *substream, int fd)
 	}
 	pcm_file = f.file->private_data;
 	substream1 = pcm_file->substream;
+<<<<<<< HEAD   (0bd074 FROMLIST: drm/mediatek: check plane visibility in atomic_upd)
 	group = kzalloc(sizeof(*group), GFP_KERNEL);
+=======
+	if (substream == substream1) {
+		res = -EINVAL;
+		goto _badf;
+	}
+
+	group = kmalloc(sizeof(*group), GFP_KERNEL);
+>>>>>>> BRANCH (b3a99f Linux 4.19.129)
 	if (!group) {
 		res = -ENOMEM;
 		goto _nolock;
