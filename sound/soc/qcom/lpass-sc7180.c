@@ -88,6 +88,16 @@ static int sc7180_init_dmactl_bitfields(struct lpaif_dmactl *dmactl,
 	return 0;
 }
 
+static void sc7180_free_dmactl_bitfields(struct lpaif_dmactl *dmactl)
+{
+	regmap_field_free(dmactl->bursten);
+	regmap_field_free(dmactl->wpscnt);
+	regmap_field_free(dmactl->fifowm);
+	regmap_field_free(dmactl->intf);
+	regmap_field_free(dmactl->enable);
+	regmap_field_free(dmactl->dyncclk);
+}
+
 static int sc7180_lpass_alloc_dma_channel(struct lpass_data *drvdata,
 					   int direction)
 {
@@ -122,7 +132,7 @@ static int sc7180_lpass_free_dma_channel(struct lpass_data *drvdata, int chan)
 	return 0;
 }
 
-static int sc7180_init_i2sctl_bitfields(struct lpaif_i2sctl *i2sctl,
+static int sc7180_init_i2sctl_bitfields(struct device *dev, struct lpaif_i2sctl *i2sctl,
 					struct regmap *map, unsigned int reg)
 {
 	struct reg_field loopback = I2SCTL_LOOPBACK_V2_FLD(reg);
@@ -135,15 +145,15 @@ static int sc7180_init_i2sctl_bitfields(struct lpaif_i2sctl *i2sctl,
 	struct reg_field wssrc = I2SCTL_WSSRC_V2_FLD(reg);
 	struct reg_field bitwidth = I2SCTL_BITWIDTH_V2_FLD(reg);
 
-	i2sctl->loopback = regmap_field_alloc(map, loopback);
-	i2sctl->spken = regmap_field_alloc(map, spken);
-	i2sctl->spkmode = regmap_field_alloc(map, spkmode);
-	i2sctl->spkmono = regmap_field_alloc(map, spkmono);
-	i2sctl->micen = regmap_field_alloc(map, micen);
-	i2sctl->micmode = regmap_field_alloc(map, micmode);
-	i2sctl->micmono = regmap_field_alloc(map, micmono);
-	i2sctl->wssrc = regmap_field_alloc(map, wssrc);
-	i2sctl->bitwidth = regmap_field_alloc(map, bitwidth);
+	i2sctl->loopback = devm_regmap_field_alloc(dev, map, loopback);
+	i2sctl->spken = devm_regmap_field_alloc(dev, map, spken);
+	i2sctl->spkmode = devm_regmap_field_alloc(dev, map, spkmode);
+	i2sctl->spkmono = devm_regmap_field_alloc(dev, map, spkmono);
+	i2sctl->micen =	devm_regmap_field_alloc(dev, map, micen);
+	i2sctl->micmode = devm_regmap_field_alloc(dev, map, micmode);
+	i2sctl->micmono = devm_regmap_field_alloc(dev, map, micmono);
+	i2sctl->wssrc = devm_regmap_field_alloc(dev, map, wssrc);
+	i2sctl->bitwidth = devm_regmap_field_alloc(dev, map, bitwidth);
 
 	if (IS_ERR(i2sctl->loopback) || IS_ERR(i2sctl->spken) ||
 	    IS_ERR(i2sctl->spkmode) || IS_ERR(i2sctl->spkmono) ||
@@ -230,6 +240,7 @@ static struct lpass_variant sc7180_data = {
 	.free_dma_channel	= sc7180_lpass_free_dma_channel,
 	.init_i2sctl_fields	= sc7180_init_i2sctl_bitfields,
 	.init_dmactl_fields	= sc7180_init_dmactl_bitfields,
+	.free_dmactl_fields	= sc7180_free_dmactl_bitfields,
 };
 
 static const struct of_device_id sc7180_lpass_cpu_device_id[] = {
@@ -243,7 +254,7 @@ static struct platform_driver sc7180_lpass_cpu_platform_driver = {
 		.of_match_table = of_match_ptr(sc7180_lpass_cpu_device_id),
 	},
 	.probe = asoc_qcom_lpass_cpu_platform_probe,
-	.remove = asoc_qcom_lpass_cpu_platform_probe,
+	.remove = asoc_qcom_lpass_cpu_platform_remove,
 };
 
 module_platform_driver(sc7180_lpass_cpu_platform_driver);

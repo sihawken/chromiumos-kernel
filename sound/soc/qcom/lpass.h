@@ -119,10 +119,11 @@ struct lpass_variant {
 	int num_clks;
 
 	/* SOC specific reg_fields initalizaion for control registers */
-	int (*init_i2sctl_fields)(struct lpaif_i2sctl *i2sctl,
+	int (*init_i2sctl_fields)(struct device *dev, struct lpaif_i2sctl *i2sctl,
 				  struct regmap *map, unsigned int reg);
 	int (*init_dmactl_fields)(struct lpaif_dmactl *dmactl,
 				  struct regmap *map, unsigned int reg);
+	void (*free_dmactl_fields)(struct lpaif_dmactl *dmactl);
 };
 
 /* register the platform driver from the CPU DAI driver */
