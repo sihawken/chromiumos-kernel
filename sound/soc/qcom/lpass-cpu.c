@@ -47,17 +47,7 @@ static int lpass_cpu_daiops_startup(struct snd_pcm_substream *substream,
 		struct snd_soc_dai *dai)
 {
 	struct lpass_data *drvdata = snd_soc_dai_get_drvdata(dai);
-	struct lpaif_i2sctl *i2sctl = drvdata->i2sctl[dai->driver->id];
-	struct lpass_variant *v = drvdata->variant;
 	int ret;
-
-	/* Initialize bitfields for dai I2SCTL register */
-	ret = v->init_i2sctl_fields(i2sctl, drvdata->lpaif_map,
-				    LPAIF_I2SCTL_REG(v, dai->driver->id));
-	if (ret) {
-		dev_err(dai->dev, "error init i2sctl field: %d\n", ret);
-		return ret;
-	}
 
 	ret = clk_prepare_enable(drvdata->mi2s_osr_clk[dai->driver->id]);
 	if (ret) {
@@ -94,7 +84,7 @@ static int lpass_cpu_daiops_hw_params(struct snd_pcm_substream *substream,
 	unsigned int channels = params_channels(params);
 	unsigned int rate = params_rate(params);
 	unsigned int mode;
-	int bitwidth, ret;
+	int bitwidth, ret, regval;
 
 	bitwidth = snd_pcm_format_width(format);
 	if (bitwidth < 0) {
@@ -118,20 +108,20 @@ static int lpass_cpu_daiops_hw_params(struct snd_pcm_substream *substream,
 
 	switch (bitwidth) {
 	case 16:
-		bitwidth = LPAIF_I2SCTL_BITWIDTH_16;
+		regval = LPAIF_I2SCTL_BITWIDTH_16;
 		break;
 	case 24:
-		bitwidth = LPAIF_I2SCTL_BITWIDTH_24;
+		regval = LPAIF_I2SCTL_BITWIDTH_24;
 		break;
 	case 32:
-		bitwidth = LPAIF_I2SCTL_BITWIDTH_32;
+		regval = LPAIF_I2SCTL_BITWIDTH_32;
 		break;
 	default:
 		dev_err(dai->dev, "invalid bitwidth given: %d\n", bitwidth);
 		return -EINVAL;
 	}
 
-	ret = regmap_field_write(i2sctl->bitwidth, bitwidth);
+	ret = regmap_field_write(i2sctl->bitwidth, regval);
 	if (ret) {
 		dev_err(dai->dev, "error updating bitwidth field: %d\n", ret);
 		return ret;
@@ -615,6 +605,14 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
 		drvdata->i2sctl[i] = devm_kzalloc(&pdev->dev,
 						  sizeof(struct lpaif_i2sctl),
 						  GFP_KERNEL);
+
+		/* Initialize bitfields for dai I2SCTL register */
+		ret = variant->init_i2sctl_fields(dev, drvdata->i2sctl[i], drvdata->lpaif_map,
+						LPAIF_I2SCTL_REG(variant, dai_id));
+		if (ret) {
+			dev_err(dev, "error init i2sctl field: %d\n", ret);
+			return ret;
+		}
 
 	}
 

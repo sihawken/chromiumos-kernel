@@ -76,8 +76,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 	if (dma_ch < 0)
 		return dma_ch;
 
-	drvdata->dmactl[dma_ch] = devm_kzalloc(soc_runtime->dev,
-					       sizeof(struct lpaif_dmactl),
+	drvdata->dmactl[dma_ch] = kzalloc(sizeof(struct lpaif_dmactl),
 					       GFP_KERNEL);
 	if (drvdata->dmactl[dma_ch] == NULL) {
 		dev_err(soc_runtime->dev, "error allocating dmactl fields\n");
@@ -131,6 +130,9 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
 	struct lpass_pcm_data *data;
 
 	data = runtime->private_data;
+	v->free_dmactl_fields(drvdata->dmactl[data->dma_ch]);
+	kfree(drvdata->dmactl[data->dma_ch]);
+
 	drvdata->substream[data->dma_ch] = NULL;
 	if (v->free_dma_channel)
 		v->free_dma_channel(drvdata, data->dma_ch);
