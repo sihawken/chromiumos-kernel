@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22c89bd_25adeafc",
+        "filename": "mm/memory.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-06-24T20:20:38Z",
+      "side": 1,
+      "message": "nitpick: and same here, then this patch can also be tagged as UPSTREAM.",
+      "range": {
+        "startLine": 2934,
+        "startChar": 0,
+        "endLine": 2935,
+        "endChar": 25
+      },
+      "revId": "77c3c5d6a70534a28548a87d7e7a494230d4b4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

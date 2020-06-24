@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b003fe9_9cecad51",
+        "filename": "mm/memory.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2923,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-06-24T20:20:38Z",
+      "side": 0,
+      "message": "nitpick: one line as the original commit has",
+      "range": {
+        "startLine": 2922,
+        "startChar": 0,
+        "endLine": 2923,
+        "endChar": 19
+      },
+      "revId": "a7f1da9f37e7533e7e29fafa4c30c38e975348ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
