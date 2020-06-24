@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fcba79f_92c2bb31",
+        "filename": "mm/memory.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2932,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-24T02:03:33Z",
+      "side": 1,
+      "message": "nit: delete - differs from  original",
+      "range": {
+        "startLine": 2932,
+        "startChar": 8,
+        "endLine": 2932,
+        "endChar": 9
+      },
+      "revId": "61d0439d63270b018c0c20094cabc63bc80e24ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db794d11_c90a7dad",
+        "filename": "mm/memory.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-24T02:03:33Z",
+      "side": 1,
+      "message": "nit: delete - differs from  original",
+      "range": {
+        "startLine": 2936,
+        "startChar": 3,
+        "endLine": 2936,
+        "endChar": 4
+      },
+      "revId": "61d0439d63270b018c0c20094cabc63bc80e24ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
