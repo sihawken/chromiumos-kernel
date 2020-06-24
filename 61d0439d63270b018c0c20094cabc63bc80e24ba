@@ -93,6 +93,54 @@
       "revId": "61d0439d63270b018c0c20094cabc63bc80e24ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d9ddd1_00f32ee8",
+        "filename": "mm/memory.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-06-24T18:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b05031_f8a440ca",
+      "range": {
+        "startLine": 2936,
+        "startChar": 3,
+        "endLine": 2936,
+        "endChar": 4
+      },
+      "revId": "61d0439d63270b018c0c20094cabc63bc80e24ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dac651a_d4650354",
+        "filename": "mm/memory.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-06-24T18:55:10Z",
+      "side": 1,
+      "message": "Yep makes sense, I\u0027ll update it and send a new series in a few minutes.",
+      "parentUuid": "a8b05031_f8a440ca",
+      "range": {
+        "startLine": 2936,
+        "startChar": 3,
+        "endLine": 2936,
+        "endChar": 4
+      },
+      "revId": "61d0439d63270b018c0c20094cabc63bc80e24ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
