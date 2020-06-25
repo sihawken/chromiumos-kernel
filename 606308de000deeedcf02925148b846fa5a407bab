@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "677b0e21_8b19ec5c",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2020-06-25T14:51:34Z",
+      "side": 1,
+      "message": "You should really base you patches on top of [1].\n\n[1] https://patchwork.ozlabs.org/project/devicetree-bindings/patch/20200306085513.76024-1-ikjn@chromium.org/",
+      "revId": "606308de000deeedcf02925148b846fa5a407bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
