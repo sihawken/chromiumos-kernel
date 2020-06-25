@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ce4e73b_b46b7c85",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-idp.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-25T20:18:44Z",
+      "side": 1,
+      "message": "These are wrong, but it\u0027s what landed upstream and we\u0027re no worse off than we were before, so no harm in landing.  Should be fixed with:\n\nhttps://lore.kernel.org/r/20200625131658.REPOST.1.I32960cd32bb84d6db4127c906d7e371fa29caebf@changeid",
+      "range": {
+        "startLine": 394,
+        "startChar": 1,
+        "endLine": 397,
+        "endChar": 31
+      },
+      "revId": "bd21c1e4859d1e0a7fa40be64b308d132d82ec0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
