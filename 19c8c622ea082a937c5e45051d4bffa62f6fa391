@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0539434c_6fd3f1c7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-06-25T20:15:29Z",
+      "side": 1,
+      "message": "I also wonder if having this as l11c was a hack to make things work until -ch1 was properly specified (b/157075122).  l10c is already held open by Bluetooth so maybe it was more important to have someone enable l11c?\n\n...maybe we should just hold off on this CL until b/157075122 is solved?",
+      "range": {
+        "startLine": 788,
+        "startChar": 17,
+        "endLine": 788,
+        "endChar": 28
+      },
+      "revId": "19c8c622ea082a937c5e45051d4bffa62f6fa391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
