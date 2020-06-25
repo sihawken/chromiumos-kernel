@@ -16,6 +16,24 @@
       "revId": "606308de000deeedcf02925148b846fa5a407bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32bf727_ed7efb23",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-06-25T18:59:31Z",
+      "side": 1,
+      "message": "I see that patch did not land. once that land, i will fetch that google,cros-ec.yaml and update documentation in upstream.",
+      "parentUuid": "677b0e21_8b19ec5c",
+      "revId": "606308de000deeedcf02925148b846fa5a407bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
