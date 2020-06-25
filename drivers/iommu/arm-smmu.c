@@ -1519,6 +1519,9 @@ static int arm_smmu_domain_get_attr(struct iommu_domain *domain,
 		case DOMAIN_ATTR_NESTING:
 			*(int *)data = (smmu_domain->stage == ARM_SMMU_DOMAIN_NESTED);
 			return 0;
+		case DOMAIN_ATTR_QCOM_SYS_CACHE:
+			*((int *)data) = smmu_domain->sys_cache;
+			return 0;
 		default:
 			return -ENODEV;
 		}
@@ -1558,6 +1561,17 @@ static int arm_smmu_domain_set_attr(struct iommu_domain *domain,
 				smmu_domain->stage = ARM_SMMU_DOMAIN_NESTED;
 			else
 				smmu_domain->stage = ARM_SMMU_DOMAIN_S1;
+			break;
+		case DOMAIN_ATTR_QCOM_SYS_CACHE:
+			if (smmu_domain->smmu) {
+				ret = -EPERM;
+				goto out_unlock;
+			}
+
+			if (*((int *)data))
+				smmu_domain->sys_cache = true;
+			else
+				smmu_domain->sys_cache = false;
 			break;
 		default:
 			ret = -ENODEV;
