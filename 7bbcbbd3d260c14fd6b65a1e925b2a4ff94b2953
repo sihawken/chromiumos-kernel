@@ -39,6 +39,24 @@
       "revId": "7bbcbbd3d260c14fd6b65a1e925b2a4ff94b2953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69115bc6_a584b88c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2020-06-26T16:41:48Z",
+      "side": 1,
+      "message": "Thanks for the feedback Dmitry. I completely agree with what you said and that was the intent I wanted to put in but I think I ended up phrasing it incorrectly. Basically, the device driver is in a better position to identify the right configuration based on information exposed by the BIOS and what the runtime/suspend expectations are.\n\nAs you mentioned, in case of ELAN device, its driver would take whatever BIOS is telling and use that information. In case of gpio-keys, the driver uses one setting for normal operation and BIOS setting for suspend.\n\nI will rework this part to make it softer.",
+      "parentUuid": "3e5aa9c7_2ba5a4c9",
+      "revId": "7bbcbbd3d260c14fd6b65a1e925b2a4ff94b2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
