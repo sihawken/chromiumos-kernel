@@ -275,12 +275,6 @@ static int cros_ec_cec_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
-	ret = device_init_wakeup(&pdev->dev, 1);
-	if (ret) {
-		dev_err(&pdev->dev, "failed to initialize wakeup\n");
-		return ret;
-	}
-
 	cros_ec_cec->adap = cec_allocate_adapter(&cros_ec_cec_ops, cros_ec_cec,
 						 DRV_NAME, CEC_CAP_DEFAULTS, 1);
 	if (IS_ERR(cros_ec_cec->adap))
@@ -304,6 +298,8 @@ static int cros_ec_cec_probe(struct platform_device *pdev)
 
 	cec_register_cec_notifier(cros_ec_cec->adap, cros_ec_cec->notify);
 
+	device_init_wakeup(&pdev->dev, 1);
+
 	return 0;
 }
 
@@ -326,6 +322,8 @@ static int cros_ec_cec_remove(struct platform_device *pdev)
 
 	if (cros_ec_cec->notify)
 		cec_notifier_put(cros_ec_cec->notify);
+
+	device_init_wakeup(&pdev->dev, 0);
 
 	return 0;
 }
