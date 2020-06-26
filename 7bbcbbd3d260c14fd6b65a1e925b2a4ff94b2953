@@ -22,6 +22,23 @@
       "revId": "7bbcbbd3d260c14fd6b65a1e925b2a4ff94b2953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5aa9c7_2ba5a4c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2020-06-26T16:32:01Z",
+      "side": 1,
+      "message": "I do not think this statement is 100% correct. We do want platform to provide settings that make sense for that platform (i.e. if on a certain platform we for some reason invert the polarity of attention line the Elan driver would not know it, but platform does and thus could specify \"trigger high\" vs \"trigger low\"). However we still want drivers to have a voice and be able to reconfigure unless the desired mode is not compatible with other users.\n\nNot arguing against the patch, just would want to soften the wording.",
+      "revId": "7bbcbbd3d260c14fd6b65a1e925b2a4ff94b2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
