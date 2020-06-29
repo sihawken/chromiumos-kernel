@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07876dbe_e26f4221",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-06-29T21:07:01Z",
+      "side": 1,
+      "message": "Please rephrase to (e.g.):\n    CHROMIUM: config: Enable MTK SPI-NOR controller\n    \n    cat \u003c\u003cEOF | tee -a \\\n       chromeos/config/arm64/chromiumos-arm64.flavour.config \\\n       chromeos/config/arm64/chromiumos-mediatek.flavour.config\n    CONFIG_SPI_MTK_QUADSPI\u003dy\n    EOF\n    \n    ./chromeos/scripts/kernelconfig olddefconfig\n\n\nThis will help realize if you have normalized the config",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "86fe12d33bd2c4d73fddebf07513a080441fc2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a3fdbef_9c75b6f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-06-29T21:07:01Z",
+      "side": 1,
+      "message": "we need a bug",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "86fe12d33bd2c4d73fddebf07513a080441fc2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8c1d27_e76c7b22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-06-29T21:07:01Z",
+      "side": 1,
+      "message": "please also verify that it takes affect - something in the lines of `modprobe configs; zcat /proc/config.gz | grep \"YOUR_CONFIG\"` on top of boot",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "86fe12d33bd2c4d73fddebf07513a080441fc2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
