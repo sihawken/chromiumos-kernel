@@ -97,6 +97,15 @@ config KVM_MMU_AUDIT
 	 This option adds a R/W kVM module parameter 'mmu_audit', which allows
 	 auditing of KVM MMU events at runtime.
 
+config KVM_VMENTRY_L1D_FLUSH_ALWAYS
+	bool "L1D cache flush on every VMENTER"
+	depends on KVM && X86 && X86_64
+	---help---
+	 If set this option configures the L1D cache flush to happen on every
+	 VMENTER. This is similar to setting the option / parameter to
+	 kvm-intel.vmentry_l1d_flush=always. If unset, the flush setting
+	 remains unchanged.
+
 # OK, it's a little counter-intuitive to do this, but it puts it neatly under
 # the virtualization menu.
 source "drivers/vhost/Kconfig"

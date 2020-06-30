@@ -587,6 +587,11 @@ enum vmx_l1d_flush_state {
 	VMENTER_L1D_FLUSH_NOT_REQUIRED,
 };
 
+#ifdef CONFIG_KVM_VMENTRY_L1D_FLUSH_ALWAYS
+extern enum vmx_l1d_flush_state l1tf_vmx_mitigation = VMENTER_L1D_FLUSH_ALWAYS;
+#else
 extern enum vmx_l1d_flush_state l1tf_vmx_mitigation;
+#endif
+
 
 #endif
