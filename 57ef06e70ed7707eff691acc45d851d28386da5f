@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b69af737_1566c7aa",
+        "filename": "experimental/drivers/net/wireless/ath/ath10k/debug_htt_stats.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-06-30T18:22:33Z",
+      "side": 1,
+      "message": "Dheeraj / Shamant, as discussed offline, please remove \"le32_to_cpu\" and try a build. That should solve the compilation issue you are facing.",
+      "range": {
+        "startLine": 1323,
+        "startChar": 25,
+        "endLine": 1323,
+        "endChar": 36
+      },
+      "revId": "57ef06e70ed7707eff691acc45d851d28386da5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d09f0034_cc61f0a1",
         "filename": "experimental/drivers/net/wireless/ath/ath10k/debug_htt_stats.c",
         "patchSetId": 1
