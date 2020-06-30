@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b43b5f6_b28cfa24",
+        "filename": "fs/verity/open.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2020-06-30T23:31:48Z",
+      "side": 1,
+      "message": "4.14 doesn\u0027t have KMEM_CACHE_USERCOPY().  Use KMEM_CACHE() instead; see f2fs-stable/linux-4.14.y.",
+      "range": {
+        "startLine": 312,
+        "startChar": 24,
+        "endLine": 312,
+        "endChar": 43
+      },
+      "revId": "c021a6c8ffbcd4b8c968a9e444dcfa284db874aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
