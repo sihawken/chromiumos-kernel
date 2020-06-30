@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eba98d0_62a55748",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-30T02:14:40Z",
+      "side": 1,
+      "message": "Should we include a test for this scenario?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "d053156f1d58a525bb0562482ff4af47ab2f1b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
