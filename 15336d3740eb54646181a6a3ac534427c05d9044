@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4174f54_b05abb9b",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2982,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-30T01:19:54Z",
+      "side": 0,
+      "message": "This is only called from hci_unregister_dev so this makes sense to me.",
+      "revId": "15336d3740eb54646181a6a3ac534427c05d9044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
