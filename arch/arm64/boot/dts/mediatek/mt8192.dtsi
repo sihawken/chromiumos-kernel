@@ -949,6 +949,12 @@
 			#clock-cells = <1>;
 		};
 
+		test_ipi {
+			compatible = "mediatek,test-ipi";
+			mediatek,scp = <&scp>;
+			status = "okay";
+		};
+
 		pcie: pcie@11230000 {
 			compatible = "mediatek,mt8192-pcie";
 			device_type = "pci";
