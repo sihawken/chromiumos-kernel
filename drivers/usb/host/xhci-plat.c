@@ -268,11 +268,23 @@ static int xhci_plat_resume(struct device *dev)
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 	int ret;
 
+<<<<<<< HEAD   (04ad79 FROMLIST: platform: chrome: Fix EC timestamp overflow)
 	pm_runtime_get_sync(dev);
 	ret = xhci_resume(xhci, 0);
 	pm_runtime_put(dev);
 
 	return ret;
+=======
+	ret = xhci_resume(xhci, 0);
+	if (ret)
+		return ret;
+
+	pm_runtime_disable(dev);
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+
+	return 0;
+>>>>>>> BRANCH (480787 Linux 4.4.229)
 }
 
 static const struct dev_pm_ops xhci_plat_pm_ops = {
