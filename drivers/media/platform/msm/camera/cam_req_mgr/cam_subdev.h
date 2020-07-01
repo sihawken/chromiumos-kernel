@@ -64,12 +64,12 @@ struct cam_subdev {
  *
  * @brief:      Camera Subdevice node probe function for v4l2 setup
  *
- * @sd:                    Camera subdevice object
+ * @csd:                   Camera subdevice object
  * @name:                  Name of the subdevice node
  * @dev_type:              Subdevice node type
  *
  */
-int cam_subdev_probe(struct cam_subdev *sd, struct platform_device *pdev,
+int cam_subdev_probe(struct cam_subdev *csd, struct platform_device *pdev,
 	char *name, uint32_t dev_type);
 
 /**
@@ -77,10 +77,10 @@ int cam_subdev_probe(struct cam_subdev *sd, struct platform_device *pdev,
  *
  * @brief:      Called when subdevice node is unloaded
  *
- * @sd:                    Camera subdevice node object
+ * @csd:                    Camera subdevice node object
  *
  */
-int cam_subdev_remove(struct cam_subdev *sd);
+int cam_subdev_remove(struct cam_subdev *csd);
 
 /**
  * cam_register_subdev_fops()
@@ -98,9 +98,9 @@ void cam_register_subdev_fops(struct v4l2_file_operations *fops);
  *           subdevice node when it tries to register itself to the camera
  *           request manager
  *
- * @sd:                    Pointer to struct cam_subdev.
+ * @csd:                    Pointer to struct cam_subdev.
  */
-int cam_register_subdev(struct cam_subdev *sd);
+int cam_register_subdev(struct cam_subdev *csd);
 
 /**
  * cam_unregister_subdev()
@@ -109,8 +109,8 @@ int cam_register_subdev(struct cam_subdev *sd);
  *            subdevice node when it tries to unregister itself from the
  *            camera request manger
  *
- * @sd:                    Pointer to struct cam_subdev.
+ * @csd:                   Pointer to struct cam_subdev.
  */
-int cam_unregister_subdev(struct cam_subdev *sd);
+int cam_unregister_subdev(struct cam_subdev *csd);
 
 #endif /* _CAM_SUBDEV_H_ */
