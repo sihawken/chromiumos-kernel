@@ -3,6 +3,7 @@
  * Copyright (c) 2018 The Linux Foundation. All rights reserved.
  */
 
+#include <linux/bits.h>
 #include <linux/clk.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
@@ -1158,7 +1159,13 @@ static irqreturn_t ath10k_snoc_per_engine_handler(int irq, void *arg)
 		return IRQ_HANDLED;
 	}
 
-	ath10k_snoc_irq_disable(ar);
+	if (ar->hw_params.per_ce_irq) {
+		ath10k_ce_disable_interrupt(ar, ce_id);
+		set_bit(ce_id, ar_snoc->pending_ce_irqs);
+	} else {
+		ath10k_snoc_irq_disable(ar);
+	}
+
 	napi_schedule(&ar->napi);
 
 	return IRQ_HANDLED;
@@ -1167,6 +1174,7 @@ static irqreturn_t ath10k_snoc_per_engine_handler(int irq, void *arg)
 static int ath10k_snoc_napi_poll(struct napi_struct *ctx, int budget)
 {
 	struct ath10k *ar = container_of(ctx, struct ath10k, napi);
+	struct ath10k_snoc *ar_snoc = ath10k_snoc_priv(ar);
 	int done = 0;
 
 	if (test_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags)) {
@@ -1174,12 +1182,24 @@ static int ath10k_snoc_napi_poll(struct napi_struct *ctx, int budget)
 		return done;
 	}
 
-	ath10k_ce_per_engine_service_any(ar);
+	if (ar->hw_params.per_ce_irq) {
+		int ce_id;
+
+		for (ce_id = 0; ce_id < CE_COUNT; ce_id++)
+			if (test_and_clear_bit(ce_id, ar_snoc->pending_ce_irqs)) {
+				ath10k_ce_per_engine_service(ar, ce_id);
+				ath10k_ce_enable_interrupt(ar, ce_id);
+			}
+	} else {
+		ath10k_ce_per_engine_service_any(ar);
+	}
+
 	done = ath10k_htt_txrx_compl_task(ar, budget);
 
 	if (done < budget) {
 		napi_complete(ctx);
-		ath10k_snoc_irq_enable(ar);
+		if (!ar->hw_params.per_ce_irq)
+			ath10k_snoc_irq_enable(ar);
 	}
 
 	return done;
