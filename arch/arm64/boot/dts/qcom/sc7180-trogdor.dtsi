@@ -683,6 +683,7 @@ hp_i2c: &i2c9 {
 	pinctrl-0 = <&dp_hot_plug_det>;
 	vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
 	vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
+	data-lanes = <0 1>;
 };
 
 &pm6150_pwrkey {
