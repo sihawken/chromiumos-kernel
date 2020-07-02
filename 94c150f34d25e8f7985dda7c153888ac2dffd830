@@ -34,6 +34,24 @@
       "revId": "94c150f34d25e8f7985dda7c153888ac2dffd830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "507eb484_73e63933",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1310296
+      },
+      "writtenOn": "2020-07-02T09:01:42Z",
+      "side": 1,
+      "message": "By the way, wasn\u0027t CQ-DEFEND\u003dCL:2272747? either way?",
+      "parentUuid": "924a7c2a_702612bf",
+      "revId": "94c150f34d25e8f7985dda7c153888ac2dffd830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
