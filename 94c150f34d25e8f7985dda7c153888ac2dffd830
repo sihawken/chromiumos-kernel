@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a95dd1ec_8e1ce7ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-02T05:22:05Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:2272747\n\nThis circular Cq-Depend can make sure all patches are merged in one build.",
+      "revId": "94c150f34d25e8f7985dda7c153888ac2dffd830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
