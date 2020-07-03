@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "89b0997e_584aa8b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-03T04:20:42Z",
+      "side": 1,
+      "message": "__func__",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 7
+      },
+      "revId": "1b7c2d122bf68c4652454747980aba20c056dd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bce83d5b_2946f3f9",
         "filename": "include/net/bluetooth/bluetooth.h",
         "patchSetId": 3
