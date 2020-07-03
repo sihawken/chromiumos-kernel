@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "be3da134_f1184051",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-03T18:23:00Z",
+      "side": 1,
+      "message": "I\u0027m going to try something slightly different here on Monday to try some macro magic to merge these back into some single tracing macros instead of forking them like this.  To be continued... 😊",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 42
+      },
+      "revId": "1b7c2d122bf68c4652454747980aba20c056dd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bce83d5b_2946f3f9",
         "filename": "include/net/bluetooth/bluetooth.h",
         "patchSetId": 3
@@ -36,6 +59,30 @@
       "writtenOn": "2020-07-03T04:14:10Z",
       "side": 1,
       "message": "Because the corresponding line for the #else part uses BT_INFO instead of bt_info, I think this one should follow, likewise for the rest of the functions below.",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 8
+      },
+      "revId": "1b7c2d122bf68c4652454747980aba20c056dd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f3c97e_092ca9b3",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-03T18:23:00Z",
+      "side": 1,
+      "message": "this was deliberate since we want the hdev-\u003ename to come first before the prefix.",
+      "parentUuid": "bce83d5b_2946f3f9",
       "range": {
         "startLine": 159,
         "startChar": 1,
