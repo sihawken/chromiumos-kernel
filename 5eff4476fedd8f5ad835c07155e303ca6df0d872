@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc7c469f_5104c773",
+        "filename": "drivers/net/wireless/ath/ath10k/debug_htt_stats.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2020-07-03T13:39:11Z",
+      "side": 1,
+      "message": "Srini, Some how I missed this yesterday, as I did not commit this change!\nPlease do CR+2",
+      "revId": "5eff4476fedd8f5ad835c07155e303ca6df0d872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
