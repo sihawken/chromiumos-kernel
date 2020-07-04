@@ -78,11 +78,185 @@ enum ssusb_uwk_vers {
 };
 
 int xhci_mtk_runtime_ready;
+
+#if IS_ENABLED(CONFIG_PM)
+static int xhci_mtk_runtime_suspend(struct device *dev);
+static int xhci_mtk_runtime_resume(struct device *dev);
+static int xhci_mtk_runtime_idle(struct device *dev);
+static ssize_t xhci_mtk_runtime_show(struct device *dev,
+				     struct device_attribute *attr,
+				     char *buf)
+{
+	int i;
+	int ret = 0;
+	int num_ports;
+	struct xhci_hcd_mtk  *mtk = dev_get_drvdata(dev);
+	struct usb_hcd *hcd;
+	struct xhci_hcd *xhci;
+	struct xhci_hub *usb2_rhub;
+	struct xhci_hub *usb3_rhub;
+	struct xhci_bus_state *bus_state;
+	struct xhci_port *port;
+	u32 usb2_suspended_ports = -1;
+	u32 usb3_suspended_ports = -1;
+	u16 status;
+
+	if (!xhci_mtk_runtime_ready)
+		return	sprintf(buf,
+			"xhci_mtk_runtime_ready is not ready yet!\n");
+
+	if (!mtk->hcd)
+		return -ESHUTDOWN;
+
+	hcd = mtk->hcd;
+	xhci = hcd_to_xhci(hcd);
+	if ((xhci->xhc_state & XHCI_STATE_REMOVING) ||
+			(xhci->xhc_state & XHCI_STATE_HALTED)) {
+		return -ESHUTDOWN;
+	}
+
+	usb2_rhub	   = &xhci->usb2_rhub;
+	if (usb2_rhub != NULL) {
+		bus_state  = &usb2_rhub->bus_state;
+		num_ports  = usb2_rhub->num_ports;
+		usb2_suspended_ports  = bus_state->suspended_ports;
+		usb2_suspended_ports ^= (BIT(num_ports) - 1);
+		usb2_suspended_ports &= (BIT(num_ports) - 1);
+		for (i = 0; i < num_ports; i++ ) {
+			if (usb2_suspended_ports & (1UL << i)) {
+				port = usb2_rhub->ports[i];
+				status = readl(port->addr);
+
+				xhci_info(xhci,
+					  "USB20: portsc[%i]: 0x%04X\n",
+					  i, status);
+
+				if (!(status & PORT_CONNECT))
+					usb2_suspended_ports &= ~(1UL << i);
+			}
+		}
+	}
+
+	usb3_rhub		= &xhci->usb3_rhub;
+	if (usb3_rhub != NULL) {
+		bus_state  = &usb3_rhub->bus_state;
+		num_ports  = usb3_rhub->num_ports;
+		usb3_suspended_ports  = bus_state->suspended_ports;
+		usb3_suspended_ports ^= (BIT(num_ports) - 1);
+		usb3_suspended_ports &= (BIT(num_ports) - 1);
+		for (i = 0; i < num_ports; i++ ) {
+			if (usb3_suspended_ports & (1UL << i)) {
+				port = usb3_rhub->ports[i];
+				status = readl(port->addr);
+
+				xhci_info(xhci,
+					  "USB30: portsc[%i]: 0x%04X\n",
+					  i, status);
+
+				if (!(status & PORT_CONNECT))
+					usb3_suspended_ports &= ~(1UL << i);
+			}
+		}
+	}
+
+	return	sprintf(buf, "USB20: 0x%08X, USB30: 0x%08X ret: %i\n",
+			usb2_suspended_ports, usb3_suspended_ports, ret);
+}
+
+static ssize_t xhci_mtk_runtime_store(struct device *dev,
+				      struct device_attribute *attr,
+				      const char *buf, size_t count)
+{
+	int len = count;
+	char *cp;
+	int rc = count;
+	static const char suspend_string[] = "suspend";
+	static const char resume_string[]  = "resume";
+	static const char idle_string[]    = "idle";
+
+	cp = memchr(buf, '\n', count);
+	if (cp)
+		len = cp - buf;
+
+	if (!xhci_mtk_runtime_ready)
+		rc = -EAGAIN;
+		dev_info(dev,
+			"xhci_mtk_runtime_ready is not ready yet!\n");
+		goto exit;
+	}
+
+	if (len == sizeof suspend_string - 1 &&
+			strncmp(buf, suspend_string, len) == 0)
+		xhci_mtk_runtime_suspend(dev);
+	else if (len == sizeof resume_string - 1 &&
+			strncmp(buf, resume_string, len) == 0)
+		xhci_mtk_runtime_resume(dev);
+	else if (len == sizeof idle_string - 1 &&
+			strncmp(buf, idle_string, len) == 0)
+		xhci_mtk_runtime_idle(dev);
+	else
+		rc = -EINVAL;
+
+exit:
+	return rc;
+}
+static DEVICE_ATTR_RW(xhci_mtk_runtime);
+
+static ssize_t xhci_mtk_autosuspend_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	return sprintf(buf, "%d\n", dev->power.autosuspend_delay / 1000);
+}
+
+static ssize_t xhci_mtk_autosuspend_store(struct device *dev,
+			 struct device_attribute *attr, const char *buf,
+			 size_t count)
+{
+	int value;
+
+	if (sscanf(buf, "%d", &value) != 1 || value >= INT_MAX/1000 ||
+			value <= -INT_MAX/1000)
+		return -EINVAL;
+
+	pm_runtime_set_autosuspend_delay(dev, value * 1000);
+	return count;
+}
+static DEVICE_ATTR_RW(xhci_mtk_autosuspend);
+
+static struct attribute *power_attrs[] = {
+	&dev_attr_xhci_mtk_autosuspend.attr,
+	&dev_attr_xhci_mtk_runtime.attr,
+	NULL,
+};
+static struct attribute_group power_attr_group = {
+	.name	= power_group_name,
+	.attrs	= power_attrs,
+};
+
+static int add_power_attributes(struct device *dev)
+{
+	int rc = 0;
+
+	rc = sysfs_merge_group(&dev->kobj, &power_attr_group);
+
+	return rc;
+}
+
+static void remove_power_attributes(struct device *dev)
+{
+	sysfs_unmerge_group(&dev->kobj, &power_attr_group);
+}
+#else
+#define add_power_attributes(dev)	do {} while (0)
+#define remove_power_attributes(dev)	do {} while (0)
+#endif
+
 static void xhci_mtk_seal_work(struct work_struct *work)
 {
-	struct xhci_hcd_mtk *mtk = container_of(work, struct xhci_hcd_mtk, seal.work);
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+	struct xhci_hcd_mtk *mtk =
+			container_of(work, struct xhci_hcd_mtk, seal.work);
 
 	xhci_info(xhci, "spm unseals xHCI controller\n");
 	pm_runtime_get_sync(mtk->dev);
@@ -161,7 +335,7 @@ static int xhci_mtk_host_enable(struct xhci_hcd_mtk *mtk)
 		check_val |= STS1_U3_MAC_RST;
 
 	ret = readl_poll_timeout(&ippc->ip_pw_sts1, value,
-			  (check_val == (value & check_val)), 100, 20000);
+		  (check_val == (value & check_val)), 100, 20000);
 	if (ret) {
 		dev_err(mtk->dev, "clocks are not stable (0x%x)\n", value);
 		return ret;
@@ -590,7 +764,8 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	 * the xHCI spec on MTK's controller.
 	 */
 	xhci->imod_interval = 5000;
-	device_property_read_u32(dev, "imod-interval-ns", &xhci->imod_interval);
+	device_property_read_u32(dev,
+			 "imod-interval-ns", &xhci->imod_interval);
 
 	xhci->shared_hcd = usb_create_shared_hcd(driver, dev,
 			dev_name(dev), hcd);
@@ -612,18 +787,19 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 
 	INIT_DELAYED_WORK(&mtk->seal, xhci_mtk_seal_work);
 	snprintf(mtk->seal_descr, sizeof(mtk->seal_descr), "seal%s:usb%d",
-				hcd->driver->description, hcd->self.busnum);
+		 hcd->driver->description, hcd->self.busnum);
 	ret = request_irq(mtk->seal_irq, &xhci_mtk_seal_irq, IRQF_SHARED,
 			mtk->seal_descr, mtk);
 	if (ret != 0) {
 		dev_err(hcd->self.controller,
-				"seal request interrupt %d failed\n",
-				mtk->seal_irq);
+			"seal request interrupt %d failed\n",
+			mtk->seal_irq);
 		goto dealloc_usb2_hcd;
 	}
 	xhci_mtk_seal_wakeup_enable(mtk, false);
 
-	pm_runtime_set_autosuspend_delay(dev, CONFIG_USB_AUTOSUSPEND_DELAY*1000);
+	pm_runtime_set_autosuspend_delay(dev,
+				CONFIG_USB_AUTOSUSPEND_DELAY*1000);
 	device_enable_async_suspend(dev);
 	pm_runtime_put_noidle(dev);
 
@@ -632,7 +808,14 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	 */
 	pm_runtime_allow(dev);
 	xhci_mtk_runtime_ready = 1;
-	dev_info(dev, "%s: xhci_mtk_runtime_ready %i", __func__, xhci_mtk_runtime_ready);
+
+	ret = add_power_attributes(dev);
+	if (ret)
+		goto dealloc_usb2_hcd;
+
+	dev_info(dev,
+		 "%s: xhci_mtk_runtime_ready %i",
+		 _func__, xhci_mtk_runtime_ready);
 
 	return 0;
 
@@ -668,6 +851,8 @@ static int xhci_mtk_remove(struct platform_device *dev)
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 	struct usb_hcd  *shared_hcd = xhci->shared_hcd;
 
+	remove_power_attributes(&dev->dev);
+
 	xhci_mtk_runtime_ready = 0;
 	usb_remove_hcd(shared_hcd);
 	xhci->shared_hcd = NULL;
@@ -698,7 +883,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 
-	xhci_dbg(xhci, "%s: stop port polling\n", __func__);
+	xhci_info(xhci, "%s: stop port polling\n", __func__);
 	clear_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	del_timer_sync(&hcd->rh_timer);
 	clear_bit(HCD_FLAG_POLL_RH, &xhci->shared_hcd->flags);
@@ -721,7 +906,7 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	xhci_mtk_clks_enable(mtk);
 	xhci_mtk_host_enable(mtk);
 
-	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
+	xhci_info(xhci, "%s: restart port polling\n", __func__);
 	set_bit(HCD_FLAG_POLL_RH, &xhci->shared_hcd->flags);
 	usb_hcd_poll_rh_status(xhci->shared_hcd);
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
@@ -765,7 +950,11 @@ static int __maybe_unused xhci_mtk_bus_status(struct device *dev)
 			if (usb2_suspended_ports & (1UL << i)) {
 				port = usb2_rhub->ports[i];
 				status = readl(port->addr);
-				xhci_info(xhci, "USB20: portsc[%i]: 0x%04X\n", i, status);
+
+				xhci_info(xhci,
+					  "USB20: portsc[%i]: 0x%04X\n",
+					  i, status);
+
 				if (!(status & PORT_CONNECT))
 					usb2_suspended_ports &= ~(1UL << i);
 			}
@@ -788,7 +977,11 @@ static int __maybe_unused xhci_mtk_bus_status(struct device *dev)
 			if (usb3_suspended_ports & (1UL << i)) {
 				port = usb3_rhub->ports[i];
 				status = readl(port->addr);
-				xhci_info(xhci, "USB30: portsc[%i]: 0x%04X\n", i, status);
+
+				xhci_info(xhci,
+					  "USB30: portsc[%i]: 0x%04X\n",
+					  i, status);
+
 				if (!(status & PORT_CONNECT))
 					usb3_suspended_ports &= ~(1UL << i);
 			}
@@ -802,7 +995,8 @@ static int __maybe_unused xhci_mtk_bus_status(struct device *dev)
 
 ebusy:
 	xhci_info(xhci, "%s: USB20: 0x%08X, USB30: 0x%08X ret: %i\n",
-			  __func__, usb2_suspended_ports, usb3_suspended_ports, ret);
+		  __func__, usb2_suspended_ports,
+		  usb3_suspended_ports, ret);
 
 	return ret;
 }
@@ -829,11 +1023,14 @@ static int __maybe_unused xhci_mtk_runtime_suspend(struct device *dev)
 	if (wakeup && !ret) {
 		xhci_mtk_seal_wakeup_enable(mtk, true);
 		xhci_mtk_suspend(dev);
-		xhci_dbg(xhci,
-			"%s: arm seals xHCI controller %i\n", __func__, ret);
+		xhci_info(xhci,
+			"%s: arm seals xHCI controller %i\n",
+			__func__, ret);
 	}
 
-	xhci_info(xhci, "%s: seals wakeup = %i, ret = %i!\n", __func__, wakeup, ret);
+	xhci_info(xhci,
+			  "%s: seals wakeup = %i, ret = %i!\n",
+			  __func__, wakeup, ret);
 
 	return ret;
 }
@@ -856,21 +1053,23 @@ static int __maybe_unused xhci_mtk_runtime_resume(struct device *dev)
 		return -ESHUTDOWN;
 	}
 
-    /*
-        * Maybe need one extra interrupt to process it!!!
-        *  Who to process these module reinitilization after SPM wakeup
-        *  case 1: himself wakeup, therefore xHCI need reinitilizate also.
-        *  case 2: other-wakeup-source wakeup, therefore, xHCI need reinit
-        *  case 3: user active
-        */
+	/*
+	 * Maybe need one extra interrupt to process it!!!
+	 *  Who to process these module reinitilization after SPM wakeup
+	 *  case 1: himself wakeup, therefore xHCI need reinitilizate also.
+	 *  case 2: other-wakeup-source wakeup, therefore, xHCI need reinit
+	 *  case 3: user active
+	 */
 	if (wakeup) {
 		xhci_mtk_seal_wakeup_enable(mtk, false);
 		xhci_mtk_resume(dev);
-		xhci_dbg(xhci,
+		xhci_info(xhci,
 			"%s: arms unseals xHCI controller\n", __func__);
 	}
 
-	xhci_info(xhci, "%s: unseals wakeup = %i, ret = %i\n", __func__, wakeup, ret);
+	xhci_info(xhci,
+			  "%s: unseals wakeup = %i, ret = %i\n",
+			  __func__, wakeup, ret);
 
 	return ret;
 }
@@ -879,7 +1078,10 @@ static int __maybe_unused xhci_mtk_runtime_idle(struct device *dev)
 {
 	int ret = 0;
 
-	dev_info(dev, "%s: xhci_mtk_runtime_ready %i", __func__, xhci_mtk_runtime_ready);
+	dev_info(dev,
+			 "%s: xhci_mtk_runtime_ready %i",
+			 __func__, xhci_mtk_runtime_ready);
+
 	if (!xhci_mtk_runtime_ready)
 		ret = -EAGAIN;
 
