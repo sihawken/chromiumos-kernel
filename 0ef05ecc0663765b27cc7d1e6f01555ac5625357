@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5336965_aa90c5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-05T14:01:56Z",
+      "side": 1,
+      "message": "I think it\u0027s safer to add Cq-depend to the substitute CL (2279613).",
+      "revId": "0ef05ecc0663765b27cc7d1e6f01555ac5625357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
