@@ -92,6 +92,30 @@
       "revId": "1b7c2d122bf68c4652454747980aba20c056dd0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626e7133_6ddbee5e",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-05T13:58:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1f3c97e_092ca9b3",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 8
+      },
+      "revId": "1b7c2d122bf68c4652454747980aba20c056dd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
