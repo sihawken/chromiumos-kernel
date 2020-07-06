@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f01e8d99_b43e8b44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-07-06T22:13:38Z",
+      "side": 1,
+      "message": "Hey Evan, Could you review patch series for IPA driver?",
+      "revId": "ac665f14a67616de724ab00d6fd87aecad59db97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
