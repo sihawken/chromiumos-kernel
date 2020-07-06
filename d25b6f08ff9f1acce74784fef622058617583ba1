@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a68c4c3_2bf3416f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-06T23:47:26Z",
+      "side": 1,
+      "message": "Looks good, entire series is here: https://lkml.org/lkml/2020/7/2/412",
+      "revId": "d25b6f08ff9f1acce74784fef622058617583ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
