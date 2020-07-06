@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c41fb4d_3d47d733",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-07-06T08:44:26Z",
+      "side": 1,
+      "message": "hi, currently, this driver can support both avc and vp8, .name\t\u003d MTK_VCODEC_DRV_NAME is better?",
+      "range": {
+        "startLine": 459,
+        "startChar": 9,
+        "endLine": 459,
+        "endChar": 34
+      },
+      "revId": "4b3020417ac29a94deebdc90ddce04337da93fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
