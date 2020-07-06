@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dc9c31c_13cc1265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-06T20:01:33Z",
+      "side": 1,
+      "message": "nit: You technically don\u0027t this for the v1 patch series. You only really need to start adding it after v2.",
+      "revId": "302aa08c863d63b3ea17b9a68b81b39f30725921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c94557_afdd3cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-06T20:01:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "302aa08c863d63b3ea17b9a68b81b39f30725921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edb6776d_560f643c",
+        "filename": "net/bluetooth/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-06T20:01:33Z",
+      "side": 1,
+      "message": "nitpick: \"which may help a developer identify the source code references\" or \"which may help identify the source code references\"",
+      "revId": "302aa08c863d63b3ea17b9a68b81b39f30725921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
