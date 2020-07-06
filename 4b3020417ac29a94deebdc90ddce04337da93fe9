@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d905d9f_d0707e8e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-07-06T09:11:22Z",
+      "side": 1,
+      "message": "pdata-\u003ename instead of MTK_PLATFORM_STR?",
+      "range": {
+        "startLine": 197,
+        "startChar": 19,
+        "endLine": 197,
+        "endChar": 36
+      },
+      "revId": "4b3020417ac29a94deebdc90ddce04337da93fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c41fb4d_3d47d733",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 1
