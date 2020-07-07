@@ -15,8 +15,10 @@ struct qcom_smmu {
 static int qcom_adreno_smmu_init_context(struct arm_smmu_domain *smmu_domain,
 		struct io_pgtable_cfg *pgtbl_cfg)
 {
-	if (smmu_domain->sys_cache)
-		pgtbl_cfg->quirks |= IO_PGTABLE_QUIRK_SYS_CACHE;
+	// HACK: unconditionally set this quirk, the upstream series will
+	// be re-worked to drop IOMMU_SYS_CACHE_ONLY and only use the
+	// domain attr, so some of this will be changing anyways:
+	pgtbl_cfg->quirks |= IO_PGTABLE_QUIRK_SYS_CACHE;
 
 	return 0;
 }
