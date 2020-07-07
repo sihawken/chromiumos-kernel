@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab6e891_126d675b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-07T22:42:04Z",
+      "side": 1,
+      "message": "The patch has landed in bluetooth-next.",
+      "revId": "6c70e4551a67c930baa7757683b5e362b7c679b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

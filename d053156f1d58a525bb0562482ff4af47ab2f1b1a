@@ -70,6 +70,30 @@
       "revId": "d053156f1d58a525bb0562482ff4af47ab2f1b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab65d9a3_69d95ffa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-07T22:42:04Z",
+      "side": 1,
+      "message": "Got it. b/160726702 was created to track this task.",
+      "parentUuid": "43cc95a5_256a2622",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "d053156f1d58a525bb0562482ff4af47ab2f1b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
