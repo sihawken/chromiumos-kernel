@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4ae6108_121f43d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-07T14:27:09Z",
+      "side": 1,
+      "message": "Chethan, can you please review these and confirm that peripheral-central role connections are supported correctly on these controllers?",
+      "revId": "16556e219e33b190285e17db511b9c501630775b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
