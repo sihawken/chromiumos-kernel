@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b002b77b_2b01f145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1005249
+      },
+      "writtenOn": "2020-07-07T21:17:32Z",
+      "side": 1,
+      "message": "Any update on if the plan outlined above would help get this merged more easily?",
+      "revId": "8174d4c5558241240bd05f0d4e3b945afb6497e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
