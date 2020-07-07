@@ -1044,10 +1044,17 @@ static int cros_ec_codec_platform_probe(struct platform_device *pdev)
 				   (uint8_t *)&p, sizeof(p),
 				   (uint8_t *)&r, sizeof(r));
 	if (ret) {
-		dev_err(dev, "failed to EC_CODEC_GET_CAPABILITIES\n");
+		dev_warn(dev, "failed to EC_CODEC_GET_CAPABILITIES\n");
 		return ret;
 	}
 	priv->ec_capabilities = r.capabilities;
+
+	/* Reset EC codec i2s rx. */
+	p.cmd = EC_CODEC_I2S_RX_RESET;
+	ret = send_ec_host_command(priv->ec_device, EC_CMD_EC_CODEC_I2S_RX,
+				   (uint8_t *)&p, sizeof(p), NULL, 0);
+	if (ret)
+		dev_err(dev, "failed to EC_CODEC_I2S_RESET: %d\n", ret);
 
 	platform_set_drvdata(pdev, priv);
 
