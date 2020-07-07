@@ -16,6 +16,23 @@
       "revId": "6e2cdad1e1376a5d5887d555c8f368d0941ee857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5ab1063_9f7686e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2020-07-07T05:52:05Z",
+      "side": 1,
+      "message": "You should send this to chromeos-kernel-5_4 branch?",
+      "revId": "6e2cdad1e1376a5d5887d555c8f368d0941ee857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
