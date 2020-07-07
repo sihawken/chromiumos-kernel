@@ -287,8 +287,8 @@
 	bus-width = <4>;
 	max-frequency = <200000000>;
 	cap-sd-highspeed;
-	/*sd-uhs-sdr50;
-	sd-uhs-sdr104;*/
+	sd-uhs-sdr50;
+	sd-uhs-sdr104;
 	cd-gpios = <&pio 17 GPIO_ACTIVE_LOW>;
 	vmmc-supply = <&mt6360_ldo5_reg>;
 	vqmmc-supply = <&mt6360_ldo3_reg>;
@@ -466,13 +466,13 @@
 				 <PINMUX_GPIO53__FUNC_MSDC1_DAT3>,
 				 <PINMUX_GPIO52__FUNC_MSDC1_CMD>;
 			input-enable;
-			drive-strength = <MTK_DRIVE_8mA>;
+			drive-strength = <MTK_DRIVE_14mA>;
 			mediatek,pull-up-adv = <10>;
 		};
 
 		pins_clk {
 			pinmux = <PINMUX_GPIO51__FUNC_MSDC1_CLK>;
-			drive-strength = <MTK_DRIVE_8mA>;
+			drive-strength = <MTK_DRIVE_14mA>;
 			mediatek,pull-down-adv = <10>;
 			input-enable;
 		};
