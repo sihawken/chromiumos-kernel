@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45adbd60_9f2f527f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2020-07-07T23:04:19Z",
+      "side": 1,
+      "message": "(sorry I missed your patch on Friday, and just realized you had uploaded it)\n\nLGTM. Deferring approval to our ARCVM kernel team (\u003d\u003d Suleiman ?). Just to confirm: is the defconfig still correctly ordered ? did you run the normalization script at src/third_party/kernel/v5.4/chromeos/scripts/ ?",
+      "revId": "b2f3cf809c02eaec4f8109cebae4550df71a924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
