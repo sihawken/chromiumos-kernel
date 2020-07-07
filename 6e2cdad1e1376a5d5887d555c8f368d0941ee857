@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae4c78ed_94ea97f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-07-07T05:48:49Z",
+      "side": 1,
+      "message": "PTAL.\n\nI\u0027m not sure why \"Merge Conflict\" mark is shown in this gerrit page...",
+      "revId": "6e2cdad1e1376a5d5887d555c8f368d0941ee857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
