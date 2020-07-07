@@ -16,6 +16,24 @@
       "revId": "16556e219e33b190285e17db511b9c501630775b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4333599e_cbd874f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2020-07-07T16:13:07Z",
+      "side": 1,
+      "message": "USB_DEVICE(0x8087, 0x0026) -  HrP\nUSB_DEVICE(0x8087, 0x0029) - CcP\nUSB_DEVICE(0x8087, 0x0a2b) - SfP\nUSB_DEVICE(0x8087, 0x0aa7) - StP\n\nAll the controller support LE Link Layer topology feature",
+      "parentUuid": "b4ae6108_121f43d9",
+      "revId": "16556e219e33b190285e17db511b9c501630775b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
