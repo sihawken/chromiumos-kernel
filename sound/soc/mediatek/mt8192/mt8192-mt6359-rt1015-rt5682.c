@@ -89,8 +89,14 @@ static int mt8192_mt6359_rt1015_rt5682_i2s_hw_params(struct snd_pcm_substream *s
 
 		if(!strcmp(codec_dai->component->name, "rt5682.1-001a"))
 		{
+			ret = snd_soc_dai_set_bclk_ratio(codec_dai, 64);
+			if (ret < 0) {
+				dev_err(card->dev, "failed to set bclk ratio\n");
+				return ret;
+			}
+
 			ret = snd_soc_dai_set_pll(codec_dai, RT5682_PLL1, RT5682_PLL1_S_BCLK1,
-					params_rate(params) * 32,
+					params_rate(params) * 64,
 					params_rate(params) * 512);
 			if (ret < 0) {
 				dev_err(card->dev, "failed to set pll\n");
