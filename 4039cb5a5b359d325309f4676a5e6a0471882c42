@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9323f3a1_d2c20817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-07-08T22:30:02Z",
+      "side": 1,
+      "message": "LGTM.\nIs there a bug that actually requires this change? e.g are we expanding support for another board with this change?\nIf so, would be good to have a bug, before proceeding.",
+      "revId": "4039cb5a5b359d325309f4676a5e6a0471882c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
