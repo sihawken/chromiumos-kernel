@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1e19d0b_efcf7006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1435053
+      },
+      "writtenOn": "2020-07-08T18:06:11Z",
+      "side": 1,
+      "message": "Srini,\n\nPlease review patchset 2 addressing the comment",
+      "revId": "c173efd37c999add108d359504cf0845a09b8110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
