@@ -46,6 +46,30 @@
       "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7dc790_6ae512fe",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-08T21:06:57Z",
+      "side": 0,
+      "message": "I actually think that the issue here isn\u0027t a *duplicate* connect or disconnect request as much as a *superfluous* connect after disconnect. It\u0027s hard to say without looking at the IOM driver and integration patches whether they would address this use case. \n\nWould be good for Azhar to verify whether repeat USB3/DP/TBT/USB4 connect+disconnect+connect causes issues with the patch series he is testing with.\n\nLet\u0027s have a look at the IOM driver before moving forward with a solution. cros-ec-typec on volteer depends on that anyway so we can hold off till we can validate things on our end.",
+      "parentUuid": "2d95b9dd_ee5e4717",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 11
+      },
+      "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
