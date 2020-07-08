@@ -856,6 +856,63 @@ static void msm_gpio_irq_ack(struct irq_data *d)
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
 }
 
+static bool do_i_need_workaround(struct irq_data *d)
+{
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	bool ret;
+
+	/* TODO: Detect sc7180 too */
+	ret = d->parent_data &&
+	       test_bit(d->hwirq, pctrl->skip_wake_irqs);
+
+	pr_info("DOUG: %s, ret = %d\n", __func__, ret);
+
+	return ret;
+ }
+
+static void workaround_set_bothedge_parent(struct irq_data *d)
+{
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	const struct msm_pingroup *g = &pctrl->soc->groups[d->hwirq];
+	int loop_limit = 100;
+	unsigned val;
+	unsigned int type;
+
+	/* Arbitrary: start as rising */
+	type = IRQ_TYPE_EDGE_RISING;
+
+	do {
+		irq_chip_set_type_parent(d, type);
+		val = msm_readl_io(pctrl, g) & BIT(g->in_bit);
+
+		pr_info("DOUG: %s, type = %d, val = %#x\n", __func__, type, val);
+
+		if (type == IRQ_TYPE_EDGE_RISING) {
+			if (!val)
+				break;
+			type = IRQ_TYPE_EDGE_FALLING;
+		} else if (type == IRQ_TYPE_EDGE_FALLING) {
+			if (val)
+				break;
+			type = IRQ_TYPE_EDGE_RISING;
+		}
+	} while (loop_limit-- > 0);
+
+	if (!loop_limit)
+		dev_err(pctrl->dev, "dual-edge irq failed to stabilize\n");
+}
+
+void workaround_handle_irq(struct irq_desc *desc)
+{
+	struct irq_data	*d = &desc->irq_data;
+
+	pr_info("DOUG: %s, hwirq = %d\n", __func__, d->hwirq);
+	workaround_set_bothedge_parent(d);
+	handle_fasteoi_irq(desc);
+}
+
 static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
@@ -863,6 +920,16 @@ static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 	const struct msm_pingroup *g;
 	unsigned long flags;
 	u32 val;
+
+	if (type == IRQ_TYPE_EDGE_BOTH && do_i_need_workaround(d)) {
+		struct irq_desc *desc = irq_data_to_desc(d);
+
+		pr_info("DOUG: was %pf\n", desc->handle_irq);
+
+		irq_set_handler_locked(d, workaround_handle_irq);
+		workaround_set_bothedge_parent(d);
+		return 0;
+	}
 
 	if (d->parent_data)
 		irq_chip_set_type_parent(d, type);
