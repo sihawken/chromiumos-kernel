@@ -118,6 +118,30 @@
       "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75cba023_2e022a96",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-08T23:57:12Z",
+      "side": 0,
+      "message": "Woah, that\u0027s a lot of tests; thanks for being so thorough, Azhar !\n\nI\u0027m going to go ahead and push that \"Fixes\" patch upstream (and wait for Greg\u0027s review). I think that might be the quickest way forward.",
+      "parentUuid": "5af71b76_b9f92b8f",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 11
+      },
+      "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
