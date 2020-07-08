@@ -117,17 +117,22 @@ config SND_SOC_MT8183
 	  If unsure select "N".
 
 config SND_SOC_MT8183_MT6358_TS3A227E_MAX98357A
-	tristate "ASoC Audio driver for MT8183 with MT6358 TS3A227E MAX98357A codec"
+	tristate "ASoC Audio driver for MT8183 with MT6358 TS3A227E MAX98357A RT1015 codec"
 	depends on I2C
 	depends on SND_SOC_MT8183
 	select SND_SOC_MT6358
 	select SND_SOC_MAX98357A
+	select SND_SOC_RT1015
 	select SND_SOC_BT_SCO
 	select SND_SOC_TS3A227E
 	select SND_SOC_HDMI_CODEC
 	help
 	  This adds ASoC driver for Mediatek MT8183 boards
+<<<<<<< HEAD   (dfb12a CHROMIUM: arm64: dts: mt8183: add dts for makomo)
 	  with the MT6358 TS3A227E MAX98357A audio codec and HDMI codec.
+=======
+	  with the MT6358 TS3A227E MAX98357A RT1015 audio codec.
+>>>>>>> CHANGE (b94dbb BACKPORT: FROMGIT: ASoC: mediatek: mt8183: support machine d)
 	  Select Y if you have such device.
 	  If unsure select "N".
 
