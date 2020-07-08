@@ -70,6 +70,30 @@
       "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d92e64_ae111ae6",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-07-08T21:14:39Z",
+      "side": 0,
+      "message": "yes, with the combination mentioned by Raj, on disconnecting USB3 device, i only see pmc_usb_disconnect being called. No calls from connect.",
+      "parentUuid": "2d95b9dd_ee5e4717",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 11
+      },
+      "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
