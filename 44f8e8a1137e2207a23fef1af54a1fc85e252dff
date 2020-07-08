@@ -94,6 +94,30 @@
       "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af71b76_b9f92b8f",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-07-08T23:45:43Z",
+      "side": 0,
+      "message": "Hi Prashant, I have tried the below:\n1. Port 1 - USB4 connect/disconnect - 3 times \u003d\u003d\u003e SUCCESS\n2. Port 1 - Flip cable USB4 connect/disconnect - 3 times \u003d\u003d\u003e SUCCESS\n3. Port 0 - USB4 connect/disconnect - 3 times Detected as SS Gen2+ on every connect \u003d\u003d\u003e SUCCESS\n4. Port 0 - Flip cable USB4 connect/disconnect - 3 times Detected as SS Gen2+ on every connect \u003d\u003d\u003e SUCCESS\n5. Port 1 - TBT hard drive connect/disconnect - 3 times \u003d\u003d\u003e SUCCESS\n6. Port 1 - Flip cable TBT hard drive connect/disconnect - 3 times \u003d\u003d\u003e SUCCESS\n7. Port 1 - Lenovo TBT dock connect/disconnect - 3 times \u003d\u003d\u003e SUCCESS\n8. Port 1 - Flip cable Lenovo TBT connect/disconnect - 3 times \u003d\u003d\u003e SUCCESS\n9. Port 0 - Lenovo TBT dock connect/disconnect - 3 times -- Detected as HS \u003d\u003d\u003e FAIL\n10. Port 0 - Flip cable Lenovo TBT dock TBT connect/disconnect - 3 times -- Detected as HS \u003d\u003d\u003e FAIL\n11. Port 1 - USB SS Gen1 device connect - disconnect - flip then connect - 3 times \u003d\u003d\u003e SUCCESS\n12. Port 1 - USB SS Gen 1 device connect - re-connect w/o flip - 3 times\n\u003d\u003d\u003e First connect success. Next connect after disconnect does not detect (Works on CPFE)\n13. Port 0 - USB SS Gen 1 device connect - re-connect w/o flip - 3 times\n\u003d\u003d\u003e First connect success. Next connect after disconnect  does not detect (Works on CPFE)\n14. Port 1 - DP-Alt device connect - re-connect w/o flip - 3 times \n\u003d\u003d\u003e First connect success. Next connect after disconnect ( On CPFE 13329.0.0 even after flipping the cable not working)\n15. Port 0 - DP-Alt device connect - re-connect w/o flip - 3 times\n\u003d\u003d\u003e First connect success. Next connect after disconnect (On CPFE 13329.0.0 even after flipping the cable not working)\n\nI apologize, even I am seeing connect issued after disconnect and you are right as you mentioned earlier, \"fix is to simply return if role/orientation is None.\" That is exactly what Heikki has done in one of his patch alongwith some other changes. \n\nNeed to check on the USB with connector class\nDP Alt seems to be problem on non-kernel side.",
+      "parentUuid": "c7d92e64_ae111ae6",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 11
+      },
+      "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
