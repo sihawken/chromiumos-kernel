@@ -22,6 +22,30 @@
       "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d95b9dd_ee5e4717",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-07-08T19:03:13Z",
+      "side": 0,
+      "message": "Sure Prashant.\n\nHeikki shared a couple of patches (to carry over fixes from extcon driver) before he took off.\n1. Data role swapping\n2. Prevent duplicate connect / disconnect requests\n\nThese 2 patches depend on IOM driver and once I get the internal approval, I will be posting both these fixes together with the IOM driver.\n\nAzhar just pinged me saying that he does not see this issue with this patch series + IOM driver + Heikki\u0027s above fixes.\n\nRE: I\u0027m going to see if that works, and if it does, I will send a patch upstream to fix this\n\nIt would be good if we can have a CHROMIUM patch with your suggested fix on top of this patch series for now and once I post the IOM driver + extcon fixes (after approval), we can revert this patch. Let me know if that sounds fair.",
+      "parentUuid": "bb1c8b6d_ada482c8",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 11
+      },
+      "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
