@@ -16,6 +16,24 @@
       "revId": "e762f93eed152fa1c7dadb7b629b9a1d6be088ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0b79e1a_129f15ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-07-08T18:30:05Z",
+      "side": 1,
+      "message": "Sounds like lines 294 and 295 may be redundant (based on your observations), but don\u0027t have the context as to why Heikki have these 2 lines of code.",
+      "parentUuid": "ad1bf3af_d15f92d2",
+      "revId": "e762f93eed152fa1c7dadb7b629b9a1d6be088ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
