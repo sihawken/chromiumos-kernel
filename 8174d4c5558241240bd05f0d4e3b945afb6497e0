@@ -34,6 +34,23 @@
       "revId": "8174d4c5558241240bd05f0d4e3b945afb6497e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d227c5_7e266b49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-08T00:33:21Z",
+      "side": 1,
+      "message": "Merge CL is https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2277324/2\nit is on its way through a CQ dry-run.",
+      "revId": "8174d4c5558241240bd05f0d4e3b945afb6497e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
