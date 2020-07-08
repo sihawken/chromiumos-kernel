@@ -16,6 +16,24 @@
       "revId": "4039cb5a5b359d325309f4676a5e6a0471882c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f281ed_80585f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241068
+      },
+      "writtenOn": "2020-07-08T22:36:37Z",
+      "side": 1,
+      "message": "I am seeing lot of variants in coreboot manifets. At the moment, we need this for Volteer QS which is named as Volteer2.",
+      "parentUuid": "9323f3a1_d2c20817",
+      "revId": "4039cb5a5b359d325309f4676a5e6a0471882c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
