@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed888c07_d088957e",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-08T23:04:24Z",
+      "side": 1,
+      "message": "Are we going to stick to Product Family \u003d\u003d  Google_Volteer for all Volteer variants moving forward?",
+      "range": {
+        "startLine": 431,
+        "startChar": 36,
+        "endLine": 431,
+        "endChar": 50
+      },
+      "revId": "45724d7f85d546f3585fe7d8cad54f6f06e7f71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
