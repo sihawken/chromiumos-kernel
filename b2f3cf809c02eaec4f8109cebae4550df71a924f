@@ -16,6 +16,24 @@
       "revId": "b2f3cf809c02eaec4f8109cebae4550df71a924f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af5cba3_2f479755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428748
+      },
+      "writtenOn": "2020-07-09T13:27:47Z",
+      "side": 1,
+      "message": "I ran kernelconfig as discussed and nothing changed.",
+      "parentUuid": "45adbd60_9f2f527f",
+      "revId": "b2f3cf809c02eaec4f8109cebae4550df71a924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
