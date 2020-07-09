@@ -142,6 +142,30 @@
       "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b24ab9b_1a661ef6",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-07-09T16:29:48Z",
+      "side": 0,
+      "message": "Thanks Prashant!",
+      "parentUuid": "75cba023_2e022a96",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 11
+      },
+      "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
