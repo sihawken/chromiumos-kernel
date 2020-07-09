@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e39f4d2_0ec996f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-09T04:25:18Z",
+      "side": 1,
+      "message": "nit: This wording doesn\u0027t add much beyond the title. Please list out *how* it is being optimized (e.g \u0027Initialize the extcon driver for all devices with Product Family \u003d\u003d \"Google_Volteer\", instead of checking for individual product names\u0027)",
+      "revId": "45724d7f85d546f3585fe7d8cad54f6f06e7f71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f093d56a_ac9609cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-09T04:25:18Z",
+      "side": 1,
+      "message": "LGTM, but we can perhaps add some more detail in the commit message.",
+      "revId": "45724d7f85d546f3585fe7d8cad54f6f06e7f71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed888c07_d088957e",
         "filename": "drivers/platform/chrome/cros_ec_lpc.c",
         "patchSetId": 2
@@ -61,6 +95,30 @@
       "side": 1,
       "message": "AFAIK, Yes Product Family will remain as \u0027Google_Volteer\u0027 for volteer board variants irrespective of SoC Stepping.",
       "parentUuid": "ed888c07_d088957e",
+      "range": {
+        "startLine": 431,
+        "startChar": 36,
+        "endLine": 431,
+        "endChar": 50
+      },
+      "revId": "45724d7f85d546f3585fe7d8cad54f6f06e7f71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9e64fd_84205b14",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-09T04:25:18Z",
+      "side": 1,
+      "message": "Great. Thank you for verifying this.",
+      "parentUuid": "d830344b_0e2f8a59",
       "range": {
         "startLine": 431,
         "startChar": 36,
