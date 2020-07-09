@@ -34,6 +34,24 @@
       "revId": "55c9a320b980ade31da06885dca6514cb409f13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e83175b2_c16b5c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-07-09T17:54:15Z",
+      "side": 1,
+      "message": "If its in Marks tree then its fromgit, SOF tree is a chromium path. No problem",
+      "parentUuid": "69a55980_84aa4b19",
+      "revId": "55c9a320b980ade31da06885dca6514cb409f13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
