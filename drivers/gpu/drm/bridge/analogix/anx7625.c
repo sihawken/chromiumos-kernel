@@ -1037,8 +1037,6 @@ static void anx7625_stop_dp_work(struct anx7625_data *ctx)
 	ctx->hpd_high_cnt = 0;
 	ctx->display_timing_valid = 0;
 
-	ctx->slimport_edid_p.edid_block_num = -1;
-
 	if (ctx->pdata.low_power_mode == 0)
 		anx7625_disable_pd_protocol(ctx);
 }
@@ -1127,6 +1125,11 @@ static void anx7625_low_power_mode_check(struct anx7625_data *ctx,
 	}
 }
 
+static void anx7625_remove_edid(struct anx7625_data *ctx)
+{
+	ctx->slimport_edid_p.edid_block_num = -1;
+}
+
 static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 {
 	struct device *dev = &ctx->client->dev;
@@ -1137,6 +1140,7 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 
 	if (on == 0) {
 		DRM_DEV_DEBUG_DRIVER(dev, " HPD low\n");
+		anx7625_remove_edid(ctx);
 		anx7625_stop_dp_work(ctx);
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, " HPD high\n");
@@ -1227,22 +1231,13 @@ static int anx7625_parse_dt(struct device *dev,
 	struct drm_panel *panel;
 	int ret;
 
-	pdata->node.mipi_dsi_host_node = of_graph_get_remote_node(np, 0, 0);
-	if (!pdata->node.mipi_dsi_host_node) {
+	pdata->mipi_host_node = of_graph_get_remote_node(np, 0, 0);
+	if (!pdata->mipi_host_node) {
 		DRM_DEV_ERROR(dev, "fail to get internal panel.\n");
-		return -EPROBE_DEFER;
+		return -EINVAL;
 	}
 
-	of_node_put(pdata->node.mipi_dsi_host_node);
 	DRM_DEV_DEBUG_DRIVER(dev, "found dsi host node.\n");
-
-	pdata->node.panel_node = of_graph_get_port_by_id(np, 1);
-	if (!pdata->node.panel_node) {
-		DRM_DEV_ERROR(dev, "fail to get panel node.\n");
-		return -EPROBE_DEFER;
-	}
-
-	of_node_put(pdata->node.panel_node);
 
 	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
 	if (ret < 0) {
@@ -1275,19 +1270,21 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 {
 	struct device *dev = &ctx->client->dev;
 	struct s_edid_data *p_edid = &ctx->slimport_edid_p;
+	int edid_num;
 
 	if (ctx->slimport_edid_p.edid_block_num > 0)
 		return (struct edid *)&ctx->slimport_edid_p.edid_raw_data;
 
 	anx7625_low_power_mode_check(ctx, 1);
-	p_edid->edid_block_num = sp_tx_edid_read(ctx, p_edid->edid_raw_data);
-
-	if (p_edid->edid_block_num < 1) {
-		DRM_DEV_ERROR(dev, "Fail to read EDID: %d\n", p_edid->edid_block_num);
-		return NULL;
-        }
-
+	edid_num = sp_tx_edid_read(ctx, p_edid->edid_raw_data);
 	anx7625_low_power_mode_check(ctx, 0);
+
+	if (edid_num < 1) {
+		DRM_DEV_ERROR(dev, "Fail to read EDID: %d\n", edid_num);
+		return NULL;
+	}
+
+	p_edid->edid_block_num = edid_num;
 
 	return (struct edid *)&ctx->slimport_edid_p.edid_raw_data;
 }
@@ -1370,10 +1367,9 @@ static const struct drm_connector_funcs anx7625_connector_funcs = {
 
 static int anx7625_attach_dsi(struct anx7625_data *ctx)
 {
-	struct mipi_dsi_host *host;
 	struct mipi_dsi_device *dsi;
-	struct device_node *mipi_host_node;
 	struct device *dev = &ctx->client->dev;
+	struct mipi_dsi_host *host;
 	const struct mipi_dsi_device_info info = {
 		.type = "anx7625",
 		.channel = 0,
@@ -1382,14 +1378,7 @@ static int anx7625_attach_dsi(struct anx7625_data *ctx)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "attach dsi\n");
 
-	mipi_host_node = ctx->pdata.node.mipi_dsi_host_node;
-
-	if (!mipi_host_node) {
-		DRM_DEV_ERROR(dev, "dsi host is not configured.\n");
-		return -EINVAL;
-	}
-
-	host = of_find_mipi_dsi_host_by_node(mipi_host_node);
+	host = of_find_mipi_dsi_host_by_node(ctx->pdata.mipi_host_node);
 	if (!host) {
 		DRM_DEV_ERROR(dev, "fail to find dsi host.\n");
 		return -EINVAL;
@@ -1476,16 +1465,29 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 		return err;
 	}
 
-	err = anx7625_attach_dsi(ctx);
-	if (err) {
-		DRM_DEV_ERROR(dev, "Fail to attach to dsi : %d\n", err);
-		drm_connector_unregister(&ctx->connector);
-		return err;
+	if (ctx->pdata.mipi_host_node) {
+		err = anx7625_attach_dsi(ctx);
+		if (err) {
+			DRM_DEV_ERROR(dev, "Fail to attach to dsi : %d\n", err);
+			drm_connector_unregister(&ctx->connector);
+			return err;
+		}
+	}
+
+	if (ctx->pdata.panel_bridge) {
+		err = drm_bridge_attach(bridge->encoder,
+					ctx->pdata.panel_bridge,
+					&ctx->bridge, flags);
+		if (err) {
+			DRM_DEV_ERROR(dev,
+				      "Fail to attach panel bridge: %d\n", err);
+			return err;
+		}
 	}
 
 	ctx->bridge_attached = 1;
 
-	return drm_bridge_attach(bridge->encoder, ctx->pdata.panel_bridge, &ctx->bridge, flags);
+	return 0;
 }
 
 static enum drm_mode_status
@@ -1824,7 +1826,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	ret = anx7625_parse_dt(dev, pdata);
 	if (ret) {
 		if (ret != -EPROBE_DEFER)
-			DRM_DEV_ERROR(dev, "fail to parse devicetree: %d\n", ret);
+			DRM_DEV_ERROR(dev, "fail to parse DT : %d\n", ret);
 		goto free_platform;
 	}
 

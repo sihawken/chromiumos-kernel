@@ -347,18 +347,13 @@ struct s_edid_data {
 
 /***************** Display End *****************/
 
-struct anx7625_device_node {
-	struct device_node *mipi_dsi_host_node;
-	struct device_node *panel_node;
-};
-
 struct anx7625_platform_data {
 	struct gpio_desc *gpio_p_on;
 	struct gpio_desc *gpio_reset;
 	struct drm_bridge *panel_bridge;
 	int intp_irq;
 	u32 low_power_mode;
-	struct anx7625_device_node node;
+	struct device_node *mipi_host_node;
 };
 
 struct anx7625_i2c_client {
