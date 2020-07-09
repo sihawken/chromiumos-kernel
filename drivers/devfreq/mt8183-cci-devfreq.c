@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2019 MediaTek Inc.
+ * Copyright (c) 2020 MediaTek Inc.
 
  * Author: Andrew-sh.Cheng <andrew-sh.cheng@mediatek.com>
  */
@@ -13,13 +13,11 @@
 #include <linux/regulator/consumer.h>
 #include <linux/time.h>
 
-#include "governor.h"
-
 #define MAX_VOLT_LIMIT		(1150000)
 
 struct cci_devfreq {
 	struct devfreq *devfreq;
-	struct regulator *proc_reg;
+	struct regulator *cpu_reg;
 	struct clk *cci_clk;
 	int old_vproc;
 	unsigned long old_freq;
@@ -30,7 +28,7 @@ static int mtk_cci_set_voltage(struct cci_devfreq *cci_df, int vproc)
 {
 	int ret;
 
-	ret = regulator_set_voltage(cci_df->proc_reg, vproc,
+	ret = regulator_set_voltage(cci_df->cpu_reg, vproc,
 				    MAX_VOLT_LIMIT);
 	if (!ret)
 		cci_df->old_vproc = vproc;
@@ -52,13 +50,13 @@ static int mtk_cci_devfreq_target(struct device *dev, unsigned long *freq,
 		return 0;
 
 	opp_rate = *freq;
-	opp = dev_pm_opp_find_freq_floor(dev, &opp_rate);
+	opp = devfreq_recommended_opp(dev, &opp_rate, 1);
 	opp_voltage = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
 
 	old_voltage = cci_df->old_vproc;
 	if (old_voltage == 0)
-		old_voltage = regulator_get_voltage(cci_df->proc_reg);
+		old_voltage = regulator_get_voltage(cci_df->cpu_reg);
 
 	// scale up: set voltage first then freq
 	if (opp_voltage > old_voltage) {
@@ -138,31 +136,33 @@ static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 				ret);
 		return ret;
 	}
-	cci_df->proc_reg = devm_regulator_get_optional(cci_dev, "proc");
-	ret = PTR_ERR_OR_ZERO(cci_df->proc_reg);
+	cci_df->cpu_reg = devm_regulator_get_optional(cci_dev, "proc");
+	ret = PTR_ERR_OR_ZERO(cci_df->cpu_reg);
 	if (ret) {
 		if (ret != -EPROBE_DEFER)
 			dev_err(cci_dev, "failed to get regulator for CCI: %d\n",
 				ret);
 		return ret;
 	}
-	ret = regulator_enable(cci_df->proc_reg);
+	ret = regulator_enable(cci_df->cpu_reg);
 	if (ret) {
-		pr_warn("enable buck for cci fail\n");
+		dev_err(cci_dev, "enable buck for cci fail\n");
 		return ret;
 	}
 
 	ret = dev_pm_opp_of_add_table(cci_dev);
 	if (ret) {
-		dev_err(cci_dev, "Fail to init CCI OPP table: %d\n", ret);
+		dev_err(cci_dev, "Fail to get OPP table for CCI: %d\n", ret);
 		return ret;
 	}
 
 	platform_set_drvdata(pdev, cci_df);
 
 	passive_data = devm_kzalloc(cci_dev, sizeof(*passive_data), GFP_KERNEL);
-	if (!passive_data)
-		return -ENOMEM;
+	if (!passive_data) {
+		ret = -ENOMEM;
+		goto err_opp;
+	}
 
 	passive_data->parent_type = CPUFREQ_PARENT_DEV;
 
@@ -173,14 +173,17 @@ static int mtk_cci_devfreq_probe(struct platform_device *pdev)
 	if (IS_ERR(cci_df->devfreq)) {
 		ret = PTR_ERR(cci_df->devfreq);
 		dev_err(cci_dev, "cannot create cci devfreq device:%d\n", ret);
-		dev_pm_opp_of_remove_table(cci_dev);
-		return ret;
+		goto err_opp;
 	}
 
 	opp_nb->notifier_call = ccidevfreq_opp_notifier;
 	dev_pm_opp_register_notifier(cci_dev, opp_nb);
 
 	return 0;
+
+err_opp:
+	dev_pm_opp_of_remove_table(cci_dev);
+	return ret;
 }
 
 static int mtk_cci_devfreq_remove(struct platform_device *pdev)
@@ -193,40 +196,29 @@ static int mtk_cci_devfreq_remove(struct platform_device *pdev)
 	opp_nb = &cci_df->opp_nb;
 
 	dev_pm_opp_unregister_notifier(cci_dev, opp_nb);
-	devm_devfreq_remove_device(cci_dev, cci_df->devfreq);
 	dev_pm_opp_of_remove_table(cci_dev);
-	regulator_disable(cci_df->proc_reg);
+	regulator_disable(cci_df->cpu_reg);
 
 	return 0;
 }
 
 static const __maybe_unused struct of_device_id
-	mediatek_cci_devfreq_of_match[] = {
+	mediatek_cci_of_match[] = {
 	{ .compatible = "mediatek,mt8183-cci" },
 	{ },
 };
-MODULE_DEVICE_TABLE(of, mediatek_cci_devfreq_of_match);
+MODULE_DEVICE_TABLE(of, mediatek_cci_of_match);
 
 static struct platform_driver cci_devfreq_driver = {
 	.probe	= mtk_cci_devfreq_probe,
 	.remove	= mtk_cci_devfreq_remove,
 	.driver = {
 		.name = "mediatek-cci-devfreq",
-		.of_match_table = of_match_ptr(mediatek_cci_devfreq_of_match),
+		.of_match_table = of_match_ptr(mediatek_cci_of_match),
 	},
 };
 
-static int __init mtk_cci_devfreq_init(void)
-{
-	return platform_driver_register(&cci_devfreq_driver);
-}
-module_init(mtk_cci_devfreq_init)
-
-static void __exit mtk_cci_devfreq_exit(void)
-{
-	platform_driver_unregister(&cci_devfreq_driver);
-}
-module_exit(mtk_cci_devfreq_exit)
+module_platform_driver(cci_devfreq_driver);
 
 MODULE_DESCRIPTION("Mediatek CCI devfreq driver");
 MODULE_AUTHOR("Andrew-sh.Cheng <andrew-sh.cheng@mediatek.com>");

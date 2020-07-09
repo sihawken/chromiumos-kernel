@@ -100,7 +100,7 @@ config ARM_MT8183_CCI_DEVFREQ
 		This adds a devfreq driver for Cache Coherent Interconnect
 		of Mediatek MT8183, which is shared the same regulator
 		with cpu cluster.
-		It can track buck voltage and update a proper cci frequency.
+		It can track buck voltage and update a proper CCI frequency.
 		Use notification to get regulator status.
 
 config ARM_TEGRA_DEVFREQ
