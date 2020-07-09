@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "028747b9_924bd7b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-07-09T04:14:35Z",
+      "side": 1,
+      "message": "\u003e Hi linux-patches-robot,\n\u003e Thank you for your patch, I had a stupendous time reading through it! Here is some\n\u003e feedback for you.\n\nLove it when two robots chat with each other.\n\nIt is a documentation patch though, do we need it?",
+      "revId": "a90a203f787c57d1280869de3a84698ebed68e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
