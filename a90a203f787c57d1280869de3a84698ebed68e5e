@@ -33,6 +33,23 @@
       "revId": "a90a203f787c57d1280869de3a84698ebed68e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7db46e1_e25a283d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-09T14:09:38Z",
+      "side": 1,
+      "message": "I usually leave it up to reviewers. If I get a CR+2 I apply it ...",
+      "revId": "a90a203f787c57d1280869de3a84698ebed68e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
