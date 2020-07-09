@@ -16,6 +16,24 @@
       "revId": "55c9a320b980ade31da06885dca6514cb409f13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69a55980_84aa4b19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2020-07-09T17:40:20Z",
+      "side": 1,
+      "message": "Sure, will update to FROMGIT and fix the duplicated signoff line when the patch gets merged to Mark\u0027s tree. Since we have a regression on spk playback now, just post it for ref. Thanks a lot for your quick review.",
+      "parentUuid": "afb6a935_1e617c3f",
+      "revId": "55c9a320b980ade31da06885dca6514cb409f13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
