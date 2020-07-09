@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28e55e4e_5f95479f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-09T07:37:13Z",
+      "side": 1,
+      "message": "Since the driver also wants to support dp:\n\nplatform-\u003ebridge.type \u003d platform-\u003epdata.mipi_host_node ? DRM_MODE_CONNECTOR_eDP :\n\t\t\t\t DRM_MODE_CONNECTOR_DisplayPort;",
+      "range": {
+        "startLine": 1945,
+        "startChar": 25,
+        "endLine": 1945,
+        "endChar": 47
+      },
+      "revId": "f680b075b67abb44d2e4a47be147af23a3e8d714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
