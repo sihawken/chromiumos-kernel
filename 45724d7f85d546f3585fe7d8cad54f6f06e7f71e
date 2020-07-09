@@ -46,6 +46,30 @@
       "revId": "45724d7f85d546f3585fe7d8cad54f6f06e7f71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d830344b_0e2f8a59",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1127789
+      },
+      "writtenOn": "2020-07-09T01:45:15Z",
+      "side": 1,
+      "message": "AFAIK, Yes Product Family will remain as \u0027Google_Volteer\u0027 for volteer board variants irrespective of SoC Stepping.",
+      "parentUuid": "ed888c07_d088957e",
+      "range": {
+        "startLine": 431,
+        "startChar": 36,
+        "endLine": 431,
+        "endChar": 50
+      },
+      "revId": "45724d7f85d546f3585fe7d8cad54f6f06e7f71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
