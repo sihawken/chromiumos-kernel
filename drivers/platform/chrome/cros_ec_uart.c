@@ -22,7 +22,7 @@
 /*
  * Allow for a long time for EC to respond.
  */
-#define EC_MSG_DEADLINE_MS		200
+#define EC_MSG_DEADLINE_MS		3000
 
 /**
  * struct response_info - Encapsulate EC response related
@@ -69,6 +69,28 @@ struct cros_ec_uart {
 	struct response_info response;
 };
 
+/*
+ * Prints count chars of mem to console or log.
+ */
+
+static void printMemory(const unsigned char mem[], int count) {
+    int i, k = 0;
+    char hexbyte[11] = "";
+    char hexline[126] = "";
+    for (i=0; i<count; i++) { // traverse through mem until count is reached
+        sprintf(hexbyte, "0x%02X|", mem[i]); // add current byte to hexbyte
+        strcat(hexline, hexbyte); // add hexbyte to hexline
+        // print line every 16 bytes or if this is the last for-loop
+        if ((((i+1)%16 == 0) && (i != 0) ) || (i+1==count)) {
+            k++;
+            // choose your favourite output:
+            printk(KERN_INFO "l%d: %s",k , hexline); // print line to kernellog
+            memset(&hexline[0], 0, sizeof(hexline)); // clear hexline array
+        }
+    }
+}
+
+
 static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 				 const u8 *data,
 				 size_t count)
@@ -82,6 +104,11 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 		/* Discard all bytes */
 		return count;
 	}
+
+	printk(KERN_INFO "Buffer in count:%d, current: %d" ,
+		count, ec_uart->response.size ); // print line to kernellog
+
+	printMemory(data, count);
 
 	/*
 	 * Check if incoming bytes + response.size are less than allocated
@@ -111,9 +138,10 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 		}
 
 		/* Check if we received all response bytes from EC */
-		if (ec_uart->response.size >= ec_uart->response.exp_len) {
+		if (ec_uart->response.size == ec_uart->response.exp_len) {
 			/* Set flag before waking up the caller */
 			ec_uart->response.received = true;
+			printk(KERN_INFO ">> Res SUCCESS rx size %d >= explen %d", ec_uart->response.size, ec_uart->response.exp_len );
 
 			/* Wake the calling thread */
 			wake_up_interruptible(&ec_uart->response.wait_queue);
@@ -123,6 +151,7 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 		ec_uart->response.error = -EMSGSIZE;
 
 		/* Wake the calling thread */
+		printk(KERN_INFO ">> Res FAILED rx size %d >= explen %d", ec_uart->response.size, ec_uart->response.exp_len );
 		wake_up_interruptible(&ec_uart->response.wait_queue);
 	}
 
