@@ -16,6 +16,40 @@
       "revId": "20c3f2060371be56280b9e60ca320e1f5311118b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "524f19cb_c62cfaab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-07-10T01:12:07Z",
+      "side": 1,
+      "message": "Thanks for the patch, hope to see this in upstream soon.",
+      "revId": "20c3f2060371be56280b9e60ca320e1f5311118b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb57ba93_bb7c44bf",
+        "filename": "drivers/usb/host/xhci-mtk-sch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-07-10T01:12:07Z",
+      "side": 1,
+      "message": "I think xhci_dbg() or just no printk is better.\n\nI don\u0027t think any device will actually use this endpoint, but don\u0027t we need to consider bw requirements even with zero length data packet? e.g. in realtek device case, wMaxPacketSize\u003d0 can be seen as a minimum requirement before selecting another sane alternate interface.\nNot mandatory but better if we can calculate bandwidth even with this case.",
+      "revId": "20c3f2060371be56280b9e60ca320e1f5311118b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
