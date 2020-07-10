@@ -52,4 +52,5 @@ static inline void rtw_dbg(struct rtw_dev *rtwdev, enum rtw_debug_mask mask,
 #define rtw_warn(rtwdev, a...) dev_warn(rtwdev->dev, ##a)
 #define rtw_err(rtwdev, a...) dev_err(rtwdev->dev, ##a)
 
+void rtw_dump_chip_status(struct rtw_dev *rtwdev);
 #endif

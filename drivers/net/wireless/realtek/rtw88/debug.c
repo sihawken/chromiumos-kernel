@@ -10,6 +10,7 @@
 #include "fw.h"
 #include "debug.h"
 #include "phy.h"
+#include "reg.h"
 
 #ifdef CONFIG_RTW88_DEBUGFS
 
@@ -990,3 +991,33 @@ void __rtw_dbg(struct rtw_dev *rtwdev, enum rtw_debug_mask mask,
 EXPORT_SYMBOL(__rtw_dbg);
 
 #endif /* CONFIG_RTW88_DEBUG */
+
+#define DBG_MAX_REG_DUMP 0x2000
+void rtw_dump_chip_status(struct rtw_dev *rtwdev)
+{
+	u32 index;
+	u32 prog_counter, cpu_cause;
+
+	for (index = 0; index < DBG_MAX_REG_DUMP; index += 0x10) {
+		rtw_warn(rtwdev, "%8.8x %8.8x %8.8x %8.8x %8.8x\n", index,
+			 rtw_read32(rtwdev, index),
+			 rtw_read32(rtwdev, index + 4),
+			 rtw_read32(rtwdev, index + 8),
+			 rtw_read32(rtwdev, index + 12));
+	}
+
+	for (index = 0 ; index < 10; index++) {
+		/* firmware program counter */
+		rtw_write32_mask(rtwdev, REG_SYS_STATUS1, BIT_SEL_C0, 0x1);
+		rtw_write32_mask(rtwdev, REG_PWR_OPTION_CTRL, BIT_DBG_SEL_V1, 0x28);
+		prog_counter = rtw_read32(rtwdev, REG_DBG_PORT_SEL);
+
+		/* firmware cpu cause */
+		rtw_write32_mask(rtwdev, REG_SYS_STATUS1, BIT_SEL_C0, 0x1);
+		rtw_write32_mask(rtwdev, REG_PWR_OPTION_CTRL, BIT_DBG_SEL_V1, 0x29);
+		cpu_cause = rtw_read32(rtwdev, REG_DBG_PORT_SEL);
+
+		rtw_warn(rtwdev, "prog_counter %x, cpu_cause %x\n",
+			 prog_counter, cpu_cause);
+	}
+}
