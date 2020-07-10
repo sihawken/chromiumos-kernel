@@ -1859,7 +1859,11 @@ static void ath10k_wmi_tx_beacon_nowait(struct ath10k_vif *arvif)
 		if (ret == 0) {
 			arvif->beacon_state = ATH10K_BEACON_SENT;
 			arvif->swba_evnt_miss_cnt = 0;
-			timeout = arvif->beacon_interval * 3;
+			if (!(ar->hw->dbg_mask & IEEE80211_HW_DBG_DRIVER_LOG))
+				goto unlock;
+
+			timeout = arvif->beacon_interval *
+				  arvif->vif->bmiss_threshold;
 			mod_timer(&arvif->swba_event_check_timer,
 				  (jiffies + msecs_to_jiffies(timeout)));
 		} else {

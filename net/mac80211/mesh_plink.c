@@ -583,9 +583,12 @@ void mesh_bmiss_update(struct ieee80211_sub_if_data *sdata,
 	if (!sta)
 		goto unlock_rcu;
 
+	if (!(sta->local->hw.dbg_mask & IEEE80211_HW_DBG_BMISS_LOG))
+		goto unlock_rcu;
+
 	sta->mesh->bmiss_count = 0;
 	sta->mesh->beacon_int = mgmt->u.beacon.beacon_int;
-	timeout = sta->mesh->beacon_int * 3;
+	timeout = sta->mesh->beacon_int * sta->sdata->vif.bmiss_threshold;
 
 	mod_timer(&sta->mesh->bmiss_timer,
 		  (jiffies + msecs_to_jiffies(timeout)));
@@ -603,17 +606,21 @@ void mesh_bmiss_event(struct timer_list *t)
 	rcu_read_lock();
 	sta = mesh->link_sta;
 
+	if (!(sta->local->hw.dbg_mask & IEEE80211_HW_DBG_BMISS_LOG))
+		goto unlock_rcu;
+
 	mesh->bmiss_count++;
 
 	if (mesh->bmiss_count > sta->sdata->vif.bmiss_threshold)
 		sdata_info(sta->sdata, "Beacon miss count %u from %pM\n",
 			   mesh->bmiss_count, sta->sta.addr);
 
-	timeout = sta->mesh->beacon_int * 3;
+	timeout = sta->mesh->beacon_int * sta->sdata->vif.bmiss_threshold;
 
 	mod_timer(&sta->mesh->bmiss_timer,
 		  (jiffies + msecs_to_jiffies(timeout)));
 
+unlock_rcu:
 	rcu_read_unlock();
 }
 
