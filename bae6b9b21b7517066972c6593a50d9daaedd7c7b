@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0697115_9cf056bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-13T15:49:32Z",
+      "side": 1,
+      "message": "Other change in the series got picked up by linux-patches-robot:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2294145",
+      "revId": "bae6b9b21b7517066972c6593a50d9daaedd7c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
