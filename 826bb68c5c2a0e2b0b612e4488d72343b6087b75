@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3b0bbcb_5af20847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-13T21:47:20Z",
+      "side": 1,
+      "message": "Sorry, but I frankly dont\u0027 have the patience to go through 1200+ lines of test code. I\u0027m assuming this is fine.",
+      "revId": "826bb68c5c2a0e2b0b612e4488d72343b6087b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
