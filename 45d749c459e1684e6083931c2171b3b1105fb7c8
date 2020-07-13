@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d232f175_a6f2bdde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-13T17:16:53Z",
+      "side": 1,
+      "message": "Hey all,\n\nWe found a race in b/157499339 where the suspend notifier was racing with usb disconnection. This change forces the suspend notifier to clean up before continuing with the rest of hci_do_close, which will resolve the race.\n\nI have not been able to reproduce the original bug after ~100-200 suspend cycles and, with the fix, wasn\u0027t able to reproduce the fix either. However, logically, it makes sense how the race can occur so I\u0027m putting this up for review soon.\n\nThanks\nAbhishek",
+      "revId": "45d749c459e1684e6083931c2171b3b1105fb7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
