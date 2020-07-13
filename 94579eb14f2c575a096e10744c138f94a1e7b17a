@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "904acaad_17edeb3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-13T21:05:28Z",
+      "side": 1,
+      "message": "Better than the state we\u0027re in today.  Landing and we\u0027ll revert/reland when we have something upstream.  b:161144753 to track.",
+      "revId": "94579eb14f2c575a096e10744c138f94a1e7b17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
