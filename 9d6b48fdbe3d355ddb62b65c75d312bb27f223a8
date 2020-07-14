@@ -107,6 +107,23 @@
     },
     {
       "key": {
+        "uuid": "e5f54852_2436a1d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-14T17:45:46Z",
+      "side": 1,
+      "message": "One other note: this patch is kind-of a big no-op.  You can see the code right now does this:\n\n  ret \u003d devm_request_threaded_irq(\u0026i2c-\u003edev, i2c-\u003eirq, NULL,\n  \trt5682_irq, IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING\n  \t| IRQF_ONESHOT, \"rt5682\", rt5682);\n\nIf the code specifies flags (like IRQF_TRIGGER_RISING and IRQF_TRIGGER_FALLING) then any trigger type specified in the device tree is ignored.  It\u0027s still nice to make them right but it doesn\u0027t actually affect anything as far as I know.",
+      "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c5c87f_322c17a6",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1
