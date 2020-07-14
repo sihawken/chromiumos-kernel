@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ac7db5a_7cae3614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-07-14T05:09:48Z",
+      "side": 1,
+      "message": "IMHO, \"max num adv slots\" may be clearer. The term \"available\" is kind of confusing as it indicates \"remaining\" sometimes.\n\nIf the max num of slots is 5 and 2 have been used, what would be the \"num available adv instances\"? We would expect the answer is 3.  But the answer is 5 since the function means the \"max num adv slots\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "df50471c9ea98ef225df8e14d14b1ae3600dfcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d915950c_434de10e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-07-14T05:09:48Z",
+      "side": 1,
+      "message": "Just a nit. Otherwise, it looks good to me!",
+      "revId": "df50471c9ea98ef225df8e14d14b1ae3600dfcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
