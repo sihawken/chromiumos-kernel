@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3654f4a8_77cd8cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327490
+      },
+      "writtenOn": "2020-07-14T16:36:35Z",
+      "side": 1,
+      "message": "Backport from our 5.4 kernel for the smart battery manufacture date fields",
+      "revId": "33dd308d77fa46be287c35ba6ba41a1425e9683e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
