@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f892873_34168599",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T17:35:47Z",
+      "side": 1,
+      "message": "Follow guidelines for proper formating:\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you\n\nUpload with option repo upload --verify to check for errors.",
+      "revId": "da7aa86de92aade6d4c1e13090cffbdfb28bdf16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc1f1f4e_71f7ac0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T17:35:47Z",
+      "side": 1,
+      "message": "BACKPORT:",
+      "revId": "da7aa86de92aade6d4c1e13090cffbdfb28bdf16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ffea8c_c48c6566",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T17:35:47Z",
+      "side": 1,
+      "message": "(cherry picked from commit b97120b15ebd3de51325084136d3b9c3cce656d6)",
+      "revId": "da7aa86de92aade6d4c1e13090cffbdfb28bdf16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20712860_8930e90a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T17:35:47Z",
+      "side": 1,
+      "message": "Add\nConflict: \n   Code in backport of commit d916b1be94b6dc (\"nvme-pci: use host managed power state for suspend\") [bc7304877066a7, CL:1634069] was not final, small changes in /nvme_suspend().",
+      "revId": "da7aa86de92aade6d4c1e13090cffbdfb28bdf16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "146c159a_45c1d1fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T17:35:47Z",
+      "side": 1,
+      "message": "Add\nBUG\u003db:154891692\nTEST\u003d \u003c insert test, probably autotest power_SuspendStress.disk \u003e",
+      "revId": "da7aa86de92aade6d4c1e13090cffbdfb28bdf16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f90a1d_37cf25ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-14T17:35:47Z",
+      "side": 1,
+      "message": "Add Signed-off-by: Alexey Bogoslavsky \u003calexey.bogoslavsky@sandisk.corp-partner.google.com\u003e\n (next time, use cherry-pick -xs)",
+      "revId": "da7aa86de92aade6d4c1e13090cffbdfb28bdf16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
