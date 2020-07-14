@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "675ca6c1_f29a55a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-14T06:17:09Z",
+      "side": 1,
+      "message": "Somehow my comment did not go out.\n\nI have verified that this actually works great.\n\nI need to change rt5682 so it use pulse type for both jack detection and button detection.\nThen, on SoC side we can use pull-down on IRQ, and use IRQ_TYPE_EDGE_RISING.\n\nEvery event of jack plug/unplug, button push/release will generate a short pulse, and then SoC can detect that and handle it properly.\n\nI think we don\u0027t need the workaround for dual-edge now. Happy to save you some time :)\n\nI will update in the next patchset.\nThanks a lot!",
+      "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c5c87f_322c17a6",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1
