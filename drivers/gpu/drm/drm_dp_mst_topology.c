@@ -4238,6 +4238,34 @@ static int drm_dp_mst_i2c_xfer(struct i2c_adapter *adapter, struct i2c_msg *msgs
 	if (msgs[num - 1].flags & I2C_M_RD)
 		reading = true;
 
+	if (!reading) {
+		for (i = 0; i < num; i++) {
+			memset(&msg, 0, sizeof(msg));
+			msg.req_type = DP_REMOTE_I2C_WRITE;
+			msg.u.i2c_write.port_number = port->port_num;
+			msg.u.i2c_write.write_i2c_device_id = msgs[i].addr;
+			msg.u.i2c_write.num_bytes = msgs[i].len;
+			msg.u.i2c_write.bytes = msgs[i].buf;
+
+			/*
+			 * XXX: txmsg is leaked and we do not wait for an ack.
+			 */
+			txmsg = kzalloc(sizeof(*txmsg), GFP_KERNEL);
+			txmsg->dst = mstb;
+			if (!txmsg) {
+				ret = -ENOMEM;
+				goto out2;
+			}
+
+			drm_dp_encode_sideband_req(&msg, txmsg);
+
+			drm_dp_queue_down_tx(mgr, txmsg);
+		}
+
+		ret = num;
+		goto out2;
+	}
+
 	if (!reading || (num - 1 > DP_REMOTE_I2C_READ_MAX_TRANSACTIONS)) {
 		DRM_DEBUG_KMS("Unsupported I2C transaction for MST device\n");
 		ret = -EIO;
@@ -4284,6 +4312,7 @@ static int drm_dp_mst_i2c_xfer(struct i2c_adapter *adapter, struct i2c_msg *msgs
 	}
 out:
 	kfree(txmsg);
+out2:
 	drm_dp_mst_topology_put_mstb(mstb);
 	return ret;
 }
