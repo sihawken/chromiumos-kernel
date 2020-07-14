@@ -2350,6 +2350,9 @@ static void pci_init_capabilities(struct pci_dev *dev)
 	/* Single Root I/O Virtualization */
 	pci_iov_init(dev);
 
+	/* Access Control Services */
+	pci_acs_init(dev);
+
 	/* Address Translation Services */
 	pci_ats_init(dev);
 
@@ -2358,9 +2361,6 @@ static void pci_init_capabilities(struct pci_dev *dev)
 
 	/* Process Address Space ID */
 	pci_pasid_init(dev);
-
-	/* Access Control Services */
-	pci_acs_init(dev);
 
 	/* Precision Time Measurement */
 	pci_ptm_init(dev);
