@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "76c1af9c_e45f7b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-14T17:43:19Z",
+      "side": 1,
+      "message": "I was thinking you could use irq_set_irq_type().  So like this:\n\n* Software starts out assuming headset is not detected.\n* Software enables IRQ with flags \"LEVEL_HIGH\".\n* If headset is already inserted, you\u0027ll get an immediate interrupt.  If not, you\u0027ll get an interrupt at some later time when headset is plugged in.\n* In interrupt handler you use irq_set_irq_type(irq, LEVEL_LOW) so that now you\u0027re detecting removals.\n* When you get an interrupt for the removal, you set it back to LEVEL_HIGH.\n\nBasically the interrupt level detection should always match the software state.  If software has everything configured as headset removed then you should be looking for a level high.  If software has everything configured as headset inserted then you should be looking for level low.\n\nNOTE ALSO: it looks like Mark Z. is OK w/ my patch and I think most others are too, so it would also be OK to just land that FROMLIST and keep using dual edge.  I\u0027ll leave it up to you.",
+      "parentUuid": "81f74ef6_40cf5f03",
+      "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c5c87f_322c17a6",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1
