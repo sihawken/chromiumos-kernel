@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "e7f11111_8c4acd2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-14T13:50:44Z",
+      "side": 1,
+      "message": "OK, cool!  I will still work to land the dual edge patch anyway and then you can decide which one you like better.\n\nI\u0027m kinda curious why you don\u0027t stick with level and switch the interrupt between level high and level low.  In general I always like level interrupts because they\u0027re a little more foolproof (you _can\u0027t_ miss / drop them).",
+      "parentUuid": "675ca6c1_f29a55a9",
+      "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c5c87f_322c17a6",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1
