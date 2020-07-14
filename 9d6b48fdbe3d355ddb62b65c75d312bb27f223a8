@@ -56,6 +56,30 @@
       "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd936338_22be64d6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-14T06:14:15Z",
+      "side": 1,
+      "message": "Actually that is a great idea.\n\nHere level type means IRQ stays low/high when headset is plugged/unplugged.\nCurrently I am using level type, and that is why SoC side should detect dual edge.\n\nI should try pulse type instead, so codec will generate a pulse on IRQ, and then SoC side can only detect falling edge or rising edge.\n\nI will test and update. Thanks!",
+      "parentUuid": "12c5c87f_322c17a6",
+      "range": {
+        "startLine": 649,
+        "startChar": 15,
+        "endLine": 649,
+        "endChar": 39
+      },
+      "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
