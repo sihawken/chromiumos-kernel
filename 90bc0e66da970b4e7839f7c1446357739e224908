@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13781645_0207e64a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434457
+      },
+      "writtenOn": "2020-07-15T17:18:42Z",
+      "side": 1,
+      "message": "Hi,\nI did my best to follow the formatting guidelines, please let me know if it\u0027s good enough. The change is not a straightforward cherry pick, rather, it\u0027s a manual implementation of the logic from the original commit which required adding some elements from another commit to make the logic work properly. Both commits are referenced from the commit message.",
+      "revId": "90bc0e66da970b4e7839f7c1446357739e224908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
