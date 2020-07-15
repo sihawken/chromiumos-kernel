@@ -87,6 +87,24 @@
       "revId": "dedef2e5d7bd7a7a80665551020905753bb78ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d969e88c_92a31c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-15T21:17:47Z",
+      "side": 1,
+      "message": "Should we add qcom,msa-fixed-perm now too then?",
+      "parentUuid": "340e1700_c8c5ba10",
+      "revId": "dedef2e5d7bd7a7a80665551020905753bb78ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
