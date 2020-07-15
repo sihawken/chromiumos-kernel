@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4ece44d_f867ff1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-15T19:58:53Z",
+      "side": 1,
+      "message": "NOTE: still think it\u0027s right to leave this the way it is rather than actually moving it to -ch1 until we get the ath10k change that actually turns on ch1.\n\n...for IDP it wasn\u0027t adding any supplies anyway so we might as well land those ones and they won\u0027t do any harm, right?",
+      "revId": "dedef2e5d7bd7a7a80665551020905753bb78ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
