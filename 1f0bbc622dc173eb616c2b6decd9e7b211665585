@@ -16,6 +16,24 @@
       "revId": "1f0bbc622dc173eb616c2b6decd9e7b211665585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8337a8ed_0dd255f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-07-15T17:44:29Z",
+      "side": 1,
+      "message": "I think the problem is the order of merges into our source tree. Keeping this as BACKPORT is the simplest fix, whereas making this UPSTREAM would require fixing the merge of the read/set default config or runtime config (revert previous merge, fix whitespace issue and upload as BACKPORT: FROMGIT again).",
+      "parentUuid": "fa54eefe_49be9e1c",
+      "revId": "1f0bbc622dc173eb616c2b6decd9e7b211665585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
