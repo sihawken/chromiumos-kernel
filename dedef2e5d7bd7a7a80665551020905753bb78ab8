@@ -16,6 +16,59 @@
       "revId": "dedef2e5d7bd7a7a80665551020905753bb78ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb2ba7f1_d5269cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-15T21:12:55Z",
+      "side": 1,
+      "message": "Sounds fine to me.",
+      "parentUuid": "a4ece44d_f867ff1e",
+      "revId": "dedef2e5d7bd7a7a80665551020905753bb78ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e00f8962_bc9bf751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-15T21:12:55Z",
+      "side": 1,
+      "message": "Sounds fine to me.",
+      "parentUuid": "a4ece44d_f867ff1e",
+      "revId": "dedef2e5d7bd7a7a80665551020905753bb78ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd05ba42_34edec34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-15T21:12:55Z",
+      "side": 1,
+      "message": "So do you want to put this in, or leave it floating in Gerrit as a reminder to fix up the DT once the ch1 driver change is made?",
+      "revId": "dedef2e5d7bd7a7a80665551020905753bb78ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
