@@ -196,6 +196,42 @@
     },
     {
       "key": {
+        "uuid": "b9dfd202_5d51e779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-15T15:17:57Z",
+      "side": 1,
+      "message": "If you could re-add your Tested-by upstream that\u0027d be great.",
+      "parentUuid": "73575f86_50647bbb",
+      "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4400a0c9_21894ca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-15T15:17:57Z",
+      "side": 1,
+      "message": "Makes sense.  It\u0027s still nice to land it to have it match the code.  ;-)",
+      "parentUuid": "02352229_952bdf30",
+      "revId": "9d6b48fdbe3d355ddb62b65c75d312bb27f223a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c5c87f_322c17a6",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1
