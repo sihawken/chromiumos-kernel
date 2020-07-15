@@ -51,6 +51,24 @@
       "revId": "0c8bfce0f909ec0d41b8051279d8e715da9453be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b8b5871_292ae093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-15T02:35:08Z",
+      "side": 1,
+      "message": "Sorry, this is not the issue info. This problem is about audio driver.",
+      "parentUuid": "c954a9e0_c9fdd87e",
+      "revId": "0c8bfce0f909ec0d41b8051279d8e715da9453be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
