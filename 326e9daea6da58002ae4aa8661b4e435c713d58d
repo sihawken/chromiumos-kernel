@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a75c6d9d_d49cda5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2020-07-16T02:19:41Z",
+      "side": 1,
+      "message": "Sean, can you take a look at this and the 4.4 backport? Not using the correct phase can result in black pixels on right/bottom edge of the overlay.",
+      "revId": "326e9daea6da58002ae4aa8661b4e435c713d58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
