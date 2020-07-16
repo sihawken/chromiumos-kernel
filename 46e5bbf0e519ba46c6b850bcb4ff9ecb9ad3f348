@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3da4d024_d8f76cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2020-07-16T23:59:28Z",
+      "side": 1,
+      "message": "groeck@ does disabling kernel_afdo USE help with failure?\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/chromiumos-overlay/profiles/features/kernel/buildtest/package.use?q\u003dbuildtest%2F\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2F\u0026start\u003d21",
+      "revId": "46e5bbf0e519ba46c6b850bcb4ff9ecb9ad3f348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
