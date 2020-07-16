@@ -1029,12 +1029,33 @@ static void ath10k_country_str_sanitize(char *country_str)
 	}
 }
 
+static int load_board_file(struct ath10k *ar, const char *boardname,
+			   const char *board_prefix,
+			   const char *board_suffix)
+{
+	char board_bin[100];
+	char *prefix;
+
+	if (!board_prefix)
+		prefix = "";
+
+	if (board_suffix)
+		scnprintf(board_bin, sizeof(board_bin), "%sboard-2-%s.bin",
+			  board_prefix, board_suffix);
+	else
+		scnprintf(board_bin, sizeof(board_bin), "%s%s", board_prefix,
+			  ATH10K_BOARD_API2_FILE);
+
+	return ath10k_core_fetch_board_data_api_n(ar, boardname, board_bin);
+}
+
 static int ath10k_core_fetch_board_file(struct ath10k *ar)
 {
 	char boardname[100];
 	int ret;
 	struct device_node *node;
 	char country_str[3], board_bin[100];
+	const char *board_prefix;
 	u16 rd;
 
 	node = ar->dev->of_node;
@@ -1048,25 +1069,29 @@ static int ath10k_core_fetch_board_file(struct ath10k *ar)
 	ar->bd_api = 2;
 
 	if (node) {
+		if (of_property_read_string(node, "qcom,ath10k-board-prefix",
+					    &board_prefix))
+			board_prefix = NULL;
+
 		if (ath10k_core_fetch_country_str(node, country_str)) {
-			scnprintf(board_bin, sizeof(board_bin),
-				  "board-2-%s.bin",
-				  country_str);
 			ath10k_country_str_sanitize(country_str);
 			rd = ath_regd_find_country_by_name(country_str);
 			if (rd != 0xffff)
 				ar->ath_common.regulatory.current_rd =
 						rd | COUNTRY_ERD_FLAG;
 
-			ret = ath10k_core_fetch_board_data_api_n(ar, boardname,
-								 board_bin);
+			ret = load_board_file(ar, boardname, board_prefix,
+					      country_str);
 			if (!ret)
 				goto success;
 		}
+
+		ret = load_board_file(ar, boardname, board_prefix, country_str);
+		if (!ret)
+			goto success;
 	}
 
-	ret = ath10k_core_fetch_board_data_api_n(ar, boardname,
-						 ATH10K_BOARD_API2_FILE);
+	ret = load_board_file(ar, boardname, NULL, NULL);
 	if (!ret)
 		goto success;
 
