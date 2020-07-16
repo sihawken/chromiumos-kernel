@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "777d7d69_a41ba09c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-07-16T16:44:48Z",
+      "side": 1,
+      "message": "board names do not belong in the kernel, missing proper commit label",
+      "revId": "ecfe12e07f7a76fd6d11ccbf1a4a276affdbf7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535b9394_0552c7dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-07-16T16:44:48Z",
+      "side": 1,
+      "message": "missing proper description, missing bug id, missing test",
+      "revId": "ecfe12e07f7a76fd6d11ccbf1a4a276affdbf7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7715772c_0228db05",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -16,6 +50,23 @@
       "revId": "ecfe12e07f7a76fd6d11ccbf1a4a276affdbf7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76f00ce4_7adf8892",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-07-16T16:44:48Z",
+      "side": 1,
+      "message": "won\u0027t this break existing platforms that use I2S1?",
+      "revId": "ecfe12e07f7a76fd6d11ccbf1a4a276affdbf7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
