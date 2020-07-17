@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "a9f6fc42_6c537f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2020-07-17T00:55:09Z",
+      "side": 1,
+      "message": "Hi Curtis, Mac,\n\nAgree, it affects Volteer SKU4.\n\nAs discussed in email, posted query to see if this below DMI method of overiding method is ok or not.\n\nhttps://github.com/thesofproject/linux/pull/2286",
+      "revId": "ecfe12e07f7a76fd6d11ccbf1a4a276affdbf7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76f00ce4_7adf8892",
         "filename": "sound/soc/intel/boards/sof_rt5682.c",
         "patchSetId": 1
