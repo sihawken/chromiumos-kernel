@@ -283,19 +283,18 @@
 	cap-mmc-highspeed;
 	mmc-hs200-1_8v;
 	mmc-hs400-1_8v;
-	supports-cqe;
 	cap-mmc-hw-reset;
 	hs400-ds-delay = <0x12814>;
 	no-sdio;
 	no-sd;
 	vmmc-supply = <&mt6359_vemc_1_ldo_reg >;
 	vqmmc-supply = <&mt6359_vio18_ldo_reg>;
+	assigned-clocks = <&msdc_top CLK_MSDC_TOP_P_MSDC0>;
+	assigned-clocks = <&msdc_top CLK_MSDC_TOP_AXI>;
+	assigned-clocks = <&msdc_top CLK_MSDC_TOP_AHB2AXI_BRG_AXI>;
 	assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>;
 	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL>;
 	non-removable;
-	pinctrl-names = "default", "state_uhs";
-	pinctrl-0 = <&mmc0_pins_default>;
-	pinctrl-1 = <&mmc0_pins_uhs>;
 };
 
 &mmc1 {
@@ -400,25 +399,25 @@
 				 <PINMUX_GPIO190__FUNC_MSDC0_DAT7>,
 				 <PINMUX_GPIO183__FUNC_MSDC0_CMD>;
 			input-enable;
-			drive-strength = <MTK_DRIVE_4mA>;
-			mediatek,pull-up-adv = <2>;
+			drive-strength = <MTK_DRIVE_8mA>;
+			mediatek,pull-up-adv = <01>;
 		};
 
 		pins_clk {
 			pinmux = <PINMUX_GPIO192__FUNC_MSDC0_CLK>;
-			drive-strength = <MTK_DRIVE_4mA>;
-			mediatek,pull-down-adv = <2>;
+			drive-strength = <MTK_DRIVE_8mA>;
+			mediatek,pull-down-adv = <10>;
 		};
 
 		pins_rst {
 			pinmux = <PINMUX_GPIO194__FUNC_MSDC0_RSTB>;
-			drive-strength = <MTK_DRIVE_14mA>;
+			drive-strength = <MTK_DRIVE_8mA>;
 			mediatek,pull-down-adv = <01>;
 		};
 	};
 
 	mmc0_pins_uhs: mmc0uhs{
-		pins_cmd_dat {
+		pins_dat {
 			pinmux = <PINMUX_GPIO184__FUNC_MSDC0_DAT0>,
 				 <PINMUX_GPIO188__FUNC_MSDC0_DAT1>,
 				 <PINMUX_GPIO185__FUNC_MSDC0_DAT2>,
@@ -426,29 +425,35 @@
 				 <PINMUX_GPIO186__FUNC_MSDC0_DAT4>,
 				 <PINMUX_GPIO189__FUNC_MSDC0_DAT5>,
 				 <PINMUX_GPIO187__FUNC_MSDC0_DAT6>,
-				 <PINMUX_GPIO190__FUNC_MSDC0_DAT7>,
-				 <PINMUX_GPIO183__FUNC_MSDC0_CMD>;
+				 <PINMUX_GPIO190__FUNC_MSDC0_DAT7>;
 			input-enable;
-			drive-strength = <MTK_DRIVE_4mA>;
-			mediatek,pull-up-adv = <2>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			mediatek,pull-up-adv = <01>;
+		};
+
+		pins_cmd {
+			pinmux = <PINMUX_GPIO183__FUNC_MSDC0_CMD>;
+			input-enable;
+			drive-strength = <MTK_DRIVE_8mA>;
+			mediatek,pull-up-adv = <01>;
 		};
 
 		pins_clk {
 			pinmux = <PINMUX_GPIO192__FUNC_MSDC0_CLK>;
-			drive-strength = <MTK_DRIVE_4mA>;
-			mediatek,pull-down-adv = <2>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			mediatek,pull-down-adv = <10>;
 		};
 
 		pins_rst {
 			pinmux = <PINMUX_GPIO194__FUNC_MSDC0_RSTB>;
-			drive-strength = <MTK_DRIVE_14mA>;
+			drive-strength = <MTK_DRIVE_8mA>;
 			mediatek,pull-down-adv = <01>;
 		};
 
 		pins_ds {
 			pinmux = <PINMUX_GPIO191__FUNC_MSDC0_DSL>;
-			drive-strength = <MTK_DRIVE_14mA>;
-			mediatek,pull-down-adv = <2>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			mediatek,pull-down-adv = <10>;
 		};
 	};
 
