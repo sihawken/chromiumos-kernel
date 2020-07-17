@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ddb8ef1f_b00ec387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-17T21:50:31Z",
+      "side": 1,
+      "message": "Ack, I went with \"Supported\" as per Miao\u0027s suggestion. Thanks!",
+      "parentUuid": "0ac7db5a_7cae3614",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "df50471c9ea98ef225df8e14d14b1ae3600dfcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9fcbfa2_a318e894",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "df50471c9ea98ef225df8e14d14b1ae3600dfcb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67584643_c766e4b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-07-17T21:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9fcbfa2_a318e894",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "df50471c9ea98ef225df8e14d14b1ae3600dfcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
