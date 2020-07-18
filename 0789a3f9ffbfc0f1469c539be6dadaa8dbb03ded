@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ded8b92_c04600e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-18T15:39:49Z",
+      "side": 1,
+      "message": "Have we observed the problem reported in this revert ? Any idea if this is going to affect us (either in mainline or, if/when it is backported, in a stable release) ?\n",
+      "revId": "0789a3f9ffbfc0f1469c539be6dadaa8dbb03ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
