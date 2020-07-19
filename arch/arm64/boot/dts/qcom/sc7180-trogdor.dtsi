@@ -14,6 +14,8 @@
 #include "pm6150.dtsi"
 #include "pm6150l.dtsi"
 
+#include "sc7180-camera.dtsi"
+
 /*
  * Reserved memory changes
  *
