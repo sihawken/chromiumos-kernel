@@ -5648,6 +5648,7 @@ static void hci_le_ext_adv_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	u8 num_reports = skb->data[0];
 	void *ptr = &skb->data[1];
+	u8 i=0;
 
 	hci_dev_lock(hdev);
 
@@ -5658,10 +5659,19 @@ static void hci_le_ext_adv_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
 
 		evt_type = __le16_to_cpu(ev->evt_type);
 		legacy_evt_type = ext_evt_type_to_legacy(evt_type);
-		if (legacy_evt_type != LE_ADV_INVALID) {
+		if (legacy_evt_type != LE_ADV_INVALID &&
+			ev->length <= HCI_MAX_AD_LENGTH ) {
 			process_adv_report(hdev, legacy_evt_type, &ev->bdaddr,
 					   ev->bdaddr_type, NULL, 0, ev->rssi,
 					   ev->data, ev->length);
+		}
+		else {
+			bt_dev_err(hdev, "Dropping invalid advertising data");
+			printk(KERN_CONT "bdaddr : ");
+			for (i = 0;i < 6;i++) {
+				printk(KERN_CONT "%x",ev->bdaddr.b[i]);
+			}
+			printk("\n");
 		}
 
 		ptr += sizeof(*ev) + ev->length;
