@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d1ee9b_8d534f55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371531
+      },
+      "writtenOn": "2020-07-20T07:54:42Z",
+      "side": 1,
+      "message": "Modify dpi pinctrl-name to \"sleep\",\"default\"",
+      "revId": "fae71403dfbbe9ee9fefda9a75eea66ee6f26d26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a7b0cf6_a41b47c2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 46
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1371531
+      },
+      "writtenOn": "2020-07-20T07:54:42Z",
+      "side": 1,
+      "message": "Dear Nicolas Sir,\n\nIn mtk_dpi_probe() function, we use \"sleep\" and \"default\" for dpi pinctrl.\nAnd \"sleep\" is for dpi-gpiomode, \"default\" is for dpi-pinmode.\n\nBut in dts, we use \"default\" for dpi-gpiomode, \"dpimode\" for dpi-pinmode.\nSo they are not match.\n\nCan you change pinctrl-name to \"sleep\",\"default\", so they can match?\n\nmtk_dpi_probe():\n\tif (dpi-\u003epinctrl) {\n\t\tdpi-\u003epins_gpio \u003d pinctrl_lookup_state(dpi-\u003epinctrl, \"sleep\");\n\t\tif (IS_ERR(dpi-\u003epins_gpio)) {\n\t\t\tdpi-\u003epins_gpio \u003d NULL;\n\t\t\tdev_dbg(\u0026pdev-\u003edev, \"Cannot find pinctrl idle!\\n\");\n\t\t}\n\t\tif (dpi-\u003epins_gpio)\n\t\t\tpinctrl_select_state(dpi-\u003epinctrl, dpi-\u003epins_gpio);\n\n\t\tdpi-\u003epins_dpi \u003d pinctrl_lookup_state(dpi-\u003epinctrl, \"default\");\n\t\tif (IS_ERR(dpi-\u003epins_dpi)) {\n\t\t\tdpi-\u003epins_dpi \u003d NULL;\n\t\t\tdev_dbg(\u0026pdev-\u003edev, \"Cannot find pinctrl active!\\n\");\n\t\t}\n\t}\n\nThanks!\nBest regards!",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 37
+      },
+      "revId": "fae71403dfbbe9ee9fefda9a75eea66ee6f26d26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
