@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b8f7ae07_b76a8ea7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-20T22:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40dde963_8a24e0a1",
+      "revId": "471cf7c3fd31cb80cacb33f570849fd878785af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0718e2c1_efa584f9",
         "filename": "Documentation/devicetree/bindings/display/msm/dpu-sc7180.yaml",
         "patchSetId": 8
