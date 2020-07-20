@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e4e7b1e_046fae9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-20T15:01:59Z",
+      "side": 1,
+      "message": "The only difference is the MGMT revision.  Should this patch increment the revision like the upstream patch?",
+      "revId": "ed15faca8d2931087e570b49d9ff93b3820be492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
