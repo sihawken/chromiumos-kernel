@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f53858d5_be4cbee9",
+        "filename": "sound/soc/qcom/sc7180.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-20T14:33:32Z",
+      "side": 1,
+      "message": "As per CL:2306939, should be static.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "084d9bb286af924f2d01e7af0b70288cf8b9fac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
