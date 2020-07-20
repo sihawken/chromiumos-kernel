@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aeb75bb_9ae30ee9",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-07-20T02:56:10Z",
+      "side": 1,
+      "message": "a little change comparing with the upstream v1.\n\nAdd HAS_BCLK here.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 19,
+        "endLine": 1004,
+        "endChar": 28
+      },
+      "revId": "380db5e3ef7b5ee91294440f16ccd9996a2d6580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
