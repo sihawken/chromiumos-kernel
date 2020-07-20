@@ -59,9 +59,6 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 		goto end;
 	}
 
-	print_hex_dump(KERN_DEBUG, "[drm-dp] SINK DPCD: ",
-		DUMP_PREFIX_NONE, 8, 1, dp_panel->dpcd, rlen, false);
-
 	link_info->revision = dpcd[DP_DPCD_REV];
 	major = (link_info->revision >> 4) & 0x0f;
 	minor = link_info->revision & 0x0f;
@@ -84,7 +81,7 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 		link_info->capabilities |= DP_LINK_CAP_ENHANCED_FRAMING;
 
 
-	len = DP_MAX_DOWNSTREAM_PORTS;
+	len = DP_DOWNSTREAM_PORTS * DP_DOWNSTREAM_CAP_SIZE;
 
 	dp_panel->dfp_present = dpcd[DP_DOWNSTREAMPORT_PRESENT];
 	dp_panel->dfp_present &= DP_DWN_STRM_PORT_PRESENT;
@@ -101,6 +98,7 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 			goto end;
 		}
 	}
+
 end:
 	return rc;
 }
@@ -235,8 +233,10 @@ int dp_panel_read_sink_caps(struct dp_panel *dp_panel,
 		DRM_ERROR("panel edid read failed\n");
 
 		/* fail safe edid */
+		mutex_lock(&connector->dev->mode_config.mutex);
 		if (drm_add_modes_noedid(connector, 640, 480))
 			drm_set_preferred_mode(connector, 640, 480);
+		mutex_unlock(&connector->dev->mode_config.mutex);
 	}
 
 	if (panel->aux_cfg_update_done) {

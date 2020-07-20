@@ -1533,7 +1533,7 @@ static bool dp_ctrl_send_phy_test_pattern(struct dp_ctrl_private *ctrl)
 		break;
 	case MR_LINK_SYMBOL_ERM:
 		success = ((pattern_requested ==
-				DP_PHY_TEST_PATTERN_ERROR_COUNT) ||
+			DP_PHY_TEST_PATTERN_ERROR_COUNT) ||
 				(pattern_requested ==
 				DP_PHY_TEST_PATTERN_CP2520));
 		break;
@@ -1701,7 +1701,6 @@ int dp_ctrl_on_link(struct dp_ctrl *dp_ctrl)
 
 int dp_ctrl_on_stream(struct dp_ctrl *dp_ctrl)
 {
-	int rc = 0;
 	u32 rate = 0;
 	int ret = 0;
 	bool mainlink_ready = false;
@@ -1721,6 +1720,14 @@ int dp_ctrl_on_stream(struct dp_ctrl *dp_ctrl)
 	DRM_DEBUG_DP("rate=%d, num_lanes=%d, pixel_rate=%d\n",
 		ctrl->link->link_params.rate,
 		ctrl->link->link_params.num_lanes, ctrl->dp_ctrl.pixel_rate);
+
+	if (!dp_power_clk_status(ctrl->power, DP_CTRL_PM)) { /* link clk is off */
+		ret = dp_ctrl_enable_mainlink_clocks(ctrl);
+		if (ret) {
+			DRM_ERROR("Failed to start link clocks. ret=%d\n", ret);
+			goto end;
+		}
+	}
 
 	ret = dp_ctrl_enable_stream_clocks(ctrl);
 	if (ret) {
@@ -1757,7 +1764,7 @@ int dp_ctrl_on_stream(struct dp_ctrl *dp_ctrl)
 	DRM_DEBUG_DP("mainlink %s\n", mainlink_ready ? "READY" : "NOT READY");
 
 end:
-	return rc;
+	return ret;
 }
 
 int dp_ctrl_off(struct dp_ctrl *dp_ctrl)
