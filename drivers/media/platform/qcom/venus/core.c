@@ -337,6 +337,8 @@ static int venus_remove(struct platform_device *pdev)
 	struct device *dev = core->dev;
 	int ret;
 
+	cancel_delayed_work_sync(&core->work);
+
 	ret = pm_runtime_get_sync(dev);
 	WARN_ON(ret < 0);
 
@@ -357,8 +359,6 @@ static int venus_remove(struct platform_device *pdev)
 
 	if (pm_ops->core_put)
 		pm_ops->core_put(dev);
-
-	cancel_delayed_work_sync(&core->work);
 
 	mutex_lock(&core->lock);
 	hfi_destroy(core);
