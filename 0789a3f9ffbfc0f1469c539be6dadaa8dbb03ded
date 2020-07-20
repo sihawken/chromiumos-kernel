@@ -16,6 +16,24 @@
       "revId": "0789a3f9ffbfc0f1469c539be6dadaa8dbb03ded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e8e17f_090f917b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-20T03:43:50Z",
+      "side": 1,
+      "message": "Original code would access an index in the array out of bound (array is in global). In chromeos-4.19 and 5.4, it results in reading the first element in the next array, instead of the crash reported in this change.\n\nTested this change on kukui (boot, run webgl).",
+      "parentUuid": "6ded8b92_c04600e3",
+      "revId": "0789a3f9ffbfc0f1469c539be6dadaa8dbb03ded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
