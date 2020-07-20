@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "40dde963_8a24e0a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-20T22:28:57Z",
+      "side": 1,
+      "message": "And indeed it does, but the conflict is minimal.",
+      "parentUuid": "fd7e9dbb_f4bade2d",
+      "revId": "471cf7c3fd31cb80cacb33f570849fd878785af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0718e2c1_efa584f9",
         "filename": "Documentation/devicetree/bindings/display/msm/dpu-sc7180.yaml",
         "patchSetId": 8
