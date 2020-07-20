@@ -16,6 +16,24 @@
       "revId": "9caa7f20b68d8dfa3a192d7ef8f6492705bd54c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0cc5d4a_e0ce5767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2020-07-20T16:35:20Z",
+      "side": 1,
+      "message": "Hi, that d696a61413b4 was already merged. Thanks!!",
+      "parentUuid": "cb7a2768_46b36094",
+      "revId": "9caa7f20b68d8dfa3a192d7ef8f6492705bd54c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
