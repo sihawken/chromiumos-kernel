@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "107fd963_cdb0ba10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2020-07-21T16:43:39Z",
+      "side": 1,
+      "message": "hw_ptr?",
+      "range": {
+        "startLine": 13,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "32d04e72b688cc0e435815a1144bf1d3600ce9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
