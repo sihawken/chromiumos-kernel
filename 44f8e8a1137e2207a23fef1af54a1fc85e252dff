@@ -166,6 +166,30 @@
       "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe54e95e_ed61c19a",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-21T20:44:21Z",
+      "side": 0,
+      "message": "Looks like GregKH has picked the fix to his branch: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git/commit/?h\u003dusb-testing\u0026id\u003d658027afeab3070681bda5152eb9681c7731bcc8",
+      "parentUuid": "3b24ab9b_1a661ef6",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 11
+      },
+      "revId": "44f8e8a1137e2207a23fef1af54a1fc85e252dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
