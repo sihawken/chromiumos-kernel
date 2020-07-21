@@ -930,6 +930,12 @@ struct kbase_device {
 	struct {
 		void (*voltage_range_check)(struct kbase_device *kbdev,
 					    unsigned long *voltages);
+#ifdef CONFIG_REGULATOR
+		int (*set_voltages)(struct kbase_device *kbdev,
+				    unsigned long *voltages,
+				    unsigned long *freqs,
+				    bool inc);
+#endif
 		int (*set_frequency)(struct kbase_device *kbdev,
 				     unsigned long freq);
 	} devfreq_ops;

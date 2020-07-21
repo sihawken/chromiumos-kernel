@@ -96,18 +96,70 @@ static void voltage_range_check(struct kbase_device *kbdev,
 		kbdev->devfreq_ops.voltage_range_check(kbdev, voltages);
 }
 
-static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
+#ifdef CONFIG_REGULATOR
+static int set_voltages(struct kbase_device *kbdev, unsigned long *volts,
+			unsigned long *freqs, bool inc)
+{
+	int i;
+	int err;
+
+	if (kbdev->devfreq_ops.set_voltages)
+		return kbdev->devfreq_ops.set_voltages(kbdev, volts, freqs, inc);
+
+	for (i = 0; i < kbdev->nr_clocks; i++) {
+		if (kbdev->regulators[i] &&
+			kbdev->current_voltages[i] != volts[i] &&
+			kbdev->current_freqs[i] < freqs[i] &&
+			inc) {
+
+			err = regulator_set_voltage(kbdev->regulators[i],
+				volts[i], volts[i]);
+			if (!err) {
+				kbdev->current_voltages[i] = volts[i];
+			} else {
+				dev_err(kbdev->dev,
+					"Failed to increase voltage (%d) (target %lu)\n",
+					err, volts[i]);
+				return err;
+			}
+		}
+
+		if (kbdev->regulators[i] &&
+			kbdev->current_voltages[i] != volts[i] &&
+			kbdev->current_freqs[i] > freqs[i] &&
+			!inc) {
+
+			err = regulator_set_voltage(kbdev->regulators[i],
+				volts[i], volts[i]);
+			if (!err) {
+				kbdev->current_voltages[i] = volts[i];
+			} else {
+				dev_err(kbdev->dev,
+					"Failed to decrease voltage (%d) (target %lu)\n",
+					err, volts[i]);
+				return err;
+			}
+		}
+	}
+
+	return err;
+}
+#endif
+
+static int set_frequency(struct kbase_device *kbdev, unsigned long *freqs)
 {
 	int err = 0, i;
 	if (kbdev->devfreq_ops.set_frequency)
-		return kbdev->devfreq_ops.set_frequency(kbdev, freq);
+		return kbdev->devfreq_ops.set_frequency(kbdev, freqs[0]);
 
 	for (i = 0; i < kbdev->nr_clocks; i++) {
 		if (kbdev->clocks[i]) {
-			err = clk_set_rate(kbdev->clocks[i], freq);
+			err = clk_set_rate(kbdev->clocks[i], freqs[i]);
 			if (!err) {
-				kbdev->current_freqs[i] = freq;
+				kbdev->current_freqs[i] = freqs[i];
 			} else {
+				dev_err(kbdev->dev, "Failed to set clocks[%d] to freq: %lu\n",
+					i, freqs[i]);
 				return err;
 			}
 		}
@@ -124,7 +176,6 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long nominal_freq;
 	unsigned long freqs[BASE_MAX_NR_CLOCKS_REGULATORS] = {0};
 	unsigned long volts[BASE_MAX_NR_CLOCKS_REGULATORS] = {0};
-	unsigned int i;
 	u64 core_mask;
 	int err;
 
@@ -170,50 +221,17 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	 * to sustain its current frequency (even if that happens for a short
 	 * transition interval).
 	 */
-	for (i = 0; i < kbdev->nr_clocks; i++) {
-		if (kbdev->regulators[i] &&
-				kbdev->current_voltages[i] != volts[i] &&
-				kbdev->current_freqs[i] < freqs[i]) {
-			int err;
-
-			err = regulator_set_voltage(kbdev->regulators[i],
-				volts[i], volts[i]);
-			if (!err) {
-				kbdev->current_voltages[i] = volts[i];
-			} else {
-				dev_err(dev, "Failed to increase voltage (%d) (target %lu)\n",
-					err, volts[i]);
-				return err;
-			}
-		}
-	}
+	err = set_voltages(kbdev, volts, freqs, true);
 #endif
 
-	err = set_frequency(kbdev, freqs[0]);
+	err = set_frequency(kbdev, freqs);
 	if (err) {
-		dev_err(dev, "Failed to set clock %lu (target %lu)\n",
-				freqs[0], *target_freq);
+		dev_err(dev, "Failed to set clocks error num = %d\n", err);
 		return err;
 	}
 
 #ifdef CONFIG_REGULATOR
-	for (i = 0; i < kbdev->nr_clocks; i++) {
-		if (kbdev->regulators[i] &&
-				kbdev->current_voltages[i] != volts[i] &&
-				kbdev->current_freqs[i] > freqs[i]) {
-			int err;
-
-			err = regulator_set_voltage(kbdev->regulators[i],
-				volts[i], volts[i]);
-			if (!err) {
-				kbdev->current_voltages[i] = volts[i];
-			} else {
-				dev_err(dev, "Failed to decrease voltage (%d) (target %lu)\n",
-					err, volts[i]);
-				return err;
-			}
-		}
-	}
+	err = set_voltages(kbdev, volts, freqs, false);
 #endif
 
 	kbase_devfreq_set_core_mask(kbdev, core_mask);
