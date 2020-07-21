@@ -96,18 +96,20 @@ static void voltage_range_check(struct kbase_device *kbdev,
 		kbdev->devfreq_ops.voltage_range_check(kbdev, voltages);
 }
 
-static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
+static int set_frequency(struct kbase_device *kbdev, unsigned long freqs[])
 {
 	int err = 0, i;
 	if (kbdev->devfreq_ops.set_frequency)
-		return kbdev->devfreq_ops.set_frequency(kbdev, freq);
+		return kbdev->devfreq_ops.set_frequency(kbdev, freqs[0]);
 
 	for (i = 0; i < kbdev->nr_clocks; i++) {
 		if (kbdev->clocks[i]) {
-			err = clk_set_rate(kbdev->clocks[i], freq);
+			err = clk_set_rate(kbdev->clocks[i], freqs[i]);
 			if (!err) {
-				kbdev->current_freqs[i] = freq;
+				kbdev->current_freqs[i] = freqs[i];
 			} else {
+				dev_err(kbdev->dev, "Failed to set clocks[%d] to freq: %lu\n",
+					i, freqs[i]);
 				return err;
 			}
 		}
@@ -189,10 +191,9 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 #endif
 
-	err = set_frequency(kbdev, freqs[0]);
+	err = set_frequency(kbdev, freqs);
 	if (err) {
-		dev_err(dev, "Failed to set clock %lu (target %lu)\n",
-				freqs[0], *target_freq);
+		dev_err(dev, "Failed to set clocks error num = %d\n", err);
 		return err;
 	}
 
