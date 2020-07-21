@@ -38,6 +38,8 @@ struct mtk_mfg {
 	resource_size_t rgx_size;
 	int rgx_irq;
 
+	bool is_powered;
+
 	/* mutex protect for set power state */
 	struct mutex set_power_state;
 

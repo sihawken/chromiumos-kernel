@@ -137,6 +137,11 @@ int mtk_mfg_enable(struct mtk_mfg *mfg)
 {
 	int ret;
 
+	if (mfg->is_powered) {
+		dev_dbg(mfg->dev, "Already enabled\n");
+		return 0;
+	}
+
 	ret = regulator_enable(mfg->vgpu);
 	if (ret)
 	{
@@ -159,6 +164,7 @@ int mtk_mfg_enable(struct mtk_mfg *mfg)
 	}
 
 	mtk_mfg_enable_hw_apm(mfg);
+	mfg->is_powered = true;
 
 	dev_dbg(mfg->dev, "Enabled\n");
 
@@ -173,6 +179,12 @@ err_regulator_disable:
 
 void mtk_mfg_disable(struct mtk_mfg *mfg)
 {
+	if (!mfg->is_powered) {
+		dev_dbg(mfg->dev, "Already disabled\n");
+		return;
+	}
+	mfg->is_powered = false;
+
 	mtk_mfg_disable_clock(mfg);
 	pm_runtime_put_sync(mfg->dev);
 	regulator_disable(mfg->vgpu);
@@ -332,6 +344,8 @@ struct mtk_mfg *mtk_mfg_create(struct device *dev)
 	err = mtk_mfg_prepare_clock(mfg);
 	if (err)
 		goto err_unbind_resource;
+
+	mfg->is_powered = false;
 
 	mtk_mfg_debug("mtk_mfg_create End\n");
 
