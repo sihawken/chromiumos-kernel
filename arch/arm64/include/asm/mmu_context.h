@@ -31,7 +31,7 @@ static inline void contextidr_thread_switch(struct task_struct *next)
 	if (!IS_ENABLED(CONFIG_PID_IN_CONTEXTIDR))
 		return;
 
-	write_sysreg(task_pid_nr(next), contextidr_el1);
+	write_sysreg_s(task_pid_nr(next), SYS_CONTEXTIDR_EL12);
 	isb();
 }
 

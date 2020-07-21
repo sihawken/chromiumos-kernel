@@ -53,7 +53,7 @@
 ENTRY(cpu_do_suspend)
 	mrs	x2, tpidr_el0
 	mrs	x3, tpidrro_el0
-	mrs	x4, contextidr_el1
+	mrs_s	x4, SYS_CONTEXTIDR_EL12
 	mrs	x5, osdlr_el1
 	mrs	x6, cpacr_el1
 	mrs	x7, tcr_el1
@@ -91,7 +91,7 @@ ENTRY(cpu_do_resume)
 	ldp	x13, x14, [x0, #80]
 	msr	tpidr_el0, x2
 	msr	tpidrro_el0, x3
-	msr	contextidr_el1, x4
+	msr_s	SYS_CONTEXTIDR_EL12, x4
 	msr	cpacr_el1, x6
 
 	/* Don't change t0sz here, mask those bits when restoring */
