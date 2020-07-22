@@ -1532,6 +1532,9 @@ static void drm_dp_port_teardown_pdt(struct drm_dp_mst_port *port, int old_pdt)
 	case DP_PEER_DEVICE_DP_LEGACY_CONV:
 	case DP_PEER_DEVICE_SST_SINK:
 		/* remove i2c over sideband */
+
+		if (port->connector && port->connector->kdev)
+			sysfs_remove_link(&port->connector->kdev->kobj, "ddc");
 		drm_dp_mst_unregister_i2c_bus(&port->aux);
 		break;
 	case DP_PEER_DEVICE_MST_BRANCHING:
@@ -1772,6 +1775,9 @@ static bool drm_dp_port_setup_pdt(struct drm_dp_mst_port *port)
 	case DP_PEER_DEVICE_SST_SINK:
 		/* add i2c over sideband */
 		ret = drm_dp_mst_register_i2c_bus(&port->aux);
+		if (port->connector && port->connector->kdev)
+			(void)sysfs_create_link(&port->connector->kdev->kobj,
+						&port->aux.ddc.dev.kobj, "ddc");
 		break;
 	case DP_PEER_DEVICE_MST_BRANCHING:
 		lct = drm_dp_calculate_rad(port, rad);
@@ -1933,6 +1939,12 @@ static void drm_dp_add_port(struct drm_dp_mst_branch *mstb,
 			drm_connector_set_tile_property(port->connector);
 		}
 		(*mstb->mgr->cbs->register_connector)(port->connector);
+		if ((port->pdt == DP_PEER_DEVICE_DP_LEGACY_CONV ||
+		     port->pdt == DP_PEER_DEVICE_SST_SINK) &&
+		    port->connector && port->connector->kdev) {
+			(void)sysfs_create_link(&port->connector->kdev->kobj,
+						&port->aux.ddc.dev.kobj, "ddc");
+		}
 	}
 
 out:
@@ -3959,6 +3971,7 @@ static void drm_dp_destroy_connector_work(struct work_struct *work)
 		INIT_LIST_HEAD(&port->next);
 
 		mgr->cbs->destroy_connector(mgr, port->connector);
+		port->connector = NULL;
 
 		drm_dp_port_teardown_pdt(port, port->pdt);
 		port->pdt = DP_PEER_DEVICE_NONE;
