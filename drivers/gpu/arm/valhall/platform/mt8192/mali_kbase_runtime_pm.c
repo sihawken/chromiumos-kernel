@@ -69,9 +69,9 @@ static int pm_domain_init(struct kbase_device *kbdev)
 		return -EINVAL;
 
 	err = of_property_read_string_array(kbdev->dev->of_node,
-										"power-domain-names",
-										pd_names,
-										num_domain_names);
+					    "power-domain-names",
+					    pd_names,
+					    num_domain_names);
 
 	if (err < 0) {
 		dev_err(kbdev->dev, "Error reading supply-names: %d\n", err);
@@ -224,7 +224,8 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 		error = pm_runtime_put_autosuspend(kbdev->pm_domain_devs[i]);
 		if (error < 0)
 			dev_err(kbdev->dev,
-			"Power off core %d failed (err: %d)\n", i+1, error);
+				"Power off core %d failed (err: %d)\n",
+				i+1, error);
 	}
 
 	for (i = kbdev->nr_regulators - 1; i >= 0; i--) {
@@ -364,26 +365,29 @@ static void voltage_range_check(struct kbase_device *kbdev,
 			      VSRAM_GPU_MAX_VOLT);
 }
 
-static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
+static int set_frequency(struct kbase_device *kbdev, unsigned long freqs[])
 {
 	int err;
 	struct mfg_base *mfg = kbdev->platform_context;
 
-	if (kbdev->current_freqs[0] != freq) {
+	if (kbdev->current_freqs[0] != freqs[0]) {
 		err = clk_set_parent(mfg->clk_mux, mfg->clk_sub_parent);
 		if (err) {
 			dev_err(kbdev->dev, "Failed to select sub clock src\n");
 			return err;
 		}
 
-		err = clk_set_rate(mfg->clk_main_parent, freq);
-		if (err)
+		err = clk_set_rate(mfg->clk_main_parent, freqs[0]);
+		if (err) {
+			dev_err(kbdev->dev,
+				"Failed to set clock rate: %lu (err: %d)\n",
+				freqs[0], err);
 			return err;
+		}
 
 		err = clk_set_parent(mfg->clk_mux, mfg->clk_main_parent);
 		if (err) {
-			dev_err(kbdev->dev,
-				"Failed to select main clock src\n");
+			dev_err(kbdev->dev, "Failed to select main clock src\n");
 			return err;
 		}
 	}
@@ -419,7 +423,7 @@ static int platform_init(struct kbase_device *kbdev)
 	err = clk_set_rate(mfg->clk_main_parent, GPU_FREQ_KHZ_MAX * 1000);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to set clock %d kHz\n",
-				GPU_FREQ_KHZ_MAX);
+			GPU_FREQ_KHZ_MAX);
 		goto platform_init_err;
 	}
 
