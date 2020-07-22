@@ -1487,6 +1487,8 @@
 				  0x0 0x12000000 0 0x1000000>;
 			status = "okay";
 
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_CAM>;
+
 			pcie0: pcie@0,0 {
 				device_type = "pci";
 				reg = <0x0000 0 0 0 0>;
