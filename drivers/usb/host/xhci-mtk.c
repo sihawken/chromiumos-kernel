@@ -18,6 +18,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
+#include <linux/of_irq.h>
 
 #include "xhci.h"
 #include "xhci-mtk.h"
@@ -202,30 +203,26 @@ exit:
 }
 static DEVICE_ATTR_RW(xhci_mtk_runtime);
 
-static ssize_t xhci_mtk_autosuspend_show(struct device *dev,
+static ssize_t seal_runtime_status_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
 {
-	return sprintf(buf, "%d\n", dev->power.autosuspend_delay / 1000);
+	static char  *const seal_status[] = {
+	"SEAL_BUSY",
+	"SEAL_SUSPENDING",
+	"SEAL_SUSPENDED",
+	"SEAL_RESUMING",
+	"SEAL_RESUMED"
+	};
+	struct xhci_hcd_mtk  *mtk = dev_get_drvdata(dev);
+
+	return sprintf(buf, "status: %s(%i)\n",
+			seal_status[mtk->seal_status], mtk->seal_status);
 }
-
-static ssize_t xhci_mtk_autosuspend_store(struct device *dev,
-			 struct device_attribute *attr, const char *buf,
-			 size_t count)
-{
-	int value;
-
-	if (sscanf(buf, "%d", &value) != 1 || value >= INT_MAX/1000 ||
-			value <= -INT_MAX/1000)
-		return -EINVAL;
-
-	pm_runtime_set_autosuspend_delay(dev, value * 1000);
-	return count;
-}
-static DEVICE_ATTR_RW(xhci_mtk_autosuspend);
+static DEVICE_ATTR_RO(seal_runtime_status);
 
 static struct attribute *power_attrs[] = {
-	&dev_attr_xhci_mtk_autosuspend.attr,
 	&dev_attr_xhci_mtk_runtime.attr,
+	&dev_attr_seal_runtime_status.attr,
 	NULL,
 };
 static struct attribute_group power_attr_group = {
@@ -258,8 +255,13 @@ static void xhci_mtk_seal_work(struct work_struct *work)
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 
-	xhci_info(xhci, "spm unseals xHCI controller\n");
-	pm_runtime_get_sync(mtk->dev);
+	xhci_dbg(xhci, "spm unseals xHCI controller %i\n", mtk->seal_status);
+	if (mtk->seal_status == SEAL_SUSPENDED) {
+		mtk->seal_status = SEAL_RESUMING;
+		pm_runtime_get_sync(mtk->dev);
+	} else
+		xhci_info(xhci,
+		 "Ignore seal wakeup source disordered in xHCI controller\n");
 }
 
 static irqreturn_t xhci_mtk_seal_irq (int irq, void *__hcd)
@@ -271,7 +273,7 @@ static irqreturn_t xhci_mtk_seal_irq (int irq, void *__hcd)
 
 	disable_irq_nosync(mtk->seal_irq);
 
-	xhci_info(xhci, "seal irq ISR invoked\n");
+	xhci_dbg(xhci, "seal irq ISR invoked\n");
 	schedule_delayed_work(&mtk->seal, 0);
 
 	return rc;
@@ -279,11 +281,21 @@ static irqreturn_t xhci_mtk_seal_irq (int irq, void *__hcd)
 
 static void xhci_mtk_seal_wakeup_enable(struct xhci_hcd_mtk *mtk, bool enable)
 {
+	struct irq_desc *desc;
+	struct device *dev =mtk->dev;
+
 	if (mtk && mtk->seal_irq) {
-		if (enable)
+		desc = irq_to_desc(mtk->seal_irq);
+		if (enable) {
+			desc->irq_data.chip->irq_ack(&desc->irq_data);
 			enable_irq(mtk->seal_irq);
-		else
+			dev_dbg(dev, "%s: enable_irq %i\n",
+				 __func__, mtk->seal_irq);
+		} else {
 			disable_irq(mtk->seal_irq);
+			dev_dbg(dev, "%s: disable_irq %i\n",
+				 __func__, mtk->seal_irq);
+		}
 	}
 }
 
@@ -690,8 +702,11 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	}
 
 	pm_runtime_set_active(dev);
+	pm_runtime_use_autosuspend(dev);
+	pm_runtime_set_autosuspend_delay(dev,
+				CONFIG_USB_AUTOSUSPEND_DELAY*1000);
 	pm_runtime_enable(dev);
-	pm_runtime_get_noresume(dev);
+
 	ret = xhci_mtk_ldos_enable(mtk);
 	if (ret)
 		goto disable_pm;
@@ -705,14 +720,14 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 		ret = irq;
 		goto disable_clk;
 	}
-	dev_info(dev, "irq %i\n", irq);
+	dev_dbg(dev, "irq %i\n", irq);
 
 	mtk->seal_irq = platform_get_irq(pdev, 1);
 	if (mtk->seal_irq < 0) {
 		ret = mtk->seal_irq;
 		goto disable_clk;
 	}
-	dev_info(dev, "seal_irq %i\n", mtk->seal_irq);
+	dev_dbg(dev, "seal_irq %i\n", mtk->seal_irq);
 
 	/* Initialize dma_mask and coherent_dma_mask to 32-bits */
 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
@@ -798,20 +813,15 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	}
 	xhci_mtk_seal_wakeup_enable(mtk, false);
 
-	pm_runtime_set_autosuspend_delay(dev,
-				CONFIG_USB_AUTOSUSPEND_DELAY*1000);
 	device_enable_async_suspend(dev);
-	pm_runtime_put_noidle(dev);
-
-	/*
-	 * to expert runtime pm from being on as default.
-	 */
-	pm_runtime_allow(dev);
 	xhci_mtk_runtime_ready = 1;
 
 	ret = add_power_attributes(dev);
 	if (ret)
 		goto dealloc_usb2_hcd;
+
+	pm_runtime_mark_last_busy(dev);
+	pm_runtime_put_autosuspend(dev);
 
 	dev_info(dev,
 		 "%s: xhci_mtk_runtime_ready %i",
@@ -883,7 +893,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 
-	xhci_info(xhci, "%s: stop port polling\n", __func__);
+	xhci_dbg(xhci, "%s: stop port polling\n", __func__);
 	clear_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	del_timer_sync(&hcd->rh_timer);
 	clear_bit(HCD_FLAG_POLL_RH, &xhci->shared_hcd->flags);
@@ -906,7 +916,7 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	xhci_mtk_clks_enable(mtk);
 	xhci_mtk_host_enable(mtk);
 
-	xhci_info(xhci, "%s: restart port polling\n", __func__);
+	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
 	set_bit(HCD_FLAG_POLL_RH, &xhci->shared_hcd->flags);
 	usb_hcd_poll_rh_status(xhci->shared_hcd);
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
@@ -1019,18 +1029,20 @@ static int __maybe_unused xhci_mtk_runtime_suspend(struct device *dev)
 		return -ESHUTDOWN;
 	}
 
+	mtk->seal_status = SEAL_BUSY;
 	ret = xhci_mtk_bus_status(dev);
 	if (wakeup && !ret) {
+		mtk->seal_status = SEAL_SUSPENDING;
 		xhci_mtk_seal_wakeup_enable(mtk, true);
 		xhci_mtk_suspend(dev);
-		xhci_info(xhci,
-			"%s: arm seals xHCI controller %i\n",
-			__func__, ret);
+		mtk->seal_status = SEAL_SUSPENDED;
+		xhci_dbg(xhci,
+			"%s: arm seals xHCI controller\n",__func__);
 	}
 
 	xhci_info(xhci,
-			  "%s: seals wakeup = %i, ret = %i!\n",
-			  __func__, wakeup, ret);
+		  "%s: seals wakeup = %i, ret = %i!\n",
+		  __func__, wakeup, ret);
 
 	return ret;
 }
@@ -1063,13 +1075,18 @@ static int __maybe_unused xhci_mtk_runtime_resume(struct device *dev)
 	if (wakeup) {
 		xhci_mtk_seal_wakeup_enable(mtk, false);
 		xhci_mtk_resume(dev);
-		xhci_info(xhci,
+
+		pm_runtime_disable(dev);
+		pm_runtime_set_active(dev);
+		pm_runtime_enable(dev);
+		xhci_dbg(xhci,
 			"%s: arms unseals xHCI controller\n", __func__);
 	}
+	mtk->seal_status = SEAL_RESUMED;
 
 	xhci_info(xhci,
-			  "%s: unseals wakeup = %i, ret = %i\n",
-			  __func__, wakeup, ret);
+		  "%s: unseals wakeup = %i, ret = %i\n",
+		  __func__, wakeup, ret);
 
 	return ret;
 }
@@ -1079,8 +1096,8 @@ static int __maybe_unused xhci_mtk_runtime_idle(struct device *dev)
 	int ret = 0;
 
 	dev_info(dev,
-			 "%s: xhci_mtk_runtime_ready %i",
-			 __func__, xhci_mtk_runtime_ready);
+		 "%s: xhci_mtk_runtime_ready %i",
+		 __func__, xhci_mtk_runtime_ready);
 
 	if (!xhci_mtk_runtime_ready)
 		ret = -EAGAIN;

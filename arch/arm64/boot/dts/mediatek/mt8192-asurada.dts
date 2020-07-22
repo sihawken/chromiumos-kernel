@@ -955,7 +955,7 @@
 	vbus-supply = <&usb_vbus_5v0>;
 	/* TODO: Check all these parameters. */
 	/*usb3-lpm-capable;*/
-	/* wakeup-source; */
+	wakeup-source;
 	/* mediatek,u3p-dis-msk = <0x1>; */
 	status = "okay";
 };
