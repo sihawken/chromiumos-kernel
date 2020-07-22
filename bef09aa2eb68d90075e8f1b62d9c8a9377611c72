@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f06c07e_ddd4bc0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-07-22T21:27:30Z",
+      "side": 1,
+      "message": "TEST section is chromium specific, so the test description is needed here. For instance,\n\nThe following test steps were performed.\n- step 1\n- step 2",
+      "revId": "bef09aa2eb68d90075e8f1b62d9c8a9377611c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
