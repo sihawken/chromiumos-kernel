@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 MediaTek Inc.
+ * Copyright (C) 2020 MediaTek Inc.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -19,6 +19,12 @@
 #include <mali_kbase.h>
 #include "mali_kbase_config_platform.h"
 #include <mali_kbase_defs.h>
+
+enum gpu_clk_idx {main, sub, mux, cg};
+/* list of clocks required by GPU */
+static const char * const gpu_clocks[] = {
+	"clk_main_parent", "clk_sub_parent", "clk_mux", "subsys_mfg_cg",
+};
 
 static void pm_domain_term(struct kbase_device *kbdev)
 {
@@ -69,9 +75,9 @@ static int pm_domain_init(struct kbase_device *kbdev)
 		return -EINVAL;
 
 	err = of_property_read_string_array(kbdev->dev->of_node,
-										"power-domain-names",
-										pd_names,
-										num_domain_names);
+					    "power-domain-names",
+					    pd_names,
+					    num_domain_names);
 
 	if (err < 0) {
 		dev_err(kbdev->dev, "Error reading supply-names: %d\n", err);
@@ -86,7 +92,7 @@ static int pm_domain_init(struct kbase_device *kbdev)
 			err = PTR_ERR(kbdev->pm_domain_devs[i]) ? : -ENODATA;
 			kbdev->pm_domain_devs[i] = NULL;
 			if (err == -EPROBE_DEFER) {
-				dev_err(kbdev->dev,
+				dev_dbg(kbdev->dev,
 					"Probe deferral for pm-domain %s(%d)\n",
 					pd_names[i], i);
 			} else {
@@ -155,40 +161,21 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 		}
 	}
 
-	for(i = 0; i < kbdev->num_pm_domains; i++) {
+	for (i = 0; i < kbdev->num_pm_domains; i++) {
 		error = pm_runtime_get_sync(kbdev->pm_domain_devs[i]);
-		if (error < 0)
+		if (error < 0) {
 			dev_err(kbdev->dev,
-			"Power on core %d failed (err: %d)\n", i+1, error);
+				"Power on core %d failed (err: %d)\n",
+				i+1, error);
+			return error;
+		}
 	}
 
-	error = clk_prepare_enable(mfg->clk_main_parent);
+	error = clk_bulk_prepare_enable(mfg->num_clks, mfg->clks);
 	if (error < 0) {
 		dev_err(kbdev->dev,
-			"clk_main_parent clock enable failed (err: %d)\n",
+			"gpu clock enable failed (err: %d)\n",
 			error);
-		return error;
-	}
-
-	error = clk_prepare_enable(mfg->clk_sub_parent);
-	if (error < 0) {
-		dev_err(kbdev->dev,
-			"clk_sub_parent clock enable failed (err: %d)\n",
-			error);
-		return error;
-	}
-
-	error = clk_prepare_enable(mfg->clk_mux);
-	if (error < 0) {
-		dev_err(kbdev->dev,
-			"clk_mux clock enable failed (err: %d)\n", error);
-		return error;
-	}
-
-	error = clk_prepare_enable(mfg->subsys_mfg_cg);
-	if (error < 0) {
-		dev_err(kbdev->dev,
-			"subsys_mfg_cg clock enable failed (err: %d)\n", error);
 		return error;
 	}
 
@@ -211,29 +198,23 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 
 	check_bus_idle(kbdev);
 
-	clk_disable_unprepare(mfg->subsys_mfg_cg);
+	clk_bulk_disable_unprepare(mfg->num_clks, mfg->clks);
 
-	clk_disable_unprepare(mfg->clk_mux);
-
-	clk_disable_unprepare(mfg->clk_sub_parent);
-
-	clk_disable_unprepare(mfg->clk_main_parent);
-
-	for(i = kbdev->num_pm_domains - 1; i >= 0; i--) {
+	for (i = kbdev->num_pm_domains - 1; i >= 0; i--) {
 		pm_runtime_mark_last_busy(kbdev->pm_domain_devs[i]);
 		error = pm_runtime_put_autosuspend(kbdev->pm_domain_devs[i]);
 		if (error < 0)
 			dev_err(kbdev->dev,
-			"Power off core %d failed (err: %d)\n", i+1, error);
+				"Power off core %d failed (err: %d)\n",
+				i+1, error);
 	}
 
 	for (i = kbdev->nr_regulators - 1; i >= 0; i--) {
 		error = regulator_disable(kbdev->regulators[i]);
-		if (error < 0) {
+		if (error < 0)
 			dev_err(kbdev->dev,
 				"Power off reg %d failed error = %d\n",
 				i, error);
-		}
 	}
 }
 
@@ -302,36 +283,26 @@ int mali_mfgsys_init(struct kbase_device *kbdev, struct mfg_base *mfg)
 		if (kbdev->regulators[i] == NULL)
 			return -EINVAL;
 
-	mfg->clk_main_parent = devm_clk_get(kbdev->dev, "clk_main_parent");
-	if (IS_ERR(mfg->clk_main_parent)) {
-		err = PTR_ERR(mfg->clk_main_parent);
-		dev_err(kbdev->dev, "devm_clk_get clk_main_parent failed\n");
-		return err;
-	}
+	mfg->num_clks = ARRAY_SIZE(gpu_clocks);
+	mfg->clks = devm_kcalloc(kbdev->dev, mfg->num_clks,
+				     sizeof(*mfg->clks), GFP_KERNEL);
 
-	mfg->clk_sub_parent = devm_clk_get(kbdev->dev, "clk_sub_parent");
-	if (IS_ERR(mfg->clk_sub_parent)) {
-		err = PTR_ERR(mfg->clk_sub_parent);
-		dev_err(kbdev->dev, "devm_clk_get clk_sub_parent failed\n");
-		return err;
-	}
+	if (!mfg->clks)
+		return -ENOMEM;
 
-	mfg->clk_mux = devm_clk_get(kbdev->dev, "clk_mux");
-	if (IS_ERR(mfg->clk_mux)) {
-		err = PTR_ERR(mfg->clk_mux);
-		dev_err(kbdev->dev, "devm_clk_get clk_mux failed\n");
-		return err;
-	}
+	for (i = 0; i < mfg->num_clks; ++i)
+		mfg->clks[i].id = gpu_clocks[i];
 
-	mfg->subsys_mfg_cg = devm_clk_get(kbdev->dev, "subsys_mfg_cg");
-	if (IS_ERR(mfg->subsys_mfg_cg)) {
-		err = PTR_ERR(mfg->subsys_mfg_cg);
-		dev_err(kbdev->dev, "devm_clk_get subsys_mfg_cg failed\n");
+	err = devm_clk_bulk_get(kbdev->dev, mfg->num_clks, mfg->clks);
+	if (err != 0) {
+		dev_err(kbdev->dev,
+			"clk_bulk_get error: %d\n",
+			err);
 		return err;
 	}
 
 	for (i = 0; i < kbdev->nr_regulators; i++) {
-		volt = (0 == i) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
+		volt = (i == 0) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
 		err = regulator_set_voltage(kbdev->regulators[i],
 			volt, volt + VOLT_TOL);
 		if (err < 0) {
@@ -370,20 +341,25 @@ static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
 	struct mfg_base *mfg = kbdev->platform_context;
 
 	if (kbdev->current_freqs[0] != freq) {
-		err = clk_set_parent(mfg->clk_mux, mfg->clk_sub_parent);
+		err = clk_set_parent(mfg->clks[mux].clk, mfg->clks[sub].clk);
 		if (err) {
 			dev_err(kbdev->dev, "Failed to select sub clock src\n");
 			return err;
 		}
 
-		err = clk_set_rate(mfg->clk_main_parent, freq);
-		if (err)
-			return err;
-
-		err = clk_set_parent(mfg->clk_mux, mfg->clk_main_parent);
-		if (err) {
+		err = clk_set_rate(mfg->clks[main].clk, freq);
+		if (!err) {
+			kbdev->current_freqs[0] = freq;
+		} else {
 			dev_err(kbdev->dev,
-				"Failed to select main clock src\n");
+				"Failed to set clock rate: %lu (err: %d)\n",
+				freq, err);
+			return err;
+		}
+
+		err = clk_set_parent(mfg->clks[mux].clk, mfg->clks[main].clk);
+		if (err) {
+			dev_err(kbdev->dev, "Failed to select main clock src\n");
 			return err;
 		}
 	}
@@ -393,7 +369,7 @@ static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
 
 static int platform_init(struct kbase_device *kbdev)
 {
-	int err,i;
+	int err, i;
 	struct mfg_base *mfg;
 
 	mfg = kzalloc(sizeof(*mfg), GFP_KERNEL);
@@ -405,25 +381,25 @@ static int platform_init(struct kbase_device *kbdev)
 		goto platform_init_err;
 
 	kbdev->platform_context = mfg;
-	for(i = 0; i < kbdev->num_pm_domains; i++) {
+	for (i = 0; i < kbdev->num_pm_domains; i++) {
 		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i], 50);
 		pm_runtime_use_autosuspend(kbdev->pm_domain_devs[i]);
 	}
 
-	err = clk_set_parent(mfg->clk_mux, mfg->clk_sub_parent);
+	err = clk_set_parent(mfg->clks[mux].clk, mfg->clks[sub].clk);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to select sub clock src\n");
 		goto platform_init_err;
 	}
 
-	err = clk_set_rate(mfg->clk_main_parent, GPU_FREQ_KHZ_MAX * 1000);
+	err = clk_set_rate(mfg->clks[main].clk, GPU_FREQ_KHZ_MAX * 1000);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to set clock %d kHz\n",
-				GPU_FREQ_KHZ_MAX);
+			GPU_FREQ_KHZ_MAX);
 		goto platform_init_err;
 	}
 
-	err = clk_set_parent(mfg->clk_mux, mfg->clk_main_parent);
+	err = clk_set_parent(mfg->clks[mux].clk, mfg->clks[main].clk);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to select main clock src\n");
 		goto platform_init_err;

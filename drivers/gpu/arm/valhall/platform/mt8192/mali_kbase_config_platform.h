@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 MediaTek Inc.
+ * Copyright (C) 2020 MediaTek Inc.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -12,23 +12,21 @@
  */
 
 struct mfg_base {
-	struct clk *clk_mux;
-	struct clk *clk_main_parent;
-	struct clk *clk_sub_parent;
-	struct clk *subsys_mfg_cg;
+	struct clk_bulk_data *clks;
+	int num_clks;
 	void __iomem *g_mfg_base;
 	bool is_powered;
 };
 
 /* Definition for PMIC regulators */
 #define VSRAM_GPU_MAX_VOLT (843750)	/* uV */
-#define VSRAM_GPU_MIN_VOLT (750000) /* uV */
+#define VSRAM_GPU_MIN_VOLT (750000)	/* uV */
 #define VGPU_MAX_VOLT (843750)	/* uV */
 #define VGPU_MIN_VOLT (562500)	/* uV */
 
-#define MIN_VOLT_BIAS (0) /* uV */
-#define MAX_VOLT_BIAS (250000) /* uV */
-#define VOLT_TOL (125) /* uV */
+#define MIN_VOLT_BIAS (0)	/* uV */
+#define MAX_VOLT_BIAS (250000)	/* uV */
+#define VOLT_TOL (125)	/* uV */
 
 #define GPU_CORE_NUM 5
 
