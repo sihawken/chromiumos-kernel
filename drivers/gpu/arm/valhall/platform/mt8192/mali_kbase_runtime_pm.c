@@ -377,13 +377,15 @@ static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
 		}
 
 		err = clk_set_rate(mfg->clk_main_parent, freq);
-		if (err)
+		if (err) {
+			dev_err(kbdev->dev, "Failed to set clock rate: %lu (err: %d)\n",
+					freq, err);
 			return err;
+		}
 
 		err = clk_set_parent(mfg->clk_mux, mfg->clk_main_parent);
 		if (err) {
-			dev_err(kbdev->dev,
-				"Failed to select main clock src\n");
+			dev_err(kbdev->dev, "Failed to select main clock src\n");
 			return err;
 		}
 	}
