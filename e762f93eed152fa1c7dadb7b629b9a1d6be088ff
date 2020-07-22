@@ -34,6 +34,23 @@
       "revId": "e762f93eed152fa1c7dadb7b629b9a1d6be088ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f62b084_1442f762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-22T06:44:40Z",
+      "side": 1,
+      "message": "CQ error is unrelated:\n\n```\n( 2 ms )tast.security.StatefulFiles\n/mnt/stateful_partition/encrypted/var/lib/sound_card_init/sofcmlrt1011rt5: UID 20147 (want [0]), GID 20147 (want [0])\n```\n\n\n",
+      "revId": "e762f93eed152fa1c7dadb7b629b9a1d6be088ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
