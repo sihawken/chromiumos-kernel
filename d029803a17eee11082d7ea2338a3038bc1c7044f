@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3495d806_89120625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-23T19:52:05Z",
+      "side": 1,
+      "message": "Obviously we wouldn\u0027t land the patch like this, but I believe it shows a real problem.  The GSI interrupts keep firing as the system is suspending and they are marked for wakeup.  Are they really supposed to wake the system up?\n\nI suspect that these interrupts were masked (with irq_disable()) so maybe that\u0027s why they weren\u0027t causing problems, but, as per \u003chttps://crrev.com/c/2316012\u003e, that\u0027s not enough.",
+      "revId": "d029803a17eee11082d7ea2338a3038bc1c7044f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
