@@ -16,6 +16,24 @@
       "revId": "0822d311ccf41a5b328eb8c9f781e3e9f44dbbce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "471d2a07_5ac08ae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-07-23T01:54:21Z",
+      "side": 1,
+      "message": "Yes do we want to push these 2 commits which are not picked up by Daniel as part of his series or separate them?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2315326/2\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2315323/2",
+      "parentUuid": "88e34ee7_61b266de",
+      "revId": "0822d311ccf41a5b328eb8c9f781e3e9f44dbbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
