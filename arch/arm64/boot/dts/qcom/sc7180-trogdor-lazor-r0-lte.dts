@@ -13,6 +13,10 @@
 	compatible = "google,lazor-rev0-sku0", "qcom,sc7180";
 };
 
+&ap_sar_sensor {
+	label = "proximity-wifi-lte";
+};
+
 &keyboard_backlight {
 	status = "okay";
 };

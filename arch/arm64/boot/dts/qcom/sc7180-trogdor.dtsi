@@ -113,6 +113,19 @@
 		vin-supply = <&ppvar_sys>;
 	};
 
+	pp3300_a: pp3300-a-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_a";
+
+		/* EC turns on with en_pp3300_a; always on for AP */
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+
+		vin-supply = <&ppvar_sys>;
+	};
+
 	pp3300_audio:
 	pp3300_codec: pp3300-codec-regulator {
 		compatible = "regulator-fixed";
@@ -125,6 +138,8 @@
 		enable-active-high;
 		pinctrl-names = "default";
 		pinctrl-0 = <&en_pp3300_codec>;
+
+		vin-supply = <&pp3300_a>;
 	};
 
 	pp3300_dx_edp:
@@ -139,6 +154,8 @@
 		enable-active-high;
 		pinctrl-names = "default";
 		pinctrl-0 = <&en_pp3300_dx_edp>;
+
+		vin-supply = <&pp3300_a>;
 	};
 
 	pp3300_fp_tp: pp3300-fp-tp-regulator {
@@ -151,6 +168,8 @@
 		/* AP turns on with PP1800_VIO_OUT; always on for AP */
 		regulator-always-on;
 		regulator-boot-on;
+
+		vin-supply = <&pp3300_a>;
 	};
 
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
@@ -1335,6 +1354,19 @@ ap_spi_fp: &spi10 {
 			 * remove "output-high" here.
 			 */
 			output-high; /* TODO: Remove this? */
+		};
+	};
+
+	p_sensor_int_l: p-sensor-int-l {
+		pinmux {
+			pins = "gpio24";
+			function = "gpio";
+			input-enable;
+		};
+
+		pinconf {
+			pins = "gpio24";
+			bias-pull-up;
 		};
 	};
 

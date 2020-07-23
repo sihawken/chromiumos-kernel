@@ -13,3 +13,7 @@
 	model = "Google Lazor (rev1, rev3+)";
 	compatible = "google,lazor", "qcom,sc7180";
 };
+
+&ap_sar_sensor {
+	label = "proximity-wifi";
+};
