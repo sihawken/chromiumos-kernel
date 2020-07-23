@@ -33,6 +33,24 @@
       "revId": "d029803a17eee11082d7ea2338a3038bc1c7044f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89ee7854_dbdae3ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-23T21:04:48Z",
+      "side": 1,
+      "message": "Definitely tested.  Without this CL my suspend keeps getting aborted.  With this CL it works.  Oh, though I might have tested an old CL where I just commented out with \"//\".  I changed to ifdef but not 100% sure I tested after...",
+      "parentUuid": "ea5453bd_e39ced1b",
+      "revId": "d029803a17eee11082d7ea2338a3038bc1c7044f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
