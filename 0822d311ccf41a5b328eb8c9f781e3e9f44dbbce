@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88e34ee7_61b266de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-23T01:30:13Z",
+      "side": 1,
+      "message": "I think Daniel has already uploaded this series (perhaps not the style fix): https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2314778",
+      "revId": "0822d311ccf41a5b328eb8c9f781e3e9f44dbbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
