@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "921caf35_81396bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-24T20:46:44Z",
+      "side": 1,
+      "message": "I\u0027ve completed reboot testing on fizz (teemo specifically).\nTODO: netperf and suspend/resume tests.",
+      "revId": "08d86f7dbb8a75b5e05d30d0c082a3ce4c956529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
