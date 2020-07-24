@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6acd040e_924e4aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-24T03:53:27Z",
+      "side": 1,
+      "message": "CK: Can you please help pull this in asurada ToT? We need it for BT to work, until this gets fixed on 5.4. Thanks.",
+      "revId": "7dd0929f2066e651ae66d22eb133a5db0c179833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
