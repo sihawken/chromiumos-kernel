@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3852aba_2ba523e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-24T18:18:49Z",
+      "side": 1,
+      "message": "It would be nice to tag: \"b:157206958, b:111806212\" which would help get visibility / testing once this lands (since it\u0027ll ping those bugs).\n\nWe might also want a lazor bug created just to tie together these changes?",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "b6918017c062c521b209e699e253f2c3b732f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16918c0_2c46cf33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-24T18:18:49Z",
+      "side": 1,
+      "message": "You want:\n\n Cq-Depend: chromium:2317025\n\n...just to make sure we don\u0027t somehow land the revert without the re-pick.",
+      "revId": "b6918017c062c521b209e699e253f2c3b732f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a1d0c0_873debe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-24T18:18:49Z",
+      "side": 1,
+      "message": "I will leave it to Daniel to confirm that we don\u0027t lose anything by going back to what landed upstream (roughly v8) instead of what we had FROMLIST (roughly v10).  Expecting that Daniel will +2.  We definitely do want to pick the UPSTREAM one though and if something is broken we should fix it.",
+      "revId": "b6918017c062c521b209e699e253f2c3b732f23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
