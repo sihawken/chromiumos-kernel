@@ -13,6 +13,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_opp.h>
 #include <linux/regulator/consumer.h>
+#include <linux/rpmsg.h>			/* ANDREW */
 #include <linux/slab.h>
 #include <linux/thermal.h>
 
@@ -42,7 +43,27 @@ struct mtk_cpu_dvfs_info {
 	struct list_head list_head;
 	int intermediate_voltage;
 	bool need_voltage_tracking;
+
+	/* ANDREW, for rpmsg, outsize = 0 */
+	u8 dout[4];
 };
+
+/* ANDREW */
+struct cpufreq_command {
+	uint32_t version;
+	uint32_t command;
+	uint32_t outsize;
+	uint32_t insize;
+#ifdef ANDREW  /* used in cros_ec_rpmsg */
+	uint32_t result;
+	uint8_t data[0];
+#endif
+};
+
+/* ANDREW */
+int (*cpufreq_pkt_xfer)(struct mtk_cpu_dvfs_info *cpufreq_info,
+				  struct cpufreq_command *cpufreq_msg);
+struct rpmsg_endpoint *cpufreq_ept;
 
 static LIST_HEAD(dvfs_info_list);
 
@@ -478,6 +499,7 @@ static struct cpufreq_driver mtk_cpufreq_driver = {
 static int mtk_cpufreq_probe(struct platform_device *pdev)
 {
 	struct mtk_cpu_dvfs_info *info, *tmp;
+	struct cpufreq_command *cpufreq_msg;
 	int cpu, ret;
 
 	for_each_possible_cpu(cpu) {
@@ -506,6 +528,28 @@ static int mtk_cpufreq_probe(struct platform_device *pdev)
 	if (ret) {
 		dev_err(&pdev->dev, "failed to register mtk cpufreq driver\n");
 		goto release_dvfs_info_list;
+	}
+
+	info = mtk_cpu_dvfs_info_lookup(0);
+	if (info) {
+		if (!cpufreq_pkt_xfer)
+			pr_emerg("%s[%d], ANDREW\n", __func__, __LINE__);
+
+		cpufreq_msg = kzalloc(sizeof(*cpufreq_msg), GFP_KERNEL);
+		if (!cpufreq_msg)
+			return -ENOMEM;
+
+		/* ANDREW, need discuss with CPUEB*/
+		cpufreq_msg->command = 0x1234;
+		cpufreq_msg->version = 0;
+		cpufreq_msg->outsize = 0;
+
+		// ANDREW, Equal to cpufreq_pkt_xfer_rpmsg()
+		cpufreq_pkt_xfer(info, cpufreq_msg);
+
+		kfree(cpufreq_msg);
+	} else {
+		return -ENODEV;
 	}
 
 	return 0;
@@ -578,6 +622,90 @@ static int __init mtk_cpufreq_driver_init(void)
 	return 0;
 }
 device_initcall(mtk_cpufreq_driver_init);
+
+/* ANDREW */
+#define EC_MSG_TX_HEADER_BYTES	3
+#define EC_MSG_TX_TRAILER_BYTES	1
+#define EC_MSG_TX_PROTO_BYTES	EC_MSG_TX_HEADER_BYTES + EC_MSG_TX_TRAILER_BYTES
+static int cpufreq_pkt_xfer_rpmsg(struct mtk_cpu_dvfs_info *cpufreq_info,
+				  struct cpufreq_command *cpufreq_msg)
+{
+	u8 *out;
+	int outsize = 0;
+	u8 csum;
+	int len;
+	int ret;
+
+	out = cpufreq_info->dout;
+	/* ANDREW, EC_CMD_VERSION0 = 0x00 */
+	out[0] = 0x00 + cpufreq_msg->version;
+	out[1] = cpufreq_msg->command;
+	/* ANDREW, outsize = 0 */
+	out[2] = cpufreq_msg->outsize;
+	csum = out[0] + out[1] + out[2];
+	out[EC_MSG_TX_HEADER_BYTES + outsize] = csum;
+	len = EC_MSG_TX_PROTO_BYTES + cpufreq_msg->outsize;
+
+	ret = rpmsg_send(cpufreq_ept, cpufreq_info->dout, len);
+	if (ret) {
+		dev_err(cpufreq_info->cpu_dev, "rpmsg send failed\n");
+		return ret;
+	}
+
+	return ret;
+}
+
+/* ANDREW, preserved callback function, not used for now */
+static int cpufreq_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
+				  int len, void *priv, u32 src)
+{
+	return 0;
+}
+
+static int cpufreq_rpmsg_probe(struct rpmsg_device *rpdev)
+{
+	struct rpmsg_channel_info chinfo = {};
+
+	/* ANDREW, create transfer function */
+	cpufreq_pkt_xfer = cpufreq_pkt_xfer_rpmsg;
+
+	/* ANDREW, create ept */
+	strscpy(chinfo.name, rpdev->id.name, RPMSG_NAME_SIZE);
+	chinfo.src = rpdev->src;
+	chinfo.dst = RPMSG_ADDR_ANY;
+
+	cpufreq_ept = rpmsg_create_ept(rpdev, cpufreq_rpmsg_callback, NULL, chinfo);
+
+	if (!cpufreq_ept)
+		return -ENOMEM;
+
+	return 0;
+}
+
+static void cpufreq_rpmsg_remove(struct rpmsg_device *rpdev)
+{
+}
+
+static const struct of_device_id cpufreq_rpmsg_of_match[] = {
+	{ .compatible = "mediatek,cpufreq-rpmsg", },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, cpufreq_rpmsg_of_match);
+
+static struct rpmsg_driver cpufreq_driver_rpmsg = {
+	.drv = {
+		.name   = "cpufreq-rpmsg",
+		.of_match_table = cpufreq_rpmsg_of_match,
+#ifdef ANDREW  /* not using .pm */
+		.pm	= &cpufreq_rpmsg_pm_ops,
+#endif
+	},
+	.probe		= cpufreq_rpmsg_probe,
+	.remove		= cpufreq_rpmsg_remove,
+};
+
+module_rpmsg_driver(cpufreq_driver_rpmsg);
+
 
 MODULE_DESCRIPTION("MediaTek CPUFreq driver");
 MODULE_AUTHOR("Pi-Cheng Chen <pi-cheng.chen@linaro.org>");
