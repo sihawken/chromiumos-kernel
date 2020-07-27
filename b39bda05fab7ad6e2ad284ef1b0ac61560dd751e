@@ -34,6 +34,24 @@
       "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542209d4_d9626b19",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-27T05:53:26Z",
+      "side": 1,
+      "message": "Change to other smaller values, eg. 1000000, the time becomes 3.8 ~ 3.9s",
+      "parentUuid": "28495e6f_46cfcb9e",
+      "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
