@@ -38,6 +38,23 @@
     },
     {
       "key": {
+        "uuid": "fdb48b95_44336acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-07-27T17:16:14Z",
+      "side": 1,
+      "message": "Reviewed with same Change-ID",
+      "revId": "278993ccf4f2828835284ebe2c341caab60a6d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d09dc5a_656a6b85",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1
