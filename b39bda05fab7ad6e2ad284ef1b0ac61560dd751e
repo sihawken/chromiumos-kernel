@@ -87,6 +87,24 @@
       "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aef0f8f_5a273ead",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-27T06:00:08Z",
+      "side": 1,
+      "message": "I tried more extreme small values: 1000, and time become 4.3s. While 50000000 is 3.7s",
+      "parentUuid": "3c646d51_95416d84",
+      "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
