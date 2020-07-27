@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2ef42db_ac9d3e0a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-07-27T16:56:29Z",
+      "side": 1,
+      "message": "I realize this is FROMGIT, but we likely need to add BTUSB_VALID_LE_STATES to this entry upstream.",
+      "range": {
+        "startLine": 365,
+        "startChar": 11,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "6bf8be464779d25923ec7a3c1f6ab5756566ddf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
