@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "774e0c1a_8d944bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-27T22:37:32Z",
+      "side": 1,
+      "message": "We got open source netmgr working, so I think this is not needed.",
+      "revId": "f3b1d2a7301427bafaeb5e29ab3bcd15b29e151d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
