@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae84b41e_1f56c62c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-07-27T03:07:28Z",
+      "side": 1,
+      "message": "I think this makes sense.\nBasically it means that closing a device does not need to wait for jack pin in dapm to be updated.",
+      "revId": "b9624568a8f87850f86589cb296c53e23be166eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
