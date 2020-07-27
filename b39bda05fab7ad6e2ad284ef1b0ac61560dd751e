@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e1485cf2_187ce131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-27T05:57:48Z",
+      "side": 1,
+      "message": "Still ok with this change, and you can upstream, but we should figure out why the max speed is (probably) not respected.\n\n(apparently there was some rework in the SPI-NOR framework, so it\u0027s possible that upstream just magically works).",
+      "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd76e0c4_70d907ee",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
         "patchSetId": 1
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Change to other smaller values, eg. 1000000, the time becomes 3.8 ~ 3.9s",
       "parentUuid": "28495e6f_46cfcb9e",
+      "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c646d51_95416d84",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-27T05:57:48Z",
+      "side": 1,
+      "message": "Huh ok, so maybe this doesn\u0027t work at all...",
+      "parentUuid": "542209d4_d9626b19",
       "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
