@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7678fe56_abfcfd44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-27T09:20:55Z",
+      "side": 1,
+      "message": "Squashed into CL:2186611 and CL:2184671",
+      "revId": "ce92dcd4db1f72b56a2b46f37a2b54b106203f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
