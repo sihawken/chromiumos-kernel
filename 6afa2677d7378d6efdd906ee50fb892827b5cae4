@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cf5b135_fbaf5103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216207
+      },
+      "writtenOn": "2020-07-28T11:22:03Z",
+      "side": 1,
+      "message": "Could we have CQ+2 for this CL? \nThank you.",
+      "revId": "6afa2677d7378d6efdd906ee50fb892827b5cae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
