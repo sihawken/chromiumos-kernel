@@ -33,6 +33,24 @@
       "revId": "e17fe9352c4ca27267d9ae98e9b7a003b6444b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "946c7d25_3bcb9621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-07-28T10:28:24Z",
+      "side": 1,
+      "message": "Yes, MTK wants to fix RGB mapping issue on ANX7625 driver side. They don\u0027t want to upstream by some reason.",
+      "parentUuid": "b599a149_5351fb95",
+      "revId": "e17fe9352c4ca27267d9ae98e9b7a003b6444b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
