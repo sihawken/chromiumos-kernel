@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "919b504c_39419d60",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 1,
+      "message": "Need one more to track enabled/disabled IRQs\nstatic DECLARE_BITMAP(pdc_enabled_irqs, PDC_MAX_IRQS);",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e8fafe_8f38e185",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 1,
+      "message": "if the interrupt is already enabled in PDC+GIC, then do nothing\n\nif (test_bit(d-\u003ehwirq, pdc_enabled_irqs))\n      return;\n\n\n/* interrupt was disabled but is marked for wake up, so enable back in HW during suspend */",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c91f12c_32ca4a4b",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 1,
+      "message": "Also enable at PDC\n              pdc_enable_intr(d, true);",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f038ce_1cc5f355",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 1,
+      "message": "Should not require else case, genirq PM does mask the non-wakeIRQs",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9e8371_c9fd9f9a",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 1,
+      "message": "Also disable at PDC\npdc_enable_intr(d, false);",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3ea51d_de5be42d",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 1,
+      "message": "should not require else case, genirq PM does unmask/re-enable non-wake IRQs when coming out of suspend.",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe0cfa9_a57565bd",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 1,
+      "message": "did not understand, why we need to enable during irq_set_type callback.\nirq_set_type callback generally called in below sequence\n1. mask the IRQ\n2. change the type\n3. unmask the IRQ.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

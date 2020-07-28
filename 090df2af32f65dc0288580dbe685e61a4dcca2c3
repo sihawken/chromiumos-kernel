@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1c52642_1b864824",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 0,
+      "message": "Keep this callback as is and track which are disabled IRQs.\nclear_bit(d-\u003ehwirq, pdc_enabled_irqs);",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "090df2af32f65dc0288580dbe685e61a4dcca2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4001b8_03896de9",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T05:20:25Z",
+      "side": 0,
+      "message": "Keep this callback as is and track which are enabled IRQs.\nset_bit(d-\u003ehwirq, pdc_enabled_irqs);",
+      "revId": "090df2af32f65dc0288580dbe685e61a4dcca2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
