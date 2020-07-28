@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11584e7a_074651e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-28T07:46:12Z",
+      "side": 1,
+      "message": "I\u0027d write regmap_read_poll_timeout() to indicate it\u0027s a function.",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "ab2f8a3cd32940a1a87805ec74483a5ba414702a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b0709e_704a0b5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-28T07:46:12Z",
+      "side": 1,
+      "message": "Same comment.",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "ab2f8a3cd32940a1a87805ec74483a5ba414702a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
