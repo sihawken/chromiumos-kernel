@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "255ce097_fa8adca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-28T21:24:32Z",
+      "side": 1,
+      "message": "This needs a Cq-Depends: chromium:2321938 at least.",
+      "revId": "0b9852dde99a15029599633b16d1700e368e2e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
