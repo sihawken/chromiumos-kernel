@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "52984d7d_d0a2e41a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "I can\u0027t implement irq_enable() and irq_disable() so I think most of your comments aren\u0027t relevant.  I found one bug myself so I\u0027ll do a new version with that fixed.",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "919b504c_39419d60",
         "filename": "drivers/irqchip/qcom-pdc.c",
         "patchSetId": 4
@@ -13,6 +30,24 @@
       "writtenOn": "2020-07-28T05:20:25Z",
       "side": 1,
       "message": "Need one more to track enabled/disabled IRQs\nstatic DECLARE_BITMAP(pdc_enabled_irqs, PDC_MAX_IRQS);",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a1c2a2_4328abcc",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "I don\u0027t think so as I\u0027ve mentioned in the CL desc.  I\u0027ll reiterate.  As I understand it, we _never_ want an interrupt disabled at the PDC level except when the system is suspended.  Specifically if edge interrupt happens while we\u0027re disabled at the PDC level then it will be lost for good.  We really don\u0027t want that.  A Linux driver that calls disable_irq() expects for IRQs to be _masked_, not disabled.  That means that they expect that if an edge happened while an IRQ was \"disabled\" that it will be delivered when the IRQ is enabled again.  Yes, it\u0027s terribly confusing.  If we implement \"irq_disable\" and \"irq_enable\" as you suggest then things will be broken.\n\nDoes that make sense?  If it doesn\u0027t, what do I need to do to convince you?",
+      "parentUuid": "919b504c_39419d60",
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -42,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "e62272f2_92ac247a",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "As per above, we can\u0027t implement irq_enable() and irq_disable()..",
+      "parentUuid": "19e8fafe_8f38e185",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c91f12c_32ca4a4b",
         "filename": "drivers/irqchip/qcom-pdc.c",
         "patchSetId": 4
@@ -53,6 +112,24 @@
       "writtenOn": "2020-07-28T05:20:25Z",
       "side": 1,
       "message": "Also enable at PDC\n              pdc_enable_intr(d, true);",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01cc141c_3341978c",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "Not needed.  We always keep all interrupts enabled at the PDC level except if we\u0027re suspending and this isn\u0027t a wakeup interrupt.",
+      "parentUuid": "9c91f12c_32ca4a4b",
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "0373998b_df0db0b3",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "Needed because we can\u0027t implement irq_disable().",
+      "parentUuid": "84f038ce_1cc5f355",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f9e8371_c9fd9f9a",
         "filename": "drivers/irqchip/qcom-pdc.c",
         "patchSetId": 4
@@ -87,6 +182,47 @@
       "writtenOn": "2020-07-28T05:20:25Z",
       "side": 1,
       "message": "Also disable at PDC\npdc_enable_intr(d, false);",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348c2bb6_a9fce55a",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "No, we keep them always enabled when resumed.",
+      "parentUuid": "8f9e8371_c9fd9f9a",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8e9d6f_993ed448",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "Actually, I realized a bug here.  It\u0027s possible it wasn\u0027t masked and I never checked.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 26
+      },
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "f480094b_46659419",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "We need them always enabled when resumed.",
+      "parentUuid": "4d3ea51d_de5be42d",
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbe0cfa9_a57565bd",
         "filename": "drivers/irqchip/qcom-pdc.c",
         "patchSetId": 4
@@ -121,6 +275,30 @@
       "writtenOn": "2020-07-28T05:20:25Z",
       "side": 1,
       "message": "did not understand, why we need to enable during irq_set_type callback.\nirq_set_type callback generally called in below sequence\n1. mask the IRQ\n2. change the type\n3. unmask the IRQ.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd34b69a_d3641cb4",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-28T15:40:33Z",
+      "side": 1,
+      "message": "Needed because we keep all active interrupts enabled all the time.  See the CL description.",
+      "parentUuid": "fbe0cfa9_a57565bd",
       "range": {
         "startLine": 212,
         "startChar": 0,
