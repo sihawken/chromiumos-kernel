@@ -161,11 +161,8 @@ pmc_usb_mux_dp_hpd(struct pmc_usb_port *port, struct typec_displayport_data *dp)
 	msg[0] = PMC_USB_DP_HPD;
 	msg[0] |= port->usb3_port << PMC_USB_MSG_USB3_PORT_SHIFT;
 
-	if (dp->status & DP_STATUS_IRQ_HPD)
-		msg[1] = PMC_USB_DP_HPD_IRQ;
-
-	if (dp->status & DP_STATUS_HPD_STATE)
-		msg[1] |= PMC_USB_DP_HPD_LVL;
+	msg[1] = (dp->status & DP_STATUS_IRQ_HPD) ? PMC_USB_DP_HPD_IRQ : 0;
+	msg[1] |= (dp->status & DP_STATUS_HPD_STATE) ? PMC_USB_DP_HPD_LVL : 0;
 
 	return pmc_usb_command(port, msg, sizeof(msg));
 }
@@ -175,14 +172,18 @@ pmc_usb_mux_dp(struct pmc_usb_port *port, struct typec_mux_state *state)
 {
 	struct typec_displayport_data *data = state->data;
 	struct altmode_req req = { };
+	static u8 hpd_lvl;
 	int ret;
 
 	if (IOM_PORT_ACTIVITY_IS(port->iom_status, DP) ||
-	    IOM_PORT_ACTIVITY_IS(port->iom_status, DP_MFD))
-		return 0;
-
-	if (data->status & DP_STATUS_IRQ_HPD)
-		return pmc_usb_mux_dp_hpd(port, state->data);
+	    IOM_PORT_ACTIVITY_IS(port->iom_status, DP_MFD)) {
+		if (data->status & DP_STATUS_IRQ_HPD ||
+		    (hpd_lvl != (data->status & DP_STATUS_HPD_STATE))) {
+			hpd_lvl = data->status & DP_STATUS_HPD_STATE;
+			return pmc_usb_mux_dp_hpd(port, state->data);
+		} else
+			return 0;
+	}
 
 	req.usage = PMC_USB_ALT_MODE;
 	req.usage |= port->usb3_port << PMC_USB_MSG_USB3_PORT_SHIFT;
@@ -197,6 +198,8 @@ pmc_usb_mux_dp(struct pmc_usb_port *port, struct typec_mux_state *state)
 	req.mode_data |= (state->mode - TYPEC_STATE_MODAL) <<
 			 PMC_USB_ALTMODE_DP_MODE_SHIFT;
 
+	hpd_lvl = data->status & DP_STATUS_HPD_STATE;
+
 	if (data->status & DP_STATUS_HPD_STATE)
 		req.mode_data |= PMC_USB_ALTMODE_HPD_HIGH;
 
@@ -204,7 +207,8 @@ pmc_usb_mux_dp(struct pmc_usb_port *port, struct typec_mux_state *state)
 	if (ret)
 		return ret;
 
-	if (data->status & DP_STATUS_HPD_STATE)
+	if (data->status & DP_STATUS_IRQ_HPD ||
+	    data->status & DP_STATUS_HPD_STATE)
 		return pmc_usb_mux_dp_hpd(port, state->data);
 
 	return 0;
