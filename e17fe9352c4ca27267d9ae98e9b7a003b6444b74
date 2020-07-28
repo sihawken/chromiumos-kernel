@@ -51,6 +51,23 @@
       "revId": "e17fe9352c4ca27267d9ae98e9b7a003b6444b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acfffae1_5ccaadbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-28T10:35:01Z",
+      "side": 1,
+      "message": "Ok! I guess I\u0027m fine with this, since there is presumably no other upstream user of your driver -- this is probably the easiest fix. At least for now.",
+      "revId": "e17fe9352c4ca27267d9ae98e9b7a003b6444b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
