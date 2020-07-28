@@ -308,6 +308,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf992ed_6261161a",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-28T17:04:13Z",
+      "side": 1,
+      "message": "Regarding the edge IRQ example, I do not think it will be lost in both below cases, in fact it will generate spurious wakeup when PDC is in below use case.\n\nQualcomm SoC can exercise deepest cpu idle mode where GIC will be not active and only PDC will be monitoring the IRQs.\n\nPDC operates little different during CPUs active and CPUs sleeping state.\n\nCase-1)\n\nWhen device is alive (no cpu idle, no suspend)\nPDC HW internally has a converter that will be alive during this case, its job is to convert falling/level low IRQ to rising/level high IRQ and forwards to the GIC (since GIC doesn\u0027t understand. falling/level low). It blindly forwards every IRQ to GIC, \n\nCase-2)\n\nWhen device is in deepest cpu idle/suspend.\nThe above converter will not be alive, instead PDC will now actively monitor IRQs since GIC may not be active.\nOnly those IRQs that are enabled/unmasked at PDC HW level (those set with calling pdc_enable_intr() API) can be monitored.\n\n\nfor e.g. with your patch, below will be problem\n\n a. we start with all IRQs at PDC always enabled (by enabling them during irq_set_type)\n b. driver masked the IRQ at GIC (PDC does nothing in irq_mask callback except to forward it to its parent GIC)\n c. device enter deepest cpuidle state and since GIC is not functional during idle, PDC will be monitoring\n d. if the IRQ comes in PDC can wakeup the SoC even though its masked at GIC since our IRQ was still enabled at PDC.\n e. this will be spurious wakeup with masked IRQ at GIC.\n\nTo overcome this,\nif GIC HW its masked then PDC also it should be masked by calling pdc_enable_intr(d, false);\nif GIC HW its unmasked then PDC also it should be unmasked by calling pdc_enable_intr(d, true);\n\nCurrently this is taken care from irq_enable/irq_disable callback so we need them or these two APIS can be moved to irq_mask/irq_unmask callbacks as well.\n\nDoes above explanation help clear your doubts? we can sync up for short call/over IM to progress this faster.\nor I can take your patch and modify it as such that it covers all known cases to me.",
+      "parentUuid": "cd34b69a_d3641cb4",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
