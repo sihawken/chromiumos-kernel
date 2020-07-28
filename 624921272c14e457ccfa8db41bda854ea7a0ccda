@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cd301c1_7909b94b",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-28T07:50:12Z",
+      "side": 1,
+      "message": "Pretty sure this breaks DT platforms as stated before. Why doesn\u0027t the i2c_device_id come from the i2c core somehow? That would be better than using device_get_match_data() I believe. Or we\u0027re missing something in the i2c bus to get the proper match data.",
+      "range": {
+        "startLine": 866,
+        "startChar": 20,
+        "endLine": 866,
+        "endChar": 41
+      },
+      "revId": "624921272c14e457ccfa8db41bda854ea7a0ccda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
