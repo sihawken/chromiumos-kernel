@@ -16,6 +16,23 @@
       "revId": "e17fe9352c4ca27267d9ae98e9b7a003b6444b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b599a149_5351fb95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-28T10:22:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure to understand, why did we not require this before?\n\nIs this so that we do not require the HACK in https://crrev.com/c/2286170/1?",
+      "revId": "e17fe9352c4ca27267d9ae98e9b7a003b6444b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
