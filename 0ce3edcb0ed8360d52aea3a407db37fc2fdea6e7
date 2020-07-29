@@ -356,6 +356,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61586ebf_ca45232b",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-29T09:01:58Z",
+      "side": 1,
+      "message": "Is this the deep cpu idle case where we want to make a bunch of edges go quiet if the irq has been disabled by the driver with irq_disable()? Why can\u0027t we enable/disable in PDC along with mask/unmask of the irq per-usual flow handlers and then forcibly unmask on suspend path with the new suspend irqchip function?",
+      "parentUuid": "dbfedaf9_98c8d3d0",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
