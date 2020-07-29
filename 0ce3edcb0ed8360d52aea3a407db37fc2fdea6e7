@@ -428,6 +428,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431e61c4_827e31b1",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-29T18:08:02Z",
+      "side": 1,
+      "message": "Ah my mental model of PDC was wrong (again!). I thought that it sat to the side of the wires from tlmm to GIC and just did a wakeup from deep cpu sleep states when the line toggled. It seems that it is actually in the middle of tlmm and GIC and must be enabled to actually make the connection between tlmm and the GIC SPI line that corresponds to the GPIO.\n\nI asked this question in https://lore.kernel.org/r/159255876756.62212.4221488367063412094@swboyd.mtv.corp.google.com \n\n\u003e 3. During non-idle, non-suspend, enabled irqs must be enabled in PDC.                                                                                  \n\u003e \n\u003e Or is #3 actually false and PDC has no bearing on this? \n\nand I thought Maulik indicated that they didn\u0027t need to be enabled but I must have misread that.\n\n\u003e Correct, During this time (non-idle, non-suspend) PDC will be in                                                                                      \n\u003e something called \"by pass mode\" where it plays role of type conversion.                                                                               \n\u003e \n\u003e (a level low to level high / edge falling to edge rising) since GIC                                                                                   \n\u003e doesn\u0027t detect level low/falling edge IRQs.\n\nSigh. Anyway, no need to convince me that disable_irq() should be a mask. We\u0027ve already discussed that with Marc and all come to agreement on that. \n\nI think the fear is that an irq that\u0027s noisy will prevent us from going idle and that\u0027s bad. Is there some way to figure out that the irq has been disabled by disable_irq() and that it has become pending in software because it was triggering during idle so we can actually mask it until it is reenabled? I thought that was the implementation of lazy disable so maybe the lazy logic can always be applied to pdc monitored irqs?",
+      "parentUuid": "f5e8f32d_af670f67",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
