@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc98af0b_842811c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-07-29T00:44:40Z",
+      "side": 1,
+      "message": "Verified that other places where we read from the sensor, we fill u16 (RGB filed in _read, samples in _push_data).",
+      "revId": "1228f4f72e1688eea9c305133ada78f4cbed4387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
