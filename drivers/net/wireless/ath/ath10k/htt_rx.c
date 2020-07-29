@@ -4010,23 +4010,6 @@ int ath10k_htt_rx_hl_indication(struct ath10k *ar, int budget)
 }
 EXPORT_SYMBOL(ath10k_htt_rx_hl_indication);
 
-static inline struct sk_buff *
-ath10k_htt_dequeue_in_ord_q(struct ath10k_htt *htt)
-{
-	struct ath10k *ar = htt->ar;
-	struct sk_buff *skb = NULL;
-
-	if (ar->rx_thread_enable) {
-		spin_lock_bh(&htt->rx_in_ord_q_lock);
-		skb = skb_dequeue(&htt->rx_in_ord_compl_q);
-		spin_unlock_bh(&htt->rx_in_ord_q_lock);
-	} else {
-		skb = skb_dequeue(&htt->rx_in_ord_compl_q);
-	}
-
-	return skb;
-}
-
 int ath10k_htt_txrx_compl_task(struct ath10k *ar, int budget)
 {
 	struct ath10k_htt *htt = &ar->htt;
@@ -4048,7 +4031,10 @@ int ath10k_htt_txrx_compl_task(struct ath10k *ar, int budget)
 		goto exit;
 	}
 
-	while ((skb = ath10k_htt_dequeue_in_ord_q(htt))) {
+	if (ar->rx_thread_enable) {
+		spin_lock_bh(&htt->rx_in_ord_q_lock);
+	}
+	while ((skb = skb_dequeue(&htt->rx_in_ord_compl_q))) {
 		spin_lock_bh(&htt->rx_ring.lock);
 		ret = ath10k_htt_rx_in_ord_ind(ar, skb);
 		spin_unlock_bh(&htt->rx_ring.lock);
@@ -4056,8 +4042,12 @@ int ath10k_htt_txrx_compl_task(struct ath10k *ar, int budget)
 		dev_kfree_skb_any(skb);
 		if (ret == -EIO) {
 			resched_napi = true;
+		spin_unlock_bh(&htt->rx_in_ord_q_lock);
 			goto exit;
 		}
+	}
+	if (ar->rx_thread_enable) {
+		spin_unlock_bh(&htt->rx_in_ord_q_lock);
 	}
 
 	while (atomic_read(&htt->num_mpdus_ready)) {
