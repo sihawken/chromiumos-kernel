@@ -500,6 +500,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8528fdd0_af03081e",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-29T19:14:42Z",
+      "side": 1,
+      "message": "Clients disabling lazy mode seems to be there as an escape hatch when the device itself can\u0027t mask the irq through some internal register that makes the irq line stay deasserted. It is rarely used for sure.\n\n\u003e What about my idea, though, to treat EDGE and LEVEL interrupts differently?  I think it should be OK to \"disable\" a level interrupt.  We really only care if the level is still asserted when the IRQ is unmasked.\n\nIsn\u0027t that racy though if the LEVEL irq wakes us up but then the level is gone by the time we resume? I\u0027m worried that we won\u0027t be able to figure out which irq was the wakeup then and miss the level irq. Unless the level is replayed and latches into the GIC when the PDC is enabled during suspend.\n\nI was thinking that we could have some way to mask the irqs in the PDC when the irq is already pending and otherwise do nothing. That way when the irq is lazily or un-lazily disabled we won\u0027t do anything in the PDC but we\u0027ll mask at the GIC in the un-lazy case. Maybe we can read the irq status in the pdc mask function and if it is pending then actually disable at the PDC and always unmask on the unmask side?",
+      "parentUuid": "3aeab43e_88128186",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
