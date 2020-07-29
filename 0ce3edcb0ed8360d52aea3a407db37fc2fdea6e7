@@ -404,6 +404,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5e8f32d_af670f67",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-29T15:59:19Z",
+      "side": 1,
+      "message": "OK, here\u0027s the proof.  Pick these CLs:\n\n* CL:2326279 TEST-ONLY: Make the write protect a gpio-key [NEW]\n* CL:2326280 TEST-ONLY: Hack up gpio-keys to test masking of interrupts [NEW]\n* CL:2326281 TEST-ONLY: Revert \"FROMLIST: irqchip: qcom-pdc: Introduce irq_set_wake call\" [NEW]\n* CL:2326282 TEST-ONLY: Revert \"FROMLIST: pinctrl: qcom: Remove irq_disable callback from ... [NEW]\n\nNow, as you can see, the PDC disable is non-lazy.  Also, since I have no other good GPIO source, the write protect key can be used to test.  You can toggle it from the Cr50 console:\n\n  wp enable\n  wp disable\n\n...and if you do that you\u0027ll see a print to the console.  If you run \"evtest\" you can also see it.\n\nNow do this:\n\n  echo test \u003e /sys/module/gpio_keys/parameters/doug_test\n\n...and while the 5 seconds is happening, toggle your WP key either 1 or 2 times.  When the IRQ is re-enabled you can see that the interrupt is NOT delivered.\n\nThis proves that when an interrupt is disabled at the PDC level that the interrupt is truly disabled and nobody is tracking it.  It is a disable, not a mask.\n\nHopefully that all makes sense?\n\nNow, the only question is: do I need to also prove to you that the above is a problem.  In other words, do I need to prove that when a driver calls disable_irq() that the driver is expecting masking behavior and not disabling behavior?",
+      "parentUuid": "0177535b_c490ac9d",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
