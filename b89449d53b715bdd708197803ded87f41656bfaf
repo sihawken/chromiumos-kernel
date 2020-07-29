@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64aa3c89_aeadb3d4",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-29T13:33:17Z",
+      "side": 1,
+      "message": "seqno isn\u0027t used any longer, could you please remove?",
+      "revId": "b89449d53b715bdd708197803ded87f41656bfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
