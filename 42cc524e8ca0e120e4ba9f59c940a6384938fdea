@@ -39,6 +39,30 @@
       "revId": "42cc524e8ca0e120e4ba9f59c940a6384938fdea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f15c68a_9c13bdb8",
+        "filename": "mt8183-kukui-burnet.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2020-07-29T04:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7cfe31_a0cc1e2e",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "42cc524e8ca0e120e4ba9f59c940a6384938fdea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
