@@ -476,6 +476,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24086116_9b20f540",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-29T19:14:22Z",
+      "side": 1,
+      "message": "Oh, thinking through again:\n* If we were using echo \"freeze\" \u003e /sys/power/state then we should go through the suspend code now so anything that wasn\u0027t a wakeup will actually be disabled.\n* If we\u0027re just fully shutting off the GIC during a normal idle (where the system is up and running but the timer is a long time out) _then_ the spurious interrupts can matter, right?  In that case we\u0027d be woken up by an edge interrupt that was \"disabled\" by a driver.  This seems incredibly unlikely to have a huge impact on power, right?\n\nI\u0027m going to try to post up a clean series with what I think is the best with my current understanding.  Hopefully that\u0027s OK.",
+      "parentUuid": "3aeab43e_88128186",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
