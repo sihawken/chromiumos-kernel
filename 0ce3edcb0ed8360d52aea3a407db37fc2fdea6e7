@@ -524,6 +524,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f243fa6c_801c9a40",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-29T19:56:15Z",
+      "side": 1,
+      "message": "\u003e Clients disabling lazy mode seems to be there as an escape hatch when the device itself can\u0027t mask the irq through some internal register that makes the irq line stay deasserted. It is rarely used for sure.\n\nMaybe we can keep it in our back pocket if we find that spurious interrupts are really a problem?\n\n\n\u003e \u003e What about my idea, though, to treat EDGE and LEVEL interrupts differently?  I think it should be OK to \"disable\" a level interrupt.  We really only care if the level is still asserted when the IRQ is unmasked.\n\u003e \n\u003e Isn\u0027t that racy though if the LEVEL irq wakes us up but then the level is gone by the time we resume? I\u0027m worried that we won\u0027t be able to figure out which irq was the wakeup then and miss the level irq. Unless the level is replayed and latches into the GIC when the PDC is enabled during suspend.\n\nIt depends a little bit on how you define things.  I usually think of things like this:\n* An edge triggered interrupt is a transient event that is latched.  You clear it by ACKing the interrupt.  Once ACKed the interrupt will re-fire if the event happens again.\n* A level triggered interrupt is not latched.  As long as the interrupt is still pending the line will still be asserted.  You clear it by removing dealing with the source of the interrupt which will make the level stop being asserted.\n* There is a variant of a level triggered interrupt that I always think of as \"level latched\".  This is a level triggered interrupt that can catch transitory spikes.  To clear it you need to first deal with the source of the interrupt and then you need to ACK it.  If you ACK it before dealing with the source you\u0027ll actually get a double-interrupt.\n\nAn edge triggered interrupt can be used to emulate a level triggered one.  A level triggered interrupt cannot be used to emulate an edge triggered one.  A \"level latched\" interrupt can, though.\n\nI could certainly be corrected, but I don\u0027t believe that Linux requires level triggered interrupts to be \"level latched\".\n\nThink of it this way.  You\u0027re in an interrupt handler for a UART.  It has two interrupts: a \"RX FIFO full\" interrupt and a \"saw BREAK\" interrupt.\n* To deal with the \"RX FIFO full\" interrupt, you read things out of the \"RX FIFO\".  Once you do, the interrupt will stop being asserted.  If the RX FIFO fills up again then your IRQ will be called again.  If your ISR returns without draining the FIFO, your ISR will be called again right away.  There _should_ be no need to ACK this interrupt, though in some controller it is required.  For controllers where it is required, it\u0027s very important to ACK the interrupt at the _end_ of the routine after the condition is gone.  If you ACK it at the beginning before draining the FIFO you will likely get called a 2nd time for no reason.\n* To deal with the \"saw BREAK\" interrupt, you just \"Ack\" it.  A break was a transitory thing on the line.  It was noted and there\u0027s nothing else you can do.  You ought to ACK this interrupt at the _beginning_ of the ISR so that you can detect more events as soon as possible.\n\nI would also say that anyone who truly cares about catching all transitions would be registering for EDGE triggered interrupts.  After all, these are a superset of level.  Drivers who only care about their ISR being called if the event is active currently register for LEVEL.\n\nIf you don\u0027t agree, I can either do more research or we can ask Marc who probably just knows.\n\n\n\u003e I was thinking that we could have some way to mask the irqs in the PDC when the irq is already pending and otherwise do nothing. That way when the irq is lazily or un-lazily disabled we won\u0027t do anything in the PDC but we\u0027ll mask at the GIC in the un-lazy case. Maybe we can read the irq status in the pdc mask function and if it is pending then actually disable at the PDC and always unmask on the unmask side?\n\nIt might be possible to implement our own lazy solution.  In other words, when something is masked we _don\u0027t_ actually mask our parent (the GIC), we just keep track of the fact that the interrupt is masked.  When the parent interrupt fires, if it is masked then we make a note, fully disable the interrupt and then eat it.  Upon unmasking time we make it look like the interrupt fires if we saw that we ate it.\n\nThis feels like it can be done later, though.  I\u0027m really not convinced that we\u0027re going to get lots of spurious interrupts in the \"deep idle\" case, especially if we do the level vs. edge optimization.  Can we defer this until we know it\u0027s important since it\u0027s a whole chunk more stuff?",
+      "parentUuid": "8528fdd0_af03081e",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
