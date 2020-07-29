@@ -332,6 +332,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfedaf9_98c8d3d0",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-29T00:52:27Z",
+      "side": 1,
+      "message": "\u003e Regarding the edge IRQ example, I do not think it will be lost in both below cases\n\nI got sucked into debugging a different bug today, so I\u0027ll have to dig more tomorrow.\n\nHowever, to try to point out the case where I think we have a problem.\n\n* Client driver configures to look for rising edges.\n* Client driver calls disable_irq()\n* With your suggestion this will trickle down to disabling this IRQ at the PDC level, right?\n* When IRQ is disabled at the PDC level the PDC will not forward it to the GIC, right?\n* Edge comes in.\n* PDC ignores the edge (this is disabled) and doesn\u0027t forward to GIC.\n* Client driver calls enable_irq().\n* Client driver expects that its IRQ handler will be called now since an edge came in while the IRQ was masked.  ...but it won\u0027t, right?\n\n\n\u003e  a. we start with all IRQs at PDC always enabled (by enabling them during irq_set_type)\n\u003e  b. driver masked the IRQ at GIC (PDC does nothing in irq_mask callback except to forward it to its parent GIC)\n\u003e  c. device enter deepest cpuidle state and since GIC is not functional during idle, PDC will be monitoring\n\u003e  d. if the IRQ comes in PDC can wakeup the SoC even though its masked at GIC since our IRQ was still enabled at PDC.\n\u003e  e. this will be spurious wakeup with masked IRQ at GIC.\n\nOK, I can see that would be a problem.\n\n\n\u003e To overcome this,\n\u003e if GIC HW its masked then PDC also it should be masked by calling pdc_enable_intr(d, false);\n\u003e if GIC HW its unmasked then PDC also it should be unmasked by calling pdc_enable_intr(d, true);\n\u003e \n\u003e Currently this is taken care from irq_enable/irq_disable callback so we need them or these two APIS can be moved to irq_mask/irq_unmask callbacks as well.\n\nOK.  If the PDC\u0027s \"enable\" bits are really \"mask\" bits (AKA interrupts that come in while masked are tracked and take effect when unmasked) then it sounds fine to just clear the \"enable\" in irq_mask() and setting the \"enable\" in irq_unmask().  In other words, I think we still don\u0027t want to add an irq_enable() and irq_disable() and we could just add this to the mask routines.\n\n...but, if the PDC\u0027s enable bits aren\u0027t \"mask\" bits (AKA interrupts that come while masked are dropped) then I think the solution I came up with is the best we\u0027ll be able to achieve, at lesat for edge interrupts.  If we have spurious interrupts when in deep idle I\u0027m not sure there\u0027s too much we could do.  Thinking about it, for \"level\" interrupts we may be able to do as you say.  We don\u0027t need to keep track of \"level\" interrupts while disabled since they will still be asserted when we\u0027re done.\n\n\n\u003e Does above explanation help clear your doubts? we can sync up for short call/over IM to progress this faster.\n\u003e or I can take your patch and modify it as such that it covers all known cases to me.\n\nI need to spend more time poking before we actually have a call/IM.  ...but if you can help clarify my questions that\u0027d be appreciated!",
+      "parentUuid": "abf992ed_6261161a",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
