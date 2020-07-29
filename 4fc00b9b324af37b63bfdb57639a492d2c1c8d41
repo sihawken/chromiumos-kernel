@@ -16,6 +16,24 @@
       "revId": "4fc00b9b324af37b63bfdb57639a492d2c1c8d41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cbc5ac_b4dcd64f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2020-07-29T16:49:56Z",
+      "side": 1,
+      "message": "It\u0027s under maintainer\u0027s tree (thermal/linux-next) https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.git/commit/?h\u003dthermal/linux-next\u0026id\u003d287d959558357e155c889bc35579eb35691a8fcb",
+      "parentUuid": "bc7eb5d3_81fe3271",
+      "revId": "4fc00b9b324af37b63bfdb57639a492d2c1c8d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
