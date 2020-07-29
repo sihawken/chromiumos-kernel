@@ -16,6 +16,23 @@
       "revId": "1228f4f72e1688eea9c305133ada78f4cbed4387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29faaf4a_5ac616a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-07-29T07:25:27Z",
+      "side": 1,
+      "message": "Thanks, I will try to make a EC patch to check its bounds when i32 light sensor values are stored into this packet.",
+      "revId": "1228f4f72e1688eea9c305133ada78f4cbed4387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
