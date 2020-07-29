@@ -452,6 +452,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aeab43e_88128186",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-29T18:32:34Z",
+      "side": 1,
+      "message": "\u003e Ah my mental model of PDC was wrong (again!). I thought that it sat to the side of the wires from tlmm to GIC and just did a wakeup from deep cpu sleep states when the line toggled. It seems that it is actually in the middle of tlmm and GIC and must be enabled to actually make the connection between tlmm and the GIC SPI line that corresponds to the GPIO.\n\nYeah.  I realized that it had to be in the middle due to the way it adapts the IRQ type.  See qcom_pdc_gic_set_type().  The only way that function could do anything is if the PDC is sitting in the middle.\n\n\n\u003e \u003e Correct, During this time (non-idle, non-suspend) PDC will be in                                                                                      \n\u003e \u003e something called \"by pass mode\" where it plays role of type conversion.                                                                               \n\u003e \u003e \n\u003e \u003e (a level low to level high / edge falling to edge rising) since GIC                                                                                   \n\u003e \u003e doesn\u0027t detect level low/falling edge IRQs.\n\u003e \n\u003e Sigh. Anyway, no need to convince me that disable_irq() should be a mask. We\u0027ve already discussed that with Marc and all come to agreement on that. \n\u003e \n\u003e I think the fear is that an irq that\u0027s noisy will prevent us from going idle and that\u0027s bad. Is there some way to figure out that the irq has been disabled by disable_irq() and that it has become pending in software because it was triggering during idle so we can actually mask it until it is reenabled? I thought that was the implementation of lazy disable so maybe the lazy logic can always be applied to pdc monitored irqs?\n\nIt gets back to the whole idea of relying on the kernel to do things lazily.  If we can rely on the kernel to do things lazily then everything is super solvable.  Earlier you pointed out that that we can\u0027t rely on that, though because the _client_ of an IRQ can set IRQ_DISABLE_UNLAZY.  I still don\u0027t 100% understand why a client would care, though, so I guess I need to dig into that flag more.\n\nWhat about my idea, though, to treat EDGE and LEVEL interrupts differently?  I think it should be OK to \"disable\" a level interrupt.  We really only care if the level is still asserted when the IRQ is unmasked.\n\nAlso, assuming I\u0027m understanding the code properly, it does look like the s2idle stuff (which I\u0027ve now come to believe is used in the place you care about) is at least somewhat lenient about spurious interrupts.  ...so while we might get kicked out of deep idle we should quickly realize that it was spurious and go back to sleep, so we\u0027d only have problems if edges kept coming in.  I can\u0027t quite think of cases where it would be massively common.  I guess maybe if you had a non-wakeup button hooked up to GPIO keys and it was getting constantly bumped while the device was suspended?  Every bump would be a quick wakeup from deep idle followed by a return.  Not great, but hopefully not the end of the world?\n\nUnless we can figure out how to make the \"lazy\" approach work perfectly, maybe this is just as good as we\u0027ll achieve in this hardware and we need to convince Qualcomm to add masking to the PDC on a future revision.",
+      "parentUuid": "431e61c4_827e31b1",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
