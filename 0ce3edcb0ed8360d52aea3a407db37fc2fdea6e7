@@ -380,6 +380,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0177535b_c490ac9d",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-29T15:09:11Z",
+      "side": 1,
+      "message": "\u003e Why can\u0027t we enable/disable in PDC along with mask/unmask of the irq per-usual flow handlers\n\nBecause then we\u0027ll lose edges.  Let me write up some test code to confirm this and demonstrate it.",
+      "parentUuid": "61586ebf_ca45232b",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
