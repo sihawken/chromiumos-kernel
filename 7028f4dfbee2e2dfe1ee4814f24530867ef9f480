@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5e8a80c_06061867",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-29T13:47:40Z",
+      "side": 1,
+      "message": "Does this patch build?\n\nThis lock is introduced in a later patch, \"BACKPORT: drm/dp_mst: Destroy MSTBs asynchronously\" (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2246255/1)",
+      "range": {
+        "startLine": 4233,
+        "startChar": 0,
+        "endLine": 4233,
+        "endChar": 43
+      },
+      "revId": "7028f4dfbee2e2dfe1ee4814f24530867ef9f480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
