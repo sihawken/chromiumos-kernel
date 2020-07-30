@@ -681,8 +681,10 @@ struct sta_info {
 	u8 reserved_tid;
 
 	struct cfg80211_chan_def tdls_chandef;
-
 	struct ieee80211_fragment_cache frags;
+
+	u64 tx_mc_packets;
+	u64 tx_bc_packets;
 
 	/* keep last! */
 	struct ieee80211_sta sta;

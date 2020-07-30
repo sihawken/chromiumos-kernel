@@ -506,6 +506,14 @@ struct ath10k_sta {
 	unsigned long sta_kickout_timeout;
 	u32 pkt_status[HTT_TX_COMPL_STATES_MAX];
 	enum ath10k_peer_stats_version version;
+	unsigned long drv_tx_pkts[IEEE80211_NUM_TIDS];
+	unsigned long drv_tx_compl_pkts[IEEE80211_NUM_TIDS];
+	unsigned long drv_tx_noack_pkts[IEEE80211_NUM_TIDS];
+	unsigned long drv_tx_discard_pkts[IEEE80211_NUM_TIDS];
+	unsigned long drv_tx_htt_drop_pkts[IEEE80211_NUM_TIDS];
+	unsigned long drv_mgmt_tx_compl_pkts;
+	unsigned long drv_mgmt_tx_noack_pkts;
+	unsigned long drv_mgmt_tx_discard_pkts;
 };
 
 #define ATH10K_VDEV_SETUP_TIMEOUT_HZ	(5 * HZ)
