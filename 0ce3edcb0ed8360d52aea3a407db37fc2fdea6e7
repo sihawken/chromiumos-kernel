@@ -596,6 +596,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0797e71_7368698f",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-30T16:46:45Z",
+      "side": 1,
+      "message": "OK, so see what you think of this.  Seems to work well for me.\n\n\u003e \u003e We should move this clearing part to some other better place, mostly in .direction_input callback.\n\nI\u0027m still having a hard time understanding exactly why the clearing is there.  I ended up guessing CL:2329995 is what you really want, but if you have a case that doesn\u0027t cover can you help provide steps to reproduce?",
+      "parentUuid": "430d740d_759e42fa",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
