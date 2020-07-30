@@ -548,6 +548,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be773208_5fc35eb9",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-07-30T05:25:24Z",
+      "side": 1,
+      "message": "Hi Doug,\n\nRegarding the test changes used\n\nCL:2326279 TEST-ONLY: Make the write protect a gpio-key [NEW]\nCL:2326280 TEST-ONLY: Hack up gpio-keys to test masking of interrupts [NEW]\nCL:2326281 TEST-ONLY: Revert \"FROMLIST: irqchip: qcom-pdc: Introduce irq_set_wake call\" [NEW]\nCL:2326282 TEST-ONLY: Revert \"FROMLIST: pinctrl: qcom: Remove irq_disable callback from ... [NEW]\n\n\n\u003e\u003eThis proves that when an interrupt is disabled at the PDC level that the interrupt is truly disabled and nobody is tracking it.  It is a disable, not a mask.\n\n\u003e\u003eHopefully that all makes sense?\n\ni don\u0027t think it proves, i see in CL:2326280 there run_doug_test()\n 1. First it disable\u0027s the IRQ using disable_irq()\n\nThis will mask at GIC and PDC both.\n\n 2. Loop for 5 seconds, meanwhile press the GPIO key.\n\nThe expectation here is that when press the GPIO key, since IRQ is only masked, it should get latched, \n\n 3. enable the IRQ with enable_irq()\n\nWhen enabled again, the pending IRQ should be delivered.\n\nso after 3rd step, there is no IRQ delivered and did not work as expected, but there is a reason, since in drivers/pinctrl/qcom/pinctrl-msm.c before re-enabling IRQ, any pending IRQ gets cleared with a call to\n\n irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);\n\nonce you comment out this line, you should see the IRQ handler getting called during test.\n\nstatic void msm_gpio_irq_enable(struct irq_data *d)\n{\n        /*\n         * Clear the interrupt that may be pending before we enable\n         * the line.\n         * This is especially a problem with the GPIOs routed to the\n         * PDC. These GPIOs are direct-connect interrupts to the GIC.\n         * Disabling the interrupt line at the PDC does not prevent\n         * the interrupt from being latched at the GIC. The state at\n         * GIC needs to be cleared before enabling.\n         */\n        if (d-\u003eparent_data) {\n                irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);\n                irq_chip_enable_parent(d);\n        }\n\n        msm_gpio_irq_clear_unmask(d, true);\n}\n\nWe should move this clearing part to some other better place, mostly in .direction_input callback.\n\n\n\u003e\u003edo I need to prove that when a driver calls disable_irq() that the driver is expecting masking behavior and not disabling behavior?\n\nWe are on same page here, Marc also clarified during our sync up meeting that by call to disable_irq() , drivers almost never mean to disable it, they only want to mask the IRQs.",
+      "parentUuid": "f243fa6c_801c9a40",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
