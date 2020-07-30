@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "450f7d0d_7110fd19",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-30T23:06:38Z",
+      "side": 1,
+      "message": "Why not use if (irqd_get_trigger_type(d) \u0026 IRQ_TYPE_LEVEL_MASK)?",
+      "range": {
+        "startLine": 809,
+        "startChar": 1,
+        "endLine": 809,
+        "endChar": 49
+      },
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d51716_67edab3c",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-30T23:06:38Z",
+      "side": 1,
+      "message": "Can we combine the above (new) comment with this one? This comment was never clear to me. It doesn\u0027t really say why something is being done, just that it\u0027s done this way which is already obvious from the code.",
+      "range": {
+        "startLine": 812,
+        "startChar": 4,
+        "endLine": 818,
+        "endChar": 43
+      },
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
