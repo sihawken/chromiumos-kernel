@@ -16,6 +16,24 @@
       "revId": "6773f61875b3c8a495cb2ef218ccf1c1b3ebaa4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca23bc6d_25687fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-30T16:43:13Z",
+      "side": 1,
+      "message": "Right.  See CL desc:\n\n\u003e Reverting the whole series just to make a clean new one.\n\nIt was getting too confusing having fixups and trying to keep track of what was outstanding.  See CL:2327708 for the newer (fixed) version of this.",
+      "parentUuid": "bbc9559c_dad2817a",
+      "revId": "6773f61875b3c8a495cb2ef218ccf1c1b3ebaa4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
