@@ -65,6 +65,7 @@ struct msm_pinctrl {
 	DECLARE_BITMAP(dual_edge_irqs, MAX_NR_GPIO);
 	DECLARE_BITMAP(enabled_irqs, MAX_NR_GPIO);
 	DECLARE_BITMAP(skip_wake_irqs, MAX_NR_GPIO);
+	DECLARE_BITMAP(level_irqs, MAX_NR_GPIO);
 
 	const struct msm_pinctrl_soc_data *soc;
 	void __iomem *regs[MAX_NR_TILES];
@@ -794,6 +795,19 @@ static void msm_gpio_irq_clear_unmask(struct irq_data *d, bool status_clear)
 
 static void msm_gpio_irq_enable(struct irq_data *d)
 {
+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	bool is_level;
+
+	/*
+	 * Our controller latches a level-triggered interrupt.  However,
+	 * Linux generally assumes that once the level is no longer asserted
+	 * that the IRQ won't fire anymore.  Do a last minute "Ack" to handle
+	 * this.  If the level is still asserted it will re-trigger right
+	 * away and if the level isn't asserted we'll (properly) avoid firing.
+	 */
+	is_level = test_bit(d->hwirq, pctrl->level_irqs);
+
 	/*
 	 * Clear the interrupt that may be pending before we enable
 	 * the line.
@@ -804,11 +818,12 @@ static void msm_gpio_irq_enable(struct irq_data *d)
 	 * GIC needs to be cleared before enabling.
 	 */
 	if (d->parent_data) {
-		irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);
+		if (is_level)
+			irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);
 		irq_chip_enable_parent(d);
 	}
 
-	msm_gpio_irq_clear_unmask(d, true);
+	msm_gpio_irq_clear_unmask(d, is_level);
 }
 
 static void msm_gpio_irq_disable(struct irq_data *d)
@@ -923,6 +938,11 @@ static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 	const struct msm_pingroup *g;
 	unsigned long flags;
 	u32 val;
+
+	if (type == IRQ_TYPE_LEVEL_LOW || type == IRQ_TYPE_LEVEL_HIGH)
+		set_bit(d->hwirq, pctrl->level_irqs);
+	else
+		clear_bit(d->hwirq, pctrl->level_irqs);
 
 	if (msm_gpio_needs_dual_edge_parent_workaround(d, type)) {
 		set_bit(d->hwirq, pctrl->dual_edge_irqs);
