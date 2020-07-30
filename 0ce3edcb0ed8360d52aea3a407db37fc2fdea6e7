@@ -572,6 +572,30 @@
       "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430d740d_759e42fa",
+        "filename": "drivers/irqchip/qcom-pdc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-30T13:57:11Z",
+      "side": 1,
+      "message": "\u003e Hi Doug,\n\u003e \n\u003e Regarding the test changes used\n\u003e \n\u003e CL:2326279 TEST-ONLY: Make the write protect a gpio-key [NEW]\n\u003e CL:2326280 TEST-ONLY: Hack up gpio-keys to test masking of interrupts [NEW]\n\u003e CL:2326281 TEST-ONLY: Revert \"FROMLIST: irqchip: qcom-pdc: Introduce irq_set_wake call\" [NEW]\n\u003e CL:2326282 TEST-ONLY: Revert \"FROMLIST: pinctrl: qcom: Remove irq_disable callback from ... [NEW]\n\u003e \n\u003e \n\u003e \u003e\u003eThis proves that when an interrupt is disabled at the PDC level that the interrupt is truly disabled and nobody is tracking it.  It is a disable, not a mask.\n\u003e \n\u003e \u003e\u003eHopefully that all makes sense?\n\u003e \n\u003e i don\u0027t think it proves, i see in CL:2326280 there run_doug_test()\n\u003e  1. First it disable\u0027s the IRQ using disable_irq()\n\u003e \n\u003e This will mask at GIC and PDC both.\n\u003e \n\u003e  2. Loop for 5 seconds, meanwhile press the GPIO key.\n\u003e \n\u003e The expectation here is that when press the GPIO key, since IRQ is only masked, it should get latched, \n\u003e \n\u003e  3. enable the IRQ with enable_irq()\n\u003e \n\u003e When enabled again, the pending IRQ should be delivered.\n\u003e \n\u003e so after 3rd step, there is no IRQ delivered and did not work as expected, but there is a reason, since in drivers/pinctrl/qcom/pinctrl-msm.c before re-enabling IRQ, any pending IRQ gets cleared with a call to\n\u003e \n\u003e  irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);\n\u003e \n\u003e once you comment out this line, you should see the IRQ handler getting called during test.\n\u003e \n\u003e static void msm_gpio_irq_enable(struct irq_data *d)\n\u003e {\n\u003e         /*\n\u003e          * Clear the interrupt that may be pending before we enable\n\u003e          * the line.\n\u003e          * This is especially a problem with the GPIOs routed to the\n\u003e          * PDC. These GPIOs are direct-connect interrupts to the GIC.\n\u003e          * Disabling the interrupt line at the PDC does not prevent\n\u003e          * the interrupt from being latched at the GIC. The state at\n\u003e          * GIC needs to be cleared before enabling.\n\u003e          */\n\u003e         if (d-\u003eparent_data) {\n\u003e                 irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);\n\u003e                 irq_chip_enable_parent(d);\n\u003e         }\n\u003e \n\u003e         msm_gpio_irq_clear_unmask(d, true);\n\u003e }\n\nAh!  I can confirm!  Yay!  That means it truly is a \"mask\" then?  That simplifies things a bunch.  Thank you!\n \n\u003e We should move this clearing part to some other better place, mostly in .direction_input callback.\n\nMy gut says this should be in the \"msm_gpio_irq_set_type()\" callback.  That will always get called when we\u0027re changed to an IRQ, right?",
+      "parentUuid": "be773208_5fc35eb9",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "0ce3edcb0ed8360d52aea3a407db37fc2fdea6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
