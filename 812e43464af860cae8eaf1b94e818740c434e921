@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c5479fc_5b90998b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-30T15:43:51Z",
+      "side": 1,
+      "message": "NOTE: with my current stack of patches this no longer affects suspend/resume, but I still think it\u0027s probably something we should fix at some point.",
+      "revId": "812e43464af860cae8eaf1b94e818740c434e921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
