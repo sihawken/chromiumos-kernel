@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff015f15_1e4eeb06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-31T08:24:29Z",
+      "side": 1,
+      "message": "Don\u0027t forget to sync back those changes to the internal branch.",
+      "revId": "f1ea7e6132dba2ff7bc5bc38043b40335962fdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
