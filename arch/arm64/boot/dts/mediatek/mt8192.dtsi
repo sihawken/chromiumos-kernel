@@ -1474,9 +1474,10 @@
 				<&infracfg CLK_INFRA_PCIE_TL_32K>,
 				<&infracfg CLK_INFRA_PCIE_PERI_26M>,
 				<&infracfg CLK_INFRA_PCIE_TOP_H_133M>,
-				<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
+				<&infracfg CLK_INFRA_PCIE_PL_P_250M>,
+				<&topckgen CLK_TOP_UNIVPLL_192M_D2>;
 			clock-names = "sys_ck0", "sys_ck1", "sys_ck2",
-				 "sys_ck3", "axi_ck0", "pipe_ck0";
+				 "sys_ck3", "axi_ck0", "pipe_ck0", "main_pll";
 			resets = <&infracfg_rst 0>;
 			reset-names = "phy_rst";
 			interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
