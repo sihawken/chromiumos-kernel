@@ -93,6 +93,30 @@
       "revId": "5b0cc28f7cad53580ab976d573cced38643c13ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e09190e_4d31fd2a",
+        "filename": "drivers/platform/x86/intel_iom.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-31T23:47:57Z",
+      "side": 1,
+      "message": "Actually, on looking into this further, it looks like another already-upstreamed Intel driver[1] uses just the global object, so maybe this is OK?\n\n[1]: https://elixir.bootlin.com/linux/latest/source/drivers/platform/x86/intel_scu_ipc.c\n\nI guess we should just leave this as is for now, sorry for the confusion.",
+      "parentUuid": "45141b1d_c44c01d5",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "5b0cc28f7cad53580ab976d573cced38643c13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
