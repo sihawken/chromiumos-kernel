@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d4e9f4dd_61fcfd34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-07-31T23:43:29Z",
+      "side": 1,
+      "message": "I am not sure if this patch is rejected or in review. But the additional tag looks to be useful.",
+      "parentUuid": "c9f4d2e9_5a056ca1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5b0cc28f7cad53580ab976d573cced38643c13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59b0d882_e9d27f32",
         "filename": "drivers/platform/x86/intel_iom.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-31T23:11:54Z",
       "side": 1,
       "message": "Note: You\u0027ll likely run into issues upstream with the use of this static variable. I think a static pointer would be a bit more acceptable....",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "5b0cc28f7cad53580ab976d573cced38643c13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45141b1d_c44c01d5",
+        "filename": "drivers/platform/x86/intel_iom.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-07-31T23:43:29Z",
+      "side": 1,
+      "message": "I thought it was the static tag, the complaint was about.\nBut if the complaint is more about the global variable, static pointer makes more sense. I can change this.",
+      "parentUuid": "59b0d882_e9d27f32",
       "range": {
         "startLine": 65,
         "startChar": 1,
