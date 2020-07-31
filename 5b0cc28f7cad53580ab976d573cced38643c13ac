@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9f4d2e9_5a056ca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-31T23:11:54Z",
+      "side": 1,
+      "message": "I just read[1] that for patches which were posted upstream, not accepted, but are still applied to chromeos-5.4, we should use \"CHROMIUM: FROMLIST\" along with a reasoning about *why* we are diverging from  usptream.\n\n[1] https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5b0cc28f7cad53580ab976d573cced38643c13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b0d882_e9d27f32",
+        "filename": "drivers/platform/x86/intel_iom.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-07-31T23:11:54Z",
+      "side": 1,
+      "message": "Note: You\u0027ll likely run into issues upstream with the use of this static variable. I think a static pointer would be a bit more acceptable....",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "5b0cc28f7cad53580ab976d573cced38643c13ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
