@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca1c8b38_91ed121b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-07-31T18:23:36Z",
+      "side": 1,
+      "message": "Evan is on leave at the moment.  The only difference between what we had before and now is the patch related to NVMEM_DEVID_AUTO.  The sysfs path doesn\u0027t change or anything, so let\u0027s send this in.",
+      "revId": "e90a4638e8315f0c320f6687b9cf371359500a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
