@@ -48,10 +48,10 @@ struct mtk_cpu_dvfs_info {
 	struct clk *cpu_clk;
 	struct clk *inter_clk;
 	struct list_head list_head;
-	int intermediate_voltage;
 	bool need_voltage_tracking;
 	struct mutex lock; /* avoid notify and policy race condition */
 	struct notifier_block opp_nb;
+	struct notifier_block clk_nb;
 	int opp_cpu;
 	unsigned long opp_freq;
 	int old_vproc;
@@ -237,78 +237,84 @@ static int mtk_cpufreq_set_frequency(struct mtk_cpu_dvfs_info *info,
 	return ret;
 }
 
+static int mtk_cpufreq_get_voltage(struct mtk_cpu_dvfs_info *info)
+{
+	return info->old_vproc ? info->old_vproc :
+				 regulator_get_voltage(info->proc_reg);
+}
+
+static int cpu_clk_notifier(struct notifier_block *nb,
+			    unsigned long event, void *data)
+{
+	struct clk_notifier_data *cnd = (struct clk_notifier_data *)data;
+	struct mtk_cpu_dvfs_info *info =
+		container_of(nb, struct mtk_cpu_dvfs_info, clk_nb);
+
+	unsigned long new_rate = cnd->new_rate;
+	bool need_scale = false;
+	int old_v, new_v, ret;
+	struct dev_pm_opp *opp;
+
+	opp = dev_pm_opp_find_freq_ceil(info->cpu_dev, &new_rate);
+	if (IS_ERR(opp)) {
+		dev_err(info->cpu_dev, "failed to find OPP for %luhz\n", new_rate);
+		return NOTIFY_STOP;
+	}
+
+	old_v = mtk_cpufreq_get_voltage(info);
+	new_v = dev_pm_opp_get_voltage(opp);
+
+	dev_pm_opp_put(opp);
+	if (old_v < 0) {
+		dev_err(info->cpu_dev, "invalid Vproc value read.\n");
+		return NOTIFY_STOP;
+	}
+
+	switch (event) {
+	case PRE_RATE_CHANGE:
+		/* If the new voltage is higher than the current voltage,
+		 * scale up voltage first.
+		 */
+		need_scale = (old_v < new_v);
+		break;
+	case POST_RATE_CHANGE:
+		/* If the new voltage is lower than original voltage,
+		 * scale down voltage later.
+		 */
+		need_scale = (old_v > new_v);
+		break;
+	}
+
+	if (need_scale) {
+		ret = mtk_cpufreq_set_voltage(info, new_v);
+		if (ret) {
+			dev_err(info->cpu_dev, "failed to scale up voltage!\n");
+			return NOTIFY_STOP;
+		}
+	}
+
+	return NOTIFY_DONE;
+}
+
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 				  unsigned int index)
 {
 	struct cpufreq_frequency_table *freq_table = policy->freq_table;
 	struct mtk_cpu_dvfs_info *info = policy->driver_data;
-	struct device *cpu_dev = info->cpu_dev;
-	struct dev_pm_opp *opp;
-	long freq_hz, old_freq_hz;
-	int vproc, old_vproc, inter_vproc, target_vproc, ret = 0;
+	long freq_hz;
+	int ret = 0;
 
-	inter_vproc = info->intermediate_voltage;
-
-	old_vproc = info->old_vproc;
-	if (old_vproc == 0)
-		old_vproc = regulator_get_voltage(info->proc_reg);
-	if (old_vproc < 0) {
-		pr_err("%s: invalid Vproc value: %d\n", __func__, old_vproc);
-		return old_vproc;
-	}
-
-	old_freq_hz = clk_get_rate(info->cpu_clk);
 	freq_hz = freq_table[index].frequency * 1000;
 
-	opp = dev_pm_opp_find_freq_ceil(cpu_dev, &freq_hz);
-	if (IS_ERR(opp)) {
-		pr_err("cpu%d: failed to find OPP for %ld\n",
-		       policy->cpu, freq_hz);
-		return PTR_ERR(opp);
-	}
-	vproc = dev_pm_opp_get_voltage(opp);
-	dev_pm_opp_put(opp);
-
 	mutex_lock(&info->lock);
-	/*
-	 * If the new voltage or the intermediate voltage is higher than the
-	 * current voltage, scale up voltage first.
-	 */
-	target_vproc = (inter_vproc > vproc) ? inter_vproc : vproc;
-	if (old_vproc < target_vproc) {
-		ret = mtk_cpufreq_set_voltage(info, target_vproc);
-		if (ret) {
-			pr_err("cpu%d: failed to scale up voltage!\n",
-			       policy->cpu);
-			mtk_cpufreq_set_voltage(info, old_vproc);
-			goto err_set_target;
-		}
-	}
 
 	ret = mtk_cpufreq_set_frequency(info, freq_hz);
 	if (ret < 0) {
 		WARN_ON(1);
-		mtk_cpufreq_set_voltage(info, old_vproc);
-		goto err_set_target;
+	} else {
+		info->opp_freq = freq_hz;
 	}
 
-	/*
-	 * If the new voltage is lower than the intermediate voltage or the
-	 * original voltage, scale down to the new voltage.
-	 */
-	if (vproc < inter_vproc || vproc < old_vproc) {
-		ret = mtk_cpufreq_set_voltage(info, vproc);
-		if (ret) {
-			pr_err("cpu%d: failed to scale down voltage!\n",
-			       policy->cpu);
-			mtk_cpufreq_set_frequency(info, old_freq_hz);
-			goto err_set_target;
-		}
-	}
-
-	info->opp_freq = freq_hz;
-
-err_set_target:
 	mutex_unlock(&info->lock);
 
 	return ret;
@@ -373,8 +379,6 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	struct regulator *sram_reg = ERR_PTR(-ENODEV);
 	struct clk *cpu_clk = ERR_PTR(-ENODEV);
 	struct clk *inter_clk = ERR_PTR(-ENODEV);
-	struct dev_pm_opp *opp;
-	unsigned long rate;
 	int ret;
 
 	cpu_dev = get_cpu_device(cpu);
@@ -441,26 +445,9 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	if (ret)
 		goto out_free_opp_table;
 
-	/* Search a safe voltage for intermediate frequency. */
-	rate = clk_get_rate(inter_clk);
-	opp = dev_pm_opp_find_freq_ceil(cpu_dev, &rate);
-	if (IS_ERR(opp)) {
-		pr_err("failed to get intermediate opp for cpu%d\n", cpu);
-		ret = PTR_ERR(opp);
-		goto out_disable_clock;
-	}
-	info->intermediate_voltage = dev_pm_opp_get_voltage(opp);
-	dev_pm_opp_put(opp);
+	mutex_init(&info->lock);
 
 	info->opp_cpu = cpu;
-	info->opp_nb.notifier_call = mtk_cpufreq_opp_notifier;
-	ret = dev_pm_opp_register_notifier(cpu_dev, &info->opp_nb);
-	if (ret) {
-		pr_warn("cannot register opp notification\n");
-		goto out_free_opp_table;
-	}
-
-	mutex_init(&info->lock);
 	info->cpu_dev = cpu_dev;
 	info->proc_reg = proc_reg;
 	info->sram_reg = IS_ERR(sram_reg) ? NULL : sram_reg;
@@ -474,11 +461,24 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	 */
 	info->need_voltage_tracking = !IS_ERR(sram_reg);
 
+	info->opp_nb.notifier_call = mtk_cpufreq_opp_notifier;
+	ret = dev_pm_opp_register_notifier(cpu_dev, &info->opp_nb);
+	if (ret) {
+		pr_warn("cannot register opp notification\n");
+		goto out_disable_clock;
+	}
+
+	info->clk_nb.notifier_call = cpu_clk_notifier;
+	ret = clk_notifier_register(cpu_clk, &info->clk_nb);
+	if (ret) {
+		pr_err("failed to register cpu clk notification.\n");
+		goto out_disable_clock;
+	}
+
 	return 0;
 
 out_disable_clock:
 	clk_disable_unprepare(inter_clk);
-
 out_free_opp_table:
 	dev_pm_opp_of_cpumask_remove_table(&info->cpus);
 
