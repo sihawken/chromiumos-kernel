@@ -321,6 +321,7 @@ struct mtk_pcie_port {
 	struct list_head list;
 	struct mtk_pcie *pcie;
 	struct reset_control *reset;
+	struct clk *mainpll_ck;
 	struct clk *sys_ck;
 	struct clk *ahb_ck;
 	struct clk *axi_ck;
@@ -1119,6 +1120,12 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 		dev_info(dev, "%s val=%08x\n", __func__, readl(spm + 0xcc));
 	}
 
+	err = clk_prepare_enable(port->mainpll_ck);
+	if (err) {
+		dev_err(dev, "failed to enable mainpll_ck clock\n");
+		goto err_mainpll_ck;
+	}
+
 	err = clk_prepare_enable(port->sys_ck);
 	if (err) {
 		dev_err(dev, "failed to enable sys_ck%d clock\n", port->slot);
@@ -1187,6 +1194,8 @@ err_phy_on:
 	phy_exit(port->phy);
 err_phy_init:
 	clk_disable_unprepare(port->pipe_ck);
+err_mainpll_ck:
+	clk_disable_unprepare(port->mainpll_ck);
 err_pipe_clk:
 	clk_disable_unprepare(port->obff_ck);
 err_obff_clk:
@@ -1230,6 +1239,14 @@ static int mtk_pcie_parse_port(struct mtk_pcie *pcie,
 	if (IS_ERR(port->base)) {
 		dev_err(dev, "failed to map port%d base\n", slot);
 		return PTR_ERR(port->base);
+	}
+
+	port->mainpll_ck = devm_clk_get(dev, "mainpll_ck");
+	if (IS_ERR(port->mainpll_ck)) {
+		if (PTR_ERR(port->mainpll_ck) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+
+		port->mainpll_ck = NULL;
 	}
 
 	snprintf(name, sizeof(name), "sys_ck%d", slot);
