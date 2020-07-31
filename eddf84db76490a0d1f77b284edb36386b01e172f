@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ca603e65_35a05c33",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-07-31T00:07:44Z",
+      "side": 1,
+      "message": "Haha, it\u0027s higher up in the driver on the mask/unmask operations. I guess this bug is very persistent.",
+      "parentUuid": "6482dca5_a4535850",
+      "range": {
+        "startLine": 809,
+        "startChar": 1,
+        "endLine": 809,
+        "endChar": 49
+      },
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36d51716_67edab3c",
         "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
         "patchSetId": 1
