@@ -2040,13 +2040,12 @@ err_irq:
 static int mt8192_afe_runtime_suspend(struct device *dev)
 {
 	struct mtk_base_afe *afe = dev_get_drvdata(dev);
-	struct mt8192_afe_private *afe_priv = afe->platform_priv;
 	unsigned int value;
 	int ret;
 
 	dev_info(afe->dev, "%s()\n", __func__);
 
-	if (!afe->regmap || afe_priv->pm_runtime_bypass_reg_ctl)
+	if (!afe->regmap)
 		goto skip_regmap;
 
 	/* disable AFE */
@@ -2092,7 +2091,7 @@ static int mt8192_afe_runtime_resume(struct device *dev)
 	if (ret)
 		return ret;
 
-	if (!afe->regmap || afe_priv->pm_runtime_bypass_reg_ctl)
+	if (!afe->regmap)
 		goto skip_regmap;
 
 	regcache_cache_only(afe->regmap, false);
@@ -4620,30 +4619,25 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
 		goto err_pm_disable;
 
 	/* regmap init */
-	afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
-	if (IS_ERR(afe->regmap)) {
-		dev_err(dev, "could not get regmap from parent\n");
-		return PTR_ERR(afe->regmap);
-	}
-	ret = regmap_attach_dev(dev, afe->regmap, &mt8192_afe_regmap_config);
-	if (ret) {
-		dev_warn(dev, "regmap_attach_dev fail, ret %d\n", ret);
-		return ret;
+	afe->base_addr = devm_platform_ioremap_resource(pdev, 0);
+	if (IS_ERR(afe->base_addr)) {
+		dev_err(dev, "failed to get base_addr:%s\n", PTR_ERR(afe->base_addr));
+		return PTR_ERR(afe->base_addr);
 	}
 
 	/* enable clock for regcache get default value from hw */
-	afe_priv->pm_runtime_bypass_reg_ctl = true;
 	pm_runtime_get_sync(&pdev->dev);
 
-	ret = regmap_reinit_cache(afe->regmap, &mt8192_afe_regmap_config);
-	if (ret) {
-		dev_err(dev, "regmap_reinit_cache fail, ret %d\n", ret);
-		return ret;
+	afe->regmap = devm_regmap_init_mmio(&pdev->dev, afe->base_addr,
+		&mt8192_afe_regmap_config);
+	if (IS_ERR(afe->regmap)) {
+		dev_err(dev, "failed to regmap init:%s\n", PTR_ERR(afe->regmap));
+		return PTR_ERR(afe->regmap);
 	}
 
 	pm_runtime_put_sync(&pdev->dev);
-	afe_priv->pm_runtime_bypass_reg_ctl = false;
 
+	/* enable regcahe when runtime suspend */
 	regcache_cache_only(afe->regmap, true);
 	regcache_mark_dirty(afe->regmap);
 
@@ -4651,7 +4645,6 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
 	afe->memif_size = MT8192_MEMIF_NUM;
 	afe->memif = devm_kcalloc(dev, afe->memif_size, sizeof(*afe->memif),
 				  GFP_KERNEL);
-
 	if (!afe->memif)
 		return -ENOMEM;
 
@@ -4667,7 +4660,6 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
 	afe->irqs_size = MT8192_IRQ_NUM;
 	afe->irqs = devm_kcalloc(dev, afe->irqs_size, sizeof(*afe->irqs),
 				 GFP_KERNEL);
-
 	if (!afe->irqs)
 		return -ENOMEM;
 
@@ -4712,6 +4704,7 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
 	afe->irq_fs = mt8192_irq_fs;
 	afe->get_dai_fs = mt8192_get_dai_fs;
 	afe->get_memif_pbuf_size = mt8192_get_memif_pbuf_size;
+	afe->memif_32bit_supported = 1;
 
 	afe->runtime_resume = mt8192_afe_runtime_resume;
 	afe->runtime_suspend = mt8192_afe_runtime_suspend;

@@ -407,46 +407,6 @@ static void headset_volume_ramp(struct mt6359_priv *priv,
 	}
 }
 
-static const char *const mic_type_mux_map[] = {
-	"Idle",
-	"ACC",
-	"DMIC",
-	"DCC",
-	"DCC_ECM_DIFF",
-	"DCC_ECM_SINGLE",
-};
-
-static const struct soc_enum mic_type_mux_enum[] = {
-	SOC_ENUM_SINGLE_EXT(ARRAY_SIZE(mic_type_mux_map), mic_type_mux_map),
-};
-
-static int mic_type_get(struct snd_kcontrol *kcontrol,
-			struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
-	struct mt6359_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-
-	ucontrol->value.integer.value[0] =
-		priv->mux_select[kcontrol->id.device];
-	return 0;
-}
-
-static int mic_type_set(struct snd_kcontrol *kcontrol,
-			struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
-	struct mt6359_priv *priv = snd_soc_component_get_drvdata(cmpnt);
-	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
-	int index = ucontrol->value.integer.value[0];
-	unsigned int id = kcontrol->id.device;
-
-	if (ucontrol->value.enumerated.item[0] >= e->items)
-		return -EINVAL;
-
-	priv->mux_select[id] = index;
-	return 0;
-}
-
 static int mt6359_put_volsw(struct snd_kcontrol *kcontrol,
 			    struct snd_ctl_elem_value *ucontrol)
 {
@@ -2883,26 +2843,15 @@ static const struct snd_kcontrol_new mt6359_snd_controls[] = {
 			   snd_soc_get_volsw, mt6359_put_volsw, playback_tlv),
 
 	/* ul pga gain */
-	SOC_SINGLE_EXT_TLV("PGAL Volume",
+	SOC_SINGLE_EXT_TLV("PGA1 Volume",
 			   MT6359_AUDENC_ANA_CON0, RG_AUDPREAMPLGAIN_SFT, 4, 0,
 			   snd_soc_get_volsw, mt6359_put_volsw, capture_tlv),
-	SOC_SINGLE_EXT_TLV("PGAR Volume",
+	SOC_SINGLE_EXT_TLV("PGA2 Volume",
 			   MT6359_AUDENC_ANA_CON1, RG_AUDPREAMPRGAIN_SFT, 4, 0,
 			   snd_soc_get_volsw, mt6359_put_volsw, capture_tlv),
 	SOC_SINGLE_EXT_TLV("PGA3 Volume",
 			   MT6359_AUDENC_ANA_CON2, RG_AUDPREAMP3GAIN_SFT, 4, 0,
 			   snd_soc_get_volsw, mt6359_put_volsw, capture_tlv),
-
-	/* mic type mux */
-	MT_SOC_ENUM_EXT_ID("Mic_Type_Mux_0", mic_type_mux_enum[0],
-			   mic_type_get, mic_type_set,
-			   MUX_MIC_TYPE_0),
-	MT_SOC_ENUM_EXT_ID("Mic_Type_Mux_1", mic_type_mux_enum[0],
-			   mic_type_get, mic_type_set,
-			   MUX_MIC_TYPE_1),
-	MT_SOC_ENUM_EXT_ID("Mic_Type_Mux_2", mic_type_mux_enum[0],
-			   mic_type_get, mic_type_set,
-			   MUX_MIC_TYPE_2),
 };
 
 static const struct snd_soc_component_driver mt6359_soc_component_driver = {
@@ -3593,10 +3542,33 @@ static int mt6359_parse_dt(struct mt6359_priv *priv)
 		dev_warn(priv->dev, "%s() failed to read dmic-mode\n",
 			 __func__);
 		priv->dmic_one_wire_mode = 0;
-		return ret;
 	}
 
-	return ret;
+	ret = of_property_read_u32(dev->of_node, "mediatek,mic-type-0",
+				   &priv->mux_select[MUX_MIC_TYPE_0]);
+	if (ret) {
+		dev_warn(priv->dev, "%s() failed to read mic-type-0\n",
+			 __func__);
+		priv->mux_select[MUX_MIC_TYPE_0] = MIC_TYPE_MUX_IDLE;
+	}
+
+	ret = of_property_read_u32(dev->of_node, "mediatek,mic-type-1",
+				   &priv->mux_select[MUX_MIC_TYPE_1]);
+	if (ret) {
+		dev_warn(priv->dev, "%s() failed to read mic-type-1\n",
+			 __func__);
+		priv->mux_select[MUX_MIC_TYPE_1] = MIC_TYPE_MUX_IDLE;
+	}
+
+	ret = of_property_read_u32(dev->of_node, "mediatek,mic-type-2",
+				   &priv->mux_select[MUX_MIC_TYPE_2]);
+	if (ret) {
+		dev_warn(priv->dev, "%s() failed to read mic-type-2\n",
+			 __func__);
+		priv->mux_select[MUX_MIC_TYPE_2] = MIC_TYPE_MUX_IDLE;
+	}
+
+	return 0;
 }
 
 static int mt6359_platform_driver_probe(struct platform_device *pdev)

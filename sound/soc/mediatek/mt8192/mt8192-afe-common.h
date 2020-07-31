@@ -133,7 +133,6 @@ struct mt8192_afe_private {
 	struct regmap *apmixedsys;
 	struct regmap *infracfg;
 	int stf_positive_gain_db;
-	int pm_runtime_bypass_reg_ctl;
 
 	/* dai */
 	bool dai_on[MT8192_DAI_NUM];
