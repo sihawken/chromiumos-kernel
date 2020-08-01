@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a9e989a_f0ef387c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-08-01T07:12:23Z",
+      "side": 1,
+      "message": "The build failure was \n\n2020/07/31 00:31:36 DoWithRetry [0]: rpc error: code \u003d ResourceExhausted desc \u003d insufficient Gerrit quota\n\nSo it does not seems to be patch issue.\nMark CQ+2 again.",
+      "revId": "a98f1d053b438bba32b4736147ebef44723aede7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
