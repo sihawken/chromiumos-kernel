@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a144c4_c517a80f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-03T01:21:06Z",
+      "side": 1,
+      "message": "4c0a9b62b3e3 drm/dp_mst: Make drm_dp_mst_dpcd_write() consistent with drm_dp_dpcd_write()\nThis CL is here. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2333005/",
+      "revId": "070010d863ce94b732410eb55bc5ab35d7cb9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
