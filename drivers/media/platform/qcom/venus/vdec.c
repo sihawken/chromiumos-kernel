@@ -1121,7 +1121,6 @@ static int vdec_stop_capture(struct venus_inst *inst)
 		break;
 	}
 
-	INIT_LIST_HEAD(&inst->registeredbufs);
 
 	VDBGM("off: cap: end (codec_state: %u, ret: %d)\n",
 	      inst->codec_state, ret);
