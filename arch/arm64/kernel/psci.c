@@ -102,6 +102,15 @@ static int cpu_psci_cpu_kill(unsigned int cpu)
 		if (err == PSCI_0_2_AFFINITY_LEVEL_OFF) {
 			pr_info("CPU%d killed (polled %d ms)\n", cpu,
 				jiffies_to_msecs(jiffies - start));
+			/* TODO(b/159288905): remove this sleep. It's a hack,
+			 * specifically for MT8173, giving CPUs time to be fully
+			 * powered off before the subsequent PSCI call for
+			 * SYSTEM_SUSPEND is made. A real fix will be coming in
+			 * the ARM trusted firmware that waits for the cores to
+			 * power down by reading the SPM_PWR_STATUS[_2ND]
+			 * registers inside the CPU_SUSPEND handler.
+			 */
+			mdelay(1);
 			return 0;
 		}
 
