@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "298ba75b_3ca3836f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-03T15:01:13Z",
+      "side": 1,
+      "message": "NOTE to self: wrong bug.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "450f7d0d_7110fd19",
         "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
         "patchSetId": 1
