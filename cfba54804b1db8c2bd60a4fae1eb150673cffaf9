@@ -16,6 +16,24 @@
       "revId": "cfba54804b1db8c2bd60a4fae1eb150673cffaf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0268c9f7_4a249f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-03T23:46:26Z",
+      "side": 1,
+      "message": "the Qcom changes are NOPs as far as I can tell, the only doubtful change is the removal of \u0027CONFIG_DW_DMAC\u003dm\u0027 from stoneyridge.",
+      "parentUuid": "792f4adb_6fb7e010",
+      "revId": "cfba54804b1db8c2bd60a4fae1eb150673cffaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
