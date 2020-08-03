@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0814d227_48f71d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-03T01:15:08Z",
+      "side": 1,
+      "message": "db1a07956968 drm/dp_mst: Handle SST-only branch device case\nCL is here, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2333001/",
+      "revId": "3e06422eef228e2420348c102613e8b429017d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
