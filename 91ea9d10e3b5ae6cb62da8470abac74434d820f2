@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18650283_1dcbff22",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-04T22:06:15Z",
+      "side": 0,
+      "message": "This is affecting a lot more CONFIGs than it should. Can you rebase this to remove only the EXTCON_TCSS_CROS_EC config from the two config files it was added to?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
