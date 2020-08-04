@@ -251,6 +251,23 @@
       "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cdeddc4_bd3097fd",
+        "filename": "drivers/platform/x86/intel_iom.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-04T22:44:07Z",
+      "side": 1,
+      "message": "Probably will need to add a check here to ensure only 1 device can be registered (I think that\u0027s what the SCU IPC driver does too).",
+      "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
