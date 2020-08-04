@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f06dbf25_f1ba5e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-04T20:23:35Z",
+      "side": 1,
+      "message": "Please mark these as V+1 when they\u0027ve been verified and CQ+2 when you\u0027re ready to submit them to the CQ.",
+      "revId": "99b2ae3fd48580d969df430ff86b61bebc1f91b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d34f388_b4290f6d",
         "filename": "drivers/platform/x86/intel_iom.c",
         "patchSetId": 12
