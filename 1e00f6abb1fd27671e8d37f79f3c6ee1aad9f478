@@ -17,6 +17,23 @@
       "revId": "1e00f6abb1fd27671e8d37f79f3c6ee1aad9f478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1589e652_abe93681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-04T17:51:23Z",
+      "side": 1,
+      "message": "The bindings file will need to be updated too.  I mentioned this in b:162834935.  We can land in the meantime.",
+      "revId": "1e00f6abb1fd27671e8d37f79f3c6ee1aad9f478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
