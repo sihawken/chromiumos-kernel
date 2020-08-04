@@ -72,6 +72,7 @@ obj-$(CONFIG_DRM_TEGRA) += tegra/
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek/
 obj-$(CONFIG_DRM_STI) += sti/
 obj-$(CONFIG_DRM_POWERVR_ROGUE_1_10) += img-rogue/1.10/
+obj-$(CONFIG_DRM_POWERVR_ROGUE_1_13) += img-rogue/1.13/
 obj-y			+= i2c/
 obj-y			+= panel/
 obj-y			+= bridge/
