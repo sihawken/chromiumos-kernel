@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9dd4554c_fa534a4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-04T21:06:44Z",
+      "side": 1,
+      "message": "For this particular patch, I left it as none, as even the driver can not be built with this patch.\nValid set of tests are provided in dependent patches.",
+      "parentUuid": "d88ab2e3_56c76bd9",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "99b2ae3fd48580d969df430ff86b61bebc1f91b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f06dbf25_f1ba5e94",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -36,6 +60,24 @@
       "writtenOn": "2020-08-04T20:23:35Z",
       "side": 1,
       "message": "Please mark these as V+1 when they\u0027ve been verified and CQ+2 when you\u0027re ready to submit them to the CQ.",
+      "revId": "99b2ae3fd48580d969df430ff86b61bebc1f91b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5fb38ac_92ceab16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-04T21:06:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f06dbf25_f1ba5e94",
       "revId": "99b2ae3fd48580d969df430ff86b61bebc1f91b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
