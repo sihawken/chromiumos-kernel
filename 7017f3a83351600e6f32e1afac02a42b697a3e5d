@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "7f5282c7_2c9f02df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-08-05T06:24:22Z",
+      "side": 1,
+      "message": "what you are referencing explains, well I would add, when to use upstream, fromlist, fromgit and backport.\n\nnote that in this case - you aren\u0027t using any of them - you are landing it as CHROMIUM. All the rest is confusing - log at the history, I doubt you\u0027ll find even one CHROMIUM {UPSTREAM|FROMLIST|FROMGIT} as they are contradicting and will cause the naive reader confusion (as they did to me - and I\u0027m not naive)",
+      "parentUuid": "21151946_33dee7ea",
+      "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2677b21_e1030e5f",
         "filename": "drivers/platform/x86/intel_iom.c",
         "patchSetId": 13
