@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc0dccf9_89608fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-05T15:43:14Z",
+      "side": 1,
+      "message": "Looks like your conflicts come from missing this series: https://patchwork.freedesktop.org/series/74140/\n\nDoes that series apply cleanly? Do we still need the drm_fb_helper_add_one_connector() calls?",
+      "revId": "82bbca501fcd6e38c36873f9aaebdd681ec762fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
