@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "959f5f05_c85e0de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-05T06:34:58Z",
+      "side": 1,
+      "message": "Please read the section in that link under FROMLIST:\n\n```\nNOTE: If a patch is rejected on the list, and it is still suitable for inclusion in the chromium kernel, it must be labeled as “CHROMIUM: FROMLIST:”. These patches must have a link to the upstream discussion and must include the reason why we are diverging from upstream.\n```\n\n\nThat is what I\u0027m referring to. To be clear, I didn\u0027t write this up, I\u0027m just trying my best to interpret it as I sense it may apply here.\n\nThe patch was posted upstream, not accepted in that form, and the version posted here addresses the comments that the upstream maintainer had. I think all these things are documented in the commit message.\n\nI don\u0027t really care that strongly about what tag is used here since this commit is clearly going to be short-lived and reverted soon. Please go ahead with whatever tag leads to the least confusion for you, but the CL absolutely must still keep the commit message which details what patch was posted upstream, how this version differs from the one sent upstream, and the long term plans for this patch (which is covered by the TOREVERT line).",
+      "parentUuid": "7f5282c7_2c9f02df",
+      "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2677b21_e1030e5f",
         "filename": "drivers/platform/x86/intel_iom.c",
         "patchSetId": 13
