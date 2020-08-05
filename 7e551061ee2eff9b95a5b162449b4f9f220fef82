@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4626a30c_00ce3629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-05T15:17:50Z",
+      "side": 1,
+      "message": "dianders@ for conflict resolution in arch/arm/kernel/hw_breakpoint.c\n  Interference between \u0027FROMLIST: ARM: hw_breakpoint: Handle inexact watchpoint addresses\u0027\n  and \u0027ARM: 8986/1: hw_breakpoint: Don\u0027t invoke overflow handler on uaccess watchpoints\u0027\nmarcheu@ for conflict resolution in drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c:\n  Interference between \u0027UPSTREAM: drm/amd/amdgpu: Enabling Power Gating for Stoney platform\u0027\n  and \u0027drm/amdgpu: fix multiple memory leaks in acp_hw_init\u0027\n",
+      "revId": "7e551061ee2eff9b95a5b162449b4f9f220fef82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
