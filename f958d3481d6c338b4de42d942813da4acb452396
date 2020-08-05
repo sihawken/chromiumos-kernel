@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4839921c_81559d1f",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-05T14:56:53Z",
+      "side": 1,
+      "message": "The original patch added \"struct drm_device *dev \u003d mgr-\u003edev;\" here. \n\nIt looks like a mistake upstream since it\u0027s not used until later, but I would like to preserve upstream as much as possible.",
+      "revId": "f958d3481d6c338b4de42d942813da4acb452396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
