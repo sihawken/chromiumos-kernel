@@ -22,6 +22,30 @@
       "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d0e1f6d_5fbe3df3",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-05T00:09:32Z",
+      "side": 1,
+      "message": "Nope. When I tried this, it was not doing alphabetizing correctly. So had to manually do this.\nLooks like I missed this during the rebasing. Let me fix it.",
+      "parentUuid": "cc0c614b_ec0d97d8",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
