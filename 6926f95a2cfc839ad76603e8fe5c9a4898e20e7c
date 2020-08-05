@@ -17,6 +17,23 @@
       "revId": "6926f95a2cfc839ad76603e8fe5c9a4898e20e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57e60645_af89284d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-05T21:18:02Z",
+      "side": 1,
+      "message": "Matthias happy with this upstream.  We have b:162844945 to track this going upstream and us re-picking whatever lands upstream.  Let\u0027s take this while we want.\n\nNOTE: this will break things if you have just this CL without the fixup a few CLs later.  If you end up here on a bisect, grab the FIXUP and you should be good to go again.",
+      "revId": "6926f95a2cfc839ad76603e8fe5c9a4898e20e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
