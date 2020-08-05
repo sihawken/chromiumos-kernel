@@ -286,6 +286,24 @@
       "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d165a9bb_d256dab6",
+        "filename": "drivers/platform/x86/intel_iom.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-05T01:05:18Z",
+      "side": 1,
+      "message": "\u003e In my experience of the IOM driver review (internal and external), citing the methods followed in existing drivers/platform/x86 drivers hasn\u0027t been fruitful and those drivers aren\u0027t found to be good precedents.\n\nThat\u0027s your call. I\u0027m just pointing out what approach was followed on a driver which was submitted recently by Intel.\n\n\u003e Also during internal reviews, I had review comments so as not to restrict this to one device.\n\nThe current code won\u0027t allow that. The second device will overwrite the first one.",
+      "parentUuid": "b53a655e_422501fb",
+      "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
