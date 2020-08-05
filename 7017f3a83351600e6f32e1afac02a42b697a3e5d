@@ -268,6 +268,24 @@
       "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53a655e_422501fb",
+        "filename": "drivers/platform/x86/intel_iom.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-05T00:19:20Z",
+      "side": 1,
+      "message": "In my experience of the IOM driver review (internal and external), citing the methods followed in existing drivers/platform/x86 drivers hasn\u0027t been fruitful and those drivers aren\u0027t found to be good precedents. So I would really like to leave it to the upstream reviewers for additional comments.\nAlso during internal reviews, I had review comments so as not to restrict this to one device.",
+      "parentUuid": "6cdeddc4_bd3097fd",
+      "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
