@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "394d4ead_b6d1542f",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-05T16:47:44Z",
+      "side": 1,
+      "message": "Preserve \"struct drm_device *dev \u003d mgr-\u003edev;\" would cause build failed due to \"dev\" is unused.",
+      "parentUuid": "4839921c_81559d1f",
+      "revId": "f958d3481d6c338b4de42d942813da4acb452396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "165cfbda_219ea4eb",
         "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2020-08-05T15:02:03Z",
       "side": 1,
       "message": "You\u0027re leaking probe_lock here.",
+      "range": {
+        "startLine": 2228,
+        "startChar": 0,
+        "endLine": 2229,
+        "endChar": 9
+      },
+      "revId": "f958d3481d6c338b4de42d942813da4acb452396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88aa97e_8785ac0a",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-05T16:47:44Z",
+      "side": 1,
+      "message": "https://patchwork.freedesktop.org/patch/327745/ did this change. And probe_lock leading was fixed in https://patchwork.freedesktop.org/patch/336984/. I will refine http://crrev.com/c/2331892 to make sure fix this problem.",
+      "parentUuid": "165cfbda_219ea4eb",
       "range": {
         "startLine": 2228,
         "startChar": 0,
