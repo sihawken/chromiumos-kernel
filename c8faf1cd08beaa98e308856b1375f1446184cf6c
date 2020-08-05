@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c447c94_ee2f9be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-05T01:34:16Z",
+      "side": 1,
+      "message": "I will send this to the CQ tomorrow if nobody has raised objections by then.",
+      "revId": "c8faf1cd08beaa98e308856b1375f1446184cf6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
