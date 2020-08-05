@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a8d2512_0af005d9",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-05T14:44:17Z",
+      "side": 0,
+      "message": "This code was just introduced last week, I don\u0027t think you should be deleting it. Please take another look at your conflict resolution.",
+      "revId": "d32c7551932438c38fd6cda1d4005363c621e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
