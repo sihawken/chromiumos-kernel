@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d06e633a_6e2cb762",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-05T17:07:56Z",
+      "side": 1,
+      "message": "\"dev\" will be used in ccrev.com/c/2331892. Do you recommend to keep it in this patch? Then we don\u0027t have to add it back in ccrev.com/c/2331892.",
+      "parentUuid": "394d4ead_b6d1542f",
+      "revId": "f958d3481d6c338b4de42d942813da4acb452396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "165cfbda_219ea4eb",
         "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
         "patchSetId": 4
