@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "afe7fd80_a8e088cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-08-05T06:37:39Z",
+      "side": 1,
+      "message": "ah, apologies, I missed that bold note 😊.\n\nlet\u0027s leave as is.",
+      "parentUuid": "959f5f05_c85e0de0",
+      "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2677b21_e1030e5f",
         "filename": "drivers/platform/x86/intel_iom.c",
         "patchSetId": 13
