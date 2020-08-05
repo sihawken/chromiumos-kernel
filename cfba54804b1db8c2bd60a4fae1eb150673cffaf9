@@ -68,6 +68,24 @@
       "revId": "cfba54804b1db8c2bd60a4fae1eb150673cffaf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b07f3013_c7ab8c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162759
+      },
+      "writtenOn": "2020-08-05T05:24:43Z",
+      "side": 1,
+      "message": "Currently its not used. But we are trying to fix DMA in UART in b/160208269 and from current status it looks this will be needed.\nHaving said that I think it would be better to enable it from a separate CL when we have a complete solution to the issue.",
+      "parentUuid": "591dae9c_2f34e6aa",
+      "revId": "cfba54804b1db8c2bd60a4fae1eb150673cffaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
