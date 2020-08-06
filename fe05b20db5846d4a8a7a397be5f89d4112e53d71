@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81a4dadb_1b7297fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-08-06T17:17:43Z",
+      "side": 1,
+      "message": "Hi Abhishek,\n\nCan you please reset it.\n\nRegards,\nLakshmi Narayana.",
+      "revId": "fe05b20db5846d4a8a7a397be5f89d4112e53d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
