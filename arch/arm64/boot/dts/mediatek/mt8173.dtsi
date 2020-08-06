@@ -159,7 +159,7 @@
 			compatible = "arm,cortex-a53";
 			reg = <0x000>;
 			enable-method = "psci";
-			cpu-idle-states = <&CPU_SLEEP_0>;
+			cpu-idle-states = <&LITTLE_CPU_SLEEP_0>;
 			#cooling-cells = <2>;
 			dynamic-power-coefficient = <263>;
 			clocks = <&infracfg CLK_INFRA_CA53SEL>,
@@ -174,7 +174,7 @@
 			compatible = "arm,cortex-a53";
 			reg = <0x001>;
 			enable-method = "psci";
-			cpu-idle-states = <&CPU_SLEEP_0>;
+			cpu-idle-states = <&LITTLE_CPU_SLEEP_0>;
 			#cooling-cells = <2>;
 			dynamic-power-coefficient = <263>;
 			clocks = <&infracfg CLK_INFRA_CA53SEL>,
@@ -189,7 +189,7 @@
 			compatible = "arm,cortex-a72";
 			reg = <0x100>;
 			enable-method = "psci";
-			cpu-idle-states = <&CPU_SLEEP_0>;
+			cpu-idle-states = <&BIG_CPU_SLEEP_0>;
 			#cooling-cells = <2>;
 			dynamic-power-coefficient = <530>;
 			clocks = <&infracfg CLK_INFRA_CA72SEL>,
@@ -204,7 +204,7 @@
 			compatible = "arm,cortex-a72";
 			reg = <0x101>;
 			enable-method = "psci";
-			cpu-idle-states = <&CPU_SLEEP_0>;
+			cpu-idle-states = <&BIG_CPU_SLEEP_0>;
 			#cooling-cells = <2>;
 			dynamic-power-coefficient = <530>;
 			clocks = <&infracfg CLK_INFRA_CA72SEL>,
@@ -217,7 +217,16 @@
 		idle-states {
 			entry-method = "psci";
 
-			CPU_SLEEP_0: cpu-sleep-0 {
+			LITTLE_CPU_SLEEP_0: little-cpu-sleep-0 {
+				compatible = "arm,idle-state";
+				local-timer-stop;
+				entry-latency-us = <639>;
+				exit-latency-us = <680>;
+				min-residency-us = <17000>;
+				arm,psci-suspend-param = <0x0010000>;
+			};
+
+			BIG_CPU_SLEEP_0: cpu-sleep-0 {
 				compatible = "arm,idle-state";
 				local-timer-stop;
 				entry-latency-us = <639>;
