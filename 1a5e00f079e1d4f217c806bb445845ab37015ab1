@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c08fe1e2_6bf43af2",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-06T19:08:59Z",
+      "side": 0,
+      "message": "CONFIG_OF was also added by the original CL. Can we remove that from these two and normalize the configs again?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "1a5e00f079e1d4f217c806bb445845ab37015ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
