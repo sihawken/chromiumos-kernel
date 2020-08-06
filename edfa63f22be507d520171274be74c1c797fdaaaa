@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "216a12a1_ae4d4c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-08-06T11:42:11Z",
+      "side": 1,
+      "message": "irqchip: qcom-pdc: Unmask wake up irqs during suspend",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "edfa63f22be507d520171274be74c1c797fdaaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329e626a_b8a1d831",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-08-06T11:42:11Z",
+      "side": 1,
+      "message": "irq_enable/irq_disable callbacks were added in below patch\n\nhttps://lore.kernel.org/r/1573855915-9841-4-git-send-email-ilina@codeaurora.org\n\nwe can keep them as is.",
+      "revId": "edfa63f22be507d520171274be74c1c797fdaaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
