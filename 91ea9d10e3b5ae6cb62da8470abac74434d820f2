@@ -118,6 +118,30 @@
       "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dcbda39_32a749bc",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-08-06T18:13:21Z",
+      "side": 0,
+      "message": "Yup. It is clear. Thank you! Sorry about any confusion.",
+      "parentUuid": "7c224d5b_3bb310b0",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
