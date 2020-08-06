@@ -16,6 +16,23 @@
       "revId": "cb3e0b4a3eff54e288b73bf3e04684b1eb36e88d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e588b5a_dbbfd69d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2020-08-06T19:53:16Z",
+      "side": 1,
+      "message": "Refer to https://partnerissuetracker.corp.google.com/issues/140645106#comment33 for validation data.",
+      "revId": "cb3e0b4a3eff54e288b73bf3e04684b1eb36e88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
