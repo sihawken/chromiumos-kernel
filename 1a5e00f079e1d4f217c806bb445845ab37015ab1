@@ -22,6 +22,30 @@
       "revId": "1a5e00f079e1d4f217c806bb445845ab37015ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90002928_d3e092b3",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-08-06T22:27:24Z",
+      "side": 0,
+      "message": "I have removed CONFIG_OF too, looks like olddefconfig deleted it altogether?\nAlso i am trying to add below to commit message\n\ncat \u003c\u003cEND | tee -a \\\n\tchromeos/config/x86_64/chromeos-intel-pineview.flavour.config \\\n\tchromeos/config/x86_64/chromiumos-x86_64.flavour.config \\\n# CONFIG_OF is not set\n# CONFIG_EXTCON is not set\n# CONFIG_EXTCON_TCSS_CROS_EC is not set\nEND\n./chromeos/scripts/kernelconfig olddefconfig\n\n\nWhen i save and close it, lines starting with \u0027#\u0027 are getting removed/deleted, so git log shows as below\n\n\n\nCHROMIUM: chromeos/config: Disable TCSS Extcon driver\n\n    This is basically a partial revert of\n    commit cb6961d602c8 (\"CHROMIUM: chromeos/config: Enable TCSS Extcon driver\")\n    Disabling TCSS extcon driver, enables the connector class driver.\n\n    cat \u003c\u003cEND | tee -a \\\n            chromeos/config/x86_64/chromeos-intel-pineview.flavour.config \\\n            chromeos/config/x86_64/chromiumos-x86_64.flavour.config \\\n    END\n    ./chromeos/scripts/kernelconfig olddefconfig\n\n    BUG\u003db:140645106\n    TEST\u003dCONFIG_CROS_EC_TYPEC is now enabled\n         All below tests were successful\n            1. Boot with DP (using DingDong)\n            2. Boot with HooToo hub connected wi",
+      "parentUuid": "c08fe1e2_6bf43af2",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "1a5e00f079e1d4f217c806bb445845ab37015ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
