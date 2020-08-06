@@ -39,6 +39,24 @@
       "revId": "edfa63f22be507d520171274be74c1c797fdaaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd67af2_dca3e607",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-06T13:42:41Z",
+      "side": 1,
+      "message": "Why?  There\u0027s no advantage of having both and the patch is easier to reason about if we only have one case, right?",
+      "parentUuid": "329e626a_b8a1d831",
+      "revId": "edfa63f22be507d520171274be74c1c797fdaaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
