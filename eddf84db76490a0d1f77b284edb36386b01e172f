@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5a10a63b_77e25334",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-08-06T11:41:54Z",
+      "side": 1,
+      "message": "Below understanding is not quite right, we can drop this patch, (and keep irq_enable \u0026 irq_disable for both pinctrl and pdc irqchips as is). see below...\n\n\nThe reason to clear the pending IRQ during irq_enable is because the way GPIO line is connected to the GIC interrupt controller.\n\nWhen GPIO is used for e.g. as a clock source, it will keep on toggling. now if the driver want to use the GPIO for interrupt (it will stop using as clock, change the direction and then enable the interrupt),at this time since the GPIO line was previously in-use as a clock, it ended up latching the interrupt at GIC, even if it wasn\u0027t configured to use as IRQ.\n\nso the fix is to clear this erroneous latched IRQ when doing irq_enable.\n\nit needs to be done once (ideally when switching the direction to use as interrupt). i can add it to my to-do list to move it to set_direction callback or find better place but until then i don\u0027t think this change can be blocker",
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "298ba75b_3ca3836f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
