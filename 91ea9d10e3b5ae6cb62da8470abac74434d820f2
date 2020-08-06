@@ -46,6 +46,30 @@
       "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7720ac69_02ef992b",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-06T01:09:58Z",
+      "side": 0,
+      "message": "Well, it would be both pineview and chromiumos-x86_64.flavour.config\n\nLooking at the original CL more closely, it looks like that added a few things which aren\u0027t required anymore (CONFIG_OF, CONFIG_EXTCON)\n\nBut there are some which likely still need to be used e.g CONFIG_MFD_CROS_EC, since JSL and TGL both still need the Chrome EC LPC driver? That is likely what is causing CONFIG_CROS_EC (which I bet is needed) to disappar.\n\nCan you kindly do the following:\na. Check on whether CONFIG_MFD_CROS_EC is still used by the JSL/TGL platforms?\nb. Try regenerating the configs by solely deleting CONFIG_OF, CONFIG_EXTCON and CONFIG_EXTCON_TCSS_CROS_EC and then running ./chromeos/scripts/kernelconfig olddefconfig\n\nIf a.) suggests CONFIG_MFD_CROS_EC is still needed (I suspect it is), and b.) doesn\u0027t yield regressions, I\u0027d suggest:\n- make a CL out of b.\n- Note in the commit message that this is in-effect a revert of commit cb6961d602c8 (\"CHROMIUM: chromeos/config: Enable TCSS Extcon driver\"). This will help us keep track of the TOREVERT tags.\n\nWDYT?",
+      "parentUuid": "18b30ba6_12ca8d8b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
