@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "ac6b7828_931747ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-08-06T00:01:53Z",
+      "side": 1,
+      "message": "Sure Prashant.\nWill have Chiran add the details on the regressions on the bug 140645106 and add V+1 and CQ+2 as applicable.",
+      "parentUuid": "71e2ca0a_f3d82bec",
+      "revId": "7017f3a83351600e6f32e1afac02a42b697a3e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2677b21_e1030e5f",
         "filename": "drivers/platform/x86/intel_iom.c",
         "patchSetId": 13
