@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f72dcb2b_54d2f2e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-06T18:14:37Z",
+      "side": 1,
+      "message": "Can you also please add the commands you ran to generate these configs, it\u0027s generally the practice while making these sorts of changes (you can see  https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2002183 for an example).\n\nThanks!",
+      "revId": "cb3e0b4a3eff54e288b73bf3e04684b1eb36e88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
