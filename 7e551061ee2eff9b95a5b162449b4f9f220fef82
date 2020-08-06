@@ -16,6 +16,24 @@
       "revId": "7e551061ee2eff9b95a5b162449b4f9f220fef82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "886910a8_6e7d7b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-06T15:00:11Z",
+      "side": 1,
+      "message": "\u003e dianders@ for conflict resolution in arch/arm/kernel/hw_breakpoint.c\n\u003e   Interference between \u0027FROMLIST: ARM: hw_breakpoint: Handle inexact watchpoint addresses\u0027\n\u003e   and \u0027ARM: 8986/1: hw_breakpoint: Don\u0027t invoke overflow handler on uaccess watchpoints\u0027\n\nI independently cherry-picked and resolved conflicts without looking at what you did and get the same thing (with just one blank line of difference).  Nice!\n\nLooks good to me.  I could have sworn I posted my patch up to RMK\u0027s patch tracker after Will Acked it.  Yup, I did.  And Russell King said he applied, but it\u0027s nowhere to be found upstream.  😞\n\nhttps://www.arm.linux.org.uk/developer/patches/viewpatch.php?id\u003d8944/1",
+      "parentUuid": "4626a30c_00ce3629",
+      "revId": "7e551061ee2eff9b95a5b162449b4f9f220fef82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
