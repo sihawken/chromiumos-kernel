@@ -94,6 +94,30 @@
       "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c224d5b_3bb310b0",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-06T18:10:25Z",
+      "side": 0,
+      "message": "\u003e a) is needed\n\u003e b) Does what we need.\n\nOk great, please re-upload the CL with the changes then.\n\n\n\u003e we do not need the TOREVERT tag for this one as per your previous comment. I agree with that. So we do not need it. Is that correct? Kindly let me know.\n\nSorry, I\u0027m confused. What are you asking here? I mentioned we don\u0027t need the TOREVERT tag because you added it to this CL (which itself is something we need to revert) (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2324232/10//COMMIT_MSG#35)\n\nWhat I\u0027m mentioning here is to add a note in your commit message (*not* a TOREVERT tag) saying that this is effectively a revert of so-and-so commit.\nThat will help us keep track of what of the commits that *do* have a TOREVERT tag). I can see you\u0027ve done this in the new patch you\u0027ve uploaded, so I\u0027m assuming the meaning is clear.",
+      "parentUuid": "ef998703_84ea10df",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "91ea9d10e3b5ae6cb62da8470abac74434d820f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
