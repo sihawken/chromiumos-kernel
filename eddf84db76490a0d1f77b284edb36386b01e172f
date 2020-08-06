@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "42e9a9a0_50bf8798",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-06T13:53:06Z",
+      "side": 1,
+      "message": "\u003e Below understanding is not quite right, we can drop this patch, (and keep irq_enable \u0026 irq_disable for both pinctrl and pdc irqchips as is). see below...\n\u003e \n\u003e \n\u003e The reason to clear the pending IRQ during irq_enable is because the way GPIO line is connected to the GIC interrupt controller.\n\u003e \n\u003e When GPIO is used for e.g. as a clock source, it will keep on toggling. now if the driver want to use the GPIO for interrupt (it will stop using as clock, change the direction and then enable the interrupt),at this time since the GPIO line was previously in-use as a clock, it ended up latching the interrupt at GIC, even if it wasn\u0027t configured to use as IRQ.\n\u003e \n\u003e so the fix is to clear this erroneous latched IRQ when doing irq_enable.\n\nI guess I still don\u0027t fully understand and it\u0027d be handy to actually see some test code showing this.  You\u0027re saying that it was an output and the GIC was monitoring it and would get latched?  ...and then it wouldn\u0027t get cleared or something?  In your example are you configuring the interrupt as a level interrupt or an edge one?\n\n\n\u003e it needs to be done once (ideally when switching the direction to use as interrupt). \n\nI\u0027m note sure why you always say it should be done when setting direction to input.  Why, exactly?  In that case it\u0027s not an interrupt yet, is it?  What if it was an input and then toggled a bunch of times and then you enabled an interrupt on it?  Seems like you should be clearing it in the \"set_type\" function.  That\u0027s called to configure the pin as an interrupt.\n\n\n\u003e i can add it to my to-do list to move it to set_direction callback or find better place but until then i don\u0027t think this change can be blocker\n\nSure, I guess it doesn\u0027t need to block this series, but I can definitely demonstrate the problems with the code today so it\u0027d be nice to fix.",
+      "parentUuid": "5a10a63b_77e25334",
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "298ba75b_3ca3836f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
