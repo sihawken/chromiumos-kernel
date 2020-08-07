@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8b1040c1_711a20b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2020-08-07T04:36:18Z",
+      "side": 1,
+      "message": "Tested quickly on my bench, looks OK.",
+      "revId": "ead0a7d51a7a81b8497d9678f7b43ae28a5924e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8d16b47_ed812f57",
         "filename": "drivers/platform/x86/intel_iom.c",
         "patchSetId": 16
