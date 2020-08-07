@@ -195,6 +195,24 @@
       "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0aef984_9cc39dec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-08-07T10:53:11Z",
+      "side": 1,
+      "message": "clk26m is from external oscillator 26Mhz,\nand you can find this list from spi_parents[] array in drivers/clk/mediatek/clk-mt8173.c.\n\nI guess that this spi-nor IP is designed to be used with fixed clock I can\u0027t find any divisor/multiplier control from mtk datasheet, so we might need to set parent clk if we want to change its operating clock we cannot adjust fine grained frequency.",
+      "parentUuid": "42c1d5dc_9e0e334e",
+      "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
