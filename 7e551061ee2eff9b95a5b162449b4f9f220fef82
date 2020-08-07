@@ -34,6 +34,23 @@
       "revId": "7e551061ee2eff9b95a5b162449b4f9f220fef82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "933f8c51_cac6286d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-07T16:13:09Z",
+      "side": 1,
+      "message": "Moving forward. The next release is waiting, and it fixes a security bug.",
+      "revId": "7e551061ee2eff9b95a5b162449b4f9f220fef82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
