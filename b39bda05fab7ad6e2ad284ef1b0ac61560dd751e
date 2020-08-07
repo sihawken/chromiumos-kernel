@@ -123,6 +123,24 @@
       "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9737d1c0_f880803b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-08-07T10:08:06Z",
+      "side": 1,
+      "message": "From, https://b.corp.google.com/issues/161967956#comment18\nThis should be one of these 7 fixed clocks (parents of CLK_TOP_SPI_SEL)\n0:  clk26m\n1： univpll2_d8             52000000\n2： univpll3_d4             62400000\n3： syspll4_d2              78000000\n4： univpll2_d4             104000000\n5： univpll3_d2             124800000  \n6： syspll1_d4              136500000\n7： univpll1_d4             15600000",
+      "parentUuid": "54bbb1df_804eb29d",
+      "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
