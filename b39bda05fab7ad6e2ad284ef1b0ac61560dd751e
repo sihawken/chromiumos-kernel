@@ -159,6 +159,24 @@
       "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89eaf75_90e4fd87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-08-07T10:50:26Z",
+      "side": 1,
+      "message": "Yes.  CLK_TOP_SPINFI_IFR_SEL parents are:\n\n```\nstatic const char * const spinfi_ifr_parents[] __initconst \u003d {\n\t\"clk26m\",\n\t\"univpll2_d8\",\n\t\"univpll3_d4\",\n\t\"syspll4_d2\",\n\t\"univpll2_d4\",\n\t\"univpll3_d2\",\n\t\"syspll1_d4\",\n\t\"univpll1_d4\"\n};\n```",
+      "parentUuid": "42c1d5dc_9e0e334e",
+      "revId": "b39bda05fab7ad6e2ad284ef1b0ac61560dd751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
