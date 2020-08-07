@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0
+menu "Power, PMIC, Battery & Low Power"
+source "drivers/misc/mediatek/mcupm/Kconfig"
+endmenu # Power
+
