@@ -16,6 +16,23 @@
       "revId": "fe05b20db5846d4a8a7a397be5f89d4112e53d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "772a6504_05287fde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-08-07T04:46:16Z",
+      "side": 1,
+      "message": "CQ+2 again -- previous failure looks unrelated (Hatch doesn\u0027t run 5.4 kernel)",
+      "revId": "fe05b20db5846d4a8a7a397be5f89d4112e53d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
