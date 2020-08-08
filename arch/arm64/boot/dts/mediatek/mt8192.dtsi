@@ -1107,6 +1107,33 @@
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_VENC>;
 		};
 
+		vcodec_enc: vcodec@0x17020000 {
+			compatible = "mediatek,mt8192-vcodec-enc";
+			reg = <0 0x17020000 0 0x2000>;
+			iommus = <&iommu0 M4U_PORT_L7_VENC_RCPU>,
+					<&iommu0 M4U_PORT_L7_VENC_REC>,
+					<&iommu0 M4U_PORT_L7_VENC_BSDMA>,
+					<&iommu0 M4U_PORT_L7_VENC_SV_COMV>,
+					<&iommu0 M4U_PORT_L7_VENC_RD_COMV>,
+					<&iommu0 M4U_PORT_L7_VENC_CUR_LUMA>,
+					<&iommu0 M4U_PORT_L7_VENC_CUR_CHROMA>,
+					<&iommu0 M4U_PORT_L7_VENC_REF_LUMA>,
+					<&iommu0 M4U_PORT_L7_VENC_REF_CHROMA>,
+					<&iommu0 M4U_PORT_L7_VENC_SUB_R_LUMA>,
+					<&iommu0 M4U_PORT_L7_VENC_SUB_W_LUMA>;
+			mediatek,larbs = <&larb7>;
+			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH 0>;
+			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
+			mediatek,scp = <&scp>;
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_VENC>;
+			clocks = <&topckgen CLK_TOP_VENC_SEL>,
+					<&vencsys CLK_VENC_SET1_VENC>,
+					<&topckgen CLK_TOP_UNIVPLL_D5_D2>;
+			clock-names = "venc-sel", "venc-set1", "venc-top";
+			assign-clock = <&topckgen CLK_TOP_VENC_SEL>;
+			assign-clock-parent = <&topckgen CLK_TOP_UNIVPLL_D5_D2>;
+		};
+
 		iommu_vpu: m4u@19010000 {
 			compatible = "mediatek,mt8192-m4u-vpu";
 			reg = <0 0x19010000 0 0x1000>;

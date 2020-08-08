@@ -283,7 +283,7 @@ static int vidioc_try_fmt(struct v4l2_format *f,
 					MTK_VENC_MAX_W, 4,
 					&pix_fmt_mp->height,
 					MTK_VENC_MIN_H,
-					MTK_VENC_MAX_H, 5, 6);
+					MTK_VENC_MAX_H, 4, 6);
 
 		if (pix_fmt_mp->width < tmp_w &&
 			(pix_fmt_mp->width + 16) <= MTK_VENC_MAX_W)

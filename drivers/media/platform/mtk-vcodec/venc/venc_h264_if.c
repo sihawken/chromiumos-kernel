@@ -23,6 +23,15 @@ static const char h264_filler_marker[] = {0x0, 0x0, 0x0, 0x1, 0xc};
 
 #define H264_FILLER_MARKER_SIZE ARRAY_SIZE(h264_filler_marker)
 #define VENC_PIC_BITSTREAM_BYTE_CNT 0x0098
+#define VENC_CRC_BSDMA                              0x00BC
+#define VENC_CRC_CUR_LUMA                           0x00C0
+#define VENC_CRC_REF_LUMA                           0x00C4
+#define VENC_CRC_CUR_CHROMA                         0x00C8
+#define VENC_CRC_REF_CHROMA                         0x00CC
+#define VENC_CRC_RD_COMV                            0x00D0
+#define VENC_CRC_SV_COMV                            0x00D4
+#define VENC_CRC_REC_FRM                            0x00D8
+#define VENC_CRC_SLC_INFO                           0x00DC
 
 /*
  * enum venc_h264_frame_type - h264 encoder output bitstream frame type
@@ -294,13 +303,14 @@ static int h264_enc_alloc_work_buf(struct venc_h264_inst *inst)
 				handler = inst->vpu_inst.ctx->dev->fw_handler;
 				tmp_va = mtk_vcodec_fw_map_dm_addr(handler,
 								   wb[i].vpua);
+
 				memcpy(inst->work_bufs[i].va, tmp_va,
 				       wb[i].size);
 			}
 		}
 		wb[i].iova = inst->work_bufs[i].dma_addr;
 
-		mtk_vcodec_debug(inst,
+		mtk_vcodec_err(inst,
 				 "work_buf[%d] va=0x%p iova=%pad size=%zu",
 				 i, inst->work_bufs[i].va,
 				 &inst->work_bufs[i].dma_addr,
@@ -437,6 +447,16 @@ static int h264_encode_frame(struct venc_h264_inst *inst,
 {
 	int ret = 0;
 	unsigned int irq_status;
+	u32 bsdm;
+	u32 curlum;
+	u32 reflum;
+	u32 curchroma;
+	u32 refchroma;
+	u32 rdcomv;
+	u32 svcomv;
+	u32 recfrm;
+	u32 slcinfo;
+
 	struct venc_frame_info frame_info;
 
 	mtk_vcodec_debug_enter(inst);
@@ -477,9 +497,20 @@ static int h264_encode_frame(struct venc_h264_inst *inst,
 	}
 
 	*bs_size = h264_read_reg(inst, VENC_PIC_BITSTREAM_BYTE_CNT);
+	bsdm = h264_read_reg(inst, VENC_CRC_BSDMA);
+	curlum = h264_read_reg(inst, VENC_CRC_CUR_LUMA);
+	reflum = h264_read_reg(inst, VENC_CRC_REF_LUMA);
+	curchroma = h264_read_reg(inst, VENC_CRC_CUR_CHROMA);
+	refchroma = h264_read_reg(inst, VENC_CRC_REF_CHROMA);
+	rdcomv = h264_read_reg(inst, VENC_CRC_RD_COMV);
+	svcomv = h264_read_reg(inst, VENC_CRC_SV_COMV);
+	recfrm = h264_read_reg(inst, VENC_CRC_REC_FRM);
+	slcinfo = h264_read_reg(inst, VENC_CRC_SLC_INFO);
+	mtk_vcodec_err(inst, "CRC: 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x",
+		bsdm,curlum,reflum,curchroma,refchroma,rdcomv,svcomv,recfrm,slcinfo);
 
-	mtk_vcodec_debug(inst, "frm %d bs_size %d key_frm %d <-",
-			 inst->frm_cnt, *bs_size, inst->vpu_inst.is_key_frm);
+	mtk_vcodec_debug(inst, "frm %d bs_size %d key_frm %d <- %d",
+			 inst->frm_cnt, *bs_size, inst->vpu_inst.is_key_frm, irq_status);
 
 	return ret;
 }
