@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "42e79488_9c1baa07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-10T22:40:14Z",
+      "side": 1,
+      "message": "Please make sure to create an upstream tracking bug (go/trogdor:needsupstream) for this series. You may also opt to land the series as FROMGIT or UPSTREAM instead, if landing it now isn\u0027t important. ",
+      "revId": "c3be128a345f7b5af25d71d104a4054b041f5c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21f42ded_ab9f24b0",
         "filename": "drivers/media/platform/qcom/venus/hfi_parser.c",
         "patchSetId": 2
