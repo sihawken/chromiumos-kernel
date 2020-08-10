@@ -402,6 +402,8 @@ static void vfio_pci_release(void *device_data)
 {
 	struct vfio_pci_device *vdev = device_data;
 
+	PK(0, "");
+
 	mutex_lock(&driver_lock);
 
 	if (!(--vdev->refcnt)) {
@@ -418,6 +420,8 @@ static int vfio_pci_open(void *device_data)
 {
 	struct vfio_pci_device *vdev = device_data;
 	int ret = 0;
+
+	PK(0, "");
 
 	if (!try_module_get(THIS_MODULE))
 		return -ENODEV;
@@ -628,6 +632,8 @@ static long vfio_pci_ioctl(void *device_data,
 {
 	struct vfio_pci_device *vdev = device_data;
 	unsigned long minsz;
+
+	PK(0, "cmd = %u", cmd);
 
 	if (cmd == VFIO_DEVICE_GET_INFO) {
 		struct vfio_device_info info;
@@ -1106,6 +1112,7 @@ static ssize_t vfio_pci_rw(void *device_data, char __user *buf,
 static ssize_t vfio_pci_read(void *device_data, char __user *buf,
 			     size_t count, loff_t *ppos)
 {
+	PK(0, "");
 	if (!count)
 		return 0;
 
@@ -1115,6 +1122,7 @@ static ssize_t vfio_pci_read(void *device_data, char __user *buf,
 static ssize_t vfio_pci_write(void *device_data, const char __user *buf,
 			      size_t count, loff_t *ppos)
 {
+	PK(0, "");
 	if (!count)
 		return 0;
 
@@ -1129,6 +1137,7 @@ static int vfio_pci_mmap(void *device_data, struct vm_area_struct *vma)
 	u64 phys_len, req_len, pgoff, req_start;
 	int ret;
 
+	PK(0, "");
 	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
 
 	if (vma->vm_end < vma->vm_start)
@@ -1178,6 +1187,7 @@ static void vfio_pci_request(void *device_data, unsigned int count)
 {
 	struct vfio_pci_device *vdev = device_data;
 
+	PK(0, "");
 	mutex_lock(&vdev->igate);
 
 	if (vdev->req_trigger) {
@@ -1210,6 +1220,8 @@ static int vfio_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	struct vfio_pci_device *vdev;
 	struct iommu_group *group;
 	int ret;
+
+	PK(0, "");
 
 	if (pdev->hdr_type != PCI_HEADER_TYPE_NORMAL)
 		return -EINVAL;
@@ -1277,6 +1289,8 @@ static int vfio_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 static void vfio_pci_remove(struct pci_dev *pdev)
 {
 	struct vfio_pci_device *vdev;
+
+	PK(0, "");
 
 	vdev = vfio_del_group_dev(&pdev->dev);
 	if (!vdev)
@@ -1384,6 +1398,8 @@ static void vfio_pci_try_bus_reset(struct vfio_pci_device *vdev)
 	bool needs_reset = false, slot = false;
 	struct vfio_pci_device *tmp;
 
+	PK(0, "");
+
 	if (!pci_probe_reset_slot(vdev->pdev->slot))
 		slot = true;
 	else if (pci_probe_reset_bus(vdev->pdev->bus))
@@ -1430,6 +1446,7 @@ put_devs:
 
 static void __exit vfio_pci_cleanup(void)
 {
+	PK(0, "");
 	pci_unregister_driver(&vfio_pci_driver);
 	vfio_pci_uninit_perm_bits();
 }
@@ -1478,6 +1495,8 @@ static void __init vfio_pci_fill_ids(void)
 static int __init vfio_pci_init(void)
 {
 	int ret;
+
+	PK(0, "");
 
 	/* Allocate shared config space permision data used by all devices */
 	ret = vfio_pci_init_perm_bits();
