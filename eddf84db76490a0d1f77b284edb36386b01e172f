@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "85160153_35af9210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-08-10T10:19:50Z",
+      "side": 1,
+      "message": "Hi,\n\n I guess I still don\u0027t fully understand and it\u0027d be handy to \n actually see some test code showing this.  You\u0027re saying that it \n was an output and the GIC was monitoring it and would get latched?  \n ...and then it wouldn\u0027t get cleared or something? \n\n\nRight.\n\n\n In your example are you configuring the interrupt as a level interrupt or an edge one?\n\n\nEdge one.\nThis is very similar to https://patchwork.kernel.org/patch/10998653/\n\nonly difference here is since we are in hierarchy with PDC and GIC, the latched interrupt needs to be cleared at parent interrupt controller.\n\n I\u0027m note sure why you always say it should be done when setting \n direction to input.  Why, exactly?  In that case it\u0027s not an \n interrupt yet, is it? \n\n\nRight, but its still get latched as interrupt one example is in above patch commit message.\n\nThere may be devices like UART which can use the same gpio line\nfor data rx as well as a wakeup gpio when in suspend. The data that\nwas flowing on the line may latch the interrupt and when we enable\nthe interrupt before going to suspend, this would trigger the\nunexpected interrupt. This change helps clearing the interrupt\nso that these unexpected interrupts gets cleared.",
+      "parentUuid": "42e9a9a0_50bf8798",
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "298ba75b_3ca3836f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
