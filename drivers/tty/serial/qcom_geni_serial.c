@@ -344,6 +344,9 @@ static void qcom_geni_serial_abort_rx(struct uart_port *uport)
 
 #ifdef CONFIG_CONSOLE_POLL
 
+char debug_buf[8192];
+int debug_buf_cnt;
+
 static int qcom_geni_serial_get_char(struct uart_port *uport)
 {
 	struct qcom_geni_private_data *private_data = uport->private_data;
@@ -363,7 +366,7 @@ static int qcom_geni_serial_get_char(struct uart_port *uport)
 		if (!word_cnt)
 			return NO_POLL_CHAR;
 
-		if (word_cnt == 1 && (status & RX_LAST))
+		if (word_cnt == 1 && (status & RX_LAST)) {
 			/*
 			 * NOTE: If RX_LAST_BYTE_VALID is 0 it needs to be
 			 * treated as if it was BYTES_PER_FIFO_WORD.
@@ -371,6 +374,18 @@ static int qcom_geni_serial_get_char(struct uart_port *uport)
 			private_data->poll_cached_bytes_cnt =
 				(status & RX_LAST_BYTE_VALID_MSK) >>
 				RX_LAST_BYTE_VALID_SHFT;
+
+			if (private_data->poll_cached_bytes_cnt == 0) {
+				debug_buf[debug_buf_cnt] = 'D';
+				debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+				debug_buf[debug_buf_cnt] = 'O';
+				debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+				debug_buf[debug_buf_cnt] = 'U';
+				debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+				debug_buf[debug_buf_cnt] = 'G';
+				debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			}
+		}
 
 		if (private_data->poll_cached_bytes_cnt == 0)
 			private_data->poll_cached_bytes_cnt = BYTES_PER_FIFO_WORD;
@@ -383,7 +398,23 @@ static int qcom_geni_serial_get_char(struct uart_port *uport)
 	ret = private_data->poll_cached_bytes & 0xff;
 	private_data->poll_cached_bytes >>= 8;
 
+	debug_buf[debug_buf_cnt] = ret;
+	debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+
 	return ret;
+}
+
+#include <linux/kgdb.h>
+#include <linux/kdb.h>
+
+static int dump_debug_buffer(int argc, const char **argv)
+{
+	kdb_printf("debug_buf_cnt = %d\n", debug_buf_cnt);
+	print_hex_dump(KERN_INFO, "", DUMP_PREFIX_NONE, 16, 1, debug_buf, debug_buf_cnt, true);
+
+	debug_buf_cnt = 0;
+
+	return 0;
 }
 
 static void qcom_geni_serial_poll_put_char(struct uart_port *uport,
@@ -1482,6 +1513,10 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
 			goto err;
 		}
 	}
+
+	if (console)
+		kdb_register_flags("dump_debug_buffer", dump_debug_buffer, "testing", "testing", 0,
+			KDB_ENABLE_ALWAYS_SAFE);
 
 	return 0;
 err:
