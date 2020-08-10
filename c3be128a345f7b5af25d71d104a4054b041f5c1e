@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8116763_e4c6d861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2020-08-10T23:16:51Z",
+      "side": 1,
+      "message": "b/163417702",
+      "parentUuid": "42e79488_9c1baa07",
+      "revId": "c3be128a345f7b5af25d71d104a4054b041f5c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21f42ded_ab9f24b0",
         "filename": "drivers/media/platform/qcom/venus/hfi_parser.c",
         "patchSetId": 2
