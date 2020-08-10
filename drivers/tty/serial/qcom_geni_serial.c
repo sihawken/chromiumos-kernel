@@ -344,26 +344,92 @@ static void qcom_geni_serial_abort_rx(struct uart_port *uport)
 
 #ifdef CONFIG_CONSOLE_POLL
 
+char debug_buf[8192];
+int debug_buf_cnt;
+
 static int qcom_geni_serial_get_char(struct uart_port *uport)
 {
 	struct qcom_geni_private_data *private_data = uport->private_data;
 	u32 status;
 	u32 word_cnt;
 	int ret;
+	static ktime_t prev;
+	ktime_t now;
+	unsigned int us;
+
+//	writel(SW_RX_FIFO_FLUSH, uport->membase + GENI_RX_FIFO_CTRL);
 
 	if (!private_data->poll_cached_bytes_cnt) {
+		now = ktime_get();
+		us = ktime_to_us(ktime_sub(now, prev));
+		prev = now;
+
 		status = readl(uport->membase + SE_GENI_M_IRQ_STATUS);
-		writel(status, uport->membase + SE_GENI_M_IRQ_CLEAR);
+		if (status)
+			writel(status, uport->membase + SE_GENI_M_IRQ_CLEAR);
 
 		status = readl(uport->membase + SE_GENI_S_IRQ_STATUS);
-		writel(status, uport->membase + SE_GENI_S_IRQ_CLEAR);
+		if (status)
+			writel(status, uport->membase + SE_GENI_S_IRQ_CLEAR);
+
+		if (status & S_RX_FIFO_WR_ERR_EN) {
+			debug_buf[debug_buf_cnt] = 'C';
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		}
+		if (status & S_RX_FIFO_RD_ERR_EN) {
+			debug_buf[debug_buf_cnt] = 'D';
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		}
 
 		status = readl(uport->membase + SE_GENI_RX_FIFO_STATUS);
+
+		// Print async word count
+		word_cnt = (status >> 25) & 0x7;
+		if (word_cnt) {
+			debug_buf[debug_buf_cnt] = 'A';
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			debug_buf[debug_buf_cnt] = '0' + word_cnt;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		}
+
 		word_cnt = status & RX_FIFO_WC_MSK;
 		if (!word_cnt)
 			return NO_POLL_CHAR;
 
-		if (word_cnt == 1 && (status & RX_LAST))
+		if (us >= 1000000) {
+			// Over a second just put an 'S'.
+			debug_buf[debug_buf_cnt] = 'S';
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		} else if (us >= 1000) {
+			// M followed by ms (up to 999)
+			debug_buf[debug_buf_cnt] = 'M';
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			debug_buf[debug_buf_cnt] = '0' + us/100000;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			debug_buf[debug_buf_cnt] = '0' + (us/10000) % 10;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			debug_buf[debug_buf_cnt] = '0' + (us/1000) % 10;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		} else if (us >= 10) {
+			// U followed by us (up to 999)
+			// Don't print if it's been < 10 us.
+			debug_buf[debug_buf_cnt] = 'U';
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			debug_buf[debug_buf_cnt] = '0' + us/100;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			debug_buf[debug_buf_cnt] = '0' + (us/10) % 10;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+			debug_buf[debug_buf_cnt] = '0' + us%10;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		}
+
+		// Word count in FIFO (should be <= 16)
+		debug_buf[debug_buf_cnt] = '0' + word_cnt/10;
+		debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		debug_buf[debug_buf_cnt] = '0' + word_cnt%10;
+		debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+
+		if (word_cnt == 1 && (status & RX_LAST)) {
 			/*
 			 * NOTE: If RX_LAST_BYTE_VALID is 0 it needs to be
 			 * treated as if it was BYTES_PER_FIFO_WORD.
@@ -371,6 +437,14 @@ static int qcom_geni_serial_get_char(struct uart_port *uport)
 			private_data->poll_cached_bytes_cnt =
 				(status & RX_LAST_BYTE_VALID_MSK) >>
 				RX_LAST_BYTE_VALID_SHFT;
+
+			// Last byte valid (should be <= 4)
+			debug_buf[debug_buf_cnt] = '/';
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+
+			debug_buf[debug_buf_cnt] = '0' + private_data->poll_cached_bytes_cnt;
+			debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+		}
 
 		if (private_data->poll_cached_bytes_cnt == 0)
 			private_data->poll_cached_bytes_cnt = BYTES_PER_FIFO_WORD;
@@ -383,12 +457,33 @@ static int qcom_geni_serial_get_char(struct uart_port *uport)
 	ret = private_data->poll_cached_bytes & 0xff;
 	private_data->poll_cached_bytes >>= 8;
 
+	debug_buf[debug_buf_cnt] = ret;
+	debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+
 	return ret;
+}
+
+#include <linux/kgdb.h>
+#include <linux/kdb.h>
+
+static int dump_debug_buffer(int argc, const char **argv)
+{
+	kdb_printf("debug_buf_cnt = %d\n", debug_buf_cnt);
+	print_hex_dump(KERN_INFO, "", DUMP_PREFIX_NONE, 16, 1, debug_buf, debug_buf_cnt, true);
+
+	debug_buf_cnt = 0;
+
+	return 0;
 }
 
 static void qcom_geni_serial_poll_put_char(struct uart_port *uport,
 							unsigned char c)
 {
+//	debug_buf[debug_buf_cnt] = 'P';
+//	debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+//	debug_buf[debug_buf_cnt] = c;
+//	debug_buf_cnt = (debug_buf_cnt + 1) % sizeof(debug_buf);
+
 	writel(DEF_TX_WM, uport->membase + SE_GENI_TX_WATERMARK_REG);
 	qcom_geni_serial_setup_tx(uport, 1);
 	WARN_ON(!qcom_geni_serial_poll_bit(uport, SE_GENI_M_IRQ_STATUS,
@@ -1482,6 +1577,10 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
 			goto err;
 		}
 	}
+
+	if (console)
+		kdb_register_flags("dump_debug_buffer", dump_debug_buffer, "testing", "testing", 0,
+			KDB_ENABLE_ALWAYS_SAFE);
 
 	return 0;
 err:

@@ -63,6 +63,7 @@ struct geni_se {
 };
 
 /* Common SE registers */
+#define GENI_RX_FIFO_CTRL		0x14
 #define GENI_FORCE_DEFAULT_REG		0x20
 #define SE_GENI_STATUS			0x40
 #define GENI_SER_M_CLK_CFG		0x48
@@ -96,6 +97,9 @@ struct geni_se {
 #define SE_DMA_RX_FSM_RST		0xd58
 #define SE_HW_PARAM_0			0xe24
 #define SE_HW_PARAM_1			0xe28
+
+/* GENI_RX_FIFO_CTRL fields */
+#define SW_RX_FIFO_FLUSH		BIT(0)
 
 /* GENI_FORCE_DEFAULT_REG fields */
 #define FORCE_DEFAULT	BIT(0)

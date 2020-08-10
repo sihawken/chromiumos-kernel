@@ -309,18 +309,39 @@ static void exit_kgdboc(void)
 	platform_driver_unregister(&kgdboc_platform_driver);
 }
 
+#include <linux/kfifo.h>
+DEFINE_KFIFO(kgdboc_char_fifo, char, 4096);
+
+static void kgdboc_fill_fifo(void)
+{
+	while (!kfifo_is_full(&kgdboc_char_fifo)) {
+		int c = kgdb_tty_driver->ops->poll_get_char(kgdb_tty_driver,
+							    kgdb_tty_line);
+		if (c == NO_POLL_CHAR)
+			return;
+		kfifo_put(&kgdboc_char_fifo, c);
+	}
+}
+
 static int kgdboc_get_char(void)
 {
+	char c;
+
 	if (!kgdb_tty_driver)
 		return -1;
-	return kgdb_tty_driver->ops->poll_get_char(kgdb_tty_driver,
-						kgdb_tty_line);
+
+	kgdboc_fill_fifo();
+	if (!kfifo_get(&kgdboc_char_fifo, &c))
+		return NO_POLL_CHAR;
+	return c;
 }
 
 static void kgdboc_put_char(u8 chr)
 {
 	if (!kgdb_tty_driver)
 		return;
+
+	kgdboc_fill_fifo();
 	kgdb_tty_driver->ops->poll_put_char(kgdb_tty_driver,
 					kgdb_tty_line, chr);
 }
