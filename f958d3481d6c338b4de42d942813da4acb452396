@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d8966183_7f7d92be",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-11T19:55:52Z",
+      "side": 1,
+      "message": "Ok, it\u0027s fine to keep in the future patch.",
+      "parentUuid": "d06e633a_6e2cb762",
+      "revId": "f958d3481d6c338b4de42d942813da4acb452396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "165cfbda_219ea4eb",
         "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
         "patchSetId": 4
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "https://patchwork.freedesktop.org/patch/327745/ did this change. And probe_lock leading was fixed in https://patchwork.freedesktop.org/patch/336984/. I will refine http://crrev.com/c/2331892 to make sure fix this problem.",
       "parentUuid": "165cfbda_219ea4eb",
+      "range": {
+        "startLine": 2228,
+        "startChar": 0,
+        "endLine": 2229,
+        "endChar": 9
+      },
+      "revId": "f958d3481d6c338b4de42d942813da4acb452396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d43f0e_cac9bb52",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-11T19:55:52Z",
+      "side": 1,
+      "message": "No, it\u0027s better to fix that here. The upstream patch didn\u0027t introduce the leak, the early return didn\u0027t exist when this patch was upstreamed, but it exists in our kernel.\n\nSince the early return exists in our kernel already, we shouldn\u0027t introduce a regression.",
+      "parentUuid": "a88aa97e_8785ac0a",
       "range": {
         "startLine": 2228,
         "startChar": 0,
