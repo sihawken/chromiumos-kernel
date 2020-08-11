@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "437b87a2_2dcdd7d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-11T20:34:39Z",
+      "side": 1,
+      "message": "We need to upstream first.\n\nPer upstream policy, change only what you need for on-body/off-body detection.",
+      "revId": "10e420806341d24964a10cbb7b2dd9ff747540c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
