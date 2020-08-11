@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e49ddeac_9d3289b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-11T20:30:01Z",
+      "side": 1,
+      "message": "OK.  In any case let\u0027s separate this discussion out from the wakeup patches.  I filed b:163593500 to track.  Once we get the wakeup stuff worked out let\u0027s get a patch out.",
+      "parentUuid": "85160153_35af9210",
+      "revId": "eddf84db76490a0d1f77b284edb36386b01e172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "298ba75b_3ca3836f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
