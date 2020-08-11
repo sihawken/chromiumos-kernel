@@ -687,7 +687,7 @@ static int anx7625_api_dpi_config(struct anx7625_data *ctx)
 				 MIPI_DIGITAL_PLL_18, 0x1C);
 	/* set first edge */
 	ret |= anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
-				 VIDEO_CONTROL_0, 0x05);
+				 VIDEO_CONTROL_0, 0x06);
 	if (ret < 0)
 		DRM_DEV_ERROR(dev, "IO error : dpi phy set failed.\n");
 
