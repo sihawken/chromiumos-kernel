@@ -16,6 +16,23 @@
       "revId": "f50905d450c7516326728b427c27863720b37a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c72f4b8b_06e4e45f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-08-11T06:10:17Z",
+      "side": 1,
+      "message": "Hi all, discussed with Huijuan, I\u0027ll upload the patches separately, this patch will be abandoned.\n\nThanks,\nXin",
+      "revId": "f50905d450c7516326728b427c27863720b37a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
