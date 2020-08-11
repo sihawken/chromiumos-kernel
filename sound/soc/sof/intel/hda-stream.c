@@ -34,6 +34,7 @@ static int hda_setup_bdle(struct snd_sof_dev *sdev,
 	struct hdac_bus *bus = sof_to_bus(sdev);
 	struct sof_intel_dsp_bdl *bdl = *bdlp;
 
+	PK(1, "");
 	while (size > 0) {
 		dma_addr_t addr;
 		int chunk;
@@ -57,6 +58,7 @@ static int hda_setup_bdle(struct snd_sof_dev *sdev,
 				chunk = remain;
 		}
 		bdl->size = cpu_to_le32(chunk);
+
 		/* only program IOC when the whole segment is processed */
 		size -= chunk;
 		bdl->ioc = (size || !ioc) ? 0 : cpu_to_le32(0x01);
@@ -64,11 +66,15 @@ static int hda_setup_bdle(struct snd_sof_dev *sdev,
 		stream->frags++;
 		offset += chunk;
 
+		PK(0, "frags = %d, addr = 0x%lx, size = %d",
+				stream->frags, addr, chunk);
+
 		dev_vdbg(sdev->dev, "bdl, frags:%d, chunk size:0x%x;\n",
 			 stream->frags, chunk);
 	}
 
 	*bdlp = bdl;
+	PK(2, "");
 	return offset;
 }
 
@@ -84,6 +90,8 @@ int hda_dsp_stream_setup_bdl(struct snd_sof_dev *sdev,
 	struct sof_intel_dsp_bdl *bdl;
 	int i, offset, period_bytes, periods;
 	int remain, ioc;
+
+	PK(1, "");
 
 	period_bytes = stream->period_bytes;
 	dev_dbg(sdev->dev, "period_bytes:0x%x\n", period_bytes);
@@ -122,6 +130,7 @@ int hda_dsp_stream_setup_bdl(struct snd_sof_dev *sdev,
 						period_bytes, ioc);
 	}
 
+	PK(2, "");
 	return offset;
 }
 
