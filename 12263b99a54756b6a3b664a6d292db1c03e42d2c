@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e94b5f7_24e38636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2020-08-11T02:57:35Z",
+      "side": 1,
+      "message": "hi reviewers,\nsorry that the wrong file path put at patch#2, could you please review this one?\nthank you!",
+      "revId": "12263b99a54756b6a3b664a6d292db1c03e42d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
