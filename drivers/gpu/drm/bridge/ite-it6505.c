@@ -2130,37 +2130,30 @@ static void it6505_stop_link_train(struct it6505 *it6505)
 	it6505_write(it6505, REG_TRAIN_CTRL1, FORCE_RETRAIN);
 }
 
-static void it6505_link_training_work(struct work_struct *work)
+static void it6505_link_train_ok(struct it6505 *it6505)
 {
-	struct it6505 *it6505 = container_of(work, struct it6505, link_works);
+	struct device *dev = &it6505->client->dev;
+
+	it6505->link_state = LINK_OK;
+	/* disalbe mute enable avi info frame */
+	it6505_set_bits(it6505, REG_DATA_MUTE_CTRL, EN_VID_MUTE, 0x00);
+	it6505_set_bits(it6505, REG_INFOFRAME_CTRL,
+			EN_VID_CTRL_PKT, EN_VID_CTRL_PKT);
+
+	if (it6505_audio_input(it6505)) {
+		DRM_DEV_DEBUG_DRIVER(dev, "Enable audio!");
+		it6505_enable_audio(it6505);
+	}
+
+	if (it6505->hdcp_desired)
+		it6505_start_hdcp(it6505);
+}
+
+static void it6505_step_train(struct it6505 *it6505)
+{
 	struct device *dev = &it6505->client->dev;
 	int ret, i, step_retry = 3;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "it6505->sink_count: %d",
-			     it6505->sink_count);
-
-	if (!it6505_get_sink_hpd_status(it6505))
-		return;
-
-	it6505_link_training_setup(it6505);
-	it6505_reset_hdcp(it6505);
-	it6505_aux_reset(it6505);
-
-	if (it6505->auto_train_retry < 1)
-		goto step_train;
-
-	ret = it6505_link_start_auto_train(it6505);
-	DRM_DEV_DEBUG_DRIVER(dev, "auto train %s, auto_train_retry: %d",
-			     ret ? "pass" : "failed", it6505->auto_train_retry);
-	it6505->auto_train_retry--;
-
-	if (ret)
-		goto link_train_ok;
-
-	it6505_dump(it6505);
-	return;
-
-step_train:
 	DRM_DEV_DEBUG_DRIVER(dev, "Start step train");
 
 	if (it6505->sink_count == 0) {
@@ -2185,30 +2178,49 @@ step_train:
 		ret = it6505_link_start_step_train(it6505);
 		DRM_DEV_DEBUG_DRIVER(dev, "step train %s, retry:%d times",
 				     ret ? "pass" : "failed", i + 1);
-		if (ret)
-			goto link_train_ok;
+		if (ret) {
+			it6505_link_train_ok(it6505);
+			return;
+		}
 	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "training fail");
 	it6505->link_state = LINK_IDLE;
 	it6505_video_reset(it6505);
+}
 
-	return;
+static void it6505_link_training_work(struct work_struct *work)
+{
+	struct it6505 *it6505 = container_of(work, struct it6505, link_works);
+	struct device *dev = &it6505->client->dev;
+	int ret;
 
-link_train_ok:
-	it6505->link_state = LINK_OK;
-	/* disalbe mute enable avi info frame */
-	it6505_set_bits(it6505, REG_DATA_MUTE_CTRL, EN_VID_MUTE, 0x00);
-	it6505_set_bits(it6505, REG_INFOFRAME_CTRL,
-			EN_VID_CTRL_PKT, EN_VID_CTRL_PKT);
+	DRM_DEV_DEBUG_DRIVER(dev, "it6505->sink_count: %d",
+			     it6505->sink_count);
 
-	if (it6505_audio_input(it6505)) {
-		DRM_DEV_DEBUG_DRIVER(dev, "Enable audio!");
-		it6505_enable_audio(it6505);
+	if (!it6505_get_sink_hpd_status(it6505))
+		return;
+
+	it6505_link_training_setup(it6505);
+	it6505_reset_hdcp(it6505);
+	it6505_aux_reset(it6505);
+
+	if (it6505->auto_train_retry < 1) {
+		it6505_step_train(it6505);
+		return;
 	}
 
-	if (it6505->hdcp_desired)
-		it6505_start_hdcp(it6505);
+	ret = it6505_link_start_auto_train(it6505);
+	DRM_DEV_DEBUG_DRIVER(dev, "auto train %s, auto_train_retry: %d",
+			     ret ? "pass" : "failed", it6505->auto_train_retry);
+	it6505->auto_train_retry--;
+
+	if (ret) {
+		it6505_link_train_ok(it6505);
+		return;
+	}
+
+	it6505_dump(it6505);
 }
 
 static void it6505_plugged_status_to_codec(struct it6505 *it6505)
