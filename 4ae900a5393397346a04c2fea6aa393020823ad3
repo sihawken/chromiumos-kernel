@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db2c3874_3bee01af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-11T21:07:55Z",
+      "side": 1,
+      "message": "One of the conflicts is due to missing 74f1d78965ee16a2617d245fd1f7e40964c0d562, could we backport this to ensure plane size maxes are being checked?",
+      "revId": "4ae900a5393397346a04c2fea6aa393020823ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
