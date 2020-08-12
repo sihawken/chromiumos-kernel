@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ddec698_6f023288",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-12T07:30:33Z",
+      "side": 1,
+      "message": "I\u0027d think this would have come in via a stable merge but I guess nothing goes to stable nowadays except for patches picked by the robot?",
+      "revId": "1842f805a906fe8e918f05d9050b9b2efcf279f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
