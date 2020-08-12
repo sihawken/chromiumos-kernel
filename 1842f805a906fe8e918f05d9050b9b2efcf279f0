@@ -33,6 +33,23 @@
       "revId": "1842f805a906fe8e918f05d9050b9b2efcf279f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60ba1fae_99c2631a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-12T13:52:52Z",
+      "side": 1,
+      "message": "Also responded upstream suggesting that this go to stable.\n\nhttps://lore.kernel.org/r/CAD\u003dFV\u003dWsD7w9oqbUUKJwWSRsfZ9qTLy9KyNp8i+BShi7S-R92w@mail.gmail.com",
+      "revId": "1842f805a906fe8e918f05d9050b9b2efcf279f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
