@@ -141,6 +141,30 @@
       "revId": "f958d3481d6c338b4de42d942813da4acb452396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "008aa769_a4f70c6e",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-12T03:25:12Z",
+      "side": 1,
+      "message": "Got your point. I will fix it later.",
+      "parentUuid": "d8d43f0e_cac9bb52",
+      "range": {
+        "startLine": 2228,
+        "startChar": 0,
+        "endLine": 2229,
+        "endChar": 9
+      },
+      "revId": "f958d3481d6c338b4de42d942813da4acb452396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
