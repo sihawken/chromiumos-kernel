@@ -592,6 +592,8 @@ void mesh_plink_broken(struct sta_info *sta)
 	int ret;
 	int paths_deactivated = 0, signal_avg;
 
+	sdata_info(sta->sdata, "gdebug: MESH MPL the link to is broken and");
+
 	ret = rhashtable_walk_init(&tbl->rhead, &iter, GFP_ATOMIC);
 	if (ret)
 		return;
@@ -619,13 +621,14 @@ void mesh_plink_broken(struct sta_info *sta)
 			++paths_deactivated;
 		}
 	}
+        sdata_info(sta->sdata, "gdebug: MESH MPL the link to is broken and");
 out:
 	rhashtable_walk_stop(&iter);
 	rhashtable_walk_exit(&iter);
 
 	if (paths_deactivated > 0) {
 		signal_avg = -ewma_signal_read(&sta->rx_stats_avg.signal);
-		sdata_info(sta->sdata, " MESH MPL the link to %pM is broken and %d path deactivated signal %d dbm signal_avg %d dbm medium busy %u\n",
+		sdata_info(sta->sdata, "gdebug: MESH MPL the link to %pM is broken and %d path deactivated signal %d dbm signal_avg %d dbm medium busy %u\n",
 			   sta->addr, paths_deactivated,
 			   sta->rx_stats.last_signal,
 			   signal_avg, sta->local->hw.medium_busy);

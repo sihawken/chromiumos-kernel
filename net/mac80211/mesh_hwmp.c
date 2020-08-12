@@ -16,7 +16,7 @@
 #define TEST_FRAME_LEN	8192
 #define MAX_METRIC	0xffffffff
 #define ARITH_SHIFT	8
-#define LINK_FAIL_THRESH 95
+#define LINK_FAIL_THRESH 60
 
 #define MAX_PREQ_QUEUE_LEN	64
 
@@ -303,10 +303,14 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 	struct ieee80211_tx_info *txinfo = st->info;
 	int failed;
 	struct rate_info rinfo;
+	unsigned long fail_avg;
 
 	failed = !(txinfo->flags & IEEE80211_TX_STAT_ACK);
 
+        sdata_info(sta->sdata, " gdebug: current fail_cnt : %u", sta->mesh->fail_cnt);
+
 	if (failed) {
+		sdata_info(sta->sdata, " gdebug: incrementing fail_cnt ");
 		sta->mesh->fail_cnt++;
 	} else if (sta->mesh->fail_cnt) {
 		if (sta->mesh->fail_cnt >= MAX_TX_FAIL_CNT)
@@ -321,9 +325,12 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 	 * feed failure as 100 and success as 0
 	 */
 	ewma_mesh_fail_avg_add(&sta->mesh->fail_avg, failed * 100);
-	if (ewma_mesh_fail_avg_read(&sta->mesh->fail_avg) >
-			LINK_FAIL_THRESH)
+	fail_avg = ewma_mesh_fail_avg_read(&sta->mesh->fail_avg);
+	sdata_info(sta->sdata, " gdebug: in fail_avg = %lu", fail_avg);
+	if (fail_avg > LINK_FAIL_THRESH) {
+		sdata_info(sta->sdata, " gdebug: calling mesh_plink_broken()");
 		mesh_plink_broken(sta);
+      }
 
 	sta_set_rate_info_tx(sta, &sta->tx_stats.last_rate, &rinfo);
 	ewma_mesh_tx_rate_avg_add(&sta->mesh->tx_rate_avg,
@@ -549,7 +556,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 				signal_avg =
 				-ewma_signal_read(&sta->rx_stats_avg.signal);
 				sdata_info(sdata,
-					   "MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium_busy %u\n",
+					   "gdebug: MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium_busy %u\n",
 					   mpath->dst, sta->addr, mpath->metric,
 					   new_metric, action,
 					   sta->rx_stats.last_signal,
@@ -613,7 +620,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 				signal_avg =
 				-ewma_signal_read(&sta->rx_stats_avg.signal);
 				sdata_info(sdata,
-					   "MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium busy %u\n",
+					   "gdebug: MESH MPLMU DIRECT dst %pM next hop %pM metric from %d to %d ft 0x%x signal %d dbm signal_avg %d dbm medium busy %u\n",
 					   mpath->dst, sta->addr, mpath->metric,
 					   last_hop_metric, action,
 					   sta->rx_stats.last_signal,
