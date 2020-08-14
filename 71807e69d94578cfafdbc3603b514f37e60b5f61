@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7d4780d_5010c9b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2020-08-14T16:51:39Z",
+      "side": 1,
+      "message": "fyi, this series is to prepare for picking https://patchwork.freedesktop.org/series/79679/",
+      "revId": "71807e69d94578cfafdbc3603b514f37e60b5f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
