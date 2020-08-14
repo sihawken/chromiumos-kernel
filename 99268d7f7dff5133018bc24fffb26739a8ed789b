@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a8cd7c49_d962c27d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-14T17:31:45Z",
+      "side": 1,
+      "message": "Do a circular dependency on the change that moves it too so both will be submitted together.  Here, you need to add:\n\n  Cq-Depend: chrome-internal:3215666",
+      "revId": "99268d7f7dff5133018bc24fffb26739a8ed789b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "652d1bed_d6ac9dcd",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 2
