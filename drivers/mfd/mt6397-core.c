@@ -106,6 +106,11 @@ static const struct mfd_cell mt6359_devs[] = {
 		.name = "mt6359-regulator",
 		.of_compatible = "mediatek,mt6359-regulator",
 	}, {
+		.name = "mt6359-rtc",
+		.num_resources = ARRAY_SIZE(mt6358_rtc_resources),
+		.resources = mt6358_rtc_resources,
+		.of_compatible = "mediatek,mt6358-rtc",
+	}, {
 		.name = "mt6359-sound",
 		.of_compatible = "mediatek,mt6359-sound",
 	},
