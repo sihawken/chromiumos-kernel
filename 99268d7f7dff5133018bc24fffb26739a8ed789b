@@ -81,6 +81,30 @@
       "revId": "99268d7f7dff5133018bc24fffb26739a8ed789b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7e2110c_87c72789",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-14T22:47:44Z",
+      "side": 1,
+      "message": "These modem firmware files will only be for sc7180-trogdor.  I _think_ the venus firmware is generic across all boards but I could be wrong.",
+      "parentUuid": "968a7c1e_3a694080",
+      "range": {
+        "startLine": 849,
+        "startChar": 18,
+        "endLine": 849,
+        "endChar": 51
+      },
+      "revId": "99268d7f7dff5133018bc24fffb26739a8ed789b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
