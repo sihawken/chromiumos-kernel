@@ -1281,6 +1281,7 @@ static int rtw8822c_mac_init(struct rtw_dev *rtwdev)
 	u16 value16;
 	u32 value32;
 	u16 pre_txcnt;
+	u32 hci_mode;
 
 	/* txq control */
 	value8 = rtw_read8(rtwdev, REG_FWHW_TXQ_CTRL);
@@ -1398,6 +1399,11 @@ static int rtw8822c_mac_init(struct rtw_dev *rtwdev)
 
 	/* Interrupt migration configuration */
 	rtw_write32(rtwdev, REG_INT_MIG, WLAN_MAC_INT_MIG_CFG);
+
+	/* remove GPIO13 internal weakly pull-low, to floating mode */
+	hci_mode = rtw_read32_mask(rtwdev, REG_SYS_STATUS1, BIT_HCI_SEL_V4);
+	if (hci_mode == HCI_MODE_PCIE_UART)
+		rtw_write32_clr(rtwdev, REG_PAD_CTRL1, BIT_HOST_WAKE_PAD_PULL_EN);
 
 	return 0;
 }
