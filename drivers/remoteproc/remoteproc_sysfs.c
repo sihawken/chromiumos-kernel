@@ -94,6 +94,7 @@ static ssize_t state_store(struct device *dev,
 	int ret = 0;
 
 	if (sysfs_streq(buf, "start")) {
+	dev_info(dev, "received rproc start signal\n");
 		if (rproc->state == RPROC_RUNNING)
 			return -EBUSY;
 

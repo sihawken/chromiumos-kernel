@@ -1978,6 +1978,7 @@ int rproc_add(struct rproc *rproc)
 
 	/* if rproc is marked always-on, request it to boot */
 	if (rproc->auto_boot) {
+	dev_info(dev, "%s inside auto boot\n", rproc->name);
 		ret = rproc_trigger_auto_boot(rproc);
 		if (ret < 0)
 			return ret;
