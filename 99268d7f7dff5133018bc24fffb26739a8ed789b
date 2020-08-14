@@ -129,6 +129,30 @@
       "revId": "99268d7f7dff5133018bc24fffb26739a8ed789b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89b36fd_f6f1b20b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-14T23:06:06Z",
+      "side": 1,
+      "message": "OK.  In any case, since we might have other board-specific firmware and that firmware will be shared between the LTE and non-LTE, then I guess the right answer is:\n\n    qcom/sc7180-trogdor/modem-nolte/...\n    qcom/sc7180-trogdor/modem/...\n    qcom/sc7180-trogdor/other-firmware\n    ...\n\nSujit: I know I was the one that suggested the current names, but hopefully it\u0027s OK to change to the above instead?",
+      "parentUuid": "a858d427_ef8714f9",
+      "range": {
+        "startLine": 849,
+        "startChar": 18,
+        "endLine": 849,
+        "endChar": 51
+      },
+      "revId": "99268d7f7dff5133018bc24fffb26739a8ed789b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
