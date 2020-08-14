@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "627e2cf2_0b917afc",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2020-08-14T05:36:39Z",
+      "side": 1,
+      "message": "Is this really necessary?  The virtio-fs device won\u0027t try to open the root directory until the init() method is called and I thought that doesn\u0027t happen until the fs is actually mounted inside the vm. So it should be fine for the driver to be loaded at boot time.",
+      "revId": "3a05afe928b114e65b73f26112409d98e450c1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
