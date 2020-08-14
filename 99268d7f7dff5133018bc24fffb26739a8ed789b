@@ -105,6 +105,30 @@
       "revId": "99268d7f7dff5133018bc24fffb26739a8ed789b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a858d427_ef8714f9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1003276
+      },
+      "writtenOn": "2020-08-14T22:54:21Z",
+      "side": 1,
+      "message": "I would double check with Bjorn, but my understanding is that while the venus firmware itself is generic, the signing is not.  Similar to the gpu \"zap\" shader, on platforms which use it.",
+      "parentUuid": "a7e2110c_87c72789",
+      "range": {
+        "startLine": 849,
+        "startChar": 18,
+        "endLine": 849,
+        "endChar": 51
+      },
+      "revId": "99268d7f7dff5133018bc24fffb26739a8ed789b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
