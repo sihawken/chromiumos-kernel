@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "871f092b_9f63adae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-14T14:31:15Z",
+      "side": 1,
+      "message": "This may not be the final version; upstream is bike shedding about it (new variable or not; \"port-\u003eirqflags \u0026 IRQF_SHARED\" vs. \"up-\u003eport.irqflags \u0026 IRQF_SHARED\"). I\u0027ll wait with applying until that is sorted out, to avoid later merge conflicts.\n\n",
+      "revId": "07de74978d1659f3187174dff423d8ba2edcd5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
