@@ -68,6 +68,23 @@
       "revId": "18a9e4a6ff5cbfa07dfe49e9247386aba9d21826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ea6686_9d55b9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2020-08-14T00:27:17Z",
+      "side": 1,
+      "message": "Hi Joel,\nI am cherry-picking your patch to ChromeOS kernel 5.4 for ARC.\nWho would be an appropriate reviewer for this?",
+      "revId": "18a9e4a6ff5cbfa07dfe49e9247386aba9d21826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
