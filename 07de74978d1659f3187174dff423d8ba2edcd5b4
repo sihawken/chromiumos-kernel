@@ -16,6 +16,23 @@
       "revId": "07de74978d1659f3187174dff423d8ba2edcd5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b353b203_17afbc15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-17T02:08:10Z",
+      "side": 1,
+      "message": "Hi,\n\nI think there will be v2 of this patch. Nothing serious just nits and styles cleanups.",
+      "revId": "07de74978d1659f3187174dff423d8ba2edcd5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
