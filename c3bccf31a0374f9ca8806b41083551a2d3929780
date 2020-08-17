@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3c6f1b6_38495496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-08-17T21:51:32Z",
+      "side": 1,
+      "message": "There used to sx9310_inc_chan_users() - copied from sx9500. The idea was to protect the regmap from invalid access I presume. ",
+      "revId": "c3bccf31a0374f9ca8806b41083551a2d3929780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
