@@ -16,6 +16,24 @@
       "revId": "c3bccf31a0374f9ca8806b41083551a2d3929780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3ac2052_7235b9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2020-08-17T22:05:10Z",
+      "side": 1,
+      "message": "In this driver that is done via the chan_read and cahn_event bitmaps",
+      "parentUuid": "e3c6f1b6_38495496",
+      "revId": "c3bccf31a0374f9ca8806b41083551a2d3929780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
