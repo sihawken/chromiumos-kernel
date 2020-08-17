@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20257673_85597217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-17T22:41:03Z",
+      "side": 1,
+      "message": "* Part of a 2 patch series upstream.\n* We have both patches.\n* Super easy to review and looks fine.  Just a cleanup.\n\nShould be moved to UPSTREAM but otherwise fine.\n",
+      "revId": "12f1a11370a266621da9faa3bc6b3f70ea77e7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
