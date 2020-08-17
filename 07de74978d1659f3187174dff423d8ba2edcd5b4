@@ -33,6 +33,23 @@
       "revId": "07de74978d1659f3187174dff423d8ba2edcd5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b05f510_9aa905b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-17T02:29:08Z",
+      "side": 1,
+      "message": "v2\n\nhttps://lore.kernel.org/lkml/20200817022646.1484638-1-sergey.senozhatsky@gmail.com/T/#u",
+      "revId": "07de74978d1659f3187174dff423d8ba2edcd5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
