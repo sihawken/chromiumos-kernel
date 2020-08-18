@@ -357,11 +357,9 @@ static int venus_remove(struct platform_device *pdev)
 static void venus_core_shutdown(struct platform_device *pdev)
 {
 	struct venus_core *core = platform_get_drvdata(pdev);
-	int ret;
 
-	ret = venus_remove(pdev);
-	if (ret)
-		dev_warn(core->dev, "shutdown failed %d\n", ret);
+	venus_shutdown(core);
+	venus_firmware_deinit(core);
 }
 
 static __maybe_unused int venus_runtime_suspend(struct device *dev)
