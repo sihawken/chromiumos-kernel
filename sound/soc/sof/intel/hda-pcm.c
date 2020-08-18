@@ -167,6 +167,16 @@ snd_pcm_uframes_t hda_dsp_pcm_pointer(struct snd_sof_dev *sdev,
 	 * earlier than the data written to DDR.
 	 */
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+		/*
+		 * ChromeOS alsa_conformance_test uses linear regression to define
+		 * the relationship between time elapsed and frame played. The measured
+		 * slope and variance are two criteria used to determine pass/fail
+		 * of the sample rate tests, RATE_CRITERIA_DIFF_PCT and
+		 * RATE_ERR_CRITERIA are defaulted to 0.01 and 10, respectively.
+		 * Without the 20us wait, frequent random failures
+		 * are observed for either rate or mean squared residuals.
+		 */
+		usleep_range(20, 21);
 		pos = snd_sof_dsp_read(sdev, HDA_DSP_HDA_BAR,
 				       AZX_REG_VS_SDXDPIB_XBASE +
 				       (AZX_REG_VS_SDXDPIB_XINTERVAL *
