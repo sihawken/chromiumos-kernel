@@ -16,6 +16,24 @@
       "revId": "3a05afe928b114e65b73f26112409d98e450c1d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809e4b3d_34f0bd19",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1303273
+      },
+      "writtenOn": "2020-08-18T00:25:15Z",
+      "side": 1,
+      "message": "I checked again and you are right, init() isn\u0027t called until the fs is mounted. I think I had mistaken init() being called during the /oem/etc mount (which happens in early boot). We can keep loading virtio-fs at boot.\nWe may need to keep this for virtio-video, though. virtio-video blocks for up to 5 seconds when it cannot properly connect to the host service (which is not available before login). This would slow down mini-ARCVM boot unnecessarily.",
+      "parentUuid": "627e2cf2_0b917afc",
+      "revId": "3a05afe928b114e65b73f26112409d98e450c1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
