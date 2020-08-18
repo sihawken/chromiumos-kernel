@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ee3b98a_cf43fc0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T21:03:00Z",
+      "side": 1,
+      "message": "Not reviewing in detail, but in general moving up to the newer bindings seems sane.  Rob reviewed v4 and had very little feedback (and this is v5) so presumably these are in pretty good shape.",
+      "revId": "8cc3f23a09fc9bcc0e3e9cfb5d5d0933d72f6c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
