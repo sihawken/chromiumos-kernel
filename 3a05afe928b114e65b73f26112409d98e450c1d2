@@ -34,6 +34,24 @@
       "revId": "3a05afe928b114e65b73f26112409d98e450c1d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e15d20_3284eb7b",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1303273
+      },
+      "writtenOn": "2020-08-19T23:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "809e4b3d_34f0bd19",
+      "revId": "3a05afe928b114e65b73f26112409d98e450c1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
