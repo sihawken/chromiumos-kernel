@@ -16,6 +16,97 @@
       "revId": "8601e1899f9f83686b602da0864ba81f82852195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0191d3aa_0be234e3",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T23:49:00Z",
+      "side": 1,
+      "message": "This will call the driver callback, but how can the callback work correctly if the probe hasn\u0027t run yet?",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149a6df5_0584d4fd",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T23:49:00Z",
+      "side": 1,
+      "message": "pm_runtime_get_sync() can return 1 if the device was already powwred on. The correct check is for \u003e\u003d 0.",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674cabc1_3a44f236",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T23:49:00Z",
+      "side": 1,
+      "message": "If probe fails here, drvdata and adev-\u003eadrv too, but PM runtime is still enabled...",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7c2d0e_4361c042",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T23:49:00Z",
+      "side": 1,
+      "message": "Why do we need this custom bus? Couldn\u0027t we just use platform_devices and expose the power control as pm_domains?",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f642bb_1bc447cd",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-19T23:49:00Z",
+      "side": 1,
+      "message": "Is it necessary to implement theae callbacks at all? I can see that both amba and platform buses don\u0027t implement them. I assume the generic probe implementation is used then and it should correctly handle pm ops.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
