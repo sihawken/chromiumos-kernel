@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "355b08f1_04939053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T17:07:52Z",
+      "side": 1,
+      "message": "A bit of a rubber stamp.  I saw an email from Will saying that this series looks to be in fairly close shape and so it seems like we can land while the last few kinks are worked out.  b/165610449 to track finishing landing these upstream.",
+      "revId": "2dfc946982e7be1eab9eb0dee08936efdd7376d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
