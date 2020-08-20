@@ -50,6 +50,23 @@
       "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb8b4e88_69d19d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299948
+      },
+      "writtenOn": "2020-08-20T05:59:29Z",
+      "side": 1,
+      "message": "virtio-video needs Chrome\u0027s libvda D-Bus service to query capabilities, which happens here:\nhttps://source.chromium.org/chromium/chromium/src/+/master:chrome/browser/chromeos/chrome_browser_main_chromeos.cc;drc\u003db220e4412a626ae3b30d466c906f0cd3de579cf1;l\u003d358\n\nCould moving this D-Bus service startup to an earlier time be a possible fix?",
+      "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
