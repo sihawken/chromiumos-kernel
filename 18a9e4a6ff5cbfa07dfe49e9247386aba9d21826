@@ -85,6 +85,23 @@
       "revId": "18a9e4a6ff5cbfa07dfe49e9247386aba9d21826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8051b03_37267376",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2020-08-20T07:32:45Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e Yes, happy to review.\n\u003e \n\u003e On Thu, Aug 13, 2020 at 8:27 PM Satoshi Niwa (Gerrit)\n\u003e \u003cnoreply-gerritcodereview-FhK-5lAw8h5wnkFq4pdGrw\u003d\u003d@chromium.org\u003e\n\u003e wrote:\n\nThanks!\n\n",
+      "revId": "18a9e4a6ff5cbfa07dfe49e9247386aba9d21826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
