@@ -67,6 +67,23 @@
       "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe986549_02268c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-08-20T11:28:52Z",
+      "side": 1,
+      "message": "It seems that delaying the video initialization is a better solution. Let me remove my +1 for now.",
+      "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
