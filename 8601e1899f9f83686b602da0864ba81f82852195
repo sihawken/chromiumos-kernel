@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "01470809_e5c0c95d",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-08-20T06:29:16Z",
+      "side": 1,
+      "message": "The device is registered at ipu_pci_probe()--\u003eipu_isys/psys_init()--\u003eipu_bus_add_device(), the match and probe here triggered by isys and psys driver register. \nThe runtime will call dev-\u003ebus-\u003epm callbacks before driver pm ops is not ready.",
+      "parentUuid": "0191d3aa_0be234e3",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "149a6df5_0584d4fd",
         "filename": "drivers/media/pci/intel/ipu-bus.c",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2020-08-19T23:49:00Z",
       "side": 1,
       "message": "pm_runtime_get_sync() can return 1 if the device was already powwred on. The correct check is for \u003e\u003d 0.",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0a12fa_bb1653e7",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-08-20T06:29:16Z",
+      "side": 1,
+      "message": "ACK. It was fixed before. I did not add this change here.",
+      "parentUuid": "149a6df5_0584d4fd",
       "revId": "8601e1899f9f83686b602da0864ba81f82852195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "d87eeebd_c0012299",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-08-20T06:29:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "674cabc1_3a44f236",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc7c2d0e_4361c042",
         "filename": "drivers/media/pci/intel/ipu-bus.c",
         "patchSetId": 1
@@ -81,6 +135,24 @@
       "writtenOn": "2020-08-19T23:49:00Z",
       "side": 1,
       "message": "Why do we need this custom bus? Couldn\u0027t we just use platform_devices and expose the power control as pm_domains?",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae6d4974_57b9cd87",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-08-20T06:29:16Z",
+      "side": 1,
+      "message": "The basic reason for this virtual bus here is there are some hardware power limitations. The power for isys and psys can not operate separately sometimes.",
+      "parentUuid": "bc7c2d0e_4361c042",
       "revId": "8601e1899f9f83686b602da0864ba81f82852195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
