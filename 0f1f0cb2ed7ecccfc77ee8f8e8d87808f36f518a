@@ -16,6 +16,23 @@
       "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e394106_b7ab23c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-08-20T01:38:37Z",
+      "side": 1,
+      "message": "lgtm, but let me defer to Alex ",
+      "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
