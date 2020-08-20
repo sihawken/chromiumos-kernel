@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b6a0abc6_8e9d581a",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-20T13:19:40Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not sure I understand. I assume the ipu_bus_driver struct includes a .pm_ops field. The code above will assign adev-\u003eadrv to adrv and then call pm_runtime_get_sync(). This may end up calling adrv-\u003epm_ops.runtime_resume(), which is unexpected before adrv-\u003eprobe() is called.",
+      "parentUuid": "01470809_e5c0c95d",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "149a6df5_0584d4fd",
         "filename": "drivers/media/pci/intel/ipu-bus.c",
         "patchSetId": 1
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "The basic reason for this virtual bus here is there are some hardware power limitations. The power for isys and psys can not operate separately sometimes.",
       "parentUuid": "bc7c2d0e_4361c042",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d43ae6_7a64aaa8",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-20T13:19:40Z",
+      "side": 1,
+      "message": "It sounds like something that could be handled by having two platform devices in a shared PM domain.",
+      "parentUuid": "ae6d4974_57b9cd87",
       "revId": "8601e1899f9f83686b602da0864ba81f82852195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
