@@ -33,6 +33,23 @@
       "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27bc6429_450b655c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-08-20T02:58:06Z",
+      "side": 1,
+      "message": "Am I understanding correctly that virtio-video needs to be loaded after login because it cannot possibly connect to the Chrome instance providing the service until that happens?\n\nIn this case, and assuming that we have several users on the device, how does the system know which instance of ARCVM to start on the login screen?\n\nIs virtio-video the only module requiring this? If that\u0027s the case, I wonder whether we could not avoid this by performing some kind of late-initialization that would not require interacting with libvda/Chrome until the device is actually opened and used. Maybe the virtio-video device could also only present the device to the guest kernel after login has occurred, deferring the call to probe() to that time while letting us have that module built-in.",
+      "revId": "0f1f0cb2ed7ecccfc77ee8f8e8d87808f36f518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
