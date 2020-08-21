@@ -511,7 +511,7 @@
 	soc {
 		#address-cells = <2>;
 		#size-cells = <2>;
-		compatible = "simple-bus";
+		compatible = "mediatek,mt8183", "simple-bus";
 		ranges;
 
 		soc_data: soc_data@8000000 {
