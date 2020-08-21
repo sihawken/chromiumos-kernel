@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d50f8023_acaf01e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-08-21T13:58:24Z",
+      "side": 1,
+      "message": "Will update this patch with \"UPSTREAM\" instead of \"FROMGIT\". In the mean while, We will also wait for the other kernel patches. Thanks.",
+      "revId": "6bf8be464779d25923ec7a3c1f6ab5756566ddf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ef42db_ac9d3e0a",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
