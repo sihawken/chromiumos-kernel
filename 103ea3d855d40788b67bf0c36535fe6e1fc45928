@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d72e75_37b5c503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2020-08-21T02:13:04Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e Why is it marked Android if the patch is already upstream and is a backport?\n\nUpdated the tag to \"BACKPORT: UPSTREAM: \"",
+      "revId": "103ea3d855d40788b67bf0c36535fe6e1fc45928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
