@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9531ccb_a1e4fa5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-21T15:46:58Z",
+      "side": 1,
+      "message": "Please also consider applying the referenced fix as part of this series.",
+      "revId": "719b0f6f5420179f41b80a7290380ab804a6909c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
