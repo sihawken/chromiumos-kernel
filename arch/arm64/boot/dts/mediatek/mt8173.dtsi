@@ -350,7 +350,7 @@
 	soc {
 		#address-cells = <2>;
 		#size-cells = <2>;
-		compatible = "simple-bus";
+		compatible = "mediatek,mt8173", "simple-bus";
 		ranges;
 
 		topckgen: clock-controller@10000000 {
