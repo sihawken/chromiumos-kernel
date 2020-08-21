@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c8290d_b6044493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-21T17:54:34Z",
+      "side": 1,
+      "message": "senozhatsky@ for conflict resolution in drivers/android/binder.c (pick upstream code)\n",
+      "revId": "7c3f74656cf3e65b29ffeee9cebe8af425ab7b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
