@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b19deb50_cdb64605",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-08-24T04:53:50Z",
+      "side": 1,
+      "message": "The bus runtime pm could be called after device register with adev-\u003edev.bus \u003d \u0026ipu_bus , before bus driver probe run, right?",
+      "parentUuid": "b6a0abc6_8e9d581a",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "149a6df5_0584d4fd",
         "filename": "drivers/media/pci/intel/ipu-bus.c",
         "patchSetId": 1
