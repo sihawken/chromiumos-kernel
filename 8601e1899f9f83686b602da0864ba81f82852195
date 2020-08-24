@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "5832bec5_f5e009bf",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-24T13:32:09Z",
+      "side": 1,
+      "message": "No, the expectation is that it isn\u0027t called, because by default runtime PM is disabled. If you check other drivers, such as platform or i2c drivers, they explicitly have to call pm_runtime_enable() in their probe callbacks.",
+      "parentUuid": "b19deb50_cdb64605",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "149a6df5_0584d4fd",
         "filename": "drivers/media/pci/intel/ipu-bus.c",
         "patchSetId": 1
