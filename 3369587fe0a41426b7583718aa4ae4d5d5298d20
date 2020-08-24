@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f98c16ac_65cfbe17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-08-24T20:28:39Z",
+      "side": 1,
+      "message": "Landing as FROMLIST; upstream is taking a while to review",
+      "revId": "3369587fe0a41426b7583718aa4ae4d5d5298d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
