@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "3e2b792a_f3430e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-24T03:28:56Z",
+      "side": 1,
+      "message": "You shouldn\u0027t use --no-verify unless you are sure the error messages may be un-helpful.",
+      "parentUuid": "7f1383ab_a49191d8",
+      "revId": "3fe6520ccd6930ad5d8ce9a2952c83314d668358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e3d5148_716b803b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
