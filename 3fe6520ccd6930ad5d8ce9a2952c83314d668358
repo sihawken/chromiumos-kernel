@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a959d7_0dbe9945",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-24T02:50:40Z",
+      "side": 1,
+      "message": "CHROMIUM: arm64: dts: mt8183: use da7219 headset codec on Willow",
+      "revId": "3fe6520ccd6930ad5d8ce9a2952c83314d668358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca644d28_21d35b66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-24T02:50:40Z",
+      "side": 1,
+      "message": "Willow uses DA7219.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "3fe6520ccd6930ad5d8ce9a2952c83314d668358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7983f749_1b53de2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-24T02:50:40Z",
+      "side": 1,
+      "message": "separated by \u0027,\u0027",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "3fe6520ccd6930ad5d8ce9a2952c83314d668358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7598cd_8f03847e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-24T02:50:40Z",
+      "side": 1,
+      "message": "This is kernel repository.  You need a signed-off\n\nDid you use `repo upload` to push CLs?  It should check that and tell you the errors?",
+      "revId": "3fe6520ccd6930ad5d8ce9a2952c83314d668358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3d5148_716b803b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-08-24T02:50:40Z",
+      "side": 1,
+      "message": "If you don\u0027t know what prefix to use, you can see how other files in the same folder\u0027s git history.",
+      "revId": "3fe6520ccd6930ad5d8ce9a2952c83314d668358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
