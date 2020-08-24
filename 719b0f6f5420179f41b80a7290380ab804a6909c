@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cc846fae_0cc107a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2020-08-24T03:43:21Z",
+      "side": 1,
+      "message": "Add the following to the CL description.\n\n```\nThis patch also contains a 1 line fix\nhttps://lore.kernel.org/patchwork/patch/1141955/\nin addition to the main patch below.\n```",
+      "parentUuid": "b456f806_2fdab8dc",
+      "revId": "719b0f6f5420179f41b80a7290380ab804a6909c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9531ccb_a1e4fa5a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-08-21T15:46:58Z",
       "side": 1,
       "message": "Please also consider applying the referenced fix as part of this series.",
+      "revId": "719b0f6f5420179f41b80a7290380ab804a6909c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e9f1b7_358898d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2020-08-24T03:43:21Z",
+      "side": 1,
+      "message": "The referenced fix is a 1 line patch https://lore.kernel.org/patchwork/patch/1141955/,\nwhich is already included in this CL.",
+      "parentUuid": "d9531ccb_a1e4fa5a",
       "revId": "719b0f6f5420179f41b80a7290380ab804a6909c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
