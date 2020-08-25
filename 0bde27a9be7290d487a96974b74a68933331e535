@@ -33,6 +33,24 @@
       "revId": "0bde27a9be7290d487a96974b74a68933331e535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6787264_d734181d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-25T19:47:02Z",
+      "side": 1,
+      "message": "At a first glance I didn\u0027t see any patches in upstream for this driver that seem relevant.\n\nHere is an mbox link that could be used to reply upstream: https://patches.linaro.org/patch/214999/",
+      "parentUuid": "0551b00b_8b498121",
+      "revId": "0bde27a9be7290d487a96974b74a68933331e535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
