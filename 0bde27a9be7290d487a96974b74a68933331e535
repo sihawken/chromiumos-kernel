@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0551b00b_8b498121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-25T18:00:13Z",
+      "side": 1,
+      "message": "This came in through stable, so we should presumably tell stable about it.  Also: is this broken upstream, or are we just missing some extra patches to make it work properly?",
+      "revId": "0bde27a9be7290d487a96974b74a68933331e535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
