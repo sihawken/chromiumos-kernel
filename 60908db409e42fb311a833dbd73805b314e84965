@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acb6fa9d_e6034615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-08-25T23:05:29Z",
+      "side": 1,
+      "message": "This patch has been rebased on top of the recently-added hardware offloading implementation, I\u0027ll send upstream now.",
+      "revId": "60908db409e42fb311a833dbd73805b314e84965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
