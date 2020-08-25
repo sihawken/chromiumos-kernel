@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "9e88ddaa_aab1ba92",
+        "filename": "drivers/media/pci/intel/ipu-bus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-25T16:19:42Z",
+      "side": 1,
+      "message": "Yes: successful probe enables runtime PM, failed probe and remove should return with runtime PM disabled.",
+      "parentUuid": "8e4024e9_14ba4ad5",
+      "revId": "8601e1899f9f83686b602da0864ba81f82852195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "149a6df5_0584d4fd",
         "filename": "drivers/media/pci/intel/ipu-bus.c",
         "patchSetId": 1
