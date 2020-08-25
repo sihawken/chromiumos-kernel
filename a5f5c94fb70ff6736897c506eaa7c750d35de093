@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f0a77e6_3283a347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-25T21:17:00Z",
+      "side": 1,
+      "message": "Resubmitting: bob passed before and the failure seems unrelated.\n\n/build/bob/tmp/portage/chromeos-base/p2p-0.0.1-r3207/work/p2p-0.0.1/common-mk/platform2_test.py --action\u003dpre_test --sysroot\u003d/build/bob -- \nERROR: ld.so: object \u0027libsandbox.so\u0027 from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.",
+      "revId": "a5f5c94fb70ff6736897c506eaa7c750d35de093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
