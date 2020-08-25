@@ -16,6 +16,23 @@
       "revId": "812e43464af860cae8eaf1b94e818740c434e921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbb62f50_b11ceb69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-25T20:04:16Z",
+      "side": 1,
+      "message": "Looks like this is in Alex\u0027s tree as:\n\nhttps://git.linaro.org/people/alex.elder/linux.git/commit/?h\u003dchromeos-5.4-dev\u0026id\u003d048a233da2feed9cb595211247f3fd62a2b39d8b\n\n net: ipa: do not enable GSI interrupt for wakeup\n",
+      "revId": "812e43464af860cae8eaf1b94e818740c434e921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
