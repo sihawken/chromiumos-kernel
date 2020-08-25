@@ -51,6 +51,24 @@
       "revId": "812e43464af860cae8eaf1b94e818740c434e921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d600829_0457666f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-25T21:23:29Z",
+      "side": 1,
+      "message": "Right, but it seems like Alex\u0027s patch isn\u0027t quite ready for primetime, maybe?  I think it\u0027s just sitting in his tree and hasn\u0027t been posted upstream so we shouldn\u0027t pick it until it\u0027s posted.",
+      "parentUuid": "318a5de5_0b27564c",
+      "revId": "812e43464af860cae8eaf1b94e818740c434e921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
