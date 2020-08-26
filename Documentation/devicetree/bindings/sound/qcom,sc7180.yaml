@@ -16,7 +16,9 @@ description:
 properties:
   compatible:
     contains:
-      const: qcom,sc7180-sndcard
+      enum:
+        - qcom,sc7180-sndcard
+        - qcom,sc7180-dual-mic-sndcard
 
   audio-routing:
     $ref: /schemas/types.yaml#/definitions/non-unique-string-array
