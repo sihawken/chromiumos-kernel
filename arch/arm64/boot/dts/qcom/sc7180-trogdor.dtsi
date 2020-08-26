@@ -233,7 +233,7 @@
 		};
 	};
 
-	sound {
+	sound: sound {
 		compatible = "qcom,sc7180-sndcard";
 		model = "sc7180-snd-card";
 
