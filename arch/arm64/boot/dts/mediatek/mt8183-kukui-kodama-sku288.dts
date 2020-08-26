@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2019 Bitland Information Technology Co.LTD
+ */
+
+/dts-v1/;
+#include "mt8183-kukui-kodama.dtsi"
+
+/ {
+	model = "MediaTek kodama sku32 board";
+	compatible = "google,kodama-sku32", "google,kodama", "mediatek,mt8183";
+
+};
+
+&panel {
+	status = "okay";
+	compatible = "boe,tv101wum-n53";
+	reg = <0>;
+	enable-gpios = <&pio 45 0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&panel_pins_default>;
+	avdd-supply = <&ppvarn_lcd>;
+	avee-supply = <&ppvarp_lcd>;
+	pp1800-supply = <&pp1800_lcd>;
+	rotation = <270>;
+};
+
+&i2c2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c2_pins>;
+	status = "okay";
+	clock-frequency = <400000>;
+
+	at24@50 {
+		compatible = "atmel,24c64";
+		reg = <0x50>;
+		pagesize = <64>;
+		power-supply = <&mt6358_vcamio_reg>;
+		i2c-supply = <&mt6358_vcamio_reg>;
+	};
+
+	sensor_main: sensor_main {
+		compatible = "galaxycore,gc5035";
+		reg = <0x37>;
+
+		clocks = <&topckgen CLK_TOP_MUX_CAMTG>,
+			 <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+
+		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG>,
+				  <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		reset-gpios = <&pio 111 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam0>;
+
+		avdd-supply = <&mt6358_vcama2_reg>;
+		dvdd-supply = <&mt6358_vcamd_reg>;
+		iovdd-supply = <&mt6358_vcamio_reg>;
+
+		lens-focus = <&camera_main_af>;
+
+		port {
+			gc5035_endpoint: endpoint {
+				data-lanes = <1 3>;
+				remote-endpoint = <&seninf_port0_endpoint>;
+			};
+		};
+	};
+
+	camera_main_af: camera_main_af {
+		compatible = "dongwoon,dw9768";
+		reg = <0x0c>;
+
+		vin-supply = <&mt6358_vcamio_reg>;
+		vdd-supply = <&mt6358_vcama2_reg>;
+	};
+};
+
+&seninf {
+	status = "okay";
+	ports {
+		port@0 {
+			reg = <0>;
+			seninf_port0_endpoint: endpoint {
+				data-lanes = <1 3>;
+				remote-endpoint = <&gc5035_endpoint>;
+			};
+		};
+	};
+};
