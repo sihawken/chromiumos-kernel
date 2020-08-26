@@ -51,6 +51,23 @@
       "revId": "0bde27a9be7290d487a96974b74a68933331e535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7bf5e95_3294c047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-26T02:05:50Z",
+      "side": 1,
+      "message": "I already added a comment on the bug, but FTR: I see no evidence that the to-be-reverted patch is responsible for the observed problem. Unless there is specific evidence suggesting otherwise, this revert should not be applied.\n",
+      "revId": "0bde27a9be7290d487a96974b74a68933331e535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
