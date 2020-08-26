@@ -1301,6 +1301,9 @@ static int __init init_iommu_from_acpi(struct amd_iommu *iommu,
 			devid  = (e->ext >>  8) & 0xffff;
 			type   = (e->ext >> 24) & 0xff;
 
+			if (type == IVHD_SPECIAL_IOAPIC && handle == 0x21)
+				handle = 0x08;  // Zork b/155990546
+
 			if (type == IVHD_SPECIAL_IOAPIC)
 				var = "IOAPIC";
 			else if (type == IVHD_SPECIAL_HPET)
