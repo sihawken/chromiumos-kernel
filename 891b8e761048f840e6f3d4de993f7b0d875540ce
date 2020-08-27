@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5ce1efa_25fdd7cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2020-08-27T09:22:36Z",
+      "side": 1,
+      "message": "PTAL\n\nI added the following comment to the CL description:\n\n```\nThis patch also contains a 1 line fix\nhttps://lore.kernel.org/patchwork/patch/1141955/\nin addition to the main patch below.\n```",
+      "revId": "891b8e761048f840e6f3d4de993f7b0d875540ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
