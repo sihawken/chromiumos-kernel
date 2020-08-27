@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b510df_4a69abd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-08-27T13:51:48Z",
+      "side": 1,
+      "message": "Thanks for posting the patches.\nI think they generally looks good.\nPlease do:\n- Reverse the patch sequence. 1. add bindings doc. 2. add machine driver change. 3. add dts change.\n- Use checkpatch.pl --strict to check style issues.\n\nThanks!",
+      "revId": "7a606c88d5218e4dc0b310410a880763865542b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
