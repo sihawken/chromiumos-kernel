@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95091432_99c86a7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2020-08-27T15:20:23Z",
+      "side": 1,
+      "message": "Sending\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2379356\n\nThanks!",
+      "parentUuid": "8cc3cd61_b46094b0",
+      "revId": "891b8e761048f840e6f3d4de993f7b0d875540ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5ce1efa_25fdd7cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
