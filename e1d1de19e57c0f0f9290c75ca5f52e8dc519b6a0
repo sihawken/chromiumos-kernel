@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "163d539c_b4442264",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-27T18:40:20Z",
+      "side": 1,
+      "message": "add \u0027through the SW_CTRL signal\u0027 or similar",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "e1d1de19e57c0f0f9290c75ca5f52e8dc519b6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5e540f_93a2f4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-27T18:40:20Z",
+      "side": 1,
+      "message": "upstream has the IDP DT including the RF clk, hence this should be sent for upstream review and landed as UPSTREAM/FROMGIT/FROMLIST.",
+      "revId": "e1d1de19e57c0f0f9290c75ca5f52e8dc519b6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
