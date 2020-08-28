@@ -50,6 +50,23 @@
       "revId": "605bba16ade9a70b52c2364616c9a20a51fc2f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "651065a5_87f40400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-28T19:28:26Z",
+      "side": 1,
+      "message": "This might conflict with crrev/c/2365080",
+      "revId": "605bba16ade9a70b52c2364616c9a20a51fc2f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
