@@ -84,6 +84,23 @@
       "revId": "605bba16ade9a70b52c2364616c9a20a51fc2f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "338f2806_f17a126d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-08-28T19:41:22Z",
+      "side": 1,
+      "message": "Adding RAPL committer for FYI as this had to normalized with that commit...",
+      "revId": "605bba16ade9a70b52c2364616c9a20a51fc2f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
