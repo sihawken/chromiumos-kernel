@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67339bb6_ff4563e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-08-28T07:11:28Z",
+      "side": 1,
+      "message": "I wanted to renormalize the configs before making a follow on change.\n\nKindly let me know if the format is correct.\n\nThanks!",
+      "revId": "605bba16ade9a70b52c2364616c9a20a51fc2f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
