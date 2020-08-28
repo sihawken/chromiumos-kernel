@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c519b852_f6e5bf5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-28T22:06:00Z",
+      "side": 1,
+      "message": "This isn\u0027t entirely true:\n\n$ git grep smc_netdev_get_ecmd\ndrivers/net/ethernet/smsc/smc91c92_cs.c:static int smc_netdev_get_ecmd(struct net_device *dev, struct ethtool_cmd *ecmd)\ndrivers/net/ethernet/smsc/smc91c92_cs.c:                ret \u003d smc_netdev_get_ecmd(dev, ecmd);\n\nNot that it matters, really.",
+      "revId": "ccd6a5dbb1cd0909b8deb02404b2816fb75d37a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
