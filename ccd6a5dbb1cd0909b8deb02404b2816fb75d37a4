@@ -34,6 +34,24 @@
       "revId": "ccd6a5dbb1cd0909b8deb02404b2816fb75d37a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a37d80_ea84f68e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-29T05:19:14Z",
+      "side": 1,
+      "message": "Guenter, Sorry - I intentionally dropped most of this patch but (a) failed to document it in the commit message and (b) will cause compile errors if anyone tries to enable any other drivers in our kernel (ie generic build).  I\u0027m going to hold off submitting this patch until I\u0027ve submitted all the other changes.\n\nThe missing hunks should be straight forward to apply. If not, I\u0027ll note which ones I drop.",
+      "parentUuid": "0aa328a0_eae164a4",
+      "revId": "ccd6a5dbb1cd0909b8deb02404b2816fb75d37a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
