@@ -16,6 +16,24 @@
       "revId": "ccd6a5dbb1cd0909b8deb02404b2816fb75d37a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa328a0_eae164a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-29T00:33:04Z",
+      "side": 1,
+      "message": "Oh. Geez. I didn\u0027t intentionally drop that. Looks like nothing was applied to that file. Let me review all the conflicts to see what else I might have missed.",
+      "parentUuid": "c519b852_f6e5bf5b",
+      "revId": "ccd6a5dbb1cd0909b8deb02404b2816fb75d37a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
