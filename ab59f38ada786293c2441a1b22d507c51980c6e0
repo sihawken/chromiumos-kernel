@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12a878ba_3c90d644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-30T04:25:54Z",
+      "side": 1,
+      "message": "carrying +2 forward since only changed the commit message (v7 -\u003e v8)",
+      "revId": "ab59f38ada786293c2441a1b22d507c51980c6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

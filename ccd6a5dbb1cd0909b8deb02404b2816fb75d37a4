@@ -52,6 +52,24 @@
       "revId": "ccd6a5dbb1cd0909b8deb02404b2816fb75d37a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773fd0fe_c0c859ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-30T04:25:54Z",
+      "side": 1,
+      "message": "I\u0027ve reviewed orginal vs this patch and documented what did and did not change. The hunks (files not changed) I\u0027ve dropped don\u0027t apply (at all) to chromeos-4.4 branch.\n\nI think I\u0027m wrong about the compile error: files don\u0027t reference mii_ethtool_get_link_ksettings in chromeos-4.4 at all.",
+      "parentUuid": "87a37d80_ea84f68e",
+      "revId": "ccd6a5dbb1cd0909b8deb02404b2816fb75d37a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
