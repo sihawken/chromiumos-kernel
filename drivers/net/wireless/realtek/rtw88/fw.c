@@ -183,6 +183,11 @@ void rtw_fw_c2h_cmd_rx_irqsafe(struct rtw_dev *rtwdev, u32 pkt_offset,
 	case C2H_BT_MP_INFO:
 		rtw_coex_info_response(rtwdev, skb);
 		break;
+	case C2H_WLAN_RFON:
+		complete(&rtwdev->lps_leave_check);
+		rtw_dbg(rtwdev, RTW_DBG_FW, "recv C2H 0x32, u1Action=%d u1StatusCode=%d\n",
+			c2h->payload[0], c2h->payload[1]);
+		break;
 	default:
 		/* pass offset for further operation */
 		*((u32 *)skb->cb) = pkt_offset;
