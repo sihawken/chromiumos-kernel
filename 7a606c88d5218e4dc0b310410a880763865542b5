@@ -16,6 +16,24 @@
       "revId": "7a606c88d5218e4dc0b310410a880763865542b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "329c2941_0c88d9ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2020-08-31T08:03:26Z",
+      "side": 1,
+      "message": "hi, Jimmy\n\n1. About reverse the patch sequences, what method usually do you use, just keep the same change id then modify correct content and repo upload again, or abandon the three patches then re-make by correct sequence and repo upload again?\n\n2. I will use checkpatch.pl --strict ,\n\nthanks",
+      "parentUuid": "96b510df_4a69abd4",
+      "revId": "7a606c88d5218e4dc0b310410a880763865542b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

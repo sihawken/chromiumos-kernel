@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74d97dea_0d7294c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2020-08-31T08:03:26Z",
+      "side": 1,
+      "message": "HI, Jimmy\n\nI had reverse the patch sequences, and run checkpatch.pl --strict as well.\n\nBest Regards.\nAJye\n\nremote:   https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2377531 ASoC: qcom: dt-bindings: Add sc7180 machine bindings        \nremote:   https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2377530 ASoC: qcom: sc7180: Add machine driver for sound card registration        \nremote:   https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2377529 CHROMIUM: arm64: dts: qcom: Use proper compatible string for pompom sound card",
+      "revId": "f69851374cf6215b5ca47026b95f4baad8ecd404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
