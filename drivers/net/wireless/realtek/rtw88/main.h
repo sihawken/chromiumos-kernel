@@ -1125,6 +1125,7 @@ struct rtw_chip_info {
 
 	bool ht_supported;
 	bool vht_supported;
+	bool lps_leave_check_by_c2h;
 	u8 lps_deep_mode_supported;
 
 	/* init values */
@@ -1757,6 +1758,7 @@ struct rtw_dev {
 	/* lps power state & handler work */
 	struct rtw_lps_conf lps_conf;
 	bool ps_enabled;
+	struct completion lps_leave_check;
 
 	struct dentry *debugfs;
 
@@ -1835,6 +1837,11 @@ static inline bool rtw_chip_wcpu_11ac(struct rtw_dev *rtwdev)
 static inline bool rtw_chip_has_rx_ldpc(struct rtw_dev *rtwdev)
 {
 	return rtwdev->chip->rx_ldpc;
+}
+
+static inline bool rtw_chip_lps_leave_check_by_c2h(struct rtw_dev *rtwdev)
+{
+	return rtwdev->chip->lps_leave_check_by_c2h;
 }
 
 void rtw_get_channel_params(struct cfg80211_chan_def *chandef,
