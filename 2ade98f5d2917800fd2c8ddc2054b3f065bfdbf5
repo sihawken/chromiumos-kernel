@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d47812c_cd583406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1248508
+      },
+      "writtenOn": "2020-08-31T22:46:36Z",
+      "side": 1,
+      "message": "I don\u0027t know how to fix this. There are 2 identical lines about 10 lines apart in sound/soc/sof/intel/byt.c after the patch is applied. One of those lines is added by the patch. In the patch we\u0027re cherry picking, the first one of those lines is added by the patch. When I cherry pick the patch, the result shows the second of those lines as added by the patch. The results are the same, but the bot thinks they\u0027re different. I don\u0027t know how to change this behavior. ",
+      "revId": "2ade98f5d2917800fd2c8ddc2054b3f065bfdbf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
