@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e871169_20821cb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-31T15:20:09Z",
+      "side": 1,
+      "message": "Even though Ulf sometimes rebases his \"next\" tree, he doesn\u0027t always.  Since this has the \"Link\" tag I\u0027m assuming that FROMGIT is better than FROMLIST.",
+      "revId": "71746ba2275a8413ae915b4ecb7dd1a7b4eff9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
