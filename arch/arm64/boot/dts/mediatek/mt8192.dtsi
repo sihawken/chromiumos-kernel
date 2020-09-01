@@ -412,6 +412,90 @@
 			#clock-cells = <1>;
 		};
 
+		fhctl: fhctl@1000ce00 {
+			compatible = "mediatek,mt6873-fhctl";
+			reg = <0 0x1000ce00 0 0x200>;
+			mediatek,apmixed = <&apmixedsys>;
+
+			armpll_ll {
+				mediatek,fh-id = <0>;
+				mediatek,fh-cpu-pll;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			armpll_bl0 {
+				mediatek,fh-id = <1>;
+				mediatek,fh-cpu-pll;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			armpll_bl1 {
+				mediatek,fh-id = <2>;
+				mediatek,fh-cpu-pll;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			armpll_bl2 {
+				mediatek,fh-id = <3>;
+				mediatek,fh-cpu-pll;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			armpll_bl3 {
+				mediatek,fh-id = <4>;
+				mediatek,fh-cpu-pll;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			ccipll {
+				mediatek,fh-id = <5>;
+				mediatek,fh-cpu-pll;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			mfgpll {
+				mediatek,fh-id = <6>;
+				mediatek,fh-pll-id = <CLK_APMIXED_MFGPLL>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			mpll {
+				mediatek,fh-id = <8>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			mmpll {
+				mediatek,fh-id = <9>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			mainpll {
+				mediatek,fh-id = <10>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			msdcpll {
+				mediatek,fh-id = <11>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			adsppll {
+				mediatek,fh-id = <12>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			apupll {
+				mediatek,fh-id = <13>;
+				mediatek,fh-pll-id = <CLK_APMIXED_APUPLL>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+
+			tvdpll {
+				mediatek,fh-id = <14>;
+				mediatek,fh-pll-hal-mcupm;
+			};
+		};
+
 		systimer: timer@10017000 {
 			compatible = "mediatek,mt8192-timer",
 				     "mediatek,mt6765-timer";
