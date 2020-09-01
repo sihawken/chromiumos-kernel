@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9727c415_0f557787",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-cml-match.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-09-01T22:19:44Z",
+      "side": 1,
+      "message": "this seems wrong, the 7219 tplg for the drv names rt5682?",
+      "revId": "decaccd8d1a5ca40a44c9be12b8087edb140ca27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
