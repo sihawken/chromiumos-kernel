@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25de5154_234ba95a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-02T16:34:42Z",
+      "side": 1,
+      "message": "patches robot finally found this patch, tries to apply it, and gets stuck trying to submit a CL which won\u0027t work because it was already abandoned. Restoring until the robot handles it. Will abandon again afterwards, and try to find a solution for the problem.\n",
+      "revId": "05d9c58432ac9c977e12fe5f8060df0587ef7a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
