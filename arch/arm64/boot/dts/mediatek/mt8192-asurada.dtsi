@@ -966,3 +966,7 @@
 		enable-gpios = <&pio 144 GPIO_ACTIVE_HIGH>;
 	};
 };
+
+&ddr_emi {
+	status = "disabled";
+};
