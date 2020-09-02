@@ -16,6 +16,24 @@
       "revId": "decaccd8d1a5ca40a44c9be12b8087edb140ca27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d97f1e_fbf6eac5",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-cml-match.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-02T16:16:27Z",
+      "side": 1,
+      "message": "You are right Curtis. Mike, check upstream changes. This patch has not right changes. Here is what we have in upstream:\n\n+       {\n+               .id \u003d \"DLGS7219\",\n+               .drv_name \u003d \"cml_da7219_max98357a\",\n+               .machine_quirk \u003d snd_soc_acpi_codec_list,\n+               .quirk_data \u003d \u0026max98390_spk_codecs,\n+               .sof_fw_filename \u003d \"sof-cml.ri\",\n+               .sof_tplg_filename \u003d \"sof-cml-da7219-max98357a.tplg\",\n+       },",
+      "parentUuid": "9727c415_0f557787",
+      "revId": "decaccd8d1a5ca40a44c9be12b8087edb140ca27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
