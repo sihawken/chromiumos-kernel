@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbe2fa33_11efe8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-02T07:43:08Z",
+      "side": 1,
+      "message": "CK: If this stack works for you, do you mind pulling in a squash in asurada ToT?\n\n(Andrew: I won\u0027t update it from now on, will let you manage it, thanks.",
+      "revId": "6cb958ecb2ede0c495574bb913f1f928aaf96760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
