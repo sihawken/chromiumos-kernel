@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fd171a8_98d97c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-09-03T03:31:56Z",
+      "side": 1,
+      "message": "Hi Brain/Nicolas,\n\nI plan to land this since the mtk\u0027s driver will need it.\nI wonder if you have any concerns about this.\nPlease let me know if I\u0027m not adding the right people:)\n\nThanks!",
+      "revId": "8aceb41e145f0f3724da11b8912fb58bc8838b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
