@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7f24e99_e1582abd",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2020-09-03T18:04:58Z",
+      "side": 1,
+      "message": "Is the order reversed with respect to the Output Tie Low Switch? ie. should we first enable then disable?",
+      "revId": "d2727e90ff3a8a033c8493c2e36517c6459a3517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
