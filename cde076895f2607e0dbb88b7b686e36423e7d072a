@@ -69,6 +69,24 @@
       "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0a99f05_2a14b60d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-03T21:43:02Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e Just curious, are we going to add this flag to most of the drivers? \n\u003e \u003e \n\u003e \u003e I was planning to add it to anything that added significant time and couldn\u0027t be a module if I could.\n\u003e \u003e \n\u003e \n\u003e Thanks for sharing the plan.\n\u003e \n\u003e \u003e \u003e Is it better to force async probe for everything and mark the drivers that can\u0027t use it instead? \n\u003e \u003e \n\u003e \u003e I suppose, except that\u0027s in for a big fight upstream I assume?  Right now there\u0027s only a way to opt-in, not a way to opt-out.  My thought was to get critical mass of drivers adopting this and maybe we could move.\n\u003e \n\u003e I don\u0027t know. I haven\u0027t looked into the details on what upstream wants here. Just feels like we should be adding the inverse flag to mark drivers that can\u0027t support it, instead of tagging drivers that can support it. Otherwise it\u0027s a flag day to flip it one day. Maybe there\u0027s previous discussion on this? I\u0027d have to look on the list.\n\nOK, apparently I have tunnel vision.  I just looked again and there, in fact, is a way to opt out.  PROBE_FORCE_SYNCHRONOUS.  I guess we could try to enable async by default and then see what pops?\n\n\n\u003e \u003e \u003e I also wonder if the device link stuff would help us with boot probe speedups if we can do less work with deferred probe and have the ability to probe everything in parallel.\n\u003e \u003e \n\u003e \u003e Does device link allow things to happen in parallel?  I\u0027m not trying to deal better with deferred probe / probe ordering, I\u0027m trying to make the overall boot faster.  As a nice side effect deferred probing is much less of a big deal because retries of things that were deferred don\u0027t get blocked behind some big hog of a driver.\n\u003e \n\u003e I suspect combining device links with async probe for all drivers would make it work in a way that probes suppliers before consumers and lets driver probe run in a parallel and directed way across the dependency graph. Adding device links should also help us in parallel suspend/resume. Deferred probe will slow us down if we have to keep looping through drivers to figure out that they still can\u0027t get some resource. Agreed that reducing overall probe time or moving it to be async will work but it looks like it also has the affect of moving these drivers to be probed after more \"core\" drivers like regulators or clks, gpios, etc. are probed so it kinda fixes deferred probe as long as only consumers are moved to be async. I haven\u0027t looked to see how much time we spend in the deferred probe so maybe it won\u0027t help us avoid much time anyway.\n\nI guess I\u0027m thinking of it this way...\n\nFor device links:\n* We avoid probing again and again, which might be wasting some CPU time.\n* It\u0027s possible that a given device might probe earlier if previously it hit the deferred probe path and is now probed all the way at the end.\n* Total probe time is only reduced by the amount of CPU time wasted.\n\nFor async probe:\n* We still probe again and again.\n* On average, all devices will probe earlier.\n* Total probe time is massively reduced.\n\nIMO we aren\u0027t actually wasting much time probing again and again since usually drivers get their resources in early probe.  Also: if we waste CPU time (in parallel) on an otherwise idle CPU I don\u0027t really care much.\n\nWhile I wouldn\u0027t object to device links, I have a hunch it won\u0027t buy us much.  Async probing buys a lot and is very easy.",
+      "parentUuid": "fbdc8709_9a38b5e6",
+      "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
