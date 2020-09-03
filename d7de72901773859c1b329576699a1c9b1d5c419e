@@ -16,6 +16,24 @@
       "revId": "d7de72901773859c1b329576699a1c9b1d5c419e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9860203_5e77ed2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-03T21:33:45Z",
+      "side": 1,
+      "message": "yes, I\u0027ll abandon it through the bot\u0027s API",
+      "parentUuid": "81cd9a66_eb3a5c5a",
+      "revId": "d7de72901773859c1b329576699a1c9b1d5c419e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
