@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5de3abca_88dd1d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-09-03T22:39:51Z",
+      "side": 1,
+      "message": "yea im not sure why the bot is upset but lets just keep going forward as it seems inconsequential",
+      "revId": "ccefcd93442c4e218df22aa8a1c7f22de64da45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
