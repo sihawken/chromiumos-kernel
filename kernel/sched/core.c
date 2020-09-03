@@ -1507,6 +1507,32 @@ static inline void uclamp_rq_dec_id(struct rq *rq, struct task_struct *p,
 	if (unlikely(!uc_se->active))
 		return;
 
+	/*
+	 * If sched_uclamp_used was enabled after task @p was enqueued,
+	 * we could end up with unbalanced call to uclamp_rq_dec_id().
+	 *
+	 * In this case the uc_se->active flag should be false since no uclamp
+	 * accounting was performed at enqueue time and we can just return
+	 * here.
+	 *
+	 * Need to be careful of the following enqeueue/dequeue ordering
+	 * problem too
+	 *
+	 *	enqueue(taskA)
+	 *	// sched_uclamp_used gets enabled
+	 *	enqueue(taskB)
+	 *	dequeue(taskA)
+	 *	// Must not decrement bukcet->tasks here
+	 *	dequeue(taskB)
+	 *
+	 * where we could end up with stale data in uc_se and
+	 * bucket[uc_se->bucket_id].
+	 *
+	 * The following check here eliminates the possibility of such race.
+	 */
+	if (unlikely(!uc_se->active))
+		return;
+
 	bucket = &uc_rq->bucket[uc_se->bucket_id];
 
 	SCHED_WARN_ON(!bucket->tasks);
@@ -1689,11 +1715,14 @@ int sysctl_sched_uclamp_handler(struct ctl_table *table, int write,
 		static_branch_enable(&sched_uclamp_used);
 		uclamp_update_root_tg();
 	}
+<<<<<<< HEAD   (8af9a5 CHROMIUM: Remove log spamming prctl message for core-schedul)
 
 	if (old_min_rt != sysctl_sched_uclamp_util_min_rt_default) {
 		static_branch_enable(&sched_uclamp_used);
 		uclamp_sync_util_min_rt_default();
 	}
+=======
+>>>>>>> BRANCH (933cf1 Linux 5.4.62)
 
 	/*
 	 * We update all RUNNABLE tasks only when task groups are in use.

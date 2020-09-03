@@ -1600,6 +1600,7 @@ int native_cpu_disable(void)
 		return ret;
 
 	cpu_disable_common();
+<<<<<<< HEAD   (8af9a5 CHROMIUM: Remove log spamming prctl message for core-schedul)
 	/*
 	 * Disable the local APIC. Otherwise IPI broadcasts will reach
 	 * it. It still responds normally to INIT, NMI, SMI, and SIPI
@@ -1612,6 +1613,28 @@ int native_cpu_disable(void)
 	 * APIC State after It Has been Software Disabled" section for more
 	 * details.
 	 */
+	apic_soft_disable();
+=======
+>>>>>>> BRANCH (933cf1 Linux 5.4.62)
+
+        /*
+         * Disable the local APIC. Otherwise IPI broadcasts will reach
+         * it. It still responds normally to INIT, NMI, SMI, and SIPI
+         * messages.
+         *
+         * Disabling the APIC must happen after cpu_disable_common()
+         * which invokes fixup_irqs().
+         *
+         * Disabling the APIC preserves already set bits in IRR, but
+         * an interrupt arriving after disabling the local APIC does not
+         * set the corresponding IRR bit.
+         *
+         * fixup_irqs() scans IRR for set bits so it can raise a not
+         * yet handled interrupt on the new destination CPU via an IPI
+         * but obviously it can't do so for IRR bits which are not set.
+         * IOW, interrupts arriving after disabling the local APIC will
+         * be lost.
+         */
 	apic_soft_disable();
 
 	return 0;
