@@ -364,6 +364,7 @@ struct hci_dev {
 	__u32		clock;
 	__u16		interleave_allowlist_duration;
 	__u16		interleave_no_filter_duration;
+	__u16		enable_interleave_scan;
 
 	__u16		devid_source;
 	__u16		devid_vendor;

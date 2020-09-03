@@ -70,6 +70,7 @@ int read_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
 		HDEV_PARAM_U16(0x001c, eir_max_name_len),
 		HDEV_PARAM_U16(0x001d, interleave_allowlist_duration),
 		HDEV_PARAM_U16(0x001e, interleave_no_filter_duration),
+		HDEV_PARAM_U16(0x001f, enable_interleave_scan),
 	};
 	struct mgmt_rp_read_def_system_config *rp = (void *)params;
 
@@ -144,6 +145,7 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
 		case 0x001c:
 		case 0x001d:
 		case 0x001e:
+		case 0x001f:
 			if (len != sizeof(u16)) {
 				bt_dev_warn(hdev, "invalid length %d, exp %zu for type %d",
 					    len, sizeof(u16), type);
@@ -267,6 +269,9 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
 		case 0x0001e:
 			hdev->interleave_no_filter_duration =
 							TLV_GET_LE16(buffer);
+			break;
+		case 0x0001f:
+			hdev->enable_interleave_scan = TLV_GET_LE16(buffer);
 			break;
 		default:
 			bt_dev_warn(hdev, "unsupported parameter %u", type);
