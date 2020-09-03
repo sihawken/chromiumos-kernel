@@ -33,6 +33,24 @@
       "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dcf6288_8636a388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-03T21:18:26Z",
+      "side": 1,
+      "message": "\u003e Just curious, are we going to add this flag to most of the drivers? \n\nI was planning to add it to anything that added significant time and couldn\u0027t be a module if I could.\n\n\u003e Is it better to force async probe for everything and mark the drivers that can\u0027t use it instead? \n\nI suppose, except that\u0027s in for a big fight upstream I assume?  Right now there\u0027s only a way to opt-in, not a way to opt-out.  My thought was to get critical mass of drivers adopting this and maybe we could move.\n\n\u003e I also wonder if the device link stuff would help us with boot probe speedups if we can do less work with deferred probe and have the ability to probe everything in parallel.\n\nDoes device link allow things to happen in parallel?  I\u0027m not trying to deal better with deferred probe / probe ordering, I\u0027m trying to make the overall boot faster.  As a nice side effect deferred probing is much less of a big deal because retries of things that were deferred don\u0027t get blocked behind some big hog of a driver.",
+      "parentUuid": "c10a77a2_5a8a409b",
+      "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
