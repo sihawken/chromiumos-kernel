@@ -16,6 +16,23 @@
       "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c10a77a2_5a8a409b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-03T21:14:02Z",
+      "side": 1,
+      "message": "Just curious, are we going to add this flag to most of the drivers? Is it better to force async probe for everything and mark the drivers that can\u0027t use it instead? I also wonder if the device link stuff would help us with boot probe speedups if we can do less work with deferred probe and have the ability to probe everything in parallel.",
+      "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
