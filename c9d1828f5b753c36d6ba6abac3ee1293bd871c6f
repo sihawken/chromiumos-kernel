@@ -34,6 +34,23 @@
       "revId": "c9d1828f5b753c36d6ba6abac3ee1293bd871c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a26610d_b2dafffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-09-03T18:14:58Z",
+      "side": 1,
+      "message": "Since its a chromium commit I will handle this outside the merge.",
+      "revId": "c9d1828f5b753c36d6ba6abac3ee1293bd871c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
