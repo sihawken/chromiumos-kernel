@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1a251a9_71ee2fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-09-04T16:55:57Z",
+      "side": 1,
+      "message": "Note to self: need to be sent upstream when the whole activity sensor is.",
+      "revId": "831a2572e5c38ad7102a21cf6a72dc7603373c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
