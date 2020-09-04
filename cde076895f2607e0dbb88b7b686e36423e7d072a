@@ -87,6 +87,23 @@
       "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff43915_05871259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-04T00:05:40Z",
+      "side": 1,
+      "message": "Claim is that this is fixed.  See https://crbug.com/1124961.  Try yet again.",
+      "revId": "cde076895f2607e0dbb88b7b686e36423e7d072a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
