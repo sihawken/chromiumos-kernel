@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "88654f4c_b9424f1b",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-09-04T15:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c22399_1a68234e",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "b7c3a900840965293f0a0bd7a5653d3e7ec86903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53830e01_fc3909af",
         "filename": "drivers/bluetooth/btqca.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9392cc94_c50692b1",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-09-04T15:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53830e01_fc3909af",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "revId": "b7c3a900840965293f0a0bd7a5653d3e7ec86903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61b0a877_2acd5725",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "b7c3a900840965293f0a0bd7a5653d3e7ec86903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab0c5bae_d37516f0",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-09-04T15:46:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b0a877_2acd5725",
+      "range": {
+        "startLine": 1715,
+        "startChar": 3,
+        "endLine": 1715,
+        "endChar": 16
+      },
+      "revId": "b7c3a900840965293f0a0bd7a5653d3e7ec86903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
