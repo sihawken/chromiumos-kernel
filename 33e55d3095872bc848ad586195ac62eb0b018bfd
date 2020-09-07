@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "859f36bd_d9da45d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-09-07T15:10:27Z",
+      "side": 1,
+      "message": "Just curious, there is any plan to send this upstream?",
+      "revId": "33e55d3095872bc848ad586195ac62eb0b018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
