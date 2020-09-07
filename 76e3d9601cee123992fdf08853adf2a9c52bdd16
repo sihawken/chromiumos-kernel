@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f0d0870_ac9dd82b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-09-07T06:40:56Z",
+      "side": 1,
+      "message": "Sergey and Tomasz,\nCould you help take a look the build failure?  I have no access.",
+      "revId": "76e3d9601cee123992fdf08853adf2a9c52bdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
