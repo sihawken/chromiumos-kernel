@@ -16,6 +16,24 @@
       "revId": "76e3d9601cee123992fdf08853adf2a9c52bdd16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb39a9ab_f804a212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-09-07T07:00:15Z",
+      "side": 1,
+      "message": "Seems to be a \"3rd party\" build failure, unrelated to this CL\n\n```\ncups-2.3.3-r92: hash.c:202:34: error: implicit conversion changes signedness: \u0027size_t\u0027 (aka \u0027unsigned int\u0027) to \u0027int\u0027 [-Werror,-Wsign-conversion]\ncups-2.3.3-r92:     _cupsMD5Append(\u0026state, data, datalen);\ncups-2.3.3-r92:     ~~~~~~~~~~~~~~               ^~~~~~~\ncups-2.3.3-r92: 1 error generated.\n```",
+      "parentUuid": "3f0d0870_ac9dd82b",
+      "revId": "76e3d9601cee123992fdf08853adf2a9c52bdd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
