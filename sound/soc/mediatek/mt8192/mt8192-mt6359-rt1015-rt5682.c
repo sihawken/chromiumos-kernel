@@ -940,7 +940,7 @@ static struct snd_soc_codec_conf rt1015_amp_conf[] = {
 };
 
 static struct snd_soc_card mt8192_mt6359_rt1015_rt5682_soc_card = {
-	.name = "mt8192-mt6359",
+	.name = "mt8192_mt6359_rt1015_rt5682",
 	.owner = THIS_MODULE,
 	.dai_link = mt8192_mt6359_rt1015_rt5682_dai_links,
 	.num_links = ARRAY_SIZE(mt8192_mt6359_rt1015_rt5682_dai_links),
