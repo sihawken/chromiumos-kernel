@@ -258,9 +258,17 @@ static void xhci_mtk_seal_work(struct work_struct *work)
 	xhci_dbg(xhci, "spm unseals xHCI controller %i\n", mtk->seal_status);
 	if (mtk->seal_status == SEAL_SUSPENDED) {
 		mtk->seal_status = SEAL_RESUMING;
-		pm_runtime_put_sync_autosuspend(mtk->dev);
+		/*
+		 * FIXME: It should invoke api in Document/power/runtime_pm.rst
+		 * to should invoke the function pm_runtime_get_sync(mtk->dev);
+		 * and it happens "INFO: task kworker/0:1:12 blocked for more
+		 * than 122 seconds".
+		 * Herely, to call the nestest core xhci_mtk_runtime_resume()
+		 * instead, it works well also.
+		 */
+		xhci_mtk_runtime_resume(mtk->dev);
 	} else
-		xhci_warn(xhci,
+		xhci_info(xhci,
 		 "Ignore seal wakeup source disordered in xHCI controller\n");
 }
 
@@ -272,7 +280,6 @@ static irqreturn_t xhci_mtk_seal_irq (int irq, void *__hcd)
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 
 	xhci_dbg(xhci, "seal irq ISR invoked\n");
-
 	schedule_delayed_work(&mtk->seal, 0);
 
 	return rc;
@@ -822,7 +829,7 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_put_autosuspend(dev);
 
-	dev_dbg(dev,
+	dev_info(dev,
 		 "%s: xhci_mtk_runtime_ready %i",
 		 __func__, xhci_mtk_runtime_ready);
 
@@ -848,7 +855,7 @@ disable_ldos:
 	xhci_mtk_ldos_disable(mtk);
 
 disable_pm:
-	pm_runtime_put_sync_autosuspend(dev);
+	pm_runtime_put_sync(dev);
 	pm_runtime_disable(dev);
 	return ret;
 }
@@ -960,7 +967,7 @@ static int __maybe_unused xhci_mtk_bus_status(struct device *dev)
 				port = usb2_rhub->ports[i];
 				status = readl(port->addr);
 
-				xhci_dbg(xhci,
+				xhci_info(xhci,
 					  "USB20: portsc[%i]: 0x%04X\n",
 					  i, status);
 
@@ -987,7 +994,7 @@ static int __maybe_unused xhci_mtk_bus_status(struct device *dev)
 				port = usb3_rhub->ports[i];
 				status = readl(port->addr);
 
-				xhci_dbg(xhci,
+				xhci_info(xhci,
 					  "USB30: portsc[%i]: 0x%04X\n",
 					  i, status);
 
@@ -1003,7 +1010,7 @@ static int __maybe_unused xhci_mtk_bus_status(struct device *dev)
 	}
 
 ebusy:
-	xhci_dbg(xhci, "%s: USB20: 0x%08X, USB30: 0x%08X ret: %i\n",
+	xhci_info(xhci, "%s: USB20: 0x%08X, USB30: 0x%08X ret: %i\n",
 		  __func__, usb2_suspended_ports,
 		  usb3_suspended_ports, ret);
 
@@ -1039,7 +1046,7 @@ static int __maybe_unused xhci_mtk_runtime_suspend(struct device *dev)
 			"%s: arm seals xHCI controller\n",__func__);
 	}
 
-	xhci_dbg(xhci,
+	xhci_info(xhci,
 		  "%s: seals wakeup = %i, ret = %i!\n",
 		  __func__, wakeup, ret);
 
@@ -1065,22 +1072,25 @@ static int __maybe_unused xhci_mtk_runtime_resume(struct device *dev)
 	}
 
 	/*
-	 *  list cases by one extra interrupt named seal to process!!!
+	 * Maybe need one extra interrupt to process it!!!
 	 *  Who to process these module reinitilization after SPM wakeup
-	 *  case 1: usb remote wakeup, therefore xHCI need reinitilizate also.
+	 *  case 1: himself wakeup, therefore xHCI need reinitilizate also.
 	 *  case 2: other-wakeup-source wakeup, therefore, xHCI need reinit
-	 *  case 3: usb client driver can invoke it in runtime mechanism
-	 *  case 4: user active
+	 *  case 3: user active
 	 */
 	if (wakeup) {
 		xhci_mtk_seal_wakeup_enable(mtk, false);
 		xhci_mtk_resume(dev);
+
+		pm_runtime_disable(dev);
+		pm_runtime_set_active(dev);
+		pm_runtime_enable(dev);
 		xhci_dbg(xhci,
 			"%s: arms unseals xHCI controller\n", __func__);
 	}
 	mtk->seal_status = SEAL_RESUMED;
 
-	xhci_dbg(xhci,
+	xhci_info(xhci,
 		  "%s: unseals wakeup = %i, ret = %i\n",
 		  __func__, wakeup, ret);
 
@@ -1091,7 +1101,7 @@ static int __maybe_unused xhci_mtk_runtime_idle(struct device *dev)
 {
 	int ret = 0;
 
-	dev_dbg(dev,
+	dev_info(dev,
 		 "%s: xhci_mtk_runtime_ready %i",
 		 __func__, xhci_mtk_runtime_ready);
 
