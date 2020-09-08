@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (1d476f CHROMIUM: arm64: dts: qcom: Add sc7180-lazor sku2)
 // SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 /*
  * Google Pompom board device tree source
@@ -46,3 +47,5 @@
 	compatible = "semtech,sx9311";
 	status = "okay";
 };
+=======
+>>>>>>> CHANGE (013f1e CHROMIUM: arm64: dts: qcom: Add sc7180-pompom-r1)
