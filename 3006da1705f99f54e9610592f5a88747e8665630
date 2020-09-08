@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5488a97f_af1dfd45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-08T13:50:49Z",
+      "side": 1,
+      "message": "Updated git hash since Ulf seems to have rebased.  Hopefully CQ saves things...",
+      "revId": "3006da1705f99f54e9610592f5a88747e8665630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
