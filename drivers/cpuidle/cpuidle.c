@@ -151,8 +151,14 @@ static int enter_s2idle_proper(struct cpuidle_driver *drv,
 	 * suspended is generally unsafe.
 	 */
 	stop_critical_timings();
+<<<<<<< HEAD   (0d8272 Merge "CHROMIUM: Merge 'v4.19.143' into chromeos-4.19" into )
 	ret = drv->states[index].enter_s2idle(dev, drv, index);
 	WARN_ON(!irqs_disabled());
+=======
+	drv->states[index].enter_s2idle(dev, drv, index);
+	if (WARN_ON_ONCE(!irqs_disabled()))
+		local_irq_disable();
+>>>>>>> BRANCH (67957f Linux 4.19.144)
 	/*
 	 * timekeeping_resume() that will be called by tick_unfreeze() for the
 	 * first CPU executing it calls functions containing RCU read-side
