@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a948e9_ea75a581",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T23:44:06Z",
+      "side": 1,
+      "message": "\"Chrome OS 5.4\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "28eb27f58581f159b580a239e1dee4df822121a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526d2d63_0279701a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T23:44:06Z",
+      "side": 1,
+      "message": "Would that be implemented in a follow-up patch later?",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "28eb27f58581f159b580a239e1dee4df822121a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
