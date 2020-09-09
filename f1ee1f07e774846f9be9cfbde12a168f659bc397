@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a53114_919fb9fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292589
+      },
+      "writtenOn": "2020-09-09T07:17:34Z",
+      "side": 1,
+      "message": "Hi Curtis,\n\nWith kernel series as in comment#50 and V0.7 sof fw\u0026tplg from comment # 2 in https://partnerissuetracker.corp.google.com/issues/162008784, our team has verified on Delbin system and below are the working functionalities:\n1. Speaker playback\n2. 3.5mm jack playback and recording\n3. On-board mic recording and\n4. HDMI audio playback\n\nNote: On Delbin, with very high volume, during speaker playback it is observed that speakers are getting heated up. Hence, we asked Validation team for now to set the volume to around 50% gain.\n\nWe need the tuning data so that speakers will not get damaged. We have already raised request in https://partnerissuetracker.corp.google.com/issues/166652724 for the same. Request you to please help in regards the same.\n\nHence, based on the above observations , I am marking kernel patch-set as +1 verify. Thanks.",
+      "revId": "f1ee1f07e774846f9be9cfbde12a168f659bc397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
