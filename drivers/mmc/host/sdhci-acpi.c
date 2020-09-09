@@ -599,8 +599,15 @@ static void amd_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 
 		/* DLL is only required for HS400 */
 		if (host->timing == MMC_TIMING_MMC_HS400 &&
+<<<<<<< HEAD   (d91a15 FROMGIT: HID: i2c-hid: Prefer asynchronous probe)
 		    !amd_host->dll_enabled)
 			sdhci_acpi_amd_hs400_dll(host, true);
+=======
+		    !amd_host->dll_enabled) {
+			sdhci_acpi_amd_hs400_dll(host);
+			amd_host->dll_enabled = true;
+		}
+>>>>>>> BRANCH (6ffabc Linux 5.4.64)
 	}
 }
 
@@ -621,6 +628,7 @@ static int amd_sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	return err;
 }
 
+<<<<<<< HEAD   (d91a15 FROMGIT: HID: i2c-hid: Prefer asynchronous probe)
 static void amd_sdhci_reset(struct sdhci_host *host, u8 mask)
 {
 	struct sdhci_acpi_host *acpi_host = sdhci_priv(host);
@@ -634,6 +642,8 @@ static void amd_sdhci_reset(struct sdhci_host *host, u8 mask)
 	sdhci_reset(host, mask);
 }
 
+=======
+>>>>>>> BRANCH (6ffabc Linux 5.4.64)
 static const struct sdhci_ops sdhci_acpi_ops_amd = {
 	.set_clock	= sdhci_set_clock,
 	.set_bus_width	= sdhci_set_bus_width,
