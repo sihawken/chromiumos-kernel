@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21aeea0a_29980556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-09-09T23:52:14Z",
+      "side": 1,
+      "message": "I think I\u0027ve reviewed the stuff you (Yen-lin) uploaded (and therefore didn\u0027t CR+2 yourself). Let me know if I missed anything.\n\nIt might be a good idea to run through with USE\u003dkasan, to get a little extra sanity on this stuff:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:src/third_party/chromiumos-overlay/eclass/cros-kernel2.eclass?q\u003d%5Cbkasan%5Cb%20case:yes%20file:cros-kernel2.eclass\n\nIt\u0027s also a little unfortunate we (Google) have to port these fixes, when Qualcomm probably should have done that themselves. Oh well.",
+      "revId": "47630bdfcf57d230183256ebe62f0e5b824cfffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
