@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "741abb85_950b8fb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2020-09-09T05:34:34Z",
+      "side": 1,
+      "message": "Can you put a line like:\n(cherry picked from Android Kernel Common 5.4 commit \u003chash\u003e)\nin all these CLs, so that we can know what they\u0027re based on?",
+      "revId": "2bdc0e927734301dacf4dd6029c90c20c59236ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
