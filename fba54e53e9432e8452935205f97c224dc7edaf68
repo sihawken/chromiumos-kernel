@@ -176,6 +176,24 @@
       "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42908843_a76f5077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-10T20:54:01Z",
+      "side": 1,
+      "message": "Ok, if you say so. The discussion on the mailing list seemed to suggest otherwise.",
+      "parentUuid": "461b5a02_1e7e863b",
+      "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
