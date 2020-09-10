@@ -16,6 +16,24 @@
       "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d42ceb2_9ea0a685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2020-09-10T20:05:04Z",
+      "side": 1,
+      "message": "Sorry, I looked but it seems to me that akpm@ is only using quilt and publishing broken out patches.\n\nhttps://www.ozlabs.org/~akpm/mmotm/mmotm-readme.txt mentions that his tree is mirrored at https://github.com/hnaz/linux-mm.  Maybe https://github.com/hnaz/linux-mm/commit/e7a9f70553c1ddec269498481dc2e0e4ab0209f6 ?  Not sure what would be preferable in this case from CrOS kernel team.",
+      "parentUuid": "a2381251_46ab6667",
+      "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
