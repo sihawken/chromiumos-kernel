@@ -34,6 +34,23 @@
       "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df57da9_3fab54f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-10T20:09:04Z",
+      "side": 1,
+      "message": "Why not FROMLIST: ? It doesn\u0027t really make sense to me to have such a patch as CHROMIUM: patch.",
+      "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
