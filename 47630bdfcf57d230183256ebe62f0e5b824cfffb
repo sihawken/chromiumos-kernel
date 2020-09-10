@@ -16,6 +16,24 @@
       "revId": "47630bdfcf57d230183256ebe62f0e5b824cfffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a08ab49_7877d682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371981
+      },
+      "writtenOn": "2020-09-10T09:46:30Z",
+      "side": 1,
+      "message": "\u003e It might be a good idea to run through with USE\u003dkasan, to get a little extra sanity on this stuff:\n\nThanks for the suggestion. I haven\u0027t successfully made the DUT reach ath10k_accumulate_per_peer_tx_stats function. Even with enable_extd_tx_stats\u003e0 and pktlog_filter\u003e0, it does not seem to be called. IIUC, only messages HTT_T2H_MSG_TYPE_PEER_STATS, HTT_T2H_MSG_TYPE_PKTLOG will call the function, but the former is not available on tlv firmware and I fail to trigger the latter with pktlog_filter.\n\nI\u0027ll try with kasan when I find a way to really test the behavior.",
+      "parentUuid": "21aeea0a_29980556",
+      "revId": "47630bdfcf57d230183256ebe62f0e5b824cfffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
