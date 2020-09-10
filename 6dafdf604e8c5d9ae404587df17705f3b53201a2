@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff2728ea_613ade2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-10T15:16:26Z",
+      "side": 1,
+      "message": "This is patch #2 in a series but we don\u0027t need patch #1.  We don\u0027t even really need this patch (since I\u0027m not aware of anyone building qcs404 in our tree).  I didn\u0027t confirm that this was really needed to avoid conflicts to clk-alpha-pll.c but it should be safe and might as well keep that file up-to-date.",
+      "revId": "6dafdf604e8c5d9ae404587df17705f3b53201a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
