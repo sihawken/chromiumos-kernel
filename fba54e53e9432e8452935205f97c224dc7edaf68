@@ -105,6 +105,24 @@
       "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b58bc91_51823430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-10T20:18:18Z",
+      "side": 1,
+      "message": "If you\u0027re using the fromupstream script, you can cheat and have it search for you.\n\nfromupstream.py ... msgid://20200825140001.2941001-1-ndesaulniers@google.com\n\nIt finds: https://lore.kernel.org/patchwork/patch/1295112/",
+      "parentUuid": "663737a1_6ae61145",
+      "revId": "fba54e53e9432e8452935205f97c224dc7edaf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
