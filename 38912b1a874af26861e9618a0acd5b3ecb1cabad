@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fadfd730_63222432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-10T21:03:21Z",
+      "side": 1,
+      "message": "Can\u0027t land with a fuzzy wuzzy panel.  Need a panel spec.",
+      "revId": "38912b1a874af26861e9618a0acd5b3ecb1cabad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
