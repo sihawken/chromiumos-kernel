@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "086d08b7_3433d6e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-10T05:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a948e9_ea75a581",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "28eb27f58581f159b580a239e1dee4df822121a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "526d2d63_0279701a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 23
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-09T23:44:06Z",
       "side": 1,
       "message": "Would that be implemented in a follow-up patch later?",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "28eb27f58581f159b580a239e1dee4df822121a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3033784_edc82269",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-10T05:45:52Z",
+      "side": 1,
+      "message": "Yes, when the camera is ready we will investigate required bandwidth according to used sensors, resolutions etc.",
+      "parentUuid": "526d2d63_0279701a",
       "range": {
         "startLine": 14,
         "startChar": 19,
