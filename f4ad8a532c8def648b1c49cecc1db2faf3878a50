@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fadf7e72_8904355f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-11T12:50:38Z",
+      "side": 1,
+      "message": "Hi CK, instead of reverting CL:2198260, you can also apply this HACK. Since we should solve this issue for upstreaming\n",
+      "revId": "f4ad8a532c8def648b1c49cecc1db2faf3878a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
