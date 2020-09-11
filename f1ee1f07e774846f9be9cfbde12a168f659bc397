@@ -16,6 +16,23 @@
       "revId": "f1ee1f07e774846f9be9cfbde12a168f659bc397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c204309_03b7ef9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-09-11T17:34:40Z",
+      "side": 1,
+      "message": "there is a bug in the kernel patchset that is causing the build to fail, I will bisect it and request chintan fix the offending patch",
+      "revId": "f1ee1f07e774846f9be9cfbde12a168f659bc397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
