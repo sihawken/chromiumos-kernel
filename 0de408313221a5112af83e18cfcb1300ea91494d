@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80af675f_9666509a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-11T17:33:52Z",
+      "side": 1,
+      "message": "You can also tag b:163588149 in this if you want",
+      "revId": "0de408313221a5112af83e18cfcb1300ea91494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
