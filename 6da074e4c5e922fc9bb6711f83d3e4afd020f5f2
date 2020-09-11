@@ -16,6 +16,24 @@
       "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3690c470_ce2fcef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-11T01:19:53Z",
+      "side": 1,
+      "message": "Cool! This debugfs file is collected in feedback reports so I\u0027m trying to improve the quality of the information reported there. If ectool can be used instead maybe we should do that? Does this tool take a significantly longer time to run to collect the information?",
+      "parentUuid": "5cedd918_61bab728",
+      "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
