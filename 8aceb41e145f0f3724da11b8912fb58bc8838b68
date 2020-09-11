@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7971762_1a6fc718",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-09-11T04:14:07Z",
+      "side": 1,
+      "message": "Edited. I\u0027ve tried this patch on asurada with both mtk and rtl wifi.\nMy understanding is this CL won\u0027t affect intel wifi since we\u0027re using iwl7000 which already has this patch(https://chromium.googlesource.com/chromiumos/third_party/kernel/+/b0373967e69cb10d5b19e5ded046739af331e254).",
+      "parentUuid": "df95eecc_7e28fce4",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "8aceb41e145f0f3724da11b8912fb58bc8838b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fd171a8_98d97c4e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
