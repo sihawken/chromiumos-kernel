@@ -124,6 +124,24 @@
       "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a056484b_492e055f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-11T02:15:18Z",
+      "side": 1,
+      "message": "Thanks. Uploaded CL:2405662 for it. Still need to test.",
+      "parentUuid": "68abe1d3_83619491",
+      "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
