@@ -106,6 +106,24 @@
       "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68abe1d3_83619491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-11T01:58:51Z",
+      "side": 1,
+      "message": "\u003e If not I guess we can keep running it until it returns an error\n\nLooks like that should work. ectool returns 1 when an invalid port number is provided:\n\nlocalhost ~ # strace ectool usbpd 2\n.....\nbrk(NULL)                               \u003d 0x575a914e5000\nbrk(0x575a91506000)                     \u003d 0x575a91506000\nioctl(3, _IOC(_IOC_READ|_IOC_WRITE, 0xec, 0, 0x14), 0x575a914e5470) \u003d 12\nioctl(3, _IOC(_IOC_READ|_IOC_WRITE, 0xec, 0, 0x14), 0x575a914e54a0) \u003d 4\nioctl(3, _IOC(_IOC_READ|_IOC_WRITE, 0xec, 0, 0x14), 0x575a914e54c0) \u003d 0\nwrite(2, \"EC result 3 (INVALID_PARAM)\\n\", 28EC result 3 (INVALID_PARAM)\n) \u003d 28\nexit_group(1)                           \u003d ?\n+++ exited with 1 +++",
+      "parentUuid": "50dfd031_b8375b4a",
+      "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
