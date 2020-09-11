@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb590417_dc4cf0d4",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-09-11T00:45:57Z",
+      "side": 1,
+      "message": "Note: you may get some questions about why we are using a u16 to carry a boolean.  This is simply to greatly simplify the parsing logic for these parameters 😊",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "8c64f66be7f4b4a5e50e8d1d9ddb8622e1702357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
