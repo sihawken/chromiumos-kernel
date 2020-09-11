@@ -88,6 +88,24 @@
       "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50dfd031_b8375b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-11T01:50:33Z",
+      "side": 1,
+      "message": "ectool usbpdpower returns 1 line per port available, so one could maybe use that as a proxy for number of ports?\n\nlocalhost ~ # ectool usbpdpower                                                                                                                             \nPort 0: SNK Charger PD 14784mV / 288mA, max 15000mV / 3000mA / 45000mW\nPort 1: Disconnected\n\nI\u0027m not sure there is a direct command though. Aseda might know, I\u0027ve added him to the CL review list.",
+      "parentUuid": "a8b6c564_4c19a148",
+      "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
