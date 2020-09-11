@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cedd918_61bab728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-11T01:09:31Z",
+      "side": 1,
+      "message": "Don\u0027t have too much background on cros EC\u0027s debugfs but:\nectool already prints out this info:\n\n\n localhost ~ # ectool usbpd 0                                                                                                                                \n Port C0: enabled, connected  State:Attached.SNK\n Role:SNK UFP, Polarity:CC2\n CC State:DFP attached\n Cable type:Passive\n TBT Adapter type:Gen3\n Optical Cable:False\n Link LSRX Communication:Bi-directional\n TBT Cable Speed:UNKNOWN\n Rounded support: 3rd Gen rounded support\n PD Partner Capabilities:\n  Unconstrained power",
+      "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
