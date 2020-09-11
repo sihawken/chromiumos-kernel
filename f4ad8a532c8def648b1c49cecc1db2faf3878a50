@@ -16,6 +16,23 @@
       "revId": "f4ad8a532c8def648b1c49cecc1db2faf3878a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b45336e0_ce04c91c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-11T12:57:02Z",
+      "side": 1,
+      "message": "Hi Xin Ji,\n\nBased on the latest comment from Sam, we should remove connector created in bridge_attach().\nHowever, I tried to remove it but failed. I got wrong EDID and kernel hangs. \n\nIt seems that when calling get_edid, there are still some setup (eg. mode_set, mode_valid, mode_fixup) not done yet. Can you help take a look into this? thanks\n\nOn parade bridge ps8640, there\u0027s a similar issue that when get_edid is called, it\u0027s not powered up yet. See https://patchwork.kernel.org/patch/11742245/ ",
+      "revId": "f4ad8a532c8def648b1c49cecc1db2faf3878a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
