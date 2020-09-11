@@ -34,6 +34,24 @@
       "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d7608d2_4e768b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-11T01:36:23Z",
+      "side": 1,
+      "message": "I think it just executes an IOCTL (maybe two) so it should be comparable.",
+      "parentUuid": "3690c470_ce2fcef6",
+      "revId": "6da074e4c5e922fc9bb6711f83d3e4afd020f5f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
