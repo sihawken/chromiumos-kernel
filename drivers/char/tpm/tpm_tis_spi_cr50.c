@@ -162,9 +162,14 @@ static int cr50_spi_flow_control(struct tpm_tis_spi_phy *phy,
 	spi_xfer->len = 1;
 
 	do {
+		ktime_t start, end;
+
 		spi_message_init(&m);
 		spi_message_add_tail(spi_xfer, &m);
+		start = ktime_get();
 		ret = spi_sync_locked(phy->spi_device, &m);
+		end = ktime_get();
+		trace_printk("Single byte sync took %d us\n", (int)ktime_to_us(ktime_sub(end, start)));
 		if (ret < 0)
 			return ret;
 

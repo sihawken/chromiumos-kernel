@@ -83,6 +83,7 @@ int tpm_tis_spi_transfer(struct tpm_tis_data *data, u32 addr, u16 len,
 	spi_bus_lock(phy->spi_device->master);
 
 	while (len) {
+		ktime_t start, end;
 		transfer_len = min_t(u16, len, MAX_SPI_FRAMESIZE);
 
 		phy->iobuf[0] = (in ? 0x80 : 0) | (transfer_len - 1);
@@ -98,7 +99,10 @@ int tpm_tis_spi_transfer(struct tpm_tis_data *data, u32 addr, u16 len,
 
 		spi_message_init(&m);
 		spi_message_add_tail(&spi_xfer, &m);
+		start = ktime_get();
 		ret = spi_sync_locked(phy->spi_device, &m);
+		end = ktime_get();
+		trace_printk("Four byte sync took %d us\n", (int)ktime_to_us(ktime_sub(end, start)));
 		if (ret < 0)
 			goto exit;
 
@@ -122,7 +126,11 @@ int tpm_tis_spi_transfer(struct tpm_tis_data *data, u32 addr, u16 len,
 		spi_message_init(&m);
 		spi_message_add_tail(&spi_xfer, &m);
 		reinit_completion(&phy->ready);
+		start = ktime_get();
 		ret = spi_sync_locked(phy->spi_device, &m);
+		end = ktime_get();
+		trace_printk("%d byte %s data sync took %d us\n", transfer_len,
+			out ? "out" : "in", (int)ktime_to_us(ktime_sub(end, start)));
 		if (ret < 0)
 			goto exit;
 
