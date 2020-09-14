@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56ce211f_31881be5",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-09-14T19:14:16Z",
+      "side": 1,
+      "message": "should this be enable_advmon_interleave_scan?",
+      "range": {
+        "startLine": 274,
+        "startChar": 9,
+        "endLine": 274,
+        "endChar": 31
+      },
+      "revId": "e5ca05d11bab22b2c044261eda5ba8701e7dc868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
