@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffb40f11_70744b9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-09-14T17:30:10Z",
+      "side": 1,
+      "message": "Just nitpick, it is not exactly the lock holder rhashtable_walk_enter() go to sleep, but get preempted while holding the lock.",
+      "revId": "4550077d2fe8fa32864c939e37079b5a847736f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
