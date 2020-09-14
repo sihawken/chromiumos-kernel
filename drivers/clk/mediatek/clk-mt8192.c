@@ -982,7 +982,7 @@ static const struct mtk_gate infra_clks[] = {
 	GATE_INFRA0_FLAGS(CLK_INFRA_SCPSYS, "infra_scpsys", "scp_sel", 4, CLK_IS_CRITICAL),
 	GATE_INFRA0(CLK_INFRA_SEJ, "infra_sej", "axi_sel", 5),
 	GATE_INFRA0(CLK_INFRA_APXGPT, "infra_apxgpt", "axi_sel", 6),
-	GATE_INFRA0(CLK_INFRA_MCUPM, "infra_mcupm", "mcupm_sel", 7),
+	GATE_INFRA0_FLAGS(CLK_INFRA_MCUPM, "infra_mcupm", "mcupm_sel", 7, CLK_IS_CRITICAL),
 	GATE_INFRA0(CLK_INFRA_GCE, "infra_gce", "axi_sel", 8),
 	GATE_INFRA0(CLK_INFRA_GCE2, "infra_gce2", "axi_sel", 9),
 	GATE_INFRA0(CLK_INFRA_THERM, "infra_therm", "axi_sel", 10),
