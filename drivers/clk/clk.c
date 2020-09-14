@@ -1222,11 +1222,15 @@ static void clk_unprepare_unused_subtree(struct clk_core *core)
 }
 
 static int clk_disable_unused_count;
+char do_not_disable_me[][30] = {"infra_device_apc_sync", "infra_pcie_tl_32k", "tl_sel", "infra_pcie_tl_96m", "infra_scpsys", "mfg_bg3d", "scp_sel"};
+// 
 
 static void clk_disable_unused_subtree(struct clk_core *core)
 {
 	struct clk_core *child;
 	unsigned long flags;
+	bool disable;
+	int i;
 
 	lockdep_assert_held(&prepare_lock);
 
@@ -1235,6 +1239,18 @@ static void clk_disable_unused_subtree(struct clk_core *core)
 
 	if (clk_disable_unused_count <= 0)
 		return;
+
+	disable = true;
+	for (i = 0; i < ARRAY_SIZE(do_not_disable_me); i++) {
+		if (!strcmp(core->name, do_not_disable_me[i])) {
+			disable = false;
+			break;
+		}
+	}
+	if (!disable) {
+		pr_info("NOT Disabling %s\n", core->name);
+		return;
+	}
 
 	if (core->flags & CLK_OPS_PARENT_ENABLE)
 		clk_core_prepare_enable(core->parent);
