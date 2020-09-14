@@ -16,6 +16,29 @@
       "revId": "f7e24d397490b10bb7230a466b12ead1b57b7a87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9128277_9d2435a6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-14T17:55:25Z",
+      "side": 1,
+      "message": "and with sdcard?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "f7e24d397490b10bb7230a466b12ead1b57b7a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
