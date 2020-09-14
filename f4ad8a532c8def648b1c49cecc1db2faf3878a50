@@ -33,6 +33,24 @@
       "revId": "f4ad8a532c8def648b1c49cecc1db2faf3878a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "323d1b0c_2df14c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-09-14T06:15:36Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, based on the design, anx7625 DPI port needs be powered on at the system boot up stage and always power on.\n\nFor the eDP port, the driver always power on chip before read EDID, please check the comment in the code.\n\nThanks,\nXin",
+      "parentUuid": "b45336e0_ce04c91c",
+      "revId": "f4ad8a532c8def648b1c49cecc1db2faf3878a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

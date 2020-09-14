@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c216b7bd_2885338b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-09-14T06:15:36Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, the driver add power status checking before read edid.",
+      "range": {
+        "startLine": 1278,
+        "startChar": 1,
+        "endLine": 1280,
+        "endChar": 38
+      },
+      "revId": "ae4e73d864d8f65ed64f01c10516784e35c410db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
