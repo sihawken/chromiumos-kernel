@@ -85,6 +85,8 @@ static int virtio_video_send_resource_create_object(struct vb2_buffer *vb,
 	ent = kcalloc(1, sizeof(*ent), GFP_KERNEL);
 	uuid_copy((uuid_t *) &ent->uuid, &uuid);
 
+	pr_err("AKA %s(): call virtio_video_cmd_resource_create_object(queue_type=%d, resource_id=%u, )",
+			__func__, queue_type, virtio_vb->resource_id);
 	ret = virtio_video_cmd_resource_create_object(vv, stream->stream_id,
 						      resource_id,
 						      queue_type,
@@ -209,6 +211,7 @@ static int virtio_video_buf_init_virtio_object(struct vb2_buffer *vb)
 	}
 	virtio_video_resource_id_get(vv, &resource_id);
 
+	pr_err("AKA %s(): call virtio_video_send_resource_create_object(resource_id=%u)", __func__, resource_id);
 	ret = virtio_video_send_resource_create_object(vb, resource_id, uuid);
 	if (ret) {
 		virtio_video_resource_id_put(vv, resource_id);
@@ -259,6 +262,7 @@ int virtio_video_buf_prepare(struct vb2_buffer *vb)
 	 * one, send RESOURCE_CREATE again to register the object.
 	 */
 	if (!uuid_equal(&uuid, &virtio_vb->uuid)) {
+		pr_err("AKA %s(): call virtio_video_send_resource_create_object(resource_id=%u)", __func__, virtio_vb->resource_id);
 		ret = virtio_video_send_resource_create_object(
 			vb, virtio_vb->resource_id, uuid);
 		if (ret)
@@ -795,8 +799,10 @@ static void virtio_video_worker(struct work_struct *work)
 	mutex_lock(dst_vq->lock);
 	for (;;) {
 		dst_vb = v4l2_m2m_next_dst_buf(stream->fh.m2m_ctx);
-		if (dst_vb == NULL)
+		if (dst_vb == NULL) {
+			pr_err("AKA %s(): dst_vb = NULL, break", __func__);
 			break;
+		}
 
 		vb2_buf = &dst_vb->vb2_buf;
 		virtio_vb = to_virtio_vb(vb2_buf);
@@ -804,6 +810,8 @@ static void virtio_video_worker(struct work_struct *work)
 		for (i = 0; i < vb2_buf->num_planes; ++i)
 			data_size[i] = vb2_buf->planes[i].bytesused;
 
+		pr_err("AKA %s(): call virtio_video_cmd_resource_queue(QUEUE_TYPE_OUTPUT, data_size[0]=%u)",
+				__func__, data_size[0]);
 		ret = virtio_video_cmd_resource_queue
 			(vv, stream->stream_id, virtio_vb, data_size,
 			 vb2_buf->num_planes, VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT);
@@ -823,12 +831,16 @@ static void virtio_video_worker(struct work_struct *work)
 
 	mutex_lock(src_vq->lock);
 	for (;;) {
-		if (stream->state == STREAM_STATE_DRAIN)
+		if (stream->state == STREAM_STATE_DRAIN) {
+			pr_err("AKA %s(): drain, break", __func__);
 			break;
+		}
 
 		src_vb = v4l2_m2m_next_src_buf(stream->fh.m2m_ctx);
-		if (src_vb == NULL)
+		if (src_vb == NULL) {
+			pr_err("AKA %s(): src_vb = NULL, break", __func__);
 			break;
+		}
 
 		vb2_buf = &src_vb->vb2_buf;
 		virtio_vb = to_virtio_vb(vb2_buf);
@@ -836,6 +848,8 @@ static void virtio_video_worker(struct work_struct *work)
 		for (i = 0; i < vb2_buf->num_planes; ++i)
 			data_size[i] = vb2_buf->planes[i].bytesused;
 
+		pr_err("AKA %s(): call virtio_video_cmd_resource_queue(QUEUE_TYPE_INPUT, data_size[0]=%u)",
+				__func__, data_size[0]);
 		ret = virtio_video_cmd_resource_queue
 			(vv, stream->stream_id, virtio_vb, data_size,
 			 vb2_buf->num_planes, VIRTIO_VIDEO_QUEUE_TYPE_INPUT);
