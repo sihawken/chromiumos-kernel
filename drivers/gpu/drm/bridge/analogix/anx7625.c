@@ -1209,7 +1209,7 @@ static void anx7625_work_func(struct work_struct *work)
 		return;
 
 	if (ctx->bridge_attached)
-		drm_helper_hpd_irq_event(ctx->connector.dev);
+		drm_helper_hpd_irq_event(ctx->bridge.dev);
 }
 
 static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
@@ -1256,11 +1256,6 @@ static int anx7625_parse_dt(struct device *dev,
 	return 0;
 }
 
-static inline struct anx7625_data *connector_to_anx7625(struct drm_connector *c)
-{
-	return container_of(c, struct anx7625_data, connector);
-}
-
 static inline struct anx7625_data *bridge_to_anx7625(struct drm_bridge *bridge)
 {
 	return container_of(bridge, struct anx7625_data, bridge);
@@ -1271,9 +1266,15 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 	struct device *dev = &ctx->client->dev;
 	struct s_edid_data *p_edid = &ctx->slimport_edid_p;
 	int edid_num;
+	u8 *edid;
 
-	if (ctx->slimport_edid_p.edid_block_num > 0)
-		return (struct edid *)&ctx->slimport_edid_p.edid_raw_data;
+	if ((edid = kmalloc(FOUR_BLOCK_SIZE, GFP_KERNEL)) == NULL)
+		return NULL;
+
+	if (ctx->slimport_edid_p.edid_block_num > 0) {
+		memcpy(edid, ctx->slimport_edid_p.edid_raw_data, FOUR_BLOCK_SIZE);
+		return (struct edid *)edid;
+	}
 
 	anx7625_low_power_mode_check(ctx, 1);
 	edid_num = sp_tx_edid_read(ctx, p_edid->edid_raw_data);
@@ -1286,55 +1287,9 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 
 	p_edid->edid_block_num = edid_num;
 
-	return (struct edid *)&ctx->slimport_edid_p.edid_raw_data;
+	memcpy(edid, ctx->slimport_edid_p.edid_raw_data, FOUR_BLOCK_SIZE);
+	return (struct edid *)edid;
 }
-
-static int anx7625_get_modes(struct drm_connector *connector)
-{
-	struct anx7625_data *ctx = connector_to_anx7625(connector);
-	int err, num_modes;
-	struct edid *p_edid;
-	struct device *dev = &ctx->client->dev;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "drm get modes\n");
-
-	p_edid = anx7625_get_edid(ctx);
-	if (!p_edid) {
-		DRM_DEV_ERROR(dev, "Fail to get EDID\n");
-		return -EIO;
-	}
-
-	err = drm_connector_update_edid_property(connector, p_edid);
-	if (err) {
-		DRM_DEV_ERROR(dev, "Fail to update EDID property: %d\n", err);
-		return err;
-	}
-
-	num_modes = drm_add_edid_modes(connector, p_edid);
-	DRM_DEV_DEBUG_DRIVER(dev, "num_modes(%d)\n", num_modes);
-
-	return num_modes;
-}
-
-static enum drm_mode_status
-anx7625_connector_mode_valid(struct drm_connector *connector,
-			     struct drm_display_mode *mode)
-{
-	struct anx7625_data *ctx = connector_to_anx7625(connector);
-	struct device *dev = &ctx->client->dev;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "drm modes valid verify\n");
-
-	if (mode->clock > SUPPORT_PIXEL_CLOCK)
-		return MODE_CLOCK_HIGH;
-
-	return MODE_OK;
-}
-
-static struct drm_connector_helper_funcs anx7625_connector_helper_funcs = {
-	.get_modes = anx7625_get_modes,
-	.mode_valid = anx7625_connector_mode_valid,
-};
 
 static enum drm_connector_status anx7625_sink_detect(struct anx7625_data *ctx)
 {
@@ -1344,26 +1299,6 @@ static enum drm_connector_status anx7625_sink_detect(struct anx7625_data *ctx)
 
 	return connector_status_connected;
 }
-
-static enum drm_connector_status anx7625_detect(struct drm_connector *connector,
-						bool force)
-{
-	struct anx7625_data *ctx = connector_to_anx7625(connector);
-	struct device *dev = &ctx->client->dev;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "drm connector detect\n");
-
-	return anx7625_sink_detect(ctx);
-}
-
-static const struct drm_connector_funcs anx7625_connector_funcs = {
-	.fill_modes = drm_helper_probe_single_connector_modes,
-	.detect = anx7625_detect,
-	.destroy = drm_connector_cleanup,
-	.reset = drm_atomic_helper_connector_reset,
-	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
-	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
-};
 
 static int anx7625_attach_dsi(struct anx7625_data *ctx)
 {
@@ -1418,9 +1353,6 @@ static void anx7625_bridge_detach(struct drm_bridge *bridge)
 		mipi_dsi_detach(ctx->dsi);
 		mipi_dsi_device_unregister(ctx->dsi);
 	}
-
-	if (ctx->bridge_attached)
-		drm_connector_unregister(&ctx->connector);
 }
 
 static int anx7625_bridge_attach(struct drm_bridge *bridge,
@@ -1439,36 +1371,9 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 		return -ENODEV;
 	}
 
-	err = drm_connector_init(bridge->dev, &ctx->connector,
-				 &anx7625_connector_funcs,
-				 DRM_MODE_CONNECTOR_eDP);
-	if (err) {
-		DRM_DEV_ERROR(dev, "Fail to initialize connector: %d\n", err);
-		return err;
-	}
-
-	drm_connector_helper_add(&ctx->connector,
-				 &anx7625_connector_helper_funcs);
-
-	err = drm_connector_register(&ctx->connector);
-	if (err) {
-		DRM_DEV_ERROR(dev, "Fail to register connector: %d\n", err);
-		return err;
-	}
-
-	ctx->connector.polled = DRM_CONNECTOR_POLL_HPD;
-
-	err = drm_connector_attach_encoder(&ctx->connector, bridge->encoder);
-	if (err) {
-		DRM_DEV_ERROR(dev, "Fail to attach encoder: %d\n", err);
-		drm_connector_unregister(&ctx->connector);
-		return err;
-	}
-
 	err = anx7625_attach_dsi(ctx);
 	if (err) {
 		DRM_DEV_ERROR(dev, "Fail to attach to dsi : %d\n", err);
-		drm_connector_unregister(&ctx->connector);
 		return err;
 	}
 
@@ -1875,7 +1780,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	platform->bridge.funcs = &anx7625_bridge_funcs;
 	platform->bridge.of_node = client->dev.of_node;
-	platform->bridge.ops = DRM_BRIDGE_OP_EDID;
+	platform->bridge.ops = DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
 	platform->bridge.type = DRM_MODE_CONNECTOR_eDP;
 	drm_bridge_add(&platform->bridge);
 
