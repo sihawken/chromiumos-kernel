@@ -63,6 +63,30 @@
       "revId": "f7e24d397490b10bb7230a466b12ead1b57b7a87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df72d201_62346ce9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-14T18:15:08Z",
+      "side": 1,
+      "message": "Oh I missed the other file and thought only this one had sdhc_2 enabled. Nothing to do.",
+      "parentUuid": "474b37a0_9574db8d",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "f7e24d397490b10bb7230a466b12ead1b57b7a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
