@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704dc939_4a037146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T23:03:17Z",
+      "side": 1,
+      "message": "* Patches 3-5 in a 5-part series posted upstream, but patches #1 and #2 are not dependencies.\n* Nothing else super relevant landed nearby.  \n* Picking seems nice to make future picks easier.",
+      "revId": "2160104d360303f34c747cb869caf537cd2c9484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
