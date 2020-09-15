@@ -22,6 +22,30 @@
       "revId": "7eda9770bdfa2961e0634c282b4c2b00732e6afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad07052_cd80be35",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-09-15T07:01:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c52f49d1_5cb3dee5",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 15
+      },
+      "revId": "7eda9770bdfa2961e0634c282b4c2b00732e6afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
