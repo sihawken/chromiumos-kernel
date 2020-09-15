@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df158542_c1ced5b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T23:04:13Z",
+      "side": 1,
+      "message": "Just be be clean, could you pick this before this one?\n\n  066571516bea dt-bindings: phy: qcom,qmp: Add ipq8074 usb dt bindings\n\n",
+      "revId": "0ae035cd0cdd6d45911c4be0a2ffb195917b9968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
