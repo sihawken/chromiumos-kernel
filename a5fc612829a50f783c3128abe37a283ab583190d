@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46472e70_a2d15e7b",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-09-15T06:18:53Z",
+      "side": 1,
+      "message": "Can you print the state here?",
+      "range": {
+        "startLine": 269,
+        "startChar": 49,
+        "endLine": 269,
+        "endChar": 51
+      },
+      "revId": "a5fc612829a50f783c3128abe37a283ab583190d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e3b621_6398b4a2",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-09-15T06:18:53Z",
+      "side": 1,
+      "message": "Don\u0027t we want to return an error (-EINVAL) in this case?\nOtherwise, the driver state will go wrong.\n\nI\u0027d check the sate in `try_decoder_cmd()` and return -EINVAL there.",
+      "revId": "a5fc612829a50f783c3128abe37a283ab583190d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
