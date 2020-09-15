@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbe71ed3_3622aace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T16:34:53Z",
+      "side": 1,
+      "message": "Other than changing this to UPSTREAM, lgtm.  We already have the needed patch in CL:2328430 and it seems fine to just take this machine driver.",
+      "revId": "dc0fec8f08d441d9dd3c900e87f4a875e5b77897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
