@@ -274,14 +274,23 @@ static int vfio_pci_enable(struct vfio_pci_device *vdev)
 	if (ret)
 		return ret;
 
-	/* If reset fails because of the device lock, fail this path entirely */
-	ret = pci_try_reset_function(pdev);
-	if (ret == -EAGAIN) {
-		pci_disable_device(pdev);
-		return ret;
+	if (vfio_pci_is_vga(pdev) && pdev->vendor == PCI_VENDOR_ID_INTEL) {
+		/* Do not drop video device initializaiton state with
+		 * pci function reset.
+		 * TODO: Use Intel Gfx reset engine if possible.
+		 */
+		vdev->reset_works = 0;
+	} else {
+		/* If reset fails because of the device lock,
+		 * fail this path entirely
+		 */
+		ret = pci_try_reset_function(pdev);
+		if (ret == -EAGAIN) {
+			pci_disable_device(pdev);
+			return ret;
+		}
+		vdev->reset_works = !ret;
 	}
-
-	vdev->reset_works = !ret;
 	pci_save_state(pdev);
 	vdev->pci_saved_state = pci_store_saved_state(pdev);
 	if (!vdev->pci_saved_state)
