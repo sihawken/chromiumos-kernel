@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2d790951_9ef20d2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-09-15T06:19:53Z",
+      "side": 1,
+      "message": "Could you add b:151703605? We are collecting our local fixes there.",
+      "revId": "a5fc612829a50f783c3128abe37a283ab583190d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46472e70_a2d15e7b",
         "filename": "drivers/media/virtio/virtio_video_dec.c",
         "patchSetId": 2
