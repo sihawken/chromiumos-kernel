@@ -105,7 +105,7 @@ struct usb_port {
 	unsigned int is_superspeed:1;
 	unsigned int usb3_lpm_u1_permit:1;
 	unsigned int usb3_lpm_u2_permit:1;
-	unsigned int usb3_compliance_mode:1;
+	unsigned int test_mode:1;
 };
 
 #define to_usb_port(_dev) \
@@ -122,7 +122,7 @@ extern int hub_port_debounce(struct usb_hub *hub, int port1,
 		bool must_be_connected);
 extern int usb_clear_port_feature(struct usb_device *hdev,
 		int port1, int feature);
-extern int usb_set_port_compliance(struct usb_device *hdev,
+extern int usb_set_port_test_enable(struct usb_device *hdev,
 		int port1, bool enable);
 
 static inline bool hub_is_port_power_switchable(struct usb_hub *hub)

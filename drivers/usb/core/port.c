@@ -81,15 +81,15 @@ static ssize_t quirks_store(struct device *dev, struct device_attribute *attr,
 }
 static DEVICE_ATTR_RW(quirks);
 
-static ssize_t enable_compliance_show(struct device *dev,
+static ssize_t enable_test_show(struct device *dev,
 			   struct device_attribute *attr, char *buf)
 {
 	struct usb_port *port_dev = to_usb_port(dev);
 
-	return sprintf(buf, "%u\n", port_dev->usb3_compliance_mode);
+	return sprintf(buf, "%u\n", port_dev->test_mode);
 }
 
-static ssize_t enable_compliance_store(struct device *dev, struct device_attribute *attr,
+static ssize_t enable_test_store(struct device *dev, struct device_attribute *attr,
 			    const char *buf, size_t count)
 {
 	struct usb_port *port_dev = to_usb_port(dev);
@@ -103,20 +103,17 @@ static ssize_t enable_compliance_store(struct device *dev, struct device_attribu
 
 	enable = !!value;
 
-	if (!hub_is_superspeed(hdev))
+	if (port_dev->test_mode == enable)
 		return -EINVAL;
 
-	if (port_dev->usb3_compliance_mode == enable)
-		return -EINVAL;
-
-	ret = usb_set_port_compliance(hdev, port_dev->portnum, enable);
+	ret = usb_set_port_test_enable(hdev, port_dev->portnum, enable);
 	if (ret < 0)
 		return ret;
 
-	port_dev->usb3_compliance_mode = !!value;
+	port_dev->test_mode = !!value;
 	return count;
 }
-static DEVICE_ATTR_RW(enable_compliance);
+static DEVICE_ATTR_RW(enable_test);
 
 static ssize_t usb3_lpm_permit_show(struct device *dev,
 			      struct device_attribute *attr, char *buf)
@@ -189,7 +186,7 @@ static struct attribute *port_dev_attrs[] = {
 	&dev_attr_location.attr,
 	&dev_attr_quirks.attr,
 	&dev_attr_over_current_count.attr,
-	&dev_attr_enable_compliance.attr,
+	&dev_attr_enable_test.attr,
 	NULL,
 };
 

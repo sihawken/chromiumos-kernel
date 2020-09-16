@@ -4381,18 +4381,49 @@ int usb_port_disable(struct usb_device *udev)
 	return hub_port_disable(hub, udev->portnum, 0);
 }
 
-int usb_set_port_compliance(struct usb_device *hdev, int port1, bool enable)
+int usb_set_port_test_enable(struct usb_device *hdev, int port1, bool enable)
 {
 	struct usb_hub *hub = usb_hub_to_struct_hub(hdev);
 	struct usb_port *port_dev = hub->ports[port1 - 1];
+	int ret = 0;
 
-	dev_err(&hdev->dev, "%s port compliance mode port %d\n", enable ? "set" : "clear", port1);
-
-	if (!hub_is_superspeed(hdev))
-		return -EINVAL;
+	if (!enable) {
+		dev_err(&hdev->dev, "sorry, you need to reboot to restore the state\n");
+		return -ENODEV;
+	}
 
 	/* TODO: check current port status */
-	return hub_set_port_link_state(hub, port_dev->portnum, USB_SS_PORT_LS_COMP_MOD);
+
+	if (hub_is_superspeed(hdev)) {
+		dev_err(&hdev->dev, "%s port compliance mode port %d\n", enable ? "set" : "clear", port1);
+
+		ret = hub_set_port_link_state(hub, port_dev->portnum, USB_SS_PORT_LS_COMP_MOD);
+	} else {
+#if 0
+		struct usb_hcd *hcd = bus_to_hcd(hdev->bus);
+		struct usb_device *rhdev = hcd->self.root_hub;
+		struct usb_hub *rh = usb_hub_to_struct_hub(rhdev);
+
+		if (rh != hub) {
+			dev_err(&hdev->dev, "%s port test mode/FORCE_ENABLE for port %d\n",
+				enable ? "set" : "clear", port1);
+			ret = set_port_feature(hdev, port1 | (TEST_FORCE_EN << 8), USB_PORT_FEAT_TEST);
+		}
+
+		if (!ret) {
+			/* XXX: assuming rh has only one port */
+			dev_err(&rhdev->dev, "%s port test/TEST_PACKET for roothub port0\n",
+				enable ? "set" : "clear");
+
+			ret = set_port_feature(rhdev, 1 | (TEST_PACKET << 8), USB_PORT_FEAT_TEST);
+		}
+#else
+		ret = set_port_feature(hdev, port1 | (TEST_PACKET << 8), USB_PORT_FEAT_TEST);
+#endif
+	}
+
+	dev_err(&hdev->dev, "%s.\n", ret ? "failed" : "entered");
+	return ret;
 }
 
 /* USB 2.0 spec, 7.1.7.3 / fig 7-29:
