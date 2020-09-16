@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19f1ea47_63eac10c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-16T17:30:16Z",
+      "side": 1,
+      "message": "We don\u0027t usually apply merges to stable releases, much less so without explanation. Worse, there is no CQ coverage in stable releases, meaning this CL would go in all but untested. I won\u0027t take responsibility for this CL. I may drop CR-2 to CR-1 if there is a good explanation. So far there is none, neither here nor in the merge bug.\n",
+      "revId": "9d815ba75336cae2fe82d1967b7d790b7cd17ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
