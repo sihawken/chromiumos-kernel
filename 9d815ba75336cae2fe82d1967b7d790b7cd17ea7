@@ -16,6 +16,23 @@
       "revId": "9d815ba75336cae2fe82d1967b7d790b7cd17ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ea54295_e16dc3e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-09-16T18:30:10Z",
+      "side": 1,
+      "message": "I will abandon this. I was trying to find just the patch for https://b.corp.google.com/issues/159282511\n\nWhen I found your original patch, and was experimenting with cherry picking, it auto-tagged you as a reviewer. Apologies.\n",
+      "revId": "9d815ba75336cae2fe82d1967b7d790b7cd17ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
