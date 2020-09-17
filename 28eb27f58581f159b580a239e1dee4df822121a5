@@ -93,6 +93,30 @@
       "revId": "28eb27f58581f159b580a239e1dee4df822121a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafda63e_e206de00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-09-17T19:57:11Z",
+      "side": 1,
+      "message": "At the moment, I will add only minimal support for requests to the interconnect FW.",
+      "parentUuid": "f3033784_edc82269",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "28eb27f58581f159b580a239e1dee4df822121a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
