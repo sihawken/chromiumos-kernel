@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb739d4a_7ffe68a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-09-17T23:27:05Z",
+      "side": 1,
+      "message": "Hey Sean Paul\u0027s robot 😊\n\nI think you\u0027re confused, since this isn\u0027t a cherry pick. Human Sean Paul, please let me know if I should have some special message along with the rollback, different than what is already there.",
+      "revId": "241c466e78b33119ac46e5e6ea4b3fd5edb401d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
