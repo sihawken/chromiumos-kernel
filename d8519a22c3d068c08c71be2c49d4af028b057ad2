@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c0b1b82_4dbe59c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-17T23:51:06Z",
+      "side": 1,
+      "message": "Why didn\u0027t the patch apply cleanly?\n",
+      "revId": "d8519a22c3d068c08c71be2c49d4af028b057ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
