@@ -16,6 +16,23 @@
       "revId": "241c466e78b33119ac46e5e6ea4b3fd5edb401d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cebead21_955d0692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2020-09-17T23:40:02Z",
+      "side": 1,
+      "message": "Thanks for the help this evening, Sean!",
+      "revId": "241c466e78b33119ac46e5e6ea4b3fd5edb401d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
