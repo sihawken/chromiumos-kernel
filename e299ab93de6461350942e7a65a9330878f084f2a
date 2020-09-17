@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0985e4c5_5f365f02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-09-17T17:03:01Z",
+      "side": 1,
+      "message": "Nit: there shouldn\u0027t be an \"and\" in this list (the line is supposed to be machine-readable)",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb3417c6_24cdfb0b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -13,6 +36,23 @@
       "writtenOn": "2020-09-17T05:38:06Z",
       "side": 1,
       "message": "Cherry-Pick from v4.19, please help to review.",
+      "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "605a6da0_b8ec449b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-09-17T17:03:01Z",
+      "side": 1,
+      "message": "Do you have a firmware binary we can test this (or the patch for one of the other Kernel versions) with? After the problems we had with the previous change, I\u0027d like to do another level of verification here.",
       "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
