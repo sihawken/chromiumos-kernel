@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3987dfda_71fc79e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-17T12:10:03Z",
+      "side": 1,
+      "message": "This will be cleaned up in https://b.corp.google.com/issues/131870692, right? Can you add a comment to explain that you merged this but that 8183 code should not break 8173?",
+      "revId": "61ac04317b8b2125e9e033af71fc3f8cdec0a1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
