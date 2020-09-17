@@ -16,6 +16,24 @@
       "revId": "bff6416ff1f48934650eddc71e94f678e5eaa0bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b6c3784_375f749c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-09-17T08:40:50Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, fix compiling error, upstream v16.\nThanks,\nXin",
+      "parentUuid": "b97fb6dd_5d58ea68",
+      "revId": "bff6416ff1f48934650eddc71e94f678e5eaa0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
