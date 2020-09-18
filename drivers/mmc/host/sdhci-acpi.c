@@ -645,6 +645,32 @@ static const struct sdhci_acpi_chip sdhci_acpi_chip_amd = {
 	.ops = &sdhci_acpi_ops_amd,
 };
 
+static bool sdhci_acpi_amd_emmc_presets_broken(struct sdhci_host *host)
+{
+	u16 preset;
+	unsigned int divider, base_clock, clock;
+
+	preset = sdhci_readw(host, SDHCI_PRESET_FOR_SDR50);
+	divider = (preset & SDHCI_PRESET_SDCLK_FREQ_MASK) >>
+		  SDHCI_PRESET_SDCLK_FREQ_SHIFT;
+	base_clock = (host->caps & SDHCI_CLOCK_V3_BASE_MASK)
+			>> SDHCI_CLOCK_BASE_SHIFT;
+
+	base_clock *= 1000000;
+
+	if (divider)
+		divider *= 2;
+	else
+		divider = 1;
+
+	clock = base_clock / divider;
+
+	if (clock > MMC_HIGH_52_MAX_DTR)
+		return true;
+
+	return false;
+}
+
 static int sdhci_acpi_emmc_amd_probe_slot(struct platform_device *pdev,
 					  const char *hid, const char *uid)
 {
@@ -658,6 +684,9 @@ static int sdhci_acpi_emmc_amd_probe_slot(struct platform_device *pdev,
 	if ((host->caps1 & SDHCI_SUPPORT_SDR104) &&
 	    (host->mmc->caps & MMC_CAP_1_8V_DDR))
 		host->mmc->caps2 = MMC_CAP2_HS400_1_8V;
+
+	if (sdhci_acpi_amd_emmc_presets_broken(host))
+		host->quirks2 |= SDHCI_QUIRK2_PRESET_VALUE_BROKEN;
 
 	host->mmc_host_ops.select_drive_strength = amd_select_drive_strength;
 	host->mmc_host_ops.set_ios = amd_set_ios;
