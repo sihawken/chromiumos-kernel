@@ -89,10 +89,11 @@ static const struct v4l2_file_operations rkisp1_stats_fops = {
 };
 
 static int rkisp1_stats_vb2_queue_setup(struct vb2_queue *vq,
+					const void *parg,
 					unsigned int *num_buffers,
 					unsigned int *num_planes,
 					unsigned int sizes[],
-					struct device *alloc_devs[])
+					void *alloc_ctxs[])
 {
 	struct rkisp1_stats *stats = vq->drv_priv;
 
@@ -341,7 +342,7 @@ rkisp1_stats_send_measurement(struct rkisp1_stats *stats, u32 isp_ris)
 	vb2_set_plane_payload(&cur_buf->vb.vb2_buf, 0,
 			      sizeof(struct rkisp1_stat_buffer));
 	cur_buf->vb.sequence = frame_sequence;
-	cur_buf->vb.vb2_buf.timestamp = timestamp;
+	cur_buf->vb.timestamp = ns_to_timeval(timestamp);
 	vb2_buffer_done(&cur_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
 }
 
@@ -404,7 +405,7 @@ int rkisp1_stats_register(struct rkisp1_stats *stats,
 	video_set_drvdata(vdev, stats);
 
 	node->pad.flags = MEDIA_PAD_FL_SINK;
-	ret = media_entity_pads_init(&vdev->entity, 1, &node->pad);
+	ret = media_entity_init(&vdev->entity, 1, &node->pad, 0);
 	if (ret)
 		goto err_release_queue;
 
