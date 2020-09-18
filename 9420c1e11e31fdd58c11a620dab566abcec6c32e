@@ -52,6 +52,24 @@
       "revId": "9420c1e11e31fdd58c11a620dab566abcec6c32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8820072_bd12302d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-18T21:07:48Z",
+      "side": 1,
+      "message": "\u003e \u003e It seems to be expected at the moment, as I confirmed this behavior with and without the series.\n\u003e So this was observed on CPFE images?\nI only tried flashing latest cros/chromeos-5.4 kernel, not the latest CPFE image itself (I can try this out).\n\u003e \u003e It seems that the port is stuck in the sleep state and a Type C pen drive woke it up for me.\n\u003e Note that the EC correctly detected the Thunderbolt dock, and the connector class enumerated the device correctly (without any Mux errors reported)\nI noticed this too with the \u0027ectool usbpdmuxinfo\u0027 output it showed TBT\u003d1",
+      "parentUuid": "b28351b9_f599f893",
+      "revId": "9420c1e11e31fdd58c11a620dab566abcec6c32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
