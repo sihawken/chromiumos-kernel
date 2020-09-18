@@ -16,6 +16,24 @@
       "revId": "0a0da7e54fa7886217136ab5d64157862ff59ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f558b2a0_73375463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-09-18T15:43:02Z",
+      "side": 1,
+      "message": "I don\u0027t have access to the bug https://partnerissuetracker.corp.google.com/u/1/issues/166467899\n\ncan you please provide me access? what is the original issue seen?",
+      "parentUuid": "ee67b4c4_7c1acb14",
+      "revId": "0a0da7e54fa7886217136ab5d64157862ff59ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
