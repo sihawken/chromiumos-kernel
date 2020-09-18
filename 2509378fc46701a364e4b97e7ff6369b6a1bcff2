@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414a1616_7ab55831",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-18T19:37:10Z",
+      "side": 1,
+      "message": "Needs unit address",
+      "range": {
+        "startLine": 710,
+        "startChar": 20,
+        "endLine": 710,
+        "endChar": 21
+      },
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f46738_bde1e215",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-18T19:37:10Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d717300_5ec4a4a3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-18T19:37:10Z",
+      "side": 1,
+      "message": "GIC_SPI",
+      "range": {
+        "startLine": 730,
+        "startChar": 17,
+        "endLine": 730,
+        "endChar": 18
+      },
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a57d412_4fd15db7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-18T19:37:10Z",
+      "side": 1,
+      "message": "Preferably add another newline here so it\u0027s not attached to \u0027ports\u0027.",
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
