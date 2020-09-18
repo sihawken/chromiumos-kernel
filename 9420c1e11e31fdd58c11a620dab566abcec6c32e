@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9654e74f_b3228e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-18T19:35:14Z",
+      "side": 1,
+      "message": "Tried the entire series till here (i.e no debugfs patches).\n\nOn Proto2 I find that with no devices attached, S0ix appears to work OK (are there counters I can probe to verify this?) when there is no TBT device attached.\n\nHowever, *after* resume, subsequent TBT hotplugs fail. Is this expected?",
+      "revId": "9420c1e11e31fdd58c11a620dab566abcec6c32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
