@@ -42,6 +42,29 @@
     },
     {
       "key": {
+        "uuid": "5e41b7e2_d96e57ba",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-18T19:42:16Z",
+      "side": 1,
+      "message": "Having -clk is redundant. Please remove it from clock-names.",
+      "range": {
+        "startLine": 726,
+        "startChar": 28,
+        "endLine": 726,
+        "endChar": 32
+      },
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d717300_5ec4a4a3",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 11
