@@ -19,6 +19,7 @@
 #include <linux/phy/phy.h>
 #include <linux/phy/phy-mipi-dphy.h>
 #include <media/v4l2-fwnode.h>
+#include <media/videobuf2-dma-contig.h>
 
 #include "rkisp1-common.h"
 
@@ -135,10 +136,10 @@ static int rkisp1_create_links(struct rkisp1_device *rkisp1)
 		}
 		source_pad = ret;
 
-		ret = media_create_pad_link(&sd->entity, source_pad,
-					    &rkisp1->isp.sd.entity,
-					    RKISP1_ISP_PAD_SINK_VIDEO,
-					    flags);
+		ret = media_entity_create_link(&sd->entity, source_pad,
+					       &rkisp1->isp.sd.entity,
+					       RKISP1_ISP_PAD_SINK_VIDEO,
+					       flags);
 		if (ret)
 			return ret;
 
@@ -151,16 +152,16 @@ static int rkisp1_create_links(struct rkisp1_device *rkisp1)
 	for (i = 0; i < 2; i++) {
 		source = &rkisp1->isp.sd.entity;
 		sink = &rkisp1->resizer_devs[i].sd.entity;
-		ret = media_create_pad_link(source, RKISP1_ISP_PAD_SOURCE_VIDEO,
-					    sink, RKISP1_RSZ_PAD_SINK,
-					    MEDIA_LNK_FL_ENABLED);
+		ret = media_entity_create_link(source, RKISP1_ISP_PAD_SOURCE_VIDEO,
+						sink, RKISP1_RSZ_PAD_SINK,
+					        MEDIA_LNK_FL_ENABLED);
 		if (ret)
 			return ret;
 
 		source = sink;
 		sink = &rkisp1->capture_devs[i].vnode.vdev.entity;
-		ret = media_create_pad_link(source, RKISP1_RSZ_PAD_SRC,
-					    sink, 0, flags);
+		ret = media_entity_create_link(source, RKISP1_RSZ_PAD_SRC,
+					       sink, 0, flags);
 		if (ret)
 			return ret;
 	}
@@ -168,16 +169,16 @@ static int rkisp1_create_links(struct rkisp1_device *rkisp1)
 	/* params links */
 	source = &rkisp1->params.vnode.vdev.entity;
 	sink = &rkisp1->isp.sd.entity;
-	ret = media_create_pad_link(source, 0, sink,
-				    RKISP1_ISP_PAD_SINK_PARAMS, flags);
+	ret = media_entity_create_link(source, 0, sink,
+					RKISP1_ISP_PAD_SINK_PARAMS, flags);
 	if (ret)
 		return ret;
 
 	/* 3A stats links */
 	source = &rkisp1->isp.sd.entity;
 	sink = &rkisp1->stats.vnode.vdev.entity;
-	return media_create_pad_link(source, RKISP1_ISP_PAD_SOURCE_STATS,
-				     sink, 0, flags);
+	return media_entity_create_link(source, RKISP1_ISP_PAD_SOURCE_STATS,
+				        sink, 0, flags);
 }
 
 static int rkisp1_subdev_notifier_bound(struct v4l2_async_notifier *notifier,
@@ -249,7 +250,7 @@ static int rkisp1_subdev_notifier(struct rkisp1_device *rkisp1)
 
 	while (1) {
 		struct v4l2_fwnode_endpoint vep = {
-			.bus_type = V4L2_MBUS_CSI2_DPHY
+			.bus_type = V4L2_MBUS_CSI2
 		};
 		struct rkisp1_sensor_async *rk_asd = NULL;
 		struct fwnode_handle *ep;
@@ -512,7 +513,6 @@ static int rkisp1_probe(struct platform_device *pdev)
 	rkisp1->media_dev.dev = &pdev->dev;
 	strscpy(rkisp1->media_dev.bus_info, RKISP1_BUS_INFO,
 		sizeof(rkisp1->media_dev.bus_info));
-	media_device_init(&rkisp1->media_dev);
 
 	v4l2_dev = &rkisp1->v4l2_dev;
 	v4l2_dev->mdev = &rkisp1->media_dev;
@@ -522,10 +522,17 @@ static int rkisp1_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+	rkisp1->alloc_ctx = vb2_dma_contig_init_ctx(rkisp1->v4l2_dev.dev);
+	if (IS_ERR(rkisp1->alloc_ctx)) {
+		dev_err(dev, "Failed to init alloc ctx: %d\n",
+			PTR_ERR(rkisp1->alloc_ctx));
+		goto err_unreg_v4l2_dev;
+	}
+
 	ret = media_device_register(&rkisp1->media_dev);
 	if (ret) {
 		dev_err(dev, "Failed to register media device: %d\n", ret);
-		goto err_unreg_v4l2_dev;
+		goto err_alloc_ctx_cleanup;
 	}
 
 	ret = rkisp1_entities_register(rkisp1);
@@ -538,6 +545,8 @@ static int rkisp1_probe(struct platform_device *pdev)
 
 err_unreg_media_dev:
 	media_device_unregister(&rkisp1->media_dev);
+err_alloc_ctx_cleanup:
+	vb2_dma_contig_cleanup_ctx(rkisp1->alloc_ctx);
 err_unreg_v4l2_dev:
 	v4l2_device_unregister(&rkisp1->v4l2_dev);
 	pm_runtime_disable(&pdev->dev);
@@ -558,6 +567,7 @@ static int rkisp1_remove(struct platform_device *pdev)
 	rkisp1_isp_unregister(rkisp1);
 
 	media_device_unregister(&rkisp1->media_dev);
+	vb2_dma_contig_cleanup_ctx(rkisp1->alloc_ctx);
 	v4l2_device_unregister(&rkisp1->v4l2_dev);
 
 	pm_runtime_disable(&pdev->dev);

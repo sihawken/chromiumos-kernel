@@ -14,7 +14,6 @@
 #include <media/v4l2-event.h>
 #include <media/v4l2-fh.h>
 #include <media/v4l2-ioctl.h>
-#include <media/v4l2-mc.h>
 #include <media/v4l2-subdev.h>
 #include <media/videobuf2-dma-contig.h>
 
@@ -549,17 +548,19 @@ static int rkisp1_dummy_buf_create(struct rkisp1_capture *cap)
 {
 	const struct v4l2_pix_format_mplane *pixm = &cap->pix.fmt;
 	struct rkisp1_dummy_buffer *dummy_buf = &cap->buf.dummy;
+	DEFINE_DMA_ATTRS(attrs);
 
 	dummy_buf->size = max3(rkisp1_pixfmt_comp_size(pixm, RKISP1_PLANE_Y),
 			       rkisp1_pixfmt_comp_size(pixm, RKISP1_PLANE_CB),
 			       rkisp1_pixfmt_comp_size(pixm, RKISP1_PLANE_CR));
 
 	/* The driver never access vaddr, no mapping is required */
+	dma_set_attr(DMA_ATTR_NO_KERNEL_MAPPING, &attrs);
 	dummy_buf->vaddr = dma_alloc_attrs(cap->rkisp1->dev,
 					   dummy_buf->size,
 					   &dummy_buf->dma_addr,
 					   GFP_KERNEL,
-					   DMA_ATTR_NO_KERNEL_MAPPING);
+					   &attrs);
 	if (!dummy_buf->vaddr)
 		return -ENOMEM;
 
@@ -568,9 +569,12 @@ static int rkisp1_dummy_buf_create(struct rkisp1_capture *cap)
 
 static void rkisp1_dummy_buf_destroy(struct rkisp1_capture *cap)
 {
+	DEFINE_DMA_ATTRS(attrs);
+
+	dma_set_attr(DMA_ATTR_NO_KERNEL_MAPPING, &attrs);
 	dma_free_attrs(cap->rkisp1->dev,
 		       cap->buf.dummy.size, cap->buf.dummy.vaddr,
-		       cap->buf.dummy.dma_addr, DMA_ATTR_NO_KERNEL_MAPPING);
+		       cap->buf.dummy.dma_addr, &attrs);
 }
 
 static void rkisp1_set_next_buf(struct rkisp1_capture *cap)
@@ -633,7 +637,7 @@ static void rkisp1_handle_buffer(struct rkisp1_capture *cap)
 
 	if (curr_buf) {
 		curr_buf->vb.sequence = atomic_read(&isp->frame_sequence);
-		curr_buf->vb.vb2_buf.timestamp = ktime_get_boottime_ns();
+		curr_buf->vb.timestamp = ns_to_timeval(ktime_get_boot_ns());
 		curr_buf->vb.field = V4L2_FIELD_NONE;
 		vb2_buffer_done(&curr_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
 	} else {
@@ -684,12 +688,14 @@ void rkisp1_capture_isr(struct rkisp1_device *rkisp1)
  */
 
 static int rkisp1_vb2_queue_setup(struct vb2_queue *queue,
+				  const void *parg,
 				  unsigned int *num_buffers,
 				  unsigned int *num_planes,
 				  unsigned int sizes[],
-				  struct device *alloc_devs[])
+				  void *alloc_ctxs[])
 {
 	struct rkisp1_capture *cap = queue->drv_priv;
+	struct rkisp1_device *dev = cap->rkisp1;
 	const struct v4l2_pix_format_mplane *pixm = &cap->pix.fmt;
 	unsigned int i;
 
@@ -705,6 +711,9 @@ static int rkisp1_vb2_queue_setup(struct vb2_queue *queue,
 		for (i = 0; i < pixm->num_planes; i++)
 			sizes[i] = pixm->plane_fmt[i].sizeimage;
 	}
+
+	for (i = 0; i < pixm->num_planes; i++)
+		alloc_ctxs[i] = dev->alloc_ctx;
 
 	return 0;
 }
@@ -788,6 +797,134 @@ static void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
 		vb2_buffer_done(&buf->vb.vb2_buf, state);
 	}
 	spin_unlock_irqrestore(&cap->buf.lock, flags);
+}
+
+/* -----------------------------------------------------------------------------
+ * Pipeline power management
+ *
+ * Entities must be powered up when part of a pipeline that contains at least
+ * one open video device node.
+ *
+ * To achieve this use the entity use_count field to track the number of users.
+ * For entities corresponding to video device nodes the use_count field stores
+ * the users count of the node. For entities corresponding to subdevs the
+ * use_count field stores the total number of users of all video device nodes
+ * in the pipeline.
+ *
+ * The rkisp1_pipeline_pm_use() function must be called in the open() and
+ * close() handlers of video device nodes. It increments or decrements the use
+ * count of all subdev entities in the pipeline.
+ *
+ * To react to link management on powered pipelines, the link setup notification
+ * callback updates the use count of all entities in the source and sink sides
+ * of the link.
+ *
+ * Copied from the omap3isp driver.
+ */
+
+/*
+ * rkisp1_pipeline_pm_power_one - Apply power change to an entity
+ * @entity: The entity
+ * @change: Use count change
+ *
+ * Change the entity use count by @change. If the entity is a subdev update its
+ * power state by calling the core::s_power operation when the use count goes
+ * from 0 to != 0 or from != 0 to 0.
+ *
+ * Return 0 on success or a negative error code on failure.
+ */
+static int rkisp1_pipeline_pm_power_one(struct media_entity *entity, int change)
+{
+	struct v4l2_subdev *subdev;
+	int ret;
+
+	subdev = media_entity_type(entity) == MEDIA_ENT_T_V4L2_SUBDEV
+	       ? media_entity_to_v4l2_subdev(entity) : NULL;
+
+	if (entity->use_count == 0 && change > 0 && subdev != NULL) {
+		ret = v4l2_subdev_call(subdev, core, s_power, 1);
+		if (ret < 0 && ret != -ENOIOCTLCMD)
+			return ret;
+	}
+
+	entity->use_count += change;
+	WARN_ON(entity->use_count < 0);
+
+	if (entity->use_count == 0 && change < 0 && subdev != NULL)
+		v4l2_subdev_call(subdev, core, s_power, 0);
+
+	return 0;
+}
+
+/*
+ * rkisp1_pipeline_pm_power - Apply power change to all entities in a pipeline
+ * @entity: The entity
+ * @change: Use count change
+ *
+ * Walk the pipeline to update the use count and the power state of all non-node
+ * entities.
+ *
+ * Return 0 on success or a negative error code on failure.
+ */
+static int rkisp1_pipeline_pm_power(struct media_entity *entity, int change)
+{
+	struct media_entity_graph graph;
+	struct media_entity *first = entity;
+	int ret = 0;
+
+	if (!change)
+		return 0;
+
+	media_entity_graph_walk_start(&graph, entity);
+
+	while (!ret && (entity = media_entity_graph_walk_next(&graph)))
+		if (media_entity_type(entity) != MEDIA_ENT_T_DEVNODE)
+			ret = rkisp1_pipeline_pm_power_one(entity, change);
+
+	if (!ret)
+		return 0;
+
+	media_entity_graph_walk_start(&graph, first);
+
+	while ((first = media_entity_graph_walk_next(&graph))
+	       && first != entity)
+		if (media_entity_type(first) != MEDIA_ENT_T_DEVNODE)
+			rkisp1_pipeline_pm_power_one(first, -change);
+
+	return ret;
+}
+
+/*
+ * rkisp1_pipeline_pm_use - Update the use count of an entity
+ * @entity: The entity
+ * @use: Use (1) or stop using (0) the entity
+ *
+ * Update the use count of all entities in the pipeline and power entities on or
+ * off accordingly.
+ *
+ * Return 0 on success or a negative error code on failure. Powering entities
+ * off is assumed to never fail. No failure can occur when the use parameter is
+ * set to 0.
+ */
+static int rkisp1_pipeline_pm_use(struct media_entity *entity, int use)
+{
+	int change = use ? 1 : -1;
+	int ret;
+
+	mutex_lock(&entity->parent->graph_mutex);
+
+	/* Apply use count to node. */
+	entity->use_count += change;
+	WARN_ON(entity->use_count < 0);
+
+	/* Apply power change to connected non-nodes. */
+	ret = rkisp1_pipeline_pm_power(entity, change);
+	if (ret < 0)
+		entity->use_count -= change;
+
+	mutex_unlock(&entity->parent->graph_mutex);
+
+	return ret;
 }
 
 /*
@@ -882,7 +1019,7 @@ static void rkisp1_vb2_stop_streaming(struct vb2_queue *queue)
 	mutex_lock(&cap->rkisp1->stream_lock);
 
 	rkisp1_stream_stop(cap);
-	media_pipeline_stop(&node->vdev.entity);
+	media_entity_pipeline_stop(&node->vdev.entity);
 	ret = rkisp1_pipeline_sink_walk(&node->vdev.entity, NULL,
 					rkisp1_pipeline_disable_cb);
 	if (ret)
@@ -891,7 +1028,7 @@ static void rkisp1_vb2_stop_streaming(struct vb2_queue *queue)
 
 	rkisp1_return_all_buffers(cap, VB2_BUF_STATE_ERROR);
 
-	ret = v4l2_pipeline_pm_use(&node->vdev.entity, 0);
+	ret = rkisp1_pipeline_pm_use(&node->vdev.entity, 0);
 	if (ret)
 		dev_err(rkisp1->dev, "pipeline close failed error:%d\n", ret);
 
@@ -957,7 +1094,7 @@ rkisp1_vb2_start_streaming(struct vb2_queue *queue, unsigned int count)
 		dev_err(cap->rkisp1->dev, "power up failed %d\n", ret);
 		goto err_destroy_dummy;
 	}
-	ret = v4l2_pipeline_pm_use(entity, 1);
+	ret = rkisp1_pipeline_pm_use(entity, 1);
 	if (ret) {
 		dev_err(cap->rkisp1->dev, "open cif pipeline failed %d\n", ret);
 		goto err_pipe_pm_put;
@@ -971,7 +1108,7 @@ rkisp1_vb2_start_streaming(struct vb2_queue *queue, unsigned int count)
 	if (ret)
 		goto err_stop_stream;
 
-	ret = media_pipeline_start(entity, &cap->rkisp1->pipe);
+	ret = media_entity_pipeline_start(entity, &cap->rkisp1->pipe);
 	if (ret) {
 		dev_err(cap->rkisp1->dev, "start pipeline failed %d\n", ret);
 		goto err_pipe_disable;
@@ -985,7 +1122,7 @@ err_pipe_disable:
 	rkisp1_pipeline_sink_walk(entity, NULL, rkisp1_pipeline_disable_cb);
 err_stop_stream:
 	rkisp1_stream_stop(cap);
-	v4l2_pipeline_pm_use(entity, 0);
+	rkisp1_pipeline_pm_use(entity, 0);
 err_pipe_pm_put:
 	pm_runtime_put(cap->rkisp1->dev);
 err_destroy_dummy:
@@ -1317,7 +1454,6 @@ static int rkisp1_register_capture(struct rkisp1_capture *cap)
 	q->min_buffers_needed = RKISP1_MIN_BUFFERS_NEEDED;
 	q->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
 	q->lock = &node->vlock;
-	q->dev = cap->rkisp1->dev;
 	ret = vb2_queue_init(q);
 	if (ret) {
 		dev_err(cap->rkisp1->dev,
@@ -1336,7 +1472,7 @@ static int rkisp1_register_capture(struct rkisp1_capture *cap)
 	v4l2_info(v4l2_dev, "registered %s as /dev/video%d\n", vdev->name,
 		  vdev->num);
 
-	ret = media_entity_pads_init(&vdev->entity, 1, &node->pad);
+	ret = media_entity_init(&vdev->entity, 1, &node->pad, 0);
 	if (ret) {
 		video_unregister_device(vdev);
 		return ret;
