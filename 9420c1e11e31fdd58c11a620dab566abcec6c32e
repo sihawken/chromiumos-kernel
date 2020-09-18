@@ -16,6 +16,24 @@
       "revId": "9420c1e11e31fdd58c11a620dab566abcec6c32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c228f977_3f277bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-18T20:34:07Z",
+      "side": 1,
+      "message": "It seems to be expected at the moment, as I confirmed this behavior with and without the series. It seems that the port is stuck in the sleep state and a Type C pen drive woke it up for me. We might want to check this out after applying the TBT FW update and accompanying kernel patch and see if we have a new bug on our hands.",
+      "parentUuid": "9654e74f_b3228e47",
+      "revId": "9420c1e11e31fdd58c11a620dab566abcec6c32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
