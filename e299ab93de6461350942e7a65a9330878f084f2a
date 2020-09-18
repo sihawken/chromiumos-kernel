@@ -56,6 +56,24 @@
       "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f14fd65d_2c09b07d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177449
+      },
+      "writtenOn": "2020-09-18T01:58:38Z",
+      "side": 1,
+      "message": "Harry, what kind of device will you verify? We need to prepare the corresponding firmware for you.",
+      "parentUuid": "605a6da0_b8ec449b",
+      "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
