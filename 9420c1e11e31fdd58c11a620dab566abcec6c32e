@@ -34,6 +34,24 @@
       "revId": "9420c1e11e31fdd58c11a620dab566abcec6c32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b28351b9_f599f893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-09-18T20:58:53Z",
+      "side": 1,
+      "message": "\u003e It seems to be expected at the moment, as I confirmed this behavior with and without the series. \n\nSo this was observed on CPFE images?\n\n\u003e It seems that the port is stuck in the sleep state and a Type C pen drive woke it up for me. \n\nNote that the EC correctly detected the Thunderbolt dock, and the connector class enumerated the device correctly (without any Mux errors reported)",
+      "parentUuid": "9654e74f_b3228e47",
+      "revId": "9420c1e11e31fdd58c11a620dab566abcec6c32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
