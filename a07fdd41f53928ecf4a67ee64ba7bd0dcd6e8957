@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49422a04_c44d0379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-09-18T08:50:12Z",
+      "side": 1,
+      "message": "Target for R87. Thanks.",
+      "revId": "a07fdd41f53928ecf4a67ee64ba7bd0dcd6e8957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
