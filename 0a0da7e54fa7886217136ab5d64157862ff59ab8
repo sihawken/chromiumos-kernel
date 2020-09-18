@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee67b4c4_7c1acb14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-09-18T15:04:15Z",
+      "side": 1,
+      "message": "is it really the issue ?\nif, yes then it will affect lot of debugfs controls. this bug exists in almost all of debugfs implementations.\nAshok,\n  PTAL at this as a priority .",
+      "revId": "0a0da7e54fa7886217136ab5d64157862ff59ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
