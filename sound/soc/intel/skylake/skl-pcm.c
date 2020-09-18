@@ -19,6 +19,7 @@
  *
  */
 
+#define DEBUG
 #include <linux/pci.h>
 #include <linux/pm_runtime.h>
 #include <sound/pcm_params.h>
@@ -281,6 +282,10 @@ static int skl_pcm_hw_params(struct snd_pcm_substream *substream,
 	if (ret < 0)
 		return ret;
 
+	dev_dbg(dai->dev, "%s: rate %d, channel %d, format %d\n",
+		__func__, params_rate(params), params_channels(params),
+		params_format(params));
+
 	dev_dbg(dai->dev, "format_val, rate=%d, ch=%d, format=%d\n",
 			runtime->rate, runtime->channels, runtime->format);
 
@@ -506,6 +511,10 @@ static int skl_link_hw_params(struct snd_pcm_substream *substream,
 	struct hdac_ext_dma_params *dma_params;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 	struct skl_pipe_params p_params = {0};
+
+	dev_dbg(dai->dev, "%s: rate %d, channel %d, format %d\n",
+		__func__, params_rate(params), params_channels(params),
+		params_format(params));
 
 	link_dev = snd_hdac_ext_stream_assign(ebus, substream,
 					HDAC_EXT_STREAM_TYPE_LINK);

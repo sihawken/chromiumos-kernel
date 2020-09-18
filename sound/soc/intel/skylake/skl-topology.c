@@ -2669,6 +2669,8 @@ int skl_tplg_init(struct snd_soc_platform *platform, struct hdac_ext_bus *ebus)
 	struct skl *skl = ebus_to_skl(ebus);
 	struct skl_pipeline *ppl;
 
+	dev_info(bus->dev, "%s: request tplg firmware %s", __func__, skl->tplg_name);
+
 	ret = request_firmware(&fw, skl->tplg_name, bus->dev);
 	if (ret < 0) {
 		dev_info(bus->dev, "tplg fw %s load failed with %d, falling back to dfw_sst.bin",

@@ -17,6 +17,7 @@
  *
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
+#define DEBUG
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/module.h>
@@ -379,6 +380,10 @@ static int hdac_hdmi_set_hw_params(struct snd_pcm_substream *substream,
 	struct hdac_hdmi_pin *pin;
 	struct hdac_ext_dma_params *dd;
 
+	dev_dbg(&hdac->hdac.dev, "%s: rate %d, channel %d, format %d\n",
+		__func__, params_rate(hparams), params_channels(hparams),
+		params_format(hparams));
+
 	dai_map = &hdmi->dai_map[dai->id];
 	pin = dai_map->pin;
 
@@ -642,6 +647,8 @@ hdac_hdmi_query_cvt_params(struct hdac_device *hdac, struct hdac_hdmi_cvt *cvt)
 
 	chans = get_wcaps(hdac, cvt->nid);
 	chans = get_wcaps_channels(chans);
+
+	dev_dbg(&hdac->dev, "%s: wcaps channels %d\n", __func__, chans);
 
 	cvt->params.channels_min = 2;
 

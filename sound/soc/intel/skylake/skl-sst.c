@@ -82,6 +82,9 @@ static int skl_load_base_firmware(struct sst_dsp *ctx)
 	init_waitqueue_head(&skl->boot_wait);
 
 	if (ctx->fw == NULL) {
+		dev_info(ctx->dev, "%s: request module firmware %s", __func__,
+			 ctx->fw_name);
+
 		ret = request_firmware(&ctx->fw, ctx->fw_name, ctx->dev);
 		if (ret < 0) {
 			dev_err(ctx->dev, "Request firmware failed %d\n", ret);
@@ -289,6 +292,8 @@ static struct skl_module_table *skl_fill_module_table(struct sst_dsp *ctx,
 	struct skl_module_table *skl_module;
 	unsigned int size;
 	int ret;
+
+	dev_info(ctx->dev, "%s: request module firmware %s", __func__, mod_name);
 
 	ret = request_firmware(&fw, mod_name, ctx->dev);
 	if (ret < 0) {
