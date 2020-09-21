@@ -50,6 +50,24 @@
       "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01db2758_f74b9485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000684
+      },
+      "writtenOn": "2020-09-21T19:37:40Z",
+      "side": 1,
+      "message": "Just curious:  WHich kernel branches are obsolete?",
+      "parentUuid": "f68e3d1d_1943da0f",
+      "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
