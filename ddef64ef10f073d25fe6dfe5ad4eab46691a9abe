@@ -16,6 +16,23 @@
       "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f68e3d1d_1943da0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-21T19:02:05Z",
+      "side": 1,
+      "message": "Can we possibly delete the obsolete kernel branches from manifest files so people stop wasting time on them ?\n",
+      "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
