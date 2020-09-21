@@ -68,6 +68,24 @@
       "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31d2ae5f_75371985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-21T19:39:34Z",
+      "side": 1,
+      "message": "I was wondering whether anyone still was building with 3.8 too, but I didn\u0027t dig lots.  I do notice that a builder seems to be running against this, though?  So something thinks \"eve-arcvm-mesa-virgl-next-cq\" uses this kernel.",
+      "parentUuid": "01db2758_f74b9485",
+      "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
