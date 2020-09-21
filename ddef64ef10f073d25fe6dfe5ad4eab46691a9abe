@@ -33,6 +33,23 @@
       "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f36e6c7_f28226ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000684
+      },
+      "writtenOn": "2020-09-21T19:03:43Z",
+      "side": 1,
+      "message": "Marking these CQ+1; waiting until after branch point to commit them.",
+      "revId": "ddef64ef10f073d25fe6dfe5ad4eab46691a9abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
