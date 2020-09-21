@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "805cf2b3_c4652104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-21T13:08:42Z",
+      "side": 1,
+      "message": "Hi CK, \ncan you drop CL:2406232 and CL:2289303. And pulled in this CL? Thanks",
+      "revId": "8303637b376c8e0fc13dc13c13762772c092f157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
