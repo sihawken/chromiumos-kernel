@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d40eadbe_e4c6928c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-21T14:53:45Z",
+      "side": 1,
+      "message": "The factory build is error, i think we need this patch for the factory.",
+      "revId": "5dc1b403f362e7bb7f207e510e125a3fcaabc7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
