@@ -33,6 +33,24 @@
       "revId": "7d3c12fa9716461ce8de05b4cac1cc24f67043c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8dc16e5_dd31ab9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-21T21:55:06Z",
+      "side": 1,
+      "message": "You may also need to cherry pick CL:2391124 as a prerequisite for the driver to compile.",
+      "parentUuid": "013cde97_a3f912ae",
+      "revId": "7d3c12fa9716461ce8de05b4cac1cc24f67043c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
