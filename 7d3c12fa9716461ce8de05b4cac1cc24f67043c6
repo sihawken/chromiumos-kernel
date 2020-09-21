@@ -16,6 +16,23 @@
       "revId": "7d3c12fa9716461ce8de05b4cac1cc24f67043c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "013cde97_a3f912ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-21T21:53:07Z",
+      "side": 1,
+      "message": "Makes sense, but factory branch owner must approve.",
+      "revId": "7d3c12fa9716461ce8de05b4cac1cc24f67043c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
