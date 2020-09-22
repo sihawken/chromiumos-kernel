@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab78cd37_d84723da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-22T18:43:12Z",
+      "side": 1,
+      "message": "It\u0027s nice to include Conflicts, which in this case was:\n\n  Documentation/devicetree/bindings/display/msm/dsi.txt\n\n...and some info about the conflicts, like this was because we have CL:2253383 and presumably this will have to be resolved as part of resolving that patch with upstram.",
+      "revId": "c5464c2ad090aaa9019aafb4e9b3c94ce87dd4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
