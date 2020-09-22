@@ -16,6 +16,23 @@
       "revId": "18f9b37993d1755b0ea11582fbc0865eab673e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b6750be_da3ed56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-22T23:24:00Z",
+      "side": 1,
+      "message": "Looks like this didnt apply cleanly, please add in commit message on how did you resolved conflicted code. See one example: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2423485",
+      "revId": "18f9b37993d1755b0ea11582fbc0865eab673e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
