@@ -52,6 +52,24 @@
       "revId": "e5e505c80836dcc775180dc1ed8147e2633f3de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d1ff1b_acb44324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-22T16:49:19Z",
+      "side": 1,
+      "message": "The basic rule is to have BUG\u003d and TEST\u003d, and to provide information where the commit is from (cherry-picked from / am from). Those rules are always the same. The only exception is merges, and even there you would have the reference in the merge commit.\nThere are other rules. AFAIK they are enforced by \"repo upload\", which I guess you didn\u0027t use. This lack of following rules may make your life easier today, but it will result in more work for others later. I hope you realize that.",
+      "parentUuid": "0864b6de_72485784",
+      "revId": "e5e505c80836dcc775180dc1ed8147e2633f3de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
