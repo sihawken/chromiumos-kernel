@@ -34,6 +34,24 @@
       "revId": "e5e505c80836dcc775180dc1ed8147e2633f3de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0864b6de_72485784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125794
+      },
+      "writtenOn": "2020-09-22T16:21:37Z",
+      "side": 1,
+      "message": "Sorry for the bad experience, that you have.\nWell, as there are more than 40 CLs I decided to submit them 1-by-1 in order not to copy-paste the same text 40 times. My idea was that if there is something critical (like build break) the CQ will not let me to merge the changes.\nTaking that IncFS currently is not used by ARCVM, it looked okay to have temporary IncFS in a not consistent state.\nBut the final state is checked by me.\nBuild error should be solved by the current CL, which is in the CQ now.\nAbout commit message. I have never seen any proper guidance how to CP the CLs from Android. The commits in the kernel are done pretty differently (most of them are even not from Google, which is expected), so I decided to keep the original message.",
+      "parentUuid": "e3417852_f5ec412f",
+      "revId": "e5e505c80836dcc775180dc1ed8147e2633f3de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
