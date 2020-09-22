@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6942eff7_d22bbae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-22T08:29:47Z",
+      "side": 1,
+      "message": "+briannorris for regdomain expertise.\n\nDo we want this on 4.14/4.19 too?",
+      "revId": "2e4cc719fd4c2b587ebc7862d02cc6c0e5f483a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
