@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d581d776_bd568ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2020-09-22T06:15:59Z",
+      "side": 1,
+      "message": "This CL is replicated from 4.14\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2418134",
+      "revId": "405aec40ba4be858f87383cc477b83e577505843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
