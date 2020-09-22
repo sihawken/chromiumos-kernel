@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e125cb_d2fe7fa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125794
+      },
+      "writtenOn": "2020-09-22T15:23:17Z",
+      "side": 1,
+      "message": "Hi Guenter,\nThere are lots of follow up CLs: https://chromium-review.googlesource.com/q/owner:peletskyi%2540google.com+branch:chromeos-5.4\nMaybe let\u0027s submit them first and check if there are any issue?",
+      "revId": "e5e505c80836dcc775180dc1ed8147e2633f3de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
