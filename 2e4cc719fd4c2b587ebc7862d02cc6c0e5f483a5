@@ -16,6 +16,24 @@
       "revId": "2e4cc719fd4c2b587ebc7862d02cc6c0e5f483a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8474c43f_51da5abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-22T08:30:22Z",
+      "side": 1,
+      "message": "(I mean, was this set on the relevant 4.14/4.19/5.4? split configs?)",
+      "parentUuid": "6942eff7_d22bbae5",
+      "revId": "2e4cc719fd4c2b587ebc7862d02cc6c0e5f483a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
