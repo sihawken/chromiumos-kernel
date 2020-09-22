@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86838052_e4d9de12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150364
+      },
+      "writtenOn": "2020-09-22T22:28:29Z",
+      "side": 1,
+      "message": "Restored. Duplicate patch (drm/i915/dp: Return the right vswing tables) abandoned. This patch is ready for review.",
+      "revId": "18f9b37993d1755b0ea11582fbc0865eab673e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
