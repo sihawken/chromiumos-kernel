@@ -16,6 +16,24 @@
       "revId": "e5e505c80836dcc775180dc1ed8147e2633f3de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3417852_f5ec412f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-22T15:52:12Z",
+      "side": 1,
+      "message": "If you have a series, it would have been appropriate to add a CqDepend. Neither me nor static analyzers know that there are more commits coming. After all, by committing that one CL, you declared that it is ready for use.\nNote that one of the warnings as well as the build error are still seen in the final code.\n\nOn a side note, the series makes me wonder if/why ChromeOS guidelines are not followed in this series. There is no BUG\u003d/TEST\u003d in either of the CLs, meaning the actual commits won\u0027t get tracked in the associated bug, and it will be difficult to track bugs in those CLs later. Any bug references, if they exist are to Android bugs, not to the ChromeOS bug(s). Is that documented and approved somewhere ? Just wondering.",
+      "parentUuid": "52e125cb_d2fe7fa9",
+      "revId": "e5e505c80836dcc775180dc1ed8147e2633f3de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
