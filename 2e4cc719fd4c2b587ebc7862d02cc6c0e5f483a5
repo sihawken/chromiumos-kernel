@@ -34,6 +34,24 @@
       "revId": "2e4cc719fd4c2b587ebc7862d02cc6c0e5f483a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7c0a879_408c76d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-09-22T17:47:32Z",
+      "side": 1,
+      "message": "It\u0027s already set for the relevant x86_64 configs on 4.14 and 5.4, where this driver is supported. This driver is not supported on 4.19, and until now was not prepped for any arm64 system either.",
+      "parentUuid": "8474c43f_51da5abe",
+      "revId": "2e4cc719fd4c2b587ebc7862d02cc6c0e5f483a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
