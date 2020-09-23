@@ -126,8 +126,8 @@ static const enum mtk_ddp_comp_id mt8183_mtk_ddp_ext[] = {
 };
 
 static const enum mtk_ddp_comp_id mt8192_mtk_ddp_main[] = {
-	DDP_COMPONENT_OVL_2L0,
 	DDP_COMPONENT_OVL0,
+	DDP_COMPONENT_OVL_2L0,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_COLOR0,
 	DDP_COMPONENT_CCORR,
