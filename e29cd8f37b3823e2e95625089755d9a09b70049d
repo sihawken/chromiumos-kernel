@@ -16,6 +16,23 @@
       "revId": "e29cd8f37b3823e2e95625089755d9a09b70049d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ff5d210_cf2b34e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-23T15:17:33Z",
+      "side": 1,
+      "message": "* 5-patch series \u003chttps://lore.kernel.org/patchwork/cover/1302927/\u003e\n* Looks sane.\n* Nothing else landed nearby that looks related.",
+      "revId": "e29cd8f37b3823e2e95625089755d9a09b70049d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
