@@ -98,6 +98,24 @@
       "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d942f847_187883a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2020-09-23T16:33:28Z",
+      "side": 1,
+      "message": "Sean is going to do the verification, so I\u0027ll let him pick a test device from the ones he has at home.",
+      "parentUuid": "f14fd65d_2c09b07d",
+      "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
