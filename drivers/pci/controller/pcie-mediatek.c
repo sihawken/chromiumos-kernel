@@ -199,6 +199,11 @@
 
 #define PCIE_LINK_STATUS_V3	0x150
 #define PCIE_PORT_LINKUP_V3	BIT(4)
+#define PCIE_LTSSM_STATE_MASK	GENMASK(28, 24)
+#define PCIE_LTSSM_STATE(val)	((val & PCIE_LTSSM_STATE_MASK) >> 24)
+#define PCIE_LTSSM_STATE_L0	0x10
+#define PCIE_LTSSM_STATE_L1_IDLE	0x13
+#define PCIE_LTSSM_STATE_L2_IDLE	0x14
 
 #define PCIE_DATA_LINK_STATUS_V3	0x154
 #define PCIE_DATA_LINKUP_V3	BIT(8)
@@ -321,7 +326,6 @@ struct mtk_pcie_port {
 	struct list_head list;
 	struct mtk_pcie *pcie;
 	struct reset_control *reset;
-	struct clk *mainpll_ck;
 	struct clk *sys_ck;
 	struct clk *ahb_ck;
 	struct clk *axi_ck;
@@ -566,7 +570,16 @@ static void mtk_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
 static int mtk_msi_set_affinity(struct irq_data *irq_data,
 				const struct cpumask *mask, bool force)
 {
-	return -EINVAL;
+	struct mtk_pcie_port *port = irq_data_get_irq_chip_data(irq_data);
+	int ret;
+
+	ret = irq_set_affinity_hint(port->irq, mask);
+	if (ret)
+		return ret;
+
+	irq_data_update_effective_affinity(irq_data, mask);
+
+	return 0;
 }
 
 static void mtk_msi_ack_irq(struct irq_data *data)
@@ -1105,22 +1118,6 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 	struct device *dev = pcie->dev;
 	int err;
 
-	dev_info(dev, "%s %d HACK SPM registers\n", __func__, port->slot);
-	{
-		void __iomem *spm = devm_ioremap(dev, 0x10006000, 0x1000);
-		int val;
-		val = readl(spm + 0xcc);
-		dev_info(dev, "%s val=%08x\n", __func__, val);
-		writel(0x0f800000 | val, spm + 0xcc);
-		dev_info(dev, "%s val=%08x\n", __func__, readl(spm + 0xcc));
-	}
-
-	err = clk_prepare_enable(port->mainpll_ck);
-	if (err) {
-		dev_err(dev, "failed to enable mainpll_ck clock\n");
-		goto err_mainpll_ck;
-	}
-
 	err = clk_prepare_enable(port->sys_ck);
 	if (err) {
 		dev_err(dev, "failed to enable sys_ck%d clock\n", port->slot);
@@ -1189,8 +1186,6 @@ err_phy_on:
 	phy_exit(port->phy);
 err_phy_init:
 	clk_disable_unprepare(port->pipe_ck);
-err_mainpll_ck:
-	clk_disable_unprepare(port->mainpll_ck);
 err_pipe_clk:
 	clk_disable_unprepare(port->obff_ck);
 err_obff_clk:
@@ -1234,14 +1229,6 @@ static int mtk_pcie_parse_port(struct mtk_pcie *pcie,
 	if (IS_ERR(port->base)) {
 		dev_err(dev, "failed to map port%d base\n", slot);
 		return PTR_ERR(port->base);
-	}
-
-	port->mainpll_ck = devm_clk_get(dev, "mainpll_ck");
-	if (IS_ERR(port->mainpll_ck)) {
-		if (PTR_ERR(port->mainpll_ck) == -EPROBE_DEFER)
-			return -EPROBE_DEFER;
-
-		port->mainpll_ck = NULL;
 	}
 
 	snprintf(name, sizeof(name), "sys_ck%d", slot);
@@ -1612,15 +1599,48 @@ static int mtk_pcie_remove(struct platform_device *pdev)
 }
 
 #ifdef CONFIG_PM_SLEEP
+static int __maybe_unused mtk_pcie_turn_off_link(struct mtk_pcie_port *port)
+{
+	int val;
+
+	val = readl(port->base + PCIE_ICMD_PM);
+	val |= Turn_Off_Link;
+	writel(val, port->base + PCIE_ICMD_PM);
+
+	/* Check the link is L2 */
+	return readl_poll_timeout(port->base + PCIE_LINK_STATUS_V3, val,
+				  (PCIE_LTSSM_STATE(val) ==
+				   PCIE_LTSSM_STATE_L2_IDLE), 20,
+				   50 * USEC_PER_MSEC);
+}
+
 static int mtk_pcie_suspend_noirq(struct device *dev)
 {
 	struct mtk_pcie *pcie = dev_get_drvdata(dev);
 	const struct mtk_pcie_soc *soc = pcie->soc;
 	struct mtk_pcie_port *port;
+	int err, val;
 
 	if (!soc->pm_support)
 		return 0;
 
+	/* Trigger link to L2 state */
+	list_for_each_entry(port, &pcie->ports, list) {
+		err = mtk_pcie_turn_off_link(port);
+		if (err) {
+			dev_info(dev, "can not enter L2 state\n");
+			goto power_off;
+		}
+
+		/* Pull down the PERST# pin */
+		val = readl(port->base + PCIE_RST_CTRL_V3);
+		val |= PCIE_PE_RSTB_V3;
+		writel(val, port->base + PCIE_RST_CTRL_V3);
+
+		dev_info(dev, "enter L2 state success");
+	}
+
+power_off:
 	list_for_each_entry(port, &pcie->ports, list) {
 		clk_disable_unprepare(port->pipe_ck);
 		clk_disable_unprepare(port->obff_ck);
@@ -1651,6 +1671,10 @@ static int mtk_pcie_resume_noirq(struct device *dev)
 		phy_power_on(port->phy);
 		clk_prepare_enable(port->sys_ck);
 		clk_prepare_enable(port->ahb_ck);
+		clk_prepare_enable(port->pipe_ck);
+		clk_prepare_enable(port->obff_ck);
+		clk_prepare_enable(port->axi_ck);
+		clk_prepare_enable(port->aux_ck);
 
 		ret = soc->startup(port);
 		if (ret) {
@@ -1711,6 +1735,7 @@ static const struct mtk_pcie_soc mtk_pcie_soc_mt7629 = {
 };
 
 static const struct mtk_pcie_soc mtk_pcie_soc_v3 = {
+	.pm_support = true,
 	.need_fix_class_id = false,
 	.ops = &mtk_pcie_ops_v3,
 	.startup = mtk_pcie_startup_port_v3,
