@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8bbe7898_bf2a218f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2020-09-23T07:18:46Z",
+      "side": 1,
+      "message": "Thanks for review comments",
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "414a1616_7ab55831",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 11
@@ -42,6 +59,48 @@
     },
     {
       "key": {
+        "uuid": "41f485ae_718c5cf5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2020-09-23T07:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3f46738_bde1e215",
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "206a4c38_97c2133b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2020-09-23T07:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414a1616_7ab55831",
+      "range": {
+        "startLine": 710,
+        "startChar": 20,
+        "endLine": 710,
+        "endChar": 21
+      },
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e41b7e2_d96e57ba",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 11
@@ -53,6 +112,30 @@
       "writtenOn": "2020-09-18T19:42:16Z",
       "side": 1,
       "message": "Having -clk is redundant. Please remove it from clock-names.",
+      "range": {
+        "startLine": 726,
+        "startChar": 28,
+        "endLine": 726,
+        "endChar": 32
+      },
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a670249b_ff56d7b0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2020-09-23T07:18:46Z",
+      "side": 1,
+      "message": "Will check and take care in next release.",
+      "parentUuid": "5e41b7e2_d96e57ba",
       "range": {
         "startLine": 726,
         "startChar": 28,
@@ -88,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "c75f0cb7_12acea42",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2020-09-23T07:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d717300_5ec4a4a3",
+      "range": {
+        "startLine": 730,
+        "startChar": 17,
+        "endLine": 730,
+        "endChar": 18
+      },
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a57d412_4fd15db7",
         "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
         "patchSetId": 11
@@ -102,6 +209,24 @@
       "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12dfdd58_71823ab7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2020-09-23T07:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a57d412_4fd15db7",
+      "revId": "2509378fc46701a364e4b97e7ff6369b6a1bcff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
