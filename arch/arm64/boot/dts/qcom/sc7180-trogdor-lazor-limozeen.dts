@@ -16,6 +16,10 @@
 
 &panel {
 	compatible = "boe,nv116whm-t01";
+
+	/* HPD is hooked up but behaves badly */
+	/delete-property/hpd-gpios;
+	no-hpd;
 };
 
 &sdhc_2 {
