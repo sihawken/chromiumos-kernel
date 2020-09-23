@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d297612_ee4a65a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-23T16:25:00Z",
+      "side": 1,
+      "message": "rajatja@ for conflict resolution in e1000e driver (context):\n  Stable release patch:\n    cd171c18d3d5 e1000e: Add support for Comet Lake\n  against:\n    e0840a9323e6 UPSTREAM: e1000e: Add support for Tiger Lake\n    e32990e229cd UPSTREAM: e1000e: Add support for Comet Lake\n    b60b69123cd6 UPSTREAM: e1000e: Add support for S0ix\n",
+      "revId": "45a9184f5965a300cca2da9951381acbff6a3adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
