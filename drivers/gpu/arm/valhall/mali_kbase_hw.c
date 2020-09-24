@@ -199,6 +199,11 @@ static const enum base_hw_issue *kbase_hw_get_issues_for_new_id(
 		  {GPU_ID2_VERSION_MAKE(1, 1, 0), base_hw_issues_lBEx_r1p1},
 		  {U32_MAX, NULL} } },
 
+		/* Workaround for G-57 on MT8192 */
+		{GPU_ID2_PRODUCT_TNAX_MT8192,
+		 {{GPU_ID2_VERSION_MAKE(0, 0, 0), base_hw_issues_tNAx_r0p1},
+		  {U32_MAX, NULL} } },
+
 		{GPU_ID2_PRODUCT_TBEX,
 		 {{GPU_ID2_VERSION_MAKE(0, 0, 0), base_hw_issues_tBEx_r0p0},
 		  {GPU_ID2_VERSION_MAKE(0, 0, 3), base_hw_issues_tBEx_r0p0},
@@ -240,7 +245,11 @@ static const enum base_hw_issue *kbase_hw_get_issues_for_new_id(
 	};
 
 	u32 gpu_id = kbdev->gpu_props.props.raw_props.gpu_id;
-	const u32 product_model = gpu_id & GPU_ID2_PRODUCT_MODEL;
+	/* Replacing gpu_id with orig_gpu_id to identify the special G-57 on
+	 * MT8192, and reconfigure its base hw issues.
+	 */
+	u32 orig_gpu_id = kbdev->gpu_props.props.raw_props.orig_gpu_id;
+	const u32 product_model = orig_gpu_id & GPU_ID2_PRODUCT_MODEL;
 	const struct base_hw_product *product = NULL;
 	size_t p;
 
@@ -254,7 +263,7 @@ static const enum base_hw_issue *kbase_hw_get_issues_for_new_id(
 
 	if (product != NULL) {
 		/* Found a matching product. */
-		const u32 version = gpu_id & GPU_ID2_VERSION;
+		const u32 version = orig_gpu_id & GPU_ID2_VERSION;
 		u32 fallback_version = 0;
 		const enum base_hw_issue *fallback_issues = NULL;
 		size_t v;
