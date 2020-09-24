@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2095e2c_b53f3fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T20:33:47Z",
+      "side": 1,
+      "message": "* Patches 1-7 of a 10 patch series.  Patch 9 isn\u0027t critical for us now; nor patch 10.\n* No obvious dependencies missing.\n* No obviously related patches that landed nearby.\n* Sane to take\n\nI agree that BACKPORT is the right answer here.  If we later need to pick the other patch for some reason resolution will be easy.",
+      "revId": "1d9758e7fc76c73ba15e65974811caca5c5287e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
