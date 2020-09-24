@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1610c901_0cdf4333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T20:34:35Z",
+      "side": 1,
+      "message": "* Patches 1-7 of a 10 patch series.  Patch 9 isn\u0027t critical for us now; nor patch 10.\n* No obvious dependencies missing.\n* No obviously related patches that landed nearby.\n* Sane to take",
+      "revId": "549dbed24ae90c2a2e9a7c301f2daa8096be2a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
