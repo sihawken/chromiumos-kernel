@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef9cf60f_738d8d22",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-24T08:13:04Z",
+      "side": 1,
+      "message": "You should be able to keep this low by default, right?",
+      "revId": "07dc696ec35faa58f81cc9327bb8352210884fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
