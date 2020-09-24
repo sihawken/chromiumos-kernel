@@ -1,0 +1,59 @@
+[    2.055381] Hardware name: MediaTek Asurada rev1 board (DT)
+[    2.055385] Call trace:
+[    2.055391]  dump_backtrace+0x0/0x154
+[    2.055396]  show_stack+0x20/0x2c
+[    2.055401]  dump_stack+0xa0/0xfc
+[    2.055405]  anx7625_bridge_mode_set+0x40/0x174
+[    2.055411]  drm_bridge_chain_mode_set+0x58/0x7c
+[    2.055415]  drm_atomic_helper_commit_modeset_disables+0x43c/0x46c
+[    2.055420]  drm_atomic_helper_commit_tail_rpm+0x24/0x68
+[    2.055424]  commit_tail+0xa4/0x108
+[    2.055428]  drm_atomic_helper_commit+0xf4/0xfc
+[    2.055432]  drm_atomic_commit+0x50/0x5c
+[    2.055436]  drm_atomic_helper_set_config+0xa4/0xac
+[    2.055440]  drm_mode_setcrtc+0x2a0/0x588
+[    2.055445]  drm_ioctl_kernel+0x9c/0x114
+[    2.055449]  drm_ioctl+0x27c/0x408
+[    2.055454]  drm_compat_ioctl+0xcc/0xdc
+[    2.055460]  __se_compat_sys_ioctl+0x100/0x206c
+[    2.055464]  __arm64_compat_sys_ioctl+0x20/0x2c
+[    2.055470]  el0_svc_common+0xa4/0x16c
+[    2.055474]  el0_svc_compat_handler+0x2c/0x40
+[    2.055479]  el0_svc_compat+0x8/0x10
+[    2.055494] anx7625 3-0058: [drm:anx7625_bridge_mode_set] pixelclock(80330).
+[    2.055501] anx7625 3-0058: [drm:anx7625_bridge_mode_set] hactive(1366), hsync(32), hfp(46), hbp(8)
+[    2.055508] anx7625 3-0058: [drm:anx7625_bridge_mode_set] vactive(912), vsync(6), vfp(3), vbp(1)
+[    2.055514] anx7625 3-0058: [drm:anx7625_bridge_mode_set] hdisplay(1366),hsync_start(1412).
+[    2.055520] anx7625 3-0058: [drm:anx7625_bridge_mode_set] hsync_end(1444),htotal(1452).
+[    2.055526] anx7625 3-0058: [drm:anx7625_bridge_mode_set] vdisplay(912),vsync_start(915).
+[    2.055532] anx7625 3-0058: [drm:anx7625_bridge_mode_set] vsync_end(921),vtotal(922).
+[    2.055538] [drm:mtk_drm_crtc_atomic_enable] mtk_drm_crtc_atomic_enable 47
+[    2.055584] [drm:mtk_drm_crtc_atomic_enable] mtk_crtc_ddp_hw_init
+[    2.055601] [drm:mtk_drm_crtc_atomic_enable] mtk_crtc_ddp_clk_enable
+[    2.055616] disable rdma shadow
+[    2.055623] [drm:mtk_drm_crtc_atomic_enable] mediatek_ddp_ddp_path_setup
+[    2.055968] anx7625 3-0058: [drm:anx7625_bridge_enable] drm enable
+[    2.055974] CPU: 0 PID: 370 Comm: frecon Tainted: G        W         5.4.64 #98
+[    2.055978] Hardware name: MediaTek Asurada rev1 board (DT)
+[    2.055982] Call trace:
+[    2.055986]  dump_backtrace+0x0/0x154
+[    2.055990]  show_stack+0x20/0x2c
+[    2.055994]  dump_stack+0xa0/0xfc
+[    2.055998]  anx7625_bridge_enable+0x58/0xc68
+[    2.056003]  drm_atomic_bridge_chain_enable+0x78/0xa0
+[    2.056007]  drm_atomic_helper_commit_modeset_enables+0x198/0x238
+[    2.056011]  drm_atomic_helper_commit_tail_rpm+0x2c/0x68
+[    2.056016]  commit_tail+0xa4/0x108
+[    2.056020]  drm_atomic_helper_commit+0xf4/0xfc
+[    2.056024]  drm_atomic_commit+0x50/0x5c
+[    2.056028]  drm_atomic_helper_set_config+0xa4/0xac
+[    2.056032]  drm_mode_setcrtc+0x2a0/0x588
+[    2.056036]  drm_ioctl_kernel+0x9c/0x114
+[    2.056040]  drm_ioctl+0x27c/0x408
+[    2.056045]  drm_compat_ioctl+0xcc/0xdc
+[    2.056049]  __se_compat_sys_ioctl+0x100/0x206c
+[    2.056053]  __arm64_compat_sys_ioctl+0x20/0x2c
+[    2.056058]  el0_svc_common+0xa4/0x16c
+[    2.056062]  el0_svc_compat_handler+0x2c/0x40
+[    2.056066]  el0_svc_compat+0x8/0x10
+

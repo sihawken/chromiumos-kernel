@@ -1723,7 +1723,7 @@ static bool anx7625_bridge_mode_fixup(struct drm_bridge *bridge,
 
 	/* No need fixup for external monitor */
 	if (!ctx->pdata.panel_bridge)
-		return false;
+		return true;
 
 	hsync = mode->hsync_end - mode->hsync_start;
 	hfp = mode->hsync_start - mode->hdisplay;
