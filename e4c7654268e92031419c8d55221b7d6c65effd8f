@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e7f3d1_2167b3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T20:13:01Z",
+      "side": 1,
+      "message": "* Patches 1-5 of a 6 patch series.  Patch 6 isn\u0027t needed for us.\n* No obvious dependencies missing from looking at earlier patches to this subsystem.\n* No obviously related patches that landed nearby.\n* Sane to take\n",
+      "revId": "e4c7654268e92031419c8d55221b7d6c65effd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
