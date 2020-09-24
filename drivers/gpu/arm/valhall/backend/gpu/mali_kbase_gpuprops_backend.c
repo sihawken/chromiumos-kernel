@@ -38,6 +38,20 @@ int kbase_backend_gpuprops_get(struct kbase_device *kbdev,
 
 	/* Fill regdump with the content of the relevant registers */
 	registers.gpu_id = kbase_reg_read(kbdev, GPU_CONTROL_REG(GPU_ID));
+	registers.raw_gpu_id = registers.gpu_id;
+
+	/* Mali-G57 on MT8192 has a different GPU ID.
+	 * Pretending it's a normal G57 to minimize the impact, but people can
+	 * still tell the difference from raw_gpu_id when needed.
+	 */
+	if (registers.gpu_id == 0x90930000) {
+		const u32 new_id = 0x90910000;
+
+		dev_warn(kbdev->dev,
+			"Detected Mali-G57 variant with GPU ID %08x. "
+			"Changing the ID to %08x.", registers.gpu_id, new_id);
+		registers.gpu_id = new_id;
+	}
 
 	registers.l2_features = kbase_reg_read(kbdev,
 				GPU_CONTROL_REG(L2_FEATURES));

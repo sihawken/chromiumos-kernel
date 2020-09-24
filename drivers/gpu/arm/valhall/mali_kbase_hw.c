@@ -240,6 +240,7 @@ static const enum base_hw_issue *kbase_hw_get_issues_for_new_id(
 	};
 
 	u32 gpu_id = kbdev->gpu_props.props.raw_props.gpu_id;
+	u32 raw_gpu_id = kbdev->gpu_props.props.raw_props.raw_gpu_id;
 	const u32 product_model = gpu_id & GPU_ID2_PRODUCT_MODEL;
 	const struct base_hw_product *product = NULL;
 	size_t p;
@@ -283,6 +284,18 @@ static const enum base_hw_issue *kbase_hw_get_issues_for_new_id(
 					fallback_issues = product->map[v].issues;
 				}
 			}
+		}
+
+		/*  Mali-G57 on MT8192 has a different GPU ID, along with
+		 *  slightly different known HW tweaks.
+		 *  To reduce impact to normal G57's, we do a manual adjustment
+		 *  if we know that's a G57 variant.
+		 */
+		if (gpu_id == 0x90910000 && raw_gpu_id == 0x90930000) {
+			dev_warn(kbdev->dev,
+				"Detected G57 variant with raw_gpu_id %08x. "
+				"Using another HW issue list.", raw_gpu_id);
+			issues = base_hw_issues_tNAx_r0p1;
 		}
 
 		if ((issues == NULL) && (fallback_issues != NULL)) {
