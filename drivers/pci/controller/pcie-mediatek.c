@@ -1155,7 +1155,7 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 	}
 
 	if (port->reset) {
-		err = reset_control_reset(port->reset);
+		err = reset_control_deassert(port->reset);
 		if (err) {
 			dev_err(dev, "Failed to apply reset\n", port->slot);
 			goto err_phy_rst;
@@ -1199,6 +1199,7 @@ err_ahb_clk:
 err_sys_clk:
 	mtk_pcie_port_free(port);
 err_phy_rst:
+	reset_control_assert(port->reset);
 	reset_control_put(port->reset);
 }
 
