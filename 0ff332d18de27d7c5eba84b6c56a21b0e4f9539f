@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4843b0b_4f2f6d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-09-25T06:18:50Z",
+      "side": 1,
+      "message": "same comment as last time...  let\u0027s refactor this upstream, and fix here only once that has been approved.",
+      "revId": "0ff332d18de27d7c5eba84b6c56a21b0e4f9539f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
