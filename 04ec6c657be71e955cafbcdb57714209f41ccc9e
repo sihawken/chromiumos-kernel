@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb9726ff_73273fea",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-25T12:49:38Z",
+      "side": 1,
+      "message": "Since this seems to be quite an expensive operation and also requires powering up the sensor at boot time, could we defer this to the first time ov2740_nvmem_read() is called?",
+      "revId": "04ec6c657be71e955cafbcdb57714209f41ccc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
