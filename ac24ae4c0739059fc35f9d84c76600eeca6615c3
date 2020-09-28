@@ -16,6 +16,24 @@
       "revId": "ac24ae4c0739059fc35f9d84c76600eeca6615c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6368c3e4_abcdde0b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-28T03:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b2054b_b1abe1b2",
+      "revId": "ac24ae4c0739059fc35f9d84c76600eeca6615c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
