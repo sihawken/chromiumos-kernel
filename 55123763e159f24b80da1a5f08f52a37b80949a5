@@ -16,6 +16,23 @@
       "revId": "55123763e159f24b80da1a5f08f52a37b80949a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2e9a36_923e1bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2020-09-28T03:54:42Z",
+      "side": 1,
+      "message": "Self +2 as it\u0027s only a minor fix in patch set 2.",
+      "revId": "55123763e159f24b80da1a5f08f52a37b80949a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
