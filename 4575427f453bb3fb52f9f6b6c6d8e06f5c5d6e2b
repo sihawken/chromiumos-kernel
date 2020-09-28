@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca2cecbe_bd3fd5e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-09-28T05:55:14Z",
+      "side": 1,
+      "message": "Hi Tomasz, Fritz!\n\nThe CLs after this one in the relation chain (all marked FROMGIT and with the mtk-vcodec-0928 hashtag) are ripe for being merged - would appreciate if you could kindly PTAL.",
+      "revId": "4575427f453bb3fb52f9f6b6c6d8e06f5c5d6e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
