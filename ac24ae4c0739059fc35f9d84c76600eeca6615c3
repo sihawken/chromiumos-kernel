@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18b2054b_b1abe1b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-28T02:10:49Z",
+      "side": 1,
+      "message": "If this is only needed for some variants, it\u0027s fair to add it here, but please add a status\u003d\"disabled\", and a status\u003d\"okay\" in the variants that need it, only.\n\n(so that we don\u0027t probe a driver that we don\u0027t even need)",
+      "revId": "ac24ae4c0739059fc35f9d84c76600eeca6615c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
