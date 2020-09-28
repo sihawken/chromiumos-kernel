@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6e3fcd53_b3efbbd7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-28T01:55:25Z",
+      "side": 1,
+      "message": "Yes, this can be removed.",
+      "parentUuid": "40f4f178_cd84456a",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "381e891e_40fc7569",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-09-27T23:56:33Z",
       "side": 1,
       "message": "This can be in fennel only, right?",
+      "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26efe5b5_85a36d75",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-28T01:55:25Z",
+      "side": 1,
+      "message": "Yes, this can be in fennel only. I put the ec-pwm in the jacuzzi.dtsi is for the other variant which also needs to enable the pwm keyboard backlight.",
+      "parentUuid": "381e891e_40fc7569",
       "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
