@@ -16,6 +16,24 @@
       "revId": "9ae01b92c2d954d46b99ea9228586eaddadd8400",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd8482da_232bbc7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-29T18:27:30Z",
+      "side": 1,
+      "message": "We need to cherry pick the whole dependency chain exactly as merged to chromeos-4.19. I\u0027ve fixed it up for you.",
+      "parentUuid": "8df92e76_13e22007",
+      "revId": "9ae01b92c2d954d46b99ea9228586eaddadd8400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
