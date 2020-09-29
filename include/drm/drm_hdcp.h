@@ -36,6 +36,7 @@
 #define DRM_HDCP_DDC_BKSV			0x00
 #define DRM_HDCP_DDC_RI_PRIME			0x08
 #define DRM_HDCP_DDC_AKSV			0x10
+#define DRM_HDCP_DDC_AINFO			0x15
 #define DRM_HDCP_DDC_AN				0x18
 #define DRM_HDCP_DDC_V_PRIME(h)			(0x20 + h * 4)
 #define DRM_HDCP_DDC_BCAPS			0x40
@@ -352,40 +353,20 @@ struct drm_hdcp_helper_funcs {
 	int (*hdcp2_enable)(struct drm_connector *connector);
 
 	/**
-	 * @hdcp1_capable - Checks if both source and sink support HDCP 1.x
+	 * @hdcp1_read_an_aksv - Reads transmitter's An & Aksv from hardware
 	 *
 	 * Returns: 0 on success, -errno on failure
 	 */
-	int (*hdcp1_capable)(struct drm_connector *connector, bool *capable);
+	int (*hdcp1_read_an_aksv)(struct drm_connector *connector, u32 *an,
+				  u32 *aksv);
 
 	/**
-	 * @hdcp1_write_an_aksv - Writes transmitter's An & Aksv to the receiver
+	 * @hdcp1_store_receiver_info - Stores the receiver's info in the transmitter
 	 *
 	 * Returns: 0 on success, -errno on failure
 	 */
-	int (*hdcp1_write_an_aksv)(struct drm_connector *connector);
-
-	/**
-	 * @hdcp1_read_bksv - Read the receiver's ksv from ddc/aux
-	 *
-	 * Returns: 0 on success, -errno on failure
-	 */
-	int (*hdcp1_read_bksv)(struct drm_connector *connector, u8 *ksv);
-
-	/**
-	 * @hdcp1_store_bksv - Stores the receiver's ksv in the transmitter
-	 *
-	 * Returns: 0 on success, -errno on failure
-	 */
-	int (*hdcp1_store_bksv)(struct drm_connector *connector, u32 *ksv);
-
-	/**
-	 * @hdcp1_repeater_present - Determine if the receiver is a repeater
-	 *
-	 * Returns: 0 on success, -errno on failure
-	 */
-	int (*hdcp1_repeater_present)(struct drm_connector *connector,
-				      bool *repeater_present);
+	int (*hdcp1_store_receiver_info)(struct drm_connector *connector,
+					 u32 *ksv, u32 status, u8 caps);
 
 	/**
 	 * @hdcp1_enable_encryption - Enables encryption of the outgoing signal
@@ -415,12 +396,37 @@ struct drm_hdcp_helper_funcs {
 	 * Returns: 0 on success, -errno on failure
 	 */
 	int (*hdcp1_match_ri)(struct drm_connector *connector, u32 ri_prime);
+
+	/**
+	 * @hdcp1_poll_ksv_ready - Polls the receiver's KSV READY bit in Bstatus
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_poll_ksv_ready)(struct drm_connector *connector);
+
+	/**
+	 * @hdcp1_store_ksv_fifo - Write the receiver's KSV list to transmitter
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*store_ksv_fifo)(struct drm_connector *connector, u8 *ksv_fifo,
+			      u8 num_downstream, u8 *bstatus);
 };
 
 struct drm_hdcp_helper_data;
+struct drm_dp_aux;
+struct i2c_adapter;
 
-struct drm_hdcp_helper_data *drm_hdcp_helper_initialize(struct drm_connector *connector,
-							const struct drm_hdcp_helper_funcs *funcs);
+struct drm_hdcp_helper_data *
+drm_hdcp_helper_initialize_dp(struct drm_connector *connector,
+			      struct drm_dp_aux *aux,
+			      const struct drm_hdcp_helper_funcs *funcs);
+
+struct drm_hdcp_helper_data *
+drm_hdcp_helper_initialize_hdmi(struct drm_connector *connector,
+				struct i2c_adapter *i2c_adapter,
+				const struct drm_hdcp_helper_funcs *funcs);
+
 void drm_hdcp_helper_destroy(struct drm_hdcp_helper_data *data);
 
 int drm_hdcp_helper_enable_hdcp(struct drm_hdcp_helper_data *data,
