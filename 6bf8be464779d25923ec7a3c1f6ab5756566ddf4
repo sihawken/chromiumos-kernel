@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "fecb41fa_d65b0c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-09-29T11:00:35Z",
+      "side": 1,
+      "message": "Pending verification on a kernel 5.4 device",
+      "revId": "6bf8be464779d25923ec7a3c1f6ab5756566ddf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ef42db_ac9d3e0a",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
