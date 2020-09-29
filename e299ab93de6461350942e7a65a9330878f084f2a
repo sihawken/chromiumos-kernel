@@ -134,6 +134,24 @@
       "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0691ead_17a0ac1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2020-09-29T18:19:22Z",
+      "side": 1,
+      "message": "I tested the CL with two versions of the firmware.\n\nIn the first version, the touch major field was set to zero, and the behavior was the same as without the CL.  evtest reported no resolution for touch major.\n\nIn the second version, the touch major field was set to one. evtest reported a resolution of 1, and the interpreted touch size was very large, as would be expected.",
+      "parentUuid": "e5106555_f49056aa",
+      "revId": "e299ab93de6461350942e7a65a9330878f084f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
