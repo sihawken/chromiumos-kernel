@@ -16,6 +16,23 @@
       "revId": "b313735d2c2ea80027e1656d6970f8f5c8b1bdb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d44afa45_573e01b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-29T05:31:39Z",
+      "side": 1,
+      "message": "And just saw the CQ test runs failed: tast.audio.DeviceRecord\n\nI\u0027ll check logs tomorrow and try to repro on sentry locally.",
+      "revId": "b313735d2c2ea80027e1656d6970f8f5c8b1bdb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
