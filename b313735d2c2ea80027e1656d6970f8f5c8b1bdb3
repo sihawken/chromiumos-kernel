@@ -33,6 +33,24 @@
       "revId": "b313735d2c2ea80027e1656d6970f8f5c8b1bdb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36baf10f_e226ed0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-29T16:11:44Z",
+      "side": 1,
+      "message": "audio isn\u0027t working on sentry either - turns out I didn\u0027t have \"cros_workon\" for the v3.18 kernel in my previous build. :/",
+      "parentUuid": "d44afa45_573e01b0",
+      "revId": "b313735d2c2ea80027e1656d6970f8f5c8b1bdb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
