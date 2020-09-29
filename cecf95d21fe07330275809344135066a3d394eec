@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc4bdb73_6040cd3d",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-29T02:11:21Z",
+      "side": 1,
+      "message": "we usually like those registers to be defined in macros... but since this is not upstreamable code, maybe, that\u0027s ok....",
+      "range": {
+        "startLine": 120,
+        "startChar": 38,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "cecf95d21fe07330275809344135066a3d394eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1e5223_4c1c26da",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-29T02:11:21Z",
+      "side": 1,
+      "message": "Are we okay to wait forever and possibly deadlock?",
+      "revId": "cecf95d21fe07330275809344135066a3d394eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
