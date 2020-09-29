@@ -22,6 +22,30 @@
       "revId": "958c4890a6a525d2ef788d757e4de2955c77eecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082906e3_4269357e",
+        "filename": "drivers/mmc/host/sdhci-acpi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-09-29T19:24:17Z",
+      "side": 1,
+      "message": "I\u0027ll fix it if I need to send out a v2 upstream.",
+      "parentUuid": "066d7d29_8691b834",
+      "range": {
+        "startLine": 555,
+        "startChar": 38,
+        "endLine": 555,
+        "endChar": 48
+      },
+      "revId": "958c4890a6a525d2ef788d757e4de2955c77eecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
