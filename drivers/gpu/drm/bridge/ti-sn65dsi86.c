@@ -529,6 +529,8 @@ static int ti_sn_bridge_calc_min_dp_rate_idx(struct ti_sn_bridge *pdata)
 	dp_rate_mhz = DIV_ROUND_UP(bit_rate_khz * DP_CLK_FUDGE_NUM,
 				   1000 * pdata->dp_lanes * DP_CLK_FUDGE_DEN);
 
+	pr_info("DOUG: min DP rate: %d MHz\n", dp_rate_mhz);
+
 	for (i = 1; i < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut) - 1; i++)
 		if (ti_sn_bridge_dp_rate_lut[i] >= dp_rate_mhz)
 			break;
@@ -574,6 +576,7 @@ static void ti_sn_bridge_read_valid_rates(struct ti_sn_bridge *pdata,
 				break;
 
 			rate_mhz = rate_per_200khz * 200 / 1000;
+			pr_info("DOUG: 1.4 rate: %d MHz\n", rate_mhz);
 			for (j = 0;
 			     j < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut);
 			     j++) {
@@ -606,12 +609,15 @@ static void ti_sn_bridge_read_valid_rates(struct ti_sn_bridge *pdata,
 			      (int)dpcd_val);
 		/* fall through */
 	case DP_LINK_BW_5_4:
+		pr_info("DOUG: 5.4 valid\n");
 		rate_valid[7] = 1;
 		/* fall through */
 	case DP_LINK_BW_2_7:
+		pr_info("DOUG: 2.7 valid\n");
 		rate_valid[4] = 1;
 		/* fall through */
 	case DP_LINK_BW_1_62:
+		pr_info("DOUG: 1.62 valid\n");
 		rate_valid[1] = 1;
 		break;
 	}
@@ -676,6 +682,7 @@ static int ti_sn_link_training(struct ti_sn_bridge *pdata, int dp_rate_idx,
 {
 	unsigned int val;
 	int ret;
+	int i;
 
 	/* set dp clk frequency value */
 	regmap_update_bits(pdata->regmap, SN_DATARATE_CONFIG_REG,
@@ -693,17 +700,25 @@ static int ti_sn_link_training(struct ti_sn_bridge *pdata, int dp_rate_idx,
 	}
 
 	/* Semi auto link training mode */
-	regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0x0A);
-	ret = regmap_read_poll_timeout(pdata->regmap, SN_ML_TX_MODE_REG, val,
-				       val == ML_TX_MAIN_LINK_OFF ||
-				       val == ML_TX_NORMAL_MODE, 1000,
-				       500 * 1000);
-	if (ret) {
-		*last_err_str = "Training complete polling failed";
-	} else if (val == ML_TX_MAIN_LINK_OFF) {
-		*last_err_str = "Link training failed, link is off";
-		ret = -EIO;
+	for (i = 0; i < 10; i++) {
+		regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0x0A);
+		ret = regmap_read_poll_timeout(pdata->regmap, SN_ML_TX_MODE_REG, val,
+					val == ML_TX_MAIN_LINK_OFF ||
+					val == ML_TX_NORMAL_MODE, 1000,
+					500 * 1000);
+		if (ret) {
+			*last_err_str = "Training complete polling failed";
+		} else if (val == ML_TX_MAIN_LINK_OFF) {
+			*last_err_str = "Link training failed, link is off";
+			ret = -EIO;
+		}
+
+		if (!ret)
+			break;
 	}
+
+	pr_info("DOUG: link training %s after %d tries\n",
+		ret ? "failed" : "passed", i + 1);
 
 exit:
 	/* Disable the PLL if we failed */
@@ -724,6 +739,7 @@ static void ti_sn_bridge_enable(struct drm_bridge *bridge)
 	int max_dp_lanes;
 
 	max_dp_lanes = ti_sn_get_max_lanes(pdata);
+	pr_info("DOUG: max dp lanes: %d\n", max_dp_lanes);
 	pdata->dp_lanes = min(pdata->dp_lanes, max_dp_lanes);
 
 	/* DSI_A lane config */
