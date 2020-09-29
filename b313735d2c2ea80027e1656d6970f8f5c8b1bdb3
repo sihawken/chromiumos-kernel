@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24204a82_0f1f47ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-29T05:29:45Z",
+      "side": 1,
+      "message": "booted and verified audio was working on sentry (R87-13482.0.2020_09_28_1803-a1 build).\nJust for fun: running bootperf test (500 reboots) which should tell me how if any crashes occur:\n   bootperf -o ~/bootdata/sentry-13482-RLT8153B-01 192.168.86.232 50",
+      "revId": "b313735d2c2ea80027e1656d6970f8f5c8b1bdb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
