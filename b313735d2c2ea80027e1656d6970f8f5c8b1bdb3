@@ -51,6 +51,24 @@
       "revId": "b313735d2c2ea80027e1656d6970f8f5c8b1bdb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c95b7cf1_443cba53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-30T14:26:01Z",
+      "side": 1,
+      "message": "skl_sst_dsp_init is failing, causing a backtrace. The reorg in that function must be deeper than we thought.",
+      "parentUuid": "d44afa45_573e01b0",
+      "revId": "b313735d2c2ea80027e1656d6970f8f5c8b1bdb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
