@@ -151,8 +151,7 @@ static int dp_hdcp_load_keys(struct drm_connector *connector)
 {
 	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
 	struct dp_hdcp_key *key;
-	int ret, i;
-	bool keys_valid;
+	int i;
 
 	key = kzalloc(sizeof(*key), GFP_KERNEL);
 	if (!key)
@@ -180,22 +179,8 @@ static int dp_hdcp_load_keys(struct drm_connector *connector)
 	dp_hdcp_write_dp(hdcp, 0x400 + DP_HDCP_ENTROPY_CTRL1, get_random_u32());
 	wmb();
 
-	/* TODO: This should probably be moved elsewhere so it's run always */
-	dp_hdcp_write_dp(hdcp, DP_HDCP_CTRL, 1);
-
-	ret = read_poll_timeout(dp_hdcp_are_keys_valid, keys_valid, keys_valid,
-				20 * 1000, 10 * 1000, false, connector);
-	if (ret) {
-		drm_err(hdcp->dev, "HDCP keys invalid %d\n", ret);
-		goto out;
-	}
-
-	/* Clear AInfo */
-	dp_hdcp_write_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA4, 0);
-
-out:
 	kfree(key);
-	return ret;
+	return 0;
 }
 
 static int dp_hdcp_hdcp2_capable(struct drm_connector *connector, bool *capable)
@@ -208,8 +193,21 @@ static int dp_hdcp_hdcp1_read_an_aksv(struct drm_connector *connector,
 				      u32 *an, u32 *aksv)
 {
 	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	bool keys_valid;
 	int ret;
 	u32 val;
+
+	dp_hdcp_write_dp(hdcp, DP_HDCP_CTRL, 1);
+
+	ret = read_poll_timeout(dp_hdcp_are_keys_valid, keys_valid, keys_valid,
+				20 * 1000, 10 * 1000, false, connector);
+	if (ret) {
+		drm_err(hdcp->dev, "HDCP keys invalid %d\n", ret);
+		return ret;
+	}
+
+	/* Clear AInfo */
+	dp_hdcp_write_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA4, 0);
 
 	aksv[0] = dp_hdcp_read_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA3);
 	aksv[1] = GENMASK(7, 0) & dp_hdcp_read_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA4);
@@ -356,6 +354,22 @@ static int dp_hdcp_hdcp1_store_ksv_fifo(struct drm_connector *connector,
 	return 0;
 }
 
+static int dp_hdcp_hdcp1_disable(struct drm_connector *connector)
+{
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	u32 val;
+
+	val = dp_hdcp_read_dp(hdcp, REG_DP_SW_RESET);
+	dp_hdcp_write_dp(hdcp, REG_DP_SW_RESET, val | DP_HDCP_SW_RESET);
+
+	/* Disable encryption and disable the HDCP block */
+	dp_hdcp_write_dp(hdcp, DP_HDCP_CTRL, 0);
+
+	dp_hdcp_write_dp(hdcp, REG_DP_SW_RESET, val);
+
+	return 0;
+}
+
 int dp_hdcp_enable(struct dp_hdcp *hdcp, unsigned int content_type)
 {
 	drm_err(hdcp->dev, "sphdcp: hdcp=%p\n", hdcp);
@@ -367,7 +381,11 @@ int dp_hdcp_enable(struct dp_hdcp *hdcp, unsigned int content_type)
 
 int dp_hdcp_disable(struct dp_hdcp *hdcp)
 {
-	return 0;
+	drm_err(hdcp->dev, "sphdcp: hdcp=%p\n", hdcp);
+	drm_err(hdcp->dev, "sphdcp: %s:%d\n", hdcp->connector->name,
+		hdcp->connector->base.id);
+
+	return drm_hdcp_helper_disable_hdcp(hdcp->helper_data);
 }
 
 static const struct drm_hdcp_helper_funcs dp_hdcp_funcs = {
@@ -379,7 +397,8 @@ static const struct drm_hdcp_helper_funcs dp_hdcp_funcs = {
 	.hdcp1_enable_encryption = dp_hdcp_hdcp1_enable_encryption,
 	.hdcp1_wait_for_r0 = dp_hdcp_hdcp1_wait_for_r0,
 	.hdcp1_match_ri = dp_hdcp_hdcp1_match_ri,
-	.store_ksv_fifo = dp_hdcp_hdcp1_store_ksv_fifo,
+	.hdcp1_store_ksv_fifo = dp_hdcp_hdcp1_store_ksv_fifo,
+	.hdcp1_disable = dp_hdcp_hdcp1_disable,
 };
 
 int dp_hdcp_attach(struct dp_hdcp *hdcp, struct drm_connector *connector)

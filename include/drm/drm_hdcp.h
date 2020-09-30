@@ -353,6 +353,20 @@ struct drm_hdcp_helper_funcs {
 	int (*hdcp2_enable)(struct drm_connector *connector);
 
 	/**
+	 * @hdcp2_check_link - Checks the HDCP 2.x link on a specified connector
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp2_check_link)(struct drm_connector *connector);
+
+	/**
+	 * @hdcp2_disable - Disables HDCP 2.x on the specified connector
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp2_disable)(struct drm_connector *connector);
+
+	/**
 	 * @hdcp1_read_an_aksv - Reads transmitter's An & Aksv from hardware
 	 *
 	 * Returns: 0 on success, -errno on failure
@@ -409,8 +423,16 @@ struct drm_hdcp_helper_funcs {
 	 *
 	 * Returns: 0 on success, -errno on failure
 	 */
-	int (*store_ksv_fifo)(struct drm_connector *connector, u8 *ksv_fifo,
-			      u8 num_downstream, u8 *bstatus);
+	int (*hdcp1_store_ksv_fifo)(struct drm_connector *connector,
+				    u8 *ksv_fifo, u8 num_downstream,
+				    u8 *bstatus);
+
+	/**
+	 * @hdcp1_disable - Disables HDCP 1.x on the specified connector
+	 *
+	 * Returns: 0 on success, -errno on failure
+	 */
+	int (*hdcp1_disable)(struct drm_connector *connector);
 };
 
 struct drm_hdcp_helper_data;
@@ -431,5 +453,6 @@ void drm_hdcp_helper_destroy(struct drm_hdcp_helper_data *data);
 
 int drm_hdcp_helper_enable_hdcp(struct drm_hdcp_helper_data *data,
 				unsigned int content_type);
+int drm_hdcp_helper_disable_hdcp(struct drm_hdcp_helper_data *data);
 
 #endif
