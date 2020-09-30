@@ -34,6 +34,24 @@
       "revId": "33e55d3095872bc848ad586195ac62eb0b018bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0da39058_99bcf6e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-09-30T08:13:59Z",
+      "side": 1,
+      "message": "Ok, I tested the patches well on MT8173 and I\u0027m going to work a bit on this, but maybe I\u0027ll need some help to define the routes for all the SoCs that need to be supported (mt8183, mt2701, mt2712, mt6779, mt6797) I guess this only MT8183 has different routing schema and the other are the same? I\u0027ll try to figure out where I can find this information in current code.",
+      "parentUuid": "65d059d2_6fe72a19",
+      "revId": "33e55d3095872bc848ad586195ac62eb0b018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
