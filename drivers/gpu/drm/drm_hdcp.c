@@ -535,7 +535,7 @@ struct drm_hdcp_helper_data {
 	const struct drm_hdcp_helper_funcs *funcs;
 
 	u64 value;
-	unsigned int content_type;
+	unsigned int enabled_type;
 
 	struct delayed_work check_work;
 	struct work_struct prop_work;
@@ -1109,6 +1109,7 @@ int drm_hdcp_helper_enable_hdcp(struct drm_hdcp_helper_data *data,
 		goto out;
 	}
 	if (capable) {
+		data->enabled_type = DRM_MODE_HDCP_CONTENT_TYPE1;
 		ret = data->funcs->hdcp2_enable(connector);
 		if (!ret) {
 			check_link_interval = DRM_HDCP2_CHECK_PERIOD_MS;
@@ -1126,6 +1127,7 @@ int drm_hdcp_helper_enable_hdcp(struct drm_hdcp_helper_data *data,
 		goto out;
 	}
 	if (capable && content_type != DRM_MODE_HDCP_CONTENT_TYPE1) {
+		data->enabled_type = DRM_MODE_HDCP_CONTENT_TYPE0;
 		ret = drm_hdcp_helper_hdcp1_enable(data);
 		if (!ret)
 			check_link_interval = DRM_HDCP_CHECK_PERIOD_MS;
@@ -1133,7 +1135,6 @@ int drm_hdcp_helper_enable_hdcp(struct drm_hdcp_helper_data *data,
 
 out:
 	if (!ret) {
-		data->content_type = content_type;
 		schedule_delayed_work(&data->check_work, check_link_interval);
 		drm_hdcp_update_value(data, DRM_MODE_CONTENT_PROTECTION_ENABLED,
 				      true);
@@ -1151,7 +1152,7 @@ int drm_hdcp_helper_disable_hdcp(struct drm_hdcp_helper_data *data)
 
 	if (data->value != DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
 		data->value = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
-		if (data->content_type == DRM_MODE_HDCP_CONTENT_TYPE1)
+		if (data->enabled_type == DRM_MODE_HDCP_CONTENT_TYPE1)
 			ret = data->funcs->hdcp2_disable(data->connector);
 		else
 			data->funcs->hdcp1_disable(data->connector);
@@ -1246,7 +1247,7 @@ static void drm_hdcp_helper_check_work(struct work_struct *work)
 
 	mutex_lock(&data->mutex);
 
-	if (data->content_type == DRM_MODE_HDCP_CONTENT_TYPE1) {
+	if (data->enabled_type == DRM_MODE_HDCP_CONTENT_TYPE1) {
 		if (data->funcs->hdcp2_check_link(connector))
 			goto out;
 		check_link_interval = DRM_HDCP2_CHECK_PERIOD_MS;
