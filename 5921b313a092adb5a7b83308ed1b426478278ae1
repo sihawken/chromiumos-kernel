@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2fa3c8c_efda130f",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10265,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-09-30T23:54:18Z",
+      "side": 1,
+      "message": "where does this number come from? Is it actually the number of sibling runqueues?\nIt would only matter if you had \u003e 2 hyperthreads",
+      "range": {
+        "startLine": 10265,
+        "startChar": 7,
+        "endLine": 10265,
+        "endChar": 39
+      },
+      "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
