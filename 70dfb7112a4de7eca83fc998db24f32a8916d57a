@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9c28cb_693c2aa5",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4086,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-09-30T23:27:44Z",
+      "side": 1,
+      "message": "Can you add one more cleanup patch on top to kzalloc this instead of kmalloc?",
+      "revId": "70dfb7112a4de7eca83fc998db24f32a8916d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ef08f2_2f494f5d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4129,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-09-30T23:27:44Z",
+      "side": 1,
+      "message": "Same comment re: kzalloc",
+      "revId": "70dfb7112a4de7eca83fc998db24f32a8916d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17a96f91_ea30f17a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4157,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-09-30T23:27:44Z",
+      "side": 1,
+      "message": "Same comment re:kzalloc",
+      "revId": "70dfb7112a4de7eca83fc998db24f32a8916d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
