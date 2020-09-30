@@ -762,127 +762,6 @@ static void drm_hdcp_update_value(struct drm_hdcp_helper_data *data,
 		schedule_work(&data->prop_work);
 }
 
-static int drm_hdcp_hdcp1_check_link(struct drm_hdcp_helper_data *data)
-{
-	struct drm_connector *connector = data->connector;
-	drm_err(connector->dev, "sphdcp: [%s:%d] Check link\n", connector->name,
-		connector->base.id);
-
-	return 0;
-}
-
-static void drm_hdcp_helper_check_work(struct work_struct *work)
-{
-	struct drm_hdcp_helper_data *data = container_of(to_delayed_work(work),
-							 struct drm_hdcp_helper_data,
-							 check_work);
-	struct drm_connector *connector = data->connector;
-	unsigned long check_link_interval;
-
-	mutex_lock(&data->mutex);
-
-	if (data->content_type == DRM_MODE_HDCP_CONTENT_TYPE1) {
-		if (data->funcs->hdcp2_check_link(connector))
-			goto out;
-		check_link_interval = DRM_HDCP2_CHECK_PERIOD_MS;
-	} else {
-		if (drm_hdcp_hdcp1_check_link(data))
-			goto out;
-		check_link_interval = DRM_HDCP_CHECK_PERIOD_MS;
-	}
-	schedule_delayed_work(&data->check_work, check_link_interval);
-
-out:
-	mutex_unlock(&data->mutex);
-}
-
-static void drm_hdcp_helper_prop_work(struct work_struct *work)
-{
-	struct drm_hdcp_helper_data *data = container_of(work,
-							 struct drm_hdcp_helper_data,
-							 prop_work);
-	struct drm_connector *connector = data->connector;
-	struct drm_device *dev = connector->dev;
-
-	drm_modeset_lock(&dev->mode_config.connection_mutex, NULL);
-	mutex_lock(&data->mutex);
-
-	/*
-	 * This worker is only used to flip between ENABLED/DESIRED. Either of
-	 * those to UNDESIRED is handled by core. If value == UNDESIRED,
-	 * we're running just after hdcp has been disabled, so just exit
-	 */
-	if (data->value != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
-		drm_hdcp_update_content_protection(connector, data->value);
-
-	mutex_unlock(&data->mutex);
-	drm_modeset_unlock(&dev->mode_config.connection_mutex);
-}
-
-static struct drm_hdcp_helper_data *
-drm_hdcp_helper_initialize(struct drm_connector *connector,
-			   const struct drm_hdcp_helper_funcs *funcs)
-{
-	struct drm_hdcp_helper_data *out;
-
-	drm_err(connector->dev, "sphdcp: helper_init %s:%d\n", connector->name,
-		connector->base.id);
-
-	out = kzalloc(sizeof(*out), GFP_KERNEL);
-	if (!out)
-		return ERR_PTR(-ENOMEM);
-
-	out->connector = connector;
-	out->funcs = funcs;
-
-	mutex_init(&out->mutex);
-	out->value = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
-
-	INIT_DELAYED_WORK(&out->check_work, drm_hdcp_helper_check_work);
-	INIT_WORK(&out->prop_work, drm_hdcp_helper_prop_work);
-
-	return out;
-}
-
-struct drm_hdcp_helper_data *
-drm_hdcp_helper_initialize_dp(struct drm_connector *connector,
-			      struct drm_dp_aux *aux,
-			      const struct drm_hdcp_helper_funcs *funcs)
-{
-	struct drm_hdcp_helper_data *out;
-
-	out = drm_hdcp_helper_initialize(connector, funcs);
-	if (IS_ERR(out))
-		return out;
-
-	out->aux = aux;
-	out->hdcp1_lut = &drm_hdcp_hdcp1_dpcd_lut;
-
-	return out;
-}
-
-struct drm_hdcp_helper_data *
-drm_hdcp_helper_initialize_hdmi(struct drm_connector *connector,
-				struct i2c_adapter *i2c_adapter,
-				const struct drm_hdcp_helper_funcs *funcs)
-{
-	struct drm_hdcp_helper_data *out;
-
-	out = drm_hdcp_helper_initialize(connector, funcs);
-	if (IS_ERR(out))
-		return out;
-
-	out->i2c = i2c_adapter;
-	out->hdcp1_lut = &drm_hdcp_hdcp1_ddc_lut;
-
-	return out;
-}
-
-void drm_hdcp_helper_destroy(struct drm_hdcp_helper_data *data)
-{
-	kfree(data);
-}
-
 static int
 drm_hdcp_helper_hdcp1_ksv_fifo_ready(struct drm_hdcp_helper_data *data)
 {
@@ -1006,6 +885,28 @@ out:
 
 	kfree(ksv_fifo);
 	return ret;
+}
+
+static int drm_hdcp_helper_hdcp1_validate_ri(struct drm_hdcp_helper_data *data)
+{
+	union {
+		u32 word;
+		u8 bytes[DRM_HDCP_RI_LEN];
+	} ri_prime = { .word = 0 };
+	struct drm_connector *connector = data->connector;
+	struct drm_device *dev = connector->dev;
+	int ret;
+
+	ret = drm_hdcp_remote_read(data, data->hdcp1_lut->ri, ri_prime.bytes,
+				   DRM_HDCP_RI_LEN);
+	if (ret) {
+		drm_err(dev, "Failed to read R0' %d\n", ret);
+		return ret;
+	}
+
+	drm_err(dev, "sphdcp: Read Ri' val=%*ph", DRM_HDCP_RI_LEN, ri_prime.bytes);
+
+	return data->funcs->hdcp1_match_ri(connector, ri_prime.word);
 }
 
 static int drm_hdcp_helper_hdcp1_authenticate(struct drm_hdcp_helper_data *data)
@@ -1134,21 +1035,7 @@ static int drm_hdcp_helper_hdcp1_authenticate(struct drm_hdcp_helper_data *data)
 	 * of R0 mismatch.
 	 */
 	for (i = 0; i < tries; i++) {
-		union {
-			u32 word;
-			u8 bytes[DRM_HDCP_RI_LEN];
-		} r0_prime = { .word = 0 };
-
-		ret = drm_hdcp_remote_read(data, data->hdcp1_lut->ri,
-					   r0_prime.bytes, DRM_HDCP_RI_LEN);
-		if (ret) {
-			drm_err(dev, "Failed to read R0' %d\n", ret);
-			continue;
-		}
-
-		drm_err(dev, "sphdcp: Read Ri' val=%*ph", DRM_HDCP_RI_LEN, r0_prime.bytes);
-
-		ret = funcs->hdcp1_match_ri(connector, r0_prime.word);
+		ret = drm_hdcp_helper_hdcp1_validate_ri(data);
 		if (!ret)
 			break;
 	}
@@ -1162,11 +1049,6 @@ static int drm_hdcp_helper_hdcp1_authenticate(struct drm_hdcp_helper_data *data)
 
 	drm_dbg_kms(dev, "HDCP is enabled (no repeater present)\n");
 	return 0;
-}
-
-static int drm_hdcp_helper_hdcp1_disable(struct drm_hdcp_helper_data *data)
-{
-	return data->funcs->hdcp1_disable(data->connector);
 }
 
 static int drm_hdcp_helper_hdcp1_enable(struct drm_hdcp_helper_data *data)
@@ -1187,7 +1069,7 @@ static int drm_hdcp_helper_hdcp1_enable(struct drm_hdcp_helper_data *data)
 		drm_dbg_kms(dev, "HDCP Auth failure (%d)\n", ret);
 
 		/* Ensuring HDCP encryption and signalling are stopped. */
-		drm_hdcp_helper_hdcp1_disable(data);
+		data->funcs->hdcp1_disable(data->connector);
 	}
 
 	drm_err(dev, "HDCP authentication failed (%d tries/%d)\n", tries, ret);
@@ -1272,11 +1154,173 @@ int drm_hdcp_helper_disable_hdcp(struct drm_hdcp_helper_data *data)
 		if (data->content_type == DRM_MODE_HDCP_CONTENT_TYPE1)
 			ret = data->funcs->hdcp2_disable(data->connector);
 		else
-			drm_hdcp_helper_hdcp1_disable(data);
+			data->funcs->hdcp1_disable(data->connector);
 	}
 
 	mutex_unlock(&data->mutex);
 
 	cancel_delayed_work_sync(&data->check_work);
 	return ret;
+}
+
+static void drm_hdcp_helper_prop_work(struct work_struct *work)
+{
+	struct drm_hdcp_helper_data *data = container_of(work,
+							 struct drm_hdcp_helper_data,
+							 prop_work);
+	struct drm_connector *connector = data->connector;
+	struct drm_device *dev = connector->dev;
+
+	drm_modeset_lock(&dev->mode_config.connection_mutex, NULL);
+	mutex_lock(&data->mutex);
+
+	/*
+	 * This worker is only used to flip between ENABLED/DESIRED. Either of
+	 * those to UNDESIRED is handled by core. If value == UNDESIRED,
+	 * we're running just after hdcp has been disabled, so just exit
+	 */
+	if (data->value != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+		drm_hdcp_update_content_protection(connector, data->value);
+
+	mutex_unlock(&data->mutex);
+	drm_modeset_unlock(&dev->mode_config.connection_mutex);
+}
+
+static int drm_hdcp_hdcp1_check_link(struct drm_hdcp_helper_data *data)
+{
+	struct drm_connector *connector = data->connector;
+	struct drm_device *dev = connector->dev;
+	int ret;
+
+	drm_err(connector->dev, "sphdcp: [%s:%d] Check link\n", connector->name,
+		connector->base.id);
+
+	/* The link is checked differently for DP and HDMI */
+	if (data->aux) {
+		u8 bstatus;
+		ret = drm_hdcp_remote_dpcd_read(data->aux, DP_AUX_HDCP_BSTATUS,
+						&bstatus, 1);
+		if (ret) {
+			drm_err(dev, "Failed to read dpcd bstatus, %d\n", ret);
+			return ret;
+		}
+		if (bstatus & (DP_BSTATUS_LINK_FAILURE | DP_BSTATUS_REAUTH_REQ))
+			ret = -EINVAL;
+	} else {
+		ret = drm_hdcp_helper_hdcp1_validate_ri(data);
+		if (ret)
+			drm_err(dev,"Ri' mismatch, check failed (%d)\n", ret);
+	}
+	if (!ret)
+		return 0;
+
+	drm_err(dev, "[%s:%d] HDCP link failed, retrying authentication\n",
+		connector->name, connector->base.id);
+
+	ret = data->funcs->hdcp1_disable(connector);
+	if (ret) {
+		drm_err(dev, "Failed to disable hdcp (%d)\n", ret);
+		drm_hdcp_update_value(data, DRM_MODE_CONTENT_PROTECTION_DESIRED,
+				      true);
+		return ret;
+	}
+
+	ret = drm_hdcp_helper_hdcp1_enable(data);
+	if (ret) {
+		drm_err(dev, "Failed to enable hdcp (%d)\n", ret);
+		drm_hdcp_update_value(data, DRM_MODE_CONTENT_PROTECTION_DESIRED,
+				      true);
+		return ret;
+	}
+
+	return 0;
+}
+
+static void drm_hdcp_helper_check_work(struct work_struct *work)
+{
+	struct drm_hdcp_helper_data *data = container_of(to_delayed_work(work),
+							 struct drm_hdcp_helper_data,
+							 check_work);
+	struct drm_connector *connector = data->connector;
+	unsigned long check_link_interval;
+
+	mutex_lock(&data->mutex);
+
+	if (data->content_type == DRM_MODE_HDCP_CONTENT_TYPE1) {
+		if (data->funcs->hdcp2_check_link(connector))
+			goto out;
+		check_link_interval = DRM_HDCP2_CHECK_PERIOD_MS;
+	} else {
+		if (drm_hdcp_hdcp1_check_link(data))
+			goto out;
+		check_link_interval = DRM_HDCP_CHECK_PERIOD_MS;
+	}
+	schedule_delayed_work(&data->check_work, check_link_interval);
+
+out:
+	mutex_unlock(&data->mutex);
+}
+
+static struct drm_hdcp_helper_data *
+drm_hdcp_helper_initialize(struct drm_connector *connector,
+			   const struct drm_hdcp_helper_funcs *funcs)
+{
+	struct drm_hdcp_helper_data *out;
+
+	drm_err(connector->dev, "sphdcp: helper_init %s:%d\n", connector->name,
+		connector->base.id);
+
+	out = kzalloc(sizeof(*out), GFP_KERNEL);
+	if (!out)
+		return ERR_PTR(-ENOMEM);
+
+	out->connector = connector;
+	out->funcs = funcs;
+
+	mutex_init(&out->mutex);
+	out->value = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
+
+	INIT_DELAYED_WORK(&out->check_work, drm_hdcp_helper_check_work);
+	INIT_WORK(&out->prop_work, drm_hdcp_helper_prop_work);
+
+	return out;
+}
+
+struct drm_hdcp_helper_data *
+drm_hdcp_helper_initialize_dp(struct drm_connector *connector,
+			      struct drm_dp_aux *aux,
+			      const struct drm_hdcp_helper_funcs *funcs)
+{
+	struct drm_hdcp_helper_data *out;
+
+	out = drm_hdcp_helper_initialize(connector, funcs);
+	if (IS_ERR(out))
+		return out;
+
+	out->aux = aux;
+	out->hdcp1_lut = &drm_hdcp_hdcp1_dpcd_lut;
+
+	return out;
+}
+
+struct drm_hdcp_helper_data *
+drm_hdcp_helper_initialize_hdmi(struct drm_connector *connector,
+				struct i2c_adapter *i2c_adapter,
+				const struct drm_hdcp_helper_funcs *funcs)
+{
+	struct drm_hdcp_helper_data *out;
+
+	out = drm_hdcp_helper_initialize(connector, funcs);
+	if (IS_ERR(out))
+		return out;
+
+	out->i2c = i2c_adapter;
+	out->hdcp1_lut = &drm_hdcp_hdcp1_ddc_lut;
+
+	return out;
+}
+
+void drm_hdcp_helper_destroy(struct drm_hdcp_helper_data *data)
+{
+	kfree(data);
 }

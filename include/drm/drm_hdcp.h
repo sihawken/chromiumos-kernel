@@ -397,13 +397,6 @@ struct drm_hdcp_helper_funcs {
 	int (*hdcp1_wait_for_r0)(struct drm_connector *connector);
 
 	/**
-	 * @hdcp1_read_ri_prime - Reads Ri from the receiver
-	 *
-	 * Returns: 0 on success, -errno on failure
-	 */
-	int (*hdcp1_read_ri_prime)(struct drm_connector *connector, u8 *ri);
-
-	/**
 	 * @hdcp1_match_ri - Matches the given Ri from the receiver with Ri in
 	 * the transmitter
 	 *
