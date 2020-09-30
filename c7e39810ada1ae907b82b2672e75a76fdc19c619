@@ -51,6 +51,24 @@
       "revId": "c7e39810ada1ae907b82b2672e75a76fdc19c619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b94738_3ca05c90",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-30T03:56:30Z",
+      "side": 1,
+      "message": "I think the rule is that the file should end with `\\n`, not `\\n\\n` (and not no `\\n` at all)",
+      "parentUuid": "4f761ead_c5afb570",
+      "revId": "c7e39810ada1ae907b82b2672e75a76fdc19c619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
