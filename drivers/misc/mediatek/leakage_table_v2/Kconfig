@@ -1,0 +1,8 @@
+config MTK_STATIC_POWER
+	tristate "MTK Leakage driver"
+	depends on ARCH_MEDIATEK
+	help
+	  This kernel config can be used to add leakage driver.
+	  leakeage driver is for check and report leakage
+	  current on given power domain.
+	  If unsure, say N.

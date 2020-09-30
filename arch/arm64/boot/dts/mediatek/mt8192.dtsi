@@ -377,6 +377,17 @@
 		compatible = "simple-bus";
 		ranges;
 
+		upower: upower@00115c00 {
+			compatible = "mediatek,hvfs";
+			reg = <0 0x00115c00 0 0x400>,
+				<0 0x0011bc00 0 0x1400>;
+		};
+
+		spower: spower@11c10700 {
+			compatible = "mediatek,leakage";
+			reg = <0 0x11c10700 0 0x100>;
+		};
+
 
 		cpufreq_hw: cpufreq@0011bc00 {
 			compatible = "mediatek,cpufreq-hw";
