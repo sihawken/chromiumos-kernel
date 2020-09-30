@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd62476_ee9cc25e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-30T03:22:56Z",
+      "side": 1,
+      "message": "HI Nicolas,",
+      "revId": "c7e39810ada1ae907b82b2672e75a76fdc19c619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15721b4b_01eecc7b",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-30T03:22:56Z",
+      "side": 1,
+      "message": "Do we need a blank line at the end of the yaml file?\n\nI see that nearly all the yaml file has this blank line.\n\nbut if we run \"git am *.patch\", it will warn \"new blank line at EOF\"",
+      "revId": "c7e39810ada1ae907b82b2672e75a76fdc19c619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
