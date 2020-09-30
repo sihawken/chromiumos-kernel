@@ -52,6 +52,24 @@
       "revId": "33e55d3095872bc848ad586195ac62eb0b018bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bce04205_01576666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-09-30T10:00:33Z",
+      "side": 1,
+      "message": "I think this schema is a mixture of mt8173, mt2701, and mt2712. The first version is mt8173. But it\u0027s hard to separate mt2701 and mt2712 from the code. Maybe need to ask the owner of mt2701 and mt2712. The rest SoC (mt6779, mt6797, mt8183) has not support routine function now. (Yongqiang is going on mt8183).",
+      "parentUuid": "0da39058_99bcf6e6",
+      "revId": "33e55d3095872bc848ad586195ac62eb0b018bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
