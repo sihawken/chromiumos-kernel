@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c7f8e2_fcdaf678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-09-30T13:36:21Z",
+      "side": 1,
+      "message": "This revert patch has code conflict. \n\nTo disable WBS on R87, another revert patch (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2438565) is what is actually needed.\n\nTo revert this patch is optional. Hence, we do not need the effort to resolve the conflict. Plan to abandon this revert patch later.",
+      "revId": "9e4655674e6aa38ca4bd7cb748f068a3ddc4cf1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
