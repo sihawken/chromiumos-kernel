@@ -69,6 +69,24 @@
       "revId": "c7e39810ada1ae907b82b2672e75a76fdc19c619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e77d25_7822310b",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-30T05:40:19Z",
+      "side": 1,
+      "message": "oh. Yes. they all end with one \u0027\\n\u0027(0a).",
+      "parentUuid": "65b94738_3ca05c90",
+      "revId": "c7e39810ada1ae907b82b2672e75a76fdc19c619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
