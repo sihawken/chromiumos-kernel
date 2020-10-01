@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47a9b4dc_b67bb428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-01T18:23:57Z",
+      "side": 1,
+      "message": "The merge commit was submitted. It looks like these CLs have not been  auto-merged (but they\u0027re not part of the chromeos-5.4 tree). It\u0027s probably good to mark them as \"Abandoned - submitted via merge commit chromium:2441476",
+      "revId": "55d396d08fe67f31bb5e2654e74eef24ec7fabf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
