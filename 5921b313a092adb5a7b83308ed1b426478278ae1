@@ -22,6 +22,30 @@
       "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cba10cd_cea2a931",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10265,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-10-01T00:55:54Z",
+      "side": 1,
+      "message": "I don\u0027t think it is related to number of HTs per-se (but it could be made).\n\nLets take example.  sched_slice can be approximated as sched_period / number of tasks. sched_period is dependent on number of CPU. Say period is 24ms. Say the sched_slice is 24ms because on this local RQ there is only 1 task running..  However, if the RQ had 2 tasks queued, sched_slice would be 12ms. But in core-scheduling, the local RQ has no idea that the sibling is running a task (in force-idle mode both RQ are supposed to behave like a single RQ). So what would happen is it will run for the entire 24ms before giving the sibling a chance to run.\n\nSo the approximation here, if you want to run for full a sched_slice, just make sure that every sched_slice / MIN_NR_TASKS_DURING_FORCEIDLE, there is no one else to run on the other sibling.\n\nIf MIN_NR_TASKS_DURING_FORCEIDLE \u003d\u003d 2, then, every 12ms, the scheduler tick will call schedule() through resched_curr() to check if the other force-idled hyperthread has anything to run. It could very well not have anything to run, in which case schedule() will just return. But in the worst case, this method ensures that the force-idle HT is not being starved and gives it a chance to run something queued on it.\n\nWe could even set  MIN_NR_TASKS_DURING_FORCEIDLE to 4 to bring down the force-idle starvation time to say 6ms, but I don\u0027t think the extra schedule() overhead to do that is worth it.\n\n(FWIW, Vineeth tested this and without this patch he saw latencies in a synthetic test).",
+      "parentUuid": "a2fa3c8c_efda130f",
+      "range": {
+        "startLine": 10265,
+        "startChar": 7,
+        "endLine": 10265,
+        "endChar": 39
+      },
+      "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
