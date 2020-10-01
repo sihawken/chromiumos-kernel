@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60eb342d_22154880",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2020-10-01T06:13:44Z",
+      "side": 0,
+      "message": "Same as noted in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2439918 (dup?)\n\nThis will very likely break another CTS test case (b/167129941#comment2; already failing on Kukui.)",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 22
+      },
+      "revId": "8af9a5cdd5c9c175c5840aba597813a39808f5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
