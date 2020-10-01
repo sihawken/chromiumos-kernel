@@ -70,6 +70,30 @@
       "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473d5275_023e85c5",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10265,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-10-01T01:59:11Z",
+      "side": 1,
+      "message": "Just to clarify one more detail. Before resched_curr() is called, we check the other RQ\u0027s -\u003eforce_idle \u003d\u003d true. If true, that means there is at least one task on that RQ.\n\n\u003e As a more precise alternative, Is there some structure we could use that\u0027s shared between sibling threads to check to see if there\u0027s other stuff waiting?  updating such a structure should be cheap since it\u0027s all the same core anyway.\n\nActually there is a shared structure already between siblings. But it is not used for tracking -\u003eforce_idle until v6 series. Since v6 series, that is used. I just did not want to port those patches since I backported v5 already and I don\u0027t think it is worth the risk of changing this code. In this patch we check each rq\u0027s -\u003eforce_idle and if any of them is true, it means they have at least 1 task waiting.\n\n\u003e It\u0027s really a fudge factor to check for other tasks on the sibling rq(s) right?  \nIMHO, the name is kind of sensible because it is assuming that there is 1 task on the force-idle sibling and 1 on the current sibling. I agree it could be a better name.\n\nBTW, the original patch that this patch fixes is suggested by the scheduler maintainer. I agree it is a bit hacky but it improves the situation. As new improvements are made upstream, I will update the patch.",
+      "parentUuid": "9ec32cc3_a9d15441",
+      "range": {
+        "startLine": 10265,
+        "startChar": 7,
+        "endLine": 10265,
+        "endChar": 39
+      },
+      "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
