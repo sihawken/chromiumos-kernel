@@ -429,14 +429,14 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	if (ret < 0) {
 		dev_err(scp->dev, "scpsys_bus_protect_enable() failed for domain %s: %d\n",
 			genpd->name, ret);
-		goto out;
+		goto out_bus;
 	}
 
 	ret = scpsys_sram_disable(scpd, ctl_addr);
 	if (ret < 0) {
 		dev_err(scp->dev, "scpsys_sram_disable() failed for domain %s: %d\n",
 			genpd->name, ret);
-		goto out;
+		goto out_sram;
 	}
 
 	ret = scpsys_clk_disable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
@@ -464,7 +464,7 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	if (ret < 0) {
 		dev_err(scp->dev, "readx_poll_timeout() failed for domain %s: %d\n",
 			genpd->name, ret);
-		goto out;
+		goto out_off;
 	}
 
 	scpsys_clk_disable(scpd->clk, MAX_CLKS);
@@ -473,7 +473,33 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 
 	return 0;
 
-out:
+out_off:
+	/* subsys power on */
+	val = readl(ctl_addr);
+	val |= PWR_ON_BIT;
+	writel(val, ctl_addr);
+	val |= PWR_ON_2ND_BIT;
+	writel(val, ctl_addr);
+
+	/* wait until PWR_ACK = 1 */
+	readx_poll_timeout(scpsys_domain_is_on, scpd, tmp, tmp > 0,
+				 MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
+
+	val &= ~PWR_CLK_DIS_BIT;
+	writel(val, ctl_addr);
+	val &= ~PWR_ISO_BIT;
+	writel(val, ctl_addr);
+	val |= PWR_RST_B_BIT;
+	writel(val, ctl_addr);
+
+	scpsys_clk_enable(scpd->subsys_clk, MAX_SUBSYS_CLKS);
+
+out_sram:
+	scpsys_sram_enable(scpd, ctl_addr);
+
+out_bus:
+	scpsys_bus_protect_disable(scpd);
+
 	dev_err(scp->dev, "Failed to power off domain %s\n", genpd->name);
 
 	/* TODO(b/168839892): Revert after receiving some crash data */
