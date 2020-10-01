@@ -157,6 +157,14 @@ enum v4l2_buf_type {
 	V4L2_BUF_TYPE_PRIVATE              = 0x80,
 };
 
+#define V4L2_TYPE_IS_CAPTURE(type)				\
+	((type) == V4L2_BUF_TYPE_VIDEO_CAPTURE			\
+	 || (type) == V4L2_BUF_TYPE_VBI_CAPTURE		\
+	 || (type) == V4L2_BUF_TYPE_SLICED_VBI_CAPTURE		\
+	 || (type) == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE		\
+	 || (type) == V4L2_BUF_TYPE_SDR_CAPTURE		\
+	 || (type) == V4L2_BUF_TYPE_META_CAPTURE)
+
 #define V4L2_TYPE_IS_MULTIPLANAR(type)			\
 	((type) == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE	\
 	 || (type) == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
