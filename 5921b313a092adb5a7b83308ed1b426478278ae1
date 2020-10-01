@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b66d0a01_ad67051e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-10-01T02:20:18Z",
+      "side": 1,
+      "message": "I closed the comment thread but reopen is any concern. If not, just +2 and we can pass it through CQ",
+      "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2fa3c8c_efda130f",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 2
@@ -94,6 +111,30 @@
       "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab51d90a_16d0d8d2",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10265,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-10-01T02:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473d5275_023e85c5",
+      "range": {
+        "startLine": 10265,
+        "startChar": 7,
+        "endLine": 10265,
+        "endChar": 39
+      },
+      "revId": "5921b313a092adb5a7b83308ed1b426478278ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
