@@ -1216,7 +1216,11 @@ static int l2cap_sock_release(struct socket *sock)
 
 	bt_sock_unlink(&l2cap_sk_list, sk);
 
+<<<<<<< HEAD   (acce8a UPSTREAM: drm/amdgpu: restore proper ref count in amdgpu_dis)
 	err = l2cap_sock_shutdown(sock, SHUT_RDWR);
+=======
+	err = l2cap_sock_shutdown(sock, 2);
+>>>>>>> BRANCH (474ba3 Revert "phy: qcom-qmp: Use correct values for ipq8074 PCIe G)
 	chan = l2cap_pi(sk)->chan;
 
 	l2cap_chan_hold(chan);
