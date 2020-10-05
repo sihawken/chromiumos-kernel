@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "d5f8a78e_d6e60f8a",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-10-05T13:36:22Z",
+      "side": 1,
+      "message": "Agreed, it seems possible to do an offset math to determine where in the buffer the value will be.  Additionally, it seems conceivable to use a form of constexpr (even if not C++) to let the compiler optimize out the calculation of the buffer size rather than using it during runtime.  This would condense both code and runtime execution.",
+      "parentUuid": "bb3f6ef9_b5c46d31",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22a548c6_9d0d13ec",
         "filename": "net/bluetooth/mgmt_config.c",
         "patchSetId": 3
