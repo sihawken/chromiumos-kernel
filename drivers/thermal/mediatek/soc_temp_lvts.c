@@ -706,7 +706,7 @@ static irqreturn_t irq_handler(int irq, void *dev_id)
 	void __iomem *base;
 
 	irq_bitmap = kcalloc(lvts_data->num_domain,
-				sizeof(*irq_bitmap), GFP_KERNEL);
+				sizeof(*irq_bitmap), GFP_ATOMIC);
 
 	if (!irq_bitmap) {
 		dev_err(dev, "Error: Failed to allocate memory for irq_bitmap\n");
