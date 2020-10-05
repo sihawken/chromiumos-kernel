@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d58e88b_c0577e51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-05T06:04:06Z",
+      "side": 1,
+      "message": "It seems like this kernel is not used by any board configuration, nonetheless I think it makes sense to remove this control from all published should. Tomasz, if you think differently please let me know.",
+      "revId": "392638d2a21306c8445cffea5f2eb70f1360d8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
