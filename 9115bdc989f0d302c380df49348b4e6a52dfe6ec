@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7084f4_803169e4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-05T15:09:35Z",
+      "side": 1,
+      "message": "Need to delete the inherited touchscreen or else we\u0027ll have both.  One will fail to probe, but it could cause problems.",
+      "revId": "9115bdc989f0d302c380df49348b4e6a52dfe6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b7c96e_672a1fd7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-05T15:09:35Z",
+      "side": 1,
+      "message": "Don\u0027t need these parts, they come from the lazor dtsi.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "9115bdc989f0d302c380df49348b4e6a52dfe6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
