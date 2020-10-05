@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "af05afb8_a15ab848",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-10-05T22:33:29Z",
+      "side": 1,
+      "message": "Q: What is the justification of having a separate macro, out of curiosity?",
+      "parentUuid": "98d80dd2_61999542",
+      "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb3f6ef9_b5c46d31",
         "filename": "net/bluetooth/mgmt_config.c",
         "patchSetId": 3
