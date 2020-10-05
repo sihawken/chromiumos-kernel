@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f4b18ad_bcc6f1f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-05T09:21:31Z",
+      "side": 1,
+      "message": "Hi all,\n\nI refactor this command because enable_advmon_interleave_scan only requires 1 byte, while current implementation only allows 2 bytes integer.\n\nThe userspace counterpart can be found in crrev/c/2448513.\n\nThanks",
+      "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
