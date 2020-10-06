@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "2f4b18ad_bcc6f1f2",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Hi all,\n\nI refactor this command because enable_advmon_interleave_scan only requires 1 byte, while current implementation only allows 2 bytes integer.\n\nThe userspace counterpart can be found in crrev/c/2448513.\n\nThanks",
       "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "98d80dd2_61999542",
         "filename": "net/bluetooth/mgmt_config.c",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "same as MGMT_TLV_SIG_PARAM_U16? Just use one.",
       "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "af05afb8_a15ab848",
         "filename": "net/bluetooth/mgmt_config.c",
@@ -49,10 +50,28 @@
       "message": "Q: What is the justification of having a separate macro, out of curiosity?",
       "parentUuid": "98d80dd2_61999542",
       "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42e53f4_6af8fbd0",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-06T08:24:59Z",
+      "side": 1,
+      "message": "HDEV_PARAM_U16 and HDEV_PARAM_U16_JIFFIES_TO_MSECS were two different macros.\nI didn\u0027t notice they become the same after removing a part of them 😞",
+      "parentUuid": "af05afb8_a15ab848",
+      "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "bb3f6ef9_b5c46d31",
         "filename": "net/bluetooth/mgmt_config.c",
@@ -72,10 +91,10 @@
         "endChar": 24
       },
       "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d5f8a78e_d6e60f8a",
         "filename": "net/bluetooth/mgmt_config.c",
@@ -96,10 +115,34 @@
         "endChar": 24
       },
       "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ab5eeb_e9bd9cd3",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-06T08:24:59Z",
+      "side": 1,
+      "message": "Since these parameters in hdev are not defined consecutively, I\u0027m not sure how to do offsetof in this case. Current implementation allocates the rp data in compile time, but using each parameters twice. I don\u0027t have better solution for now.",
+      "parentUuid": "d5f8a78e_d6e60f8a",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "22a548c6_9d0d13ec",
         "filename": "net/bluetooth/mgmt_config.c",
@@ -119,10 +162,34 @@
         "endChar": 12
       },
       "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2042437_d198cead",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-06T08:24:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22a548c6_9d0d13ec",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "df81bf75_9a6cc4e7",
         "filename": "net/bluetooth/mgmt_config.c",
@@ -142,8 +209,31 @@
         "endChar": 13
       },
       "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7137a6de_b1194906",
+        "filename": "net/bluetooth/mgmt_config.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-06T08:24:59Z",
+      "side": 1,
+      "message": "0x001c - 0x001f are defined in FROMLIST patches.\nSince the crrev/c/2448513 is submitted in upstream branch, it doesn\u0027t have these parameters.\nI\u0027ll remove them when sending to upstream.",
+      "parentUuid": "df81bf75_9a6cc4e7",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "379d2e7d1f5438f6b28f6a7051bf736c6f2fb70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
