@@ -16,6 +16,24 @@
       "revId": "f72594bd7ff377c68e6ce13048c125e97b2ec64e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc455595_d048328c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2020-10-06T01:51:25Z",
+      "side": 1,
+      "message": "verify touch works with patch2.\nThanks.",
+      "parentUuid": "229eebe2_981cfedc",
+      "revId": "f72594bd7ff377c68e6ce13048c125e97b2ec64e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
