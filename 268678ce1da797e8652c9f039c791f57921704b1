@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2baf4d9_353bc59b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-06T00:36:08Z",
+      "side": 1,
+      "message": "That\u0027s a Chinese ：, please use a normal : ,-)",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "268678ce1da797e8652c9f039c791f57921704b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b0fc139_2c4f91c8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-cerise.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-06T00:36:08Z",
+      "side": 1,
+      "message": "Does this even work?\n\nIn any case, please keep the label in CL:2444753.",
+      "revId": "268678ce1da797e8652c9f039c791f57921704b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a04579_be17040c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-damu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-06T00:36:08Z",
+      "side": 1,
+      "message": "This does not do what you want, I think this creates 2 touchscreen nodes? (one inherited, and one more in this file?)",
+      "revId": "268678ce1da797e8652c9f039c791f57921704b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
