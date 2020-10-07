@@ -16,6 +16,24 @@
       "message": "Conflicts:\n\ndrivers/vhost/vsock.c\nnet/vmw_vsock/virtio_transport.c\n    8804c9b51cd18 UPSTREAM: vsock: prevent transport modules unloading\n        adds .module to struct virtio_transport vhost_transport and sets it\n        not present in v5.4.y.\n    Context conflict between\n        215459ff3666 vsock/virtio: add transport parameter to the virtio_transport_reset_no_sock()\n    and\n        d1b189ce46ae UPSTREAM: vsock/virtio: add transport parameter to the virtio_transport_reset_no_sock()\n    due to\n        9fca8adfbcc7 BACKPORT: UPSTREAM: vsock/virtio: remove loopback handling\n        d550c7dcf5e8 UPSTREAM: vhost/vsock: refuse CID assigned to the guest-\u003ehost transport\n        8804c9b51cd1 UPSTREAM: vsock: prevent transport modules unloading\n        c42667d62a28 BACKPORT: UPSTREAM: vsock: add multi-transports support\n    which are not present in v5.4.y. Align code with upstream code, or in other  \n    words keep local changes.\n    Reviewers:  allenwebb@, dverkamp@\n",
       "revId": "27155f962ecc39c3321d71778a0684f3c9ab65cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18cadbb_8dbbd4e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2020-10-07T19:44:54Z",
+      "side": 1,
+      "message": "vsock parts look fine to me, thanks!",
+      "parentUuid": "99d04d86_19f4e71c",
+      "revId": "27155f962ecc39c3321d71778a0684f3c9ab65cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
