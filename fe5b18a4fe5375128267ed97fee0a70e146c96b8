@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7405e392_87b4d5e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-07T21:02:44Z",
+      "side": 1,
+      "message": "Carrying forward Gwendal\u0027s +2",
+      "revId": "fe5b18a4fe5375128267ed97fee0a70e146c96b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
