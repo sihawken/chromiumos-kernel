@@ -164,7 +164,7 @@ void kbase_jd_free_external_resources(struct kbase_jd_atom *katom)
 	 * Any successfully completed atom would have had all it's callbacks
 	 * completed before the atom was run, so only flush for failed atoms.
 	 */
-	if (katom->event_code != BASE_JD_EVENT_DONE)
+	if (katom->kctx->dma_fence.wq && katom->event_code != BASE_JD_EVENT_DONE)
 		flush_workqueue(katom->kctx->dma_fence.wq);
 #endif /* CONFIG_MALI_BIFROST_DMA_FENCE */
 }
