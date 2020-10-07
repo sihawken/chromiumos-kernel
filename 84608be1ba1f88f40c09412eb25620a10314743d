@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74952769_a6625855",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-07T13:53:50Z",
+      "side": 1,
+      "message": "I think we will also need to Signed-off-by from the author, so maybe take ownership of this temporary patch to avoid the back-and-forth?",
+      "revId": "84608be1ba1f88f40c09412eb25620a10314743d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
