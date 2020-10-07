@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ce8124_00d2aa85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2020-10-07T11:24:37Z",
+      "side": 1,
+      "message": "We want to land this to unblock UBWC. It\u0027s not the ideal solution, but it\u0027s an improvement over plain linear NV12 and it unblocks the rest the UBWC (freedreno, display and minigbm) path.",
+      "revId": "7f6236a18be6a4c941e027e93e676cc8dfdc543b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
