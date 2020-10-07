@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7851137f_aaf2b3b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2020-10-07T13:48:01Z",
+      "side": 1,
+      "message": "I was planning to just keep the bug open until we\u0027ve landed the right solution.  And it\u0027s more of a \"half step\" towards UBWC than a workaround.  With the message spelling out the plan to revert and keeping the bug open, I do feel like we\u0027ll keep track of it.",
+      "parentUuid": "1da700b7_a62bda25",
+      "revId": "7f6236a18be6a4c941e027e93e676cc8dfdc543b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30343500_4ef65453",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e2e2fd_5fd71212",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2020-10-07T13:48:01Z",
+      "side": 1,
+      "message": "Oops, I meant \"to\"",
+      "parentUuid": "30343500_4ef65453",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "7f6236a18be6a4c941e027e93e676cc8dfdc543b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c41c43ab_790bb8e4",
@@ -54,6 +96,24 @@
       "writtenOn": "2020-10-07T13:38:28Z",
       "side": 1,
       "message": "This needs your Signed-off-by, otherwise presubmit will fail.",
+      "revId": "7f6236a18be6a4c941e027e93e676cc8dfdc543b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2c38fb_daf037d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2020-10-07T13:48:01Z",
+      "side": 1,
+      "message": "Right, usually Sean-bot yells at me, but I guess it mostly leaves CHROMIUM CLs alone.",
+      "parentUuid": "c41c43ab_790bb8e4",
       "revId": "7f6236a18be6a4c941e027e93e676cc8dfdc543b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
