@@ -44,6 +44,7 @@ struct cros_ec_sensorhub_sensor_push_data {
 enum {
 	CROS_EC_SENSOR_LAST_TS,
 	CROS_EC_SENSOR_NEW_TS,
+	CROS_EC_SENSOR_2_TS,
 	CROS_EC_SENSOR_ALL_TS
 };
 
@@ -51,6 +52,7 @@ struct cros_ec_sensors_ring_sample {
 	u8  sensor_id;
 	u8  flag;
 	s16 vector[3];
+	s64 timestamp2;
 	s64 timestamp;
 } __packed;
 

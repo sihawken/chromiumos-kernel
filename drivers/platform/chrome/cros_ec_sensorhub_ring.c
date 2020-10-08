@@ -435,21 +435,13 @@ cros_ec_sensor_ring_process_event(struct cros_ec_sensorhub *sensorhub,
 					&sensorhub->filter, b, c);
 			*current_timestamp = cros_ec_sensor_ring_ts_filter(
 					&sensorhub->filter, a);
-		} else {
-			s64 new_timestamp;
-
-			/*
-			 * Disable filtering since we might add more jitter
-			 * if b is in a random point in time.
-			 */
-			new_timestamp = c - b * 1000 + a * 1000;
-			/*
-			 * The timestamp can be stale if we had to use the fifo
-			 * info timestamp.
-			 */
-			if (new_timestamp - *current_timestamp > 0)
-				*current_timestamp = new_timestamp;
 		}
+
+		/*
+		 * Disable filtering since we might add more jitter
+		 * if b is in a random point in time.
+		 */
+		sensorhub->fifo_timestamp[CROS_EC_SENSOR_2_TS] = c - b * 1000 + a * 1000;
 	}
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_ODR) {
@@ -495,8 +487,8 @@ cros_ec_sensor_ring_process_event(struct cros_ec_sensorhub *sensorhub,
 			s64 avg = div_s64(sensorhub->future_timestamp_total_ns,
 					sensorhub->future_timestamp_count);
 			dev_warn_ratelimited(sensorhub->dev,
-					     "100 timestamps in the future, %lldns shaved on average\n",
-					     avg);
+					     "%d timestamps in the future, %lldns shaved on average\n",
+					     FUTURE_TS_ANALYTICS_COUNT_MAX, avg);
 			sensorhub->future_timestamp_count = 0;
 			sensorhub->future_timestamp_total_ns = 0;
 		}
@@ -504,6 +496,7 @@ cros_ec_sensor_ring_process_event(struct cros_ec_sensorhub *sensorhub,
 	} else {
 		out->timestamp = *current_timestamp;
 	}
+	out->timestamp2 = sensorhub->fifo_timestamp[CROS_EC_SENSOR_2_TS];
 
 	out->flag = in->flags;
 	for (axis = 0; axis < 3; axis++)

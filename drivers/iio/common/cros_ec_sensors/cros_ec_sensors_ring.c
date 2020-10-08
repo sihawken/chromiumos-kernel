@@ -46,6 +46,7 @@ enum {
 	CHANNEL_Y,
 	CHANNEL_Z,
 	CHANNEL_TIMESTAMP,
+	CHANNEL_TIMESTAMP2,
 	MAX_CHANNEL,
 };
 
@@ -74,6 +75,16 @@ enum {
 	},					\
 	.extend_name = "ring",			\
 }
+#define CROS_EC_TIMESTAMP2		\
+{						\
+	.type = IIO_COUNT,			\
+	.scan_index = CHANNEL_TIMESTAMP2,		\
+	.scan_type = {				\
+		.sign = 'u',			\
+		.realbits = 64,			\
+		.storagebits = 64,		\
+	},					\
+}
 
 static const struct iio_chan_spec cros_ec_ring_channels[] = {
 	CROS_EC_RING_ID(CHANNEL_SENSOR_ID, "id"),
@@ -81,6 +92,7 @@ static const struct iio_chan_spec cros_ec_ring_channels[] = {
 	CROS_EC_RING_AXIS(X),
 	CROS_EC_RING_AXIS(Y),
 	CROS_EC_RING_AXIS(Z),
+	CROS_EC_TIMESTAMP2,
 	IIO_CHAN_SOFT_TIMESTAMP(CHANNEL_TIMESTAMP)
 };
 
