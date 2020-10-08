@@ -16,6 +16,24 @@
       "message": "Can you first revert this:\n9f96fc0a202f     BACKPORT: FROMLIST: mtd: spi-nor: add Winbond 1.8v SPI NOR Flash ID\n\nThen apply this as a UPSTREAM patch?\n",
       "revId": "0ad0e55179cf3fb6cc931008f43d79ff4c7981ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7f442b_36051f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-10-08T07:42:53Z",
+      "side": 1,
+      "message": "okay go with BACKPORT: FROMGIT, thanks!",
+      "parentUuid": "b64fc255_a9d50089",
+      "revId": "0ad0e55179cf3fb6cc931008f43d79ff4c7981ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
