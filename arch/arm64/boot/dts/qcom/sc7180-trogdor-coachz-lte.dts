@@ -10,5 +10,5 @@
 
 / {
 	model = "Google CoachZ with LTE";
-	compatible = "google,coachz-sku0", "qcom,sc7180";
+	compatible = "google,coachz", "qcom,sc7180";
 };
