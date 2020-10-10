@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a933926a_5a856b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-10T00:56:29Z",
+      "side": 1,
+      "message": "lgtm\n\nThis CL reverts back to 7539f689fde456578900d650cb76fd37ebc978d3\n\nNo differences with the state of the tree at 7539f689fde456578900d650cb76fd37ebc978d3\n\n$ git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/70/2463070/2\nremote: Finding sources: 100% (5/5)   \nremote: Total 5 (delta 0), reused 4 (delta 0)\nUnpacking objects: 100% (5/5), 7.62 KiB | 975.00 KiB/s, done.\nFrom https://chromium.googlesource.com/chromiumos/third_party/kernel\n * branch                      refs/changes/70/2463070/2 -\u003e FETCH_HEAD\nExpanding reachable commits in commit graph: 1206209, done.\nWriting out commit graph in 4 passes: 100% (4824836/4824836), done.\n$ git diff FETCH_HEAD..7539f689fde456578900d650cb76fd37ebc978d3 -- drivers/net/wireless/iwl7000\n$\n\nNo other commits in iwl7000 that could be a problem:\n\n$ git diff FETCH_HEAD^..a5acb4891e9919a5c09424eaa67de2d7f4f71571 -- drivers/net/wireless/iwl7000\n$",
+      "revId": "8bd023d09d5a6d6906734de434407b98a7e6b7a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
