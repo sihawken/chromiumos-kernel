@@ -16,6 +16,24 @@
       "message": "This bluetooth chip(in QSIP7180 module) is being used in our project, we are trying to enable this feature, could someone please tell me what\u0027s the schedule for this driver? ",
       "revId": "6ff27cb02fc27a1c7f195906b29fd359ef82c21d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41add3ed_beee29da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-10-11T17:12:28Z",
+      "side": 1,
+      "message": "we are waiting for some patch to be picked by maintainers to post this updated change. We will be posting with updated comments by 10/12.\nfor now the current patch set can be used",
+      "parentUuid": "cf6051e1_25358936",
+      "revId": "6ff27cb02fc27a1c7f195906b29fd359ef82c21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
