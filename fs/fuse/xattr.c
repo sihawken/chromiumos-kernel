@@ -22,6 +22,9 @@ int fuse_setxattr(struct inode *inode, const char *name, const void *value,
 	if (fc->no_setxattr)
 		return -EOPNOTSUPP;
 
+	if (fc->no_xattr_caps && !strcmp(name, XATTR_NAME_CAPS))
+		return -EOPNOTSUPP;
+
 	memset(&inarg, 0, sizeof(inarg));
 	inarg.size = size;
 	inarg.flags = flags;
@@ -56,6 +59,9 @@ ssize_t fuse_getxattr(struct inode *inode, const char *name, void *value,
 	ssize_t ret;
 
 	if (fc->no_getxattr)
+		return -EOPNOTSUPP;
+
+	if (fc->no_xattr_caps && !strcmp(name, XATTR_NAME_CAPS))
 		return -EOPNOTSUPP;
 
 	memset(&inarg, 0, sizeof(inarg));
