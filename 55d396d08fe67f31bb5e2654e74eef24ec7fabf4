@@ -33,6 +33,23 @@
       "message": "Kindly abandon this series (mentioning the merge commit where it landed).\n\nThanks!",
       "revId": "55d396d08fe67f31bb5e2654e74eef24ec7fabf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c88d1f4_938d9b73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-10-12T23:47:03Z",
+      "side": 1,
+      "message": "submitted via merge commit chromium:2441476",
+      "revId": "55d396d08fe67f31bb5e2654e74eef24ec7fabf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
