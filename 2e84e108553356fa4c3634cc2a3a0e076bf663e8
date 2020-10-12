@@ -16,6 +16,24 @@
       "message": "Since this is reverted later in the stack, do you really need to BACKPORT it? (or you need it to apply the broadcast patch in between?)",
       "revId": "2e84e108553356fa4c3634cc2a3a0e076bf663e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc681e1c_97a0cc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-10-12T09:49:25Z",
+      "side": 1,
+      "message": "yes, that\u0027s right. adding that \u0027broadcast\u0027 patch makes much easier to backport,",
+      "parentUuid": "716a32d9_9e05bb77",
+      "revId": "2e84e108553356fa4c3634cc2a3a0e076bf663e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
