@@ -1408,6 +1408,10 @@ static int mt_ul_src_dmic_event(struct snd_soc_dapm_widget *w,
 		/* default one wire, 3.25M */
 		regmap_update_bits(priv->regmap, MT6359_AFE_UL_SRC_CON0_L,
 				   0xfffc, 0x0000);
+		/* UL turn on */
+		regmap_update_bits(priv->regmap, MT6359_AFE_UL_SRC_CON0_L, 0x0001, 0x0001);
+		/* skip first 50ms to avoid recording pop noise */
+		msleep(50);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		regmap_write(priv->regmap,
@@ -2160,11 +2164,6 @@ static const struct snd_soc_dapm_widget mt6359_dapm_widgets[] = {
 			      mt_mtkaif_tx_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
 
-	SND_SOC_DAPM_SUPPLY_S("UL_SRC", SUPPLY_SEQ_UL_SRC,
-			      MT6359_AFE_UL_SRC_CON0_L,
-			      UL_SRC_ON_TMP_CTL_SFT, 0,
-			      NULL, 0),
-
 	SND_SOC_DAPM_SUPPLY_S("UL_SRC_DMIC", SUPPLY_SEQ_UL_SRC_DMIC,
 			      SND_SOC_NOPM, 0, 0,
 			      mt_ul_src_dmic_event,
@@ -2364,7 +2363,7 @@ static const struct snd_soc_dapm_route mt6359_dapm_routes[] = {
 	{"UL_SRC_MUX", "AMIC", "ADC_R"},
 	{"UL_SRC_MUX", "DMIC", "DMIC0_MUX"},
 	{"UL_SRC_MUX", "DMIC", "DMIC1_MUX"},
-	{"UL_SRC_MUX", NULL, "UL_SRC"},
+//	{"UL_SRC_MUX", NULL, "UL_SRC"},
 
 	{"UL2_SRC_MUX", "AMIC", "ADC_3"},
 	{"UL2_SRC_MUX", "DMIC", "DMIC2_MUX"},
