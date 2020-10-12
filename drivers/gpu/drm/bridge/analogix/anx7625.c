@@ -574,6 +574,25 @@ static int anx7625_api_dsi_config(struct anx7625_data *ctx)
 	return ret;
 }
 
+static void anx7625_mipi_rx_reset(struct anx7625_data *ctx)
+{
+	struct device *dev = &ctx->client->dev;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "mipi rx reset\n");
+
+	msleep(200);
+
+	/* reset MIPI-DSI RX digital block */
+	anx7625_reg_write(ctx, ctx->i2c.rx_p1_client, 0x0f, 0x00);
+
+	msleep(600);
+
+	/* release MIPI-DSI RX digital block */
+	anx7625_reg_write(ctx, ctx->i2c.rx_p1_client, 0x0f, 0x80);
+
+	DRM_DEV_DEBUG_DRIVER(dev, "mipi rx release\n");
+}
+
 static int anx7625_dsi_config(struct anx7625_data *ctx)
 {
 	struct device *dev = &ctx->client->dev;
@@ -602,6 +621,8 @@ static int anx7625_dsi_config(struct anx7625_data *ctx)
 		DRM_ERROR("IO error : enable mipi rx failed.\n");
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "success to config DSI\n");
+
+	anx7625_mipi_rx_reset(ctx);
 
 	return ret;
 }
