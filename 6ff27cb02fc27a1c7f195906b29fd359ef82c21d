@@ -34,6 +34,24 @@
       "parentUuid": "cf6051e1_25358936",
       "revId": "6ff27cb02fc27a1c7f195906b29fd359ef82c21d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1f00f9_a619893f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372328
+      },
+      "writtenOn": "2020-10-12T07:17:02Z",
+      "side": 1,
+      "message": "Could you please help check the logs as below, bluetooth can\u0027t scan any devices successfully.thanks.\nlocalhost ~ # dmesg | grep luetooth\n[   13.592818] Bluetooth: bt_init() Core ver 2.22\n[   13.605435] Bluetooth: bt_init() HCI device and connection manager initialized\n[   13.613467] Bluetooth: hci_sock_init() HCI socket layer initialized\n[   13.620450] Bluetooth: l2cap_init_sockets() L2CAP socket layer initialized\n[   13.628043] Bluetooth: sco_init() SCO socket layer initialized\n[   13.657497] Bluetooth: hci_uart_init() HCI UART driver ver 2.3\n[   13.664133] Bluetooth: hci_uart_register_proto() HCI UART protocol H4 registered\n[   13.689416] Bluetooth: hci_uart_register_proto() HCI UART protocol QCA registered\n[   13.750077] Bluetooth: qca_setup() hci0: setting up wcn399x\n[   14.119836] Bluetooth: qca_read_soc_version() hci0: QCA Product ID   :0x0000000a\n[   14.127461] Bluetooth: qca_read_soc_version() hci0: QCA SOC Version  :0x40014320\n[   14.135063] Bluetooth: qca_read_soc_version() hci0: QCA ROM Version  :0x00000302\n[   14.142660] Bluetooth: qca_read_soc_version() hci0: QCA Patch Version:0x00000de9\n[   14.165685] Bluetooth: qca_uart_setup() hci0: QCA controller version 0x43200302\n[   14.173228] Bluetooth: qca_download_firmware() hci0: QCA Downloading qca/crbtfw32.tlv\n[   14.716198] Bluetooth: qca_download_firmware() hci0: QCA Downloading qca/crnv32u.bin\n[   14.724462] bluetooth hci0: Direct firmware load for qca/crnv32u.bin failed with error -2\n[   14.732969] Bluetooth: qca_download_firmware() hci0: QCA Failed to request file: qca/crnv32u.bin (-2)\n[   14.742493] Bluetooth: qca_uart_setup() hci0: QCA Failed to download NVM (-2)\n[   17.857472] Bluetooth: qca_setup() hci0: setting up wcn399x\n[   17.912661] Bluetooth: rfcomm_init_sockets() RFCOMM socket layer initialized\n[   17.920283] Bluetooth: rfcomm_init() RFCOMM ver 1.11\n[   17.992141] Bluetooth: qca_read_soc_version() hci0: QCA Product ID   :0x0000000a\n[   17.999922] Bluetooth: qca_read_soc_version() hci0: QCA SOC Version  :0x40014320\n[   18.007808] Bluetooth: qca_read_soc_version() hci0: QCA ROM Version  :0x00000302\n[   18.015481] Bluetooth: qca_read_soc_version() hci0: QCA Patch Version:0x00000de9\n[   18.038809] Bluetooth: qca_uart_setup() hci0: QCA controller version 0x43200302\n[   18.046382] Bluetooth: qca_download_firmware() hci0: QCA Downloading qca/crbtfw32.tlv\n[   18.587161] Bluetooth: qca_download_firmware() hci0: QCA Downloading qca/crnv32u.bin\n[   18.595501] bluetooth hci0: Direct firmware load for qca/crnv32u.bin failed with error -2\n[   18.604007] Bluetooth: qca_download_firmware() hci0: QCA Failed to request file: qca/crnv32u.bin (-2)\n[   18.614382] Bluetooth: qca_uart_setup() hci0: QCA Failed to download NVM (-2)",
+      "parentUuid": "41add3ed_beee29da",
+      "revId": "6ff27cb02fc27a1c7f195906b29fd359ef82c21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
