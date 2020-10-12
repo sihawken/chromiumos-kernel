@@ -358,6 +358,7 @@ struct anx7625_platform_data {
 	struct drm_panel *panel;
 	int intp_irq;
 	u32 panel_flags;
+	u32 reset_flags;
 	u32 low_power_mode;
 	u32 dsi_supported;
 	u32 internal_panel;
