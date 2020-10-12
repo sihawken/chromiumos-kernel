@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a4bb36_7ab7bba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440235
+      },
+      "writtenOn": "2020-10-12T06:10:01Z",
+      "side": 1,
+      "message": "Hi Hung-Te \u0026 Zhuohao\n\nPlease help us review this patch,thanks!",
+      "revId": "e5cab78572019c5918c583f8c4d5ef39977cb49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
