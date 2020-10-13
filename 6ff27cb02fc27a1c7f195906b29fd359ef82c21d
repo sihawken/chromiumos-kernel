@@ -52,6 +52,24 @@
       "parentUuid": "41add3ed_beee29da",
       "revId": "6ff27cb02fc27a1c7f195906b29fd359ef82c21d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "258ec2b0_75860d40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-10-13T05:23:53Z",
+      "side": 1,
+      "message": "Can you pls send logs via mail \"bgodavar@qti.qualcomm.com\"\nif you have access pls create a bug and assign to me",
+      "parentUuid": "9d1f00f9_a619893f",
+      "revId": "6ff27cb02fc27a1c7f195906b29fd359ef82c21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
