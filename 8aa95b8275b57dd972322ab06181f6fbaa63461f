@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846ce209_91995baf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T19:04:02Z",
+      "side": 1,
+      "message": "one-off patch here: https://lkml.org/lkml/2020/7/9/1017",
+      "revId": "8aa95b8275b57dd972322ab06181f6fbaa63461f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
