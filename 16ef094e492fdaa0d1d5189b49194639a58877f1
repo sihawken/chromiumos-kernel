@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf79d7ad_31cdac92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-13T16:21:03Z",
+      "side": 1,
+      "message": "Since it\u0027s not urgent, probably we will wait until we can pick this up FROMGIT ?",
+      "revId": "16ef094e492fdaa0d1d5189b49194639a58877f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
