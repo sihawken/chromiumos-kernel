@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790e1a71_df8398e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308774
+      },
+      "writtenOn": "2020-10-13T22:50:22Z",
+      "side": 1,
+      "message": "Please hold off on re-submitting this stack until crrev.com/c/2469496 has both landed and been released to production. Also, would it be possible maybe break the stack up a little?",
+      "revId": "a0427d9af8f0ca377fd5d574c7697f9d74eb69b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
