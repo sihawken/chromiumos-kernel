@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dac8b30_cc851c7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-10-13T19:13:51Z",
+      "side": 1,
+      "message": "I guess not a fix to the previous patch, but mentions it was based on top of patch 1/2. In either case, matching upstream\u0027s order is ideal, so looks good.\n\nhttps://lore.kernel.org/linux-pm/11585512.O9o76ZdvQC@kreacher/T/",
+      "revId": "cb87d177f92a7e3e9d2b10ce721a41f206ae1193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
