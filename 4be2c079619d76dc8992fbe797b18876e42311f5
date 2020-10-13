@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3329d651_bf1af0be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-13T18:28:30Z",
+      "side": 1,
+      "message": "Commit messages have some guidelines:\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport\n\nThis should be:\n\nCONFIG: Enable dmesg_restrict option.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "4be2c079619d76dc8992fbe797b18876e42311f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
