@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ea51b1_0ded3178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-14T07:13:32Z",
+      "side": 1,
+      "message": "CK: FYI, updated commit message.",
+      "revId": "cbe0ea666927c837bc5a0abdb7ca5cf6f806a68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

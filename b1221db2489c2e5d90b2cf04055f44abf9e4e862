@@ -16,6 +16,24 @@
       "message": "Hi Nicolas, I\u0027ll apply this patch to my next clk series as the final solution. It has been confirmed that the function of DAPC has been partially enabled on MT8192 chrome and will never be turned off, so it\u0027s necessary to mark it as critical clock. I thought we could change this patch from HACK to WIP?",
       "revId": "b1221db2489c2e5d90b2cf04055f44abf9e4e862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5db2981_c6f70993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-14T07:13:32Z",
+      "side": 1,
+      "message": "Sure, sounds good, I\u0027m also good if we squash this into an earlier patch.",
+      "parentUuid": "cd324a95_9590d44b",
+      "revId": "b1221db2489c2e5d90b2cf04055f44abf9e4e862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
