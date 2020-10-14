@@ -52,6 +52,16 @@ struct msft_rp_le_monitor_advertisement {
 	__u8 handle;
 } __packed;
 
+#define MSFT_OP_LE_CANCEL_MONITOR_ADVERTISEMENT	0x04
+struct msft_cp_le_cancel_monitor_advertisement {
+	__u8 sub_opcode;
+	__u8 handle;
+} __packed;
+struct msft_rp_le_cancel_monitor_advertisement {
+	__u8 status;
+	__u8 sub_opcode;
+} __packed;
+
 struct msft_monitor_advertisement_handle_data {
 	__u8  msft_handle;
 	__u16 mgmt_handle;
@@ -198,6 +208,36 @@ static struct mgmt_pending_cmd *find_pending_cmd(struct hci_dev *hdev,
 	return mgmt_pending_find(HCI_CHANNEL_CONTROL, mgmt_opcode, hdev);
 }
 
+/* This function requires the caller holds hdev->lock */
+static struct msft_monitor_advertisement_handle_data *find_handle_data_mgmt
+					(struct hci_dev *hdev, u16 mgmt_handle)
+{
+	struct msft_monitor_advertisement_handle_data *entry;
+	struct msft_data *msft = hdev->msft_data;
+
+	list_for_each_entry(entry, &msft->handles, list) {
+		if (entry->mgmt_handle == mgmt_handle)
+			return entry;
+	}
+
+	return NULL;
+}
+
+/* This function requires the caller holds hdev->lock */
+static struct msft_monitor_advertisement_handle_data *find_handle_data_msft
+					(struct hci_dev *hdev, u16 msft_handle)
+{
+	struct msft_monitor_advertisement_handle_data *entry;
+	struct msft_data *msft = hdev->msft_data;
+
+	list_for_each_entry(entry, &msft->handles, list) {
+		if (entry->msft_handle == msft_handle)
+			return entry;
+	}
+
+	return NULL;
+}
+
 static void msft_le_monitor_advertisement_cb(struct hci_dev *hdev,
 					     u8 status, u16 opcode,
 					     struct sk_buff *skb)
@@ -221,7 +261,7 @@ static void msft_le_monitor_advertisement_cb(struct hci_dev *hdev,
 	monitor = cmd->user_data;
 
 	if (status) {
-		hci_free_adv_monitor(monitor);
+		hci_free_adv_monitor(hdev, monitor);
 		goto done;
 	}
 
@@ -241,6 +281,61 @@ done:
 	if (cmd) {
 		if (cmd->cmd_complete)
 			cmd->cmd_complete(cmd, rp->status);
+
+		mgmt_pending_remove(cmd);
+	}
+}
+
+static void msft_le_cancel_monitor_advertisement_cb(struct hci_dev *hdev,
+						    u8 status, u16 opcode,
+						    struct sk_buff *skb)
+{
+	struct msft_cp_le_cancel_monitor_advertisement *cp;
+	struct msft_rp_le_cancel_monitor_advertisement *rp;
+	struct mgmt_cp_remove_adv_monitor *cp_mgmt;
+	struct mgmt_pending_cmd *cmd = NULL;
+	struct adv_monitor *monitor;
+	struct msft_monitor_advertisement_handle_data *handle_data;
+	u8 handle;
+
+	rp = (struct msft_rp_le_cancel_monitor_advertisement *)skb->data;
+	if (skb->len < sizeof(*rp))
+		return;
+
+	hci_dev_lock(hdev);
+
+	cmd = find_pending_cmd(hdev, MGMT_OP_REMOVE_ADV_MONITOR);
+	if (!cmd || status)
+		goto done;
+
+	cp = hci_sent_cmd_data(hdev, hdev->msft_opcode);
+	handle = cp->handle;
+	handle_data = find_handle_data_msft(hdev, handle);
+	monitor = idr_find(&hdev->adv_monitors_idr, handle_data->mgmt_handle);
+
+	list_del(&handle_data->list);
+	kfree(handle_data);
+	mgmt_adv_monitor_removed(cmd->sk, hdev, monitor->handle);
+	hci_free_adv_monitor(hdev, monitor);
+
+	/* handle == 0 means remove all, so keep removing */
+	cp_mgmt = cmd->param;
+	if (cp_mgmt->monitor_handle == 0 && hci_is_adv_monitoring(hdev)) {
+		if (!hci_send_remove_adv_monitor(hdev, 0)) {
+			hci_dev_unlock(hdev);
+			return;
+		}
+		status = HCI_ERROR_UNSPECIFIED;
+	}
+
+	hci_update_background_scan(hdev);
+
+done:
+	hci_dev_unlock(hdev);
+
+	if (cmd) {
+		if (cmd->cmd_complete)
+			cmd->cmd_complete(cmd, status);
 
 		mgmt_pending_remove(cmd);
 	}
@@ -298,6 +393,28 @@ int msft_add_monitor_pattern(struct hci_dev *hdev, struct adv_monitor *monitor)
 	kfree(cp);
 
 	return err;
+}
+
+/* This function requires the caller holds hdev->lock */
+int msft_remove_monitor(struct hci_dev *hdev, struct adv_monitor *monitor)
+{
+	struct msft_cp_le_cancel_monitor_advertisement cp;
+	struct msft_monitor_advertisement_handle_data *handle_data;
+	struct hci_request req;
+
+	if (!hdev->msft_data)
+		return -EOPNOTSUPP;
+
+	handle_data = find_handle_data_mgmt(hdev, monitor->handle);
+	if (!handle_data)
+		return -ENOENT;
+
+	cp.sub_opcode = MSFT_OP_LE_CANCEL_MONITOR_ADVERTISEMENT;
+	cp.handle = handle_data->msft_handle;
+
+	hci_req_init(&req, hdev);
+	hci_req_add(&req, hdev->msft_opcode, sizeof(cp), &cp);
+	return hci_req_run_skb(&req, msft_le_cancel_monitor_advertisement_cb);
 }
 
 static bool msft_monitor_rssi_supported(struct adv_monitor *monitor)

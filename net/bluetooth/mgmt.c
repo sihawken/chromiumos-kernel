@@ -3938,10 +3938,9 @@ static void mgmt_adv_monitor_added(struct sock *sk, struct hci_dev *hdev,
 	mgmt_event(MGMT_EV_ADV_MONITOR_ADDED, hdev, &ev, sizeof(ev), sk);
 }
 
-static void mgmt_adv_monitor_removed(struct sock *sk, struct hci_dev *hdev,
-				     u16 handle)
+void mgmt_adv_monitor_removed(struct sock *sk, struct hci_dev *hdev, u16 handle)
 {
-	struct mgmt_ev_adv_monitor_added ev;
+	struct mgmt_ev_adv_monitor_removed ev;
 
 	ev.monitor_handle = cpu_to_le16(handle);
 
@@ -4004,11 +4003,8 @@ static int add_adv_patterns_monitor_cmd_complete(struct mgmt_pending_cmd *cmd,
 	struct hci_dev *hdev = hci_dev_get(cmd->index);
 	struct adv_monitor *monitor = cmd->user_data;
 
-	if (hci_status) {
-		idr_remove(&hdev->adv_monitors_idr, monitor->handle);
-		hci_free_adv_monitor(monitor);
+	if (hci_status)
 		goto done;
-	}
 
 	mgmt_adv_monitor_added(cmd->sk, hdev, monitor->handle);
 	rp.monitor_handle = cpu_to_le16(monitor->handle);
@@ -4024,7 +4020,7 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 	struct mgmt_cp_add_adv_patterns_monitor *cp = data;
 	struct mgmt_rp_add_adv_patterns_monitor rp;
 	struct adv_monitor *m = NULL;
-	struct adv_pattern *p = NULL;
+	struct adv_pattern *p = NULL, *tmp;
 	struct mgmt_pending_cmd *cmd;
 	unsigned int mp_cnt = 0;
 	__u8 cp_ofst = 0, cp_len = 0;
@@ -4144,12 +4140,34 @@ static int add_adv_patterns_monitor(struct sock *sk, struct hci_dev *hdev,
 	return 0;
 
 unlock:
+	hci_free_adv_monitor(hdev, m);
 	hci_dev_unlock(hdev);
-
-failed:
-	hci_free_adv_monitor(m);
 	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
 			       err);
+
+failed:
+	list_for_each_entry_safe(p, tmp, &m->patterns, list)
+		kfree(p);
+	kfree(m);
+	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADV_PATTERNS_MONITOR,
+			       err);
+}
+
+static int remove_adv_monitor_cmd_complete(struct mgmt_pending_cmd *cmd,
+					   u8 hci_status)
+{
+	struct mgmt_rp_remove_adv_monitor rp;
+	struct mgmt_cp_remove_adv_monitor *cp;
+
+	if (hci_status)
+		goto done;
+
+	cp = cmd->param;
+	rp.monitor_handle = cp->monitor_handle;
+
+done:
+	return mgmt_cmd_complete(cmd->sk, cmd->index, cmd->opcode,
+				 mgmt_status(hci_status), &rp, sizeof(rp));
 }
 
 static int remove_adv_monitor(struct sock *sk, struct hci_dev *hdev,
@@ -4157,37 +4175,72 @@ static int remove_adv_monitor(struct sock *sk, struct hci_dev *hdev,
 {
 	struct mgmt_cp_remove_adv_monitor *cp = data;
 	struct mgmt_rp_remove_adv_monitor rp;
-	unsigned int prev_adv_monitors_cnt;
-	u16 handle;
+	struct mgmt_pending_cmd *cmd;
+	u16 handle = __le16_to_cpu(cp->monitor_handle);
 	int err;
 
 	BT_DBG("request for %s", hdev->name);
+	rp.monitor_handle = cp->monitor_handle;
 
 	hci_dev_lock(hdev);
 
-	handle = __le16_to_cpu(cp->monitor_handle);
-	prev_adv_monitors_cnt = hdev->adv_monitors_cnt;
+	/* if not powered on, no need to send hci command */
+	if (!hdev_is_powered(hdev)) {
+		err = hci_remove_adv_monitor(hdev, handle);
+		hci_dev_unlock(hdev);
 
-	err = hci_remove_adv_monitor(hdev, handle);
-	if (err == -ENOENT) {
-		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_REMOVE_ADV_MONITOR,
-				      MGMT_STATUS_INVALID_INDEX);
+		if (err) {
+			if (err == -EALREADY)
+				err = MGMT_STATUS_SUCCESS;
+			else if (err == -ENOENT)
+				err = MGMT_STATUS_INVALID_INDEX;
+			else
+				err = MGMT_STATUS_FAILED;
+		}
+
+		return mgmt_cmd_complete(sk, hdev->id,
+					 MGMT_OP_REMOVE_ADV_MONITOR,
+					 err, &rp, sizeof(rp));
+	}
+
+	if (pending_find(MGMT_OP_REMOVE_ADV_MONITOR, hdev)) {
+		err = MGMT_STATUS_BUSY;
 		goto unlock;
 	}
 
-	if (hdev->adv_monitors_cnt < prev_adv_monitors_cnt)
-		mgmt_adv_monitor_removed(sk, hdev, handle);
+	cmd = mgmt_pending_add(sk, MGMT_OP_REMOVE_ADV_MONITOR, hdev, data, len);
+	if (!cmd) {
+		err = MGMT_STATUS_NO_RESOURCES;
+		goto unlock;
+	}
+
+	err = hci_send_remove_adv_monitor(hdev, handle);
+	if (err) {
+		mgmt_pending_remove(cmd);
+
+		if (err == -EALREADY) {
+			hci_dev_unlock(hdev);
+			return mgmt_cmd_complete(sk, hdev->id,
+						 MGMT_OP_REMOVE_ADV_MONITOR,
+						 MGMT_STATUS_SUCCESS,
+						 &rp, sizeof(rp));
+		} else if (err == -ENOENT) {
+			err = MGMT_STATUS_INVALID_INDEX;
+		} else {
+			err = MGMT_STATUS_FAILED;
+		}
+		goto unlock;
+	}
 
 	hci_dev_unlock(hdev);
 
-	rp.monitor_handle = cp->monitor_handle;
+	cmd->cmd_complete = remove_adv_monitor_cmd_complete;
 
-	return mgmt_cmd_complete(sk, hdev->id, MGMT_OP_REMOVE_ADV_MONITOR,
-				 MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+	return 0;
 
 unlock:
 	hci_dev_unlock(hdev);
-	return err;
+	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_REMOVE_ADV_MONITOR, err);
 }
 
 #define SUPPORTED_DEVICE_FLAGS() ((1U << HCI_CONN_FLAG_MAX) - 1)
