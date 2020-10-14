@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efe8d5c_9dda0a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1138669
+      },
+      "writtenOn": "2020-10-14T02:27:02Z",
+      "side": 1,
+      "message": "Hey Todd, did you know to whom at CrOS team could help provide +2 as Alex has already provided +1. Thanks a lot.\n\nVoxel will need this backport kernel fix to unblock firmware qual. This is not urgent now, but we\u0027re expecting to have a stable firmware to run the suspend testing on EVT by end of this October.\n",
+      "revId": "18abd0e813e1e672c9b1a3b8c59ed33b43078f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
