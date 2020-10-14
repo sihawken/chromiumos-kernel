@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba5a2f6_d7581117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-14T22:04:41Z",
+      "side": 1,
+      "message": "There appears to be a v3, but it seems to be the same as v2.  Tracking upstream as part of b/161530390",
+      "revId": "f24bf2db6a61cf2f0c7809f824ad9ea35554cc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
