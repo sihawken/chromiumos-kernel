@@ -16,6 +16,24 @@
       "message": "Please hold off on re-submitting this stack until crrev.com/c/2469496 has both landed and been released to production. Also, would it be possible maybe break the stack up a little?",
       "revId": "a0427d9af8f0ca377fd5d574c7697f9d74eb69b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099fc206_239f8307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-10-14T13:58:19Z",
+      "side": 1,
+      "message": "\u003e until crrev.com/c/2469496 has both landed and been released to production\n\nSilly question: How do I know when this is in production?\n\n\n\u003e Also, would it be possible maybe break the stack up a little?\n\nNot easily, a lot of the patches are dependent on each other and I\u0027d be hesitant to only submit part of the set for fear of regressions.\n\nddavenport@ suggested we use merge commits for these types of forklifts. Would that alleviate the load on the infrastructure?",
+      "parentUuid": "790e1a71_df8398e7",
+      "revId": "a0427d9af8f0ca377fd5d574c7697f9d74eb69b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
