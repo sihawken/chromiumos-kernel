@@ -32,6 +32,7 @@
 #define MTK_SCPD_ACTIVE_WAKEUP		BIT(0)
 #define MTK_SCPD_FWAIT_SRAM		BIT(1)
 #define MTK_SCPD_SRAM_ISO		BIT(2)
+#define MTK_SCPD_KEEP_DEFAULT_OFF	BIT(3)
 #define MTK_SCPD_CAPS(_scpd, _x)	((_scpd)->data->caps & (_x))
 
 #define SPM_VDE_PWR_CON			0x0210
@@ -874,15 +875,24 @@ static void mtk_register_power_domains(struct platform_device *pdev,
 		struct generic_pm_domain *genpd = &scpd->genpd;
 		bool on;
 
-		/*
-		 * Initially turn on all domains to make the domains usable
-		 * with !CONFIG_PM and to get the hardware in sync with the
-		 * software.  The unused domains will be switched off during
-		 * late_init time.
-		 */
-		on = genpd->power_on(genpd) >= 0;
+		if (MTK_SCPD_CAPS(scpd, MTK_SCPD_KEEP_DEFAULT_OFF)) {
+			if (scpsys_domain_is_on(scpd)) {
+				/* To balance the reference count of clock or regulator */
+				genpd->power_on(genpd);
+				genpd->power_off(genpd);
+			}
+			pm_genpd_init(genpd, NULL, true);
+		} else {
+			/*
+			 * Initially turn on all domains to make the domains usable
+			 * with !CONFIG_PM and to get the hardware in sync with the
+			 * software.  The unused domains will be switched off during
+			 * late_init time.
+			 */
+			on = genpd->power_on(genpd) >= 0;
 
-		pm_genpd_init(genpd, NULL, !on);
+			pm_genpd_init(genpd, NULL, !on);
+		}
 	}
 
 	/*
@@ -1592,6 +1602,7 @@ static const struct scp_domain_data scp_domain_data_mt8192[] = {
 			BUS_PROT(IFR_TYPE, 0x2a8, 0x2ac, 0x250, 0x258,
 				MT8192_TOP_AXI_PROT_EN_1_CONN),
 		},
+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
 	},
 	[MT8192_POWER_DOMAIN_MFG0] = {
 		.name = "mfg",
