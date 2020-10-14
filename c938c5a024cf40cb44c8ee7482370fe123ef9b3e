@@ -87,6 +87,24 @@
       "parentUuid": "e4164521_e626c1fd",
       "revId": "c938c5a024cf40cb44c8ee7482370fe123ef9b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf9cc38_9de05fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2020-10-14T17:38:44Z",
+      "side": 1,
+      "message": "Then I see no problem from Chrome POV.",
+      "parentUuid": "04eb354a_bdaa0852",
+      "revId": "c938c5a024cf40cb44c8ee7482370fe123ef9b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
