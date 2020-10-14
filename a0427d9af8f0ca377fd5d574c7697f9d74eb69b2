@@ -52,6 +52,24 @@
       "parentUuid": "099fc206_239f8307",
       "revId": "a0427d9af8f0ca377fd5d574c7697f9d74eb69b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1321452b_295b7a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308774
+      },
+      "writtenOn": "2020-10-14T15:50:58Z",
+      "side": 1,
+      "message": "\u003e I will reply to this CL and remove my CR -1.  It should be this morning after I review staging to make sure we\u0027re good to release.\n\nThis has been done.\n\n\u003e \u003e ddavenport@ suggested we use merge commits for these types of forklifts. Would that alleviate the load on the infrastructure?\n\u003e Merge commits are *far* preferable.  (This stack was identified as the source of some latency in CQ yesterday -- see https://crbug.com/1137949#c1)\n\nPlease convert the stack into a merge commit.",
+      "parentUuid": "a352e9ee_a0233c9a",
+      "revId": "a0427d9af8f0ca377fd5d574c7697f9d74eb69b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
