@@ -34,6 +34,24 @@
       "parentUuid": "790e1a71_df8398e7",
       "revId": "a0427d9af8f0ca377fd5d574c7697f9d74eb69b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a352e9ee_a0233c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308774
+      },
+      "writtenOn": "2020-10-14T14:55:53Z",
+      "side": 1,
+      "message": "\u003e \u003e until crrev.com/c/2469496 has both landed and been released to production\n\u003e \n\u003e Silly question: How do I know when this is in production?\n\nI will reply to this CL and remove my CR -1.  It should be this morning after I review staging to make sure we\u0027re good to release.\n \n\u003e \u003e Also, would it be possible maybe break the stack up a little?\n\u003e \n\u003e Not easily, a lot of the patches are dependent on each other and I\u0027d be hesitant to only submit part of the set for fear of regressions.\n\u003e \n\u003e ddavenport@ suggested we use merge commits for these types of forklifts. Would that alleviate the load on the infrastructure?\n\nMerge commits are *far* preferable.  (This stack was identified as the source of some latency in CQ yesterday -- see https://crbug.com/1137949#c1)",
+      "parentUuid": "099fc206_239f8307",
+      "revId": "a0427d9af8f0ca377fd5d574c7697f9d74eb69b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
