@@ -1855,6 +1855,8 @@ static void ahci_handle_port_interrupt(struct ata_port *ap,
 		}
 	}
 
+    harness_end();
+
 	/* pp->active_link is not reliable once FBS is enabled, both
 	 * PORT_SCR_ACT and PORT_CMD_ISSUE should be checked because
 	 * NCQ and non-NCQ commands may be in flight at the same time.
@@ -1872,8 +1874,11 @@ static void ahci_handle_port_interrupt(struct ata_port *ap,
 			qc_active = readl(port_mmio + PORT_CMD_ISSUE);
 	}
 
+    harness_start(0x13371353, &qc_active, sizeof(qc_active));
 
 	rc = ata_qc_complete_multiple(ap, qc_active);
+
+    harness_end();
 
 	/* while resetting, invalid completions are expected */
 	if (unlikely(rc < 0 && !resetting)) {
@@ -1891,7 +1896,11 @@ static void ahci_port_intr(struct ata_port *ap)
 	status = readl(port_mmio + PORT_IRQ_STAT);
 	writel(status, port_mmio + PORT_IRQ_STAT);
 
+    harness_start(0x13371351, &status, sizeof(status));
+
 	ahci_handle_port_interrupt(ap, port_mmio, status);
+
+    harness_end();
 }
 
 static irqreturn_t ahci_multi_irqs_intr_hard(int irq, void *dev_instance)
@@ -1906,7 +1915,9 @@ static irqreturn_t ahci_multi_irqs_intr_hard(int irq, void *dev_instance)
 	writel(status, port_mmio + PORT_IRQ_STAT);
 
 	spin_lock(ap->lock);
+    harness_start(0x13371352, &status, sizeof(status));
 	ahci_handle_port_interrupt(ap, port_mmio, status);
+    harness_end();
 	spin_unlock(ap->lock);
 
 	VPRINTK("EXIT\n");
@@ -1957,14 +1968,22 @@ static irqreturn_t ahci_single_level_irq_intr(int irq, void *dev_instance)
 
 	/* sigh.  0xffffffff is a valid return from h/w */
 	irq_stat = readl(mmio + HOST_IRQ_STAT);
-	if (!irq_stat)
+
+    printk(KERN_ALERT "kfx ahci_single_level_irq_intr test 0x13371350, irq_stat @ %px size %lu\n", &irq_stat, sizeof(irq_stat));
+	harness_start(0x13371350, &irq_stat, sizeof(irq_stat));
+
+	if (!irq_stat) {
+        harness_end();
 		return IRQ_NONE;
+    }
 
 	irq_masked = irq_stat & hpriv->port_map;
 
 	spin_lock(&host->lock);
 
 	rc = ahci_handle_port_intr(host, irq_masked);
+
+    harness_end();
 
 	/* HOST_IRQ_STAT behaves as level triggered latch meaning that
 	 * it should be cleared after all the port events are cleared;

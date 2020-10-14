@@ -686,4 +686,28 @@ static inline struct nvme_ns *nvme_get_ns_from_dev(struct device *dev)
 	return dev_to_disk(dev)->private_data;
 }
 
+static inline void harness_start(unsigned int magic, void *a, size_t s)
+{
+    unsigned int high = (unsigned long)a >> 32;
+
+    asm volatile ("cpuid"
+                  : "=a" (magic)
+                  : "a" (magic), "c" (s)
+                  : "bx", "dx");
+    asm volatile ("cpuid"
+                  : "=a" (magic)
+                  : "a" (high), "c" (a)
+                  : "bx", "dx");
+}
+
+static inline void harness_end(void)
+{
+    unsigned int tmp;
+
+    asm volatile ("cpuid"
+                  : "=a" (tmp)
+                  : "a" (0x13371337)
+                  : "bx", "cx", "dx");
+}
+
 #endif /* _NVME_H */

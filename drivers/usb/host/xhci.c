@@ -5214,6 +5214,10 @@ int xhci_gen_setup(struct usb_hcd *hcd, xhci_get_quirks_t get_quirks)
 	if (xhci->hci_version > 0x100)
 		xhci->hcc_params2 = readl(&xhci->cap_regs->hcc_params2);
 
+    printk(KERN_ALERT "kfx cap_regs on MMIO @ 0x%px\n", xhci->cap_regs);
+    printk(KERN_ALERT "kfx op_regs on MMIO @ 0x%px\n", xhci->op_regs);
+    printk(KERN_ALERT "kfx run_regs on MMIO @ 0x%px\n", xhci->run_regs);
+
 	xhci->quirks |= quirks;
 
 	get_quirks(dev, xhci);

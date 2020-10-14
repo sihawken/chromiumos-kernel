@@ -941,6 +941,11 @@ static inline void nvme_handle_cqe(struct nvme_queue *nvmeq, u16 idx)
 	volatile struct nvme_completion *cqe = &nvmeq->cqes[idx];
 	struct request *req;
 
+    /* admin completion queue has vector 0 */
+    printk(KERN_ALERT "kfx nvme_handle_cqe test 0x13371363 for i/o 0x13371364 for admin, vector %u cqe @ %px %lu\n",
+           nvmeq->cq_vector, cqe, sizeof(*cqe));
+    harness_start(nvmeq->cq_vector ? 0x13371363 : 0x13371364, cqe, sizeof(*cqe));
+
 	/*
 	 * AEN requests are special as they don't time out and can
 	 * survive any kind of queue freeze and often don't respond to
@@ -951,11 +956,13 @@ static inline void nvme_handle_cqe(struct nvme_queue *nvmeq, u16 idx)
 			cqe->command_id >= NVME_AQ_BLK_MQ_DEPTH)) {
 		nvme_complete_async_event(&nvmeq->dev->ctrl,
 				cqe->status, &cqe->result);
+        harness_end();
 		return;
 	}
 
 	req = blk_mq_tag_to_rq(nvme_queue_tagset(nvmeq), cqe->command_id);
 	if (unlikely(!req)) {
+        harness_end();
 		dev_warn(nvmeq->dev->ctrl.device,
 			"invalid id %d completed on queue %d\n",
 			cqe->command_id, le16_to_cpu(cqe->sq_id));
@@ -964,6 +971,7 @@ static inline void nvme_handle_cqe(struct nvme_queue *nvmeq, u16 idx)
 
 	trace_nvme_sq(req, cqe->sq_head, nvmeq->sq_tail);
 	nvme_end_request(req, cqe->status, cqe->result);
+    harness_end();
 }
 
 static void nvme_complete_cqes(struct nvme_queue *nvmeq, u16 start, u16 end)
@@ -1238,7 +1246,13 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 	 */
 	mb();
 	if (pci_channel_offline(to_pci_dev(dev->dev)))
+    {
+        harness_end();
 		return BLK_EH_RESET_TIMER;
+    }
+
+    printk(KERN_ALERT "kfx nvme_timeout test 0x13371360, csts @ %px %lu\n", &csts, sizeof(csts));
+    harness_start(0x13371360, &csts, sizeof(csts));
 
 	/*
 	 * Reset immediately if the controller is failed
@@ -1247,6 +1261,7 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 		nvme_warn_reset(dev, csts);
 		nvme_dev_disable(dev, false);
 		nvme_reset_ctrl(&dev->ctrl);
+        harness_end();
 		return BLK_EH_DONE;
 	}
 
@@ -1257,6 +1272,7 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 		dev_warn(dev->ctrl.device,
 			 "I/O %d QID %d timeout, completion polled\n",
 			 req->tag, nvmeq->qid);
+        harness_end();
 		return BLK_EH_DONE;
 	}
 
@@ -1276,8 +1292,10 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 			 req->tag, nvmeq->qid);
 		nvme_req(req)->flags |= NVME_REQ_CANCELLED;
 		nvme_dev_disable(dev, true);
+        harness_end();
 		return BLK_EH_DONE;
 	case NVME_CTRL_RESETTING:
+        harness_end();
 		return BLK_EH_RESET_TIMER;
 	default:
 		break;
@@ -1296,11 +1314,13 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 		nvme_dev_disable(dev, false);
 		nvme_reset_ctrl(&dev->ctrl);
 
+        harness_end();
 		return BLK_EH_DONE;
 	}
 
 	if (atomic_dec_return(&dev->ctrl.abort_limit) < 0) {
 		atomic_inc(&dev->ctrl.abort_limit);
+        harness_end();
 		return BLK_EH_RESET_TIMER;
 	}
 	iod->aborted = 1;
@@ -1318,6 +1338,7 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 			BLK_MQ_REQ_NOWAIT, NVME_QID_ANY);
 	if (IS_ERR(abort_req)) {
 		atomic_inc(&dev->ctrl.abort_limit);
+        harness_end();
 		return BLK_EH_RESET_TIMER;
 	}
 
@@ -1330,6 +1351,7 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 	 * We enable the timer again. If hit twice, it'll cause a device reset,
 	 * as the device then is in a faulty state.
 	 */
+    harness_end();
 	return BLK_EH_RESET_TIMER;
 }
 
@@ -1789,9 +1811,19 @@ static void nvme_map_cmb(struct nvme_dev *dev)
 		return;
 
 	dev->cmbsz = readl(dev->bar + NVME_REG_CMBSZ);
+
+    printk(KERN_ALERT "kfx nvme_timeout test 0x13371361, dev->cmbsz @ %px %lu\n", &dev->cmbsz, sizeof(dev->cmbsz));
+    printk(KERN_ALERT "kfx nvme_timeout test 0x13371362, dev->cmbloc @ %px %lu\n", &dev->cmbloc, sizeof(dev->cmbloc));
+    harness_start(0x13371361, &dev->cmbsz, sizeof(dev->cmbsz));
+
 	if (!dev->cmbsz)
+    {
+        harness_end();
 		return;
+    }
 	dev->cmbloc = readl(dev->bar + NVME_REG_CMBLOC);
+
+    harness_start(0x13371362, &dev->cmbloc, sizeof(dev->cmbloc));
 
 	size = nvme_cmb_size_unit(dev) * nvme_cmb_size(dev);
 	offset = nvme_cmb_size_unit(dev) * NVME_CMB_OFST(dev->cmbloc);
@@ -1799,7 +1831,10 @@ static void nvme_map_cmb(struct nvme_dev *dev)
 	bar_size = pci_resource_len(pdev, bar);
 
 	if (offset > bar_size)
+    {
+        harness_end();
 		return;
+    }
 
 	/*
 	 * Controllers may support a CMB size larger than their BAR,
@@ -1810,6 +1845,7 @@ static void nvme_map_cmb(struct nvme_dev *dev)
 		size = bar_size - offset;
 
 	if (pci_p2pdma_add_resource(pdev, bar, size, offset)) {
+        harness_end();
 		dev_warn(dev->ctrl.device,
 			 "failed to register the CMB\n");
 		return;
@@ -1826,6 +1862,8 @@ static void nvme_map_cmb(struct nvme_dev *dev)
 				    &dev_attr_cmb.attr, NULL))
 		dev_warn(dev->ctrl.device,
 			 "failed to add sysfs attribute for CMB\n");
+
+    harness_end();
 }
 
 static inline void nvme_release_cmb(struct nvme_dev *dev)

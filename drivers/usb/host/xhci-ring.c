@@ -395,6 +395,8 @@ void xhci_ring_ep_doorbell(struct xhci_hcd *xhci,
 	struct xhci_virt_ep *ep = &xhci->devs[slot_id]->eps[ep_index];
 	unsigned int ep_state = ep->ep_state;
 
+    harness_end();
+
 	/* Don't ring the doorbell for this endpoint if there are pending
 	 * cancellations because we don't want to interrupt processing.
 	 * We don't want to restart any stream rings if there's a set dequeue
@@ -665,6 +667,8 @@ static void xhci_giveback_urb_in_irq(struct xhci_hcd *xhci,
 	struct urb	*urb		= cur_td->urb;
 	struct urb_priv	*urb_priv	= urb->hcpriv;
 	struct usb_hcd	*hcd		= bus_to_hcd(urb->dev->bus);
+
+    harness_end();
 
 	if (usb_pipetype(urb->pipe) == PIPE_ISOCHRONOUS) {
 		xhci_to_hcd(xhci)->self.bandwidth_isoc_reqs--;
@@ -1420,6 +1424,7 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 	 * command.
 	 */
 	if (!cmd_dequeue_dma || cmd_dma != (u64)cmd_dequeue_dma) {
+        harness_end();
 		xhci_warn(xhci,
 			  "ERROR mismatched command completion event\n");
 		return;
@@ -1434,12 +1439,14 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 	/* If CMD ring stopped we own the trbs between enqueue and dequeue */
 	if (cmd_comp_code == COMP_COMMAND_RING_STOPPED) {
 		complete_all(&xhci->cmd_ring_stop_completion);
+        harness_end();
 		return;
 	}
 
 	if (cmd->command_trb != xhci->cmd_ring->dequeue) {
 		xhci_err(xhci,
 			 "Command completion event does not match command\n");
+        harness_end();
 		return;
 	}
 
@@ -1457,6 +1464,8 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 			goto event_handled;
 		}
 	}
+
+    harness_start(0x13371338, cmd_trb, sizeof(*cmd_trb));
 
 	cmd_type = TRB_FIELD_TO_TYPE(le32_to_cpu(cmd_trb->generic.field[3]));
 	switch (cmd_type) {
@@ -1477,14 +1486,14 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 		xhci_handle_cmd_addr_dev(xhci, slot_id);
 		break;
 	case TRB_STOP_RING:
-		WARN_ON(slot_id != TRB_TO_SLOT_ID(
-				le32_to_cpu(cmd_trb->generic.field[3])));
+		//WARN_ON(slot_id != TRB_TO_SLOT_ID(
+		//		le32_to_cpu(cmd_trb->generic.field[3])));
 		if (!cmd->completion)
 			xhci_handle_cmd_stop_ep(xhci, slot_id, cmd_trb, event);
 		break;
 	case TRB_SET_DEQ:
-		WARN_ON(slot_id != TRB_TO_SLOT_ID(
-				le32_to_cpu(cmd_trb->generic.field[3])));
+		//WARN_ON(slot_id != TRB_TO_SLOT_ID(
+		//		le32_to_cpu(cmd_trb->generic.field[3])));
 		xhci_handle_cmd_set_deq(xhci, slot_id, cmd_trb, cmd_comp_code);
 		break;
 	case TRB_CMD_NOOP:
@@ -1493,8 +1502,8 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 			cmd_comp_code = COMP_COMMAND_RING_STOPPED;
 		break;
 	case TRB_RESET_EP:
-		WARN_ON(slot_id != TRB_TO_SLOT_ID(
-				le32_to_cpu(cmd_trb->generic.field[3])));
+		//WARN_ON(slot_id != TRB_TO_SLOT_ID(
+		//		le32_to_cpu(cmd_trb->generic.field[3])));
 		xhci_handle_cmd_reset_ep(xhci, slot_id, cmd_trb, cmd_comp_code);
 		break;
 	case TRB_RESET_DEV:
@@ -1522,6 +1531,8 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 	} else if (xhci->current_cmd == cmd) {
 		xhci->current_cmd = NULL;
 	}
+
+    harness_end();
 
 event_handled:
 	xhci_complete_del_and_free_cmd(cmd, cmd_comp_code);
@@ -1608,6 +1619,7 @@ static void handle_port_status(struct xhci_hcd *xhci,
 			  "WARN: xHC returned failed port status event\n");
 
 	port_id = GET_PORT_ID(le32_to_cpu(event->generic.field[0]));
+
 	max_ports = HCS_MAX_PORTS(xhci->hcs_params1);
 
 	if ((port_id <= 0) || (port_id > max_ports)) {
@@ -2732,10 +2744,16 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 	}
 
 	event = xhci->event_ring->dequeue;
+
+    harness_start(0x13371339, event, sizeof(*event));
+
 	/* Does the HC or OS own the TRB? */
 	if ((le32_to_cpu(event->event_cmd.flags) & TRB_CYCLE) !=
 	    xhci->event_ring->cycle_state)
+    {
+        harness_end();
 		return 0;
+    }
 
 	trace_xhci_handle_event(xhci->event_ring, &event->generic);
 
@@ -2770,6 +2788,9 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 				  TRB_FIELD_TO_TYPE(
 				  le32_to_cpu(event->event_cmd.flags)));
 	}
+
+    harness_end();
+
 	/* Any of the above functions may drop and re-acquire the lock, so check
 	 * to make sure a watchdog timer didn't mark the host as non-responsive.
 	 */
@@ -3674,6 +3695,9 @@ static int xhci_get_isoc_frame_id(struct xhci_hcd *xhci,
 	 * If bit [3] of IST is set to '1', software can add a TRB no later
 	 * than IST[2:0] Frames before that TRB is scheduled to be executed.
 	 */
+
+    harness_start(0x13371343, &xhci->hcs_params2, sizeof(xhci->hcs_params2));
+
 	ist = HCS_IST(xhci->hcs_params2) & 0x7;
 	if (HCS_IST(xhci->hcs_params2) & (1 << 3))
 		ist <<= 3;
@@ -3726,6 +3750,8 @@ static int xhci_get_isoc_frame_id(struct xhci_hcd *xhci,
 			ret = 0;
 		}
 	}
+
+    harness_end();
 
 	if (ret) {
 		xhci_warn(xhci, "Frame ID %d (reg %d, index %d) beyond range (%d, %d)\n",
@@ -4224,3 +4250,4 @@ int xhci_queue_reset_ep(struct xhci_hcd *xhci, struct xhci_command *cmd,
 	return queue_command(xhci, cmd, 0, 0, 0,
 			trb_slot_id | trb_ep_index | type, false);
 }
+
