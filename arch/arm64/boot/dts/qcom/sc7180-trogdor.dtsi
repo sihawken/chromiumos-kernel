@@ -251,8 +251,7 @@
 		model = "sc7180-snd-card";
 
 		audio-routing =
-			"Headphone Jack", "HPOL",
-			"Headphone Jack", "HPOR";
+			"PDM_DAT", "DMIC";
 
 		#address-cells = <1>;
 		#size-cells = <0>;

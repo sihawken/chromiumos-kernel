@@ -18,6 +18,7 @@ properties:
     enum:
       - qcom,sc7180-sndcard-rt5682-m98357-1mic
       - qcom,sc7180-sndcard-rt5682-m98357-2mic
+      - qcom,sc7180-sndcard-adau7002-m98357-2mic
 
   audio-routing:
     $ref: /schemas/types.yaml#/definitions/non-unique-string-array

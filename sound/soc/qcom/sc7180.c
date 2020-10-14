@@ -16,17 +16,15 @@
 #include <sound/soc.h>
 #include <uapi/linux/input-event-codes.h>
 
-#include "../codecs/rt5682.h"
 #include "common.h"
 #include "lpass.h"
 
 #define DEFAULT_MCLK_RATE		19200000
-#define RT5682_PLL1_FREQ (48000 * 512)
 
 // This will be defined in include/dt-bindings/sound/sc7180-lpass.h
 #define LPASS_DP_RX 2
 
-static struct gpio_desc *dmic_sel;
+//static struct gpio_desc *dmic_sel;
 static int dmic_switch;
 
 struct sc7180_snd_data {
@@ -41,41 +39,6 @@ static void sc7180_jack_free(struct snd_jack *jack)
 	struct snd_soc_component *component = jack->private_data;
 
 	snd_soc_component_set_jack(component, NULL, NULL);
-}
-
-static int sc7180_headset_init(struct snd_soc_pcm_runtime *rtd)
-{
-	struct snd_soc_card *card = rtd->card;
-	struct sc7180_snd_data *pdata = snd_soc_card_get_drvdata(card);
-	struct snd_soc_dai *codec_dai = asoc_rtd_to_codec(rtd, 0);
-	struct snd_soc_component *component = codec_dai->component;
-	struct snd_jack *jack;
-	int rval;
-
-	rval = snd_soc_card_jack_new(
-			card, "Headset Jack",
-			SND_JACK_HEADSET |
-			SND_JACK_HEADPHONE |
-			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
-			SND_JACK_BTN_2 | SND_JACK_BTN_3,
-			&pdata->hs_jack, NULL, 0);
-
-	if (rval < 0) {
-		dev_err(card->dev, "Unable to add Headset Jack\n");
-		return rval;
-	}
-
-	jack = pdata->hs_jack.jack;
-
-	snd_jack_set_key(jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
-	snd_jack_set_key(jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
-	snd_jack_set_key(jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
-	snd_jack_set_key(jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
-
-	jack->private_data = component;
-	jack->private_free = sc7180_jack_free;
-
-	return snd_soc_component_set_jack(component, &pdata->hs_jack, NULL);
 }
 
 static int sc7180_hdmi_init(struct snd_soc_pcm_runtime *rtd)
@@ -110,7 +73,7 @@ static int sc7180_init(struct snd_soc_pcm_runtime *rtd)
 
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
-		return sc7180_headset_init(rtd);
+		return 0;
 	case MI2S_SECONDARY:
 		return 0;
 	case LPASS_DP_RX:
@@ -130,7 +93,6 @@ static int sc7180_snd_startup(struct snd_pcm_substream *substream)
 	struct sc7180_snd_data *data = snd_soc_card_get_drvdata(card);
 	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
 	struct snd_soc_dai *codec_dai = asoc_rtd_to_codec(rtd, 0);
-	int ret;
 
 	switch (cpu_dai->id) {
 	case MI2S_PRIMARY:
@@ -146,21 +108,6 @@ static int sc7180_snd_startup(struct snd_pcm_substream *substream)
 				    SND_SOC_DAIFMT_NB_NF |
 				    SND_SOC_DAIFMT_I2S);
 
-		/* Configure PLL1 for codec */
-		ret = snd_soc_dai_set_pll(codec_dai, 0, RT5682_PLL1_S_MCLK,
-					  DEFAULT_MCLK_RATE, RT5682_PLL1_FREQ);
-		if (ret) {
-			dev_err(rtd->dev, "can't set codec pll: %d\n", ret);
-			return ret;
-		}
-
-		/* Configure sysclk for codec */
-		ret = snd_soc_dai_set_sysclk(codec_dai, RT5682_SCLK_S_PLL1,
-					     RT5682_PLL1_FREQ,
-					     SND_SOC_CLOCK_IN);
-		if (ret)
-			dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n",
-				ret);
 
 		break;
 	case MI2S_SECONDARY:
@@ -185,10 +132,10 @@ static int dmic_get(struct snd_kcontrol *kcontrol,
 static int dmic_set(struct snd_kcontrol *kcontrol,
 		    struct snd_ctl_elem_value *ucontrol)
 {
-	if (dmic_sel) {
-		dmic_switch = ucontrol->value.integer.value[0];
-		gpiod_set_value(dmic_sel, dmic_switch);
-	}
+	//if (dmic_sel) {
+	//	dmic_switch = ucontrol->value.integer.value[0];
+	//	gpiod_set_value(dmic_sel, dmic_switch);
+	//}
 	return 0;
 }
 
@@ -225,8 +172,6 @@ static const struct snd_soc_ops sc7180_ops = {
 };
 
 static const struct snd_soc_dapm_widget sc7180_snd_widgets[] = {
-	SND_SOC_DAPM_HP("Headphone Jack", NULL),
-	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 };
 
 static const char * const dmic_mux_text[] = {
@@ -242,8 +187,6 @@ static const struct snd_kcontrol_new sc7180_dmic_mux_control =
 			  dmic_get, dmic_set);
 
 static const struct snd_soc_dapm_widget sc7180_snd_dual_mic_widgets[] = {
-	SND_SOC_DAPM_HP("Headphone Jack", NULL),
-	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 	SND_SOC_DAPM_MIC("DMIC", NULL),
 	SND_SOC_DAPM_MUX("Dmic Mux", SND_SOC_NOPM, 0, 0, &sc7180_dmic_mux_control),
 };
@@ -284,17 +227,12 @@ static int sc7180_snd_platform_probe(struct platform_device *pdev)
 	card->dapm_widgets = sc7180_snd_widgets;
 	card->num_dapm_widgets = ARRAY_SIZE(sc7180_snd_widgets);
 
-	if (of_device_is_compatible(dev->of_node, "qcom,sc7180-sndcard-rt5682-m98357-2mic")) {
+	if (of_device_is_compatible(dev->of_node, "qcom,sc7180-sndcard-adau7002-m98357-2mic")) {
 		card->dapm_widgets = sc7180_snd_dual_mic_widgets,
 		card->num_dapm_widgets = ARRAY_SIZE(sc7180_snd_dual_mic_widgets),
 		card->dapm_routes = sc7180_snd_dual_mic_audio_route,
-		card->num_dapm_routes = ARRAY_SIZE(sc7180_snd_dual_mic_audio_route),
-		dmic_sel = devm_gpiod_get(&pdev->dev, "dmic", GPIOD_OUT_LOW);
-		if (IS_ERR(dmic_sel)) {
-			dev_err(&pdev->dev, "DMIC gpio failed err=%d\n",
-				PTR_ERR(dmic_sel));
-				return PTR_ERR(dmic_sel);
-		}
+		card->num_dapm_routes = ARRAY_SIZE(sc7180_snd_dual_mic_audio_route);
+
 	}
 
 	ret = qcom_snd_parse_of(card);
@@ -309,6 +247,7 @@ static int sc7180_snd_platform_probe(struct platform_device *pdev)
 static const struct of_device_id sc7180_snd_device_id[]  = {
 	{ .compatible = "qcom,sc7180-sndcard-rt5682-m98357-1mic" },
 	{ .compatible = "qcom,sc7180-sndcard-rt5682-m98357-2mic" },
+	{ .compatible = "qcom,sc7180-sndcard-adau7002-m98357-2mic" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, sc7180_snd_device_id);
