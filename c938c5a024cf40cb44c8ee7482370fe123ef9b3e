@@ -34,6 +34,41 @@
       "parentUuid": "526cc53e_25ded50e",
       "revId": "c938c5a024cf40cb44c8ee7482370fe123ef9b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d2a41c_669bb8d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-10-14T17:12:43Z",
+      "side": 1,
+      "message": "@Vidya, What\u0027s the bug reference for this patch?",
+      "revId": "c938c5a024cf40cb44c8ee7482370fe123ef9b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4164521_e626c1fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-10-14T17:12:43Z",
+      "side": 1,
+      "message": "\u003e Can you post a before and after of the edid we\u0027d get from KMS?\n\nSure.\n\nIt looks like this drm_hdmi_extract_vsdbs_info() function just duplicates what is already parsed in drm_parse_cea_ext(). So I have a strong suspicion we should just be reverting the original patch. I\u0027ll do an EDID dump to make sure.",
+      "parentUuid": "5e22a785_1d5c3f5f",
+      "revId": "c938c5a024cf40cb44c8ee7482370fe123ef9b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
