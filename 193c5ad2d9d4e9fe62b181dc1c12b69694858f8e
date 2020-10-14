@@ -16,6 +16,23 @@
       "message": "ravisadineni@, swboyd@ for fs/eventpoll.c:\n  Context conflict:\n    b42e3936e115 BACKPORT: FROMGIT: PM / wakeup: Show wakeup sources stats in sysfs\n  against:\n    a3915080e95da ep_create_wakeup_source(): dentry name can change under you...\n  because the former is not in v4.14.y.\n  Fixed by matching upstream code\n\nyuzhao@ for mm/page_alloc.c:\n  Context conflict:\n    cbc3698bd485b CHROMIUM: mm: collect swap and reclaim metrics\n    2226bbb6a2bff FIXUP: CHROMIUM: mm: kstaled: a kswapd alternative\n  against\n    b7107a74cac78 mm: khugepaged: recalculate min_free_kbytes after memory hotplug as expected by khugepaged\n  Fixed by applying include file changes from both sides.\n\nchirantan@, smbarber@ for net/vmw_vsock/virtio_transport.c:\n  Conflict:\n    190bb39a2cc9b CHROMIUM: vsock: Disable loopback connections\n  against\n    2404380b95ee0 vsock/virtio: use RCU to avoid use-after-free on the_virtio_vsock\n  Fixed by aligning local changes with new code flow.\n",
       "revId": "193c5ad2d9d4e9fe62b181dc1c12b69694858f8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a47624b_72f3a161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-10-14T20:05:34Z",
+      "side": 1,
+      "message": "Changes in mm/ LGTM.",
+      "revId": "193c5ad2d9d4e9fe62b181dc1c12b69694858f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
