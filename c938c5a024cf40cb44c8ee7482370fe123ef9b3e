@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526cc53e_25ded50e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-10-14T14:15:52Z",
+      "side": 1,
+      "message": "So this is fixing:\n```\ncommit bb5b7e1c17eb02e6dd73fabc584819151098b13b\nAuthor: Shashank Babu Chinta Venkata \u003csbchin@codeaurora.org\u003e\nDate:   Mon Sep 9 17:48:16 2019 -0700\n\n    ANDROID: drm: edid: add support for additional CEA extension blocks\n```\n\nI don\u0027t see this on the list upstream. Has anyone tried? It seems like it slipped in through Android kernel merge?\n\n@Miguel/Daniele, do we use any of this in Chrome? I think we should probably just revert it instead of hacking on top.",
+      "revId": "c938c5a024cf40cb44c8ee7482370fe123ef9b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
