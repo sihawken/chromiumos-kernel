@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8dbe64_8c9635b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2020-10-14T18:13:21Z",
+      "side": 1,
+      "message": "Actually I didn\u0027t even know we had this branch, I think this CL in particular can be abandoned.",
+      "revId": "0f994e1f6ca0f06986d136f682ee8c82cc016f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
