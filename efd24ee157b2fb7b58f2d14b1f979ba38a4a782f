@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a6f187_94173054",
+        "filename": "drivers/clk/qcom/lpasscorecc-sc7180.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-15T22:49:12Z",
+      "side": 1,
+      "message": "We didn\u0027t need this one.",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "efd24ee157b2fb7b58f2d14b1f979ba38a4a782f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af1aa12_b72b506f",
+        "filename": "drivers/clk/qcom/lpasscorecc-sc7180.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-15T22:49:12Z",
+      "side": 1,
+      "message": "Feels like this should go to another function that is called from probe and here.",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 410,
+        "endChar": 0
+      },
+      "revId": "efd24ee157b2fb7b58f2d14b1f979ba38a4a782f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff466167_5a611479",
+        "filename": "drivers/clk/qcom/lpasscorecc-sc7180.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-15T22:49:12Z",
+      "side": 1,
+      "message": "I wonder about these ones. Are these set on resume?",
+      "range": {
+        "startLine": 442,
+        "startChar": 1,
+        "endLine": 444,
+        "endChar": 0
+      },
+      "revId": "efd24ee157b2fb7b58f2d14b1f979ba38a4a782f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
