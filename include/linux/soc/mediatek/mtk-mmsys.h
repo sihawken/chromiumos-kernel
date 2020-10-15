@@ -46,15 +46,6 @@ enum mtk_ddp_comp_id {
 };
 
 struct mtk_mmsys_conn_funcs {
-	u32 (*mout_en)(enum mtk_ddp_comp_id cur,
-		       enum mtk_ddp_comp_id next,
-		       unsigned int *addr);
-	u32 (*sel_in)(enum mtk_ddp_comp_id cur,
-		      enum mtk_ddp_comp_id next,
-		      unsigned int *addr);
-	void (*sout_sel)(void __iomem *config_regs,
-			 enum mtk_ddp_comp_id cur,
-			 enum mtk_ddp_comp_id next);
 	int (*ovl_mout_en)(enum mtk_ddp_comp_id cur,
 			   enum mtk_ddp_comp_id next,
 			   unsigned int *addr);
