@@ -81,6 +81,23 @@
       "parentUuid": "cf79d7ad_31cdac92",
       "revId": "16ef094e492fdaa0d1d5189b49194639a58877f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080fdf5d_f18cdba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-15T15:02:24Z",
+      "side": 1,
+      "message": "There are review comments upstream, so this needs to be spun.",
+      "revId": "16ef094e492fdaa0d1d5189b49194639a58877f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
