@@ -289,6 +289,9 @@ int kbase_dummy_job_wa_load(struct kbase_device *kbdev)
 	err = request_firmware(&firmware, wa_name, kbdev->dev);
 
 	if (err) {
+		/* FW is unavailable if rootfs is not fully ready on boot. */
+		if (err == -ENOENT && system_state != SYSTEM_RUNNING)
+			return -EPROBE_DEFER;
 		dev_err(kbdev->dev, "WA blob missing. Please refer to the Arm Mali DDK Valhall Release Notes, "
 				    "Part number DC-06002 or contact support-mali@arm.com - driver probe will be failed");
 		return -ENODEV;
