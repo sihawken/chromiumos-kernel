@@ -50,6 +50,11 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.mmsys_driver = "mt8183-mmsys",
 };
 
+static const struct mtk_mmsys_driver_data mt8192_mmsys_driver_data = {
+	.clk_driver = "clk-mt8192-mm",
+	.mmsys_driver = "mt8192-mmsys",
+};
+
 void mtk_mmsys_ddp_connect(struct device *dev,
 			   enum mtk_ddp_comp_id cur,
 			   enum mtk_ddp_comp_id next)
@@ -57,7 +62,8 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 	struct mtk_mmsys_private_data *private = dev_get_drvdata(dev);
 	void __iomem *config_regs = private->config_regs;
 	struct mtk_mmsys_conn_funcs *priv_funcs = private->funcs;
-	unsigned int addr, value, reg;
+	unsigned int addr, reg;
+	int value;
 
 	value = priv_funcs->mout_en(cur, next, &addr);
 	if (value) {
@@ -191,6 +197,10 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 	{
 		.compatible = "mediatek,mt8183-mmsys",
 		.data = &mt8183_mmsys_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8192-mmsys",
+		.data = &mt8192_mmsys_driver_data,
 	},
 	{ }
 };
