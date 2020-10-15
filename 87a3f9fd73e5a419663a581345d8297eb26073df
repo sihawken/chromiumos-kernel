@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b30652de_0efa76e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2020-10-15T21:51:06Z",
+      "side": 1,
+      "message": "I thought about it some more, and that part makes sense. If walign \u003c 4 and 4 is chosen, then the aligned width should still be a multiple of walign because 2^4 / 2^{walign} will be integral. So unless the interface requires aligning up to the *closest* multiple of walign, it should be okay (the function is not documented).\n\nHowever, one pitfall is what happens if there are no multiples of 16 between wmin and wmax? It looks like this is an assumption [1]. It\u0027s kind of an existing issue, although I can see with this CL how user space could specify wmin, wmax, and walign such that it expects the alignment to work (e.g., width\u003d3, wmin\u003d5, wmax\u003d10, walign\u003d4) but by aligning to at least 16 under the hood, that expectation is violated.\n\n[1] http://cs/chromeos_public/src/third_party/kernel/v4.19/drivers/media/v4l2-core/v4l2-common.c?l\u003d304-305\u0026rcl\u003d52fb1c56cfb046e8ffc3e040f6627385d0ef28d7",
+      "parentUuid": "bfcfc50c_69d65d1f",
+      "revId": "87a3f9fd73e5a419663a581345d8297eb26073df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c62534ea_a8e313e5",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
         "patchSetId": 1
