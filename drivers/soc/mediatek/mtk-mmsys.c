@@ -4,11 +4,14 @@
  * Author: James Liao <jamesjj.liao@mediatek.com>
  */
 
+#include <linux/clk-provider.h>
 #include <linux/device.h>
-#include <linux/io.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
+
+#include "../../gpu/drm/mediatek/mtk_drm_ddp.h"
+#include "../../gpu/drm/mediatek/mtk_drm_ddp_comp.h"
 
 struct mtk_mmsys_driver_data {
 	const char *clk_driver;
@@ -18,46 +21,47 @@ struct mtk_mmsys_driver_data {
 struct mtk_mmsys_private_data {
 	void __iomem *config_regs;
 	struct mtk_mmsys_conn_funcs *funcs;
+	const struct mtk_mmsys_driver_data *data;
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
 	.clk_driver = "clk-mt2701-mm",
-	.mmsys_driver = "mt2701-mmsys",
 };
 
 static const struct mtk_mmsys_driver_data mt2712_mmsys_driver_data = {
 	.clk_driver = "clk-mt2712-mm",
-	.mmsys_driver = "mt2701-mmsys",
 };
 
 static const struct mtk_mmsys_driver_data mt6779_mmsys_driver_data = {
 	.clk_driver = "clk-mt6779-mm",
-	.mmsys_driver = "mt2701-mmsys",
 };
 
 static const struct mtk_mmsys_driver_data mt6797_mmsys_driver_data = {
 	.clk_driver = "clk-mt6797-mm",
-	.mmsys_driver = "mt2701-mmsys",
 };
 
 static const struct mtk_mmsys_driver_data mt8173_mmsys_driver_data = {
 	.clk_driver = "clk-mt8173-mm",
-	.mmsys_driver = "mt2701-mmsys",
 };
 
 static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.clk_driver = "clk-mt8183-mm",
-	.mmsys_driver = "mt8183-mmsys",
+};
+
+static const struct mtk_mmsys_driver_data mt8192_mmsys_driver_data = {
+	.clk_driver = "clk-mt8192-mm",
+	.mmsys_driver = "mt8192-mmsys",
 };
 
 void mtk_mmsys_ddp_connect(struct device *dev,
 			   enum mtk_ddp_comp_id cur,
 			   enum mtk_ddp_comp_id next)
 {
-	struct mtk_mmsys_private_data *private = dev_get_drvdata(dev);
-	void __iomem *config_regs = private->config_regs;
-	struct mtk_mmsys_conn_funcs *priv_funcs = private->funcs;
-	unsigned int addr, value, reg;
+	struct mtk_mmsys_private_data *mmsys_priv = dev_get_drvdata(dev);
+	void __iomem *config_regs = mmsys_priv->config_regs;
+	struct mtk_mmsys_conn_funcs *priv_funcs = mmsys_priv->funcs;
+	unsigned int addr, reg;
+	int value;
 
 	value = priv_funcs->mout_en(cur, next, &addr);
 	if (value) {
@@ -87,9 +91,9 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 			      enum mtk_ddp_comp_id cur,
 			      enum mtk_ddp_comp_id next)
 {
-	struct mtk_mmsys_private_data *private = dev_get_drvdata(dev);
-	void __iomem *config_regs = private->config_regs;
-	struct mtk_mmsys_conn_funcs *priv_funcs = private->funcs;
+	struct mtk_mmsys_private_data *mmsys_priv = dev_get_drvdata(dev);
+	void __iomem *config_regs = mmsys_priv->config_regs;
+	struct mtk_mmsys_conn_funcs *priv_funcs = mmsys_priv->funcs;
 	unsigned int addr, value, reg;
 
 	value = priv_funcs->mout_en(cur, next, &addr);
@@ -116,41 +120,38 @@ void mtk_mmsys_register_conn_funcs(struct device *dev,
 
 static int mtk_mmsys_probe(struct platform_device *pdev)
 {
-	const struct mtk_mmsys_driver_data *data;
 	struct device *dev = &pdev->dev;
 	struct platform_device *clks;
 	struct platform_device *drm;
 	struct platform_device *mm;
-	void __iomem *config_regs;
+	struct mtk_mmsys_private_data *mmsys_priv;
 	struct resource *mem;
 	int ret;
-	struct mtk_mmsys_private_data *private;
 
-	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
-	if (!private)
+	mmsys_priv = devm_kzalloc(dev, sizeof(*mmsys_priv), GFP_KERNEL);
+	if (!mmsys_priv)
 		return -ENOMEM;
 
 	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	config_regs = devm_ioremap_resource(dev, mem);
-	if (IS_ERR(config_regs)) {
-		ret = PTR_ERR(config_regs);
+	mmsys_priv->config_regs = devm_ioremap_resource(dev, mem);
+	if (IS_ERR(mmsys_priv->config_regs)) {
+		ret = PTR_ERR(mmsys_priv->config_regs);
 		dev_err(dev, "Failed to ioremap mmsys-config resource: %d\n",
 			ret);
 		return ret;
 	}
-	private->config_regs = config_regs;
 
-	platform_set_drvdata(pdev, private);
+	mmsys_priv->data = of_device_get_match_data(&pdev->dev);
+	platform_set_drvdata(pdev, mmsys_priv);
 
-	data = of_device_get_match_data(&pdev->dev);
-
-	clks = platform_device_register_data(&pdev->dev, data->clk_driver,
+	clks = platform_device_register_data(&pdev->dev,
+					     mmsys_priv->data->clk_driver,
 					     PLATFORM_DEVID_AUTO, NULL, 0);
 	if (IS_ERR(clks))
 		return PTR_ERR(clks);
 
 	mm = platform_device_register_data(&pdev->dev,
-					   data->mmsys_driver,
+					   mmsys_priv->data->mmsys_driver,
 					   PLATFORM_DEVID_AUTO,
 					   NULL,
 					   0);
@@ -159,10 +160,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 
 	drm = platform_device_register_data(&pdev->dev, "mediatek-drm",
 					    PLATFORM_DEVID_AUTO, NULL, 0);
-	if (IS_ERR(drm)) {
-		platform_device_unregister(clks);
+	if (IS_ERR(drm))
 		return PTR_ERR(drm);
-	}
 
 	return 0;
 }
@@ -191,6 +190,10 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 	{
 		.compatible = "mediatek,mt8183-mmsys",
 		.data = &mt8183_mmsys_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8192-mmsys",
+		.data = &mt8192_mmsys_driver_data,
 	},
 	{ }
 };
