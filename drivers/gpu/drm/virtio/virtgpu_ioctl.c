@@ -672,19 +672,18 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
 	if (ret)
 		goto err_fence_put;
 
+	ret = virtio_gpu_object_reserve(obj, false);
+	if (ret)
+		goto err_delete;
+
 	if (!has_guest && mappable) {
 		virtio_gpu_cmd_map(vgdev, obj, obj->tbo.offset, fence);
 		obj->mapped = 1;
 	}
 
-
-	/*
-	 * No need to call virtio_gpu_object_reserve since the buffer is not
-	 * being used for ttm validation and no other processes can access
-	 * the reservation object at this point.
-	 */
 	dma_resv_add_excl_fence(obj->tbo.base.resv, &fence->f);
 
+	virtio_gpu_object_unreserve(obj);
 	dma_fence_put(&fence->f);
 	drm_gem_object_put_unlocked(&obj->gem_base);
 
@@ -692,6 +691,8 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
 	rc_blob->bo_handle = handle;
 	return 0;
 
+err_delete:
+	drm_gem_handle_delete(file, handle);
 err_fence_put:
 	dma_fence_put(&fence->f);
 err_free_ents:
