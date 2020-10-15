@@ -13,6 +13,28 @@
 #include "mtk_drm_ddp.h"
 #include "mtk_drm_ddp_comp.h"
 
+#define DISP_REG_CONFIG_DISP_OVL0_MOUT_EN	0x040
+#define DISP_REG_CONFIG_DISP_OVL1_MOUT_EN	0x044
+#define DISP_REG_CONFIG_DISP_OD_MOUT_EN		0x048
+#define DISP_REG_CONFIG_DISP_GAMMA_MOUT_EN	0x04c
+#define DISP_REG_CONFIG_DISP_UFOE_MOUT_EN	0x050
+#define DISP_REG_CONFIG_DISP_COLOR0_SEL_IN	0x084
+#define DISP_REG_CONFIG_DISP_COLOR1_SEL_IN	0x088
+#define DISP_REG_CONFIG_DSIE_SEL_IN		0x0a4
+#define DISP_REG_CONFIG_DSIO_SEL_IN		0x0a8
+#define DISP_REG_CONFIG_DPI_SEL_IN		0x0ac
+#define DISP_REG_CONFIG_DISP_RDMA2_SOUT		0x0b8
+#define DISP_REG_CONFIG_DISP_RDMA0_SOUT_EN	0x0c4
+#define DISP_REG_CONFIG_DISP_RDMA1_SOUT_EN	0x0c8
+#define DISP_REG_CONFIG_MMSYS_CG_CON0		0x100
+
+#define DISP_REG_CONFIG_DISP_OVL_MOUT_EN	0x030
+#define DISP_REG_CONFIG_OUT_SEL			0x04c
+#define DISP_REG_CONFIG_DSI_SEL			0x050
+#define DISP_REG_CONFIG_DPI_SEL			0x064
+
+
+
 #define MT2701_DISP_MUTEX0_MOD0			0x2c
 #define MT2701_DISP_MUTEX0_SOF0			0x30
 #define MT8183_DISP_MUTEX0_MOD0			0x30
@@ -103,7 +125,6 @@
 #define MT8183_MUTEX_SOF_DPI0			2
 #define MT8183_MUTEX_EOF_DSI0			(MUTEX_SOF_DSI0 << 6)
 #define MT8183_MUTEX_EOF_DPI0			(MT8183_MUTEX_SOF_DPI0 << 6)
-
 
 struct mtk_disp_mutex {
 	int id;
@@ -292,7 +313,7 @@ int mtk_disp_mutex_prepare(struct mtk_disp_mutex *mutex)
 					   mutex[mutex->id]);
 	int ret;
 	int i;
-
+	
 	for (i = 0; i < ARRAY_SIZE(ddp->clk); i++) {
 		if (IS_ERR(ddp->clk[i]))
 			continue;
@@ -310,6 +331,7 @@ err:
 	while (--i >= 0)
 		clk_disable_unprepare(ddp->clk[i]);
 	return ret;
+	
 }
 
 void mtk_disp_mutex_unprepare(struct mtk_disp_mutex *mutex)
@@ -318,6 +340,7 @@ void mtk_disp_mutex_unprepare(struct mtk_disp_mutex *mutex)
 					   mutex[mutex->id]);
 	int i;
 
+	
 	 for (i = 0; i < ARRAY_SIZE(ddp->clk); i++) {
 		if (IS_ERR(ddp->clk[i]))
 			continue;
@@ -487,6 +510,7 @@ static int mtk_ddp_probe(struct platform_device *pdev)
 				return ret;
 			}
 		}
+		
 	}
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
