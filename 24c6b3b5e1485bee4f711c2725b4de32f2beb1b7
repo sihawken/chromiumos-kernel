@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdabca81_4d590ec3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2020-10-15T03:04:04Z",
+      "side": 1,
+      "message": "Bug is incorrect, should be 147411004?",
+      "revId": "24c6b3b5e1485bee4f711c2725b4de32f2beb1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
