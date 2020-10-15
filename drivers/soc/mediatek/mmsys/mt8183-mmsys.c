@@ -115,7 +115,6 @@ static void mtk_mmsys_ddp_sout_sel(void __iomem *config_regs,
 				   enum mtk_ddp_comp_id next)
 {
 	u32 i;
-	u32 val = 0;
 	u32 addr = 0;
 	struct mmsys_path_sel *path;
 

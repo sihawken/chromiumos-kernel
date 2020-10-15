@@ -13,9 +13,12 @@
 #define DISP_OVL0_GO_BG					BIT(1)
 #define DISP_OVL0_2L_GO_BLEND				BIT(2)
 #define DISP_OVL0_2L_GO_BG				BIT(3)
+#define MT8183_DISP_OVL1_2L_MOUT_EN		0xf08
+#define OVL1_2L_MOUT_EN_RDMA1				BIT(4)
 #define MT8192_DISP_OVL0_2L_MOUT_EN		0xf18
 #define MT8192_DISP_OVL0_MOUT_EN		0xf1c
 #define OVL0_MOUT_EN_DISP_RDMA0				BIT(0)
+#define OVL0_MOUT_EN_OVL0_2L				BIT(4)
 #define MT8192_DISP_RDMA0_SEL_IN		0xf2c
 #define MT8192_RDMA0_SEL_IN_OVL0_2L			0x3
 #define MT8192_DISP_RDMA0_SOUT_SEL		0xf30
@@ -40,8 +43,16 @@ struct mmsys_path_sel {
 
 static struct mmsys_path_sel mmsys_mout_en[] = {
 	{
+		DDP_COMPONENT_OVL0, DDP_COMPONENT_OVL_2L0,
+		MT8192_DISP_OVL0_MOUT_EN, OVL0_MOUT_EN_OVL0_2L,
+	},
+	{
 		DDP_COMPONENT_OVL_2L0, DDP_COMPONENT_RDMA0,
-		MT8192_DISP_OVL0_MOUT_EN, OVL0_MOUT_EN_DISP_RDMA0,
+		MT8192_DISP_OVL0_2L_MOUT_EN, OVL0_MOUT_EN_DISP_RDMA0,
+	},
+	{
+		DDP_COMPONENT_OVL_2L1, DDP_COMPONENT_RDMA1,
+		MT8183_DISP_OVL1_2L_MOUT_EN, OVL1_2L_MOUT_EN_RDMA1,
 	},
 	{
 		DDP_COMPONENT_OVL_2L2, DDP_COMPONENT_RDMA4,
@@ -120,7 +131,6 @@ static void mtk_mmsys_ddp_sout_sel(void __iomem *config_regs,
 				   enum mtk_ddp_comp_id next)
 {
 	u32 i;
-	u32 val = 0;
 	u32 addr = 0;
 	struct mmsys_path_sel *path;
 
