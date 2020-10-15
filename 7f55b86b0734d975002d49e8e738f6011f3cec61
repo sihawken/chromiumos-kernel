@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab0b0e9_1daa2171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-15T10:11:31Z",
+      "side": 1,
+      "message": "Please review, thanks 😊\n\nI will update this to support rssi values, but the change should be minor. The plan is to put the CL for rssi changes before this CL. ",
+      "revId": "7f55b86b0734d975002d49e8e738f6011f3cec61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
