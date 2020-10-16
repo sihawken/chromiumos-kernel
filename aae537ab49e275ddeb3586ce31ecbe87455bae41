@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa76409c_704c1a33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-16T21:47:48Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a little nutzo at this point.  So many variants...",
+      "parentUuid": "74c12590_7dc35f1a",
+      "revId": "aae537ab49e275ddeb3586ce31ecbe87455bae41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381d5867_1b559f92",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-16T21:43:42Z",
       "side": 1,
       "message": "super-nit: space?",
+      "revId": "aae537ab49e275ddeb3586ce31ecbe87455bae41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c6b97a_8a71318d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r1-lte.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-16T21:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381d5867_1b559f92",
       "revId": "aae537ab49e275ddeb3586ce31ecbe87455bae41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
