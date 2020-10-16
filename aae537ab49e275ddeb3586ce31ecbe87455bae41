@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c12590_7dc35f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-10-16T21:43:42Z",
+      "side": 1,
+      "message": "I\u0027m not trying to follow the inheritance structure here, nor the wild combination of board / module combinations, but I think your plan on $BUG sounds right, and this looks at least approximately correct to me.",
+      "revId": "aae537ab49e275ddeb3586ce31ecbe87455bae41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381d5867_1b559f92",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r1-lte.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-10-16T21:43:42Z",
+      "side": 1,
+      "message": "super-nit: space?",
+      "revId": "aae537ab49e275ddeb3586ce31ecbe87455bae41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
