@@ -22,6 +22,30 @@
       },
       "revId": "9579f940a355045818d323bec45b47d3db84a04d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa07d062_cc301a9f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-p2a.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-16T22:34:17Z",
+      "side": 1,
+      "message": "\u003e Why not call this file sc7180-qsip-p2a? I don\u0027t see how it is \"trogdor\" specific.\n\nSure.  I can change it, though I think we might just take Brian\u0027s suggestion in the previous patch which would allow us to totally drop this one...",
+      "parentUuid": "13a5166b_3c2091aa",
+      "range": {
+        "startLine": 3,
+        "startChar": 51,
+        "endLine": 3,
+        "endChar": 60
+      },
+      "revId": "9579f940a355045818d323bec45b47d3db84a04d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
