@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530a9f45_1b8f767d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-10-16T16:58:18Z",
+      "side": 1,
+      "message": "I thought there is a compile time define to enable this ?",
+      "revId": "57012fe2b58780a5d78c8ad9238a2b1fb71b2b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
