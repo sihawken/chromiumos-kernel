@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2a8d61_86b8747d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-16T23:00:38Z",
+      "side": 1,
+      "message": "I\u0027m going to suggest that we add a patch and then don\u0027t need to do the variant and just rely on the chip id to differentiate.",
+      "revId": "9579f940a355045818d323bec45b47d3db84a04d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a5166b_3c2091aa",
