@@ -114,36 +114,24 @@ static int cros_typec_get_switch_handles(struct cros_typec_port *port,
 					 struct device *dev)
 {
 	port->mux = fwnode_typec_mux_get(fwnode, NULL);
-	printk(KERN_INFO "port->mux = %px", port->mux);
 	if (IS_ERR(port->mux)) {
 		dev_dbg(dev, "Mux handle not found.\n");
-		goto mux_err;
+		/* goto mux_err; */
 	}
 
 	port->ori_sw = fwnode_typec_switch_get(fwnode);
-	printk(KERN_INFO "port->ori_sw = %px", port->ori_sw);
 	if (IS_ERR(port->ori_sw)) {
 		dev_dbg(dev, "Orientation switch handle not found.\n");
-		goto ori_sw_err;
+		/* goto ori_sw_err; */
 	}
 
 	port->role_sw = fwnode_usb_role_switch_get(fwnode);
-	printk(KERN_INFO "port->role_sw = %px", port->role_sw);
 	if (IS_ERR(port->role_sw)) {
 		dev_dbg(dev, "USB role switch handle not found.\n");
-		goto role_sw_err;
+		/* goto role_sw_err; */
 	}
 
 	return 0;
-
-role_sw_err:
-	usb_role_switch_put(port->role_sw);
-ori_sw_err:
-	typec_switch_put(port->ori_sw);
-mux_err:
-	typec_mux_put(port->mux);
-
-	return -ENODEV;
 }
 
 static int cros_typec_add_partner(struct cros_typec_data *typec, int port_num,
@@ -287,10 +275,10 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 			goto unregister_ports;
 		}
 
-		ret = cros_typec_get_switch_handles(cros_port, fwnode, dev);
-		if (ret)
-			dev_dbg(dev, "No switch control for port %d\n",
-				port_num);
+		cros_typec_get_switch_handles(cros_port, fwnode, dev);
+		/* if (ret) */
+		/*         dev_dbg(dev, "No switch control for port %d\n", */
+		/*                 port_num); */
 
 		cros_typec_register_port_altmodes(typec, port_num);
 	}

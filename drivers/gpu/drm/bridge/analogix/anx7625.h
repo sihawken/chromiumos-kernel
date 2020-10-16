@@ -377,7 +377,6 @@ struct anx7625_platform_data {
 	int is_dpi;
 	u32 low_power_mode;
 	struct device_node *mipi_host_node;
-	int handle_usb;
 };
 
 struct anx7625_i2c_client {
@@ -412,8 +411,6 @@ struct anx7625_data {
 	u8 bridge_attached;
 	struct mipi_dsi_device *dsi;
 	struct typec_switch *typec_sw;
-	struct typec_mux *typec_mux;
-	struct usb_role_switch *usb_sw;
 };
 
 #endif  /* __ANX7625_H__ */

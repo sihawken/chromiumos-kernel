@@ -1457,12 +1457,6 @@ static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
-static int anx7625_usb_mux_set(struct typec_mux *mux,
-			       struct typec_mux_state *state)
-{
-	return 0;
-}
-
 static int anx7625_usb_set_orientation(struct typec_switch *sw,
 				       enum typec_orientation orientation)
 {
@@ -1483,22 +1477,10 @@ static int anx7625_usb_set_orientation(struct typec_switch *sw,
 	return 0;
 }
 
-static int anx7625_usb_set_role(struct usb_role_switch *sw, enum usb_role role)
-{
-	return 0;
-}
-
 static int anx7625_register_usb(struct device *device, struct anx7625_data *data)
 {
-	struct usb_role_switch_desc desc = { };
 	struct typec_switch_desc sw_desc = { };
-	struct typec_mux_desc mux_desc = { };
-	int ret;
 	struct fwnode_handle *fwnode = of_fwnode_handle(device->of_node);
-
-	printk(KERN_INFO "of_node = %px, fwnode = %px", device->of_node, fwnode);
-	if (fwnode == NULL)
-		return 0;
 
 	sw_desc.fwnode = fwnode;
 	sw_desc.drvdata = data;
@@ -1509,37 +1491,7 @@ static int anx7625_register_usb(struct device *device, struct anx7625_data *data
 	if (IS_ERR(data->typec_sw))
 		return PTR_ERR(data->typec_sw);
 
-	mux_desc.fwnode = fwnode;
-	mux_desc.drvdata = data;
-	mux_desc.name = fwnode_get_name(fwnode);
-	mux_desc.set = anx7625_usb_mux_set;
-
-	data->typec_mux = typec_mux_register(device, &mux_desc);
-	if (IS_ERR(data->typec_mux)) {
-		ret = PTR_ERR(data->typec_mux);
-		goto err_unregister_switch;
-	}
-
-	desc.fwnode = fwnode;
-	desc.driver_data = data;
-	desc.name = fwnode_get_name(fwnode);
-	desc.set = anx7625_usb_set_role;
-
-	data->usb_sw = usb_role_switch_register(device, &desc);
-	if (IS_ERR(data->usb_sw)) {
-		ret = PTR_ERR(data->usb_sw);
-		goto err_unregister_mux;
-	}
-
 	return 0;
-
-err_unregister_mux:
-	typec_mux_unregister(data->typec_mux);
-
-err_unregister_switch:
-	typec_switch_unregister(data->typec_sw);
-
-	return ret;
 }
 
 static int anx7625_parse_dt(struct device *dev,
@@ -1564,11 +1516,6 @@ static int anx7625_parse_dt(struct device *dev,
 	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "found MIPI host node.\n");
-
-	ret = of_property_read_u32(dev->of_node, "anx,handle-usb",
-				   &pdata->handle_usb);
-	if (ret)
-		pdata->handle_usb = 0;
 
 	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
 	if (ret < 0) {
@@ -2132,8 +2079,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	if (platform->pdata.intp_irq)
 		queue_work(platform->workqueue, &platform->work);
 
-	if (platform->pdata.handle_usb)
-		anx7625_register_usb(dev, platform);
+	anx7625_register_usb(dev, platform);
 
 	platform->bridge.funcs = &anx7625_bridge_funcs;
 	platform->bridge.of_node = client->dev.of_node;
@@ -2165,6 +2111,8 @@ static int anx7625_i2c_remove(struct i2c_client *client)
 	struct anx7625_data *platform = i2c_get_clientdata(client);
 
 	drm_bridge_remove(&platform->bridge);
+
+	typec_switch_unregister(platform->typec_sw);
 
 	if (platform->pdata.intp_irq)
 		destroy_workqueue(platform->workqueue);

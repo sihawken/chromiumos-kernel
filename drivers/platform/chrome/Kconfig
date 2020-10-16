@@ -273,6 +273,11 @@ config CROS_USBPD_NOTIFY
 	  To compile this driver as a module, choose M here: the
 	  module will be called cros_usbpd_notify.
 
+config ASURADA_TYPEC_SWITCH
+	tristate "TODO(pihsun): Hack anx7625 switch"
+	depends on TYPEC
+	default n
+
 source "drivers/platform/chrome/wilco_ec/Kconfig"
 
 endif # CHROMEOS_PLATFORMS
