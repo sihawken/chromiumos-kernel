@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1de624c_fd47f7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-18T13:45:48Z",
+      "side": 1,
+      "message": "Haven\u0027t tested this myself, but figured I\u0027d start it winding its way through the CQ.",
+      "revId": "2ef871b81e5de66d756775c0e84bd05b3b26ba0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
