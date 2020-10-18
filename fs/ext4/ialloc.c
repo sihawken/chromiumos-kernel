@@ -1147,7 +1147,7 @@ got:
 	 * prevent its deduplication.
 	 */
 	if (encrypt) {
-		err = fscrypt_inherit_context(dir, inode, handle, true);
+		err = fscrypt_inherit_context(dir, inode, handle, NULL);
 		if (err)
 			goto fail_free_drop;
 	}
