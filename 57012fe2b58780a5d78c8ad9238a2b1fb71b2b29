@@ -51,6 +51,41 @@
       "message": "More context about this change: we should be able to enable these logs through flipping a mesh debug flag, however, these logs would be directed to var/log/debug-log due to its high debug level, making it harder to read. Instead, we move these logs directly to LOG_INFO level, which is not controlled by mesh debug flag anymore. ",
       "revId": "57012fe2b58780a5d78c8ad9238a2b1fb71b2b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5fe34a_5bbcac44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-10-19T03:50:44Z",
+      "side": 1,
+      "message": "yes thats the one.",
+      "parentUuid": "05498382_dda8b497",
+      "revId": "57012fe2b58780a5d78c8ad9238a2b1fb71b2b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e0d4d4_a684348a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-10-19T03:50:44Z",
+      "side": 1,
+      "message": "ok.sg.",
+      "revId": "57012fe2b58780a5d78c8ad9238a2b1fb71b2b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
