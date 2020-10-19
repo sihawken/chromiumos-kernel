@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba77f65a_b56e25ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-10-19T23:05:35Z",
+      "side": 1,
+      "message": "what Doug said",
+      "revId": "d5491fb949eba590b8e74cdb5fafc6bd4bfc88ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43dd65d9_565618cb",
@@ -102,6 +119,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "2a5749a9_81429ac8",
+      "range": {
+        "startLine": 1507,
+        "startChar": 39,
+        "endLine": 1507,
+        "endChar": 70
+      },
+      "revId": "d5491fb949eba590b8e74cdb5fafc6bd4bfc88ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfd1f3d_efb58795",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-10-19T23:05:35Z",
+      "side": 1,
+      "message": "Hopefully resolving Doug\u0027s comments will mean you fix this too, but the line breaks aren\u0027t leaving the correct spacing in the string either. You\u0027re producing strings like \"...variantwith...\" instead of \"...variant with...\".",
+      "parentUuid": "e087e63b_cb7f2382",
       "range": {
         "startLine": 1507,
         "startChar": 39,
