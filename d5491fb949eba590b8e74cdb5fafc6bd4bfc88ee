@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a07eb98_708dac9f",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-19T16:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43dd65d9_565618cb",
+      "range": {
+        "startLine": 1506,
+        "startChar": 44,
+        "endLine": 1506,
+        "endChar": 45
+      },
+      "revId": "d5491fb949eba590b8e74cdb5fafc6bd4bfc88ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a5749a9_81429ac8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e087e63b_cb7f2382",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-19T16:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a5749a9_81429ac8",
+      "range": {
+        "startLine": 1507,
+        "startChar": 39,
+        "endLine": 1507,
+        "endChar": 70
+      },
+      "revId": "d5491fb949eba590b8e74cdb5fafc6bd4bfc88ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2867bbcc_c97a4b06",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-10-19T14:41:49Z",
       "side": 1,
       "message": "nit: space before this",
+      "range": {
+        "startLine": 1515,
+        "startChar": 44,
+        "endLine": 1515,
+        "endChar": 45
+      },
+      "revId": "d5491fb949eba590b8e74cdb5fafc6bd4bfc88ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc21bcf_816c551d",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-19T16:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2867bbcc_c97a4b06",
       "range": {
         "startLine": 1515,
         "startChar": 44,
