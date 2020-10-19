@@ -54,12 +54,19 @@ int virtio_video_queue_setup(struct vb2_queue *vq, unsigned int *num_buffers,
 static int virtio_video_get_dma_buf_id(struct virtio_video_device *vvd,
 			  struct vb2_buffer *vb, uuid_t *uuid)
 {
+	struct dma_buf *dma_buf;
+	int ret;
+
 	/**
 	 * For multiplanar formats, we assume all planes are on one DMA buffer.
 	 */
-	struct dma_buf *dma_buf = dma_buf_get(vb->planes[0].m.fd);
+	dma_buf = vb->planes[0].dbuf ? : dma_buf_get(vb->planes[0].m.fd);
+	ret = virtio_dma_buf_get_uuid(dma_buf, uuid);
 
-	return virtio_dma_buf_get_uuid(dma_buf, uuid);
+	if (vb->planes[0].dbuf == NULL)
+		dma_buf_put(dma_buf);
+
+	return ret;
 }
 
 static int virtio_video_send_resource_create_object(struct vb2_buffer *vb,
