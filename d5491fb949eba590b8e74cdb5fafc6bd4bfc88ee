@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d35b2d1_22c7150f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-20T15:37:02Z",
+      "side": 1,
+      "message": "I see this is now posted:\n\nhttps://lore.kernel.org/r/20201020000506.1.Ifbc28707942179f1cefc7491e995814564495270@changeid\n\nI put my review there.  I had a tiny nit but not sure it\u0027s worth spinning for it.  In any case, we should pick that FROMLIST, land it, and then file a bug with http://go/trogdor:needsupstream to track landing it upstream.  We don\u0027t really have time to wait for it to land upstream before picking it back.",
+      "revId": "d5491fb949eba590b8e74cdb5fafc6bd4bfc88ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43dd65d9_565618cb",
