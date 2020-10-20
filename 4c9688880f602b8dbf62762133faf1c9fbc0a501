@@ -16,6 +16,23 @@
       "message": "The same comments on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2485041 apply to this CL as well.",
       "revId": "4c9688880f602b8dbf62762133faf1c9fbc0a501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7432d093_9799dba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2020-10-20T16:02:57Z",
+      "side": 1,
+      "message": "Sorry for the delay. As tomasz/allen said, we don\u0027t use this file to construct the hypervisor config for now. We can still land it to keep the file in sync with the other kernel repos, so go for it I guess. Also for where this is landing it would be nice to put something along the lines of \"This enforces restrictions on unprivileged users reading the kernel syslog via dmesg\" in the commit message so people can quickly understand what\u0027s going on from the commit.",
+      "revId": "4c9688880f602b8dbf62762133faf1c9fbc0a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
