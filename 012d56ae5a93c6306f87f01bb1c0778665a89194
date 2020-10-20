@@ -69,6 +69,24 @@
       "parentUuid": "7954135f_8e8a77ad",
       "revId": "012d56ae5a93c6306f87f01bb1c0778665a89194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "871cb4b8_3ba0003a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-20T20:18:12Z",
+      "side": 1,
+      "message": "Can you throw a link to the upstream tracking bug in here?",
+      "parentUuid": "6b8a74e5_2f854467",
+      "revId": "012d56ae5a93c6306f87f01bb1c0778665a89194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
