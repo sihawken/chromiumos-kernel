@@ -16,6 +16,24 @@
       "message": "Please provide a link to the bug you created with http://go/trogdor:needsupstream to track this, then +2.",
       "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ceb028_d49886c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-20T17:18:50Z",
+      "side": 1,
+      "message": "\u003e Please provide a link to the bug you created with http://go/trogdor:needsupstream to track this, then +2.\n\n(and to be clear, just putting a link here in the comments is fine--no need to modify the patch description).",
+      "parentUuid": "b0c6d613_aa63beb7",
+      "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
