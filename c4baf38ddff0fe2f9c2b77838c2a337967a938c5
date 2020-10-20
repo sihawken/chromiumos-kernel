@@ -34,6 +34,24 @@
       "parentUuid": "b0c6d613_aa63beb7",
       "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e06269_4a5e09a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-20T18:19:32Z",
+      "side": 1,
+      "message": "New information for me, good that we have a process for this. Here is the link of the ticket to upstream this change, https://b.corp.google.com/issues/171317466",
+      "parentUuid": "e3ceb028_d49886c9",
+      "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
