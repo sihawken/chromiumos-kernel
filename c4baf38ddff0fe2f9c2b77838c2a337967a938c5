@@ -52,6 +52,23 @@
       "parentUuid": "e3ceb028_d49886c9",
       "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c558720_f40c73ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-10-20T23:58:45Z",
+      "side": 1,
+      "message": "it\u0027d still be good if (perhaps asynchronously with this) somebody double-checks a non-QMI system to make sure things look fine there. grunt-kernelnext will be 5.4 + QCA6714A, which uses the \"bmi-*-id\" path.",
+      "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
