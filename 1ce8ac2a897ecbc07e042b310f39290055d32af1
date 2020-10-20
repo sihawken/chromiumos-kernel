@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcf8efd_318a748f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-20T22:24:33Z",
+      "side": 1,
+      "message": "Ugh asserted means pen inserted which is incorrect",
+      "range": {
+        "startLine": 213,
+        "startChar": 26,
+        "endLine": 213,
+        "endChar": 41
+      },
+      "revId": "1ce8ac2a897ecbc07e042b310f39290055d32af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
