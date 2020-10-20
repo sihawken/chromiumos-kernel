@@ -50,6 +50,23 @@
       "message": "Problem is vendor specific data block reads TMDS 300MHz and Vendor-specific data block (HDMI Forum reads 600MHz. Full edid decode pasted in previous comment\n\n  Vendor-specific data block, OUI 000c03 (HDMI)\n  \n    Maximum TMDS clock: 300MHz\n    Extended HDMI video details:\n      HDMI VIC 1 3840x2160@30Hz 16:9 HorFreq: 67500 Hz Clock: 297.000 MHz\n      HDMI VIC 2 3840x2160@25Hz 16:9 HorFreq: 56250 Hz Clock: 297.000 MHz\n      HDMI VIC 3 3840x2160@24Hz 16:9 HorFreq: 54000 Hz Clock: 297.000 MHz\n \n Vendor-specific data block, OUI c45dd8 (HDMI Forum)\n    Version: 1\n    Maximum TMDS Character Rate: 600MHz\n ",
       "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d91087_2df54a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-10-20T16:55:50Z",
+      "side": 1,
+      "message": "@Vidya, shouldn\u0027t we just revert the original change? drm_parse_hdmi_forum_vsdb should already be called from drm_parse_cea_ext()",
+      "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
