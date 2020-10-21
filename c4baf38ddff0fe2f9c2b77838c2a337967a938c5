@@ -87,6 +87,23 @@
       "parentUuid": "5c558720_f40c73ac",
       "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61c230b_c37d3530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-21T01:13:51Z",
+      "side": 1,
+      "message": "Zork is not atheros based device, it should not be effected here.",
+      "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
