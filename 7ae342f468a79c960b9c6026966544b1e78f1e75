@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3992c11d_32e0d931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-21T15:25:36Z",
+      "side": 1,
+      "message": "re m86/m87 branches - I\u0027ve raised a merge request on the bug and tagged with m86/m87. We also need a factory branch, m86, m87 cherry pick to be raised alongside this. \n\nFor more information, see C\u0026F:\nhttps://docs.google.com/document/d/1s8ki2tmazpYPEY83BUrIz6MUmROk640E82I2Xq1W8yU/edit#heading\u003dh.beb315heqe2f\n\nand branch doc:\nhttps://docs.google.com/spreadsheets/d/1bJZD0j35l0totXvKD8BwR6VBM6EmdoK4eOU87DemYcw/edit#gid\u003d0\n",
+      "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
