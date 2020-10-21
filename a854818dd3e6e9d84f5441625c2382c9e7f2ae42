@@ -16,6 +16,23 @@
       "message": "We would need these patches in R86, can anyone pls help in getting them merged on priority.\nThanks.",
       "revId": "a854818dd3e6e9d84f5441625c2382c9e7f2ae42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113387bb_68310fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2020-10-21T03:15:28Z",
+      "side": 1,
+      "message": "Please note in the commit message what changes were made for the backport.",
+      "revId": "a854818dd3e6e9d84f5441625c2382c9e7f2ae42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
