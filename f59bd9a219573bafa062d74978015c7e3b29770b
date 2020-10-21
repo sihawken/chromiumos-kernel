@@ -67,6 +67,24 @@
       "message": "@Vidya, shouldn\u0027t we just revert the original change? drm_parse_hdmi_forum_vsdb should already be called from drm_parse_cea_ext()",
       "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e13092c_36e8a2f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2020-10-21T04:50:12Z",
+      "side": 1,
+      "message": "Hello, we could do that. The patch was also doing some luminance and HDR stuff (https://osdn.net/projects/android-x86/scm/git/kernel/commits/1e3594cbb8fa10ceb4e578da620c3fadb69593a6). \n\nSo, i just thought of keeping the existing code almost like drm tip. We can go ahead with whichever way you suggest.",
+      "parentUuid": "b1d91087_2df54a78",
+      "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
