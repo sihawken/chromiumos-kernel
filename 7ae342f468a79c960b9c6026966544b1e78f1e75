@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ac747d88_7e11462f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-10-21T16:44:05Z",
+      "side": 1,
+      "message": "In short, multiple pipes can be used to retrieve plane data later mixed together by the MPCs. With eDP+DP, there is 1 pipe for each. When DP is unplugged, 2 pipes can be used to retrieve plane data of eDP i.e. pipe split.",
+      "parentUuid": "56f7b129_b2237a5a",
+      "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3992c11d_32e0d931",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-21T15:25:36Z",
       "side": 1,
       "message": "re m86/m87 branches - I\u0027ve raised a merge request on the bug and tagged with m86/m87. We also need a factory branch, m86, m87 cherry pick to be raised alongside this. \n\nFor more information, see C\u0026F:\nhttps://docs.google.com/document/d/1s8ki2tmazpYPEY83BUrIz6MUmROk640E82I2Xq1W8yU/edit#heading\u003dh.beb315heqe2f\n\nand branch doc:\nhttps://docs.google.com/spreadsheets/d/1bJZD0j35l0totXvKD8BwR6VBM6EmdoK4eOU87DemYcw/edit#gid\u003d0\n",
+      "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea69a06_35e60aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-10-21T16:44:05Z",
+      "side": 1,
+      "message": "Cherry-picked to R86, factory and R87 branches",
+      "parentUuid": "3992c11d_32e0d931",
       "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-21T16:00:23Z",
       "side": 1,
       "message": "I\u0027m not quite sure I follow why you\u0027re early returning from this for loop and why the if/else is used. Maybe a comment to clarify intent?",
+      "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52478812_a000d700",
+        "filename": "drivers/gpu/drm/amd/display/dc/core/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-10-21T16:44:05Z",
+      "side": 1,
+      "message": "Follow-up patch fixes this. Basically, we need to wait for PSR to be disabled but not so in case of enabling.",
+      "parentUuid": "0814892c_0fa32e6a",
       "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
