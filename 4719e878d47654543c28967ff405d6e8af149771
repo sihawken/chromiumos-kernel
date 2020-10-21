@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76279c7_22f92623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2020-10-21T01:22:36Z",
+      "side": 1,
+      "message": "pre-upload checks:\n\n[FAILED] chromiumos/third_party/kernel: _check_change_has_bug_field                                                                                                                                                \n    Changelist description needs BUG field (after first line):                                                                                                                                                     \n    Examples:                                                                                                                                                                                                      \n    BUG\u003dchromium:9999 (for public tracker)                                                                                                                                                                         \n    BUG\u003db:9999 (for buganizer)                                                                                                                                                                                     \n    BUG\u003dNone                                                                                                                                                                                                       \n    Please review the documentation:                                                                     \n    https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#commit-messages\n                                                                                                                                                                                                                   \n[FAILED] chromiumos/third_party/kernel: _check_change_has_test_field                                     \n    Changelist description needs TEST field (after first line)                                 \n    Please review the documentation:                                                                     \n    https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#commit-messages             \n                                                    \n[FAILED] chromiumos/third_party/kernel: _check_change_has_proper_changeid                                \n    Only \"Signed-off-by:\", \"Cq-Cl-Tag:\", \"Cq-Include-Trybots:\" tag(s) may follow the Change-Id.          \n ",
+      "revId": "4719e878d47654543c28967ff405d6e8af149771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
