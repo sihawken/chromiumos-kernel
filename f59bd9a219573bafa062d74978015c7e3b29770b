@@ -85,6 +85,23 @@
       "parentUuid": "b1d91087_2df54a78",
       "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45730020_2ed692a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2020-10-22T04:50:57Z",
+      "side": 1,
+      "message": "This is the revert patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2467085 for your reference.",
+      "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
