@@ -104,6 +104,24 @@
       "message": "Zork is not atheros based device, it should not be effected here.",
       "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794cec98_eccd7514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-10-22T22:17:18Z",
+      "side": 1,
+      "message": "Verified on non-QMI device Grunt-kernelnext as well https://ci.chromium.org/p/chromeos/builders/testplatform/cros_test_platform/b8865708010738307648",
+      "parentUuid": "94b75f97_271fa15e",
+      "revId": "c4baf38ddff0fe2f9c2b77838c2a337967a938c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
