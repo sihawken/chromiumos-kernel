@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe93cde8_f1f47f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2020-10-22T15:46:18Z",
+      "side": 1,
+      "message": "The failing builders are all 5.4 kernel builders. Here\u0027s the error from the logs:\n\nchromeos-kernel-5_4-5.4.72-r1349: \u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.72-r1349/work/chromeos-kernel-5_4-5.4.72/drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/amdgpu_dm.c:8174:9: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027dc_set_psr_allow_active\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\nchromeos-kernel-5_4-5.4.72-r1349:         return dc_set_psr_allow_active(dm-\u003edc, false);\nchromeos-kernel-5_4-5.4.72-r1349: \u001b[0;1;32m               ^\nchromeos-kernel-5_4-5.4.72-r1349: \u001b[0m\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.72-r1349/work/chromeos-kernel-5_4-5.4.72/drivers/gpu/drm/amd/amdgpu/../display/amdgpu_dm/amdgpu_dm.c:8174:9: \u001b[0m\u001b[0;1;30mnote: \u001b[0mdid you mean \u0027dc_link_set_psr_allow_active\u0027?\u001b[0m\nchromeos-kernel-5_4-5.4.72-r1349: \u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.72-r1349/work/chromeos-kernel-5_4-5.4.72/drivers/gpu/drm/amd/amdgpu/../display/dc/dc_link.h:202:6: \u001b[0m\u001b[0;1;30mnote: \u001b[0m\u0027dc_link_set_psr_allow_active\u0027 declared here\u001b[0m\nchromeos-kernel-5_4-5.4.72-r1349: bool dc_link_set_psr_allow_active(struct dc_link *dc_link, bool enable, bool wait);\nchromeos-kernel-5_4-5.4.72-r1349: \u001b[0;1;32m     ^\nchromeos-kernel-5_4-5.4.72-r1349: \u001b[0m1 error generated.\n\nPratik, please take a look.",
+      "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0814892c_0fa32e6a",
