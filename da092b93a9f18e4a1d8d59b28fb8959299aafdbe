@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "215e7a24_3eee851d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-10-22T21:15:42Z",
+      "side": 1,
+      "message": "from https://buganizer.corp.google.com/issues/146921616#comment77  (spread sheet https://docs.google.com/spreadsheets/d/1crDudu08jK_tXN3jCC_Im21b6jSINjcMzo3V3r8cb9M/edit#gid\u003d0).\nThis SL patch 3) The MPL link broken have reduced from 273 to 38. \nJulan,\n  PTAL and see if we shoulg get this CL in to make gale on par with Mistral/Vento.",
+      "revId": "da092b93a9f18e4a1d8d59b28fb8959299aafdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
