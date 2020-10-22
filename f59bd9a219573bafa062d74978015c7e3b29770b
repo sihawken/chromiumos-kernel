@@ -102,6 +102,24 @@
       "message": "This is the revert patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2467085 for your reference.",
       "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e41859_2db27f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-10-22T14:43:15Z",
+      "side": 1,
+      "message": "Yep, understandable. If we need this additional parsing, we can work with and backport from upstream. I\u0027d rather not carry downstream patches.\n\nI\u0027ve +2\u0027d the revert, thank you for working with us on this!",
+      "parentUuid": "5e13092c_36e8a2f9",
+      "revId": "f59bd9a219573bafa062d74978015c7e3b29770b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
