@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2d438d_99b03e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-10-22T16:28:40Z",
+      "side": 1,
+      "message": "dc_set_psr_allow_active was defined incorrectly under CONFIG_DRM_AMD_DC_DSC_SUPPORT which might not be enabled for other configs. Have re-ordered the declaration.",
+      "parentUuid": "fe93cde8_f1f47f39",
+      "revId": "7ae342f468a79c960b9c6026966544b1e78f1e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0814892c_0fa32e6a",
