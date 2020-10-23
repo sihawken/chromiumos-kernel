@@ -16,6 +16,23 @@
       "message": "pending on M86 merge approval.",
       "revId": "4e52f546eca35d0ec694d16d551dde5aa78e8644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d16b7c_e362e15c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2020-10-23T01:04:02Z",
+      "side": 1,
+      "message": "M86 merge request is approved.",
+      "revId": "4e52f546eca35d0ec694d16d551dde5aa78e8644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
