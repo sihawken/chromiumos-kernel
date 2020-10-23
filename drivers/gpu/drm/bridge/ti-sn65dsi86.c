@@ -274,7 +274,9 @@ static int ti_sn_bridge_connector_get_modes(struct drm_connector *connector)
 
 	if (!edid) {
 		pm_runtime_get_sync(pdata->dev);
+		trace_printk("Reading edid\n");
 		edid = pdata->edid = drm_get_edid(connector, &pdata->aux.ddc);
+		trace_printk("Done %d\n", edid && drm_edid_is_valid(edid));
 		pm_runtime_put(pdata->dev);
 	}
 
