@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "40f4f178_cd84456a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel.dts",
@@ -20,10 +21,10 @@
         "endChar": 19
       },
       "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6e3fcd53_b3efbbd7",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel.dts",
@@ -44,10 +45,10 @@
         "endChar": 19
       },
       "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "bc737cad_52bbf165",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel.dts",
@@ -68,10 +69,10 @@
         "endChar": 19
       },
       "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "381e891e_40fc7569",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi",
@@ -85,10 +86,10 @@
       "side": 1,
       "message": "This can be in fennel only, right?",
       "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "26efe5b5_85a36d75",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi",
@@ -103,8 +104,25 @@
       "message": "Yes, this can be in fennel only. I put the ec-pwm in the jacuzzi.dtsi is for the other variant which also needs to enable the pwm keyboard backlight.",
       "parentUuid": "381e891e_40fc7569",
       "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05764b23_844b7bdf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2020-10-23T09:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26efe5b5_85a36d75",
+      "revId": "4cb008795964584c0b20ad8c6ed67ea7a45df816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
