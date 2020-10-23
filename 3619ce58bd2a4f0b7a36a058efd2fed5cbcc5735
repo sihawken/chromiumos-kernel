@@ -16,6 +16,23 @@
       "message": "Interesting, gcc accepted the first version.\n",
       "revId": "3619ce58bd2a4f0b7a36a058efd2fed5cbcc5735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555b19d7_f8b5785a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-10-23T15:14:27Z",
+      "side": 1,
+      "message": "Carrying CR+2 forward after fix.",
+      "revId": "3619ce58bd2a4f0b7a36a058efd2fed5cbcc5735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
