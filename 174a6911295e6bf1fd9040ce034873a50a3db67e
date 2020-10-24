@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca807eb_1056fb05",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-10-24T19:35:22Z",
+      "side": 1,
+      "message": "Please add some comment on the usage of \"RX_POST_BUF_CHECK\" and \"RX_BUF_COUNT_CHECK\"",
+      "revId": "174a6911295e6bf1fd9040ce034873a50a3db67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
