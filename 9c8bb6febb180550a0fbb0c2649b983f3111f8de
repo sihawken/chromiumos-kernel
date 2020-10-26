@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e85f56_fe7bca41",
+        "filename": "drivers/gpu/drm/bridge/ti-sn65dsi86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-26T16:07:07Z",
+      "side": 1,
+      "message": "This is OK for a write, but not for a read.  In the case of a read, you need to actually get some of the data out, no?  See CL:2495944",
+      "range": {
+        "startLine": 940,
+        "startChar": 2,
+        "endLine": 941,
+        "endChar": 21
+      },
+      "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527fc4ae_832318de",
+        "filename": "drivers/gpu/drm/bridge/ti-sn65dsi86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-26T16:07:07Z",
+      "side": 1,
+      "message": "Are you sure you shouldn\u0027t be reading the SN_AUX_LENGTH_REG and returning that?  It feels like the fact that defer is not an error code but is in the \"reply\" field implies that you could have a defer after a few bytes were transferred?\n\nActually, I wonder if short and defer would _both_ be set in that case?\n\nGiven that we can\u0027t actually test this and don\u0027t have any panels that need it, I\u0027m wondering if this should be put on the back burner or at least put at the end of the series?",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 16
+      },
+      "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
