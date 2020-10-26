@@ -93,6 +93,30 @@
       },
       "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a277f9_45c43778",
+        "filename": "drivers/gpu/drm/bridge/ti-sn65dsi86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-26T23:51:59Z",
+      "side": 1,
+      "message": "I read the datasheet more. The hardware itself will retry the defer and timeout paths 7 times while the SEND bit isn\u0027t cleared and after retrying those 7 times it gives up and sets the timeout or the defer bit in the status register. This is basically what drm_dp_i2c_do_msg() is doing in software, so returning the value from here for a timeout or a defer is wrong. So I believe this means that we don\u0027t have to do much here besides return an error like -ENXIO in the defer or timeout case. For short reads we can update the code to tell the higher layers how much has been read.\n\nIt is sort of sad, but I don\u0027t see any way for the DRM code to have insight here into the fact that the hardware hit a timeout or tried to defer but failed. The hardware has implemented the DP spec here so we can short circuit a bunch of the logic in drm_dp_i2c_do_msg() except for the short read part.",
+      "parentUuid": "45eb7724_9f400808",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 16
+      },
+      "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
