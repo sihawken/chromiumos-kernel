@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "875bd5fa_4b67d298",
+        "filename": "drivers/gpu/drm/bridge/ti-sn65dsi86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-26T21:12:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6e85f56_fe7bca41",
+      "range": {
+        "startLine": 940,
+        "startChar": 2,
+        "endLine": 941,
+        "endChar": 21
+      },
+      "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "527fc4ae_832318de",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-26T16:07:07Z",
       "side": 1,
       "message": "Are you sure you shouldn\u0027t be reading the SN_AUX_LENGTH_REG and returning that?  It feels like the fact that defer is not an error code but is in the \"reply\" field implies that you could have a defer after a few bytes were transferred?\n\nActually, I wonder if short and defer would _both_ be set in that case?\n\nGiven that we can\u0027t actually test this and don\u0027t have any panels that need it, I\u0027m wondering if this should be put on the back burner or at least put at the end of the series?",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 16
+      },
+      "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45eb7724_9f400808",
+        "filename": "drivers/gpu/drm/bridge/ti-sn65dsi86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-26T21:12:45Z",
+      "side": 1,
+      "message": "Hmm good point. The good news is this isn\u0027t any worse than the existing code though where it doesn\u0027t return a length if a NAK happens (but not a DEFER which isn\u0027t covered). I will place this patch at the end of the series regardless.\n\nFrom looking at caller in drm_dp_i2c_do_msg() it seems that drm_dp_i2c_msg_write_status_update() will be called on a short or defer message and then the request will have DP_AUX_I2C_WRITE_STATUS_UPDATE ORed into it. We don\u0027t check at the start of this function for a WRITE_STATUS_UPDATE though so this code is going to fail those subsequent transfers with -EINVAL. I\u0027ll have to extend the code to handle this case. But the NAK case seems clear cut, we should return failure right away instead of retrying or even trying to gather data. This means I\u0027ll move defer to be with short and have it update the amount of data we read but not treat it as an error.",
+      "parentUuid": "527fc4ae_832318de",
       "range": {
         "startLine": 968,
         "startChar": 2,
