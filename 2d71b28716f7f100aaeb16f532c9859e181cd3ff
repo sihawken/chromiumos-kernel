@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78e5e6d_7d905058",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2020-10-26T17:01:48Z",
+      "side": 1,
+      "message": "Hi Achuith,\n\nHere is a CL for kernel logs. Uploading for v4.4 first, so it can be tested on eve device.",
+      "revId": "2d71b28716f7f100aaeb16f532c9859e181cd3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
