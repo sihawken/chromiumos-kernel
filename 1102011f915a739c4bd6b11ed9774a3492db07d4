@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c079ea9_24032c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-10-27T17:31:30Z",
+      "side": 1,
+      "message": "Addressed the Kan\u0027s comment on Patchset-3.",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
