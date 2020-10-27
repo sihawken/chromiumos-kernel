@@ -117,6 +117,30 @@
       },
       "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be2db25_021e317a",
+        "filename": "drivers/gpu/drm/bridge/ti-sn65dsi86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-27T00:21:48Z",
+      "side": 1,
+      "message": "Also, defer is set first and if it fails 7 times with 100us sleeps in between then the hardware tries 400us sleeps and resends another 7 times before setting the timeout bit. This implies the two bits can be set in the hardware after 7 * 100 + 7 * 400 microseconds. I\u0027ve decided that looking at defer is useless then. Either hardware tried to do the defer stuff or it failed and timed out. If we see timeout we should return -ETIMEDOUT so higher layers know that it was a timeout and if we see a NAK we should return that up so higher layers know, same for short so we can adjust the length of the message the next time.",
+      "parentUuid": "63a277f9_45c43778",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 16
+      },
+      "revId": "9c8bb6febb180550a0fbb0c2649b983f3111f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
