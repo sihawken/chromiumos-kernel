@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2360c1c3_17a24997",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T07:45:24Z",
+      "side": 1,
+      "message": "Currently, if msft_add_monitor_pattern returns error, mgmt will proceed to call hci_free_adv_monitor.\nDo you think it\u0027s better to supply a callback function? What does it do?",
+      "parentUuid": "f76449d2_8607712f",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dada6fbc_de7488f9",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 4
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd5b4ace_9d4853a1",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T07:45:24Z",
+      "side": 1,
+      "message": "There are 2 causes a monitor is freed:\n(1) Because userspace request it to be removed.\nI think this is not possible since the request to remove will need to come after the request to add, and I expect the controller to process them in order. However, when the controller is powered off and powered on again, we will need to resend these requests (without the intervention of userspace) and perhaps it could clash with the removal request from userspace. I think I should block removal requests until we finished resending all monitor add requests on controller power on (go/croscl/2498701)\n(2) Because the kernel is shut down (not just powered off)\nI don\u0027t know about this, but I think if that happens this callback shouldn\u0027t be triggerred.",
+      "parentUuid": "dada6fbc_de7488f9",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40e48d9f_e2182503",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -65,6 +101,24 @@
       "writtenOn": "2020-10-27T06:03:54Z",
       "side": 1,
       "message": "nit: add a blank line in between",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a38021_676f158b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T07:45:24Z",
+      "side": 1,
+      "message": "Ack, will also fix the line between msft_cp_read_supported_features and msft_rp_read_supported_features",
+      "parentUuid": "40e48d9f_e2182503",
       "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de7ff2c6_ece3d235",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T07:45:24Z",
+      "side": 1,
+      "message": "Yes technically we can, but the problem is, the convention is not to use braces if the body of the loop consists of only one statement.",
+      "parentUuid": "e32c5a82_5617f2aa",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aab26b25_6693390f",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -99,6 +171,30 @@
       "writtenOn": "2020-10-27T06:03:54Z",
       "side": 1,
       "message": "Can we define these numbers in macros?",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 15
+      },
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640630bc_6f855cce",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T07:45:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aab26b25_6693390f",
       "range": {
         "startLine": 306,
         "startChar": 0,
@@ -132,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f9170c_8add6f93",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T07:45:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6a0d88a_41e95836",
+      "range": {
+        "startLine": 20,
+        "startChar": 56,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4855db1d_7bf28e95",
@@ -145,6 +265,30 @@
       "writtenOn": "2020-10-27T06:03:54Z",
       "side": 1,
       "message": "Can you explain why do we need these?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7eb022_a3a5c96b",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T07:45:24Z",
+      "side": 1,
+      "message": "These functions are called from hci_core.c\nIf CONFIG_BT_MSFTEXT is not set in kconfig, the compiler will be upset since it cannot find the definition of these functions.",
+      "parentUuid": "4855db1d_7bf28e95",
       "range": {
         "startLine": 28,
         "startChar": 0,
