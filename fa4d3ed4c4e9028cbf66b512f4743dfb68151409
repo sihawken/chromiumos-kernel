@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb230e4_b705e7c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-27T08:18:40Z",
+      "side": 1,
+      "message": "I didn\u0027t find SVS-related usages in CL:1496710, CL:1317240 or CL:1424957?\n\nIIUC the purpose here is to use the voltage inside the recommended OPP table, does that mean the recommended OPP is different from the one in dts (the \"operating-points-v2-mali\" one), in voltage? (I don\u0027t know about how SVS works)\n\nIt might be clearer to note in comment (or commit message) about the difference when CONFIG_MTK_SVS is on, \ne.g. MTK SVS tunes the voltages of the original OPP, and we want the new voltage table from the OPP returned by devfreq_recommended_opp() and so on - not sure about the detail, just random guess.",
+      "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94cf3812_94584132",
+        "filename": "drivers/gpu/arm/bifrost/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-27T08:18:40Z",
+      "side": 1,
+      "message": "Wondering if we really need a new opp_translate(), maybe\n  opp_translate(kbdev, nominal_freq, \u0026core_mask, freqs, unused_volts);\nis enough?",
+      "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
