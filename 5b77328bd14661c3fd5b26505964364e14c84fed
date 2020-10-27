@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5571df1d_af636d50",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-10-27T09:02:03Z",
+      "side": 1,
+      "message": "I mean, if msft_add_monitor_pattern returns some error, it will also be returned by hci_send_add_adv_monitor into the callee (i.e. mgmt.c:add_adv_patterns_monitor).\nhci_free_adv_monitor() is called there, which will remove the monitor.",
+      "parentUuid": "56c69e48_50b34f0d",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dada6fbc_de7488f9",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 4
