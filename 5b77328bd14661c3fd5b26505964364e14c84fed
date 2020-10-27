@@ -16,6 +16,143 @@
       "message": "This CL series (from rssi support to controller reset) is ready to review. Please do so if you are available, thanks 😄~!\n",
       "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76449d2_8607712f",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T06:03:54Z",
+      "side": 1,
+      "message": "If msft_add_monitor_pattern failed in any case, we probably need to remove the monitor.\nA proper way to do so in my mind is adding a callback function as argument.",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dada6fbc_de7488f9",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T06:03:54Z",
+      "side": 1,
+      "message": "Is it possible the monitor was freed during pending?",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e48d9f_e2182503",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T06:03:54Z",
+      "side": 1,
+      "message": "nit: add a blank line in between",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32c5a82_5617f2aa",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T06:03:54Z",
+      "side": 1,
+      "message": "nit: Is it possible we can enclose this line with {}?\nIt looks weird to me if someone don\u0027t know list_for_each_entry_safe is actually a macro than a function.",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab26b25_6693390f",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T06:03:54Z",
+      "side": 1,
+      "message": "Can we define these numbers in macros?",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 15
+      },
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a0d88a_41e95836",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T06:03:54Z",
+      "side": 1,
+      "message": "nit: s/m/monitor",
+      "range": {
+        "startLine": 20,
+        "startChar": 56,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4855db1d_7bf28e95",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T06:03:54Z",
+      "side": 1,
+      "message": "Can you explain why do we need these?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
