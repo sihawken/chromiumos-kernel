@@ -1554,6 +1554,7 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
 
 	WARN_ON(!host->claimed);
 
+	pr_err("<debug log> enter %s, at %d\n", __func__, __LINE__);
 	/* Set correct bus mode for MMC before attempting init */
 	if (!mmc_host_is_spi(host))
 		mmc_set_bus_mode(host, MMC_BUSMODE_OPENDRAIN);
@@ -1851,7 +1852,10 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
 	 */
 	card->reenable_cmdq = card->ext_csd.cmdq_en;
 
+	pr_err("<debug log> enter %s, at %d, cmdq_en: %d, cqe_enabled: %d\n",
+		__func__, __LINE__, card->ext_csd.cmdq_en, host->cqe_enabled);
 	if (card->ext_csd.cmdq_en && !host->cqe_enabled) {
+		pr_err("<debug log> enter %s, at %d\n", __func__, __LINE__);
 		err = host->cqe_ops->cqe_enable(host, card);
 		if (err) {
 			pr_err("%s: Failed to enable CQE, error %d\n",
@@ -1861,6 +1865,8 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
 			pr_info("%s: Command Queue Engine enabled\n",
 				mmc_hostname(host));
 		}
+	} else {
+		err = host->cqe_ops->cqe_enable(host, card);
 	}
 
 	if (host->caps2 & MMC_CAP2_AVOID_3_3V &&
@@ -2036,6 +2042,7 @@ static int _mmc_suspend(struct mmc_host *host, bool is_suspend)
 		err = mmc_deselect_cards(host);
 
 	if (!err) {
+		pr_err("<debug log> enter %s, at %d\n", __func__, __LINE__);
 		mmc_power_off(host);
 		mmc_card_set_suspended(host->card);
 	}
@@ -2073,6 +2080,7 @@ static int _mmc_resume(struct mmc_host *host)
 	if (!mmc_card_suspended(host->card))
 		goto out;
 
+	pr_err("<debug log> enter %s, at %d\n", __func__, __LINE__);
 	mmc_power_up(host, host->card->ocr);
 	err = mmc_init_card(host, host->card->ocr, host->card);
 	mmc_card_clr_suspended(host->card);

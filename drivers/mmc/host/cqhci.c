@@ -223,10 +223,11 @@ static int cqhci_host_alloc_tdl(struct cqhci_host *cq_host)
 				   cq_host->desc_dma_base);
 		cq_host->desc_base = NULL;
 		cq_host->desc_dma_base = 0;
+		pr_err("<debug log> allocate desc dma base failed!");
 		return -ENOMEM;
 	}
 
-	pr_debug("%s: cqhci: desc-base: 0x%p trans-base: 0x%p\n desc_dma 0x%llx trans_dma: 0x%llx\n",
+	pr_err("%s: cqhci: desc-base: 0x%p trans-base: 0x%p\n desc_dma 0x%llx trans_dma: 0x%llx\n",
 		 mmc_hostname(cq_host->mmc), cq_host->desc_base, cq_host->trans_desc_base,
 		(unsigned long long)cq_host->desc_dma_base,
 		(unsigned long long)cq_host->trans_desc_dma_base);
@@ -260,6 +261,9 @@ static void __cqhci_enable(struct cqhci_host *cq_host)
 
 	cqhci_writel(cq_host, cqcfg, CQHCI_CFG);
 
+	pr_err("<debug log> enter %s, at %d, desc-base: 0x%p trans-base: 0x%p\n desc_dma 0x%llx trans_dma: 0x%llx\n",
+		__func__, __LINE__, cq_host->desc_base, cq_host->trans_desc_base,
+		(unsigned long long)cq_host->desc_dma_base, (unsigned long long)cq_host->trans_desc_dma_base);
 	cqhci_writel(cq_host, lower_32_bits(cq_host->desc_dma_base),
 		     CQHCI_TDLBA);
 	cqhci_writel(cq_host, upper_32_bits(cq_host->desc_dma_base),
@@ -322,12 +326,14 @@ static int cqhci_enable(struct mmc_host *mmc, struct mmc_card *card)
 	struct cqhci_host *cq_host = mmc->cqe_private;
 	int err;
 
+	pr_err("<debug log> enter %s, at %d\n", __func__, __LINE__);
 	if (cq_host->enabled)
 		return 0;
 
 	cq_host->rca = card->rca;
 
 	err = cqhci_host_alloc_tdl(cq_host);
+	pr_err("<debug log> enter %s, at %d, err: %d\n", __func__, __LINE__, err);
 	if (err)
 		return err;
 
@@ -397,6 +403,10 @@ static void cqhci_disable(struct mmc_host *mmc)
 
 	cq_host->trans_desc_base = NULL;
 	cq_host->desc_base = NULL;
+
+	pr_err("<debug log> enter %s, at %d, desc-base: 0x%p trans-base: 0x%p\n desc_dma 0x%llx trans_dma: 0x%llx\n",
+		__func__, __LINE__, cq_host->desc_base, cq_host->trans_desc_base,
+		(unsigned long long)cq_host->desc_dma_base, (unsigned long long)cq_host->trans_desc_dma_base);
 
 	cq_host->enabled = false;
 }
