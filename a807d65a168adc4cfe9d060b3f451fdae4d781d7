@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a54dcd6_955fdd55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-27T20:43:56Z",
+      "side": 1,
+      "message": "When the trybot finishes you could grab an image from the artifacts and test it if you happen to have hardware...",
+      "revId": "a807d65a168adc4cfe9d060b3f451fdae4d781d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
