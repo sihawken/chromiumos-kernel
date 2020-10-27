@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56c69e48_50b34f0d",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T08:53:16Z",
+      "side": 1,
+      "message": "By \"mgmt will proceed to call hci_free_adv_monitor\", do you mean the one in msft_le_monitor_advertisement_cb when status is not success?\nI\u0027m wondering if we also need to free monitor for other cases, for example when it returns EOPNOTSUPP or ENOMEM.",
+      "parentUuid": "2360c1c3_17a24997",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dada6fbc_de7488f9",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 4
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "There are 2 causes a monitor is freed:\n(1) Because userspace request it to be removed.\nI think this is not possible since the request to remove will need to come after the request to add, and I expect the controller to process them in order. However, when the controller is powered off and powered on again, we will need to resend these requests (without the intervention of userspace) and perhaps it could clash with the removal request from userspace. I think I should block removal requests until we finished resending all monitor add requests on controller power on (go/croscl/2498701)\n(2) Because the kernel is shut down (not just powered off)\nI don\u0027t know about this, but I think if that happens this callback shouldn\u0027t be triggerred.",
       "parentUuid": "dada6fbc_de7488f9",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217be86c_0d4cd11a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T08:53:16Z",
+      "side": 1,
+      "message": "Got it. Thanks for the reply.",
+      "parentUuid": "bd5b4ace_9d4853a1",
       "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "Yes technically we can, but the problem is, the convention is not to use braces if the body of the loop consists of only one statement.",
       "parentUuid": "e32c5a82_5617f2aa",
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ba27db_016057b8",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T08:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de7ff2c6_ece3d235",
       "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -289,6 +343,30 @@
       "side": 1,
       "message": "These functions are called from hci_core.c\nIf CONFIG_BT_MSFTEXT is not set in kconfig, the compiler will be upset since it cannot find the definition of these functions.",
       "parentUuid": "4855db1d_7bf28e95",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "5b77328bd14661c3fd5b26505964364e14c84fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029f3ffc_242a1103",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-10-27T08:53:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b7eb022_a3a5c96b",
       "range": {
         "startLine": 28,
         "startChar": 0,
