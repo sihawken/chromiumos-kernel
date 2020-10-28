@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71dba4a6_00dcc245",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-28T00:54:38Z",
+      "side": 1,
+      "message": "nit: use indentation to make this a bit more readable, e.g.\n\nTEST\u003don pompom:\n  cat /sys/class/thermal/thermal_zone25/type\n    \u003d\u003e 5volt-reg-thermal\n  cat /sys/class/thermal/thermal_zone25/temp\n    \u003d\u003e 30294 (changes with temperature)\n  cat /sys/class/thermal/thermal_zone26/type\n    \u003d\u003e charger-thermal\n  cat /sys/class/thermal/thermal_zone26/temp\n    \u003d\u003e 47012 (changes with temperature)\n\nI might suggest changes in the name of the zones, if that\u0027s the case please adjust them. Applicable to the entire series.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "b4397135decc4b8de16f6fd2632820746fc33f37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb3c8f1_7415171e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-28T00:54:38Z",
+      "side": 1,
+      "message": "Looks good to me besides the nit about TEST and possible changes in thermal zone names",
+      "revId": "b4397135decc4b8de16f6fd2632820746fc33f37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
