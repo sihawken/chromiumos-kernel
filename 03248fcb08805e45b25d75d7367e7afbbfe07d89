@@ -22,6 +22,30 @@
       },
       "revId": "03248fcb08805e45b25d75d7367e7afbbfe07d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19833919_0b41cbc7",
+        "filename": "drivers/media/platform/msm/camera/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2020-10-28T15:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c30787_3efe2341",
+      "range": {
+        "startLine": 1360,
+        "startChar": 7,
+        "endLine": 1360,
+        "endChar": 27
+      },
+      "revId": "03248fcb08805e45b25d75d7367e7afbbfe07d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
