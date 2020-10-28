@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0b7347_ddee61f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-10-28T10:30:56Z",
+      "side": 1,
+      "message": "Bingbu, can you please set the \"Verified\" score?",
+      "revId": "bd52ce7e23e5ef406af26f1fc73d90d445e8340f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
