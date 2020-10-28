@@ -1361,6 +1361,22 @@ static void anx7625_remove_edid(struct anx7625_data *ctx)
 	ctx->slimport_edid_p.edid_block_num = -1;
 }
 
+static void anx7625_dp_adjust_swing(struct anx7625_data *ctx)
+{
+	struct device *dev = &ctx->client->dev;
+	int i;
+
+	if (!ctx->pdata.reg_table_size)
+		return;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "adjust DP tx swing\n");
+
+	for (i = 0; i < ctx->pdata.reg_table_size; i++)
+		anx7625_reg_write(ctx, ctx->i2c.tx_p1_client,
+				  ctx->pdata.art[i].offset & 0xFF,
+				  ctx->pdata.art[i].data & 0xFF);
+}
+
 static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 {
 	struct device *dev = &ctx->client->dev;
@@ -1376,6 +1392,7 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, " HPD high\n");
 		anx7625_start_dp_work(ctx);
+		anx7625_dp_adjust_swing(ctx);
 		ctx->hpd_status = 1;
 	}
 }
@@ -1459,7 +1476,39 @@ static int anx7625_parse_dt(struct device *dev,
 {
 	struct device_node *np = dev->of_node;
 	struct drm_panel *panel;
-	int ret;
+	int ret, i;
+	int total_size, num_regs, start_pos;
+
+	if (of_get_property(dev->of_node, "anx,swing-setting", &total_size)) {
+		/* each slot has 2 cells */
+		num_regs = total_size / (sizeof(u32) * 2);
+		if (num_regs > MAX_REG_SIZE)
+			num_regs = MAX_REG_SIZE;
+
+		pdata->reg_table_size = num_regs;
+
+		for (i = 0; i < num_regs; i++) {
+			/* each slot has 2 cells */
+			start_pos = i * 2;
+			ret = of_property_read_u32_index(np,
+					"anx,swing-setting",
+					start_pos,
+					&pdata->art[i].offset);
+			if (ret) {
+				DRM_DEV_ERROR(dev, "get swing-setting\n");
+				return -ENODEV;
+			}
+
+			ret = of_property_read_u32_index(np,
+					"anx,swing-setting",
+					start_pos + 1,
+					&pdata->art[i].data);
+			if (ret) {
+				DRM_DEV_ERROR(dev, "get swing-setting\n");
+				return -ENODEV;
+			}
+		}
+	}
 
 	ret = of_property_read_u32(dev->of_node, "anx,mipi-dpi-in",
 				   &pdata->is_dpi);
