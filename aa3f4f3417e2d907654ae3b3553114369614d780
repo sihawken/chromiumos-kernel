@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e1b014_8e9b54a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-10-28T19:46:54Z",
+      "side": 1,
+      "message": "looks like there is a CL dependency here. Can we reupload the CL breaking the CL chain so that we can check in the change ?\n",
+      "revId": "aa3f4f3417e2d907654ae3b3553114369614d780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
