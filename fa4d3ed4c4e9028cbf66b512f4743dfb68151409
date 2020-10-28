@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345ca69e_4d66050b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-10-28T05:53:39Z",
+      "side": 1,
+      "message": "no problem",
+      "parentUuid": "4cead112_97e23bf7",
+      "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94cf3812_94584132",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Yes, passing a dummy array to handle the values would be enough, the rest of the part only interacts with volts[] anyways.\n\nBTW, does this also apply to 5.4 for Asurada?",
       "parentUuid": "5d5a4dd0_349551cf",
+      "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3659bf51_6668e320",
+        "filename": "drivers/gpu/arm/bifrost/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-10-28T05:53:39Z",
+      "side": 1,
+      "message": "Done.\n\nYes, it should also need to apply to kernel 5.4 for Asurada.\nBut we haven\u0027t integrate with SVS yet on Asurada.",
+      "parentUuid": "c0cdf3ab_772f9cd3",
       "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
