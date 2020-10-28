@@ -141,6 +141,24 @@
       "parentUuid": "c0cdf3ab_772f9cd3",
       "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74ea7c0_2874a156",
+        "filename": "drivers/gpu/arm/bifrost/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-28T06:35:50Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "3659bf51_6668e320",
+      "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
