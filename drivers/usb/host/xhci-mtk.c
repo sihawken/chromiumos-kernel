@@ -260,21 +260,8 @@ static void xhci_mtk_seal_work(struct work_struct *work)
 	xhci_dbg(xhci, "spm unseals xHCI controller %i\n", mtk->seal_status);
 	if (mtk->seal_status == SEAL_SUSPENDED) {
 		mtk->seal_status = SEAL_RESUMING;
-		pm_runtime_put_sync_autosuspend(mtk->dev);
-	} else {
-		/*
-		 * FIXME: Sometimes seal_status will keep it on SEAL_RESUMING staus not to expect
-		 * since pm_runtime_put_sync_autosuspend doesn't invoke runtime_resume of callback.
-		 * and to survey why not to invoke runtime_resume callback named
-		 * xhci_mtk_runtime_resume in time in short feature, Herely provide one solution
-		 * that make sure seal_status to match h/w state machine,and MTK xHCI clocks
-		 * on as soon as unseal event received.
-		 */
-		if (mtk->seal_status == SEAL_RESUMING)
-			xhci_mtk_runtime_resume(mtk->dev);
-		else
-			xhci_warn(xhci,
-				"Ignore seal wakeup source disordered in xHCI controller\n");
+		pm_runtime_get_sync(mtk->dev);
+		pm_runtime_put(mtk->dev);
 	}
 }
 
@@ -717,6 +704,7 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	pm_runtime_set_autosuspend_delay(dev,
 				CONFIG_USB_AUTOSUSPEND_DELAY * 1000);
 	pm_runtime_enable(dev);
+	pm_runtime_get_noresume(dev);
 
 	ret = xhci_mtk_ldos_enable(mtk);
 	if (ret)
@@ -824,8 +812,9 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	if (ret)
 		goto dealloc_usb2_hcd;
 
+	mtk->seal_status = SEAL_RESUMED;
+	pm_runtime_put_noidle(dev);
 	pm_runtime_mark_last_busy(dev);
-	pm_runtime_put_autosuspend(dev);
 
 	dev_dbg(dev, "%s: xhci_mtk_runtime_ready %i",
 		 __func__, xhci_mtk_runtime_ready);
