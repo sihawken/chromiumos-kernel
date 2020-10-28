@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f29a7a80_987e009b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-10-28T02:14:36Z",
+      "side": 1,
+      "message": "I did not wrap with SVS config in previous changes, but it was removed from CL:1496710 Line # 201 \u0026 212.\nSo we need to add it back in this change.\n\nSVS will update the voltage for GPU Vgpu in runtime, it is a technique to let the HW runs at the same frequency but with lower operating voltage to save power.\n\nSo we cannot get the voltages from device tree, because it may cause SVS init failure due to GPU voltage is not set as SVS expected.",
+      "parentUuid": "ccb230e4_b705e7c6",
+      "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94cf3812_94584132",
         "filename": "drivers/gpu/arm/bifrost/backend/gpu/mali_kbase_devfreq.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-27T08:18:40Z",
       "side": 1,
       "message": "Wondering if we really need a new opp_translate(), maybe\n  opp_translate(kbdev, nominal_freq, \u0026core_mask, freqs, unused_volts);\nis enough?",
+      "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5a4dd0_349551cf",
+        "filename": "drivers/gpu/arm/bifrost/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-10-28T02:14:36Z",
+      "side": 1,
+      "message": "Sorry, I did not get it.\nDo you mean use a fake voltage variable for the function and dump it right away?",
+      "parentUuid": "94cf3812_94584132",
       "revId": "fa4d3ed4c4e9028cbf66b512f4743dfb68151409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
