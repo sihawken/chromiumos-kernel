@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092e043a_78a0d164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-28T14:16:40Z",
+      "side": 1,
+      "message": "This looks quite clean, and I believe that\u0027s consistent with what many other drivers do.\n\nAnders, any opinion? I hope this is still early enough to apply the WA?",
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261d0995_c7d828ed",
+        "filename": "drivers/gpu/arm/valhall/device/backend/mali_kbase_device_jm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-28T14:16:40Z",
+      "side": 1,
+      "message": "To avoid all this indentation:\n\n  if (!dev_init[i].init)\n     continue;",
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb62f929_5f1ac962",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-28T14:16:40Z",
+      "side": 1,
+      "message": "The one thing that makes me a little unhappy here is that this will get called multiple times if wa_blob_load_needed is false. Maybe not a big deal though...",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 32
+      },
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bfc898_a362200b",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-28T14:16:40Z",
+      "side": 1,
+      "message": "drop this.",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 46
+      },
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2002b797_5131aadc",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-28T14:16:40Z",
+      "side": 1,
+      "message": "I\u0027d almost return ret here, let it fail.",
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8ff9b4_ad101cdc",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_dummy_job_wa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-28T14:16:40Z",
+      "side": 1,
+      "message": "An alternative is to add `if (!kbdev-\u003edummy_job_wa.ctx) {` here, and just unconditionally call this from `kbase_open`",
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
