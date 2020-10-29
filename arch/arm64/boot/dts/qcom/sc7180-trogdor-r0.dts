@@ -57,6 +57,17 @@ ap_ts_pen_1v8: &i2c4 {
 	no-hpd;
 };
 
+&pp3300_hub {
+	/* pp3300_l7c is used to power the USB hub */
+	/delete-property/regulator-always-on;
+	/delete-property/regulator-boot-on;
+};
+
+&pp3300_l7c {
+	regulator-always-on;
+	regulator-boot-on;
+};
+
 &pp3300_ts {
 	gpio = <&tlmm 106 GPIO_ACTIVE_HIGH>;
 };
@@ -71,6 +82,10 @@ ap_ts_pen_1v8: &i2c4 {
 
 &trackpad {
 	interrupts = <58 IRQ_TYPE_EDGE_FALLING>;
+};
+
+&usb_hub {
+	 vdd-supply = <&pp3300_l7c>;
 };
 
 /* PINCTRL - modifications to sc7180-trogdor.dtsi */
