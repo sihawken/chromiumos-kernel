@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0e74c4_c19613c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-29T23:14:17Z",
+      "side": 1,
+      "message": "Hi Alex,\n\nPTAL, This is removing the extcon driver. Note that the CONFIG of this has been switched off for \u003e2 months, so I don\u0027t anticipate any behavioural changes from this patch stack.\n\nFYI Raj, Vijay: We\u0027re removing the the extcon driver, since we\u0027ve moved away from it now. Kindly LMK if there is any compelling reason to keep this around.",
+      "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
