@@ -528,9 +528,10 @@
 				compatible = "mediatek,infra-reset", "ti,syscon-reset";
 				#reset-cells = <1>;
 				ti,reset-bits = <
-					0x140 15 0x144 15 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 0: pcie */
-					0x120 1 0x124 1 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 0: lvts_ap */
-					0x730 1 0x734 1 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 1: lvts_mcu */
+					0x120 0 0x124 0 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 0: lvts_ap */
+					0x730 12 0x734 12 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 1: lvts_mcu */
+					0x140 15 0x144 15 0 0   (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 2: pcie phy */
+					0x730 1 0x734 1 0 0     (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 3: pcie top*/
 				>;
 			};
 		};
@@ -846,8 +847,8 @@
 			clocks = <&infracfg CLK_INFRA_THERM>;
 			clock-names = "lvts_clk";
 
-			resets = <&infracfg_rst 1>,
-				 <&infracfg_rst 2>;
+			resets = <&infracfg_rst 0>,
+				 <&infracfg_rst 1>;
 
 			nvmem-cells = <&lvts_e_data1>;
 			nvmem-cell-names = "e_data1";
@@ -1140,8 +1141,9 @@
 				 "obff_ck0", "axi_ck0", "pipe_ck0";
 			assigned-clocks = <&topckgen CLK_TOP_TL_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D6_D4>;
-			resets = <&infracfg_rst 0>;
-			reset-names = "phy_rst";
+			resets =<&infracfg_rst 2>,
+				<&infracfg_rst 3>;
+			reset-names = "phy_rst", "top_rst";
 			interrupts = <GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH 0>;
 			bus-range = <0x00 0xff>;
 			ranges = <0x82000000 0 0x12000000
