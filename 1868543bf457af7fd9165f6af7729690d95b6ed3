@@ -50,6 +50,24 @@
       "message": "I think we want this change to remain so that the header file in the EC repo and the kernel stay in sync.  See https://chromium.googlesource.com/chromiumos/platform/ec/+/a2d6504d/include/ec_commands.h#5973\n",
       "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8e32f4_2ce70100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-29T23:24:26Z",
+      "side": 1,
+      "message": "Ah I see. Thanks for the clarification.\nI\u0027ll go ahead and drop this CL from the stack.\n\nPlease note that now there shouldn\u0027t be anything blocking https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/2427632 at least from the TCSS side.",
+      "parentUuid": "5f4bec65_83478ed5",
+      "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
