@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f71f6ba_fa732ad2",
+        "filename": "drivers/gpu/arm/valhall/device/backend/mali_kbase_device_jm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-29T03:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261d0995_c7d828ed",
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb62f929_5f1ac962",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-10-28T14:16:40Z",
       "side": 1,
       "message": "The one thing that makes me a little unhappy here is that this will get called multiple times if wa_blob_load_needed is false. Maybe not a big deal though...",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 32
+      },
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a18e56_bfd0f2b2",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-29T03:39:08Z",
+      "side": 1,
+      "message": "Well that seems to be unavoidable. :/",
+      "parentUuid": "cb62f929_5f1ac962",
       "range": {
         "startLine": 628,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "005c5fe9_dd857eaf",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-29T03:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22bfc898_a362200b",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 46
+      },
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2002b797_5131aadc",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c40a2f_c6bba82e",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_core_linux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-29T03:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2002b797_5131aadc",
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb8ff9b4_ad101cdc",
@@ -111,6 +195,24 @@
       "writtenOn": "2020-10-28T14:16:40Z",
       "side": 1,
       "message": "An alternative is to add `if (!kbdev-\u003edummy_job_wa.ctx) {` here, and just unconditionally call this from `kbase_open`",
+      "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82941a0d_b9fb09f2",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_dummy_job_wa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-29T03:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8ff9b4_ad101cdc",
       "revId": "c22315ab348d7f07acfbc45442c9ba0bec048b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
