@@ -16,6 +16,23 @@
       "message": "Hi Alex,\n\nPTAL, This is removing the extcon driver. Note that the CONFIG of this has been switched off for \u003e2 months, so I don\u0027t anticipate any behavioural changes from this patch stack.\n\nFYI Raj, Vijay: We\u0027re removing the the extcon driver, since we\u0027ve moved away from it now. Kindly LMK if there is any compelling reason to keep this around.",
       "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21226bb_040d73ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-10-29T23:17:53Z",
+      "side": 1,
+      "message": "Hi Prashant, this was used by other modules, we repurposed it for TCSS, may be we shouldn\u0027t remove it ",
+      "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
