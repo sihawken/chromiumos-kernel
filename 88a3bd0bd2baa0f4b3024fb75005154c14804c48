@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa9ba98_cd01a1a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-10-29T06:33:16Z",
+      "side": 1,
+      "message": "It is hard to read the diff.\nPlease separate your CL from my CL.",
+      "revId": "88a3bd0bd2baa0f4b3024fb75005154c14804c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa3b980_4be0059a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-10-29T06:33:16Z",
+      "side": 1,
+      "message": "coachz",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "88a3bd0bd2baa0f4b3024fb75005154c14804c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf10cf7_892f19b3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-10-29T06:33:16Z",
+      "side": 1,
+      "message": "do you really need this ? I think you don\u0027t need to delete it first.",
+      "revId": "88a3bd0bd2baa0f4b3024fb75005154c14804c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
