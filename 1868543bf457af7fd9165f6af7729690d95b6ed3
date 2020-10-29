@@ -33,6 +33,23 @@
       "message": "Hi Prashant, this was used by other modules, we repurposed it for TCSS, may be we shouldn\u0027t remove it ",
       "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4bec65_83478ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-10-29T23:18:53Z",
+      "side": 1,
+      "message": "I think we want this change to remain so that the header file in the EC repo and the kernel stay in sync.  See https://chromium.googlesource.com/chromiumos/platform/ec/+/a2d6504d/include/ec_commands.h#5973\n",
+      "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
