@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4be5c61_2ca7deb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-30T04:20:20Z",
+      "side": 1,
+      "message": "This LGTM. I\u0027m not sure what Heikki\u0027s comment from the RFC email was, but I would suggest you send this patch upstream for review.\n\nI think typecd will need it for mode entry logic, so it will be good to get it merged soon.",
+      "revId": "7d74aa85e812dd25c43e55a8c82936180f380ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
