@@ -16,6 +16,23 @@
       "message": "Addressed the Kan\u0027s comment on Patchset-3.",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a03f4e4_ad72b6ca",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-10-30T16:10:29Z",
+      "side": 1,
+      "message": "Is rx_post_buf set by __ath10k_pci_rx_post_buf() in line 811 every time a new buffer being posted?\nIs the buffer size always the same?",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
