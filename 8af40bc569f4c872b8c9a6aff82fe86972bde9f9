@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c172b6d0_02cbe6b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2020-10-30T05:07:47Z",
+      "side": 1,
+      "message": "Abhishek: one more question.",
+      "revId": "8af40bc569f4c872b8c9a6aff82fe86972bde9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc6972a9_7e1a1c79",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-10-23T03:57:29Z",
       "side": 1,
       "message": "Ytile makes sense because of ln. 2973. I don\u0027t know where these other situations are limited.",
+      "range": {
+        "startLine": 2955,
+        "startChar": 3,
+        "endLine": 2959,
+        "endChar": 48
+      },
+      "revId": "8af40bc569f4c872b8c9a6aff82fe86972bde9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4fe18cb_f4e53bca",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2020-10-30T05:07:47Z",
+      "side": 1,
+      "message": "Abhishek: do you know if need to backport anything else for these limitations, or are we ok?",
+      "parentUuid": "dc6972a9_7e1a1c79",
       "range": {
         "startLine": 2955,
         "startChar": 3,
