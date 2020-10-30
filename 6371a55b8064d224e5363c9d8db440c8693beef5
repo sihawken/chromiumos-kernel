@@ -33,6 +33,23 @@
       "message": "This is also missing merge approval for M86",
       "revId": "6371a55b8064d224e5363c9d8db440c8693beef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889a9692_d9052aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-10-30T21:13:37Z",
+      "side": 1,
+      "message": "If you are trying to merge this CL on R86 then BUG is missing M-XX and Merge-Requested Hotlist: Please add these hotlists for TPM to approve the cherrypick.\n\n\nPlease refer to “CL reviews, Cherrypick and Branch Maintenance” section in Zork Care and Feeding Document to read more.\n(https://docs.google.com/document/d/1s8ki2tmazpYPEY83BUrIz6MUmROk640E82I2Xq1W8yU/edit#heading\u003dh.ef1874mvjbha)\n",
+      "revId": "6371a55b8064d224e5363c9d8db440c8693beef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
