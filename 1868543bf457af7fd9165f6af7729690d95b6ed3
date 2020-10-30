@@ -68,6 +68,24 @@
       "parentUuid": "5f4bec65_83478ed5",
       "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568514d4_8ef0cbd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-10-30T04:00:22Z",
+      "side": 1,
+      "message": "I will note that one of the reasons I added this in the revert pile was that it was marked CHROMIUM. I *don\u0027t* see these commands in the upstream code: https://elixir.bootlin.com/linux/latest/source/include/linux/platform_data/cros_ec_commands.h\n\nIf we have other upstream drivers that depend on it, I request the owners to please submit these header updates upstream. Not doing so will lead to uprev pains in the future.",
+      "parentUuid": "cf8e32f4_2ce70100",
+      "revId": "1868543bf457af7fd9165f6af7729690d95b6ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
