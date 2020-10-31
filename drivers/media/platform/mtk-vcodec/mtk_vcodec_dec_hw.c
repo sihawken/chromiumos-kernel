@@ -34,14 +34,14 @@ static int mtk_vdec_hw_bind(struct device *dev, struct device *master,
 			continue;
 
 		master_priv->hw_dev[i] = comp_priv;
-		comp_priv->hw_id = i;
+		comp_priv->comp_idx = i;
 		break;
 	}
 
 	if (i == MTK_VDEC_HW_MAX) {
 		dev_err(dev, "Failed to get component node\n");
 	} else
-		dev_info(dev, "Success to get component node: %d\n", comp_priv->hw_id);
+		dev_info(dev, "Success to get component node: %d\n", comp_priv->comp_idx);
 
 	comp_priv->reg_base[VDEC_SYS] = master_priv->reg_base[VDEC_SYS];
 	master_priv->reg_base[VDEC_MISC] = comp_priv->reg_base[VDEC_MISC];
@@ -87,7 +87,7 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 
 	ctx = mtk_vcodec_get_curr_ctx(dev);
 
-	if (dev->hw_id == MTK_VDEC_LAT1) {
+	if (dev->comp_idx == MTK_VDEC_LAT1) {
 		/* check if HW active or not */
 		cg_status = readl(dev->reg_base[VDEC_SYS]);
 		if (cg_status & VDEC_HW_ACTIVE) {
@@ -108,7 +108,7 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 	writel((readl(vdec_misc_addr) | VDEC_IRQ_CFG), vdec_misc_addr);
 	writel((readl(vdec_misc_addr) & ~VDEC_IRQ_CLR), vdec_misc_addr);
 
-	if (dev->hw_id == MTK_VDEC_LAT0) {
+	if (dev->comp_idx == MTK_VDEC_LAT0) {
 		wake_up_ctx(ctx);
 		mtk_v4l2_debug(3,
 			"mtk_vcodec_dec_irq_handler :wake up ctx %d, dec_done_status=%x",
@@ -165,7 +165,6 @@ static int mtk_vdec_hw_probe(struct platform_device *pdev)
 	dev->vdec_pdata = of_device_get_match_data(&pdev->dev);
 
 	spin_lock_init(&dev->irqlock);
-	mutex_init(&dev->dec_mutex);
 	mutex_init(&dev->dev_mutex);
 	ret = mtk_vcodec_init_dec_pm(dev);
 	if (ret < 0) {

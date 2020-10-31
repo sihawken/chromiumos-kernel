@@ -228,6 +228,16 @@ void mtk_deinit_msg_queue(
 	msg_queue->init_ok = false;
 }
 
+void mtk_vdec_core_unlock(struct mtk_vcodec_ctx *ctx)
+{
+	mutex_unlock(&ctx->dev->dec_mutex[MTK_VDEC_CORE]);
+}
+
+void mtk_vdec_core_lock(struct mtk_vcodec_ctx *ctx)
+{
+	mutex_lock(&ctx->dev->dec_mutex[MTK_VDEC_CORE]);
+}
+
 int mtk_vdec_core(void *data)
 {
 	struct mtk_vcodec_dev *dev = data;
@@ -245,6 +255,7 @@ int mtk_vdec_core(void *data)
 			continue;
 
 		ctx = lat_buf->ctx;
+		mtk_vdec_core_lock(ctx);
 		mtk_vcodec_set_curr_ctx(dev, ctx, MTK_VDEC_CORE);
 		mtk_vcodec_dec_pw_on(dev, MTK_VDEC_CORE);
 		mtk_vcodec_dec_clock_on(dev, MTK_VDEC_CORE);
@@ -255,6 +266,7 @@ int mtk_vdec_core(void *data)
 		mtk_vcodec_dec_clock_off(dev, MTK_VDEC_CORE);
 		mtk_vcodec_dec_pw_off(dev, MTK_VDEC_CORE);
 		mtk_vcodec_set_curr_ctx(dev, NULL, MTK_VDEC_CORE);
+		mtk_vdec_core_unlock(ctx);
 
 		mtk_queue_buf_to_lat(lat_buf);
 	}

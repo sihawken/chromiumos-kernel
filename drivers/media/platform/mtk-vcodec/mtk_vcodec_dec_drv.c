@@ -52,7 +52,7 @@ struct component_match *mtk_vdec_match_add(struct mtk_vcodec_dev *vdec_dev)
 
 	for (i = 0; i < ARRAY_SIZE(mtk_vdec_drv_ids); i++) {
 		struct device_node *comp_node;
-		enum mtk_vdec_hw_id hw_id;
+		enum mtk_vdec_hw_id comp_idx;
 		const struct of_device_id *of_id;
 
 		comp_node = of_find_compatible_node(NULL, NULL,
@@ -72,10 +72,10 @@ struct component_match *mtk_vdec_match_add(struct mtk_vcodec_dev *vdec_dev)
 			return ERR_PTR(-EINVAL);
 		}
 
-		hw_id = (enum mtk_vdec_hw_id)of_id->data;
+		comp_idx = (enum mtk_vdec_hw_id)of_id->data;
 		mtk_v4l2_debug(4, "Get component:hw_id(%d),vdec_dev(0x%p),comp_node(0x%p)\n",
-			hw_id, vdec_dev, comp_node);
-		vdec_dev->component_node[hw_id] = comp_node;
+			comp_idx, vdec_dev, comp_node);
+		vdec_dev->component_node[comp_idx] = comp_node;
 
 		component_match_add_release(dev, &match, vdec_release_of,
 			vdec_compare_of, comp_node);
@@ -243,7 +243,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	phandle rproc_phandle;
 	enum mtk_vcodec_fw_type fw_type;
 	struct component_match *match = NULL;
-	int ret;
+	int ret, i;
 
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev)
@@ -282,7 +282,8 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	}
 
 	spin_lock_init(&dev->irqlock);
-	mutex_init(&dev->dec_mutex);
+	for (i = 0; i < MTK_VDEC_HW_MAX; i++)
+		mutex_init(&dev->dec_mutex[i]);
 	mutex_init(&dev->dev_mutex);
 
 	snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s",

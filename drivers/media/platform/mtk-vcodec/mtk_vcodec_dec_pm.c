@@ -67,6 +67,7 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 
 	larb_pdev = of_find_device_by_node(node);
 	if (!larb_pdev) {
+		mtk_v4l2_err("mtk smi larb fail to get larb node");
 		of_node_put(node);
 		return -EINVAL;
 	}
@@ -82,13 +83,13 @@ void mtk_vcodec_release_dec_pm(struct mtk_vcodec_dev *dev)
 }
 
 void mtk_vcodec_dec_pw_on(struct mtk_vcodec_dev *vdec_dev,
-	int hw_id)
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
 	int ret;
 
-	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, hw_id);
+	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, comp_idx);
 	if (!comp_dev) {
 		mtk_v4l2_err("Failed to get hw dev %s %d\n", __FUNCTION__, __LINE__);
 		return;
@@ -100,13 +101,13 @@ void mtk_vcodec_dec_pw_on(struct mtk_vcodec_dev *vdec_dev,
 }
 
 void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev,
-	int hw_id)
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
 	int ret;
 
-	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, hw_id);
+	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, comp_idx);
 	if (!comp_dev) {
 		mtk_v4l2_err("Failed to get hw dev %s %d\n", __FUNCTION__, __LINE__);
 		return;
@@ -119,14 +120,14 @@ void mtk_vcodec_dec_pw_off(struct mtk_vcodec_dev *vdec_dev,
 }
 
 void mtk_vcodec_dec_clock_on(struct mtk_vcodec_dev *vdec_dev,
-	int hw_id)
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
 	struct mtk_vcodec_clk *dec_clk;
 	int ret, i = 0;
 
-	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, hw_id);
+	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, comp_idx);
 	if (!comp_dev) {
 		mtk_v4l2_err("Failed to get hw dev %s %d\n", __FUNCTION__, __LINE__);
 		return;
@@ -152,14 +153,14 @@ error:
 }
 
 void mtk_vcodec_dec_clock_off(struct mtk_vcodec_dev *vdec_dev,
-	int hw_id)
+	int comp_idx)
 {
 	struct mtk_vcodec_dev *comp_dev;
 	struct mtk_vcodec_pm *pm;
 	struct mtk_vcodec_clk *dec_clk;
 	int i = 0;
 
-	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, hw_id);
+	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, comp_idx);
 	if (!comp_dev) {
 		mtk_v4l2_err("Failed to get hw dev %s %d\n", __FUNCTION__, __LINE__);
 		return;

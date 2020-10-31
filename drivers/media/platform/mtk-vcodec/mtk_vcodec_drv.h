@@ -308,6 +308,7 @@ struct mtk_vcodec_ctx {
 
 	int decoded_frame_cnt;
 	struct mutex lock;
+	int hw_id;
 
 	struct mtk_vdec_msg_queue msg_queue;
 };
@@ -477,7 +478,7 @@ struct mtk_vcodec_dev {
 	int dec_irq;
 	int enc_irq;
 
-	struct mutex dec_mutex;
+	struct mutex dec_mutex[MTK_VDEC_HW_MAX];
 	struct mutex enc_mutex;
 
 	struct mtk_vcodec_pm pm;
@@ -486,7 +487,7 @@ struct mtk_vcodec_dev {
 
 	struct mtk_vcodec_dev *hw_dev[MTK_VDEC_HW_MAX];
 	struct device_node *component_node[MTK_VDEC_HW_MAX];
-	int hw_id;
+	int comp_idx;
 
 	struct task_struct *kthread_h264;
 	wait_queue_head_t core_read;

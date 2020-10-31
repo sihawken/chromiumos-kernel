@@ -83,46 +83,46 @@ void mtk_vcodec_mem_free(struct mtk_vcodec_ctx *data,
 }
 EXPORT_SYMBOL(mtk_vcodec_mem_free);
 
-struct mtk_vcodec_dev *mtk_vcodec_get_hw_dev(struct mtk_vcodec_dev *dev, int hw_id)
+struct mtk_vcodec_dev *mtk_vcodec_get_hw_dev(struct mtk_vcodec_dev *dev, int comp_idx)
 {
 	struct platform_device *hw_pdev;
 	struct device_node *node;
 	struct mtk_vcodec_dev *hw_dev;
 
-	if (dev->hw_dev[hw_id])
-		return dev->hw_dev[hw_id];
+	if (dev->hw_dev[comp_idx])
+		return dev->hw_dev[comp_idx];
 
-	node = dev->component_node[hw_id];
+	node = dev->component_node[comp_idx];
 	if (!node) {
-		mtk_v4l2_err("mtk get lat node fail: %d", hw_id);
+		mtk_v4l2_err("mtk get lat node fail: %d", comp_idx);
 		return NULL;
 	}
 	hw_pdev = of_find_device_by_node(node);
 	if (!WARN_ON(!hw_pdev))
-		mtk_v4l2_err("Get hw id(%d) node fail", hw_id);
+		mtk_v4l2_err("Get hw id(%d) node fail", comp_idx);
 
 	of_node_put(node);
 	hw_dev = platform_get_drvdata(hw_pdev);
 	if (hw_dev != NULL)
-		dev->hw_dev[hw_dev->hw_id] = platform_get_drvdata(hw_pdev);
+		dev->hw_dev[hw_dev->comp_idx] = platform_get_drvdata(hw_pdev);
 	else {
-		mtk_v4l2_err("Get hw id(%d) pdev fail", hw_id);
+		mtk_v4l2_err("Get hw id(%d) pdev fail", comp_idx);
 		return ERR_PTR(-EINVAL);
 	}
-	mtk_v4l2_err("Get hw id(%d) dev fail", hw_id);
+	mtk_v4l2_err("Get hw id(%d) dev fail", comp_idx);
 
 	return hw_dev;
 }
 EXPORT_SYMBOL(mtk_vcodec_get_hw_dev);
 
 void mtk_vcodec_set_curr_ctx(struct mtk_vcodec_dev *vdec_dev,
-	struct mtk_vcodec_ctx *ctx, int hw_id)
+	struct mtk_vcodec_ctx *ctx, int comp_idx)
 {
 	unsigned long flags;
 	struct mtk_vcodec_dev *comp_dev;
 
 	spin_lock_irqsave(&vdec_dev->irqlock, flags);
-	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, hw_id);
+	comp_dev = mtk_vcodec_get_hw_dev(vdec_dev, comp_idx);
 	if (!comp_dev) {
 		mtk_v4l2_err("Failed to get hw dev !\n");
 		spin_unlock_irqrestore(&vdec_dev->irqlock, flags);
