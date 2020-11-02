@@ -51,6 +51,24 @@
       "parentUuid": "5a03f4e4_ad72b6ca",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bae989_d568f9d9",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-11-02T15:10:11Z",
+      "side": 1,
+      "message": "My concern is rx_post_buf() ath10k_pci_process_rx_cb() are asynchronous. When rx_post_buf is used at ath10k_pci_process_rx_cb(), its value may have been changed since the buffer being posted.",
+      "parentUuid": "4a21ad8c_abff2731",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
