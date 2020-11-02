@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbc69479_f7ce508d",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-02T18:38:39Z",
+      "side": 1,
+      "message": "\u003e nit: I\u0027m not super familiar with the bus driver model so I\u0027ll just ask you to confirm my understanding. device_attach eventually calls pci_bus_match in this case?\n\nYes, that is correct.",
+      "parentUuid": "3aee631c_3c7bd148",
+      "range": {
+        "startLine": 150,
+        "startChar": 26,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b2e116f_f9ca69a6",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-02T18:28:35Z",
       "side": 1,
       "message": "nit: No allowlisted driver or driver already bound (?)",
+      "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c57f47_50b1fa8a",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-02T18:38:39Z",
+      "side": 1,
+      "message": "\u003e nit: No allowlisted driver or driver already bound (?)\n\nThe message seems consistent with the return value (it will return 1 if already bound):\n\n * Returns 1 if the device was bound to a driver;\n * 0 if no matching driver was found;\n * -ENODEV if the device is not registered.\n\nDid you mean to change the message from \"No driver\" to \"No allowlisted driver\"?",
+      "parentUuid": "1b2e116f_f9ca69a6",
       "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
