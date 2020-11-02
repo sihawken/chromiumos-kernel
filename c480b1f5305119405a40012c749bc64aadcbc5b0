@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1ce044_27357242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-02T16:52:06Z",
+      "side": 1,
+      "message": "* Part of a 7-part series posted upstream: https://patchwork.kernel.org/project/linux-iio/list/?series\u003d307085\n* First 6 patches landed together upstream and are all here.\n* 7th patch landed separately upstream.  We have it too.\n* Patches seem sane to pick.\n* Nothing else that landed nearby these patches looks relevant.",
+      "revId": "c480b1f5305119405a40012c749bc64aadcbc5b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
