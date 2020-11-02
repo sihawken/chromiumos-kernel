@@ -33,6 +33,24 @@
       "message": "Is rx_post_buf set by __ath10k_pci_rx_post_buf() in line 811 every time a new buffer being posted?\nIs the buffer size always the same?",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a21ad8c_abff2731",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-11-02T12:05:16Z",
+      "side": 1,
+      "message": "For each packets, a new skb is allocated and mapped to dma. Since, buffer size is depends up in the each CE pipe, we are accounting the truesize of skb which holds requested buffer size.",
+      "parentUuid": "5a03f4e4_ad72b6ca",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
