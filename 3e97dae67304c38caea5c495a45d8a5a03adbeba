@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e0da4c_0b288dd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-02T19:28:43Z",
+      "side": 1,
+      "message": "Oh noes!  Should be v3!  ;-)",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "3e97dae67304c38caea5c495a45d8a5a03adbeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbcc613_65b72b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-02T19:28:43Z",
+      "side": 1,
+      "message": "Presumably graphics guys want to +2, so +1 from me.",
+      "revId": "3e97dae67304c38caea5c495a45d8a5a03adbeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
