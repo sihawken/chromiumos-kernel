@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217e637c_2aa8c46f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-11-03T18:28:42Z",
+      "side": 1,
+      "message": "Could you add a note that previous kernels used cdc_ether (which is already enabled) and we don\u0027t need to backport this to older kernels?",
+      "revId": "cf46ae62d49ed06741ba8e4f05c27cdbc9e055f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
