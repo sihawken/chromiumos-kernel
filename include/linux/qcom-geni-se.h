@@ -248,6 +248,7 @@ struct geni_se {
 #define GENI_SE_VERSION_MINOR(ver) ((ver & HW_VER_MINOR_MASK) >> HW_VER_MINOR_SHFT)
 #define GENI_SE_VERSION_STEP(ver) (ver & HW_VER_STEP_MASK)
 
+<<<<<<< HEAD   (5988f8 UPSTREAM: drm/i915: Force VT'd workarounds when running as a)
 /*
  * Define bandwidth thresholds that cause the underlying Core 2X interconnect
  * clock to run at the named frequency. These baseline values are recommended
@@ -262,6 +263,10 @@ struct geni_se {
 #define CORE_2X_236_MHZ			16383
 
 #define GENI_DEFAULT_BW			Bps_to_icc(1000)
+=======
+/* QUP SE VERSION value for major number 2 and minor number 5 */
+#define QUP_SE_VERSION_2_5                  0x20050000
+>>>>>>> BRANCH (b300b2 Linux 5.4.74)
 
 #if IS_ENABLED(CONFIG_QCOM_GENI_SE)
 
