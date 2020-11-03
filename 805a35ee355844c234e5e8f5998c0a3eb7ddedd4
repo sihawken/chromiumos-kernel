@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f003240_7b37acbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-03T23:13:09Z",
+      "side": 1,
+      "message": "amd64-generic-kernel-v4_19-buildtest-cq and arm64-generic-kernel-v4_19-buildtest-cq fail with:\n```\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_deinit\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_init\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_sw_timeline_release\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_sw_timeline_advance\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_sw_timeline_get\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n```\n\narm-generic-kernel-v4_19-buildtest-cq\n```\nchromeos-kernel-4_19-4.19.153-r1682: \u001b[1m/build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.153-r1682/work/chromeos-kernel-4_19-4.19.153/drivers/gpu/drm/img-rogue/1.13/mem_utils.c:81:9: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1munknown type name \u0027__uint128_t\u0027\u001b[0m\n chromeos-kernel-4_19-4.19.153-r1682: typedef __uint128_t uint128_t;\n chromeos-kernel-4_19-4.19.153-r1682: \u001b[0;1;32m        ^\n chromeos-kernel-4_19-4.19.153-r1682: \u001b[0m1 error generated.\n chromeos-kernel-4_19-4.19.153-r1682: make[5]: *** [/build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.153-r1682/work/chromeos-kernel-4_19-4.19.153/scripts/Makefile.build:302: drivers/gpu/drm/img-rogue/1.13/mem_utils.o] Error 1\n ch\n```",
+      "revId": "805a35ee355844c234e5e8f5998c0a3eb7ddedd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
