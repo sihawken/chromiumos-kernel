@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11892302_9af3b2f5",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-03T22:13:30Z",
+      "side": 1,
+      "message": "I see when the change is backported into the other kernel version it can change. I will pick the position from Linus tree and add some offset on top of it.",
+      "parentUuid": "12a0e4a8_144fd506",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 27
+      },
+      "revId": "6fe3bf0e3f0e375114a8b5b522158dc59a0b0747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8611fd96_61a76b4d",
         "filename": "net/wireless/nl80211.c",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2020-11-03T22:02:59Z",
       "side": 1,
       "message": "as upstream folks mentioned, this is the wrong place",
+      "range": {
+        "startLine": 1818,
+        "startChar": 0,
+        "endLine": 1818,
+        "endChar": 35
+      },
+      "revId": "6fe3bf0e3f0e375114a8b5b522158dc59a0b0747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d758254_4d31311a",
+        "filename": "net/wireless/nl80211.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-03T22:13:30Z",
+      "side": 1,
+      "message": "Let me move this to the right place.",
+      "parentUuid": "78b19430_c90df35b",
       "range": {
         "startLine": 1818,
         "startChar": 0,
