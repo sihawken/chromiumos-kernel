@@ -60,6 +60,12 @@ user_backtrace(struct frame_tail __user *tail,
 }
 
 #ifdef CONFIG_COMPAT
+#ifdef CONFIG_CC_IS_CLANG
+struct compat_frame_tail {
+	compat_uptr_t	fp; /* a (struct compat_frame_tail *) in compat mode */
+	u32		lr;
+} __packed;
+#else
 /*
  * The registers we're interested in are at the end of the variable
  * length saved register structure. The fp points at the end of this
@@ -73,6 +79,7 @@ struct compat_frame_tail {
 	u32		sp;
 	u32		lr;
 } __attribute__((packed));
+#endif
 
 static struct compat_frame_tail __user *
 compat_user_backtrace(struct compat_frame_tail __user *tail,
@@ -98,11 +105,19 @@ compat_user_backtrace(struct compat_frame_tail __user *tail,
 	 * Frame pointers should strictly progress back up the stack
 	 * (towards higher addresses).
 	 */
+#ifdef CONFIG_CC_IS_CLANG
+	if (tail >= (struct compat_frame_tail __user *)compat_ptr(buftail.fp))
+#else
 	if (tail + 1 >= (struct compat_frame_tail __user *)
 			compat_ptr(buftail.fp))
+#endif
 		return NULL;
 
+#ifdef CONFIG_CC_IS_CLANG
+	return (struct compat_frame_tail __user *)compat_ptr(buftail.fp);
+#else
 	return (struct compat_frame_tail __user *)compat_ptr(buftail.fp) - 1;
+#endif
 }
 #endif /* CONFIG_COMPAT */
 
@@ -130,7 +145,11 @@ void perf_callchain_user(struct perf_callchain_entry_ctx *entry,
 		/* AARCH32 compat mode */
 		struct compat_frame_tail __user *tail;
 
+#ifdef CONFIG_CC_IS_CLANG
+		tail = (struct compat_frame_tail __user *)regs->regs[7];
+#else
 		tail = (struct compat_frame_tail __user *)regs->compat_fp - 1;
+#endif
 
 		while ((entry->nr < entry->max_stack) &&
 			tail && !((unsigned long)tail & 0x3))
