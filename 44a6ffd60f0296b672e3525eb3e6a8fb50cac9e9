@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feaa9106_2526c170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-11-03T15:10:22Z",
+      "side": 1,
+      "message": "joelaf@ for scheduler conflict resolution",
+      "revId": "44a6ffd60f0296b672e3525eb3e6a8fb50cac9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
