@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a2cd83_5b108ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-11-03T18:42:04Z",
+      "side": 1,
+      "message": "and I\u0027ll ignore the \"blocklisted\" typo. People will understand anyway. :)",
+      "revId": "4a0fae741beff333f7044f8af051e94e8ae174cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
