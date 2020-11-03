@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8070a17d_2ca7b8b7",
+        "filename": "drivers/gpu/arm/bifrost/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-03T11:53:30Z",
+      "side": 1,
+      "message": "Trying to understand a bit more where this part of the test would be useful...\n\nSay, we are at opp-300000000 in the table:\n                        opp-300000000 {\n                                opp-hz \u003d /bits/ 64 \u003c300000000\u003e;\n                                opp-microvolt \u003d \u003c625000\u003e, /* Supply 0 */\n                                                \u003c850000\u003e; /* Supply 1 */\n                                opp-core-mask \u003d /bits/ 64 \u003c0xf\u003e;\n                        };\n\nAnd then SVS decides to change supply 0 a bit, say to 623000.\n\nIf this function (kbase_devfreq_target) is called with any other frequency, the first test won\u0027t hold (kbdev-\u003ecurrent_nominal_freq !\u003d nominal_freq), so this test is not useful.\n\nThe only case where this test is useful is if one calls kbase_devfreq_target with 300000000 as target frequency, again. Then we\u0027d force reset supply 0 to 625000 again. But, does that happen? Is this function even called if no frequency change is necessary?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 43
+      },
+      "revId": "7c3e79b9f4a5d2e8ca8699b1a1c6138ac42ca0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
