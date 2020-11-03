@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b31a24_0e385965",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2020-11-03T00:08:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbc69479_f7ce508d",
+      "range": {
+        "startLine": 150,
+        "startChar": 26,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2e116f_f9ca69a6",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "\u003e nit: No allowlisted driver or driver already bound (?)\n\nThe message seems consistent with the return value (it will return 1 if already bound):\n\n * Returns 1 if the device was bound to a driver;\n * 0 if no matching driver was found;\n * -ENODEV if the device is not registered.\n\nDid you mean to change the message from \"No driver\" to \"No allowlisted driver\"?",
       "parentUuid": "1b2e116f_f9ca69a6",
+      "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a856153_aa26a26a",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2020-11-03T00:08:18Z",
+      "side": 1,
+      "message": "\"No allowlisted driver\" does sound more correct to me. I\u0027ll let you decide if you want to make that change.\n\nFor the other part, I wasn\u0027t sure if device_attach was idempotent for redundant calls. i.e \"was just now bound\" and \"was already bound from before\" both return success. All good if that\u0027s true in this case.",
+      "parentUuid": "d1c57f47_50b1fa8a",
       "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
