@@ -61,11 +61,18 @@ user_backtrace(struct frame_tail __user *tail,
  *
  * This code has been adapted from the ARM OProfile support.
  */
+#ifdef CONFIG_CC_IS_CLANG
 struct compat_frame_tail {
 	compat_uptr_t	fp; /* a (struct compat_frame_tail *) in compat mode */
 	u32		sp;
 	u32		lr;
 } __attribute__((packed));
+#else
+struct compat_frame_tail {
+	compat_uptr_t	fp; /* a (struct compat_frame_tail *) in compat mode */
+	u32		lr;
+} __packed;
+#endif
 
 static struct compat_frame_tail __user *
 compat_user_backtrace(struct compat_frame_tail __user *tail,
@@ -95,7 +102,11 @@ compat_user_backtrace(struct compat_frame_tail __user *tail,
 			compat_ptr(buftail.fp))
 		return NULL;
 
+#ifdef CONFIG_CC_IS_CLANG
+	return (struct compat_frame_tail __user *)compat_ptr(buftail.fp);
+#else
 	return (struct compat_frame_tail __user *)compat_ptr(buftail.fp) - 1;
+#endif
 }
 #endif /* CONFIG_COMPAT */
 
@@ -123,7 +134,11 @@ void perf_callchain_user(struct perf_callchain_entry_ctx *entry,
 		/* AARCH32 compat mode */
 		struct compat_frame_tail __user *tail;
 
+#ifdef CONFIG_CC_IS_CLANG
+		tail = (struct compat_frame_tail __user *)regs->compat_fp;
+#else
 		tail = (struct compat_frame_tail __user *)regs->compat_fp - 1;
+#endif
 
 		while ((entry->nr < entry->max_stack) &&
 			tail && !((unsigned long)tail & 0x3))
