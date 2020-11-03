@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec64ee0_c0b85623",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-03T00:40:42Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "f6b31a24_0e385965",
+      "range": {
+        "startLine": 150,
+        "startChar": 26,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2e116f_f9ca69a6",
@@ -121,6 +145,24 @@
       "side": 1,
       "message": "\"No allowlisted driver\" does sound more correct to me. I\u0027ll let you decide if you want to make that change.\n\nFor the other part, I wasn\u0027t sure if device_attach was idempotent for redundant calls. i.e \"was just now bound\" and \"was already bound from before\" both return success. All good if that\u0027s true in this case.",
       "parentUuid": "d1c57f47_50b1fa8a",
+      "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff7b0c6_5235c9b0",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-03T00:40:42Z",
+      "side": 1,
+      "message": "\u003e For the other part, I wasn\u0027t sure if device_attach was idempotent for redundant calls. i.e \"was just now bound\" and \"was already bound from before\" both return success. All good if that\u0027s true in this case.\n\nYes, both of them return the same value i.e. 1 (success). So it looks correct. I\u0027ll resolve this comment, feel free to reopen if there is anything needing clarification.",
+      "parentUuid": "1a856153_aa26a26a",
       "revId": "991b8f1fe617404e1b1932f6cd5cba47a44a1e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
