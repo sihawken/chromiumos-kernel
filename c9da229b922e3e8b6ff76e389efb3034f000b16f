@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1091f5f4_413066b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T02:49:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19cfc133_9a34b033",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 97
+      },
+      "revId": "c9da229b922e3e8b6ff76e389efb3034f000b16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1cf4230c_a5d3f74c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-04T02:01:07Z",
       "side": 1,
       "message": "TODO(b/172350519)",
+      "range": {
+        "startLine": 1333,
+        "startChar": 0,
+        "endLine": 1333,
+        "endChar": 65
+      },
+      "revId": "c9da229b922e3e8b6ff76e389efb3034f000b16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ac727d_b2211b59",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T02:49:29Z",
+      "side": 1,
+      "message": "Well the reason I did not put a TODO tag with the bug is, because this comment will be there for any backport to older kernel and also I have not seen anywhere in kernel if we put things like TODO.\nRather than putting TODO there, I might prefer to capture this in commit message. If you still think we should add TODO in comment, I will put that. Thought ?",
+      "parentUuid": "bf7069b3_194cb210",
       "range": {
         "startLine": 1333,
         "startChar": 0,
