@@ -295,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eec4268b_14e26539",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T23:40:51Z",
+      "side": 1,
+      "message": "-EINVAL seems more appropriate",
+      "parentUuid": "05e22708_e563d4a3",
+      "range": {
+        "startLine": 2877,
+        "startChar": 0,
+        "endLine": 2877,
+        "endChar": 62
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1de69c3_afdeaad6",
         "filename": "drivers/net/wireless/ath/ath10k/mac.c",
         "patchSetId": 9
@@ -330,6 +354,30 @@
       "side": 1,
       "message": "Going through the logic. Will reply back on this,",
       "parentUuid": "d1de69c3_afdeaad6",
+      "range": {
+        "startLine": 2884,
+        "startChar": 0,
+        "endLine": 2884,
+        "endChar": 41
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd5cf4d_0bcabd87",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T23:40:51Z",
+      "side": 1,
+      "message": "you could double check whether something like `iw phy phy0 set txpower ...` commands clobber this. (see `iw help`)\n\nI commented upstream, so hopefully Carl can ack one way or the other too.",
+      "parentUuid": "07a1c179_0daed799",
       "range": {
         "startLine": 2884,
         "startChar": 0,
