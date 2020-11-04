@@ -22,6 +22,30 @@
       },
       "revId": "7c3e79b9f4a5d2e8ca8699b1a1c6138ac42ca0df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40485c7_76528a37",
+        "filename": "drivers/gpu/arm/bifrost/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-11-04T02:51:23Z",
+      "side": 1,
+      "message": "The SVS will update the opp table for supply 0 during boot up or temperature changes.\nSVS will notify GPU through the OPP_EVENT_ADJUST_VOLTAGE event to update voltages.\nUnder certain circumstances, it may update the voltage without changing frequency.\nSo we need to check for both frequency and voltage changes.",
+      "parentUuid": "8070a17d_2ca7b8b7",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 43
+      },
+      "revId": "7c3e79b9f4a5d2e8ca8699b1a1c6138ac42ca0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
