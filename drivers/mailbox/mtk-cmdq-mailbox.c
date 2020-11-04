@@ -159,6 +159,8 @@ static void cmdq_thread_disable(struct cmdq *cmdq, struct cmdq_thread *thread)
 /* notify GCE to re-fetch commands by setting GCE thread PC */
 static void cmdq_thread_invalidate_fetched_data(struct cmdq_thread *thread)
 {
+	pr_info("%s 0x%X\n", __func__, readl(thread->base + CMDQ_THR_CURR_ADDR));
+
 	writel(readl(thread->base + CMDQ_THR_CURR_ADDR),
 	       thread->base + CMDQ_THR_CURR_ADDR);
 }
@@ -219,9 +221,15 @@ static void cmdq_thread_wait_end(struct cmdq_thread *thread,
 	struct device *dev = thread->chan->mbox->dev;
 	unsigned long curr_pa;
 
+	pr_info("%s 0x%X\n", __func__,
+		readl(thread->base + CMDQ_THR_CURR_ADDR));
+
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_CURR_ADDR,
 			curr_pa, curr_pa == end_pa, 1, 20))
-		dev_err(dev, "GCE thread cannot run to end.\n");
+		dev_err(dev, "GCE thread cannot run to end 0x%X 0x%X 0x%X.\n",
+			curr_pa,
+			readl(thread->base + CMDQ_THR_CURR_ADDR),
+			end_pa);
 }
 
 static void cmdq_task_exec_done(struct cmdq_task *task, enum cmdq_cb_status sta)
@@ -247,9 +255,13 @@ static void cmdq_task_handle_error(struct cmdq_task *task)
 	WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
 	next_task = list_first_entry_or_null(&thread->task_busy_list,
 			struct cmdq_task, list_entry);
-	if (next_task)
+	if (next_task) {
+		pr_info("%s next task 0x%X %d\n", __func__,
+			next_task->pa_base,
+			cmdq->shift_pa);
 		writel(next_task->pa_base >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_CURR_ADDR);
+	}
 	cmdq_thread_resume(thread);
 }
 
@@ -400,6 +412,14 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel((task->pa_base + pkt->cmd_buf_size) >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_END_ADDR);
 
+		pr_info("%s %d 0x%X 0x%X %d 0x%X 0x%X\n",
+			__func__, __LINE__,
+			task->pa_base,
+			task->pa_base + pkt->cmd_buf_size,
+			cmdq->shift_pa,
+			readl(thread->base + CMDQ_THR_CURR_ADDR),
+			readl(thread->base + CMDQ_THR_END_ADDR));
+
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
@@ -409,6 +429,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 			cmdq->shift_pa;
 		end_pa = readl(thread->base + CMDQ_THR_END_ADDR) <<
 			cmdq->shift_pa;
+
 
 		/*
 		 * Atomic execution should remove the following wfe, i.e. only
@@ -424,6 +445,14 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 				/* set to this task directly */
 				writel(task->pa_base >> cmdq->shift_pa,
 				       thread->base + CMDQ_THR_CURR_ADDR);
+
+				pr_info("%s %d 0x%X 0x%X %d 0x%X 0x%X\n",
+				__func__, __LINE__,
+				task->pa_base,
+				task->pa_base + pkt->cmd_buf_size,
+				cmdq->shift_pa,
+				readl(thread->base + CMDQ_THR_CURR_ADDR),
+				readl(thread->base + CMDQ_THR_END_ADDR));
 			} else {
 				cmdq_task_insert_into_thread(task);
 				cmdq_task_remove_wfe(task);
@@ -436,6 +465,14 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 				/* set to this task directly */
 				writel(task->pa_base >> cmdq->shift_pa,
 				       thread->base + CMDQ_THR_CURR_ADDR);
+
+				pr_info("%s %d 0x%X 0x%X %d 0x%X 0x%X\n",
+				__func__, __LINE__,
+				task->pa_base,
+				task->pa_base + pkt->cmd_buf_size,
+				cmdq->shift_pa,
+				readl(thread->base + CMDQ_THR_CURR_ADDR),
+				readl(thread->base + CMDQ_THR_END_ADDR));
 			} else {
 				cmdq_task_insert_into_thread(task);
 				smp_mb(); /* modify jump before enable thread */
@@ -530,6 +567,9 @@ static struct mbox_chan *cmdq_xlate(struct mbox_controller *mbox,
 	thread->priority = sp->args[1];
 	thread->atomic_exec = (sp->args[2] != 0);
 	thread->chan = &mbox->chans[ind];
+
+	pr_info("%s ind %d priority %d atomic_exec %d\n",
+		__func__, ind, thread->priority, thread->atomic_exec);
 
 	return &mbox->chans[ind];
 }
