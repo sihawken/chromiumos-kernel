@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b3bb62_9f153a24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:47:53Z",
+      "side": 1,
+      "message": "I\u0027m sorry, gotta retract that until we can straighten this last comment out. And silly me, this failing seems to have been around on all the previous proposals from Qualcomm too, and I missed it...",
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e7d0908_0bfb4866",
@@ -128,6 +145,29 @@
         "startChar": 0,
         "endLine": 2877,
         "endChar": 62
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1de69c3_afdeaad6",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:47:53Z",
+      "side": 1,
+      "message": "wait a second: isn\u0027t this parameter the same thing that\u0027s getting set by ath10k_mac_txpower_recalc()? And judging by the logic there (which performs a \"min()\" computation), we\u0027re likely clobbering that. That means that, for example, AP-reported power limitations might clobber our SAR limitations, or vice versa.\n\nThat seems pretty bad. I think the right solution would be to add the new -\u003etx_power{2,5}g_limit values into ath10k_mac_txpower_recalc() and call that instead.",
+      "range": {
+        "startLine": 2884,
+        "startChar": 0,
+        "endLine": 2884,
+        "endChar": 41
       },
       "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
