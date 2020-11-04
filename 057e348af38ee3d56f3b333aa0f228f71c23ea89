@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba527538_83cba43c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "good enough for now",
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a40211_b1618013",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "add TODO(b/...)",
+      "range": {
+        "startLine": 1333,
+        "startChar": 4,
+        "endLine": 1333,
+        "endChar": 28
+      },
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a70505c_bb6280a0",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "add TODO b/...",
+      "range": {
+        "startLine": 2854,
+        "startChar": 4,
+        "endLine": 2854,
+        "endChar": 53
+      },
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052cef78_0a100571",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6618,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "[don\u0027t need to change now:] this will die upstream",
+      "range": {
+        "startLine": 6618,
+        "startChar": 0,
+        "endLine": 6618,
+        "endChar": 40
+      },
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c454be_87c1a3b3",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 6619,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "[don\u0027t need to change now:] we probably *do* want a properly-specified \"max\" or \"null\" value eventually, because the right way to use this API will end up involving filling in null values for bands that we weren\u0027t previously aware of (e.g., if a driver adds 6GHz band support but we were only aware of 2.4GHz and 5GHz at the time).\n\nJust food for thought when watching v2+ upstream. I\u0027ll probably send this comment there.",
+      "range": {
+        "startLine": 6619,
+        "startChar": 0,
+        "endLine": 6619,
+        "endChar": 44
+      },
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f92d33f_5aff9847",
+        "filename": "net/wireless/nl80211.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14930,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "hmm, why does it need to be \"up\"? CMD_SET_WIPHY + NL80211_ATTR_WIPHY_TX_POWER_SETTING doesn\u0027t need that. I *think* we\u0027re OK with this in our current usage, but that seems like something that should be asked upstream. (I\u0027ll do that.)",
+      "range": {
+        "startLine": 14930,
+        "startChar": 20,
+        "endLine": 14930,
+        "endChar": 47
+      },
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

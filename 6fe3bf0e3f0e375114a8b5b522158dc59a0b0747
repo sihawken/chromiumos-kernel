@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33a6a7b_9180a1cd",
+        "filename": "net/wireless/nl80211.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "*marks resolved*",
+      "parentUuid": "8611fd96_61a76b4d",
+      "range": {
+        "startLine": 1749,
+        "startChar": 4,
+        "endLine": 1749,
+        "endChar": 44
+      },
+      "revId": "6fe3bf0e3f0e375114a8b5b522158dc59a0b0747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78b19430_c90df35b",
@@ -118,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e83eb01_84c05010",
+        "filename": "net/wireless/nl80211.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "*resolved*",
+      "parentUuid": "7d758254_4d31311a",
+      "range": {
+        "startLine": 1818,
+        "startChar": 0,
+        "endLine": 1818,
+        "endChar": 35
+      },
+      "revId": "6fe3bf0e3f0e375114a8b5b522158dc59a0b0747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759f1a08_21960233",
@@ -131,6 +179,24 @@
       "writtenOn": "2020-11-03T22:02:59Z",
       "side": 1,
       "message": "the CMD() belongs here",
+      "revId": "6fe3bf0e3f0e375114a8b5b522158dc59a0b0747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81351057_c2aea21f",
+        "filename": "net/wireless/nl80211.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:51Z",
+      "side": 1,
+      "message": "*resolved*",
+      "parentUuid": "759f1a08_21960233",
       "revId": "6fe3bf0e3f0e375114a8b5b522158dc59a0b0747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
