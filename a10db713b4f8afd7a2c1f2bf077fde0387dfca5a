@@ -33,6 +33,23 @@
       "message": "Have we gotten the new firmware fixing the co-ex issue with WBS on 8822CE yet? If not, it might be pre-mature to enable this.",
       "revId": "a10db713b4f8afd7a2c1f2bf077fde0387dfca5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49917083_48c24e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-11-04T07:43:40Z",
+      "side": 1,
+      "message": "As Abhishek mentioned, this is pending on Realtek\u0027s new firmware to fix the wifi coex issue.",
+      "revId": "a10db713b4f8afd7a2c1f2bf077fde0387dfca5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
