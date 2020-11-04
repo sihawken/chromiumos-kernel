@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe325cf_048cdbff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:00:41Z",
+      "side": 1,
+      "message": "LGTM modulo smallish comments. I\u0027ll send them upstream too.",
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7d0908_0bfb4866",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:00:41Z",
+      "side": 1,
+      "message": "unrelated noise; drop",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a4f031_e3c35a2c",
+        "filename": "drivers/net/wireless/ath/ath10k/hw.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:00:41Z",
+      "side": 1,
+      "message": "drop; you\u0027re picking this up from other context we don\u0027t have in 5.4",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 31
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ba764d_28483092",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2870,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:00:41Z",
+      "side": 1,
+      "message": "static int",
+      "range": {
+        "startLine": 2870,
+        "startChar": 0,
+        "endLine": 2870,
+        "endChar": 3
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b94a64b_9fefa79d",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:00:41Z",
+      "side": 1,
+      "message": "return -EOPNOTSUPP ?",
+      "range": {
+        "startLine": 2875,
+        "startChar": 0,
+        "endLine": 2875,
+        "endChar": 11
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6737540c_517393ad",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:00:41Z",
+      "side": 1,
+      "message": "This looks weird; shouldn\u0027t we return an error? One of those might have been a real value, and we\u0027re just silently dropping them.",
+      "range": {
+        "startLine": 2877,
+        "startChar": 0,
+        "endLine": 2877,
+        "endChar": 62
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
