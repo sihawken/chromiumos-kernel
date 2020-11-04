@@ -81,6 +81,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae1ff32_15e06df3",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-04T22:54:37Z",
+      "side": 1,
+      "message": "[Didn\u0027t finish sending this one, sorry:]\n\nso I guess these are center frequencies? b/c the band actually starts ~10 MHz earlier and ends ~10 MHz later (20MHz channels). we don\u0027t really care right now because we\u0027re not even using the \"query\" feature (only \"SET\"), but maybe worth noting upstream. (I\u0027ll do that.)\n\nContrast the existing regulatory band attributes, which make this absolutely clear:\n\n * @NL80211_ATTR_FREQ_RANGE_START: starting frequencry for the regulatory\n *      rule in KHz. This is not a center of frequency but an actual regulatory\n *      band edge.\n * @NL80211_ATTR_FREQ_RANGE_END: ending frequency for the regulatory rule\n *      in KHz. This is not a center a frequency but an actual regulatory\n *      band edge.",
+      "range": {
+        "startLine": 85,
+        "startChar": 29,
+        "endLine": 85,
+        "endChar": 36
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ba764d_28483092",
