@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf749712_9c97667d",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T23:06:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7d0908_0bfb4866",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a4f031_e3c35a2c",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-04T22:00:41Z",
       "side": 1,
       "message": "drop; you\u0027re picking this up from other context we don\u0027t have in 5.4",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 31
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e218dab_639725a3",
+        "filename": "drivers/net/wireless/ath/ath10k/hw.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T23:06:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a4f031_e3c35a2c",
       "range": {
         "startLine": 623,
         "startChar": 0,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f985ad_38fe21ab",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2870,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T23:06:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ba764d_28483092",
+      "range": {
+        "startLine": 2870,
+        "startChar": 0,
+        "endLine": 2870,
+        "endChar": 3
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b94a64b_9fefa79d",
@@ -140,6 +212,30 @@
       "writtenOn": "2020-11-04T22:00:41Z",
       "side": 1,
       "message": "return -EOPNOTSUPP ?",
+      "range": {
+        "startLine": 2875,
+        "startChar": 0,
+        "endLine": 2875,
+        "endChar": 11
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f53082_365dfcf3",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T23:06:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b94a64b_9fefa79d",
       "range": {
         "startLine": 2875,
         "startChar": 0,
@@ -175,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05e22708_e563d4a3",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2877,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T23:06:37Z",
+      "side": 1,
+      "message": "Ya, I can return EBADRQC         54      /* Invalid request code */  here.",
+      "parentUuid": "6737540c_517393ad",
+      "range": {
+        "startLine": 2877,
+        "startChar": 0,
+        "endLine": 2877,
+        "endChar": 62
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1de69c3_afdeaad6",
         "filename": "drivers/net/wireless/ath/ath10k/mac.c",
         "patchSetId": 9
@@ -186,6 +306,30 @@
       "writtenOn": "2020-11-04T22:47:53Z",
       "side": 1,
       "message": "wait a second: isn\u0027t this parameter the same thing that\u0027s getting set by ath10k_mac_txpower_recalc()? And judging by the logic there (which performs a \"min()\" computation), we\u0027re likely clobbering that. That means that, for example, AP-reported power limitations might clobber our SAR limitations, or vice versa.\n\nThat seems pretty bad. I think the right solution would be to add the new -\u003etx_power{2,5}g_limit values into ath10k_mac_txpower_recalc() and call that instead.",
+      "range": {
+        "startLine": 2884,
+        "startChar": 0,
+        "endLine": 2884,
+        "endChar": 41
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a1c179_0daed799",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T23:06:37Z",
+      "side": 1,
+      "message": "Going through the logic. Will reply back on this,",
+      "parentUuid": "d1de69c3_afdeaad6",
       "range": {
         "startLine": 2884,
         "startChar": 0,
