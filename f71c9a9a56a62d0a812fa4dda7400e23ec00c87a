@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde927d7_80fcb608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T19:18:54Z",
+      "side": 1,
+      "message": "Additionally I have fixed nit comments on typo, indentation and remove from nl80211_add_commands_unsplit() comment.",
+      "revId": "f71c9a9a56a62d0a812fa4dda7400e23ec00c87a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9b19cbc_c86a6fa6",
@@ -14,6 +31,24 @@
       "writtenOn": "2020-11-04T18:12:27Z",
       "side": 1,
       "message": "Nit: misspelling of RANGES?",
+      "revId": "f71c9a9a56a62d0a812fa4dda7400e23ec00c87a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92066302_7d0c6255",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 6618,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-04T19:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b19cbc_c86a6fa6",
       "revId": "f71c9a9a56a62d0a812fa4dda7400e23ec00c87a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
