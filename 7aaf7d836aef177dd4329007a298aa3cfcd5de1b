@@ -16,6 +16,24 @@
       "message": "is this a genuine failure? ",
       "revId": "7aaf7d836aef177dd4329007a298aa3cfcd5de1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c827694_51d9c7a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-05T14:38:34Z",
+      "side": 1,
+      "message": "Yes, same failure:\n\n```\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_deinit\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_init\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_sw_timeline_release\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_sw_timeline_advance\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n chromeos-kernel-4_19-4.19.153-r1682: ERROR: \"pvr_sync_sw_timeline_get\" [drivers/gpu/drm/img-rogue/1.13/pvrsrvkm_1_13.ko] undefined!\n```",
+      "parentUuid": "e6ddcdbc_731ce1d8",
+      "revId": "7aaf7d836aef177dd4329007a298aa3cfcd5de1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
