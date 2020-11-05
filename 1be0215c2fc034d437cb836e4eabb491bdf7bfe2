@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d493b4_fcbe5447",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-05T02:11:59Z",
+      "side": 1,
+      "message": "ah, sure. (marks resolved)",
+      "parentUuid": "e562f89d_706cfaaf",
+      "range": {
+        "startLine": 2943,
+        "startChar": 11,
+        "endLine": 2943,
+        "endChar": 35
+      },
+      "revId": "1be0215c2fc034d437cb836e4eabb491bdf7bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9ead9f9_ac3a42ec",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Ah!!, missed that.",
       "parentUuid": "e9ead9f9_ac3a42ec",
+      "range": {
+        "startLine": 2990,
+        "startChar": 7,
+        "endLine": 2990,
+        "endChar": 24
+      },
+      "revId": "1be0215c2fc034d437cb836e4eabb491bdf7bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07555405_8f4c3427",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-05T02:11:59Z",
+      "side": 1,
+      "message": "just be careful with the \"unlock\" balancing (gotos, returns, etc...)",
+      "parentUuid": "db50ef69_d0fbbc92",
       "range": {
         "startLine": 2990,
         "startChar": 7,
