@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7849c848_2604e44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-05T17:21:22Z",
+      "side": 1,
+      "message": "I sometimes forget that the kernel repository doesn\u0027t have sticky CR+2...",
+      "revId": "caada884160e06f87a3c7eda0f0775f2c0b39139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
