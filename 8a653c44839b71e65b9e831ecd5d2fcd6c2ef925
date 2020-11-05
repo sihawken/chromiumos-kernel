@@ -386,6 +386,30 @@
       },
       "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6ac4b8_c5bc2a08",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-05T00:00:04Z",
+      "side": 1,
+      "message": "the func ath10k_mac_txpower_recalc() is applying the same power limits to both 2g and 5g ... I checking ways to modify to keep 2g and 5g seperated.",
+      "parentUuid": "07a1c179_0daed799",
+      "range": {
+        "startLine": 2884,
+        "startChar": 0,
+        "endLine": 2884,
+        "endChar": 41
+      },
+      "revId": "8a653c44839b71e65b9e831ecd5d2fcd6c2ef925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
