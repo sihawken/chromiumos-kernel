@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "525bcbc3_d127529f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-05T02:08:29Z",
+      "side": 1,
+      "message": "Will this up to Qualcomm on the SAR bug as well.",
+      "parentUuid": "6d0bdea5_3d18055e",
+      "revId": "1be0215c2fc034d437cb836e4eabb491bdf7bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e3044bf_5bc642ca",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-05T01:59:29Z",
       "side": 1,
       "message": "did you run with lockdep (USE\u003dlockdebug)? I expect we\u0027ll probably hit this assertion",
+      "range": {
+        "startLine": 2864,
+        "startChar": 0,
+        "endLine": 2864,
+        "endChar": 38
+      },
+      "revId": "1be0215c2fc034d437cb836e4eabb491bdf7bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6dad15_9e351ac5",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-05T02:08:29Z",
+      "side": 1,
+      "message": "Let me run with this USE flag",
+      "parentUuid": "2e3044bf_5bc642ca",
       "range": {
         "startLine": 2864,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e562f89d_706cfaaf",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-05T02:08:29Z",
+      "side": 1,
+      "message": "Initially I was thinking so, but I see its called from ath10k_bss_association line 3010 ... and will have to move that block down as well which is even bigger set of code ... so preferred the  set function to move up.",
+      "parentUuid": "290cd1ec_a02949b8",
+      "range": {
+        "startLine": 2943,
+        "startChar": 11,
+        "endLine": 2943,
+        "endChar": 35
+      },
+      "revId": "1be0215c2fc034d437cb836e4eabb491bdf7bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9ead9f9_ac3a42ec",
         "filename": "drivers/net/wireless/ath/ath10k/mac.c",
         "patchSetId": 10
@@ -77,6 +143,30 @@
       "writtenOn": "2020-11-05T01:59:29Z",
       "side": 1,
       "message": "this probably means we should be holding conf_mutex, especially now that there\u0027s more than 1 context that might read/write it",
+      "range": {
+        "startLine": 2990,
+        "startChar": 7,
+        "endLine": 2990,
+        "endChar": 24
+      },
+      "revId": "1be0215c2fc034d437cb836e4eabb491bdf7bfe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db50ef69_d0fbbc92",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-05T02:08:29Z",
+      "side": 1,
+      "message": "Ah!!, missed that.",
+      "parentUuid": "e9ead9f9_ac3a42ec",
       "range": {
         "startLine": 2990,
         "startChar": 7,
