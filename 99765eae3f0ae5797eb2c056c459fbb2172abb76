@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f70f60_4bc6ec41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-05T06:56:19Z",
+      "side": 1,
+      "message": "Only nits. I guess I\u0027ll leave it up to you how much to wait on Qualcomm to respond, or just to land it and straighten things out later.",
+      "revId": "99765eae3f0ae5797eb2c056c459fbb2172abb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05448c1a_a30efa58",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 2951,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-05T06:56:19Z",
+      "side": 1,
+      "message": "take it or leave it (I don\u0027t mind that much; and we\u0027ll get a rewrite/v2 eventually anyway): I appreciate the consistency (all \u0027goto\u0027, or all \u0027return\u0027), but the \u0027goto\u0027s really seem unnecessary when there\u0027s no locking/cleanup in this function. I personally would just choose all-\u0027return\u0027",
+      "range": {
+        "startLine": 2951,
+        "startChar": 0,
+        "endLine": 2951,
+        "endChar": 22
+      },
+      "revId": "99765eae3f0ae5797eb2c056c459fbb2172abb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187b4e43_6a77613d",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-05T06:56:19Z",
+      "side": 1,
+      "message": "ath10k_mac_set_sar_specs() seems to have the right level of verbosity already -- I\u0027m not sure if we need this print.",
+      "range": {
+        "startLine": 3025,
+        "startChar": 2,
+        "endLine": 3025,
+        "endChar": 13
+      },
+      "revId": "99765eae3f0ae5797eb2c056c459fbb2172abb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f91633_24eb590c",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-11-05T06:56:19Z",
+      "side": 1,
+      "message": "space after the colon",
+      "range": {
+        "startLine": 3025,
+        "startChar": 42,
+        "endLine": 3025,
+        "endChar": 43
+      },
+      "revId": "99765eae3f0ae5797eb2c056c459fbb2172abb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
