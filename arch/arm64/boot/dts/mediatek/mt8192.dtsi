@@ -1057,6 +1057,7 @@
 			interrupts = <GIC_SPI 435 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&infracfg CLK_INFRA_SCPSYS>;
 			clock-names = "main";
+			memory-region = <&scp_mem_reserved>;
 			status = "disabled";
 		};
 
