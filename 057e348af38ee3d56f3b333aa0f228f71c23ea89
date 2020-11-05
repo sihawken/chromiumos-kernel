@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "859d2474_ddc3ff0c",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-05T02:21:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43a40211_b1618013",
+      "range": {
+        "startLine": 1333,
+        "startChar": 4,
+        "endLine": 1333,
+        "endChar": 28
+      },
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a70505c_bb6280a0",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-04T22:54:51Z",
       "side": 1,
       "message": "add TODO b/...",
+      "range": {
+        "startLine": 2854,
+        "startChar": 4,
+        "endLine": 2854,
+        "endChar": 53
+      },
+      "revId": "057e348af38ee3d56f3b333aa0f228f71c23ea89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29aa4ae5_7b07e4d6",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2020-11-05T02:21:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a70505c_bb6280a0",
       "range": {
         "startLine": 2854,
         "startChar": 4,
