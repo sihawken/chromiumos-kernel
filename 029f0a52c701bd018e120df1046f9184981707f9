@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa2d6d3_1375c893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 116
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-06T03:20:52Z",
+      "side": 1,
+      "message": "Hi Nick, can you help address the latest comments?",
+      "revId": "029f0a52c701bd018e120df1046f9184981707f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
