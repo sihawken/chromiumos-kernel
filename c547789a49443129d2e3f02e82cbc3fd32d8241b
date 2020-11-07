@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67823456_2e82bab7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-07T00:10:57Z",
+      "side": 1,
+      "message": "Not right for downstream.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "c547789a49443129d2e3f02e82cbc3fd32d8241b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc06213b_38bf289e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r1-lte.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-07T00:10:57Z",
+      "side": 1,
+      "message": "Not right for downstream.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "c547789a49443129d2e3f02e82cbc3fd32d8241b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11edc6e6_18671beb",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom-r1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-07T00:10:57Z",
+      "side": 1,
+      "message": "Not right for downstream.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "c547789a49443129d2e3f02e82cbc3fd32d8241b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
