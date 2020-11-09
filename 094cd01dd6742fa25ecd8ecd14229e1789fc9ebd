@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed485b3_0259646f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-11-09T23:17:03Z",
+      "side": 1,
+      "message": "Is this a bug in the backport or in the incoming FROMLIST patch ?\nNote that it helps the rebase scripts if the tags (here: BACKPORT: FROMLIST:) are kept to be able to associate the fix with the culprit. Also, at first glance this one looks like a fix of a patch brought in through a stable release merge, which does not appear to be the case.",
+      "revId": "094cd01dd6742fa25ecd8ecd14229e1789fc9ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c282207f_5b0c90ed",
