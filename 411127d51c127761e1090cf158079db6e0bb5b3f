@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a12a5ce_81a7989c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-11-09T10:35:15Z",
+      "side": 1,
+      "message": "I just sent out the original patch for upstream review. You can pick it in the end, and add Cq-Depend so all the CLs can be merged at once.",
+      "revId": "411127d51c127761e1090cf158079db6e0bb5b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
