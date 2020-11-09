@@ -283,6 +283,14 @@ static int ieee80211_nan_change_conf(struct wiphy *wiphy,
 #endif
 	}
 
+#if CFG80211_VERSION >= KERNEL_VERSION(99,0,0)
+	if (changes & CFG80211_NAN_CONF_CHANGED_CDW_2G)
+		new_conf.cdw_2g = nan_conf_cdw_2g(conf);
+
+	if (changes & CFG80211_NAN_CONF_CHANGED_CDW_5G)
+		new_conf.cdw_5g = nan_conf_cdw_5g(conf);
+#endif
+
 	ret = drv_nan_change_conf(sdata->local, sdata, &new_conf, changes);
 	if (!ret)
 		sdata->u.nan.conf = new_conf;
@@ -1054,8 +1062,14 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
 		      BSS_CHANGED_SSID |
 		      BSS_CHANGED_P2P_PS |
 		      BSS_CHANGED_TXPOWER |
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 		      BSS_CHANGED_TWT;
 	int i, err;
+=======
+		      BSS_CHANGED_TWT |
+		      BSS_CHANGED_HE_OBSS_PD;
+	int err;
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
 	int prev_beacon_int;
 
 	old = sdata_dereference(sdata->u.ap.beacon, sdata);
@@ -1074,6 +1088,9 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
 
 	if (cfg_he_cap(params) && cfg_he_oper(params)) {
 		sdata->vif.bss_conf.he_support = true;
+		sdata->vif.bss_conf.bss_color =
+			le32_get_bits(cfg_he_oper(params)->he_oper_params,
+				      IEEE80211_HE_OPERATION_BSS_COLOR_MASK);
 		sdata->vif.bss_conf.htc_trig_based_pkt_ext =
 			le32_get_bits(cfg_he_oper(params)->he_oper_params,
 				      IEEE80211_HE_OPERATION_DFLT_PE_DURATION_MASK);
@@ -1107,8 +1124,6 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
 	sdata->control_port_no_encrypt = params->crypto.control_port_no_encrypt;
 	sdata->control_port_over_nl80211 =
 				cfg_control_port_over_nl80211(&params->crypto);
-	sdata->control_port_no_preauth =
-				cfg80211_crypto_control_port_no_preauth(&params->crypto);
 	sdata->encrypt_headroom = ieee80211_cs_headroom(sdata->local,
 							&params->crypto,
 							sdata->vif.type);
@@ -1120,8 +1135,6 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
 			params->crypto.control_port_no_encrypt;
 		vlan->control_port_over_nl80211 =
 			cfg_control_port_over_nl80211(&params->crypto);
-		vlan->control_port_no_preauth =
-			cfg80211_crypto_control_port_no_preauth(&params->crypto);
 		vlan->encrypt_headroom =
 			ieee80211_cs_headroom(sdata->local,
 					      &params->crypto,
@@ -1135,9 +1148,12 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
 	sdata->vif.bss_conf.twt_responder = params->twt_responder;
 	sdata->vif.bss_conf.he_obss_pd = params->he_obss_pd;
 #endif
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 #if CFG80211_VERSION >= KERNEL_VERSION(5,7,0)
 	sdata->vif.bss_conf.he_bss_color = params->he_bss_color;
 #endif
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
 
 	sdata->vif.bss_conf.ssid_len = params->ssid_len;
 	if (params->ssid_len)
@@ -3884,6 +3900,7 @@ void ieee80211_nan_func_terminated(struct ieee80211_vif *vif,
 {
 	struct ieee80211_sub_if_data *sdata = vif_to_sdata(vif);
 	struct cfg80211_nan_func *func;
+	struct wireless_dev *wdev;
 	u64 cookie;
 
 	if (WARN_ON(!ieee80211_viftype_nan(vif->type)))
@@ -3904,16 +3921,18 @@ void ieee80211_nan_func_terminated(struct ieee80211_vif *vif,
 
 	cfg80211_free_nan_func(func);
 
-	cfg80211_nan_func_terminated(ieee80211_vif_to_wdev(vif), inst_id,
-				     reason, cookie, gfp);
+	wdev = ieee80211_vif_to_wdev(vif);
+	if (!WARN_ON_ONCE(!wdev))
+		cfg80211_nan_func_terminated(wdev, inst_id,
+					     reason, cookie, gfp);
 }
 #endif
 EXPORT_SYMBOL(ieee80211_nan_func_terminated);
 
 #if CFG80211_VERSION < KERNEL_VERSION(4,9,0)
 void ieee80211_nan_func_match(struct ieee80211_vif *vif,
-			      struct cfg80211_nan_match_params *match,
-			      gfp_t gfp){
+		              struct cfg80211_nan_match_params *match,
+		              gfp_t gfp){
 }
 #endif
 #if CFG80211_VERSION >= KERNEL_VERSION(4,9,0)
@@ -3923,6 +3942,7 @@ void ieee80211_nan_func_match(struct ieee80211_vif *vif,
 {
 	struct ieee80211_sub_if_data *sdata = vif_to_sdata(vif);
 	struct cfg80211_nan_func *func;
+	struct wireless_dev *wdev;
 
 	if (WARN_ON(!ieee80211_viftype_nan(vif->type)))
 		return;
@@ -3938,7 +3958,9 @@ void ieee80211_nan_func_match(struct ieee80211_vif *vif,
 
 	spin_unlock_bh(&sdata->u.nan.func_lock);
 
-	cfg80211_nan_match(ieee80211_vif_to_wdev(vif), match, gfp);
+	wdev = ieee80211_vif_to_wdev(vif);
+	if (!WARN_ON_ONCE(!wdev))
+		cfg80211_nan_match(wdev, match, gfp);
 }
 #endif
 EXPORT_SYMBOL(ieee80211_nan_func_match);
@@ -4088,6 +4110,7 @@ ieee80211_abort_pmsr(struct wiphy *wiphy, struct wireless_dev *dev,
 }
 #endif
 
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 #if CFG80211_VERSION >= KERNEL_VERSION(5,7,0)
 static int ieee80211_set_tid_config(struct wiphy *wiphy,
 				    struct net_device *dev,
@@ -4146,6 +4169,8 @@ static int ieee80211_reset_tid_config(struct wiphy *wiphy,
 }
 #endif
 
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
 #if CFG80211_VERSION < KERNEL_VERSION(3,14,0)
 static int _wrap_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
 			 struct ieee80211_channel *chan, bool offchan,
@@ -4332,11 +4357,5 @@ const struct cfg80211_ops mac80211_config_ops = {
 #endif
 #if CFG80211_VERSION >= KERNEL_VERSION(5,2,0)
 	.probe_mesh_link = ieee80211_probe_mesh_link,
-#endif
-#if CFG80211_VERSION >= KERNEL_VERSION(5,7,0)
-	.set_tid_config = ieee80211_set_tid_config,
-#endif
-#if CFG80211_VERSION >= KERNEL_VERSION(5,7,0)
-	.reset_tid_config = ieee80211_reset_tid_config,
 #endif
 };
