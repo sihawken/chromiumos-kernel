@@ -53,9 +53,15 @@ static struct memory_type_mapping mem_type_mapping_tbl[] = {
 	{"EXTLAST", NULL, 0, 0xFE},
 };
 
+enum btmrvl_flags {
+	BTMRVL_FLAG_POWER_DOWN_SUSPEND = BIT(0)
+};
+
+static const u32 btmrvl_sd8x97_flags = BTMRVL_FLAG_POWER_DOWN_SUSPEND;
+
 static const struct of_device_id btmrvl_sdio_of_match_table[] = {
-	{ .compatible = "marvell,sd8897-bt" },
-	{ .compatible = "marvell,sd8997-bt" },
+	{ .compatible = "marvell,sd8897-bt", .data = &btmrvl_sd8x97_flags },
+	{ .compatible = "marvell,sd8997-bt", .data = &btmrvl_sd8x97_flags },
 	{ }
 };
 
@@ -101,12 +107,17 @@ static int btmrvl_sdio_probe_of(struct device *dev,
 {
 	struct btmrvl_plt_wake_cfg *cfg;
 	int ret;
+	u32 *data;
+
 
 	if (!dev->of_node ||
 	    !of_match_node(btmrvl_sdio_of_match_table, dev->of_node)) {
 		pr_err("sdio platform data not available\n");
 		return -1;
 	}
+
+	data = device_get_match_data(dev);
+	card->flags = data ? *data : 0;
 
 	card->plt_of_node = dev->of_node;
 
@@ -1583,6 +1594,10 @@ static int btmrvl_sdio_probe(struct sdio_func *func,
 		ret = -ENODEV;
 		goto disable_host_int;
 	}
+
+	if (card->flags & BTMRVL_FLAG_POWER_DOWN_SUSPEND)
+		set_bit(HCI_QUIRK_POWER_DOWN_SYSTEM_SUSPEND,
+			&priv->btmrvl_dev.hcidev->quirks);
 
 	return 0;
 
