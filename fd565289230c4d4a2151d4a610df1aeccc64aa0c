@@ -16,6 +16,23 @@
       "message": "Please help to review this fixup patch for MFG bus idle check, thanks",
       "revId": "fd565289230c4d4a2151d4a610df1aeccc64aa0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b20cf7_574bc24d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-10T03:41:27Z",
+      "side": 1,
+      "message": "LGTM, Nicolas can take a second look.\n\n(how about the endless waiting question mentioned earlier?)",
+      "revId": "fd565289230c4d4a2151d4a610df1aeccc64aa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
