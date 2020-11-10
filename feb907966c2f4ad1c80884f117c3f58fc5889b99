@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de2e739_73a5ee41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 121
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-10T07:33:02Z",
+      "side": 1,
+      "message": "Merged fixup from CL:2528773",
+      "revId": "feb907966c2f4ad1c80884f117c3f58fc5889b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
