@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "bc4bdb73_6040cd3d",
         "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
@@ -20,10 +21,34 @@
         "endChar": 42
       },
       "revId": "cecf95d21fe07330275809344135066a3d394eec",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "831097b2_6307304d",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-11-10T05:18:45Z",
+      "side": 1,
+      "message": "Please check the fixup patch CL:2528773 thanks",
+      "parentUuid": "bc4bdb73_6040cd3d",
+      "range": {
+        "startLine": 120,
+        "startChar": 38,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "cecf95d21fe07330275809344135066a3d394eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "8b1e5223_4c1c26da",
         "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
@@ -37,8 +62,25 @@
       "side": 1,
       "message": "Are we okay to wait forever and possibly deadlock?",
       "revId": "cecf95d21fe07330275809344135066a3d394eec",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e55fda_c88927e1",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-11-10T05:18:45Z",
+      "side": 1,
+      "message": "From hardware perspective, the bus should be idle between job done and power off.\nAre you suggest that anything else that we should take care of?",
+      "parentUuid": "8b1e5223_4c1c26da",
+      "revId": "cecf95d21fe07330275809344135066a3d394eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
