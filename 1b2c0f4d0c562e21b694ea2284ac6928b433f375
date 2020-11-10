@@ -16,6 +16,24 @@
       "message": "Evan: can we cherry pick this to R87?",
       "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999d5a87_b32fd53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-10T16:38:16Z",
+      "side": 1,
+      "message": "It\u0027s starting to get late. According to b/170934481 I thought this was only needed for Drawcia, so I wasn\u0027t planning to cherry-pick.\n\nThis would also affect SD on volteer, right? Has that been tested?",
+      "parentUuid": "457c9799_ca48a026",
+      "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
