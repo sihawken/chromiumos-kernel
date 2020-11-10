@@ -81,6 +81,24 @@
       "parentUuid": "8b1e5223_4c1c26da",
       "revId": "cecf95d21fe07330275809344135066a3d394eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c859936f_673d26e7",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8192/mali_kbase_runtime_pm.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-10T05:37:26Z",
+      "side": 1,
+      "message": "Maybe it\u0027s fine, was just wondering if this might hang forever, but if you\u0027re confident it can\u0027t, I\u0027m good.",
+      "parentUuid": "56e55fda_c88927e1",
+      "revId": "cecf95d21fe07330275809344135066a3d394eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
