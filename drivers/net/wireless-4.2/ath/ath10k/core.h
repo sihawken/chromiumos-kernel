@@ -1166,6 +1166,9 @@ struct ath10k {
 	struct rchan *rfs_cfr_capture;
 
 	u32 burst_dur[4];
+
+	bool calc_busy;
+
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
 };

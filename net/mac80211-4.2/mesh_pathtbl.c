@@ -866,10 +866,10 @@ void mesh_plink_broken(struct sta_info *sta)
 	rcu_read_unlock();
 	if (paths_deactivated > 0) {
 		signal_avg = (s8) -ewma_read(&sta->avg_signal);
-		sdata_info(sta->sdata, " MESH MPL the link to %pM is broken and %d path deactivated signal %d dbm signal_avg %d dbm\n",
+		sdata_info(sta->sdata, " MESH MPL the link to %pM is broken and %d path deactivated signal %d dbm signal_avg %d dbm medium busy %u\n",
 			   sta->addr, paths_deactivated,
 			   sta->last_signal,
-			   signal_avg);
+			   signal_avg, sta->local->hw.medium_busy);
 		mesh_continuous_tx_fail_cnt(sta);
 	}
 }
