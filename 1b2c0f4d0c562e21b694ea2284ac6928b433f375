@@ -51,6 +51,24 @@
       "message": "a general question - why was this not upstreamed and landed as CHROMIUM? ",
       "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b54f61c_76d4dd5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-10T18:25:19Z",
+      "side": 1,
+      "message": "It\u0027s happening. See the first bug in BUG\u003d for the rationale and the second bug for reconciliation with upstream.",
+      "parentUuid": "340d1417_0d2b0b21",
+      "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
