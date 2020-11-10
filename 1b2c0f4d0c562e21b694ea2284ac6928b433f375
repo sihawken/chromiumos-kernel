@@ -69,6 +69,24 @@
       "parentUuid": "340d1417_0d2b0b21",
       "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302fcf49_78203ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-10T23:51:22Z",
+      "side": 1,
+      "message": "posted a cherry-pick here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2530143",
+      "parentUuid": "999d5a87_b32fd53c",
+      "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
