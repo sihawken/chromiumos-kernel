@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b00d7a_496a85b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-11-10T02:34:37Z",
+      "side": 1,
+      "message": "Please help to review this fixup patch for MFG bus idle check, thanks",
+      "revId": "fd565289230c4d4a2151d4a610df1aeccc64aa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
