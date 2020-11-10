@@ -34,6 +34,23 @@
       "parentUuid": "457c9799_ca48a026",
       "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340d1417_0d2b0b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-11-10T18:15:32Z",
+      "side": 1,
+      "message": "a general question - why was this not upstreamed and landed as CHROMIUM? ",
+      "revId": "1b2c0f4d0c562e21b694ea2284ac6928b433f375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
