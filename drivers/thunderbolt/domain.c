@@ -574,14 +574,45 @@ int tb_domain_runtime_resume(struct tb *tb)
 	return 0;
 }
 
+static int tb_switch_check_authorized(struct device *dev, void *data)
+{
+	struct tb_switch *sw = tb_to_switch(dev);
+
+	return sw && sw->authorized;
+}
+
+/**
+ * tb_domain_disapprove_switch() - Disapprove switch
+ * @tb: Domain the switch belongs to
+ * @sw: Switch to disapprove
+ *
+ * This will disconnect PCIe tunnel from parent to this @sw.
+ *
+ * Return: %0 on success and negative errno in case of failure.
+ */
+int tb_domain_disapprove_switch(struct tb *tb, struct tb_switch *sw)
+{
+	int ret;
+
+	if (!tb->cm_ops->disapprove_switch)
+		return -EPERM;
+
+	/* Downstream PCIe tunnels must be disconnected first */
+	ret = device_for_each_child(&sw->dev, NULL, tb_switch_check_authorized);
+	if (ret)
+		return -EBUSY;
+
+	return tb->cm_ops->disapprove_switch(tb, sw);
+}
+
 /**
  * tb_domain_approve_switch() - Approve switch
  * @tb: Domain the switch belongs to
  * @sw: Switch to approve
  *
  * This will approve switch by connection manager specific means. In
- * case of success the connection manager will create tunnels for all
- * supported protocols.
+ * case of success the connection manager will create PCIe tunnel from
+ * parent to @sw.
  */
 int tb_domain_approve_switch(struct tb *tb, struct tb_switch *sw)
 {

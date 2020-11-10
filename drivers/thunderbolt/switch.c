@@ -1358,10 +1358,16 @@ static int tb_switch_set_authorized(struct tb_switch *sw, unsigned int val)
 	if (!mutex_trylock(&sw->tb->lock))
 		return restart_syscall();
 
-	if (sw->authorized)
+	if (!!sw->authorized == !!val)
 		goto unlock;
 
 	switch (val) {
+	/* Disapprove switch */
+	case 0:
+		if (tb_route(sw))
+			ret = tb_domain_disapprove_switch(sw->tb, sw);
+		break;
+
 	/* Approve switch */
 	case 1:
 		if (sw->key)
