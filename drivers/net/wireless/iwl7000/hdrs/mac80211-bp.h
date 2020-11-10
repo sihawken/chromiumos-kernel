@@ -737,6 +737,8 @@ static inline bool ieee80211_has_nan_iftype(unsigned int iftype)
 struct cfg80211_nan_conf {
 	u8 master_pref;
 	u8 bands;
+	u8 cdw_2g;
+	u8 cdw_5g;
 };
 
 enum nl80211_nan_function_type {
@@ -825,6 +827,14 @@ bool ieee80211_has_nan_iftype(unsigned int iftype)
 	return iftype & BIT(NL80211_IFTYPE_NAN);
 }
 #endif /* CFG80211_VERSION < KERNEL_VERSION(4,9,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(99,0,0)
+#define nan_conf_cdw_2g(conf) 1
+#define nan_conf_cdw_5g(conf) 1
+#else
+#define nan_conf_cdw_2g(conf) ((conf)->cdw_2g)
+#define nan_conf_cdw_5g(conf) ((conf)->cdw_5g)
+#endif
 
 #if CFG80211_VERSION < KERNEL_VERSION(4,20,0)
 #define beacon_ftm_len(beacon, m) 0
@@ -2126,10 +2136,6 @@ int ieee80211_get_vht_max_nss(struct ieee80211_vht_cap *cap,
 			      unsigned int max_vht_nss);
 #endif
 
-#if CFG80211_VERSION < KERNEL_VERSION(5,8,0)
-#define NL80211_EXT_FEATURE_BEACON_PROTECTION_CLIENT -1
-#endif
-
 #if CFG80211_VERSION < KERNEL_VERSION(99,99,0)
 #define NL80211_EXT_FEATURE_PROTECTED_TWT -1
 #endif
@@ -2161,6 +2167,7 @@ static inline size_t cfg80211_rekey_akm(struct cfg80211_gtk_rekey_data *data)
 	return data->akm;
 #endif
 }
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 
 #if CFG80211_VERSION < KERNEL_VERSION(5,7,0)
 /**
@@ -2465,3 +2472,5 @@ static inline u8 cfg80211_he_gi(struct rate_info *ri)
 }
 
 #endif /* < 4.19.0 */
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)

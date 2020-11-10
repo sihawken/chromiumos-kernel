@@ -332,6 +332,7 @@ static u32 iwl_get_channel_flags(u8 ch_num, int ch_idx, enum nl80211_band band,
 
 static int iwl_nl80211_band_from_channel_idx(int ch_idx)
 {
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 	if (ch_idx >= NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS) {
 #ifndef CPTCFG_IWLWIFI_WIFI_6_SUPPORT
 		/* Skip 6 GHz band/channels if UHB is unsupported */
@@ -341,6 +342,8 @@ static int iwl_nl80211_band_from_channel_idx(int ch_idx)
 #endif /* CPTCFG_IWLWIFI_WIFI_6_SUPPORT */
 	}
 
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
 	if (ch_idx >= NUM_2GHZ_CHANNELS)
 		return NL80211_BAND_5GHZ;
 	return NL80211_BAND_2GHZ;
@@ -874,10 +877,6 @@ static void iwl_init_he_override(struct iwl_trans *trans,
 				cpu_to_le16(IEEE80211_HE_MCS_NOT_SUPPORTED << 2);
 		}
 
-		if (trans->dbg_cfg.ack_en & 0x1)
-			iftype_data->he_cap.he_cap_elem.mac_cap_info[2] |=
-				IEEE80211_HE_MAC_CAP2_ACK_EN;
-
 		if (trans->dbg_cfg.no_ldpc)
 			iftype_data->he_cap.he_cap_elem.phy_cap_info[1] &=
 				~IEEE80211_HE_PHY_CAP1_LDPC_CODING_IN_PAYLOAD;
@@ -1345,15 +1344,11 @@ static u32 iwl_nvm_get_regdom_bw_flags(const u16 *nvm_chan,
 			flags &= ~NL80211_RRF_NO_HT40PLUS;
 		if (nvm_chan[ch_idx] >= FIRST_2GHZ_HT_MINUS)
 			flags &= ~NL80211_RRF_NO_HT40MINUS;
-	} else if (ch_idx < NUM_2GHZ_CHANNELS + NUM_5GHZ_CHANNELS &&
-		   nvm_flags & NVM_CHANNEL_40MHZ) {
+	} else if (nvm_flags & NVM_CHANNEL_40MHZ) {
 		if ((ch_idx - NUM_2GHZ_CHANNELS) % 2 == 0)
 			flags &= ~NL80211_RRF_NO_HT40PLUS;
 		else
 			flags &= ~NL80211_RRF_NO_HT40MINUS;
-	} else if (nvm_flags & NVM_CHANNEL_40MHZ) {
-		flags &= ~NL80211_RRF_NO_HT40PLUS;
-		flags &= ~NL80211_RRF_NO_HT40MINUS;
 	}
 
 	if (!(nvm_flags & NVM_CHANNEL_80MHZ))

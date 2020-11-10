@@ -47,9 +47,8 @@ static bool iwl_alive_fn(struct iwl_notif_wait_data *notif_wait,
 		container_of(notif_wait, struct iwl_xvt, notif_wait);
 	struct iwl_xvt_alive_data *alive_data = data;
 	struct xvt_alive_resp_ver2 *palive2;
-	struct iwl_alive_ntf_v3 *palive3;
-	struct iwl_alive_ntf_v4 *palive4;
-	struct iwl_alive_ntf_v5 *palive5;
+	struct mvm_alive_resp_v3 *palive3;
+	struct mvm_alive_resp *palive4;
 	struct iwl_lmac_alive *lmac1, *lmac2;
 	struct iwl_umac_alive *umac;
 	u32 rx_packet_payload_size = iwl_rx_packet_payload_len(pkt);
@@ -102,30 +101,7 @@ static bool iwl_alive_fn(struct iwl_notif_wait_data *notif_wait,
 			xvt->trans->dbg.lmac_error_event_table[1] =
 				le32_to_cpu(lmac2_err_ptr);
 
-			IWL_DEBUG_FW(xvt, "Alive VER4\n");
-		} else if (iwl_fw_lookup_notif_ver(xvt->fw, LEGACY_GROUP,
-						   UCODE_ALIVE_NTFY, 0) == 5) {
-			__le32 lmac2_err_ptr;
-
-			palive5 = (void *)pkt->data;
-			status = le16_to_cpu(palive5->status);
-			flags = le16_to_cpu(palive5->flags);
-			lmac1 = &palive5->lmac_data[0];
-			lmac2 = &palive5->lmac_data[1];
-			umac = &palive5->umac_data;
-			lmac2_err_ptr = lmac2->dbg_ptrs.error_event_table_ptr;
-			xvt->trans->dbg.lmac_error_event_table[1] =
-				le32_to_cpu(lmac2_err_ptr);
-
-			xvt->trans->sku_id[0] = le32_to_cpu(palive5->sku_id.data[0]);
-			xvt->trans->sku_id[1] = le32_to_cpu(palive5->sku_id.data[1]);
-			xvt->trans->sku_id[2] = le32_to_cpu(palive5->sku_id.data[2]);
-
-			IWL_DEBUG_FW(xvt,
-				     "Alive VER5 - Got sku_id: 0x0%x 0x0%x 0x0%x\n",
-				     xvt->trans->sku_id[0],
-				     xvt->trans->sku_id[1],
-				     xvt->trans->sku_id[2]);
+			IWL_DEBUG_FW(xvt, "Alive VER4 CDB\n");
 		} else {
 			IWL_ERR(xvt, "unrecognized alive notificatio\n");
 			return false;
@@ -166,7 +142,7 @@ static int iwl_xvt_load_ucode_wait_alive(struct iwl_xvt *xvt,
 	const struct fw_img *fw;
 	int ret;
 	enum iwl_ucode_type old_type = xvt->fwrt.cur_fw_img;
-	static const u16 alive_cmd[] = { UCODE_ALIVE_NTFY };
+	static const u16 alive_cmd[] = { MVM_ALIVE };
 	struct iwl_scd_txq_cfg_cmd cmd = {
 				.scd_queue = IWL_XVT_DEFAULT_TX_QUEUE,
 				.action = SCD_CFG_ENABLE_QUEUE,
@@ -218,6 +194,7 @@ static int iwl_xvt_load_ucode_wait_alive(struct iwl_xvt *xvt,
 	/* fresh firmware was loaded */
 	xvt->fw_error = false;
 
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 	ret = iwl_pnvm_load(xvt->trans, &xvt->notif_wait);
 	if (ret) {
 		IWL_ERR(xvt, "Timeout waiting for PNVM load!\n");
@@ -225,6 +202,8 @@ static int iwl_xvt_load_ucode_wait_alive(struct iwl_xvt *xvt,
 		return ret;
 	}
 
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
 	iwl_trans_fw_alive(xvt->trans, alive_data.scd_base_addr);
 
 	ret = iwl_init_paging(&xvt->fwrt, ucode_type);
