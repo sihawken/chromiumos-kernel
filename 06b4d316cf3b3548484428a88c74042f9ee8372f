@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c0b4683_eaa66e33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "nit: This line generally comes after the BUG,TEST etc. tags and next to the Change-Id. Gerrit adds a bunch of other tags (Reviewed-by, Tested-by etc) at the end too; this will ensure all these tags are together.\n\nExample: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2527946/3//COMMIT_MSG",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "75cbd6e6_4dd2d7bc",
@@ -14,6 +37,207 @@
       "writtenOn": "2020-11-09T23:16:09Z",
       "side": 1,
       "message": "Gentle ping.",
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579db3c6_8ffdce10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "Sorry for the delay, but I haven\u0027t had the cycles to get around to this earlier. I\u0027ve left some comments about the additions by themselves.\n\nBut a meta-comment: I don\u0027t have the expertise regarding device_attach()/the bus driver model to determine whether the usage of the function in that form is recommended (it LGTM FWIW).\n\nI will defer to someone who is more familiar with that framework chime in (maybe levinale@)",
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf95f215_c4ab7f52",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "I would suggest we move these static declarations (and the related comment) to the top of the file alongside the other similar declarations.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89dbb094_629748c5",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "nit: not required (we exit if strtobool returns an error).",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a49d9e_93728551",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "nit: Not required, since for_each_pci_dev() explicitly initializes this with pci_get_device() ( which returns NULL on error) and checks the result for NULL.",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd33e8b_9544efee",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "Why not pci_err?",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dd793e_384ae9b9",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "nit : space after \"allowlist\" and before comment-end token.",
+      "range": {
+        "startLine": 150,
+        "startChar": 64,
+        "endLine": 150,
+        "endChar": 66
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50383448_e1dc0b74",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "Should we halt the system? It seems a little draconian to kill the entire system here, just because the PCI allow-list mechanisms failed to initialize.\n\nWe should still allow the system to function, but just roll back any allow-list driver sysfs which was created (There will be log messages at both the kernel and user-space level highlighting this error). If there is no sysfs for allow-list, nothing can be added to it.",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 7
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6260d7b6_6c9dfb12",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "I think this is protected by a semaphore elsewhere, so should be similarly guarded here.",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7577087e_88336abf",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-10T20:24:52Z",
+      "side": 1,
+      "message": "nit: we aren\u0027t using underscores for the other messages, so it would be nice to  to be consistent and either remove the underscores or add a verb to the |reason| statement, e.g \"driver_allowlist_lockdown enforced\"",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 39
+      },
       "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
