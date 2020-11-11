@@ -270,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bb0a7f_c08bdde1",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-11T02:52:22Z",
+      "side": 1,
+      "message": "Ack\n\nThanks for the explanation.",
+      "parentUuid": "2a136cd7_9d5ea515",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35dd793e_384ae9b9",
@@ -319,6 +343,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a3ff291_834be42e",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-11T02:52:22Z",
+      "side": 1,
+      "message": "Thanks for explaining the rationale.\n\nI think it\u0027s fine to spill over to another line, and keep the space (that would be more in accordance with the style guidelines).",
+      "parentUuid": "5b3cc2a6_94fffd23",
+      "range": {
+        "startLine": 150,
+        "startChar": 64,
+        "endLine": 150,
+        "endChar": 66
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50383448_e1dc0b74",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 4
@@ -354,6 +402,30 @@
       "side": 1,
       "message": "\u003e Should we halt the system? It seems a little draconian to kill the entire system here, just because the PCI allow-list mechanisms failed to initialize.\n\nA failure here would generally mean out-of-memory, so the system is likely not going to be able boot anyway. So I think letting it continue may be a moot.\n\nBut even if we were to, I guess you are envisioning a behavior where the system should continue to work, just at a reduced functionality (external thunderbolt devices would not work)? Please note that in that case user will get a notification on the lines of \"driver not authorized\" / \"device not secure\", even for a device he already used earlier; where as he should really be getting \"something went wrong, file feedback, reboot and this will likely get fixed\".\nI think there should be a UI element that tells user about this (or reboot), otherwise there shall be confusion, wdyt?",
       "parentUuid": "50383448_e1dc0b74",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 7
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800b7b0a_b7d12ac6",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-11T02:52:22Z",
+      "side": 1,
+      "message": "\u003e I think there should be a UI element that tells user about this (or reboot), otherwise there shall be confusion, wdyt?\n\nI agree there should be some UI. FWIU there will be a udev event when the device bind gets blocked (although I\u0027m not clear on how UI plans to handle the udev event; and likely it won\u0027t have the detail that the allowlist mechanism failed to initialize).\n\nI would anticipate that a bugreport filed will indicate the failed init in dmesg (unless it is overwritten).\n\nTBH I\u0027m not sure what the right solution is here, but I\u0027m wary of panic() or BUG() calls being added unless they are absolutely necessary.\n\nCan we return whatever error message bus_create_file() returns? That is what\u0027s being currently done, and it seems reasonable to continue to do that (adding an additional error print if necessary).",
+      "parentUuid": "ed14168d_7d7bcb4d",
       "range": {
         "startLine": 171,
         "startChar": 2,
