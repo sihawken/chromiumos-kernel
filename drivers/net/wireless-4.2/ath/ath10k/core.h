@@ -620,6 +620,8 @@ struct ath10k_debug {
 	struct ath10k_fw_crash_data *fw_crash_data;
 	struct dentry *debugfs_smartant;
 	struct ath10k_tx_delay_stats *tx_delay_stats[IEEE80211_NUM_TIDS];
+	struct completion ofdm_ani_event;
+	struct completion cck_ani_event;
 };
 
 enum ath10k_state {

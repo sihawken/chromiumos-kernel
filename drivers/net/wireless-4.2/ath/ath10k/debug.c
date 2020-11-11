@@ -3057,8 +3057,91 @@ static const struct file_operations fops_ps_state_enable = {
 
 #define ATH10K_ANI_CAP_SHIFT	16
 #define ATH10K_ANI_CAP_MASK	0x80000000
-#define ATH10K_ANI_LEVEL_MAX	6
+#define ATH10K_ANI_LEVEL_MAX	9
 #define ATH10K_ANI_LEVEL_AUTO	255
+
+static int ath10k_debug_get_ani_level(struct ath10k *ar)
+{
+	unsigned long time_left;
+	u32 ofdm_cmdid = 0, cck_cmdid = 0;
+	int ret;
+
+	lockdep_assert_held(&ar->conf_mutex);
+
+	if (!(ar->phy_capability & WHAL_WLAN_11G_CAPABILITY)) {
+		ofdm_cmdid = ar->wmi.cmd->pdev_get_ani_ofdm_config_cmdid;
+	} else {
+		cck_cmdid = ar->wmi.cmd->pdev_get_ani_cck_config_cmdid;
+		ofdm_cmdid = ar->wmi.cmd->pdev_get_ani_ofdm_config_cmdid;
+	}
+
+	if (ofdm_cmdid) {
+		reinit_completion(&ar->debug.ofdm_ani_event);
+
+		ret = ath10k_wmi_pdev_get_ani_level(ar, ofdm_cmdid);
+		if (ret) {
+			ath10k_warn(ar,
+				    "failed to request ofdm ani level: %d\n",
+				    ret);
+			return ret;
+		}
+		time_left =
+			wait_for_completion_timeout(&ar->debug.ofdm_ani_event,
+						    1 * HZ);
+		if (time_left == 0)
+			return -ETIMEDOUT;
+	}
+
+	if (cck_cmdid) {
+		reinit_completion(&ar->debug.cck_ani_event);
+
+		ret = ath10k_wmi_pdev_get_ani_level(ar, cck_cmdid);
+		if (ret) {
+			ath10k_warn(ar, "failed to request cck ani level: %d\n",
+				    ret);
+			return ret;
+		}
+		time_left =
+			wait_for_completion_timeout(&ar->debug.cck_ani_event,
+						    1 * HZ);
+		if (time_left == 0)
+			return -ETIMEDOUT;
+	}
+
+	return 0;
+}
+
+static ssize_t ath10k_read_ani_level(struct file *file, char __user *user_buf,
+				     size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	char buf[128];
+	int ret, len = 0;
+
+	mutex_lock(&ar->conf_mutex);
+
+	if (ar->state != ATH10K_STATE_ON) {
+		ret = -ENETDOWN;
+		goto unlock;
+	}
+
+	ret = ath10k_debug_get_ani_level(ar);
+	if (ret) {
+		ath10k_warn(ar, "failed to request ani level: %d\n", ret);
+		goto unlock;
+	}
+
+	len += scnprintf(buf, sizeof(buf), "ofdm level %d cck level %d\n",
+			 ar->ofdm_level, ar->cck_level);
+
+	mutex_unlock(&ar->conf_mutex);
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
+
+unlock:
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
 
 static ssize_t ath10k_write_ani_level(struct file *file,
 				      const char __user *user_buf,
@@ -3149,6 +3232,7 @@ exit:
 
 static const struct file_operations fops_ani_level = {
 	.write = ath10k_write_ani_level,
+	.read = ath10k_read_ani_level,
 	.open = simple_open,
 	.owner = THIS_MODULE,
 	.llseek = default_llseek,
@@ -3734,6 +3818,8 @@ int ath10k_debug_register(struct ath10k *ar)
 
 	init_completion(&ar->debug.tpc_complete);
 	init_completion(&ar->debug.fw_stats_complete);
+	init_completion(&ar->debug.ofdm_ani_event);
+	init_completion(&ar->debug.cck_ani_event);
 
 	debugfs_create_file("fw_stats", S_IRUSR, ar->debug.debugfs_phy, ar,
 			    &fops_fw_stats);

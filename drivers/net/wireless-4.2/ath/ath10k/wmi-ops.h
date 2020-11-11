@@ -230,6 +230,7 @@ struct wmi_ops {
 	struct sk_buff *(*gen_peer_cfr_capture_conf)(struct ath10k *ar,
 						     u32 vdev_id, const u8 *mac,
 						     const struct wmi_peer_cfr_capture_conf_arg *arg);
+	struct sk_buff *(*gen_pdev_get_ani_level)(struct ath10k *ar);
 };
 
 int ath10k_wmi_cmd_send(struct ath10k *ar, struct sk_buff *skb, u32 cmd_id);
@@ -1489,6 +1490,21 @@ ath10k_wmi_pdev_sa_disabled_ant_sel(struct ath10k *ar, u32 mode,
 
 	return ath10k_wmi_cmd_send(ar, skb,
 				   ar->wmi.cmd->pdev_set_smart_ant_cmdid);
+}
+
+static inline int
+ath10k_wmi_pdev_get_ani_level(struct ath10k *ar, u32 cmdid)
+{
+	struct sk_buff *skb;
+
+	if (!ar->wmi.ops->gen_pdev_get_ani_level)
+		return -EOPNOTSUPP;
+
+	skb = ar->wmi.ops->gen_pdev_get_ani_level(ar);
+	if (IS_ERR(skb))
+		return PTR_ERR(skb);
+
+	return ath10k_wmi_cmd_send(ar, skb, cmdid);
 }
 
 #ifdef CONFIG_ATH10K_SMART_ANTENNA
