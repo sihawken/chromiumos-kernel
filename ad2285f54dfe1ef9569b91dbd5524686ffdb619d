@@ -16,6 +16,24 @@
       "message": "Wanna review this and \"cherry picks\"? There are some variations on the others, because of course our kernels are somewhat inconsistent ;)",
       "revId": "ad2285f54dfe1ef9569b91dbd5524686ffdb619d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1ef5bc_32bce72d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-11T02:30:19Z",
+      "side": 1,
+      "message": "What did I do to deserve this? ;) It looks like mka@ introduced this on arm in chromeos-4.19 with CL:1662656",
+      "parentUuid": "82a9b759_d1118129",
+      "revId": "ad2285f54dfe1ef9569b91dbd5524686ffdb619d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
