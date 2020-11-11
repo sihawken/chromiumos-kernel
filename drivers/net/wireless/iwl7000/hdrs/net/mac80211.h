@@ -316,7 +316,6 @@ struct ieee80211_vif_chanctx_switch {
  *	functionality changed for this BSS (AP mode).
  * @BSS_CHANGED_TWT: TWT status changed
  * @BSS_CHANGED_HE_OBSS_PD: OBSS Packet Detection status changed.
- * @BSS_CHANGED_HE_BSS_COLOR: BSS Color has changed
  *
  */
 enum ieee80211_bss_change {
@@ -349,7 +348,6 @@ enum ieee80211_bss_change {
 	BSS_CHANGED_FTM_RESPONDER	= 1<<26,
 	BSS_CHANGED_TWT			= 1<<27,
 	BSS_CHANGED_HE_OBSS_PD		= 1<<28,
-	BSS_CHANGED_HE_BSS_COLOR	= 1<<29,
 
 	/* when adding here, make sure to change ieee80211_reconfig */
 };
@@ -498,6 +496,7 @@ struct ieee80211_ftm_responder_params {
  * This structure keeps information about a BSS (and an association
  * to that BSS) that can change during the lifetime of the BSS.
  *
+ * @bss_color: 6-bit value to mark inter-BSS frame, if BSS supports HE
  * @htc_trig_based_pkt_ext: default PE in 4us units, if BSS supports HE
  * @multi_sta_back_32bit: supports BA bitmap of 32-bits in Multi-STA BACK
  * @uora_exists: is the UORA element advertised by AP
@@ -577,7 +576,7 @@ struct ieee80211_ftm_responder_params {
  * @ssid: The SSID of the current vif. Valid in AP and IBSS mode.
  * @ssid_len: Length of SSID given in @ssid.
  * @hidden_ssid: The SSID of the current vif is hidden. Only valid in AP-mode.
- * @txpower: TX power in dBm.  INT_MIN means not configured.
+ * @txpower: TX power in dBm
  * @txpower_type: TX power adjustment used to control per packet Transmit
  *	Power Control (TPC) in lower driver for the current vif. In particular
  *	TPC is enabled if value passed in %txpower_type is
@@ -608,10 +607,14 @@ struct ieee80211_ftm_responder_params {
  *	in order to discover all the nontransmitted BSSIDs in the set.
  * @he_oper: HE operation information of the AP we are connected to
  * @he_obss_pd: OBSS Packet Detection parameters.
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
  * @he_bss_color: BSS coloring settings, if BSS supports HE
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
  */
 struct ieee80211_bss_conf {
 	const u8 *bssid;
+	u8 bss_color;
 	u8 htc_trig_based_pkt_ext;
 	bool multi_sta_back_32bit;
 	bool uora_exists;
@@ -675,7 +678,10 @@ struct ieee80211_bss_conf {
 		u16 nss_set;
 	} he_oper;
 	struct ieee80211_he_obss_pd he_obss_pd;
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 	struct cfg80211_he_bss_color he_bss_color;
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
 };
 
 /**
@@ -839,8 +845,11 @@ enum mac80211_tx_control_flags {
 	IEEE80211_TX_CTRL_AMSDU			= BIT(3),
 	IEEE80211_TX_CTRL_FAST_XMIT		= BIT(4),
 	IEEE80211_TX_CTRL_SKIP_MPATH_LOOKUP	= BIT(5),
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
 	IEEE80211_TX_CTRL_HW_80211_ENCAP	= BIT(6),
 	IEEE80211_TX_CTRL_NO_SEQNO		= BIT(7),
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
 };
 
 /*
@@ -1301,6 +1310,7 @@ enum mac80211_rx_flags {
  * enum mac80211_rx_encoding_flags - MCS & bandwidth flags
  *
  * @RX_ENC_FLAG_SHORTPRE: Short preamble was used for this frame
+ * @RX_ENC_FLAG_40MHZ: HT40 (40 MHz) was used
  * @RX_ENC_FLAG_SHORT_GI: Short guard interval was used
  * @RX_ENC_FLAG_HT_GF: This frame was received in a HT-greenfield transmission,
  *	if the driver fills this value it should add
@@ -1312,6 +1322,7 @@ enum mac80211_rx_flags {
  */
 enum mac80211_rx_encoding_flags {
 	RX_ENC_FLAG_SHORTPRE		= BIT(0),
+	RX_ENC_FLAG_40MHZ		= BIT(1),
 	RX_ENC_FLAG_SHORT_GI		= BIT(2),
 	RX_ENC_FLAG_HT_GF		= BIT(3),
 	RX_ENC_FLAG_STBC_MASK		= BIT(4) | BIT(5),
@@ -1668,6 +1679,11 @@ struct ieee80211_vif {
 
 	u32 driver_flags;
 
+#ifdef CPTCFG_IWLMVM_VENDOR_CMDS
+	bool filter_grat_arp_unsol_na;
+	bool filter_gtk;
+#endif
+
 #ifdef CPTCFG_MAC80211_DEBUGFS
 	struct dentry *debugfs_dir;
 #endif
@@ -2014,7 +2030,6 @@ struct ieee80211_sta_txpwr {
  * @support_p2p_ps: indicates whether the STA supports P2P PS mechanism or not.
  * @max_rc_amsdu_len: Maximum A-MSDU size in bytes recommended by rate control.
  * @max_tid_amsdu_len: Maximum A-MSDU size in bytes for this TID
- * @txpwr: the station tx power configuration
  * @txq: per-TID data TX queues (if driver uses the TXQ abstraction); note that
  *	the last entry (%IEEE80211_NUM_TIDS) is used for non-data frames
  */
@@ -3508,10 +3523,6 @@ enum ieee80211_reconfig_type {
  *	in AP mode, this callback will not be called when the flag
  *	%IEEE80211_HW_AP_LINK_PS is set. Must be atomic.
  *
- * @sta_set_txpwr: Configure the station tx power. This callback set the tx
- *	power for the station.
- *	This callback can sleep.
- *
  * @sta_state: Notifies low level driver about state transition of a
  *	station (which can be the AP, a client, IBSS/WDS/mesh peer etc.)
  *	This callback is mutually exclusive with @sta_add/@sta_remove.
@@ -3837,9 +3848,6 @@ enum ieee80211_reconfig_type {
  *
  * @start_pmsr: start peer measurement (e.g. FTM) (this call can sleep)
  * @abort_pmsr: abort peer measurement (this call can sleep)
- * @set_tid_config: Apply TID specific configurations. This callback may sleep.
- * @reset_tid_config: Reset TID specific configuration for the peer.
- *	This callback may sleep.
  */
 struct ieee80211_ops {
 	void (*tx)(struct ieee80211_hw *hw,
@@ -4144,13 +4152,6 @@ struct ieee80211_ops {
 			  struct cfg80211_pmsr_request *request);
 	void (*abort_pmsr)(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 			   struct cfg80211_pmsr_request *request);
-	int (*set_tid_config)(struct ieee80211_hw *hw,
-			      struct ieee80211_vif *vif,
-			      struct ieee80211_sta *sta,
-			      struct cfg80211_tid_config *tid_conf);
-	int (*reset_tid_config)(struct ieee80211_hw *hw,
-				struct ieee80211_vif *vif,
-				struct ieee80211_sta *sta, u8 tids);
 };
 
 /**
@@ -4759,6 +4760,7 @@ void ieee80211_tx_status_irqsafe(struct ieee80211_hw *hw,
 				 struct sk_buff *skb);
 
 /**
+<<<<<<< HEAD   (8f83de CHROMIUM: iwl7000: mvm: assign SAR table revision to the com)
  * ieee80211_tx_status_8023 - transmit status callback for 802.3 frame format
  *
  * Call this function for all transmitted data frames after their transmit
@@ -4779,6 +4781,8 @@ void ieee80211_tx_status_8023(struct ieee80211_hw *hw,
 			       struct sk_buff *skb);
 
 /**
+=======
+>>>>>>> BRANCH (7839ae BACKPORT: drm/i915: Bump skl+ max plane width to 5k for line)
  * ieee80211_report_low_ack - report non-responding station
  *
  * When operating in AP-mode, call this function to report a non-responding
@@ -5277,26 +5281,6 @@ ieee80211_gtk_rekey_add(struct ieee80211_vif *vif,
  */
 void ieee80211_gtk_rekey_notify(struct ieee80211_vif *vif, const u8 *bssid,
 				const u8 *replay_ctr, gfp_t gfp);
-
-/**
- * ieee80211_key_mic_failure - increment MIC failure counter for the key
- *
- * Note: this is really only safe if no other RX function is called
- * at the same time.
- *
- * @keyconf: the key in question
- */
-void ieee80211_key_mic_failure(struct ieee80211_key_conf *keyconf);
-
-/**
- * ieee80211_key_replay - increment replay counter for the key
- *
- * Note: this is really only safe if no other RX function is called
- * at the same time.
- *
- * @keyconf: the key in question
- */
-void ieee80211_key_replay(struct ieee80211_key_conf *keyconf);
 
 /**
  * ieee80211_wake_queue - wake specific queue
@@ -6639,16 +6623,5 @@ u32 ieee80211_calc_rx_airtime(struct ieee80211_hw *hw,
 u32 ieee80211_calc_tx_airtime(struct ieee80211_hw *hw,
 			      struct ieee80211_tx_info *info,
 			      int len);
-/**
- * ieee80211_set_hw_80211_encap - enable hardware encapsulation offloading.
- *
- * This function is used to notify mac80211 that a vif can be passed raw 802.3
- * frames. The driver needs to then handle the 802.11 encapsulation inside the
- * hardware or firmware.
- *
- * @vif: &struct ieee80211_vif pointer from the add_interface callback.
- * @enable: indicate if the feature should be turned on or off
- */
-bool ieee80211_set_hw_80211_encap(struct ieee80211_vif *vif, bool enable);
 
 #endif /* MAC80211_H */

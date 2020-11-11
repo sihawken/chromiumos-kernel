@@ -23,6 +23,9 @@
 #include <asm/unaligned.h>
 
 #include "ieee80211_i.h"
+#ifdef CPTCFG_IWLMVM_VENDOR_CMDS
+#include "packet_filtering.h"
+#endif
 #include "driver-ops.h"
 #include "led.h"
 #include "mesh.h"
@@ -93,44 +96,13 @@ static u8 *ieee80211_get_bssid(struct ieee80211_hdr *hdr, size_t len,
  * This function cleans up the SKB, i.e. it removes all the stuff
  * only useful for monitoring.
  */
-static struct sk_buff *ieee80211_clean_skb(struct sk_buff *skb,
-					   unsigned int present_fcs_len,
-					   unsigned int rtap_space)
+static void remove_monitor_info(struct sk_buff *skb,
+				unsigned int present_fcs_len,
+				unsigned int rtap_space)
 {
-	struct ieee80211_hdr *hdr;
-	unsigned int hdrlen;
-	__le16 fc;
-
 	if (present_fcs_len)
 		__pskb_trim(skb, skb->len - present_fcs_len);
 	__pskb_pull(skb, rtap_space);
-
-	hdr = (void *)skb->data;
-	fc = hdr->frame_control;
-
-	/*
-	 * Remove the HT-Control field (if present) on management
-	 * frames after we've sent the frame to monitoring. We
-	 * (currently) don't need it, and don't properly parse
-	 * frames with it present, due to the assumption of a
-	 * fixed management header length.
-	 */
-	if (likely(!ieee80211_is_mgmt(fc) || !ieee80211_has_order(fc)))
-		return skb;
-
-	hdrlen = ieee80211_hdrlen(fc);
-	hdr->frame_control &= ~cpu_to_le16(IEEE80211_FCTL_ORDER);
-
-	if (!pskb_may_pull(skb, hdrlen)) {
-		dev_kfree_skb(skb);
-		return NULL;
-	}
-
-	memmove(skb->data + IEEE80211_HT_CTL_LEN, skb->data,
-		hdrlen - IEEE80211_HT_CTL_LEN);
-	__pskb_pull(skb, IEEE80211_HT_CTL_LEN);
-
-	return skb;
 }
 
 static inline bool should_drop_frame(struct sk_buff *skb, int present_fcs_len,
@@ -858,8 +830,8 @@ ieee80211_rx_monitor(struct ieee80211_local *local, struct sk_buff *origskb,
 			return NULL;
 		}
 
-		return ieee80211_clean_skb(origskb, present_fcs_len,
-					   rtap_space);
+		remove_monitor_info(origskb, present_fcs_len, rtap_space);
+		return origskb;
 	}
 
 	ieee80211_handle_mu_mimo_mon(monitor_sdata, origskb, rtap_space);
@@ -902,7 +874,8 @@ ieee80211_rx_monitor(struct ieee80211_local *local, struct sk_buff *origskb,
 	if (!origskb)
 		return NULL;
 
-	return ieee80211_clean_skb(origskb, present_fcs_len, rtap_space);
+	remove_monitor_info(origskb, present_fcs_len, rtap_space);
+	return origskb;
 }
 
 static void ieee80211_parse_qos(struct ieee80211_rx_data *rx)
@@ -1482,7 +1455,8 @@ ieee80211_rx_h_check_dup(struct ieee80211_rx_data *rx)
 		return RX_CONTINUE;
 
 	if (ieee80211_is_ctl(hdr->frame_control) ||
-	    ieee80211_is_any_nullfunc(hdr->frame_control) ||
+	    ieee80211_is_nullfunc(hdr->frame_control) ||
+	    ieee80211_is_qos_nullfunc(hdr->frame_control) ||
 	    is_multicast_ether_addr(hdr->addr1))
 		return RX_CONTINUE;
 
@@ -1869,7 +1843,8 @@ ieee80211_rx_h_sta_process(struct ieee80211_rx_data *rx)
 	 * Drop (qos-)data::nullfunc frames silently, since they
 	 * are used only to control station power saving mode.
 	 */
-	if (ieee80211_is_any_nullfunc(hdr->frame_control)) {
+	if (ieee80211_is_nullfunc(hdr->frame_control) ||
+	    ieee80211_is_qos_nullfunc(hdr->frame_control)) {
 		I802_DEBUG_INC(rx->local->rx_handlers_drop_nullfunc);
 
 		/*
@@ -2434,7 +2409,7 @@ static int ieee80211_drop_unencrypted(struct ieee80211_rx_data *rx, __le16 fc)
 drop_check:
 	/* Drop unencrypted frames if key is set. */
 	if (unlikely(!ieee80211_has_protected(fc) &&
-		     !ieee80211_is_any_nullfunc(fc) &&
+		     !ieee80211_is_nullfunc(fc) &&
 		     ieee80211_is_data(fc) && rx->key))
 		return -EACCES;
 
@@ -2566,8 +2541,7 @@ static void ieee80211_deliver_skb_to_local_stack(struct sk_buff *skb,
 	struct net_device *dev = sdata->dev;
 
 	if (unlikely((skb->protocol == sdata->control_port_protocol ||
-		     (skb->protocol == cpu_to_be16(ETH_P_PREAUTH) &&
-		      !sdata->control_port_no_preauth)) &&
+		      skb->protocol == cpu_to_be16(ETH_P_PREAUTH)) &&
 		     sdata->control_port_over_nl80211)) {
 		struct ieee80211_rx_status *status = IEEE80211_SKB_RXCB(skb);
 		bool noencrypt = !(status->flag & RX_FLAG_DECRYPTED);
@@ -2600,6 +2574,23 @@ ieee80211_deliver_skb(struct ieee80211_rx_data *rx)
 	skb = rx->skb;
 	xmit_skb = NULL;
 
+#ifdef CPTCFG_IWLMVM_VENDOR_CMDS
+	/*
+	 * Filter packets in case that configured to do so by user space,
+	 * and we are associated to an Hotspot AP and have an IP address.
+	 */
+	if (sdata->vif.filter_grat_arp_unsol_na &&
+	    sdata->vif.bss_conf.arp_addr_cnt &&
+	    ieee80211_is_gratuitous_arp_unsolicited_na(skb)) {
+		dev_kfree_skb(skb);
+		return;
+	}
+	if (sdata->vif.filter_gtk && sdata->vif.bss_conf.arp_addr_cnt &&
+	    ieee80211_is_shared_gtk(skb)) {
+		dev_kfree_skb(skb);
+		return;
+	}
+#endif
 	ieee80211_rx_stats(dev, skb->len);
 
 	if (rx->sta) {
@@ -4244,6 +4235,12 @@ void ieee80211_check_fast_rx(struct sta_info *sta)
 		fastrx.icv_len = key->conf.icv_len;
 	}
 
+#ifdef CPTCFG_IWLMVM_VENDOR_CMDS
+	if (sdata->vif.filter_grat_arp_unsol_na &&
+	    sdata->vif.bss_conf.arp_addr_cnt)
+		fastrx.drop_grat_arp_unsol_na = true;
+#endif
+
 	assign = true;
  clear_rcu:
 	rcu_read_unlock();
@@ -4452,6 +4449,12 @@ static bool ieee80211_invoke_fast_rx(struct ieee80211_rx_data *rx,
 	memcpy(skb_push(skb, sizeof(addrs)), &addrs, sizeof(addrs));
 
 	skb->dev = fast_rx->dev;
+
+#ifdef CPTCFG_IWLMVM_VENDOR_CMDS
+	if (fast_rx->drop_grat_arp_unsol_na &&
+	    ieee80211_is_gratuitous_arp_unsolicited_na(skb))
+		goto drop;
+#endif
 
 	ieee80211_rx_stats(fast_rx->dev, skb->len);
 
