@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696625c5_1326597a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-11T16:29:17Z",
+      "side": 1,
+      "message": "I think this improves the behavior a bunch.  As I commented upstream, though, I think it\u0027s still broken for the case where PDC isn\u0027t used.  Seems like we could still land this, though.",
+      "revId": "9a20524220f1cd86c964ce27f816f5a37ba6d0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
