@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa297eb1_79593089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e nit: This line generally comes after the BUG,TEST etc. tags and next to the Change-Id. Gerrit adds a bunch of other tags (Reviewed-by, Tested-by etc) at the end too; this will ensure all these tags are together.\n\u003e \n\u003e Example: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2527946/3//COMMIT_MSG\n\nSure, will do.",
+      "parentUuid": "9c0b4683_eaa66e33",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "75cbd6e6_4dd2d7bc",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25de63ac_ee3ea81d",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e I would suggest we move these static declarations (and the related comment) to the top of the file alongside the other similar declarations.\n\nSure, will do.",
+      "parentUuid": "bf95f215_c4ab7f52",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89dbb094_629748c5",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 4
@@ -94,6 +142,30 @@
       "writtenOn": "2020-11-10T20:24:52Z",
       "side": 1,
       "message": "nit: not required (we exit if strtobool returns an error).",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b609f5a_0dac7034",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e nit: not required (we exit if strtobool returns an error).\n\nAck, will do.",
+      "parentUuid": "89dbb094_629748c5",
       "range": {
         "startLine": 130,
         "startChar": 14,
@@ -129,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "415187d6_969e3257",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e nit: Not required, since for_each_pci_dev() explicitly initializes this with pci_get_device() ( which returns NULL on error) and checks the result for NULL.\n\nAck, will do.",
+      "parentUuid": "f0a49d9e_93728551",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcd33e8b_9544efee",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 4
@@ -140,6 +236,30 @@
       "writtenOn": "2020-11-10T20:24:52Z",
       "side": 1,
       "message": "Why not pci_err?",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a136cd7_9d5ea515",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e Why not pci_err?\n\npci_err emits messages in the context of a pci_dev. There is no pci_dev here (lockdown is a PCI bus attribute).",
+      "parentUuid": "bcd33e8b_9544efee",
       "range": {
         "startLine": 139,
         "startChar": 2,
@@ -175,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b3cc2a6_94fffd23",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e nit : space after \"allowlist\" and before comment-end token.\n\nAdding a space makes it 81 cols, so trying to restrict it to 80 cols if possible. (understand that 100 cols are not allowed, but 80 cols is still recommended)",
+      "parentUuid": "35dd793e_384ae9b9",
+      "range": {
+        "startLine": 150,
+        "startChar": 64,
+        "endLine": 150,
+        "endChar": 66
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50383448_e1dc0b74",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 4
@@ -186,6 +330,30 @@
       "writtenOn": "2020-11-10T20:24:52Z",
       "side": 1,
       "message": "Should we halt the system? It seems a little draconian to kill the entire system here, just because the PCI allow-list mechanisms failed to initialize.\n\nWe should still allow the system to function, but just roll back any allow-list driver sysfs which was created (There will be log messages at both the kernel and user-space level highlighting this error). If there is no sysfs for allow-list, nothing can be added to it.",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 7
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed14168d_7d7bcb4d",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e Should we halt the system? It seems a little draconian to kill the entire system here, just because the PCI allow-list mechanisms failed to initialize.\n\nA failure here would generally mean out-of-memory, so the system is likely not going to be able boot anyway. So I think letting it continue may be a moot.\n\nBut even if we were to, I guess you are envisioning a behavior where the system should continue to work, just at a reduced functionality (external thunderbolt devices would not work)? Please note that in that case user will get a notification on the lines of \"driver not authorized\" / \"device not secure\", even for a device he already used earlier; where as he should really be getting \"something went wrong, file feedback, reboot and this will likely get fixed\".\nI think there should be a UI element that tells user about this (or reboot), otherwise there shall be confusion, wdyt?",
+      "parentUuid": "50383448_e1dc0b74",
       "range": {
         "startLine": 171,
         "startChar": 2,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "657e3f58_78674e4f",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e I think this is protected by a semaphore elsewhere, so should be similarly guarded here.\n\nGood catch! Will do.",
+      "parentUuid": "6260d7b6_6c9dfb12",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7577087e_88336abf",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 4
@@ -232,6 +424,30 @@
       "writtenOn": "2020-11-10T20:24:52Z",
       "side": 1,
       "message": "nit: we aren\u0027t using underscores for the other messages, so it would be nice to  to be consistent and either remove the underscores or add a verb to the |reason| statement, e.g \"driver_allowlist_lockdown enforced\"",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 39
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc9d26c_ce637c6d",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-11T02:09:50Z",
+      "side": 1,
+      "message": "\u003e nit: we aren\u0027t using underscores for the other messages, so it would be nice to  to be consistent and either remove the underscores or add a verb to the |reason| statement, e.g \"driver_allowlist_lockdown enforced\"\n\nSure, will do.",
+      "parentUuid": "7577087e_88336abf",
       "range": {
         "startLine": 213,
         "startChar": 11,
