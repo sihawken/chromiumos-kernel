@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab256af5_1bd20a07",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-11T10:12:11Z",
+      "side": 1,
+      "message": "That would also work for me.",
+      "parentUuid": "70e25306_af505b7c",
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41ca216_278033ae",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-11-11T09:44:01Z",
       "side": 1,
       "message": "Just a reminder: The interleave scan related changes are still under upstream review and there are some changes in this function. Please submit this patch after interleave scan is landed.\n\nref: https://patchwork.kernel.org/project/bluetooth/list/?series\u003d381773",
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a95fbd3_ee1a0ac0",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-11T10:12:11Z",
+      "side": 1,
+      "message": "Uh oh. Thanks for reminding.\nMaybe it\u0027s better if I separate the changes in this file.",
+      "parentUuid": "b41ca216_278033ae",
       "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4db68e14_1f37c2d3",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-11T10:12:11Z",
+      "side": 1,
+      "message": "I would prefer to put it here, the reason is only apparent in the CL \"HW offload handle controller reset\".\nWhen the controller is restarted, we need to re-register all of the monitors by sending them again to the controller to get a new handle. After getting the reply, we need to mark it as active, but we don\u0027t want to call add_adv_patterns_monitor_cmd_complete() since nobody in userspace are expecting the mgmt return.",
+      "parentUuid": "638b1592_274218ea",
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a403229c_7632a74a",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 6
@@ -82,6 +136,30 @@
       "writtenOn": "2020-11-11T09:44:01Z",
       "side": 1,
       "message": "nit: perhaps optimize to r-\u003ehigh \u003c r-\u003elow || r-\u003ehigh \u003e MSFT_HIGH || r-\u003elow \u003c MSFT_LOW",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 54
+      },
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4605cea8_1ba370c9",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-11T10:12:11Z",
+      "side": 1,
+      "message": "I\u0027m not too sure about this.\nThe spec doesn\u0027t explicitly tells us that r-\u003ehigh should be \u003e\u003d r-\u003elow, although what you mention is enforced in Intel chip.",
+      "parentUuid": "a403229c_7632a74a",
       "range": {
         "startLine": 266,
         "startChar": 0,
