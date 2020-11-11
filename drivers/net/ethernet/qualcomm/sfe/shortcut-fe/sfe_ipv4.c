@@ -890,6 +890,14 @@ void sfe_ipv4_mark_rule(struct sfe_connection_mark *mark)
 					      mark->src_ip.ip, mark->src_port,
 					      mark->dest_ip.ip, mark->dest_port);
 	if (c) {
+		if (ntohs(mark->src_port) == TRACE_PORT ||
+		    ntohs(mark->dest_port) == TRACE_PORT) {
+		       printk("connection mark updated: p:%d s:%pI4:%u d:%pI4:%u old_mark:%u new_mark:%u\n",
+			      mark->protocol, &mark->src_ip.ip,
+                              ntohs(mark->src_port), &mark->dest_ip.ip,
+                              ntohs(mark->dest_port), c->original_match->mark,
+                              mark->mark);
+		}
 		WARN_ON((c->original_match->mark != 0) &&
 			(c->reply_match->mark != 0) &&
 			(mark->mark == 0));
@@ -1091,6 +1099,15 @@ static void sfe_ipv4_flush_sfe_ipv4_connection(struct sfe_ipv4 *si,
 	u64 now_jiffies;
 	sfe_sync_rule_callback_t sync_rule_callback;
 
+	if (ntohs(c->src_port) == TRACE_PORT ||
+	    ntohs(c->dest_port) == TRACE_PORT) {
+		printk("flush: p:%d s:%pI4(%pI4):%u(%u) d:%pI4(%pI4):%u(%u)\n",
+		       c->protocol, &c->src_ip, &c->src_ip_xlate,
+		       ntohs(c->src_port), ntohs(c->src_port_xlate),
+		       &c->dest_ip, &c->dest_ip_xlate, ntohs(c->dest_port),
+		       ntohs(c->dest_port_xlate));
+	}
+
 	rcu_read_lock();
 	spin_lock_bh(&si->lock);
 	si->connection_flushes++;
@@ -1160,6 +1177,14 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 	udph = (struct sfe_ipv4_udp_hdr *)(skb->data + ihl);
 	src_port = udph->source;
 	dest_port = udph->dest;
+#if 0
+	if (ntohs(src_port) == TRACE_PORT ||
+	    ntohs(dest_port) == TRACE_PORT) {
+		printk("udp forward: start: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+		       ntohs(iph->id), iph->protocol, &src_ip, ntohs(src_port),
+		       &dest_ip, ntohs(dest_port));
+	}
+#endif
 
 	spin_lock_bh(&si->lock);
 
@@ -1172,6 +1197,12 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("udp forward: no connection found: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("no connection found\n");
 		return 0;
 	}
@@ -1188,6 +1219,12 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("udp forward: flush-on-find: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("flush on find\n");
 		sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 		return 0;
@@ -1224,6 +1261,12 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("udp forward: ttl too low: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("ttl too low\n");
 		sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 		return 0;
@@ -1240,6 +1283,12 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("udp forward: larger than mtu: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("larger than mtu\n");
 		sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 		return 0;
@@ -1254,6 +1303,13 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		       SFE_IPV4_CONNECTION_MATCH_FLAG_QOS_RESOLVED))) {
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
+
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("udp forward: force slow path for QoS: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		return 0;
 	}
 
@@ -1263,6 +1319,14 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 	if (unlikely(force_slow_path)) {
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
+
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("udp forward: force slow path - flow_accel_delay_pkts %d: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       cm->connection->flow_accel_delay_pkts,
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		return 0;
 	}
 
@@ -1422,6 +1486,16 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 	 * Mark that this packet has been fast forwarded.
 	 */
 	skb->fast_forwarded = 1;
+	if (ntohs(src_port) == TRACE_PORT || ntohs(dest_port) == TRACE_PORT) {
+		int packet_num = cm->rx_packet_count + cm->rx_packet_count64;
+		if (packet_num	< TRACE_PKTS_INITIAL ||
+		    packet_num % TRACE_PKTS_INTERVAL == 0) {
+			printk("udp forward: finished pkt %d: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       packet_num, ntohs(iph->id), iph->protocol,
+			       &src_ip, ntohs(src_port), &dest_ip,
+			       ntohs(dest_port));
+		}
+	}
 
 	/*
 	 * Send the packet on its way.
@@ -1555,6 +1629,14 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 	src_port = tcph->source;
 	dest_port = tcph->dest;
 	flags = tcp_flag_word(tcph);
+#if 0
+	if (ntohs(src_port) == TRACE_PORT ||
+	    ntohs(dest_port) == TRACE_PORT) {
+		printk("tcp forward: start: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+		       ntohs(iph->id), iph->protocol, &src_ip, ntohs(src_port),
+		       &dest_ip, ntohs(dest_port));
+	}
+#endif
 
 	spin_lock_bh(&si->lock);
 
@@ -1573,6 +1655,13 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: no connection found - fast flags: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       ntohs(iph->id), iph->protocol, &src_ip,
+				       ntohs(src_port), &dest_ip,
+				       ntohs(dest_port));
+			}
 			DEBUG_TRACE("no connection found - fast flags\n");
 			return 0;
 		}
@@ -1580,6 +1669,15 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("tcp forward: no connection found - slow flags 0x%x: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohl(flags & (TCP_FLAG_SYN | TCP_FLAG_RST |
+					      TCP_FLAG_FIN | TCP_FLAG_ACK))
+			       >> 16,
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("no connection found - slow flags: 0x%x\n",
 			    flags & (TCP_FLAG_SYN | TCP_FLAG_RST | TCP_FLAG_FIN | TCP_FLAG_ACK));
 		return 0;
@@ -1597,6 +1695,12 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("tcp forward: flush-on-find: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("flush on find\n");
 		sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 		return 0;
@@ -1632,6 +1736,12 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("tcp forward: ttl too low: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("ttl too low\n");
 		sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 		return 0;
@@ -1648,6 +1758,12 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("tcp forward: larger than mtu: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("larger than mtu\n");
 		sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 		return 0;
@@ -1664,6 +1780,15 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
 
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("tcp forward: TCP flags are not fast 0x%x: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohl(flags & (TCP_FLAG_SYN | TCP_FLAG_RST |
+					      TCP_FLAG_FIN | TCP_FLAG_ACK))
+			       >> 16,
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		DEBUG_TRACE("TCP flags: 0x%x are not fast\n",
 			    flags & (TCP_FLAG_SYN | TCP_FLAG_RST | TCP_FLAG_FIN | TCP_FLAG_ACK));
 		sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
@@ -1683,6 +1808,13 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		       SFE_IPV4_CONNECTION_MATCH_FLAG_QOS_RESOLVED))) {
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
+
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("tcp forward: force slow path for QoS: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		return 0;
 	}
 
@@ -1692,6 +1824,14 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 	if (unlikely(force_slow_path)) {
 		si->packets_not_forwarded++;
 		spin_unlock_bh(&si->lock);
+
+		if (ntohs(src_port) == TRACE_PORT ||
+		    ntohs(dest_port) == TRACE_PORT) {
+			printk("tcp forward: force slow path - flow_accel_delay_pkts %d: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       cm->connection->flow_accel_delay_pkts,
+			       ntohs(iph->id), iph->protocol, &src_ip,
+			       ntohs(src_port), &dest_ip, ntohs(dest_port));
+		}
 		return 0;
 	}
 
@@ -1719,6 +1859,14 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: %u exceeds right edge %u: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       seq, cm->protocol_state.tcp.max_end + 1,
+				       ntohs(iph->id), iph->protocol, &src_ip,
+				       ntohs(src_port), &dest_ip,
+				       ntohs(dest_port));
+			}
 			DEBUG_TRACE("seq: %u exceeds right edge: %u\n",
 				    seq, cm->protocol_state.tcp.max_end + 1);
 			sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
@@ -1736,6 +1884,13 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: TCP data offset %u too small: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       data_offs, ntohs(iph->id), iph->protocol,
+				       &src_ip, ntohs(src_port), &dest_ip,
+				       ntohs(dest_port));
+			}
 			DEBUG_TRACE("TCP data offset: %u, too small\n", data_offs);
 			sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 			return 0;
@@ -1753,6 +1908,13 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: SACK size is wrong: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       ntohs(iph->id), iph->protocol, &src_ip,
+				       ntohs(src_port), &dest_ip,
+				       ntohs(dest_port));
+			}
 			DEBUG_TRACE("TCP option SACK size is wrong\n");
 			sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 			return 0;
@@ -1769,6 +1931,13 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: TCP data offset %u past end of packet %u: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       data_offs, len, ntohs(iph->id),
+				       iph->protocol, &src_ip, ntohs(src_port),
+				       &dest_ip, ntohs(dest_port));
+			}
 			DEBUG_TRACE("TCP data offset: %u, past end of packet: %u\n",
 				    data_offs, len);
 			sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
@@ -1788,6 +1957,15 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: TCP seq %u before left edge %u: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       end, cm->protocol_state.tcp.end -
+				       counter_cm->protocol_state.tcp.max_win -
+				       1, ntohs(iph->id),
+				       iph->protocol, &src_ip, ntohs(src_port),
+				       &dest_ip, ntohs(dest_port));
+			}
 			DEBUG_TRACE("seq: %u before left edge: %u\n",
 				    end, cm->protocol_state.tcp.end - counter_cm->protocol_state.tcp.max_win - 1);
 			sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
@@ -1804,6 +1982,15 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: TCP ack %u exceeds right edge %u: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       sack,
+				       counter_cm->protocol_state.tcp.end + 1,
+				       ntohs(iph->id), iph->protocol, &src_ip,
+				       ntohs(src_port), &dest_ip,
+				       ntohs(dest_port));
+			}
 			DEBUG_TRACE("ack: %u exceeds right edge: %u\n",
 				    sack, counter_cm->protocol_state.tcp.end + 1);
 			sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
@@ -1824,6 +2011,14 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 			si->packets_not_forwarded++;
 			spin_unlock_bh(&si->lock);
 
+			if (ntohs(src_port) == TRACE_PORT ||
+			    ntohs(dest_port) == TRACE_PORT) {
+				printk("tcp forward: TCP ack %u before left edge %u: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+				       sack, left_edge,
+				       ntohs(iph->id), iph->protocol, &src_ip,
+				       ntohs(src_port), &dest_ip,
+				       ntohs(dest_port));
+			}
 			DEBUG_TRACE("ack: %u before left edge: %u\n", sack, left_edge);
 			sfe_ipv4_flush_sfe_ipv4_connection(si, c, SFE_SYNC_REASON_FLUSH);
 			return 0;
@@ -2002,6 +2197,16 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 	 * Mark that this packet has been fast forwarded.
 	 */
 	skb->fast_forwarded = 1;
+	if (ntohs(src_port) == TRACE_PORT || ntohs(dest_port) == TRACE_PORT) {
+		int packet_num = cm->rx_packet_count + cm->rx_packet_count64;
+		if (packet_num	< TRACE_PKTS_INITIAL ||
+		    packet_num % TRACE_PKTS_INTERVAL == 0) {
+			printk("tcp forward: finished pkt %d: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+			       packet_num, ntohs(iph->id), iph->protocol,
+			       &src_ip, ntohs(src_port), &dest_ip,
+			       ntohs(dest_port));
+		}
+	}
 
 	/*
 	 * Send the packet on its way.
@@ -2025,6 +2230,7 @@ static int sfe_ipv4_recv_icmp(struct sfe_ipv4 *si, struct sk_buff *skb, struct n
 			      unsigned int len, struct sfe_ipv4_ip_hdr *iph, unsigned int ihl)
 {
 	struct icmphdr *icmph;
+	struct sfe_ipv4_ip_hdr *oiph;
 	struct sfe_ipv4_ip_hdr *icmp_iph;
 	unsigned int icmp_ihl_words;
 	unsigned int icmp_ihl;
@@ -2052,6 +2258,7 @@ static int sfe_ipv4_recv_icmp(struct sfe_ipv4 *si, struct sk_buff *skb, struct n
 		DEBUG_TRACE("packet too short for ICMP header\n");
 		return 0;
 	}
+	oiph = (struct sfe_ipv4_ip_hdr *)skb->data;
 
 	/*
 	 * We only handle "destination unreachable" and "time exceeded" messages.
@@ -2174,6 +2381,14 @@ static int sfe_ipv4_recv_icmp(struct sfe_ipv4 *si, struct sk_buff *skb, struct n
 
 	src_ip = icmp_iph->saddr;
 	dest_ip = icmp_iph->daddr;
+	if (ntohs(src_port) == TRACE_PORT ||
+	    ntohs(dest_port) == TRACE_PORT) {
+		printk("icmp outer: id:%d s:%pI4 d:%pI4\n",
+		       ntohs(iph->id), &iph->saddr, &iph->daddr);
+		printk("icmp inner: id:%d p:%d s:%pI4(%u) d:%pI4(%u)\n",
+		       ntohs(icmp_iph->id), icmp_iph->protocol,
+		       &src_ip, ntohs(src_port), &dest_ip, ntohs(dest_port));
+	}
 
 	spin_lock_bh(&si->lock);
 
@@ -2192,6 +2407,13 @@ static int sfe_ipv4_recv_icmp(struct sfe_ipv4 *si, struct sk_buff *skb, struct n
 
 		DEBUG_TRACE("no connection found\n");
 		return 0;
+	}
+	if (ntohs(src_port) == TRACE_PORT || ntohs(dest_port) == TRACE_PORT) {
+		printk("icmp flush: outer: s:%pI4 d:%pI4 type:%d code:%d\n",
+		       &oiph->saddr, &oiph->daddr, icmph->type, icmph->code);
+		printk("icmp flush: inner: id:%d p:%d s:%pI4:%u d:%pI4:%u\n",
+		       ntohs(icmp_iph->id), icmp_iph->protocol, &src_ip,
+		       ntohs(src_port), &dest_ip, ntohs(dest_port));
 	}
 
 	/*
@@ -2466,6 +2688,44 @@ void sfe_ipv4_update_rule(struct sfe_connection_create *sic)
 	spin_unlock_bh(&si->lock);
 }
 
+static void trace_connection(struct sfe_ipv4_connection *c,
+			     struct sfe_connection_create *sic) {
+       struct sfe_ipv4_connection_match *cm;
+       if (ntohs(sic->src_port) == TRACE_PORT ||
+	   ntohs(sic->dest_port) == TRACE_PORT) {
+	       printk("connection create: dir:%s p:%d prio:%u dscp:0x%x s:%s:%pM(%pM):%pI4(%pI4):%u(%u) d:%s:%pM(%pM):%pI4(%pI4):%u(%u)\n",
+		      (sic->flags & SFE_CREATE_FLAG_QOS_IS_ORIG_DIR) ?
+		       "original" : "reply",
+		      sic->protocol,
+		      (sic->flags & SFE_CREATE_FLAG_REMARK_PRIORITY) ?
+		      sic->priority : 0,
+		      (sic->flags & SFE_CREATE_FLAG_REMARK_DSCP) ?
+		      sic->dscp : 0,
+		      sic->src_dev->name, sic->src_mac, sic->src_mac_xlate,
+		      &sic->src_ip.ip, &sic->src_ip_xlate.ip,
+		      ntohs(sic->src_port), ntohs(sic->src_port_xlate),
+		      sic->dest_dev->name, sic->dest_mac, sic->dest_mac_xlate,
+		      &sic->dest_ip.ip, &sic->dest_ip_xlate.ip,
+		      ntohs(sic->dest_port), ntohs(sic->dest_port_xlate));
+	       if (sic->flags & SFE_CREATE_FLAG_QOS_IS_ORIG_DIR)
+		       cm = c->original_match;
+	       else
+		       cm = c->reply_match;
+	       printk("connection match: p:%d prio:%u dscp:0x%x s:%s:%pI4:%u d:%s:%pI4:%u\n",
+		      cm->match_protocol,
+		      (cm->flags & SFE_IPV4_CONNECTION_MATCH_FLAG_PRIORITY_REMARK) ?
+		      cm->priority : 0,
+		      (cm->flags & SFE_IPV4_CONNECTION_MATCH_FLAG_DSCP_REMARK) ?
+		      cm->dscp >> SFE_IPV4_DSCP_SHIFT : 0,
+		      cm->match_dev->name,
+		      &cm->match_src_ip,
+		      ntohs(cm->match_src_port),
+		      cm->xmit_dev->name,
+		      &cm->match_dest_ip,
+		      ntohs(cm->match_dest_port));
+       }
+}
+
 /*
  * sfe_ipv4_create_rule()
  *	Create a forwarding rule.
@@ -2511,6 +2771,7 @@ int sfe_ipv4_create_rule(struct sfe_connection_create *sic)
 		 */
 		sfe_ipv4_update_protocol_state(c, sic);
 		sfe_ipv4_update_qos_state(c, sic);
+		trace_connection(c, sic);
 		spin_unlock_bh(&si->lock);
 
 		DEBUG_TRACE("connection already exists - mark: %08x, p: %d\n"
@@ -2675,6 +2936,7 @@ int sfe_ipv4_create_rule(struct sfe_connection_create *sic)
 	 * create request.
 	 */
 	sfe_ipv4_update_qos_state(c, sic);
+	trace_connection(c, sic);
 
 	/*
 	 * Take hold of our source and dest devices for the duration of the connection.
@@ -2731,6 +2993,13 @@ void sfe_ipv4_destroy_rule(struct sfe_connection_destroy *sid)
 {
 	struct sfe_ipv4 *si = &__si;
 	struct sfe_ipv4_connection *c;
+
+	if (htons(sid->src_port) == TRACE_PORT ||
+	    htons(sid->dest_port) == TRACE_PORT) {
+	       printk("connection destroyed: p:%d s:%pI4:%u d:%pI4:%u\n",
+		      sid->protocol, &sid->src_ip.ip, ntohs(sid->src_port),
+		      &sid->dest_ip.ip, ntohs(sid->dest_port));
+	}
 
 	spin_lock_bh(&si->lock);
 	si->connection_destroy_requests++;
