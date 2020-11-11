@@ -16,6 +16,80 @@
       "message": "Hi, this CL series is now adjusted to several offline discussion.\n\nOne last point that we should agree upon is whether we should keep the interleaving scan or not when MSFT extension is supported, which depends on the support of LE 4.2 privacy support.",
       "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e25306_af505b7c",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-11T09:44:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer the return value to be the pending_result and put \u0026err as an argument.",
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41ca216_278033ae",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-11T09:44:01Z",
+      "side": 1,
+      "message": "Just a reminder: The interleave scan related changes are still under upstream review and there are some changes in this function. Please submit this patch after interleave scan is landed.\n\nref: https://patchwork.kernel.org/project/bluetooth/list/?series\u003d381773",
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638b1592_274218ea",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-11T09:44:01Z",
+      "side": 1,
+      "message": "nit: should we consider move this to add_adv_patterns_monitor_cmd_complete?",
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a403229c_7632a74a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-11T09:44:01Z",
+      "side": 1,
+      "message": "nit: perhaps optimize to r-\u003ehigh \u003c r-\u003elow || r-\u003ehigh \u003e MSFT_HIGH || r-\u003elow \u003c MSFT_LOW",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 54
+      },
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
