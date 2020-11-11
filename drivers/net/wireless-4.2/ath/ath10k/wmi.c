@@ -5432,6 +5432,34 @@ static int ath10k_wmi_event_temperature(struct ath10k *ar, struct sk_buff *skb)
 	return 0;
 }
 
+static int ath10k_wmi_event_ofdm_ani_level(struct ath10k *ar,
+					   struct sk_buff *skb)
+{
+	const struct wmi_pdev_ani_event *ev;
+
+	ev = (struct wmi_pdev_ani_event *)skb->data;
+	if (WARN_ON(skb->len < sizeof(*ev)))
+		return -EPROTO;
+
+	ar->ofdm_level = __le32_to_cpu(ev->ani_level);
+	complete(&ar->debug.ofdm_ani_event);
+	return 0;
+}
+
+static int ath10k_wmi_event_cck_ani_level(struct ath10k *ar,
+					  struct sk_buff *skb)
+{
+	const struct wmi_pdev_ani_event *ev;
+
+	ev = (struct wmi_pdev_ani_event *)skb->data;
+	if (WARN_ON(skb->len < sizeof(*ev)))
+		return -EPROTO;
+
+	ar->cck_level = __le32_to_cpu(ev->ani_level);
+	complete(&ar->debug.cck_ani_event);
+	return 0;
+}
+
 void ath10k_wmi_event_chan_survey_update(struct ath10k *ar,
 					 struct sk_buff *skb)
 {
@@ -6081,6 +6109,12 @@ static void ath10k_wmi_10_4_op_rx(struct ath10k *ar, struct sk_buff *skb)
 		break;
 	case WMI_10_4_PDEV_TPC_TABLE_EVENTID:
 		ath10k_wmi_event_tpc_final_table(ar, skb);
+		break;
+	case WMI_10_4_PDEV_ANI_CCK_LEVEL_EVENTID:
+		ath10k_wmi_event_cck_ani_level(ar, skb);
+		break;
+	case WMI_10_4_PDEV_ANI_OFDM_LEVEL_EVENTID:
+		ath10k_wmi_event_ofdm_ani_level(ar, skb);
 		break;
 	default:
 		ath10k_warn(ar, "Unknown eventid: %d\n", id);
@@ -7739,6 +7773,19 @@ ath10k_wmi_10_4_op_gen_dbglog_cfg(struct ath10k *ar, u64 module_enable,
 }
 
 static struct sk_buff *
+ath10k_wmi_10_4_op_gen_pdev_get_ani_level(struct ath10k *ar)
+{
+	struct sk_buff *skb;
+
+	skb = ath10k_wmi_alloc_skb(ar, 0);
+	if (!skb)
+		return ERR_PTR(-ENOMEM);
+
+	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi pdev get ani level\n");
+	return skb;
+}
+
+static struct sk_buff *
 ath10k_wmi_op_gen_pktlog_enable(struct ath10k *ar, u32 ev_bitmap)
 {
 	struct wmi_pdev_pktlog_enable_cmd *cmd;
@@ -9229,6 +9276,7 @@ static const struct wmi_ops wmi_10_4_ops = {
 	.pull_chan_survey_update = ath10k_wmi_op_pull_chan_survey_update_ev,
 	.gen_chan_survey_send = ath10k_wmi_op_gen_chan_survey_send,
 	.gen_peer_cfr_capture_conf = ath10k_wmi_10_4_op_gen_peer_cfr_capture_conf,
+	.gen_pdev_get_ani_level = ath10k_wmi_10_4_op_gen_pdev_get_ani_level,
 
 };
 
