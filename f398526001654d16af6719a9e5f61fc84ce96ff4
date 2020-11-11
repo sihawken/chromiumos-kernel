@@ -33,6 +33,23 @@
       "message": "Matches the bindings and is in the right place.  Seems good to me.",
       "revId": "f398526001654d16af6719a9e5f61fc84ce96ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e007d1_b2bbdf80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-11T02:33:55Z",
+      "side": 1,
+      "message": "Filed b/172973562 for upstream",
+      "revId": "f398526001654d16af6719a9e5f61fc84ce96ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
