@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f592c9_9019362a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2020-11-11T16:34:49Z",
+      "side": 1,
+      "message": "Please refer to the cherry-pick CL:2531358.\n\nThanks.",
+      "revId": "2fd560519b1ad568f719f004db11689491507426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
