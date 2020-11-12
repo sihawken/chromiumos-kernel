@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad7200b2_748df11f",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T19:26:16Z",
+      "side": 1,
+      "message": "\u003e I think that a different debug message for untrusted and for failure to attach is a benefit later in debug.\n\nYes, we will emit different message for trusted devices (See Line 220 below). Here, we are only drying to bind only the untrusted devices, so no other log is needed. (Untrusted devices are here are normal - not an anomaly). \n\n\u003e \n\u003e also, a question - if I trigger this function that will probe all devices and all drivers together with rescan? could there be a race? i.e. is there a -\u003eparent lock we need to hold?\n \nGood question. The device_attach() function will only probe for drivers for 1 (given) device. A reference to that pci device is already held by pci_get_device() before returning. This is all taken care by the for_each_pci_dev() macro. We do not need to hold any other locks - we are looping over each pci device 1 at a time, holding reference to it and attaching it to driver if not already done. The device lock is taken by __device_attach() before attempting to attach.",
+      "parentUuid": "757df574_a679b638",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "43746ff74c22270a8af06c08839c6368f21a3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ade341a_e6dfb184",
         "filename": "drivers/pci/drvr-allowlist.c",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-12T06:07:40Z",
       "side": 1,
       "message": "nit: having ret, I would use it. initialize it with 0...",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 9
+      },
+      "revId": "43746ff74c22270a8af06c08839c6368f21a3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f1bb93_f7ee22b2",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T19:26:16Z",
+      "side": 1,
+      "message": "Done. However, no need to initialize it with 0 because we aren\u0027t using the initial value anywhere anyway.",
+      "parentUuid": "4ade341a_e6dfb184",
       "range": {
         "startLine": 186,
         "startChar": 8,
