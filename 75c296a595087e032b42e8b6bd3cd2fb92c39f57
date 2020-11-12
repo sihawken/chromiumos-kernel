@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03bfc9f_5510cfb8",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T02:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48796387_54d2cefc",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 13
+      },
+      "revId": "75c296a595087e032b42e8b6bd3cd2fb92c39f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64887b1b_e0167818",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-12T01:53:12Z",
       "side": 1,
       "message": "\u0026bus_attrs_driver_allowlist, right?",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 40
+      },
+      "revId": "75c296a595087e032b42e8b6bd3cd2fb92c39f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15e79dd_51f5c2d2",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T02:13:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "64887b1b_e0167818",
       "range": {
         "startLine": 181,
         "startChar": 5,
