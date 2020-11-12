@@ -3,6 +3,7 @@
  * Copyright(c) 2020, Analogix Semiconductor. All rights reserved.
  *
  */
+#include <linux/extcon.h>
 #include <linux/gcd.h>
 #include <linux/gpio/consumer.h>
 #include <linux/i2c.h>
@@ -1359,6 +1360,44 @@ static void anx7625_low_power_mode_check(struct anx7625_data *ctx,
 	}
 }
 
+static int anx7625_extcon_notifier(struct notifier_block *nb,
+				   unsigned long event, void *ptr)
+{
+	struct anx7625_data *ctx =
+		container_of(nb, struct anx7625_data, event_nb);
+
+	schedule_work(&ctx->extcon_wq);
+	return NOTIFY_DONE;
+}
+
+static void anx7625_extcon_work(struct work_struct *work)
+{
+	struct anx7625_data *ctx =
+		container_of(work, struct anx7625_data, extcon_wq);
+	struct device *dev = &ctx->client->dev;
+	int state = extcon_get_state(ctx->extcon, EXTCON_DISP_DP);
+
+	DRM_DEV_DEBUG_DRIVER(dev, "call extcon work, DP state %d\n", state);
+
+	anx7625_low_power_mode_check(ctx, state);
+}
+
+static int anx7625_extcon_notifier_init(struct anx7625_data *ctx)
+{
+	int ret;
+	struct device *dev = &ctx->client->dev;
+
+	ctx->event_nb.notifier_call = anx7625_extcon_notifier;
+	INIT_WORK(&ctx->extcon_wq, anx7625_extcon_work);
+	ret = devm_extcon_register_notifier(&ctx->client->dev, ctx->extcon,
+					    EXTCON_DISP_DP, &ctx->event_nb);
+	if (ret) {
+		DRM_DEV_ERROR(dev, "failed to register notifier for DP");
+		return ret;
+	}
+	return 0;
+}
+
 static void anx7625_remove_edid(struct anx7625_data *ctx)
 {
 	ctx->slimport_edid_p.edid_block_num = -1;
@@ -1581,6 +1620,14 @@ static int anx7625_parse_dt(struct device *dev,
 
 	DRM_DEV_DEBUG_DRIVER(dev, "found MIPI host node.\n");
 
+	pdata->extcon = extcon_get_edev_by_phandle(dev, 0);
+	if ((PTR_ERR(pdata->extcon) == -EPROBE_DEFER) ||
+	    (IS_ERR(pdata->extcon)))
+		pdata->extcon = NULL;
+
+	if (pdata->extcon)
+		pr_info("found extcon node.\n");
+
 	pdata->tx_rx_to_two_ports =
 		of_property_read_bool(dev->of_node, "anx,tx-rx-to-two-ports");
 
@@ -1707,6 +1754,14 @@ static void anx7625_bridge_detach(struct drm_bridge *bridge)
 		mipi_dsi_detach(ctx->dsi);
 		mipi_dsi_device_unregister(ctx->dsi);
 	}
+
+	if (ctx->pdata.extcon) {
+		devm_extcon_unregister_notifier(&ctx->client->dev,
+						ctx->extcon,
+						EXTCON_DISP_DP,
+						&ctx->event_nb);
+		flush_work(&ctx->extcon_wq);
+	}
 }
 
 static int anx7625_bridge_attach(struct drm_bridge *bridge,
@@ -1740,6 +1795,15 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 		if (err) {
 			DRM_DEV_ERROR(dev,
 				      "Fail to attach panel bridge: %d\n", err);
+			return err;
+		}
+	}
+
+	if (ctx->pdata.extcon) {
+		err = anx7625_extcon_notifier_init(ctx);
+		if (err) {
+			DRM_DEV_ERROR(dev,
+				      "Fail to attach extcon: %d\n", err);
 			return err;
 		}
 	}
@@ -2127,13 +2191,6 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		ret = -ENOMEM;
 		DRM_DEV_ERROR(dev, "fail to reserve I2C bus.\n");
 		goto free_wq;
-	}
-
-	/* hook for low power mode inconsistence */
-	if (platform->pdata.is_dpi && platform->pdata.low_power_mode) {
-		anx7625_power_on_init(platform);
-		DRM_DEV_ERROR(dev, "power on anx7625 at none low power mode.\n");
-		platform->pdata.low_power_mode = 0;
 	}
 
 	if (platform->pdata.low_power_mode == 0) {

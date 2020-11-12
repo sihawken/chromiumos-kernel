@@ -373,6 +373,7 @@ struct anx7625_platform_data {
 	struct gpio_desc *gpio_p_on;
 	struct gpio_desc *gpio_reset;
 	struct drm_bridge *panel_bridge;
+	struct extcon_dev *extcon;
 	int intp_irq;
 	int is_dpi;
 	u32 low_power_mode;
@@ -419,6 +420,10 @@ struct anx7625_data {
 	struct drm_bridge bridge;
 	u8 bridge_attached;
 	struct mipi_dsi_device *dsi;
+
+	struct notifier_block event_nb;
+	struct extcon_dev *extcon;
+	struct work_struct extcon_wq;
 
 	struct anx7625_port_data typec_ports[2];
 };
