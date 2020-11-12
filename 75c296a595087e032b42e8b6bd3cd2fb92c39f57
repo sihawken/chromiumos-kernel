@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413685bb_53648eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-12T01:49:05Z",
+      "side": 1,
+      "message": "Minor style-nit aside, LGTM. But I\u0027d prefer someone more familiar with the device bus framework to review this for the \"device_attach() on removing-lockdown\" logic.\n\nCC-ing Alex in case he is familiar and has time for a quick review.",
+      "revId": "75c296a595087e032b42e8b6bd3cd2fb92c39f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48796387_54d2cefc",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-12T01:49:05Z",
+      "side": 1,
+      "message": "nit: Save a level of indentation by moving ret \u003d count before the if block:\n\n ret \u003d count;\n if (lockdown) {\n     drivers_allowlist_lockdown \u003d true;\n     goto out;\n }\n \n drivers_allowlist_lockdown \u003d false;\n ....",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 13
+      },
+      "revId": "75c296a595087e032b42e8b6bd3cd2fb92c39f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
