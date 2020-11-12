@@ -319,6 +319,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55b9171_15d2ade7",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-12T01:33:52Z",
+      "side": 1,
+      "message": "Ack, thanks for the correction.",
+      "parentUuid": "df0cf75c_622d9904",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd33e8b_9544efee",
