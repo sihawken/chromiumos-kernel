@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b9b62de_b2b32c20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa297eb1_79593089",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "75cbd6e6_4dd2d7bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -129,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7e7775_fb880b0a",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25de63ac_ee3ea81d",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89dbb094_629748c5",
@@ -176,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb549f8_9077d365",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b609f5a_0dac7034",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0a49d9e_93728551",
@@ -213,6 +285,30 @@
       "side": 1,
       "message": "\u003e nit: Not required, since for_each_pci_dev() explicitly initializes this with pci_get_device() ( which returns NULL on error) and checks the result for NULL.\n\nAck, will do.",
       "parentUuid": "f0a49d9e_93728551",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0cf75c_622d9904",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Er, actually I realized that this also gets passed as the initial *input* parameter into pci_get_device() and thus needs to be initialized with NULL.",
+      "parentUuid": "415187d6_969e3257",
       "range": {
         "startLine": 131,
         "startChar": 20,
@@ -389,6 +485,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80555abc_d0ebb7cc",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23f0cd10_c2f51341",
+      "range": {
+        "startLine": 150,
+        "startChar": 64,
+        "endLine": 150,
+        "endChar": 66
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50383448_e1dc0b74",
@@ -460,6 +580,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da054af1_61afb756",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "800b7b0a_b7d12ac6",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 7
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6260d7b6_6c9dfb12",
@@ -507,6 +651,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81c32b1_8a5a0b5c",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "657e3f58_78674e4f",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7577087e_88336abf",
@@ -544,6 +712,30 @@
       "side": 1,
       "message": "\u003e nit: we aren\u0027t using underscores for the other messages, so it would be nice to  to be consistent and either remove the underscores or add a verb to the |reason| statement, e.g \"driver_allowlist_lockdown enforced\"\n\nSure, will do.",
       "parentUuid": "7577087e_88336abf",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 39
+      },
+      "revId": "06b4d316cf3b3548484428a88c74042f9ee8372f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8560066a_74d13595",
+        "filename": "drivers/pci/drvr-allowlist.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-12T01:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc9d26c_ce637c6d",
       "range": {
         "startLine": 213,
         "startChar": 11,
