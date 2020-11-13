@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d539189_bd4a9637",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-11-13T03:06:14Z",
+      "side": 1,
+      "message": "snprintf for safety",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 8
+      },
+      "revId": "d6e6282d7cb0b4aa4f59dbde69b852611918b0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
