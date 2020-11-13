@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cadbdcbd_a236d2bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-13T08:53:34Z",
+      "side": 1,
+      "message": "I don\u0027t have the bandwidth to go through the entire 700+ dma_test.c file so I\u0027m going to assume that it\u0027s what was uploaded.\n\nThat said I still don\u0027t understand why there are the conflicts (Kconfig maybe, but Makefile should have applied cleanly).\n\nCan we submit all the patches *up to here* (I went through them and marked them as +2) and then re-base these once those are submitted?\n\nI really would like Sean Paul\u0027s scripts to run to figure out what the diff is b/w the upstream commit and this one; we want to keep the Thunderbolt sources as much in sync with upstream as possible, so if a missing commit is causing this conflict, we should pick that one too.",
+      "revId": "e7e14490396ce70b46027b013133426323948dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
