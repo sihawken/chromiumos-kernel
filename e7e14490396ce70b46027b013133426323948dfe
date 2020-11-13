@@ -16,6 +16,24 @@
       "message": "I don\u0027t have the bandwidth to go through the entire 700+ dma_test.c file so I\u0027m going to assume that it\u0027s what was uploaded.\n\nThat said I still don\u0027t understand why there are the conflicts (Kconfig maybe, but Makefile should have applied cleanly).\n\nCan we submit all the patches *up to here* (I went through them and marked them as +2) and then re-base these once those are submitted?\n\nI really would like Sean Paul\u0027s scripts to run to figure out what the diff is b/w the upstream commit and this one; we want to keep the Thunderbolt sources as much in sync with upstream as possible, so if a missing commit is causing this conflict, we should pick that one too.",
       "revId": "e7e14490396ce70b46027b013133426323948dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840d4895_dddd6bde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294768
+      },
+      "writtenOn": "2020-11-13T10:14:24Z",
+      "side": 1,
+      "message": "After checking the git history in Mika\u0027s tree, I think the conflicts in Kconfig and Makefile are caused by this commit\nhttps://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git/commit/?h\u003dnext\u0026id\u003d2c6ea4e2cefe2e86af782a5b8e1070f4d434f2f2\n\nBut I am not familiar with the usage and history of this commit.\n\nHi Casey,\n\nDo you think we need to pick this commit to chromeos-5.4 as well?\nThanks.",
+      "parentUuid": "cadbdcbd_a236d2bd",
+      "revId": "e7e14490396ce70b46027b013133426323948dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
