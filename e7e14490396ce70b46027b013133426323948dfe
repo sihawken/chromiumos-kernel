@@ -34,6 +34,24 @@
       "parentUuid": "cadbdcbd_a236d2bd",
       "revId": "e7e14490396ce70b46027b013133426323948dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0abb1d_1b557749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-11-13T21:02:51Z",
+      "side": 1,
+      "message": "If we want to keep the driver in line with upstream, I think we\u0027ll need it.\n\nWe\u0027ll also need to pull in the following commit to avoid another, minor conflict in the Kconfig:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git/commit/?id\u003d8eabfca523337e62e393f2c336d93534058b7311\n\nPrashant, would you like me to pull in both these patches and then add Hou-Hsun\u0027s patches on top?",
+      "parentUuid": "840d4895_dddd6bde",
+      "revId": "e7e14490396ce70b46027b013133426323948dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
