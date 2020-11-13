@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5524ff_96a1c4bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2020-11-13T03:39:15Z",
+      "side": 1,
+      "message": "Thanks for the quick fix!\nI\u0027ll use the Helios device to verify this change next week when I go to office.",
+      "revId": "d6e6282d7cb0b4aa4f59dbde69b852611918b0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d539189_bd4a9637",
