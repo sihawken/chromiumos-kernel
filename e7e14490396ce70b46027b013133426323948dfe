@@ -52,6 +52,24 @@
       "parentUuid": "840d4895_dddd6bde",
       "revId": "e7e14490396ce70b46027b013133426323948dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f5ce35_1d089b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-14T02:47:29Z",
+      "side": 1,
+      "message": "Yes, let\u0027s get all the patches.\n\nYou can re-push everything, or push on top of the patch before this one, and let everything till then go through CQ (since it\u0027s already marked as verified).\n\nEither way works for me.",
+      "parentUuid": "fc0abb1d_1b557749",
+      "revId": "e7e14490396ce70b46027b013133426323948dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
