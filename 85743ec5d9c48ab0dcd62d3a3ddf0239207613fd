@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0f4c83_69834ed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-11-16T06:38:35Z",
+      "side": 1,
+      "message": "Added data_lock to overcome the race condition.",
+      "revId": "85743ec5d9c48ab0dcd62d3a3ddf0239207613fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
