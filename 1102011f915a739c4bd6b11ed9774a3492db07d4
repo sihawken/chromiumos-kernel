@@ -105,6 +105,24 @@
       "parentUuid": "a19c257c_4d298738",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1774a1_d41f6456",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-11-16T17:09:17Z",
+      "side": 1,
+      "message": "Thanks for the update. Using spin_lock will add CPU overhead, especially in the datapath. Can you help check if any of those counter updates are called in the TX/RX data path? If so,can you help replace the related counters to atomic variables?",
+      "parentUuid": "204058cb_c32b4f41",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
