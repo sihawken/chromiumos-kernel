@@ -123,6 +123,24 @@
       "parentUuid": "204058cb_c32b4f41",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb30685d_649e8a9d",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2020-11-16T17:14:48Z",
+      "side": 1,
+      "message": "Besides, Spinlock doesn\u0027t help for my original questions. For example, if rx_post_buf() was first called to allocate two packets, 1st with size 1000 and 2nd with size 1500. The size will be set to 1500, then, ath10k_pci_process_rx_cb() was called for 1st packet with size 1000. Is there any concerns for this case?",
+      "parentUuid": "ce1774a1_d41f6456",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
