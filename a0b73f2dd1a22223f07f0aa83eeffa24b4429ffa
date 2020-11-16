@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9694f3a_a923c286",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4037,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2020-11-16T09:25:34Z",
+      "side": 1,
+      "message": "Please also check the comment in next patch about mixing error number and mgmt status.",
+      "range": {
+        "startLine": 4037,
+        "startChar": 8,
+        "endLine": 4037,
+        "endChar": 34
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
