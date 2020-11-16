@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a22b28e_cfd2e6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-16T19:49:30Z",
+      "side": 1,
+      "message": "Since this is marked as matching upstream source, we can +2 this.",
+      "revId": "f306acb534781358ef5a41b3e9c37d1e58b36054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
