@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc7e130_a7dfdbca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2020-11-17T07:06:03Z",
+      "side": 1,
+      "message": "I just found out that Hatch is suffered by the same issue. Should similar change be made in cml_rt1011_rt5682.c as well?",
+      "revId": "ec842ab31a609047734aebbb9fda04df2b271d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
