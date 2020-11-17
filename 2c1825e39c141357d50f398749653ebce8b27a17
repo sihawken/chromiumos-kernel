@@ -16,6 +16,24 @@
       "message": "You can associate this CL to \"upstream audio driver\"",
       "revId": "2c1825e39c141357d50f398749653ebce8b27a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc693976_b27609ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2020-11-17T08:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff2783a_1415c79c",
+      "revId": "2c1825e39c141357d50f398749653ebce8b27a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
