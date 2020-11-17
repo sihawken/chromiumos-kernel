@@ -16,6 +16,24 @@
       "message": "Gerrit says \"merge conflict\"",
       "revId": "ea41337c7c9e8d6f5c6cad22fdc3f906752d7a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1a5348_db9c571d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-11-17T02:24:37Z",
+      "side": 1,
+      "message": "Does gerrit try to merge the related chain together?",
+      "parentUuid": "36ce0995_f3479087",
+      "revId": "ea41337c7c9e8d6f5c6cad22fdc3f906752d7a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
