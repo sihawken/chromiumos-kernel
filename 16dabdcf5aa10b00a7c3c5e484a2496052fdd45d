@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35e50ed_fde8fd45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2020-11-17T01:30:18Z",
+      "side": 1,
+      "message": "Merged approved. https://partnerissuetracker.corp.google.com/issues/172517983#comment22",
+      "revId": "16dabdcf5aa10b00a7c3c5e484a2496052fdd45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
