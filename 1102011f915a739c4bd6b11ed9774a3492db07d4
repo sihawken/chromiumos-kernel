@@ -141,6 +141,24 @@
       "parentUuid": "ce1774a1_d41f6456",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3cb588_d9397c1d",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-11-17T11:07:44Z",
+      "side": 1,
+      "message": "Using spin_lock won\u0027t add much CPU overhead here for collecting the stats. We are already using the spin_lock for sta rx_tid_stats collection in rx path and we didn\u0027t see any CPU overhead.\nI measured the CPU stats (mpstat) while running bidi-iperf traffic between AP and STA, and I didn\u0027t observe any CPU overhead with this spin_lock added.\n\n\nWe are incrementing the packet size 1000 and 1500 in rx_post_buf() and decrementing the 1000 ad 1500 in the rx_cb() whenever the rx_cb() is called for the packets. So, we don\u0027t see any issue here.",
+      "parentUuid": "fb30685d_649e8a9d",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
