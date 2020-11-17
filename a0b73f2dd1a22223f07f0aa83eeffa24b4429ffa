@@ -3,6 +3,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e4d27ce_0e67cec9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "nit: If there is no task tracking the implementation, we should create one and reference it here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84292d80_71c197bc",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "We can consider defining a field to indicate the potential states of a monitor rather than having multiple fields. Please see my explanation in the below comment.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 16
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7d15b2_fb6fbfb6",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3065,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "Perhaps returning -EINVAL here?",
+      "range": {
+        "startLine": 3065,
+        "startChar": 9,
+        "endLine": 3065,
+        "endChar": 15
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83579e85_e3806c81",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3075,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "Q: For the case where there is no MSFT support, where do we update the background scanning?",
+      "range": {
+        "startLine": 3075,
+        "startChar": 1,
+        "endLine": 3075,
+        "endChar": 30
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd3f0c7_af0ded84",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "In mgmt_rp_read_adv_monitor_features, the features fields are as follows\n\nsupported_features -\u003e the features supported by the controller\nenabled_features   -\u003e the features currently used by the kernel\n\nThe intention is for extensibility where there can be now commands being introduced to enable/disable the use of certain features. Currently, active should be set to whatever supported by the controller, since by default we favor the use of MSFT if it\u0027s available.\n\nOn the other hand, \"active\" is intended to indicate the offload state of a monitor. Having a bool \"active\" may not be sufficient to facilitate, for instance, \"reported\" state. Feel free to modify it into something more extendable.",
+      "range": {
+        "startLine": 3973,
+        "startChar": 2,
+        "endLine": 3974,
+        "endChar": 56
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9694f3a_a923c286",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 7
@@ -19,6 +134,75 @@
         "startChar": 8,
         "endLine": 4037,
         "endChar": 34
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1009f8_2b19efe2",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "Can we move this check along with hci_dev_lock() above where we process the cp?",
+      "range": {
+        "startLine": 4096,
+        "startChar": 0,
+        "endLine": 4099,
+        "endChar": 2
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8364ce23_357d3c68",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "Principle-wide, we should avoid manipulating mgmt operations in extensions. we should consider using callback forming to report the completion.",
+      "range": {
+        "startLine": 230,
+        "startChar": 30,
+        "endLine": 230,
+        "endChar": 62
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67111d46_aabacb55",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-17T00:46:25Z",
+      "side": 1,
+      "message": "nit: Given this function is checking the validity of parameters, should we rename this to \"msft_is_adv_monitor_valid\"?\nditto to the function right above.",
+      "range": {
+        "startLine": 285,
+        "startChar": 12,
+        "endLine": 285,
+        "endChar": 42
       },
       "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
