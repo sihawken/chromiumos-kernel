@@ -16,6 +16,23 @@
       "message": "Thanks Prashant and Alex for taking a look. PTAL",
       "revId": "1f9dcf875a198859d0a27096f8e4bef3f5efbb03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce3edb7_bf44dfa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-17T17:34:23Z",
+      "side": 1,
+      "message": "Gentle ping.",
+      "revId": "1f9dcf875a198859d0a27096f8e4bef3f5efbb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
