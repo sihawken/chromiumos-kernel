@@ -16,6 +16,24 @@
       "message": "Dargh, sorry I missed this in review.  :(",
       "revId": "e4b4b6550c32c21fd7f377a1658985338a1cb709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b60d382_bceaf1c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-18T06:30:30Z",
+      "side": 1,
+      "message": "Confirmed the driver probes on rev3",
+      "parentUuid": "3fa17133_5cbfc724",
+      "revId": "e4b4b6550c32c21fd7f377a1658985338a1cb709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
