@@ -95,6 +95,8 @@ struct mt6358_priv {
 	struct regulator *avdd_reg;
 
 	int wov_enabled;
+	int micbias0_enabled;
+	int micbias1_enabled;
 
 	unsigned int dmic_one_wire_mode;
 };
@@ -568,6 +570,85 @@ static int mt6358_put_wov(struct snd_kcontrol *kcontrol,
 	return 0;
 }
 
+static int mt6358_get_micbias0(struct snd_kcontrol *kcontrol,
+			  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+
+	ucontrol->value.integer.value[0] = priv->micbias0_enabled;
+	return 0;
+}
+
+static int mt6358_put_micbias0(struct snd_kcontrol *kcontrol,
+			  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+	int enabled = ucontrol->value.integer.value[0];
+
+	if (priv->micbias0_enabled != enabled) {
+		if (enabled)
+			regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0021);
+		else
+			regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0000);
+
+		priv->micbias0_enabled = enabled;
+	}
+
+	return 0;
+}
+
+static int mt6358_get_micbias1(struct snd_kcontrol *kcontrol,
+			  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+
+	ucontrol->value.integer.value[0] = priv->micbias1_enabled;
+	return 0;
+}
+
+static int mt6358_put_micbias1(struct snd_kcontrol *kcontrol,
+			  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+	int enabled = ucontrol->value.integer.value[0];
+
+	if (priv->micbias1_enabled != enabled) {
+		if (enabled)
+			regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON10, 0x0021);
+		else
+			regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON10, 0x0000);
+
+		priv->micbias1_enabled = enabled;
+	}
+
+	return 0;
+}
+
+static int mt6358_get_mic_mode(struct snd_kcontrol *kcontrol,
+			  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+
+	ucontrol->value.integer.value[0] = priv->dmic_one_wire_mode;
+	return 0;
+}
+
+static int mt6358_put_mic_mode(struct snd_kcontrol *kcontrol,
+			  struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *c = snd_soc_kcontrol_component(kcontrol);
+	struct mt6358_priv *priv = snd_soc_component_get_drvdata(c);
+
+	priv->dmic_one_wire_mode = ucontrol->value.integer.value[0];
+
+	return 0;
+}
+
 static const DECLARE_TLV_DB_SCALE(playback_tlv, -1000, 100, 0);
 static const DECLARE_TLV_DB_SCALE(pga_tlv, 0, 600, 0);
 
@@ -590,6 +671,13 @@ static const struct snd_kcontrol_new mt6358_snd_controls[] = {
 
 	SOC_SINGLE_BOOL_EXT("Wake-on-Voice Phase2 Switch", 0,
 			    mt6358_get_wov, mt6358_put_wov),
+
+	SOC_SINGLE_BOOL_EXT("Micbias0 Switch", 0,
+			    mt6358_get_micbias0, mt6358_put_micbias0),
+	SOC_SINGLE_BOOL_EXT("Micbias1 Switch", 0,
+			    mt6358_get_micbias1, mt6358_put_micbias1),
+	SOC_SINGLE_BOOL_EXT("Mic One Wire Mode Switch", 0,
+			    mt6358_get_mic_mode, mt6358_put_mic_mode),
 };
 
 /* MUX */
@@ -1820,7 +1908,7 @@ static int mt6358_dmic_enable(struct mt6358_priv *priv)
 
 	/* mic bias */
 	/* Enable MICBIAS0, MISBIAS0 = 1P9V */
-	regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0021);
+	/* regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0021); */
 
 	/* RG_BANDGAPGEN=1'b0 */
 	regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON10,
@@ -1863,14 +1951,14 @@ static void mt6358_dmic_disable(struct mt6358_priv *priv)
 
 	/* mic bias */
 	/* MISBIAS0 = 1P7V */
-	regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0001);
+	/* regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0001); */
 
 	/* RG_BANDGAPGEN=1'b0 */
 	regmap_update_bits(priv->regmap, MT6358_AUDENC_ANA_CON10,
 			   0x1 << 12, 0x0);
 
 	/* MICBIA0 disable */
-	regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0000);
+	/* regmap_write(priv->regmap, MT6358_AUDENC_ANA_CON9, 0x0000); */
 }
 
 static void mt6358_restore_pga(struct mt6358_priv *priv)
