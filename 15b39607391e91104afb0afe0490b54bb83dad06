@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d448c8_569b0c04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-18T22:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df42ba9_3d299d0c",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05764859_fee7709d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-18T22:53:52Z",
+      "side": 1,
+      "message": "Sure.  Shortened it a bit.",
+      "parentUuid": "db9f3649_43ab2e08",
+      "range": {
+        "startLine": 7,
+        "startChar": 45,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2ac008_3bfacdce",
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2936c9e1_af0f062d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-18T22:53:52Z",
+      "side": 1,
+      "message": "Done.  See if it reads OK now.",
+      "parentUuid": "5d2ac008_3bfacdce",
+      "range": {
+        "startLine": 28,
+        "startChar": 59,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0233778_a9060547",
@@ -83,6 +155,24 @@
       "writtenOn": "2020-11-18T22:30:06Z",
       "side": 1,
       "message": "Why? Presumably \"because the client drivers are intentionally remuxing the pin away from a dedicated purpose to be a plain gpio mode so they don\u0027t care what the pin state was before the mux switch and they don\u0027t expect to see the pin change level during this switch\"?\n\nIsn\u0027t it still racy though? What do we do if the RX pin toggles right at the time we\u0027re remuxing the pin from the UART function to the GPIO function? Is it even necessary to remux the pin away for the IRQ sensing hardware to detect the GPIO as an irq?",
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b514608_85b28bcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-18T22:53:52Z",
+      "side": 1,
+      "message": "Added your wording in here.  See if it looks OK.\n\n\u003e Isn\u0027t it still racy though? What do we do if the RX pin \n\u003e toggles right at the time we\u0027re remuxing the pin from \n\u003e the UART function to the GPIO function?\n\nJust to confirm, this is no longer about my patch here, right?  You\u0027re asking if the BT wakeup solution is racy.  Regardless of whether it is or not, this patch shouldn\u0027t make it any more or less racy, right?\n\nIn any case, I spent a bit of time poking at this and thinking about it.  Without actually hooking things up to a scope or having real docs, my best guess is that the wakeup interrupt is a pulse, not a level transition.  Specifically:\n* When I changed the interrupt to \"level low\" I didn\u0027t wake up.\n* When I changed the interrupt to \"level high\" I couldn\u0027t go to sleep.\nThe above makes me believe that the line is normally high but just pulses low for a wakeup.  I assume that the pulse is short enough that the level trigger mechanism filtered it out.  In my past experience, when pulses are used for triggering interrupts they always have a retry mechanism so that if the other side doesn\u0027t eventually respond the pulse is sent again.  I would be good to get confirmation, though.\n\n\u003e Is it even necessary to remux the pin away for the IRQ \n\u003e sensing hardware to detect the GPIO as an irq?\n\nThis I don\u0027t know, but I\u0027m not sure it helps us even if it is?  Or are you suggesting that the BT UART coordinate specifically with the PDC and enable the same interrupt that would be used if this was a GPIO and manually configure it?  I\u0027m not convinced that\u0027s a cleaner solution, but maybe I\u0027m misunderstanding?",
+      "parentUuid": "b0233778_a9060547",
       "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
