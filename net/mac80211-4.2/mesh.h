@@ -211,8 +211,6 @@ struct mesh_rmc {
 	u32 idx_mask;
 };
 
-#define IEEE80211_MESH_BMIIS_THOLD     7
-
 struct path_debugfs_work {
 	struct list_head list;
 	bool add_entry;

@@ -306,6 +306,9 @@ ieee80211_if_parse_bmiss_threshold(struct ieee80211_sub_if_data *sdata,
 	if (ret)
 		return ret;
 
+	if (!val)
+		return -EINVAL;
+
 	sdata->vif.bmiss_threshold = val;
 
 	return buflen;

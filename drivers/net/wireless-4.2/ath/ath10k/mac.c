@@ -5009,7 +5009,8 @@ static void ath10k_swba_event_miss_notify(unsigned long data)
 
 	spin_lock_bh(&ar->data_lock);
 
-	if (!(ar->hw->dbg_mask & IEEE80211_HW_DBG_DRIVER_LOG))
+	if (!(ar->hw->dbg_mask & IEEE80211_HW_DBG_DRIVER_LOG) ||
+	    !arvif->vif->bmiss_threshold)
 		goto out;
 
 	arvif->swba_evnt_miss_cnt++;
