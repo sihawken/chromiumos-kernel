@@ -1,6 +1,92 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9f3649_43ab2e08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-18T22:30:06Z",
+      "side": 1,
+      "message": "Maybe it should say \"clear possible pending interrupt when muxing from non-gpio to gpio mode\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 45,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df42ba9_3d299d0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-18T22:30:06Z",
+      "side": 1,
+      "message": "clearing",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2ac008_3bfacdce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-18T22:30:06Z",
+      "side": 1,
+      "message": "Maybe \"For example\"? And then  a section before this that sets up the example?\n\nMove the \"Specifically as an example\" part above this \"Here\u0027s what the original clearing\" section.",
+      "range": {
+        "startLine": 28,
+        "startChar": 59,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0233778_a9060547",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-18T22:30:06Z",
+      "side": 1,
+      "message": "Why? Presumably \"because the client drivers are intentionally remuxing the pin away from a dedicated purpose to be a plain gpio mode so they don\u0027t care what the pin state was before the mux switch and they don\u0027t expect to see the pin change level during this switch\"?\n\nIsn\u0027t it still racy though? What do we do if the RX pin toggles right at the time we\u0027re remuxing the pin from the UART function to the GPIO function? Is it even necessary to remux the pin away for the IRQ sensing hardware to detect the GPIO as an irq?",
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "43281961_cc82c92f",
