@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fed7293_d7fd5e6b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-juniper-sku16.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-11-18T08:36:38Z",
+      "side": 1,
+      "message": "juniper",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "22b8b6dcf0c0ee03f2a079c7903c1450959cad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
