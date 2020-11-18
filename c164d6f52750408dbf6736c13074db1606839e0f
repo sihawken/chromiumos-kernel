@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac35c60_c15cdb7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2020-11-18T10:10:55Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "96c3faa2_db8f4ec3",
+      "revId": "c164d6f52750408dbf6736c13074db1606839e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21f57b35_ae7910db",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-18T03:50:15Z",
       "side": 1,
       "message": "When I check my juniper, the sku id is 16, not 0.\nCan you double confirm it with \u0027momsys platform sku\u0027 and AP firmware log.",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "c164d6f52750408dbf6736c13074db1606839e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70b62dc_12044421",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-juniper-sku0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2020-11-18T10:10:55Z",
+      "side": 1,
+      "message": "confirm get sku 16 with juniper, change to sku16",
+      "parentUuid": "21f57b35_ae7910db",
       "range": {
         "startLine": 12,
         "startChar": 33,
