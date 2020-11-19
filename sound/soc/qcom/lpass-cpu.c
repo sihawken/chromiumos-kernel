@@ -270,7 +270,7 @@ static int lpass_cpu_daiops_prepare(struct snd_pcm_substream *substream,
 	struct lpaif_i2sctl *i2sctl = drvdata->i2sctl;
 	unsigned int id = dai->driver->id;
 	int ret;
-
+	pr_err("%s Start: RTTT \n", __func__);
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
 		ret = regmap_fields_write(i2sctl->spken, id,
 					 LPAIF_I2SCTL_SPKEN_ENABLE);
@@ -292,6 +292,12 @@ static int lpass_cpu_daiops_trigger(struct snd_pcm_substream *substream,
 	struct lpaif_i2sctl *i2sctl = drvdata->i2sctl;
 	unsigned int id = dai->driver->id;
 	int ret = -EINVAL;
+	unsigned int val = 0;
+
+	regmap_read(drvdata->lpaif_map,
+				LPAIF_I2SCTL_REG(drvdata->variant, dai->driver->id), &val);
+
+	pr_err("%s Start: RTTT i2sctl reg: %X, cmd = %d, id =%d \n", __func__, val, cmd, id);
 
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
@@ -332,6 +338,10 @@ static int lpass_cpu_daiops_trigger(struct snd_pcm_substream *substream,
 		clk_disable(drvdata->mi2s_bit_clk[dai->driver->id]);
 		break;
 	}
+	regmap_read(drvdata->lpaif_map,
+                        LPAIF_I2SCTL_REG(drvdata->variant, dai->driver->id), &val);
+
+	pr_err("%s End: RTTT i2sctl reg: %X, cmd = %d, id =%d \n", __func__, val, cmd, id);
 
 	return ret;
 }
@@ -459,16 +469,20 @@ static bool lpass_cpu_regmap_volatile(struct device *dev, unsigned int reg)
 	struct lpass_variant *v = drvdata->variant;
 	int i;
 
+	for (i = 0; i < v->i2s_ports; ++i)
+		if (reg == LPAIF_I2SCTL_REG(v, i))
+			return true;
 	for (i = 0; i < v->irq_ports; ++i)
 		if (reg == LPAIF_IRQSTAT_REG(v, i))
 			return true;
 
 	for (i = 0; i < v->rdma_channels; ++i)
-		if (reg == LPAIF_RDMACURR_REG(v, i))
+		if (reg == LPAIF_RDMACURR_REG(v, i) || reg == LPAIF_RDMACTL_REG(v, i))
 			return true;
 
 	for (i = 0; i < v->wrdma_channels; ++i)
-		if (reg == LPAIF_WRDMACURR_REG(v, i + v->wrdma_channel_start))
+		if (reg == LPAIF_WRDMACURR_REG(v, i + v->wrdma_channel_start) ||
+			reg == LPAIF_WRDMACTL_REG(v, i + v->wrdma_channel_start))
 			return true;
 
 	return false;

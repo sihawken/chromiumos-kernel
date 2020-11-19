@@ -109,7 +109,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 	struct lpass_pcm_data *data;
 	struct regmap *map;
 	unsigned int dai_id = cpu_dai->driver->id;
-
+	pr_err("%s Start: RTTT \n", __func__);
 	data = kzalloc(sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
@@ -167,7 +167,7 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
 	struct lpass_variant *v = drvdata->variant;
 	struct lpass_pcm_data *data;
 	unsigned int dai_id = cpu_dai->driver->id;
-
+	pr_err("%s Start: RTTT \n", __func__);
 	data = runtime->private_data;
 	if (dai_id == LPASS_DP_RX)
 		drvdata->hdmi_substream[data->dma_ch] = NULL;
@@ -379,7 +379,7 @@ static int lpass_platform_pcmops_prepare(struct snd_soc_component *component,
 	int ret, id, ch, dir = substream->stream;
 	unsigned int dai_id = cpu_dai->driver->id;
 
-
+	pr_err("%s Start: RTTT \n", __func__);
 	ch = pcm_data->dma_ch;
 	if (dir ==  SNDRV_PCM_STREAM_PLAYBACK) {
 		if (dai_id == LPASS_DP_RX) {
@@ -448,19 +448,25 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
 	unsigned int reg_irqclr = 0, val_irqclr = 0;
 	unsigned int  reg_irqen = 0, val_irqen = 0, val_mask = 0;
 	unsigned int dai_id = cpu_dai->driver->id;
+	unsigned int dma_ctrl_reg = 0;
 
 	ch = pcm_data->dma_ch;
 	if (dir ==  SNDRV_PCM_STREAM_PLAYBACK) {
 		id = pcm_data->dma_ch;
-		if (dai_id == LPASS_DP_RX)
+		if (dai_id == LPASS_DP_RX) {
 			dmactl = drvdata->hdmi_rd_dmactl;
-		else
+			map = drvdata->hdmiif_map;
+		} else {
 			dmactl = drvdata->rd_dmactl;
+			map = drvdata->lpaif_map;
+		}
 	} else {
 		dmactl = drvdata->wr_dmactl;
 		id = pcm_data->dma_ch - v->wrdma_channel_start;
+		map = drvdata->lpaif_map;
 	}
-
+	regmap_read(map, LPAIF_DMACTL_REG(v, ch, dir, dai_id), &dma_ctrl_reg);
+	pr_err("%s RTTT: Entry cmd= %d, dai_id=%d \n", __func__, cmd, dai_id);
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
@@ -586,15 +592,20 @@ static snd_pcm_uframes_t lpass_platform_pcmops_pointer(
 	struct snd_pcm_runtime *rt = substream->runtime;
 	struct lpass_pcm_data *pcm_data = rt->private_data;
 	struct lpass_variant *v = drvdata->variant;
-	unsigned int base_addr, curr_addr;
+	unsigned int base_addr, curr_addr, dma_ctrl;
 	int ret, ch, dir = substream->stream;
 	struct regmap *map;
 	unsigned int dai_id = cpu_dai->driver->id;
+	unsigned int val = 0;
+	struct lpaif_dmactl *dmactl;
+	static int count = 0;
 
 	if (dai_id == LPASS_DP_RX)
 		map = drvdata->hdmiif_map;
-	else
+	else {
 		map = drvdata->lpaif_map;
+		dmactl = drvdata->rd_dmactl;
+	}
 
 	ch = pcm_data->dma_ch;
 
@@ -613,7 +624,25 @@ static snd_pcm_uframes_t lpass_platform_pcmops_pointer(
 			"error reading from rdmacurr reg: %d\n", ret);
 		return ret;
 	}
+	count++;
+	if (dai_id != LPASS_DP_RX  && count > 50) {
+		count = 0;
+		regmap_read(drvdata->lpaif_map, LPAIF_I2SCTL_REG(drvdata->variant, cpu_dai->driver->id), &val);
 
+
+		ret = regmap_read(map, LPAIF_DMACTL_REG(v, ch, dir, dai_id), &dma_ctrl);
+		if (ret) {
+			dev_err(soc_runtime->dev,
+				"error writing to rdmactl reg: %d\n", ret);
+			return ret;
+		}
+		pr_err("RTTT: i2sctl reg: 0X%0X, curr_addr = 0X%0X, dma_ctrl=0X%0X\n", val, curr_addr, dma_ctrl);
+#if 0
+		pr_err("RTTT: mmap state=%0X, avail max = %0X,  avail =%0X,  dma_addr=%0X\n",
+			rt->status->state,
+			rt->avail_max,  avail, rt->dma_addr);
+#endif
+	}
 	return bytes_to_frames(substream->runtime, curr_addr - base_addr);
 }
 
