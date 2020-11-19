@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea77ce3_c4baadff",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-11-19T06:31:06Z",
+      "side": 1,
+      "message": "17\nplease make sure you verify it before verified +1.",
+      "range": {
+        "startLine": 24,
+        "startChar": 53,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "55c733c619894768785b7c60a21bcfb8370491b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
