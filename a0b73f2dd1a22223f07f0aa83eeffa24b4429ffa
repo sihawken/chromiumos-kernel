@@ -183,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dddc2f4_a084f8d7",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3065,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-19T23:27:35Z",
+      "side": 1,
+      "message": "You\u0027re right, -ENOSPC would be returned.",
+      "parentUuid": "4bb97509_416528ae",
+      "range": {
+        "startLine": 3065,
+        "startChar": 9,
+        "endLine": 3065,
+        "endChar": 15
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83579e85_e3806c81",
@@ -504,6 +528,30 @@
       "side": 1,
       "message": "What is a callback forming?\nIs it OK if we just directly call mgmt.c:add_adv_patterns_monitor_cmd_complete()? If that so then the callback doesn\u0027t have to be stored in cmd-\u003ecmd_complete().",
       "parentUuid": "8364ce23_357d3c68",
+      "range": {
+        "startLine": 230,
+        "startChar": 30,
+        "endLine": 230,
+        "endChar": 62
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59efafa8_3eab97d0",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-19T23:27:35Z",
+      "side": 1,
+      "message": "I should have made the comment more specific, let me give it another try.\nThe msft extension implementation should interact with hci_core instead and let hci_core handle the return of mgmt request. With this in mind, we can either make a direct call to a function in hci_core or take a callback function in msft_add_monitor_pattern() and invoke the callback here. Given majority of mgmt request look-ups and returns are handled in mgmt, we can delegate the returns from hci_core to mgmt as well.",
+      "parentUuid": "9ed88a03_7259e846",
       "range": {
         "startLine": 230,
         "startChar": 30,
