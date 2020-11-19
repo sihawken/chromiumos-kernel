@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34dec7ee_6ca86c8c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-19T09:59:59Z",
+      "side": 1,
+      "message": "mt6315_7_vbuck1 is not defined in this file, so you should add this to mt8192-asurada.dtsi instead.\n\nOtherwise, LGTM.",
+      "revId": "2b1b7520ba0a902f8a9b361cc59fd2256d15a48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
