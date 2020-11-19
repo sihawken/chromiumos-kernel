@@ -659,6 +659,7 @@
 				reg = <MT8192_POWER_DOMAIN_MFG0>;
 				#address-cells = <1>;
 				#size-cells = <0>;
+				mfg-supply = <&mt6315_7_vbuck1>;
 
 				mfg1@MT8192_POWER_DOMAIN_MFG1 {
 					reg = <MT8192_POWER_DOMAIN_MFG1>;
