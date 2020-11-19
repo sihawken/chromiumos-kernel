@@ -22,6 +22,30 @@
       },
       "revId": "040bb9fcd808b93bd1b987cb004dccd61c8dd347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9079e16a_ae811441",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-juniper-sku16.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2020-11-19T01:21:27Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "019a21e6_0861ccd1",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "040bb9fcd808b93bd1b987cb004dccd61c8dd347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
