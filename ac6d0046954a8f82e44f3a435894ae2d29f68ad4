@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6644805f_c7fdd5ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2020-11-19T15:39:19Z",
+      "side": 1,
+      "message": "Thanks for working on this! VP8 hw encoding is dearly missed.",
+      "revId": "ac6d0046954a8f82e44f3a435894ae2d29f68ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84e0529_1a884010",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2020-11-19T15:39:19Z",
+      "side": 1,
+      "message": "ICL is Gen 10, right?\n\nI\u0027m a bit confused about the Generations here: l.884 mentions Gen 9\n(CML), which is correct, but then l.894-895 refer to Gen8 and then in\nl.868 there\u0027s a verification (should be an assert?) to make sure the\nstate struct\u0027s gen is \u003c 11. Could you clarify please?",
+      "range": {
+        "startLine": 884,
+        "startChar": 60,
+        "endLine": 884,
+        "endChar": 63
+      },
+      "revId": "ac6d0046954a8f82e44f3a435894ae2d29f68ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
