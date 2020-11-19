@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef86b083_26858b11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8871ba7_1d2ff9b9",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8e61d34_c61f9c39",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-19T02:27:47Z",
       "side": 1,
       "message": "\"In sc7180-trogdor.dtsi we set\" the uart?\n\nOr...\n\nIn sc7180-trogdor.dtsi we configure the uart@deadf00d to have two pinctrl states, sleep and default, and mux between the two during runtime PM and system suspend (see geni_se_resources_{on,off}() for more details). The difference between the sleep and default state is that the RX pin is muxed to a GPIO during sleep and muxed to the UART otherwise.",
+      "range": {
+        "startLine": 27,
+        "startChar": 52,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef743eb0_61db0568",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e61d34_c61f9c39",
       "range": {
         "startLine": 27,
         "startChar": 52,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892b89dc_886c9b50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "I definitely don\u0027t want to move it up to L16.  There I\u0027m talking about the current state of the driver, not the hardware itself.  The driver was clearing interrupts when it shouldn\u0027t.\n\nOK, I\u0027ve reworded again so you can see if it looks better.  Gerrit is definitely not a good system for collaborative document writing.",
+      "parentUuid": "12e63178_46c96f8d",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30773045_1a34f529",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-11-19T02:27:47Z",
       "side": 1,
       "message": "Due to the weirdness of the Qualcomm hardware, it appears that even while the pin is muxed to a non-GPIO mode the pinctrl hardware forwards interrupts to the parent irqchip and becomes pending at the GIC.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b324cda7_82d468c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30773045_1a34f529",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -141,6 +237,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c6f7b0d2_4fa672d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac2d448_b558eed2",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c139a85d_71e8e5a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6490914_9ed48f6b",
+      "range": {
+        "startLine": 43,
+        "startChar": 55,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "827edf99_877b2c1f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -152,6 +296,30 @@
       "writtenOn": "2020-11-19T02:27:47Z",
       "side": 1,
       "message": "Maybe drop this",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae63d83_37426126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827edf99_877b2c1f",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0124f3d_767098aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1488b2aa_036a8fa1",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c42dc58_25be132f",
@@ -198,6 +390,30 @@
       "writtenOn": "2020-11-19T02:27:47Z",
       "side": 1,
       "message": "Let\u0027s move the clearing of the IRQ to the pin muxing routine so that we\u0027ll clear a pending IRQ if we\u0027re muxing from some non-GPIO mode to a GPIO mode.",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c61b2f7_46ffa6dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c42dc58_25be132f",
       "range": {
         "startLine": 54,
         "startChar": 38,
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b92b626_5d9511e8",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "See below, and parent patch.",
+      "parentUuid": "24f990b2_4ec18fee",
+      "range": {
+        "startLine": 195,
+        "startChar": 23,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e9685b_7340a4f3",
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef8d299_02e6a676",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e9685b_7340a4f3",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 5
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4fd0e3b_8ab95617",
@@ -267,6 +531,30 @@
       "writtenOn": "2020-11-19T02:27:47Z",
       "side": 1,
       "message": "Does this fail sometimes? I guess if there isn\u0027t an irq for some pin? Maybe this whole thing should be another function that bails out early if there isn\u0027t an irq_data so that it is de-indented twice.\n\n if ((oldval ^ val) \u0026\u0026 g-\u003efuncs[i] \u003d\u003d pctrl-\u003egpio_func)\n         msm_pinctrl_clear_pending_irq(pctrl, group);",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 10
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2825d5_b714db85",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-19T19:15:50Z",
+      "side": 1,
+      "message": "Yes, it is NULL sometimes.\n\nOK, I\u0027ve changed to your syntax with some small changes:\n* gpio_func is in soc.\n* Not \"g-\u003efuncs[i]\" but \"i\".  Specifically we know that \"g-\u003efuncs[i] \u003d\u003d function\".  In the case of pin 41 on my system, for instance, \"function\" is 42.  \"i\" is the actual pinmux setting and is the one that would be 0.\n* IMO !\u003d is much clearer than ^",
+      "parentUuid": "f4fd0e3b_8ab95617",
       "range": {
         "startLine": 200,
         "startChar": 2,
