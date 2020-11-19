@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0151b9_1bc87492",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kenzo-sku1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-11-19T02:19:20Z",
+      "side": 1,
+      "message": "If we use the same firmware as juniper, it should be 17.\nrefer to https://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/2503290",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "35c2c44d172a9885e9ba4cdada8de151f1186881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
