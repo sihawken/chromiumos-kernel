@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf9ab50_e982f43e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "\u003e Added your wording in here.  See if it looks OK.\n\u003e \n\u003e \u003e Isn\u0027t it still racy though? What do we do if the RX pin \n\u003e \u003e toggles right at the time we\u0027re remuxing the pin from \n\u003e \u003e the UART function to the GPIO function?\n\u003e \n\u003e Just to confirm, this is no longer about my patch here, right?  You\u0027re asking if the BT wakeup solution is racy.  Regardless of whether it is or not, this patch shouldn\u0027t make it any more or less racy, right?\n\nCorrect.\n\n\u003e \n\u003e In any case, I spent a bit of time poking at this and thinking about it.  Without actually hooking things up to a scope or having real docs, my best guess is that the wakeup interrupt is a pulse, not a level transition.  Specifically:\n\u003e * When I changed the interrupt to \"level low\" I didn\u0027t wake up.\n\u003e * When I changed the interrupt to \"level high\" I couldn\u0027t go to sleep.\n\u003e The above makes me believe that the line is normally high but just pulses low for a wakeup.  I assume that the pulse is short enough that the level trigger mechanism filtered it out.  In my past experience, when pulses are used for triggering interrupts they always have a retry mechanism so that if the other side doesn\u0027t eventually respond the pulse is sent again.  I would be good to get confirmation, though.\n\nOk that makes sense for the UART case but does it work in general? I\u0027m thinking more about the gpio-keys case where the pin goes low once and the edge doesn\u0027t get resent. If we\u0027re playing games with the GIC hardware\u0027s pending state we\u0027re bound to fail and miss the edge. In the UART scenario it seems like you agree this race could happen but most likely it will be resent so it\u0027s not a big deal.\n\n\u003e \n\u003e \u003e Is it even necessary to remux the pin away for the IRQ \n\u003e \u003e sensing hardware to detect the GPIO as an irq?\n\u003e \n\u003e This I don\u0027t know, but I\u0027m not sure it helps us even if it is?  Or are you suggesting that the BT UART coordinate specifically with the PDC and enable the same interrupt that would be used if this was a GPIO and manually configure it?  I\u0027m not convinced that\u0027s a cleaner solution, but maybe I\u0027m misunderstanding?\n\nAh I didn\u0027t read the original commit 71266d9d3936 (\"pinctrl: qcom: Move clearing pending IRQ to .irq_request_resources callback\") close enough. I was thinking that we could avoid the latch if we didn\u0027t change the pin function but that doesn\u0027t seem to be the case. The whole time that the pin is requested as an IRQ it is also forwarding the edges up to the PDC and GIC, even when it is muxed to be the UART function.\n\nIt is an interesting idea though to have this pinctrl driver coordinate with the parent and effectively disable the PDC line going to the GIC when this pin is muxed as UART. Can the pinctrl driver do that via irq_chip_enable_parent() and irq_chip_disable_parent()? The uart driver doesn\u0027t need to know, just the pinctrl driver needs to know that the parent should stop listening while the pin is muxed away from GPIO. I don\u0027t think this removes the race condition, but it at least doesn\u0027t mean we\u0027re clearing pending irq state in the GIC.",
+      "parentUuid": "9b514608_85b28bcb",
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "43281961_cc82c92f",

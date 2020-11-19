@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8871ba7_1d2ff9b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "Let\u0027s take the special \"wakeup_irq\" in qcom_geni_serial.c as an example.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e61d34_c61f9c39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "\"In sc7180-trogdor.dtsi we set\" the uart?\n\nOr...\n\nIn sc7180-trogdor.dtsi we configure the uart@deadf00d to have two pinctrl states, sleep and default, and mux between the two during runtime PM and system suspend (see geni_se_resources_{on,off}() for more details). The difference between the sleep and default state is that the RX pin is muxed to a GPIO during sleep and muxed to the UART otherwise.",
+      "range": {
+        "startLine": 27,
+        "startChar": 52,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e63178_46c96f8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "This can move up to L22? Or be dropped and the next paragraph first two sentences can be put at L16.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30773045_1a34f529",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "Due to the weirdness of the Qualcomm hardware, it appears that even while the pin is muxed to a non-GPIO mode the pinctrl hardware forwards interrupts to the parent irqchip and becomes pending at the GIC.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac2d448_b558eed2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "uart case",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6490914_9ed48f6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "an interrupt is asserted? Are there multiple?",
+      "range": {
+        "startLine": 43,
+        "startChar": 55,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827edf99_877b2c1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "Maybe drop this",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1488b2aa_036a8fa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "Maybe drop mode",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c42dc58_25be132f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "Let\u0027s move the clearing of the IRQ to the pin muxing routine so that we\u0027ll clear a pending IRQ if we\u0027re muxing from some non-GPIO mode to a GPIO mode.",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f990b2_4ec18fee",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "It really feels like we should make this better. Maybe the pinctrl descriptor can have a field for \"gpio_function\" and it is set to 0 by default (yay static initializer!) and then this code can compare g-\u003efuncs[i] to pctrl-\u003egpio_function. It is also part of the (oldval \u0026 mask) logic right? That assumes the gpio mode is 0 so it only passes if the mask sees the function is non-zero. Maybe that can be an xor\n\n (oldval ^ val)",
+      "range": {
+        "startLine": 195,
+        "startChar": 23,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e9685b_7340a4f3",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "unsigned int to match function return value?",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 5
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fd0e3b_8ab95617",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-19T02:27:47Z",
+      "side": 1,
+      "message": "Does this fail sometimes? I guess if there isn\u0027t an irq for some pin? Maybe this whole thing should be another function that bails out early if there isn\u0027t an irq_data so that it is de-indented twice.\n\n if ((oldval ^ val) \u0026\u0026 g-\u003efuncs[i] \u003d\u003d pctrl-\u003egpio_func)\n         msm_pinctrl_clear_pending_irq(pctrl, group);",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 10
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
