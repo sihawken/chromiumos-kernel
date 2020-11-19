@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792b32e7_f4742352",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2020-11-19T06:28:53Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "0342e74f_cbe1fd2b",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "d13a72be7ca6cb7d04275ff954cbc24528405312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3c766d_b687b897",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-19T06:24:53Z",
       "side": 1,
       "message": "17",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "d13a72be7ca6cb7d04275ff954cbc24528405312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a36e1d_0a60f141",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2020-11-19T06:28:53Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "ab3c766d_b687b897",
       "range": {
         "startLine": 10,
         "startChar": 3,
