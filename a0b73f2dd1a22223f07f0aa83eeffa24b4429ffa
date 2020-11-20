@@ -612,6 +612,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ebb863e_3152024d",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T07:41:21Z",
+      "side": 1,
+      "message": "Yes, so that the layering is clear.",
+      "parentUuid": "5adf4294_735fe80c",
+      "range": {
+        "startLine": 230,
+        "startChar": 30,
+        "endLine": 230,
+        "endChar": 62
+      },
+      "revId": "a0b73f2dd1a22223f07f0aa83eeffa24b4429ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67111d46_aabacb55",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 7

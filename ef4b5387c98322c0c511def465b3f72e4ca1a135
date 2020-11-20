@@ -70,6 +70,76 @@
       },
       "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388944c9_53983fc2",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4049,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T07:41:21Z",
+      "side": 1,
+      "message": "The Set Low Energy Command is used to enable/disable Low Energy support for a controller, we may want to avoid performing advertisement-related feature during the pending state of enabling/disabling LE support.",
+      "parentUuid": "8e3eff55_58efb04a",
+      "range": {
+        "startLine": 4049,
+        "startChar": 18,
+        "endLine": 4049,
+        "endChar": 50
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc4f0a5_3c3c6dda",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T07:41:21Z",
+      "side": 1,
+      "message": "Given msft_data is the generic info of msft support, we may want to be more specific here. For instance, HCI_VS_MSFT_Monitor_Rssi command also use \"handle\" for tracking RSSI of connection.\n\nI would also add a inline comment to indicate that list of handle_data is a map.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed4172f_6620220b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T07:41:21Z",
+      "side": 1,
+      "message": "This looks like an error which is worth logging with bt_dev_err.\nIt can be handy to add few bt_dev_dbg to the entry of each component along the call path, such as mgmt, hci_core and msft.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
