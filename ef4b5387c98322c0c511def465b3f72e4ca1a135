@@ -46,6 +46,30 @@
       },
       "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3eff55_58efb04a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4049,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:30:29Z",
+      "side": 1,
+      "message": "The remove op is added in the remove monitor CL.\nWhy should we check MGMT_OP_SET_LE? Do we need to prevent adding monitor when MGMT_OP_SET_LE is processed?",
+      "parentUuid": "31887284_7e9aaad2",
+      "range": {
+        "startLine": 4049,
+        "startChar": 18,
+        "endLine": 4049,
+        "endChar": 50
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
