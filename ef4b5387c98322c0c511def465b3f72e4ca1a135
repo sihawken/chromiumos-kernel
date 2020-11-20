@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0048c5e2_76da4349",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4049,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:08Z",
+      "side": 1,
+      "message": "But then would the converse be true? Should we also avoid enabling/disabling LE support when performing advertisement-related feature?",
+      "parentUuid": "388944c9_53983fc2",
+      "range": {
+        "startLine": 4049,
+        "startChar": 18,
+        "endLine": 4049,
+        "endChar": 50
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fc4f0a5_3c3c6dda",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 8
@@ -121,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d93ca188_dfe13ca3",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:08Z",
+      "side": 1,
+      "message": "I would rename handles to handle_map.",
+      "parentUuid": "8fc4f0a5_3c3c6dda",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ed4172f_6620220b",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 8
@@ -132,6 +180,30 @@
       "writtenOn": "2020-11-20T07:41:21Z",
       "side": 1,
       "message": "This looks like an error which is worth logging with bt_dev_err.\nIt can be handy to add few bt_dev_dbg to the entry of each component along the call path, such as mgmt, hci_core and msft.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7be136_33c038d7",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T07:54:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ed4172f_6620220b",
       "range": {
         "startLine": 219,
         "startChar": 0,
