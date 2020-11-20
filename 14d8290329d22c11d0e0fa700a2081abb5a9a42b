@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52701745_81d24dc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-11-20T05:09:52Z",
+      "side": 1,
+      "message": "we were clearing in .irq_enable callback not during .irq_mask and .irq_unmask which i think as such did not breaking above linux assumption (if there is any such documentation?). This should be rephrased. probably my patch to move the clearing part was a mistake and was not fully thought through.\n\nIMO, There are two case here\n\n1. When GPIO is used as output it can still latch the interrupt when its routed via PDC\n2. When GPIO is input and muxed to use for both interrupt and Rx line (like in UART case) \n\nThe original change was addressing both of above by clearing during .irq_enable callback\n\nMy patch (pinctrl: qcom: Move clearing pending IRQ to .irq_request_resources callback) seems only addressed (1) by clearing error IRQ when GPIO direction is changed to input from output / when the driver starts using it as IRQ by invoking request_irq()\n\nThis patch is trying to address case (2).",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6033922f_b1ae2a1b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -24,6 +41,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb3fa49_9c182934",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-11-20T05:09:52Z",
+      "side": 1,
+      "message": "clear in enable",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8932c8c2_8efc22c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-11-20T05:09:52Z",
+      "side": 1,
+      "message": "From above comment we will still need my change",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "544597f7_bdc61123",
@@ -37,6 +94,46 @@
       "writtenOn": "2020-11-20T01:29:09Z",
       "side": 1,
       "message": "Can you send this to the list. I\u0027m not a fan of this gerrit review system.",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cca02cd_153369a8",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-11-20T05:09:52Z",
+      "side": 1,
+      "message": "if (d-\u003eparent_data \u0026\u0026 test_bit(d-\u003ehwirq, pctrl-\u003eskip_wake_irqs)",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 19
+      },
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1f6f9a_ae4fe086",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-11-20T05:09:52Z",
+      "side": 1,
+      "message": "can you please add \n1. Rajendra\n2. Srinivas Ramana \u003csramana@codeaurora.org\u003e\n3. Neeraj Upadhyay \u003cneeraju@codeaurora.org\u003e\n\nto get this part reviewed when interrupt don\u0027t have parent PDC",
       "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
