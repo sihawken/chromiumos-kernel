@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3741c9a_ae354936",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-20T22:02:54Z",
+      "side": 1,
+      "message": "\u003e we were clearing in .irq_enable callback not during .irq_mask and .irq_unmask which i think as such did not breaking above linux assumption (if there is any such documentation?). \n\nI swear we\u0027ve talked about this many times now and everyone was on the same page that this is how it is supposed to work.\n\nOK, I\u0027ll add this prose as a reminder:\n\n---\n\nIn Linux, if a driver does disable_irq() and later does enable_irq()\non its interrupt, it\u0027s expecting these properties:\n* If an interrupt was pending when the driver disabled then it will still be pending after the driver re-enables.\n* If an edge-triggered interrupt comes in while an interrupt is disabled it should assert when the interrupt is re-enabled.\n\nIf you think that the above sounds a lot like the disable_irq() and\nenable_irq() are supposed to be masking/unmasking the interrupt\ninstead of disabling/enabling it then you\u0027ve made an astute\nobservation.  Specifically when talking about interrupts, \"mask\"\nusually means to stop posting interrupts but keep tracking them and\n\"disable\" means to fully shut off interrupt detection.  It\u0027s\nunfortunate that this is so confusing, but presumably this is all the\nway it is for historical reasons.\n\nPerhaps more confusing than the above is that, even though clients of\nIRQs themselves don\u0027t have a way to request mask/unmask\nvs. disable/enable calls, IRQ chips themselves can implement both.\n...and yet more confusing is that if an IRQ chip implements\ndisable/enable then they will be called when a client driver calls\ndisable_irq() / enable_irq().\n\nIt does feel like some of the above could be cleared up.  However,\nwithout any other core interrupt changes it should be clear that when\nan IRQ chip gets a request to \"disable\" an IRQ that it has to treat it\nlike a mask of that IRQ.\n\nThat hasn\u0027t been true of interrupts provided by the Qualcomm pinctrl\ndriver.  In enable it would do an \"unmask and clear\" which totally\nbroke the above two properties. ...\n\n---\n\n\u003e This should be rephrased. probably my patch to move the clearing part was a mistake and was not fully thought through.\n\u003e \n\u003e IMO, There are two case here\n\u003e \n\u003e 1. When GPIO is used as output it can still latch the interrupt when its routed via PDC\n\u003e 2. When GPIO is input and muxed to use for both interrupt and Rx line (like in UART case) \n\u003e \n\u003e The original change was addressing both of above by clearing during .irq_enable callback\n\u003e \n\u003e My patch (pinctrl: qcom: Move clearing pending IRQ to .irq_request_resources callback) seems only addressed (1) by clearing error IRQ when GPIO direction is changed to input from output / when the driver starts using it as IRQ by invoking request_irq()\n\u003e \n\u003e This patch is trying to address case (2).\n\nIt\u0027s easy to address case (1) with the same idea.",
+      "parentUuid": "52701745_81d24dc2",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6033922f_b1ae2a1b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc91a4bc_d66c05f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-20T22:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6033922f_b1ae2a1b",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8932c8c2_8efc22c8",
@@ -81,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6dbebc_685d38f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-20T22:02:54Z",
+      "side": 1,
+      "message": "See what you think of my explanation.",
+      "parentUuid": "8932c8c2_8efc22c8",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "544597f7_bdc61123",
@@ -94,6 +154,24 @@
       "writtenOn": "2020-11-20T01:29:09Z",
       "side": 1,
       "message": "Can you send this to the list. I\u0027m not a fan of this gerrit review system.",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a922ee01_a63adc36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-20T22:02:54Z",
+      "side": 1,
+      "message": "LOL, it\u0027s not great but I actually prefer it to email.  Personal preference I guess.\n\nAt this point, though, I\u0027m not sure I\u0027m quite ready to move it since we have a whole bunch of ongoing conversations and it\u0027s gonna be really hard to move them...",
+      "parentUuid": "544597f7_bdc61123",
       "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f5be943_eebf7bf0",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-20T22:02:54Z",
+      "side": 1,
+      "message": "Sure, will do when I post it.",
+      "parentUuid": "1e1f6f9a_ae4fe086",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40a19575_02475637",
         "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
         "patchSetId": 3
@@ -156,6 +252,29 @@
         "startChar": 5,
         "endLine": 216,
         "endChar": 20
+      },
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fbf45a_b1469a47",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-20T22:02:54Z",
+      "side": 1,
+      "message": "Ugh.  I just realized that the interrupt isn\u0027t necessarily masked when the pinmux function is called, so this isn\u0027t safe to do.  We actually have to mask it before adjusting the mux and then unmask it after we clear...",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 46
       },
       "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
