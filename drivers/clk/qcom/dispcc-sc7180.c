@@ -700,6 +700,10 @@ static int disp_cc_sc7180_probe(struct platform_device *pdev)
 	struct regmap *regmap;
 	struct alpha_pll_config disp_cc_pll_config = {};
 
+	if (!strcmp(dev_name(&pdev->dev), "af00000.clock-controller")) {
+		return -EINVAL;
+	}
+
 	regmap = qcom_cc_map(pdev, &disp_cc_sc7180_desc);
 	if (IS_ERR(regmap))
 		return PTR_ERR(regmap);

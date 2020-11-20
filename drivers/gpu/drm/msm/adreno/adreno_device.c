@@ -459,6 +459,10 @@ static int adreno_probe(struct platform_device *pdev)
 
 	int ret;
 
+	if (!strcmp(dev_name(&pdev->dev), "5000000.gpu")) {
+		return -EINVAL;
+	}
+
 	ret = component_add(&pdev->dev, &a3xx_ops);
 	if (ret)
 		return ret;

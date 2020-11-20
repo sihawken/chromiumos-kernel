@@ -144,6 +144,10 @@ static const struct component_ops dsi_ops = {
 
 static int dsi_dev_probe(struct platform_device *pdev)
 {
+	if (!strcmp(dev_name(&pdev->dev), "ae94000.dsi")) {
+		return -EINVAL;
+	}
+
 	return component_add(&pdev->dev, &dsi_ops);
 }
 

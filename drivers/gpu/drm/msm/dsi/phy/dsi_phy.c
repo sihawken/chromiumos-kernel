@@ -662,6 +662,10 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
 	const struct of_device_id *match;
 	int ret;
 
+	if (!strcmp(dev_name(&pdev->dev), "ae94400.dsi-phy")) {
+		return -EINVAL;
+	}
+
 	phy = devm_kzalloc(dev, sizeof(*phy), GFP_KERNEL);
 	if (!phy)
 		return -ENOMEM;

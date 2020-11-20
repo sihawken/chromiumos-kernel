@@ -847,6 +847,9 @@ static int qusb2_phy_probe(struct platform_device *pdev)
 	u32 value;
 	struct override_params *or;
 
+	if (!strcmp(dev_name(&pdev->dev), "88e3000.phy"))
+		return -ENOMEM;
+
 	qphy = devm_kzalloc(dev, sizeof(*qphy), GFP_KERNEL);
 	if (!qphy)
 		return -ENOMEM;

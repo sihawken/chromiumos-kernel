@@ -1289,6 +1289,10 @@ static int msm_pdev_probe(struct platform_device *pdev)
 	struct component_match *match = NULL;
 	int ret;
 
+	if (!strcmp(dev_name(&pdev->dev), "ae00000.mdss")) {
+		return -EINVAL;
+	}
+
 	if (get_mdp_ver(pdev)) {
 		ret = add_display_components(&pdev->dev, &match);
 		if (ret)

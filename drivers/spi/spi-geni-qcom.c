@@ -668,6 +668,15 @@ static int spi_geni_probe(struct platform_device *pdev)
 	struct clk *clk;
 	struct device *dev = &pdev->dev;
 
+	if (!strcmp(dev_name(&pdev->dev), "880000.spi"))
+		return -ENOMEM;
+
+	if (!strcmp(dev_name(&pdev->dev), "a90000.spi"))
+		return -ENOMEM;
+
+	if (!strcmp(dev_name(&pdev->dev), "a80000.spi"))
+		return -ENOMEM;
+
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0)
 		return irq;

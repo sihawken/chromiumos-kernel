@@ -709,6 +709,9 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
 	int			ret, i;
 	bool			ignore_pipe_clk;
 
+	if (!strcmp(dev_name(&pdev->dev), "a6f8800.usb"))
+		return -ENOMEM;
+
 	qcom = devm_kzalloc(&pdev->dev, sizeof(*qcom), GFP_KERNEL);
 	if (!qcom)
 		return -ENOMEM;

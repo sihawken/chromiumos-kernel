@@ -882,6 +882,12 @@ static int geni_se_probe(struct platform_device *pdev)
 	bool __maybe_unused has_earlycon = false;
 	int ret;
 
+	if (!strcmp(dev_name(dev), "8c0000.geniqup"))
+		return -ENOMEM;
+
+	if (!strcmp(dev_name(dev), "ac0000.geniqup"))
+		return -ENOMEM;
+
 	wrapper = devm_kzalloc(dev, sizeof(*wrapper), GFP_KERNEL);
 	if (!wrapper)
 		return -ENOMEM;

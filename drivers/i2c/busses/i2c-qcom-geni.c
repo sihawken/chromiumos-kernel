@@ -503,6 +503,21 @@ static int geni_i2c_probe(struct platform_device *pdev)
 	int ret;
 	struct device *dev = &pdev->dev;
 
+	if (!strcmp(dev_name(&pdev->dev), "888000.i2c"))
+		return -ENOMEM;
+
+	if (!strcmp(dev_name(&pdev->dev), "890000.i2c"))
+		return -ENOMEM;
+
+	if (!strcmp(dev_name(&pdev->dev), "894000.i2c"))
+		return -ENOMEM;
+
+	if (!strcmp(dev_name(&pdev->dev), "a84000.i2c"))
+		return -ENOMEM;
+
+	if (!strcmp(dev_name(&pdev->dev), "a8c000.i2c"))
+		return -ENOMEM;
+
 	gi2c = devm_kzalloc(dev, sizeof(*gi2c), GFP_KERNEL);
 	if (!gi2c)
 		return -ENOMEM;

@@ -1357,6 +1357,14 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
 	bool console = false;
 	struct uart_driver *drv;
 
+	if (!strcmp(dev_name(&pdev->dev), "88c000.serial")) {
+		return -ENOMEM;
+	}
+
+	if (!strcmp(dev_name(&pdev->dev), "a88000.serial")) {
+		return -ENOMEM;
+	}
+
 	if (of_device_is_compatible(pdev->dev.of_node, "qcom,geni-debug-uart"))
 		console = true;
 

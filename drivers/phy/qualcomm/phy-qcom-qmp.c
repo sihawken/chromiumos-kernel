@@ -3934,6 +3934,9 @@ static int qcom_qmp_phy_probe(struct platform_device *pdev)
 	int num, id, expected_phys;
 	int ret;
 
+	if (!strcmp(dev_name(&pdev->dev), "88e9000.phy-wrapper"))
+		return -ENOMEM;
+
 	qmp = devm_kzalloc(dev, sizeof(*qmp), GFP_KERNEL);
 	if (!qmp)
 		return -ENOMEM;

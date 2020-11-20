@@ -308,6 +308,9 @@ static int qfprom_probe(struct platform_device *pdev)
 	struct qfprom_priv *priv;
 	int ret;
 
+	if (!strcmp(dev_name(&pdev->dev), "784000.efuse"))
+		return -ENOMEM;
+
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;

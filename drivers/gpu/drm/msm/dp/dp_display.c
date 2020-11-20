@@ -1192,6 +1192,10 @@ static int dp_display_probe(struct platform_device *pdev)
 	int rc = 0;
 	struct dp_display_private *dp;
 
+	if (!strcmp(dev_name(&pdev->dev), "ae90000.displayport-controller")) {
+		return -EINVAL;
+	}
+
 	if (!pdev || !pdev->dev.of_node) {
 		DRM_ERROR("pdev not found\n");
 		return -ENODEV;

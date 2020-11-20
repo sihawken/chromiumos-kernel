@@ -1152,6 +1152,10 @@ static const struct component_ops dpu_ops = {
 
 static int dpu_dev_probe(struct platform_device *pdev)
 {
+	if (!strcmp(dev_name(&pdev->dev), "ae01000.mdp")) {
+		return -EINVAL;
+	}
+
 	return component_add(&pdev->dev, &dpu_ops);
 }
 
