@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b00a330_5fdad57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-20T17:16:14Z",
+      "side": 1,
+      "message": "Looks good to me. I\u0027ll defer to Sujit to figure out how to reconcile this patch against the others we\u0027ll want to take. I often adopt a linux-patches-robot patch into a larger series by cherry-picking at the correct spot in the sequence and re-pushing to Gerrit.",
+      "revId": "48820696fedca10e9cfb440b3eb89db13d85455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
