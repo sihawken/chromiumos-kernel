@@ -22,6 +22,30 @@
       },
       "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31887284_7e9aaad2",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4049,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-11-20T05:52:58Z",
+      "side": 1,
+      "message": "Add-on: MGMT_OP_SET_LE",
+      "parentUuid": "44982d3d_9ef9ffa5",
+      "range": {
+        "startLine": 4049,
+        "startChar": 18,
+        "endLine": 4049,
+        "endChar": 50
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
