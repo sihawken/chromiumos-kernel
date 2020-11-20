@@ -39,6 +39,30 @@
       },
       "revId": "ac6d0046954a8f82e44f3a435894ae2d29f68ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909df17e_f122504d",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2020-11-20T19:17:42Z",
+      "side": 1,
+      "message": "CNL is Gen10, ICL is Gen11. This WA is needed for Gen9/Gen10/Gen11 Pentium/Celeron sku. And I refined this patch to version 3 and validated PASS on buggy KBL Celeron Fizz device. Thanks,",
+      "parentUuid": "a84e0529_1a884010",
+      "range": {
+        "startLine": 884,
+        "startChar": 60,
+        "endLine": 884,
+        "endChar": 63
+      },
+      "revId": "ac6d0046954a8f82e44f3a435894ae2d29f68ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
