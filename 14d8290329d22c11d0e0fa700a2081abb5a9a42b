@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6033922f_b1ae2a1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-20T01:29:09Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544597f7_bdc61123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-20T01:29:09Z",
+      "side": 1,
+      "message": "Can you send this to the list. I\u0027m not a fan of this gerrit review system.",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a19575_02475637",
+        "filename": "drivers/pinctrl/qcom/pinctrl-msm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-20T01:29:09Z",
+      "side": 1,
+      "message": "Style nit: The parenthesis should be removed.",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 20
+      },
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

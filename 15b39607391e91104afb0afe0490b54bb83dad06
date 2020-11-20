@@ -213,6 +213,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "83407245_6523547c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-20T01:29:09Z",
+      "side": 1,
+      "message": "\u003e \u003e \n\u003e \u003e Ok that makes sense for the UART case but does it work in general? I\u0027m thinking more about the gpio-keys case where the pin goes low once and the edge doesn\u0027t get resent. If we\u0027re playing games with the GIC hardware\u0027s pending state we\u0027re bound to fail and miss the edge. In the UART scenario it seems like you agree this race could happen but most likely it will be resent so it\u0027s not a big deal.\n\u003e \n\u003e For GPIO keys, they ask for \"both edges\" and thus we should always be good.  Also the gpio-keys isn\u0027t remuxing pins back and forth between special function and GPIO, so I\u0027m not sure how it applies to this patch?\n\nIt doesn\u0027t really apply here as the gpio is not always in \"irq mode\". I was talking about missing edges when the gpio is always an irq.\n\n\u003e It\u0027s with that idea of how edge triggered interrupts have to work that I make arguments about when it would be OK to drop interrupts.\n\u003e \n\u003e For this particular patch, the only problem you might get into is if you\u0027ve got your interrupt masked (maybe you\u0027re running in the interrupt handler or otherwise disabled it).  While it\u0027s masked you need to be able to detect another interrupt, but then without unmasking it you switch the pinmux.  Then you pinmux it back, unmask, and expect the interrupt that happened before the pinmux to assert.  To me that doesn\u0027t seem super sensible...\n\u003e \n\nSure. I think we\u0027re on the same page. If a driver is muxing between gpio mode and irq mode then they shouldn\u0027t expect it to be a race free switch from one mode to the other. That seems sensible.\n\n\u003e \n\u003e Maybe.  Though given that the old code was _also_ clearing the interrupt status in the pinctrl itself (msm_readl_intr_status) at unmask, so presumably that was _also_ tracking the interrupts even when we were muxed away?\n\u003e \n\u003e I\u0027m also not convinced that what you\u0027re asking for is actually possible.  You\u0027re saying: please stop watching for future edges but keep track of any edges that might have already been asserted (but masked).  It seems unlikely to me that\u0027s something the hardware supports.\n\nHmm I\u0027m not sure I was really saying that. I was thinking that we would disable at the PDC so we don\u0027t get a wakeup, but Maulik says that doesn\u0027t work because disabling at PDC just means \"don\u0027t wakeup\" and not \"don\u0027t forward to the GIC\". So now I\u0027m wondering if the g-\u003eintr_enable_bit could be cleared when we mux the pin to some function and set when we mux the pin to irq mode? There are two bits, the raw bit and the non-raw bit and I don\u0027t know if the non-raw bit, g-\u003eintr_enable_bit, can be used to disconnect the pin from the GIC or if it just fowards to the summary line.\n\nAlso, I worry that if an irq becomes pending in this way and PDC is monitoring it that we\u0027ll keep bailing out of idle and suspend modes. Maulik, is that a problem? I imagine something like the irq is requested and disabled while the gpio is being used for uart and then we go to suspend and don\u0027t put the pin into irq mode expecting to sleep and ignore the wakeup signal from BT but the GIC sees that the irq is pending and thus the CPU bails out of suspend.\n\n\u003e \n\u003e If we truly need the functionality you are talking about, IMO we could do this:\n\u003e * Right before muxing away from GPIO, we check to see if the interrupt is pending.\n\u003e * We only clear that interrupt if it wasn\u0027t pending when we muxed away.  That means it happened while we were muxed away.\n\u003e \n\nThis may be safer though, right?",
+      "parentUuid": "d2e09ef5_d8499517",
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "43281961_cc82c92f",

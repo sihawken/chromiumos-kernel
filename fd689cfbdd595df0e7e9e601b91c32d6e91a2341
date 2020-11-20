@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaab4c0_286e40d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-11-20T01:29:09Z",
+      "side": 1,
+      "message": "Thanks. It looks good now! I was trying to get it short and sweet.",
+      "parentUuid": "892b89dc_886c9b50",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "fd689cfbdd595df0e7e9e601b91c32d6e91a2341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30773045_1a34f529",
