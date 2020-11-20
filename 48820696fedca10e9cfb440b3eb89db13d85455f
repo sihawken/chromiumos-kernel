@@ -16,6 +16,24 @@
       "message": "Looks good to me. I\u0027ll defer to Sujit to figure out how to reconcile this patch against the others we\u0027ll want to take. I often adopt a linux-patches-robot patch into a larger series by cherry-picking at the correct spot in the sequence and re-pushing to Gerrit.",
       "revId": "48820696fedca10e9cfb440b3eb89db13d85455f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5295f783_a071aca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-11-20T17:29:35Z",
+      "side": 1,
+      "message": "Looks like this patch has already merged using http://crrev.com/c/2543270\nShould we discard this patch?",
+      "parentUuid": "9b00a330_5fdad57a",
+      "revId": "48820696fedca10e9cfb440b3eb89db13d85455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
