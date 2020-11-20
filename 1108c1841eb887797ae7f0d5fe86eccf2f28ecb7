@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24635457_97ee09a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1383354
+      },
+      "writtenOn": "2020-11-20T18:31:43Z",
+      "side": 1,
+      "message": "Re-running CQ after a `broken_before` update for tast: https://crrev.com/i/3417443",
+      "revId": "1108c1841eb887797ae7f0d5fe86eccf2f28ecb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
