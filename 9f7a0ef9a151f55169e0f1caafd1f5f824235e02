@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da44ff14_9d4852e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T08:10:49Z",
+      "side": 1,
+      "message": "I have done many manual tests, but am too lazy to describe the process because I thought we will have an autotest to cover these cases. I will add those if needed.",
+      "parentUuid": "e75871a8_1c28def1",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "9f7a0ef9a151f55169e0f1caafd1f5f824235e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c9dd91b_97b90a11",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-20T08:03:30Z",
       "side": 1,
       "message": "In fact for the same series, only the series configurations onlt needs to be specified in one of commits.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "9f7a0ef9a151f55169e0f1caafd1f5f824235e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb114c14_dad81383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T08:10:49Z",
+      "side": 1,
+      "message": "Correct, I forgot and just copy-pasted it from the previous commit message.",
+      "parentUuid": "0c9dd91b_97b90a11",
       "range": {
         "startLine": 18,
         "startChar": 0,
