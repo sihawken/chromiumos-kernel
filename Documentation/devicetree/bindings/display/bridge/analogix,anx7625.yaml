@@ -61,6 +61,13 @@ properties:
     type: boolean
     description: indicate the DP tx HDCP support or not.
 
+  anx,tx-rx-to-two-ports:
+    description: |
+      TODO(pihsun) Complete the description
+      If set, output lane selection is based on two typec port status, and
+      there should be two child nodes with "typec-mode-switch" compatible.
+    type: boolean
+
   ports:
     type: object
 
