@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b182d9e_03cd2e31",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4049,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-20T08:15:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25ea9f72_77e8c36f",
+      "range": {
+        "startLine": 4049,
+        "startChar": 18,
+        "endLine": 4049,
+        "endChar": 50
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc4f0a5_3c3c6dda",
