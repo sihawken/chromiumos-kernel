@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e896fb_66a176bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-20T02:27:13Z",
+      "side": 1,
+      "message": "I think you need to add a label in mt8192.dtsi (e.g. mfg0), and reference it here \u0026mfg0.",
+      "revId": "b0084710a607055e6b9279bf49272a7614f1751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
