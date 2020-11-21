@@ -63,6 +63,30 @@
       },
       "revId": "ac6d0046954a8f82e44f3a435894ae2d29f68ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0705de1_8d9fb563",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2020-11-21T01:57:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "909df17e_f122504d",
+      "range": {
+        "startLine": 884,
+        "startChar": 60,
+        "endLine": 884,
+        "endChar": 63
+      },
+      "revId": "ac6d0046954a8f82e44f3a435894ae2d29f68ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

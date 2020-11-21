@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b007152_ac8a95c4",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2020-11-21T01:57:09Z",
+      "side": 1,
+      "message": "This makes more sense now, thanks. One thing that stands out is that\nif INTEL_GEN(dev_priv) \u003d\u003d 8, instead of using l.869-870, we\u0027ll set\nmcr_s_ss_select to 0 as in l.875. I would naively expect here sth like:\n\n\n\tif (INTEL_GEN(dev_priv) \u003d\u003d 8 , 9 or 10)               *******\n\t\tmcr_s_ss_select \u003d GEN8_MCR_SLICE(slice) |\n\t\t\t\t  GEN8_MCR_SUBSLICE(subslice);\n\telse if (INTEL_GEN(dev_priv) \u003e\u003d 11)\n\t\tmcr_s_ss_select \u003d GEN11_MCR_SLICE(slice) |\n\t\t\t\t  GEN11_MCR_SUBSLICE(subslice);\n\telse\n\t\t// big error! We shouldn\u0027t be here if gen \u003c 8  ******\n\t\tmcr_s_ss_select \u003d 0;\n\n(I marked my additions with ***). Does it make sense?",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 22
+      },
+      "revId": "eabe82f006ce0f390ce7d3c68b9c1b519f9380f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
