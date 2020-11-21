@@ -22,6 +22,30 @@
       },
       "revId": "eabe82f006ce0f390ce7d3c68b9c1b519f9380f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467ae7d5_7563dd7b",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2020-11-21T10:57:32Z",
+      "side": 1,
+      "message": "I didn\u0027t get any information as Gen8 has same issue, do you have Broadwell/Braswell Pentium/Celeron chromebook can have a try? Thanks,",
+      "parentUuid": "1b007152_ac8a95c4",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 22
+      },
+      "revId": "eabe82f006ce0f390ce7d3c68b9c1b519f9380f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
