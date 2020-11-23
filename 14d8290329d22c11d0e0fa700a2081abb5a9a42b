@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abd1dc42_3fc8141e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-11-23T09:37:45Z",
+      "side": 1,
+      "message": "Agree with above points. Although given that my patch already addressed (1) i am ok with this change addressing (2) so no need implement something similar to this one.\n\nAlso would like to point out that we have never seen any issue by clearing in the .irq_enable callback in any of the chipsets so far. put it other way no driver using GPIO interrupt has raised issue for missing edge interrupt in between disable_irq() / enable_irq(). Probably the drivers using GPIOs as interrupt are never caring if any edge arrivers after they have invoked disable_irq() and gets cleared before enable_irq().",
+      "parentUuid": "f3741c9a_ae354936",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6033922f_b1ae2a1b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

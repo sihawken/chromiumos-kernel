@@ -249,6 +249,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "133ff92d_5b999cd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-11-23T09:37:45Z",
+      "side": 1,
+      "message": "To answer below,\n\n  Also, I worry that if an irq becomes pending in this way and PDC \n  is monitoring it that we\u0027ll keep bailing out of idle and suspend \n  modes. Maulik, is that a problem? I imagine something like the \n  irq is requested and disabled while the gpio is being used for \n  uart and then we go to suspend and don\u0027t put the pin into irq \n  mode expecting to sleep and ignore the wakeup signal from BT \n  but the GIC sees that the irq is pending and thus the CPU \n  bails out of suspend.\n\n\n\nGIC won\u0027t forward the IRQ to CPU to bail it out of idle/suspend just by having IRQ as pending, it needs also the IRQ to be enabled in GICD_ISENABLER. so we don\u0027t see any wakeups due to irq becoming pending when its disabled/masked in HW",
+      "revId": "15b39607391e91104afb0afe0490b54bb83dad06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "43281961_cc82c92f",
