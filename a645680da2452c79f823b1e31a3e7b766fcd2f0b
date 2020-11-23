@@ -16,6 +16,24 @@
       "message": "Weird I still see Vgpu in use on ToT #254 + this CL + CL:2550154?\n\n  grep -E \u0027(vsram_others|gpu)\\b\u0027 /sys/kernel/debug/regulator/regulator_summary\n  vsram_others                     0    2      0  normal   500mV     0mA   500mV  1293mV \n  Vgpu                             1    3      0  normal   606mV     0mA   300mV  1187mV",
       "revId": "a645680da2452c79f823b1e31a3e7b766fcd2f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78732136_c6129ece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2020-11-23T01:41:42Z",
+      "side": 1,
+      "message": "It looks good to me.\nAnd the Vgpu is not in use on my side.\n\nCould you please make sure that no one is using GPU?\nAnd then check the Vgpu again.\nThanks\n\ngrep -E \u0027(vsram_others|gpu)\\b\u0027 /sys/kernel/debug/regulator/regulator_summary\n vsram_others                     0    2      0  normal   500mV     0mA   500mV  1293mV\n Vgpu                             0    3      0  normal   606mV     0mA   300mV  1187mV",
+      "parentUuid": "29e763dc_32360811",
+      "revId": "a645680da2452c79f823b1e31a3e7b766fcd2f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
