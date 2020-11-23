@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc4224f9_df238612",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-23T18:32:42Z",
+      "side": 1,
+      "message": "\u003e Agree with above points. Although given that my patch already addressed (1) i am ok with this change addressing (2) so no need implement something similar to this one.\n\nThis is the patch (\"pinctrl: qcom: Move clearing pending IRQ to .irq_request_resources callback\")?  I was planning on squashing a revert of that with this patch though...  Your patch also only handles cases where the PDC is used as a parent.\n\n\n\u003e Also would like to point out that we have never seen any issue by clearing in the .irq_enable callback in any of the chipsets so far. put it other way no driver using GPIO interrupt has raised issue for missing edge interrupt in between disable_irq() / enable_irq(). Probably the drivers using GPIOs as interrupt are never caring if any edge arrivers after they have invoked disable_irq() and gets cleared before enable_irq().\n\nI guess.  I guess one way we\u0027re lucky is that things like threaded IRQs actually manage to call the \"mask\" call directly, so those are reliable.  It still feels like a problem waiting to hit, though...",
+      "parentUuid": "abd1dc42_3fc8141e",
+      "revId": "14d8290329d22c11d0e0fa700a2081abb5a9a42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6033922f_b1ae2a1b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
