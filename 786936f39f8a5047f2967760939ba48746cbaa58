@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fbc2d8_5e4efd10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2020-11-23T18:07:51Z",
+      "side": 1,
+      "message": "Hi,\n\nJust a heads up, TBT SATA based ahci devices are not detecting in UI after this change , if there are more dependent changes please let us know.\n\nThank you!\nKranthi.",
+      "revId": "786936f39f8a5047f2967760939ba48746cbaa58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
