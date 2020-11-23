@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984cc4e0_3eed6bd9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-juniper.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-11-23T06:51:08Z",
+      "side": 1,
+      "message": "Do we need this?\nIf so, please cherry-pick https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2181250 firt, then rebase this CL.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "f124e07585ac70a4ce7ac0498aa74f552bddce92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
