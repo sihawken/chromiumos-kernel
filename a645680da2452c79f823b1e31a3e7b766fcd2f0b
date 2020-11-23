@@ -34,6 +34,24 @@
       "parentUuid": "29e763dc_32360811",
       "revId": "a645680da2452c79f823b1e31a3e7b766fcd2f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f7d5cf_ff4d96f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-23T02:39:55Z",
+      "side": 1,
+      "message": "I see, after `stop ui` I can see the same, thanks.\n(I was expecting that vsram_others and Vgpu would have the same use count when GPU is on)",
+      "parentUuid": "78732136_c6129ece",
+      "revId": "a645680da2452c79f823b1e31a3e7b766fcd2f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
