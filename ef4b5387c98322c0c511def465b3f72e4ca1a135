@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79113c3c_40b42176",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4049,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-23T07:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b182d9e_03cd2e31",
+      "range": {
+        "startLine": 4049,
+        "startChar": 18,
+        "endLine": 4049,
+        "endChar": 50
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc4f0a5_3c3c6dda",
@@ -252,6 +276,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "6ed4172f_6620220b",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "ef4b5387c98322c0c511def465b3f72e4ca1a135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4aafd34_356b6c5d",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-11-23T07:16:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef7be136_33c038d7",
       "range": {
         "startLine": 219,
         "startChar": 0,
