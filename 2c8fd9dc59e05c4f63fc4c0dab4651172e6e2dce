@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38e591a_7429130f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2020-11-23T17:24:04Z",
+      "side": 1,
+      "message": "Looking good but still trying to get my meaning across.",
+      "revId": "2c8fd9dc59e05c4f63fc4c0dab4651172e6e2dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4227abe_bec697a7",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2020-11-23T17:24:04Z",
+      "side": 1,
+      "message": "That\u0027s not what I meant with my comment in PS3, this is just equivalent \nto PS3 with range instead of comparing individual entries.\n\nWhat I meant is that the body of this if() contains macros named GEN8...\nbut it doesn\u0027t apply to Gen8 itself; Gen8 itself is handled by the else\nbranch, and there we don\u0027t use the GEN8.. macros, instead we clear the\n|mcr_s_ss_select|. \n\nThis is somewhat surprising, but it could be perfectly valid, so I \nsuggested you to leave a comment to inform future developers that this\nbehaviour is correct, albeit counterintuitive.\n\nFor example:\n\n\n  // We use GEN8_MCR..() macros to calculate the |mcr_s_ss_select| value for\n  // Gen 9 and 10 to address WaProgramMgsrForCorrectSliceSpecificMmioReads,\n  // but we don\u0027t need to do anything for Gen8 itself. Gen 11 and later have\n  // their own macros.  \n  if (INTEL_GEN(dev_priv) \u003d\u003d 9 || INTEL_GEN(dev_priv) \u003d\u003d 10)\n     ..\n  else if (INTEL_GEN(dev_priv) \u003e\u003d 11)\n     ..\n  else\n    mcr_s_ss_select \u003d 0;\n\nWDYT?\n\nThis way a potential future reader won\u0027t have to guess if there\u0027s a bug \nin the code because it\u0027s explicitly stated in the comment what the logic \nis.",
+      "range": {
+        "startLine": 868,
+        "startChar": 5,
+        "endLine": 868,
+        "endChar": 57
+      },
+      "revId": "2c8fd9dc59e05c4f63fc4c0dab4651172e6e2dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
