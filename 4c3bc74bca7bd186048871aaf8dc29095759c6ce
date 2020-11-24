@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa95ee0_5717129e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-24T04:14:15Z",
+      "side": 1,
+      "message": "This CL contains the fix for GPU thermal zone name (soc_max), so let\u0027s *NOT* put this into ToT at this moment due to b:172404620#comment5, otherwise dmesg will be overwhelmed and makes people hard to work on other components.",
+      "revId": "4c3bc74bca7bd186048871aaf8dc29095759c6ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
