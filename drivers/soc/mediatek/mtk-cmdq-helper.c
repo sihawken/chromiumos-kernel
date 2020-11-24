@@ -369,6 +369,17 @@ struct cmdq_flush_completion {
 	bool err;
 };
 
+bool task_running;
+
+bool cmdq_pkt_check_task(void)
+{
+	if (task_running)
+		pr_err("mdp task is running\n");
+
+	return task_running;
+}
+EXPORT_SYMBOL(cmdq_pkt_check_task);
+
 static void cmdq_pkt_flush_cb(struct cmdq_cb_data data)
 {
 	struct cmdq_flush_completion *cmplt;
@@ -379,6 +390,8 @@ static void cmdq_pkt_flush_cb(struct cmdq_cb_data data)
 	else
 		cmplt->err = false;
 	complete(&cmplt->cmplt);
+
+	task_running = false;
 }
 
 int cmdq_pkt_flush(struct cmdq_pkt *pkt)
@@ -387,6 +400,7 @@ int cmdq_pkt_flush(struct cmdq_pkt *pkt)
 	int err;
 
 	init_completion(&cmplt.cmplt);
+	task_running = true;
 	err = cmdq_pkt_flush_async(pkt, cmdq_pkt_flush_cb, &cmplt);
 	if (err < 0)
 		return err;
