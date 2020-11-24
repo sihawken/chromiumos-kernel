@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974460cb_75f9dca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-11-24T09:18:21Z",
+      "side": 1,
+      "message": "It\u0027s unclear where does the \"merge conflict\" come from. I applied all 4 patches manually to 5.4 and didn\u0027t see any issues. Maybe we just need to wait for 2528278 to land.",
+      "revId": "40a33d456106edcdee681236e164fc062785f8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
