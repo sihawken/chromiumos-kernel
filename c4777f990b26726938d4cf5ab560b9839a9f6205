@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13455e7_ff4f0d46",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-24T07:17:06Z",
+      "side": 0,
+      "message": "We can\u0027t just disable these two directly?  I\u0027ve encountered some reboot failures since AP can\u0027t load kernel, so I think eMMC regulators must be turned on at this moment (either always on or firmware turns them on).\n\nI also tried to use `regulator-boot-on` instead but doesn\u0027t work either. (Firmware may need corresponding changes as well)\n\nsee http://issuetracker.google.com/issues/174109011 for detail.",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 2
+      },
+      "revId": "c4777f990b26726938d4cf5ab560b9839a9f6205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
