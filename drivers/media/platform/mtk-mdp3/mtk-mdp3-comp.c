@@ -1061,6 +1061,10 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 {
 	int i;
+	int count;
+
+	count = cmdq_pkt_check_task();
+	WARN(count, "mdp task still running %d\n", count);
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
 		if (IS_ERR(comp->clks[i]))

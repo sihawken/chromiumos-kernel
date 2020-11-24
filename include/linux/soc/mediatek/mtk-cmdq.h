@@ -181,4 +181,6 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
  */
 int cmdq_pkt_flush(struct cmdq_pkt *pkt);
 
+int cmdq_pkt_check_task(void);
+
 #endif	/* __MTK_CMDQ_H__ */
