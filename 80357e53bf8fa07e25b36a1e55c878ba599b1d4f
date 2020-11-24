@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46df0a9c_b68facf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-24T00:18:17Z",
+      "side": 1,
+      "message": "I did more testing (see CL:2556012) and found that my theory was right.  It wasn\u0027t that we were paying attention to the line when it was muxed away.  It was the act of changing the muxing that was causing the glitches.  This gives yet another reason why we should be clearing the glitches at their source: in the muxing function itself.\n\nI didn\u0027t do any testing with switching between input and output, but since Maulik said that was also a problem I added the code there too.\n\nProbably best to continue the discussion on the mailing lists at this point.",
+      "revId": "80357e53bf8fa07e25b36a1e55c878ba599b1d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
