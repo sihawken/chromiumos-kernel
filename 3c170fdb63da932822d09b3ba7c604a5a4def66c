@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a14bbd8_3d550664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409601
+      },
+      "writtenOn": "2020-11-25T17:02:19Z",
+      "side": 1,
+      "message": "Hi Abhishek,\n\nCan you please help in getting this change merged.\n\nRegards,\nLakshmi Narayana.",
+      "revId": "3c170fdb63da932822d09b3ba7c604a5a4def66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
