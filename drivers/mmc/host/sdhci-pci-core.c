@@ -669,7 +669,12 @@ static void sdhci_intel_set_power(struct sdhci_host *host, unsigned char mode,
 	}
 }
 
+<<<<<<< HEAD   (b3722b Merge "CHROMIUM: Merge 'v5.4.79' into chromeos-5.4" into chr)
 static void sdhci_intel_set_uhs_signaling(struct sdhci_host *host, unsigned timing)
+=======
+static void sdhci_intel_set_uhs_signaling(struct sdhci_host *host,
+					  unsigned int timing)
+>>>>>>> BRANCH (9f4b26 Linux 5.4.80)
 {
 	/* Set UHS timing to SDR25 for High Speed mode */
 	if (timing == MMC_TIMING_MMC_HS || timing == MMC_TIMING_SD_HS)
