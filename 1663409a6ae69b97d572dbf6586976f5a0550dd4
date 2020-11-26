@@ -16,6 +16,24 @@
       "message": "Tomasz, these CLs need to fix commit message.",
       "revId": "1663409a6ae69b97d572dbf6586976f5a0550dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b468520_d7a4462d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-11-26T15:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23138009_8be65839",
+      "revId": "1663409a6ae69b97d572dbf6586976f5a0550dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
