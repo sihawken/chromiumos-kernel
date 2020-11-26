@@ -240,4 +240,9 @@
 #define M4U_PORT_L20_IPE_RSC_RDMA0		MTK_M4U_ID(20, 4)
 #define M4U_PORT_L20_IPE_RSC_WDMA		MTK_M4U_ID(20, 5)
 
+/* fake larb22 */
+#define M4U_PORT_L22_APU_DATA			MTK_M4U_ID(0, 0)
+#define M4U_PORT_L22_APU_VLM			MTK_M4U_ID(0, 1)
+#define M4U_PORT_L22_APU_VPU			MTK_M4U_ID(0, 2)
+
 #endif
