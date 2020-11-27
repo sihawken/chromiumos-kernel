@@ -16,6 +16,24 @@
       "message": "We need to update the commit message I think:\n\"Cq-Depend: chromium:2528278\u0027: CQ-Depend must be in the last paragraph (like Change-Id:)\"",
       "revId": "ab274a781efc6846bc31a5fcd65504829e732c80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca501b9d_93bfd0b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-11-27T03:21:05Z",
+      "side": 1,
+      "message": "As chromium:2528278 has been merged, I just remove the CQ-Depend line.",
+      "parentUuid": "49208203_17bc36b1",
+      "revId": "ab274a781efc6846bc31a5fcd65504829e732c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
