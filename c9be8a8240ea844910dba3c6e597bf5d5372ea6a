@@ -62,6 +62,30 @@
       },
       "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d798edbe_fe9e8f57",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-11-27T09:46:46Z",
+      "side": 1,
+      "message": "Need to explore on this particular suggestion which would be similar to wifi_diag feature.",
+      "parentUuid": "3fdde0d5_603266eb",
+      "range": {
+        "startLine": 1910,
+        "startChar": 0,
+        "endLine": 1910,
+        "endChar": 31
+      },
+      "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
