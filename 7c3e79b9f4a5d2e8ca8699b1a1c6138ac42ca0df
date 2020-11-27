@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0b1e6e_65a5f2c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-11-27T03:14:14Z",
+      "side": 1,
+      "message": "(For record purpose) CL:2556998 is the corresponding CL on 5.4 kernel.",
+      "revId": "7c3e79b9f4a5d2e8ca8699b1a1c6138ac42ca0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8070a17d_2ca7b8b7",
