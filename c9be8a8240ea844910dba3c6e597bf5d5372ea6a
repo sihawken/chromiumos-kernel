@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cea8549a_50ffd92f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-11-27T09:45:35Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e what is the performance impact of this change ? can we measure the perf impact ?\n\nIt might have the performance impact as we touch all the packets in the TX path. To confirm the same will measure the iperf with and without this change and update the results.",
+      "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "a6674630_b214bb3d",
         "filename": "net/mac80211-4.2/tx.c",
@@ -20,10 +38,10 @@
         "endChar": 0
       },
       "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3fdde0d5_603266eb",
         "filename": "net/mac80211-4.2/tx.c",
@@ -43,8 +61,7 @@
         "endChar": 31
       },
       "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
