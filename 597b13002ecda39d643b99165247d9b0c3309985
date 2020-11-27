@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd12d33_6a127897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-11-27T07:13:29Z",
+      "side": 1,
+      "message": "@ Claire, While rebase ToT onto latest master, this patch has conflict, so drop this patch out of ToT.If you need this patch into ToT, please fix the conflicts.",
+      "revId": "597b13002ecda39d643b99165247d9b0c3309985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
