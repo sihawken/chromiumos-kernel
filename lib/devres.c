@@ -31,7 +31,7 @@ static void __iomem *__devm_ioremap(struct device *dev, resource_size_t offset,
 
 	ptr = devres_alloc(devm_ioremap_release, sizeof(*ptr), GFP_KERNEL);
 	if (!ptr)
-		return NULL;
+		return IOMEM_ERR_PTR(-ENOMEM);
 
 	switch (type) {
 	case DEVM_IOREMAP:
@@ -48,12 +48,13 @@ static void __iomem *__devm_ioremap(struct device *dev, resource_size_t offset,
 		break;
 	}
 
-	if (addr) {
-		*ptr = addr;
-		devres_add(dev, ptr);
-	} else
+	if (!addr) {
 		devres_free(ptr);
+		return IOMEM_ERR_PTR(-ENOMEM);
+	}
 
+	*ptr = addr;
+	devres_add(dev, ptr);
 	return addr;
 }
 
