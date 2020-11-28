@@ -1229,6 +1229,8 @@
 		vdd18-supply = <&pp1800_dpbrdg>;
 		vdd33-supply = <&pp3300_dpbrdg>;
 
+		extcon = <&extcon_usb1>;
+
 		// TODO(pihsun): Some sort of "operation mode" to indicate that
 		// we're switching between the two ports?
 		// TODO(pihsun): Naming
