@@ -1370,12 +1370,13 @@ static int elants_i2c_probe(struct i2c_client *client,
 
 	/*
 	 * Platform code (ACPI, DTS) should normally set up interrupt
-	 * for us, but in case it did not let's fall back to using falling
-	 * edge to be compatible with older Chromebooks.
+	 * for us, but in case it did not let's fall back to using low
+	 * level as ELAN claims their touchscreen should use this kind of
+	 * interrupt. Should older chromebooks really rely on falling edge then?
 	 */
 	irqflags = irq_get_trigger_type(client->irq);
 	if (!irqflags)
-		irqflags = IRQF_TRIGGER_FALLING;
+		irqflags = IRQF_TRIGGER_LOW;
 
 	error = devm_request_threaded_irq(&client->dev, client->irq,
 					  NULL, elants_i2c_irq,
