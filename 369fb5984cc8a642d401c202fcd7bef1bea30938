@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74896533_e26f9f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-30T22:05:55Z",
+      "side": 1,
+      "message": "Picked all 13 of the series at: https://lkml.org/lkml/2020/11/5/899",
+      "revId": "369fb5984cc8a642d401c202fcd7bef1bea30938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
