@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11eb21a1_fc997a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-11-30T16:49:30Z",
+      "side": 1,
+      "message": "This looks like it was picked up in drm-intel. Could you please update this to FROMGIT/UPSTREAM using the instructions here: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#How-do-I-backport-an-upstream-patch",
+      "revId": "bd5a1d41d2cd4769a4a5ed5268cd323a102503af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
