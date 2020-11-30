@@ -16,6 +16,24 @@
       "message": "Hi,\n\nJust a heads up, TBT SATA based ahci devices are not detecting in UI after this change , if there are more dependent changes please let us know.\n\nThank you!\nKranthi.",
       "revId": "786936f39f8a5047f2967760939ba48746cbaa58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4098a261_3bc04b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2020-11-30T18:59:48Z",
+      "side": 1,
+      "message": "Oh Yikes! Yes, this is my problem. Please feel free to chime into b:171541662 (and increase the priority etc). \n\nYou will need the following CLs and rebuild the image:\nhttps://chromium-review.googlesource.com/q/topic:%22usb4-screen-lock-behavior%22+(status:open%20OR%20status:merged)\n\nI\u0027m trying to get them in and following up with reviewers in the meanwhile.",
+      "parentUuid": "b8fbc2d8_5e4efd10",
+      "revId": "786936f39f8a5047f2967760939ba48746cbaa58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
