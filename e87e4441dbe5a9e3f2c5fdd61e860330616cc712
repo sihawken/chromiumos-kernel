@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f57d5e0_99b99941",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3078,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2020-11-30T22:05:45Z",
+      "side": 1,
+      "message": "Should we add a comment here something like - returning false as command was not forwarded to the controller but this is not an error condition.",
+      "range": {
+        "startLine": 3078,
+        "startChar": 9,
+        "endLine": 3078,
+        "endChar": 14
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7eac97_47d99daa",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2020-11-30T22:05:45Z",
+      "side": 1,
+      "message": "Question: not really related to this changeset, but I\u0027m wondering if it is possible to move this check out of this \"for\" loop and simply check \"if cp-\u003epattern_count \u003e HCI_MAX_ADV_MONITOR_NUM_PATTERNS\" then fail and got unlock? This way we can avoid mallocs done in this \"for\" loop which will later be freed in the \"failed\" condition and we will also not need the \"if\" check after the \"for\" loop.",
+      "range": {
+        "startLine": 4082,
+        "startChar": 2,
+        "endLine": 4082,
+        "endChar": 52
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
