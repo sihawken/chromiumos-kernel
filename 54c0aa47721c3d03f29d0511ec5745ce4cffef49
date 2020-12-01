@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d785c2_3ea569db",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-audio-rt1015p-rt5682.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-01T11:02:47Z",
+      "side": 1,
+      "message": "add a pinctrl entry for this GPIO.\n\ne.g.\n\n\u0026pio{\n\trt1015p_sdb: rt1015p_sdb {\n\t\tsdb {\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO147__FUNC_GPIO147\u003e;\n\t\t\toutput-low;\n\t\t};\n\t};\n}",
+      "revId": "54c0aa47721c3d03f29d0511ec5745ce4cffef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
