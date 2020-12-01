@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083a457e_04efee78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-12-01T01:04:35Z",
+      "side": 1,
+      "message": "One of a kind patch from https://patchwork.kernel.org/project/linux-remoteproc/patch/20201122234540.34623-1-rikard.falkeborn@gmail.com/",
+      "revId": "4bccac45afb58bef6d94370caa20f1f0b1c1e2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
