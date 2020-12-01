@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061b37f6_c040c870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-01T19:26:36Z",
+      "side": 1,
+      "message": "I\u0027d like at least a real +1 from Sean Paul or Stephane, since this is pretty hands-on backport. If there were one or two more patches you could pull in to make this cleaner, it might be worthwhile. Also see one question below.",
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821b4bfb_20223dd4",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-01T19:26:36Z",
+      "side": 1,
+      "message": "The original upstream hunk was:\n```\n@@ -2363,7 +2442,9 @@ static u8 intel_ddi_dp_voltage_max(struct intel_dp *intel_dp,\n                else\n                        tgl_get_dkl_buf_trans(encoder, crtc_state, \u0026n_entries);\n        } else if (INTEL_GEN(dev_priv) \u003d\u003d 11) {\n-               if (IS_JSL_EHL(dev_priv))\n+               if (IS_PLATFORM(dev_priv, INTEL_JASPERLAKE))\n+                       jsl_get_combo_buf_trans(encoder, crtc_state, \u0026n_entries);\n+               else if (IS_PLATFORM(dev_priv, INTEL_ELKHARTLAKE))\n                        ehl_get_combo_buf_trans(encoder, crtc_state, \u0026n_entries);\n                else if (intel_phy_is_combo(dev_priv, phy))\n                        icl_get_combo_buf_trans(encoder, crtc_state, \u0026n_entries);\n```\n\nThe original hunk makes elkhartlake and jasperlake sound like different platforms, but your hunk here makes jasperlake sound like a subset of elkhartlake, since you\u0027re doing if (IS_ELKHARTLAKE \u0026\u0026 HAS_PCH_JSL). Same for the below hunk. Is this really what you want?",
+      "range": {
+        "startLine": 2594,
+        "startChar": 32,
+        "endLine": 2594,
+        "endChar": 33
+      },
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
