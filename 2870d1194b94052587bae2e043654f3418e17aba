@@ -34,6 +34,24 @@
       "parentUuid": "4640c0d3_a3c8c838",
       "revId": "2870d1194b94052587bae2e043654f3418e17aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dde0b4_bf3d22e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180364
+      },
+      "writtenOn": "2020-12-01T09:07:53Z",
+      "side": 1,
+      "message": "Regarding to CI performance drop issue, I\u0027m working with lkp-tests team to investigate.\n\nI run “phoronix-test-suite run supertuxkart-1.5.2” on CML Ubuntu 18.04.5 LTS device, and compare the fps between patch and original upstream, there is no any fps drop issue.\n\t5.10.0-rc3 upstream /  5.10.0-rc3+patch\nfps\t12.586326\t    /  12.687711",
+      "parentUuid": "5c11b204_dc297c8a",
+      "revId": "2870d1194b94052587bae2e043654f3418e17aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
