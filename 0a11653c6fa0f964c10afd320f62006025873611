@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c294d17_a1f6ee5b",
+        "filename": "drivers/pci/controller/pcie-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-12-01T05:45:57Z",
+      "side": 1,
+      "message": "lockdebug complains about this (b/173579109), also it doesn\u0027t feel useful to always set the affinity \"hint\" to whatever the mask is set to. Why is this needed?",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 576,
+        "endChar": 46
+      },
+      "revId": "0a11653c6fa0f964c10afd320f62006025873611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
