@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f26ab35_33fc760c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2020-12-01T01:58:11Z",
+      "side": 1,
+      "message": "Needs make sure it is power on before calling it.",
+      "range": {
+        "startLine": 1502,
+        "startChar": 1,
+        "endLine": 1502,
+        "endChar": 41
+      },
+      "revId": "14a5544e647d3e8e013ec28a7e59d60aa54d2722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
