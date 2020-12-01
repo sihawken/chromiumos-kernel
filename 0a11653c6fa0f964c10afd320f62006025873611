@@ -22,6 +22,30 @@
       },
       "revId": "0a11653c6fa0f964c10afd320f62006025873611",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb3b975_55413735",
+        "filename": "drivers/pci/controller/pcie-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2020-12-01T08:50:35Z",
+      "side": 1,
+      "message": "Hi sir, sorry but can\u0027t open issue (b/173579109), Could you please add me to CC for detail.\nFor command \"cd /proc/irq/300\" \"echo x \u003e smp_affinity\"(x is number of cpu which you ant to affinity).",
+      "parentUuid": "5c294d17_a1f6ee5b",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 576,
+        "endChar": 46
+      },
+      "revId": "0a11653c6fa0f964c10afd320f62006025873611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
