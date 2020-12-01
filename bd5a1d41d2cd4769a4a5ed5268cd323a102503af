@@ -16,6 +16,24 @@
       "message": "This looks like it was picked up in drm-intel. Could you please update this to FROMGIT/UPSTREAM using the instructions here: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#How-do-I-backport-an-upstream-patch",
       "revId": "bd5a1d41d2cd4769a4a5ed5268cd323a102503af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c4b5b4_3ac01fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2020-12-01T03:13:03Z",
+      "side": 1,
+      "message": "Hello, sorry to pull the patch from upstream, the series https://patchwork.freedesktop.org/series/76993/ based out of current drm-tip would be needed, this series again is dependent on few other patches based out of drm-tip. Hence we are just pushing minimal changes required for JSL. Kindly approve. Thank you so much.",
+      "parentUuid": "11eb21a1_fc997a67",
+      "revId": "bd5a1d41d2cd4769a4a5ed5268cd323a102503af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
