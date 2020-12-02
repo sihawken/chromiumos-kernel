@@ -70,6 +70,24 @@
       "parentUuid": "e28368d1_66690d79",
       "revId": "54c0aa47721c3d03f29d0511ec5745ce4cffef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5dc409_d1a39d3e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-audio-rt1015p-rt5682.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-02T06:14:10Z",
+      "side": 1,
+      "message": "Sure, as long as you don\u0027t forget, but I\u0027ll trust you ,-P",
+      "parentUuid": "3c429a8d_115fac43",
+      "revId": "54c0aa47721c3d03f29d0511ec5745ce4cffef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
