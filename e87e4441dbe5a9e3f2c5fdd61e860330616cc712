@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "830bdd89_569b2b24",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T07:58:04Z",
+      "side": 1,
+      "message": "It is always the same function. The reason of passing the callback was because I was reluctant to create a non-static function in hci_core just to call a non-static mgmt function from msft, which looks like extra bureaucracy to me.\nOn the other hand, passing a callback might be regarded as a form of bureaucracy itself, so I don\u0027t oppose the removal of callbacks.\n\nWill do in the next version.",
+      "parentUuid": "b5e3569d_5b1a3f53",
+      "range": {
+        "startLine": 3081,
+        "startChar": 22,
+        "endLine": 3081,
+        "endChar": 60
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7eac97_47d99daa",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 10
@@ -143,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5311f9a_a8e3d4ce",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T07:58:04Z",
+      "side": 1,
+      "message": "I don\u0027t think there would be a problem",
+      "parentUuid": "1802bd84_2f11d88d",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a8f58a9_a09ae031",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 10
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "If we choose to keep callback, where do we reset it?",
       "parentUuid": "5a8f58a9_a09ae031",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 43
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d58627a_c27d6966",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T07:58:04Z",
+      "side": 1,
+      "message": "We don\u0027t have to reset, as the caller to msft_add_monitor_pattern() must set the value of the callback (can be set to NULL).",
+      "parentUuid": "8216777e_47dda445",
       "range": {
         "startLine": 259,
         "startChar": 1,
