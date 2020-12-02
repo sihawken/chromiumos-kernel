@@ -63,6 +63,30 @@
       },
       "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265adbd6_0fc7dec8",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-02T17:00:03Z",
+      "side": 1,
+      "message": "Would it be easier to just pull in as many patches as is needed to keep the picks clean? Since this is just a compliance test fix, we could forego any cherry-picking to release branches. This would then just land on main and be released with M89.",
+      "parentUuid": "fe18db64_1830de7e",
+      "range": {
+        "startLine": 2594,
+        "startChar": 32,
+        "endLine": 2594,
+        "endChar": 33
+      },
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
