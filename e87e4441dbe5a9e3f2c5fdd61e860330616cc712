@@ -162,6 +162,30 @@
       },
       "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8216777e_47dda445",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-02T07:24:51Z",
+      "side": 1,
+      "message": "If we choose to keep callback, where do we reset it?",
+      "parentUuid": "5a8f58a9_a09ae031",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 43
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
