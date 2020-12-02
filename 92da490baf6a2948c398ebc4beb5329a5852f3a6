@@ -33,6 +33,24 @@
       "message": "That is fine, lets change this to FROMLIST with \"am from\" format and go ahead and land it 😊",
       "revId": "92da490baf6a2948c398ebc4beb5329a5852f3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7531de3_3894ff4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2020-12-02T16:31:30Z",
+      "side": 1,
+      "message": "Thank you, Done.",
+      "parentUuid": "fa353a6c_6dc0cc28",
+      "revId": "92da490baf6a2948c398ebc4beb5329a5852f3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

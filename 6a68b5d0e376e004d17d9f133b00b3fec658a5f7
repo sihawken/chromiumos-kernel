@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a1f703_1cbd2a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2020-12-02T16:31:30Z",
+      "side": 1,
+      "message": "Hi Curtis,\nAlso, want to add CQ-DEP on tplg patch from bug: 174507409.\nI will wait for your patch to add that. ",
+      "revId": "6a68b5d0e376e004d17d9f133b00b3fec658a5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
