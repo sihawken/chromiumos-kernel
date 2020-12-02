@@ -50,6 +50,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5e3569d_5b1a3f53",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-02T06:46:12Z",
+      "side": 1,
+      "message": "If this is always the same function, we can avoid passing callback on every call by renaming mgmt_add_adv_patterns_monitor_complete(), making it a non static function and making direct call to it in msft_le_monitor_advertisement_cb()",
+      "range": {
+        "startLine": 3081,
+        "startChar": 22,
+        "endLine": 3081,
+        "endChar": 60
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7eac97_47d99daa",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 10
@@ -90,6 +113,29 @@
         "startChar": 2,
         "endLine": 4082,
         "endChar": 52
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8f58a9_a09ae031",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-02T06:46:12Z",
+      "side": 1,
+      "message": "As mentioned above, we can make direct call to hci_core to avoid callback.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 43
       },
       "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
