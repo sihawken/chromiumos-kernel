@@ -39,6 +39,30 @@
       },
       "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe18db64_1830de7e",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2020-12-02T03:42:03Z",
+      "side": 1,
+      "message": "Hello, I totally understand, we really tried. Actually problem is the parameters to get_combo_buf_trans have been changed as part of restructuring in a huge series of patches (https://patchwork.freedesktop.org/series/76993/) which touches all platforms.\n\nIf we have to keep the patch as is, we would need to break the series and keep it only for JSL, then code will look odd - as in, one platform get combo buf trans will have different parameters and other will have different :(",
+      "parentUuid": "821b4bfb_20223dd4",
+      "range": {
+        "startLine": 2594,
+        "startChar": 32,
+        "endLine": 2594,
+        "endChar": 33
+      },
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
