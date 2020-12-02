@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2f0952_ffefaae4",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3078,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T09:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf592920_f6fe96b0",
+      "range": {
+        "startLine": 3078,
+        "startChar": 9,
+        "endLine": 3078,
+        "endChar": 14
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5e3569d_5b1a3f53",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It is always the same function. The reason of passing the callback was because I was reluctant to create a non-static function in hci_core just to call a non-static mgmt function from msft, which looks like extra bureaucracy to me.\nOn the other hand, passing a callback might be regarded as a form of bureaucracy itself, so I don\u0027t oppose the removal of callbacks.\n\nWill do in the next version.",
       "parentUuid": "b5e3569d_5b1a3f53",
+      "range": {
+        "startLine": 3081,
+        "startChar": 22,
+        "endLine": 3081,
+        "endChar": 60
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48d31fe_7b0ef552",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T09:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830bdd89_569b2b24",
       "range": {
         "startLine": 3081,
         "startChar": 22,
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cadc6cf_59d7898c",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T09:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166b13a9_1cc7f5aa",
+      "range": {
+        "startLine": 4082,
+        "startChar": 2,
+        "endLine": 4082,
+        "endChar": 52
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1802bd84_2f11d88d",
@@ -179,6 +251,30 @@
       "side": 1,
       "message": "I don\u0027t think there would be a problem",
       "parentUuid": "1802bd84_2f11d88d",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3137222a_4c4dfecb",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T09:48:51Z",
+      "side": 1,
+      "message": "Done, moved to mgmt",
+      "parentUuid": "b5311f9a_a8e3d4ce",
       "range": {
         "startLine": 249,
         "startChar": 1,
@@ -250,6 +346,30 @@
       "side": 1,
       "message": "We don\u0027t have to reset, as the caller to msft_add_monitor_pattern() must set the value of the callback (can be set to NULL).",
       "parentUuid": "8216777e_47dda445",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 43
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3778198f_350cad26",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-02T09:48:51Z",
+      "side": 1,
+      "message": "Done, removed",
+      "parentUuid": "9d58627a_c27d6966",
       "range": {
         "startLine": 259,
         "startChar": 1,
