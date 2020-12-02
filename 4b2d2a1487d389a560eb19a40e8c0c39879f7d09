@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aea591b_65f95bd3",
+        "filename": "drivers/net/wireless/ath/ath10k/htt_rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-12-02T17:54:00Z",
+      "side": 1,
+      "message": "looks like we are using retry_count as rts_retry count.we need to have both normal retry count (long retry count) and short retry count (RTS). I assume that the FW send both the counts separately.",
+      "range": {
+        "startLine": 2718,
+        "startChar": 0,
+        "endLine": 2723,
+        "endChar": 0
+      },
+      "revId": "4b2d2a1487d389a560eb19a40e8c0c39879f7d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
