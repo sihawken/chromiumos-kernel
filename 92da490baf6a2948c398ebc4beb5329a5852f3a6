@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5be166_4aded50f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2020-12-02T03:20:46Z",
+      "side": 1,
+      "message": "Hi Curtis,\n\nThis PR is posted in upstream today.\nhttps://github.com/thesofproject/linux/pull/2590\n\nI don\u0027t know if Mark Brown will apply quickly. As it is needed for THD issue, posting for review. Validation of this one along with tplg\u0027s shared in bug:174507409.",
+      "revId": "92da490baf6a2948c398ebc4beb5329a5852f3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
