@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ab567b_17324214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-12-02T11:06:23Z",
+      "side": 1,
+      "message": "Verified with CL:2563100, no more error messages and devfreq works:\n\n  cd /sys/devices/platform/soc/*.mali/devfreq/*.mali\n  echo userspace \u003e governor\n  sh -c \u0027while true; do for f in `cat available_frequencies`; do echo $f \u003e userspace/set_freq; sleep 0.1; done; done\u0027 \u0026\n\nI think we can pull these two into ToT?",
+      "revId": "a3b3569585445a5fb1943e22835a21cbffd28a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
