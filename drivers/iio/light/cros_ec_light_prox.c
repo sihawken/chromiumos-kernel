@@ -500,6 +500,10 @@ static int cros_ec_light_prox_probe(struct platform_device *pdev)
 				indio_dev,
 				cros_ec_light_push_data);
 		cros_ec_sensorhub_register_push_data(
+				sensor_hub, sensor_num,
+				indio_dev,
+				cros_ec_light_push_data);
+		cros_ec_sensorhub_register_push_data(
 				sensor_hub, sensor_num + 1,
 				indio_dev,
 				cros_ec_light_push_data_rgb);
