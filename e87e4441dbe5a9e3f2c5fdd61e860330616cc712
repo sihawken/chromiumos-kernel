@@ -120,6 +120,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1802bd84_2f11d88d",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-02T07:05:52Z",
+      "side": 1,
+      "message": "Q: Can this be done as a part of hci_core complete function(I am referring to callback here)?",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "e87e4441dbe5a9e3f2c5fdd61e860330616cc712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a8f58a9_a09ae031",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 10
