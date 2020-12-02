@@ -52,6 +52,24 @@
       "parentUuid": "979d3ed6_d45662c7",
       "revId": "54c0aa47721c3d03f29d0511ec5745ce4cffef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c429a8d_115fac43",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-audio-rt1015p-rt5682.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-02T05:57:55Z",
+      "side": 1,
+      "message": "It works now.  I will leave it as, do some more investigations, and add them back in both MT8183 and MT8192.",
+      "parentUuid": "e28368d1_66690d79",
+      "revId": "54c0aa47721c3d03f29d0511ec5745ce4cffef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
