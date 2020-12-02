@@ -16,6 +16,24 @@
       "message": "add a pinctrl entry for this GPIO.\n\ne.g.\n\n\u0026pio{\n\trt1015p_sdb: rt1015p_sdb {\n\t\tsdb {\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO147__FUNC_GPIO147\u003e;\n\t\t\toutput-low;\n\t\t};\n\t};\n}",
       "revId": "54c0aa47721c3d03f29d0511ec5745ce4cffef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979d3ed6_d45662c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-audio-rt1015p-rt5682.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-02T02:19:18Z",
+      "side": 1,
+      "message": "We didn\u0027t add this in MT8183 either.  I guess because we relied on default setting (to GPIO).\n\n\nIf the DTS doesn\u0027t refer to rt1015p_sdb for default pinctrl, do we still need to add this?",
+      "parentUuid": "74d785c2_3ea569db",
+      "revId": "54c0aa47721c3d03f29d0511ec5745ce4cffef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
