@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25255ab9_4663e2d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2020-12-03T04:51:57Z",
+      "side": 1,
+      "message": "Thank you Curtis for adding CQ-DEP and fixing description.",
+      "revId": "dec8040fba6d966d8ab899440b36490135d13c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
