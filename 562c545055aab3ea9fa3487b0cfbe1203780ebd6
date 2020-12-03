@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f054d31_137c4a1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-12-03T20:03:02Z",
+      "side": 1,
+      "message": "Cq-Depends: chromium:2487181\n\nto make sure these patches land together?",
+      "revId": "562c545055aab3ea9fa3487b0cfbe1203780ebd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
