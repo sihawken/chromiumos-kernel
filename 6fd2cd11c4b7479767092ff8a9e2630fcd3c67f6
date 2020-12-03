@@ -16,6 +16,23 @@
       "message": "smbarber@ for conflict resolution in drivers/usb/core/quirks.c.\n",
       "revId": "6fd2cd11c4b7479767092ff8a9e2630fcd3c67f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65edbbb1_f5ae0f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2020-12-03T00:55:33Z",
+      "side": 1,
+      "message": "usb quirks LGTM",
+      "revId": "6fd2cd11c4b7479767092ff8a9e2630fcd3c67f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
