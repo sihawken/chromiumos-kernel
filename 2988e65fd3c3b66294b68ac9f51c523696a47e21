@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46ecc9e_0c464f2b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:49:56Z",
+      "side": 1,
+      "message": "obsolete comment",
+      "parentUuid": "4db68e14_1f37c2d3",
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a403229c_7632a74a",
@@ -178,6 +196,30 @@
       "side": 1,
       "message": "I\u0027m not too sure about this.\nThe spec doesn\u0027t explicitly tells us that r-\u003ehigh should be \u003e\u003d r-\u003elow, although what you mention is enforced in Intel chip.",
       "parentUuid": "a403229c_7632a74a",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 54
+      },
+      "revId": "2988e65fd3c3b66294b68ac9f51c523696a47e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068f4395_b9cbf3d4",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-03T03:49:56Z",
+      "side": 1,
+      "message": "obsolete comment",
+      "parentUuid": "4605cea8_1ba370c9",
       "range": {
         "startLine": 266,
         "startChar": 0,
