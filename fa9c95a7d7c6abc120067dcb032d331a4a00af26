@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95bcbd4_9c4c4b12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-03T17:57:49Z",
+      "side": 1,
+      "message": "Seems quite unlikely to me that this series is related to WiFi regressions.  See email.  -2 for now.",
+      "revId": "fa9c95a7d7c6abc120067dcb032d331a4a00af26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
