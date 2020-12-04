@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "276d6ff2_5838bda8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-04T09:29:16Z",
+      "side": 1,
+      "message": "Hmm, I\u0027ll retry later\n\n```\nml-0.0.1-r413: LLVM ERROR: Broken module found, compilation aborted!\nml-0.0.1-r413: PLEASE submit a bug report to https://bugs.llvm.org/ and include the crash backtrace.\nml-0.0.1-r413: Wrong types for attribute: inalloca nest noalias nocapture noundef nonnull readnone readonly signext zeroext byref(void) byval(void) preallocated(void) sret(void) align 1 dereferenceable(1) dereferenceable_or_null(1)\nml-0.0.1-r413: void (double, %\"class.icu_68::UnicodeString.695\"*)* @_ZN6icu_68L12appendMillisEdRNS_13UnicodeStringE\nml-0.0.1-r413: Wrong types for attribute: inalloca nest noalias nocapture noundef nonnull readnone readonly signext zeroext byref(void) byval(void) preallocated(void) sret(void) align 1 dereferenceable(1) dereferenceable_or_null(1)\nml-0.0.1-r413: void (i32, i8, %\"class.icu_68::UnicodeString.695\"*)* @_ZN6icu_68L17appendAsciiDigitsEihRNS_13UnicodeStringE\nml-0.0.1-r413: LLVM ERROR: Broken module found, compilation aborted!\nml-0.0.1-r413: clang-12: error: unable to execute command: Aborted (core dumped)\nml-0.0.1-r413: clang-12: error: linker command failed due to signal (use -v to see invocation)\nml-0.0.1-r413: ninja: build stopped: subcommand failed.\nml-0.0.1-r413: platform2.py: Unhandled exception:\n```",
+      "revId": "f2ce5225ad6b4e3e7b4029245ab84e162d47f6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
