@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732f7cec_9be10edd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-12-04T00:49:15Z",
+      "side": 1,
+      "message": "Move the common setting to kakadu.dtsi.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 2
+      },
+      "revId": "d9b395b10e17d16670425e544dfea3a66159c911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
