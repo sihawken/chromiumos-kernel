@@ -393,6 +393,9 @@ static int xhci_mtk_host_disable(struct xhci_hcd_mtk *mtk)
 	if (ret) {
 		dev_err(mtk->dev, "ip sleep failed!!!\n");
 		return ret;
+	} else {
+		usleep_range(500, 550);
+		dev_err(mtk->dev, "waiting USB toggle done!!!\n");
 	}
 	return 0;
 }
