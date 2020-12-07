@@ -22,6 +22,30 @@
       },
       "revId": "59428736a253b4bb452030c57f82555bdc599aa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250f0139_39b0bb5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-07T23:09:28Z",
+      "side": 1,
+      "message": "I have to check. I think we need the commandline param and then it will actually allow an NMI to be requested by the perf event lockup detector. And yes, the performance concern is still around. I haven\u0027t looked into that at all.",
+      "parentUuid": "6fb1c57f_c91f5f5e",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "59428736a253b4bb452030c57f82555bdc599aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
