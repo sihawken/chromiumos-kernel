@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb1c57f_c91f5f5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-07T22:54:23Z",
+      "side": 1,
+      "message": "Just to confirm, this still doesn\u0027t actually work by just landing this CL, right?  We need \u0027irqchip.gicv3_pseudo_nmi\u003d1\u0027 and we need to resolve if there are any performance issues with it as per the bug...",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "59428736a253b4bb452030c57f82555bdc599aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
