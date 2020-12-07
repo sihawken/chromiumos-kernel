@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3eeff2_5464e033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-12-07T23:17:02Z",
+      "side": 1,
+      "message": "Looks good and already reviewed PRE-UPSTREAM, stamping to unblock Nearby effort",
+      "revId": "56da538447e182fa4c18a83563f046e53b61c1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
