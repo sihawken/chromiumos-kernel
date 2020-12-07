@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa3c5b3_85ee1f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-12-07T17:10:56Z",
+      "side": 1,
+      "message": "please use the bug # b/174849712 in the bug field.",
+      "revId": "f8aa8fdebea573899ab5275f5b3e22c7b2b0b943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
