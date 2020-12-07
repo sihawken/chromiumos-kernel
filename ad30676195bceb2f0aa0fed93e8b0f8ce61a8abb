@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "567b38a8_fd3e158d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-12-07T14:01:15Z",
+      "side": 1,
+      "message": "@Sean, @Stéphane, may i have your help to review this CL?\n\nAccording to the latest comment from upstream reviewer. https://patchwork.freedesktop.org/patch/396135/#comment_734199\n\"If the patch mitigates your PSR2 Panel issues, it might be a workaround hotfix.\nBut we need to clarify which device raises the issue between sink (specific tcon)\nand source (gen9). After then we can suggest the proper solution.\"\n\nWe are working with upstream to deep dive this issue. From source driver point of view.\nIt more looks like a compatibility problem. This CL will wait source PSR2 state back\nto idle that can avoid particular tcon can\u0027t recognize DP packet after PSR2 was disabled.\nCould you please help to review this CL as a short term fix. Then we can help samsung team\nto re-enable PSR2 and move forward before more finding/solution. Thanks!",
+      "revId": "ad30676195bceb2f0aa0fed93e8b0f8ce61a8abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
