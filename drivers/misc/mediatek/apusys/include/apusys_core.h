@@ -4,19 +4,24 @@
  */
 #ifndef __APUSYS_CORE_H__
 #define __APUSYS_CORE_H__
+
+#include "mdw_drv.h"
+
 struct apusys_core_info {
 	struct dentry *dbg_root;
 };
 /* declare init/exit func at other module */
 int apu_power_drv_init(struct apusys_core_info *info);
 void apu_power_drv_exit(void);
-
+int mdw_init(struct apusys_core_info *info);
+void mdw_exit(void);
 /*
  * init function at other modulses
  * call init function in order at apusys.ko init stage
  */
 static int (*apusys_init_func[])(struct apusys_core_info *) = {
 	apu_power_drv_init,
+	mdw_init,
 };
 
 /*
@@ -25,5 +30,6 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
  */
 static void (*apusys_exit_func[])(void) = {
 	apu_power_drv_exit,
+	mdw_exit,
 };
 #endif
