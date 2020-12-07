@@ -22,6 +22,29 @@
       },
       "revId": "bde320efbab7ecb35de44c7d804b60843670a793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886ff841_90142f14",
+        "filename": "net/mac80211-4.2/status.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-12-07T14:34:49Z",
+      "side": 1,
+      "message": "nit: line 190 //Please check the indentation",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 4
+      },
+      "revId": "bde320efbab7ecb35de44c7d804b60843670a793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
