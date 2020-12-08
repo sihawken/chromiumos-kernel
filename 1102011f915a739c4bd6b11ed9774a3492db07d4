@@ -159,6 +159,24 @@
       "parentUuid": "fb30685d_649e8a9d",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b402d622_04cf3178",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2020-12-08T00:22:19Z",
+      "side": 1,
+      "message": "Sorry for the late reply.\n\nI still need a bit help to understand if this case is correctly handled:\n1) Allocate 1st buffer with size 1000, rx_post_buf\u003d1000\n2) Allocate 2nd buffer with size 1500, rx_post_buf\u003d1500\n3) Free 1st buffer with size rx_post_buf\u003d1500\n4) Free 2nd buffer with size rx_post_buf\u003d1500\n\nIn step 3), the memory usage is updated with incorrect buffer size.",
+      "parentUuid": "9e3cb588_d9397c1d",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
