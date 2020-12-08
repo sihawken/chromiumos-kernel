@@ -22,6 +22,30 @@
       },
       "revId": "4b2d2a1487d389a560eb19a40e8c0c39879f7d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e58e71_070c54c2",
+        "filename": "drivers/net/wireless/ath/ath10k/htt_rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1418384
+      },
+      "writtenOn": "2020-12-08T11:28:47Z",
+      "side": 1,
+      "message": "FW will send only one retry count from the peer stats event, whether it\u0027s long retry or short retry is depends on the retry_type(extracted from the bit(7) of the peer stats flags). if retry_type is 0 then it\u0027s long retry(data retry) and if the retry_type is 1 then it\u0027s short retry(RTS retry).\n\nAbove thing confirmed with FW team as well.",
+      "parentUuid": "6aea591b_65f95bd3",
+      "range": {
+        "startLine": 2718,
+        "startChar": 0,
+        "endLine": 2723,
+        "endChar": 0
+      },
+      "revId": "4b2d2a1487d389a560eb19a40e8c0c39879f7d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
