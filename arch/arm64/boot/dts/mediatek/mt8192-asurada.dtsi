@@ -1233,6 +1233,8 @@
 		// we're switching between the two ports?
 		// TODO(pihsun): Naming
 		anx,tx-rx-to-two-ports;
+		#address-cells = <1>;
+		#size-cells = <0>;
 
 		ports {
 			#address-cells = <1>;
