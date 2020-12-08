@@ -16,6 +16,23 @@
       "message": "5.4 kernel too, please",
       "revId": "5d19f3825dc39d45b4d6a3fae60e10a12d9919e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf75c3e0_8407aecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371981
+      },
+      "writtenOn": "2020-12-08T03:33:38Z",
+      "side": 1,
+      "message": "Run wifi_matfunc once with this stack of changes on blooglet, all tests passed. result: https://paste.googleplex.com/5705283276898304\n\nI see the bug stating that this stack is just syncing the code and all CL has TEST\u003dnone so I guess wifi_matfunc might be enough? In particular, network_WiFi_BT_AntennaCoex in wifi_matfunc passes, which provides a little coverage on the coex part, I think. Mark Verified+1. Feel free to remove it if additional verification needed.",
+      "revId": "5d19f3825dc39d45b4d6a3fae60e10a12d9919e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
