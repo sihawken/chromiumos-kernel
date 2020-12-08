@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c640abd6_29c66f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-12-08T06:18:22Z",
+      "side": 1,
+      "message": "Bring CR+2 from Patchset 5. I only changed the format.",
+      "revId": "df45a8f7acfeba410632f4d901792981dbce81b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
