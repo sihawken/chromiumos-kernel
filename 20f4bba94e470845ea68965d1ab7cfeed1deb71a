@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac357eb_5d045944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-08T07:07:43Z",
+      "side": 1,
+      "message": "it is accepted upstream, the title of this CL should be updated.",
+      "revId": "20f4bba94e470845ea68965d1ab7cfeed1deb71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
