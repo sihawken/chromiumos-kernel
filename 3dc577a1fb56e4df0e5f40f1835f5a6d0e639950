@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c971a267_b9372064",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-09T07:31:53Z",
+      "side": 1,
+      "message": "Add\n  Cq-Depend: chromium:2566328\n\nTo make sure the 2 patches land together.",
+      "revId": "3dc577a1fb56e4df0e5f40f1835f5a6d0e639950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4e9e592e_fb0baa22",
@@ -14,6 +31,23 @@
       "writtenOn": "2020-12-09T07:30:18Z",
       "side": 1,
       "message": "Looks ok to me but would be nice if somebody a little bit more familiar with MDP3 could help review (Tomasz? Alex?)",
+      "revId": "3dc577a1fb56e4df0e5f40f1835f5a6d0e639950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb93a88_909a5315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-09T07:31:53Z",
+      "side": 1,
+      "message": "(add CQ-",
       "revId": "3dc577a1fb56e4df0e5f40f1835f5a6d0e639950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
