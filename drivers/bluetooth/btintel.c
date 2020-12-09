@@ -769,6 +769,7 @@ void btintel_reset_to_bootloader(struct hci_dev *hdev)
 }
 EXPORT_SYMBOL_GPL(btintel_reset_to_bootloader);
 
+#ifdef CONFIG_BT_FEATURE_VS_DBG_EVT
 int btintel_read_debug_features(struct hci_dev *hdev,
 				struct intel_debug_features *features)
 {
@@ -802,21 +803,36 @@ int btintel_read_debug_features(struct hci_dev *hdev,
 EXPORT_SYMBOL_GPL(btintel_read_debug_features);
 
 int btintel_set_debug_features(struct hci_dev *hdev,
-			       const struct intel_debug_features *features)
+			       const struct intel_debug_features *features,
+			       bool enable)
 {
-	u8 mask[11] = { 0x0a, 0x92, 0x02, 0x7f, 0x00, 0x00, 0x00, 0x00,
-			0x00, 0x00, 0x00 };
+	u8 mask_enabled[11] = { 0x0a, 0x92, 0x02, 0x7f, 0x00, 0x00, 0x00, 0x00,
+				0x00, 0x00, 0x00 };
+	u8 mask_disalbed[11] = { 0x0a, 0x92, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+				0x00, 0x00, 0x00 };
+	u8 *mask;
 	u8 period[5] = { 0x04, 0x91, 0x02, 0x01, 0x00 };
-	u8 trace_enable = 0x02;
+	u8 trace_enable;
 	struct sk_buff *skb;
 
-	if (!features)
+	if (!features) {
+		bt_dev_info(hdev, "No features read");
 		return -EINVAL;
+	}
 
 	if (!(features->page1[0] & 0x3f)) {
 		bt_dev_info(hdev, "Telemetry exception format not supported");
 		return 0;
 	}
+
+	if (enable) {
+		mask = mask_enabled;
+		trace_enable = 0x02;
+	} else {
+		mask = mask_disalbed;
+		trace_enable = 0x00;
+	}
+	bt_dev_info(hdev, "trace_enable %d mask %d", trace_enable, mask[3]);
 
 	skb = __hci_cmd_sync(hdev, 0xfc8b, 11, mask, HCI_INIT_TIMEOUT);
 	if (IS_ERR(skb)) {
@@ -826,13 +842,15 @@ int btintel_set_debug_features(struct hci_dev *hdev,
 	}
 	kfree_skb(skb);
 
-	skb = __hci_cmd_sync(hdev, 0xfc8b, 5, period, HCI_INIT_TIMEOUT);
-	if (IS_ERR(skb)) {
-		bt_dev_err(hdev, "Setting periodicity for link statistics traces failed (%ld)",
-			   PTR_ERR(skb));
-		return PTR_ERR(skb);
+	if (trace_enable > 0) {
+		skb = __hci_cmd_sync(hdev, 0xfc8b, 5, period, HCI_INIT_TIMEOUT);
+		if (IS_ERR(skb)) {
+			bt_dev_err(hdev, "Setting periodicity for link statistics traces failed (%ld)",
+				   PTR_ERR(skb));
+			return PTR_ERR(skb);
+		}
+		kfree_skb(skb);
 	}
-	kfree_skb(skb);
 
 	skb = __hci_cmd_sync(hdev, 0xfca1, 1, &trace_enable, HCI_INIT_TIMEOUT);
 	if (IS_ERR(skb)) {
@@ -845,6 +863,34 @@ int btintel_set_debug_features(struct hci_dev *hdev,
 	return 0;
 }
 EXPORT_SYMBOL_GPL(btintel_set_debug_features);
+
+int btintel_set_vs_dbg_evt(struct hci_dev *hdev, bool enable)
+{
+	struct intel_debug_features features;
+	int err;
+
+	bt_dev_dbg(hdev, "enable %d", enable);
+
+	/* Read the Intel supported features and if new exception formats
+	 * supported, need to load the additional DDC config to enable.
+	 */
+	err = btintel_read_debug_features(hdev, &features);
+	if (err) {
+		bt_dev_err(hdev, "Read Intel debug features failed (%d)", err);
+		return err;
+	}
+
+	/* Set Intel debug features */
+	err = btintel_set_debug_features(hdev, &features, enable);
+	if (err) {
+		bt_dev_err(hdev, "Set Intel debug features failed (%d)", err);
+		return err;
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(btintel_set_vs_dbg_evt);
+#endif
 
 MODULE_AUTHOR("Marcel Holtmann <marcel@holtmann.org>");
 MODULE_DESCRIPTION("Bluetooth support for Intel devices ver " VERSION);
