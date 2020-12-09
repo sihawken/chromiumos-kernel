@@ -177,6 +177,24 @@
       "parentUuid": "9e3cb588_d9397c1d",
       "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7289e2_862396da",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-12-09T03:13:15Z",
+      "side": 1,
+      "message": "rx_post_buf(skb-\u003etruesize) can\u0027t be changed after the allocation and we will get the same size for free. So, the stats will not updated incorrectly. We will free only the allocated size in the free and not more than the allocated.",
+      "parentUuid": "b402d622_04cf3178",
+      "revId": "1102011f915a739c4bd6b11ed9774a3492db07d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
