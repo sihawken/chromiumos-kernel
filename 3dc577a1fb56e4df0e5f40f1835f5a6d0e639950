@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9e592e_fb0baa22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-09T07:30:18Z",
+      "side": 1,
+      "message": "Looks ok to me but would be nice if somebody a little bit more familiar with MDP3 could help review (Tomasz? Alex?)",
+      "revId": "3dc577a1fb56e4df0e5f40f1835f5a6d0e639950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
