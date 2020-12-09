@@ -16,6 +16,23 @@
       "message": "GES team,\n Please do. a quick sanity test and V+1 on this CL ?",
       "revId": "df85a8da5eadb6c6deaf086538f128188581b2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cd4eed_0309101f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454888
+      },
+      "writtenOn": "2020-12-09T11:34:56Z",
+      "side": 1,
+      "message": "I have cherry-picked the CL for Gale source(Kernel v3.18), added a few debug prints and deployed the kernel changes to Gale TOT. \n\nTest:\nPerformed Basic sanity tests(30mins).\n1. Connected 2 stations and ran iperf test.\n    server : iperf -s -i 1 \n    client : iperf -c \u003cip_address\u003e -i 1 -t 1800\n2. Ran video streaming(Youtube traffic) in stations.\n \nObservations:\n1. There are no crashes or kernel panic seen.\n2. Observed seamless video streaming on stations. \n\nResult:\nTest got passed.",
+      "revId": "df85a8da5eadb6c6deaf086538f128188581b2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
