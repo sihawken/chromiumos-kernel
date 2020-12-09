@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c258acbf_6a93d5a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1303686
+      },
+      "writtenOn": "2020-12-09T09:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c971a267_b9372064",
+      "revId": "3dc577a1fb56e4df0e5f40f1835f5a6d0e639950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4e9e592e_fb0baa22",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
