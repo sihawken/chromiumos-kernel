@@ -999,7 +999,9 @@ static int __maybe_unused mtk_pcie_suspend_noirq(struct device *dev)
 
 	clk_bulk_disable_unprepare(port->num_clks, port->clks);
 
+	reset_control_assert(port->mac_reset);
 	phy_power_off(port->phy);
+	reset_control_assert(port->phy_reset);
 
 	return 0;
 }
@@ -1009,7 +1011,9 @@ static int __maybe_unused mtk_pcie_resume_noirq(struct device *dev)
 	struct mtk_pcie_port *port = dev_get_drvdata(dev);
 	int err;
 
+	reset_control_deassert(port->phy_reset);
 	phy_power_on(port->phy);
+	reset_control_deassert(port->mac_reset);
 
 	err = clk_bulk_prepare_enable(port->num_clks, port->clks);
 	if (err) {
