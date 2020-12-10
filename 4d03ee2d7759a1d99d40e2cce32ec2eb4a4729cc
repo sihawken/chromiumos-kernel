@@ -87,6 +87,30 @@
       },
       "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1df27c_93db3c10",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-12-10T18:16:16Z",
+      "side": 1,
+      "message": "Here\u0027s the full backport:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2579442/4",
+      "parentUuid": "265adbd6_0fc7dec8",
+      "range": {
+        "startLine": 2594,
+        "startChar": 32,
+        "endLine": 2594,
+        "endChar": 33
+      },
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
