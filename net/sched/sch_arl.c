@@ -1213,14 +1213,17 @@ static int arl_enqueue(struct sk_buff *skb, struct Qdisc *sch,
 	unsigned int len = qdisc_pkt_len(skb);
 	int ret;
 
-	if (qdisc_pkt_len(skb) > q->params.max_size) {
-		if (skb_is_gso(skb) &&
-		    skb_gso_mac_seglen(skb) <= q->params.max_size)
-			return gso_segment(skb, sch, to_free);
-		return qdisc_drop(skb, sch, to_free);
+	if (len > q->params.max_size) {
+		if (skb_is_gso(skb))
+			ret = gso_segment(skb, sch, to_free);
+		else
+			ret = NET_XMIT_DROP;
+		if (unlikely(ret != NET_XMIT_SUCCESS))
+			return qdisc_drop(skb, sch, to_free);
+	} else {
+		ret = qdisc_enqueue(skb, q->qdisc, to_free);
 	}
 
-	ret = qdisc_enqueue(skb, q->qdisc, to_free);
 	if (unlikely(ret != NET_XMIT_SUCCESS)) {
 		if (net_xmit_drop_count(ret))
 			qdisc_qstats_drop(sch);
