@@ -2922,10 +2922,6 @@
 				compatible = "venus-decoder";
 			};
 
-			video-encoder {
-				compatible = "venus-encoder";
-			};
-
 			venus_opp_table: venus-opp-table {
 				compatible = "operating-points-v2";
 
