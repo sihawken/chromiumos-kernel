@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95837eba_88ac658a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1239453
+      },
+      "writtenOn": "2020-12-10T23:28:46Z",
+      "side": 1,
+      "message": "Kan,\nHere\u0027s the version of SFE Asymmetric Mark enhancement\nyou can use for your testing on Gale device.\n\n\ndanny",
+      "revId": "a80f32de4dde011d77b5d97432f787a15152ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
