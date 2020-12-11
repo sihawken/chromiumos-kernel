@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0cfb0e9e_e245ab99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-11T17:27:02Z",
+      "side": 1,
+      "message": "Baffled. Why do we need two CLs for the same patch ?",
+      "revId": "6de99fc9da473cf020c67ff0f86a27a39b5157d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e2640a2_fd1419d0",
         "filename": "sound/soc/intel/skylake/skl-topology.c",
         "patchSetId": 1
