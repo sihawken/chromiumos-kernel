@@ -132,6 +132,7 @@
 	pinctrl-0 = <&i2c2_pins>;
 	status = "okay";
 	clock-frequency = <400000>;
+	mediatek,ext-conf = /bits/ 16 <0x7a01>;
 
 	trackpad@15 {
 		compatible = "elan,ekth3000";
