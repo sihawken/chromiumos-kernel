@@ -23,19 +23,18 @@ struct i915_pxp_component_ops {
 	 * @send: Send a PXP message.
 	 */
 	int (*send)(struct device *dev, const void *message, size_t size,
-		    unsigned long timeout_ms);
+		    u8 vtag);
 	/**
 	 * @recv: Receive a PXP message.
 	 */
 	int (*recv)(struct device *dev, void *buffer, size_t size,
-		    unsigned long timeout_ms);
+		    u8 vtag);
 	/**
 	 * @gsc_command: Send a GSC command.
 	 */
 	ssize_t (*gsc_command)(struct device *dev, u8 client_id, u32 fence_id,
 			       struct scatterlist *sg_in, size_t total_in_len,
 			       struct scatterlist *sg_out);
-
 };
 
 /**

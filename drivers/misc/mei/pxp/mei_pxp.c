@@ -58,9 +58,11 @@ static inline int mei_pxp_reenable(const struct device *dev, struct mei_cl_devic
  *                  to abandon with the same thread id.
  *         -ETIME : Request is timed out.
  *                  Caller may attempt to try again immediately.
+ * @vtag: the vtag of the connection (use 0 for default)
+ * Return: 0 on Success, <0 on Failure
  */
 static int
-mei_pxp_send_message(struct device *dev, const void *message, size_t size, unsigned long timeout_ms)
+mei_pxp_send_message(struct device *dev, const void *message, size_t size, u8 vtag)
 {
 	struct mei_cl_device *cldev;
 	ssize_t byte;
@@ -71,7 +73,7 @@ mei_pxp_send_message(struct device *dev, const void *message, size_t size, unsig
 
 	cldev = to_mei_cl_device(dev);
 
-	byte = mei_cldev_send_timeout(cldev, message, size, timeout_ms);
+	byte = mei_cldev_send_vtag(cldev, (u8 *)message, size, vtag);
 	if (byte < 0) {
 		dev_dbg(dev, "mei_cldev_send failed. %zd\n", byte);
 		switch (byte) {
@@ -108,9 +110,11 @@ mei_pxp_send_message(struct device *dev, const void *message, size_t size, unsig
  *                  (and may discard it).
  *         -ETIME : Request is timed out.
  *                  Caller may attempt to try again from send immediately.
+ * @vtag: the vtag of the connection (use 0 for default)
+ * Return: bytes sent on Success, <0 on Failure
  */
 static int
-mei_pxp_receive_message(struct device *dev, void *buffer, size_t size, unsigned long timeout_ms)
+mei_pxp_receive_message(struct device *dev, void *buffer, size_t size, u8 vtag)
 {
 	struct mei_cl_device *cldev;
 	ssize_t byte;
@@ -123,7 +127,7 @@ mei_pxp_receive_message(struct device *dev, void *buffer, size_t size, unsigned 
 	cldev = to_mei_cl_device(dev);
 
 retry:
-	byte = mei_cldev_recv_timeout(cldev, buffer, size, timeout_ms);
+	byte = mei_cldev_recv_vtag(cldev, buffer, size, &vtag);
 	if (byte < 0) {
 		dev_dbg(dev, "mei_cldev_recv failed. %zd\n", byte);
 		switch (byte) {
