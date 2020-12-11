@@ -16,6 +16,24 @@
       "message": "You\u0027ll need to normalize the configs, per https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#kconfig-changes",
       "revId": "bc08d3926f7a4d3987b07d536ccce79a7ac01e45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846240a5_51d49ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2020-12-11T03:14:13Z",
+      "side": 1,
+      "message": "Normalized",
+      "parentUuid": "3ec6b264_94fb1019",
+      "revId": "bc08d3926f7a4d3987b07d536ccce79a7ac01e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
