@@ -16,6 +16,24 @@
       "message": "I think you can achieve the same effect without deleting the node by just adding the following line:\n\n    status \u003d \"disabled\";\n\n(this needs to be tested though).\n\nThis should prevent the encoder component to probe and is a bit cleaner IMHO. You can also add a TODO comment with the bug number for reenabling the encoder.",
       "revId": "9e66a17ea49379eca96d8bd1bc08b8aec138f7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1140950_66222305",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2020-12-11T17:52:33Z",
+      "side": 0,
+      "message": "Thanks, that makes it cleaner.",
+      "parentUuid": "4f99caa4_60dab0df",
+      "revId": "9e66a17ea49379eca96d8bd1bc08b8aec138f7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
