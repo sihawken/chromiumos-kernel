@@ -16,6 +16,24 @@
       "message": "Please add issue 175170484",
       "revId": "89469982ae6f8a867b75d2d47a6836227e0e8a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056bef42_84b35704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2020-12-11T03:12:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "324b9e39_cf3167a7",
+      "revId": "89469982ae6f8a867b75d2d47a6836227e0e8a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
