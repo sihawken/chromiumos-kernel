@@ -16,6 +16,24 @@
       "message": "Could you add a note like this:\n[5.4-arcvm: picked from 5.4]\nto ease identifying where the commit came from later? Thanks!\n( I documented it in https://docs.google.com/document/d/1PzPNHSf8LKBHQhzyRRnrUUxgdyuZ8b0TWtK7rzzxj_g/edit#bookmark\u003did.aqh1xdg1gvnu )",
       "revId": "0dcf8d829e8ba607d6b7dc7d02cbcf836acdf354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e17d1dd_cf6a601b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-12-11T04:24:12Z",
+      "side": 1,
+      "message": "Sure, added the note.",
+      "parentUuid": "a95de6c1_aca4196e",
+      "revId": "0dcf8d829e8ba607d6b7dc7d02cbcf836acdf354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
