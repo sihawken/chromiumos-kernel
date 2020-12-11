@@ -249,9 +249,10 @@
 #endif
 
 		compatible = "gpio-keys";
-		pinctrl-names = "default", "bogus";
+		pinctrl-names = "default", "bogus_up", "bogus_down";
 		pinctrl-0 = <&bios_flash_wp_l>;
-		pinctrl-1 = <&bogus>;
+		pinctrl-1 = <&bogus_up>;
+		pinctrl-2 = <&bogus_down>;
 
 		testing {
 			label = "Testing";
@@ -1306,15 +1307,29 @@ ap_spi_fp: &spi10 {
 		};
 	};
 
-	bogus: bogus {
+	bogus_up: bogus_up {
 		pinmux {
 			pins = "gpio66";
-			function = "qspi_data";
+			function = "mi2s_2";
 		};
 
 		pinconf {
 			pins = "gpio66";
-			bias-disable;
+			drive-strength = <2>;
+			bias-pull-up;
+		};
+	};
+
+	bogus_down: bogus_down {
+		pinmux {
+			pins = "gpio66";
+			function = "mi2s_2";
+		};
+
+		pinconf {
+			pins = "gpio66";
+			drive-strength = <2>;
+			bias-pull-down;
 		};
 	};
 
