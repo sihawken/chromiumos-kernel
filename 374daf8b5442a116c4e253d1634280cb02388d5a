@@ -16,6 +16,24 @@
       "message": "Please add CHROMIUM: tag. Otherwise, agreed that this is the best solution given that 5.10 doesn\u0027t crash.",
       "revId": "374daf8b5442a116c4e253d1634280cb02388d5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a9463a_6a93fb60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-12-11T06:34:51Z",
+      "side": 1,
+      "message": "From https://b.corp.google.com/issues/175163962#comment3, Lukasz is working on a better solution.\n\nLukasz, depending on your timeline, we may want to submit it and revert it once you have a proper fix.",
+      "parentUuid": "9252f7a1_02bc3f6f",
+      "revId": "374daf8b5442a116c4e253d1634280cb02388d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
