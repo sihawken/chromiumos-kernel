@@ -33,6 +33,29 @@
       "message": "Will do.\n\nhttps://lkml.org/lkml/2020/10/30/31\n\n",
       "revId": "7d74aa85e812dd25c43e55a8c82936180f380ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10b8d4b_f0d16855",
+        "filename": "include/linux/usb/typec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-12-12T01:05:13Z",
+      "side": 1,
+      "message": "Based on feedback upstream I can think of two suggestions:\n\n- Separate this into two 8 bit values (major revision, minor revision) \u003cor\u003e clearly define the structure so endianness doesn\u0027t matter.\n- Maybe move this into usb_pd_identity? It\u0027s common to both cable and plug, and one could make an argument that this constitutes part of the PD identity.",
+      "range": {
+        "startLine": 173,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 19
+      },
+      "revId": "7d74aa85e812dd25c43e55a8c82936180f380ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
