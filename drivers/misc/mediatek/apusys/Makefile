@@ -42,5 +42,11 @@ apusys-objs += power/2.0/mar/apu_platform_debug.o
 apusys-objs += power/2.0/mar/apusys_power_rule_check.o
 apusys-objs += power/2.0/mar/apu_power_tag.o
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apu_top/
+
+
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += sw_logger/
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys_rv/
+#obj-$(CONFIG_MTK_APUSYS_SUPPORT) += ipi/
+
 endif
 
