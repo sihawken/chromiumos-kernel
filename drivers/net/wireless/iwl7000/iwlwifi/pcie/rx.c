@@ -1660,9 +1660,12 @@ irqreturn_t iwl_pcie_irq_rx_msix_handler(int irq, void *dev_id)
 	if (WARN_ON(entry->entry >= trans->num_rx_queues))
 		return IRQ_NONE;
 
+<<<<<<< HEAD   (3bac4c CHROMIUM: iwl7000: chromeOS: fix check for s1g availability)
 	if (WARN_ONCE(!rxq, "Got MSI-X interrupt before we have Rx queues"))
 		return IRQ_NONE;
 
+=======
+>>>>>>> BRANCH (fa9150 CHROMIUM: Merge 'v4.14.212' into chromeos-4.14)
 	lock_map_acquire(&trans->sync_cmd_lockdep_map);
 
 	local_bh_disable();
