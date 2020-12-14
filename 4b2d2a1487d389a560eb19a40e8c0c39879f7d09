@@ -47,6 +47,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74061e92_cc391ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-12-14T15:22:23Z",
+      "side": 1,
+      "message": "Please resolve the review comment on the commit messsage.\n\nLGTM",
+      "revId": "4b2d2a1487d389a560eb19a40e8c0c39879f7d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aea591b_65f95bd3",
