@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516deb1c_022e5ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-14T15:57:40Z",
+      "side": 1,
+      "message": "A bit of a mecanical review:\n* These two changes came into linux-stable at the same time (v4.19.163)\n* M-88 is v4.19.155.  No other drivers/tty changes between .155 and .163 look like obvious dependencies\n\nThis seems sane to take.",
+      "revId": "1b97da5ade0eefb89b62e7d365dc1bb65a07716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
