@@ -29,6 +29,9 @@ static struct regulator *vsram_reg_id;
 static struct clk *clk_top_dsp_sel;		/* CONN */
 static struct clk *clk_top_ipu_if_sel;		/* VCORE */
 
+//TODO: for enabling infra debug for uP core dump
+static struct clk *clk_infra_debugsys;	/* INFRA DEBUGSYS */
+
 static unsigned int ref_count;
 
 static int apu_top_on(void)
@@ -56,6 +59,11 @@ static int apu_top_on(void)
 	/* pr_info("%s clk_enable (pre_clk)\n", __func__); */
 	ENABLE_CLK(clk_top_ipu_if_sel);
 	ENABLE_CLK(clk_top_dsp_sel);
+	if (ret_clk < 0)
+		return ret_clk;
+
+	//TODO: for enabling infra debug for uP core dump
+	ENABLE_CLK(clk_infra_debugsys);
 	if (ret_clk < 0)
 		return ret_clk;
 
@@ -246,6 +254,11 @@ static int apu_top_probe(struct platform_device *pdev)
 	//pre clk
 	PREPARE_CLK(clk_top_dsp_sel);
 	PREPARE_CLK(clk_top_ipu_if_sel);
+	if (ret_clk < 0)
+		return ret_clk;
+
+	//TODO: for enabling infra debug for uP core dump
+	PREPARE_CLK(clk_infra_debugsys);
 	if (ret_clk < 0)
 		return ret_clk;
 
