@@ -29,6 +29,9 @@ static struct regulator *vsram_reg_id;
 static struct clk *clk_top_dsp_sel;		/* CONN */
 static struct clk *clk_top_ipu_if_sel;		/* VCORE */
 
+//TODO: for enabling infra debug for uP core dump
+static struct clk *clk_infra_debugsys;		/* INFRA DEBUGSYS */
+
 static unsigned int ref_count;
 
 static int apu_top_on(void)
@@ -58,6 +61,11 @@ static int apu_top_on(void)
 	ENABLE_CLK(clk_top_dsp_sel);
 	if (ret_clk < 0)
 		return ret_clk;
+	
+	//TODO: for enabling infra debug for uP core dump
+	ENABLE_CLK(clk_infra_debugsys);
+	if (ret_clk < 0)
+		return ret_clk;	
 
 	/* pr_info("%s SPM:  subsys power on (APU_CONN/APU_VCORE)\n", __func__); */
 	writel(readl(APUSYS_SPM_CROSS_WAKE_M01_REQ) | APMCU_WAKEUP_APU,
@@ -249,6 +257,11 @@ static int apu_top_probe(struct platform_device *pdev)
 	if (ret_clk < 0)
 		return ret_clk;
 
+	//TODO: for enabling infra debug for uP core dump
+	PREPARE_CLK(clk_infra_debugsys);
+	if (ret_clk < 0)
+		return ret_clk;
+	
 	/* pr_info("register_apu_callback start\n"); */
 	register_apu_callback(&apu_handle);
 
