@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa9eddd0_9b604ae5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-12-14T07:56:59Z",
+      "side": 1,
+      "message": "Please add the bug number, b:173050019",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "4b2d2a1487d389a560eb19a40e8c0c39879f7d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b398a990_764f65f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-12-14T07:56:59Z",
+      "side": 1,
+      "message": "Please elaborate the test performed to verify the change.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "4b2d2a1487d389a560eb19a40e8c0c39879f7d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6aea591b_65f95bd3",
         "filename": "drivers/net/wireless/ath/ath10k/htt_rx.c",
         "patchSetId": 2
