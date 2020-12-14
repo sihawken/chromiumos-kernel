@@ -16,6 +16,23 @@
       "message": "No real idea who else to ask for reviewing those CLs. They are all to address CVEs.",
       "revId": "8bbf7aca68e7e2df185b64fa2d06eb5ce6cad82f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2900e7ca_ae62b651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-14T16:01:11Z",
+      "side": 1,
+      "message": "A bit of a mecanical review:\n* These two changes came into linux-stable at the same time (v4.4.248)\n* M-88 is v4.4.241.  No other drivers/tty changes between .241 and .248 look like obvious dependencies\n\nThis seems sane to take.",
+      "revId": "8bbf7aca68e7e2df185b64fa2d06eb5ce6cad82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
