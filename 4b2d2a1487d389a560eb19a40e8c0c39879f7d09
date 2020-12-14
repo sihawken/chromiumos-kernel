@@ -64,6 +64,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b9aae1_841f9823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-12-14T18:18:46Z",
+      "side": 1,
+      "message": "Resolved the review comment on the commit message in the new patchset.",
+      "parentUuid": "74061e92_cc391ea8",
+      "revId": "4b2d2a1487d389a560eb19a40e8c0c39879f7d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aea591b_65f95bd3",
