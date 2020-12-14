@@ -67,6 +67,24 @@
       "message": "New firmware w/ coex fixes were already merged. +2ing this ",
       "revId": "a10db713b4f8afd7a2c1f2bf077fde0387dfca5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91e7610_9c2d103e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2020-12-14T06:04:49Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a171f0f9_624f1e96",
+      "revId": "a10db713b4f8afd7a2c1f2bf077fde0387dfca5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
