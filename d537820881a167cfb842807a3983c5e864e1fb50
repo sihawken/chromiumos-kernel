@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612c8648_8a2845be",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 3971,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-15T00:58:57Z",
+      "side": 1,
+      "message": "Q: is there a reason why we are checking MGMT_OP_ADD_ADV_PATTERNS_MONITOR_RSSI first and then MGMT_OP_ADD_ADV_PATTERNS_MONITOR?",
+      "range": {
+        "startLine": 3966,
+        "startChar": 0,
+        "endLine": 3971,
+        "endChar": 2
+      },
+      "revId": "d537820881a167cfb842807a3983c5e864e1fb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95689081_32a8359c",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4063,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-15T00:58:57Z",
+      "side": 1,
+      "message": "We would need to put the reference to these values in the comment.",
+      "range": {
+        "startLine": 4063,
+        "startChar": 2,
+        "endLine": 4063,
+        "endChar": 26
+      },
+      "revId": "d537820881a167cfb842807a3983c5e864e1fb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
