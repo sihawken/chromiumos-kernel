@@ -634,8 +634,10 @@ enum spectre_v2_user_cmd {
 	SPECTRE_V2_USER_CMD_FORCE,
 	SPECTRE_V2_USER_CMD_PRCTL,
 	SPECTRE_V2_USER_CMD_PRCTL_IBPB,
+	SPECTRE_V2_USER_CMD_PRCTL_STIBP_OFF,
 	SPECTRE_V2_USER_CMD_SECCOMP,
 	SPECTRE_V2_USER_CMD_SECCOMP_IBPB,
+	SPECTRE_V2_USER_CMD_SECCOMP_STIBP_OFF,
 };
 
 static const char * const spectre_v2_user_strings[] = {
@@ -656,8 +658,11 @@ static const struct {
 	{ "on",			SPECTRE_V2_USER_CMD_FORCE,		true  },
 	{ "prctl",		SPECTRE_V2_USER_CMD_PRCTL,		false },
 	{ "prctl,ibpb",		SPECTRE_V2_USER_CMD_PRCTL_IBPB,		false },
+	{ "prctl,stibp-off",		SPECTRE_V2_USER_CMD_PRCTL_STIBP_OFF,
+	  false },
 	{ "seccomp",		SPECTRE_V2_USER_CMD_SECCOMP,		false },
 	{ "seccomp,ibpb",	SPECTRE_V2_USER_CMD_SECCOMP_IBPB,	false },
+	{ "seccomp,stibp-off",	SPECTRE_V2_USER_CMD_SECCOMP_STIBP_OFF,	false },
 };
 
 static void __init spec_v2_user_print_cond(const char *reason, bool secure)
@@ -721,11 +726,13 @@ spectre_v2_user_select_mitigation(enum spectre_v2_mitigation_cmd v2_cmd)
 		break;
 	case SPECTRE_V2_USER_CMD_PRCTL:
 	case SPECTRE_V2_USER_CMD_PRCTL_IBPB:
+	case SPECTRE_V2_USER_CMD_PRCTL_STIBP_OFF:
 		mode = SPECTRE_V2_USER_PRCTL;
 		break;
 	case SPECTRE_V2_USER_CMD_AUTO:
 	case SPECTRE_V2_USER_CMD_SECCOMP:
 	case SPECTRE_V2_USER_CMD_SECCOMP_IBPB:
+	case SPECTRE_V2_USER_CMD_SECCOMP_STIBP_OFF:
 		if (IS_ENABLED(CONFIG_SECCOMP))
 			mode = SPECTRE_V2_USER_SECCOMP;
 		else
@@ -748,6 +755,8 @@ spectre_v2_user_select_mitigation(enum spectre_v2_mitigation_cmd v2_cmd)
 		case SPECTRE_V2_USER_CMD_PRCTL:
 		case SPECTRE_V2_USER_CMD_AUTO:
 		case SPECTRE_V2_USER_CMD_SECCOMP:
+		case SPECTRE_V2_USER_CMD_PRCTL_STIBP_OFF:
+		case SPECTRE_V2_USER_CMD_SECCOMP_STIBP_OFF:
 			static_branch_enable(&switch_mm_cond_ibpb);
 			break;
 		default:
@@ -769,10 +778,13 @@ spectre_v2_user_select_mitigation(enum spectre_v2_mitigation_cmd v2_cmd)
 	/*
 	 * At this point, an STIBP mode other than "off" has been set.
 	 * If STIBP support is not being forced, check if STIBP always-on
-	 * is preferred.
+	 * is preferred, unless it is being explicitly disabled.
 	 */
-	if (mode != SPECTRE_V2_USER_STRICT &&
-	    boot_cpu_has(X86_FEATURE_AMD_STIBP_ALWAYS_ON))
+	if (cmd == SPECTRE_V2_USER_CMD_PRCTL_STIBP_OFF ||
+	    cmd == SPECTRE_V2_USER_CMD_SECCOMP_STIBP_OFF)
+		mode = SPECTRE_V2_USER_NONE;
+	else if (mode != SPECTRE_V2_USER_STRICT &&
+		 boot_cpu_has(X86_FEATURE_AMD_STIBP_ALWAYS_ON))
 		mode = SPECTRE_V2_USER_STRICT_PREFERRED;
 
 	/*

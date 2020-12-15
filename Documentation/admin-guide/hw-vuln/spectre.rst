@@ -622,6 +622,10 @@ For user space mitigation:
 			always when switching between different user
 			space processes.
 
+		prctl,stibp-off
+			Like "prctl" above, but force-disables STIBP
+			and only IBPB is controlled per thread.
+
 		seccomp
 			Same as "prctl" above, but all seccomp
 			threads will enable the mitigation unless
@@ -632,6 +636,10 @@ For user space mitigation:
 			controlled per thread. IBPB is issued
 			always when switching between different
 			user space processes.
+
+		seccomp,stibp-off
+			Like "seccomp" above, but force-disables STIBP
+			and only IBPB is controlled per thread.
 
 		auto
 			Kernel selects the mitigation depending on
