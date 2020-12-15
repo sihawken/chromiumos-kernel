@@ -34,6 +34,24 @@
       "parentUuid": "15e3abcc_41b842b7",
       "revId": "a8331d542fe637c8920367e011c2f57e901a9077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb5c0a8_7de6b667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-12-15T12:37:34Z",
+      "side": 1,
+      "message": "I have done basic sanity tests as below,\n\n1. Connected 3 stations\n2. Ran iperf UDP up/down link.\n3. Streamed 4k video from youtube\n4. Downloaded huge file and ensured that the changes are reflected in devices by adding debug logs in the code flow.\n5. Verified that there is no kernel crash or panic, video stream did not get interrupted and the stations connection persists throughout the test.",
+      "parentUuid": "757edfef_094b678d",
+      "revId": "a8331d542fe637c8920367e011c2f57e901a9077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
