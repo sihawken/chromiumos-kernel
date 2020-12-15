@@ -22,6 +22,30 @@
       },
       "revId": "e3eee63acc2b4974b3b2e2e53278dfd79d2d898a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf0307e_562fac14",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-15T00:56:18Z",
+      "side": 0,
+      "message": "Right. That\u0027s intentional, sorry I didn\u0027t mention that in the commit text.",
+      "parentUuid": "a675ee5c_ce5238d8",
+      "range": {
+        "startLine": 1235,
+        "startChar": 4,
+        "endLine": 1235,
+        "endChar": 25
+      },
+      "revId": "e3eee63acc2b4974b3b2e2e53278dfd79d2d898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
