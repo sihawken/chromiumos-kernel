@@ -16,6 +16,24 @@
       "message": "I got kernel panic due to \"BUG: spinlock recursion on\" with the most recent revision. Can you help test it again with the latest version with spinlock?",
       "revId": "dda8bdbb10f3c2cafc96fc11c82c84559b3a0a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab2d58d_3cb2a5a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-12-15T18:47:13Z",
+      "side": 1,
+      "message": "Raised the new patchset 9 and it is working as expected.",
+      "parentUuid": "2cac978a_6ef5e4a4",
+      "revId": "dda8bdbb10f3c2cafc96fc11c82c84559b3a0a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
