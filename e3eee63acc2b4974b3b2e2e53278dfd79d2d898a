@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1645ce_acb1081f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-15T00:39:09Z",
+      "side": 1,
+      "message": "This is upstream, but I couldn\u0027t help but add a few nits.  ;-)",
+      "revId": "e3eee63acc2b4974b3b2e2e53278dfd79d2d898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f76c5f_787a622c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-15T00:39:09Z",
+      "side": 1,
+      "message": "NOTE: normally this type of thing _isn\u0027t_ in the main sc7180.dtsi file since it makes it a bit of a PITA to deal with if boards don\u0027t have an external pull and need the internal one.  Most \"pinconf\" stuff is in the board DTSI file.",
+      "range": {
+        "startLine": 1508,
+        "startChar": 5,
+        "endLine": 1508,
+        "endChar": 18
+      },
+      "revId": "e3eee63acc2b4974b3b2e2e53278dfd79d2d898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7fab49_bbf4e364",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-15T00:39:09Z",
+      "side": 1,
+      "message": "We have this in a bunch of places, but I\u0027m pretty sure it\u0027s not actually needed, is it?",
+      "range": {
+        "startLine": 1509,
+        "startChar": 5,
+        "endLine": 1509,
+        "endChar": 18
+      },
+      "revId": "e3eee63acc2b4974b3b2e2e53278dfd79d2d898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
