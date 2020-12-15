@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39b2716_4bb2026d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-15T02:00:31Z",
+      "side": 1,
+      "message": "Done in https://lore.kernel.org/r/20201215020004.731239-1-swboyd@chromium.org",
+      "parentUuid": "91759700_b6f47e35",
+      "range": {
+        "startLine": 1508,
+        "startChar": 5,
+        "endLine": 1508,
+        "endChar": 18
+      },
+      "revId": "e3eee63acc2b4974b3b2e2e53278dfd79d2d898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7fab49_bbf4e364",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Right I don\u0027t think it\u0027s needed at all. The pin input/output mode is only for gpio mode/function, which this is not.",
       "parentUuid": "4b7fab49_bbf4e364",
+      "range": {
+        "startLine": 1509,
+        "startChar": 5,
+        "endLine": 1509,
+        "endChar": 18
+      },
+      "revId": "e3eee63acc2b4974b3b2e2e53278dfd79d2d898a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5786df_69ff81dc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-15T02:00:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7674348_68242db8",
       "range": {
         "startLine": 1509,
         "startChar": 5,
