@@ -1042,7 +1042,8 @@ void ieee80211_sta_debugfs_add(struct sta_info *sta)
 	DEBUGFS_ADD(mc_bc_stats);
 	DEBUGFS_ADD(mc_bc_rx_limit);
 #ifdef CONFIG_MAC80211_MESH
-	DEBUGFS_ADD(tx_fail_cnt);
+	if (sdata->vif.type == NL80211_IFTYPE_MESH_POINT)
+		DEBUGFS_ADD(tx_fail_cnt);
 #endif
 
 	DEBUGFS_ADD_COUNTER(rx_duplicates, rx_stats.num_duplicates);
