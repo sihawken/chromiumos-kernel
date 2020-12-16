@@ -16,6 +16,24 @@
       "message": "Sorry, Can you please renormalize without change first, and commit that? Then commit the UAS change.",
       "revId": "5415c5bb811744c2b7ebaf833fb88f21037d50cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "126171a0_180bf698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-16T06:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b52b00_d6c1707f",
+      "revId": "5415c5bb811744c2b7ebaf833fb88f21037d50cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
