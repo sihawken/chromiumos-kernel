@@ -16,6 +16,24 @@
       "message": "Did you renormalize?",
       "revId": "589a46736e0bb5add66980cfc651d5c8e86e79a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1502a014_d776e756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-16T06:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f78ce9_c8e57c56",
+      "revId": "589a46736e0bb5add66980cfc651d5c8e86e79a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
