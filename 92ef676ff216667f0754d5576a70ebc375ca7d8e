@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95c7b66_8ecb9263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-12-16T19:52:24Z",
+      "side": 1,
+      "message": "Hiraku, could you please check if the style of the commit message is okay?\nSince I used a script to add the \"[5.4-arcvm: picked from 5.4]\", I think you don\u0027t have to see other changes if this is okay.",
+      "revId": "92ef676ff216667f0754d5576a70ebc375ca7d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
