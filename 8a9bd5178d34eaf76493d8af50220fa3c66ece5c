@@ -16,6 +16,24 @@
       "message": "Could you do cherry-pick instead of copying the file? (I think it makes easier to track the history.)\n\nYou can use `git log --pretty\u003done -- PRESUBMIT.cfg` to identify which commits are needed.",
       "revId": "8a9bd5178d34eaf76493d8af50220fa3c66ece5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad01bef_9c7ac55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-12-17T07:26:55Z",
+      "side": 1,
+      "message": "Good idea! I just created CL:2595650. PTAL",
+      "parentUuid": "dfd33fe2_a40bde7e",
+      "revId": "8a9bd5178d34eaf76493d8af50220fa3c66ece5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
