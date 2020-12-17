@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd33fe2_a40bde7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2020-12-17T05:00:57Z",
+      "side": 1,
+      "message": "Could you do cherry-pick instead of copying the file? (I think it makes easier to track the history.)\n\nYou can use `git log --pretty\u003done -- PRESUBMIT.cfg` to identify which commits are needed.",
+      "revId": "8a9bd5178d34eaf76493d8af50220fa3c66ece5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
