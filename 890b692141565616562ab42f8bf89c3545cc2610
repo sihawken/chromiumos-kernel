@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0391004_a4247f10",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-17T10:44:47Z",
+      "side": 0,
+      "message": "I think we have to keep this around until the gate is gone? I.e. make a rev file and add it to the previous rev files while removing it here.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "890b692141565616562ab42f8bf89c3545cc2610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
