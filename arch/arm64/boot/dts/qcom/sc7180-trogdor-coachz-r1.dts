@@ -10,6 +10,24 @@
 #include "sc7180-trogdor-coachz.dtsi"
 
 / {
-	model = "Google CoachZ (rev1+)";
-	compatible = "google,coachz", "qcom,sc7180";
+	model = "Google CoachZ (rev1)";
+	compatible = "google,coachz-rev1", "qcom,sc7180";
+};
+
+&sound {
+	pinctrl-names = "default";
+	pinctrl-0 = <&dmic_clk_en>;
+};
+
+dmic_clk_en: dmic_clk_en {
+	pinmux {
+		pins = "gpio83";
+		function = "gpio";
+	};
+
+	pinconf {
+		pins = "gpio83";
+		drive-strength = <8>;
+		bias-pull-up;
+	};
 };
