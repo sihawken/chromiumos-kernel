@@ -16,6 +16,24 @@
       "message": "Prefer switch(soc_type). Our devices uses both WCN3990 and WCN3991 (hence why we publish both qca/crnv32u.bin and qca/crnv32.bin in linux-firmware).\n\nqca_is_wcn399x seems to cover the list of socs we should support -- we can use those soc ids in the switch and let QCA confirm it is correct.",
       "revId": "b8ef9a34bfc4f136bb2e8fe3795bf8c3ac314db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a507c6c_aba76244",
+        "filename": "drivers/bluetooth/btqca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2020-12-17T01:39:15Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "00567025_b0b3e97a",
+      "revId": "b8ef9a34bfc4f136bb2e8fe3795bf8c3ac314db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
