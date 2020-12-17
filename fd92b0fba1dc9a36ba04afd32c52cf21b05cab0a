@@ -16,6 +16,115 @@
       "message": "Maybe worth splitting up into two patches, one to introduce the new rev and one for the removal of the gate.",
       "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f7adaf_3edff8d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-17T18:07:49Z",
+      "side": 1,
+      "message": "Missing \"-rev1\" in r1 dts files will break things.",
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7258426b_84fba4af",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1-lte.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-17T18:07:49Z",
+      "side": 1,
+      "message": "Need to add -rev1 in here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efafe42f_f074798b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-17T18:07:49Z",
+      "side": 1,
+      "message": "need to add -rev1 in here.",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40c0cc0_233e9fb8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-17T18:07:49Z",
+      "side": 1,
+      "message": "Change to just \"\" ?",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 17
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb697d8_112e434a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-17T18:07:49Z",
+      "side": 1,
+      "message": "Remove and move to -r0 and -r1 dts.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 3
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
