@@ -111,6 +111,30 @@
       },
       "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c61f79_582409ce",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-17T16:42:02Z",
+      "side": 1,
+      "message": "If we are reviving this patch then I am still unclear on this point. Why have you changed the original hunk into IS_ELKHARTLAKE \u0026\u0026 HAS_PCH_JSP. Is JSL an \"ELKHARTLAKE\" platform? The original hunk implies ELKHARTLAKE and JSL are different platforms.",
+      "parentUuid": "cc1df27c_93db3c10",
+      "range": {
+        "startLine": 2594,
+        "startChar": 32,
+        "endLine": 2594,
+        "endChar": 33
+      },
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
