@@ -34,6 +34,24 @@
       "parentUuid": "2a460ba7_d8351a2d",
       "revId": "ddc78f06d94927949ca693e3439846f2b8062218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d828eaa_44b7834a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-12-17T18:08:36Z",
+      "side": 1,
+      "message": "\u003e I like it when the SeanBot reviews Sean\u0027s changes.\n\nI get a special feeling when my own bot NAKs my patches 😊\n\n\u003e How in the world do you land this many patches? I tried to land ~120 once, and got a nasty email from the Gerrit team telling me to stop.\n\nYeah, I used to get in trouble with my backports so I had to switch to merge commits. So I upload all the patches individually to gerrit for review and then bundle them up in a merge commit for submission. After the merge commit lands, I abandon the individual patches (which as you can see sometimes takes me a while to get around to).",
+      "parentUuid": "5c8f4880_a0e81250",
+      "revId": "ddc78f06d94927949ca693e3439846f2b8062218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
