@@ -177,22 +177,12 @@ int ipu_isys_gpc_init_debugfs(struct ipu_isys *isys)
 					   &isys_gpcs->gpc[i].enable);
 		if (IS_ERR(file))
 			goto err;
-
-		file = debugfs_create_u32("source", 0600, dir,
-					  &isys_gpcs->gpc[i].source);
-		if (IS_ERR(file))
-			goto err;
-
-		file = debugfs_create_u32("route", 0600, dir,
-					  &isys_gpcs->gpc[i].route);
-		if (IS_ERR(file))
-			goto err;
-
-		file = debugfs_create_u32("sense", 0600, dir,
+		debugfs_create_u32("source", 0600, dir,
+				   &isys_gpcs->gpc[i].source);
+		debugfs_create_u32("route", 0600, dir,
+				   &isys_gpcs->gpc[i].route);
+		debugfs_create_u32("sense", 0600, dir,
 					  &isys_gpcs->gpc[i].sense);
-		if (IS_ERR(file))
-			goto err;
-
 		isys_gpcs->gpc[i].gpcindex = i;
 		isys_gpcs->gpc[i].prit = isys;
 		file = debugfs_create_file("count", 0400, dir,
