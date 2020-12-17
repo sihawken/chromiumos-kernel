@@ -16,6 +16,24 @@
       "message": "I like it when the SeanBot reviews Sean\u0027s changes.\n\nHow in the world do you land this many patches? I tried to land ~120 once, and got a nasty email from the Gerrit team telling me to stop. Do these giant patch trains come up a lot, and how do you normally handle it?\n\nI\u0027m interested in the schedule of when this patch train may land.\n",
       "revId": "ddc78f06d94927949ca693e3439846f2b8062218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8f4880_a0e81250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-17T17:33:29Z",
+      "side": 1,
+      "message": "To answer my own question, sounds like this is done via merge commit.",
+      "parentUuid": "2a460ba7_d8351a2d",
+      "revId": "ddc78f06d94927949ca693e3439846f2b8062218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
