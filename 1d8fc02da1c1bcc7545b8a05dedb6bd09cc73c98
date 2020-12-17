@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86610012_3402b762",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-17T02:37:11Z",
+      "side": 1,
+      "message": "from go/bt-upstreaming: series-notes does nothing when there is no cover letter. Prefer to use cover letter instead.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "1d8fc02da1c1bcc7545b8a05dedb6bd09cc73c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8f552a_fd2f23cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-17T02:37:11Z",
+      "side": 1,
+      "message": "CcP is also added - looks like it is Intel AX200.",
+      "revId": "1d8fc02da1c1bcc7545b8a05dedb6bd09cc73c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463a0f27_0906a474",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-17T02:37:11Z",
+      "side": 1,
+      "message": "nit: Realtek",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "1d8fc02da1c1bcc7545b8a05dedb6bd09cc73c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07330ff_597f55fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-12-17T02:37:11Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "1d8fc02da1c1bcc7545b8a05dedb6bd09cc73c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
