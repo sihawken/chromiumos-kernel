@@ -188,6 +188,30 @@
       },
       "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885f4768_b4244d50",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2020-12-18T08:31:08Z",
+      "side": 1,
+      "message": "Right now on google tree tip, we have all JSL as part of ELKHARTLAKE itself. IS_ELKHARTLAKE applies to JSL. Upstream, now they are working on separating JSL and EHL. They have changed code as IS_JSL_EHL where it is applicable to both. This patch was part of that series. Since we cannot pull in the patch as is (due to too many dependencies), and since we have HAS_PCH_JSP only in our current google tree trip to identify Jasperlake specific, we did this.",
+      "parentUuid": "46c61f79_582409ce",
+      "range": {
+        "startLine": 2594,
+        "startChar": 32,
+        "endLine": 2594,
+        "endChar": 33
+      },
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
