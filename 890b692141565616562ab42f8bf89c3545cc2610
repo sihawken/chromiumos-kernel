@@ -22,6 +22,30 @@
       },
       "revId": "890b692141565616562ab42f8bf89c3545cc2610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d794a081_e957bff2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1372328
+      },
+      "writtenOn": "2020-12-18T02:17:35Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a0391004_a4247f10",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "890b692141565616562ab42f8bf89c3545cc2610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

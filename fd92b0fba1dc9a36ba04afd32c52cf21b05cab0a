@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfbe7e6_0d03b872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372328
+      },
+      "writtenOn": "2020-12-18T02:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f7adaf_3edff8d3",
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7258426b_84fba4af",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-12-17T18:07:49Z",
       "side": 1,
       "message": "Need to add -rev1 in here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3186df79_8cf8fe01",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1-lte.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1372328
+      },
+      "writtenOn": "2020-12-18T02:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7258426b_84fba4af",
       "range": {
         "startLine": 13,
         "startChar": 21,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25730a4_d4c8c1a2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz-r1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1372328
+      },
+      "writtenOn": "2020-12-18T02:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efafe42f_f074798b",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a40c0cc0_233e9fb8",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc76316e_6caebb14",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1372328
+      },
+      "writtenOn": "2020-12-18T02:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a40c0cc0_233e9fb8",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 225,
+        "endChar": 17
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb697d8_112e434a",
@@ -117,6 +207,30 @@
       "writtenOn": "2020-12-17T18:07:49Z",
       "side": 1,
       "message": "Remove and move to -r0 and -r1 dts.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 3
+      },
+      "revId": "fd92b0fba1dc9a36ba04afd32c52cf21b05cab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a86cb8e_763da76d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1372328
+      },
+      "writtenOn": "2020-12-18T02:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb697d8_112e434a",
       "range": {
         "startLine": 262,
         "startChar": 0,
