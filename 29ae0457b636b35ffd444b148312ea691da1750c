@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3418a2b_6081cd05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444438
+      },
+      "writtenOn": "2020-12-18T09:56:21Z",
+      "side": 1,
+      "message": "Hi Maharaja,\n\nDoes this change adds RTS retry count support to mac80211?\nI don\u0027t see changes made on mac80211 so is there any specific reason for not adding the support at mac80211?\n\nThanks!",
+      "revId": "29ae0457b636b35ffd444b148312ea691da1750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
