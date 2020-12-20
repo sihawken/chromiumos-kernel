@@ -26,6 +26,7 @@ static int gadc_thermal_adc_to_temp(struct gadc_thermal_info *gti, int val)
 	int temp, temp_hi, temp_lo, adc_hi, adc_lo;
 	int i;
 
+	printk("[ben][gadc_thermal_adc_to_temp] val %d\n", val);
 	if (!gti->lookup_table)
 		return val;
 
@@ -48,7 +49,7 @@ static int gadc_thermal_adc_to_temp(struct gadc_thermal_info *gti, int val)
 		temp = temp_hi + mult_frac(temp_lo - temp_hi, val - adc_hi,
 					   adc_lo - adc_hi);
 	}
-
+	printk("[ben][gadc_thermal_adc_to_temp] temp %d\n", temp);
 	return temp;
 }
 
@@ -59,6 +60,7 @@ static int gadc_thermal_get_temp(void *data, int *temp)
 	int ret;
 
 	ret = iio_read_channel_processed(gti->channel, &val);
+	printk("[ben][iio_read_channel_processed] ret %d , val %d\n",ret, val);
 	if (ret < 0) {
 		dev_err(gti->dev, "IIO channel read failed %d\n", ret);
 		return ret;
@@ -128,6 +130,7 @@ static int gadc_thermal_probe(struct platform_device *pdev)
 	if (!gti)
 		return -ENOMEM;
 
+	printk("[ben]devm_iio_channel_get\n");
 	gti->channel = devm_iio_channel_get(&pdev->dev, "sensor-channel");
 	if (IS_ERR(gti->channel)) {
 		ret = PTR_ERR(gti->channel);
@@ -136,13 +139,14 @@ static int gadc_thermal_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	printk("[ben]gadc_thermal_read_linear_lookup_table\n");
 	ret = gadc_thermal_read_linear_lookup_table(&pdev->dev, gti);
 	if (ret < 0)
 		return ret;
 
 	gti->dev = &pdev->dev;
 	platform_set_drvdata(pdev, gti);
-
+	printk("[ben]devm_iio_channel_get\n");
 	gti->tz_dev = devm_thermal_zone_of_sensor_register(&pdev->dev, 0, gti,
 							   &gadc_thermal_ops);
 	if (IS_ERR(gti->tz_dev)) {
