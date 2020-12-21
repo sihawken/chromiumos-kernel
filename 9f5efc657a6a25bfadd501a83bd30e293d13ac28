@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1e3c31_ec10f6c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T06:48:49Z",
+      "side": 1,
+      "message": "This is not title.  Insert enough newlines.",
+      "range": {
+        "startLine": 7,
+        "startChar": 61,
+        "endLine": 7,
+        "endChar": 77
+      },
+      "revId": "9f5efc657a6a25bfadd501a83bd30e293d13ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ed0570_c70ece47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T06:48:49Z",
+      "side": 1,
+      "message": "Commit message for kernel configuration patch has a template.\n\nSee https://crrev.com/c/2486425/32 for reference.",
+      "revId": "9f5efc657a6a25bfadd501a83bd30e293d13ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6d8bcb_fce4d7e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T06:48:49Z",
+      "side": 1,
+      "message": "Why need to change from \u003dm to \u003dy?\n\nIs it a TEST-ONLY patch?",
+      "revId": "9f5efc657a6a25bfadd501a83bd30e293d13ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
