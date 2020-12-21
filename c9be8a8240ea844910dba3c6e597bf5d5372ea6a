@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db56766_27608151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2020-12-21T15:07:05Z",
+      "side": 1,
+      "message": "The change looks fine. With this change, we can log Tx-EAPOL in the mac80211 alone.\nIt will be helpful when we log the Tx-EAPOL in ath10k driver and Rx-EAPOL in mac80211 and ath10k to debug the EAPOL issues and we can easily find out where the EAPOL is failed.\nWe have raised the CLs for logging both the Tx and Rx EAPOL in ath10k and mac80211 and those CL links are given here.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2599499 \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2599500 ",
+      "revId": "c9be8a8240ea844910dba3c6e597bf5d5372ea6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6674630_b214bb3d",
