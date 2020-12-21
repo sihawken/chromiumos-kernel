@@ -16,6 +16,24 @@
       "message": "Are there any Marvell UART BT Chromebooks (we use SDIO on oak, and USB on kevin(?))? If not, this should be fine.",
       "revId": "5b335722c518b0658ac94586bb5d3dadb9d333c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bda371_574ea136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-12-21T02:53:30Z",
+      "side": 1,
+      "message": "This should be fine since it only adds the function, hci_uart_wait_until_sent, not really uses it.",
+      "parentUuid": "6b3f7c36_8d7e0292",
+      "revId": "5b335722c518b0658ac94586bb5d3dadb9d333c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
