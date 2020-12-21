@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235e5067_273d41f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-12-21T04:03:39Z",
+      "side": 1,
+      "message": "All necessary patches are merged.  https://crrev.com/c/2538308/5 is now equivalent to https://crrev.com/c/2531091/13 (\"TEST-ONLY: for system DRAM cache\").",
+      "revId": "c7af68a823a507e6450b6ffc690f96e56cb29379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
