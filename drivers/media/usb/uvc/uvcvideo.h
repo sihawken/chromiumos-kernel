@@ -205,6 +205,7 @@
 #define UVC_QUIRK_RESTORE_CTRLS_ON_INIT	0x00000400
 #define UVC_QUIRK_FORCE_Y8		0x00000800
 #define UVC_QUIRK_FORCE_BPP		0x00001000
+#define UVC_QUIRK_PRIVACY_DURING_STREAM	0x00002000
 
 /* Format flags */
 #define UVC_FMT_FLAG_COMPRESSED		0x00000001
@@ -819,6 +820,9 @@ extern const struct v4l2_file_operations uvc_fops;
 /* Media controller */
 int uvc_mc_register_entities(struct uvc_video_chain *chain);
 void uvc_mc_cleanup_entity(struct uvc_entity *entity);
+
+/* Privacy gpio */
+void uvc_privacy_gpio_event(struct uvc_device *dev);
 
 /* Video */
 int uvc_video_init(struct uvc_streaming *stream);
