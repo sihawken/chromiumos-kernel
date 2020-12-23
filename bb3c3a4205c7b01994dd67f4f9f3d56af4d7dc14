@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b6b9ad_976bc56f",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-23T02:45:56Z",
+      "side": 1,
+      "message": "Hmm, isn\u0027t this executed from an interrupt context? I can see this can be called from an interrupt URB completion:\nhttps://elixir.bootlin.com/linux/v5.10.2/source/drivers/media/usb/uvc/uvc_status.c#L283\n\nMaybe instead of allocating the objects dynamically, we could put a data buffer in the uvc_control struct? This would make it possible to handle different controls changing at the same time. For the same control changing multiple times, we care only about the latest data anyway, so overwriting (with some careful synchronization with the work) should be fine.",
+      "revId": "bb3c3a4205c7b01994dd67f4f9f3d56af4d7dc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
