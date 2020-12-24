@@ -372,7 +372,7 @@ struct s_edid_data {
 struct anx7625_platform_data {
 	struct gpio_desc *gpio_p_on;
 	struct gpio_desc *gpio_reset;
-	struct regulator_bulk_data supplies[3];
+	struct regulator *vdd10, *vdd18, *vdd33;
 	struct drm_bridge *panel_bridge;
 	int intp_irq;
 	int is_dpi;
