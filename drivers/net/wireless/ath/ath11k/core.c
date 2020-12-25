@@ -276,9 +276,14 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 int ath11k_core_suspend(struct ath11k_base *ab)
 {
 	int ret;
+	struct ath11k *ar;
 
 	if (!ab->hw_params.supports_suspend)
 		return -EOPNOTSUPP;
+
+	ar = ab->pdevs[0].ar;
+	if (ar->state != ATH11K_STATE_OFF)
+		return 0;
 
 	/* TODO: there can frames in queues so for now add delay as a hack.
 	 * Need to implement to handle and remove this delay.
@@ -324,9 +329,14 @@ EXPORT_SYMBOL(ath11k_core_suspend);
 int ath11k_core_resume(struct ath11k_base *ab)
 {
 	int ret;
+	struct ath11k *ar;
 
 	if (!ab->hw_params.supports_suspend)
 		return -EOPNOTSUPP;
+
+	ar = ab->pdevs[0].ar;
+	if (ar->state != ATH11K_STATE_OFF)
+		return 0;
 
 	ret = ath11k_hif_resume(ab);
 	if (ret) {
