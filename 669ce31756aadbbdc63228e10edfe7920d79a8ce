@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccec3559_6b8958d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 150
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286485
+      },
+      "writtenOn": "2020-12-25T08:42:20Z",
+      "side": 1,
+      "message": "James please abandon this patch.",
+      "revId": "669ce31756aadbbdc63228e10edfe7920d79a8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
