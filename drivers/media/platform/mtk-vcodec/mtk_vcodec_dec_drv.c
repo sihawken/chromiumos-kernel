@@ -84,6 +84,8 @@ struct component_match *mtk_vdec_match_add(struct mtk_vcodec_dev *vdec_dev)
 	return match;
 }
 
+void __iomem *vdec_reg_base[64];
+
 static int mtk_vcodec_get_reg_base(struct mtk_vcodec_dev *dev)
 {
 	struct platform_device *pdev = dev->plat_dev;
@@ -104,12 +106,16 @@ static int mtk_vcodec_get_reg_base(struct mtk_vcodec_dev *dev)
 			ret = -ENXIO;
 			break;
 		}
-		dev->reg_base[i + 1] = devm_ioremap_resource(&pdev->dev, res);
+		dev->reg_base[i + 1] = devm_ioremap(&pdev->dev, res->start, resource_size(res));
+		if (i == 0)
+			vdec_reg_base[i + 1] = dev->reg_base[i + 1] + 0xf000;
+		else
+			vdec_reg_base[i + 1] = dev->reg_base[i + 1];
 		if (IS_ERR((__force void *)dev->reg_base[i + 1])) {
 			ret = PTR_ERR((__force void *)dev->reg_base[i + 1]);
 			break;
 		}
-		mtk_v4l2_debug(0, "reg[%d] base=0x%lx", i + 1, (unsigned long)dev->reg_base[i + 1]);
+		mtk_v4l2_err("reg[%d] base=0x%lx 0x%lx 0x%lx", i + 1, (unsigned long)dev->reg_base[i + 1], (unsigned long)res->start, (unsigned long)res->end);
 	}
 
 	return ret;

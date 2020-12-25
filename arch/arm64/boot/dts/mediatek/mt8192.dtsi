@@ -2066,7 +2066,12 @@
 
 		vcodec_dec: vcodec_dec@16000000 {
 			compatible = "mediatek,mt8192-vcodec-dec";
-			reg = <0 0x16000000 0 0x1000>;		/* VDEC_SYS */
+			reg = <0 0x16000000 0 0x10000>,		/* VDEC_SYS */
+				<0 0x16010000 0 0x1000>,		/* VDEC_MISC */
+				<0 0x16011000 0 0x800>,		/* VDEC_VLD */
+				<0 0x16011800 0 0x800>,		/* VDEC_VLD_TOP */
+				<0 0x16014800 0 0x800>,		/* VDEC_BS2 */
+				<0 0x16015400 0 0x400>;		/* VDEC_VP9_VLD */
 			mediatek,scp = <&scp>;
 			iommus = <&iommu0 M4U_PORT_L4_VDEC_MC_EXT>;
 			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
@@ -2074,7 +2079,7 @@
 
 		vcodec_lat: vcodec_lat@0x16010000 {
 			compatible = "mediatek,mt8192-vcodec-lat";
-			reg = <0 0x16010000 0 0x800>;		/* VDEC_MISC */
+			reg =   <0 0x16010000 0 0x1000>;		/* VDEC_MISC */
 			interrupts = <GIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0>;
 			iommus = <&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT>,
 				<&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT>,

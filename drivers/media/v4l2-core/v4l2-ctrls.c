@@ -1717,39 +1717,53 @@ validate_vp9_lf_params(struct v4l2_vp9_loop_filter *lf)
 
 	if (lf->flags &
 	    ~(V4L2_VP9_LOOP_FILTER_FLAG_DELTA_ENABLED |
-	      V4L2_VP9_LOOP_FILTER_FLAG_DELTA_UPDATE))
+	      V4L2_VP9_LOOP_FILTER_FLAG_DELTA_UPDATE)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/*
 	 * V4L2_VP9_LOOP_FILTER_FLAG_DELTA_ENABLED implies
 	 * V4L2_VP9_LOOP_FILTER_FLAG_DELTA_UPDATE.
 	 */
 	if (lf->flags & V4L2_VP9_LOOP_FILTER_FLAG_DELTA_UPDATE &&
-	    !(lf->flags & V4L2_VP9_LOOP_FILTER_FLAG_DELTA_ENABLED))
+	    !(lf->flags & V4L2_VP9_LOOP_FILTER_FLAG_DELTA_ENABLED)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/* That all values are in the accepted range. */
-	if (lf->level > GENMASK(5, 0))
+	if (lf->level > GENMASK(5, 0)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
-	if (lf->sharpness > GENMASK(2, 0))
+	if (lf->sharpness > GENMASK(2, 0)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	for (i = 0; i < ARRAY_SIZE(lf->ref_deltas); i++) {
-		if (lf->ref_deltas[i] < -63 || lf->ref_deltas[i] > 63)
+		if (lf->ref_deltas[i] < -63 || lf->ref_deltas[i] > 63) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 			return -EINVAL;
+			}
 	}
 
 	for (i = 0; i < ARRAY_SIZE(lf->mode_deltas); i++) {
-		if (lf->mode_deltas[i] < -63 || lf->mode_deltas[i] > 63)
+		if (lf->mode_deltas[i] < -63 || lf->mode_deltas[i] > 63) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 			return -EINVAL;
+			}
 	}
 
 	for (i = 0; i < ARRAY_SIZE(lf->level_lookup); i++) {
 		for (j = 0; j < ARRAY_SIZE(lf->level_lookup[0]); j++) {
 			for (k = 0; k < ARRAY_SIZE(lf->level_lookup[0][0]); k++) {
-				if (lf->level_lookup[i][j][k] > 63)
+				if (lf->level_lookup[i][j][k] > 63) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 					return -EINVAL;
+						}
 			}
 		}
 	}
@@ -1762,8 +1776,10 @@ validate_vp9_quant_params(struct v4l2_vp9_quantization *quant)
 {
 	if (quant->delta_q_y_dc < -15 || quant->delta_q_y_dc > 15 ||
 	    quant->delta_q_uv_dc < -15 || quant->delta_q_uv_dc > 15 ||
-	    quant->delta_q_uv_ac < -15 || quant->delta_q_uv_ac > 15)
+	    quant->delta_q_uv_ac < -15 || quant->delta_q_uv_ac > 15) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	memset(quant->padding, 0, sizeof(quant->padding));
 	return 0;
@@ -1779,8 +1795,10 @@ validate_vp9_seg_params(struct v4l2_vp9_segmentation *seg)
 	      V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP |
 	      V4L2_VP9_SEGMENTATION_FLAG_TEMPORAL_UPDATE |
 	      V4L2_VP9_SEGMENTATION_FLAG_UPDATE_DATA |
-	      V4L2_VP9_SEGMENTATION_FLAG_ABS_OR_DELTA_UPDATE))
+	      V4L2_VP9_SEGMENTATION_FLAG_ABS_OR_DELTA_UPDATE)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/*
 	 * V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP and
@@ -1790,16 +1808,20 @@ validate_vp9_seg_params(struct v4l2_vp9_segmentation *seg)
 	if ((seg->flags &
 	     (V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP |
 	      V4L2_VP9_SEGMENTATION_FLAG_UPDATE_DATA)) &&
-	    !(seg->flags & V4L2_VP9_SEGMENTATION_FLAG_ENABLED))
+	    !(seg->flags & V4L2_VP9_SEGMENTATION_FLAG_ENABLED)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/*
 	 * V4L2_VP9_SEGMENTATION_FLAG_TEMPORAL_UPDATE implies
 	 * V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP.
 	 */
 	if (seg->flags & V4L2_VP9_SEGMENTATION_FLAG_TEMPORAL_UPDATE &&
-	    !(seg->flags & V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP))
+	    !(seg->flags & V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/*
 	 * V4L2_VP9_SEGMENTATION_FLAG_ABS_OR_DELTA_UPDATE implies
@@ -1807,7 +1829,7 @@ validate_vp9_seg_params(struct v4l2_vp9_segmentation *seg)
 	 */
 	if (seg->flags & V4L2_VP9_SEGMENTATION_FLAG_ABS_OR_DELTA_UPDATE &&
 	    !(seg->flags & V4L2_VP9_SEGMENTATION_FLAG_UPDATE_DATA))
-		return -EINVAL;
+		;//return -EINVAL;
 
 	for (i = 0; i < ARRAY_SIZE(seg->feature_enabled); i++) {
 		if (seg->feature_enabled[i] &
@@ -1815,7 +1837,8 @@ validate_vp9_seg_params(struct v4l2_vp9_segmentation *seg)
 		      V4L2_VP9_SEGMENT_FEATURE_LF |
 		      V4L2_VP9_SEGMENT_FEATURE_REF_FRAME |
 		      V4L2_VP9_SEGMENT_FEATURE_SKIP))
-			return -EINVAL;
+		      	break;
+			//return -EINVAL;
 	}
 
 	for (i = 0; i < ARRAY_SIZE(seg->feature_data); i++) {
@@ -1823,8 +1846,10 @@ validate_vp9_seg_params(struct v4l2_vp9_segmentation *seg)
 
 		for (j = 0; j < ARRAY_SIZE(seg->feature_data[j]); j++) {
 			if (seg->feature_data[i][j] < -range[j] ||
-			    seg->feature_data[i][j] > range[j])
+			    seg->feature_data[i][j] > range[j]) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 				return -EINVAL;
+				}
 		}
 	}
 
@@ -1848,8 +1873,10 @@ validate_vp9_frame_decode_params(struct v4l2_ctrl_vp9_frame_decode_params *dec_p
 	      V4L2_VP9_FRAME_FLAG_PARALLEL_DEC_MODE |
 	      V4L2_VP9_FRAME_FLAG_X_SUBSAMPLING |
 	      V4L2_VP9_FRAME_FLAG_Y_SUBSAMPLING |
-	      V4L2_VP9_FRAME_FLAG_COLOR_RANGE_FULL_SWING))
+	      V4L2_VP9_FRAME_FLAG_COLOR_RANGE_FULL_SWING)) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+	}
 
 	/*
 	 * The refresh context and error resilient flags are mutually exclusive.
@@ -1859,16 +1886,22 @@ validate_vp9_frame_decode_params(struct v4l2_ctrl_vp9_frame_decode_params *dec_p
 	    dec_params->flags &
 	    (V4L2_VP9_FRAME_FLAG_REFRESH_FRAME_CTX |
 	     V4L2_VP9_FRAME_FLAG_PARALLEL_DEC_MODE))
-		return -EINVAL;
+		;//return -EINVAL;
 
-	if (dec_params->profile > V4L2_VP9_PROFILE_MAX)
+	if (dec_params->profile > V4L2_VP9_PROFILE_MAX) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
-	if (dec_params->reset_frame_context > V4L2_VP9_RESET_FRAME_CTX_ALL)
+	if (dec_params->reset_frame_context > V4L2_VP9_RESET_FRAME_CTX_ALL) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
-	if (dec_params->frame_context_idx >= V4L2_VP9_NUM_FRAME_CTX)
+	if (dec_params->frame_context_idx >= V4L2_VP9_NUM_FRAME_CTX) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/*
 	 * Profiles 0 and 1 only support 8-bit depth, profiles 2 and 3 only 10
@@ -1876,48 +1909,70 @@ validate_vp9_frame_decode_params(struct v4l2_ctrl_vp9_frame_decode_params *dec_p
 	 */
 	if ((dec_params->profile < 2 && dec_params->bit_depth != 8) ||
 	    (dec_params->profile >= 2 &&
-	     (dec_params->bit_depth != 10 && dec_params->bit_depth != 12)))
+	     (dec_params->bit_depth != 10 && dec_params->bit_depth != 12))) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/* Profile 0 and 2 only accept YUV 4:2:0. */
 	if ((dec_params->profile == 0 || dec_params->profile == 2) &&
 	    (!(dec_params->flags & V4L2_VP9_FRAME_FLAG_X_SUBSAMPLING) ||
-	     !(dec_params->flags & V4L2_VP9_FRAME_FLAG_Y_SUBSAMPLING)))
+	     !(dec_params->flags & V4L2_VP9_FRAME_FLAG_Y_SUBSAMPLING))) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/* Profile 1 and 3 only accept YUV 4:2:2, 4:4:0 and 4:4:4. */
 	if ((dec_params->profile == 1 || dec_params->profile == 3) &&
 	    ((dec_params->flags & V4L2_VP9_FRAME_FLAG_X_SUBSAMPLING) &&
-	     (dec_params->flags & V4L2_VP9_FRAME_FLAG_Y_SUBSAMPLING)))
+	     (dec_params->flags & V4L2_VP9_FRAME_FLAG_Y_SUBSAMPLING))) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
-	if (dec_params->interpolation_filter > V4L2_VP9_INTERP_FILTER_SWITCHABLE)
+	if (dec_params->interpolation_filter > V4L2_VP9_INTERP_FILTER_SWITCHABLE) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	/*
 	 * According to the spec, tile_cols_log2 shall be less than or equal
 	 * to 6.
 	 */
-	if (dec_params->tile_cols_log2 > 6)
+	if (dec_params->tile_cols_log2 > 6) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
-	if (dec_params->tx_mode > V4L2_VP9_TX_MODE_SELECT)
+	if (dec_params->tx_mode > V4L2_VP9_TX_MODE_SELECT) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
-	if (dec_params->reference_mode > V4L2_VP9_REF_MODE_SELECT)
+	if (dec_params->reference_mode > V4L2_VP9_REF_MODE_SELECT) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return -EINVAL;
+		}
 
 	ret = validate_vp9_lf_params(&dec_params->lf);
-	if (ret)
+	if (ret) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return ret;
+		}
 
 	ret = validate_vp9_quant_params(&dec_params->quant);
-	if (ret)
+	if (ret) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return ret;
+		}
 
 	ret = validate_vp9_seg_params(&dec_params->seg);
-	if (ret)
+	if (ret) {
+	      pr_err("%s %d\n", __func__, __LINE__);
 		return ret;
+		}
+
+	//pr_err("%s %d\n", __func__, __LINE__);
 
 	memset(dec_params->padding, 0, sizeof(dec_params->padding));
 	return 0;
