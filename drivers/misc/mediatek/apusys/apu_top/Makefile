@@ -1,3 +1,3 @@
 # SPDX-License-Identifier: GPL-2.0
 
-obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apu_top.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys-pm-domains.o
