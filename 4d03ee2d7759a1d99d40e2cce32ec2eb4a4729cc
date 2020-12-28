@@ -212,6 +212,30 @@
       },
       "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c57f6a_62f90db8",
+        "filename": "drivers/gpu/drm/i915/display/intel_ddi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-28T17:07:45Z",
+      "side": 1,
+      "message": "This answers my question, my understanding of the answer being \"yes, JSL is Elkhartlake\". Thanks.",
+      "parentUuid": "885f4768_b4244d50",
+      "range": {
+        "startLine": 2594,
+        "startChar": 32,
+        "endLine": 2594,
+        "endChar": 33
+      },
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
