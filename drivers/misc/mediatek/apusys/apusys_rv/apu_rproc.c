@@ -13,6 +13,9 @@
 #include <linux/iommu.h>
 #include <linux/time64.h>
 #include <linux/interrupt.h>
+#include <linux/of_platform.h>
+#include <linux/pm_runtime.h>
+
 #include <apu.h>
 #include <apu_map.h>
 #include <apu_excep.h>
@@ -179,7 +182,35 @@ static int apu_probe(struct platform_device *pdev)
 	struct mtk_apu *apu;
 	char *fw_name = "mrv.elf";
 	int ret = 0;
+	struct device_node *apupower_node;
+	struct platform_device *apupower_pdev;
 
+	apupower_node = of_parse_phandle(np, "mediatek,apusys_power", 0);
+	if (!apupower_node)
+		return -EINVAL;
+
+	/* check if apusys power is available */
+	if (!of_device_is_available(apupower_node)) {
+		of_node_put(apupower_node);
+		dev_err(dev, "unable to find apupower node\n");
+		return -ENODEV;
+	}
+
+	apupower_pdev = of_find_device_by_node(apupower_node);
+	if (!apupower_pdev) {
+		of_node_put(apupower_node);
+		dev_err(dev, "apupower device is not ready\n");
+		return -EPROBE_DEFER;
+	}
+	of_node_put(apupower_node);
+
+	ret = pm_runtime_get_sync(&apupower_pdev->dev);
+	if (ret < 0) {
+		dev_err(&pdev->dev, "pm_runtime_get_sync() failed\n");
+		
+		return ret;
+	}	
+	
 	rproc = rproc_alloc(dev,
 						np->name,
 						&apu_ops,
@@ -188,6 +219,7 @@ static int apu_probe(struct platform_device *pdev)
 
 	if (!rproc) {
 		dev_err(dev, "unable to allocate remoteproc\n");
+		pm_runtime_put(&apupower_pdev->dev);
 		return -ENOMEM;
 	}
 
@@ -197,6 +229,7 @@ static int apu_probe(struct platform_device *pdev)
 	dev_info(dev, "%s: apu=%p\n", __func__, apu);
 	apu->rproc = rproc;
 	apu->dev = dev;
+	apu->apupower_pdev = apupower_pdev;	
 	platform_set_drvdata(pdev, apu);
 
 	ret = apu_memmap_init(pdev, apu);
@@ -263,6 +296,7 @@ remove_apu_mem:
 
 remove_apu_memmap:
 	apu_memmap_remove(apu);
+	pm_runtime_put(&apu->apupower_pdev->dev);	
 
 out:
 	return ret;
