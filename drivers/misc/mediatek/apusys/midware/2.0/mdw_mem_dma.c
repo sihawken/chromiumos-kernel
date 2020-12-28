@@ -262,6 +262,10 @@ static int mdw_mem_dma_init(void)
 	mdw_mem_debug("+\n");
 
 	md.dev = vbuf_std_get_dev();
+	if (!md.dev) {
+		mdw_drv_err("get dma device null\n");
+		return -ENODEV;
+	}
 
 	return 0;
 }

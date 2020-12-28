@@ -22,6 +22,8 @@ struct mdw_apu_cmd {
 	pid_t pid;
 	pid_t tgid;
 
+	uint64_t start_ts_ns; // create time at ap
+
 	struct list_head u_item; // to usr list
 	struct list_head d_item; // to dev list
 	struct mdw_usr *usr; // usr

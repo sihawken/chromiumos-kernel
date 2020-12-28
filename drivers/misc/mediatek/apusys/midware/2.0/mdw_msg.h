@@ -27,6 +27,7 @@ enum {
 };
 
 struct mdw_ipi_apu_cmd {
+	uint64_t start_ts_ns; // cmd time
 	uint32_t iova;
 	uint32_t size;
 	uint32_t status;

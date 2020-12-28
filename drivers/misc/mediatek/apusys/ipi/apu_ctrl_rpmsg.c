@@ -18,7 +18,7 @@
 
 extern int apu_timesync_init(void);
 extern int apu_timesync_remove(void);
-
+struct apusys_core_info *apu_ctrl_core_info;
 
 struct apu_ctrl_rpmsg {
 	struct rpmsg_device *rpdev;
@@ -309,7 +309,7 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	struct device *dev = &rpdev->dev;
 	struct apu_ctrl_rpmsg *ctrl_rpmsg;
 	struct apu_ctrl_dev *ctrl_dev;
-	int i;//@@@ , ret;
+	int i, ret;
 
 	ctrl_rpmsg = devm_kzalloc(dev, sizeof(*ctrl_rpmsg), GFP_KERNEL);
 	if (!ctrl_rpmsg)
@@ -338,16 +338,16 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	apu_ctrl_rpmsg_test();
 	apu_timesync_init();
 
-	//@@@ ret = apusys_post_init();
-	//@@@ if (ret) {
-	//@@@	ipi_drv_err("apusys_post_init fail, ret=%d\n", ret);
-	//@@@	goto err_out;
-	//@@@ }
+	ret = apusys_post_init();
+	if (ret) {
+		ipi_drv_err("apusys_post_init fail, ret=%d\n", ret);
+		goto err_out;
+	 }
 
 	return 0;
 
-//@@@ err_out:
-//@@@	return ret;
+err_out:
+	return ret;
 }
 
 static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
@@ -355,7 +355,7 @@ static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct apu_ctrl_dev *ctrl_dev = dev_get_drvdata(&rpdev->dev);
 	struct apu_ctrl_rpmsg *ctrl_rpmsg = ctrl_dev->priv;
 
-	//@@@ apusys_post_exit();
+	apusys_post_exit();
 
 	apu_timesync_remove();
 
@@ -380,9 +380,10 @@ static struct rpmsg_driver apu_ctrl_rpmsg_driver = {
 	.remove	= apu_ctrl_rpmsg_remove,
 };
 
-static int apu_ctrl_rpmsg_init(void)
+int apu_ctrl_rpmsg_init(struct apusys_core_info *info)
 {
 	int ret;
+	apu_ctrl_core_info = info;
 
 	ret = register_rpmsg_driver(&apu_ctrl_rpmsg_driver);
 	if (ret)
@@ -390,12 +391,10 @@ static int apu_ctrl_rpmsg_init(void)
 
 	return ret;
 }
-module_init(apu_ctrl_rpmsg_init);
 
-static void __exit apu_ctrl_rpmsg_exit(void)
+void apu_ctrl_rpmsg_exit(void)
 {
 	unregister_rpmsg_driver(&apu_ctrl_rpmsg_driver);
 }
-module_exit(apu_ctrl_rpmsg_exit);
 
 MODULE_LICENSE("GPL");

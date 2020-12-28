@@ -8,6 +8,7 @@
 #include <linux/vmalloc.h>
 #include <linux/list.h>
 #include <linux/slab.h>
+#include <linux/fs.h>
 
 #include "apu_cmd.h"
 #include "mdw_cmn.h"
@@ -50,13 +51,16 @@ struct mdw_apu_cmd *mdw_cmd_create(int fd, uint32_t size, uint32_t ofs)
 
 	c->u_hdr = (struct apu_cmd_hdr *)c->buf.kmem.kva;
 	if (mdw_cmd_parse_flags(c))
-		goto mdw_cmd_parse_flags;
+		goto fail_parse_flags;
 
 	mutex_init(&c->mtx);
 
+	c->start_ts_ns = (uint64_t)ktime_to_ns(ktime_get());
+	//mdw_drv_debug("cmd create time(%lld)\n", c->create_time);
+
 	return c;
 
-mdw_cmd_parse_flags:
+fail_parse_flags:
 	mdw_mem_unmap(&c->buf);
 fail_mem_alloc:
 	vfree(c);

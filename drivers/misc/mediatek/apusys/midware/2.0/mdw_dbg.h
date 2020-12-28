@@ -6,7 +6,7 @@
 #ifndef __APUSYS_MDW_DBG_H__
 #define __APUSYS_MDW_DBG_H__
 
-#define APUSYS_DBG_DIR "apusys_midware"
+#include "apusys_core.h"
 
 enum {
 	MDW_DBG_PROP_MULTICORE,
@@ -18,7 +18,7 @@ enum {
 };
 
 void mdw_dbg_aee(char *name);
-int mdw_dbg_init(void);
+int mdw_dbg_init(struct apusys_core_info *a_info);
 int mdw_dbg_exit(void);
 
 #endif
