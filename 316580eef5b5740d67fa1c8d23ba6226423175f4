@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e096b9d_81fbdc7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-28T19:46:59Z",
+      "side": 1,
+      "message": "I see the CR+2 was removed. Should I drop this patch ?\n",
+      "revId": "316580eef5b5740d67fa1c8d23ba6226423175f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
