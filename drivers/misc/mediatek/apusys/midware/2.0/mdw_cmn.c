@@ -21,4 +21,3 @@ uint32_t mdw_cmn_get_time_diff(struct timespec *prev, struct timespec *next)
 
 	return diff;
 }
-

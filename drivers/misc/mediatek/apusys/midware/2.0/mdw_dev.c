@@ -11,9 +11,7 @@
 #include <linux/atomic.h>
 
 #include "apusys_drv.h"
-#ifdef PORTING_MDW
 #include "apu_ctrl_rpmsg.h"
-#endif
 #include "mdw_mem.h"
 #include "mdw_cmn.h"
 #include "mdw_dev.h"
@@ -96,7 +94,7 @@ struct mdw_dev *mdw_dev_get_md(void)
 	return list_first_entry_or_null(&md_mgr.md_list,
 		struct mdw_dev, m_item);
 }
-#ifdef PORTING_MDW
+
 static struct mdw_ipi_msg_sync *mdw_dev_get_msg(struct mdw_dev *md,
 	uint64_t sync_id)
 {
@@ -116,7 +114,7 @@ static struct mdw_ipi_msg_sync *mdw_dev_get_msg(struct mdw_dev *md,
 
 	return s_msg;
 }
-#endif
+
 static int mdw_dev_send_msg(struct mdw_dev *md, struct mdw_ipi_msg_sync *s_msg)
 {
 	int ret = 0;
@@ -126,7 +124,6 @@ static int mdw_dev_send_msg(struct mdw_dev *md, struct mdw_ipi_msg_sync *s_msg)
 
 	list_add_tail(&s_msg->ud_item, &md->s_list);
 
-#ifdef PORTING_MDW
 	/* send */
 	ret = apu_ctrl_send_msg(MDW_SEND_CMD_ID,
 		&s_msg->msg, sizeof(struct mdw_ipi_msg), 0);
@@ -134,14 +131,13 @@ static int mdw_dev_send_msg(struct mdw_dev *md, struct mdw_ipi_msg_sync *s_msg)
 		mdw_drv_err("send msg(0x%llx) fail\n", s_msg->msg.sync_id);
 		list_del(&s_msg->ud_item);
 	}
-#endif
+
 	return ret;
 }
 
 static int mdw_dev_send_sync(struct mdw_dev *md, struct mdw_ipi_msg *msg)
 {
 	int ret = 0;
-#if 0
 	struct mdw_ipi_msg_sync *s_msg = NULL;
 	unsigned long timeout = msecs_to_jiffies(MDW_CMD_IPI_TIMEOUT);
 
@@ -181,7 +177,7 @@ fail_send_sync:
 	mutex_unlock(&md->mtx);
 out:
 	vfree(s_msg);
-#endif
+
 	return ret;
 }
 
@@ -194,6 +190,7 @@ static int mdw_dev_send_cmd(struct mdw_dev *md, struct mdw_apu_cmd *c)
 	c->s_msg.msg.id = MDW_IPI_APU_CMD;
 	c->s_msg.msg.c.iova = c->buf.kmem.iova;
 	c->s_msg.msg.c.size = c->buf.kmem.size;
+	c->s_msg.msg.c.start_ts_ns = c->start_ts_ns;
 
 	/* send */
 	ret = mdw_dev_send_msg(md, &c->s_msg);
@@ -221,12 +218,7 @@ static int mdw_dev_run_cmd(struct mdw_dev *md, struct mdw_apu_cmd *c)
 static int mdw_dev_wait_cmd(struct mdw_dev *md, struct mdw_apu_cmd *c)
 {
 	int ret = 0, retry = 100, retry_time = 50;
-	unsigned long timeout = 0;
-
-	if (c->u_hdr->hard_limit)
-		timeout = msecs_to_jiffies(c->u_hdr->hard_limit);
-	else
-		timeout = msecs_to_jiffies(MDW_CMD_DEFAULT_TIMEOUT);
+	unsigned long timeout = msecs_to_jiffies(MDW_CMD_DEFAULT_TIMEOUT);
 
 rewait:
 	ret = wait_for_completion_interruptible_timeout(
@@ -252,12 +244,7 @@ rewait:
 	} else if (ret < 0) { //error
 		mdw_drv_err("cmd(0x%llx) fail(%d)\n", c->kid, ret);
 	} else { //success
-		if (c->s_msg.msg.ret) {
-			ret = c->s_msg.msg.ret;
-			mdw_drv_err("up return fail(%d)\n", ret);
-		} else {
-			ret = 0;
-		}
+		ret = 0;
 	}
 
 	if (ret) {
@@ -267,6 +254,8 @@ rewait:
 		else
 			list_del(&c->d_item);
 		mutex_unlock(&md->mtx);
+	} else if (c->s_msg.msg.c.status){
+		ret = -ETIME;
 	}
 
 	return ret;
@@ -340,7 +329,7 @@ static void mdw_dev_unlock_msg_func(struct work_struct *wk)
 out:
 	mutex_unlock(&md->mtx);
 }
-#ifdef PORTING_MDW
+
 static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 {
 	struct mdw_ipi_msg *msg = (struct mdw_ipi_msg *)data;
@@ -360,7 +349,7 @@ static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 		complete(&s_msg->cmplt);
 	}
 }
-#endif
+
 static int mdw_dev_set_param(struct mdw_dev *md, uint32_t idx, uint32_t val)
 {
 	struct mdw_ipi_msg msg;
@@ -447,7 +436,6 @@ static int mdw_dev_handshake(struct mdw_dev *md)
 
 	do {
 		type = find_next_bit((unsigned long *)&md->dev_bmp, 64, type);
-		mdw_drv_debug("type = %d\n", type);
 
 		memset(&msg, 0, sizeof(msg));
 		msg.id = MDW_IPI_HANDSHAKE;
@@ -464,6 +452,7 @@ static int mdw_dev_handshake(struct mdw_dev *md)
 		}
 
 		md->dev_num[msg.h.dev.type] = msg.h.dev.num;
+		mdw_drv_debug("type(%d) num(%u)\n", type, msg.h.dev.num);
 		mutex_lock(&md_mgr.mtx);
 		md_mgr.dev_num[msg.h.dev.type] += md->dev_num[msg.h.dev.type];
 		mutex_unlock(&md_mgr.mtx);
@@ -478,19 +467,16 @@ out:
 static void mdw_dev_destroy(struct mdw_dev *md)
 {
 	mdw_flw_debug("%d\n", __LINE__);
-#ifdef PORTING_MDW
 	apu_ctrl_unregister_channel(MDW_RECV_CMD_ID);
 	apu_ctrl_unregister_channel(MDW_SEND_CMD_ID);
-#endif
+
 	vfree(md);
 }
 
 struct mdw_dev *mdw_dev_create(struct platform_device *pdev)
 {
 	struct mdw_dev *md = NULL;
-#ifdef PORTING_MDW
 	int ret = 0;
-#endif
 
 	if (md_mgr.md_num >= sizeof(md_mgr.md_arr)/
 		sizeof(md_mgr.md_arr[0]))
@@ -504,7 +490,6 @@ struct mdw_dev *mdw_dev_create(struct platform_device *pdev)
 	md->dev = &pdev->dev;
 	dev_set_drvdata(&pdev->dev, md);
 
-#ifdef PORTING_MDW
 	/* register ipi for cmd send */
 	ret = apu_ctrl_register_channel(MDW_SEND_CMD_ID, NULL, md,
 		&md->tmp_msg, sizeof(md->tmp_msg));
@@ -520,7 +505,7 @@ struct mdw_dev *mdw_dev_create(struct platform_device *pdev)
 		mdw_drv_err("register recv ipi fail\n");
 		goto fail_register_recv_ipi;
 	}
-#endif
+
 	/* init up dev */
 	mutex_init(&md->mtx);
 	INIT_LIST_HEAD(&md->s_list);
@@ -542,10 +527,9 @@ struct mdw_dev *mdw_dev_create(struct platform_device *pdev)
 	list_add_tail(&md->m_item, &md_mgr.md_list);
 	md_mgr.md_arr[md_mgr.md_num] = md;
 	md_mgr.md_num++;
-#ifdef PORTING_MDW
+
 fail_register_recv_ipi:
 fail_register_send_ipi:
-#endif
 	return md;
 }
 

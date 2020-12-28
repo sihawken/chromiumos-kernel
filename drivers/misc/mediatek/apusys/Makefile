@@ -8,8 +8,7 @@ APUSYS_VERSION_POWER_PLATFORM = mar
 endif
 
 # target object
-#obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys.o
-obj-m += apusys.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys.o
 
 # midware include path
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/midware/2.0/
@@ -62,18 +61,6 @@ obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apu_top/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += sw_logger/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys_rv/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += ipi/
-
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmd.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmn.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dbg.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dev.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_drv.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_fence.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem.o
-#apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_ion.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_dma.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_sysfs.o
-apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_usr.o
-
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += midware/
 endif
 

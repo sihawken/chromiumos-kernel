@@ -23,8 +23,6 @@
 #include "mdw_mem.h"
 #include "mdw_usr.h"
 
-#define MDW_CMD_DEFAULT_TIMEOUT (30*1000) //30s
-
 struct mdw_usr_mgr {
 	struct list_head list;
 	struct mutex mtx;

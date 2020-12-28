@@ -24,6 +24,7 @@
 
 #define APU_MDW_DEV_NAME "apusys"
 
+static struct apusys_core_info *apu_core_info;
 
 static int mdw_handshake(struct apusys_ioctl_hs *hs)
 {
@@ -275,15 +276,11 @@ static int mdw_open(struct inode *inode, struct file *filp)
 	struct mdw_usr *u;
 
 	u = mdw_usr_create();
-	if (!u) {
-		mdw_drv_debug("+Fail");
+	if (!u)
 		return -ENOMEM;
-	}
-
 
 	filp->private_data = u;
 
-	mdw_drv_debug("+");
 	return 0;
 }
 
@@ -319,7 +316,7 @@ static int mdw_probe(struct platform_device *pdev)
 	int ret = 0;
 
 	mdw_drv_info("+\n");
-	mdw_dbg_init();
+	mdw_dbg_init(apu_core_info);
 	mdw_mem_init();
 	mdw_usr_init();
 	mdw_dev_init();
@@ -388,6 +385,8 @@ static struct platform_device mdw_pdev = {
 
 int mdw_init(struct apusys_core_info *info)
 {
+	apu_core_info = info;
+
 	if (platform_driver_register(&mdw_pdrv)) {
 		mdw_drv_err("failed to register apusys midware driver");
 		return -ENODEV;
@@ -404,9 +403,6 @@ int mdw_init(struct apusys_core_info *info)
 
 void mdw_exit(void)
 {
-	mdw_drv_info("%d\n", __LINE__);
 	platform_device_unregister(&mdw_pdev);
-	mdw_drv_info("%d\n", __LINE__);
 	platform_driver_unregister(&mdw_pdrv);
-	mdw_drv_info("%d\n", __LINE__);
 }

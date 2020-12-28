@@ -17,9 +17,12 @@
 #include "mdw_usr.h"
 #include "mdw_dev.h"
 #include "mdw_export.h"
+
 #ifdef CONFIG_MTK_AEE_FEATURE
 #include "aee.h"
 #endif
+#define APUSYS_DBG_DIR "midware"
+
 struct dentry *mdw_dbg_root;
 struct dentry *mdw_dbg_user;
 struct dentry *mdw_dbg_devinfo;
@@ -27,16 +30,16 @@ struct dentry *mdw_dbg_device;
 struct dentry *mdw_dbg_mem;
 struct dentry *mdw_dbg_trace;
 struct dentry *mdw_dbg_test;
-struct dentry *mdw_dbg_log;
+struct dentry *mdw_dbg_klog;
+struct dentry *mdw_dbg_ulog;
 struct dentry *mdw_dbg_boost;
 
 struct dentry *mdw_dbg_debug_root;
 struct dentry *mdw_dbg_debug_log;
 
 u32 g_mdw_klog;
-u32 g_dbg_prop[MDW_DBG_PROP_MAX];
-
-u8 cfg_apusys_trace;
+static u32 g_dbg_prop[MDW_DBG_PROP_MAX];
+static u8 cfg_apusys_trace;
 
 enum {
 	APUSYS_DBG_TEST_SUSPEND,
@@ -88,6 +91,33 @@ static const struct file_operations mdw_dbg_fops_log = {
 	.llseek = seq_lseek,
 	.release = single_release,
 };
+
+//----------------------------------------------
+// up log
+static int mdw_dbg_get_ulog(void *data, u64 *val)
+{
+	struct mdw_dev *md = NULL;
+
+	md = mdw_dev_get_md();
+	if (!md)
+		return -ENODEV;
+
+	*val = md->get_param(md, MDW_PARAM_UPLOG);
+
+	return 0;
+}
+
+static int mdw_dbg_set_ulog(void *data, u64 val)
+{
+	struct mdw_dev *md = NULL;
+
+	md = mdw_dev_get_md();
+	if (!md)
+		return -ENODEV;
+
+	return md->set_param(md, MDW_PARAM_UPLOG, val);
+}
+DEFINE_SIMPLE_ATTRIBUTE(mdw_dbg_fops_ulog, mdw_dbg_get_ulog, mdw_dbg_set_ulog, "%llx\n");
 
 //----------------------------------------------
 // user table dump
@@ -195,8 +225,6 @@ static int mdw_dbg_open_test(struct inode *inode, struct file *file)
 
 static void mdw_dbg_test_func(int test, int *arg, int count)
 {
-	struct mdw_dev *md = NULL;
-
 	switch (test) {
 	case APUSYS_DBG_TEST_SUSPEND:
 		if (count != 1) {
@@ -274,23 +302,6 @@ static void mdw_dbg_test_func(int test, int *arg, int count)
 		}
 		break;
 
-	case APUSYS_DBG_TEST_UPLOG:
-		if (count != 1) {
-			mdw_drv_warn("lock mdw dev need 1 arg\n");
-			break;
-		}
-		mdw_drv_info("set uplog(%d)\n", arg[0]);
-		md = mdw_dev_get_md();
-		if (!md) {
-			mdw_drv_err("get up fail\n");
-			break;
-		}
-
-		if (md->set_param(md, MDW_PARAM_UPLOG, arg[0]))
-			mdw_drv_err("set uplog(%d) fail\n", arg[0]);
-
-		break;
-
 	default:
 		mdw_drv_warn("no test(%d/%d/%d)\n", test, arg[0], count);
 		break;
@@ -340,8 +351,6 @@ static ssize_t mdw_dbg_write_test(struct file *flip,
 		test = APUSYS_DBG_CMD_TIMEOUT_AEE;
 	else if (strcmp(token, "lock_mdw_dev") == 0)
 		test = APUSYS_DBG_TEST_LOCKMDWDEV;
-	else if (strcmp(token, "uplog") == 0)
-		test = APUSYS_DBG_TEST_UPLOG;
 	else {
 		ret = -EINVAL;
 		mdw_drv_err("no test(%s)\n", token);
@@ -376,19 +385,17 @@ static const struct file_operations mdw_dbg_fops_test = {
 };
 
 //----------------------------------------------
-int mdw_dbg_init(void)
+int mdw_dbg_init(struct apusys_core_info *a_info)
 {
 	int ret = 0;
 
-	g_mdw_klog = 0x1f;
-
 	mdw_flw_debug("+\n");
 
-
+	g_mdw_klog = 0;
 	memset(g_dbg_prop, 0, sizeof(g_dbg_prop));
 
 	/* create debug root */
-	mdw_dbg_root = debugfs_create_dir(APUSYS_DBG_DIR, NULL);
+	mdw_dbg_root = debugfs_create_dir(APUSYS_DBG_DIR, a_info->dbg_root);
 
 	/* create device table info */
 	mdw_dbg_devinfo = debugfs_create_file("devinfo", 0444,
@@ -410,8 +417,10 @@ int mdw_dbg_init(void)
 		mdw_dbg_root, NULL, &mdw_dbg_fops_test);
 
 	/* create log level */
-	mdw_dbg_log = debugfs_create_u32("klog", 0644,
+	mdw_dbg_klog = debugfs_create_x32("klog", 0644,
 		mdw_dbg_root, &g_mdw_klog);
+	mdw_dbg_ulog = debugfs_create_file("ulog", 0644,
+			mdw_dbg_root, NULL, &mdw_dbg_fops_ulog);
 
 	/* create trace enable */
 	cfg_apusys_trace = 0;
