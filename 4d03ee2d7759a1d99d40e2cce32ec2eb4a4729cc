@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4615d009_7dbe1622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-12-28T17:16:10Z",
+      "side": 1,
+      "message": "That change already landed on chromeos-5.4 via a merge:\n\ncommit ab22ec551ff5414190c8b647887ba03cfe149880\nAuthor:     Tejas Upadhyay \u003ctejaskumarx.surendrakumar.upadhyay@intel.com\u003e\nAuthorDate: Tue Oct 20 11:06:57 2020 +0530\nCommit:     Sean Paul \u003cseanpaul@chromium.org\u003e\nCommitDate: Thu Dec 10 16:20:29 2020 -0500\n\n    FROMGIT: drm/i915/edp/jsl: Update vswing table for HBR and HBR2\n    \n    JSL has update in vswing table for eDP.\n    \n    BSpec: 21257\n    \n    Changes since V1:\n            - Fixed few checkpatch errors\n    \n    Cc: Souza Jose \u003cjose.souza@intel.com\u003e\n    Signed-off-by: Tejas Upadhyay \u003ctejaskumarx.surendrakumar.upadhyay@intel.com\u003e\n    Reviewed-by: José Roberto de Souza \u003cjose.souza@intel.com\u003e\n    Signed-off-by: José Roberto de Souza \u003cjose.souza@intel.com\u003e\n    Link: https://patchwork.freedesktop.org/patch/msgid/20201020053657.99890-1-tejaskumarx.surendrakumar.upadhyay@intel.com\n    (cherry picked from commit 1ba1014db2586bdfe0a9680a00613e2089586c46\n     git://anongit.freedesktop.org/drm-intel drm-intel-next)\n    \n    BUG\u003db:175077993\n    TEST\u003dTested on eve-kernelnext\n    \n    Signed-off-by: Sean Paul \u003cseanpaul@chromium.org\u003e\n    Change-Id: Ibab28c245b61e33757ea737e213f4ec4753641ec\n\nSo I think we can simply abandon this CL. ",
+      "revId": "4d03ee2d7759a1d99d40e2cce32ec2eb4a4729cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "821b4bfb_20223dd4",
