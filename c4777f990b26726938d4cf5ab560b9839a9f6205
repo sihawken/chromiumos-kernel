@@ -46,6 +46,30 @@
       },
       "revId": "c4777f990b26726938d4cf5ab560b9839a9f6205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9186d820_14f5268d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-12-29T09:56:37Z",
+      "side": 0,
+      "message": "I don\u0027t have the original board in hand but another board still boots with this, probably good enough.\n\n(thanks for pinging, almost forgot this...)",
+      "parentUuid": "8ee292a8_5c05f513",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 2
+      },
+      "revId": "c4777f990b26726938d4cf5ab560b9839a9f6205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
