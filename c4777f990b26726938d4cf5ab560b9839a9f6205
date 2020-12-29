@@ -22,6 +22,30 @@
       },
       "revId": "c4777f990b26726938d4cf5ab560b9839a9f6205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee292a8_5c05f513",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1295869
+      },
+      "writtenOn": "2020-12-29T06:59:00Z",
+      "side": 0,
+      "message": "Hi, Fei\nI think the issue 174109011 is resolved, can we put this changelist into kernel tot?",
+      "parentUuid": "e13455e7_ff4f0d46",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 2
+      },
+      "revId": "c4777f990b26726938d4cf5ab560b9839a9f6205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
