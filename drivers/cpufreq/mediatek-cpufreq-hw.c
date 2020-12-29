@@ -54,9 +54,9 @@ static struct cpufreq_mtk *mtk_freq_domain_map[NR_CPUS];
 
 static int __maybe_unused
 mtk_cpufreq_get_cpu_power(unsigned long *mW,
-			  unsigned long *KHz, int cpu)
+			  unsigned long *KHz, struct device *cpu_dev)
 {
-	struct cpufreq_mtk *c = mtk_freq_domain_map[cpu];
+	struct cpufreq_mtk *c = mtk_freq_domain_map[cpu_dev->id];
 	int i;
 
 	for (i = 0; i < c->nr_opp; i++) {
@@ -165,7 +165,7 @@ static int mtk_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		pr_info("SVS of CPU%d is not enabled\n", policy->cpu);
 	}
 
-	em_register_perf_domain(policy->cpus, c->nr_opp, &em_cb);
+	em_dev_register_perf_domain(cpu_dev, c->nr_opp, &em_cb, policy->cpus, true);
 
 	cpu_latency_qos_remove_request(qos_request);
 	kfree(qos_request);
