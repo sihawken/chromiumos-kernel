@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74456786_32c8cd1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139965
+      },
+      "writtenOn": "2020-12-30T04:31:21Z",
+      "side": 1,
+      "message": "Hi Nicolas, I catch another new problem in the new power domain driver. Please help review before I send public review. Many thanks.",
+      "revId": "426b4d320a0cf3627247c3ed9fcf7f96bfc99aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
