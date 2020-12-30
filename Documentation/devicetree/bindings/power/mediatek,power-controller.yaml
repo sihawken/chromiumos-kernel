@@ -90,6 +90,9 @@ patternProperties:
         $ref: /schemas/types.yaml#definitions/phandle
         description: phandle to the device containing the SMI register range.
 
+      domain-supply:
+       description: domain regulator supply.
+
     patternProperties:
       "^power-domain@[0-9a-f]+$":
         type: object
@@ -138,6 +141,9 @@ patternProperties:
             $ref: /schemas/types.yaml#definitions/phandle
             description: phandle to the device containing the SMI register range.
 
+          domain-supply:
+            description: domain regulator supply.
+
         patternProperties:
           "^power-domain@[0-9a-f]+$":
             type: object
@@ -185,6 +191,9 @@ patternProperties:
               mediatek,smi:
                 $ref: /schemas/types.yaml#definitions/phandle
                 description: phandle to the device containing the SMI register range.
+
+              domain-supply:
+                description: domain regulator supply.
 
             required:
               - reg
