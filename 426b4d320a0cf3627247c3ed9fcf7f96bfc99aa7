@@ -79,6 +79,23 @@
       "message": "Hi Nicolas, I catch another new problem in the new power domain driver. Please help review before I send public review. Many thanks.",
       "revId": "426b4d320a0cf3627247c3ed9fcf7f96bfc99aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722ea655_675fc245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-30T10:00:36Z",
+      "side": 1,
+      "message": "LGTM, just nits in the commit message.",
+      "revId": "426b4d320a0cf3627247c3ed9fcf7f96bfc99aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
