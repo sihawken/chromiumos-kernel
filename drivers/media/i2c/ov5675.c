@@ -50,6 +50,7 @@
 #define	OV5675_ANAL_GAIN_STEP		1
 
 /* Digital gain controls from sensor */
+#define OV5675_REG_DIGITAL_GAIN		0x350a
 #define OV5675_REG_MWB_R_GAIN		0x5019
 #define OV5675_REG_MWB_G_GAIN		0x501b
 #define OV5675_REG_MWB_B_GAIN		0x501d
@@ -222,6 +223,7 @@ static const struct ov5675_reg mode_2592x1944_regs[] = {
 	{0x4833, 0x08},
 	{0x4837, 0x0d},
 	{0x5000, 0x77},
+	{0x5004, 0x02},
 	{0x5b00, 0x01},
 	{0x5b01, 0x10},
 	{0x5b02, 0x01},
@@ -375,6 +377,7 @@ static const struct ov5675_reg mode_1296x972_regs[] = {
 	{0x4833, 0x08},
 	{0x4837, 0x0d},
 	{0x5000, 0x77},
+	{0x5004, 0x02},
 	{0x5b00, 0x01},
 	{0x5b01, 0x10},
 	{0x5b02, 0x01},
@@ -582,19 +585,7 @@ static int ov5675_write_reg_list(struct ov5675 *ov5675,
 
 static int ov5675_update_digital_gain(struct ov5675 *ov5675, u32 d_gain)
 {
-	int ret;
-
-	ret = ov5675_write_reg(ov5675, OV5675_REG_MWB_R_GAIN,
-			       OV5675_REG_VALUE_16BIT, d_gain);
-	if (ret)
-		return ret;
-
-	ret = ov5675_write_reg(ov5675, OV5675_REG_MWB_G_GAIN,
-			       OV5675_REG_VALUE_16BIT, d_gain);
-	if (ret)
-		return ret;
-
-	return ov5675_write_reg(ov5675, OV5675_REG_MWB_B_GAIN,
+	return ov5675_write_reg(ov5675, OV5675_REG_DIGITAL_GAIN,
 				OV5675_REG_VALUE_16BIT, d_gain);
 }
 
