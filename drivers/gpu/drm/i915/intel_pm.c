@@ -6358,6 +6358,12 @@ static void rps_set_power(struct drm_i915_private *dev_priv, int new_power)
 	if (new_power == rps->power.mode)
 		return;
 
+	if (new_power > i915_modparams.power_mode_limit) {
+		DRM_INFO_ONCE("DRM i915 Limiting RPS power req:%d limit:%d\n",
+			      new_power, i915_modparams.power_mode_limit);
+		new_power = i915_modparams.power_mode_limit;
+	}
+
 	/* Note the units here are not exactly 1us, but 1280ns. */
 	switch (new_power) {
 	case LOW_POWER:
