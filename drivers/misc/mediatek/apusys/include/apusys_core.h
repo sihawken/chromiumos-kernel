@@ -5,8 +5,6 @@
 #ifndef __APUSYS_CORE_H__
 #define __APUSYS_CORE_H__
 
-#include "mdw_drv.h"
-
 struct apusys_core_info {
 	struct dentry *dbg_root;
 };
@@ -14,10 +12,10 @@ struct apusys_core_info {
 /* declare init/exit func at other module */
 int apusys_post_init(void);
 void apusys_post_exit(void);
-int apu_power_drv_init(struct apusys_core_info *info);
-void apu_power_drv_exit(void);
 int apu_ctrl_rpmsg_init(struct apusys_core_info *info);
 void apu_ctrl_rpmsg_exit(void);
+int power_wrapper_init(struct apusys_core_info *apu_core_info);
+void power_wrapper_uninit(void);
 int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
 int mem_alloc_init(struct apusys_core_info *info);
@@ -28,7 +26,6 @@ void mem_alloc_exit(void);
  * call init function in order at apusys.ko init stage
  */
 static int (*apusys_init_func[])(struct apusys_core_info *) = {
-	apu_power_drv_init,
 	apu_ctrl_rpmsg_init,
 };
 
@@ -38,7 +35,6 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
  */
 static void (*apusys_exit_func[])(void) = {
 	apu_ctrl_rpmsg_exit,
-	apu_power_drv_exit,
 };
 
 /*
@@ -46,6 +42,7 @@ static void (*apusys_exit_func[])(void) = {
  * call init function in order at apusys.ko init stage
  */
 static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
+	power_wrapper_init,
 	mem_alloc_init,
 	mdw_init,
 };
@@ -58,6 +55,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 static void (*apusys_post_exit_func[])(void) = {
 	mdw_exit,
 	mem_alloc_exit,
+	power_wrapper_uninit,
 };
 
 #endif
