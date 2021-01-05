@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8acee48_d4c77a4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-01-05T03:20:24Z",
+      "side": 1,
+      "message": "Please add\n\n(cherry picked from commit xxxxxxx\ngit://git.kernel.org/....)",
+      "revId": "a50fe48b6c0545c819d76e6034114d2a654370b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
