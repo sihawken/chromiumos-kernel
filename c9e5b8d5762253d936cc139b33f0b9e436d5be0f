@@ -16,6 +16,24 @@
       "message": "Hi Jingle,\n\nPlease use the \"fromupstream\" script to properly format the change, as it will note that this is a patch present in upstream already and will record the corresponding git hash.\n\nThanks,\nDmitry",
       "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48228aad_4dbf5ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442119
+      },
+      "writtenOn": "2021-01-05T05:40:30Z",
+      "side": 1,
+      "message": "hi Dmitry:\n\nThere is a conflict in this patch \n(in elan_i2c_i2c.c: *clickpad \u003d val[0] \u0026 0x10), \nso I modified it, this will become a re-upload.",
+      "parentUuid": "b54e0e1c_deb4e1de",
+      "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
