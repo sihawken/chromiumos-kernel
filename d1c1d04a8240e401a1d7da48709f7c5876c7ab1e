@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcfa1f7_e24d2414",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-01-05T03:00:25Z",
+      "side": 1,
+      "message": "Hsin-Hsiung,\n\nvufs is kept on for fixing leakage issue. Please update the commit message.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "d1c1d04a8240e401a1d7da48709f7c5876c7ab1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
