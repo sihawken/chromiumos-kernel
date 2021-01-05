@@ -15,7 +15,7 @@
 
 #include "mdw_cmn.h"
 #include "mdw_mem_cmn.h"
-#include "vpubuf-core.h"
+#include "dma_buf_driver.h"
 
 #define APUSYS_DMA_PAGE_SIZE PAGE_SIZE
 
@@ -57,15 +57,15 @@ static int mdw_mem_dma_map_kva(struct apusys_kmem *mem)
 {
 
 	int ret = 0;
-	struct vbuf_alloc alloc_buf = {0};
+	struct dbuf_alloc alloc_buf = {0};
 	unsigned char* data;
 
 	mdw_mem_debug("+\n");
 
-	alloc_buf.type = VBUF_TYPE_IMPORT;
+	alloc_buf.type = DBUF_TYPE_IMPORT;
 	alloc_buf.req_size = mem->size;
 	alloc_buf.imp_fd = mem->fd;
-	vbuf_std_alloc(&alloc_buf);
+	dbuf_alloc(&alloc_buf);
 
 	mem->iova = alloc_buf.iova_addr;
 	mem->iova_size = alloc_buf.iova_size;
@@ -130,15 +130,15 @@ err:
 static int mdw_mem_dma_map_iova(struct apusys_kmem *mem)
 {
 	int ret = 0;
-	struct vbuf_alloc alloc_buf = {0};
+	struct dbuf_alloc alloc_buf = {0};
 	unsigned char* data;
 
 	mdw_mem_debug("+\n");
 
-	alloc_buf.type = VBUF_TYPE_IMPORT;
+	alloc_buf.type = DBUF_TYPE_IMPORT;
 	alloc_buf.req_size = mem->size;
 	alloc_buf.imp_fd = mem->fd;
-	vbuf_std_alloc(&alloc_buf);
+	dbuf_alloc(&alloc_buf);
 
 	mem->iova = alloc_buf.iova_addr;
 	mem->iova_size = alloc_buf.iova_size;
@@ -158,11 +158,11 @@ static int mdw_mem_dma_map_iova(struct apusys_kmem *mem)
 static int mdw_mem_dma_unmap_iova(struct apusys_kmem *mem)
 {
 	int ret = 0;
-	struct vbuf_free free_buf = {0};
+	struct dbuf_free free_buf = {0};
 
 	free_buf.handle = mem->khandle;
 
-	vbuf_std_free(&free_buf);
+	dbuf_free(&free_buf);
 
 	mdw_mem_debug("+\n");
 
@@ -176,13 +176,13 @@ static int mdw_mem_dma_unmap_iova(struct apusys_kmem *mem)
 static int mdw_mem_dma_unmap_kva(struct apusys_kmem *mem)
 {
 	int ret = 0;
-	struct vbuf_free free_buf = {0};
+	struct dbuf_free free_buf = {0};
 
 
 
 	free_buf.handle = mem->khandle;
 
-	vbuf_std_free(&free_buf);
+	dbuf_free(&free_buf);
 
 	mdw_mem_debug("+\n");
 
@@ -195,7 +195,7 @@ static int mdw_mem_dma_unmap_kva(struct apusys_kmem *mem)
 
 static int mdw_mem_dma_alloc(struct apusys_kmem *mem)
 {
-	struct vbuf_alloc alloc_buf = {0};
+	struct dbuf_alloc alloc_buf = {0};
 	int ret = 0;
 
 	/* check argument */
@@ -205,10 +205,10 @@ static int mdw_mem_dma_alloc(struct apusys_kmem *mem)
 	}
 
 	mdw_mem_debug("+alloc\n");
-	alloc_buf.type = VBUF_TYPE_ALLOC;
+	alloc_buf.type = DBUF_TYPE_ALLOC;
 	alloc_buf.req_size = mem->size;
 	alloc_buf.exp_flag = 1;
-	vbuf_std_alloc(&alloc_buf);
+	dbuf_alloc(&alloc_buf);
 
 
 
@@ -233,11 +233,11 @@ static int mdw_mem_dma_alloc(struct apusys_kmem *mem)
 
 static int mdw_mem_dma_free(struct apusys_kmem *mem)
 {
-	struct vbuf_free free_buf = {0};
+	struct dbuf_free free_buf = {0};
 
 	free_buf.handle = mem->khandle;
 
-	vbuf_std_free(&free_buf);
+	dbuf_free(&free_buf);
 
 	mdw_mem_debug("+free\n");
 
@@ -261,7 +261,7 @@ static int mdw_mem_dma_init(void)
 {
 	mdw_mem_debug("+\n");
 
-	md.dev = vbuf_std_get_dev();
+	md.dev = dbuf_get_dev();
 	if (!md.dev) {
 		mdw_drv_err("get dma device null\n");
 		return -ENODEV;
