@@ -16,6 +16,24 @@
       "message": "@Maharaja,\n\nCould not access the ani_level on Gale(3.18), getting below errors:\n\nlocalhost ~ # cat /sys/kernel/debug/ieee80211/phy1/ath10k/ani_level\ncat: /sys/kernel/debug/ieee80211/phy1/ath10k/ani_level: Connection timed out\n\n\nvar/log/messages log\nlocalhost ~ # 2021-01-04T07:10:52.424797Z WARNING kernel: [ 1013.958788] ath10k_ahb a800000.wifi: failed to request ani level: -110\n\nCould you please fix this?\n\n",
       "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adf1679_cb494a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-01-05T04:38:04Z",
+      "side": 1,
+      "message": "sure.. Dheeraj, I am checking this.",
+      "parentUuid": "59c879f1_0ba94bd4",
+      "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
