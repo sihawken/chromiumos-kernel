@@ -16,6 +16,24 @@
       "message": "Please add\n\n(cherry picked from commit xxxxxxx\ngit://git.kernel.org/....)",
       "revId": "419414dbd85c26791687874dd81274aadca40859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0dd14d5_cebf6be2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-01-05T07:41:36Z",
+      "side": 1,
+      "message": "Thanks for your friendly reminder.\nThis commit already landed in Linus\u0027 tree.\n(https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/bluetooth?id\u003d6f9ff24645f55ffae12ef717b4f221c3e7dfe115)\nDo I still need to add maintainer trees info?",
+      "parentUuid": "828ffca3_5fb07bef",
+      "revId": "419414dbd85c26791687874dd81274aadca40859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
