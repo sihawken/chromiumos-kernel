@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616b6f01_0a5908a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-05T05:08:37Z",
+      "side": 1,
+      "message": "Hi Andrew, can we upstream cpufreq dts and CL:2610526 separately from cci?\n\nThese 2 patches are tested with webgl aquarium and observe the cpufreq sysfs value /sys/devices/system/cpu/cpufreq/policy{0,4}/scaling_cur_freq\n\nthanks",
+      "revId": "d5a6ceb65e82a1760a833344530e8fc14c37d786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
