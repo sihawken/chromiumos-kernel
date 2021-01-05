@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54e0e1c_deb4e1de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-01-05T03:41:54Z",
+      "side": 1,
+      "message": "Hi Jingle,\n\nPlease use the \"fromupstream\" script to properly format the change, as it will note that this is a patch present in upstream already and will record the corresponding git hash.\n\nThanks,\nDmitry",
+      "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
