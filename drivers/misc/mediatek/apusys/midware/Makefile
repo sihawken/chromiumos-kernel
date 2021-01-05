@@ -18,7 +18,6 @@ UTIL_DIR = ../util
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/ipi/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/midware/$(APUSYS_VERSION_MIDWARE)/
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/mem_alloc/
 
 obj-y := apu_mdw.o
 apu_mdw-y += $(APUSYS_VERSION_MIDWARE)/mdw_cmd.o

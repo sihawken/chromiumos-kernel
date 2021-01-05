@@ -16,8 +16,8 @@ int power_wrapper_init(struct apusys_core_info *apu_core_info);
 void power_wrapper_uninit(void);
 int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
-int mem_alloc_init(struct apusys_core_info *info);
-void mem_alloc_exit(void);
+int dma_buf_init(struct apusys_core_info *info);
+void dma_buf_exit(void);
 
 /*
  * init function at other modulses
@@ -25,7 +25,7 @@ void mem_alloc_exit(void);
  */
 static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 	power_wrapper_init,
-	mem_alloc_init,
+	dma_buf_init,
 	mdw_init,
 };
 
@@ -36,7 +36,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 
 static void (*apusys_post_exit_func[])(void) = {
 	mdw_exit,
-	mem_alloc_exit,
+	dma_buf_exit,
 	power_wrapper_uninit,
 };
 
