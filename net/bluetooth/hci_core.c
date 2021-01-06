@@ -3258,6 +3258,15 @@ int hci_get_adv_monitor_offload_ext(struct hci_dev *hdev)
 	return HCI_ADV_MONITOR_EXT_NONE;
 }
 
+void hci_set_advertisement_filter_enable(struct hci_dev *hdev, bool enable)
+{
+	switch (hci_get_adv_monitor_offload_ext(hdev)) {
+	case HCI_ADV_MONITOR_EXT_MSFT:
+		msft_set_filter_enable(hdev, enable);
+		break;
+	}
+}
+
 struct bdaddr_list *hci_bdaddr_list_lookup(struct list_head *bdaddr_list,
 					 bdaddr_t *bdaddr, u8 type)
 {

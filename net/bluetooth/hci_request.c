@@ -1259,6 +1259,7 @@ void hci_req_prepare_suspend(struct hci_dev *hdev, enum suspended_state next)
 		/* Disable LE passive scan if enabled */
 		if (hci_dev_test_flag(hdev, HCI_LE_SCAN)) {
 			cancel_interleave_scan(hdev);
+			hci_set_advertisement_filter_enable(hdev, false);
 			hci_req_add_le_scan_disable(&req);
 		}
 
@@ -1301,6 +1302,8 @@ void hci_req_prepare_suspend(struct hci_dev *hdev, enum suspended_state next)
 		hci_req_clear_event_filter(&req);
 		/* Reset passive/background scanning to normal */
 		hci_req_config_le_suspend_scan(&req);
+		/* Enable all of the advertisement filters */
+		hci_set_advertisement_filter_enable(hdev, true);
 
 		/* Unpause directed advertising */
 		hdev->advertising_paused = false;
