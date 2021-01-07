@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9087d2ee_19ce8437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-07T13:49:15Z",
+      "side": 1,
+      "message": "Able to see the logs during the fail_avg crosses 95% and we are not able to run into other case.\n\n\n",
+      "revId": "5294cf00dad23ddb1c9e4fcbbce5fc52272d81d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
