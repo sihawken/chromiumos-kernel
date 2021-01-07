@@ -34,6 +34,23 @@
       "parentUuid": "59c879f1_0ba94bd4",
       "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5517c0_d639bac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-01-07T20:47:26Z",
+      "side": 1,
+      "message": "QC, PTAL.",
+      "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
