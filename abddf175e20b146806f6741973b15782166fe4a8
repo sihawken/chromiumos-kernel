@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86bdde82_9aed032c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-01-07T16:19:37Z",
+      "side": 1,
+      "message": "Please review IPA patch series cherry-picked from kernel v5.4",
+      "revId": "abddf175e20b146806f6741973b15782166fe4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
