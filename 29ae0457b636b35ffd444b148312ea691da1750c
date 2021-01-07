@@ -51,6 +51,23 @@
       "message": "I have done basic sanity tests as below,\n\n1. Connected 3 stations\n2. Ran iperf UDP up/down link.\n3. Streamed 4k video from youtube\n4. Downloaded huge file and ensured that the changes are reflected in devices by adding debug logs in the code flow.\n5. Verified that there is no kernel crash or panic, video stream did not get interrupted and the stations connection persists throughout the test.",
       "revId": "29ae0457b636b35ffd444b148312ea691da1750c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a89e9a_9b4b59db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-01-07T17:24:35Z",
+      "side": 1,
+      "message": "QC, please respond to Kannans comments .",
+      "revId": "29ae0457b636b35ffd444b148312ea691da1750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
