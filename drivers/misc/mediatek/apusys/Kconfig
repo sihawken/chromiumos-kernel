@@ -7,3 +7,11 @@ config MTK_APUSYS_SUPPORT
 	  QoS, and normal/deadline command queue in central layer.
 	  Support multiple, multicore APU command scheduling and
 	  execution in low level driver.
+
+config MTK_APUSYS_MDLA_SUPPORT
+	bool "MDLA driver"
+	help
+	  Support deep neural network calculation using
+	  hardware accelerator. Customers and third party
+	  could use MDLA to develop feature and algorithm
+	  by themselves.
