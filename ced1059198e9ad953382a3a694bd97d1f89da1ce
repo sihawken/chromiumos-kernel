@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6084367a_1a5f2075",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-08T17:44:09Z",
+      "side": 1,
+      "message": "Can you explain why these can\u0027t be set via coreboot? We try not to carry CHROMIUM patches in the kernel tree as they become a maintenance burden. If we really need kernel changes, we should upstream them to mainline Linux and then take them from there. \n\nI may be able to help with the upstreaming part, but I need to understand what\u0027s going on here and where these values came from. How did you arrive at these values? Are they calibration values derived from some test? Are they specific to a particular chassis or MLB, or would they work on any device that uses this sensor?",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "ced1059198e9ad953382a3a694bd97d1f89da1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
