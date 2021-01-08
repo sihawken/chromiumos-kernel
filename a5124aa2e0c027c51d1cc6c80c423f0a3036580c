@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c02ea3_e579e7a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-08T10:51:08Z",
+      "side": 1,
+      "message": "Technically, it\u0027s different code that was removed, do you want to backport that change too? (just to make sure it does not affect other pieces?)",
+      "revId": "a5124aa2e0c027c51d1cc6c80c423f0a3036580c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
