@@ -22,6 +22,30 @@
       },
       "revId": "ced1059198e9ad953382a3a694bd97d1f89da1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2833afc5_5ee833ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-08T17:51:51Z",
+      "side": 1,
+      "message": "Ugh, I see, part of the problem is we completely dropped the ball on upstreaming this, so the whole thing is basically a CHROMIUM driver.\n\nStephen and Daniel did a lot of work to upstream the sx9310 driver and create proper a proper userspace interface. I wonder if that driver could be leveraged to support sx932x as well...",
+      "parentUuid": "6084367a_1a5f2075",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "ced1059198e9ad953382a3a694bd97d1f89da1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
