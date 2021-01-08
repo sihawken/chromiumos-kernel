@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4cca2b_bba35d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-08T11:26:51Z",
+      "side": 1,
+      "message": "We are able see the debugfs connect_pkt_trace and the tx, rx eapol logs in the debugfs",
+      "revId": "0222e62492aabe479db4546800e096ab222665e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
