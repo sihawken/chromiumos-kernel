@@ -18,6 +18,8 @@ int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
 int dma_buf_init(struct apusys_core_info *info);
 void dma_buf_exit(void);
+int mdla_init(struct apusys_core_info *info);
+void mdla_exit(void);
 
 /*
  * init function at other modulses
@@ -27,6 +29,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 	power_wrapper_init,
 	dma_buf_init,
 	mdw_init,
+	mdla_init,
 };
 
 /*
@@ -34,6 +37,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
  * call exit function in order at apusys.ko exit stage
  */
 static void (*apusys_post_exit_func[])(void) = {
+	mdla_exit,
 	mdw_exit,
 	dma_buf_exit,
 	power_wrapper_uninit,
