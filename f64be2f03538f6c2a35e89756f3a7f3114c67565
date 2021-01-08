@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2636bd_3a369d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2021-01-08T04:37:06Z",
+      "side": 1,
+      "message": "It\u0027s been a month since I sent this to upstream. I don\u0027t think the maintainer is going to accept the patches so can we just land them locally?",
+      "revId": "f64be2f03538f6c2a35e89756f3a7f3114c67565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
