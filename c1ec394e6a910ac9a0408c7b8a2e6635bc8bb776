@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0349464c_59b5558a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-08T22:11:35Z",
+      "side": 1,
+      "message": "Happy new year, Edward! Yep, you\u0027re right. Thanks.",
+      "parentUuid": "9a499365_c944a74d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 56
+      },
+      "revId": "c1ec394e6a910ac9a0408c7b8a2e6635bc8bb776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "af053212_44f202cc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
