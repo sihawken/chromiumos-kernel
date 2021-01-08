@@ -68,6 +68,24 @@
       "message": "QC, please respond to Kannans comments .",
       "revId": "29ae0457b636b35ffd444b148312ea691da1750c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adc085a_37f0e5d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-01-08T07:30:49Z",
+      "side": 1,
+      "message": "Already replied to the Kannas comment.",
+      "parentUuid": "31a89e9a_9b4b59db",
+      "revId": "29ae0457b636b35ffd444b148312ea691da1750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
