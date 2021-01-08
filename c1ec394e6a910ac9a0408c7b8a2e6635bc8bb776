@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a499365_c944a74d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-01-08T20:31:23Z",
+      "side": 1,
+      "message": "Hmmm, looks like it was part of the original commit message? I think if I resolved a merge, fromupstream.py would have applied a BACKPORT label.\n\ngit log upstream/master\n\u003csnip\u003e\n    Signed-off-by: Zhang Rui \u003crui.zhang@intel.com\u003e\n    Link: https://lore.kernel.org/r/20200414020953.255364-3-matthewgarrett@google.com\n\ncommit 006f006f1e5c48e5ddd6515eab2c9a7b27ce1144\nAuthor: Matthew Garrett \u003cmjg59@google.com\u003e\nDate:   Mon Apr 13 19:09:52 2020 -0700\n\n    thermal/int340x_thermal: Export OEM vendor variables\n\n    The platform vendor may expose an array of OEM-specific values to be used\n    in determining DPTF policy. These are obtained via the ODVP method, and\n    then simply exposed in sysfs. In addition, they are updated when a\n    notification is received or when the DPTF policy is changed by userland.\n\n    Conflicts:\n            drivers/thermal/intel/int340x_thermal/int3400_thermal.c\n\n    Signed-off-by: Matthew Garrett \u003cmjg59@google.com\u003e\n    Tested-by: Pandruvada, Srinivas \u003csrinivas.pandruvada@linux.intel.com\u003e\n    Signed-off-by: Zhang Rui \u003crui.zhang@intel.com\u003e\n    Link: https://lore.kernel.org/r/20200414020953.255364-2-matthewgarrett@google.com\n\ncommit 0ba13c763aacb27ab32bde5d559bf40e88465921\nAuthor: Matthew Garrett \u003cmjg59@google.com\u003e\nDate:   Mon Apr 13 19:09:51 2020 -0700\n\n    thermal/int340x_thermal: Export GDDV\n\u003csnip\u003e",
+      "parentUuid": "0bb3231b_36ec6027",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 56
+      },
+      "revId": "c1ec394e6a910ac9a0408c7b8a2e6635bc8bb776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "af053212_44f202cc",
@@ -37,6 +61,23 @@
       "writtenOn": "2021-01-08T17:17:13Z",
       "side": 1,
       "message": "Relaying a few notes. Patch two from https://patchwork.kernel.org/project/linux-pm/patch/20200414020953.255364-2-matthewgarrett@google.com/ . All three are submitted.",
+      "revId": "c1ec394e6a910ac9a0408c7b8a2e6635bc8bb776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440f2fd5_138ef118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-01-08T20:31:23Z",
+      "side": 1,
+      "message": "Happy new year Evan. Thanks for reviewing.",
       "revId": "c1ec394e6a910ac9a0408c7b8a2e6635bc8bb776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
