@@ -54,6 +54,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be77fb43_aca69ed8",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-09T22:52:40Z",
+      "side": 1,
+      "message": "I think there is an argument for this to go into usb_pd_identity (PD revision can be considered part of identity, right?).\n\nDoing so may simplify the inclusion (only have to update one and attr instead of two).",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "7d74aa85e812dd25c43e55a8c82936180f380ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f40956_2ebcf7d4",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-09T22:52:40Z",
+      "side": 1,
+      "message": "nit: I think this can be replaced by \u0027pd\u0027 since it\u0027s used elsewhere in the code fairly consistently.",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 33
+      },
+      "revId": "7d74aa85e812dd25c43e55a8c82936180f380ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b10b8d4b_f0d16855",
         "filename": "include/linux/usb/typec.h",
         "patchSetId": 2
