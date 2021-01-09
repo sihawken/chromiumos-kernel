@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349bdd9e_bc7d1f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-09T17:10:45Z",
+      "side": 1,
+      "message": "keiichiw@ for conflict resolution in fs/fuse/file.c:\n  Interference between\n    ddd5824417278 BACKPORT: virtiofs: implement dax read/write operations\n  and\n    732251cabeb3b fuse: fix bad inode\n  [align with upstream code]\n",
+      "revId": "1fbd3a7ca4f1693fff3db31d6924adad3c39f529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
