@@ -199,6 +199,7 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f,
 	const struct hantro_fmt *formats, *fmt, *vpu_fmt;
 	unsigned int num_fmts;
 	bool coded;
+	int i;
 
 	coded = capture == hantro_is_encoder_ctx(ctx);
 
@@ -248,6 +249,10 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f,
 		pix_mp->plane_fmt[0].sizeimage = fmt->header_size +
 			pix_mp->width * pix_mp->height * fmt->max_depth;
 	}
+
+	for (i = 0; i < pix_mp->num_planes; i++)
+		memset(pix_mp->plane_fmt[i].reserved, 0,
+		       sizeof(pix_mp->plane_fmt[i].reserved));
 
 	return 0;
 }
