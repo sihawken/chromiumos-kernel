@@ -120,6 +120,24 @@
       "message": "Can you remove this extra line?",
       "revId": "29ae0457b636b35ffd444b148312ea691da1750c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c56f7b7_bc6b2d33",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-01-11T17:33:05Z",
+      "side": 1,
+      "message": "Done. Addressed this comment.",
+      "parentUuid": "9c7685b5_e2133063",
+      "revId": "29ae0457b636b35ffd444b148312ea691da1750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
