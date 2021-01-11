@@ -2233,6 +2233,10 @@
 			#clock-cells = <1>;
 		};
 
+		mtk_mdla {
+			compatible = "mediatek,rv";
+		};
+
 		apu_top: apu_top@0x190f0000 {
 			compatible = "mediatek,apu_top";
 			reg = <0 0x190f0000 0 0x1000>;
