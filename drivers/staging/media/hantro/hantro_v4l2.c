@@ -603,15 +603,16 @@ hantro_queue_setup(struct vb2_queue *vq, unsigned int *num_buffers,
 	if (*num_planes) {
 		if (*num_planes != pixfmt->num_planes)
 			return -EINVAL;
+
+		for (i = 0; i < pixfmt->num_planes; ++i)
+			if (sizes[i] < pixfmt->plane_fmt[i].sizeimage)
+				return -EINVAL;
 		/*
 		 * The application is not aware of the extra size needed
 		 * for some codecs, so amend it without failing.
 		 */
 		if (sizes[0] < (pixfmt->plane_fmt[0].sizeimage + extra_size0))
 			sizes[0] = pixfmt->plane_fmt[0].sizeimage + extra_size0;
-		for (i = 1; i < pixfmt->num_planes; ++i)
-			if (sizes[i] < pixfmt->plane_fmt[i].sizeimage)
-				return -EINVAL;
 		return 0;
 	}
 
