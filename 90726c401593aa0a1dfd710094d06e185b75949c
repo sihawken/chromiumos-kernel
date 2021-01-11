@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adb5fab_deed7cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-11T21:13:38Z",
+      "side": 1,
+      "message": "FYI: If a bug is Merge-Approved and you got the proper reviews in ToT you can usually self-approve in the branch.  However, I also don\u0027t mind giving a review if you\u0027d prefer a double-check.  :-)",
+      "revId": "90726c401593aa0a1dfd710094d06e185b75949c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
