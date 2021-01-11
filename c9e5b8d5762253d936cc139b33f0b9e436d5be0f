@@ -34,6 +34,24 @@
       "parentUuid": "b54e0e1c_deb4e1de",
       "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad14d49_2ddf6a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442119
+      },
+      "writtenOn": "2021-01-11T02:00:52Z",
+      "side": 1,
+      "message": "Hi Dmitry:\nWhat do I need to modify for this patch?\nTHANKS\nJINGLE",
+      "parentUuid": "48228aad_4dbf5ecf",
+      "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
