@@ -2263,6 +2263,10 @@
 			#clock-cells = <1>;
 		};
 
+		mtk_mdla {
+			compatible = "mediatek,rv";
+		};
+
 		apuspm: apusys-power-controller@0x190f0000 {
 			reg = <0 0x190f0000 0 0x1000>;
 			compatible = "mediatek,apusys-power-controller";
