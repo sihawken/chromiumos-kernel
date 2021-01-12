@@ -46,6 +46,30 @@
       },
       "revId": "ced1059198e9ad953382a3a694bd97d1f89da1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae02dde3_2512f764",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1462913
+      },
+      "writtenOn": "2021-01-12T11:42:53Z",
+      "side": 1,
+      "message": "Those added address of registers which declare in coreboot devicetree was reviewed and approved by Semtech counterpart. The sx9324 sensor won`t work properly on boten if sx932x don`t addressing related register.",
+      "parentUuid": "2833afc5_5ee833ac",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "ced1059198e9ad953382a3a694bd97d1f89da1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
