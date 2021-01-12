@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf50fe65_cdc8ed63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-12T10:06:40Z",
+      "side": 1,
+      "message": "Not needed, but I understand the benefit of keeping things in sync.\n\nCan you push this series to chromeos-5.10 too? You can use the same Change-Ids, so Gerrit will know to associate them together.\n\nThanks!",
+      "revId": "85a1575602369e590cd3bbc383f1462dd358ca8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
