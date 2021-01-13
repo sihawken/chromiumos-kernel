@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9125220_a9e9670a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2021-01-13T04:44:35Z",
+      "side": 1,
+      "message": "lgtm, will give Rajat \u0026 Aashay time to review as well.",
+      "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ea67ee_785c3dac",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2021-01-13T04:44:35Z",
+      "side": 1,
+      "message": "optional nit, wouldn\u0027t we also want a xhci_warn() here like below for ctrl_ctx?",
+      "range": {
+        "startLine": 1279,
+        "startChar": 0,
+        "endLine": 1279,
+        "endChar": 9
+      },
+      "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
