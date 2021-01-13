@@ -16,6 +16,23 @@
       "message": "Hi Donglong,May need your help to review",
       "revId": "51f1098a56f981d9ad69840d2da48095a82b12ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165f2496_6ed36804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-01-13T03:32:35Z",
+      "side": 1,
+      "message": "Please refer to https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md\nPlease upsream this to kernel.org first, then cherry-pick it to Chromium OS kernel.",
+      "revId": "51f1098a56f981d9ad69840d2da48095a82b12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
