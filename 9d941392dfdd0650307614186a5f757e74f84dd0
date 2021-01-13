@@ -16,6 +16,24 @@
       "message": "Hi @Paul @Todd @Opal, we are porting these kernel patches to 5.4 kernel to add the Dynamic EPP support on existing TGL platforms. Will you be able to give the +2 to enable the merge or do we need to include some other folks? Also there are about 5 to 6 patches in the patch set, what is the best known method to upload these patches? We tried to upload them all but ran into issues, so currently we are cherry picking these patches one-by-one and upload each one for review. Is this the right approach? Many thanks in advance.  ",
       "revId": "9d941392dfdd0650307614186a5f757e74f84dd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6366612c_143af001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2021-01-13T12:45:14Z",
+      "side": 1,
+      "message": "I can +2 for the merge.\n\nFor uploading multiple patches normally you would create branch, cherry pick all the patches on top of each other and the upload it once so that it would create a chain on gerrit.\n\nrepo start ${BRANCH_NAME} .\ngit cherry-pick -exs ${PATCH HASH}\n(edit commit message to add BUG\u003d and TEST\u003d)\n(repeat git cherry-pick and git commit --amend\nrepo upload . --cbr",
+      "parentUuid": "7d9507ff_a656de5c",
+      "revId": "9d941392dfdd0650307614186a5f757e74f84dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
