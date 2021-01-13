@@ -39,6 +39,29 @@
       },
       "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9d98e1_2f314f1e",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2021-01-13T23:20:44Z",
+      "side": 1,
+      "message": "IIUC there\u0027s quire a bit of cmd_trb-\u003e double fetching here that was addressed in Lalitha\u0027s github patchset but not in this one. Can you please clarify is there\u0027s a gap here or if I\u0027m missing something? Is cmd_trb protected from device DMA in this patchset?",
+      "range": {
+        "startLine": 1441,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 25
+      },
+      "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
