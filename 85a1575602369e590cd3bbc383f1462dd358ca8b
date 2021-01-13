@@ -16,6 +16,23 @@
       "message": "Not needed, but I understand the benefit of keeping things in sync.\n\nCan you push this series to chromeos-5.10 too? You can use the same Change-Ids, so Gerrit will know to associate them together.\n\nThanks!",
       "revId": "85a1575602369e590cd3bbc383f1462dd358ca8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a80bb8_adc1c0fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-01-13T18:44:26Z",
+      "side": 1,
+      "message": "I ran basic USB4 usage with DP and other peripherals to ensure no regressions. Kranthi tested NVM updates, so I am supplying V+1 for both of us.",
+      "revId": "85a1575602369e590cd3bbc383f1462dd358ca8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
