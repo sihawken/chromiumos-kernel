@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b21d7f_aec38ab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-01-13T12:04:53Z",
+      "side": 1,
+      "message": "Resolved the merge conflict and rebased on latest top of tree.",
+      "revId": "054eea28f5c4ad44e83bae04b73a96572ba2341d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
