@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ae6222_6ec5a8b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-13T07:03:27Z",
+      "side": 1,
+      "message": "We are able to see rts_retry_pkts \u0026 rts_retry_bytes on tx_stats debugfs for wlan 2.4GHz, 5GHz and for Mesh 5GHz. No crash observed over connect/disconnect test",
+      "revId": "afc00b9349ae95428e8280cd721af6971b765c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
