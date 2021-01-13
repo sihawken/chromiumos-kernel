@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f181f44_17a832ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2021-01-13T04:43:34Z",
+      "side": 1,
+      "message": "lgtm, will give Rajat \u0026 Aashay time to review as well.",
+      "revId": "6c32efdae465f3232592fb3da7d172b10b99a6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
