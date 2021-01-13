@@ -1095,6 +1095,12 @@
 			output-low;
 		};
 	};
+
+	scp_pins: scp {
+		pins_scp_vreq {
+			pinmux = <PINMUX_GPIO195__FUNC_SCP_VREQ_VAO>;
+		};
+	};
 };
 
 &pwm0 {
@@ -1456,6 +1462,8 @@
 &scp {
 	memory-region = <&scp_mem_reserved>;
 	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&scp_pins>;
 
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
