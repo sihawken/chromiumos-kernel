@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639a6ff4_78f00294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-01-13T14:52:05Z",
+      "side": 1,
+      "message": "Seems this cherry-pick was missed in the new ACK-based kernel.",
+      "revId": "90c4eb73704859c2937d1c5f71732364687667fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
