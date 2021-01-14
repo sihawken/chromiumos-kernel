@@ -62,6 +62,30 @@
       },
       "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4c3169_e8b4f9fb",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1362282
+      },
+      "writtenOn": "2021-01-14T00:24:32Z",
+      "side": 1,
+      "message": "This what I mentioned in the partner 2 Double fetch are not addressed by these set of patches. We are checking with Mathias is he plans to address them.",
+      "parentUuid": "1f9d98e1_2f314f1e",
+      "range": {
+        "startLine": 1441,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 25
+      },
+      "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
