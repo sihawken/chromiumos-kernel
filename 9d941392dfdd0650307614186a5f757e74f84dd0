@@ -34,6 +34,24 @@
       "parentUuid": "7d9507ff_a656de5c",
       "revId": "9d941392dfdd0650307614186a5f757e74f84dd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c011ed_8a412bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187189
+      },
+      "writtenOn": "2021-01-14T17:26:24Z",
+      "side": 1,
+      "message": "Hi Opal, please give a +2 so that we can get this CL merged, and we will create additional CLs for all remaining patches using the instructions that you have given. Thanks.",
+      "parentUuid": "6366612c_143af001",
+      "revId": "9d941392dfdd0650307614186a5f757e74f84dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
