@@ -45,6 +45,30 @@
       },
       "revId": "b94f8ff8689adf5d7561970635bce46ea8c4045b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea039ef7_74181e0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1186719
+      },
+      "writtenOn": "2021-01-14T22:15:08Z",
+      "side": 1,
+      "message": "chromeos/scripts/kernelconfig olddefconfig inside chroot didn\u0027t generate any change.",
+      "parentUuid": "843edbf1_0469cdd1",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "b94f8ff8689adf5d7561970635bce46ea8c4045b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
