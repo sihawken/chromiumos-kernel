@@ -1794,6 +1794,32 @@ static struct hid_input *hidinput_match(struct hid_report *report)
 	return NULL;
 }
 
+<<<<<<< HEAD   (8c7956 UPSTREAM: Bluetooth: Fix for Bluetooth SIG test L2CAP/COS/CF)
+=======
+static struct hid_input *hidinput_match_application(struct hid_report *report)
+{
+	struct hid_device *hid = report->device;
+	struct hid_input *hidinput;
+
+	list_for_each_entry(hidinput, &hid->inputs, list) {
+		if (hidinput->application == report->application)
+			return hidinput;
+
+		/*
+		 * Keep SystemControl and ConsumerControl applications together
+		 * with the main keyboard, if present.
+		 */
+		if ((report->application == HID_GD_SYSTEM_CONTROL ||
+		     report->application == HID_CP_CONSUMER_CONTROL) &&
+		    hidinput->application == HID_GD_KEYBOARD) {
+			return hidinput;
+		}
+	}
+
+	return NULL;
+}
+
+>>>>>>> CHANGE (539a6c FROMLIST: HID: hid-input: avoid splitting keyboard, system a)
 static inline void hidinput_configure_usages(struct hid_input *hidinput,
 					     struct hid_report *report)
 {
