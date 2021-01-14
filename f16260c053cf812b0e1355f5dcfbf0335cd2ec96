@@ -86,6 +86,30 @@
       },
       "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4333800b_a73c3d89",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2021-01-14T00:33:29Z",
+      "side": 1,
+      "message": "Got it thanks. You did mention that at https://issuetracker.google.com/175898746#comment2",
+      "parentUuid": "df4c3169_e8b4f9fb",
+      "range": {
+        "startLine": 1441,
+        "startChar": 0,
+        "endLine": 1441,
+        "endChar": 25
+      },
+      "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
