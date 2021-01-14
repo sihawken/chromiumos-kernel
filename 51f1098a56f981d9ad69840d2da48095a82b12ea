@@ -51,6 +51,24 @@
       "parentUuid": "165f2496_6ed36804",
       "revId": "51f1098a56f981d9ad69840d2da48095a82b12ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d6881a_acb2f112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-01-14T06:47:25Z",
+      "side": 1,
+      "message": "This CL is based on kernel-4.19. After kernel-4.19, we upload about 15 patchs, so we cannot upstream this CL directly. We are figuring out how to fix this issue based on the latest kernel version.",
+      "parentUuid": "fcd71eb2_20444b34",
+      "revId": "51f1098a56f981d9ad69840d2da48095a82b12ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
