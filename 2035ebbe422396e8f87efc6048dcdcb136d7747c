@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60174d4f_3dcbf215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-01-15T00:26:20Z",
+      "side": 1,
+      "message": "Reordered the patchset so as to eliminate the not needed patches. Sending to CQ (using Zubin\u0027s CR+2 and Lalitha\u0027s V+1)",
+      "revId": "2035ebbe422396e8f87efc6048dcdcb136d7747c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
