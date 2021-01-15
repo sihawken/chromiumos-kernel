@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78214da2_a4863d0f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-15T01:19:04Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 8
+      },
+      "revId": "d2a72ff3480f2bb03b01a1d00184f289f0799d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ce80a4_92e360e1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-15T01:19:04Z",
+      "side": 1,
+      "message": "remove the unused code",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 26
+      },
+      "revId": "d2a72ff3480f2bb03b01a1d00184f289f0799d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516bd056_afad7673",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-15T01:19:04Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 295,
+        "startChar": 3,
+        "endLine": 295,
+        "endChar": 12
+      },
+      "revId": "d2a72ff3480f2bb03b01a1d00184f289f0799d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
