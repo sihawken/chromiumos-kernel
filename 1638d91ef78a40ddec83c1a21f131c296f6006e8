@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98a2f0c_9d5c2b4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-01-15T00:15:13Z",
+      "side": 1,
+      "message": "Lets not submit a patch that we\u0027re planning to revert in the next patch :-)",
+      "revId": "1638d91ef78a40ddec83c1a21f131c296f6006e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
