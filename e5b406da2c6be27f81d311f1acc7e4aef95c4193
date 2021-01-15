@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d944afd9_4db8882d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-15T07:01:27Z",
+      "side": 1,
+      "message": "We need to pick 5312f321a67cfee1fe4de245bc558fa857dce33b as well. On it.\n\nIn file included from /build/kukui-arc-r/tmp/portage/sys-kernel/arcvm-kernel-5_4-5.4.88_p1-r1563/work/arcvm-kernel-5_4-5.4.88_p1/drivers/pci/controller/dwc/pcie-hisi.c:13:\n arcvm-kernel-5_4-5.4.88_p1-r1563: \u001b[1m/build/kukui-arc-r/tmp/portage/sys-kernel/arcvm-kernel-5_4-5.4.88_p1-r1563/work/arcvm-kernel-5_4-5.4.88_p1/include/linux/mfd/syscon.h:57:23: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1munused function \u0027syscon_regmap_lookup_by_phandle_args\u0027 [-Werror,-Wunused-function]\u001b[0m\n arcvm-kernel-5_4-5.4.88_p1-r1563: static struct regmap *syscon_regmap_lookup_by_phandle_args(\n arcvm-kernel-5_4-5.4.88_p1-r1563: \u001b[0;1;32m                      ^\n arcvm-kernel-5_4-5.4.88_p1-r1563: \u001b[0m1 error generated.\n arcvm-kernel-5_4-5.4.88_p1-r1563: make[5]: *** [/build/kukui-arc-r/tmp/portage/sys-kernel/arcvm-kernel-5_4-5.4.88_p1-r1563/work/arcvm-kernel-5_4-5.4.88_p1/scripts/Makefile.build:260: drivers/pci/controller/dwc/pcie-hisi.o] Error 1\n arcvm-kernel-5_4-5.4.88_p1-r1563: ",
+      "revId": "e5b406da2c6be27f81d311f1acc7e4aef95c4193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
