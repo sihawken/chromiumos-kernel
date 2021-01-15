@@ -16,6 +16,23 @@
       "message": "Why apply the patch and its revert, and not just skip both ?\n",
       "revId": "dd2bed88611a7c4902ea22d4ca881831e37eb604",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3263d82d_1ba38170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-01-15T00:15:59Z",
+      "side": 1,
+      "message": "Let not submit the original patch and the revert both. So lets reduce the patchset to just 3 patches.",
+      "revId": "dd2bed88611a7c4902ea22d4ca881831e37eb604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
