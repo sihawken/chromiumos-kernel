@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b94521_11790092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483967
+      },
+      "writtenOn": "2021-01-15T11:13:30Z",
+      "side": 1,
+      "message": "That code checks that the slot_id used as a index to find the right device context pointer from a fixed size device context array isn\u0027t out of bounds.\n\nThis code checks that we have allocated memory for the device context and stored the pointer in the array. For example slot_id 5 is always a valid slot_id, but if the usb device represeted by device context at slot_id 5 is disconnected then the memory allocated for the device context is freed, and xhci-\u003edevs[5] is set to NULL",
+      "parentUuid": "08d0a28e_b19e3d9a",
+      "revId": "f16260c053cf812b0e1355f5dcfbf0335cd2ec96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49ea67ee_785c3dac",
