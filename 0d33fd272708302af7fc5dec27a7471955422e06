@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee639dea_316b09c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-15T23:22:54Z",
+      "side": 1,
+      "message": "Instead of creating a new patch, cherry-picking it from v5.4 would make it clear in gerrit that this is also meant to be applied to other kernel branches.",
+      "revId": "0d33fd272708302af7fc5dec27a7471955422e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
