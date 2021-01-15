@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cb4117_bdf263b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-01-15T04:36:11Z",
+      "side": 1,
+      "message": "Could you add a\n(cherry picked from commit \u003coriginal hash\u003e)\nline in the commit message? (This can be done with `git cherry-pick -x \u003coriginal hash\u003e`.)\nlike this CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2624187",
+      "revId": "3a5ef2cfc5b005da1b1e8ca6470959be3f01cdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1de4a7d8_5db4edbe",
