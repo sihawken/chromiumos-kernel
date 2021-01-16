@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521ebc40_1307ff44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-01-16T00:43:26Z",
+      "side": 1,
+      "message": "Here is an example of how the commit message (and the actions) should look like:\n\n    CHROMIUM: chromeos/config: x86_64: Disable USB4_DMA_TEST\n    \n    The USB4 DMA loopback dongle test isn\u0027t required outside of factory\n    branches, so disable it. The config was generated using the following\n    script:\n    \n    cat \u003c\u003cEND | tee -a \\\n        chromeos/config/x86_64/chromeos-intel-pineview.flavour.config\n    CONFIG_USB4_DMA_TEST\u003dn\n    END\n    \n    ./chromeos/scripts/kernelconfig olddefconfig\n    \n    BUG\u003db:156447982\n    TEST\u003dBuild+boot on volteer. Make sure USB4/Thunderbolt behaviour is\n    unaffected.\n",
+      "revId": "579fa1d4bbcbe81985e5d6db15b7543b4bf1a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
