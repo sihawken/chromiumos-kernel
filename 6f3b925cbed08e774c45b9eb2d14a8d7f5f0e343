@@ -16,6 +16,23 @@
       "message": "Don\u0027t put anything after the Change-Id block. It looks like gerrit didn\u0027t find it and generated a new Change-Id instead.",
       "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b919dbc_75210aad",
+        "filename": "drivers/iio/light/cros_ec_light_prox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1281040
+      },
+      "writtenOn": "2021-01-18T14:24:10Z",
+      "side": 1,
+      "message": "Maybe also put a comment here that the range of the data is unsigned 0 - 64K",
+      "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
