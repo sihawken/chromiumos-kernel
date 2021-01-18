@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0fbbbb7_50c46a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-01-18T05:48:47Z",
+      "side": 1,
+      "message": "The dma-ranges patch is squash to reviser and vpu dts.\nCL:2616050 WIP: arm64: dts: mt8192: enable reviser dts\nCL:2610528 WIP: arm64: dts: mt8192: update vpu nodes",
+      "revId": "2e87f8c5c00681b47f9819897ec6a55bbccd15b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
