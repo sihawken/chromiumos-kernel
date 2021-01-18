@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48587865_3aefbefc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T06:44:33Z",
+      "side": 1,
+      "message": "This is more than a pure refactor.  Please explain some in the commit message that, the patch parses reg bases from the DTS `reg\u0027 instead of statically assume the total counts.\n\n\nPlease use \u0027 instead of `.  E.g.: don`t should be don\u0027t.",
+      "revId": "dc64e569a46dc3147dd3f12cda8fb92c71f64933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71553d9_d7466d79",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T06:44:33Z",
+      "side": 1,
+      "message": "s/base/bases/",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 34
+      },
+      "revId": "dc64e569a46dc3147dd3f12cda8fb92c71f64933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19013e97_fde59bd7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T06:44:33Z",
+      "side": 1,
+      "message": "Better to have a comment to explain, for example, one reg base consumes 4 u32.",
+      "revId": "dc64e569a46dc3147dd3f12cda8fb92c71f64933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b91dc5_7a4df2a2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T06:44:33Z",
+      "side": 1,
+      "message": "\u003e\u003d",
+      "range": {
+        "startLine": 87,
+        "startChar": 25,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "dc64e569a46dc3147dd3f12cda8fb92c71f64933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b0bdc1_8c35cc55",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T06:44:33Z",
+      "side": 1,
+      "message": "How about dump the `reg_num` out?",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "dc64e569a46dc3147dd3f12cda8fb92c71f64933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b48e76_4085be0a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T06:44:33Z",
+      "side": 1,
+      "message": "s/base/bases/",
+      "range": {
+        "startLine": 261,
+        "startChar": 7,
+        "endLine": 261,
+        "endChar": 30
+      },
+      "revId": "dc64e569a46dc3147dd3f12cda8fb92c71f64933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
