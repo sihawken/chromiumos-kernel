@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ffc201_43aef3ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2021-01-18T07:18:10Z",
+      "side": 1,
+      "message": "Don\u0027t put anything after the Change-Id block. It looks like gerrit didn\u0027t find it and generated a new Change-Id instead.",
+      "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
