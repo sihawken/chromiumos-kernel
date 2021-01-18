@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e60492_fcf0bec3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T04:57:11Z",
+      "side": 1,
+      "message": "Adds common dtsi for sound card mt8183_mt6358_ts3a227_rt1015p.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "d57b71d1c85b28afbe1763db500df16807af3ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac6a60e_3f26db58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-18T04:57:11Z",
+      "side": 1,
+      "message": "Need a signed-off.",
+      "revId": "d57b71d1c85b28afbe1763db500df16807af3ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
