@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e16fcbf1_8b70e640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-01-18T07:30:30Z",
+      "side": 1,
+      "message": "Well overdue reply, but after looking at the code it appears that wmin and wmax (as well as walign) come from static tables in the kernel. So user-space cannot specify strange values to mess with us and the current code should be safe.",
+      "parentUuid": "b30652de_0efa76e6",
+      "revId": "87a3f9fd73e5a419663a581345d8297eb26073df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c62534ea_a8e313e5",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
         "patchSetId": 1
