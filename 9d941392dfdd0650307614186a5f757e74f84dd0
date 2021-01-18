@@ -52,6 +52,24 @@
       "parentUuid": "6366612c_143af001",
       "revId": "9d941392dfdd0650307614186a5f757e74f84dd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36efb0b2_29ce72f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483037
+      },
+      "writtenOn": "2021-01-18T04:04:51Z",
+      "side": 1,
+      "message": "@Opal : thanks for your inputs. I have created additional CLs and sent it for review.",
+      "parentUuid": "54c011ed_8a412bb5",
+      "revId": "9d941392dfdd0650307614186a5f757e74f84dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
