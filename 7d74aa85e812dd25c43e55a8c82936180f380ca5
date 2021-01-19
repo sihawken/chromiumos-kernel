@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "742bc463_7abca569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-19T02:32:52Z",
+      "side": 1,
+      "message": "Hi Benson, do we have an ETA for this? 4.11-rc4 was released today, and the concern is:\n\n- Without this, the typecd daemon might not work correctly, since the USB speed values in the UFP VDO 1 (Table 6-35, PD spec Rev 3.0, v2.0) are interpreted differently in according to the PD spec. Thus this technically blocks M-90.\n\n- If this is submitted late, the maintainer might not accept it for this release.",
+      "revId": "7d74aa85e812dd25c43e55a8c82936180f380ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be77fb43_aca69ed8",
