@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d183f266_e76f56da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:12:19Z",
+      "side": 1,
+      "message": "No.  This patch should separate and merge into related previous patches.\n\nFor example, if a patch adds XXX.c, it should also change the Makefile to include XXX.o.",
+      "revId": "1049ea2f0bd1e351b4f9baea54960e884e9a2b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
