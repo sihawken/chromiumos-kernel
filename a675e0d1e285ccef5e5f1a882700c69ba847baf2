@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca4413a_c16ea0ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T10:17:47Z",
+      "side": 1,
+      "message": "The patch makes less sense.  Why not \u003dm?",
+      "revId": "a675e0d1e285ccef5e5f1a882700c69ba847baf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
