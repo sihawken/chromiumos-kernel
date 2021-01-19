@@ -16,6 +16,23 @@
       "message": "Bug is incorrect, should be 147411004?",
       "revId": "24c6b3b5e1485bee4f711c2725b4de32f2beb1b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575024bd_57396151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-01-19T03:57:26Z",
+      "side": 1,
+      "message": "I just patched, build and deployed the kernel, then enabled the direct VD \nand ran through the crosvideo 264 cycle and I can see no green lines, yay!\n",
+      "revId": "24c6b3b5e1485bee4f711c2725b4de32f2beb1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
