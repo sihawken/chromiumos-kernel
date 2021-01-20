@@ -13,6 +13,8 @@
 #include <linux/interrupt.h>
 #include <linux/uaccess.h>
 #include <linux/kthread.h>
+#include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
 
 #include <linux/init.h>
 #include <linux/io.h>
@@ -346,6 +348,29 @@ static int reviser_delete_node(void *drvinfo)
 	return ret;
 }
 
+static int reviser_power_notifier(struct notifier_block *nb,
+		unsigned long event, void *data)
+{
+	switch(event) {
+	case GENPD_NOTIFY_OFF:
+		g_rdv->power.power = false;
+		break;
+	case GENPD_NOTIFY_ON:
+		g_rdv->power.power = true;
+		break;
+	default:
+		/* do nothing */
+		break;
+	}
+
+	pr_info("$%s event[%d]\n", __func__, event);
+	return NOTIFY_OK;
+}
+
+static struct notifier_block reviser_power_nb = {
+        .notifier_call = reviser_power_notifier,
+};
+
 static int reviser_probe(struct platform_device *pdev)
 {
 	//reviser_device_init();
@@ -394,8 +419,9 @@ static int reviser_probe(struct platform_device *pdev)
 
 	g_rdv = rdv;
 
-	/* Workaround for power all on mode 8192*/
-	g_rdv->power.power =true;
+	/* Use genpd notify to receieve the status of power domain */
+	pm_runtime_enable(dev);
+	dev_pm_genpd_add_notifier(dev, &reviser_power_nb);
 
 	rdv->init_done = true;
 
@@ -419,7 +445,8 @@ static int reviser_remove(struct platform_device *pdev)
 	DEBUG_TAG;
 
 	apu_power_device_unregister(REVISER);
-	apu_power_callback_device_unregister(REVISOR);
+	dev_pm_genpd_remove_notifier(&pdev->dev);
+	pm_runtime_disable(&pdev->dev);
 
 	reviser_remote_exit();
 
@@ -435,27 +462,43 @@ static int reviser_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static int reviser_suspend(struct platform_device *pdev, pm_message_t mesg)
+static int reviser_suspend(struct device *dev)
 {
 	return 0;
 }
 
-static int reviser_resume(struct platform_device *pdev)
+static int reviser_resume(struct device *dev)
 {
 	return 0;
 }
 
+static int reviser_runtime_suspend(struct device *dev)
+{
+	/* TODO */
+	dev_info(dev, "%s\n", __func__);
+	return 0;
+}
 
+static int reviser_runtime_resume(struct device *dev)
+{
+	/* TODO */
+	dev_info(dev, "%s\n", __func__);
+	return 0;
+}
+
+static const struct dev_pm_ops reviser_dev_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(reviser_suspend, reviser_resume)
+	SET_RUNTIME_PM_OPS(reviser_runtime_suspend, reviser_runtime_resume, NULL)
+};
 
 static struct platform_driver reviser_driver = {
 	.probe = reviser_probe,
 	.remove = reviser_remove,
-	.suspend = reviser_suspend,
-	.resume  = reviser_resume,
 	//.pm = apusys_pm_qos,
 	.driver = {
 		.name = APUSYS_DRV_NAME,
 		.owner = THIS_MODULE,
+		.pm = &reviser_dev_pm_ops,
 	},
 };
 
