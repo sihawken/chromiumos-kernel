@@ -6851,6 +6851,7 @@ static void selinux_bpf_prog_free(struct bpf_prog_aux *aux)
 }
 #endif
 
+#if 0
 static int selinux_lockdown(enum lockdown_reason what)
 {
 	struct common_audit_data ad;
@@ -6878,6 +6879,7 @@ static int selinux_lockdown(enum lockdown_reason what)
 				    sid, sid, SECCLASS_LOCKDOWN,
 				    LOCKDOWN__CONFIDENTIALITY, &ad);
 }
+#endif
 
 struct lsm_blob_sizes selinux_blob_sizes __lsm_ro_after_init = {
 	.lbs_cred = sizeof(struct task_security_struct),
@@ -7184,7 +7186,9 @@ static struct security_hook_list selinux_hooks[] __lsm_ro_after_init = {
 	LSM_HOOK_INIT(perf_event_write, selinux_perf_event_write),
 #endif
 
+#if 0
 	LSM_HOOK_INIT(locked_down, selinux_lockdown),
+#endif
 
 	/*
 	 * PUT "CLONING" (ACCESSING + ALLOCATING) HOOKS HERE
