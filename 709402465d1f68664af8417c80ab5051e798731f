@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3017f0a_2ece6296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-20T03:08:24Z",
+      "side": 1,
+      "message": "Re-posting,\nI have cherry-picked the all the CL\u0027s and verified that \"last ack signal\" and \"average ack signal\" value are being reflected on station dump",
+      "revId": "709402465d1f68664af8417c80ab5051e798731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
