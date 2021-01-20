@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "717c8232_41274895",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1383392
+      },
+      "writtenOn": "2021-01-20T03:35:23Z",
+      "side": 1,
+      "message": "I didn\u0027t include the original change id, I just assumed that I would need to generate a new CL to do the cherrypick in gerrit. I abandoned the old CL, so I think we can stick with this one.",
+      "parentUuid": "10ffc201_43aef3ad",
+      "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b919dbc_75210aad",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-18T14:24:10Z",
       "side": 1,
       "message": "Maybe also put a comment here that the range of the data is unsigned 0 - 64K",
+      "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08c6aca_026c4833",
+        "filename": "drivers/iio/light/cros_ec_light_prox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1383392
+      },
+      "writtenOn": "2021-01-20T03:35:23Z",
+      "side": 1,
+      "message": "I think it might be better to add it in a following patch to keep this as a pure cherry-pick, and because we should add the comment to all kernels that have the u16 cast (v5.10, v5.04, v4.19).",
+      "parentUuid": "0b919dbc_75210aad",
       "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
