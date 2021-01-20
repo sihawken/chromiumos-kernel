@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2560052b_f0de2e5d",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "nit: here and elsewhere: kernel comment format.",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 27
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b99ea5_2d0de5a6",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "just return ret.",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 10
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94e232d_f09754f2",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "nit: Since sw is checked elsewhere, perhaps we should check for NULL here too?",
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d56790_1dee0928",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "nit: Here and elsewhere: perhaps a macro, instead of a magic value (especially since it is not obvious that this represents a delay/timeout)",
+      "range": {
+        "startLine": 236,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 16
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffd12be_784b63fb",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "just return ret.",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 10
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2c1c9f_51fc4320",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "check for sw \u003d\u003d NULL",
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83224c4e_928ff1c4",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "Just return ret.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 9
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb67bd6_627ad8ff",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "curious: This doesn\u0027t need to be |-ed with port_index?",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 72
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f392608a_7b958bb6",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-20T23:31:40Z",
+      "side": 1,
+      "message": "These have to be standardized for USB4/thunderbolt. We cannot use chrome-os specific macros or values.",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 36
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
