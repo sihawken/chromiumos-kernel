@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eadc597d_afa3d531",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1454622
+      },
+      "writtenOn": "2021-01-20T00:27:04Z",
+      "side": 1,
+      "message": "Hi Green,  because some registers  not be defined.  So need delcare here. At this time configure register value in the coreboot that make sense.",
+      "parentUuid": "ae02dde3_2512f764",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "ced1059198e9ad953382a3a694bd97d1f89da1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6d4642ca_63854df7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
