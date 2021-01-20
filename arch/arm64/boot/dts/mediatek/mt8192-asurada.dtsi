@@ -1309,8 +1309,8 @@
 
 	bt_pins_sleep: bt-pins-sleep {
 		uart_pins {
-			pinmux = <PINMUX_GPIO94__FUNC_URXD1>,
-				 <PINMUX_GPIO95__FUNC_GPIO95>,
+			pinmux = <PINMUX_GPIO94__FUNC_GPIO94>,
+				 <PINMUX_GPIO95__FUNC_UTXD1>,
 				 <PINMUX_GPIO166__FUNC_UCTS1>,
 				 <PINMUX_GPIO167__FUNC_URTS1>;
 		};
@@ -1673,7 +1673,7 @@
 	pinctrl-0 = <&bt_pins>;
 	pinctrl-1 = <&bt_pins_sleep>;
 	interrupts-extended = <&gic GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH 0>,
-			      <&pio 95 IRQ_TYPE_EDGE_FALLING>;
+			      <&pio 94 IRQ_TYPE_EDGE_FALLING>;
 
 	bluetooth: bluetooth {
                 compatible = "realtek,rtl8822cs-bt";
