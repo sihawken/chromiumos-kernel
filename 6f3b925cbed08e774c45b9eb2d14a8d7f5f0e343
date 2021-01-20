@@ -69,6 +69,24 @@
       "parentUuid": "0b919dbc_75210aad",
       "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "713e7973_3f7985df",
+        "filename": "drivers/iio/light/cros_ec_light_prox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1281040
+      },
+      "writtenOn": "2021-01-20T05:49:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a08c6aca_026c4833",
+      "revId": "6f3b925cbed08e774c45b9eb2d14a8d7f5f0e343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
