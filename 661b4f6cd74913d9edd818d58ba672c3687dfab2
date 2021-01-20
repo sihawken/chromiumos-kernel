@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8223a5a1_0a976bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-20T03:11:34Z",
+      "side": 1,
+      "message": "We had verified on Gale, able to read the debugfs",
+      "revId": "661b4f6cd74913d9edd818d58ba672c3687dfab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
