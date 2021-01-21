@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "14155225_f7fea543",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-21T17:54:45Z",
+      "side": 1,
+      "message": "From the context, I think we should probably enable VIDEO_MEDIATEK_VPU and/or MTK_SCP instead, though maybe as separate patch.",
+      "revId": "7cb2224599905234f2039005ad8862e15529e29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e227ed1e_3d03acdb",
