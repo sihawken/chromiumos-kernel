@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e227ed1e_3d03acdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-21T17:43:58Z",
+      "side": 1,
+      "message": "As with all normalization configs, this is a no-op so we could land it.  However, it points out some problems maybe?  We can always re-normalize after we fix anything here that was a problem.\n\nI dug a little as described in this CL, but I\u0027ll leave it to you folks to dig deeper.",
+      "revId": "7cb2224599905234f2039005ad8862e15529e29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
