@@ -177,6 +177,7 @@ static irq_handler_t kbase_handler_table[] = {
  * Return: IRQ_HANDLED if the requests are from the GPU device,
  *         IRQ_NONE otherwise
  */
+#if 0
 static irqreturn_t kbase_gpu_irq_test_handler(int irq, void *data, u32 val)
 {
 	struct kbase_device *kbdev = kbase_untag(data);
@@ -192,7 +193,7 @@ static irqreturn_t kbase_gpu_irq_test_handler(int irq, void *data, u32 val)
 }
 
 KBASE_EXPORT_TEST_API(kbase_gpu_irq_test_handler);
-
+#endif
 /**
  * kbase_set_custom_irq_handler - Set a custom IRQ handler
  * @kbdev: Device for which the handler is to be registered

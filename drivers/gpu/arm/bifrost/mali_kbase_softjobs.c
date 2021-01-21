@@ -305,6 +305,8 @@ static void kbase_fence_debug_check_atom(struct kbase_jd_atom *katom)
 	}
 }
 
+void kbase_sync_fence_debug_dump(struct dma_fence *fence);
+
 static void kbase_fence_debug_wait_timeout(struct kbase_jd_atom *katom)
 {
 	struct kbase_context *kctx = katom->kctx;
@@ -312,6 +314,8 @@ static void kbase_fence_debug_wait_timeout(struct kbase_jd_atom *katom)
 	int timeout_ms = atomic_read(&kctx->kbdev->js_data.soft_job_timeout_ms);
 	unsigned long lflags;
 	struct kbase_sync_fence_info info;
+	char tmp[128];
+	struct dma_fence* f;
 
 	spin_lock_irqsave(&kctx->waiting_soft_jobs_lock, lflags);
 
@@ -328,6 +332,25 @@ static void kbase_fence_debug_wait_timeout(struct kbase_jd_atom *katom)
 	dev_warn(dev, "\tGuilty fence [%p] %s: %s\n",
 		 info.fence, info.name,
 		 kbase_sync_status_string(info.status));
+
+	f = (struct dma_fence*) info.fence;
+
+	if (f->ops->get_driver_name)
+		dev_warn(dev, "\t\tDriver: %s\n", f->ops->get_driver_name(f));
+
+	if (f->ops->get_timeline_name)
+		dev_warn(dev, "\t\tTimeline: %s\n", f->ops->get_timeline_name(f));
+
+	if (f->ops->fence_value_str) {
+		f->ops->fence_value_str(f, tmp, sizeof(tmp));
+		dev_warn(dev, "\t\tFence value string: %s\n", tmp);
+	}
+	if (f->ops->timeline_value_str) {
+		f->ops->timeline_value_str(f, tmp, sizeof(tmp));
+		dev_warn(dev, "\t\tTimeline value string: %s\n", tmp);
+	}
+
+	kbase_sync_fence_debug_dump(f);
 
 	/* Search for blocked trigger atoms */
 	kbase_fence_debug_check_atom(katom);

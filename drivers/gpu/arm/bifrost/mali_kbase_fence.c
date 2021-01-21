@@ -104,7 +104,7 @@ kbase_fence_out_new(struct kbase_jd_atom *katom)
 
 	WARN_ON(katom->dma_fence.fence);
 
-	fence = kzalloc(sizeof(*fence), GFP_KERNEL);
+	fence = kzalloc(sizeof(*fence) + sizeof(void*), GFP_KERNEL);
 	if (!fence)
 		return NULL;
 
@@ -113,6 +113,8 @@ kbase_fence_out_new(struct kbase_jd_atom *katom)
 		       &kbase_fence_lock,
 		       katom->dma_fence.context,
 		       atomic_inc_return(&katom->dma_fence.seqno));
+
+	*(struct kbase_context**)(fence+1) = katom->kctx;
 
 	katom->dma_fence.fence = fence;
 
