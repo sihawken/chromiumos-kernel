@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e4a1fd_a98e0145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-21T17:41:12Z",
+      "side": 1,
+      "message": "Breadcrumbs: this CL had the side effect of disabling the config.  See CL:2642887 for a fix.",
+      "revId": "f33f93c7db8c69cc296195f4e033e5fb7b952aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
