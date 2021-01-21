@@ -52,6 +52,24 @@
       "parentUuid": "5c11b204_dc297c8a",
       "revId": "2870d1194b94052587bae2e043654f3418e17aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8709938b_ab508b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180364
+      },
+      "writtenOn": "2021-01-21T02:36:24Z",
+      "side": 1,
+      "message": "Hi Sean seanpaul@,\nmay I know what do you mean \"there were CI and kbuild failures upstream\" as I didn\u0027t see the build failure on v4.4 kernel. Thanks,",
+      "parentUuid": "e8dde0b4_bf3d22e3",
+      "revId": "2870d1194b94052587bae2e043654f3418e17aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
