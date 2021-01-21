@@ -16,6 +16,24 @@
       "message": "Stanley,\nI renamed this patch to CHROMIUM since this whole driver is downstream. I filed b/178022984 to track the upstreaming process (for now it may only be visible to Googlers). \n\nWhy are you wiping out all the default values and replacing them as 0x01? How is that correct? Is it just an incredible coincidence that 0x01 is the correct initial value for every register? \n\nBear in mind this sensor is used by other Chrome OS projects. Changing defaults is risky because other boards may be relying on those default values for correctness.\n\nIf you are adding these new registers so that the firmware bindings can specify them, you need to supply the correct default values from the datasheet so that other projects who were fine with the hardware reset values don\u0027t get broken.\n\nAlso, for upstreaming purposes, can you try to add only a minimal list of registers that actually need to be changed from their defaults, rather than blanket adding all or most of them? This will help us figure out how to define the bindings when we do upstream this driver.",
       "revId": "bd5821f349aa72d1965dd4d3d4cd64dc6c4e6c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82ee72d_67f4c595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1462913
+      },
+      "writtenOn": "2021-01-21T10:59:20Z",
+      "side": 1,
+      "message": "Hi Evan,\n\nThose registers dump from EVK board which SEMTECH vendor request us to add all of them. You can check below CL register defined in overridevicetree.cb for detail. \nhttps://review.coreboot.org/c/coreboot/+/49018\n\nFor default value replace to 0x01 also consult with SEMTECH to change it.(Demain) but i think it can revert to original default value with only add new register.\n\nFor minimal list of registers requirement, it need SEMTECH to review and fine-tune again.",
+      "parentUuid": "784b4b45_46f63a36",
+      "revId": "bd5821f349aa72d1965dd4d3d4cd64dc6c4e6c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
