@@ -51,6 +51,23 @@
       "parentUuid": "412f7dca_df5ee947",
       "revId": "b3e550d566907e11799bffae301a44044fbdabb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8b84be_a6098780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-21T04:27:40Z",
+      "side": 1,
+      "message": "Verifies this series on elm 4.19",
+      "revId": "b3e550d566907e11799bffae301a44044fbdabb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
