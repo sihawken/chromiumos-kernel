@@ -455,6 +455,8 @@ static int scp_start(struct rproc *rproc)
 	clk_disable_unprepare(scp->clk);
 	dev_info(dev, "SCP is ready. FW version %s\n", run->fw_ver);
 
+	writel(2, scp->reg_base + MT8192_SCP_DEVAPC_DOMAIN);
+
 	return 0;
 
 stop:
