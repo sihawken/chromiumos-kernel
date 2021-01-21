@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b005f1ad_23960618",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-21T18:00:35Z",
+      "side": 1,
+      "message": "RPMSG should be enabled by RPMSG_MTK_SCP which depends on MTK_SCP.\nSo in addition to the changes suggested below we probably need to enable RPMSG_MTK_SCP instead of removing CROS_EC_RPMSG. See commit eba083980a (\"CHROMIUM: config: Enable SCP/rpmsg\"). Makes me wonder why CQ didn\u0027t catch any of this :-(",
+      "revId": "7cb2224599905234f2039005ad8862e15529e29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14155225_f7fea543",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
