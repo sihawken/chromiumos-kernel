@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03d2263_76214561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-22T17:35:50Z",
+      "side": 1,
+      "message": "These are the same as the changes Dmitry +2ed in 5.4.  Reverts are slightly different because some of the FIXUPS were squashed in the rebase and we didn\u0027t cram in a CHROMIUM fix for changing the Goodix timings, but picks are the same.\n\nAs per IM with Dmitry, self +2.",
+      "revId": "d15870fa3787bc3ee6647dd1a9b3638ab4661fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
