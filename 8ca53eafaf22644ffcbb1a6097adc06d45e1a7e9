@@ -16,6 +16,23 @@
       "message": "pls follow the previous comment -\nNeed to add in commit message for FROMLIST, example : am from https://patchwork.project.org/.",
       "revId": "8ca53eafaf22644ffcbb1a6097adc06d45e1a7e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ce9bc1_28affc6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294768
+      },
+      "writtenOn": "2021-01-22T09:15:21Z",
+      "side": 1,
+      "message": "FYI, please follow the rule when submitting a FROMLIST patch\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12441.B/kernel_faq.md#upstream_backport_fromlist_and-you",
+      "revId": "8ca53eafaf22644ffcbb1a6097adc06d45e1a7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
