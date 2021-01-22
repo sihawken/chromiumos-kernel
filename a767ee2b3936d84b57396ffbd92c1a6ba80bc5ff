@@ -16,6 +16,23 @@
       "message": "Hi Even,\n\nWe have confirm with p-sensor vendor: Semtech. Here is the final code compatible 931x and 932x serials. So please kindly help review, if no any other concern, please kindly help approve.\n\nThanks ",
       "revId": "a767ee2b3936d84b57396ffbd92c1a6ba80bc5ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ea067d_23e607f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454622
+      },
+      "writtenOn": "2021-01-22T10:56:38Z",
+      "side": 1,
+      "message": "Evan, I think these modification could satisfy requirement.",
+      "revId": "a767ee2b3936d84b57396ffbd92c1a6ba80bc5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
