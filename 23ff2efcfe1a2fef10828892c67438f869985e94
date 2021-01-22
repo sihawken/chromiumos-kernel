@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64253c95_8bcc6927",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2560052b_f0de2e5d",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 27
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4b99ea5_2d0de5a6",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-20T23:31:40Z",
       "side": 1,
       "message": "just return ret.",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 10
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff0165f_54d589b4",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4b99ea5_2d0de5a6",
       "range": {
         "startLine": 212,
         "startChar": 1,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1c793b_bb399380",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e94e232d_f09754f2",
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15d56790_1dee0928",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-01-20T23:31:40Z",
       "side": 1,
       "message": "nit: Here and elsewhere: perhaps a macro, instead of a magic value (especially since it is not obvious that this represents a delay/timeout)",
+      "range": {
+        "startLine": 236,
+        "startChar": 13,
+        "endLine": 236,
+        "endChar": 16
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf43a3e_e99c43e8",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15d56790_1dee0928",
       "range": {
         "startLine": 236,
         "startChar": 13,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fe9760_b19fb3c2",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ffd12be_784b63fb",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 10
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b2c1c9f_51fc4320",
@@ -127,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3f6365_e2f61ab1",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b2c1c9f_51fc4320",
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83224c4e_928ff1c4",
@@ -140,6 +272,30 @@
       "writtenOn": "2021-01-20T23:31:40Z",
       "side": 1,
       "message": "Just return ret.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 9
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5e3a0b_44730289",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83224c4e_928ff1c4",
       "range": {
         "startLine": 259,
         "startChar": 1,
@@ -175,6 +331,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f123a03_6418dcbb",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "No. port_index is not applicable for this request.",
+      "parentUuid": "bfb67bd6_627ad8ff",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 72
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f392608a_7b958bb6",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
@@ -186,6 +366,30 @@
       "writtenOn": "2021-01-20T23:31:40Z",
       "side": 1,
       "message": "These have to be standardized for USB4/thunderbolt. We cannot use chrome-os specific macros or values.",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 36
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe76ba0_07dc76bf",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-22T23:54:05Z",
+      "side": 1,
+      "message": "Sure. Ideally this is supposed to work even for USB4 mode. Will check and if it works for USB4 mode, I will switch.",
+      "parentUuid": "f392608a_7b958bb6",
       "range": {
         "startLine": 307,
         "startChar": 7,
