@@ -16,6 +16,24 @@
       "message": "The patch is a way too small.  It should be an independent patch.  It needs use case.",
       "revId": "7481e66f7c427c1d82e6f4f2aebb6de6b1e5c9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf6130c_d7a9bba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:38:01Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2614337\nadd to this patch is ok? The patch will use these two ids.",
+      "parentUuid": "fff71552_bd2d335d",
+      "revId": "7481e66f7c427c1d82e6f4f2aebb6de6b1e5c9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
