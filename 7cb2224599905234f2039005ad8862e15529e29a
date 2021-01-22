@@ -67,6 +67,24 @@
       "message": "I\u0027m afraid we may need these options indirectly in our asurada ToT. So, no objection, but we might need to carry patches to enable the configs in Asurada ToT.",
       "revId": "7cb2224599905234f2039005ad8862e15529e29a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a5ee70_48180e32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-22T01:15:27Z",
+      "side": 1,
+      "message": "I\u0027m not in any massive hurry to land this, but having ToT in a non-normalized state is just asking for someone to accidentally break you because they\u0027ll normalize it and think it\u0027s a no-op.  It\u0027s probably better to land this and add inverse patches to your \"Asurada ToT\" just so it\u0027s guaranteed not to break?",
+      "parentUuid": "d7e51e31_88ca0c3c",
+      "revId": "7cb2224599905234f2039005ad8862e15529e29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
