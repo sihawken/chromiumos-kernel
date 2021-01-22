@@ -16,6 +16,24 @@
       "message": "The patch makes less sense.  Why not \u003dm?",
       "revId": "a675e0d1e285ccef5e5f1a882700c69ba847baf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9e2b89_e9572df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:38:39Z",
+      "side": 1,
+      "message": "It build it as module, how to insmod the ko auto?",
+      "parentUuid": "0ca4413a_c16ea0ad",
+      "revId": "a675e0d1e285ccef5e5f1a882700c69ba847baf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
