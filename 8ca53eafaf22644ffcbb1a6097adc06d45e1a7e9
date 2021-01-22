@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e130bd62_8593de2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2021-01-22T08:37:48Z",
+      "side": 1,
+      "message": "pls follow the previous comment -\nNeed to add in commit message for FROMLIST, example : am from https://patchwork.project.org/.",
+      "revId": "8ca53eafaf22644ffcbb1a6097adc06d45e1a7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
