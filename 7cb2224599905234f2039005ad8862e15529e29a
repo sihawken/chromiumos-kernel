@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec1ed72_8d392ef3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-22T05:40:54Z",
+      "side": 1,
+      "message": "CROS_EC_RPMSG depends on RPMSG.\nMTK_SCP selects RPMSG_MTK_SCP; and RPMSG_MTK_SCP selects RPMSG.\n\nAfter https://crrev.com/c/2618361 merged, no one selects MTK_SCP.  Thus, CROS_EC_RPMSG disappears after normalization.\n\n\n\n(On a related note, it used to be some customer of SCP should select MTK_SCP.  But they haven\u0027t prepared/merged yet on Asurada for v5.4.)",
+      "parentUuid": "b005f1ad_23960618",
+      "revId": "7cb2224599905234f2039005ad8862e15529e29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14155225_f7fea543",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-21T17:54:45Z",
       "side": 1,
       "message": "From the context, I think we should probably enable VIDEO_MEDIATEK_VPU and/or MTK_SCP instead, though maybe as separate patch.",
+      "revId": "7cb2224599905234f2039005ad8862e15529e29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225083a9_f11035a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-22T05:40:54Z",
+      "side": 1,
+      "message": "Same concern as the above comment.\n\nAfter https://crrev.com/c/2618361 merged, no one selects MTK_SCP.  And VIDEO_MEDIATEK_VCODEC becomes to depend on MTK_SCP.  Thus, it disappears.",
+      "parentUuid": "14155225_f7fea543",
       "revId": "7cb2224599905234f2039005ad8862e15529e29a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,23 @@
       "side": 1,
       "message": "I\u0027m not in any massive hurry to land this, but having ToT in a non-normalized state is just asking for someone to accidentally break you because they\u0027ll normalize it and think it\u0027s a no-op.  It\u0027s probably better to land this and add inverse patches to your \"Asurada ToT\" just so it\u0027s guaranteed not to break?",
       "parentUuid": "d7e51e31_88ca0c3c",
+      "revId": "7cb2224599905234f2039005ad8862e15529e29a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fb34f4_da24d759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-22T05:40:54Z",
+      "side": 1,
+      "message": "I think it is fine to normalize them on ToT.  And I will figure out what we missed on top of the Asurada video stack: https://crrev.com/c/2342959.",
       "revId": "7cb2224599905234f2039005ad8862e15529e29a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
