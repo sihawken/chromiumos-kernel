@@ -97,6 +97,30 @@
       },
       "revId": "a767ee2b3936d84b57396ffbd92c1a6ba80bc5ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f205e4dd_c5c3c2d8",
+        "filename": "drivers/iio/proximity/sx932x.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-22T20:30:02Z",
+      "side": 1,
+      "message": "The def_value in this CL is set to the HW default, which is good at least. But the purpose of this CL is to allow these (additional) registers to be overridden by data coming from the firmware. \n\nMy comment here is trying to say that this register should never be allowed to be specified by firmware, since if firmware sets this to any value other than the hardware default, trouble ensues. And this is not a \"calibration setting\" type of register, so firmware should have no business trying to specify it anyway.\n\nTo avoid further stress and delay, let me just make this change myself and upload it. One sec...",
+      "parentUuid": "561c0a1c_4941581b",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1138,
+        "endChar": 22
+      },
+      "revId": "a767ee2b3936d84b57396ffbd92c1a6ba80bc5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
