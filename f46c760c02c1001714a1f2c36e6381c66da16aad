@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fe25a1_58aeb6d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-22T18:40:58Z",
+      "side": 1,
+      "message": "Copying the updates from b/148939321#comment22,\n\nWe have added 4 Mistral Cl\u0027s from the relation Chain and ran the below mentioned sanity/stress tests;\n\n- Run station Connect/Disconnects test both the interfaces\n- Run Bidirectional iperf(between wirelessly connected STA and wired Backend) on both the interfaces.\n\nWe have found Kernel panic(\"Unable to handle kernel paging request at virtual address xxxxxxxx\") followed by a device Reboot with at least 4 different signatures couple of times, few call stacks which are dumped on the /var/log/messages are shown below.\n\nSignature 1 call trace,\n\n2020-01-02T00:00:01.497166Z NOTICE root[632]: [   53.166089] [\u003cffffff8008206d54\u003e] __kmalloc_track_caller+0x188/0x2e0\n2020-01-02T00:00:01.498034Z NOTICE root[632]: [   53.166098] [\u003cffffff80087cfb78\u003e] __kmalloc_reserve+0x3c/0x88\n2020-01-02T00:00:01.498388Z NOTICE root[632]: [   53.166105] [\u003cffffff80087cfa60\u003e] __alloc_skb+0x98/0x174\n2020-01-02T00:00:01.498688Z NOTICE root[632]: [   53.166113] [\u003cffffff80087d8210\u003e] alloc_skb_with_frags+0x70/0x1b0\n2020-01-02T00:00:01.500736Z NOTICE root[632]: [   53.166120] [\u003cffffff80087cd568\u003e] sock_alloc_send_pskb+0x198/0x210\n2020-01-02T00:00:01.501172Z NOTICE root[632]: [   53.166129] [\u003cffffff8008911c64\u003e] unix_dgram_sendmsg+0x178/0x5b4\n2020-01-02T00:00:01.501520Z NOTICE root[632]: [   53.166140] [\u003cffffff80087c3de0\u003e] sock_sendmsg+0x44/0x60\n2020-01-02T00:00:01.501838Z NOTICE root[632]: [   53.166147] [\u003cffffff80087c53ec\u003e] SyS_sendto+0xd8/0x140\n2020-01-02T00:00:01.502140Z NOTICE root[632]: [   53.166155] [\u003cffffff80087c5494\u003e] SyS_send+0x40/0x50\n\nSignature 2 Call trace\n\n2020-01-02T00:00:01.479091Z NOTICE root[642]: [   58.382143] [\u003cffffff8008205968\u003e] __kmalloc+0x188/0x2e0\n2020-01-02T00:00:01.482916Z NOTICE root[642]: [   58.382152] [\u003cffffff800837c7d4\u003e] crypto_create_tfm+0x40/0xf8\n2020-01-02T00:00:01.483336Z NOTICE root[642]: [   58.382159] [\u003cffffff800837c998\u003e] crypto_alloc_tfm+0x98/0xec\n2020-01-02T00:00:01.483661Z NOTICE root[642]: [   58.382167] [\u003cffffff800838396c\u003e] crypto_alloc_ahash+0x38/0x48\n2020-01-02T00:00:01.483964Z NOTICE root[642]: [   58.382177] [\u003cffffff800110c030\u003e] hash_bind+0x30/0x40 [algif_hash]\n2020-01-02T00:00:01.484301Z NOTICE root[642]: [   58.382186] [\u003cffffff80010fbb60\u003e] alg_bind+0xe4/0x164 [af_alg]\n\nAfter reverting the 4 CL\u0027s we did not hit any Kernel Panic on the overnight stress test. We yet to identify on the culprit CL. Also we had run the tests with \u0026 without CL\u0027s at least for 2 times. These Kernel panics are seen every time while adding these 4 CL\u0027s",
+      "revId": "f46c760c02c1001714a1f2c36e6381c66da16aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
