@@ -121,6 +121,30 @@
       },
       "revId": "a767ee2b3936d84b57396ffbd92c1a6ba80bc5ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5825c67_c352c22c",
+        "filename": "drivers/iio/proximity/sx932x.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-22T23:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f205e4dd_c5c3c2d8",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1138,
+        "endChar": 22
+      },
+      "revId": "a767ee2b3936d84b57396ffbd92c1a6ba80bc5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
