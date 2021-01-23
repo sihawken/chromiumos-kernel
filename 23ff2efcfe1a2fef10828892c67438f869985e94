@@ -353,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56559aa9_a16abc81",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T00:26:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f123a03_6418dcbb",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 72
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f392608a_7b958bb6",
@@ -390,6 +414,30 @@
       "side": 1,
       "message": "Sure. Ideally this is supposed to work even for USB4 mode. Will check and if it works for USB4 mode, I will switch.",
       "parentUuid": "f392608a_7b958bb6",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 36
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f648ccdc_508d679a",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-23T00:26:36Z",
+      "side": 1,
+      "message": "Sorry, I think I may not have framed my comment accurately. I meant that USB_PD_MUX_TBT_COMPAT is a Chrome OS - specific macro, which won\u0027t be acceptable upstream, so these should be separately defined for thunderbolt kernel driver, and then the _DSM implementation in coreboot should have code to map these values to Chrome OS - specific definitions.\n\n(Other comments express something similar, so responses to those comments will cover this one too).",
+      "parentUuid": "6fe76ba0_07dc76bf",
       "range": {
         "startLine": 307,
         "startChar": 7,
