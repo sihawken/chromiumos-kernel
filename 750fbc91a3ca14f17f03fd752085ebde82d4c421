@@ -16,6 +16,24 @@
       "message": "Yeah, this is the one we\u0027ll likely have a problem with.\n\nWe should not need this patch. the thunderbolt driver cannot assume any Chrome OS dependency. Any (ChromeOS-ness) should be obfuscated by the _DSM implementations.",
       "revId": "750fbc91a3ca14f17f03fd752085ebde82d4c421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f716d30_5e8409af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T00:21:08Z",
+      "side": 1,
+      "message": "Will work with Mika on this.",
+      "parentUuid": "6f9b1d2b_114771c6",
+      "revId": "750fbc91a3ca14f17f03fd752085ebde82d4c421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
