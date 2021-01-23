@@ -11,6 +11,10 @@
 	compatible = "google,fennel-sku6", "google,fennel", "mediatek,mt8183";
 };
 
+&dsi {
+	da_trail_delta = <9>;
+};
+
 &touchscreen {
 	status = "okay";
 
