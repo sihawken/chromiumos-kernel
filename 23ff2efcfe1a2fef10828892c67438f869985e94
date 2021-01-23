@@ -446,6 +446,30 @@
       },
       "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d259d522_c350def5",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-23T01:07:27Z",
+      "side": 1,
+      "message": "Got it. In general, dependency on Chrome OS specific definitions should be avoided.",
+      "parentUuid": "f648ccdc_508d679a",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 36
+      },
+      "revId": "23ff2efcfe1a2fef10828892c67438f869985e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
