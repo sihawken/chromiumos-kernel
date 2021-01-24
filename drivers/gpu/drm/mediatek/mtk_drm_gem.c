@@ -18,6 +18,7 @@
 
 #include "mtk_drm_drv.h"
 #include "mtk_drm_gem.h"
+#include "mtk_drm_debug.h"
 
 static struct mtk_drm_gem_obj *mtk_drm_gem_init(struct drm_device *dev,
 						unsigned long size)
@@ -72,6 +73,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
+	mtk_drm_dbg_record_buf_info(mtk_gem->kvaddr, mtk_gem->dma_addr, size);
+
 	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
 			 mtk_gem->cookie, &mtk_gem->dma_addr,
 			 size);
@@ -95,6 +98,8 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 		dma_free_attrs(priv->dma_dev, obj->size, mtk_gem->cookie,
 			       mtk_gem->dma_addr, mtk_gem->dma_attrs);
 
+	mtk_drm_dbg_remove_buf_info(mtk_gem->cookie, mtk_gem->dma_addr);
+
 	/* release file pointer to gem object. */
 	drm_gem_object_release(obj);
 
@@ -110,7 +115,7 @@ int mtk_drm_gem_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
 	args->pitch = DIV_ROUND_UP(args->width * args->bpp, 8);
 	args->size = args->pitch * args->height;
 
-	mtk_gem = mtk_drm_gem_create(dev, args->size, false);
+	mtk_gem = mtk_drm_gem_create(dev, args->size, true);
 	if (IS_ERR(mtk_gem))
 		return PTR_ERR(mtk_gem);
 
@@ -267,7 +272,7 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	struct drm_mtk_gem_create *args = data;
 	int ret;
 
-	mtk_gem = mtk_drm_gem_create(dev, args->size, false);
+	mtk_gem = mtk_drm_gem_create(dev, args->size, true);
 	if (IS_ERR(mtk_gem))
 		return PTR_ERR(mtk_gem);
 

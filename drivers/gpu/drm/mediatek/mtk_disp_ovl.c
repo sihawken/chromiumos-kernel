@@ -32,6 +32,7 @@
 #define DISP_REG_OVL_RST			0x0014
 #define DISP_REG_OVL_ROI_SIZE			0x0020
 #define DISP_REG_OVL_DATAPATH_CON		0x0024
+#define OVL_LAYER_SMI_ID_EN				BIT(0)
 #define OVL_BGCLR_SEL_IN				BIT(2)
 #define DISP_REG_OVL_ROI_BGCLR			0x0028
 #define DISP_REG_OVL_SRC_CON			0x002c
@@ -124,6 +125,12 @@ static void mtk_ovl_disable_vblank(struct mtk_ddp_comp *comp)
 
 static void mtk_ovl_start(struct mtk_ddp_comp *comp)
 {
+	unsigned int reg;
+
+	reg = readl(comp->regs + DISP_REG_OVL_DATAPATH_CON);
+	reg = reg | OVL_LAYER_SMI_ID_EN;
+	writel_relaxed(reg, comp->regs + DISP_REG_OVL_DATAPATH_CON);
+
 	writel_relaxed(0x1, comp->regs + DISP_REG_OVL_EN);
 }
 
@@ -273,6 +280,11 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 		mtk_ovl_layer_off(comp, idx, cmdq_pkt);
 		return;
 	}
+
+	DRM_DEBUG_DRIVER("layer %d 0x%x %d [%d %d] has_alpha %d\n",
+			 idx, addr, pitch,
+			 pending->x, pending->y,
+			 state->base.fb->format->has_alpha);
 
 	con = ovl_fmt_convert(ovl, fmt);
 	if (state->base.fb->format->has_alpha)
