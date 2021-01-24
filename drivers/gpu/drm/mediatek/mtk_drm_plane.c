@@ -25,6 +25,7 @@
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_drm_debug.h"
 
 static const u32 formats[] = {
 	DRM_FORMAT_XRGB8888,
@@ -122,6 +123,15 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 {
 	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
 
+#if 0
+	if (new_state->fb)
+		DRM_DEBUG_DRIVER("pitches %d gem 0x%px\n",
+				 new_state->fb->pitches[0],
+				 new_state->fb->obj[0]);
+	else
+		DRM_DEBUG_DRIVER("\n");
+#endif
+
 	plane->state->crtc_x = new_state->crtc_x;
 	plane->state->crtc_y = new_state->crtc_y;
 	plane->state->crtc_h = new_state->crtc_h;
@@ -132,6 +142,10 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	plane->state->src_w = new_state->src_w;
 	swap(plane->state->fb, new_state->fb);
 	state->pending.async_dirty = true;
+
+	DRM_DEBUG_DRIVER("plane_state 0x%px dirty %d async_dirty %d\n",
+			 state, state->pending.dirty,
+			 state->pending.async_dirty);
 
 	mtk_drm_crtc_async_update(new_state->crtc, plane, new_state);
 }
@@ -182,6 +196,8 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("\n");
 }
 
 static void mtk_plane_atomic_update(struct drm_plane *plane,
@@ -209,10 +225,22 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	pitch = fb->pitches[0];
 	format = fb->format->format;
 
+#if 0
+	DRM_DEBUG_DRIVER("pitch %d 0x%x [%d %d] [%d %d]\n",
+			 pitch, addr,
+			 plane->state->src.x1,
+			 plane->state->src.y1,
+			 plane->state->dst.x1,
+			 plane->state->dst.y1);
+#endif
+
 	addr += (plane->state->src.x1 >> 16) * fb->format->cpp[0];
 	addr += (plane->state->src.y1 >> 16) * pitch;
 
-	state->pending.enable = true;
+	if (mtk_ovl_bg_clr_enable)
+		state->pending.enable = false;
+	else
+		state->pending.enable = true;
 	state->pending.pitch = pitch;
 	state->pending.format = format;
 	state->pending.addr = addr;
@@ -223,6 +251,18 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	state->pending.rotation = plane->state->rotation;
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("pitch %d 0x%x 0x%x [%d %d] [%d %d] state 0x%px dirty %d async_dirty %d\n",
+			 pitch, addr, mtk_gem->dma_addr,
+			 plane->state->src.x1,
+			 plane->state->src.y1,
+			 plane->state->dst.x1,
+			 plane->state->dst.y1,
+			 state,
+			 state->pending.dirty,
+			 state->pending.async_dirty);
+
+	mtk_drm_dbg_dump_frame(mtk_gem->dma_addr);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {

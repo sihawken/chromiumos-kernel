@@ -14,8 +14,20 @@
 #ifndef MTK_DRM_DEBUG_H
 #define MTK_DRM_DEBUG_H
 
+struct mtk_drm_dbg_buf_info {
+	void			*cookie;
+	void			*kvaddr;
+	dma_addr_t		dma_addr;
+	size_t			size;
+};
+
+extern u32 mtk_ovl_bg_clr_enable;
+
 void mtk_drm_dbg_init(struct platform_device *pdev);
 void mtk_drm_dbg_dump_path(u32 pipe);
+void mtk_drm_dbg_record_buf_info(void *kvaddr, dma_addr_t dma_addr, size_t size);
+void mtk_drm_dbg_remove_buf_info(void *kvaddr, dma_addr_t dma_addr);
+void mtk_drm_dbg_dump_frame(dma_addr_t cur_addr);
 
 #define mtk_drm_dbg(fmt, ...) pr_info("[mtkdrm] " fmt, ##__VA_ARGS__)
 
