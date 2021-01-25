@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69659c0d_667e7e1b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-25T23:51:34Z",
+      "side": 1,
+      "message": "this changed, but the comment didn\u0027t and they look out of sync.\nMaybe:\n\n// VPU codec firmware does not contain a version field",
+      "revId": "cecc0d022d5c9bbdee1e455b9c6d79494b08d17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
