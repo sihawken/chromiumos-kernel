@@ -88,6 +88,24 @@
       "parentUuid": "ed2fd54c_9d0c4725",
       "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4899c86d_1dc9d195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442119
+      },
+      "writtenOn": "2021-01-25T08:59:54Z",
+      "side": 1,
+      "message": "Hi Dmitry:\n\nI added to new patch with same changid with other kernel 4.14 or 4.19.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2647006/2",
+      "parentUuid": "3e46e6b1_a669c011",
+      "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
