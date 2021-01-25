@@ -300,6 +300,7 @@ bool hci_setup_sync(struct hci_conn *conn, __u16 handle)
 	struct hci_dev *hdev = conn->hdev;
 	struct hci_cp_setup_sync_conn cp;
 	const struct sco_param *param;
+	int esco_param_offset;
 
 	BT_DBG("hcon %p", conn);
 
@@ -316,15 +317,18 @@ bool hci_setup_sync(struct hci_conn *conn, __u16 handle)
 
 	switch (conn->setting & SCO_AIRMODE_MASK) {
 	case SCO_AIRMODE_TRANSP:
-		if (conn->attempt > ARRAY_SIZE(esco_param_msbc))
+		esco_param_offset = lmp_esco_2m_capable(conn->link) ? 0 : 1;
+		if (conn->attempt > ARRAY_SIZE(esco_param_msbc) - esco_param_offset)
 			return false;
-		param = &esco_param_msbc[conn->attempt - 1];
+		param = &esco_param_msbc[conn->attempt + esco_param_offset - 1];
+
 		break;
 	case SCO_AIRMODE_CVSD:
 		if (lmp_esco_capable(conn->link)) {
-			if (conn->attempt > ARRAY_SIZE(esco_param_cvsd))
+			esco_param_offset = lmp_esco_2m_capable(conn->link) ? 0 : 2;
+			if (conn->attempt > ARRAY_SIZE(esco_param_cvsd) - esco_param_offset)
 				return false;
-			param = &esco_param_cvsd[conn->attempt - 1];
+			param = &esco_param_cvsd[conn->attempt + esco_param_offset - 1];
 		} else {
 			if (conn->attempt > ARRAY_SIZE(sco_param_cvsd))
 				return false;
