@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8243a1b_e2af01fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-25T19:01:12Z",
+      "side": 1,
+      "message": "Hi, please review diff patchset 3 and patchset 4 for diff between https://patchwork.kernel.org/project/linux-mediatek/patch/1609989081-29353-8-git-send-email-yongqiang.niu@mediatek.com/ and my rebase to mediatek-drm-next.\n\nSince yongqiang is busy on other issues, if this patch looks fine, I can help send a v4 for this series[1] and mt8192 drm series[2]. thanks\n\n[1] https://patchwork.kernel.org/project/linux-mediatek/cover/1609989081-29353-1-git-send-email-yongqiang.niu@mediatek.com/\n[2] https://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d412143",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
