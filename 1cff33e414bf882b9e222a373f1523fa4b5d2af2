@@ -16,6 +16,126 @@
       "message": "Hi, please review diff patchset 3 and patchset 4 for diff between https://patchwork.kernel.org/project/linux-mediatek/patch/1609989081-29353-8-git-send-email-yongqiang.niu@mediatek.com/ and my rebase to mediatek-drm-next.\n\nSince yongqiang is busy on other issues, if this patch looks fine, I can help send a v4 for this series[1] and mt8192 drm series[2]. thanks\n\n[1] https://patchwork.kernel.org/project/linux-mediatek/cover/1609989081-29353-1-git-send-email-yongqiang.niu@mediatek.com/\n[2] https://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d412143",
       "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e672491_5165d6db",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-25T23:50:45Z",
+      "side": 1,
+      "message": "trailing spaces",
+      "range": {
+        "startLine": 59,
+        "startChar": 21,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fea3b7_18b60599",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-25T23:50:45Z",
+      "side": 1,
+      "message": "Looks weird to have stub functions (but should be ok, this is what mtk_disp_color.c does, too)",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d1bdcf_d472a60f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-25T23:50:45Z",
+      "side": 1,
+      "message": "supernit: not blank line",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06a831f_e81a11f3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-25T23:50:45Z",
+      "side": 1,
+      "message": "Matches mtk_disp_color.c",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c180b1_b3e74712",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-25T23:50:45Z",
+      "side": 1,
+      "message": "This might belong in a separate patch",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a77bd00_0c3656cd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-25T23:50:45Z",
+      "side": 1,
+      "message": "Should this be mtk_gamma_clk_enable/disable?",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 36
+      },
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
