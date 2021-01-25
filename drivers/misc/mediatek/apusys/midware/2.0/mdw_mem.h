@@ -96,6 +96,7 @@ int mdw_mem_unmap_kva(struct apusys_kmem *km);
 int mdw_mem_init(void);
 void mdw_mem_exit(void);
 
+
 unsigned int mdw_mem_get_support(void);
 void mdw_mem_get_vlm(unsigned int *start, unsigned int *size);
 
@@ -104,5 +105,5 @@ void mdw_mem_k2u(struct apusys_kmem *kmem, struct apusys_mem *umem);
 uint64_t apusys_mem_query_kva(uint32_t iova);
 uint32_t apusys_mem_query_iova(uint64_t kva);
 int mdw_mem_history_print(struct seq_file *s);
-
+int mdw_mem_dma_print(void);
 #endif

@@ -433,6 +433,8 @@ static dma_addr_t iommu_dma_alloc_iova(struct iommu_domain *domain,
 		iova = alloc_iova_fast(iovad, iova_len, dma_limit >> shift,
 				       true);
 
+	printk("%s %d: ############## iova %lx\n", __FUNCTION__, __LINE__, (dma_addr_t)iova << shift);
+
 	return (dma_addr_t)iova << shift;
 }
 
@@ -450,6 +452,8 @@ static void iommu_dma_free_iova(struct iommu_dma_cookie *cookie,
 	else
 		free_iova_fast(iovad, iova_pfn(iovad, iova),
 				size >> iova_shift(iovad));
+
+	printk("%s %d: ############## iova %lx\n", __FUNCTION__, __LINE__, iova);
 }
 
 static void __iommu_dma_unmap(struct device *dev, dma_addr_t dma_addr,
@@ -897,6 +901,8 @@ static int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
 	if (iommu_map_sg_atomic(domain, iova, sg, nents, prot) < iova_len)
 		goto out_free_iova;
 
+	printk("%s %d: ############## \n", __FUNCTION__, __LINE__);
+
 	return __finalise_sg(dev, sg, nents, iova);
 
 out_free_iova:
@@ -928,6 +934,8 @@ static void iommu_dma_unmap_sg(struct device *dev, struct scatterlist *sg,
 	}
 	end = sg_dma_address(sg) + sg_dma_len(sg);
 	__iommu_dma_unmap(dev, start, end - start);
+
+	printk("%s %d: ############## \n", __FUNCTION__, __LINE__);
 }
 
 static dma_addr_t iommu_dma_map_resource(struct device *dev, phys_addr_t phys,
@@ -980,6 +988,8 @@ static void iommu_dma_free(struct device *dev, size_t size, void *cpu_addr,
 {
 	__iommu_dma_unmap(dev, handle, size);
 	__iommu_dma_free(dev, size, cpu_addr);
+
+	printk("%s %d: ############## \n", __FUNCTION__, __LINE__);
 }
 
 static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
@@ -1050,6 +1060,8 @@ static void *iommu_dma_alloc(struct device *dev, size_t size,
 		__iommu_dma_free(dev, size, cpu_addr);
 		return NULL;
 	}
+
+	printk("%s %d: ############## \n", __FUNCTION__, __LINE__);
 
 	return cpu_addr;
 }
@@ -1145,6 +1157,17 @@ static unsigned long iommu_dma_get_merge_boundary(struct device *dev)
 	struct iommu_domain *domain = iommu_get_dma_domain(dev);
 
 	return (1UL << __ffs(domain->pgsize_bitmap)) - 1;
+}
+
+void iommu_dma_dbg_dump_iova(struct device *dev)
+{
+	struct iommu_domain *domain = iommu_get_dma_domain(dev);
+	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+	struct iova_domain *iovad = &cookie->iovad;
+
+	iova_dump_all(iovad);
+
+	return;
 }
 
 static const struct dma_map_ops iommu_dma_ops = {
