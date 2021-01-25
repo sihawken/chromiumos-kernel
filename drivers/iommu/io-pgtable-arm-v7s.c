@@ -434,6 +434,7 @@ static int arm_v7s_init_pte(struct arm_v7s_io_pgtable *data,
 				return -EINVAL;
 		} else if (ptep[i]) {
 			/* We require an unmap first */
+			pr_err("exist 2pte exist iova %lx.pa %lx. org %x.", iova, paddr, ptep[i]);
 			WARN_ON(!selftest_running);
 			return -EEXIST;
 		}
@@ -510,6 +511,7 @@ static int __arm_v7s_map(struct arm_v7s_io_pgtable *data, unsigned long iova,
 	if (ARM_V7S_PTE_IS_TABLE(pte, lvl)) {
 		cptep = iopte_deref(pte, lvl, data);
 	} else if (pte) {
+		pr_err("exist pte exist iova %lx.pa %lx. org %x.", iova, paddr, pte);
 		/* We require an unmap first */
 		WARN_ON(!selftest_running);
 		return -EEXIST;
