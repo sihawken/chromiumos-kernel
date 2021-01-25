@@ -52,6 +52,24 @@
       "parentUuid": "48228aad_4dbf5ecf",
       "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2fd54c_9d0c4725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-01-25T05:27:17Z",
+      "side": 1,
+      "message": "I\u0027d recommend picking up whatever patch that is missing that causes this conflict.",
+      "parentUuid": "aad14d49_2ddf6a9d",
+      "revId": "c9e5b8d5762253d936cc139b33f0b9e436d5be0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
