@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "559501e8_2b5a5383",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T03:02:00Z",
+      "side": 1,
+      "message": "In component device, need to get misc_reg to clear interrupt.",
+      "parentUuid": "1a517254_840043a1",
+      "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d72dd1d_bff3b302",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 8
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1904e209_411d3aba",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T03:02:00Z",
+      "side": 1,
+      "message": "Reg_num is the real register number, and the size of reg_base for decode is defined as reg_num + 1.",
+      "parentUuid": "0d72dd1d_bff3b302",
+      "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5891b01e_d708a779",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
         "patchSetId": 8
@@ -48,6 +84,24 @@
       "writtenOn": "2021-01-25T22:45:07Z",
       "side": 1,
       "message": "on an error, should |dev-\u003edec_irq| be cleared to 0?  It seems like if it is not then |mtk_vcodec_dec_clock_on/off| may enable/disable an invalid irq.\n\ndoes dec_irq need to be protected by a mutex?",
+      "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4f727d_302a6122",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T03:02:00Z",
+      "side": 1,
+      "message": "https://elixir.bootlin.com/linux/latest/source/drivers/base/platform.c#L260\nThe return value is non-zero or negative error number. No zero.\nNeed not to lock. for just get irq number.",
+      "parentUuid": "5891b01e_d708a779",
       "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
