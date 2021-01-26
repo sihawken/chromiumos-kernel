@@ -52,6 +52,23 @@
       "parentUuid": "ef6259e7_2cb601b6",
       "revId": "a9af631dbc683ec8ec2a5849cf1f9dbaed52156c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12797e1_e20ae799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-01-26T21:53:31Z",
+      "side": 1,
+      "message": "I think it is still beneficial to have this check and keep the driver pretty much in sync across all kernel branches.",
+      "revId": "a9af631dbc683ec8ec2a5849cf1f9dbaed52156c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
