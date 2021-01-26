@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d87fc89_04e08c86",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T01:35:11Z",
+      "side": 1,
+      "message": "comment out of sync with struct",
+      "revId": "34b106363431193b41e276f72663d15f4f909d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2307dc_a7a07d3a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T01:35:11Z",
+      "side": 1,
+      "message": "comments out of sync with struct",
+      "revId": "34b106363431193b41e276f72663d15f4f909d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
