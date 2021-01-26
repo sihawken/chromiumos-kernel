@@ -16,6 +16,24 @@
       "message": "this changed, but the comment didn\u0027t and they look out of sync.\nMaybe:\n\n// VPU codec firmware does not contain a version field",
       "revId": "cecc0d022d5c9bbdee1e455b9c6d79494b08d17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06e49d2_566acdde",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69659c0d_667e7e1b",
+      "revId": "cecc0d022d5c9bbdee1e455b9c6d79494b08d17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
