@@ -16,6 +16,24 @@
       "message": "Hi Even, could you help to review this patch?",
       "revId": "a9af631dbc683ec8ec2a5849cf1f9dbaed52156c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6259e7_2cb601b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-26T19:18:57Z",
+      "side": 1,
+      "message": "This looks fine, but could you explain why you need it in the 4.14 kernel? All the devices that might ship on 4.14 have already shipped, and didn\u0027t seem to need this change. If you have some device you\u0027re thinking of that runs 4.14 and where this CL might help, then the pick looks clean and this is fine. But if you just blanket applied this CL across all kernel versions, then I\u0027m not sure it\u0027s necessary.",
+      "parentUuid": "809072d4_87136708",
+      "revId": "a9af631dbc683ec8ec2a5849cf1f9dbaed52156c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
