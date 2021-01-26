@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5705994_81d8d1c3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-26T05:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e672491_5165d6db",
+      "range": {
+        "startLine": 59,
+        "startChar": 21,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03fea3b7_18b60599",
@@ -72,6 +96,30 @@
       "writtenOn": "2021-01-25T23:50:45Z",
       "side": 1,
       "message": "Looks weird to have stub functions (but should be ok, this is what mtk_disp_color.c does, too)",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 1
+      },
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ec7c79_d3d71d06",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-26T05:05:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03fea3b7_18b60599",
       "range": {
         "startLine": 111,
         "startChar": 0,
@@ -99,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7c27e7_735ea214",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-26T05:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74d1bdcf_d472a60f",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f06a831f_e81a11f3",
@@ -112,6 +178,24 @@
       "writtenOn": "2021-01-25T23:50:45Z",
       "side": 1,
       "message": "Matches mtk_disp_color.c",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab7bffc_f906d511",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-26T05:05:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f06a831f_e81a11f3",
       "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a84998_61e96bfd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-26T05:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c180b1_b3e74712",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a77bd00_0c3656cd",
@@ -146,6 +248,30 @@
       "writtenOn": "2021-01-25T23:50:45Z",
       "side": 1,
       "message": "Should this be mtk_gamma_clk_enable/disable?",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 36
+      },
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b7f309_f3b77c08",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-26T05:05:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a77bd00_0c3656cd",
       "range": {
         "startLine": 378,
         "startChar": 0,
