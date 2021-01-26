@@ -34,6 +34,24 @@
       "parentUuid": "809072d4_87136708",
       "revId": "a9af631dbc683ec8ec2a5849cf1f9dbaed52156c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c160f8_08b24986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-01-26T19:20:05Z",
+      "side": 1,
+      "message": "(The BUG\u003d line references Kohaku, which used 4.19. So a cherry-pick for 4.19 seems fine).",
+      "parentUuid": "ef6259e7_2cb601b6",
+      "revId": "a9af631dbc683ec8ec2a5849cf1f9dbaed52156c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
