@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acb194c_d5471b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-26T00:45:00Z",
+      "side": 1,
+      "message": "Friendly ping. Any updates here Benson? Just a reminder that without this, we can\u0027t have any mode entry being triggere from typecd (since typecd cannot tell with complete confidence how the VDOs should be interpreted).",
+      "revId": "7d74aa85e812dd25c43e55a8c82936180f380ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be77fb43_aca69ed8",
