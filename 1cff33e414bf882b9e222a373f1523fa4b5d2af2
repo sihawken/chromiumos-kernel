@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2a28cd_b2e8eac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2021-01-26T01:24:13Z",
+      "side": 1,
+      "message": "hi hsin-yi\ntks very much for your help\n\nmt8183 already send v9\nhttps://patchwork.kernel.org/project/linux-mediatek/patch/1609989081-29353-12-git-send-email-yongqiang.niu@mediatek.com/\n\nmt8192 already send v3\nhttps://patchwork.kernel.org/project/linux-mediatek/patch/1610351031-21133-16-git-send-email-yongqiang.niu@mediatek.com/\n\nplease just rebase on this branch, but do not send a new version upstream patch.\nif this not very urgent.\n\njast do a rough review ck\u0027s series, dpi/dsi prepare function has been removed, that may caused dpi/dsi clock enable after display, please do suspend/resume and dp hotplug test to confirm is there any vblank time out issue happend. tks",
+      "parentUuid": "c8243a1b_e2af01fa",
+      "revId": "1cff33e414bf882b9e222a373f1523fa4b5d2af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e672491_5165d6db",
