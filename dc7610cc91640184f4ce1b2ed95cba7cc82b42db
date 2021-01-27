@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a40f99_6790dff4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-27T21:47:27Z",
+      "side": 1,
+      "message": "nit: \"usb: typec\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcc6e9e_58e0ef9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-27T21:47:27Z",
+      "side": 1,
+      "message": "nit: Can drop USB if you are short on space since it in implied in the driver tags.",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3955edd_853dee22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-27T21:47:27Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest directly using the imperative, i.e \"Introduce individual revision number...\" etc.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 57
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d598f787_60b4c18d",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-27T21:47:27Z",
+      "side": 1,
+      "message": "I would break this into a separate patch. The first patch should standardize the usb_power_delivery_revision to match the BCD format used by usb_typec_revision.\n\nThe next patch can then add usb_power_delivery_revision for cable \u0026 partner.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 41
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc50b339_52504dc6",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-27T21:47:27Z",
+      "side": 1,
+      "message": "remember to change this to sysfs_emit() while sending upstream.",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

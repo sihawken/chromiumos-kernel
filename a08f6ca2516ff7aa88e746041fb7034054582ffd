@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef54d91_d70f71c2",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-27T21:47:27Z",
+      "side": 0,
+      "message": "nit: Please leave the function in its original location.",
+      "range": {
+        "startLine": 1419,
+        "startChar": 0,
+        "endLine": 1427,
+        "endChar": 51
+      },
+      "revId": "a08f6ca2516ff7aa88e746041fb7034054582ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
