@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9d630f_bc8457de",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-27T21:48:56Z",
+      "side": 1,
+      "message": "nit: Just inline this. it will save lines, and you don\u0027t have to use braces for the \u0027if\u0027 statement then",
+      "range": {
+        "startLine": 898,
+        "startChar": 3,
+        "endLine": 898,
+        "endChar": 58
+      },
+      "revId": "9464cc55faa3d7b007c62e003393a1e6bb9ebce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
