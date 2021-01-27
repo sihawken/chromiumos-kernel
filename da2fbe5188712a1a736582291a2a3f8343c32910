@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca4a263_3083c594",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-27T10:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ad83ce_90ba5119",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "da2fbe5188712a1a736582291a2a3f8343c32910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8607af61_980dc41e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-27T09:25:04Z",
       "side": 1,
       "message": "sizeof(u32) * 4 bytes for each register base",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "da2fbe5188712a1a736582291a2a3f8343c32910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03f66b1_be7ca1cb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-27T10:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8607af61_980dc41e",
       "range": {
         "startLine": 87,
         "startChar": 4,
