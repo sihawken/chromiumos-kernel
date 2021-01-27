@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ebe88a_feb446b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-27T18:59:55Z",
+      "side": 1,
+      "message": "seanpaul@ for conflict resolution in intel_dp.c:\n  context conflict between commits\n    a2989acadc8b drm/i915: Only enable DFP 4:4:4-\u003e4:2:0 conversion when outputting YCbCr 4:4:4\n    75b944403000 drm/i915: s/intel_dp_sink_dpms/intel_dp_set_power/\n  in v5.10.11 and commit\n    8965d65b653c8 FROMGIT: drm/i915: Plumb crtc_state to link training\n  in chromeos-5.10\n",
+      "revId": "de769e23fa27c1ab34960896cdc1822dac38b21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
