@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ad83ce_90ba5119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-27T09:25:04Z",
+      "side": 1,
+      "message": "Different platform may has different numbers of register bases.  Get the numbers of register bases from DT (sizeof(u32) * 4 bytes for each).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "da2fbe5188712a1a736582291a2a3f8343c32910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8607af61_980dc41e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-27T09:25:04Z",
+      "side": 1,
+      "message": "sizeof(u32) * 4 bytes for each register base",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "da2fbe5188712a1a736582291a2a3f8343c32910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
