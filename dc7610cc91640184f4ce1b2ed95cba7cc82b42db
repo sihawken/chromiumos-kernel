@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8dd239_d9785914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-27T23:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a40f99_6790dff4",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f263c2f_0a02da6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-27T23:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abcc6e9e_58e0ef9d",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3955edd_853dee22",
@@ -83,6 +131,30 @@
       "writtenOn": "2021-01-27T21:47:27Z",
       "side": 1,
       "message": "I would break this into a separate patch. The first patch should standardize the usb_power_delivery_revision to match the BCD format used by usb_typec_revision.\n\nThe next patch can then add usb_power_delivery_revision for cable \u0026 partner.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 41
+      },
+      "revId": "dc7610cc91640184f4ce1b2ed95cba7cc82b42db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845cf165_0000bf90",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-27T23:52:00Z",
+      "side": 1,
+      "message": "Ok. Will do.",
+      "parentUuid": "d598f787_60b4c18d",
       "range": {
         "startLine": 105,
         "startChar": 0,

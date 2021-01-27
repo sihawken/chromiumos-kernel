@@ -22,6 +22,30 @@
       },
       "revId": "a08f6ca2516ff7aa88e746041fb7034054582ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7257a7_b5951272",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-27T23:52:00Z",
+      "side": 0,
+      "message": "I think I needed to move this because otherwise i couldn\u0027t put it in the cable and partner attrs.",
+      "parentUuid": "eef54d91_d70f71c2",
+      "range": {
+        "startLine": 1419,
+        "startChar": 0,
+        "endLine": 1427,
+        "endChar": 51
+      },
+      "revId": "a08f6ca2516ff7aa88e746041fb7034054582ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
