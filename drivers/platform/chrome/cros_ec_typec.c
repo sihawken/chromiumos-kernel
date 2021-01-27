@@ -505,6 +505,7 @@ static int cros_typec_enable_usb4(struct cros_typec_data *typec,
 {
 	struct cros_typec_port *port = typec->ports[port_num];
 	struct enter_usb_data data;
+	int ret;
 
 	data.eudo = EUDO_USB_MODE_USB4 << EUDO_USB_MODE_SHIFT;
 
@@ -521,6 +522,10 @@ static int cros_typec_enable_usb4(struct cros_typec_data *typec,
 				       USB_PD_CTRL_ACTIVE_LINK_UNIDIR);
 
 	port->state.alt = NULL;
+	ret = cros_typec_usb_safe_state(port);
+	if (ret)
+		return ret;
+
 	port->state.data = &data;
 	port->state.mode = TYPEC_MODE_USB4;
 
