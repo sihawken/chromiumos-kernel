@@ -16,6 +16,24 @@
       "message": "I don\u0027t know how to modify to pass the bot checks...\nhow to generate a patchwork URL",
       "revId": "60aeb507e1de5ae569e68f1c2b213ffeed516c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae2f4bb_ab720cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294768
+      },
+      "writtenOn": "2021-01-28T03:00:53Z",
+      "side": 1,
+      "message": "From the commit message, seems this patch was backported from maintainer trees, not from mailing list?\nThe Bot tried to find the missing message (am from https://patchwork.project.org/.../) in your commit since the CL title is \"BACKPORT: FROMLIST: ...\"\nMaybe you should modify the CL title to \"BACKPORT: FROMGIT: ...\"",
+      "parentUuid": "51253dae_f27dd1e9",
+      "revId": "60aeb507e1de5ae569e68f1c2b213ffeed516c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
