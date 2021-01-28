@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2d118a_44ffe861",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T00:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0db86b8_49f918ec",
+      "revId": "a8986af05859e879b1c24a8342562bc74948a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61de062_00ef0f76",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-27T21:48:46Z",
       "side": 1,
       "message": "nit: PD",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "a8986af05859e879b1c24a8342562bc74948a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271ab6f4_fe07bcf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T00:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d61de062_00ef0f76",
       "range": {
         "startLine": 7,
         "startChar": 48,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c74f63_a6cf66c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T00:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d51dcce_b3ef49d9",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "a8986af05859e879b1c24a8342562bc74948a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f76086e0_06103149",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-01-27T21:48:46Z",
       "side": 1,
       "message": "I would incorporate the \"\u003c\u003c 4\" and add a comment clarifying that you\u0027re converting it into the format the Type C framework prefers.",
+      "range": {
+        "startLine": 900,
+        "startChar": 1,
+        "endLine": 900,
+        "endChar": 56
+      },
+      "revId": "a8986af05859e879b1c24a8342562bc74948a93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c30d30_c47dc98a",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T00:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f76086e0_06103149",
       "range": {
         "startLine": 900,
         "startChar": 1,
