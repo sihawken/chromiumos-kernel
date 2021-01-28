@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e1c75f_ba01a764",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-28T17:34:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "559501e8_2b5a5383",
+      "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d72dd1d_bff3b302",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1c93b0_f5b8c7bc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-28T17:34:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1904e209_411d3aba",
+      "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5891b01e_d708a779",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "https://elixir.bootlin.com/linux/latest/source/drivers/base/platform.c#L260\nThe return value is non-zero or negative error number. No zero.\nNeed not to lock. for just get irq number.",
       "parentUuid": "5891b01e_d708a779",
+      "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc76f314_08d1bb35",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-28T17:34:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c4f727d_302a6122",
       "revId": "797c124e34d40e829e608b5eb2b42bd54b36565e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
