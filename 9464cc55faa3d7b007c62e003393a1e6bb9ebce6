@@ -22,6 +22,30 @@
       },
       "revId": "9464cc55faa3d7b007c62e003393a1e6bb9ebce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae2ad0c_f6f8f9a9",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T00:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9d630f_bc8457de",
+      "range": {
+        "startLine": 898,
+        "startChar": 3,
+        "endLine": 898,
+        "endChar": 58
+      },
+      "revId": "9464cc55faa3d7b007c62e003393a1e6bb9ebce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
