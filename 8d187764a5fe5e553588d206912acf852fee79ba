@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "035b75c6_5af78b9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T03:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0702bfb1_332a8aa7",
+      "range": {
+        "startLine": 7,
+        "startChar": 57,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "8d187764a5fe5e553588d206912acf852fee79ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8d52aa76_a120ab1e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -71,6 +95,24 @@
       "writtenOn": "2021-01-28T03:17:55Z",
       "side": 1,
       "message": "nit: The kernel line character limit is now 100 chars. I think this can fit on 1 line.",
+      "revId": "8d187764a5fe5e553588d206912acf852fee79ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd1e3b8_3930a29b",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T03:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d40a84_f1d4ccdf",
       "revId": "8d187764a5fe5e553588d206912acf852fee79ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
