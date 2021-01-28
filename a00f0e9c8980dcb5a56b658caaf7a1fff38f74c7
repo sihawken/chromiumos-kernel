@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5186435_3f743f60",
+        "filename": "drivers/iio/trigger/iio-trig-hrtimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-28T23:55:03Z",
+      "side": 1,
+      "message": "Unless I am missing something, this reduces the maximum frequency range to ~2 GHz. Is that acceptable ?",
+      "revId": "a00f0e9c8980dcb5a56b658caaf7a1fff38f74c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e04da8_8681fd39",
+        "filename": "drivers/iio/trigger/iio-trig-hrtimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-01-28T23:55:03Z",
+      "side": 1,
+      "message": "This accepts and can return a negative number. Is that intentional ?",
+      "revId": "a00f0e9c8980dcb5a56b658caaf7a1fff38f74c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
