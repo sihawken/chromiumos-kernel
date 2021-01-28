@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdfd31c_bd514f88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2021-01-28T14:17:16Z",
+      "side": 1,
+      "message": "This CL already merged into drm-tip branch.\nhttps://cgit.freedesktop.org/drm-tip/commit/?id\u003d0aa5c3835c8ad34034d53a71ab047e5e614e704e",
+      "revId": "f5864596128f4ee10fb795132dfbb4bbfe16a072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
