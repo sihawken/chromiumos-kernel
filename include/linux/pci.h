@@ -382,7 +382,11 @@ struct pci_dev {
 	struct pcie_link_state	*link_state;	/* ASPM link state */
 	unsigned int	ltr_path:1;	/* Latency Tolerance Reporting
 					   supported from root to here */
+<<<<<<< HEAD   (26a3cf Revert "CHROMIUM: chromeos: config: stoneyridge: Add SOF sup)
 	int		l1ss;		/* L1SS Capability pointer */
+=======
+	u16		saved_aspm_ctl; /* ASPM Control saved at suspend time */
+>>>>>>> CHANGE (564972 BACKPORT: FROMLIST: PCI/ASPM: Disable ASPM when save/restore)
 #endif
 	unsigned int	eetlp_prefix_path:1;	/* End-to-End TLP Prefix */
 
