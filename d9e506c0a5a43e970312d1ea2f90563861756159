@@ -16,6 +16,23 @@
       "message": "this one use v2?\n\nhttps://lore.kernel.org/linux-iommu/20210127200046.GA2142347@robh.at.kernel.org/T/#t",
       "revId": "d9e506c0a5a43e970312d1ea2f90563861756159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21238ff_fa891f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-01-28T08:15:22Z",
+      "side": 1,
+      "message": "Actually, we only need this patch currently before Claire has a giant squash of upstream patches, I believe (CL:2613849).",
+      "revId": "d9e506c0a5a43e970312d1ea2f90563861756159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
