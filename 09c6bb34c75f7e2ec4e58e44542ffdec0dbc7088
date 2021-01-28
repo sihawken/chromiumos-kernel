@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746a7aba_9379deb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-01-28T11:26:03Z",
+      "side": 1,
+      "message": "matches upstream (though it\u0027s 0x3D)",
+      "revId": "09c6bb34c75f7e2ec4e58e44542ffdec0dbc7088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
