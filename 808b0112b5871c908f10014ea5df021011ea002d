@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ded2703_ed3a480f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-28T00:29:21Z",
+      "side": 1,
+      "message": "Code organization nit, otherwise LGTM for sending upstream.",
+      "revId": "808b0112b5871c908f10014ea5df021011ea002d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac8b5de_5ba0a48f",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-28T00:29:21Z",
+      "side": 1,
+      "message": "I would try forward declaring the function to avoid relocation. Upstream guys might have a problem, but it is worth a try.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "808b0112b5871c908f10014ea5df021011ea002d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
