@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6c74d6_a180deef",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "need to use",
+      "range": {
+        "startLine": 127,
+        "startChar": 26,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342e0f04_3f1c3b1e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "is also",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 11
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73240d18_3c826274",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "start to store its register bases from reg_base[1]",
+      "range": {
+        "startLine": 129,
+        "startChar": 26,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf344bf1_0bb14f43",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL ?",
+      "range": {
+        "startLine": 383,
+        "startChar": 5,
+        "endLine": 383,
+        "endChar": 11
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

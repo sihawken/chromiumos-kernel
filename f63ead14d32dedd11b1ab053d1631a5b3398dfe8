@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b9f118_753f41de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ebc01db_2674b36a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 74
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3248951_fe67d90c",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "These two device have connetions， use one module_init is enough.",
       "parentUuid": "b3248951_fe67d90c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 77
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3454eb68_710ad995",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "66f2daf2_4d3abfa3",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -353,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c529d27_87c16a92",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99a05062_307106f1",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 55
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54670e5b_587c2155",
@@ -402,6 +474,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "908fb6b1_785c85fc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "I doubt it.\n\nIn the following code, you just override the NULL to the return value of mtk_vdec_match_add().\n\nmatch \u003d mtk_vdec_match_add(dev);",
+      "parentUuid": "a385768e_5ec3d76b",
+      "range": {
+        "startLine": 234,
+        "startChar": 30,
+        "endLine": 234,
+        "endChar": 37
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a58ce93_55f131a8",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 3
@@ -437,6 +533,30 @@
       "side": 1,
       "message": "mtk_vcodec_dec_hw.c is not independent with mtk_vcodec_dec_drv.c. These two probs have some connections according to component framework, so change it like this.",
       "parentUuid": "7a58ce93_55f131a8",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 27
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee97166_bd14a3e5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a937964_3a4776df",
       "range": {
         "startLine": 431,
         "startChar": 0,
@@ -578,6 +698,30 @@
       "side": 1,
       "message": "Start with mtk_vdec_hw_XXX",
       "parentUuid": "137a4328_900341a7",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fe5fd1_01cb95dd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a59c6fa_bb699caa",
       "range": {
         "startLine": 71,
         "startChar": 19,
@@ -760,6 +904,24 @@
       "side": 1,
       "message": "In fact, I just want to keep upstream version. Remove it is also ok.",
       "parentUuid": "0ff05931_f2ec226e",
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8958e8_6ae7ab20",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "627308e7_fc43dd1a",
       "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1597,6 +1759,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a0004b_2eb26f54",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "I don\u0027t understand what did you mean by \u0027it is a whole\u0027.  But I start to understand, you reserve idx[0] (VDEC_MISC) for some purpose (clear interrupt, ...) in between component framework.",
+      "parentUuid": "f5cd3cd0_eb1f3df8",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2491f26_49ea7b83",
@@ -1628,6 +1814,24 @@
       "side": 1,
       "message": "Yes, need it. When open power/clk need use this idx ti separate different hardware.",
       "parentUuid": "b2491f26_49ea7b83",
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b877c4bd_fc230148",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T09:52:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d8928c5_d4dd26b5",
       "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
