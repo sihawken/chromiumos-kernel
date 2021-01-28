@@ -1321,11 +1321,21 @@
 	};
 
 	bt_pins_sleep: bt-pins-sleep {
-		uart_pins {
-			pinmux = <PINMUX_GPIO94__FUNC_GPIO94>,
-				 <PINMUX_GPIO95__FUNC_UTXD1>,
-				 <PINMUX_GPIO166__FUNC_UCTS1>,
-				 <PINMUX_GPIO167__FUNC_URTS1>;
+		pins_rx {
+			pinmux = <PINMUX_GPIO94__FUNC_GPIO94>;
+			input-enable;
+			bias-pull-up;
+		};
+		pins_tx {
+			pinmux = <PINMUX_GPIO95__FUNC_UTXD1>;
+		};
+		pins_cts {
+			pinmux = <PINMUX_GPIO166__FUNC_UCTS1>;
+			output-enable;
+		};
+		pins_rts {
+			pinmux = <PINMUX_GPIO167__FUNC_URTS1>;
+			input-enable;
 		};
 		bt_kill_sleep: bt_kill {
 			pinmux = <PINMUX_GPIO144__FUNC_GPIO144>; /* BT_KILL_L */
