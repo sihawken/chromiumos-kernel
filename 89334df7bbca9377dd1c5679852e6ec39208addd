@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "feb63fe2_1f38f558",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T10:10:34Z",
+      "side": 1,
+      "message": "I don\u0027t feel the description is helpful.  But I have no idea how to improve them.",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 81
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f6c74d6_a180deef",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 10
