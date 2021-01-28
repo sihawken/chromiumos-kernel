@@ -63,6 +63,30 @@
       },
       "revId": "808b0112b5871c908f10014ea5df021011ea002d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdec6a4_ec5f1ee2",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-28T03:35:31Z",
+      "side": 1,
+      "message": "Thanks. As I said, not sure if upstream will be OK with this, but worth a try. Worst case, you\u0027ll have it the way you had it earlier :)",
+      "parentUuid": "cb04c9c1_f2ed5f9f",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "808b0112b5871c908f10014ea5df021011ea002d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
