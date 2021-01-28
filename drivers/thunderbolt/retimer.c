@@ -878,7 +878,7 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 {
 	u32 status[TB_MAX_RETIMER_INDEX] = {}, result = 0;
 	u32 mode = USB_RETIMER_FW_UPDATE_INVALID_MUX;
-	int ret, i, j = 0, last_idx = 0;
+	int ret, i, j = 0, last_idx = 0, start_io_ret = 1;
 
 	if (!port->cap_usb4)
 		return 0;
@@ -887,8 +887,8 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 		return 0;
 
 	ret = tb_retimer_acpi_dsm_get_port_info(port->sw, &result);
-	if (ret)
-		result = 1;
+	if (ret || !result)
+		goto enumerate_retimers;
 
 	/* Get the Type-C port index in j */
 	for_each_set_bit(j, (const unsigned long *)&result, BITS_PER_BYTE) {
@@ -902,7 +902,7 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 	if (typec_port_index)
 		*typec_port_index = j;
 
-	tb_retimer_start_io(port->sw, &mode, j);
+	start_io_ret = tb_retimer_start_io(port->sw, &mode, j);
 	if (mux_mode)
 		*mux_mode = mode;
 
@@ -912,15 +912,14 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 		msleep(100);
 	}
 
+enumerate_retimers:
 	/*
 	 * Send broadcast RT to make sure retimer indices facing this
 	 * port are set.
 	 */
 	ret = usb4_port_enumerate_retimers(port);
-	if (ret) {
-		tb_retimer_stop_io(port->sw, mode, j, port);
-		return ret;
-	}
+	if (ret)
+		goto out_retimer_stop_io;
 
 	/*
 	 * Before doing anything else, read the authentication status.
@@ -971,7 +970,8 @@ int tb_retimer_scan(struct tb_port *port, bool enumerate, u32 *mux_mode,
 	}
 
 out_retimer_stop_io:
-	tb_retimer_stop_io(port->sw, mode, j, port);
+	if (!start_io_ret)
+		tb_retimer_stop_io(port->sw, mode, j, port);
 out:
 	return 0;
 }
