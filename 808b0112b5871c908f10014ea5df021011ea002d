@@ -39,6 +39,30 @@
       },
       "revId": "808b0112b5871c908f10014ea5df021011ea002d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb04c9c1_f2ed5f9f",
+        "filename": "drivers/usb/typec/class.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-01-28T03:22:04Z",
+      "side": 1,
+      "message": "Did a forward declaration. The body of the function remains where it is.",
+      "parentUuid": "dac8b5de_5ba0a48f",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "808b0112b5871c908f10014ea5df021011ea002d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
