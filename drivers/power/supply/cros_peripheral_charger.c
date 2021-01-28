@@ -115,7 +115,7 @@ static int cros_pchg_get_status(struct port_data *port)
 	int ret;
 
 	req.port = port->port_number;
-	ret = cros_pchg_ec_command(charger, 0, EC_CMD_PCHG,
+	ret = cros_pchg_ec_command(charger, 1, EC_CMD_PCHG,
 				   &req, sizeof(req), &rsp, sizeof(rsp));
 	if (ret < 0) {
 		dev_err(dev, "Unable to get port.%d status (err:%d)\n",
