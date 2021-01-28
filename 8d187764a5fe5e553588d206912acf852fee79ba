@@ -16,6 +16,40 @@
       "message": "LGTM",
       "revId": "8d187764a5fe5e553588d206912acf852fee79ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0fceae_17760651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-28T03:17:55Z",
+      "side": 1,
+      "message": "Sorry, forgot a nit.",
+      "revId": "8d187764a5fe5e553588d206912acf852fee79ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d40a84_f1d4ccdf",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-01-28T03:17:55Z",
+      "side": 1,
+      "message": "nit: The kernel line character limit is now 100 chars. I think this can fit on 1 line.",
+      "revId": "8d187764a5fe5e553588d206912acf852fee79ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
