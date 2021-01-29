@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a982714_aca458f2",
+        "filename": "drivers/iio/trigger/iio-trig-hrtimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-01-29T04:13:30Z",
+      "side": 1,
+      "message": "Yes, this trigger is for polling sensors that do not push their data, therefore slowish. 2GHz, even 2MHz is more than enough.",
+      "parentUuid": "e5186435_3f743f60",
+      "revId": "a00f0e9c8980dcb5a56b658caaf7a1fff38f74c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40e04da8_8681fd39",
         "filename": "drivers/iio/trigger/iio-trig-hrtimer.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-28T23:55:03Z",
       "side": 1,
       "message": "This accepts and can return a negative number. Is that intentional ?",
+      "revId": "a00f0e9c8980dcb5a56b658caaf7a1fff38f74c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8164c74f_dbce0015",
+        "filename": "drivers/iio/trigger/iio-trig-hrtimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-01-29T04:13:30Z",
+      "side": 1,
+      "message": "Fix in v7, sent to list.",
+      "parentUuid": "40e04da8_8681fd39",
       "revId": "a00f0e9c8980dcb5a56b658caaf7a1fff38f74c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
