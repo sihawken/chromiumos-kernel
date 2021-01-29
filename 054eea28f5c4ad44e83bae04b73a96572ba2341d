@@ -50,6 +50,24 @@
       "message": "Maharaja,\n\nCan you please resolve the merge conflicts and upload the new patchset?",
       "revId": "054eea28f5c4ad44e83bae04b73a96572ba2341d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "babf2fe9_b806d4ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-01-29T09:44:02Z",
+      "side": 1,
+      "message": "\u003e Maharaja,\n\u003e \n\u003e Can you please resolve the merge conflicts and upload the new patchset?\n\nFixed this merge conflict in the latest patch-set.",
+      "parentUuid": "5fe7e01b_b68b7d56",
+      "revId": "054eea28f5c4ad44e83bae04b73a96572ba2341d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
