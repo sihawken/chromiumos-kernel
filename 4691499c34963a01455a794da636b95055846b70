@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0417391f_44b143b8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:59:47Z",
+      "side": 1,
+      "message": "Sounds like it needs another fix.",
+      "parentUuid": "8a1b447a_517d85da",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "977e411a_90736b80",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 6
@@ -484,6 +508,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc49502f_749c0912",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:59:47Z",
+      "side": 1,
+      "message": "You changed it a bit.  Instead of rounding up to 1024, it rounds up to 64.  Is it intentional?",
+      "parentUuid": "955dc4c4_712697dd",
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "564d465b_5c83241d",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 6
@@ -730,6 +772,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "2166030b_e9da5627",
+      "range": {
+        "startLine": 402,
+        "startChar": 1,
+        "endLine": 403,
+        "endChar": 62
+      },
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bc0220_de807876",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:59:47Z",
+      "side": 1,
+      "message": "When core decode err, don\u0027t you need to return earlier?",
+      "parentUuid": "2ce705b5_7e812834",
       "range": {
         "startLine": 402,
         "startChar": 1,
