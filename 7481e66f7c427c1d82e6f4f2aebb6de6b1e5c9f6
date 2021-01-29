@@ -34,6 +34,24 @@
       "parentUuid": "fff71552_bd2d335d",
       "revId": "7481e66f7c427c1d82e6f4f2aebb6de6b1e5c9f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22de54b8_1f8440e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:51:22Z",
+      "side": 1,
+      "message": "Shall we squash this patch into CL:2614337 ?  (to have real use cases for the new added IDs).",
+      "parentUuid": "0bf6130c_d7a9bba5",
+      "revId": "7481e66f7c427c1d82e6f4f2aebb6de6b1e5c9f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
