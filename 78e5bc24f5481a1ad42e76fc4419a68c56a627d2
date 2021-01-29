@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f01c91f_06b78166",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2ab8422_4509f6dc",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 10
+      },
+      "revId": "78e5bc24f5481a1ad42e76fc4419a68c56a627d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ff3491_4928e3a0",

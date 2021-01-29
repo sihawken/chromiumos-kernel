@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ad8696_4de24dc1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Consider to use a unified prefix (e.g. vdec_vp8_slice_) for every function names.",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0dc7a8_386cab03",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Use ALIGN().",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 53
+      },
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17548f92_e0c9331d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Use ALIGN().",
+      "range": {
+        "startLine": 127,
+        "startChar": 22,
+        "endLine": 127,
+        "endChar": 53
+      },
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4ce3c6_7fb230bb",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Up to you, but I would try to use a table and for loop for this.\n\nstruct {\n  struct mtk_vcodec_mem *mem;\n  struct size;\n  const char *name;\n  uint64_t *dest;\n} bufs[] \u003d {\n  {\n    \u0026inst-\u003eseg_id_buf,\n    VP8_SEG_ID_SZ,\n    \"working buffer\",\n    \u0026inst-\u003evsi-\u003edec.seg_id_buf_dma,\n  },\n  ...\n};\n\nfor (i \u003d 0; i \u003c ARRAY_SIZE(bufs); ++i) {\n  bufs[i].mem-\u003esize \u003d size;\n  err \u003d mtk_vcodec_mem_alloc(...);\n  if (err) {\n    mtk_vcodec_err(... \"Cannot allocate %s\", bufs[i].name);\n    return err;\n  }\n\n  *dest \u003d (uint64_t)mem-\u003edma_addr;\n}",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d643a702_b966b437",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "For neat, I would move the:\nmem \u003d \u0026inst-\u003eseg_id_buf;\nto line 142.",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c30d134_1bbd9a3b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Same suggestion with alloc_working_buf().",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7166e09_90908075",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "For neat, I would move:\nmem \u003d \u0026inst-\u003eseg_id_buf;\nto line 184.",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f30eb5_34c60450",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Can be static.",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8d8609_60e925a7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Join to previous line.",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25cce54_291ce6ad",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T09:31:03Z",
+      "side": 1,
+      "message": "Since the if { } has continue, just remove the else.",
+      "range": {
+        "startLine": 249,
+        "startChar": 3,
+        "endLine": 249,
+        "endChar": 8
+      },
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
