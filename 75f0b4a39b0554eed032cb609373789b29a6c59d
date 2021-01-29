@@ -16,6 +16,24 @@
       "message": "Any update on posting this patch and the disconnect event one upstream? I think the disconnect one is going to be needed for mode switching too, so would be good to post it (even if it is independent of the retimer series)",
       "revId": "75f0b4a39b0554eed032cb609373789b29a6c59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d2a7d7_cf5d57d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-29T00:01:57Z",
+      "side": 1,
+      "message": "Sorry Prashant. Spending all the time on debugging the regressions. Will look into this today. We should be fine posting upstream even tomorrow. right?\nIf so, will post this and change 2639103 tomorrow.",
+      "parentUuid": "b7230a63_120ab2d6",
+      "revId": "75f0b4a39b0554eed032cb609373789b29a6c59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

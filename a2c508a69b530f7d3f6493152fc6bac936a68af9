@@ -16,6 +16,24 @@
       "message": "Hi Prashant,\nPosted patchset 3 to address comments on patchset 2. Also fixed an issue wherein retimer was removed, when a router was removed. Did this to get the validation unblocked, which uses gerrit patches for internal builds.",
       "revId": "a2c508a69b530f7d3f6493152fc6bac936a68af9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36035d8_4039c047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-29T00:01:57Z",
+      "side": 1,
+      "message": "In continuation of the above, I posted a new patchset to unblock validation on regressions seen with retimer sysfs entries seen with USB4 dock attached during boot.\nWill get back here if there are any more regressions.",
+      "parentUuid": "f7ae572c_b9b370b8",
+      "revId": "a2c508a69b530f7d3f6493152fc6bac936a68af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
