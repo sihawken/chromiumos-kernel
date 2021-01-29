@@ -33,6 +33,23 @@
       "message": "Re-posting the comments from Satya, who has done the Verification of this CL,\n\nI have cherry-picked the CL for Gale source(Kernel v3.18), added a few debug prints and deployed the kernel changes to Gale TOT. \n\nTest:\nPerformed Basic sanity tests(30mins).\n1. Connected 2 stations and ran iperf test.\n\n    server : iperf -s -i 1 \n    client : iperf -c \u003cip_address\u003e -i 1 -t 1800\n2. Ran video streaming(Youtube traffic) in stations.\n \nObservations:\n1. There are no crashes or kernel panic seen.\n2. Observed seamless video streaming on stations. \nResult:\nTest got passed.",
       "revId": "054eea28f5c4ad44e83bae04b73a96572ba2341d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe7e01b_b68b7d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-01-29T05:35:42Z",
+      "side": 1,
+      "message": "Maharaja,\n\nCan you please resolve the merge conflicts and upload the new patchset?",
+      "revId": "054eea28f5c4ad44e83bae04b73a96572ba2341d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
