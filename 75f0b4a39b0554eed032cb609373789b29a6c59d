@@ -34,6 +34,24 @@
       "parentUuid": "b7230a63_120ab2d6",
       "revId": "75f0b4a39b0554eed032cb609373789b29a6c59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b36b1c_e965f2e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-01-30T04:59:10Z",
+      "side": 1,
+      "message": "It looks like I should be using the EC ack related patch(es) from Utkarsh as the base for these patches.\nI need to look into the details of that.\nI expect to post these patches to internal reviews on Monday (2/1), and post the patches upstream on Tuesday, if everything goes smoothly.\nI also plan to post https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2657915 upstream. Let me know if you have any concerns.",
+      "parentUuid": "e6d2a7d7_cf5d57d6",
+      "revId": "75f0b4a39b0554eed032cb609373789b29a6c59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
