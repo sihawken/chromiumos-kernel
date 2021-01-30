@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc3f053_a3f70caf",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ad8696_4de24dc1",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de0dc7a8_386cab03",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-29T09:31:03Z",
       "side": 1,
       "message": "Use ALIGN().",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 53
+      },
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a53581_8d91e0b1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de0dc7a8_386cab03",
       "range": {
         "startLine": 126,
         "startChar": 22,
@@ -66,6 +108,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f427c71_2291c463",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17548f92_e0c9331d",
+      "range": {
+        "startLine": 127,
+        "startChar": 22,
+        "endLine": 127,
+        "endChar": 53
+      },
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc4ce3c6_7fb230bb",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
         "patchSetId": 13
@@ -77,6 +143,24 @@
       "writtenOn": "2021-01-29T09:31:03Z",
       "side": 1,
       "message": "Up to you, but I would try to use a table and for loop for this.\n\nstruct {\n  struct mtk_vcodec_mem *mem;\n  struct size;\n  const char *name;\n  uint64_t *dest;\n} bufs[] \u003d {\n  {\n    \u0026inst-\u003eseg_id_buf,\n    VP8_SEG_ID_SZ,\n    \"working buffer\",\n    \u0026inst-\u003evsi-\u003edec.seg_id_buf_dma,\n  },\n  ...\n};\n\nfor (i \u003d 0; i \u003c ARRAY_SIZE(bufs); ++i) {\n  bufs[i].mem-\u003esize \u003d size;\n  err \u003d mtk_vcodec_mem_alloc(...);\n  if (err) {\n    mtk_vcodec_err(... \"Cannot allocate %s\", bufs[i].name);\n    return err;\n  }\n\n  *dest \u003d (uint64_t)mem-\u003edma_addr;\n}",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e75b46_f58261cc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "There are just 4 buffers, if there are much more buffers, your way looks very well.",
+      "parentUuid": "bc4ce3c6_7fb230bb",
       "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +184,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e13b87d5_fa42720a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d643a702_b966b437",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c30d134_1bbd9a3b",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
         "patchSetId": 13
@@ -111,6 +213,24 @@
       "writtenOn": "2021-01-29T09:31:03Z",
       "side": 1,
       "message": "Same suggestion with alloc_working_buf().",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc76dd7_b377223a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "fix",
+      "parentUuid": "1c30d134_1bbd9a3b",
       "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3219234a_c7c10b71",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7166e09_90908075",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03f30eb5_34c60450",
@@ -145,6 +283,24 @@
       "writtenOn": "2021-01-29T09:31:03Z",
       "side": 1,
       "message": "Can be static.",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ebd919_56f2e13c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f30eb5_34c60450",
       "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +322,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd9c776_2bcc5fa0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8d8609_60e925a7",
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d25cce54_291ce6ad",
@@ -179,6 +353,30 @@
       "writtenOn": "2021-01-29T09:31:03Z",
       "side": 1,
       "message": "Since the if { } has continue, just remove the else.",
+      "range": {
+        "startLine": 249,
+        "startChar": 3,
+        "endLine": 249,
+        "endChar": 8
+      },
+      "revId": "5eec334d1adfa921a25e576e60c05296ba25a1fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f639cf_9a91d403",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d25cce54_291ce6ad",
       "range": {
         "startLine": 249,
         "startChar": 3,
