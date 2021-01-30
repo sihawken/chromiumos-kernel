@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c901d36_510116ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f638e800_dbef51a7",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "506486ecb5c91a2e47e15c33c6b38bf06486aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7efe94b5_b513f625",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13678fff_71537008",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7efe94b5_b513f625",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "506486ecb5c91a2e47e15c33c6b38bf06486aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6ea307a8_a9664d03",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -60,6 +108,24 @@
       "writtenOn": "2021-01-28T08:40:09Z",
       "side": 1,
       "message": "Only some nits to me.",
+      "revId": "506486ecb5c91a2e47e15c33c6b38bf06486aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab7f6b1_a4597402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:16:34Z",
+      "side": 1,
+      "message": "Fix",
+      "parentUuid": "6ea307a8_a9664d03",
       "revId": "506486ecb5c91a2e47e15c33c6b38bf06486aba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
