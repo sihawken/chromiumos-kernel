@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "904bde6d_98af982f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:23:10Z",
+      "side": 1,
+      "message": "It is not easy to fix it. Let me see how to fix this problem。",
+      "parentUuid": "0417391f_44b143b8",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "977e411a_90736b80",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 6
@@ -526,6 +550,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8defdd4a_d04f30fc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:23:10Z",
+      "side": 1,
+      "message": "64bit align is enough, I already changed it in scp driver.",
+      "parentUuid": "cc49502f_749c0912",
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "564d465b_5c83241d",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 6
@@ -796,6 +838,30 @@
       "side": 1,
       "message": "When core decode err, don\u0027t you need to return earlier?",
       "parentUuid": "2ce705b5_7e812834",
+      "range": {
+        "startLine": 402,
+        "startChar": 1,
+        "endLine": 403,
+        "endChar": 62
+      },
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c12bae_d726d047",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:23:10Z",
+      "side": 1,
+      "message": "When playing online video， even if decode error sometimes, still need to play continue, or online video will stopped.",
+      "parentUuid": "a7bc0220_de807876",
       "range": {
         "startLine": 402,
         "startChar": 1,
