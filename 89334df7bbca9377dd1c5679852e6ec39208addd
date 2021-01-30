@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95b1804b_98593fa2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:17:05Z",
+      "side": 1,
+      "message": "Re-write commit message",
+      "parentUuid": "feb63fe2_1f38f558",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 81
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f6c74d6_a180deef",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-28T09:52:27Z",
       "side": 1,
       "message": "need to use",
+      "range": {
+        "startLine": 127,
+        "startChar": 26,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776e8a99_88622f31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6c74d6_a180deef",
       "range": {
         "startLine": 127,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be320c3_7e35adf7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "342e0f04_3f1c3b1e",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 11
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73240d18_3c826274",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d44ae9_df205d04",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73240d18_3c826274",
+      "range": {
+        "startLine": 129,
+        "startChar": 26,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf344bf1_0bb14f43",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-01-28T09:52:27Z",
       "side": 1,
       "message": "IS_ERR_OR_NULL ?",
+      "range": {
+        "startLine": 383,
+        "startChar": 5,
+        "endLine": 383,
+        "endChar": 11
+      },
+      "revId": "89334df7bbca9377dd1c5679852e6ec39208addd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3672169e_efcea778",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:17:05Z",
+      "side": 1,
+      "message": "Is NULL.",
+      "parentUuid": "bf344bf1_0bb14f43",
       "range": {
         "startLine": 383,
         "startChar": 5,

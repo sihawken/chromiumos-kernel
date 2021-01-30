@@ -496,6 +496,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80430085_26697d4e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:17:05Z",
+      "side": 1,
+      "message": "Sorry, I misunderstand, the line: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2614241/3..10/drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c#74  must be initialed as NULL, This is not necessary.",
+      "parentUuid": "908fb6b1_785c85fc",
+      "range": {
+        "startLine": 234,
+        "startChar": 30,
+        "endLine": 234,
+        "endChar": 37
+      },
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a58ce93_55f131a8",
