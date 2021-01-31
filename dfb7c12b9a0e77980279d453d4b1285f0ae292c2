@@ -33,6 +33,24 @@
       "message": "I haven\u0027t confirmed that this is the right factory branch that you\u0027ll be using, but the cherry-pick itself looks good.",
       "revId": "dfb7c12b9a0e77980279d453d4b1285f0ae292c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c2284e_73f95163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-01-31T14:10:25Z",
+      "side": 1,
+      "message": "Thanks Evan, \n\nSorry not being explicit, I was trying to ask your help to confirm the branch that the CL is coming from - \tchromeos-5.4. \n\nAnd it seems correct since the factory branch has specified for it as chromeos-5.4",
+      "parentUuid": "8e14235e_045e1857",
+      "revId": "dfb7c12b9a0e77980279d453d4b1285f0ae292c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
