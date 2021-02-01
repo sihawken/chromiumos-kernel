@@ -33,6 +33,23 @@
       "message": "Hi Rui and Irui, sorry that I missed notification email for this code review. \nOnly got to realize this after getting comment from Alex. \nYou can ping me next time as well if you don\u0027t get expected review from me. ",
       "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7638cb93_3c546245",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-02-01T17:14:15Z",
+      "side": 1,
+      "message": "can you explain how this change fixes the reported issue?\n\ndo we need any error handling when cmd-\u003eflags !\u003d 0 as before?\ndo we need any speed or format setting when V4L2_DEC_CMD_STOP?",
+      "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
