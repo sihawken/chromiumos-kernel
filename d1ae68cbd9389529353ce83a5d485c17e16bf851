@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c396bbb2_77a64536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-01T09:27:18Z",
+      "side": 1,
+      "message": "This doesn\u0027t build, as it requires the pwrap dts changes.\n\nYidi: I\u0027ll move it out of the stack, and you can pull it back it Asurada ToT.",
+      "revId": "d1ae68cbd9389529353ce83a5d485c17e16bf851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
