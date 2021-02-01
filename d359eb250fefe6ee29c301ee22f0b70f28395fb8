@@ -33,6 +33,24 @@
       "message": "Looks good, for whatever my opinion is worth! I\u0027ll probably add my Reviewed-by on the upstream submission when you get it up.\n\nIf you really want to double-check things with the debug tools, you can try building with an extra USE flag from here:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/eclass/cros-kernel2.eclass?q\u003dfile:cros-kernel2.eclass\nand then deploy it and run your tests.\n\nLike, `USE\u003d\"kasan\" emerge-${BOARD} chromeos-kernel-4_19` -- or maybe even USE\u003ddebug (adds several other options).",
       "revId": "d359eb250fefe6ee29c301ee22f0b70f28395fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41192f3_c76f59ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-02-01T07:24:26Z",
+      "side": 1,
+      "message": "Thanks for the help and suggestions.\n\nJust got my chromium.org account all set up. Now this is FROMLIST. :)",
+      "parentUuid": "40c6bed1_f1f5df43",
+      "revId": "d359eb250fefe6ee29c301ee22f0b70f28395fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
