@@ -16,6 +16,23 @@
       "message": "This looks ok to me, but can you send a version upstream first and backport it here, as explained on https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you ?",
       "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bdec67_5275655b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-02-01T17:10:52Z",
+      "side": 1,
+      "message": "Hi Rui and Irui, sorry that I missed notification email for this code review. \nOnly got to realize this after getting comment from Alex. \nYou can ping me next time as well if you don\u0027t get expected review from me. ",
+      "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
