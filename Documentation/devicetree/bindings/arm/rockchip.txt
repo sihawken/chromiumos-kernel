@@ -140,6 +140,13 @@ Rockchip platforms device tree bindings
       - compatible = "google,veyron-pinky-rev2", "google,veyron-pinky",
 		     "google,veyron", "rockchip,rk3288";
 
+- Google Rialto:
+    Required root node properties:
+	compatible = "google,veyron-rialto-rev7", "google,veyron-rialto-rev8",
+		     "google,veyron-rialto-rev6", "google,veyron-rialto-rev5",
+		     "google,veyron-rialto-rev4", "google,veyron-rialto-rev3",
+		     "google,veyron-rialto", "google,veyron", "rockchip,rk3288";
+
 - Google Speedy (Asus C201 Chromebook):
     Required root node properties:
       - compatible = "google,veyron-speedy-rev9", "google,veyron-speedy-rev8",
