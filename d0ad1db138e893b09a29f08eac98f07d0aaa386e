@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617a3479_1735392b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-01T22:09:21Z",
+      "side": 1,
+      "message": "To avoid losing this in the future, we\u0027ll either want it cherry-picked to chromeos-5.10 (latest kernel branch) too, or file a follow-up upstreaming bug, or both.",
+      "revId": "d0ad1db138e893b09a29f08eac98f07d0aaa386e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
