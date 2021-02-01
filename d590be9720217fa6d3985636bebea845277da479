@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd5595b_4494f0eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-02-01T05:12:43Z",
+      "side": 1,
+      "message": "re-voting CR+1 and V+1 as the new patchset is uploaded.\n\nSrini,\nCan you please look into the CL and vote for CR+2 and CQ+2?",
+      "revId": "d590be9720217fa6d3985636bebea845277da479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
