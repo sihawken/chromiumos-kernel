@@ -16,6 +16,23 @@
       "message": "re-voting CR+1 and V+1 as the new patchset is uploaded.\n\nSrini,\nCan you please look into the CL and vote for CR+2 and CQ+2?",
       "revId": "d590be9720217fa6d3985636bebea845277da479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309c5cd1_ea814504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-02-01T07:41:07Z",
+      "side": 1,
+      "message": "Srini,\n\nWe are able to successfully compile the code, hence you can vote for CQ+2.",
+      "revId": "d590be9720217fa6d3985636bebea845277da479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
