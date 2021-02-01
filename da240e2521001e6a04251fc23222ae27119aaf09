@@ -16,6 +16,24 @@
       "message": "change in mac80211-4.2/status.c relies on change in crrev.com/c/1058989 which already landed is causing build failures due to:\n\nchromeos-kernel-3_18-3.18-r2627: /build/gale/tmp/portage/sys-kernel/chromeos-kernel-3_18-3.18-r2627/work/chromeos-kernel-3_18-3.18/net/mac80211-4.2/status.c: In function \u0027ieee80211_report_ack_skb\u0027:\nchromeos-kernel-3_18-3.18-r2627: /build/gale/tmp/portage/sys-kernel/chromeos-kernel-3_18-3.18-r2627/work/chromeos-kernel-3_18-3.18/net/mac80211-4.2/status.c:490:5: error: too few arguments to function \u0027cfg80211_probe_status\u0027\nchromeos-kernel-3_18-3.18-r2627:      cfg80211_probe_status(sdata-\u003edev, hdr-\u003eaddr1,\nchromeos-kernel-3_18-3.18-r2627:      ^\nchromeos-kernel-3_18-3.18-r2627: In file included from /build/gale/tmp/portage/sys-kernel/chromeos-kernel-3_18-3.18-r2627/work/chromeos-kernel-3_18-3.18/include/wireless-4.2/net/mac80211.h:22:0,\nchromeos-kernel-3_18-3.18-r2627:                  from /build/gale/tmp/portage/sys-kernel/chromeos-kernel-3_18-3.18-r2627/work/chromeos-kernel-3_18-3.18/net/mac80211-4.2/status.c:15:\nchromeos-kernel-3_18-3.18-r2627: /build/gale/tmp/portage/sys-kernel/chromeos-kernel-3_18-3.18-r2627/work/chromeos-kernel-3_18-3.18/include/wireless-4.2/net/cfg80211.h:4861:6: note: declared here\nchromeos-kernel-3_18-3.18-r2627:  void cfg80211_probe_status(struct net_device *dev, const u8 *addr,\nchromeos-kernel-3_18-3.18-r2627:       ^\n\nand will be reverted.  Please don\u0027t land this until above is remedied.",
       "revId": "da240e2521001e6a04251fc23222ae27119aaf09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3ceedf_abc5b820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-02-01T05:05:19Z",
+      "side": 1,
+      "message": "This compilation issue will be resolved with this CL https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1058885 \nPlease check with this CL that it helps to resolve the compilation issue.",
+      "parentUuid": "478ca995_5d9c4006",
+      "revId": "da240e2521001e6a04251fc23222ae27119aaf09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
