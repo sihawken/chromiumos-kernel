@@ -1,0 +1,90 @@
+From 8b855fc86efedc514fa2c15cbaf91824100d7e95 Mon Sep 17 00:00:00 2001
+From: Louis Li <ching-shih.li@amd.corp-partner.google.com>
+Date: Mon, 01 Feb 2021 05:50:23 +0000
+Subject: [PATCH] Revert "FROMLIST: drm/amd/display: Tune min clk values for MPO for RV"
+
+This reverts commit 6c6b00d36d56261f4604ff0b52b151e85ec3a460.
+
+Reason for revert:
+1. This patch is no more required, bcz of another solution is concluded and verified.
+2. Need revert this CL. Then new CL can be applied.
+3. Requested to revert by Pratik Vishwakarma <Pratik.Vishwakarma@amd.com>.
+
+Original change's description:
+> FROMLIST: drm/amd/display: Tune min clk values for MPO for RV
+>
+> [Why]
+> Incorrect values were resulting in flash lines
+> when MPO was enabled and system was left idle.
+>
+> [How]
+> Increase min clk values only when MPO is enabled
+> and display is active to not affect S3 power.
+>
+> Signed-off-by: Pratik Vishwakarma <Pratik.Vishwakarma@amd.com>
+> Reviewed-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+> (am from https://patchwork.freedesktop.org/patch/397720/)
+>
+> BUG=b:163476639, b:171282557, b:170777798
+> TEST=Pause Youtube p/b, no flash line occurs
+>
+> Signed-off-by: Pratik Vishwakarma <Pratik.Vishwakarma@amd.com>
+> Change-Id: I7b6e8fcd94bdbacedbb7718597874ca82c855b58
+> Reviewed-on: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2507197
+> Reviewed-by: Drew Davenport <ddavenport@chromium.org>
+> Reviewed-by: Sean Paul <seanpaul@chromium.org>
+
+Bug: b:163476639
+Bug: b:171282557
+Bug: b:170777798
+Change-Id: Ifded7e555d152c6258f512ad0802422547bd8a90
+---
+
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn10/rv1_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn10/rv1_clk_mgr.c
+index 832a4305..2718396 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn10/rv1_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn10/rv1_clk_mgr.c
+@@ -187,17 +187,6 @@
+ 	clk_mgr->base.clks.max_supported_dppclk_khz = new_clocks->max_supported_dppclk_khz;
+ }
+ 
+-static bool is_mpo_enabled(struct dc_state *context)
+-{
+-	int i;
+-
+-	for (i = 0; i < context->stream_count; i++) {
+-		if (context->stream_status[i].plane_count > 1)
+-			return true;
+-	}
+-	return false;
+-}
+-
+ static void rv1_update_clocks(struct clk_mgr *clk_mgr_base,
+ 			struct dc_state *context,
+ 			bool safe_to_lower)
+@@ -292,22 +281,9 @@
+ 		if (pp_smu->set_hard_min_fclk_by_freq &&
+ 				pp_smu->set_hard_min_dcfclk_by_freq &&
+ 				pp_smu->set_min_deep_sleep_dcfclk) {
+-			// Only increase clocks when display is active and MPO is enabled
+-			if (display_count && is_mpo_enabled(context)) {
+-				pp_smu->set_hard_min_fclk_by_freq(&pp_smu->pp_smu,
+-						((new_clocks->fclk_khz / 1000) *  101) / 100);
+-				pp_smu->set_hard_min_dcfclk_by_freq(&pp_smu->pp_smu,
+-						((new_clocks->dcfclk_khz / 1000) * 101) / 100);
+-				pp_smu->set_min_deep_sleep_dcfclk(&pp_smu->pp_smu,
+-						(new_clocks->dcfclk_deep_sleep_khz + 999) / 1000);
+-			} else {
+-				pp_smu->set_hard_min_fclk_by_freq(&pp_smu->pp_smu,
+-						new_clocks->fclk_khz / 1000);
+-				pp_smu->set_hard_min_dcfclk_by_freq(&pp_smu->pp_smu,
+-						new_clocks->dcfclk_khz / 1000);
+-				pp_smu->set_min_deep_sleep_dcfclk(&pp_smu->pp_smu,
+-						(new_clocks->dcfclk_deep_sleep_khz + 999) / 1000);
+-			}
++			pp_smu->set_hard_min_fclk_by_freq(&pp_smu->pp_smu, new_clocks->fclk_khz / 1000);
++			pp_smu->set_hard_min_dcfclk_by_freq(&pp_smu->pp_smu, new_clocks->dcfclk_khz / 1000);
++			pp_smu->set_min_deep_sleep_dcfclk(&pp_smu->pp_smu, (new_clocks->dcfclk_deep_sleep_khz + 999) / 1000);
+ 		}
+ 	}
+ }
