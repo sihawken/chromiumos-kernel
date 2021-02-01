@@ -51,6 +51,24 @@
       "message": "QC, PTAL.",
       "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806e8e20_1d5b7a8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-02-01T05:53:44Z",
+      "side": 1,
+      "message": "Maharaja, Did you get a chance to take a look into this? Do you see this issue on your side?",
+      "parentUuid": "5adf1679_cb494a48",
+      "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
