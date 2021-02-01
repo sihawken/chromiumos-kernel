@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3707c257_360b71a0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-02-01T03:05:54Z",
+      "side": 1,
+      "message": "Fix the conflicts.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2614241/12/drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h#12\nIt looks that need not to move the two lines to a new patch.",
+      "parentUuid": "904bde6d_98af982f",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "977e411a_90736b80",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 6
