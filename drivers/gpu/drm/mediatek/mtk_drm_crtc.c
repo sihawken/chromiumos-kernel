@@ -81,6 +81,8 @@ struct mtk_crtc_state {
 struct mtk_cmdq_cb_data {
 	struct cmdq_pkt			*cmdq_handle;
 	struct mtk_drm_crtc		*mtk_crtc;
+	u32				pending_planes;
+	u32				pending_async_planes;
 };
 #endif
 
@@ -108,7 +110,6 @@ static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 
 static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
-	drm_crtc_handle_vblank(&mtk_crtc->base);
 	if (mtk_crtc->pending_needs_vblank) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 		mtk_crtc->pending_needs_vblank = false;
@@ -262,9 +263,9 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 	struct mtk_cmdq_cb_data *cb_data = data.data;
 
 	if (cb_data) {
-		if (data.sta == CMDQ_CB_ERROR) {
-			struct mtk_drm_crtc *mtk_crtc = cb_data->mtk_crtc;
+		struct mtk_drm_crtc *mtk_crtc = cb_data->mtk_crtc;
 
+		if (data.sta == CMDQ_CB_ERROR) {
 			if (mtk_crtc) {
 				u32 pipe;
 
@@ -276,6 +277,14 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 				mtk_drm_err("cmdq mtk_crtc null pointer\n");
 			}
 		}
+
+		DRM_DEBUG_DRIVER("pending_planes 0x%x 0x%x pending_needs_vblank %d cmdq_handle 0x%px\n",
+				 cb_data->pending_planes,
+				 cb_data->pending_async_planes,
+				 mtk_crtc->pending_needs_vblank,
+				 cb_data->cmdq_handle);
+
+		mtk_drm_finish_page_flip(mtk_crtc);
 
 		if (cb_data->cmdq_handle)
 			cmdq_pkt_destroy(cb_data->cmdq_handle);
@@ -504,6 +513,8 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 	if (crtc->state->color_mgmt_changed) {
 		int i;
 
+		DRM_DEBUG_DRIVER("color_mgmt_changed\n");
+
 		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state,
 					  cmdq_handle);
@@ -554,6 +565,12 @@ static void mtk_drm_crtc_hw_config(struct mtk_drm_crtc *mtk_crtc)
 
 		cmdq_handle = cmdq_pkt_create(mtk_crtc->cmdq_client,
 					      (2 * PAGE_SIZE));
+
+		DRM_DEBUG_DRIVER("pending_planes 0x%x 0x%x cmdq_handle 0x%px %d\n",
+				 pending_planes, pending_async_planes,
+				 cmdq_handle,
+				 mtk_crtc->pending_needs_vblank);
+
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event);
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
@@ -561,6 +578,8 @@ static void mtk_drm_crtc_hw_config(struct mtk_drm_crtc *mtk_crtc)
 		cb_data = kmalloc(sizeof(*cb_data), GFP_KERNEL);
 		cb_data->cmdq_handle = cmdq_handle;
 		cb_data->mtk_crtc = mtk_crtc;
+		cb_data->pending_planes = pending_planes;
+		cb_data->pending_async_planes = pending_async_planes;
 
 		cmdq_pkt_flush_async(cmdq_handle, ddp_cmdq_cb, cb_data);
 	}
@@ -665,6 +684,7 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 		DRM_ERROR("new event while there is still a pending event\n");
 
 	spin_lock_irq(&crtc->dev->event_lock);
+	DRM_DEBUG_DRIVER("event 0x%px\n", state->base.event);
 	if (state->base.event) {
 		state->base.event->pipe = drm_crtc_index(crtc);
 		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
@@ -682,6 +702,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 
 	if (mtk_crtc->event)
 		mtk_crtc->pending_needs_vblank = true;
+
 	mtk_drm_crtc_hw_config(mtk_crtc);
 }
 
@@ -747,7 +768,8 @@ void mtk_crtc_ddp_irq(struct drm_crtc *crtc, struct mtk_ddp_comp *comp)
 #endif
 		mtk_crtc_ddp_config(crtc, NULL);
 
-	mtk_drm_finish_page_flip(mtk_crtc);
+
+	drm_crtc_handle_vblank(&mtk_crtc->base);
 }
 
 static int mtk_drm_crtc_num_comp_planes(struct mtk_drm_crtc *mtk_crtc,

@@ -223,6 +223,11 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	state->pending.rotation = plane->state->rotation;
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("pitch %d 0x%x 0x%x dirty %d %d\n",
+			 pitch, addr, mtk_gem->dma_addr,
+			 state->pending.dirty,
+			 state->pending.async_dirty);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
