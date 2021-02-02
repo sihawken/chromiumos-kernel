@@ -1,0 +1,359 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a42632_ce3e146f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Given that: the file is all for vdec vp8 slice API.  Is \"vdec_vp8_slice_req_if.c\" a better name?  (Or anything equivalent).",
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010d62d7_7e9ec018",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Is vdec_vp8_slice_info a better name? (or vdec_vp8_slice_misc_info).  The second \"dec\" looks like duplicate.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f68a918_eab23e39",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "To neat, either:\n\n- Remove all extra spaces and tabs before :\n- Align them (by replacing tabs to spaces for example)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88e0269_32e316fb",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Remove the extra space.",
+      "range": {
+        "startLine": 60,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51dbc59a_56544217",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Maybe proper prefix it: vdec_vp8_slice_dpb_info ?",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf152ee_25aa79ae",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Should you also mention you try to make it XX bit alignment?",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac506b3a_d663ac20",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "vdec_vp8_slice_vsi",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6ede5c_1eb55af1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "To neat, arrange the spaces by either options.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 48
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12829d30_80fec36e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "vdec_vp8_slice_inst",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab07d7b_36052848",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "To neat.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efec85a6_daefa5d3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "vdec_vp8_slice_get_ctrl_ptr",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 25
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abc9913_11c49315",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Merge to line 242.",
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf109a55_47aa1144",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Over col-80.",
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4eb1058_ed045e07",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "d",
+      "range": {
+        "startLine": 253,
+        "startChar": 32,
+        "endLine": 253,
+        "endChar": 35
+      },
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc92e201_9cc5ae8b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Join to the block at line 263.  (Remove the blank line at line 262.)",
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a91978_f91c990d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "vb2_v4l2 is unused.  Remove it?",
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4cf812_572dae33",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-02T07:26:31Z",
+      "side": 1,
+      "message": "Over 80-col.",
+      "revId": "5697848257dc2989683907d6d0b02d8e9567f2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
