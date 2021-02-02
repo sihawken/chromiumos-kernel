@@ -16,6 +16,24 @@
       "message": "Hi MTK team,\nDo we still need these 3 CLs?\ncrrev/c/2614879: Revert \"FROMLIST: drm/mediatek: dsi: fix scrolling of panel with small hfp or hbp\"\ncrrev/c/2614880: UPSTREAM: drm/mediatek: dsi: fix scrolling of panel with small hfp or hbp\ncrrev/c/2614881: UPSTREAM: drm/mediatek: dsi: Modify horizontal front/back porch byte formula\n\nHi qwen@ and xji@,\nWhen testing the combination D, we only use these following 4 CLs, not including the above 3, right?\ncrrev/c/2604806: TEST-ONLY:drm/bridge:anx7625:enable DSI EOTP\ncrrev/c/2644269: FIXUP: FROMLIST: drm/bridge: anx7625: tune K value of anx762\ncrrev/c/2645271: FROMELIST:drm/mediatek: fine tune the data lane trail by project dts\ncrrev/c/2645272: CHROMIUM: arm64: dts: mt8183-jacuzzi: tune the trail in jacuzzi project\n",
       "revId": "a4a4db7aeb82d7839c1d1838abb72d479744dbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3794c20d_2743dedf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468112
+      },
+      "writtenOn": "2021-02-02T09:19:31Z",
+      "side": 1,
+      "message": "Hi Chentsung,\nYes. Combination D only includes 4 CLs listed below.\ncrrev/c/2604806: TEST-ONLY:drm/bridge:anx7625:enable DSI EOTP\ncrrev/c/2644269: FIXUP: FROMLIST: drm/bridge: anx7625: tune K value of anx762\ncrrev/c/2645271: FROMELIST:drm/mediatek: fine tune the data lane trail by project dts\ncrrev/c/2645272: CHROMIUM: arm64: dts: mt8183-jacuzzi: tune the trail in jacuzzi project",
+      "parentUuid": "02a8674c_82926160",
+      "revId": "a4a4db7aeb82d7839c1d1838abb72d479744dbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
