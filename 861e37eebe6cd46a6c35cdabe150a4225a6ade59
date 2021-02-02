@@ -68,6 +68,24 @@
       "parentUuid": "7638cb93_3c546245",
       "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178a78d2_2db64051",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-02-02T02:05:53Z",
+      "side": 1,
+      "message": "Thank you Irui for explanation.\n\n\u003e\u003e\tfail_on_test(cmd.start.format \u003d\u003d ~0U);\n\u003e\u003e\tfail_on_test(cmd.start.speed \u003d\u003d ~0);\n\nAs we have above code, I think we need to set speed and format to 0 as you did.",
+      "parentUuid": "5c3e6a3f_8763fc37",
+      "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
