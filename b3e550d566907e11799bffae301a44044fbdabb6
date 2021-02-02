@@ -68,6 +68,23 @@
       "message": "Verifies this series on elm 4.19",
       "revId": "b3e550d566907e11799bffae301a44044fbdabb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92391d30_a0d29050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-02-02T02:56:57Z",
+      "side": 1,
+      "message": "Should we abandon this?\n\nI think https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2604806 is the right patch to enable EOTP.\n\nAccording to the header file, MIPI_DSI_MODE_EOT_PACKET is a disable bit.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-4.19/include/drm/drm_mipi_dsi.h#131",
+      "revId": "b3e550d566907e11799bffae301a44044fbdabb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
