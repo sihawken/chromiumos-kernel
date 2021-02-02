@@ -105,6 +105,24 @@
       "parentUuid": "3794c20d_2743dedf",
       "revId": "a4a4db7aeb82d7839c1d1838abb72d479744dbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efbef9b_3b4027d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2021-02-02T11:44:12Z",
+      "side": 1,
+      "message": "I have rebased this CL. \n\nThose CLs are already merged in kernel mainline.\nWe can cherry-pick late.\ncrrev/c/2614879: Revert \"FROMLIST: drm/mediatek: dsi: fix scrolling of panel with small hfp or hbp\"\ncrrev/c/2614880: UPSTREAM: drm/mediatek: dsi: fix scrolling of panel with small hfp or hbp\ncrrev/c/2614881: UPSTREAM: drm/mediatek: dsi: Modify horizontal front/back porch byte formula",
+      "parentUuid": "fa585d8d_0dcda338",
+      "revId": "a4a4db7aeb82d7839c1d1838abb72d479744dbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
