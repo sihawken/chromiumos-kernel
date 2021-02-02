@@ -50,6 +50,24 @@
       "message": "can you explain how this change fixes the reported issue?\n\ndo we need any error handling when cmd-\u003eflags !\u003d 0 as before?\ndo we need any speed or format setting when V4L2_DEC_CMD_STOP?",
       "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3e6a3f_8763fc37",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2021-02-02T01:24:58Z",
+      "side": 1,
+      "message": "1. as comment on issue: v4l2 compliance code:\n\u003e\u003e\tcmd.cmd \u003d V4L2_DEC_CMD_STOP;\n\u003e\u003e\tcmd.flags \u003d ~0;\n\u003e\u003e\tret \u003d doioctl(node, VIDIOC_TRY_DECODER_CMD, \u0026cmd);\n\u003e\u003e\tfail_on_test(ret !\u003d 0);\ncmd-\u003eflag !\u003d 0 in this case, if we do error handling here, for example return EINVAL, the case will failed,\nso we think just set to 0.\n\n2. same reasons about speed and format settings:\n\u003e\u003e\tcmd.cmd \u003d V4L2_DEC_CMD_START;\n\u003e\u003e\tcmd.flags \u003d 0;\n\u003e\u003e\tcmd.start.speed \u003d ~0;\n\u003e\u003e\tcmd.start.format \u003d ~0U;\n\u003e\u003e\tret \u003d doioctl(node, VIDIOC_TRY_DECODER_CMD, \u0026cmd);\n\u003e\u003e\tfail_on_test(ret);\n\u003e\u003e\tfail_on_test(cmd.start.format \u003d\u003d ~0U);\n\u003e\u003e\tfail_on_test(cmd.start.speed \u003d\u003d ~0);\n\u003e\u003e\tfail_on_test(is_decoder \u0026\u0026 cmd.start.format);\n\u003e\u003e\tfail_on_test(is_decoder \u0026\u0026 cmd.start.speed); \nv4l2 compliance suit set speed and format non-zero, we don\u0027t think it need to set specific speed and format settings, just set 0 is OK. how do you think ?",
+      "parentUuid": "7638cb93_3c546245",
+      "revId": "861e37eebe6cd46a6c35cdabe150a4225a6ade59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
