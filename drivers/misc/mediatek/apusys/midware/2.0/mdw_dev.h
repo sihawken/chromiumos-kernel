@@ -36,6 +36,7 @@ struct mdw_dev {
 
 	struct list_head m_item; // to mgr
 	struct list_head s_list; // for sync msg
+	struct mutex msg_mtx;
 
 	uint64_t magic;
 	uint8_t version;

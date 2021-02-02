@@ -367,9 +367,7 @@ int mdw_usr_run_cmd_async(struct mdw_usr *u, struct apusys_ioctl_cmd *in)
 	c->tgid = u->tgid;
 
 	mutex_lock(&u->mtx);
-	mdw_flw_debug("\n");
 	list_add_tail(&c->u_item, &u->cmd_list);
-	mdw_flw_debug("\n");
 	md = mdw_dev_get_md();
 	if (!md) {
 		ret = -ENODEV;
@@ -416,7 +414,7 @@ int mdw_wait_cmd(struct mdw_apu_cmd *c)
 
 	/* return busy from rv status */
 	if (c->s_msg.msg.c.status == MDW_IPI_MSG_STATUS_BUSY) {
-		mdw_drv_warn("up busy\n");
+		mdw_drv_warn("pid(%d) up busy\n", current->pid);
 		ret = -EBUSY;
 	}
 
@@ -449,7 +447,8 @@ int mdw_usr_wait_cmd(struct mdw_usr *u, struct apusys_ioctl_cmd *in)
 	mutex_unlock(&u->mtx);
 
 	if (!c) {
-		mdw_drv_err("no cmd(0x%llx) to wait\n", in->cmd_id);
+		mdw_drv_err("pid(%d) no cmd(0x%llx) to wait\n",
+			current->pid, in->cmd_id);
 		return -EINVAL;
 	}
 	mdw_flw_debug("wait cmd(0x%llx)\n", c->kid);

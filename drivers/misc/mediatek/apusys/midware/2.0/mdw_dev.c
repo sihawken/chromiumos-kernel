@@ -103,14 +103,14 @@ static struct mdw_ipi_msg_sync *mdw_dev_get_msg(struct mdw_dev *md,
 
 	mdw_drv_debug("get msg(0x%llx)\n", sync_id);
 
-	mutex_lock(&md->mtx);
+	mutex_lock(&md->msg_mtx);
 	list_for_each_safe(list_ptr, tmp, &md->s_list) {
 		s_msg = list_entry(list_ptr, struct mdw_ipi_msg_sync, ud_item);
 		if (s_msg->msg.sync_id == sync_id)
 			break;
 		s_msg = NULL;
 	}
-	mutex_unlock(&md->mtx);
+	mutex_unlock(&md->msg_mtx);
 
 	return s_msg;
 }
@@ -122,14 +122,18 @@ static int mdw_dev_send_msg(struct mdw_dev *md, struct mdw_ipi_msg_sync *s_msg)
 	s_msg->msg.sync_id = (uint64_t)s_msg;
 	mdw_drv_debug("sync id(0x%llx)\n", s_msg->msg.sync_id);
 
+	mutex_lock(&md->msg_mtx);
 	list_add_tail(&s_msg->ud_item, &md->s_list);
+	mutex_unlock(&md->msg_mtx);
 
 	/* send */
 	ret = apu_ctrl_send_msg(MDW_SEND_CMD_ID,
 		&s_msg->msg, sizeof(struct mdw_ipi_msg), 0);
 	if (ret) {
 		mdw_drv_err("send msg(0x%llx) fail\n", s_msg->msg.sync_id);
+		mutex_lock(&md->msg_mtx);
 		list_del(&s_msg->ud_item);
+		mutex_unlock(&md->msg_mtx);
 	}
 
 	return ret;
@@ -160,9 +164,9 @@ static int mdw_dev_send_sync(struct mdw_dev *md, struct mdw_ipi_msg *msg)
 	/* wait for response */
 	if (!wait_for_completion_timeout(&s_msg->cmplt, timeout)) {
 		mdw_drv_err("ipi no response\n");
-		mutex_lock(&md->mtx);
+		mutex_lock(&md->msg_mtx);
 		list_del(&s_msg->ud_item);
-		mutex_unlock(&md->mtx);
+		mutex_unlock(&md->msg_mtx);
 		ret = -ETIME;
 	} else {
 		memcpy(msg, &s_msg->msg, sizeof(*msg));
@@ -185,7 +189,7 @@ static int mdw_dev_send_cmd(struct mdw_dev *md, struct mdw_apu_cmd *c)
 {
 	int ret = 0;
 
-	mdw_drv_debug("run cmd(0x%llx/0x%llx)\n", c->u_hdr->uid, c->kid);
+	mdw_drv_debug("pid(%d) run cmd(0x%llx/0x%llx)\n", current->pid, c->u_hdr->uid, c->kid);
 
 	c->s_msg.msg.id = MDW_IPI_APU_CMD;
 	c->s_msg.msg.c.iova = c->buf.kmem.iova;
@@ -195,7 +199,7 @@ static int mdw_dev_send_cmd(struct mdw_dev *md, struct mdw_apu_cmd *c)
 	/* send */
 	ret = mdw_dev_send_msg(md, &c->s_msg);
 	if (ret)
-		mdw_drv_err("send msg fail\n");
+		mdw_drv_err("pid(%d) send msg fail\n", current->pid);
 
 	return ret;
 }
@@ -237,23 +241,25 @@ rewait:
 		}
 
 	} else if (ret == 0) { //timeout
-		mdw_drv_err("cmd(0x%llx) timeout ms(%u)\n",
-			c->kid, jiffies_to_msecs(timeout));
+		mdw_drv_err("pid(%d) cmd(0x%llx) timeout ms(%u)\n",
+			current->pid, c->kid, jiffies_to_msecs(timeout));
 		ret = -ETIME;
 
 	} else if (ret < 0) { //error
-		mdw_drv_err("cmd(0x%llx) fail(%d)\n", c->kid, ret);
+		mdw_drv_err("pid(%d) cmd(0x%llx) fail(%d)\n",
+			current->pid, c->kid, ret);
 	} else { //success
+		mdw_drv_debug("pid(%d) wait cmd(0x%llx/0x%llx) ok\n", current->pid, c->u_hdr->uid, c->kid);
 		ret = 0;
 	}
 
 	if (ret) {
-		mutex_lock(&md->mtx);
+		mutex_lock(&md->msg_mtx);
 		if (list_empty_careful(&c->d_item))
 			list_del(&c->s_msg.ud_item);
 		else
 			list_del(&c->d_item);
-		mutex_unlock(&md->mtx);
+		mutex_unlock(&md->msg_mtx);
 	} else if (c->s_msg.msg.c.status){
 		ret = -ETIME;
 	}
@@ -274,10 +280,12 @@ static int mdw_dev_lock_msg(struct mdw_dev *md)
 	}
 
 	/* check msg list empty */
+	mutex_lock(&md->msg_mtx);
 	if (!list_empty_careful(&md->s_list))
 		ret = -EBUSY;
 	else
 		atomic_set(&md->clock_flag, 1);
+	mutex_unlock(&md->msg_mtx);
 
 out:
 	mutex_unlock(&md->mtx);
@@ -336,16 +344,16 @@ static void mdw_ipi_callback(u32 id, void *priv, void *data, u32 len)
 	struct mdw_dev *md = (struct mdw_dev *)priv;
 	struct mdw_ipi_msg_sync *s_msg = NULL;
 
-	mdw_drv_debug("callback (%d)\n", msg->id);
+	mdw_drv_debug("callback msg(%d/0x%llx)\n", msg->id, msg->sync_id);
 
 	s_msg = mdw_dev_get_msg(md, msg->sync_id);
 	if (!s_msg)
 		mdw_drv_err("get msg fail(0x%llx)\n", msg->sync_id);
 	else {
-		mutex_lock(&md->mtx);
 		memcpy(&s_msg->msg, msg, sizeof(*msg));
+		mutex_lock(&md->msg_mtx);
 		list_del(&s_msg->ud_item);
-		mutex_unlock(&md->mtx);
+		mutex_unlock(&md->msg_mtx);
 		complete(&s_msg->cmplt);
 	}
 }
@@ -510,6 +518,7 @@ struct mdw_dev *mdw_dev_create(struct platform_device *pdev)
 
 	/* init up dev */
 	mutex_init(&md->mtx);
+	mutex_init(&md->msg_mtx);
 	INIT_LIST_HEAD(&md->s_list);
 	atomic_set(&md->is_init, 0);
 	INIT_LIST_HEAD(&md->c_list);
