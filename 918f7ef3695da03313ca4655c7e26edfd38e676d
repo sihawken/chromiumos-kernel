@@ -69,6 +69,24 @@
       "parentUuid": "5adf1679_cb494a48",
       "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6630acb9_81dec462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-02-02T18:26:25Z",
+      "side": 1,
+      "message": "We are validating the firmware changes for this issue. We will push the firmware, once the validation is done.",
+      "parentUuid": "806e8e20_1d5b7a8a",
+      "revId": "918f7ef3695da03313ca4655c7e26edfd38e676d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
