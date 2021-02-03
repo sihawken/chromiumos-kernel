@@ -16,6 +16,24 @@
       "message": "Hikaru, I assume this should be picked over to v5.4-arcvm for the ACK boards?",
       "revId": "595a298ed05c7db181eae398a53572e2d1981645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9022458a_b4391b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-02-03T02:56:56Z",
+      "side": 1,
+      "message": "Yes. Please create a cherry-pick CL after this CL is submitted.",
+      "parentUuid": "f45d6322_481b3a6f",
+      "revId": "595a298ed05c7db181eae398a53572e2d1981645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
