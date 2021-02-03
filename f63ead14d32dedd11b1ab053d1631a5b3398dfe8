@@ -354,6 +354,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46e20ae_c1b62da3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-03T08:11:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f8ef016_7e693a7e",
+      "revId": "f63ead14d32dedd11b1ab053d1631a5b3398dfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec64283e_a51ebcc3",
