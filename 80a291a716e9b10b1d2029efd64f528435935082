@@ -16,6 +16,23 @@
       "message": "Hmm, I am very surprised that the complete event can be executed even before the add command returns. However I\u0027m convinced this was due to NULL pointer when accessing monitor and can\u0027t think of any other reason.",
       "revId": "80a291a716e9b10b1d2029efd64f528435935082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d051f2_72b3d0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-02-03T06:43:33Z",
+      "side": 1,
+      "message": "Thanks for the quick fix, Howard!",
+      "revId": "80a291a716e9b10b1d2029efd64f528435935082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
