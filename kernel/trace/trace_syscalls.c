@@ -329,6 +329,13 @@ static void ftrace_syscall_enter(void *data, struct pt_regs *regs, long id)
 	memcpy(entry->args, args, sizeof(unsigned long) * sys_data->nb_args);
 
 	trace_event_buffer_commit(&fbuffer);
+#ifdef CONFIG_CORESIGHT_STM
+	event_trigger_unlock_commit(trace_file, buffer, event, entry,
+				    irq_flags, pc, 0);
+#else
+	event_trigger_unlock_commit(trace_file, buffer, event, entry,
+				    trace_ctx);
+#endif
 }
 
 static void ftrace_syscall_exit(void *data, struct pt_regs *regs, long ret)
@@ -365,6 +372,13 @@ static void ftrace_syscall_exit(void *data, struct pt_regs *regs, long ret)
 	entry->ret = syscall_get_return_value(current, regs);
 
 	trace_event_buffer_commit(&fbuffer);
+#ifdef CONFIG_CORESIGHT_STM
+	event_trigger_unlock_commit(trace_file, buffer, event, entry,
+				    irq_flags, pc, 0);
+#else
+	event_trigger_unlock_commit(trace_file, buffer, event, entry,
+				    trace_ctx);
+#endif
 }
 
 static int reg_event_syscall_enter(struct trace_event_file *file,
