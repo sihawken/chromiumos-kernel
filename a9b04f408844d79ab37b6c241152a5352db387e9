@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a96940_b1143eb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-02-03T17:30:36Z",
+      "side": 1,
+      "message": "Inclusive language: QuickHealth",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "a9b04f408844d79ab37b6c241152a5352db387e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
