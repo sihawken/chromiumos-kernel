@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c706ea9c_b58d3e99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-02-03T17:53:22Z",
+      "side": 1,
+      "message": "This CL adds back the reverted CL https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2659587. Earlier we had to revert the CL due to build errors. \nThen we found that above CL has the dependency over https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1058885, hence both the CL\u0027s should be merged together.",
+      "revId": "e14a32d805037b39e46ab229ada2e9be4d2bd383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
