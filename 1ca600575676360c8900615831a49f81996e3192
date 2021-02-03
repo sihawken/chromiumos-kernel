@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c662dd2b_c10ff0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-02-03T00:09:21Z",
+      "side": 1,
+      "message": "Ricky, please look at https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12441.B/kernel_faq.md#upstream_backport_fromlist_and-you and use previous BACKPORT FROMGIT commits as a reference.\n\nThis commit message is wrong in many ways - please fix",
+      "revId": "1ca600575676360c8900615831a49f81996e3192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
