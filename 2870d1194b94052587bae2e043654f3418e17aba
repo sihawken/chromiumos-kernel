@@ -105,6 +105,24 @@
       "parentUuid": "0cf43c90_8e6f61a9",
       "revId": "2870d1194b94052587bae2e043654f3418e17aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ba9809_a96ca942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273510
+      },
+      "writtenOn": "2021-02-03T05:21:43Z",
+      "side": 1,
+      "message": "Cooper: I talked to Sean. It looks like he\u0027s referring to the mailing list archives [1] (see under \"Possible regressions\").\n\nAlso, why is the upstream version of the patch so different from this CL? Is it because of conflict resolution? If so can you elaborate some more in the CL description (I know you listed conflicts in the description, but maybe give a high-level explanation too for why that patch doesn\u0027t apply as-is on this kernel version).\n\n[1] https://www.mail-archive.com/intel-gfx@lists.freedesktop.org/msg240492.html",
+      "parentUuid": "2596bdbb_f1793074",
+      "revId": "2870d1194b94052587bae2e043654f3418e17aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
