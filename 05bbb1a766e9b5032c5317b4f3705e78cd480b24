@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70415868_32d35955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-03T10:57:03Z",
+      "side": 1,
+      "message": " chromeos-kernel-5_10-5.10.12-r87: Inconsistent kallsyms data\n chromeos-kernel-5_10-5.10.12-r87: Try make KALLSYMS_EXTRA_PASS\u003d1 as a workaround\n\nweird.\n\nTry again.",
+      "revId": "05bbb1a766e9b5032c5317b4f3705e78cd480b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
