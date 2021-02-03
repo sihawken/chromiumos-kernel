@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117128a0_dfa58fb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-02-03T17:58:45Z",
+      "side": 1,
+      "message": "Important Note:\nThis CL and should be in CQ along with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1058885, otherwise there will be build errors as both the CL\u0027s are interdependent.",
+      "revId": "82483e7ff2523013046fc8a1714687742801d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
