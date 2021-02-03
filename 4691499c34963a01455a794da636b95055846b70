@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b8130f_a9755852",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-03T05:51:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3707c257_360b71a0",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "977e411a_90736b80",
@@ -590,6 +614,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7295eb_bc50a00a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-03T05:51:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8defdd4a_d04f30fc",
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564d465b_5c83241d",
@@ -886,6 +928,30 @@
       "side": 1,
       "message": "When playing online video， even if decode error sometimes, still need to play continue, or online video will stopped.",
       "parentUuid": "a7bc0220_de807876",
+      "range": {
+        "startLine": 402,
+        "startChar": 1,
+        "endLine": 403,
+        "endChar": 62
+      },
+      "revId": "4691499c34963a01455a794da636b95055846b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd967bbf_e5a9f14d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-03T05:51:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c6c12bae_d726d047",
       "range": {
         "startLine": 402,
         "startChar": 1,
