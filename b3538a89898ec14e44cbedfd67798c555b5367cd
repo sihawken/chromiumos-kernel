@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da93b89b_d108043d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-04T23:23:13Z",
+      "side": 1,
+      "message": "All 6 patches from here are present: https://www.spinics.net/lists/netdev/msg713565.html",
+      "revId": "b3538a89898ec14e44cbedfd67798c555b5367cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
