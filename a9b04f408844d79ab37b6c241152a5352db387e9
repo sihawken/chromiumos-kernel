@@ -57,6 +57,24 @@
       "parentUuid": "3efa5c06_74abcdf8",
       "revId": "a9b04f408844d79ab37b6c241152a5352db387e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f8e770_5239d37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-02-04T17:34:47Z",
+      "side": 1,
+      "message": "Nevermind. Sorry, I missed read the title as FROMLIST instead of FROMGIT",
+      "parentUuid": "14c2f23c_b9478569",
+      "revId": "a9b04f408844d79ab37b6c241152a5352db387e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
