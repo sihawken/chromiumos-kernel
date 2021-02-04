@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21943dcb_3c700567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-04T23:15:13Z",
+      "side": 1,
+      "message": "Does this Need a Cq-Depend on some of the patches higher in the stack? Like if the CQ only landed half of these, would something be broken because of the reverts?",
+      "revId": "95f25da0f986d36613bc03f73f26b5945a61c472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
