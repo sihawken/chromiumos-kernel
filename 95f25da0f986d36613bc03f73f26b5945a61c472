@@ -16,6 +16,24 @@
       "message": "Does this Need a Cq-Depend on some of the patches higher in the stack? Like if the CQ only landed half of these, would something be broken because of the reverts?",
       "revId": "95f25da0f986d36613bc03f73f26b5945a61c472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b40d095_67e6adbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-02-04T23:22:33Z",
+      "side": 1,
+      "message": "There is no compilation dependency. These reverts just reverts temporary fix for a bug that happens very rarely. Other patches from the stack provide proper fix for the same issue and replaces the reverts. Would it be better to add CQ-dependency?",
+      "parentUuid": "21943dcb_3c700567",
+      "revId": "95f25da0f986d36613bc03f73f26b5945a61c472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
