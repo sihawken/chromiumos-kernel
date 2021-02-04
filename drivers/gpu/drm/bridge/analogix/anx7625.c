@@ -236,11 +236,11 @@ static int anx7625_aux_dpcd_read(struct anx7625_data *ctx,
 
 	/* Set aux access address */
 	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
-				 AP_AUX_ADDR_7_0, 0x50);
+				 AP_AUX_ADDR_7_0, addrl);
 	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
-				 AP_AUX_ADDR_15_8, 0);
+				 AP_AUX_ADDR_15_8, addrm);
 	ret |= anx7625_write_and(ctx, ctx->i2c.rx_p0_client,
-				 AP_AUX_ADDR_19_16, 0xf0);
+				 AP_AUX_ADDR_19_16, addrh);
 
 	/* Enable aux access */
 	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p0_client,
@@ -712,9 +712,9 @@ static int anx7625_hdcp_setting(struct anx7625_data *ctx)
 	u8 bcap;
 	struct device *dev = &ctx->client->dev;
 
-	if (!(ctx->hdcp_support && ctx->hdcp_en)) {
-		DRM_DEV_DEBUG_DRIVER(dev, "hdcp_support(%d), hdcp_en(%d)\n",
-				     ctx->hdcp_support, ctx->hdcp_en);
+	if (!ctx->pdata.hdcp_support) {
+		DRM_DEV_DEBUG_DRIVER(dev, "hdcp_support(%d)\n",
+				     ctx->pdata.hdcp_support);
 		DRM_DEV_DEBUG_DRIVER(dev, "disable HDCP by config\n");
 		return anx7625_write_and(ctx, ctx->i2c.rx_p1_client,
 					 0xee, 0x9f);
@@ -722,7 +722,7 @@ static int anx7625_hdcp_setting(struct anx7625_data *ctx)
 
 	anx7625_aux_dpcd_read(ctx, 0x06, 0x80, 0x28, 1, &bcap);
 	if (!(bcap&0x01)) {
-		DRM_WARN("downstream not support HDCP 1.4, cap(%x).\n", bcap);
+		DRM_DEV_DEBUG_DRIVER("bcap(0x%x) not support HDCP 1.4.\n", bcap);
 		return anx7625_write_and(ctx, ctx->i2c.rx_p1_client,
 					 0xee, 0x9f);
 	}
@@ -829,52 +829,6 @@ static int sp_tx_get_edid_block(struct anx7625_data *ctx)
 	return c;
 }
 
-static int check_hdcp_support(struct anx7625_data *ctx)
-{
-	int ret;
-	struct device *dev = &ctx->client->dev;
-
-	/* Select HDCP1.4 Key load */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, FLASH_SRAM_SEL, 0x12);
-	/* Select flash addr low byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, FLASH_ADDR_LOW, 0x91);
-	/* Select flash addr high byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, FLASH_ADDR_HIGH, 0xa0);
-	/* Select sram length high byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, SRAM_LEN_HIGH, 0x00);
-	/* Select sram length low byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, SRAM_LEN_LOW, 0x27);
-	/* Select flash length high byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, FLASH_LEN_HIGH, 0x02);
-	/* Select flash length low byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, FLASH_LEN_LOW, 0x70);
-	/* Select sram addr high byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, SRAM_ADDR_HIGH, 0x00);
-	/* Select sram addr low byte */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, SRAM_ADDR_LOW, 0x00);
-	/* Enable load with decrypt_en */
-	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, FLASH_LOAD_STA, 0x03);
-
-	usleep_range(10000, 11000);
-
-	/* Check load status */
-	ret = anx7625_reg_read(ctx, ctx->i2c.rx_p0_client, FLASH_LOAD_STA);
-	if (ret < 0) {
-		DRM_DEV_ERROR(dev, "IO error : access flash load.\n");
-		return ret;
-	}
-
-	if ((ret & 0xF2) != 0xF2) {
-		ctx->hdcp_support = 0;
-		DRM_DEV_DEBUG_DRIVER(dev, "not support HDCP\n");
-	} else {
-		ctx->hdcp_support = 1;
-		DRM_DEV_DEBUG_DRIVER(dev, "support HDCP\n");
-	}
-
-	return 0;
-}
-
 static int edid_read(struct anx7625_data *ctx, u8 offset, u8 *pblock_buf)
 {
 	int ret, cnt;
@@ -902,15 +856,6 @@ static int edid_read(struct anx7625_data *ctx, u8 offset, u8 *pblock_buf)
 		return -EIO;
 
 	return 0;
-}
-
-void hdcp_enable(struct anx7625_data *ctx, int en)
-{
-	struct device *dev = &ctx->client->dev;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "en(%d)\n", en);
-
-	ctx->hdcp_en = !!en;
 }
 
 static int segments_edid_read(struct anx7625_data *ctx,
@@ -1571,6 +1516,9 @@ static int anx7625_parse_dt(struct device *dev,
 	struct device_node *np = dev->of_node;
 	struct drm_panel *panel;
 	int ret;
+
+	if (of_property_read_bool(np, "analogix,hdcp-support"))
+		pdata->hdcp_support = 1;
 
 	ret = of_property_read_u32(dev->of_node, "anx,mipi-dpi-in",
 				   &pdata->is_dpi);
@@ -2397,7 +2345,6 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	if (platform->pdata.low_power_mode == 0) {
 		anx7625_disable_pd_protocol(platform);
-		check_hdcp_support(platform);
 		atomic_set(&platform->power_status, 1);
 	}
 

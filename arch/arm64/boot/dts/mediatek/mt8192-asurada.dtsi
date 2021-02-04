@@ -1457,6 +1457,7 @@
 		enable-gpios = <&pio 8 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 9 GPIO_ACTIVE_HIGH>;
 		anx,mipi-dpi-in = <1>;
+		analogix,hdcp-support;
 		interrupt-parent = <&pio>;
 		interrupts = <7 IRQ_TYPE_LEVEL_LOW>;
 		vdd10-supply = <&pp1000_dpbrdg>;

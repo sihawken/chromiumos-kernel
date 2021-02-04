@@ -379,6 +379,7 @@ struct anx7625_platform_data {
 	struct drm_bridge *panel_bridge;
 	int intp_irq;
 	int is_dpi;
+	int hdcp_support;
 	u32 low_power_mode;
 	struct device_node *mipi_host_node;
 	bool tx_rx_to_two_ports;
@@ -408,7 +409,6 @@ struct anx7625_data {
 	atomic_t power_status;
 	int hpd_status;
 	int hpd_high_cnt;
-	int hdcp_support;
 	int hdcp_en;
 	/* Lock for work queue */
 	struct mutex lock;
