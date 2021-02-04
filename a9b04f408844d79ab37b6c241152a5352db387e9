@@ -39,6 +39,24 @@
       "message": "I see this patch is at the bottom of the list of pending review list. \nCan you reminder upstream for reviewing?",
       "revId": "a9b04f408844d79ab37b6c241152a5352db387e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c2f23c_b9478569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426323
+      },
+      "writtenOn": "2021-02-04T15:15:53Z",
+      "side": 1,
+      "message": "Hi - this patch is already merged to maintainer tree (bluetooth-next). Am I missing something ?",
+      "parentUuid": "3efa5c06_74abcdf8",
+      "revId": "a9b04f408844d79ab37b6c241152a5352db387e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
