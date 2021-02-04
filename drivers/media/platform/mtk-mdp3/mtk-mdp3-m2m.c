@@ -137,6 +137,8 @@ static void mdp_m2m_worker(struct work_struct *work)
 	task.cmdq_cb = NULL;
 	task.cb_data = NULL;
 	task.mdp_ctx = ctx;
+    dev_err(&ctx->mdp_dev->pdev->dev,
+                "moudy path done to cmdq \n");
 
 	ret = mdp_cmdq_send(ctx->mdp_dev, &task);
 	if (ret) {
@@ -750,8 +752,8 @@ int mdp_m2m_device_register(struct mdp_dev *mdp)
 		ret = -ENOMEM;
 		goto err_video_alloc;
 	}
-	//mdp->m2m_vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE |
-	//	V4L2_CAP_STREAMING;
+	mdp->m2m_vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE |
+		V4L2_CAP_STREAMING;
 	mdp->m2m_vdev->fops = &mdp_m2m_fops;
 	mdp->m2m_vdev->ioctl_ops = &mdp_m2m_ioctl_ops;
 	mdp->m2m_vdev->release = video_device_release;
