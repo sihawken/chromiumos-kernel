@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a908e0_321efd08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-02-05T09:21:34Z",
+      "side": 1,
+      "message": "Squash to CL:2604760 (WIP: apusys/mediatek: midware porting)",
+      "revId": "0b2c6a8d4b16b4002e96336a6e7cbc44e14e394a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
