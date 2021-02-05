@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f534fc2d_3be1dcab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-02-05T09:23:23Z",
+      "side": 1,
+      "message": "squash to CL:2617679 (WIP: apusys: MDLA: mt8192: add mdla support)",
+      "revId": "abc5f5b0e21803e476c572ccbf3fbbc4ec26e39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
