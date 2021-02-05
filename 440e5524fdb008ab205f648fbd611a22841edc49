@@ -332,6 +332,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31d8f432_0ff5bc8f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T04:05:54Z",
+      "side": 1,
+      "message": "You misunderstood.   There is a helper \"IS_ERR_OR_NULL\" can use in the case.",
+      "parentUuid": "0e4ccbfc_fefec1d3",
+      "revId": "440e5524fdb008ab205f648fbd611a22841edc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67712b0f_1a44ceb4",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
         "patchSetId": 13
