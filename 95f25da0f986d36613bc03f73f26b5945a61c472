@@ -34,6 +34,24 @@
       "parentUuid": "21943dcb_3c700567",
       "revId": "95f25da0f986d36613bc03f73f26b5945a61c472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00d0783_639999bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-05T00:10:09Z",
+      "side": 1,
+      "message": "If the issue is super rare and no one is likely to notice, then it\u0027s probably fine. But if a build with only the reverts went out to dogfooders or the lab and was likely to get noticed as problematic, then the cq-depend is worth adding to make sure they all land at the same time. I\u0027ll leave it up to you.",
+      "parentUuid": "1b40d095_67e6adbf",
+      "revId": "95f25da0f986d36613bc03f73f26b5945a61c472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
