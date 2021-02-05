@@ -34,6 +34,23 @@
       "parentUuid": "de4df9b9_c2be0db0",
       "revId": "3928f323896981fe5a3efbf750a9dcc11e143906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589ffcbd_bb2c5004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-02-05T05:51:14Z",
+      "side": 1,
+      "message": "groeck@ had done some patch mathematics 😊 and it seems like the effort is in the ballpark of 27 patches (maximum).\n\nThis is not even in the order of magnitude to justify a CHROMIUM patch. ",
+      "revId": "3928f323896981fe5a3efbf750a9dcc11e143906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
