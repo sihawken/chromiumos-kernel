@@ -369,20 +369,27 @@ static int pmc_usb_disconnect(struct pmc_usb_port *port)
 {
 	struct typec_displayport_data data = { };
 	u8 msg[2];
+	int ret;
+	int retries = 2;
 
-	if (!(port->iom_status & IOM_PORT_STATUS_CONNECTED))
-		return 0;
+	/* Retry upon failure for DP MST disconnections */
+	do {
+		if (!(port->iom_status & IOM_PORT_STATUS_CONNECTED))
+			return 0;
 
-	/* Clear DisplayPort HPD if it's still asserted. */
-	if (IOM_PORT_HPD_ASSERTED(port->iom_status))
-		pmc_usb_mux_dp_hpd(port, &data);
+		/* Clear DisplayPort HPD if it's still asserted. */
+		if (IOM_PORT_HPD_ASSERTED(port->iom_status))
+			pmc_usb_mux_dp_hpd(port, &data);
 
-	msg[0] = PMC_USB_DISCONNECT;
-	msg[0] |= port->usb3_port << PMC_USB_MSG_USB3_PORT_SHIFT;
+		msg[0] = PMC_USB_DISCONNECT;
+		msg[0] |= port->usb3_port << PMC_USB_MSG_USB3_PORT_SHIFT;
 
-	msg[1] = port->usb2_port << PMC_USB_MSG_USB2_PORT_SHIFT;
+		msg[1] = port->usb2_port << PMC_USB_MSG_USB2_PORT_SHIFT;
 
-	return pmc_usb_command(port, msg, sizeof(msg));
+		ret = pmc_usb_command(port, msg, sizeof(msg));
+	} while (ret && --retries);
+
+	return ret;
 }
 
 static int pmc_usb_connect(struct pmc_usb_port *port, enum usb_role role)
