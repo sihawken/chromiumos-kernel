@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90f52ca_4c60a819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-06T19:55:11Z",
+      "side": 1,
+      "message": "The ordering of the 2 CLs has changed now (and there is a CHROMIUM CL in between them), so we can\u0027t submit these.\n\nPlease make sure that the FROMGIT CLs are at the beginning of the series, and together, otherwise you won\u0027t be able to submit them.",
+      "revId": "9f9928bf9c81ddeda9d9ea5d8ce403d76195049d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
