@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75ffab0_38b32f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-02-06T00:21:08Z",
+      "side": 1,
+      "message": "I have removed this https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2675050 from the SAR patch chain, I will take the netlink recursive patch along with other dependent patches together and not mix up with SAR patches  ",
+      "revId": "0cf9a9b989bba923b1cf0508f42f4619ec313e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
