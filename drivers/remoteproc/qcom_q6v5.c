@@ -14,6 +14,7 @@
 #include <linux/soc/qcom/smem_state.h>
 #include <linux/remoteproc.h>
 #include "qcom_common.h"
+#include "qcom_pil_info.h"
 #include "qcom_q6v5.h"
 
 #define Q6V5_LOAD_STATE_MSG_LEN	64
@@ -59,6 +60,7 @@ int qcom_q6v5_prepare(struct qcom_q6v5 *q6v5)
 
 	q6v5->running = true;
 	q6v5->handover_issued = false;
+	q6v5->timeout_disabled = qcom_pil_timeout_disabled();
 
 	enable_irq(q6v5->handover_irq);
 
@@ -150,6 +152,9 @@ static irqreturn_t q6v5_ready_interrupt(int irq, void *data)
 int qcom_q6v5_wait_for_start(struct qcom_q6v5 *q6v5, int timeout)
 {
 	int ret;
+
+	if (q6v5->timeout_disabled)
+		timeout = INT_MAX;
 
 	ret = wait_for_completion_timeout(&q6v5->start_done, timeout);
 	if (!ret)
@@ -351,6 +356,12 @@ void qcom_q6v5_deinit(struct qcom_q6v5 *q6v5)
 	qmp_put(q6v5->qmp);
 }
 EXPORT_SYMBOL_GPL(qcom_q6v5_deinit);
+
+bool qcom_q6v5_timeout_disabled(struct qcom_q6v5 *q6v5)
+{
+	return q6v5->timeout_disabled;
+}
+EXPORT_SYMBOL_GPL(qcom_q6v5_timeout_disabled);
 
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("Qualcomm Peripheral Image Loader for Q6V5");
