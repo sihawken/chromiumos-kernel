@@ -16,6 +16,24 @@
       "message": "The ordering of the 2 CLs has changed now (and there is a CHROMIUM CL in between them), so we can\u0027t submit these.\n\nPlease make sure that the FROMGIT CLs are at the beginning of the series, and together, otherwise you won\u0027t be able to submit them.",
       "revId": "9f9928bf9c81ddeda9d9ea5d8ce403d76195049d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8e8767_f0e06ddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-07T01:37:43Z",
+      "side": 1,
+      "message": "I am not sure how this happened, as my local branch still has these 2 CLs at the beginning of the series.\nI thought the problem was that having logged into couple of systems with partner account interferes with a single Chrome browser tab in which I have my intel id (that\u0027s matching with commit author). Now I signed out of all these accounts and this is the only tab with intel id. Let\u0027s see if that gets it thru. There was a HW test error too that I saw.",
+      "parentUuid": "c90f52ca_4c60a819",
+      "revId": "9f9928bf9c81ddeda9d9ea5d8ce403d76195049d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
