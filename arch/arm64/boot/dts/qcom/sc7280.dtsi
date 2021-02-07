@@ -4449,9 +4449,14 @@
 
 			ranges = <0 0 0x146a5000 0x6000>;
 
-			pil-reloc@594c {
+			pil-timeout@6dc {
+				compatible = "qcom,pil-disable-timeout";
+				reg = <0 0x6dc 0 0x4>;
+			};
+
+			pil-reloc@94c {
 				compatible = "qcom,pil-reloc-info";
-				reg = <0x594c 0xc8>;
+				reg = <0 0x94c 0 0xc8>;
 			};
 		};
 
