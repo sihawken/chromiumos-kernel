@@ -11,6 +11,7 @@
  * GNU General Public License for more details.
  */
 
+#include <uapi/linux/dma-buf.h>
 #include <linux/module.h>
 #include <linux/types.h>
 #include <linux/mutex.h>
@@ -46,54 +47,56 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 	uintptr_t *vaddr,
 	size_t *len)
 {
-	int i, j;
 	void *addr;
-
-	*vaddr = (uintptr_t)dma_buf_vmap(dmabuf);
+	int rc;
 
 	/*
-	 * The alloc returns a virtually contiguous memory region, so
-	 * we just map each individual page and then only use the
-	 * virtual address of the first page.
+	 * dma_buf_begin_cpu_access() and dma_buf_end_cpu_access()
+	 * need to be called in pair to avoid stability issue.
 	 */
-	for (i = 0; i < PAGE_ALIGN(dmabuf->size) / PAGE_SIZE; i++) {
-		addr = dma_buf_kmap(dmabuf, i);
-		if (IS_ERR_OR_NULL(addr)) {
-			CAM_ERR(CAM_MEM, "kernel map fail");
-			for (j = 0; j < i; j++)
-				dma_buf_kunmap(dmabuf,
-					j,
-					(void *)(*vaddr + (j * PAGE_SIZE)));
-			*vaddr = 0;
-			*len = 0;
-			return -ENOSPC;
-		}
+	rc = dma_buf_begin_cpu_access(dmabuf, DMA_BIDIRECTIONAL);
+	if (rc) {
+		CAM_ERR(CAM_MEM, "dma begin access failed rc=%d", rc);
+		return rc;
 	}
 
+	addr = dma_buf_vmap(dmabuf);
+	if (IS_ERR_OR_NULL(addr)) {
+		CAM_ERR(CAM_MEM, "Mapping failed");
+		rc =  PTR_ERR(addr);
+		goto err_end_cpu_access;
+	}
+
+	*vaddr = (uintptr_t)addr;
 	*len = dmabuf->size;
 
 	return 0;
+
+err_end_cpu_access:
+	dma_buf_end_cpu_access(dmabuf, DMA_BIDIRECTIONAL);
+	return rc;
 }
+
 static int cam_mem_util_unmap_cpu_va(struct dma_buf *dmabuf,
 	uint64_t vaddr)
 {
-	int i, page_num;
-
-	if (!dmabuf || !vaddr) {
-		CAM_ERR(CAM_MEM, "Invalid input args %pK %llX", dmabuf, vaddr);
-		return -EINVAL;
-	}
-
-	page_num = PAGE_ALIGN(dmabuf->size) / PAGE_SIZE;
-
-	for (i = 0; i < page_num; i++) {
-		dma_buf_kunmap(dmabuf, i,
-			(void *)(vaddr + (i * PAGE_SIZE)));
-	}
+	int rc;
 
 	dma_buf_vunmap(dmabuf, (void *)vaddr);
 
-	return 0;
+	/*
+	 * dma_buf_begin_cpu_access() and
+	 * dma_buf_end_cpu_access() need to be called in pair
+	 * to avoid stability issue.
+	 */
+	rc = dma_buf_end_cpu_access(dmabuf, DMA_BIDIRECTIONAL);
+	if (rc) {
+		CAM_ERR(CAM_MEM, "Failed in end cpu access, dmabuf=%pK",
+			dmabuf);
+		return rc;
+	}
+
+	return rc;
 }
 
 static int32_t cam_mem_get_slot(struct cam_mem_table *table)
@@ -204,6 +207,12 @@ int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 		goto end;
 	}
 
+	rc = dma_buf_begin_cpu_access(tbl.bufq[idx].dma_buf, DMA_BIDIRECTIONAL);
+	if (rc) {
+		CAM_ERR(CAM_MEM, "dma begin access failed rc=%d", rc);
+		return rc;
+	}
+
 	*vaddr_ptr = tbl.bufq[idx].kmdvaddr;
 	*len = tbl.bufq[idx].len;
 
@@ -239,6 +248,11 @@ int cam_mem_put_cpu_buf(int32_t buf_handle)
 		goto end;
 	}
 
+	rc = dma_buf_end_cpu_access(tbl.bufq[idx].dma_buf, DMA_BIDIRECTIONAL);
+	if (rc) {
+		CAM_ERR(CAM_MEM, "dma end access failed rc=%d", rc);
+		return rc;
+	}
 end:
 	mutex_unlock(&tbl.bufq[idx].q_lock);
 	return rc;
@@ -298,6 +312,20 @@ int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd)
 		goto end;
 	}
 
+	rc = dma_buf_begin_cpu_access(tbl.bufq[idx].dma_buf,
+		(cmd->mem_cache_ops == CAM_MEM_CLEAN_INV_CACHE) ?
+		DMA_BIDIRECTIONAL : DMA_TO_DEVICE);
+	if (rc) {
+		CAM_ERR(CAM_MEM, "dma begin access failed rc=%d", rc);
+		goto end;
+	}
+
+	rc = dma_buf_end_cpu_access(tbl.bufq[idx].dma_buf,
+		cache_dir);
+	if (rc) {
+		CAM_ERR(CAM_MEM, "dma end access failed rc=%d", rc);
+		goto end;
+	}
 end:
 	mutex_unlock(&tbl.bufq[idx].q_lock);
 	return rc;
@@ -552,7 +580,7 @@ map_kernel_fail:
 map_hw_fail:
 	cam_mem_put_slot(&tbl, idx);
 slot_fail:
-	cmm_free_buffer(dmabuf);
+	dma_buf_put(dmabuf);
 	return rc;
 }
 
@@ -766,7 +794,7 @@ static int cam_mem_util_unmap(int32_t idx,
 		tbl.bufq[idx].dma_buf);
 
 	/* Only when dma buffer is allocated by us */
-	if (tbl.bufq[idx].dma_buf)
+	if (!tbl.bufq[idx].is_imported && tbl.bufq[idx].dma_buf)
 		cmm_free_buffer(tbl.bufq[idx].dma_buf);
 
 	tbl.bufq[idx].fd = -1;
