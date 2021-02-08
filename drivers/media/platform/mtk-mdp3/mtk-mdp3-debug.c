@@ -21,6 +21,7 @@
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-debug.h"
 #include "mtk-mdp3-regs.h"
+#include "mdp_reg_rdma.h"
 
 struct mdp_module_base_va {
 	void __iomem *MDP_RDMA0;
@@ -289,7 +290,7 @@ static void mdp_dump_mmsys_config(void)
 	int i;
 	uint32_t value;
 	static const struct RegDef configRegisters[] = {
-		{0x000, "MMSYS_INTEN"},
+	{0x000, "MMSYS_INTEN"},
         {0x004, "MMSYS_INTSTA"},
         {0x0F0, "MMSYS_MISC"},
         {0x0F4, "MMSYS_MODULE_DBG"},
@@ -552,6 +553,12 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 	uint32_t value[17];
 	uint32_t state;
 	uint32_t grep;
+	u32 i;
+	uint32_t tmp;
+
+	static const struct RegDef rdmaRegisters[] = {
+		{MDP_RDMA_RESET, "MDP_RDMA_RESET"},
+	};
 
 	if (!base) {
 		mdp_err("=============== [MDP] %s Status ===============\n",
@@ -612,6 +619,19 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 		value[15] & 0xFFF, (value[15] >> 16) & 0xFFF);
 
 	mdp_err("RDMA grep:%d => suggest to ask SMI help:%d\n", grep, grep);
+
+	for (i = 0; i < ARRAY_SIZE(rdmaRegisters); i++) {
+		tmp = MDP_REG_GET32(base +
+			rdmaRegisters[i].offset);
+		mdp_err("%s: offset 0x%08x = 0x%08x\n", rdmaRegisters[i].name, rdmaRegisters[i].offset, tmp);
+	}
+
+	MDP_REG_SET32((void *)(base + rdmaRegisters[i].offset), 0x1);
+	for (i = 0; i < ARRAY_SIZE(rdmaRegisters); i++) {
+		tmp = MDP_REG_GET32(base +
+			rdmaRegisters[i].offset);
+		mdp_err("%s: offset 0x%08x = 0x%08x\n", rdmaRegisters[i].name, rdmaRegisters[i].offset, tmp);
+	}
 }
 
 static void mdp_dump_rot_common(void __iomem *base, const char *label)

@@ -44,6 +44,8 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 			     0x00000000, 0x00000001);
 #endif
 	/* Reset RDMA */
+	pr_info("%s rdma reset default val 0x%08x\n",
+		__func__, readl(ctx->comp->regs+MDP_RDMA_RESET));
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESET, 0x00000001,
 		     0x00000001);
 	MM_REG_POLL_S(cmd, subsys_id, base, MDP_RDMA_MON_STA_1, 0x00000100,
@@ -1044,11 +1046,6 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 	int i, err;
 
 	if (comp->larb_dev) {
-	    err = pm_runtime_get_sync(comp->larb_dev);
-	    if (err < 0)
-			dev_err(dev,
-				"Failed to try get larb once, err %d. type:%d id:%d\n",
-				err, comp->type, comp->id);
 		err = pm_runtime_get_sync(comp->larb_dev);
 		if (err < 0)
 			dev_err(dev,
@@ -1070,6 +1067,9 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 {
 	int i;
+
+	pr_info("[mdp] %s do not clock off\n", __func__);
+	return;
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
 		if (IS_ERR(comp->clks[i]))
