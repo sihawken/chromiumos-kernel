@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d226ee61_c4f0c260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-09T22:37:32Z",
+      "side": 1,
+      "message": "Hi Guenter. This is the upstream equivalent of a FIXUP you put in a little while back.",
+      "revId": "e370f729301a732fb9d9509917a9f52335c59a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
