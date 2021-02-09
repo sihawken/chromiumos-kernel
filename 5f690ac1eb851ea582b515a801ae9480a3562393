@@ -34,6 +34,23 @@
       "parentUuid": "2ced15b1_3eb36211",
       "revId": "5f690ac1eb851ea582b515a801ae9480a3562393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01c2bbf_af6ed73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-02-09T17:28:30Z",
+      "side": 1,
+      "message": "M-89 approved by Geo in b/172067020",
+      "revId": "5f690ac1eb851ea582b515a801ae9480a3562393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
