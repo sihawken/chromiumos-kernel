@@ -16,6 +16,24 @@
       "message": "verification in progress. will update to +1 once done.",
       "revId": "15aae475166b68cb8bf072b0545f52c6511bd09f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf09368_5e963698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-02-09T17:52:20Z",
+      "side": 1,
+      "message": "recommend marking V-1 rather than CR-1 or V-0. CR-1 doesn\u0027t make sense for verification blocker. Also please address Sean bot comments, also you should only have one BUG tag, with multiple issues comma separated.",
+      "parentUuid": "20f550e9_1c5f31dd",
+      "revId": "15aae475166b68cb8bf072b0545f52c6511bd09f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
