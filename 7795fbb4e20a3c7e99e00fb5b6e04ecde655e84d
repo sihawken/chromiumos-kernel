@@ -16,6 +16,23 @@
       "message": "Had to rebase and fix the merge conflict due https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2601943",
       "revId": "7795fbb4e20a3c7e99e00fb5b6e04ecde655e84d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4409517b_8cedac40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-02-09T22:45:34Z",
+      "side": 1,
+      "message": "Brian, Can you please +2 this again. This too had to be rebased.",
+      "revId": "7795fbb4e20a3c7e99e00fb5b6e04ecde655e84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
