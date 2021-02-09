@@ -33,6 +33,41 @@
       "message": "Brian, Can you please +2 this again. This too had to be rebased.",
       "revId": "7795fbb4e20a3c7e99e00fb5b6e04ecde655e84d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60733519_2671c146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-09T22:49:39Z",
+      "side": 1,
+      "message": "Note",
+      "revId": "7795fbb4e20a3c7e99e00fb5b6e04ecde655e84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5213d946_6ad63927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-09T22:49:39Z",
+      "side": 1,
+      "message": "I wasn\u0027t in the Attention Set (and still am not). So if I took the advice of the Gerrit owners and set notification only to \"Attention set\", I would still not even see this comment.\n\nI\u0027m not sure if this is Gerrit\u0027s fault, or yours. But even if Gerrit is quirky, you can manually modify the Attention Set.",
+      "parentUuid": "4409517b_8cedac40",
+      "revId": "7795fbb4e20a3c7e99e00fb5b6e04ecde655e84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
