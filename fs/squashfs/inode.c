@@ -93,6 +93,30 @@ struct inode *squashfs_iget(struct super_block *sb, long long ino,
 }
 
 
+
+const struct vm_operations_struct squashfs_file_vm_ops = {
+	.fault		= filemap_fault,
+	.map_pages	= filemap_map_pages,
+	.page_mkwrite	= filemap_page_mkwrite,
+};
+
+static int squashfs_file_readonly_mmap(struct file *file, struct vm_area_struct *vma)
+{
+	int ret;
+	ret = generic_file_mmap(file, vma);
+	if (!ret)
+	    vma->vm_ops = &squashfs_file_vm_ops;
+	return ret;
+}
+
+
+const struct file_operations squashfs_file_ops = {
+	.llseek		= generic_file_llseek,
+	.read_iter	= generic_file_read_iter,
+	.mmap		= squashfs_file_readonly_mmap,
+	.splice_read	= generic_file_splice_read,
+};
+
 /*
  * Initialise VFS inode by reading inode from inode table (compressed
  * metadata).  The format and amount of data read depends on type.
@@ -153,7 +177,8 @@ int squashfs_read_inode(struct inode *inode, long long ino)
 
 		set_nlink(inode, 1);
 		inode->i_size = le32_to_cpu(sqsh_ino->file_size);
-		inode->i_fop = &generic_ro_fops;
+		//inode->i_fop = &generic_ro_fops;
+		inode->i_fop = &squashfs_file_ops;
 		inode->i_mode |= S_IFREG;
 		inode->i_blocks = ((inode->i_size - 1) >> 9) + 1;
 		squashfs_i(inode)->fragment_block = frag_blk;
@@ -198,7 +223,8 @@ int squashfs_read_inode(struct inode *inode, long long ino)
 		set_nlink(inode, le32_to_cpu(sqsh_ino->nlink));
 		inode->i_size = le64_to_cpu(sqsh_ino->file_size);
 		inode->i_op = &squashfs_inode_ops;
-		inode->i_fop = &generic_ro_fops;
+		//inode->i_fop = &generic_ro_fops;
+		inode->i_fop = &squashfs_file_ops;
 		inode->i_mode |= S_IFREG;
 		inode->i_blocks = (inode->i_size -
 				le64_to_cpu(sqsh_ino->sparse) + 511) >> 9;
