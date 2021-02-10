@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e86642_c1049190",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2021-02-10T06:58:03Z",
+      "side": 1,
+      "message": "question: why did you switch to mutex?",
+      "revId": "fe670325233324a3956cc72eaadb127cdb5b9946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee12b7a_4b4f3308",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2021-02-10T06:58:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we unlock stream_idr_lock after unlocking event_mutex? Or, can\u0027t we unlock stream_idr_lock before acquiring stream-\u003eevent_mutex?",
+      "revId": "fe670325233324a3956cc72eaadb127cdb5b9946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
