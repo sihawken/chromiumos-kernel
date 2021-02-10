@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e40803_0863837d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-10T09:26:16Z",
+      "side": 1,
+      "message": "From Seanbot:\n\n\u003e \u003e\u003e\u003e\u003e\u003e\u003e Feedback 1\n\u003e \n\u003e  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\u003e  !! NOTE: This patch has been referenced in the Fixes: tag of another commit. If\n\u003e  !!       you haven\u0027t already, consider backporting the following patch[es]:\n\u003e  !!  70d4a9efee9c media: entity: Pass entity to get_fwnode_pad operation\n\u003e  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\nRicardo, could you also pick this fix?",
+      "revId": "62569635125b152728322553a2c516f5174d8b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
