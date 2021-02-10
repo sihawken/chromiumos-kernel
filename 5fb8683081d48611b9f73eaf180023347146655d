@@ -16,6 +16,24 @@
       "message": "Since the only code using the new struct and streaming_count field was removed from this patch, what is the struct needed for? Could we drop this patch?",
       "revId": "5fb8683081d48611b9f73eaf180023347146655d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccdae38_5aaaca0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-10T10:03:13Z",
+      "side": 1,
+      "message": "Agree, thanks for catching it :)",
+      "parentUuid": "2a1063d1_3548f9ca",
+      "revId": "5fb8683081d48611b9f73eaf180023347146655d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
