@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b416f32_4ae4ef0b",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2021-02-10T07:37:01Z",
+      "side": 1,
+      "message": "it makes sense. Thanks!",
+      "parentUuid": "965c8eaa_c66ebb72",
+      "revId": "fe670325233324a3956cc72eaadb127cdb5b9946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ee12b7a_4b4f3308",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "We need to lock event_mutex before unlocking stream_idr_lock to ensure that if we found stream, it doesn\u0027t get torn down until after we\u0027re done processing the event. Once we acquire event_mutex, there\u0027s no need to continue to hold stream_idr_lock. With respect to deadlock prevention, it\u0027s only the order we acquire locks that matters, not the order we release them.\n\nI guess I could just use a single lock, and hold it over the entire operation. However, having per stream event_mutex locks seems better than serializing everything with a single driver-wide lock.",
       "parentUuid": "4ee12b7a_4b4f3308",
+      "revId": "fe670325233324a3956cc72eaadb127cdb5b9946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a32dac_37734c38",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2021-02-10T07:37:01Z",
+      "side": 1,
+      "message": "I understand. Thanks for the explanation!",
+      "parentUuid": "0f59c6a9_58ba9e85",
       "revId": "fe670325233324a3956cc72eaadb127cdb5b9946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
