@@ -34,6 +34,24 @@
       "parentUuid": "20f550e9_1c5f31dd",
       "revId": "15aae475166b68cb8bf072b0545f52c6511bd09f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e79045_6ab09c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2021-02-10T03:15:03Z",
+      "side": 1,
+      "message": "ACK on the V-1 part. The rest of commit msg is automated. I just used the gerrit the gerrit to revert the revert. DO you want me to redo the commit message ?",
+      "parentUuid": "abf09368_5e963698",
+      "revId": "15aae475166b68cb8bf072b0545f52c6511bd09f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
