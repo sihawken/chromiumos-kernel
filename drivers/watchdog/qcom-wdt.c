@@ -24,7 +24,6 @@
 #include <linux/sched.h>
 #include <linux/qcom_scm.h>
 #include <linux/smp.h>
-#include <asm/system_misc.h>
 
 #define WDOG_IPQ4019_COMPAT_STR "qcom,kpss-wdt-ipq4019"
 #define WDOG_IPQ8064_COMPAT_STR "qcom,kpss-wdt-ipq8064"
@@ -78,7 +77,6 @@ static int panic_prep_restart(struct notifier_block *this,
 				unsigned long event, void *ptr)
 {
 	in_panic = 1;
-	arm_pm_restart = NULL;
 	return NOTIFY_DONE;
 }
 
