@@ -177,6 +177,12 @@ void input_mt_report_finger_count(struct input_dev *dev, int count)
 	input_event(dev, EV_KEY, BTN_TOOL_TRIPLETAP, count == 3);
 	input_event(dev, EV_KEY, BTN_TOOL_QUADTAP, count == 4);
 	input_event(dev, EV_KEY, BTN_TOOL_QUINTTAP, count == 5);
+
+	if (count == 4)
+		atomic_inc(&dev->quadtaps);
+	if (count == 5)
+		atomic_inc(&dev->quinttaps);
+
 }
 EXPORT_SYMBOL(input_mt_report_finger_count);
 

@@ -1440,6 +1440,27 @@ static ssize_t input_dev_store_inhibited(struct device *dev,
 static DEVICE_ATTR(inhibited, S_IWUSR | S_IRUGO, input_dev_show_inhibited,
 		   input_dev_store_inhibited);
 
+static ssize_t input_dev_show_quadtaps(struct device *dev,
+				       struct device_attribute *attr, char *buf)
+{
+	struct input_dev *input_dev = to_input_dev(dev);
+
+	return scnprintf(buf, PAGE_SIZE, "%d\n",
+			 atomic_read(&input_dev->quadtaps));
+}
+static DEVICE_ATTR(quadtaps, S_IRUGO, input_dev_show_quadtaps, NULL);
+
+static ssize_t input_dev_show_quinttaps(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct input_dev *input_dev = to_input_dev(dev);
+
+	return scnprintf(buf, PAGE_SIZE, "%d\n",
+			 atomic_read(&input_dev->quinttaps));
+}
+static DEVICE_ATTR(quinttaps, S_IRUGO, input_dev_show_quinttaps, NULL);
+
 static struct attribute *input_dev_attrs[] = {
 	&dev_attr_name.attr,
 	&dev_attr_phys.attr,
@@ -1447,6 +1468,8 @@ static struct attribute *input_dev_attrs[] = {
 	&dev_attr_modalias.attr,
 	&dev_attr_properties.attr,
 	&dev_attr_inhibited.attr,
+	&dev_attr_quadtaps.attr,
+	&dev_attr_quinttaps.attr,
 	NULL
 };
 
@@ -1902,6 +1925,8 @@ struct input_dev *input_allocate_device(void)
 		init_timer(&dev->timer);
 		INIT_LIST_HEAD(&dev->h_list);
 		INIT_LIST_HEAD(&dev->node);
+		atomic_set(&dev->quadtaps, 0);
+		atomic_set(&dev->quinttaps, 0);
 
 		dev_set_name(&dev->dev, "input%lu",
 			     (unsigned long)atomic_inc_return(&input_no));

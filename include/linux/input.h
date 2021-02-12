@@ -121,6 +121,8 @@ struct input_value {
  *      inhibit..uninhibit are always called outside of suspend..resume.
  * @uninhibit: undo effects of inhibit
  * @inhibited: whether the input device is currently inhibited
+ * @quadtaps: number of events with quadtap tool registered
+ * @quinttaps: number of events with quinttap tool registered
  */
 struct input_dev {
 	const char *name;
@@ -196,6 +198,9 @@ struct input_dev {
 	int (*uninhibit)(struct input_dev *dev);
 
 	bool inhibited;
+
+	atomic_t quadtaps;
+	atomic_t quinttaps;
 };
 #define to_input_dev(d) container_of(d, struct input_dev, dev)
 
