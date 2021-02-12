@@ -34,6 +34,24 @@
       "parentUuid": "6425bc05_d4a8d147",
       "revId": "749ba7897e2477c02637b91f2566526305acdf06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9b11ae_a1248068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2021-02-12T01:22:02Z",
+      "side": 1,
+      "message": "Personally, I was able to get 200+ iterations of the typec.ModeSwitch test with an updated EC and an updated kernel with this patch.\n\nMadhulika is checking the quick disconnect/reconnect functionalities on Voxel \u0026 Delbin, so she\u0027ll provide the V+1.",
+      "parentUuid": "c1a7f49b_649639ac",
+      "revId": "749ba7897e2477c02637b91f2566526305acdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
