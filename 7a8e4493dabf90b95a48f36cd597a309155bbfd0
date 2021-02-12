@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "89cbde73_5638ddf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-12T19:17:15Z",
+      "side": 1,
+      "message": "We are applying all merges to the LTS branch to catch (almost all) security fixes.",
+      "parentUuid": "4e6a0a50_a88693e5",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "7a8e4493dabf90b95a48f36cd597a309155bbfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0261beb9_be73e742",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
