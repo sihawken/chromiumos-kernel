@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5349b7_5419960f",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2021-02-12T06:16:19Z",
+      "side": 1,
+      "message": "Ideally after completion of the the previous request the next one has to be executed. if we do this way we may see missing some USB Mux modes configurations in current port. or \nIf we have multiple type C ports we may miss all the time the last port configuration if the events comes back to back.\n\nSometime back i observed logs, port 1 PD event comes after that expected port 1 mux event, But not observed instead observed port 0 PD event, port 0 mux event then port 1 pd and port 1 mux events. That time i had doubt why it is missing port 1 mux event, now I understood. Thanks. But this patch not addressing the above mentioned issues.",
+      "range": {
+        "startLine": 1049,
+        "startChar": 1,
+        "endLine": 1049,
+        "endChar": 11
+      },
+      "revId": "b7d9304f030b4e858b1f27264fc9fae3bc52c2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
