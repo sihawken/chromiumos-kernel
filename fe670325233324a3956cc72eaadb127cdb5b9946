@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3f6070_89b33126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-12T06:27:41Z",
+      "side": 1,
+      "message": "Had the same questions as Keiichi but they are already answered. :) LGTM, thanks!",
+      "revId": "fe670325233324a3956cc72eaadb127cdb5b9946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e86642_c1049190",
