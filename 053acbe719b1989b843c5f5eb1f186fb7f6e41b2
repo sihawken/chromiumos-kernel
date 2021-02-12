@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92819da9_a192684c",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2021-02-12T01:04:21Z",
+      "side": 1,
+      "message": "shouldn\u0027t we remove this attribute?",
+      "range": {
+        "startLine": 257,
+        "startChar": 1,
+        "endLine": 257,
+        "endChar": 2
+      },
+      "revId": "053acbe719b1989b843c5f5eb1f186fb7f6e41b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
