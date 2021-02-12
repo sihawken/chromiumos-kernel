@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e912fccd_01f71c18",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2021-02-12T01:53:05Z",
+      "side": 1,
+      "message": "could there be possibly more than one thread attaching/detaching devices at the same time?",
+      "revId": "4ac21b6e6babfa895bc6ac32859090305efcfada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
