@@ -216,7 +216,7 @@
 		pinctrl-0 = <&pp3300_panel_pins>;
 
 		enable-active-high;
-		regulator-boot-on;
+		regulator-always-on;
 
 		gpio = <&pio 136 GPIO_ACTIVE_HIGH>;
 	};
