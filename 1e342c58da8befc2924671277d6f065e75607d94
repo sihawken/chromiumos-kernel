@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80a0116_f51596a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467224
+      },
+      "writtenOn": "2021-02-15T17:17:05Z",
+      "side": 1,
+      "message": "I can try to upstreeam it.\nBut if stearmon is  called before there is at least a minimum amount of buffers, then there will be frame drops. I don\u0027t know if this will be accepted.",
+      "revId": "1e342c58da8befc2924671277d6f065e75607d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
