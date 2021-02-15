@@ -22,6 +22,30 @@
       },
       "revId": "053acbe719b1989b843c5f5eb1f186fb7f6e41b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb891c8_bd9ae09a",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2021-02-15T10:53:28Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "92819da9_a192684c",
+      "range": {
+        "startLine": 257,
+        "startChar": 1,
+        "endLine": 257,
+        "endChar": 2
+      },
+      "revId": "053acbe719b1989b843c5f5eb1f186fb7f6e41b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
