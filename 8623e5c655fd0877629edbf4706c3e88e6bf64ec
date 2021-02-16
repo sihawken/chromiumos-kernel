@@ -51,6 +51,23 @@
       "parentUuid": "14189aad_692c84d6",
       "revId": "8623e5c655fd0877629edbf4706c3e88e6bf64ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9edc5326_9dff188b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2021-02-16T23:26:13Z",
+      "side": 1,
+      "message": "LGTM, as the essdma driver\u0027s unload path is never tested and used.",
+      "revId": "8623e5c655fd0877629edbf4706c3e88e6bf64ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
