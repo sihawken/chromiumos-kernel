@@ -383,8 +383,12 @@ int amdgpu_ib_ring_tests(struct amdgpu_device *adev)
 		}
 
 		ring->sched.ready = false;
-		DRM_DEV_ERROR(adev->dev, "IB test failed on %s (%d).\n",
+		DRM_DEV_ERROR(adev->dev, "IB test failed on %s (%d) now resetting.\n",
 			  ring->name, r);
+		/* try resetting*/
+		r = amdgpu_asic_reset(adev);
+		if (r)
+			DRM_ERROR("amdgpu asic reset also failed post IB test\n");
 
 		if (ring == &adev->gfx.gfx_ring[0]) {
 			/* oh, oh, that's really bad */
