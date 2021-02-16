@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8042447_ea68316e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-16T11:06:16Z",
+      "side": 1,
+      "message": "Hi Tomasz\n\nYou were right, the comments and text did not match upstream. Did you catched it just by looking at Sean Paul output?\n\nCheers!",
+      "revId": "1931d1789e9b214c9e1518b0b849c37d53dc8b8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
