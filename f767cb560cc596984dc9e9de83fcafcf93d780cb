@@ -16,6 +16,23 @@
       "message": "!!retry-bot-review!!",
       "revId": "f767cb560cc596984dc9e9de83fcafcf93d780cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb59c4b_c6669ddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186719
+      },
+      "writtenOn": "2021-02-17T03:42:24Z",
+      "side": 1,
+      "message": "@Sean - I tried to re-trigger the review script but it\u0027s not running again after the latest changes. Anything else I need to do? ",
+      "revId": "f767cb560cc596984dc9e9de83fcafcf93d780cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
