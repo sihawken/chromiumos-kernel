@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f66f07_91526bd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185750
+      },
+      "writtenOn": "2021-02-17T22:16:01Z",
+      "side": 1,
+      "message": "Hi Alex,\nPlease see for more detail: https://partnerissuetracker.corp.google.com/u/0/issues/176262467 ",
+      "revId": "ad6e7b9403ae0678c724edba837ddf41eb6339d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
