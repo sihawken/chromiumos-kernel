@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac540aa0_6be163d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121654
+      },
+      "writtenOn": "2021-02-17T22:43:32Z",
+      "side": 1,
+      "message": "Verified with Voxel EVT SKU1 (i7) running R90-13778.0.0 with custom kernel including this patch series. External monitors and devices used:\nhttps://www.cablematters.com/pc-1220-126-usb-c-triple-4k-displayport-mst-hub-with-dual-displayport-and-hdmi-for-windows.aspx\nhttps://www.dell.com/en-us/work/shop/dell-dock-wd19s-130w/apd/210-azbg/pc-accessories\nhttps://www.dell.com/en-us/work/shop/dell-thunderbolt-dock-wd19tbs/apd/210-azbi/pc-accessories\nhttps://www.lg.com/us/tvs/lg-OLED65B8PUA-oled-4k-tv\nhttps://www.lg.com/us/monitors/lg-23EA63V-P-led-monitor\nhttps://www.lg.com/us/monitors/lg-27UL600-W-4k-uhd-led-monitor\nhttps://www.acer.com/ac/en/US/content/predator-series/predatorx27\n",
+      "revId": "131e104afcec9f309da9b43167133af3b6a8554f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
