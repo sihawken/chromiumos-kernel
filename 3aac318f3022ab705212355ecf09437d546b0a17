@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb77175_44d191ce",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T03:40:29Z",
+      "side": 1,
+      "message": "debugfs is not always mount at the path",
+      "range": {
+        "startLine": 1657,
+        "startChar": 1,
+        "endLine": 1657,
+        "endChar": 41
+      },
+      "revId": "3aac318f3022ab705212355ecf09437d546b0a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6581972_57100eba",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T03:40:29Z",
+      "side": 1,
+      "message": "If this is only for debugfs, no need to branch if any errors.",
+      "revId": "3aac318f3022ab705212355ecf09437d546b0a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
