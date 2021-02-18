@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe492f95_f0301723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T03:25:49Z",
+      "side": 1,
+      "message": "I would expect this is a \"move\" refactor.\n\n\nBut I found some Kconfig changes:\n\ndepends on NVMEM || NVMEM\u003dn",
+      "revId": "6b64a58f56cde361c4ba2eec9458809e59e70f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
