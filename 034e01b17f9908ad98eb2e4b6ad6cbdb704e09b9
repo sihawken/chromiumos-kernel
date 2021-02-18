@@ -16,6 +16,23 @@
       "message": "SeanBot is grouchy because it should have been \"commit abcd1234\". I verified this patch manually against upstream, and it looks good. I altered the commit text in the Gerrit UI.\n\nOh now SeanBot is grouchy that it doesn\u0027t have my signed-off-by. Too bad, Seanbot!!@1",
       "revId": "034e01b17f9908ad98eb2e4b6ad6cbdb704e09b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9702f99_7d2b136c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-18T17:42:41Z",
+      "side": 1,
+      "message": "Sumeet, can you add a bug number to these? I\u0027m not actually clear on the reason for pulling these in.",
+      "revId": "034e01b17f9908ad98eb2e4b6ad6cbdb704e09b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
