@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a096c118_626e7d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-02-18T06:33:33Z",
+      "side": 1,
+      "message": "Hi Sean Paul, please help to review, I\u0027ll upstream it later.\nThanks,\nXin",
+      "revId": "b2b90144f0f41ca0e5873e200abea9e8de4b78f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
