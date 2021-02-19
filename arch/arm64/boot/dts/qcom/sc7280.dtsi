@@ -1795,6 +1795,41 @@
                                     <0x100 &apps_smmu 0x1c81 0x1>;
 
                         status = "disabled";
+		};
+
+		dcc@010a2000{
+			compatible = "qcom,sc7280-dcc", "qcom,dcc";
+			reg = <0x0 0x117f000 0x0 0x1000>,
+			      <0x0 0x1112000 0x0 0x6000>;
+			reg-names = "dcc-base", "dcc-ram-base";
+		};
+
+                cnoc2: interconnect@1500000 {
+                        reg = <0 0x1500000 0 0x1000>;
+                        compatible = "qcom,sc7280-cnoc2";
+                        #interconnect-cells = <2>;
+                        qcom,bcm-voters = <&apps_bcm_voter>;
+                };
+
+                cnoc3: interconnect@1502000 {
+                        reg = <0 0x1502000 0 0x1000>;
+                        compatible = "qcom,sc7280-cnoc3";
+                        #interconnect-cells = <2>;
+                        qcom,bcm-voters = <&apps_bcm_voter>;
+                };
+
+                mc_virt: interconnect@1580000 {
+                        reg = <0 0x1580000 0 0x4>;
+                        compatible = "qcom,sc7280-mc-virt";
+                        #interconnect-cells = <2>;
+                        qcom,bcm-voters = <&apps_bcm_voter>;
+                };
+
+                system_noc: interconnect@1680000 {
+                        reg = <0 0x1680000 0 0x15480>;
+                        compatible = "qcom,sc7280-system-noc";
+                        #interconnect-cells = <2>;
+                        qcom,bcm-voters = <&apps_bcm_voter>;
                 };
 
                 pcie1_phy: phy@1c0e000 {
