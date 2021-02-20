@@ -16,6 +16,23 @@
       "message": "reviewers, ping",
       "revId": "331f55d69a858c3978a5803e2be4a3f1b1b82bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10614d02_d0c84899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-02-20T02:28:25Z",
+      "side": 1,
+      "message": "all of the CLs got a +2 - this is more of a courtesy +2 that I\u0027m asking.\n\nWill +2 self tomorrow",
+      "revId": "331f55d69a858c3978a5803e2be4a3f1b1b82bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
