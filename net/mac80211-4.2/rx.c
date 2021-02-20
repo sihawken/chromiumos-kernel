@@ -2174,7 +2174,12 @@ ieee80211_rx_h_amsdu(struct ieee80211_rx_data *rx)
 
 	ieee80211_amsdu_to_8023s(skb, &frame_list, dev->dev_addr,
 				 rx->sdata->vif.type,
+<<<<<<< HEAD   (64ade1 Revert "CHROMIUM: mesh: Update mesh metric calculation to up)
 				 rx->local->hw.extra_tx_headroom, true);
+=======
+				 rx->local->hw.extra_tx_headroom,
+				 NULL, NULL);
+>>>>>>> CHANGE (46678f BACKPORT: cfg80211: add ability to check DA/SA in A-MSDU dec)
 
 	while (!skb_queue_empty(&frame_list)) {
 		rx->skb = __skb_dequeue(&frame_list);
