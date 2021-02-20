@@ -274,3 +274,12 @@ config ALT_SYSCALL
 	  Allow syscall table to be swapped on a running process.
 
 endmenu
+
+config HARDEN_SLS_ALL
+	bool "enable SLS vulnerability hardening"
+	default y
+	help
+	  Enables straight-line speculation vulnerability hardening on ARM and ARM64
+	  architectures. It inserts speculation barrier sequences (SB or DSB+ISB
+	  depending on the target architecture) after RET and BR, and replacing
+	  BLR with BL+BR sequence.

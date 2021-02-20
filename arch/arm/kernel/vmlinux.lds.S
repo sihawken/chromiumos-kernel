@@ -54,6 +54,10 @@ jiffies = jiffies_64;
 jiffies = jiffies_64 + 4;
 #endif
 
+#define SLS_TEXT							\
+               ALIGN_FUNCTION();					\
+               *(.text.__llvm_slsblr_thunk_*)
+
 SECTIONS
 {
 	/*
@@ -110,6 +114,7 @@ SECTIONS
 			SCHED_TEXT
 			LOCK_TEXT
 			KPROBES_TEXT
+			SLS_TEXT
 			*(.gnu.warning)
 			*(.glue_7)
 			*(.glue_7t)
