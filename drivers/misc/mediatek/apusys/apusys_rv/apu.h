@@ -69,11 +69,11 @@ struct mtk_apu {
 	struct mtk_share_obj *send_buf;
 
 	struct rproc_subdev *rpmsg_subdev;
-	struct platform_device *apupower_pdev;
+	struct device *power_dev;
 };
 
 #define TCM_SIZE (128UL * 1024UL)
-#define DRAM_SIZE (1024UL * 1024UL)
+#define DRAM_SIZE (1024UL * 1024UL * 2)
 /* first 128kB is only for bootstrap */
 #define DRAM_DUMP_SIZE (DRAM_SIZE - TCM_SIZE)
 #define CONFIG_SIZE (round_up(sizeof(struct config), PAGE_SIZE))

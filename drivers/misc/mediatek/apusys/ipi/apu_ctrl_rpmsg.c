@@ -12,6 +12,7 @@
 #include <linux/rpmsg.h>
 
 #include "apu_ctrl_rpmsg.h"
+#include "apu_deep_idle.h"
 #include "apusys_core.h"
 
 enum {
@@ -157,6 +158,8 @@ int apu_ctrl_send_msg(u32 ch_id, void *data, unsigned int len,
 		ipi_drv_err("message too long, len=%d\n", len);
 		return -EINVAL;
 	}
+
+	apu_dpidle_power_on_aputop();
 
 	msg.ch_id = ch_id;
 	msg.len = len;
@@ -367,6 +370,8 @@ static int apu_ctrl_rpmsg_probe(struct rpmsg_device *rpdev)
 	apu_ctrl_rpmsg_test();
 	apu_timesync_init();
 
+	apu_dpidle_init(rpdev);
+
 	ret = apusys_post_init();
 	if (ret) {
 		ipi_drv_err("apusys_post_init fail, ret=%d\n", ret);
@@ -385,6 +390,8 @@ static void apu_ctrl_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct apu_ctrl_rpmsg *ctrl_rpmsg = ctrl_dev->priv;
 
 	apusys_post_exit();
+
+	apu_dpidle_exit();
 
 	apu_timesync_remove();
 

@@ -2171,6 +2171,7 @@
 				    "apu_ao_ctl",
 				    "md32_tcm";
 			mediatek,apusys_power = <&apusys_power>;
+			power-domains = <&apuspm MT8192_POWER_DOMAIN_APUSYS_TOP>;
 			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
 			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>,
 				     <GIC_SPI 404 IRQ_TYPE_LEVEL_HIGH 0>;

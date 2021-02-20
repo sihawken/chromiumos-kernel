@@ -50,6 +50,16 @@ void apu_setup_boot(struct mtk_apu *apu)
 
 void apu_start_mp(struct mtk_apu *apu)
 {
+	pr_info("boundary=0x%08x 0x%08x\n", ioread32(apu->apu_sctrl_reviser + 0x300),
+		ioread32(apu->apu_sctrl_reviser + 0x304));
+	pr_info("domain/ns=0x%08x\n", ioread32(apu->apu_ao_ctl + 0x10));
+
+	pr_info("iommu_en=0x%08x\n", ioread32(apu->md32_sysctrl));
+
+	pr_info("mpu region=0x%08x\n", ioread32(apu->apu_ao_ctl));
+	pr_info("boot map=0x%08x\n", ioread32(apu->apu_ao_ctl + 4));
+	pr_info("runstall=0x%x\n", ioread32(apu->apu_ao_ctl + 8));
+
 	/* Release runstall */
 	iowrite32(0x0, apu->apu_ao_ctl + 8);
 	//msleep(10); /* XXX remove it */

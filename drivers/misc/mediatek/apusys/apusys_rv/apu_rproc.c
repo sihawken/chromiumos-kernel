@@ -15,12 +15,15 @@
 #include <linux/interrupt.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
 
 #include <apu.h>
 #include <apu_map.h>
 #include <apu_excep.h>
 
 #include "apu_config.h"
+
+static struct mtk_apu *g_apu;
 
 static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len)
 {
@@ -174,6 +177,37 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 	return ret;
 }
 
+static int mtk_apu_genpd_notifier(struct notifier_block *nb,
+		unsigned long event, void *data)
+{
+	switch (event) {
+	case GENPD_NOTIFY_PRE_OFF:
+		pr_info("%s: apu top  off\n", __func__);
+		apu_stop_mp(g_apu);
+		//pr_info("%s: md32_sys_ctrl=0x%08x\n", __func__,
+		//	ioread32(g_apu->md32_sysctrl));
+		//pr_info("%s: md32_boot_ctrl=0x%08x\n", __func__,
+		//	ioread32(g_apu->apu_ao_ctl + 0x4));
+		pr_info("%s: runstall=0x%08x\n", __func__,
+			ioread32(g_apu->apu_ao_ctl + 0x8));
+		//pr_info("%s: reviser=0x%08x, 0x%08x\n", __func__,
+		//	ioread32(g_apu->apu_sctrl_reviser + 0x300),
+		//	ioread32(g_apu->apu_sctrl_reviser + 0x304));
+		break;
+	case GENPD_NOTIFY_ON:
+		pr_info("%s: apu top on\n", __func__);
+		break;
+	default:
+		break;
+	}
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block mtk_apu_genpd_nb = {
+	.notifier_call = mtk_apu_genpd_notifier,
+};
+
 static int apu_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -184,6 +218,9 @@ static int apu_probe(struct platform_device *pdev)
 	int ret = 0;
 	struct device_node *apupower_node;
 	struct platform_device *apupower_pdev;
+	struct device_link *link;
+
+	pr_info("%s: dev=%p, np=%p\n", __func__, dev, np);
 
 	apupower_node = of_parse_phandle(np, "mediatek,apusys_power", 0);
 	if (!apupower_node)
@@ -202,15 +239,20 @@ static int apu_probe(struct platform_device *pdev)
 		dev_err(dev, "apupower device is not ready\n");
 		return -EPROBE_DEFER;
 	}
+
+	link = device_link_add(&apupower_pdev->dev, dev,
+			       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
+	if (!link)
+		dev_err(dev, "unable to link %s\n", apupower_pdev->name);
+
 	of_node_put(apupower_node);
 
 	ret = pm_runtime_get_sync(&apupower_pdev->dev);
 	if (ret < 0) {
-		dev_err(&pdev->dev, "pm_runtime_get_sync() failed\n");
-		
+		dev_err(dev, "pm_runtime_get_sync() failed\n");
 		return ret;
-	}	
-	
+	}
+
 	rproc = rproc_alloc(dev,
 						np->name,
 						&apu_ops,
@@ -229,7 +271,7 @@ static int apu_probe(struct platform_device *pdev)
 	dev_info(dev, "%s: apu=%p\n", __func__, apu);
 	apu->rproc = rproc;
 	apu->dev = dev;
-	apu->apupower_pdev = apupower_pdev;
+	apu->power_dev = &apupower_pdev->dev;
 	platform_set_drvdata(pdev, apu);
 
 	ret = apu_memmap_init(pdev, apu);
@@ -270,6 +312,10 @@ static int apu_probe(struct platform_device *pdev)
 		rproc_del(rproc);
 		goto remove_apu_excep;
 	}
+
+	dev_pm_genpd_add_notifier(dev, &mtk_apu_genpd_nb);
+	pm_runtime_enable(dev);
+	g_apu = apu;
 
 	goto out;
 
@@ -329,12 +375,46 @@ static const struct of_device_id mtk_apu_of_match[] = {
 
 MODULE_DEVICE_TABLE(of, mtk_apu_of_match);
 
+int mtk_apu_runtime_suspend(struct device *dev)
+{
+	pr_info("%s: enter\n", __func__);
+	return 0;
+}
+
+int mtk_apu_runtime_resume(struct device *dev)
+{
+	pr_info("%s: enter\n", __func__);
+
+	apu_setup_iommu(g_apu, 0, 1, 0);
+	iowrite32(0, g_apu->apu_ao_ctl + 0x4);
+	iowrite32(0xAB, g_apu->apu_ao_ctl);
+	iowrite32(0xEA9, g_apu->md32_sysctrl);
+	iowrite32(0x0, g_apu->apu_ao_ctl + 8);
+
+	pr_info("%s: md32_sys_ctrl=0x%08x\n", __func__,
+		ioread32(g_apu->md32_sysctrl));
+	pr_info("%s: md32_boot_ctrl=0x%08x\n", __func__,
+		ioread32(g_apu->apu_ao_ctl + 0x4));
+		pr_info("%s: runstall=0x%08x\n", __func__,
+			ioread32(g_apu->apu_ao_ctl + 0x8));
+	pr_info("%s: reviser=0x%08x, 0x%08x\n", __func__,
+		ioread32(g_apu->apu_sctrl_reviser + 0x300),
+		ioread32(g_apu->apu_sctrl_reviser + 0x304));
+
+	return 0;
+}
+
+static const struct dev_pm_ops mtk_apu_pm_ops = {
+	SET_RUNTIME_PM_OPS(mtk_apu_runtime_suspend, mtk_apu_runtime_resume, NULL)
+};
+
 static struct platform_driver mtk_apu_driver = {
 	.probe = apu_probe,
 	.remove = apu_remove,
 	.driver = {
 		.name = "mtk-apu",
 		.of_match_table = of_match_ptr(mtk_apu_of_match),
+		.pm = &mtk_apu_pm_ops,
 	},
 };
 

@@ -16,7 +16,8 @@ enum {
 	MDLA_SEND_CMD_COMPL_ID = 5,
 	REVISER_SEND_CMD_COMPL_ID = 6,
 	TRACE_TIMESYNC_SYN = 7,
-
+	/* 8 for MVPU */
+	DEEP_IDLE_ID = 9,
 
 	/* unit test */
 	APU_CTRL_MSG_TEST = 15,
