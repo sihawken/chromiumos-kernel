@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb90f63_ad0cd8fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-02-22T07:35:32Z",
+      "side": 1,
+      "message": "Hi Abhishek and Manish,\n\nThis is an attempt to fix hci_send_acl crash bug. Please take a look, thanks!",
+      "revId": "7d7b59446bcd74459a762818bfee6ab4989db3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
