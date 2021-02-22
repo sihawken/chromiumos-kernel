@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "233b1615_c6689005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2021-02-22T20:19:07Z",
+      "side": 1,
+      "message": "tests executed with this CL series is documented at https://partnerissuetracker.corp.google.com/issues/180449562#comment2 ",
+      "revId": "e156e0d53d31deb7cf9568e0b185ba22a8deb0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
