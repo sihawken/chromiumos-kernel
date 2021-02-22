@@ -821,17 +821,23 @@ static int mtk_spi_remove(struct platform_device *pdev)
 #ifdef CONFIG_PM_SLEEP
 static int mtk_spi_suspend(struct device *dev)
 {
+	u32 reg_val;
 	int ret;
 	struct spi_master *master = dev_get_drvdata(dev);
 	struct mtk_spi *mdata = spi_master_get_devdata(master);
 
 	ret = spi_master_suspend(master);
+	dev_err(dev, "mtk_spi_suspend 111111(%d)\n", ret);
+
+	reg_val = readl(mdata->base + SPI_STATUS0_REG);
+	dev_err(dev, "mtk_spi_suspend SPI_STATUS0_REG(0x%x)\n", reg_val);
 	if (ret)
 		return ret;
 
 	if (!pm_runtime_suspended(dev))
 		clk_disable_unprepare(mdata->spi_clk);
 
+	dev_err(dev, "mtk_spi_suspend 222222 (%d)\n", ret);
 	return ret;
 }
 
