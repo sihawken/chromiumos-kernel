@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97eb3328_48e06d8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "Adds",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6cb093d_1e2485d3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "This is weird to use the function parameter.",
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14228780_ee17ac06",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde2d1b9_7d15f5dc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "Use a space instead of tab.",
+      "range": {
+        "startLine": 305,
+        "startChar": 29,
+        "endLine": 305,
+        "endChar": 30
+      },
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0833c8a_01d7f738",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "Use %p so that you don\u0027t need to cast.",
+      "range": {
+        "startLine": 305,
+        "startChar": 30,
+        "endLine": 306,
+        "endChar": 28
+      },
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73db3f1_5bb95610",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31920013_31035f4e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5fe397_a339b24c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp8_req_if.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T08:40:56Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "revId": "34eb557a1df6fb581fadea9fbf3348eef5b0a663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
