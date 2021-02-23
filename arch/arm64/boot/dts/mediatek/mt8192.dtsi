@@ -2286,9 +2286,17 @@
 			apusys_top@MT8192_POWER_DOMAIN_APUSYS_TOP {
 				reg = <MT8192_POWER_DOMAIN_APUSYS_TOP>;
 				clocks = <&topckgen CLK_TOP_DSP_SEL>,
-					 <&topckgen CLK_TOP_IPU_IF_SEL>;
-				clock-names = "clk_top_dsp_sel",
-					      "clk_top_ipu_if_sel";
+					 <&topckgen CLK_TOP_IPU_IF_SEL>,
+					 <&clk26m>,
+					 <&topckgen CLK_TOP_UNIVPLL_D6_D2>;
+				clock-names = "clk_top_conn",
+					      "clk_top_ipu_if",
+					      "clk_off",
+					      "clk_on_default";
+				assigned-clocks = <&topckgen CLK_TOP_DSP_SEL>,
+						  <&topckgen CLK_TOP_IPU_IF_SEL>;
+				assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
+							 <&topckgen CLK_TOP_UNIVPLL_D6_D2>;
 			};
 		};
 
