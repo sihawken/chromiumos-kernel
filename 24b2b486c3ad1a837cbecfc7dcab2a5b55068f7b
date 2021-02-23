@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f74b4b7_c418473f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-02-23T05:46:01Z",
+      "side": 1,
+      "message": "The side effect of this CL is that I can\u0027t probe HDCP value anymore (http://b/180976677).\n\nPlease help to take a look on it, and if you need to test, you can run `i2cget -f -y 7 0x3f 0x05` to see if the output is `0xf2` (at least it shouldn\u0027t show \"Error: Read failed\")",
+      "revId": "24b2b486c3ad1a837cbecfc7dcab2a5b55068f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
