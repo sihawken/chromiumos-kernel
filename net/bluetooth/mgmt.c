@@ -9340,13 +9340,15 @@ static bool is_filter_match(struct hci_dev *hdev, s8 rssi, u8 *eir,
 
 	/* If duplicate filtering does not report RSSI changes, then restart
 	 * scanning to ensure updated result with updated RSSI values.
+	 * Do this only if RSSI filter is set, otherwise we don't need to since
+	 * we never drop advertisements based on RSSI.
 	 */
-	if (test_bit(HCI_QUIRK_STRICT_DUPLICATE_FILTER, &hdev->quirks)) {
+	if (hdev->discovery.rssi != HCI_RSSI_INVALID &&
+	    test_bit(HCI_QUIRK_STRICT_DUPLICATE_FILTER, &hdev->quirks)) {
 		restart_le_scan(hdev);
 
 		/* Validate RSSI value against the RSSI threshold once more. */
-		if (hdev->discovery.rssi != HCI_RSSI_INVALID &&
-		    rssi < hdev->discovery.rssi)
+		if (rssi < hdev->discovery.rssi)
 			return false;
 	}
 
