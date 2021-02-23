@@ -73,6 +73,10 @@ struct apusys_domain {
 	struct apusys *apusys;
 	int num_clks;
 	struct clk_bulk_data *clks;
+	struct clk *clk_top_conn;
+	struct clk *clk_top_ipu_if;
+	struct clk *clk_off;
+	struct clk *clk_on_def;
 	struct regulator *supply;
 };
 
@@ -81,6 +85,7 @@ struct apusys_domain {
 static const struct apusys_domain_data apusys_domain_data_mt8192[] = {
 	[MT8192_POWER_DOMAIN_APUSYS_TOP] = {
 		.domain_idx = 0,
+		.caps = APUSYS_PD_IPUIF_HW_CG,
 	}
 };
 
@@ -110,9 +115,32 @@ static int apusys_top_power_on(struct generic_pm_domain *genpd)
 	writel(readl(apusys->infracfg + SPM_BUCK_ISOLATION) & ~(0x00000021),
 		apusys->infracfg + SPM_BUCK_ISOLATION);
 
-	ret = clk_bulk_enable(pd->num_clks, pd->clks);
-	if (ret)
-		goto err_clk;
+	if (APUSYS_PD_CAPS(pd, APUSYS_PD_IPUIF_HW_CG)) {
+		ret = clk_prepare_enable(pd->clk_top_conn);
+		if (ret) {
+			dev_err(apusys->dev, "unable to enable clk_top_conn clock\n");
+			goto err_clk;
+		}
+
+		ret = clk_set_parent(pd->clk_top_ipu_if, pd->clk_on_def);
+		if (ret) {
+			dev_err(apusys->dev, "unable to set mux of clk_top_ipu_if clock\n");
+			goto err_clk;
+		}
+
+		/* the ipuif may only swich mux and gatting by HW. Only enable once. */
+		if (!__clk_is_enabled (pd->clk_top_ipu_if)) {		
+			ret = clk_prepare_enable(pd->clk_top_ipu_if);
+			if (ret) {
+				dev_err(apusys->dev, "unable to enable clk_top_ipu_if clock\n");
+				goto err_clk;
+			}
+		}		
+	} else {
+		ret = clk_bulk_enable(pd->num_clks, pd->clks);
+		if (ret)
+			goto err_clk;
+	}
 
 	writel(readl(apusys->infracfg + SPM_CROSS_WAKE_M01_REQ) | APMCU_WAKEUP_APU,
 		apusys->infracfg + SPM_CROSS_WAKE_M01_REQ);
@@ -142,6 +170,8 @@ static int apusys_top_power_on(struct generic_pm_domain *genpd)
 err_pwr_ack:
 	clk_bulk_disable(pd->num_clks, pd->clks);
 err_clk:
+	clk_disable_unprepare(pd->clk_top_conn);
+	clk_disable_unprepare(pd->clk_top_ipu_if);
 	if (apusys->vvpu_supply)
 		ret = regulator_disable(apusys->vvpu_supply);
 err_regulator:
@@ -189,7 +219,19 @@ static int apusys_top_power_off(struct generic_pm_domain *genpd)
 		readl(apusys->infracfg + SPM_CROSS_WAKE_M01_REQ),
 		readl(apusys->rpc + APUSYS_RPC_INTF_PWR_RDY));
 
-	clk_bulk_disable(pd->num_clks, pd->clks);
+	if (APUSYS_PD_CAPS(pd, APUSYS_PD_IPUIF_HW_CG)) {
+		/* disable conn clk */
+		clk_disable_unprepare(pd->clk_top_conn);
+		
+		/*ipu_if clk is set to 26M */
+		ret = clk_set_parent(pd->clk_top_ipu_if, pd->clk_off);
+		if (ret) {
+			dev_err(apusys->dev, "unable to enable clk_top_ipu_if clock\n");
+			return ret;
+		}
+	} else {
+		clk_bulk_disable(pd->num_clks, pd->clks);
+	}
 
 	writel(readl(apusys->infracfg + SPM_BUCK_ISOLATION) & 0x00000021,
 		apusys->infracfg + SPM_BUCK_ISOLATION);
@@ -239,29 +281,59 @@ static struct generic_pm_domain *apusys_add_one_domain(struct apusys *apusys,
 	pd->data   = domain_data;
 	pd->apusys = apusys;
 
-	pd->num_clks = of_clk_get_parent_count(node);
-	if (pd->num_clks > 0) {
-		pd->clks = devm_kcalloc(apusys->dev, pd->num_clks,
-					sizeof(*pd->clks), GFP_KERNEL);
-		if (!pd->clks)
-			return ERR_PTR(-ENOMEM);
-	}
-
-	for (i = 0; i < pd->num_clks; i++) {
-		clk = of_clk_get(node, i);
-		if (IS_ERR(clk)) {
-			ret = PTR_ERR(clk);
-			dev_dbg(apusys->dev,
-				"%pOF: failed to get clk at index %d: %d\n",
-				node, i, ret);
+	if (APUSYS_PD_CAPS(pd, APUSYS_PD_IPUIF_HW_CG)) {
+		pd->clk_top_conn = of_clk_get_by_name(node, "clk_top_conn");
+		if (IS_ERR(pd->clk_top_conn)) {
+			dev_err(apusys->dev, "Fail to get clk_top_conn clock\n");
+			ret = PTR_ERR(pd->clk_top_conn);
 			goto err_put_clocks;
 		}
-		pd->clks[i].clk = clk;
-	}
 
-	ret = clk_bulk_prepare(pd->num_clks, pd->clks);
-	if (ret)
-		goto err_put_clocks;
+		pd->clk_top_ipu_if = of_clk_get_by_name(node, "clk_top_ipu_if");
+		if (IS_ERR(pd->clk_top_ipu_if)) {
+			dev_err(apusys->dev, "Fail to get clk_top_ipu_if clock\n");
+			ret = PTR_ERR(pd->clk_top_ipu_if);
+			goto err_put_clocks;
+		}
+
+		pd->clk_off = of_clk_get_by_name(node, "clk_off");
+		if (IS_ERR(pd->clk_off)) {
+			dev_err(apusys->dev, "Fail to get clk_off clock\n");
+			ret = PTR_ERR(pd->clk_off);
+			goto err_put_clocks;
+		}
+
+		pd->clk_on_def = of_clk_get_by_name(node, "clk_on_default");
+		if (IS_ERR(pd->clk_on_def)) {
+			dev_err(apusys->dev, "Fail to get clk_on_default clock\n");
+			ret = PTR_ERR(pd->clk_on_def);
+			goto err_put_clocks;
+		}
+	} else {
+		pd->num_clks = of_clk_get_parent_count(node);
+		if (pd->num_clks > 0) {
+			pd->clks = devm_kcalloc(apusys->dev, pd->num_clks,
+						sizeof(*pd->clks), GFP_KERNEL);
+			if (!pd->clks)
+				return ERR_PTR(-ENOMEM);
+		}
+
+		for (i = 0; i < pd->num_clks; i++) {
+			clk = of_clk_get(node, i);
+			if (IS_ERR(clk)) {
+				ret = PTR_ERR(clk);
+				dev_dbg(apusys->dev,
+					"%pOF: failed to get clk at index %d: %d\n",
+					node, i, ret);
+				goto err_put_clocks;
+			}
+			pd->clks[i].clk = clk;
+		}
+
+		ret = clk_bulk_prepare(pd->num_clks, pd->clks);
+		if (ret)
+			goto err_put_clocks;
+	}
 
 	if (apusys->domains[id]) {
 		ret = -EINVAL;
@@ -296,6 +368,10 @@ err_unprepare_clocks:
 	clk_bulk_unprepare(pd->num_clks, pd->clks);
 err_put_clocks:
 	clk_bulk_put(pd->num_clks, pd->clks);
+	clk_put(pd->clk_top_conn);
+	clk_put(pd->clk_top_ipu_if);
+	clk_put(pd->clk_off);
+	clk_put(pd->clk_on_def);
 	return ERR_PTR(ret);
 }
 
@@ -318,7 +394,12 @@ static void apusys_remove_one_domain(struct apusys_domain *pd)
 
 	clk_bulk_unprepare(pd->num_clks, pd->clks);
 	clk_bulk_put(pd->num_clks, pd->clks);
-
+	clk_disable_unprepare(pd->clk_top_conn);
+	clk_disable_unprepare(pd->clk_top_ipu_if);
+	clk_put(pd->clk_top_conn);
+	clk_put(pd->clk_top_ipu_if);
+	clk_put(pd->clk_off);
+	clk_put(pd->clk_on_def);
 }
 
 static void apusys_domain_cleanup(struct apusys *apusys)
