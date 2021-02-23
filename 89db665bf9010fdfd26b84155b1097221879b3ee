@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da727291_5fa66a04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-02-23T06:53:32Z",
+      "side": 1,
+      "message": "Hm, actually I remember a case where we still want to get RSSI updates although we don\u0027t filter by RSSI: a higher level app wants to do their own RSSI filter, e.g. smart unlock needs the raw RSSI updates to display \"move the phone closer\" UX.\n\nSo I think this approach will break the use case. Some alternatives I can think of:\n\n1. Configure the scan restart period to be longer (from 200 ms to 1000 ms maybe?) to increase the likelihood of LE Keyboard\u0027s directed advertising being picked up. A simpler approach but this reduces RSSI update resolution.\n\n2. Eliminate the frequent toggling workaround altogether, but instead introduce an option to the scanning API to specify whether RSSI updates are required. If RSSI updates are required, we won\u0027t use duplicate filter at all, otherwise we use duplicate filter without RSSI updates.",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "89db665bf9010fdfd26b84155b1097221879b3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
