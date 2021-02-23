@@ -417,12 +417,12 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 					NULL);
 			if (ret)
 				return ret;
-
-			if (has_hw_fifo)
-				iio_buffer_set_attrs(indio_dev->buffer,
-						     cros_ec_sensor_fifo_attributes);
 		}
 	}
+
+	if (has_hw_fifo)
+		iio_buffer_set_attrs(indio_dev->buffer,
+				     cros_ec_sensor_fifo_attributes);
 
 	return 0;
 }
