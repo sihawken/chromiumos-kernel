@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d41be0c_4e35c99b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-02-23T17:20:37Z",
+      "side": 1,
+      "message": "Hi Radek,\n\nthese patches solve the problem with IRQ information propagation.\nPlease let me know if you think this is not the right way or there is something to fix.\n\nRegards,\nAngela",
+      "revId": "27532fd0752976ac8963857dbc6d8f852b2612c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
