@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5f9c8a_6f1a1289",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dts",
+        "patchSetId": 239
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-02-23T02:49:47Z",
+      "side": 1,
+      "message": "Confirm with MMC owner. These two lines can be removed.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 57
+      },
+      "revId": "f6b44397516391b6441d1b8264ae91e69a685327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
