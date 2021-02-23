@@ -1,0 +1,799 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a0c7d6_d95dc0a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Adds",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aecf5c_c5aed5be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "dd",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b184892_d759eb0b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Sort.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bc5eb0_3699998a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Use /* */ or remove it.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e37d76b_1579fb89",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Replace the 7 spaces to tab.",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 8
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fb5c97_eaf77666",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 8
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a80af3_d40a8147",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 8
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e296d28a_e48e1ebe",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Fix the indent (to be only 1 or 2 tabs).",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 0
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0034cf9_917ef569",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "To neat, move to line 244.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958706f6_ecd79dcc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove?  See below comment.",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 29
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92484f39_7e501edc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "To neat, only leave 1 tab.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 4
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfbcf8b_8dcbc76a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Makes no sense to override the function parameter.  Do you really need the \"*pic\" in the parameter list?\n\nAnd the function doesn\u0027t use the \"pic\".",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff5b022_fba336c5",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "range": {
+        "startLine": 331,
+        "startChar": 13,
+        "endLine": 331,
+        "endChar": 43
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2d3ed2_7bbc4691",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Maybe:\n\n(struct vdec_h264_slice_vsi *)(((char *)inst-\u003evpu.vsi) + vsi_size)",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c12ae3e_82e8f6fb",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "i",
+      "range": {
+        "startLine": 344,
+        "startChar": 34,
+        "endLine": 344,
+        "endChar": 35
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b9aac3_b8a7a494",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need to cast from \"void *\".\n\nRemove the cast and join to previous line.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d34bd41_7b8827fd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344b84a5_ef1d098d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove the cast and join to line 381.",
+      "range": {
+        "startLine": 385,
+        "startChar": 14,
+        "endLine": 385,
+        "endChar": 51
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4098b5d_f31c9917",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Do you really need to cast twice?",
+      "range": {
+        "startLine": 392,
+        "startChar": 14,
+        "endLine": 392,
+        "endChar": 30
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b38e9f_7447e53b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "If it only has 1 line code, don\u0027t use { }.\n\nIf you already have { }, use in else too.\n\n\nIn the case, remove the { }.",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 47
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a7b2d4_13a69819",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Insert a blank line at line 434.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbacb0d_7c00e319",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "I remember I had similar question before.  If \"core decode err\", does it need to continue to run?\n\nFor example, if \"core decode error\", does it need to mtk_vcodec_wait_for_core_done_ctx()?",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc56021_e53ba0b5",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Fix the indent.\n\nFor example:\n\ntimeout \u003d mtk_vcodec_wait_for_core_done_ctx(\n\tinst-\u003ectx, MTK_INST_IRQ_RECEIVED, WAIT_INTR_TIMEOUT_MS);",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 30
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d722b2e6_659e9ecd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Or !!timeout ?",
+      "range": {
+        "startLine": 446,
+        "startChar": 31,
+        "endLine": 446,
+        "endChar": 46
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9d953d_f95ad7b3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Insert a blank line at line 449.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49f2722_8a3fa047",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "range": {
+        "startLine": 474,
+        "startChar": 2,
+        "endLine": 474,
+        "endChar": 33
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e491b1a4_ad4ce395",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Use two if for easier to read.\n\nif (!...init_done) {\n  if (vdec_msg_queue_init(...))\n    return -ENOMEM;\n}",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 17
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6146306e_eb39b993",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Return an error number instead of -1.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56044e11_86d7d0d8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 502,
+        "startChar": 14,
+        "endLine": 502,
+        "endChar": 51
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b8eed1_c0d39169",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Return an error number instead of -1.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e173774_136e6364",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Indent.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536ec85d_fb888f2a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove 1 layer of ( ).\n\nAnd it exceeds col-80.",
+      "range": {
+        "startLine": 528,
+        "startChar": 45,
+        "endLine": 528,
+        "endChar": 65
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "defd9e7e_0fa8ec49",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "After the block, *res_chg always \u003d\u003d false.  Is it intentional?",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbc3cef_64e04436",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Indent.",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 31
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac082376_d7b126ea",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "!!timeout",
+      "range": {
+        "startLine": 571,
+        "startChar": 27,
+        "endLine": 571,
+        "endChar": 42
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470665cd_8cb26daf",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Return an error number instead of -1.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3803b61_e055318c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Assign an error number in the case.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abc1db7_1bdf7591",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "return 0;",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2342c687_e38dafdf",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-23T07:36:49Z",
+      "side": 1,
+      "message": "Remove the cast.",
+      "range": {
+        "startLine": 608,
+        "startChar": 2,
+        "endLine": 608,
+        "endChar": 33
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
