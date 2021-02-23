@@ -6827,8 +6827,10 @@ static int vmx_vm_init(struct kvm *kvm)
 {
 	spin_lock_init(&to_kvm_vmx(kvm)->ept_pointer_lock);
 
-	if (!ple_gap)
+	// if (!ple_gap)
 		kvm->arch.pause_in_guest = true;
+		kvm->arch.hlt_in_guest = true;
+		kvm->arch.cstate_in_guest = true;
 
 	if (boot_cpu_has(X86_BUG_L1TF) && enable_ept) {
 		switch (l1tf_mitigation) {
