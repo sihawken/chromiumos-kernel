@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11080ee4_5dcc0642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2021-02-23T00:11:38Z",
+      "side": 1,
+      "message": "@Alex, thanks for your for review this patch. May I have your help to review CL#2709910 as well?",
+      "revId": "3503f4c7271419c144ecb7987f036fe0a399e032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
