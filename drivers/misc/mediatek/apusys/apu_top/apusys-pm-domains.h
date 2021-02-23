@@ -6,8 +6,12 @@
 #ifndef __APUSYS_PM_DOMAINS_H
 #define __APUSYS_PM_DOMAINS_H
 
+#define APUSYS_PD_IPUIF_HW_CG		BIT(0)
+#define APUSYS_PD_CAPS(_pd, _x)	((_pd)->data->caps & (_x))
+
 struct apusys_domain_data {
 	int domain_idx;
+	u8 caps;
 };
 
 struct apusys_subdomain {
