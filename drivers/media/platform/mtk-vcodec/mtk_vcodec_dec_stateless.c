@@ -75,7 +75,6 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 		.codec_type = V4L2_PIX_FMT_H264_SLICE,
 	},
 };
-
 #define NUM_CTRLS ARRAY_SIZE(mtk_stateless_controls)
 
 static const struct mtk_video_fmt mtk_video_formats[] = {
@@ -90,7 +89,6 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 		.num_planes = 2,
 	},
 };
-
 #define NUM_FORMATS ARRAY_SIZE(mtk_video_formats)
 #define DEFAULT_OUT_FMT_IDX    0
 #define DEFAULT_CAP_FMT_IDX    1
