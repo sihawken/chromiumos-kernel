@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38407120_3ead75d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-24T01:13:53Z",
+      "side": 1,
+      "message": "Let\u0027s upstream?",
+      "revId": "a7a360ec1984a5e9f0894dffed0b68edd18e5da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9c81c3_9607c02e",
+        "filename": "drivers/clocksource/timer-mediatek.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-24T01:13:53Z",
+      "side": 1,
+      "message": "space after /*, and before */",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "a7a360ec1984a5e9f0894dffed0b68edd18e5da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
