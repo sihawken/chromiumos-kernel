@@ -280,10 +280,12 @@ static int go2001_buf_init(struct vb2_buffer *vb)
 	BUG_ON(gbuf->mapped);
 
 	for (plane = 0; plane < vb->num_planes; ++plane) {
+		size_t data_offset = vb->planes[plane].data_offset;
+
 		dma_desc = &gbuf->dma_desc[plane];
 		WARN_ON(!IS_ALIGNED(dma_desc->map_addr, 16));
 		sgt = vb2_dma_sg_plane_desc(vb, plane);
-		if (!IS_ALIGNED(sgt->sgl->offset, 8) ||
+		if (!IS_ALIGNED(data_offset + sgt->sgl->offset, 8) ||
 				!IS_ALIGNED(vb2_plane_size(vb, plane), 8)) {
 			go2001_err(gdev, "Plane address/size not aligned "
 					"%d/%lu\n", sgt->sgl->offset,
@@ -307,9 +309,18 @@ static int go2001_buf_init(struct vb2_buffer *vb)
 				plane, dma_desc->list_size);
 
 		mmap_list = dma_desc->mmap_list;
-		for_each_sg(sgt->sgl, sg, dma_desc->num_entries, sgi) {
-			dma_addr = sg_dma_address(sg);
+		for_each_sg(sgt->sgl, sg, sgt->nents, sgi) {
 			dma_len = sg_dma_len(sg);
+
+			if (dma_len <= data_offset) {
+				--dma_desc->num_entries;
+				data_offset -= dma_len;
+				continue;
+			}
+
+			dma_len -= data_offset;
+			dma_addr = sg_dma_address(sg) + data_offset;
+			data_offset = 0;
 
 			mmap_list[sgi].dma_addr = cpu_to_le64(dma_addr);
 			mmap_list[sgi].size = cpu_to_le32(dma_len);
