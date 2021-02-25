@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bd8996_a943e0b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-25T00:39:04Z",
+      "side": 1,
+      "message": "This won\u0027t matter for any architecture that Chrome OS uses, so, LGTM.",
+      "revId": "848856ca635dcbc90f88094380f945ef7891749d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
