@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d591abd2_eafa843b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-02-25T19:06:28Z",
+      "side": 1,
+      "message": "The description and fix definitely look like the root cause. Good job getting to the bottom of this.\n\nIt would also be nice if you could share how you used the syzcaller reports to investigate this. I think the entire team could benefit from that knowledge.",
+      "revId": "a1a392bc2396ef84a0e1729a38462bce7886f234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3ed37d_704fca50",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-02-25T19:06:28Z",
+      "side": 1,
+      "message": "Might be a good idea to leave a comment here about why you\u0027re doing this.",
+      "revId": "a1a392bc2396ef84a0e1729a38462bce7886f234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
