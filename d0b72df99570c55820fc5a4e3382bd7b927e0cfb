@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c8159b_61417bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-25T05:33:13Z",
+      "side": 1,
+      "message": "tfiga@ FYI and for quickly checking Hantro.\n\nAlright, this is the big one. The good news is that after this CL our H.264 interface will be perfectly aligned with upstream (after we port this to 5.4, that is). The bad news is that this CL is a bit all over the place, although it remains legible IMHO.\n\nWe need to wait for https://crrev.com/c/2717602 to land in Chromium before merging this, otherwise the user-space side won\u0027t have support for this. Then we also need to make an equivalent of this CL for 5.4, which I\u0027ll do once we have confirmed this does not regress anything. For 5.10 we should be able to do everything with UPSTREAM patches, at least I hope so.\n\nThis ABI change has been extensively tested on Kukui/mtk-vcodec and seems to work just fine. I could not however test the Hantro changes because I could not find a Veyron DUT yet (apparently all Veyron variants are EOL except for a few Chromeboxes). However, since Hantro is the driver that drove this ABI upstream, changes to it are thankfully trivial and I don\u0027t expect any issue there.",
+      "revId": "d0b72df99570c55820fc5a4e3382bd7b927e0cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
