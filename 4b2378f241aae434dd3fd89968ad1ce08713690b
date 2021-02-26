@@ -16,6 +16,23 @@
       "message": "Use image version: R90-13812, and verify the pass on the DUT that failed 100% before.\nWaiting for R89 owner approval to merge",
       "revId": "4b2378f241aae434dd3fd89968ad1ce08713690b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0864f1dc_0945e2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-02-26T01:14:57Z",
+      "side": 1,
+      "message": "Hi reviewers:\n\nThe owner of R89 has approved the merge, so we can trigger CQ+2 ",
+      "revId": "4b2378f241aae434dd3fd89968ad1ce08713690b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
