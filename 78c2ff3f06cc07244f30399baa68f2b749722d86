@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93be6e21_4343daee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454192
+      },
+      "writtenOn": "2021-02-26T09:49:59Z",
+      "side": 1,
+      "message": "Hi Nicolas,This patch is porting from Hayato, CL: 2671582 \n\nrelated issue-trakcer:176946362/178328560/175665827/161154287.\n\nhas tested overnight ok in Hayato(176946362 #92).\n\nplease help check in Proj-Damu \u0026 review",
+      "revId": "78c2ff3f06cc07244f30399baa68f2b749722d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
