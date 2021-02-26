@@ -18,7 +18,6 @@
 #include "dma_buf_dbgfs.h"
 #include "dma_buf_driver.h"
 #include "dma_buf_core.h"
-#include "apusys_core.h"
 
 #define DMA_BUF_DEV_NAME		"dma_buf"
 
@@ -41,7 +40,6 @@ static int dma_buf_remove(struct platform_device *pdev)
 	return 0;
 }
 
-
 static const struct of_device_id dma_buf_of_ids[] = {
 	{.compatible = "mediatek,apu_dma_buf",},
 	{}
@@ -57,21 +55,5 @@ static struct platform_driver dma_buf_driver = {
 	}
 };
 
-int dma_buf_init(struct apusys_core_info *info)
-{
-	int ret = 0;
-
-	ret = platform_driver_register(&dma_buf_driver);
-	if (ret != 0) {
-		pr_notice("failed to register dma_buf driver");
-	}
-
-	return ret;
-}
-
-void dma_buf_exit(void)
-{
-	platform_driver_unregister(&dma_buf_driver);
-}
-
+module_platform_driver(dma_buf_driver);
 MODULE_LICENSE("GPL");

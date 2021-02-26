@@ -144,6 +144,11 @@ err:
 
 struct device *dbuf_get_dev()
 {
+	if (dbuf_mng == NULL) {
+		LOG_ERR("dbuf_mng not created.\n");
+		return NULL;
+	}
+
 	return dbuf_mng->dev;
 }
 
