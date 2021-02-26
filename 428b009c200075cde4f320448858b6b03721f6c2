@@ -16,6 +16,24 @@
       "message": "Why is this so different from the version on list?",
       "revId": "428b009c200075cde4f320448858b6b03721f6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcaba4fe_0b8daace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-02-26T10:23:09Z",
+      "side": 1,
+      "message": "We have fromlist patch: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2639414",
+      "parentUuid": "8b05ea9e_7fb7c6d6",
+      "revId": "428b009c200075cde4f320448858b6b03721f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
