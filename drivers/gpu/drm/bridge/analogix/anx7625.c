@@ -1368,9 +1368,19 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 
 static void anx7625_work_func(struct work_struct *work)
 {
-	int event;
+	int event, ret;
 	struct anx7625_data *ctx = container_of(work,
 						struct anx7625_data, work);
+
+	ret = wait_event_timeout(ctx->queue,
+				 ctx->power_handled,
+				 msecs_to_jiffies(60));
+	ctx->power_handled = false;
+	if (ret)
+		DRM_WARN("power handle time out\n");
+
+	if (!atomic_read(&ctx->power_status))
+		return;
 
 	mutex_lock(&ctx->lock);
 	event = anx7625_hpd_change_detect(ctx);
@@ -1385,9 +1395,6 @@ static void anx7625_work_func(struct work_struct *work)
 static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
 {
 	struct anx7625_data *ctx = (struct anx7625_data *)data;
-
-	if (atomic_read(&ctx->power_status) != 1)
-		return IRQ_NONE;
 
 	queue_work(ctx->workqueue, &ctx->work);
 
@@ -1455,6 +1462,7 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 			       struct typec_mux_state *state)
 {
 	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
+	struct anx7625_data *ctx = data->ctx;
 
 	if (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
 	    state->alt->mode == USB_TYPEC_DP_MODE)
@@ -1462,7 +1470,20 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 	else
 		data->has_dp = false;
 
-	anx7625_usb_two_ports_update(data->ctx);
+	// dp on, power on first
+	if (!atomic_read(&ctx->power_status) && data->has_dp) {
+		anx7625_chip_control(ctx, data->has_dp);
+	}
+
+	anx7625_usb_two_ports_update(ctx);
+
+	// dp off, power off last
+	if (atomic_read(&ctx->power_status) > 1 && !data->has_dp)
+		anx7625_chip_control(ctx, data->has_dp);
+
+	ctx->power_handled = true;
+	wake_up(&ctx->queue);
+
 	return 0;
 }
 
@@ -2128,6 +2149,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	platform->pdata.intp_irq = client->irq;
 	if (platform->pdata.intp_irq) {
 		INIT_WORK(&platform->work, anx7625_work_func);
+		init_waitqueue_head(&platform->queue);
 		platform->workqueue = create_workqueue("anx7625_work");
 		if (!platform->workqueue) {
 			DRM_DEV_ERROR(dev, "fail to create work queue\n");
