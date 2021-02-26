@@ -164,6 +164,34 @@ static void mtk_dsi_mask(struct mtk_dsi *dsi, u32 offset, u32 mask, u32 data)
 	writel((temp & ~mask) | (data & mask), dsi->regs + offset);
 }
 
+static void mtk_dsi_dump_registers(struct mtk_dsi *dsi)
+{
+	struct device *dev = dsi->host.dev;
+	int offset;
+	u32 temp;
+
+	dev_err(dev, "mtk_dsi regs: ");
+
+	for (offset = 0x0; offset <= 0x130; offset += 0x4) {
+		temp = readl(dsi->regs + offset);
+		dev_err(dev, "offset 0x%x = 0x%x, ", offset, temp);
+	}
+
+	dev_err(dev, "\n");
+}
+
+static ssize_t mtk_dsi_dump_registers_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct mtk_dsi *dsi = dev_get_drvdata(dev);
+
+	mtk_dsi_dump_registers(dsi);
+
+	return snprintf(buf, PAGE_SIZE, "check dmesg\n");
+}
+
+static DEVICE_ATTR(dump_registers, S_IRUGO, mtk_dsi_dump_registers_show, NULL);
+
 static void dsi_phy_timconfig(struct mtk_dsi *dsi)
 {
 	u32 timcon0, timcon1, timcon2, timcon3;
@@ -592,6 +620,9 @@ static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
 	mtk_output_dsi_enable(dsi);
+
+	dev_err(dsi->host.dev, "dsi %s dump registers\n", __func__);
+	mtk_dsi_dump_registers(dsi);
 }
 
 static enum drm_connector_status mtk_dsi_connector_detect(
@@ -736,6 +767,9 @@ static void mtk_dsi_ddp_prepare(struct mtk_ddp_comp *comp)
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
 	mtk_dsi_poweron(dsi);
+
+	dev_err(dsi->host.dev, "dsi %s dump registers\n", __func__);
+	mtk_dsi_dump_registers(dsi);
 }
 
 static void mtk_dsi_ddp_unprepare(struct mtk_ddp_comp *comp)
@@ -761,6 +795,9 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 
 	if (dsi->conn.dev)
 		drm_helper_hpd_irq_event(dsi->conn.dev);
+
+	dev_err(dsi->host.dev, "dsi %s dump registers\n", __func__);
+	mtk_dsi_dump_registers(dsi);
 
 	return 0;
 }
@@ -805,6 +842,9 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 		DRM_ERROR("Encoder create failed with %d\n", ret);
 		goto err_unregister;
 	}
+
+	dev_err(dev, "dsi %s dump registers\n", __func__);
+	mtk_dsi_dump_registers(dsi);
 
 	return 0;
 
@@ -915,7 +955,14 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, dsi);
 
-	return component_add(&pdev->dev, &mtk_dsi_component_ops);
+	ret = sysfs_create_file(&dev->kobj, &dev_attr_dump_registers.attr);
+
+	ret = component_add(&pdev->dev, &mtk_dsi_component_ops);
+	
+	dev_err(&pdev->dev, "dsi %s dump registers\n", __func__);
+	mtk_dsi_dump_registers(dsi);
+
+	return ret;
 }
 
 static int mtk_dsi_remove(struct platform_device *pdev)
