@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3cbfc1_4baa33e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-26T20:34:06Z",
+      "side": 1,
+      "message": "we get zero value out of a VM test here, and IIUC, all the HW tests passed. I\u0027m a chump",
+      "revId": "cf342a8f6c186e93a45500513d25387957b2b8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
