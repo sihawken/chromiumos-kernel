@@ -98,6 +98,30 @@
       },
       "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583b43ed_c78cd1c9",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-27T04:54:44Z",
+      "side": 1,
+      "message": "Can you identify what all those operations are and call them individually here, or make a helper function which encapsulates them? There still seems to be extra stuff being done in retimer_scan() which doesn\u0027t seem necessary (plus tb_retimer_scan itself seems to be calling tb_retimer_stop_io which comes across as confusing).",
+      "parentUuid": "5ccd8d33_619788c9",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
