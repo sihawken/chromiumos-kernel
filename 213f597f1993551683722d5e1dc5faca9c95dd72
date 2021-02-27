@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9bf11a_aa46a6a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-27T04:38:06Z",
+      "side": 1,
+      "message": "Writing to nvm buffer does not involve retimer IO (as it just writes to a buffer), whereas reading involves retimer IO.",
+      "parentUuid": "4efd2b58_3c566187",
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e636514b_9683bc63",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-27T03:20:48Z",
       "side": 1,
       "message": "Why is an entire scan being done? Can\u0027t you simply call tb_retimer_start_io?",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccd8d33_619788c9",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-27T04:38:06Z",
+      "side": 1,
+      "message": "Besides tb_retimer_start_io(), the remaining flows in tb_retimer_scan() (putting the router into offline, enabling sbtx) are all needed to enable retimer IO.",
+      "parentUuid": "e636514b_9683bc63",
       "range": {
         "startLine": 497,
         "startChar": 1,
