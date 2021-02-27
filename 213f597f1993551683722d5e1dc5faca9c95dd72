@@ -33,6 +33,29 @@
       "message": "Will hold off on +2 until Daniel can confirm this fixes the issue he is seeing.",
       "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e636514b_9683bc63",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-27T03:20:48Z",
+      "side": 1,
+      "message": "Why is an entire scan being done? Can\u0027t you simply call tb_retimer_start_io?",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
