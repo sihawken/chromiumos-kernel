@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efd2b58_3c566187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-27T03:17:38Z",
+      "side": 1,
+      "message": "Adding campello@ to verify that this fixes the issue he is seeing.\n\nI\u0027m not sure I understand: I didn\u0027t run into this issue while I was trying to write to nvmem_nonactive to update the firmware manually (using dd etc.); why does writing/reading to nvmem_active alone trigger this issue.",
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
