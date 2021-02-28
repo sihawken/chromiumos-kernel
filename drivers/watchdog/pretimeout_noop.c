@@ -4,6 +4,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/nmi.h>
 #include <linux/printk.h>
 #include <linux/watchdog.h>
 
@@ -18,6 +19,7 @@
 static void pretimeout_noop(struct watchdog_device *wdd)
 {
 	pr_alert("watchdog%d: pretimeout event\n", wdd->id);
+	trigger_all_cpu_backtrace();
 }
 
 static struct watchdog_governor watchdog_gov_noop = {
