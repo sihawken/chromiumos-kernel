@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b9b8bb1_764b7295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-28T05:26:01Z",
+      "side": 1,
+      "message": "Not yet, but I\u0027ll try and run on a lab instance before submitting.",
+      "parentUuid": "1f38e438_0b9c9511",
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "825ae7e7_60578d85",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-28T05:03:42Z",
       "side": 1,
       "message": "nit: would have been easier if you didn\u0027t move the variables around, but LGTM.",
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66be58fa_989a1fe7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-28T05:26:01Z",
+      "side": 1,
+      "message": "This also aligns that part of the code with the v3 of the upstream patchset. Having a small diff makes it easier to understand which CLs we will need to cherry-pick in the future.",
+      "parentUuid": "825ae7e7_60578d85",
       "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

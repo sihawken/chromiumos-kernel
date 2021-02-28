@@ -22,6 +22,30 @@
       },
       "revId": "41b595fd02cbaac119522253a9a925bca028bded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f457e1ab_59c9a053",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-02-28T05:26:01Z",
+      "side": 0,
+      "message": "There are two ways to use the stateless API: send whole frames with each request, or just one slice per request. Hantro only supports sending whole frames, and in the old API frame-specific parameters were put into the control for slices. The upstream API has moved them into the DECODE_PARAMS control, so now this driver does not need to look for anything into this control.\n\nRemoving this control is also actually required to be compliant, as the specification says that frame-based decoders should not use this control.",
+      "parentUuid": "56ebf33b_59ae1a08",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 4
+      },
+      "revId": "41b595fd02cbaac119522253a9a925bca028bded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
