@@ -172,6 +172,8 @@ static void mtk_hw_read_cross_field(struct mtk_pinctrl *hw,
 	*value = (h << nbits_l) | l;
 }
 
+DEFINE_MUTEX(mtk_pinctrl_mutex);
+
 int mtk_hw_set_value(struct mtk_pinctrl *hw, const struct mtk_pin_desc *desc,
 		     int field, int value)
 {
@@ -182,11 +184,15 @@ int mtk_hw_set_value(struct mtk_pinctrl *hw, const struct mtk_pin_desc *desc,
 	if (err)
 		return err;
 
+	mutex_lock(&mtk_pinctrl_mutex);
+
 	if (!pf.next)
 		mtk_rmw(hw, pf.index, pf.offset, pf.mask << pf.bitpos,
 			(value & pf.mask) << pf.bitpos);
 	else
 		mtk_hw_write_cross_field(hw, &pf, value);
+
+	mutex_unlock(&mtk_pinctrl_mutex);
 
 	return 0;
 }
