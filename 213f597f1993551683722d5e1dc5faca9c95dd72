@@ -197,6 +197,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daf02a66_05cd4add",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-01T23:36:30Z",
+      "side": 1,
+      "message": "\u003e I believe it would be good to modify this code only for functional issues.\n\nThere is no ETA for the \"upstream solution\"; given that in all likelihood we are going to have to carry this solution for at least 2 releases, I strongly prefer this to be written up correctly. Even if it means refactoring the earlier function.\n\n\u003e (tb_retimer_scan calls tb_retimer_stop_io only on error cases).\n\nThat would be fine, but where are we checking for the error return value in L507? If there is a error retval, then we don\u0027t need to call tb_retimer_stop_io() again, right? But in the current implementation you are calling it for *any* non-zero return value.",
+      "parentUuid": "d5100449_afc39ae1",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff905594_c039f742",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-01T23:36:30Z",
+      "side": 1,
+      "message": "I\u0027m not generally not in favor of this, these boundary checks often introduce even further bugs if not done correctly. Can you quantify what efficiency gains are there?",
+      "parentUuid": "fafebf44_e4358251",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 58
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad9634a0_bef50fb7",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
