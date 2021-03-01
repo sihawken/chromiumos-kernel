@@ -52,14 +52,19 @@ static u32 mtk_r32(struct mtk_pinctrl *pctl, u8 i, u32 reg)
 	return readl_relaxed(pctl->base[i] + reg);
 }
 
+DEFINE_MUTEX(mtk_pinctrl_mutex);
+
 void mtk_rmw(struct mtk_pinctrl *pctl, u8 i, u32 reg, u32 mask, u32 set)
 {
 	u32 val;
+
+	mutex_lock(&mtk_pinctrl_mutex);
 
 	val = mtk_r32(pctl, i, reg);
 	val &= ~mask;
 	val |= set;
 	mtk_w32(pctl, i, reg, val);
+	mutex_unlock(&mtk_pinctrl_mutex);
 }
 
 static int mtk_hw_pin_field_lookup(struct mtk_pinctrl *hw,
