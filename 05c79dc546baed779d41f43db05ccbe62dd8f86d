@@ -22,6 +22,30 @@
       },
       "revId": "05c79dc546baed779d41f43db05ccbe62dd8f86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51b3c3e_b2102983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-03-01T21:50:26Z",
+      "side": 1,
+      "message": "I mentioned later in the paragraph but I will clarify the point here - Kernel will submit a request for scan response, but the controller will either return a failure or fail silently and not use it. It depends on the chipset.",
+      "parentUuid": "1278b2b4_7f5c686e",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "05c79dc546baed779d41f43db05ccbe62dd8f86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
