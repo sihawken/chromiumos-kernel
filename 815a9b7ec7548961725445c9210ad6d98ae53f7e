@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76f3caf_571cf306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-01T22:17:59Z",
+      "side": 1,
+      "message": "Yup, backport makes sense due to USB hub diff upstream vs. downstream.",
+      "revId": "815a9b7ec7548961725445c9210ad6d98ae53f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
