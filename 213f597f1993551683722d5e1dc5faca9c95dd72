@@ -146,6 +146,76 @@
       },
       "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafebf44_e4358251",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-01T06:37:23Z",
+      "side": 1,
+      "message": "For the read of active retimer NVM, it would be efficient if the call to tb_retimer_scan() is done only for the first 4K read of NVM data. Tracking the \"retimer io started\" flag at USB4 port level would be helpful here.",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 58
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5100449_afc39ae1",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-01T06:37:23Z",
+      "side": 1,
+      "message": "The required operations are there in tb_retimer_scan() of the original patch https://chromium.googlesource.com/chromiumos/third_party/kernel/+/754f4c023edfc9a791c3375b1b8a40e62c128988.\nFor NDA scenario, additionally tb_retimer_start_io() and set_inbound_sbtx are needed.\n(tb_retimer_scan calls tb_retimer_stop_io only on error cases).\nWe have discussed this before. This CHROMIUM solution of tb_retimer_scan() will be different from the upstream solution, which will have a separate function to scan retimers in NDA scenario.\nI believe it would be good to modify this code only for functional issues.\nI will be out most of this week. I have asked Kranthi\u0027s help to take this patch further while I am away. Please work with Kranthi during this time.",
+      "parentUuid": "f84e0177_362b5274",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9634a0_bef50fb7",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-01T06:37:23Z",
+      "side": 1,
+      "message": "Calling this here unconditionally would result in start/stop_io calls for every 4K bytes of NVM read. So it would be good to start for the first read and stop the IO when there are errors or all the data is read.",
+      "range": {
+        "startLine": 499,
+        "startChar": 1,
+        "endLine": 499,
+        "endChar": 19
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
