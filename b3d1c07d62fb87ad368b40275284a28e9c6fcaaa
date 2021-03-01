@@ -16,6 +16,24 @@
       "message": "Chintan, please let me know if this is part of your series.",
       "revId": "b3d1c07d62fb87ad368b40275284a28e9c6fcaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b77fc37_6f8c4d74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185750
+      },
+      "writtenOn": "2021-03-01T17:54:26Z",
+      "side": 1,
+      "message": "Hi Curtis, Yes this patch is part of my series: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2717092/3",
+      "parentUuid": "04a8a734_f4308ca8",
+      "revId": "b3d1c07d62fb87ad368b40275284a28e9c6fcaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
