@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1278b2b4_7f5c686e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-03-01T21:33:10Z",
+      "side": 1,
+      "message": "did you mean, kernel will set the scan response data but the controller rejects it?",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "05c79dc546baed779d41f43db05ccbe62dd8f86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
