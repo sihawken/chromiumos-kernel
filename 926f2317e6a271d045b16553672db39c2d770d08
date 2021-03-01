@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a606293_3adfe13f",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-03-01T14:41:41Z",
+      "side": 1,
+      "message": "That `\u0026\u0026 cbuf-\u003epages[i]` is clever. The pages array is not zeroed out during the allocation, terminating on first NULL entry is nice.\n\nAlternatively we can do a reverse iteration over the pages, starring from `i - 1` (which is in function-scope and is not modified after the failed alloc_pages()`.",
+      "revId": "926f2317e6a271d045b16553672db39c2d770d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28409a9_56da838a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-03-01T14:41:41Z",
+      "side": 1,
+      "message": "Are we supposed to have some NULL cbuf-\u003epages[] here?",
+      "revId": "926f2317e6a271d045b16553672db39c2d770d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

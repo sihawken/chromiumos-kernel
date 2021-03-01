@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46dc3e93_be7c1143",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-03-01T14:41:41Z",
+      "side": 0,
+      "message": "Is it generally permitted to schedule out from these functions?",
+      "revId": "1ea6f99d9471b4c001f1b745ed9c9547f501c335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
