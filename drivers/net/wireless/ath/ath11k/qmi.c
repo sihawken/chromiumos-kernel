@@ -3366,8 +3366,8 @@ out:
 	return ret;
 }
 
-static int ath11k_qmi_send_qdss_trace_mode_req(struct ath11k_base *ab,
-					       enum wlfw_qdss_trace_mode_enum_v01 mode)
+int ath11k_qmi_send_qdss_trace_mode_req(struct ath11k_base *ab,
+					enum wlfw_qdss_trace_mode_enum_v01 mode)
 {
 	int ret = 0;
 	struct qmi_txn txn = {};

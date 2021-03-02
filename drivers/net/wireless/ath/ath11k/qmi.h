@@ -587,5 +587,6 @@ void ath11k_qmi_event_work(struct work_struct *work);
 void ath11k_qmi_msg_recv_work(struct work_struct *work);
 void ath11k_qmi_deinit_service(struct ath11k_base *ab);
 int ath11k_qmi_init_service(struct ath11k_base *ab);
-
+int ath11k_qmi_send_qdss_trace_mode_req(struct ath11k_base *ab,
+					enum wlfw_qdss_trace_mode_enum_v01 mode);
 #endif

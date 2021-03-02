@@ -831,6 +831,69 @@ static const struct file_operations fops_soc_dp_stats = {
 	.llseek = default_llseek,
 };
 
+static ssize_t ath11k_debugfs_read_trace_qdss(struct file *file,
+					      char __user *user_buf,
+					      size_t count, loff_t *ppos)
+{
+	const char buf[] =
+	"'1` - this will start qdss trace collection\n"
+	"`0` - this will stop and save the qdss trace collection\n";
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, strlen(buf));
+}
+
+static ssize_t
+ath11k_debugfs_write_trace_qdss(struct file *file,
+				const char __user *user_buf,
+				size_t count, loff_t *ppos)
+{
+	struct ath11k_base *ab = file->private_data;
+	struct ath11k *ar = ab->pdevs[0].ar;
+	int ret;
+	bool qdss_enable;
+
+	if (kstrtobool_from_user(user_buf, count, &qdss_enable))
+		return -EINVAL;
+
+	mutex_lock(&ar->conf_mutex);
+	if (ar->state != ATH11K_STATE_ON) {
+		ret = -ENETDOWN;
+		goto out;
+	}
+
+	if (qdss_enable) {
+		if (ab->is_qdss_started) {
+			ret = count;
+			goto out;
+		}
+		ath11k_qmi_send_qdss_config(ab);
+	} else {
+		if (!ab->is_qdss_started) {
+			ret = count;
+			goto out;
+		}
+		ret = ath11k_qmi_send_qdss_trace_mode_req(ab,
+							  QMI_WLANFW_QDSS_TRACE_OFF_V01);
+		if (ret < 0)
+			ath11k_warn(ab,
+				    "Failed to stop QDSS: %d\n", ret);
+	}
+
+	ret = count;
+
+out:
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+static const struct file_operations fops_trace_qdss = {
+	.read = ath11k_debugfs_read_trace_qdss,
+	.write = ath11k_debugfs_write_trace_qdss,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 int ath11k_debugfs_pdev_create(struct ath11k_base *ab)
 {
 	if (test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags))
@@ -842,6 +905,9 @@ int ath11k_debugfs_pdev_create(struct ath11k_base *ab)
 
 	debugfs_create_file("simulate_fw_crash", 0600, ab->debugfs_soc, ab,
 			    &fops_simulate_fw_crash);
+
+	debugfs_create_file("trace_qdss", 0600, ab->debugfs_soc, ab,
+			    &fops_trace_qdss);
 
 	debugfs_create_file("soc_dp_stats", 0600, ab->debugfs_soc, ab,
 			    &fops_soc_dp_stats);
