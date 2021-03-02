@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281e41cd_1bc13606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-02T09:51:42Z",
+      "side": 1,
+      "message": "+1 for the hantro and core changes",
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b031ae89_98b8a87d",
@@ -95,6 +112,30 @@
       "writtenOn": "2021-03-02T06:19:22Z",
       "side": 1,
       "message": "I would prefer C-style comment \"/* */\".",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 20
+      },
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d4d619_0cf14c9d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-02T09:51:42Z",
+      "side": 1,
+      "message": "It\u0027s not even a matter of preference, but actually mandated by the kernel coding style:\nhttps://www.kernel.org/doc/html/latest/process/coding-style.html#commenting",
+      "parentUuid": "db5ce0f8_7bda4979",
       "range": {
         "startLine": 359,
         "startChar": 1,
