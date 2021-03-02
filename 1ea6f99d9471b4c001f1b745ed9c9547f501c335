@@ -16,6 +16,24 @@
       "message": "Is it generally permitted to schedule out from these functions?",
       "revId": "1ea6f99d9471b4c001f1b745ed9c9547f501c335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a72666b_681c37bb",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-02T05:16:35Z",
+      "side": 0,
+      "message": "I believe so. These can end up waiting for fences in some implementations, which usually sleeps.",
+      "parentUuid": "46dc3e93_be7c1143",
+      "revId": "1ea6f99d9471b4c001f1b745ed9c9547f501c335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

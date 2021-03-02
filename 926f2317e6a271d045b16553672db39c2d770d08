@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58ffc2e_43e60efa",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-02T05:16:35Z",
+      "side": 1,
+      "message": "The pages array is initialized to zero by kcalloc(), so this should be fine. :)",
+      "parentUuid": "4a606293_3adfe13f",
+      "revId": "926f2317e6a271d045b16553672db39c2d770d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f28409a9_56da838a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-01T14:41:41Z",
       "side": 1,
       "message": "Are we supposed to have some NULL cbuf-\u003epages[] here?",
+      "revId": "926f2317e6a271d045b16553672db39c2d770d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99d2c32_45782161",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-02T05:16:35Z",
+      "side": 1,
+      "message": "No, I don\u0027t think so. I guess it was a copy/paste from the error path. It\u0027s not added by this CL, though.",
+      "parentUuid": "f28409a9_56da838a",
       "revId": "926f2317e6a271d045b16553672db39c2d770d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
