@@ -245,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fed2ab3_7cb44892",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-02T01:33:22Z",
+      "side": 1,
+      "message": "On looking further at other invocations of tb_retimer_scan() I see *some* invocations are followed by a tb_retimer_stop_io() while others are not. It is very difficult to reason about what the code is supposed to do, and relying on conditional behavior in tb_retimer_scan() is incorrect.\n\nPlease do the following:\n- Re-write tb_retimer_scan() to separate those parts which are required for starting the IO into a separate function.\n- Don\u0027t call tb_retimer_stop_io() inside tb_retimer_scan(); it may have been OK earlier when it was only tb_retimer_scan() which dealt with IO, but it is now clear that it is required in other places.\n- Update call-sites of tb_retimer_scan() to explicitly call tb_retimer_stop_io() where needed.",
+      "parentUuid": "daf02a66_05cd4add",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad9634a0_bef50fb7",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
