@@ -33,6 +33,24 @@
       "message": "Should we send this to list? Or do we need more testing first?",
       "revId": "78c2ff3f06cc07244f30399baa68f2b749722d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff058ac0_6ff350d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454192
+      },
+      "writtenOn": "2021-03-02T01:46:32Z",
+      "side": 1,
+      "message": "Hi Nicolas,\nFrom comment #36 in https://partnerissuetracker.corp.google.com/issues/161154287, there might be still suspend failed issue in project Damu? \nI think we can do suspend stresstest first to see the issue still exist or not,\nor As long as no new problems are introduced, I think we can send this to list.",
+      "parentUuid": "9abed201_9f05d80b",
+      "revId": "78c2ff3f06cc07244f30399baa68f2b749722d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
