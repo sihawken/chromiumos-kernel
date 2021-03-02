@@ -33,6 +33,23 @@
       "message": "Hi reviewers:\n\nThe owner of R89 has approved the merge, so we can trigger CQ+2 ",
       "revId": "4b2378f241aae434dd3fd89968ad1ce08713690b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80e2f4a_248ec06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-03-02T01:22:02Z",
+      "side": 1,
+      "message": "Hi reviewers:\n\nThe owner of R89 has approved the merge, so we can trigger CQ+2",
+      "revId": "4b2378f241aae434dd3fd89968ad1ce08713690b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
