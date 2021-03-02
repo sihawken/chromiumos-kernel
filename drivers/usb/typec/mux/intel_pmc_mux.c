@@ -481,6 +481,18 @@ static int pmc_usb_set_role(struct usb_role_switch *sw, enum usb_role role)
 	return ret;
 }
 
+static inline int pmc_usb_init_port(struct pmc_usb_port *port)
+{
+	u8 msg[2];
+
+	msg[0] = PMC_USB_DISCONNECT;
+	msg[0] |= port->usb3_port << PMC_USB_MSG_USB3_PORT_SHIFT;
+
+	msg[1] = port->usb2_port << PMC_USB_MSG_USB2_PORT_SHIFT;
+
+	return pmc_usb_command(port, msg, sizeof(msg));
+}
+
 static int pmc_usb_register_port(struct pmc_usb *pmc, int index,
 				 struct fwnode_handle *fwnode)
 {
@@ -636,6 +648,11 @@ static int pmc_usb_probe(struct platform_device *pdev)
 			break;
 
 		ret = pmc_usb_register_port(pmc, i, fwnode);
+		if (ret)
+			goto err_remove_ports;
+
+		/* Initialize Mux as Disconnect Mode */
+		ret = pmc_usb_init_port(&pmc->port[i]);
 		if (ret)
 			goto err_remove_ports;
 	}
