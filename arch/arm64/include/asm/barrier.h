@@ -127,6 +127,7 @@ do {									\
 	__u.__val;							\
 })
 
+#ifndef CONFIG_PARAVIRT
 #define smp_cond_load_relaxed(ptr, cond_expr)				\
 ({									\
 	typeof(ptr) __PTR = (ptr);					\
@@ -152,6 +153,35 @@ do {									\
 	}								\
 	VAL;								\
 })
+#else
+#define smp_cond_load_relaxed(ptr, cond_expr)				\
+({									\
+	typeof(ptr) __PTR = (ptr);					\
+	typeof(*ptr) VAL;						\
+	for (;;) {							\
+		VAL = READ_ONCE(*__PTR);				\
+		if (cond_expr)						\
+			break;						\
+		cpu_relax();						\
+	}								\
+	smp_rmb();							\
+	VAL;								\
+})
+
+#define smp_cond_load_acquire(ptr, cond_expr)				\
+({									\
+	typeof(ptr) __PTR = (ptr);					\
+	typeof(*ptr) VAL;						\
+	for (;;) {							\
+		VAL = smp_load_acquire(__PTR);				\
+		if (cond_expr)						\
+			break;						\
+		cpu_relax();						\
+	}								\
+	smp_rmb();							\
+	VAL;								\
+})
+#endif /* CONFIG_PARAVIRT */
 
 #include <asm-generic/barrier.h>
 
