@@ -266,6 +266,20 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 	timing->clk_hs_zero = timing->clk_hs_trail * 4;
 	timing->clk_hs_exit = 2 * timing->clk_hs_trail;
 
+	WARN_ON(timing->clk_hs_exit > 0xFF);
+	WARN_ON(timing->clk_hs_post > 0xFF);
+	WARN_ON(timing->clk_hs_prepare > 0xFF);
+	WARN_ON(timing->clk_hs_trail > 0xFF);
+	WARN_ON(timing->clk_hs_zero > 0xFF);
+	WARN_ON(timing->da_hs_exit > 0xFF);
+	WARN_ON(timing->da_hs_prepare > 0xFF);
+	WARN_ON(timing->da_hs_trail > 0xFF);
+	WARN_ON(timing->da_hs_zero > 0xFF);
+	WARN_ON(timing->lpx > 0xFF);
+	WARN_ON(timing->ta_get > 0xFF);
+	WARN_ON(timing->ta_go > 0xFF);
+	WARN_ON(timing->ta_sure > 0xFF);
+
 	timcon0 = timing->lpx | timing->da_hs_prepare << 8 |
 		  timing->da_hs_zero << 16 | timing->da_hs_trail << 24;
 	timcon1 = timing->ta_go | timing->ta_sure << 8 |
