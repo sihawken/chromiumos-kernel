@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7830de7_c238d823",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_buf_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-03-02T05:23:34Z",
+      "side": 1,
+      "message": "Ah, indeed. They add __GFP_ZERO under the hood.",
+      "parentUuid": "f58ffc2e_43e60efa",
+      "revId": "926f2317e6a271d045b16553672db39c2d770d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f28409a9_56da838a",
