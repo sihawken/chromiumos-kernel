@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be CAM_ERR? It seems like the error is critical.",
       "revId": "7691a34161751bba1ccbd4940d7846d82f032b1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777a0662_fa2b78b8",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-02T15:22:51Z",
+      "side": 1,
+      "message": "Well, anyway, let\u0027s just land this for now. This can be done with a follow-up patch.",
+      "parentUuid": "9c90d221_29f6e3a5",
+      "revId": "7691a34161751bba1ccbd4940d7846d82f032b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
