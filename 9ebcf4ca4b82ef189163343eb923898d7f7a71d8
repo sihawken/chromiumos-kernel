@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d2b810_6e8b43a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-02T19:52:10Z",
+      "side": 1,
+      "message": "Can you provide details?\n- What most common use cases were checked?\n- Did you try this with voxel_apmodeentry?\n\nThis statement by itself is insufficient.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "9ebcf4ca4b82ef189163343eb923898d7f7a71d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
