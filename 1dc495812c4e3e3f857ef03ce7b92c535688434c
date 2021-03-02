@@ -38,6 +38,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b031ae89_98b8a87d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-02T06:19:22Z",
+      "side": 1,
+      "message": "To neat, use lower case is better.",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad78353_58fa6f5c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-02T06:19:22Z",
+      "side": 1,
+      "message": "This no-op change looks irrelevant.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5ce0f8_7bda4979",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-02T06:19:22Z",
+      "side": 1,
+      "message": "I would prefer C-style comment \"/* */\".",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 20
+      },
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "825ae7e7_60578d85",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
         "patchSetId": 7
