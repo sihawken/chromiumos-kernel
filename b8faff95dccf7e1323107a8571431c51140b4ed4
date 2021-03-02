@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bce231_9bcedf6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-02T13:28:22Z",
+      "side": 1,
+      "message": "One thing that alarms me a bit about this CL is that the only userspace metadata it seems to use is the timestamps of the reference frames.\n\nYet a lot more information is provided by user-space, like the quantization, entropy and loop filter headers. Why is it not used? Is everything parsed again by the firmware? If so, does this require the firmware to maintain its own per-decoding-session state and limits the number of simultaneous VP8 decoders that can be created?\n",
+      "revId": "b8faff95dccf7e1323107a8571431c51140b4ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
