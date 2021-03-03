@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78154a3_633723c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-03-03T02:00:43Z",
+      "side": 1,
+      "message": "I\u0027d be happy to do that.",
+      "parentUuid": "d591abd2_eafa843b",
+      "revId": "a1a392bc2396ef84a0e1729a38462bce7886f234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e3ed37d_704fca50",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-25T19:06:28Z",
       "side": 1,
       "message": "Might be a good idea to leave a comment here about why you\u0027re doing this.",
+      "revId": "a1a392bc2396ef84a0e1729a38462bce7886f234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d35007_1e1921c0",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-03-03T02:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3ed37d_704fca50",
       "revId": "a1a392bc2396ef84a0e1729a38462bce7886f234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

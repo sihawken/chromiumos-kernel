@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd93156_55c91eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-03-03T02:00:43Z",
+      "side": 1,
+      "message": "Thanks for the review!\nI\u0027ve added the comment, PTAL.",
+      "revId": "e70e23df6d4b6314de46e92131f030c24b52bd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
