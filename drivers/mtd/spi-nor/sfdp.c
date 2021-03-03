@@ -482,10 +482,7 @@ static int spi_nor_parse_bfpt(struct spi_nor *nor,
 			return -EINVAL;
 
 		params->size = 1ULL << val;
-	} else {
-		params->size = val + 1;
 	}
-	params->size >>= 3; /* Convert to bytes. */
 
 	/* Fast Read settings. */
 	for (i = 0; i < ARRAY_SIZE(sfdp_bfpt_reads); i++) {
