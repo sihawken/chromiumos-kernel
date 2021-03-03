@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "119d0b70_b46bb1bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362700
+      },
+      "writtenOn": "2021-03-03T09:09:19Z",
+      "side": 1,
+      "message": "No regressions were found in \nAudio playback, audio recording, jack detection, audio TAST and Autotests, Stress tests focusing on suspend resume with audio and video playback and external monitor over native HDMI.\n\n",
+      "revId": "02402236f6e2d798c8040fc03a8b77261cc178f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
