@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc218f83_cd53804f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-03T11:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424234c0_63f59dac",
+      "revId": "df5e706e592dd94c4dcc7c526365be94c1fe21a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e7ba80d_dfc794d1",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-03-03T10:25:31Z",
       "side": 1,
       "message": "data-\u003ehas_dp \u003d (state-\u003ealt \u0026\u0026 state-\u003ealt-\u003esvid \u003d\u003d USB_TYPEC_DP_SID \u0026\u0026\n\t    state-\u003ealt-\u003emode \u003d\u003d USB_TYPEC_DP_MODE);",
+      "range": {
+        "startLine": 1459,
+        "startChar": 4,
+        "endLine": 1460,
+        "endChar": 43
+      },
+      "revId": "df5e706e592dd94c4dcc7c526365be94c1fe21a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0bfce0_2567d5b5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-03-03T11:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7ba80d_dfc794d1",
       "range": {
         "startLine": 1459,
         "startChar": 4,
