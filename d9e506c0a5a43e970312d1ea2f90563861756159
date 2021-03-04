@@ -33,6 +33,24 @@
       "message": "Actually, we only need this patch currently before Claire has a giant squash of upstream patches, I believe (CL:2613849).",
       "revId": "d9e506c0a5a43e970312d1ea2f90563861756159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e27085b_468ea609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2021-03-04T05:20:01Z",
+      "side": 1,
+      "message": "Hi Nicolas and Yong,\n\nCL:2613849 is going to drop. Do we need to replace this patch with v2[1] ?\n\n1:https://lore.kernel.org/patchwork/patch/1367559/",
+      "parentUuid": "e21238ff_fa891f45",
+      "revId": "d9e506c0a5a43e970312d1ea2f90563861756159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
