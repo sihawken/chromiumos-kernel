@@ -51,6 +51,24 @@
       "parentUuid": "e21238ff_fa891f45",
       "revId": "d9e506c0a5a43e970312d1ea2f90563861756159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feef96f8_2fb6074c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-03-04T06:06:27Z",
+      "side": 1,
+      "message": "That patch isn\u0027t helpful.\n\nIt will build fail if CL:2613849 is dropped.\n\nI will try to porting CL:2613849 in next week.",
+      "parentUuid": "8e27085b_468ea609",
+      "revId": "d9e506c0a5a43e970312d1ea2f90563861756159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
