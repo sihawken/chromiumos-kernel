@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5558875_5485890b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T08:42:57Z",
+      "side": 1,
+      "message": "Have a space in between, i.e. \"char *\".",
+      "range": {
+        "startLine": 338,
+        "startChar": 35,
+        "endLine": 338,
+        "endChar": 40
+      },
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988e29ed_54132ef4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T08:42:57Z",
+      "side": 1,
+      "message": "Join to line 384.",
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5623788_dbaf93ec",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T08:42:57Z",
+      "side": 1,
+      "message": "To neat, don\u0027t omit { }.",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 14
+      },
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80410f65_72293214",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T08:42:57Z",
+      "side": 1,
+      "message": "In the case, you are returning TRANS_BUFFER_FULL (which is 1).\n\nYou should use a suitable error number.",
+      "range": {
+        "startLine": 587,
+        "startChar": 1,
+        "endLine": 589,
+        "endChar": 2
+      },
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

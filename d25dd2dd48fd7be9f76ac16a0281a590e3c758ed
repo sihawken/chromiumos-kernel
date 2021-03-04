@@ -926,6 +926,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f237db65_37c84cbc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T08:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a74c0a62_8d08406e",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc56021_e53ba0b5",
@@ -1383,6 +1401,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "990c01cf_eb7591a4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T08:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "721022df_104131d8",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fbc3cef_64e04436",
@@ -1543,6 +1579,24 @@
       "side": 1,
       "message": "Add error type:\nenum vdec_h264_core_dec_err_type {\n   TRANS_BUFFER_FULL \u003d 1,\n   SLICE_HEADER_FULL.\n};",
       "parentUuid": "e3803b61_e055318c",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b11856_12a02ec7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-04T08:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7f8d391_8e04c02e",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
