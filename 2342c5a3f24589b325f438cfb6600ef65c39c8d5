@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa927cf_3651c456",
+        "filename": "drivers/net/usb/cdc_ncm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-04T20:37:38Z",
+      "side": 1,
+      "message": "not a comment, but more of a question:\nWhy were the speeds not being updated earlier?\n\nIt seems like this patch is doing two things:\n- preventing the notification spew.\n- actually updating the usbnet dev with the new speed ?",
+      "range": {
+        "startLine": 1568,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 26
+      },
+      "revId": "2342c5a3f24589b325f438cfb6600ef65c39c8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
