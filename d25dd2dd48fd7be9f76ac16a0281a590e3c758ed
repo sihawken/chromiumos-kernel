@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f33eb88e_ed84a315",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a0c7d6_d95dc0a8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8aecf5c_c5aed5be",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 17
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735fdf38_6bedbaf8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b184892_d759eb0b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52bc5eb0_3699998a",
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2b8034_87191682",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52bc5eb0_3699998a",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e37d76b_1579fb89",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Replace the 7 spaces to tab.",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 8
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef12b790_b802e201",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e37d76b_1579fb89",
       "range": {
         "startLine": 199,
         "startChar": 1,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25d6235_e4770f83",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01fb5c97_eaf77666",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 8
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a80af3_d40a8147",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 8
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb54c2e3_edafbd31",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a80af3_d40a8147",
       "range": {
         "startLine": 203,
         "startChar": 1,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "070e2d4b_4de6cc0e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e296d28a_e48e1ebe",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 0
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0034cf9_917ef569",
@@ -186,6 +348,24 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "To neat, move to line 244.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e334c25_13fd619f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0034cf9_917ef569",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +416,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bc186a_42f2cc45",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92484f39_7e501edc",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 4
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692b83da_b25b79b0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "958706f6_ecd79dcc",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 29
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cfbcf8b_8dcbc76a",
@@ -249,6 +477,24 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Makes no sense to override the function parameter.  Do you really need the \"*pic\" in the parameter list?\n\nAnd the function doesn\u0027t use the \"pic\".",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f46f90_bc4b4afd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Yes, need not to use \u0027pic\u0027.",
+      "parentUuid": "2cfbcf8b_8dcbc76a",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +522,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d1d8f2_f2d0ece1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff5b022_fba336c5",
+      "range": {
+        "startLine": 331,
+        "startChar": 13,
+        "endLine": 331,
+        "endChar": 43
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b2d3ed2_7bbc4691",
@@ -289,6 +559,41 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Maybe:\n\n(struct vdec_h264_slice_vsi *)(((char *)inst-\u003evpu.vsi) + vsi_size)",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4477d193_588eb9e9",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2d3ed2_7bbc4691",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a14150_338fe67b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "ok",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -316,6 +621,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "791f16b1_629c5623",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c12ae3e_82e8f6fb",
+      "range": {
+        "startLine": 344,
+        "startChar": 34,
+        "endLine": 344,
+        "endChar": 35
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b9aac3_b8a7a494",
@@ -329,6 +658,24 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "You shouldn\u0027t need to cast from \"void *\".\n\nRemove the cast and join to previous line.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4eb12bc_a2bb3a09",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b9aac3_b8a7a494",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -350,6 +697,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4a2908_4443fc13",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d34bd41_7b8827fd",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344b84a5_ef1d098d",
@@ -363,6 +728,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Remove the cast and join to line 381.",
+      "range": {
+        "startLine": 385,
+        "startChar": 14,
+        "endLine": 385,
+        "endChar": 51
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb9abc6_8c7d6a36",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344b84a5_ef1d098d",
       "range": {
         "startLine": 385,
         "startChar": 14,
@@ -396,6 +785,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73665f89_e9e9682d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "vdec_fb_va \u003d (u64)fb;",
+      "parentUuid": "b4098b5d_f31c9917",
+      "range": {
+        "startLine": 392,
+        "startChar": 14,
+        "endLine": 392,
+        "endChar": 30
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37b38e9f_7447e53b",
@@ -409,6 +822,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "If it only has 1 line code, don\u0027t use { }.\n\nIf you already have { }, use in else too.\n\n\nIn the case, remove the { }.",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 47
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15fca19_e132bd0a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b38e9f_7447e53b",
       "range": {
         "startLine": 395,
         "startChar": 0,
@@ -436,6 +873,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d007ab0e_82ecd0f4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a7b2d4_13a69819",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cbacb0d_7c00e319",
@@ -455,6 +910,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a74c0a62_8d08406e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Add check.",
+      "parentUuid": "0cbacb0d_7c00e319",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdc56021_e53ba0b5",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 17
@@ -466,6 +939,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Fix the indent.\n\nFor example:\n\ntimeout \u003d mtk_vcodec_wait_for_core_done_ctx(\n\tinst-\u003ectx, MTK_INST_IRQ_RECEIVED, WAIT_INTR_TIMEOUT_MS);",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 30
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486a6490_b73d0ba6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc56021_e53ba0b5",
       "range": {
         "startLine": 440,
         "startChar": 0,
@@ -499,6 +996,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5546cd3_6e8ed968",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d722b2e6_659e9ecd",
+      "range": {
+        "startLine": 446,
+        "startChar": 31,
+        "endLine": 446,
+        "endChar": 46
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab9d953d_f95ad7b3",
@@ -516,6 +1037,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db484f41_a747f0d3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab9d953d_f95ad7b3",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e49f2722_8a3fa047",
@@ -529,6 +1068,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Remove the cast.",
+      "range": {
+        "startLine": 474,
+        "startChar": 2,
+        "endLine": 474,
+        "endChar": 33
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e398c145_c940f5b8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49f2722_8a3fa047",
       "range": {
         "startLine": 474,
         "startChar": 2,
@@ -562,6 +1125,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87bb444_87bcfba8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e491b1a4_ad4ce395",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 17
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6146306e_eb39b993",
@@ -575,6 +1162,24 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Return an error number instead of -1.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb87238_8161d880",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6146306e_eb39b993",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -602,6 +1207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78649fd_c1eb01f0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56044e11_86d7d0d8",
+      "range": {
+        "startLine": 502,
+        "startChar": 14,
+        "endLine": 502,
+        "endChar": 51
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73b8eed1_c0d39169",
@@ -615,6 +1244,24 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Return an error number instead of -1.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5900f789_9bdf846c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b8eed1_c0d39169",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -636,6 +1283,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6295525b_afe8ecec",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e173774_136e6364",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "536ec85d_fb888f2a",
@@ -649,6 +1314,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Remove 1 layer of ( ).\n\nAnd it exceeds col-80.",
+      "range": {
+        "startLine": 528,
+        "startChar": 45,
+        "endLine": 528,
+        "endChar": 65
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be5bd74_c084ffd5",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536ec85d_fb888f2a",
       "range": {
         "startLine": 528,
         "startChar": 45,
@@ -678,6 +1367,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "721022df_104131d8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2614337/3..17/drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c#281\nWhen resolution changed :resolution_changed will be set to true.",
+      "parentUuid": "defd9e7e_0fa8ec49",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fbc3cef_64e04436",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 17
@@ -689,6 +1396,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Indent.",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 31
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a9e9be_ed9563ae",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbc3cef_64e04436",
       "range": {
         "startLine": 569,
         "startChar": 0,
@@ -722,6 +1453,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d86d3f5_a6f7a1e8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac082376_d7b126ea",
+      "range": {
+        "startLine": 571,
+        "startChar": 27,
+        "endLine": 571,
+        "endChar": 42
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "470665cd_8cb26daf",
@@ -735,6 +1490,24 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Return an error number instead of -1.",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42082979_7f863169",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "470665cd_8cb26daf",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -758,6 +1531,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7f8d391_8e04c02e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Add error type:\nenum vdec_h264_core_dec_err_type {\n   TRANS_BUFFER_FULL \u003d 1,\n   SLICE_HEADER_FULL.\n};",
+      "parentUuid": "e3803b61_e055318c",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9abc1db7_1bdf7591",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
         "patchSetId": 17
@@ -769,6 +1560,24 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "return 0;",
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5922ec82_b05af95e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abc1db7_1bdf7591",
       "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -786,6 +1595,30 @@
       "writtenOn": "2021-02-23T07:36:49Z",
       "side": 1,
       "message": "Remove the cast.",
+      "range": {
+        "startLine": 608,
+        "startChar": 2,
+        "endLine": 608,
+        "endChar": 33
+      },
+      "revId": "d25dd2dd48fd7be9f76ac16a0281a590e3c758ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e09edb0_6fe5f664",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-04T03:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2342c687_e38dafdf",
       "range": {
         "startLine": 608,
         "startChar": 2,
