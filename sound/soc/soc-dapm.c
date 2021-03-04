@@ -1608,7 +1608,7 @@ static void dapm_seq_run_coalesced(struct snd_soc_card *card,
 		dapm_seq_check_event(card, w, SND_SOC_DAPM_PRE_PMU);
 		dapm_seq_check_event(card, w, SND_SOC_DAPM_PRE_PMD);
 	}
-
+	dev_err(dapm->dev, "ASoC: reg = 0x%x, value = %d, mask = 0x%x\n", reg, value, mask);
 	if (reg >= 0) {
 		/* Any widget will do, they should all be updating the
 		 * same register.

@@ -261,9 +261,11 @@ static int mtk_tdm_en_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
+		regmap_update_bits(afe->regmap, AFE_TDM_CON1, TDM_EN_MASK_SFT, 1 << TDM_EN_SFT);
 		mt8192_afe_gpio_request(afe->dev, true, tdm_priv->id, 0);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
+		regmap_update_bits(afe->regmap, AFE_TDM_CON1, TDM_EN_MASK_SFT, 0 << TDM_EN_SFT);
 		mt8192_afe_gpio_request(afe->dev, false, tdm_priv->id, 0);
 		break;
 	default:
@@ -359,7 +361,7 @@ static const struct snd_soc_dapm_widget mtk_dai_tdm_widgets[] = {
 	SND_SOC_DAPM_CLOCK_SUPPLY("aud_tdm_clk"),
 
 	SND_SOC_DAPM_SUPPLY_S("TDM_EN", SUPPLY_SEQ_TDM_EN,
-			      AFE_TDM_CON1, TDM_EN_SFT, 0,
+			      SND_SOC_NOPM, 0, 0,
 			      mtk_tdm_en_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
 
