@@ -144,6 +144,13 @@ int vfio_platform_geni_proximity_reset(struct vfio_platform_device *vdev)
 }
 module_vfio_reset_handler("semtech,sx9310", vfio_platform_geni_proximity_reset);
 
+/* trackpad + I2C */
+int vfio_platform_geni_trackpad_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("elan,ekth3000", vfio_platform_geni_trackpad_reset);
+
 /* GENIQUP I2C */
 
 int vfio_platform_geni_i2c_reset(struct vfio_platform_device *vdev)
@@ -166,6 +173,12 @@ int vfio_platform_geni_uart_reset(struct vfio_platform_device *vdev)
 	return devm_of_platform_populate(vdev->device);
 }
 module_vfio_reset_handler("qcom,geni-uart", vfio_platform_geni_uart_reset);
+
+int vfio_platform_geni_debug_uart_reset(struct vfio_platform_device *vdev)
+{
+	return devm_of_platform_populate(vdev->device);
+}
+module_vfio_reset_handler("qcom,geni-debug-uart", vfio_platform_geni_debug_uart_reset);
 
 /* GENIQUP BUS */
 
