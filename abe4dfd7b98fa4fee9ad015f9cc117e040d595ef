@@ -22,6 +22,30 @@
       },
       "revId": "abe4dfd7b98fa4fee9ad015f9cc117e040d595ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19316934_c115afcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2021-03-05T21:56:54Z",
+      "side": 1,
+      "message": "Oops, missed it. Added UPSTREAM tag now.\nThanks for the Python script, looks very useful, will try out next time.",
+      "parentUuid": "5f0f0e6c_6e191310",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "abe4dfd7b98fa4fee9ad015f9cc117e040d595ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
