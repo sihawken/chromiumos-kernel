@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0f0e6c_6e191310",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-03-05T20:59:47Z",
+      "side": 1,
+      "message": "Missing the UPSTREAM: as well.\n\nYou can use ~/chromiumos/src/platform/dev/contrib/fromupstream.py so you don\u0027t have to worry about the formatting.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "abe4dfd7b98fa4fee9ad015f9cc117e040d595ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
