@@ -15,6 +15,7 @@ struct class *gna_class;
 
 static struct pci_driver gna_driver = {
 	.name = GNA_DRV_NAME,
+	.id_table = gna_pci_ids,
 	.probe = gna_probe,
 	.remove = gna_remove,
 };
