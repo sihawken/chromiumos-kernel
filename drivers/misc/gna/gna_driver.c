@@ -46,19 +46,38 @@ static int __init gna_drv_init(void)
 	}
 	gna_class->devnode = gna_devnode;
 
+	ret = alloc_chrdev_region(&gna_drv_priv.devt, 0, GNA_MAX_DEVICES, "gna");
+	if (ret) {
+		pr_err("could not get major number\n");
+		goto err_destroy_class;
+	}
+
+	pr_debug("major %d\n", MAJOR(gna_drv_priv.devt));
+	pr_debug("minor %d\n", MINOR(gna_drv_priv.devt));
+
+	gna_drv_priv.minor = MINOR(gna_drv_priv.devt);
+
 	ret = pci_register_driver(&gna_driver);
 	if (ret) {
 		pr_err("pci register driver failed\n");
-		class_destroy(gna_class);
-		return ret;
+		goto err_unreg_chdev;
 	}
 
 	return 0;
+
+err_unreg_chdev:
+	unregister_chrdev_region(gna_drv_priv.devt, GNA_MAX_DEVICES);
+
+err_destroy_class:
+	class_destroy(gna_class);
+
+	return ret;
 }
 
 static void __exit gna_drv_exit(void)
 {
 	pci_unregister_driver(&gna_driver);
+	unregister_chrdev_region(gna_drv_priv.devt, GNA_MAX_DEVICES);
 	class_destroy(gna_class);
 }
 
