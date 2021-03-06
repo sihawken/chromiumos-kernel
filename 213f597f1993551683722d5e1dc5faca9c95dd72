@@ -317,6 +317,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "744ec144_89f93972",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-06T01:10:31Z",
+      "side": 1,
+      "message": "\u003e Error handling of calling tb_retimer_scan() is self contained within this function. In the unconditional calls to tb_retimer_stop_io(), https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2726666/1/drivers/thunderbolt/retimer.c#440 takes care of returning early/successfully.\n\nThere is inconsistency here; for starting the retimer scan, you are checking the rt_io_started flag before calling tb_retimer_scan(), yet for tb_retimer_stop_io(), you are placing the check within the call?\n\nPlease be consistent, either always check the flag outside the calls, or always inside the calls.\n\n\u003e \n\u003e Will leave the refactoring part to Kranthi.\n\nAck.",
+      "parentUuid": "76000d9d_4f1353f6",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f691474_afb65efa",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-06T01:10:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f86bed6_1d0b9e13",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 58
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad9634a0_bef50fb7",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
