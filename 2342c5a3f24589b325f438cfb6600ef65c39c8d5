@@ -46,6 +46,30 @@
       },
       "revId": "2342c5a3f24589b325f438cfb6600ef65c39c8d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0055eb_19450b0a",
+        "filename": "drivers/net/usb/cdc_ncm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-07T04:49:14Z",
+      "side": 1,
+      "message": "[Prashant, sorry - I thought I replied to this already.]\n\nThe speeds reported in the notification had never been recorded - only printed to dmesg. This patch adds the tx/rx_speed fields to usbnet dev in usbnet.h. Recording the speed is required to later know if the speeds have changed.",
+      "parentUuid": "f82882a1_39af0d15",
+      "range": {
+        "startLine": 1568,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 26
+      },
+      "revId": "2342c5a3f24589b325f438cfb6600ef65c39c8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
