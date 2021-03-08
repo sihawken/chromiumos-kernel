@@ -51,6 +51,23 @@
       "parentUuid": "1e1dd36d_7a047ae3",
       "revId": "2b3c6897b90cefa8fc224bb837da6dbff1c2799b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92b153e_e3e8a442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-03-08T23:33:17Z",
+      "side": 1,
+      "message": "\u003e tfiga@, drinkcat@ for drivers/memory/mtk-smi.c:\n\n  Conflict:\n    ab9de93d12c9 memory: mtk-smi: Fix PM usage counter unbalance in mtk_smi ops\n  against:\n    d3b497058466 FROMLIST: memory: mtk-smi: Add device-link between smi-larb and smi-common\n  Commit d3b497058466 removed PM operations which are changed by commit ab9de93d12c9.\n\nLGTM thanks!",
+      "revId": "2b3c6897b90cefa8fc224bb837da6dbff1c2799b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
