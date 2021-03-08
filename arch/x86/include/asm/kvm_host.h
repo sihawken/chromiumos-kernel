@@ -951,6 +951,8 @@ struct kvm_vcpu_stat {
 	u64 ss_pc_boosted_re_exit;
 	u64 ss_pc_boosted_num;
 	u64 ss_pc_boost_success;
+	u64 ss_pc_sched_out;
+	u64 ss_pc_sched_out_reject;
 };
 
 struct x86_instruction_info;

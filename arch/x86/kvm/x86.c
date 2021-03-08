@@ -220,6 +220,8 @@ struct kvm_stats_debugfs_item debugfs_entries[] = {
 	{ "ss_pc_boosted_re_exit", VCPU_STAT(ss_pc_boosted_re_exit) },
 	{ "ss_pc_boosted_num", VCPU_STAT(ss_pc_boosted_num) },
 	{ "ss_pc_boost_success", VCPU_STAT(ss_pc_boost_success) },
+	{ "ss_pc_sched_out", VCPU_STAT(ss_pc_sched_out)},
+	{ "ss_pc_sched_reject", VCPU_STAT(ss_pc_sched_out_reject)},
 
 	{ NULL }
 };
@@ -3322,9 +3324,93 @@ static void kvm_steal_time_set_preempted(struct kvm_vcpu *vcpu)
 	kvm_unmap_gfn(vcpu, &map, &vcpu->arch.st.cache, true, true);
 }
 
+static int vcpu_preempt_count(struct kvm_vcpu *vcpu)
+{
+	int count, ret;
+
+	if (!vcpu->arch.preempt_count_enabled)
+		return 0;
+
+	pagefault_disable();
+	ret = kvm_read_guest_cached(vcpu->kvm, &vcpu->arch.preempt_count_g2h,
+				    &count, sizeof(int));
+	pagefault_enable();
+
+	if (likely(!ret))
+		return count & ~0x80000000;
+
+	return 0;
+}
+
+static inline bool vcpu_in_task(int pc)
+{
+	return !(pc & (NMI_MASK | HARDIRQ_MASK | SOFTIRQ_OFFSET));
+}
+
+static inline bool vcpu_in_irq(int pc)
+{
+	return pc & (HARDIRQ_MASK | SOFTIRQ_MASK | NMI_MASK);
+}
+
+static inline bool vcpu_irq_disabled(struct kvm_vcpu *vcpu)
+{
+	return !kvm_arch_interrupt_allowed(vcpu);
+}
+
+void kvm_arch_verify_vcpu_boost_hint(struct kvm_vcpu *vcpu)
+{
+	struct ratelimit_state *rs = NULL;
+	int pc = vcpu_preempt_count(vcpu);
+
+	if (pc || vcpu_irq_disabled(vcpu)) {
+		if (vcpu->arch.boost_vcpu)
+			++vcpu->stat.ss_pc_boosted_re_exit;
+		else
+			++vcpu->stat.ss_pc_exit;
+
+		if (vcpu_in_task(pc)) {
+			++vcpu->stat.ss_pc_in_task_exit;
+			rs = &vcpu->arch.task_boost_rs;
+		}
+
+		if (vcpu_in_irq(pc)) {
+			++vcpu->stat.ss_pc_in_irq_exit;
+			rs = &vcpu->arch.atomic_boost_rs;
+		}
+
+		if (vcpu_irq_disabled(vcpu)) {
+			++vcpu->stat.ss_pc_disabled_IF_exit;
+			rs = &vcpu->arch.atomic_boost_rs;
+		}
+
+		if (__ratelimit(rs)) {
+			vcpu->arch.boost_vcpu = true;
+			return;
+		}
+	} else {
+		if (vcpu->arch.boost_vcpu)
+			++vcpu->stat.ss_pc_boost_success;
+	}
+
+	vcpu->arch.boost_vcpu = false;
+}
+
+bool kvm_arch_vcpu_is_preemtible(struct kvm_vcpu *vcpu)
+{
+	kvm_arch_verify_vcpu_boost_hint(vcpu);
+
+	if (vcpu->arch.boost_vcpu)
+		++vcpu->stat.ss_pc_sched_out_reject;
+
+	return !vcpu->arch.boost_vcpu;
+}
+
 void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
 {
 	int idx;
+
+	if (vcpu->arch.boost_vcpu || !kvm_arch_interrupt_allowed(vcpu))
+		++vcpu->stat.ss_pc_sched_out;
 
 	if (vcpu->preempted)
 		vcpu->arch.preempted_in_kernel = !kvm_x86_ops->get_cpl(vcpu);
@@ -9049,8 +9135,8 @@ int kvm_arch_vcpu_init(struct kvm_vcpu *vcpu)
 	vcpu->arch.preempted_in_kernel = false;
 
 	/* rocket science done wrong */
-	ratelimit_state_init(&vcpu->arch.task_boost_rs, HZ / 200, 3);
-	ratelimit_state_init(&vcpu->arch.atomic_boost_rs, HZ / 100, 7);
+	ratelimit_state_init(&vcpu->arch.task_boost_rs, HZ / 200, 2);
+	ratelimit_state_init(&vcpu->arch.atomic_boost_rs, HZ / 100, 2);
 	vcpu->arch.task_boost_rs.flags = RATELIMIT_MSG_ON_RELEASE;
 	vcpu->arch.atomic_boost_rs.flags = RATELIMIT_MSG_ON_RELEASE;
 

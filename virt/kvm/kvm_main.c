@@ -4264,6 +4264,14 @@ static void kvm_sched_out(struct preempt_notifier *pn,
 	if (current->state == TASK_RUNNING)
 		vcpu->preempted = true;
 	kvm_arch_vcpu_put(vcpu);
+
+}
+
+static bool kvm_vcpu_is_preemptible(struct preempt_notifier *pn)
+{
+	struct kvm_vcpu *vcpu = preempt_notifier_to_vcpu(pn);
+
+	return kvm_arch_vcpu_is_preemtible(vcpu);
 }
 
 int kvm_init(void *opaque, unsigned vcpu_size, unsigned vcpu_align,
@@ -4342,6 +4350,7 @@ int kvm_init(void *opaque, unsigned vcpu_size, unsigned vcpu_align,
 
 	kvm_preempt_ops.sched_in = kvm_sched_in;
 	kvm_preempt_ops.sched_out = kvm_sched_out;
+	kvm_preempt_ops.is_preemptible = kvm_vcpu_is_preemptible;
 
 	kvm_init_debug();
 

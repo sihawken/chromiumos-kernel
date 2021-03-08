@@ -2954,6 +2954,22 @@ fire_sched_out_preempt_notifiers(struct task_struct *curr,
 		__fire_sched_out_preempt_notifiers(curr, next);
 }
 
+static __always_inline bool
+fire_is_preemptible_notifiers(struct task_struct *curr)
+{
+	if (static_branch_unlikely(&preempt_notifier_key)) {
+		struct preempt_notifier *notifier;
+
+		hlist_for_each_entry(notifier, &curr->preempt_notifiers, link) {
+			if (notifier->ops->is_preemptible &&
+			    !notifier->ops->is_preemptible(notifier))
+				return false;
+		}
+	}
+
+	return true;
+}
+
 #else /* !CONFIG_PREEMPT_NOTIFIERS */
 
 static inline void fire_sched_in_preempt_notifiers(struct task_struct *curr)
@@ -4472,6 +4488,9 @@ static void __sched notrace __schedule(bool preempt)
 	cpu = smp_processor_id();
 	rq = cpu_rq(cpu);
 	prev = rq->curr;
+
+	if (!fire_is_preemptible_notifiers(prev))
+		return;
 
 	schedule_debug(prev);
 

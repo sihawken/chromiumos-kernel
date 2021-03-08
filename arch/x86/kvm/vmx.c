@@ -8018,77 +8018,6 @@ static __exit void hardware_unsetup(void)
 	free_kvm_area();
 }
 
-static int vcpu_preempt_count(struct kvm_vcpu *vcpu)
-{
-	int count, ret;
-
-	if (!vcpu->arch.preempt_count_enabled)
-		return 0;
-
-	pagefault_disable();
-	ret = kvm_read_guest_cached(vcpu->kvm, &vcpu->arch.preempt_count_g2h,
-				    &count, sizeof(int));
-	pagefault_enable();
-
-	if (likely(!ret))
-		return count & ~0x80000000;
-
-	return 0;
-}
-
-static inline bool vcpu_in_task(int pc)
-{
-	return !(pc & (NMI_MASK | HARDIRQ_MASK | SOFTIRQ_OFFSET));
-}
-
-static inline bool vcpu_in_irq(int pc)
-{
-	return pc & (HARDIRQ_MASK | SOFTIRQ_MASK | NMI_MASK);
-}
-
-static inline bool vcpu_irq_disabled(struct kvm_vcpu *vcpu)
-{
-	return !vmx_interrupt_allowed(vcpu);
-}
-
-static void handle_vcpu_boost_hint(struct kvm_vcpu *vcpu)
-{
-	struct ratelimit_state *rs = NULL;
-	int pc = vcpu_preempt_count(vcpu);
-
-	if (pc || vcpu_irq_disabled(vcpu)) {
-		if (vcpu->arch.boost_vcpu)
-			++vcpu->stat.ss_pc_boosted_re_exit;
-		else
-			++vcpu->stat.ss_pc_exit;
-
-		if (vcpu_in_task(pc)) {
-			++vcpu->stat.ss_pc_in_task_exit;
-			rs = &vcpu->arch.task_boost_rs;
-		}
-
-		if (vcpu_in_irq(pc)) {
-			++vcpu->stat.ss_pc_in_irq_exit;
-			rs = &vcpu->arch.atomic_boost_rs;
-		}
-
-		if (vcpu_irq_disabled(vcpu)) {
-			++vcpu->stat.ss_pc_disabled_IF_exit;
-			rs = &vcpu->arch.atomic_boost_rs;
-		}
-
-		if (__ratelimit(rs)) {
-			vcpu->arch.boost_vcpu = true;
-			return;
-		}
-	} else {
-		if (vcpu->arch.boost_vcpu)
-			++vcpu->stat.ss_pc_boost_success;
-	}
-
-	vcpu->arch.boost_vcpu = false;
-}
-
 /*
  * Indicate a busy-waiting vcpu in spinlock. We do not enable the PAUSE
  * exiting, so only get here on cpu with PAUSE-Loop-Exiting.
@@ -10238,7 +10167,7 @@ static int vmx_handle_exit(struct kvm_vcpu *vcpu)
 
 	if (exit_reason < kvm_vmx_max_exit_handlers
 	    && kvm_vmx_exit_handlers[exit_reason]) {
-		handle_vcpu_boost_hint(vcpu);
+		kvm_arch_verify_vcpu_boost_hint(vcpu);
 		return kvm_vmx_exit_handlers[exit_reason](vcpu);
 	} else {
 		vcpu_unimpl(vcpu, "vmx: unexpected exit reason 0x%x\n",
