@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fa1666_e1b08965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344535
+      },
+      "writtenOn": "2021-03-08T13:56:46Z",
+      "side": 1,
+      "message": "please add pm_runtime_resume_and_get(\u0026rt-\u003edev); at beginning in the tb_retimer_nvm_read function\n\nThis will allow several times reading NVM data without \"connection timed out\" issues.\n\nplease refer https://partnerissuetracker.corp.google.com/issues/141546160#comment183 for more details.\n\nThe connection timed out issue comes if we try to read retimer NVM data when the device is suspended.\n",
+      "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e6219b_33912f63",
