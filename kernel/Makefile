@@ -48,9 +48,13 @@ obj-y += livepatch/
 obj-y += dma/
 obj-y += entry/
 
+<<<<<<< HEAD   (3148f1 UPSTREAM: Bluetooth: Change MGMT security info CMD to be mor)
 obj-$(CONFIG_ALT_SYSCALL) += alt-syscall.o
 
 obj-$(CONFIG_CHECKPOINT_RESTORE) += kcmp.o
+=======
+obj-$(CONFIG_KCMP) += kcmp.o
+>>>>>>> BRANCH (012f78 Linux 5.10.21)
 obj-$(CONFIG_FREEZER) += freezer.o
 obj-$(CONFIG_PROFILING) += profile.o
 obj-$(CONFIG_STACKTRACE) += stacktrace.o

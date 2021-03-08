@@ -2426,7 +2426,11 @@ static int _iommu_map(struct iommu_domain *domain, unsigned long iova,
 
 	ret = __iommu_map(domain, iova, paddr, size, prot, gfp);
 	if (ret == 0 && ops->iotlb_sync_map)
+<<<<<<< HEAD   (3148f1 UPSTREAM: Bluetooth: Change MGMT security info CMD to be mor)
 		ops->iotlb_sync_map(domain, iova, size);
+=======
+		ops->iotlb_sync_map(domain);
+>>>>>>> BRANCH (012f78 Linux 5.10.21)
 
 	return ret;
 }
@@ -2558,7 +2562,11 @@ static size_t __iommu_map_sg(struct iommu_domain *domain, unsigned long iova,
 	}
 
 	if (ops->iotlb_sync_map)
+<<<<<<< HEAD   (3148f1 UPSTREAM: Bluetooth: Change MGMT security info CMD to be mor)
 		ops->iotlb_sync_map(domain, iova, mapped);
+=======
+		ops->iotlb_sync_map(domain);
+>>>>>>> BRANCH (012f78 Linux 5.10.21)
 	return mapped;
 
 out_err:
