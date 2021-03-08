@@ -16,6 +16,23 @@
       "message": "dianders@ for arch/arm64/kernel/cpufeature.c:\n  Context conflicts:\n    c0b15c25d2517 (\"arm64: Extend workaround for erratum 1024718 to all versions of Cortex-A55\")\n  against:\n    6b1a9a031a6e6 (\"UPSTREAM: arm64: Add KRYO4XX silver CPU cores to erratum list 1530923 and 1024718\")\n  Align with upstream code\n\ntfiga@, drinkcat@ for drivers/memory/mtk-smi.c:\n  Conflict:\n    ab9de93d12c9 memory: mtk-smi: Fix PM usage counter unbalance in mtk_smi ops\n  against:\n    d3b497058466 FROMLIST: memory: mtk-smi: Add device-link between smi-larb and smi-common\n  Commit d3b497058466 removed PM operations which are changed by commit ab9de93d12c9.\n\ncujomalainey@ for drivers/soundwire/cadence_master.c:\n  Context conflict:\n    3a9044ea78ead (\"soundwire: cadence: fix ACK/NAK handling\")\n  against:\n    7a0793c946e4b (\"FROMGIT: soundwire: cadence: adjust verbosity in response handling\")\n    46a7398a011bc (\"FROMGIT: soundwire: cadence: fix ACK/NAK handling\")\n  Keep existing code",
       "revId": "2b3c6897b90cefa8fc224bb837da6dbff1c2799b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7509deb2_dce67e9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-03-08T19:55:18Z",
+      "side": 1,
+      "message": "LGTM for drivers/soundwire",
+      "revId": "2b3c6897b90cefa8fc224bb837da6dbff1c2799b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
