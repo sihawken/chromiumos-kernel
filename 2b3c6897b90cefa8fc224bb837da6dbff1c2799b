@@ -33,6 +33,24 @@
       "message": "LGTM for drivers/soundwire",
       "revId": "2b3c6897b90cefa8fc224bb837da6dbff1c2799b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52704bec_143bcb42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-08T21:00:55Z",
+      "side": 1,
+      "message": "\u003e dianders@ for arch/arm64/kernel/cpufeature.c:\n\u003e   Context conflicts:\n\u003e     c0b15c25d2517 (\"arm64: Extend workaround for erratum 1024718 to all versions of Cortex-A55\")\n\u003e   against:\n\u003e     6b1a9a031a6e6 (\"UPSTREAM: arm64: Add KRYO4XX silver CPU cores to erratum list 1530923 and 1024718\")\n\u003e   Align with upstream code\n\nLooks fine to me.  Picking the upstream version of that patch applies cleanly and when I do that it matches what you have here.  Thanks!",
+      "parentUuid": "1e1dd36d_7a047ae3",
+      "revId": "2b3c6897b90cefa8fc224bb837da6dbff1c2799b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
