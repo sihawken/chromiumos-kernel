@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa0da72_cea3bcf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-08T21:03:30Z",
+      "side": 1,
+      "message": "General policy \u003d revert first, so LGTM in general.  +1 instead of +2 since I\u0027d rather Tomasz give the approval in case there is something else that already landed that depends on this or something.",
+      "revId": "1c0a596fb51ee7e98a7d01add0d79b5412eb1d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
