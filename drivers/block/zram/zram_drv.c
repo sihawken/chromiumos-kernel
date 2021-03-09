@@ -388,8 +388,13 @@ static ssize_t mm_stat_show(struct device *dev,
 			mem_used << PAGE_SHIFT,
 			zram->limit_pages << PAGE_SHIFT,
 			max_used << PAGE_SHIFT,
+<<<<<<< HEAD   (20e6c0 Merge "CHROMIUM: Merge 'v4.4.259' into chromeos-4.4" into ch)
 			(u64)atomic64_read(&zram->stats.same_pages),
 			pool_stats.pages_compacted);
+=======
+			(u64)atomic64_read(&zram->stats.zero_pages),
+			atomic_long_read(&pool_stats.pages_compacted));
+>>>>>>> BRANCH (319f66 Linux 4.4.260)
 	up_read(&zram->init_lock);
 
 	return ret;

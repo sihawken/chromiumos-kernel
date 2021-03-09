@@ -1728,11 +1728,18 @@ static unsigned long zs_can_compact(struct size_class *class)
 	return obj_wasted * class->pages_per_zspage;
 }
 
-static void __zs_compact(struct zs_pool *pool, struct size_class *class)
+static unsigned long __zs_compact(struct zs_pool *pool,
+				   struct size_class *class)
 {
 	struct zs_compact_control cc;
+<<<<<<< HEAD   (20e6c0 Merge "CHROMIUM: Merge 'v4.4.259' into chromeos-4.4" into ch)
 	struct zspage *src_zspage;
 	struct zspage *dst_zspage = NULL;
+=======
+	struct page *src_page;
+	struct page *dst_page = NULL;
+	unsigned long pages_freed = 0;
+>>>>>>> BRANCH (319f66 Linux 4.4.260)
 
 	spin_lock(&class->lock);
 	while ((src_zspage = isolate_zspage(class, true))) {
@@ -1759,6 +1766,7 @@ static void __zs_compact(struct zs_pool *pool, struct size_class *class)
 		if (dst_zspage == NULL)
 			break;
 
+<<<<<<< HEAD   (20e6c0 Merge "CHROMIUM: Merge 'v4.4.259' into chromeos-4.4" into ch)
 		putback_zspage(class, dst_zspage);
 		if (putback_zspage(class, src_zspage) == ZS_EMPTY) {
 			zs_stat_dec(class, OBJ_ALLOCATED, get_maxobj_per_zspage(
@@ -1768,6 +1776,11 @@ static void __zs_compact(struct zs_pool *pool, struct size_class *class)
 			free_zspage(pool, src_zspage);
 			pool->stats.pages_compacted += class->pages_per_zspage;
 		}
+=======
+		putback_zspage(pool, class, dst_page);
+		if (putback_zspage(pool, class, src_page) == ZS_EMPTY)
+			pages_freed += class->pages_per_zspage;
+>>>>>>> BRANCH (319f66 Linux 4.4.260)
 		spin_unlock(&class->lock);
 		cond_resched();
 		spin_lock(&class->lock);
@@ -1777,12 +1790,15 @@ static void __zs_compact(struct zs_pool *pool, struct size_class *class)
 		putback_zspage(class, src_zspage);
 
 	spin_unlock(&class->lock);
+
+	return pages_freed;
 }
 
 unsigned long zs_compact(struct zs_pool *pool)
 {
 	int i;
 	struct size_class *class;
+	unsigned long pages_freed = 0;
 
 	for (i = zs_size_classes - 1; i >= 0; i--) {
 		class = pool->size_class[i];
@@ -1790,10 +1806,11 @@ unsigned long zs_compact(struct zs_pool *pool)
 			continue;
 		if (class->index != i)
 			continue;
-		__zs_compact(pool, class);
+		pages_freed += __zs_compact(pool, class);
 	}
+	atomic_long_add(pages_freed, &pool->stats.pages_compacted);
 
-	return pool->stats.pages_compacted;
+	return pages_freed;
 }
 EXPORT_SYMBOL_GPL(zs_compact);
 
@@ -1810,13 +1827,12 @@ static unsigned long zs_shrinker_scan(struct shrinker *shrinker,
 	struct zs_pool *pool = container_of(shrinker, struct zs_pool,
 			shrinker);
 
-	pages_freed = pool->stats.pages_compacted;
 	/*
 	 * Compact classes and calculate compaction delta.
 	 * Can run concurrently with a manually triggered
 	 * (by user) compaction.
 	 */
-	pages_freed = zs_compact(pool) - pages_freed;
+	pages_freed = zs_compact(pool);
 
 	return pages_freed ? pages_freed : SHRINK_STOP;
 }
