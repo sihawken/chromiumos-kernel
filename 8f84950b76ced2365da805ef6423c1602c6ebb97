@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c9d9da_db56b986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-09T02:01:28Z",
+      "side": 1,
+      "message": "pm_runtime_get_sync() is supposed to runtime resume the device.\nAfter waiting to get the rt device to be in runtime suspended state, I did 5+ attempts across 2 boots to be able to successfully read the the active NVM without any timeout errors.\nOnce I am able to repro the issue in Voxel, I can see what else is needed.",
+      "parentUuid": "b7fa1666_e1b08965",
+      "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e6219b_33912f63",
