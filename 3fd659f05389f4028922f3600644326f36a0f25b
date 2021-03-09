@@ -22,6 +22,30 @@
       },
       "revId": "3fd659f05389f4028922f3600644326f36a0f25b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae0d9b0_e1d52361",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-03-09T21:22:09Z",
+      "side": 1,
+      "message": "Yes, I tried cherry-picking the 4.19 patch down here, but the condition in the if was slightly different, so i figured this was the best solution, thanks for the reviews.",
+      "parentUuid": "363442a0_fcd45d58",
+      "range": {
+        "startLine": 1063,
+        "startChar": 3,
+        "endLine": 1063,
+        "endChar": 35
+      },
+      "revId": "3fd659f05389f4028922f3600644326f36a0f25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
