@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f378f997_ef7b8d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-09T00:45:14Z",
+      "side": 1,
+      "message": "Actually, there\u0027s no reason to waste people\u0027s time on review. Sending this in like I did with the rest of the 5.4\u003d\u003e5.10 picks. This is trivial to confirm that it makes us match chromeos-5.4 and upstream better.",
+      "revId": "21ab8a4d69fde7bf606b6530d98039d2b13dd438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
