@@ -21,6 +21,8 @@
 struct lpass_pcm_data {
 	int dma_ch;
 	int i2s_port;
+	struct sg_table *playback_sgt;
+	struct sg_table *record_sgt;
 };
 
 #define LPASS_PLATFORM_BUFFER_SIZE	(24 *  2 * 1024)
@@ -97,6 +99,44 @@ static int lpass_platform_alloc_hdmidmactl_fields(struct device *dev,
 					    &v->hdmi_rdma_bursten, 8);
 }
 
+static bool lpass_platform_alloc_dma_pages(struct snd_pcm_substream *substream,
+				      struct device *device, size_t size)
+{
+
+	struct lpass_pcm_data *pcm_data = substream->runtime->private_data;
+	int dir = substream->stream;
+	gfp_t gfp_flags;
+	struct sg_table *sgt;
+	enum dma_data_direction dma_dir;
+
+	gfp_flags = GFP_KERNEL
+		| __GFP_COMP	/* compound page lets parts be mapped */
+		| __GFP_NORETRY /* don't trigger OOM-killer */
+		| __GFP_NOWARN; /* no stack trace print - this call is non-critical */
+
+	if (dir ==  SNDRV_PCM_STREAM_PLAYBACK)
+	{
+		dma_dir = DMA_TO_DEVICE;
+	} else {
+		dma_dir = DMA_FROM_DEVICE;
+	}
+
+	sgt = dma_alloc_noncontiguous(device, size, dma_dir, gfp_flags, 0);
+	if (!sgt)
+	    return false;
+
+	substream->dma_buffer.bytes = size;
+	substream->dma_buffer.addr = sgt->sgl->dma_address;
+
+	if (dir == SNDRV_PCM_STREAM_PLAYBACK)
+	{
+		pcm_data->playback_sgt = sgt;
+	} else {
+		pcm_data->record_sgt = sgt;
+	}
+	return true;
+}
+
 static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 				      struct snd_pcm_substream *substream)
 {
@@ -105,9 +145,11 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(soc_runtime, 0);
 	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
 	struct lpass_variant *v = drvdata->variant;
-	int ret, dma_ch, dir = substream->stream;
+	int dma_ch, dir = substream->stream;
 	struct lpass_pcm_data *data;
 	struct regmap *map;
+	int ret = -EINVAL;
+	size_t size = lpass_platform_pcm_hardware.buffer_bytes_max;
 	unsigned int dai_id = cpu_dai->driver->id;
 
 	component->id = dai_id;
@@ -156,9 +198,43 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 		return -EINVAL;
 	}
 
+	ret = lpass_platform_alloc_dma_pages(substream, component->dev, size);
+	if (!ret) {
+		dev_err(soc_runtime->dev, "Cannot allocate buffer(s)\n");
+		return ret;
+	}
+
 	snd_pcm_set_runtime_buffer(substream, &substream->dma_buffer);
 
 	return 0;
+}
+
+static void lpass_platform_free_dma_pages(struct device *device, struct snd_pcm_substream *substream)
+{
+	struct lpass_pcm_data *pcm_data = substream->runtime->private_data;
+	int dir = substream->stream;
+	struct sg_table *sgt;
+	enum dma_data_direction dma_dir;
+
+	if (dir == SNDRV_PCM_STREAM_PLAYBACK) {
+		dma_dir = DMA_TO_DEVICE;
+		sgt = pcm_data->playback_sgt;
+	} else {
+		dma_dir = DMA_FROM_DEVICE;
+		sgt = pcm_data->record_sgt;
+	}
+
+	dma_free_noncontiguous(device, substream->dma_buffer.bytes, sgt, dma_dir);
+
+	substream->dma_buffer.area = NULL;
+	substream->dma_buffer.addr = 0;
+	substream->dma_buffer.bytes = 0;
+
+	if (dir == SNDRV_PCM_STREAM_PLAYBACK)
+		pcm_data->playback_sgt = NULL;
+	else
+		pcm_data->record_sgt = NULL;
+
 }
 
 static int lpass_platform_pcmops_close(struct snd_soc_component *component,
@@ -180,6 +256,7 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
 	if (v->free_dma_channel)
 		v->free_dma_channel(drvdata, data->dma_ch, dai_id);
 
+	lpass_platform_free_dma_pages(component->dev, substream);
 	kfree(data);
 	return 0;
 }
@@ -626,9 +703,18 @@ static int lpass_platform_pcmops_mmap(struct snd_soc_component *component,
 				      struct vm_area_struct *vma)
 {
 	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct lpass_pcm_data *pcm_data = runtime->private_data;
 
-	return dma_mmap_coherent(component->dev, vma, runtime->dma_area,
-				 runtime->dma_addr, runtime->dma_bytes);
+	int dir = substream->stream;
+	struct sg_table *sgt;
+
+	if (dir == SNDRV_PCM_STREAM_PLAYBACK)
+		sgt = pcm_data->playback_sgt;
+	else
+		sgt = pcm_data->record_sgt;
+
+	return dma_mmap_noncontiguous(component->dev, vma,
+		runtime->dma_bytes, sgt);
 }
 
 static irqreturn_t lpass_dma_interrupt_handler(
@@ -771,58 +857,6 @@ static irqreturn_t lpass_platform_hdmiif_irq(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
-static int lpass_platform_pcm_new(struct snd_soc_component *component,
-				  struct snd_soc_pcm_runtime *soc_runtime)
-{
-	struct snd_pcm *pcm = soc_runtime->pcm;
-	struct snd_pcm_substream *psubstream, *csubstream;
-	int ret = -EINVAL;
-	size_t size = lpass_platform_pcm_hardware.buffer_bytes_max;
-
-	psubstream = pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream;
-	if (psubstream) {
-		ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV,
-					component->dev,
-					size, &psubstream->dma_buffer);
-		if (ret) {
-			dev_err(soc_runtime->dev, "Cannot allocate buffer(s)\n");
-			return ret;
-		}
-	}
-
-	csubstream = pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream;
-	if (csubstream) {
-		ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV,
-					component->dev,
-					size, &csubstream->dma_buffer);
-		if (ret) {
-			dev_err(soc_runtime->dev, "Cannot allocate buffer(s)\n");
-			if (psubstream)
-				snd_dma_free_pages(&psubstream->dma_buffer);
-			return ret;
-		}
-
-	}
-
-	return 0;
-}
-
-static void lpass_platform_pcm_free(struct snd_soc_component *component,
-				    struct snd_pcm *pcm)
-{
-	struct snd_pcm_substream *substream;
-	int i;
-
-	for_each_pcm_streams(i) {
-		substream = pcm->streams[i].substream;
-		if (substream) {
-			snd_dma_free_pages(&substream->dma_buffer);
-			substream->dma_buffer.area = NULL;
-			substream->dma_buffer.addr = 0;
-		}
-	}
-}
-
 static int lpass_platform_pcmops_suspend(struct snd_soc_component *component)
 {
 	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
@@ -866,8 +900,6 @@ static const struct snd_soc_component_driver lpass_component_driver = {
 	.trigger	= lpass_platform_pcmops_trigger,
 	.pointer	= lpass_platform_pcmops_pointer,
 	.mmap		= lpass_platform_pcmops_mmap,
-	.pcm_construct	= lpass_platform_pcm_new,
-	.pcm_destruct	= lpass_platform_pcm_free,
 	.suspend		= lpass_platform_pcmops_suspend,
 	.resume			= lpass_platform_pcmops_resume,
 
