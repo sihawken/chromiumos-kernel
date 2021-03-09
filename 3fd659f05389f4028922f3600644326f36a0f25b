@@ -46,6 +46,30 @@
       },
       "revId": "3fd659f05389f4028922f3600644326f36a0f25b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520095b1_00082cff",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-03-09T21:23:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "bae0d9b0_e1d52361",
+      "range": {
+        "startLine": 1063,
+        "startChar": 3,
+        "endLine": 1063,
+        "endChar": 35
+      },
+      "revId": "3fd659f05389f4028922f3600644326f36a0f25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
