@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363442a0_fcd45d58",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-03-09T21:20:28Z",
+      "side": 1,
+      "message": "This is slightly different from the patches in other kernel versions where the delay is cleared at the initial insert, but I think clearing on the button events should also work.",
+      "range": {
+        "startLine": 1063,
+        "startChar": 3,
+        "endLine": 1063,
+        "endChar": 35
+      },
+      "revId": "3fd659f05389f4028922f3600644326f36a0f25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
