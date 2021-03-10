@@ -43,7 +43,7 @@ struct cam_fd_soc_private {
 
 int cam_fd_soc_init_resources(struct cam_hw_soc_info *soc_info,
 	irq_handler_t irq_handler, void *private_data);
-int cam_fd_soc_deinit_resources(struct cam_hw_soc_info *soc_info);
+void cam_fd_soc_deinit_resources(struct cam_hw_soc_info *soc_info);
 int cam_fd_soc_enable_resources(struct cam_hw_soc_info *soc_info);
 int cam_fd_soc_disable_resources(struct cam_hw_soc_info *soc_info);
 uint32_t cam_fd_soc_register_read(struct cam_hw_soc_info *soc_info,

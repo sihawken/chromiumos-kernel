@@ -144,8 +144,7 @@ deinit_hw:
 	if (cam_fd_hw_deinit(fd_hw, &deinit_args, sizeof(deinit_args)))
 		CAM_ERR(CAM_FD, "Failed in hw deinit");
 deinit_platform_res:
-	if (cam_fd_soc_deinit_resources(&fd_hw->soc_info))
-		CAM_ERR(CAM_FD, "Failed in soc deinit");
+	cam_fd_soc_deinit_resources(&fd_hw->soc_info);
 	mutex_destroy(&fd_hw->hw_mutex);
 free_memory:
 	kfree(fd_hw);
@@ -185,10 +184,7 @@ static int cam_fd_hw_dev_remove(struct platform_device *pdev)
 	kfree(fd_core);
 
 deinit_platform_res:
-	rc = cam_fd_soc_deinit_resources(&fd_hw->soc_info);
-	if (rc)
-		CAM_ERR(CAM_FD, "Error in FD soc deinit, rc=%d", rc);
-
+	cam_fd_soc_deinit_resources(&fd_hw->soc_info);
 	mutex_destroy(&fd_hw->hw_mutex);
 	kfree(fd_hw);
 
