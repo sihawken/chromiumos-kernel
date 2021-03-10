@@ -22,6 +22,30 @@
       },
       "revId": "02d744eefc78584f9267c1ac0b21547ef6b2b2e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177c2a3b_07cf5867",
+        "filename": "drivers/net/wireless/marvell/mwifiex/cfg80211.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-10T23:33:39Z",
+      "side": 1,
+      "message": "Do you notice this only by inspection, or by testing? IIUC, this code only hits in the error path (where we are *not* intending to continue using this \u0027bss\u0027), and dropping the ref is intended. In success cases, we should hit line 2307, which means we retain the ref and pass it on to cfg80211_connect_bss().\n\nThis is definitely pretty subtle though. So even if I\u0027m correct, then perhaps this could use some refactoring. (I was kinda thinking about that in the first place on review, but I didn\u0027t have any obvious suggestions and this appeared correct to me.)",
+      "parentUuid": "b8a330d5_5ee8206b",
+      "range": {
+        "startLine": 2312,
+        "startChar": 2,
+        "endLine": 2312,
+        "endChar": 18
+      },
+      "revId": "02d744eefc78584f9267c1ac0b21547ef6b2b2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
