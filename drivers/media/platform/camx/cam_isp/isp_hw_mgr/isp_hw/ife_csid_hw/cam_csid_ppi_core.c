@@ -245,8 +245,7 @@ static int cam_csid_ppi_deinit_hw(void *hw_priv, void *deinit_args,
 
 	if (!hw_priv) {
 		CAM_ERR(CAM_ISP, "PPI:Invalid arguments");
-		rc = -EINVAL;
-		goto end;
+		return -EINVAL;
 	}
 
 	ppi_hw_info = (struct cam_hw_info  *)hw_priv;
@@ -256,7 +255,7 @@ static int cam_csid_ppi_deinit_hw(void *hw_priv, void *deinit_args,
 	rc = cam_csid_ppi_disable_hw(ppi_hw);
 	if (rc < 0)
 		CAM_DBG(CAM_ISP, "%s: Exit with %d\n", __func__, rc);
-end:
+
 	return rc;
 }
 
@@ -298,26 +297,21 @@ err:
 int cam_csid_ppi_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	irq_handler_t ppi_irq_handler, void *irq_data)
 {
-	int rc = 0;
+	int rc;
 
 	rc = cam_soc_util_get_dt_properties(soc_info);
 	if (rc) {
 		CAM_ERR(CAM_ISP, "PPI: Failed to get dt properties");
-		goto end;
+		return rc;
 	}
 
 	rc = cam_soc_util_request_platform_resource(soc_info, ppi_irq_handler,
 		irq_data);
 	if (rc) {
-		CAM_ERR(CAM_ISP,
-			"PPI: Error Request platform resources failed rc=%d",
-			rc);
-		goto err;
+		CAM_ERR(CAM_ISP, "PPI: Error Request platform resources failed rc=%d", rc);
+		cam_soc_util_release_dt_properties(soc_info);
 	}
-end:
-	return rc;
-err:
-	cam_soc_util_release_platform_resource(soc_info);
+
 	return rc;
 }
 
@@ -384,14 +378,19 @@ ret:
 	return IRQ_HANDLED;
 }
 
-int cam_csid_ppi_hw_deinit(struct cam_csid_ppi_hw *csid_ppi_hw)
+void cam_csid_ppi_hw_probe_deinit(struct cam_csid_ppi_hw *csid_ppi_hw)
 {
+	int rc;
+
 	if (!csid_ppi_hw) {
 		CAM_ERR(CAM_ISP, "Invalid param");
-		return -EINVAL;
+		return;
 	}
-	/* release the privdate data memory from resources */
-	return cam_soc_util_release_platform_resource(
-		&csid_ppi_hw->hw_info->soc_info);
+
+	rc = cam_soc_util_release_platform_resource(&csid_ppi_hw->hw_info->soc_info);
+	if (rc)
+		CAM_ERR(CAM_ISP, "Error on releasing platform resources rc=%d!", rc);
+
+	cam_soc_util_release_dt_properties(&csid_ppi_hw->hw_info->soc_info);
 }
 

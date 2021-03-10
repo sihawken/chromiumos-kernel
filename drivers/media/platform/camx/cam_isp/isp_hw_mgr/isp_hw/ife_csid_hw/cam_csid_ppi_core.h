@@ -95,7 +95,7 @@ struct cam_csid_ppi_cfg {
 
 int cam_csid_ppi_hw_probe_init(struct cam_hw_intf  *ppi_hw_intf,
 	uint32_t ppi_idx);
-int cam_csid_ppi_hw_deinit(struct cam_csid_ppi_hw *csid_ppi_hw);
+void cam_csid_ppi_hw_probe_deinit(struct cam_csid_ppi_hw *csid_ppi_hw);
 int cam_csid_ppi_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	irq_handler_t ppi_irq_handler, void *irq_data);
 int cam_csid_ppi_deinit_soc_resources(struct cam_hw_soc_info *soc_info);

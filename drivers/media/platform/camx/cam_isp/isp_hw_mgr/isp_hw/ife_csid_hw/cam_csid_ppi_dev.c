@@ -96,9 +96,12 @@ int cam_csid_ppi_probe(struct platform_device *pdev)
 	if (ppi_hw_intf->hw_idx < CAM_CSID_PPI_HW_MAX)
 		cam_csid_ppi_hw_list[ppi_hw_intf->hw_idx] = ppi_hw_intf;
 	else
-		goto free_dev;
+		goto release_platform_resource;
 
 	return 0;
+
+release_platform_resource:
+	cam_csid_ppi_hw_probe_deinit(ppi_dev);
 free_dev:
 	kfree(ppi_dev);
 free_hw_info:
@@ -121,7 +124,7 @@ int cam_csid_ppi_remove(struct platform_device *pdev)
 
 	CAM_DBG(CAM_ISP, "PPI:%d remove", ppi_dev->hw_intf->hw_idx);
 
-	cam_csid_ppi_hw_deinit(ppi_dev);
+	cam_csid_ppi_hw_probe_deinit(ppi_dev);
 
 	/* release the ppi device memory */
 	kfree(ppi_dev);
