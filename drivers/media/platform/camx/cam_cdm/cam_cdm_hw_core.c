@@ -920,7 +920,7 @@ int cam_hw_cdm_probe(struct platform_device *pdev)
 	if (cdm_core->id >= CAM_CDM_MAX) {
 		CAM_ERR(CAM_CDM, "Failed to get CDM HW name for %s",
 			cdm_core->name);
-		goto release_private_mem;
+		goto release_dt_props;
 	}
 	INIT_LIST_HEAD(&cdm_core->bl_request_list);
 	init_completion(&cdm_core->reset_complete);
@@ -964,7 +964,7 @@ int cam_hw_cdm_probe(struct platform_device *pdev)
 			cam_hw_cdm_irq, cdm_hw);
 	if (rc) {
 		CAM_ERR(CAM_CDM, "Failed to request platform resource");
-		goto destroy_non_secure_hdl;
+		goto destroy_workq;
 	}
 
 	cpas_parms.cam_cpas_client_cb = cam_cdm_cpas_cb;
@@ -1069,7 +1069,7 @@ cpas_unregister:
 release_platform_resource:
 	if (cam_soc_util_release_platform_resource(&cdm_hw->soc_info))
 		CAM_ERR(CAM_CDM, "Release platform resource failed");
-
+destroy_workq:
 	flush_workqueue(cdm_core->work_queue);
 	destroy_workqueue(cdm_core->work_queue);
 destroy_non_secure_hdl:
@@ -1079,8 +1079,8 @@ destroy_non_secure_hdl:
 		CAM_ERR(CAM_CDM, "Release iommu secure hdl failed");
 unlock_release_mem:
 	mutex_unlock(&cdm_hw->hw_mutex);
-release_private_mem:
-	kfree(cdm_hw->soc_info.soc_private);
+release_dt_props:
+	cam_hw_cdm_soc_release_dt_properties(cdm_hw);
 release_mem:
 	mutex_destroy(&cdm_hw->hw_mutex);
 	kfree(cdm_hw_intf);

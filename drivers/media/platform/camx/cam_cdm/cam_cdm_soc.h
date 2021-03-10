@@ -14,6 +14,7 @@
 #ifndef _CAM_CDM_SOC_H_
 #define _CAM_CDM_SOC_H_
 
+void cam_hw_cdm_soc_release_dt_properties(struct cam_hw_info *cdm_hw);
 int cam_hw_cdm_soc_get_dt_properties(struct cam_hw_info *cdm_hw,
 	const struct of_device_id *table);
 bool cam_cdm_read_hw_reg(struct cam_hw_info *cdm_hw,

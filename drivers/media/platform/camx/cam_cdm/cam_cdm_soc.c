@@ -143,6 +143,18 @@ int cam_cdm_soc_load_dt_private(struct platform_device *pdev,
 	return rc;
 }
 
+void cam_hw_cdm_soc_release_dt_properties(struct cam_hw_info *cdm_hw)
+{
+	if (!cdm_hw) {
+		CAM_ERR(CAM_CDM, "CDM hw is NULL!");
+		return;
+	}
+
+	cam_soc_util_release_dt_properties(&cdm_hw->soc_info);
+	kfree(cdm_hw->soc_info.soc_private);
+	cdm_hw->soc_info.soc_private = NULL;
+}
+
 int cam_hw_cdm_soc_get_dt_properties(struct cam_hw_info *cdm_hw,
 	const struct of_device_id *table)
 {
@@ -150,8 +162,7 @@ int cam_hw_cdm_soc_get_dt_properties(struct cam_hw_info *cdm_hw,
 	struct cam_hw_soc_info *soc_ptr;
 	const struct of_device_id *id;
 
-	if (!cdm_hw  || (cdm_hw->soc_info.soc_private)
-		|| !(cdm_hw->soc_info.pdev))
+	if (!cdm_hw  || (cdm_hw->soc_info.soc_private) || !(cdm_hw->soc_info.pdev))
 		return -EINVAL;
 
 	soc_ptr = &cdm_hw->soc_info;
@@ -159,38 +170,42 @@ int cam_hw_cdm_soc_get_dt_properties(struct cam_hw_info *cdm_hw,
 	rc = cam_soc_util_get_dt_properties(soc_ptr);
 	if (rc != 0) {
 		CAM_ERR(CAM_CDM, "Failed to retrieve the CDM dt properties");
-	} else {
-		soc_ptr->soc_private = kzalloc(
-				sizeof(struct cam_cdm_private_dt_data),
-				GFP_KERNEL);
-		if (!soc_ptr->soc_private)
-			return -ENOMEM;
-
-		rc = cam_cdm_soc_load_dt_private(soc_ptr->pdev,
-			soc_ptr->soc_private);
-		if (rc != 0) {
-			CAM_ERR(CAM_CDM, "Failed to load CDM dt private data");
-			goto error;
-		}
-		id = of_match_node(table, soc_ptr->pdev->dev.of_node);
-		if ((!id) || !(id->data)) {
-			CAM_ERR(CAM_CDM, "Failed to retrieve the CDM id table");
-			goto error;
-		}
-		CAM_DBG(CAM_CDM, "CDM Hw Id compatible =%s", id->compatible);
-		((struct cam_cdm *)cdm_hw->core_info)->offset_tbl =
-			(struct cam_cdm_reg_offset_table *)id->data;
-		strlcpy(((struct cam_cdm *)cdm_hw->core_info)->name,
-			id->compatible,
-			sizeof(((struct cam_cdm *)cdm_hw->core_info)->name));
+		return rc;
 	}
 
-	return rc;
+	soc_ptr->soc_private = kzalloc(sizeof(struct cam_cdm_private_dt_data), GFP_KERNEL);
+	if (!soc_ptr->soc_private) {
+		rc = -ENOMEM;
+		goto release_dt_prop_resources;
+	}
+
+	rc = cam_cdm_soc_load_dt_private(soc_ptr->pdev,
+		soc_ptr->soc_private);
+	if (rc != 0) {
+		CAM_ERR(CAM_CDM, "Failed to load CDM dt private data");
+		goto error;
+	}
+	id = of_match_node(table, soc_ptr->pdev->dev.of_node);
+	if ((!id) || !(id->data)) {
+		rc = -EINVAL;
+		CAM_ERR(CAM_CDM, "Failed to retrieve the CDM id table");
+		goto error;
+	}
+	CAM_DBG(CAM_CDM, "CDM Hw Id compatible =%s", id->compatible);
+	((struct cam_cdm *)cdm_hw->core_info)->offset_tbl =
+		(struct cam_cdm_reg_offset_table *)id->data;
+	strlcpy(((struct cam_cdm *)cdm_hw->core_info)->name,
+		id->compatible,
+		sizeof(((struct cam_cdm *)cdm_hw->core_info)->name));
+
+	return 0;
 
 error:
-	rc = -EINVAL;
 	kfree(soc_ptr->soc_private);
 	soc_ptr->soc_private = NULL;
+release_dt_prop_resources:
+	cam_soc_util_release_dt_properties(soc_ptr);
+
 	return rc;
 }
 
