@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3748624e_ff62e18a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-10T04:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b031ae89_98b8a87d",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad78353_58fa6f5c",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-03-02T06:19:22Z",
       "side": 1,
       "message": "This no-op change looks irrelevant.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f10795_4a13c16d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-10T04:59:33Z",
+      "side": 1,
+      "message": "Right, I should probably remove that from the upstream patchset too.",
+      "parentUuid": "bad78353_58fa6f5c",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -135,6 +183,30 @@
       "writtenOn": "2021-03-02T09:51:42Z",
       "side": 1,
       "message": "It\u0027s not even a matter of preference, but actually mandated by the kernel coding style:\nhttps://www.kernel.org/doc/html/latest/process/coding-style.html#commenting",
+      "parentUuid": "db5ce0f8_7bda4979",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 20
+      },
+      "revId": "1dc495812c4e3e3f857ef03ce7b92c535688434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f665676_04d8efac",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-10T04:59:33Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "db5ce0f8_7bda4979",
       "range": {
         "startLine": 359,

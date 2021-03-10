@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376721b2_f287cfd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-10T04:59:33Z",
+      "side": 1,
+      "message": "Chromium is updated with support for this ABI, and I have checked this was working well on Kukui - we can merge this as soon as everyone is happy with this change (and the following ones). PTAL!",
+      "revId": "f805e31e208e119bb683140018f1b7bd7a5772f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
