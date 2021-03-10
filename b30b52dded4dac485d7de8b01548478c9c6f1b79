@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553d9ba6_2a024761",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2021-03-10T23:23:18Z",
+      "side": 1,
+      "message": "This is needed to fix a boot failure with a newer clang.",
+      "revId": "b30b52dded4dac485d7de8b01548478c9c6f1b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
