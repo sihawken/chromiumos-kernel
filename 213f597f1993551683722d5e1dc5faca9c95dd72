@@ -365,6 +365,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7f10d29_0de07fb8",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-10T20:38:36Z",
+      "side": 1,
+      "message": "Just wanted to hear your inputs on the refactoring part.\nCan we have the refactoring part, as part of a separate patch series targeting R91?",
+      "parentUuid": "744ec144_89f93972",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 16
+      },
+      "revId": "213f597f1993551683722d5e1dc5faca9c95dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad9634a0_bef50fb7",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
