@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acf1ca4_388ff259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-03-10T09:24:16Z",
+      "side": 1,
+      "message": "I didn\u0027t done proper cherry pick and Gerrit does not track the 4.19 cherry pick.\nThis is this one https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2745941",
+      "revId": "a9f7a95721df95efce0a49712dbb4b54863a6706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
