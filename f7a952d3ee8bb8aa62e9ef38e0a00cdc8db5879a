@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd923566_d42dd39e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-10T23:30:58Z",
+      "side": 1,
+      "message": "Decoupled this from the rest of the series, as this one doesn\u0027t depend on any EC change.",
+      "revId": "f7a952d3ee8bb8aa62e9ef38e0a00cdc8db5879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
