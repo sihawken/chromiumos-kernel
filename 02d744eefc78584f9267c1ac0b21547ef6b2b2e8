@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a330d5_5ee8206b",
+        "filename": "drivers/net/wireless/marvell/mwifiex/cfg80211.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-03-10T23:25:32Z",
+      "side": 1,
+      "message": "This CL has already been closed, but I was going through this in relation to other bug b/172209772 , I think this CL should fix the mentioned bug partially.\n\nWhile reviewing, I noticed the clean up section, where we use cfg80211_put_bss can cause no reference to bss to be held here and in the mean while if the bss gets expired before getting scheduled for cfg80211_connect_result, then I suspect it can cause segmentation fault.. The reference gets removed inside the cfg80211_connect_result(along with cfg80211_unhold_bss).\nIn my opinion, the clean up or reference reduction should only be triggered when there is any error and not in happy scenario without error.\nbrian , yenlin, your thoughts here ? if this sound good to you, then I can rollout a change for this.",
+      "range": {
+        "startLine": 2312,
+        "startChar": 2,
+        "endLine": 2312,
+        "endChar": 18
+      },
+      "revId": "02d744eefc78584f9267c1ac0b21547ef6b2b2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
