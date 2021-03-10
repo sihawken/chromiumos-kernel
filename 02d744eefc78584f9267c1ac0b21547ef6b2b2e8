@@ -46,6 +46,30 @@
       },
       "revId": "02d744eefc78584f9267c1ac0b21547ef6b2b2e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb5153a_88a278e8",
+        "filename": "drivers/net/wireless/marvell/mwifiex/cfg80211.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-03-10T23:42:27Z",
+      "side": 1,
+      "message": "Ah, I missed the line 2307(its subtle indeed) that its being set as NULL. I agree there could have been some refactoring. Thanks for quick response 😊",
+      "parentUuid": "177c2a3b_07cf5867",
+      "range": {
+        "startLine": 2312,
+        "startChar": 2,
+        "endLine": 2312,
+        "endChar": 18
+      },
+      "revId": "02d744eefc78584f9267c1ac0b21547ef6b2b2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
