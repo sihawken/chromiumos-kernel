@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b3693a_af0439b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:16:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2a533c906c08dccce72da324f1c4a2e9d058d9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a94a23_43bf07e4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_fw_vpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:16:48Z",
+      "side": 1,
+      "message": "Assume this is one of case where you can\u0027t make structural changes.",
+      "revId": "2a533c906c08dccce72da324f1c4a2e9d058d9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
