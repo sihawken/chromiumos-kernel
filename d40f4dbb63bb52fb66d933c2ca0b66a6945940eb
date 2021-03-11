@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0efff0_6933c424",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:33:10Z",
+      "side": 1,
+      "message": "nit: more description about \".std_log\"?",
+      "revId": "d40f4dbb63bb52fb66d933c2ca0b66a6945940eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390f3762_0867c09b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-11T05:33:10Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d40f4dbb63bb52fb66d933c2ca0b66a6945940eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
