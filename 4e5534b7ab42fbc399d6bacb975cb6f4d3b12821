@@ -33,6 +33,24 @@
       "message": "Shirish, can you +verify. Thanks",
       "revId": "4e5534b7ab42fbc399d6bacb975cb6f4d3b12821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a43d958_6d64260b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2021-03-11T04:17:19Z",
+      "side": 1,
+      "message": "Verified that it builds.",
+      "parentUuid": "a903a569_ed8b4951",
+      "revId": "4e5534b7ab42fbc399d6bacb975cb6f4d3b12821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
