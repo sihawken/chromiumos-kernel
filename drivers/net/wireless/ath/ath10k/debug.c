@@ -1221,7 +1221,7 @@ static ssize_t ath10k_write_htt_max_amsdu_ampdu(struct file *file,
 	simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
 
 	/* make sure that buf is null terminated */
-	buf[sizeof(buf) - 1] = 0;
+	buf[sizeof(buf) - 1] = '\0';
 
 	res = sscanf(buf, "%u %u", &amsdu, &ampdu);
 
@@ -1278,7 +1278,7 @@ static ssize_t ath10k_write_fw_dbglog(struct file *file,
 	simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
 
 	/* make sure that buf is null terminated */
-	buf[sizeof(buf) - 1] = 0;
+	buf[sizeof(buf) - 1] = '\0';
 
 	ret = sscanf(buf, "%llx %u", &mask, &log_level);
 
@@ -2462,7 +2462,7 @@ static ssize_t ath10k_write_coex_priority(struct file *file,
 	simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
 
 	/* make sure that buf is null terminated */
-	buf[sizeof(buf) - 1] = 0;
+	buf[sizeof(buf) - 1] = '\0';
 
 	ret = sscanf(buf, "%x %x %x %x %x", &config_type, &temp_priority[0],
 		     &temp_priority[1], &temp_priority[2], &temp_priority[3]);
@@ -3281,7 +3281,7 @@ static ssize_t ath10k_write_burst_dur(struct file *file,
 	simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
 
 	/* make sure that buf is null terminated */
-	buf[sizeof(buf) - 1] = 0;
+	buf[sizeof(buf) - 1] = '\0';
 
 	ret = sscanf(buf, "%u %u %u %u", &dur[0], &dur[1], &dur[2], &dur[3]);
 
