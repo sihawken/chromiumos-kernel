@@ -33,6 +33,57 @@
       "message": "Any comments for this CL?",
       "revId": "9893365e42db676c9abfa77ed1cce722d8111f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a7f08a_1f0f8982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-11T04:39:22Z",
+      "side": 1,
+      "message": "LGTM - a few optional suggestions as inline comments.",
+      "revId": "9893365e42db676c9abfa77ed1cce722d8111f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874c99e5_337669e3",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-11T04:39:22Z",
+      "side": 1,
+      "message": "With the current implementation of for_each_sg(), I think you can directly manipulate sgi and avoid declaring listi altogether. I don\u0027t think the implementation has any reason to change, but I\u0027m also fine if you prefer to keep this extra variable for safety.",
+      "revId": "9893365e42db676c9abfa77ed1cce722d8111f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a046b0fb_cd9dbacf",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-03-11T04:39:22Z",
+      "side": 1,
+      "message": "I think a one-line comment explaining why this is done would be helpful. In the context of this CL this is obvious, but it won\u0027t be for people looking at the code without context.",
+      "revId": "9893365e42db676c9abfa77ed1cce722d8111f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
