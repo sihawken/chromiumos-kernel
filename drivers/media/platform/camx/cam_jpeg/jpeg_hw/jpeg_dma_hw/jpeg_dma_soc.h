@@ -16,6 +16,8 @@
 
 #include "cam_soc_util.h"
 
+void cam_jpeg_dma_deinit_soc_resources(struct cam_hw_soc_info *soc_info);
+
 int cam_jpeg_dma_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	irq_handler_t jpeg_dma_irq_handler, void *irq_data);
 

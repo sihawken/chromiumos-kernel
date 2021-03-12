@@ -190,7 +190,7 @@ static int cam_jpeg_enc_probe(struct platform_device *pdev)
 	return rc;
 
 error_reg_cpas:
-	cam_soc_util_release_platform_resource(&jpeg_enc_dev->soc_info);
+	cam_jpeg_enc_deinit_soc_resources(&jpeg_enc_dev->soc_info);
 error_init_soc:
 	mutex_destroy(&core_info->core_mutex);
 error_match_dev:
