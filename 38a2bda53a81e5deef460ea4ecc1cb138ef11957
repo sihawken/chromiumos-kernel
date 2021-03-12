@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa5e1fda_ef6eaadf",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:24:48Z",
+      "side": 1,
+      "message": "no error checking?...  please mention in the backport note.",
+      "range": {
+        "startLine": 1157,
+        "startChar": 0,
+        "endLine": 1157,
+        "endChar": 53
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8965b3b0_73a16c07",
         "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
         "patchSetId": 1
@@ -151,6 +174,53 @@
         "startChar": 11,
         "endLine": 1162,
         "endChar": 21
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17415ed2_7e435b6d",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:24:48Z",
+      "side": 1,
+      "message": "I see, this has changed upstream;  \n\nprobably best to keep -EINVAL in the BACKPORT then, and mention as such in the commit messages BACKPORT note.",
+      "parentUuid": "e597f9e7_65e970e7",
+      "range": {
+        "startLine": 1162,
+        "startChar": 11,
+        "endLine": 1162,
+        "endChar": 21
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8583ca39_0fae71d0",
+        "filename": "drivers/gpu/drm/amd/powerplay/inc/rv_ppsmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:24:48Z",
+      "side": 1,
+      "message": "does this need to increase too?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 52
       },
       "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
