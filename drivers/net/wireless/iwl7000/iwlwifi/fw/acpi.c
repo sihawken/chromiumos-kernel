@@ -207,8 +207,16 @@ union acpi_object *iwl_acpi_get_wifi_pkg(struct device *dev,
 	 */
 	if (data->type != ACPI_TYPE_PACKAGE ||
 	    data->package.count < 2 ||
+<<<<<<< HEAD   (7d28d9 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	    data->package.elements[0].type != ACPI_TYPE_INTEGER) {
 		IWL_DEBUG_DEV_RADIO(dev, "Invalid packages structure\n");
+=======
+	    data->package.elements[0].type != ACPI_TYPE_INTEGER ||
+	    WARN_ONCE(data->package.elements[0].integer.value != 0,
+		      "invalid GEO SAR version %d",
+		      data->package.elements[0].integer.value)) {
+		IWL_DEBUG_DEV_RADIO(dev, "Unsupported packages structure\n");
+>>>>>>> BRANCH (e42bec CHROMIUM: media: go2001: Honor data_offset for encoder sourc)
 		return ERR_PTR(-EINVAL);
 	}
 
