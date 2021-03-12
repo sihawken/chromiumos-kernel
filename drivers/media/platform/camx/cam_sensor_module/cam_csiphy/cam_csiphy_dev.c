@@ -162,7 +162,7 @@ static int32_t cam_csiphy_platform_probe(struct platform_device *pdev)
 	rc = cam_register_subdev(&(new_csiphy_dev->v4l2_dev_str));
 	if (rc < 0) {
 		CAM_ERR(CAM_CSIPHY, "cam_register_subdev Failed rc: %d", rc);
-		goto csiphy_no_resource;
+		goto csiphy_soc_release;
 	}
 
 	platform_set_drvdata(pdev, &(new_csiphy_dev->v4l2_dev_str.sd));
@@ -200,6 +200,8 @@ static int32_t cam_csiphy_platform_probe(struct platform_device *pdev)
 
 csiphy_unregister_subdev:
 	cam_unregister_subdev(&(new_csiphy_dev->v4l2_dev_str));
+csiphy_soc_release:
+	cam_csiphy_soc_release(new_csiphy_dev);
 csiphy_no_resource:
 	mutex_destroy(&new_csiphy_dev->mutex);
 	kfree(new_csiphy_dev->ctrl_reg);

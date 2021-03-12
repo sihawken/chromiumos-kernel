@@ -315,6 +315,7 @@ int32_t cam_csiphy_parse_dt_info(struct platform_device *pdev,
 	} else {
 		CAM_ERR(CAM_CSIPHY, "invalid hw version : 0x%x",
 			csiphy_dev->hw_version);
+		cam_soc_util_release_dt_properties(&csiphy_dev->soc_info);
 		rc =  -EINVAL;
 		return rc;
 	}
@@ -322,6 +323,7 @@ int32_t cam_csiphy_parse_dt_info(struct platform_device *pdev,
 	if (soc_info->num_clk > CSIPHY_NUM_CLK_MAX) {
 		CAM_ERR(CAM_CSIPHY, "invalid clk count=%d, max is %d",
 			soc_info->num_clk, CSIPHY_NUM_CLK_MAX);
+		cam_soc_util_release_dt_properties(&csiphy_dev->soc_info);
 		return -EINVAL;
 	}
 	for (i = 0; i < soc_info->num_clk; i++) {
@@ -355,18 +357,20 @@ int32_t cam_csiphy_parse_dt_info(struct platform_device *pdev,
 
 	rc = cam_soc_util_request_platform_resource(&csiphy_dev->soc_info,
 		cam_csiphy_irq, csiphy_dev);
+	if (rc)
+		cam_soc_util_release_dt_properties(&csiphy_dev->soc_info);
 
 	return rc;
 }
 
-int32_t cam_csiphy_soc_release(struct csiphy_device *csiphy_dev)
+void cam_csiphy_soc_release(struct csiphy_device *csiphy_dev)
 {
 	if (!csiphy_dev) {
 		CAM_ERR(CAM_CSIPHY, "csiphy dev NULL");
-		return 0;
+		return;
 	}
 
 	cam_soc_util_release_platform_resource(&csiphy_dev->soc_info);
 
-	return 0;
+	cam_soc_util_release_dt_properties(&csiphy_dev->soc_info);
 }

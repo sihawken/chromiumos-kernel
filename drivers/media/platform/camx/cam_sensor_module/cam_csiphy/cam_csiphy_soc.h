@@ -46,7 +46,7 @@
  *
  * This API release SOC related parameters
  */
-int cam_csiphy_soc_release(struct csiphy_device *csiphy_dev);
+void cam_csiphy_soc_release(struct csiphy_device *csiphy_dev);
 
 /**
  * @pdev: Platform device
