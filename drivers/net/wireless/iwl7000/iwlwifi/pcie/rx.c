@@ -1643,7 +1643,10 @@ irqreturn_t iwl_pcie_irq_rx_msix_handler(int irq, void *dev_id)
 		return IRQ_NONE;
 
 	lock_map_acquire(&trans->sync_cmd_lockdep_map);
+<<<<<<< HEAD   (e09264 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	IWL_DEBUG_ISR(trans, "[%d] Got interrupt\n", entry->entry);
+=======
+>>>>>>> BRANCH (2e176c FROMGIT: ASoC: mediatek: mt8183: support machine driver with)
 
 	local_bh_disable();
 	if (napi_schedule_prep(&rxq->napi))
