@@ -16,6 +16,24 @@
       "message": "needs the upstream sha",
       "revId": "7df1e0029ce4a94aaa586740b439f83061da4751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140c5663_f83eb785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2021-03-12T02:46:31Z",
+      "side": 1,
+      "message": "It got pulled into maintainer tree but most likely not yet in Linus tree. I\u0027ll double check if it made it now. But if not, should I just change it to FROMLIST instead of BACKPORT ?",
+      "parentUuid": "bb4c7757_2a6e6e4b",
+      "revId": "7df1e0029ce4a94aaa586740b439f83061da4751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
