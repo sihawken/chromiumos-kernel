@@ -5546,9 +5546,12 @@ intel_dp_autotest_phy_ddi_disable(struct intel_dp *intel_dp,
 	dp_tp_ctl_value &= ~DP_TP_CTL_ENABLE;
 
 	intel_de_write(dev_priv, PIPECONF(pipe), trans_conf_value);
+	usleep_range(10, 20);
 	intel_de_write(dev_priv, TRANS_DDI_FUNC_CTL(pipe),
 		       trans_ddi_func_ctl_value);
+	usleep_range(10, 20);
 	intel_de_write(dev_priv, dp_tp_reg, dp_tp_ctl_value);
+	msleep(50);
 }
 
 static void
@@ -5583,9 +5586,12 @@ intel_dp_autotest_phy_ddi_enable(struct intel_dp *intel_dp,
 	dp_tp_ctl_value |= DP_TP_CTL_ENABLE;
 
 	intel_de_write(dev_priv, PIPECONF(pipe), trans_conf_value);
+	usleep_range(10, 20);
 	intel_de_write(dev_priv, dp_tp_reg, dp_tp_ctl_value);
+	usleep_range(10, 20);
 	intel_de_write(dev_priv, TRANS_DDI_FUNC_CTL(pipe),
 		       trans_ddi_func_ctl_value);
+	msleep(50);
 }
 
 static void intel_dp_process_phy_request(struct intel_dp *intel_dp,
@@ -5614,7 +5620,7 @@ static void intel_dp_process_phy_request(struct intel_dp *intel_dp,
 	intel_dp_autotest_phy_ddi_enable(intel_dp, crtc_state);
 
 	drm_dp_dpcd_write(&intel_dp->aux, DP_TRAINING_LANE0_SET,
-				intel_dp->train_set, intel_dp->lane_count);
+				intel_dp->train_set, crtc_state->lane_count);
 
 	drm_dp_set_phy_test_pattern(&intel_dp->aux, data,
 				    link_status[DP_DPCD_REV]);
@@ -6164,6 +6170,8 @@ intel_dp_short_pulse(struct intel_dp *intel_dp)
 	struct drm_i915_private *dev_priv = dp_to_i915(intel_dp);
 	u8 old_sink_count = intel_dp->sink_count;
 	bool ret;
+	struct intel_digital_port *dig_port = dp_to_dig_port(intel_dp);
+	struct intel_encoder *encoder = &dig_port->base;
 
 	/*
 	 * Clearing compliance test variables to allow capturing
@@ -6211,7 +6219,8 @@ intel_dp_short_pulse(struct intel_dp *intel_dp)
 		 * FIXME get rid of the ad-hoc phy test modeset code
 		 * and properly incorporate it into the normal modeset.
 		 */
-		return false;
+		intel_dp_phy_test(encoder);
+		break;
 	}
 
 	return true;
