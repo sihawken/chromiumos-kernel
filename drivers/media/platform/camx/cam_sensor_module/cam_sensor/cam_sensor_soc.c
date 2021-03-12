@@ -117,6 +117,17 @@ int32_t cam_sensor_get_sub_module_index(struct device_node *of_node,
 	return rc;
 }
 
+static void cam_sensor_driver_release_dt_data(struct cam_sensor_ctrl_t *s_ctrl)
+{
+	struct cam_sensor_board_info *sensordata = s_ctrl->sensordata;
+	struct cam_hw_soc_info *soc_info = &s_ctrl->soc_info;
+
+	cam_sensor_util_release_gpio_pin_tbl(sensordata->power_info.gpio_num_info);
+	cam_soc_util_release_dt_properties(soc_info);
+	kfree(s_ctrl->sensordata);
+	s_ctrl->sensordata = NULL;
+}
+
 static int32_t cam_sensor_driver_get_dt_data(struct cam_sensor_ctrl_t *s_ctrl)
 {
 	int32_t rc = 0;
@@ -125,23 +136,22 @@ static int32_t cam_sensor_driver_get_dt_data(struct cam_sensor_ctrl_t *s_ctrl)
 	struct device_node *of_node = s_ctrl->of_node;
 	struct cam_hw_soc_info *soc_info = &s_ctrl->soc_info;
 
-	s_ctrl->sensordata = kzalloc(sizeof(*sensordata), GFP_KERNEL);
-	if (!s_ctrl->sensordata)
+	sensordata = kzalloc(sizeof(*sensordata), GFP_KERNEL);
+	if (!sensordata)
 		return -ENOMEM;
 
-	sensordata = s_ctrl->sensordata;
 
 	rc = cam_soc_util_get_dt_properties(soc_info);
 	if (rc < 0) {
 		CAM_ERR(CAM_SENSOR, "Failed to read DT properties rc %d", rc);
-		goto FREE_SENSOR_DATA;
+		goto free_sensor_data;
 	}
 
 	rc =  cam_sensor_util_init_gpio_pin_tbl(soc_info,
 			&sensordata->power_info.gpio_num_info);
 	if (rc < 0) {
 		CAM_ERR(CAM_SENSOR, "Failed to read gpios %d", rc);
-		goto FREE_SENSOR_DATA;
+		goto release_dt_prop_resources;
 	}
 
 	s_ctrl->id = soc_info->index;
@@ -150,7 +160,7 @@ static int32_t cam_sensor_driver_get_dt_data(struct cam_sensor_ctrl_t *s_ctrl)
 	if (s_ctrl->id >= MAX_CAMERAS) {
 		CAM_ERR(CAM_SENSOR, "Failed invalid cell_id %d", s_ctrl->id);
 		rc = -EINVAL;
-		goto FREE_SENSOR_DATA;
+		goto release_gpio_pin_tbl;
 	}
 
 	/* Store the index of BoB regulator if it is available */
@@ -185,7 +195,7 @@ static int32_t cam_sensor_driver_get_dt_data(struct cam_sensor_ctrl_t *s_ctrl)
 	if (rc < 0) {
 		CAM_ERR(CAM_SENSOR, "failed to get sub module index, rc=%d",
 			 rc);
-		goto FREE_SENSOR_DATA;
+		goto release_gpio_pin_tbl;
 	}
 
 	if (s_ctrl->io_master_info.master_type == CCI_MASTER) {
@@ -227,14 +237,19 @@ static int32_t cam_sensor_driver_get_dt_data(struct cam_sensor_ctrl_t *s_ctrl)
 		sensordata->pos_yaw = 360;
 	}
 
+	s_ctrl->sensordata = sensordata;
 	return rc;
 
-FREE_SENSOR_DATA:
+release_gpio_pin_tbl:
+	cam_sensor_util_release_gpio_pin_tbl(sensordata->power_info.gpio_num_info);
+release_dt_prop_resources:
+	cam_soc_util_release_dt_properties(soc_info);
+free_sensor_data:
 	kfree(sensordata);
 	return rc;
 }
 
-int32_t msm_sensor_init_default_params(struct cam_sensor_ctrl_t *s_ctrl)
+static int32_t msm_sensor_init_default_params(struct cam_sensor_ctrl_t *s_ctrl)
 {
 	/* Validate input parameters */
 	if (!s_ctrl) {
@@ -267,6 +282,25 @@ int32_t msm_sensor_init_default_params(struct cam_sensor_ctrl_t *s_ctrl)
 	return 0;
 }
 
+static void msm_sensor_deinit_default_params(struct cam_sensor_ctrl_t *s_ctrl)
+{
+	if (s_ctrl->io_master_info.master_type == CCI_MASTER) {
+		kfree(s_ctrl->io_master_info.cci_client);
+	}
+}
+
+void cam_sensor_release_dt_resources(struct cam_sensor_ctrl_t *s_ctrl)
+{
+	if (!s_ctrl) {
+		CAM_ERR(CAM_SENSOR, "Sensor control is NULL!");
+		return;
+	}
+
+	msm_sensor_deinit_default_params(s_ctrl);
+	mutex_destroy(&(s_ctrl->cam_sensor_mutex));
+	cam_sensor_driver_release_dt_data(s_ctrl);
+}
+
 int32_t cam_sensor_parse_dt(struct cam_sensor_ctrl_t *s_ctrl)
 {
 	int32_t i, rc = 0;
@@ -290,21 +324,21 @@ int32_t cam_sensor_parse_dt(struct cam_sensor_ctrl_t *s_ctrl)
 			CAM_ERR(CAM_SENSOR, "get failed for %s",
 				 soc_info->clk_name[i]);
 			rc = -ENOENT;
-			return rc;
+			goto sensor_mutex_destroy;
 		}
 	}
 	rc = msm_sensor_init_default_params(s_ctrl);
 	if (rc < 0) {
 		CAM_ERR(CAM_SENSOR,
 			"failed: msm_sensor_init_default_params rc %d", rc);
-		goto FREE_DT_DATA;
+		goto sensor_mutex_destroy;
 	}
 
 	return rc;
 
-FREE_DT_DATA:
-	kfree(s_ctrl->sensordata);
-	s_ctrl->sensordata = NULL;
+sensor_mutex_destroy:
+	mutex_destroy(&(s_ctrl->cam_sensor_mutex));
+	cam_sensor_driver_release_dt_data(s_ctrl);
 
 	return rc;
 }

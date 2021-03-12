@@ -19,6 +19,13 @@
 /**
  * @s_ctrl: Sensor ctrl structure
  *
+ * Releases sensor dt resources
+ */
+void cam_sensor_release_dt_resources(struct cam_sensor_ctrl_t *s_ctrl);
+
+/**
+ * @s_ctrl: Sensor ctrl structure
+ *
  * Parses sensor dt
  */
 int cam_sensor_parse_dt(struct cam_sensor_ctrl_t *s_ctrl);

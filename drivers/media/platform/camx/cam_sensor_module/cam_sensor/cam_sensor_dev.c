@@ -169,7 +169,7 @@ static int32_t cam_sensor_driver_i2c_probe(struct i2c_client *client,
 
 	rc = cam_sensor_init_subdev_params(s_ctrl);
 	if (rc)
-		goto free_s_ctrl;
+		goto release_sensor_dt_data;
 
 	s_ctrl->i2c_data.per_frame =
 		(struct i2c_settings_array *)
@@ -198,8 +198,11 @@ static int32_t cam_sensor_driver_i2c_probe(struct i2c_client *client,
 	s_ctrl->sensordata->power_info.dev = soc_info->dev;
 
 	return rc;
+
 unreg_subdev:
 	cam_unregister_subdev(&(s_ctrl->v4l2_dev_str));
+release_sensor_dt_data:
+	cam_sensor_release_dt_resources(s_ctrl);
 free_s_ctrl:
 	kfree(s_ctrl);
 	return rc;
@@ -305,7 +308,7 @@ static int32_t cam_sensor_driver_platform_probe(
 
 	rc = cam_sensor_init_subdev_params(s_ctrl);
 	if (rc)
-		goto free_s_ctrl;
+		goto release_sensor_dt_data;
 
 	s_ctrl->i2c_data.per_frame =
 		(struct i2c_settings_array *)
@@ -338,8 +341,11 @@ static int32_t cam_sensor_driver_platform_probe(
 	pr_info("%s driver probed successfully\n", KBUILD_MODNAME);
 
 	return rc;
+
 unreg_subdev:
 	cam_unregister_subdev(&(s_ctrl->v4l2_dev_str));
+release_sensor_dt_data:
+	cam_sensor_release_dt_resources(s_ctrl);
 free_s_ctrl:
 	devm_kfree(&pdev->dev, s_ctrl);
 	return rc;
