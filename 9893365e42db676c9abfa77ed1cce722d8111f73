@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfcea12c_c7e87a67",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-12T05:49:36Z",
+      "side": 1,
+      "message": "Since listi is the counter for the mmap_list[] and sgi for sgt-\u003esgl, I think it\u0027s better to keep them separate for code clarity.",
+      "parentUuid": "874c99e5_337669e3",
+      "revId": "9893365e42db676c9abfa77ed1cce722d8111f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a046b0fb_cd9dbacf",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-03-11T04:39:22Z",
       "side": 1,
       "message": "I think a one-line comment explaining why this is done would be helpful. In the context of this CL this is obvious, but it won\u0027t be for people looking at the code without context.",
+      "revId": "9893365e42db676c9abfa77ed1cce722d8111f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60fb968a_b5051fcb",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-12T05:49:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a046b0fb_cd9dbacf",
       "revId": "9893365e42db676c9abfa77ed1cce722d8111f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
