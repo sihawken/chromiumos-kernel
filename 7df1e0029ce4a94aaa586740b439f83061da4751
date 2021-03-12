@@ -34,6 +34,24 @@
       "parentUuid": "bb4c7757_2a6e6e4b",
       "revId": "7df1e0029ce4a94aaa586740b439f83061da4751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99930f99_2577b1cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2021-03-12T03:00:45Z",
+      "side": 1,
+      "message": "yeah probably FROMGIT -- put in the sha git repo and branch like seanbot wants\nand put in your note about fixing conflicts",
+      "parentUuid": "140c5663_f83eb785",
+      "revId": "7df1e0029ce4a94aaa586740b439f83061da4751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
