@@ -22,6 +22,22 @@
 #include "cam_soc_util.h"
 #include "cam_debug_util.h"
 
+void cam_jpeg_enc_deinit_soc_resources(struct cam_hw_soc_info *soc_info)
+{
+	int rc;
+
+	if (!soc_info) {
+		CAM_ERR(CAM_JPEG, "SoC info is NULL!");
+		return;
+	}
+
+	rc = cam_soc_util_release_platform_resource(soc_info);
+	if (rc)
+		CAM_ERR(CAM_JPEG, "Error on releasing platform resources rc=%d!", rc);
+
+	cam_soc_util_release_dt_properties(soc_info);
+}
+
 int cam_jpeg_enc_init_soc_resources(struct cam_hw_soc_info *soc_info,
 	irq_handler_t jpeg_enc_irq_handler, void *irq_data)
 {
@@ -32,10 +48,12 @@ int cam_jpeg_enc_init_soc_resources(struct cam_hw_soc_info *soc_info,
 		return rc;
 
 	rc = cam_soc_util_request_platform_resource(soc_info,
-		jpeg_enc_irq_handler,
-		irq_data);
-	if (rc)
+						    jpeg_enc_irq_handler,
+						    irq_data);
+	if (rc) {
 		CAM_ERR(CAM_JPEG, "init soc failed %d", rc);
+		cam_soc_util_release_dt_properties(soc_info);
+	}
 
 	return rc;
 }

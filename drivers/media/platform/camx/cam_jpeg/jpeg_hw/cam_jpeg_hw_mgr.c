@@ -1418,6 +1418,12 @@ copy_error:
 	return rc;
 }
 
+static void cam_jpeg_req_mgr_destroy_workq()
+{
+	cam_req_mgr_workq_destroy(&g_jpeg_hw_mgr.work_process_irq_cb);
+	cam_req_mgr_workq_destroy(&g_jpeg_hw_mgr.work_process_frame);
+}
+
 static int cam_jpeg_setup_workqs(void)
 {
 	int rc, i;
@@ -1442,6 +1448,7 @@ static int cam_jpeg_setup_workqs(void)
 		goto work_process_irq_cb_failed;
 	}
 
+	/* Notice: This memory is freed by CRM work queue manager */
 	g_jpeg_hw_mgr.process_frame_work_data =
 		(struct cam_jpeg_process_frame_work_data_t *)
 		kzalloc(sizeof(struct cam_jpeg_process_frame_work_data_t) *
@@ -1491,6 +1498,12 @@ work_process_irq_cb_failed:
 work_process_frame_failed:
 
 	return rc;
+}
+
+static void cam_jpeg_deinit_devices()
+{
+	kfree(g_jpeg_hw_mgr.devices[CAM_JPEG_DEV_DMA]);
+	kfree(g_jpeg_hw_mgr.devices[CAM_JPEG_DEV_ENC]);
 }
 
 static int cam_jpeg_init_devices(struct device_node *of_node,
@@ -1653,6 +1666,22 @@ static int cam_jpeg_mgr_cmd(void *hw_mgr_priv, void *cmd_args)
 	return rc;
 }
 
+void cam_jpeg_hw_mgr_deinit(void)
+{
+	int i;
+
+	cam_jpeg_req_mgr_destroy_workq();
+	for (i = 0; i < CAM_JPEG_CTX_MAX; i++)
+		mutex_destroy(&g_jpeg_hw_mgr.ctx_data[i].ctx_mutex);
+	mutex_destroy(&g_jpeg_hw_mgr.hw_mgr_mutex);
+	cam_jpeg_deinit_devices();
+	cam_smmu_destroy_handle(g_jpeg_hw_mgr.iommu_hdl);
+	g_jpeg_hw_mgr.iommu_hdl = -1;
+	cam_smmu_ops(g_jpeg_hw_mgr.iommu_hdl, CAM_SMMU_DETACH);
+	cam_smmu_destroy_handle(g_jpeg_hw_mgr.cdm_iommu_hdl);
+	g_jpeg_hw_mgr.cdm_iommu_hdl = -1;
+}
+
 int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	int *iommu_hdl)
 {
@@ -1690,20 +1719,20 @@ int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	rc = cam_jpeg_init_devices(of_node, &num_dev, &num_dma_dev);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "jpeg init devices %d", rc);
-		goto smmu_get_failed;
+		goto err_mutex_deinit;
 	}
 
 	rc = cam_smmu_get_handle("jpeg", &g_jpeg_hw_mgr.iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "jpeg get iommu handle failed %d", rc);
-		goto smmu_get_failed;
+		goto err_jpeg_deinit_dev;
 	}
 
 	CAM_DBG(CAM_JPEG, "mmu handle :%d", g_jpeg_hw_mgr.iommu_hdl);
 	rc = cam_smmu_ops(g_jpeg_hw_mgr.iommu_hdl, CAM_SMMU_ATTACH);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "jpeg attach failed: %d", rc);
-		goto jpeg_attach_failed;
+		goto err_smmu_put_handle;
 	}
 
 	rc = cam_cdm_get_iommu_handle("jpegenc", &cdm_handles);
@@ -1711,7 +1740,7 @@ int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		CAM_ERR(CAM_JPEG, "acquire cdm iommu handle Fail  %d", rc);
 		g_jpeg_hw_mgr.cdm_iommu_hdl = -1;
 		g_jpeg_hw_mgr.cdm_iommu_hdl_secure = -1;
-		goto cdm_iommu_failed;
+		goto err_smmu_detach;
 	}
 	g_jpeg_hw_mgr.cdm_iommu_hdl = cdm_handles.non_secure;
 	g_jpeg_hw_mgr.cdm_iommu_hdl_secure = cdm_handles.secure;
@@ -1738,7 +1767,7 @@ int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	rc = cam_jpeg_setup_workqs();
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "setup work qs failed  %d", rc);
-		goto cdm_iommu_failed;
+		goto err_iommu_put_handle;
 	}
 
 	if (iommu_hdl)
@@ -1746,15 +1775,20 @@ int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 
 	return rc;
 
-cdm_iommu_failed:
+err_iommu_put_handle:
+	cam_smmu_destroy_handle(g_jpeg_hw_mgr.cdm_iommu_hdl);
+	g_jpeg_hw_mgr.cdm_iommu_hdl = -1;
+err_smmu_detach:
 	cam_smmu_ops(g_jpeg_hw_mgr.iommu_hdl, CAM_SMMU_DETACH);
+err_smmu_put_handle:
 	cam_smmu_destroy_handle(g_jpeg_hw_mgr.iommu_hdl);
-jpeg_attach_failed:
-	g_jpeg_hw_mgr.iommu_hdl = 0;
-smmu_get_failed:
-	mutex_destroy(&g_jpeg_hw_mgr.hw_mgr_mutex);
+	g_jpeg_hw_mgr.iommu_hdl = -1;
+err_jpeg_deinit_dev:
+	cam_jpeg_deinit_devices();
+err_mutex_deinit:
 	for (i = 0; i < CAM_JPEG_CTX_MAX; i++)
 		mutex_destroy(&g_jpeg_hw_mgr.ctx_data[i].ctx_mutex);
+	mutex_destroy(&g_jpeg_hw_mgr.hw_mgr_mutex);
 
 	return rc;
 }

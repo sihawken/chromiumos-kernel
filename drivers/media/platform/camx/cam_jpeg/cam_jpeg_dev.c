@@ -142,7 +142,7 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 	rc = devm_of_platform_populate(&pdev->dev);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "Cannot initialize child nodes");
-		goto unregister;
+		return rc;
 	}
 
 	g_jpeg_dev.sd.internal_ops = &cam_jpeg_subdev_internal_ops;
@@ -158,7 +158,7 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 		(uint64_t *)&hw_mgr_intf, &iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "Can not initialize JPEG HWmanager %d", rc);
-		goto unregister;
+		goto err_subdev_remove;
 	}
 
 	for (i = 0; i < CAM_CTX_MAX; i++) {
@@ -169,7 +169,7 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 		if (rc) {
 			CAM_ERR(CAM_JPEG, "JPEG context init failed %d %d",
 				i, rc);
-			goto ctx_init_fail;
+			goto err_context_deinit;
 		}
 	}
 
@@ -177,7 +177,7 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 		CAM_JPEG_DEV_NAME);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "JPEG node init failed %d", rc);
-		goto ctx_init_fail;
+		goto err_context_deinit;
 	}
 
 	cam_smmu_set_client_page_fault_handler(iommu_hdl,
@@ -189,15 +189,15 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 
 	return rc;
 
-ctx_init_fail:
+err_context_deinit:
 	for (--i; i >= 0; i--)
 		if (cam_jpeg_context_deinit(&g_jpeg_dev.ctx_jpeg[i]))
 			CAM_ERR(CAM_JPEG, "deinit fail %d %d", i, rc);
+	cam_jpeg_hw_mgr_deinit();
+err_subdev_remove:
+	cam_subdev_remove(&g_jpeg_dev.sd);
 err_depopulate:
 	devm_of_platform_depopulate(&pdev->dev);
-unregister:
-	if (cam_subdev_remove(&g_jpeg_dev.sd))
-		CAM_ERR(CAM_JPEG, "remove fail %d", rc);
 
 	return rc;
 }
