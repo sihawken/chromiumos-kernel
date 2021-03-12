@@ -193,11 +193,12 @@ deinit_ctx:
 		if (cam_lrme_context_deinit(&g_lrme_dev->lrme_ctx[i]))
 			CAM_ERR(CAM_LRME, "LRME context %d deinit failed", i);
 	}
-err_depopulate:
-	devm_of_platform_depopulate(&pdev->dev);
+	cam_lrme_hw_mgr_deinit();
 unregister:
 	if (cam_subdev_remove(&g_lrme_dev->sd))
 		CAM_ERR(CAM_LRME, "Failed in subdev remove");
+err_depopulate:
+	devm_of_platform_depopulate(&pdev->dev);
 err_mutex_destroy:
 	mutex_destroy(&g_lrme_dev->lock);
 	kfree(g_lrme_dev);

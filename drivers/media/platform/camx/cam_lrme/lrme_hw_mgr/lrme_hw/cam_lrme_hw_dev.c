@@ -232,9 +232,7 @@ release_cdm:
 	kfree(lrme_core->hw_cdm_info->cdm_cmd);
 	kfree(lrme_core->hw_cdm_info);
 deinit_platform_res:
-	if (cam_lrme_soc_deinit_resources(&lrme_hw->soc_info))
-		CAM_ERR(CAM_LRME, "Failed in soc deinit");
-	mutex_destroy(&lrme_hw->hw_mutex);
+	cam_lrme_soc_deinit_resources(&lrme_hw->soc_info);
 destroy_workqueue:
 	cam_req_mgr_workq_destroy(&lrme_core->work);
 free_memory:
@@ -275,10 +273,7 @@ static int cam_lrme_hw_dev_remove(struct platform_device *pdev)
 	kfree(lrme_core);
 
 deinit_platform_res:
-	rc = cam_lrme_soc_deinit_resources(&lrme_hw->soc_info);
-	if (rc)
-		CAM_ERR(CAM_LRME, "Error in LRME soc deinit, rc=%d", rc);
-
+	cam_lrme_soc_deinit_resources(&lrme_hw->soc_info);
 	mutex_destroy(&lrme_hw->hw_mutex);
 	kfree(lrme_hw);
 

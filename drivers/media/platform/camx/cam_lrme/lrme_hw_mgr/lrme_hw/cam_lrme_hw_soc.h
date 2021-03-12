@@ -24,6 +24,6 @@ int cam_lrme_soc_enable_resources(struct cam_hw_info *lrme_hw);
 int cam_lrme_soc_disable_resources(struct cam_hw_info *lrme_hw);
 int cam_lrme_soc_init_resources(struct cam_hw_soc_info *soc_info,
 	irq_handler_t irq_handler, void *private_data);
-int cam_lrme_soc_deinit_resources(struct cam_hw_soc_info *soc_info);
+void cam_lrme_soc_deinit_resources(struct cam_hw_soc_info *soc_info);
 
 #endif /* _CAM_LRME_HW_SOC_H_ */

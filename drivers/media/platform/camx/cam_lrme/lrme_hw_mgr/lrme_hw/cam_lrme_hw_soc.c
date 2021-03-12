@@ -97,10 +97,11 @@ int cam_lrme_soc_init_resources(struct cam_hw_soc_info *soc_info,
 	}
 
 	rc = cam_soc_util_request_platform_resource(soc_info, irq_handler,
-		private_data);
+						    private_data);
 	if (rc) {
 		CAM_ERR(CAM_LRME, "Failed in request_platform_resource rc=%d",
 			rc);
+		cam_soc_util_release_dt_properties(soc_info);
 		return rc;
 	}
 
@@ -134,11 +135,12 @@ free_soc_private:
 	soc_info->soc_private = NULL;
 release_res:
 	cam_soc_util_release_platform_resource(soc_info);
+	cam_soc_util_release_dt_properties(soc_info);
 
 	return rc;
 }
 
-int cam_lrme_soc_deinit_resources(struct cam_hw_soc_info *soc_info)
+void cam_lrme_soc_deinit_resources(struct cam_hw_soc_info *soc_info)
 {
 	struct cam_lrme_soc_private *soc_private =
 		(struct cam_lrme_soc_private *)soc_info->soc_private;
@@ -153,8 +155,8 @@ int cam_lrme_soc_deinit_resources(struct cam_hw_soc_info *soc_info)
 	if (rc)
 		CAM_ERR(CAM_LRME, "release platform failed, rc=%d", rc);
 
+	cam_soc_util_release_dt_properties(soc_info);
+
 	kfree(soc_info->soc_private);
 	soc_info->soc_private = NULL;
-
-	return rc;
 }
