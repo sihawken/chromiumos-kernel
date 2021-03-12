@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8241da8d_6902f552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:21:55Z",
+      "side": 1,
+      "message": "Please incoporate this feedback in new submission upstream.",
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcc75d3_86a7345c",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:21:55Z",
+      "side": 1,
+      "message": "please alphabetize",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8bea08_fa0cda83",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:21:55Z",
+      "side": 1,
+      "message": "There\u0027s no other way to know...?",
+      "range": {
+        "startLine": 1123,
+        "startChar": 0,
+        "endLine": 1123,
+        "endChar": 73
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa5a236_bd9cd5d7",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:21:55Z",
+      "side": 1,
+      "message": "Fail fast:\n \n\n if (!has_gfx_busy) {\n   ret \u003d -EINVAL;\n   break;\n }",
+      "range": {
+        "startLine": 1156,
+        "startChar": 0,
+        "endLine": 1156,
+        "endChar": 21
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8965b3b0_73a16c07",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:21:55Z",
+      "side": 1,
+      "message": "Please use min() as defined in the kernel.\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.4/include/linux/kernel.h;l\u003d875",
+      "range": {
+        "startLine": 1159,
+        "startChar": 26,
+        "endLine": 1159,
+        "endChar": 73
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01aff3c6_30080182",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:21:55Z",
+      "side": 1,
+      "message": "ret \u003d 0; to be consistent with prevailing style.",
+      "range": {
+        "startLine": 1160,
+        "startChar": 0,
+        "endLine": 1160,
+        "endChar": 12
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e597f9e7_65e970e7",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-12T06:21:55Z",
+      "side": 1,
+      "message": "no, just use -EINVAL to be consistent with existing behavior for undefined commands.",
+      "range": {
+        "startLine": 1162,
+        "startChar": 11,
+        "endLine": 1162,
+        "endChar": 21
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
