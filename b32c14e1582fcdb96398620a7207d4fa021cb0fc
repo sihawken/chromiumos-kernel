@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431504fb_02ea0682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443168
+      },
+      "writtenOn": "2021-03-15T21:54:07Z",
+      "side": 1,
+      "message": "Not sure why this commit and the immediate child are flagged with a merge conflict. It\u0027s successfully rebased on chromeos-5.4 ToT and the rest of the relation chain is fine...",
+      "revId": "b32c14e1582fcdb96398620a7207d4fa021cb0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
