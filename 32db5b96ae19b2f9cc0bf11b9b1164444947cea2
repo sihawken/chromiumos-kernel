@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a2a4aa_071e4ab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-15T10:44:53Z",
+      "side": 1,
+      "message": "Hi Judy\n\nI am updating my patchset and have rebased your patch in top of mine. Hope you did not mind.\n\nCheers",
+      "revId": "32db5b96ae19b2f9cc0bf11b9b1164444947cea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
