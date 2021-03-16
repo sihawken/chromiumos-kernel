@@ -22,6 +22,30 @@
       },
       "revId": "9ebcf4ca4b82ef189163343eb923898d7f7a71d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f37549_724e1dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-16T21:38:56Z",
+      "side": 1,
+      "message": "Ping. This section of code is CHROMIUM (i.e not upstreamed or going to be upstreamed), and past submissions have led to regressions. We need specific validation data to substantiate this statement. Please feel free to share it on the buganizer link.",
+      "parentUuid": "c1d2b810_6e8b43a1",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "9ebcf4ca4b82ef189163343eb923898d7f7a71d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
