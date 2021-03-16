@@ -16,6 +16,23 @@
       "message": "dheeraj,\n  please verify ASAP and do v+1.",
       "revId": "b293725ac221c0c5ddbdc0205f4efb2adc98d61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f90df83_6fd4de4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-03-16T15:42:05Z",
+      "side": 1,
+      "message": "Srini,\n\nWe have verified the CL by running the below sanity test \n\na) Verified by running STA connect/disconnect with ping to google.com for100+ iterations\nb) Running the bidirectional iperf on the connected stations(5GHz)for 2+ hrs\n\nThere was no known issue seen during the time of sanity test.\n\nTo verify the functionality of this feature, we should test this with the supported fw, which is provided by QCA over the Qualcomm site.\nBut We could not download the private fw provided by QCA as the credentials got expired to download the QCA firmware(Even we could not retrieve the password, sent a query to qualcomm support team). \n\nAs of now, we did not run into fail case while setting aggr retry thold to 50, in the ath10k_start(). Hence we could consider this change should work, if the supported fw is present.",
+      "revId": "b293725ac221c0c5ddbdc0205f4efb2adc98d61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
