@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2d52ec_0eb01b23",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-16T06:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5558875_5485890b",
+      "range": {
+        "startLine": 338,
+        "startChar": 35,
+        "endLine": 338,
+        "endChar": 40
+      },
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "988e29ed_54132ef4",
@@ -76,6 +100,24 @@
         "id": 1275795
       },
       "writtenOn": "2021-03-15T04:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "988e29ed_54132ef4",
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502947d3_af781e2a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-16T06:26:52Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "988e29ed_54132ef4",
@@ -130,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7535c68_afa6568f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-16T06:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5623788_dbaf93ec",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 14
+      },
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80410f65_72293214",
@@ -167,6 +233,30 @@
       "side": 1,
       "message": "WDYT?",
       "parentUuid": "80410f65_72293214",
+      "range": {
+        "startLine": 587,
+        "startChar": 1,
+        "endLine": 589,
+        "endChar": 2
+      },
+      "revId": "59b3ff90dad97586154fa26d2dfe8c0541cd41c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ff6058_2aac4198",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_lat_if.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-03-16T06:26:52Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2614328/22/drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c#339\n\n在这个地方 如果是返回\u003e 0的值 当前 buffer会再解码\n\n\u003c 0 会认为错误",
+      "parentUuid": "4e71445f_6bf649d2",
       "range": {
         "startLine": 587,
         "startChar": 1,
