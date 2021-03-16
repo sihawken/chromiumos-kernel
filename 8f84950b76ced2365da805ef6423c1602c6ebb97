@@ -153,6 +153,30 @@
       },
       "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc2587a_054eeec9",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-16T21:37:33Z",
+      "side": 1,
+      "message": "Can you merge it with this patch itself? It seems extraneous to make another patch out of it, and add incomplete functionality in this patch, especially since you\u0027re developing it together.",
+      "parentUuid": "8719827e_cb207dd2",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 67
+      },
+      "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
