@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47992f88_c6078bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-03-16T05:52:03Z",
+      "side": 1,
+      "message": "dheeraj,\n  please verify ASAP and do v+1.",
+      "revId": "b293725ac221c0c5ddbdc0205f4efb2adc98d61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
