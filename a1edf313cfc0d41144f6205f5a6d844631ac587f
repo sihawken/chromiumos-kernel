@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5915a729_e3493f1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-03-16T18:06:24Z",
+      "side": 1,
+      "message": "The branch should be master.",
+      "range": {
+        "startLine": 17,
+        "startChar": 76,
+        "endLine": 17,
+        "endChar": 85
+      },
+      "revId": "a1edf313cfc0d41144f6205f5a6d844631ac587f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
