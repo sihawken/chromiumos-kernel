@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926288b1_82577905",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-16T21:44:53Z",
+      "side": 1,
+      "message": "nit: return 0",
+      "range": {
+        "startLine": 462,
+        "startChar": 1,
+        "endLine": 462,
+        "endChar": 12
+      },
+      "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
