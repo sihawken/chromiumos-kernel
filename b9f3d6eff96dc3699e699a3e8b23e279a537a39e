@@ -22,6 +22,69 @@
       },
       "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e17718e_80315cc8",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-16T22:19:39Z",
+      "side": 1,
+      "message": "We should be able to add the following here:\n\nif (!enumerate \u0026 port-\u003ert_io_started)\n    return 0;\n\nSeems like that is what the intention is here (if we\u0027re not enumerating, and the IO is already started, I have nothing to do).",
+      "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f5406a_d3317343",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-16T22:19:39Z",
+      "side": 1,
+      "message": "Please move this check (and flag update) into tb_retimer_start_io.\n\nThat mirrors what is being done in tb_retimer_stop_io(). That makes the code easy to reason about.",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 974,
+        "endChar": 21
+      },
+      "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef233b8_85e564b0",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-16T22:19:39Z",
+      "side": 1,
+      "message": "This check isn\u0027t needed anymore. tb_retimer_stop_io() returns if !port-\u003ert_io_started.",
+      "range": {
+        "startLine": 1044,
+        "startChar": 1,
+        "endLine": 1044,
+        "endChar": 25
+      },
+      "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
