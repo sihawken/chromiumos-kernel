@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18974ae9_2fc12b19",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-03-16T13:59:06Z",
+      "side": 1,
+      "message": "The issue is here, This should be changed to similar as line no 1281. This CL does not fix the issue which we have mention in b/179887072",
+      "revId": "7fdd5a7bcbb1080b65e76afdaec5320d215312a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
