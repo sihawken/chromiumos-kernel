@@ -129,6 +129,30 @@
       },
       "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8719827e_cb207dd2",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-16T17:52:48Z",
+      "side": 1,
+      "message": "I am able to get this taken care by queuing a work and modifying the expiry time of that scheduled work.\nMika has reviewed patch internally and he is fine for the CHROMIUM solution. He recommended to explore if there is a better solution that is upstream friendly. At this time, both Mika and I do not have anything in mind. We will be looking into this as part of upstream solution.\nWill post the patch on top of this series.",
+      "parentUuid": "c3bba76c_2fdc3706",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 67
+      },
+      "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
