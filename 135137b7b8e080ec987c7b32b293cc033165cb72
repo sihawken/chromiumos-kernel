@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6128be21_b682de96",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-16T22:19:31Z",
+      "side": 1,
+      "message": "If you follow the comments in CL:2726666, this check should be removed. It\u0027s confusing to have calls at this level in the callstack deal with this flag.",
+      "range": {
+        "startLine": 506,
+        "startChar": 1,
+        "endLine": 506,
+        "endChar": 30
+      },
+      "revId": "135137b7b8e080ec987c7b32b293cc033165cb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
