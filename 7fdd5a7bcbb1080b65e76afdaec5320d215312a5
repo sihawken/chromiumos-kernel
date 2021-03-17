@@ -70,6 +70,24 @@
       "parentUuid": "5f0777c9_f94898f1",
       "revId": "7fdd5a7bcbb1080b65e76afdaec5320d215312a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86755425_7b8c7344",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-03-17T11:05:58Z",
+      "side": 1,
+      "message": "But it will cause issue when we use sizeof(buf - 1) during the string operations with the buffer data in the function ath10k_write_simulate_fw_crash().\nIn order to handle this thing uniform across the ath10k driver, we can fix this by changing \"sizeof(buf) - 1\" to (*ppos - 1).\n\nPlease refer this patchwork link which is related to fix the out of bound issue.\nhttps://patchwork.kernel.org/project/linux-wireless/patch/20170424053902.1644-1-dev@michaelmera.com/",
+      "parentUuid": "c47fd255_f1bd01b5",
+      "revId": "7fdd5a7bcbb1080b65e76afdaec5320d215312a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
