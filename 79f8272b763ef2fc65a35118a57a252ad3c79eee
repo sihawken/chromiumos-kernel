@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a971b5_12119119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:38:40Z",
+      "side": 1,
+      "message": "Would be nice to mention about the dma-attributes.rst/DMA-attributes.txt conflict and explain more about ops_helpers.c/mapping.c change.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "79f8272b763ef2fc65a35118a57a252ad3c79eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42be06b_db21fddb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:38:40Z",
+      "side": 1,
+      "message": "Can we safely remove those? I wonder if we should keep dma_alloc_from_pool/dma_free_from_pool, but replace dma_should_free_from_pool with something like \n```\nif (IS_ENABLED(CONFIG_DMA_DIRECT_REMAP) \u0026\u0026\n\t    dma_alloc_need_uncached(dev, attrs) \u0026\u0026\n\t    !gfpflags_allow_blocking(gfp) \u0026\u0026 !is_dev_swiotlb_force(dev))\n```\n(same as dma_direct_alloc).",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "79f8272b763ef2fc65a35118a57a252ad3c79eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c62416_3f09b94b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:38:40Z",
+      "side": 1,
+      "message": "nit: __dma_direct_alloc_pages",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "79f8272b763ef2fc65a35118a57a252ad3c79eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
