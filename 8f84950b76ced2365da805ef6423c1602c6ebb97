@@ -177,6 +177,30 @@
       },
       "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6305428_0c3c011c",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T04:34:36Z",
+      "side": 1,
+      "message": "Separate patch would make it easier for review. The functionality is complete, as the other patch is a fix for a potential issue.\nIn the meanwhile, I will need to push another patch set as is. Please ignore the next patchset that I am going to upload shortly.\nI will look into your comments after the above.",
+      "parentUuid": "bdc2587a_054eeec9",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 67
+      },
+      "revId": "8f84950b76ced2365da805ef6423c1602c6ebb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
