@@ -89,6 +89,21 @@ static bool intel_dp_read_lttpr_common_caps(struct intel_dp *intel_dp)
 	struct drm_i915_private *i915 = dp_to_i915(intel_dp);
 
 	if (intel_dp_is_edp(intel_dp))
+<<<<<<< HEAD   (955f44 FROMGIT: mmc: sdhci-pci-gli: Improve GL9763E L1 entry delay )
+=======
+		return false;
+
+	/*
+	 * Detecting LTTPRs must be avoided on platforms with an AUX timeout
+	 * period < 3.2ms. (see DP Standard v2.0, 2.11.2, 3.6.6.1).
+	 */
+	if (INTEL_GEN(i915) < 10)
+		return false;
+
+	if (drm_dp_read_lttpr_common_caps(&intel_dp->aux,
+					  intel_dp->lttpr_common_caps) < 0) {
+		intel_dp_reset_lttpr_common_caps(intel_dp);
+>>>>>>> CHANGE (405979 BACKPORT: FROMGIT: drm/i915/ilk-glk: Fix link training on li)
 		return false;
 
 	/*
