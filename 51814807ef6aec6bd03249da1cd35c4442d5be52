@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b97ad96_0012a998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-17T23:31:10Z",
+      "side": 1,
+      "message": "This was nominally patch #2 in the series and we\u0027re landing it without patch #1, but it\u0027s trivially easy to see that\u0027s fine. LGTM to land.",
+      "revId": "51814807ef6aec6bd03249da1cd35c4442d5be52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
