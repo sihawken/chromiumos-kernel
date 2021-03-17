@@ -6,6 +6,7 @@
 
 #include <linux/bitmap.h>
 #include <linux/bitops.h>
+#include <linux/debugfs.h>
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/kernel.h>
@@ -49,6 +50,15 @@
 #define LLCC_TRP_PCB_ACT              0x21f04
 
 #define BANK_OFFSET_STRIDE	      0x80000
+
+#define SCID_MAX			32
+#define TRP_SCID_STATUS_ACTIVE_SHIFT	0
+#define TRP_SCID_STATUS_ACTIVE_MASK	GENMASK(TRP_SCID_STATUS_ACTIVE_SHIFT + 0, \
+						TRP_SCID_STATUS_ACTIVE_SHIFT)
+#define TRP_SCID_STATUS_DEACTIVE_SHIFT	1
+#define TRP_SCID_STATUS_CUR_CAP_SHIFT	16
+#define TRP_SCID_STATUS_CUR_CAP_MASK	GENMASK(TRP_SCID_STATUS_CUR_CAP_SHIFT + 13, \
+						TRP_SCID_STATUS_CUR_CAP_SHIFT)
 
 /**
  * llcc_slice_config - Data associated with the llcc slice
@@ -324,6 +334,43 @@ size_t llcc_get_slice_size(struct llcc_slice_desc *desc)
 }
 EXPORT_SYMBOL_GPL(llcc_get_slice_size);
 
+static int llcc_scid_status_show(struct seq_file *s, void *data)
+{
+	uint32_t val;
+	unsigned int i, j, offset;
+	unsigned long total;
+
+	for (i = 0; i < SCID_MAX; i++) {
+		total = 0;
+		offset = LLCC_TRP_STATUSn(i);
+		for (j = 0; j < drv_data->num_banks; j++) {
+			regmap_read(drv_data->regmap, drv_data->offsets[j] + offset, &val);
+			val = (val & TRP_SCID_STATUS_CUR_CAP_MASK) >>
+				TRP_SCID_STATUS_CUR_CAP_SHIFT;
+			total += val;
+		}
+
+		regmap_read(drv_data->bcast_regmap, offset, &val);
+		if (val & TRP_SCID_STATUS_ACTIVE_MASK)
+			seq_printf(s, "SCID %02d %10s", i, "ACTIVE");
+		else
+			seq_printf(s, "SCID %02d %10s", i, "DEACTIVE");
+		seq_printf(s, ",0x%08lx\n", total);
+	}
+
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(llcc_scid_status);
+
+static void llcc_debugfs_init(void)
+{
+	struct dentry *dentry;
+
+	dentry = debugfs_create_dir("llcc_stats", NULL);
+
+	debugfs_create_file("llcc_scid_status", 0444, dentry, NULL, &llcc_scid_status_fops);
+}
+
 static int _qcom_llcc_cfg_program(const struct llcc_slice_config *config,
 				  const struct qcom_llcc_config *cfg)
 {
@@ -515,6 +562,8 @@ static int qcom_llcc_probe(struct platform_device *pdev)
 	ret = qcom_llcc_cfg_program(pdev, cfg);
 	if (ret)
 		goto err;
+
+	llcc_debugfs_init();
 
 	drv_data->ecc_irq = platform_get_irq(pdev, 0);
 	if (drv_data->ecc_irq >= 0) {
