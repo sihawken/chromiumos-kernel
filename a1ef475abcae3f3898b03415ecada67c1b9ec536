@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc663e8_9896b66b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-17T23:21:16Z",
+      "side": 1,
+      "message": "Two problems here:\n* This is earlier in your series than (\"MIPS/jazzdma: decouple from dma-direct\"). It needs to be after. Otherwise you\u0027re breaking bisectability.\n* If you checkout the tree at the point in time of this patch you will realize that there\u0027s still one user of the API call that was just removed. That needs to be fixed. I believe you need commit abdaf11ac189 (\"dma-mapping: add (back) arch_dma_mark_clean for ia64\") in your series and it needs to be before this patch.\n\nOther than that I agree that you\u0027ve resolved the conflicts properly. Whew, what a mess!",
+      "revId": "a1ef475abcae3f3898b03415ecada67c1b9ec536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97b76d6_74186c61",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-17T23:21:16Z",
+      "side": 1,
+      "message": "nit: one too many blank lines?",
+      "revId": "a1ef475abcae3f3898b03415ecada67c1b9ec536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
