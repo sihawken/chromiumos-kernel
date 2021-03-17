@@ -127,6 +127,17 @@
 	};
 };
 
+&dp_intf1 {
+	status = "okay";
+	ports {
+		port {
+			dp_intf1_out: endpoint {
+				remote-endpoint = <&dptx_in>;
+			};
+		};
+	};
+};
+
 &edp_tx {
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_pin>;
@@ -145,6 +156,23 @@
 			reg = <1>;
 			edp_out: endpoint {
 				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
+};
+
+&dp_tx {
+	pinctrl-names = "default";
+	pinctrl-0 = <&dptx_pin>;
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@0 {
+			reg = <0>;
+			dptx_in: endpoint {
+			remote-endpoint = <&dp_intf1_out>;
 			};
 		};
 	};
@@ -615,6 +643,7 @@
 	dptx_pin: dptx_pin_default {
 		pins_cmd_dat1 {
 			pinmux = <PINMUX_GPIO18__FUNC_DP_TX_HPD>;
+			bias-pull-up;
 		};
 	};
 
