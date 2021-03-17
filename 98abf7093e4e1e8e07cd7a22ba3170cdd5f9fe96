@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37f7942_37073530",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-03-17T02:25:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t actually show the callstack that triggers l2cap_sock_connect. Did you mean to put another one here?",
+      "revId": "98abf7093e4e1e8e07cd7a22ba3170cdd5f9fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f7a89dc2_e7762c72",
