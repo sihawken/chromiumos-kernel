@@ -34,6 +34,24 @@
       "parentUuid": "18974ae9_2fc12b19",
       "revId": "7fdd5a7bcbb1080b65e76afdaec5320d215312a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0777c9_f94898f1",
+        "filename": "drivers/net/wireless/ath/ath10k/debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-03-17T02:49:12Z",
+      "side": 1,
+      "message": "I think I can\u0027t have as buf[sizeof(buf) - 1].\nsizeof(buf - 1) will be the last index of the char buffer.\n*ppos - 1 will be the index upto the given string length in the write operations.\nSo, if we have sizeof(buf - 1) as last index instead of (*ppos - 1), there might be a chance of having the junk values between the index vales \"(*ppos - 1)\" and \"sizeof(buf - 1)\".",
+      "parentUuid": "cd6a8fe4_c93fc201",
+      "revId": "7fdd5a7bcbb1080b65e76afdaec5320d215312a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
