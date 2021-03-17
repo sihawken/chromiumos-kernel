@@ -50,6 +50,24 @@
       "message": "Change looks like it is correct but I\u0027d like to see (and probably upstream as well), the callstack that was accessing a zapped sock",
       "revId": "98abf7093e4e1e8e07cd7a22ba3170cdd5f9fe96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898bbf9c_001067b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-17T03:33:15Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s any different than the normal call stack, but let me recheck.",
+      "parentUuid": "21082e7c_3078a5a8",
+      "revId": "98abf7093e4e1e8e07cd7a22ba3170cdd5f9fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
