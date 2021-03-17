@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "915a403f_fb729204",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-17T16:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a971b5_12119119",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "79f8272b763ef2fc65a35118a57a252ad3c79eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d42be06b_db21fddb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c401a35_780de1d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-17T16:23:04Z",
+      "side": 1,
+      "message": "Good catch, let me redo that",
+      "parentUuid": "d42be06b_db21fddb",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "79f8272b763ef2fc65a35118a57a252ad3c79eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2c62416_3f09b94b",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-17T12:38:40Z",
       "side": 1,
       "message": "nit: __dma_direct_alloc_pages",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "79f8272b763ef2fc65a35118a57a252ad3c79eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61238c5e_9b1cac93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-17T16:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c62416_3f09b94b",
       "range": {
         "startLine": 25,
         "startChar": 16,
