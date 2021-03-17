@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5f27bc_f515fe4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-17T15:18:09Z",
+      "side": 1,
+      "message": "git managed to cherry-pick it with no conflict.\n\nBut Sean Paul is not very happy.  \n\nSince there is no change from me can I leave it as FROMGIT but adding a explanation? (check the new version)",
+      "parentUuid": "f07e2520_1594c21b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "4b3c3bff65c13dd9fd78a9faa7bdfe8e2ad0be90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eebb360f_f36cab26",
