@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fa85a9a_9ce050ca",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T23:40:00Z",
+      "side": 1,
+      "message": "Sorry my bad.\nThe patchset is not uploaded it seems. Let me upload it.",
+      "parentUuid": "dfd642b9_92e51e13",
+      "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0f5406a_d3317343",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 5
