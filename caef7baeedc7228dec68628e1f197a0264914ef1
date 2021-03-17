@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3f2f01_aaa2755c",
+        "filename": "drivers/gpu/drm/virtio/virtgpu_ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2021-03-17T01:44:23Z",
+      "side": 1,
+      "message": "Align to the open parenthesis.  Yes, I know said it should be fine in a prior patch, but now it\u0027s a trend and must be fixed!",
+      "range": {
+        "startLine": 646,
+        "startChar": 0,
+        "endLine": 646,
+        "endChar": 26
+      },
+      "revId": "caef7baeedc7228dec68628e1f197a0264914ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
