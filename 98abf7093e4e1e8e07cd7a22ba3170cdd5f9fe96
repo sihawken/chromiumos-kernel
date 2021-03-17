@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "643f8891_0d3a124a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-03-17T06:10:58Z",
+      "side": 1,
+      "message": "The callstack that triggers l2cap_sock_connect is not special, looks the same with any valid call to l2cap_sock_connect, and it won\u0027t cause crash at that moment. It might cause anomalies but it is not immediately obvious.\nHowever, a crash occurs upon l2cap_sock_teardown because apparently something bad happen if we tear down a zapped socket.",
+      "parentUuid": "c37f7942_37073530",
+      "revId": "98abf7093e4e1e8e07cd7a22ba3170cdd5f9fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f7a89dc2_e7762c72",
