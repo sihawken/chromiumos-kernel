@@ -22,6 +22,30 @@
       },
       "revId": "135137b7b8e080ec987c7b32b293cc033165cb72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34ea5ae_2a70ec39",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T19:48:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6128be21_b682de96",
+      "range": {
+        "startLine": 506,
+        "startChar": 1,
+        "endLine": 506,
+        "endChar": 30
+      },
+      "revId": "135137b7b8e080ec987c7b32b293cc033165cb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
