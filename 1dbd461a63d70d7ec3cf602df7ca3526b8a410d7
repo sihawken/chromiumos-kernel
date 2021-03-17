@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48712062_d914ed97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-17T23:25:38Z",
+      "side": 1,
+      "message": "I think you\u0027ll make all of the zero-day / generic builders that Guenter maintains unhappy. This deletes the define for \u0027DMA_ATTR_NON_CONSISTENT\u0027 but since we didn\u0027t pick all the earlier patches in the series there are still many references to it.\n\nI don\u0027t think we can get by with just shortcutting this series--we really need all the patches in it that removes all the users of DMA_ATTR_NON_CONSISTENT before we get rid of it. 😞",
+      "revId": "1dbd461a63d70d7ec3cf602df7ca3526b8a410d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
