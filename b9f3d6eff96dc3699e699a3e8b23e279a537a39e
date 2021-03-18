@@ -208,6 +208,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efab4118_d7c7003f",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T22:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b0b450_218ff52c",
+      "range": {
+        "startLine": 972,
+        "startChar": 2,
+        "endLine": 974,
+        "endChar": 21
+      },
+      "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef233b8_85e564b0",
@@ -269,6 +293,30 @@
       "side": 1,
       "message": "This comment has not been addressed.",
       "parentUuid": "1516f15f_d9e67e95",
+      "range": {
+        "startLine": 1044,
+        "startChar": 1,
+        "endLine": 1044,
+        "endChar": 25
+      },
+      "revId": "b9f3d6eff96dc3699e699a3e8b23e279a537a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ba4905_d8b0e81f",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T22:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85697765_fd419440",
       "range": {
         "startLine": 1044,
         "startChar": 1,
