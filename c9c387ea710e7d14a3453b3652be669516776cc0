@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72a481a_d10f787c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-03-18T22:37:11Z",
+      "side": 1,
+      "message": "Given the patch is a rebase of patch already +2, I +2 it here as well.",
+      "revId": "c9c387ea710e7d14a3453b3652be669516776cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
