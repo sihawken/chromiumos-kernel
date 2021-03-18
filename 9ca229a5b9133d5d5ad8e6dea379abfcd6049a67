@@ -63,6 +63,53 @@
       },
       "revId": "9ca229a5b9133d5d5ad8e6dea379abfcd6049a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2c67a9_6f6a39fc",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T19:34:24Z",
+      "side": 1,
+      "message": "ah yes, thanks for clarifying. Can we use a goto to L410 then? let\u0027s try to reduce the number of places we are touching rt_io_started to a bare minimum.",
+      "parentUuid": "9c4a782d_632c4c0b",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 29
+      },
+      "revId": "9ca229a5b9133d5d5ad8e6dea379abfcd6049a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da72e6e_b75ad8eb",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T19:34:24Z",
+      "side": 1,
+      "message": "Move this before L445, and at L447 , just use a goto to L472, so that we reduce the locations where we update rt_io_started to just 1.",
+      "range": {
+        "startLine": 451,
+        "startChar": 1,
+        "endLine": 452,
+        "endChar": 11
+      },
+      "revId": "9ca229a5b9133d5d5ad8e6dea379abfcd6049a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
