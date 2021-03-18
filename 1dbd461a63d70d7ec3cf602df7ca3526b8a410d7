@@ -39,6 +39,24 @@
       "message": "I think you\u0027ll make all of the zero-day / generic builders that Guenter maintains unhappy. This deletes the define for \u0027DMA_ATTR_NON_CONSISTENT\u0027 but since we didn\u0027t pick all the earlier patches in the series there are still many references to it.\n\nI don\u0027t think we can get by with just shortcutting this series--we really need all the patches in it that removes all the users of DMA_ATTR_NON_CONSISTENT before we get rid of it. 😞",
       "revId": "1dbd461a63d70d7ec3cf602df7ca3526b8a410d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4aa5bf_30c3c9be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-18T15:02:57Z",
+      "side": 1,
+      "message": "I have cherry-picked the whole series and I am still missing the IPU6 drivers, which are out-of-tree. Will try to fix that one as well.",
+      "parentUuid": "48712062_d914ed97",
+      "revId": "1dbd461a63d70d7ec3cf602df7ca3526b8a410d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
