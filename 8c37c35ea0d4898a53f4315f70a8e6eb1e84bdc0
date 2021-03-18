@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3afe43_9f91ee27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-18T15:41:56Z",
+      "side": 1,
+      "message": "libec-0.0.1-r1:  * ERROR: chromeos-base/libec-0.0.1-r1::chromiumos failed (unpack phase):\nlibec-0.0.1-r1:  *   File specified in CROS_WORKON_SUBTREE is missing: /mnt/host/source/src/platform2/libec",
+      "revId": "8c37c35ea0d4898a53f4315f70a8e6eb1e84bdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
