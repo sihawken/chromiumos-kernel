@@ -39,6 +39,30 @@
       },
       "revId": "9ca229a5b9133d5d5ad8e6dea379abfcd6049a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4a782d_632c4c0b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T19:28:51Z",
+      "side": 1,
+      "message": "It\u0027s the same logic.\nWe are setting rt_io_started to true, from wherever we return zero. Earlier it was all taken care in single check of !tb_retimer_start_io().\n\nEarlier we used the !tb_retimer_start_io() to set rt_io_started.",
+      "parentUuid": "4006cd23_060a3967",
+      "range": {
+        "startLine": 393,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 29
+      },
+      "revId": "9ca229a5b9133d5d5ad8e6dea379abfcd6049a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
