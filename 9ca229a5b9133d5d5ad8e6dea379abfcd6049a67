@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40afa032_86892e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T17:22:03Z",
+      "side": 1,
+      "message": "+1 pending clarification on the comment I had, otherwise looks OK.",
+      "revId": "9ca229a5b9133d5d5ad8e6dea379abfcd6049a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4006cd23_060a3967",
