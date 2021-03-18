@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488087d3_19d7392a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-18T14:56:24Z",
+      "side": 1,
+      "message": "I usually try bo build all the series one by one. No idea how it skipped :(. I guess I need to automate the process.\n\n\nFor ia64 I simply ignored the patch because it was a BACKPORT and we are not using ia64....\n\nI am adding it",
+      "parentUuid": "fbc663e8_9896b66b",
+      "revId": "a1ef475abcae3f3898b03415ecada67c1b9ec536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97b76d6_74186c61",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-17T23:21:16Z",
       "side": 1,
       "message": "nit: one too many blank lines?",
+      "revId": "a1ef475abcae3f3898b03415ecada67c1b9ec536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7efd4d2_fcfbec62",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-18T14:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97b76d6_74186c61",
       "revId": "a1ef475abcae3f3898b03415ecada67c1b9ec536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
