@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c03e84e_b69e4299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-19T20:48:37Z",
+      "side": 1,
+      "message": "Didn\u0027t dig up where this came from, but it\u0027s just docs. LGTM. Assume this makes future patches cleaner.",
+      "revId": "36fa6d40041041a610f4e458b8415533f8c6ef76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
