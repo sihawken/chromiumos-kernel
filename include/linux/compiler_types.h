@@ -221,6 +221,7 @@ struct ftrace_likely_data {
 #define __cold			__attribute__((cold))
 #define __section(S)		__attribute__((__section__(#S)))
 
+#if defined(__KERNEL__) && !defined(__ASSEMBLY__)
 
 #ifdef CONFIG_ENABLE_MUST_CHECK
 #define __must_check		__attribute__((warn_unused_result))
@@ -293,5 +294,7 @@ struct ftrace_likely_data {
  * noinline_for_stack instead.  For documentation reasons.
  */
 #define noinline_for_stack noinline
+
+#endif /* defined(__KERNEL__) && !defined(__ASSEMBLY__) */
 
 #endif /* __LINUX_COMPILER_TYPES_H */
