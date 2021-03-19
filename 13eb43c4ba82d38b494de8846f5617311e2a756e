@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f7882c_0b739428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-03-19T04:35:31Z",
+      "side": 1,
+      "message": "Discussion with Chethan offline. Chenthan agreed that I submit these 3 patches to upstream for review.",
+      "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
