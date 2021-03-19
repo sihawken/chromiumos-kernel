@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18e0ad6_48993bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-19T00:03:41Z",
+      "side": 1,
+      "message": "* Could pick these to avoid the need for a backport. It\u0027s one small and self-contained series.\n   \u003e 9940d9d93406 drm/exynos: gem: Get rid of the internal \u0027pages\u0027 array\n   \u003e 24f6fe796a96 drm/exynos: gem: rework scatter-list contiguity check on prime import\n   \u003e 3a2fe5662c56 drm/exynos: gem: Remove dead-code\n* Conflict is trivial though, so I\u0027m OK w/ just taking what we have as backport.\n",
+      "revId": "aa6643b5981e33832fbe42d69c7728f122bc3a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
