@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34846ad5_256be72f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-19T16:38:16Z",
+      "side": 1,
+      "message": "This results in a bad arch/arm64/kernel/vmlinux.lds.\n\n. \u003d ALIGN(8); *(.text.hot .text.hot.*) *(.text .text.fixup) *(.text.unlikely .text.unlikely.*) *(.text.unknown .text.unknown.*) . \u003d ALIGN(8); __noinstr_text_start \u003d .; *(.__attribute__((noinline)) __attribute__((no_instrument_function)) __attribute((__section__(\".noinstr.text\"))).text) __noinstr_text_end \u003d .; *(.text..refcount) *(.ref.text)\n\nSpecifically this part is bad:\n\n*(.__attribute__((noinline)) __attribute__((no_instrument_function)) __attribute((__section__(\".noinstr.text\"))).text)\n\nNo idea why our linker accepts that.\n",
+      "revId": "08c55416598b5b300b094fcc0cc14191d5679364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
