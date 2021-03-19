@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1517f9e_434e8a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-19T16:17:23Z",
+      "side": 1,
+      "message": "* Backport looks right.\n* I think BACKPORT is inevitable due to previous backports that Claire did.\n\nRaw notes from trying to avoid backport:\n\n```\nI think at least some of these would be required to avoid backports.\n  \u003e 298f3db6ee69 dma-contiguous: fix comment for dma_release_from_contiguous\n  \u003e 1d659236fb43 dma-pool: scale the default DMA coherent pool size with memory capacity\n  \u003e 82fef0ad811f x86/mm: unencrypted non-blocking DMA allocations use coherent pools\n  \u003e 2edc5bb3c5cc dma-pool: add pool sizes to debugfs\n  \u003e 76a19940bd62 dma-direct: atomic allocations must come from atomic coherent pools\n  \u003e 54adadf9b085 dma-pool: dynamically expanding atomic pools\n  \u003e c84dc6e68a1d dma-pool: add additional coherent pools to map to gfp mask\n  \u003e e860c299ac0d dma-remap: separate DMA atomic pools from direct remap code\n  \u003e 05f099a7d0a7 dma-debug: make __dma_entry_alloc_check_leak() static\n```",
+      "revId": "8a9f87cece34ea10d6cdf22c810285c0125db800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
