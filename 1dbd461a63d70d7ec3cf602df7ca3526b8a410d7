@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4dac3232_c931f195",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-19T13:28:18Z",
+      "side": 1,
+      "message": "Better now? Thanks!",
+      "parentUuid": "da37cd77_9542f095",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "1dbd461a63d70d7ec3cf602df7ca3526b8a410d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "48712062_d914ed97",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
