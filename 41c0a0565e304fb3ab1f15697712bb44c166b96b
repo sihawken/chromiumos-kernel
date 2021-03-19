@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a38657_fbf9a6f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-19T00:10:56Z",
+      "side": 1,
+      "message": "I think if you pick all the patches I suggested in CL:2773109 then this maybe applies cleanly? What do you think? I haven\u0027t had fully confirmed / analyzed all of them, but I believe I did get this patch applying cleanly then and without the extra API changes, but maybe you still needed the \"pool\" ones?\n\n**Tomasz**: extra eyes on this one, please.",
+      "revId": "41c0a0565e304fb3ab1f15697712bb44c166b96b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
