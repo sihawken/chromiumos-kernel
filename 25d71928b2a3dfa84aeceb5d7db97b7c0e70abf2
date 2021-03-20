@@ -16,6 +16,24 @@
       "message": "Probably want this one too?",
       "revId": "25d71928b2a3dfa84aeceb5d7db97b7c0e70abf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390d01a8_eddaef95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-03-20T01:31:34Z",
+      "side": 1,
+      "message": "This patch was reverted later and fixed in below patch instead:\n\n7f30589da040 UPSTREAM: remoteproc: sysmon: fix shutdown_acked state",
+      "parentUuid": "fde72a03_2b7e1c3d",
+      "revId": "25d71928b2a3dfa84aeceb5d7db97b7c0e70abf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
