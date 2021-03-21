@@ -22,43 +22,6 @@
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
 
-/**
- * struct mtk_drm_crtc - MediaTek specific crtc structure.
- * @base: crtc object.
- * @enabled: records whether crtc_enable succeeded
- * @planes: array of 4 drm_plane structures, one for each overlay plane
- * @pending_planes: whether any plane has pending changes to be applied
- * @mmsys_dev: pointer to the mmsys device for configuration registers
- * @mutex: handle to one of the ten disp_mutex streams
- * @ddp_comp_nr: number of components in ddp_comp
- * @ddp_comp: array of pointers the mtk_ddp_comp structures used by this crtc
- */
-struct mtk_drm_crtc {
-	struct drm_crtc			base;
-	bool				enabled;
-
-	bool				pending_needs_vblank;
-	struct drm_pending_vblank_event	*event;
-
-	struct drm_plane		*planes;
-	unsigned int			layer_nr;
-	bool				pending_planes;
-	bool				pending_async_planes;
-
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	struct cmdq_client		*cmdq_client;
-	u32				cmdq_event;
-#endif
-
-	struct device			*mmsys_dev;
-	struct mtk_mutex		*mutex;
-	unsigned int			ddp_comp_nr;
-	struct mtk_ddp_comp		**ddp_comp;
-
-	/* lock for display hardware access */
-	struct mutex			hw_lock;
-};
-
 struct mtk_crtc_state {
 	struct drm_crtc_state		base;
 
@@ -223,6 +186,26 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 }
 #endif
 
+static int mtk_crtc_attach_ddp_comp(struct drm_crtc *crtc, int ddp_mode,
+			     bool is_attach)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_ddp_comp *comp;
+	int i, j;
+
+	if (ddp_mode < 0)
+		return -EINVAL;
+
+	for_each_comp_in_crtc_target_mode(comp, mtk_crtc, i, j, ddp_mode) {
+		if (is_attach)
+			comp->mtk_crtc = mtk_crtc;
+		else
+			comp->mtk_crtc = NULL;
+	}
+
+	return 0;
+}
+
 static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
@@ -254,6 +237,9 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		}
 		drm_connector_list_iter_end(&conn_iter);
 	}
+
+	/* attach the crtc to each componet */
+	mtk_crtc_attach_ddp_comp(crtc, mtk_crtc->ddp_mode, true);
 
 	ret = pm_runtime_get_sync(crtc->dev->dev);
 	if (ret < 0) {
