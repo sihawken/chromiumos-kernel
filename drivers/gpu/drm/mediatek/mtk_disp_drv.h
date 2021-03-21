@@ -97,4 +97,8 @@ void mtk_rdma_enable_vblank(struct device *dev,
 			    void *vblank_cb_data);
 void mtk_rdma_disable_vblank(struct device *dev);
 
+#ifdef CONFIG_MTK_DPTX_SUPPORT
+void mtk_dpintf_start(struct device *dev);
+void mtk_dpintf_stop(struct device *dev);
+#endif
 #endif
