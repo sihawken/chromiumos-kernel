@@ -1164,6 +1164,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	int r;
 	struct device_node *node;
 	struct mtk_mmsys_priv *private;
+	struct platform_device *mdp;
 
 	node = pdev->dev.parent->of_node;
 
@@ -1183,6 +1184,11 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	if (r)
 		pr_err("%s(): could not register clock provider: %d\n",
 			__func__, r);
+
+	mdp = platform_device_register_data(&pdev->dev, "mtk-mdp",
+		PLATFORM_DEVID_AUTO, NULL, 0);
+	if (IS_ERR(mdp))
+		return PTR_ERR(mdp);
 
 	return r;
 }

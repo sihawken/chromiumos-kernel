@@ -121,6 +121,17 @@ static int mtk_mdp_master_bind(struct device *dev)
 		goto err_component_bind_all;
 	}
 
+	if (mdp->vpu_dev) {
+		int ret = vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
+					  VPU_RST_MDP);
+		if (ret) {
+			dev_err(dev, "Failed to register reset handler\n");
+			goto err_wdt_reg;
+		}
+	} else {
+		dev_err(dev, "no vpu_dev found\n");
+	}
+
 	status = mtk_mdp_register_m2m_device(mdp);
 	if (status) {
 		dev_err(dev, "Failed to register m2m device: %d\n", status);
@@ -133,6 +144,8 @@ static int mtk_mdp_master_bind(struct device *dev)
 	return 0;
 
 err_mtk_mdp_register_m2m_device:
+
+err_wdt_reg:
 	component_unbind_all(dev, mdp);
 
 err_component_bind_all:
@@ -165,17 +178,39 @@ void mtk_mdp_unregister_component(struct mtk_mdp_dev *mdp,
 	list_del(&comp->node);
 }
 
+void trace_device_hier(struct device *dev)
+{
+	struct device *orig_dev = dev;
+	dev_info(orig_dev, "dev hier...");
+	for (dev = orig_dev; dev; dev = dev->parent) {
+		const char *init_name = dev->init_name ? dev->init_name : "(no init_name)";
+		const char *node_name = dev->of_node ? dev->of_node->name : "(no node->name)";
+		const char *pnode_name;
+		if(dev->of_node && dev->of_node->parent)
+			pnode_name = dev->of_node->parent->name;
+		else
+			pnode_name = "(no node->parent)";
+		dev_info(orig_dev, "dev %s node %s parent node %s @ %px",
+			init_name, node_name, pnode_name, dev);
+	}
+}
+
 static int mtk_mdp_probe(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp;
 	struct device *dev = &pdev->dev;
 	struct device_node *node, *parent;
 	int i, ret = 0;
+
 	struct component_match *match = NULL;
 
+	dev_info(dev, "probing mtk-mdp device %px", dev);
+	trace_device_hier(dev);
+
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
-	if (!mdp)
+	if (!mdp) {
 		return -ENOMEM;
+	}
 
 	mdp->id = pdev->id;
 	mdp->pdev = pdev;
@@ -191,8 +226,14 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		of_node_put(node);
 		parent = dev->of_node;
 		dev_warn(dev, "device tree is out of date\n");
-	} else {
+	} else if(dev->of_node) {
 		parent = dev->of_node->parent;
+	} else if(dev->parent) {
+		// here be dragons
+		// maybe we were created from a call to platform_device_register_data()
+		parent = dev->parent->parent->parent->of_node;
+	} else {
+		return -ENODEV;
 	}
 
 	/* Iterate over sibling MDP function blocks */
@@ -200,11 +241,13 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	for_each_child_of_node(parent, node) {
 		struct platform_device *pdev;
 
-		if (!of_match_node(mtk_mdp_comp_dt_ids, node))
+		if (!of_match_node(mtk_mdp_comp_dt_ids, node)) {
 			continue;
+		}
 
-		if (!of_device_is_available(node))
+		if (!of_device_is_available(node)) {
 			continue;
+		}
 
 		pdev = of_find_device_by_node(node);
 		if (!pdev) {
@@ -218,21 +261,11 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		 * I will be managing it directly instead using comp_self.
 		 */
 		if (&pdev->dev != dev) {
-			dev_dbg(dev, "adding match %d for: %pOF\n", i++, node);
+			dev_info(dev, "adding match %d for: %pOF\n", i++, node);
 			component_match_add_release(dev, &match, release_of,
 						    compare_of,
 						    of_node_get(node));
 		}
-	}
-
-	/*
-	 * Create a component for myself so that clocks can be toggled in
-	 * clock_on().
-	 */
-	ret = mtk_mdp_comp_init(&mdp->comp_self, dev);
-	if (ret) {
-		dev_err(dev, "Failed to initialize component\n");
-		goto err_comp;
 	}
 
 	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
@@ -250,29 +283,9 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	}
 	INIT_WORK(&mdp->wdt_work, mtk_mdp_wdt_worker);
 
-	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
-	if (ret) {
-		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
-		ret = -EINVAL;
-		goto err_dev_register;
-	}
-
-	mdp->vpu_dev = vpu_get_plat_device(pdev);
-	ret = vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
-				  VPU_RST_MDP);
-	if (ret) {
-		dev_err(&pdev->dev, "Failed to register reset handler\n");
-		goto err_wdt_reg;
-	}
-
 	platform_set_drvdata(pdev, mdp);
 
-	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
-	if (ret) {
-		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
-		goto err_set_max_seg_size;
-	}
-
+	dev_info(dev, "adding myself as (master) component\n");
 	ret = component_master_add_with_match(dev, &mtk_mdp_com_ops, match);
 	if (ret) {
 		dev_err(dev, "Component master add failed\n");
@@ -284,22 +297,18 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	return 0;
 
 err_component_master_add:
-	vb2_dma_contig_clear_max_seg_size(&pdev->dev);
+	//vb2_dma_contig_clear_max_seg_size(&pdev->dev);
 
-err_set_max_seg_size:
+//err_set_max_seg_size:
+	//v4l2_device_unregister(&mdp->v4l2_dev);
 
-err_wdt_reg:
-	v4l2_device_unregister(&mdp->v4l2_dev);
-
-err_dev_register:
+//err_dev_register:
 	destroy_workqueue(mdp->wdt_wq);
 
 err_alloc_wdt_wq:
 	destroy_workqueue(mdp->job_wq);
 
 err_alloc_job_wq:
-
-err_comp:
 	dev_dbg(dev, "err %d\n", ret);
 	return ret;
 }
@@ -371,7 +380,6 @@ static struct platform_driver mtk_mdp_driver = {
 	.driver = {
 		.name	= MTK_MDP_MODULE_NAME,
 		.pm	= &mtk_mdp_pm_ops,
-		.of_match_table = mtk_mdp_of_ids,
 	}
 };
 
