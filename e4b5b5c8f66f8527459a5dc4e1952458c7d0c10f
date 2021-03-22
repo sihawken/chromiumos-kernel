@@ -16,6 +16,52 @@
       "message": "Verified on Nautilus device",
       "revId": "e4b5b5c8f66f8527459a5dc4e1952458c7d0c10f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a8036f_e37fdf37",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-03-22T10:07:40Z",
+      "side": 1,
+      "message": "s/skylaye_refcap_ops/skylake_refcap_ops/",
+      "range": {
+        "startLine": 369,
+        "startChar": 26,
+        "endLine": 369,
+        "endChar": 44
+      },
+      "revId": "e4b5b5c8f66f8527459a5dc4e1952458c7d0c10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4483ba_ac7b6543",
+        "filename": "sound/soc/intel/boards/kbl_da7219_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-03-22T10:07:40Z",
+      "side": 1,
+      "message": "s/skylaye_refcap_ops/skylake_refcap_ops/",
+      "range": {
+        "startLine": 463,
+        "startChar": 10,
+        "endLine": 463,
+        "endChar": 28
+      },
+      "revId": "e4b5b5c8f66f8527459a5dc4e1952458c7d0c10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
