@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ca2573_8f6fa28e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-03-22T20:01:12Z",
+      "side": 1,
+      "message": "Shelley, Furquan, can you please confirm if \n\nDMI_MATCH(DMI_BOARD_VENDOR, \"Google\"),\nDMI_MATCH(DMI_BOARD_NAME, \"Fizz\"),\n\napplies this work around to all Fizz boxes? (I see a lot of Fizz derivative images: fizz-cfm, fizz-labstation etc...) Ref thread:\n https://dynamite-preprod.sandbox.google.com/room/AAAAqIg7YQY/Asz8PmH4piU",
+      "revId": "14b1b6a9387752f0b9a011a11102cd7dfaabdcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
