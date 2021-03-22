@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "587ff783_349c28d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-22T15:47:13Z",
+      "side": 1,
+      "message": "Might be nice to match the spacing of the upstream patch at the end in case it helps a future pick be cleaner, but otherwise this looks great to me. I agree that the backport was done correctly and this feels like the right place to just BACKPORT rather than picking way more patches.",
+      "revId": "4acecb1a6b2be5efae2ade12141b81c7e1bd1679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574b8196_2a28a441",
+        "filename": "include/linux/dma-direct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-22T15:47:13Z",
+      "side": 1,
+      "message": "nitty nit: no blank line here in the upstream change.",
+      "revId": "4acecb1a6b2be5efae2ade12141b81c7e1bd1679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
