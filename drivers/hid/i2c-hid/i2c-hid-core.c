@@ -907,6 +907,56 @@ static void i2c_hid_core_shutdown_tail(struct i2c_hid *ihid)
 	ihid->ops->shutdown_tail(ihid->ops);
 }
 
+static ssize_t hid_desc_show(struct device *dev, struct device_attribute *attr,
+			     char *buf)
+{
+	const unsigned int max_dsize = sizeof(struct i2c_hid_desc);
+	union {
+		struct i2c_hid_desc hdesc;
+		__u8 hdesc_buffer[sizeof(struct i2c_hid_desc)];
+	} hdesc_u;
+	struct i2c_client *client = to_i2c_client(dev);
+	unsigned int dsize;
+	int ret;
+
+	/* We cannot check I2C connectivity this way as HID DESC comes from
+	 * override.
+	 */
+	if (i2c_hid_get_dmi_i2c_hid_desc_override(client->name))
+		return sprintf(buf, "HID DESC QUIRK\n");
+
+	ret = i2c_hid_command(client, &hid_descr_cmd, &hdesc_u.hdesc_buffer[0],
+			      max_dsize);
+	if (ret)
+		return ret;
+
+	/* Descriptor length should be 30 bytes as per the specification */
+	dsize = le16_to_cpu(hdesc_u.hdesc.wHIDDescLength);
+	if (dsize != max_dsize) {
+		dev_err(&client->dev, "weird size of HID descriptor (%u)\n",
+			dsize);
+		return -ENODEV;
+	}
+	return sprintf(buf, "%*ph\n", dsize, &hdesc_u);
+}
+
+
+static DEVICE_ATTR_RO(hid_desc);
+
+static struct attribute *i2c_hid_sysfs_entries[] = {
+	&dev_attr_hid_desc.attr,
+	NULL,
+};
+
+static const struct attribute_group i2c_hid_sysfs_group = {
+	.attrs = i2c_hid_sysfs_entries,
+};
+
+static const struct attribute_group *i2c_hid_sysfs_groups[] = {
+	&i2c_hid_sysfs_group,
+	NULL
+};
+
 int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 		       u16 hid_descriptor_address)
 {
@@ -983,6 +1033,14 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 	if (ret < 0) {
 		dev_err(&client->dev,
 			"Failed to fetch the HID Descriptor\n");
+		goto err_powered;
+	}
+
+	/* Add sysfs group here */
+	ret = devm_device_add_groups(&client->dev, i2c_hid_sysfs_groups);
+	if (ret < 0) {
+		dev_err(&client->dev,
+			"Failed to create sysfs entries: %d\n", ret);
 		goto err_powered;
 	}
 
