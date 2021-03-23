@@ -52,6 +52,23 @@
       "parentUuid": "c7ca2573_8f6fa28e",
       "revId": "14b1b6a9387752f0b9a011a11102cd7dfaabdcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef41d38_cd085d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-03-23T00:51:46Z",
+      "side": 1,
+      "message": "All fizz board in the lab have fizz as baseboard name:\n\nlabtools/skylab dut-list --board fizz \u003e /tmp/fizzes\n\nfor i in $(cat /tmp/fizzes); do\n   ssh -o ConnectTimeout\u003d30s root@${i}.cros \"crossystem hwid ; echo -n \u0027 : \u0027 ; dmidecode -s baseboard-product-name\"\ndone | tee /tmp/result.txt\n\nsort /tmp/result.txt  | uniq -c\n      3 FIZZ TEST 5997 : Fizz\n      1 JAX C3B-A2D-B4A-45L : Fizz\n     29 JAX C3B-A4D-B4A-45W : Fizz\n     11 KENCH D4B-A3C-D3J-M9L : Fizz\n      5 KENCH D4B-A3C-H3J-M4T : Fizz\n     11 KENCH D4B-A3C-N3J-M6P : Fizz\n      4 KENCH D4B-A6E-W3J-I3A-A5N : Fizz\n      5 SION D6B-A3G-K4P-Y4L : Fizz\n     15 SION D6B-A4G-K4P-Y9T : Fizz\n     49 TEEMO D7B-A3B-B4Z-S5A-A76 : Fizz\n      1 TEEMO D7B-A4B-D4Z-S5A-A4N : Fizz\n      1 WUKONG E6B-B5N-U2D-D3Q-A4W : Fizz",
+      "revId": "14b1b6a9387752f0b9a011a11102cd7dfaabdcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
