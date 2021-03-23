@@ -39,6 +39,23 @@
       "message": "Discussion with Chethan offline. Chenthan agreed that I submit these 3 patches to upstream for review.",
       "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529773b6_ff3991b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-03-23T07:16:41Z",
+      "side": 1,
+      "message": "What are the targeted kernel versions?",
+      "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
