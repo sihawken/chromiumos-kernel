@@ -87,6 +87,24 @@
       "parentUuid": "f6732cbf_f6e688b9",
       "revId": "14b1b6a9387752f0b9a011a11102cd7dfaabdcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f6ffcc_6d351bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117900
+      },
+      "writtenOn": "2021-03-23T16:47:20Z",
+      "side": 1,
+      "message": "Yes, this should work for all Fizz boxes.",
+      "parentUuid": "4650b36d_84e74d48",
+      "revId": "14b1b6a9387752f0b9a011a11102cd7dfaabdcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
