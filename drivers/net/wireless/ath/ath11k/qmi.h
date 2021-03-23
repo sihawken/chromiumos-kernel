@@ -39,6 +39,7 @@
 #define QMI_WLFW_FW_READY_IND_V01		0x0021
 #define QMI_WLFW_FW_INIT_DONE_IND_V01		0x0038
 #define QMI_WLFW_M3_DUMP_UPLOAD_REQ_IND_V01	0x004D
+#define QMI_WLFW_M3_DUMP_UPLOAD_DONE_REQ_V01	0x004E
 
 #define QMI_WLANFW_MAX_DATA_SIZE_V01		6144
 #define ATH11K_FIRMWARE_MODE_OFF		4
@@ -162,6 +163,15 @@ struct ath11k_qmi_m3_dump_upload_req_data {
 	u32 pdev_id;
 	u64 addr;
 	u64 size;
+};
+
+struct qmi_wlanfw_m3_dump_upload_done_req_msg_v01 {
+	u32 pdev_id;
+	u32 status;
+};
+
+struct qmi_wlanfw_m3_dump_upload_done_resp_msg_v01 {
+	struct qmi_response_type_v01 resp;
 };
 
 #define QMI_WLANFW_HOST_CAP_REQ_MSG_V01_MAX_LEN		189
