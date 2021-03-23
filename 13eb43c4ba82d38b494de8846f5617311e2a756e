@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9bbce1_95d54b00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-03-23T06:59:04Z",
+      "side": 1,
+      "message": "Is this patch the outcome or config normalization?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2641137 can be an example.",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e3f7882c_0b739428",
