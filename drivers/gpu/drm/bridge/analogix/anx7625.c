@@ -1265,13 +1265,31 @@ static void anx7625_hpd_polling(struct anx7625_data *ctx)
 				 5000 * 100);
 	if (ret) {
 		DRM_DEV_ERROR(dev, "HPD polling timeout!\n");
-	} else {
-		DRM_DEV_DEBUG_DRIVER(dev, "HPD raise up.\n");
-		anx7625_reg_write(ctx, ctx->i2c.tcpc_client,
-				  INTR_ALERT_1, 0xFF);
-		anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
-				  INTERFACE_CHANGE_INT, 0);
+		return;
 	}
+
+	DRM_DEV_DEBUG_DRIVER(dev, "HPD raise up.\n");
+	anx7625_reg_write(ctx, ctx->i2c.tcpc_client,
+			  INTR_ALERT_1, 0xFF);
+	anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
+			  INTERFACE_CHANGE_INT, 0);
+
+	anx7625_start_dp_work(ctx);
+}
+
+static void anx7625_hpd_checking(struct anx7625_data *ctx)
+{
+	int val;
+	struct device *dev = &ctx->client->dev;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "hpd check.\n");
+	if (!atomic_read(&ctx->power_status))
+		return;
+
+	val = anx7625_reg_read(ctx, ctx->i2c.rx_p0_client, SYSTEM_STSTUS);
+	DRM_DEV_DEBUG_DRIVER(dev, "system status:%x.\n", val);
+	if (!(val & HPD_STATUS))
+		return;
 
 	anx7625_start_dp_work(ctx);
 }
@@ -1507,9 +1525,12 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 	DRM_DEV_DEBUG_DRIVER(dev, "new state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
 
 	// dp on, power on first
-	if (!ctx->pdata.s0_always_on)
-		if (!old_has_dp && new_has_dp)
+	if (!ctx->pdata.s0_always_on) {
+		if (!old_has_dp && new_has_dp) {
 			anx7625_chip_control(ctx, true);
+			anx7625_hpd_checking(ctx);
+		}
+	}
 
 	anx7625_usb_two_ports_update(ctx);
 
