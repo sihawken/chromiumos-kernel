@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bf2391_f8f99247",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-24T11:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df3142a1_2a20621f",
+      "range": {
+        "startLine": 306,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 20
+      },
+      "revId": "f78ef5442fe87c4347dc5edd73b1014679d62044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3550d397_50aee60f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-24T09:54:35Z",
       "side": 1,
       "message": "Should be __dma_direct_free_pages as well.",
+      "range": {
+        "startLine": 325,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 20
+      },
+      "revId": "f78ef5442fe87c4347dc5edd73b1014679d62044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1c23e2_398d7d59",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-24T11:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3550d397_50aee60f",
       "range": {
         "startLine": 325,
         "startChar": 1,
