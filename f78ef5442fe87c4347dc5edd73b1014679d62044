@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3142a1_2a20621f",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-24T09:54:35Z",
+      "side": 1,
+      "message": "This should be __dma_direct_free_pages since the __dma_direct_alloc_pages might alloc from the restricted DMA pool. Sorry for the mess:(",
+      "range": {
+        "startLine": 306,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 20
+      },
+      "revId": "f78ef5442fe87c4347dc5edd73b1014679d62044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3550d397_50aee60f",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-24T09:54:35Z",
+      "side": 1,
+      "message": "Should be __dma_direct_free_pages as well.",
+      "range": {
+        "startLine": 325,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 20
+      },
+      "revId": "f78ef5442fe87c4347dc5edd73b1014679d62044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
