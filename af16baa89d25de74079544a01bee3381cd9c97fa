@@ -16,6 +16,46 @@
       "message": "Thanks!",
       "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113329bb_027b60d0",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-25T12:51:10Z",
+      "side": 1,
+      "message": "Where does this come from?\n\nAlso, the tree as of when the upstream patch was applied had:\n\n static inline bool dma_should_alloc_from_pool(struct device *dev, gfp_t gfp,\n\t\t\t\t\t      unsigned long attrs)\n {\n\tif (!IS_ENABLED(CONFIG_DMA_COHERENT_POOL))\n\t\treturn false;\n\tif (gfpflags_allow_blocking(gfp))\n\t\treturn false;\n\tif (force_dma_unencrypted(dev))\n\t\treturn true;\n\tif (!IS_ENABLED(CONFIG_DMA_DIRECT_REMAP))\n\t\treturn false;\n\tif (dma_alloc_need_uncached(dev, attrs))\n\t\treturn true;\n\treturn false;\n }\n\n// ...\n\n if (dma_should_alloc_from_pool(dev, gfp, 0)) {\n\nCONFIG_DMA_COHERENT_POOL didn\u0027t exist in 5.4, but don\u0027t we still need to check force_dma_unencrypted()?",
+      "range": {
+        "startLine": 285,
+        "startChar": 40,
+        "endLine": 285,
+        "endChar": 60
+      },
+      "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00aa3347_d7814b76",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-03-25T12:51:10Z",
+      "side": 1,
+      "message": "The original code also had:\n\n\tif ((attrs \u0026 DMA_ATTR_NO_KERNEL_MAPPING) \u0026\u0026\n\t    !force_dma_unencrypted(dev))\n\t\treturn false;",
+      "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
