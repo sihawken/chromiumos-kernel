@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b73c6a4_66b2e26a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-25T09:59:20Z",
+      "side": 1,
+      "message": "Questions:\n- rev1?\n- for touchpad, I think it is harmless to have both DT nodes\n- for touchscreen, could you check if it is harmless to have the nodes anyway?",
+      "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5e1056_da4dee9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-25T09:59:20Z",
+      "side": 1,
+      "message": "This does nothing.  You need to /*delete*/  (see https://elinux.org/Device_Tree_Source_Undocumented) for deleting nodes from dtsi.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
