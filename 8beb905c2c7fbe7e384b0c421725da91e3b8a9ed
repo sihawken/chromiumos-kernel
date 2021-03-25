@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a888e614_557517b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-03-25T18:19:32Z",
+      "side": 1,
+      "message": "Hi Dmitry,\n\nthis is the first of two patches that I needed to apply to allow hardcoded IRQ trigger type information propagation on Relm.\n\nNote though that I am not sure this is correct and perhaps resource flags should remain empty at this place if the interrupt is indeed not connected directly to APIC.\n\nRegards,\nAngela",
+      "revId": "8beb905c2c7fbe7e384b0c421725da91e3b8a9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
