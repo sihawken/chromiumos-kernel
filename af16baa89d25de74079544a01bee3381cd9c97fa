@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd567523_cbb3ac29",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-25T15:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d9ad1d_4f02ed6e",
+      "range": {
+        "startLine": 285,
+        "startChar": 40,
+        "endLine": 285,
+        "endChar": 60
+      },
+      "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00aa3347_d7814b76",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "In our case attrs is 0, so there is no need to test for that.",
       "parentUuid": "00aa3347_d7814b76",
+      "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accc4d07_598c34ad",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-25T15:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2236c06_9fe365ff",
       "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
