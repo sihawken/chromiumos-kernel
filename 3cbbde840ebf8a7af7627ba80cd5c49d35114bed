@@ -16,6 +16,24 @@
       "message": "Ar10k is applicable for which family of devices ?",
       "revId": "3cbbde840ebf8a7af7627ba80cd5c49d35114bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e813195_32172f27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-25T19:53:22Z",
+      "side": 1,
+      "message": "It was for enabling QCA6174 on kernel 4.4, when a lot of important stuff landed post-4.4. This applies only to Scarlet family in practice.\n\n(I didn\u0027t really choose this model, and we haven\u0027t repeated it since then outside of iwl7000, but it\u0027s what we have.)",
+      "parentUuid": "d004dc24_86102bbc",
+      "revId": "3cbbde840ebf8a7af7627ba80cd5c49d35114bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
