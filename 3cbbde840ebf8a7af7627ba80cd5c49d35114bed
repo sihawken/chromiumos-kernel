@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d004dc24_86102bbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-03-25T19:44:18Z",
+      "side": 1,
+      "message": "Ar10k is applicable for which family of devices ?",
+      "revId": "3cbbde840ebf8a7af7627ba80cd5c49d35114bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
