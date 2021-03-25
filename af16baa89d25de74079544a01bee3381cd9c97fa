@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4d9ad1d_4f02ed6e",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-25T14:33:10Z",
+      "side": 1,
+      "message": "From:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2721965/8..17//COMMIT_MSG#b24\n\nI will add the force_dma_unencrypted(). Do you think it make sense that I make a backport a version of dma_should_alloc_from_pool in this patch?",
+      "parentUuid": "113329bb_027b60d0",
+      "range": {
+        "startLine": 285,
+        "startChar": 40,
+        "endLine": 285,
+        "endChar": 60
+      },
+      "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00aa3347_d7814b76",
         "filename": "kernel/dma/direct.c",
         "patchSetId": 17
@@ -54,6 +78,24 @@
       "writtenOn": "2021-03-25T12:51:10Z",
       "side": 1,
       "message": "The original code also had:\n\n\tif ((attrs \u0026 DMA_ATTR_NO_KERNEL_MAPPING) \u0026\u0026\n\t    !force_dma_unencrypted(dev))\n\t\treturn false;",
+      "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2236c06_9fe365ff",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-25T14:33:10Z",
+      "side": 1,
+      "message": "In our case attrs is 0, so there is no need to test for that.",
+      "parentUuid": "00aa3347_d7814b76",
       "revId": "af16baa89d25de74079544a01bee3381cd9c97fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
