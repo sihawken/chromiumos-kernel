@@ -34,6 +34,24 @@
       "parentUuid": "d004dc24_86102bbc",
       "revId": "3cbbde840ebf8a7af7627ba80cd5c49d35114bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4376d6_eb3f2463",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-03-25T19:55:49Z",
+      "side": 1,
+      "message": "Also, the subtext here is that no one is actually using the main net/mac80211/ in kernel 4.4. All users are either cfg80211/full-MAC drivers (mwifiex) or iwl7000 (which caries its own copy of mac80211, similar to ar10k).",
+      "parentUuid": "9e813195_32172f27",
+      "revId": "3cbbde840ebf8a7af7627ba80cd5c49d35114bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
