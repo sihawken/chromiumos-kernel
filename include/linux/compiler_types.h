@@ -234,9 +234,17 @@ struct ftrace_likely_data {
 #define notrace			__attribute__((no_instrument_function))
 #endif
 
+<<<<<<< HEAD   (8f5a10 FROMLIST: drivers/clocksource/mediatek: Ack and disable inte)
 /* Section for code which can't be instrumented at all */
 #define noinstr								\
 	noinline notrace __attribute((__section__(".noinstr.text")))
+=======
+#if defined(__KERNEL__) && !defined(__ASSEMBLY__)
+/* Section for code which can't be instrumented at all */
+#define noinstr								\
+	noinline notrace __attribute((__section__(".noinstr.text")))
+#endif
+>>>>>>> BRANCH (78fec1 Linux 4.19.183)
 
 /*
  * it doesn't make sense on ARM (currently the only user of __naked)
