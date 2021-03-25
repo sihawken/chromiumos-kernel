@@ -370,7 +370,9 @@ int anon_vma_fork(struct vm_area_struct *vma, struct vm_area_struct *pvma)
  out_error_free_anon_vma:
 	put_anon_vma(anon_vma);
  out_error:
+	vm_write_begin(vma);
 	unlink_anon_vmas(vma);
+	vm_write_end(vma);
 	return -ENOMEM;
 }
 
