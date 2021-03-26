@@ -88,6 +88,24 @@
       "parentUuid": "7f650484_89536a43",
       "revId": "24a054387d74f20a54ac305ce282d795dca679c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3895963d_47a38e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-03-26T04:26:13Z",
+      "side": 1,
+      "message": "Its in amdgpu maintainer\u0027s git \u0026 not in DRM maintainer\u0027s git.\nIt was aligned previously that amdgpu maintainer\u0027s git wont be considered as FROMGIT, hence FROMLIST.",
+      "parentUuid": "d634a7c9_09960498",
+      "revId": "24a054387d74f20a54ac305ce282d795dca679c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
