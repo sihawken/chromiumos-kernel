@@ -184,7 +184,8 @@ struct tb_switch {
 	unsigned long quirks;
 };
 
-#define TB_RETIMER_SCAN_DELAY		(15 * 1000)
+/* This delay ensures all retimer scan dependencies are met. */
+#define TB_RETIMER_SCAN_DELAY		(40 * 1000)
 #define TB_RETIMER_STOP_IO_DELAY	1000
 
 /**
