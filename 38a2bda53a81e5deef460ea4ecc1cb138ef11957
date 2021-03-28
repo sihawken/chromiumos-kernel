@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b89f0e_cb85192b",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-28T04:56:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "142f15e7_1d4c8015",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8bea08_fa0cda83",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Am afraid, there does not seem to be any other way.",
       "parentUuid": "4a8bea08_fa0cda83",
+      "range": {
+        "startLine": 1123,
+        "startChar": 0,
+        "endLine": 1123,
+        "endChar": 73
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7529f5d_cc63650f",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-28T04:56:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6d2e35a_72ad0e04",
       "range": {
         "startLine": 1123,
         "startChar": 0,
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "There no error checking for other case\u0027s, so carried it forward.\nI have updated it in the backport note.",
       "parentUuid": "aa5e1fda_ef6eaadf",
+      "range": {
+        "startLine": 1157,
+        "startChar": 0,
+        "endLine": 1157,
+        "endChar": 53
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9881cf98_ef032484",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-28T04:56:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d4e62fa_99244e31",
       "range": {
         "startLine": 1157,
         "startChar": 0,
@@ -408,6 +480,30 @@
       "side": 1,
       "message": "I dont see PPSMC_Message_Count being used anywhere in the code, per se.\nBut its logical that it be greater than the *MSG* macros.\n\nHave updated in the backport note.",
       "parentUuid": "8583ca39_0fae71d0",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 52
+      },
+      "revId": "38a2bda53a81e5deef460ea4ecc1cb138ef11957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f4565f_76e1b60e",
+        "filename": "drivers/gpu/drm/amd/powerplay/inc/rv_ppsmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-03-28T04:56:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39b54731_4024cd73",
       "range": {
         "startLine": 86,
         "startChar": 0,
