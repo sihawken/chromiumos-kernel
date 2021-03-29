@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50801145_cd753f40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-03-29T18:09:30Z",
+      "side": 1,
+      "message": "BUG\u003db:182382092",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 16
+      },
+      "revId": "af5ce7be5f3c257f9d1f3963c39c21809a880e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cff4d6_73b83b83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-03-29T18:09:30Z",
+      "side": 1,
+      "message": "+2 with a nit.",
+      "revId": "af5ce7be5f3c257f9d1f3963c39c21809a880e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
