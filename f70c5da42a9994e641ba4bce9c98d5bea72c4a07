@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09099ba2_2b57fca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-29T03:14:05Z",
+      "side": 1,
+      "message": "Do you really need to separate them if the DT nodes can co-exist?",
+      "parentUuid": "eb0e8b86_f0e70c69",
+      "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc5e1056_da4dee9a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1-sku1.dts",
         "patchSetId": 1
