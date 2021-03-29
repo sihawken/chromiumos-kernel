@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78752897_026a67e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-29T06:34:21Z",
+      "side": 1,
+      "message": "I have to create the sku1,sku2,and sku3 ... for overlay and private overlay model.yaml.",
+      "parentUuid": "09099ba2_2b57fca1",
+      "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc5e1056_da4dee9a",
