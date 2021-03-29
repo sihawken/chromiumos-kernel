@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ba5846_271f017a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-03-29T18:01:38Z",
+      "side": 1,
+      "message": "do we want to apply this or revert and apply 52be5152516fb?",
+      "revId": "b430ab4a0655b6044292cae0c6ddebb4b4a564c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
