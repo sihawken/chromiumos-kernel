@@ -16,6 +16,24 @@
       "message": "do we want to apply this or revert and apply 52be5152516fb?",
       "revId": "b430ab4a0655b6044292cae0c6ddebb4b4a564c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4d49e5_40ce2735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-29T18:22:21Z",
+      "side": 1,
+      "message": "52be5152516fb is even worse: It still doesn\u0027t use devm_clk_get() to get the clock if mclk_name is set (presumably because it doesn\u0027t have a component device, but I am not sure if that is really true), but it doesn\u0027t call clk_put on remove. This causes a reference leak.",
+      "parentUuid": "16ba5846_271f017a",
+      "revId": "b430ab4a0655b6044292cae0c6ddebb4b4a564c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
