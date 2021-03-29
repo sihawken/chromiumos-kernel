@@ -33,6 +33,24 @@
       "message": "FYI, your CQ+2 was probably part of the Auto-Submit feature, which is kind of a tacky add-on that depends on the reviewer choosing to allow it -- by default, when autosubmit is set and the CL is fully approved, the reviewer will automatically select \"CQ+2\" alongside \"CR+2\".\n\nThe feature\u0027s usefulness is kinda diminished by its quirks (including: reviewers not knowing what\u0027s happening, and removing the label 😜)\n\nNon-auto-submitting now!",
       "revId": "71f9c631944620fb9b939f66c8e5b9a6e581ebb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92892661_7b9e66d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-03-29T20:15:04Z",
+      "side": 1,
+      "message": "Ah, Okk ... Now that I have more info/exp on this, I won\u0027t be surprised the next time 😊",
+      "parentUuid": "d2171afb_4a1cec14",
+      "revId": "71f9c631944620fb9b939f66c8e5b9a6e581ebb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
