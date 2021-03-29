@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0e8b86_f0e70c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-29T01:51:51Z",
+      "side": 1,
+      "message": "Rev1 for spherion EVT build \ntouchpad : test pass of two DT nodes, both of them can work normally.\ntouchscreen: I will keep the original settings instead of delete it.",
+      "parentUuid": "8b73c6a4_66b2e26a",
+      "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc5e1056_da4dee9a",
