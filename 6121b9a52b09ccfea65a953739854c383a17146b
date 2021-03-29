@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b03975_6d7adff0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-03-29T18:54:56Z",
+      "side": 1,
+      "message": "BUG\u003db:183962425\n\nI created a tracking bug for early bringup.  let\u0027s use that to keep these tracked in one place",
+      "revId": "6121b9a52b09ccfea65a953739854c383a17146b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88329ba_26cc3b06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-03-29T18:54:56Z",
+      "side": 1,
+      "message": "TEST\u003demerge-herobrine sys-kernel/chromeos-kernel-5_10\n\nfor TEST let\u0027s use compiling for now as the bar",
+      "revId": "6121b9a52b09ccfea65a953739854c383a17146b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
