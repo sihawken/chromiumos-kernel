@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f674ce_95a75b72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-29T12:45:53Z",
+      "side": 1,
+      "message": "add Spherion rev1 board",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018170d4_432c4ab1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-29T12:45:53Z",
+      "side": 1,
+      "message": "Adds Spherion rev1 board.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6406f82a_8f069535",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-29T12:45:53Z",
+      "side": 1,
+      "message": "- remove \"update\".\n- move whole comment to line between 15 and 16.\n- indent 1 layer.",
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a06c63_8589c1e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-29T12:45:53Z",
+      "side": 1,
+      "message": "- remove \"add\".\n- move whole comment to line between 15 and 16.\n- indent 1 layer.",
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
