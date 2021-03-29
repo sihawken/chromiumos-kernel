@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9979f691_38d75dd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-03-29T18:49:04Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this CQ depend. Lets remove it since it will also enhance its chances of getting landed :-)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "f57317b4e5745a869847a7cda97999411298cb96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
