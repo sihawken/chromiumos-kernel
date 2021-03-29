@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6d79d5_2aac0f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-29T09:05:10Z",
+      "side": 1,
+      "message": "Hi,\n\nDo you really need to separate them?  They are all compatible to \"google,spherion-rev1\" right?\n\nOr could you have some common nodes in for example arch/arm64/boot/dts/mediatek/mt8192-spherion.dtsi?",
+      "parentUuid": "78752897_026a67e3",
+      "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc5e1056_da4dee9a",
