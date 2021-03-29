@@ -57,6 +57,30 @@
       },
       "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147ec59a_b2d57ebb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1-sku1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-29T01:53:33Z",
+      "side": 1,
+      "message": "OK. I would lie to keep the setting in mt8192-asurada.dtsi.",
+      "parentUuid": "dc5e1056_da4dee9a",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "f70c5da42a9994e641ba4bce9c98d5bea72c4a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
