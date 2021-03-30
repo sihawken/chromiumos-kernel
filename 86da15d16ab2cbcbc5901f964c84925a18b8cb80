@@ -81,6 +81,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e7635b_dc8ff45e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-30T03:15:15Z",
+      "side": 1,
+      "message": "done!",
+      "parentUuid": "6406f82a_8f069535",
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2a06c63_8589c1e9",
@@ -94,6 +112,24 @@
       "writtenOn": "2021-03-29T12:45:53Z",
       "side": 1,
       "message": "- remove \"add\".\n- move whole comment to line between 15 and 16.\n- indent 1 layer.",
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1d69be_af4cc285",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev1.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-30T03:15:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a06c63_8589c1e9",
       "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
