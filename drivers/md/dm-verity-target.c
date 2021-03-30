@@ -37,7 +37,11 @@
 #define DM_VERITY_OPT_AT_MOST_ONCE	"check_at_most_once"
 #define DM_VERITY_OPT_ERROR_BEHAVIOR	"error_behavior"
 
+<<<<<<< HEAD   (0965ab FROMLIST: mwifiex: don't print SSID to logs)
 #define DM_VERITY_OPTS_MAX		(4 + DM_VERITY_OPTS_FEC + \
+=======
+#define DM_VERITY_OPTS_MAX		(3 + DM_VERITY_OPTS_FEC + \
+>>>>>>> BRANCH (472493 Linux 5.10.27)
 					 DM_VERITY_ROOT_HASH_VERIFICATION_OPTS)
 
 static unsigned dm_verity_prefetch_cluster = DM_VERITY_DEFAULT_PREFETCH_SIZE;
