@@ -16,6 +16,24 @@
       "message": "Hi Chintan, please rebase when you V+1 to reset CQ",
       "revId": "d6f2ec31943140de47a902f8e21bb02cb2530f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56822252_813a10dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-03-30T15:15:31Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "210335fe_6a72ade4",
+      "revId": "d6f2ec31943140de47a902f8e21bb02cb2530f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
