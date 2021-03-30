@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97a5e4f_cf0d0716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-30T22:57:36Z",
+      "side": 1,
+      "message": "drivers/md/dm-verity-target.c:\n  Conflict:\n    eb891ae97202f (\"CHROMIUM: md: dm-verity fixes chromeos needs\")\n  against:\n    7b6944f18cec1 (\"dm verity: fix DM_VERITY_OPTS_MAX value\")\n  Keep local changes.\n\ndianders@ for net/qrtr/qrtr.c:\n  Context conflict:\n    ae23957bd1fb3 (\"net: qrtr: fix a kernel-infoleak in qrtr_recvmsg()\")\n  against:\n    ddf8d59089bd9 (\"UPSTREAM: net: qrtr: Move resume-tx transmission to recvmsg\")\n  Apply upstream change\n",
+      "revId": "dd3edf5639a66ae47acbc733d1192e2fe74fcfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
