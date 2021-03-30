@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210335fe_6a72ade4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-03-30T06:13:18Z",
+      "side": 1,
+      "message": "Hi Chintan, please rebase when you V+1 to reset CQ",
+      "revId": "d6f2ec31943140de47a902f8e21bb02cb2530f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
