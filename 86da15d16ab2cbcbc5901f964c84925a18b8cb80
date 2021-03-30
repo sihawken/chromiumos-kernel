@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e972fd6_ccf8f852",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-30T03:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f674ce_95a75b72",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "018170d4_432c4ab1",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-29T12:45:53Z",
       "side": 1,
       "message": "Adds Spherion rev1 board.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "86da15d16ab2cbcbc5901f964c84925a18b8cb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85186934_27a4dc82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-03-30T03:15:47Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "018170d4_432c4ab1",
       "range": {
         "startLine": 9,
         "startChar": 0,
