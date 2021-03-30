@@ -1035,6 +1035,15 @@ static int qrtr_recvmsg(struct socket *sock, struct msghdr *msg,
 	rc = copied;
 
 	if (addr) {
+<<<<<<< HEAD   (77072e CHROMIUM: thunderbolt: Handle incomplete retimer NVM read op)
+=======
+		/* There is an anonymous 2-byte hole after sq_family,
+		 * make sure to clear it.
+		 */
+		memset(addr, 0, sizeof(*addr));
+
+		cb = (struct qrtr_cb *)skb->cb;
+>>>>>>> BRANCH (4e85f8 Linux 5.4.109)
 		addr->sq_family = AF_QIPCRTR;
 		addr->sq_node = cb->src_node;
 		addr->sq_port = cb->src_port;

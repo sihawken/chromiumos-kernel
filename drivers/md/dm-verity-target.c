@@ -36,7 +36,11 @@
 #define DM_VERITY_OPT_AT_MOST_ONCE	"check_at_most_once"
 #define DM_VERITY_OPT_ERROR_BEHAVIOR	"error_behavior"
 
+<<<<<<< HEAD   (77072e CHROMIUM: thunderbolt: Handle incomplete retimer NVM read op)
 #define DM_VERITY_OPTS_MAX		(4 + DM_VERITY_OPTS_FEC + \
+=======
+#define DM_VERITY_OPTS_MAX		(3 + DM_VERITY_OPTS_FEC + \
+>>>>>>> BRANCH (4e85f8 Linux 5.4.109)
 					 DM_VERITY_ROOT_HASH_VERIFICATION_OPTS)
 
 static unsigned dm_verity_prefetch_cluster = DM_VERITY_DEFAULT_PREFETCH_SIZE;
