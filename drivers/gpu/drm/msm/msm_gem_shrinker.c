@@ -25,7 +25,12 @@ msm_gem_shrinker_scan(struct shrinker *shrinker, struct shrink_control *sc)
 	struct msm_gem_object *msm_obj;
 	unsigned long freed = 0;
 
-	mutex_lock(&priv->mm_lock);
+	/* We can get called in parallel from many threads under extreme memory
+	 * pressure.. if we can't get the lock immediately then let the memory
+	 * subsystem try some other shrinkers in parallel
+	 */
+	if (!mutex_trylock(&priv->mm_lock))
+		return 0;
 
 	list_for_each_entry(msm_obj, &priv->inactive_dontneed, mm_list) {
 		if (freed >= sc->nr_to_scan)
