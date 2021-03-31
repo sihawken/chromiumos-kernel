@@ -16,6 +16,24 @@
       "message": "Hi folks, just be careful that this changes the SELinux labels, so you may need to update your vendor policy before merging this. See https://buganizer.corp.google.com/issues/130668487#comment19",
       "revId": "e46f54e4d8aac4c5f740cc5450522f99015cc54b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6c4ae0_5d68726f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2021-03-31T11:17:41Z",
+      "side": 1,
+      "message": "Thanks for the heads-up.\nag/14048496 is the CL for updating our vendor policy.",
+      "parentUuid": "8229a659_a04e8ad5",
+      "revId": "e46f54e4d8aac4c5f740cc5450522f99015cc54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
