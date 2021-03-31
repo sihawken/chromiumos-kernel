@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a809e60_a36fb36e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-31T18:53:30Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to test it myself as this is special test from MTK (can\u0027t be shared with Google).",
+      "parentUuid": "71d989f5_b0c70a1b",
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec5e5dd3_f607b31e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -100,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3df541a_06676717",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-31T18:53:30Z",
+      "side": 1,
+      "message": "previous code was blocking below case, even though it is a valid valid case.\n\nV4L2_VP9_FRAME_FLAG_ERROR_RESILIENT \u003d 1\nV4L2_VP9_FRAME_FLAG_REFRESH_FRAME_CTX \u003d 0\nV4L2_VP9_FRAME_FLAG_PARALLEL_DEC_MODE \u003d 1\n\nhttps://buganizer.corp.google.com/issues/176564122#comment27",
+      "parentUuid": "5c17a2d8_d7b58d58",
+      "range": {
+        "startLine": 1874,
+        "startChar": 0,
+        "endLine": 1881,
+        "endChar": 66
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6002410_b0ffa111",
         "filename": "include/media/vp9-ctrls.h",
         "patchSetId": 9
@@ -111,6 +153,30 @@
       "writtenOn": "2021-03-31T04:53:25Z",
       "side": 1,
       "message": "Why need to change this?  The patch doesn\u0027t use them.",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 33
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f7fff1_85ec073e",
+        "filename": "include/media/vp9-ctrls.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-03-31T18:53:30Z",
+      "side": 1,
+      "message": "it is due to the spec. \n\nhttps://buganizer.corp.google.com/issues/176564122#comment1\n\naccording to \"7.2 Uncompressed header semantics\", reset_frame_context can be 0,1,2,3 (bigger than V4L2_VP9_RESET_FRAME_CTX_ALL). Currently VDA doesn\u0027t map 0,1 to V4L2_VP9_RESET_FRAME_CTX_NONE either\nreset_frame_context specifies whether the frame context should be reset to default values:\n− 0 or 1 means do not reset any frame context\n− 2 resets just the context specified in the frame header\n− 3 resets all contexts.",
+      "parentUuid": "e6002410_b0ffa111",
       "range": {
         "startLine": 281,
         "startChar": 0,
