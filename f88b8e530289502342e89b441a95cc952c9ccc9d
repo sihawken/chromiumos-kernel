@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfacc3a1_16a9625b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T04:53:25Z",
+      "side": 1,
+      "message": "TEST-ONLY: media: v4l2-ctrl:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d989f5_b0c70a1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T04:53:25Z",
+      "side": 1,
+      "message": "Give some steps for the test.",
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5e5dd3_f607b31e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T04:53:25Z",
+      "side": 1,
+      "message": "Sign-off.",
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f229d705_6d107a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T04:53:25Z",
+      "side": 1,
+      "message": "It changes some v4l2 core.  The patch looks more like a TEST-ONLY unless this thread has been discussed in upstream mailing list.",
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c17a2d8_d7b58d58",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T04:53:25Z",
+      "side": 1,
+      "message": "Why separate them?",
+      "range": {
+        "startLine": 1874,
+        "startChar": 0,
+        "endLine": 1881,
+        "endChar": 66
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6002410_b0ffa111",
+        "filename": "include/media/vp9-ctrls.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-31T04:53:25Z",
+      "side": 1,
+      "message": "Why need to change this?  The patch doesn\u0027t use them.",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 33
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
