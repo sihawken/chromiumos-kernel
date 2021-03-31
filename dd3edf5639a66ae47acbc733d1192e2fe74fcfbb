@@ -16,6 +16,40 @@
       "message": "drivers/md/dm-verity-target.c:\n  Conflict:\n    eb891ae97202f (\"CHROMIUM: md: dm-verity fixes chromeos needs\")\n  against:\n    7b6944f18cec1 (\"dm verity: fix DM_VERITY_OPTS_MAX value\")\n  Keep local changes.\n\ndianders@ for net/qrtr/qrtr.c:\n  Context conflict:\n    ae23957bd1fb3 (\"net: qrtr: fix a kernel-infoleak in qrtr_recvmsg()\")\n  against:\n    ddf8d59089bd9 (\"UPSTREAM: net: qrtr: Move resume-tx transmission to recvmsg\")\n  Apply upstream change\n",
       "revId": "dd3edf5639a66ae47acbc733d1192e2fe74fcfbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888093a1_a334ceba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-31T13:53:44Z",
+      "side": 1,
+      "message": "Did my usual:\n* checkout ToT.\n* pick the patch from upstream directly instead of the stable pick.\n* compare what I ended up with what you have.\n\nWhen I did this I saw a whitespace difference that should be fixed. Hopefully this is easy? Presumably it will make picking future patches easier if we keep this correct.",
+      "revId": "dd3edf5639a66ae47acbc733d1192e2fe74fcfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e2421a_f7984673",
+        "filename": "net/qrtr/qrtr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-31T13:53:44Z",
+      "side": 1,
+      "message": "Please add a blank line after the \"memset()\". The blank line after the memset() is present in both the upstream patch and the stable pick.\n\nAfter that, LGTM.",
+      "revId": "dd3edf5639a66ae47acbc733d1192e2fe74fcfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
