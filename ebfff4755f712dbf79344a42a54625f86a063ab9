@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e004710_872dbe71",
+        "filename": "sound/soc/intel/boards/sof_cs42l42.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-03-31T15:51:17Z",
+      "side": 1,
+      "message": "I think cs42l42.c should add an input widget and a AIF_OUT widget connecting to capture stream.",
+      "revId": "ebfff4755f712dbf79344a42a54625f86a063ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
