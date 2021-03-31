@@ -16,6 +16,24 @@
       "message": "Hi Xin,\nCan you also help upstream this patch? (Other than the parts that are related to port switching.)",
       "revId": "f738af53917fe3860aedc6004baad8565672b1cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26a9457_c9bb8141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-03-31T10:33:46Z",
+      "side": 1,
+      "message": "Hi Pi-Hsun Shih, this patch based on port switching, and the port switching patch not be merged in Linux kernel yet.\nThanks,\nXin",
+      "parentUuid": "a06ef8db_7a05fdf0",
+      "revId": "f738af53917fe3860aedc6004baad8565672b1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
