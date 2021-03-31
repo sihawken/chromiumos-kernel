@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dabae74_2dd541d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121654
+      },
+      "writtenOn": "2021-03-31T00:21:30Z",
+      "side": 1,
+      "message": " Board: volteer\n     OS: 13884.0.2021_03_30_1030 (Test Build - jenkins) developer-build volteer\n Chrome: Google Chrome 91.0.4461.0 unknown\n     FW: Google_Voxel.13729.56.0\n     EC: voxel_v2.0.6938-bcb0249ef\n    CPU: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 cores)\n Kernel: Linux 5.4.108 x86_64\n    Mem: 16GB (physical), 8 channels\nStorage: 262GB\n  Media: Intel iHD driver for Intel(R) Gen Graphics - 20.4.5 ()\n  Libva: 1.10 (libva 2.10.0)\n   Mesa: Mesa 21.1.0-devel\n\nFlashed patched image onto Voxel EVT SKU1 and tested with three audio enabled LG monitors (https://www.lg.com/us/monitors/lg-27UL600-W-4k-uhd-led-monitor) and a TypeC MST hub (https://www.cablematters.com/pc-1220-126-usb-c-triple-4k-displayport-mst-hub-with-dual-displayport-and-hdmi-for-windows.aspx). All three monitors show up as an audio output device and can be switched between.",
+      "revId": "14f157575de5f22080b5498552fa1fd878c33831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
