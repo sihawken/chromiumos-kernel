@@ -29,6 +29,7 @@
 #include <linux/of.h>
 #include <linux/of_gpio.h>
 #include <linux/of_device.h>
+#include <linux/acpi.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -1951,6 +1952,14 @@ static const struct of_device_id cs42l42_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, cs42l42_of_match);
 
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id cs42l42_acpi_match[] = {
+	{"10134242", 0,},
+	{},
+};
+MODULE_DEVICE_TABLE(acpi, cs42l42_acpi_match);
+#endif
+
 
 static const struct i2c_device_id cs42l42_id[] = {
 	{"cs42l42", 0},
@@ -1964,6 +1973,7 @@ static struct i2c_driver cs42l42_i2c_driver = {
 		.name = "cs42l42",
 		.pm = &cs42l42_runtime_pm,
 		.of_match_table = cs42l42_of_match,
+		.acpi_match_table = ACPI_PTR(cs42l42_acpi_match),
 		},
 	.id_table = cs42l42_id,
 	.probe = cs42l42_i2c_probe,
