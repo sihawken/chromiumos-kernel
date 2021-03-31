@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2562a9b5_2e57cc2f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-03-31T11:24:31Z",
+      "side": 1,
+      "message": "Can this be implemented in drm_bridge_funcs so you don\u0027t have to maintain the connector?",
+      "range": {
+        "startLine": 1788,
+        "startChar": 1,
+        "endLine": 1788,
+        "endChar": 47
+      },
+      "revId": "91fb18c09a154fff23c2c59b262dadc9f0a24e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
