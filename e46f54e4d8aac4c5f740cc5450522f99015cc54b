@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8229a659_a04e8ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116209
+      },
+      "writtenOn": "2021-03-31T10:20:52Z",
+      "side": 1,
+      "message": "Hi folks, just be careful that this changes the SELinux labels, so you may need to update your vendor policy before merging this. See https://buganizer.corp.google.com/issues/130668487#comment19",
+      "revId": "e46f54e4d8aac4c5f740cc5450522f99015cc54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
