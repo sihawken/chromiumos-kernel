@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e72e52c_303c884d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-01T16:34:33Z",
+      "side": 1,
+      "message": "I think we can abandon this, since it\u0027s been submitted via the Linux patch bots: crrev/c/2777495",
+      "revId": "739b456c35423cef56fbcf7186b620a657ccecf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
