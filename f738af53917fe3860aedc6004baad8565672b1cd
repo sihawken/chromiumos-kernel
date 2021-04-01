@@ -34,6 +34,24 @@
       "parentUuid": "a06ef8db_7a05fdf0",
       "revId": "f738af53917fe3860aedc6004baad8565672b1cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14b0a9a_574b6fb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-01T05:25:54Z",
+      "side": 1,
+      "message": "Nevermind, I was thinking if the suspend/resume part should be upstreamed together with the main anx patch, and didn\u0027t realize that those part also depends on the port switching CL now.",
+      "parentUuid": "e26a9457_c9bb8141",
+      "revId": "f738af53917fe3860aedc6004baad8565672b1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
