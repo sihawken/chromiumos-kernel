@@ -22,6 +22,30 @@
       },
       "revId": "91fb18c09a154fff23c2c59b262dadc9f0a24e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54cf596_9466e312",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-04-01T02:01:19Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, the interface \"drm_connector_attach_content_protection_property()\" needs connector instance. \nAlso, I don\u0027t know which hook or interface can get HDCP protection change event. Maybe \"atomic_check(...)\" is not a good way, but I cannot found other properly interface.\nThanks,\nXin",
+      "parentUuid": "2562a9b5_2e57cc2f",
+      "range": {
+        "startLine": 1788,
+        "startChar": 1,
+        "endLine": 1788,
+        "endChar": 47
+      },
+      "revId": "91fb18c09a154fff23c2c59b262dadc9f0a24e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
