@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccea1d5_fc5f12a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-04-01T08:58:39Z",
+      "side": 1,
+      "message": "Please describe what the conflicts are. E.g., dropping the u64 *cookie parameter to reduce the number of backports.",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "5fab87b621ef1dfca8b70643075a52543a9a5a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
