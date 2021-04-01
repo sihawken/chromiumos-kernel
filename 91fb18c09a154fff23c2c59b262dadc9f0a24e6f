@@ -46,6 +46,30 @@
       },
       "revId": "91fb18c09a154fff23c2c59b262dadc9f0a24e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becabf49_0b30f28f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-01T03:52:18Z",
+      "side": 1,
+      "message": "maybe you can use drm_panel_bridge_connector() to get connector?",
+      "parentUuid": "b54cf596_9466e312",
+      "range": {
+        "startLine": 1788,
+        "startChar": 1,
+        "endLine": 1788,
+        "endChar": 47
+      },
+      "revId": "91fb18c09a154fff23c2c59b262dadc9f0a24e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
