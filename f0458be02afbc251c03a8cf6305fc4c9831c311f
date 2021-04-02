@@ -33,6 +33,23 @@
       "message": "Friendly ping.",
       "revId": "f0458be02afbc251c03a8cf6305fc4c9831c311f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861533c4_ff043206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-02T23:31:45Z",
+      "side": 1,
+      "message": "I think we\u0027ve waited a sufficient amount of time for reviews (\u003e 2 weeks). Given this is already upstream. I\u0027m submitting it.",
+      "revId": "f0458be02afbc251c03a8cf6305fc4c9831c311f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
