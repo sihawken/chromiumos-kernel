@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776e1286_a67eedbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-04-02T22:04:46Z",
+      "side": 1,
+      "message": "fritz@ miguel@ alex@ PTAL\n\nThank you Tzung-Bi for comments. \n\nI assumed that I can take over this change as I am the original author.\n(Compared to Alex\u0027s changes, where he was uploading and landing different kernel changes from other original authors.)\n\n",
+      "revId": "ca63c57ef559f233ffac623bc5209ac9427ccd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
