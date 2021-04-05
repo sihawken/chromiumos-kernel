@@ -16,6 +16,23 @@
       "message": "Thanks! `net/qrtr/qrtr.c` looks good to me now.",
       "revId": "ccd193ee9d1420a881f7cbfba4e65cdf1a15bcbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38beaa7_08a17bf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-05T21:44:08Z",
+      "side": 1,
+      "message": "cq+2 ... rinse ... repeat",
+      "revId": "ccd193ee9d1420a881f7cbfba4e65cdf1a15bcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
