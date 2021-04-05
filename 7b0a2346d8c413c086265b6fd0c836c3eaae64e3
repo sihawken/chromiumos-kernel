@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d270bb_8bf62a03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-04-05T22:35:03Z",
+      "side": 1,
+      "message": "I\u0027m still not sure how this will make trogdor\u0027s croc-ec-typec actually enumerate, please see comments.",
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49cd322_a9c3300e",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-04-05T22:35:03Z",
+      "side": 1,
+      "message": "Is this ok as an \u003dm?",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 14
+      },
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8be280_85f5fc1d",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-04-05T22:35:03Z",
+      "side": 1,
+      "message": "So why isn\u0027t the common file defining this instead of each platform board? I would expect both \u003dy to be in the common file just like the description says.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e66f9a_375e10a0",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-04-05T22:35:03Z",
+      "side": 1,
+      "message": "Ok, so the reason you want CONFIG_USB_ROLE_SWITCH despite trogdor not supporting it is https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dbdc4094591c3809e53eb7792344248bb447768c3\n\nBut then how come we haven\u0027t seen that compile error on trogdor?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
