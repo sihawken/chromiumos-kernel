@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d12ba6be_28d34441",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-05T22:40:34Z",
+      "side": 1,
+      "message": "Yeah I think this is fine. I think it\u0027s actually preferred to have it as \"m\" (that\u0027s the way it is on x86), and the driver gets loaded during udev trigger. I don\u0027t know why mediatek folks have it as \"y\"",
+      "parentUuid": "a49cd322_a9c3300e",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 14
+      },
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b8be280_85f5fc1d",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 2
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15e05442_735d37df",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-05T22:40:34Z",
+      "side": 1,
+      "message": "I think the script looked at the QCOM file having it as \"m\" instead of \"y\" and hence left that as is (that\u0027s my guess).",
+      "parentUuid": "7b8be280_85f5fc1d",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97e66f9a_375e10a0",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2021-04-05T22:35:03Z",
       "side": 1,
       "message": "Ok, so the reason you want CONFIG_USB_ROLE_SWITCH despite trogdor not supporting it is https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dbdc4094591c3809e53eb7792344248bb447768c3\n\nBut then how come we haven\u0027t seen that compile error on trogdor?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec6115e_515032a9",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-05T22:40:34Z",
+      "side": 1,
+      "message": "It\u0027s a bit of circular dependency. Since that CL was introduced, the module didn\u0027t compile for trogdor, since the USB_ROLE_SWITCH config was missing.\n\nW.R.T before that CL was introduced, I\u0027m not too sure. I didn\u0027t notice the error onchromeos 5.4 x86 either, but apparently they are running some newer configuration on the upstream bots, which lead to that error being detected upstream (hence the chrome maintainer submitted the fix).",
+      "parentUuid": "97e66f9a_375e10a0",
       "range": {
         "startLine": 119,
         "startChar": 0,
