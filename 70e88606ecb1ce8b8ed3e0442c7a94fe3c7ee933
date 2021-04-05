@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665dc895_5b9f4e36",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-05T17:58:22Z",
+      "side": 1,
+      "message": "At what point does cam_private_ioctl()-\u003ecam_mem_mgr_release()-\u003ecam_mem_util_unmap() take the q_lock?",
+      "revId": "70e88606ecb1ce8b8ed3e0442c7a94fe3c7ee933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802739f2_acc2f0c3",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-05T17:58:22Z",
+      "side": 1,
+      "message": "What if we have `!active \u0026\u0026 vaddr !\u003d 0` or `active \u0026\u0026 vaddr \u003d\u003d 0`.",
+      "range": {
+        "startLine": 684,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 31
+      },
+      "revId": "70e88606ecb1ce8b8ed3e0442c7a94fe3c7ee933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082928fd_db61c2cf",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-05T17:58:22Z",
+      "side": 1,
+      "message": "A nit: these if and else branches can be avoided since  cam_mem_mgr_release() checks `tbl.bufq[idx].active` as well",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 68
+      },
+      "revId": "70e88606ecb1ce8b8ed3e0442c7a94fe3c7ee933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
