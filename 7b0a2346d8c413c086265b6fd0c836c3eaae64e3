@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d470907e_e93c9a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-04-05T22:51:42Z",
+      "side": 1,
+      "message": "Alright, to reiterate my understanding:\n\n* Currently trogdor doesn\u0027t get CONFIG_TYPEC compiled, despite CONFIG_TYPEC\u003dm, because there\u0027s missing dependencies. The change that adds CONFIG_USB_ROLE_SWITCH\u003dy in common.config should satisfy that dependency. It would have been nice if a config normalization would have caught the problem with \"CONFIG_TYPEC\u003dm\".\n\n* We\u0027ll work at changing CONFIG_TYPEC to \u003dm everywhere (via the common file), that way the *.flavour.config files won\u0027t have references to it anymore.",
+      "revId": "7b0a2346d8c413c086265b6fd0c836c3eaae64e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a49cd322_a9c3300e",
