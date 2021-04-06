@@ -2130,10 +2130,12 @@ static void kvm_setup_pvclock_page(struct kvm_vcpu *v)
 	smp_wmb();
 
 	/* retain PVCLOCK_GUEST_STOPPED if set in guest copy */
-	vcpu->hv_clock.flags |= (guest_hv_clock.flags & PVCLOCK_GUEST_STOPPED);
+	vcpu->hv_clock.flags |= (guest_hv_clock.flags &
+	(PVCLOCK_GUEST_STOPPED | PVCLOCK_INJECT_SUSPEND_TIME));
 
 	if (vcpu->pvclock_set_guest_stopped_request) {
 		vcpu->hv_clock.flags |= PVCLOCK_GUEST_STOPPED;
+		vcpu->hv_clock.flags |= PVCLOCK_INJECT_SUSPEND_TIME;
 		vcpu->pvclock_set_guest_stopped_request = false;
 	}
 
