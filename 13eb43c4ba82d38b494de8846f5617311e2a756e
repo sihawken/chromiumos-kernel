@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "945f22d9_bbe851d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-04-06T11:11:43Z",
+      "side": 1,
+      "message": "Ack. Yes, I have done the normalization.",
+      "parentUuid": "3c9bbce1_95d54b00",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3f7882c_0b739428",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2021-03-23T07:16:41Z",
       "side": 1,
       "message": "What are the targeted kernel versions?",
+      "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4480cc_b6cf81dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-04-06T11:11:43Z",
+      "side": 1,
+      "message": "I am asking Chethan about the supported controllers and kernel versions.",
+      "parentUuid": "529773b6_ff3991b6",
       "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
