@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63150b9b_97dc12fa",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-04-06T08:50:16Z",
+      "side": 1,
+      "message": "I see more than those 2 locking that mutex, i.e. cam_mem_mgr_map() and cam_mem_mgr_close(). I\u0027m not familiar enough with the call flow within this complex custom code to be able to tell if removing this lock would keep things safe, especially given that it\u0027s used with equally custom and complex userspace. 😞",
+      "parentUuid": "444e0fa4_0c8050d4",
+      "revId": "70e88606ecb1ce8b8ed3e0442c7a94fe3c7ee933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "802739f2_acc2f0c3",
