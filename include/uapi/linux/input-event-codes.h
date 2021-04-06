@@ -816,12 +816,13 @@
  * Misc events
  */
 
-#define MSC_SERIAL		0x00
+#define MSC_SERIAL		0x00 /* First 32-bits of serial number */
 #define MSC_PULSELED		0x01
 #define MSC_GESTURE		0x02
 #define MSC_RAW			0x03
 #define MSC_SCAN		0x04
 #define MSC_TIMESTAMP		0x05
+#define MSC_SERIAL2		0x06 /* Second 32-bits of serial number */
 #define MSC_MAX			0x07
 #define MSC_CNT			(MSC_MAX+1)
 
