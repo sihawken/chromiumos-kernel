@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fee670_6d533337",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-06T03:29:49Z",
+      "side": 1,
+      "message": "The \"data\" will be pointing to one of ctx-\u003etypec_ports[0] or ctx-\u003etypec_ports[1].",
+      "parentUuid": "51b1dcdf_32231b8a",
+      "revId": "d591b238a27b4258b8d3dcc72e62bd792a0d9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6894b655_02908732",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "800068ac_80c14732",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-06T03:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6894b655_02908732",
+      "range": {
+        "startLine": 1470,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 3
+      },
+      "revId": "d591b238a27b4258b8d3dcc72e62bd792a0d9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb22762_c52cdf50",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-06T03:21:18Z",
       "side": 1,
       "message": "Use /* */.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 1,
+        "endLine": 1476,
+        "endChar": 3
+      },
+      "revId": "d591b238a27b4258b8d3dcc72e62bd792a0d9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486859db_6e4b58f0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-06T03:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afb22762_c52cdf50",
       "range": {
         "startLine": 1476,
         "startChar": 1,
