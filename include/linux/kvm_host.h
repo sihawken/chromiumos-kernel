@@ -483,6 +483,7 @@ struct kvm {
 	struct srcu_struct srcu;
 	struct srcu_struct irq_srcu;
 	pid_t userspace_pid;
+  u64 suspend_time_ns;
 };
 
 #define kvm_err(fmt, ...) \

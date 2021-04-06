@@ -2134,8 +2134,10 @@ static void kvm_setup_pvclock_page(struct kvm_vcpu *v)
 	(PVCLOCK_GUEST_STOPPED | PVCLOCK_INJECT_SUSPEND_TIME));
 
 	if (vcpu->pvclock_set_guest_stopped_request) {
+		/* Notify about the suspension and update suspend_time */
 		vcpu->hv_clock.flags |= PVCLOCK_GUEST_STOPPED;
 		vcpu->hv_clock.flags |= PVCLOCK_INJECT_SUSPEND_TIME;
+		vcpu->hv_clock.suspend_time = v->kvm->suspend_time_ns;
 		vcpu->pvclock_set_guest_stopped_request = false;
 	}
 
@@ -9875,6 +9877,8 @@ void kvm_arch_timekeeping_resume(void)
 	u64 suspend_time_ns;
 	s64 adj;
 
+	dump_stack();
+
 	pr_notice("hikalium: %s\n", __func__);
 	suspend_time_ns = ktime_get_boot_fast_ns() - bootime_ns_on_suspend;
 	pr_notice("hikalium: %s suspended %lld ns\n", __func__,
@@ -9893,6 +9897,8 @@ void kvm_arch_timekeeping_resume(void)
  	 */
 	mutex_lock(&kvm_lock);
 	list_for_each_entry(kvm, &vm_list, vm_list) {
+		kvm->suspend_time_ns += suspend_time_ns;
+		pr_notice("hikalium: %s kvm@%p suspend_time_ns = %lu\n", __func__, kvm, kvm->suspend_time_ns);
 		kvm_for_each_vcpu(i, vcpu, kvm) {
 			pr_notice("hikalium: %s vcpu[%d]: %p\n", __func__, i,
 			vcpu);

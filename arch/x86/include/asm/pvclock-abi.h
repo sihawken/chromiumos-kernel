@@ -32,7 +32,8 @@ struct pvclock_vcpu_time_info {
 	s8    tsc_shift;
 	u8    flags;
 	u8    pad[2];
-} __attribute__((__packed__)); /* 32 bytes */
+  u64   suspend_time;
+} __attribute__((__packed__)); /* 32 + 8 bytes */
 
 struct pvclock_wall_clock {
 	u32   version;
