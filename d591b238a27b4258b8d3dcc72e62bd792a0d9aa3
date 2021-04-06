@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b1dcdf_32231b8a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-04-06T03:21:18Z",
+      "side": 1,
+      "message": "I may misunderstand.  But why old_has_dp and new_has_dp will be different?\n\n(for me, line 1465 looks not change `has_dp`s)",
+      "revId": "d591b238a27b4258b8d3dcc72e62bd792a0d9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6894b655_02908732",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-04-06T03:21:18Z",
+      "side": 1,
+      "message": "Use /* */.",
+      "range": {
+        "startLine": 1470,
+        "startChar": 1,
+        "endLine": 1470,
+        "endChar": 3
+      },
+      "revId": "d591b238a27b4258b8d3dcc72e62bd792a0d9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb22762_c52cdf50",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-04-06T03:21:18Z",
+      "side": 1,
+      "message": "Use /* */.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 1,
+        "endLine": 1476,
+        "endChar": 3
+      },
+      "revId": "d591b238a27b4258b8d3dcc72e62bd792a0d9aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
