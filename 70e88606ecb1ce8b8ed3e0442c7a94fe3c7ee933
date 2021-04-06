@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "444e0fa4_0c8050d4",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-04-06T01:18:41Z",
+      "side": 1,
+      "message": "Cool. Another side note/question:\n\nwhat does .q_lock protect now? I see it being taken in `cam_mem_mgr_request_mem()` and `cam_mem_mgr_alloc_and_map()` but  it doesn\u0027t appear to be protecting us from anything.",
+      "parentUuid": "fe222ca0_d84c52d9",
+      "revId": "70e88606ecb1ce8b8ed3e0442c7a94fe3c7ee933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "802739f2_acc2f0c3",
