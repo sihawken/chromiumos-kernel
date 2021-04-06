@@ -24,6 +24,8 @@ struct dp_power_private {
 	struct dp_power dp_power;
 };
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static void dp_power_regulator_disable(struct dp_power_private *power)
 {
 	struct regulator_bulk_data *s = power->supplies;
@@ -208,6 +210,8 @@ static int dp_power_clk_set_rate(struct dp_power_private *power,
 
 int dp_power_clk_status(struct dp_power *dp_power, enum dp_pm_type pm_type)
 {
+xlog(__func__, 1,0, dp_power->core_clks_on, dp_power->link_clks_on, dp_power->stream_clks_on);
+
 	if (pm_type == DP_CORE_PM)
 		return dp_power->core_clks_on;
 
@@ -347,6 +351,7 @@ int dp_power_init(struct dp_power *dp_power, bool flip)
 		DRM_ERROR("invalid power data\n");
 		return -EINVAL;
 	}
+xlog(__func__, 1,0,0,0,0);
 
 	power = container_of(dp_power, struct dp_power_private, dp_power);
 
@@ -362,6 +367,7 @@ int dp_power_init(struct dp_power *dp_power, bool flip)
 		DRM_ERROR("failed to enable DP core clocks, %d\n", rc);
 		goto err_clk;
 	}
+xlog(__func__, 2,0,0,0,0);
 
 	return 0;
 
@@ -378,9 +384,11 @@ int dp_power_deinit(struct dp_power *dp_power)
 
 	power = container_of(dp_power, struct dp_power_private, dp_power);
 
+xlog(__func__, 1,0,0,0,0);
 	dp_power_clk_enable(dp_power, DP_CORE_PM, false);
 	dp_power_regulator_disable(power);
 	pm_runtime_put_sync(&power->pdev->dev);
+xlog(__func__, 2,0,0,0,0);
 	return 0;
 }
 

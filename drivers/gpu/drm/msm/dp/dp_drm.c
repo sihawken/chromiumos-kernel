@@ -17,6 +17,8 @@ struct dp_connector {
 };
 #define to_dp_connector(x) container_of(x, struct dp_connector, base)
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 /**
  * dp_connector_detect - callback to determine if connector is connected
  * @conn: Pointer to drm connector structure
@@ -33,6 +35,7 @@ static enum drm_connector_status dp_connector_detect(struct drm_connector *conn,
 	DRM_DEBUG_DP("is_connected = %s\n",
 		(dp->is_connected) ? "true" : "false");
 
+xlog(__func__, 1,0,0,0, dp->is_connected);
 	return (dp->is_connected) ? connector_status_connected :
 					connector_status_disconnected;
 }

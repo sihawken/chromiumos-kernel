@@ -229,6 +229,8 @@ void phy_pm_runtime_forbid(struct phy *phy)
 }
 EXPORT_SYMBOL_GPL(phy_pm_runtime_forbid);
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 int phy_init(struct phy *phy)
 {
 	int ret;
@@ -242,6 +244,7 @@ int phy_init(struct phy *phy)
 	ret = 0; /* Override possible ret == -ENOTSUPP */
 
 	mutex_lock(&phy->mutex);
+xlog(__func__, 1,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (phy->init_count == 0 && phy->ops->init) {
 		ret = phy->ops->init(phy);
 		if (ret < 0) {
@@ -250,6 +253,7 @@ int phy_init(struct phy *phy)
 		}
 	}
 	++phy->init_count;
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 
 out:
 	mutex_unlock(&phy->mutex);
@@ -271,6 +275,7 @@ int phy_exit(struct phy *phy)
 	ret = 0; /* Override possible ret == -ENOTSUPP */
 
 	mutex_lock(&phy->mutex);
+xlog(__func__, 1,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (phy->init_count == 1 && phy->ops->exit) {
 		ret = phy->ops->exit(phy);
 		if (ret < 0) {
@@ -280,6 +285,7 @@ int phy_exit(struct phy *phy)
 	}
 	--phy->init_count;
 
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 out:
 	mutex_unlock(&phy->mutex);
 	phy_pm_runtime_put(phy);
@@ -307,6 +313,7 @@ int phy_power_on(struct phy *phy)
 	ret = 0; /* Override possible ret == -ENOTSUPP */
 
 	mutex_lock(&phy->mutex);
+xlog(__func__, 1,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (phy->power_count == 0 && phy->ops->power_on) {
 		ret = phy->ops->power_on(phy);
 		if (ret < 0) {
@@ -315,6 +322,7 @@ int phy_power_on(struct phy *phy)
 		}
 	}
 	++phy->power_count;
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	mutex_unlock(&phy->mutex);
 	return 0;
 
@@ -337,6 +345,7 @@ int phy_power_off(struct phy *phy)
 		return 0;
 
 	mutex_lock(&phy->mutex);
+xlog(__func__, 1,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	if (phy->power_count == 1 && phy->ops->power_off) {
 		ret =  phy->ops->power_off(phy);
 		if (ret < 0) {
@@ -346,6 +355,7 @@ int phy_power_off(struct phy *phy)
 		}
 	}
 	--phy->power_count;
+xlog(__func__, 2,0,(u32)(uintptr_t)phy,phy->init_count,phy->power_count);
 	mutex_unlock(&phy->mutex);
 	phy_pm_runtime_put(phy);
 

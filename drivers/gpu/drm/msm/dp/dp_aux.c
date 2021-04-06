@@ -34,6 +34,8 @@ struct dp_aux_private {
 
 #define MAX_AUX_RETRIES			5
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static const char *dp_aux_get_error(u32 aux_error)
 {
 	switch (aux_error) {
@@ -134,6 +136,7 @@ static int dp_aux_cmd_fifo_tx(struct dp_aux_private *aux,
 	timeout = wait_for_completion_timeout(&aux->comp, aux_timeout_ms);
 	if (!timeout) {
 		DRM_ERROR("aux %s timeout\n", (aux->read ? "read" : "write"));
+xlog(__func__, 1,0,0,0,0xffffff01);
 		return -ETIMEDOUT;
 	}
 
@@ -142,6 +145,7 @@ static int dp_aux_cmd_fifo_tx(struct dp_aux_private *aux,
 	} else {
 		DRM_ERROR_RATELIMITED("aux err: %s\n",
 			dp_aux_get_error(aux->aux_error_num));
+xlog(__func__, 1,0,0, aux->aux_error_num, 0xffffff03);
 
 		ret = -EINVAL;
 	}
@@ -453,8 +457,10 @@ void dp_aux_init(struct drm_dp_aux *dp_aux)
 
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
+xlog(__func__, 1,0,0,0,0);
 	dp_catalog_aux_enable(aux->catalog, true);
 	aux->retry_cnt = 0;
+xlog(__func__, 2,0,0,0,0);
 }
 
 void dp_aux_deinit(struct drm_dp_aux *dp_aux)

@@ -62,6 +62,8 @@ struct dp_catalog_private {
 	u8 aux_lut_cfg_index[PHY_AUX_CFG_MAX];
 };
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static inline u32 dp_read_aux(struct dp_catalog_private *catalog, u32 offset)
 {
 	offset += MSM_DP_CONTROLLER_AUX_OFFSET;
@@ -363,6 +365,8 @@ void dp_catalog_ctrl_mainlink_ctrl(struct dp_catalog *dp_catalog,
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 
+xlog(__func__, 1,0,0,0,enable);
+
 	if (enable) {
 		/*
 		 * To make sure link reg writes happens before other operation,
@@ -388,6 +392,7 @@ void dp_catalog_ctrl_mainlink_ctrl(struct dp_catalog *dp_catalog,
 		mainlink_ctrl &= ~DP_MAINLINK_CTRL_ENABLE;
 		dp_write_link(catalog, REG_DP_MAINLINK_CTRL, mainlink_ctrl);
 	}
+xlog(__func__, 2,0,0,0,enable);
 }
 
 void dp_catalog_ctrl_config_misc(struct dp_catalog *dp_catalog,
@@ -513,6 +518,7 @@ void dp_catalog_ctrl_reset(struct dp_catalog *dp_catalog)
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 
+xlog(__func__, 1,0,0,0,0);
 	sw_reset = dp_read_ahb(catalog, REG_DP_SW_RESET);
 
 	sw_reset |= DP_SW_RESET;
@@ -571,6 +577,7 @@ void dp_catalog_hpd_config_intr(struct dp_catalog *dp_catalog,
 
 	config = (en ? config | intr_mask : config & ~intr_mask);
 
+xlog(__func__, 1,0,intr_mask,en,config);
 	dp_write_aux(catalog, REG_DP_DP_HPD_INT_MASK,
 				config & DP_DP_HPD_INT_MASK);
 }
@@ -594,13 +601,17 @@ void dp_catalog_ctrl_hpd_config(struct dp_catalog *dp_catalog)
 	dp_write_aux(catalog, REG_DP_DP_HPD_CTRL, DP_DP_HPD_CTRL_HPD_EN);
 }
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
 u32 dp_catalog_link_is_connected(struct dp_catalog *dp_catalog)
 {
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 	u32 status;
+	u32 mask;
 
 	status = dp_read_aux(catalog, REG_DP_DP_HPD_INT_STATUS);
+	mask = dp_read_aux(catalog, REG_DP_DP_HPD_INT_MASK);
+xlog(__func__, 1,0,0,mask,status);
 	status >>= DP_DP_HPD_STATE_STATUS_BITS_SHIFT;
 	status &= DP_DP_HPD_STATE_STATUS_BITS_MASK;
 
@@ -675,6 +686,7 @@ void dp_catalog_ctrl_send_phy_pattern(struct dp_catalog *dp_catalog,
 
 	/* Make sure to clear the current pattern before starting a new one */
 	dp_write_link(catalog, REG_DP_STATE_CTRL, 0x0);
+xlog(__func__, 1,0,0, 0, pattern );
 
 	switch (pattern) {
 	case DP_PHY_TEST_PATTERN_D10_2:
@@ -739,6 +751,7 @@ void dp_catalog_ctrl_send_phy_pattern(struct dp_catalog *dp_catalog,
 		DRM_DEBUG_DP("No valid test pattern requested:0x%x\n", pattern);
 		break;
 	}
+xlog(__func__, 2,0,0, 0,0 );
 }
 
 u32 dp_catalog_ctrl_read_phy_pattern(struct dp_catalog *dp_catalog)

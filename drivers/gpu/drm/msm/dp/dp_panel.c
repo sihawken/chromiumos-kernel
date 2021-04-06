@@ -19,6 +19,8 @@ struct dp_panel_private {
 	bool aux_cfg_update_done;
 };
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 {
 	int rc = 0;
@@ -65,6 +67,11 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 
 		goto end;
 	}
+
+	print_hex_dump(KERN_DEBUG, "[drm-dp] SINK DPCD: ",
+		DUMP_PREFIX_NONE, 8, 1, dp_panel->dpcd, rlen, false);
+
+xlog(__func__, dpcd[0],dpcd[1],dpcd[2], dpcd[3],dpcd[4] );
 
 	link_info->revision = dpcd[DP_DPCD_REV];
 	major = (link_info->revision >> 4) & 0x0f;
@@ -163,6 +170,7 @@ int dp_panel_read_sink_caps(struct dp_panel *dp_panel,
 		DRM_ERROR("invalid input\n");
 		return -EINVAL;
 	}
+xlog(__func__, 1,0,0,0,0);
 
 	panel = container_of(dp_panel, struct dp_panel_private, dp_panel);
 
@@ -187,6 +195,7 @@ int dp_panel_read_sink_caps(struct dp_panel *dp_panel,
 		if (rlen == 1) {
 			count = DP_GET_SINK_COUNT(count);
 			if (!count) {
+xlog(__func__, 0,0,0,0,0xcccccccc);
 				DRM_ERROR("no downstream ports connected\n");
 				panel->link->sink_count = 0;
 				rc = -ENOTCONN;
@@ -207,6 +216,7 @@ int dp_panel_read_sink_caps(struct dp_panel *dp_panel,
 			rc = -ETIMEDOUT;
 			goto end;
 		}
+xlog(__func__, 0,0,0,0,0xeeeeeeee);
 
 		/* fail safe edid */
 		mutex_lock(&connector->dev->mode_config.mutex);
@@ -228,6 +238,7 @@ int dp_panel_read_sink_caps(struct dp_panel *dp_panel,
 		panel->aux_cfg_update_done = false;
 	}
 end:
+xlog(__func__, 2,0,0,rc,0xffff);
 	return rc;
 }
 

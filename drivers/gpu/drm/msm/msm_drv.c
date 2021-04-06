@@ -82,6 +82,8 @@ static bool modeset = true;
 MODULE_PARM_DESC(modeset, "Use kernel modesetting [KMS] (1=on (default), 0=disable)");
 module_param(modeset, bool, 0600);
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 /*
  * Util/helpers:
  */
@@ -1375,6 +1377,11 @@ static int __init msm_drm_register(void)
 {
 	if (!modeset)
 		return -EINVAL;
+{
+	void xlog_init(void);
+
+	xlog_init();
+}
 
 	DBG("init");
 	msm_mdp_register();

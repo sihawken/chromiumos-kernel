@@ -2587,6 +2587,8 @@ static const struct qmp_phy_cfg sm8250_usb3_uniphy_cfg = {
 	.pwrdn_delay_max	= POWER_DOWN_DELAY_US_MAX,
 };
 
+void xlog(const char *name, u32 data0, u32 data1, u32 data2, u32 data3, u32 data4);
+
 static void qcom_qmp_phy_configure_lane(void __iomem *base,
 					const unsigned int *regs,
 					const struct qmp_phy_init_tbl tbl[],
@@ -2627,6 +2629,10 @@ static int qcom_qmp_phy_serdes_init(struct qmp_phy *qphy)
 	const struct qmp_phy_init_tbl *serdes_tbl = cfg->serdes_tbl;
 	int serdes_tbl_num = cfg->serdes_tbl_num;
 	int ret;
+
+//if (qphy->index == 1)
+//xlog(__func__, 1,0,0, dp_opts->link_rate, qphy->index);
+
 
 	qcom_qmp_phy_configure(serdes, cfg->regs, serdes_tbl, serdes_tbl_num);
 
@@ -2678,12 +2684,15 @@ static int qcom_qmp_phy_serdes_init(struct qmp_phy *qphy)
 			return ret;
 		}
 	}
+//if (qphy->index == 1)
+//xlog(__func__, 2,0,0,0,0);
 
 	return 0;
 }
 
 static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 {
+//xlog(__func__, 1,0,0,0,qphy->index);
 	writel(DP_PHY_PD_CTL_PWRDN | DP_PHY_PD_CTL_AUX_PWRDN |
 	       DP_PHY_PD_CTL_PLL_PWRDN | DP_PHY_PD_CTL_DP_CLAMP_EN,
 	       qphy->pcs + QSERDES_V3_DP_PHY_PD_CTL);
@@ -2723,6 +2732,7 @@ static void qcom_qmp_phy_dp_aux_init(struct qmp_phy *qphy)
 	       PHY_AUX_SYNC_ERR_MASK | PHY_AUX_ALIGN_ERR_MASK |
 	       PHY_AUX_REQ_ERR_MASK,
 	       qphy->pcs + QSERDES_V3_DP_PHY_AUX_INTERRUPT_MASK);
+//xlog(__func__, 2,0,0,0,0);
 }
 
 static const u8 qmp_dp_v3_pre_emphasis_hbr3_hbr2[4][4] = {
@@ -2761,6 +2771,7 @@ static void qcom_qmp_phy_configure_dp_tx(struct qmp_phy *qphy)
 	u8 voltage_swing_cfg, pre_emphasis_cfg;
 	int i;
 
+//xlog(__func__, 1,0,0,0,qphy->index);
 	for (i = 0; i < dp_opts->lanes; i++) {
 		v_level = max(v_level, dp_opts->voltage[i]);
 		p_level = max(p_level, dp_opts->pre[i]);
@@ -2799,6 +2810,7 @@ static void qcom_qmp_phy_configure_dp_tx(struct qmp_phy *qphy)
 	writel(bias_en, qphy->tx + QSERDES_V3_TX_TRANSCEIVER_BIAS_EN);
 	writel(drvr_en, qphy->tx2 + QSERDES_V3_TX_HIGHZ_DRVR_EN);
 	writel(bias_en, qphy->tx2 + QSERDES_V3_TX_TRANSCEIVER_BIAS_EN);
+//xlog(__func__, 2,0,0,0,qphy->index);
 }
 
 static int qcom_qmp_dp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
@@ -2806,12 +2818,14 @@ static int qcom_qmp_dp_phy_configure(struct phy *phy, union phy_configure_opts *
 	const struct phy_configure_opts_dp *dp_opts = &opts->dp;
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 
+//xlog(__func__, 1,0,0,0,qphy->index);
 	memcpy(&qphy->dp_opts, dp_opts, sizeof(*dp_opts));
 	if (qphy->dp_opts.set_voltages) {
 		qcom_qmp_phy_configure_dp_tx(qphy);
 		qphy->dp_opts.set_voltages = 0;
 	}
 
+//xlog(__func__, 2,0,0,0,qphy->index);
 	return 0;
 }
 
@@ -2821,6 +2835,8 @@ static int qcom_qmp_phy_configure_dp_phy(struct qmp_phy *qphy)
 	const struct phy_configure_opts_dp *dp_opts = &qphy->dp_opts;
 	u32 val, phy_vco_div, status;
 	unsigned long pixel_freq;
+
+//xlog(__func__, 1,0,0,dp_opts->lanes, dp_opts->link_rate);
 
 	val = DP_PHY_PD_CTL_PWRDN | DP_PHY_PD_CTL_AUX_PWRDN |
 	      DP_PHY_PD_CTL_PLL_PWRDN | DP_PHY_PD_CTL_DP_CLAMP_EN;
@@ -2900,6 +2916,7 @@ static int qcom_qmp_phy_configure_dp_phy(struct qmp_phy *qphy)
 	udelay(2000);
 	writel(0x19, qphy->pcs + QSERDES_V3_DP_PHY_CFG);
 
+//xlog(__func__, 2,0,0,0,0);
 	return readl_poll_timeout(qphy->pcs + QSERDES_V3_DP_PHY_STATUS,
 			status,
 			((status & BIT(1)) > 0),
@@ -2917,11 +2934,13 @@ static int qcom_qmp_dp_phy_calibrate(struct phy *phy)
 	const u8 cfg1_settings[] = { 0x13, 0x23, 0x1d };
 	u8 val;
 
+//xlog(__func__, 1,0,0,0,qphy->index);
 	qphy->dp_aux_cfg++;
 	qphy->dp_aux_cfg %= ARRAY_SIZE(cfg1_settings);
 	val = cfg1_settings[qphy->dp_aux_cfg];
 
 	writel(val, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG1);
+//xlog(__func__, 2,0,0,0,qphy->index);
 
 	return 0;
 }
@@ -2935,9 +2954,11 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 	void __iomem *dp_com = qmp->dp_com;
 	int ret, i;
 
+//xlog(__func__, 0,0,0, qmp->init_count,qphy->index);
 	mutex_lock(&qmp->phy_mutex);
 	if (qmp->init_count++) {
 		mutex_unlock(&qmp->phy_mutex);
+//xlog(__func__, 3,0,0, qmp->init_count,qphy->index);
 		return 0;
 	}
 
@@ -2971,6 +2992,8 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 		dev_err(qmp->dev, "failed to enable clks, err=%d\n", ret);
 		goto err_rst;
 	}
+
+//xlog(__func__, 1,0,cfg->has_phy_dp_com_ctrl, cfg->has_phy_com_ctrl, qphy->index);
 
 	if (cfg->has_phy_dp_com_ctrl) {
 		qphy_setbits(dp_com, QPHY_V3_DP_COM_POWER_DOWN_CTRL,
@@ -3009,6 +3032,7 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 	}
 
 	mutex_unlock(&qmp->phy_mutex);
+//xlog(__func__, 2,0,0, qmp->init_count,qphy->index);
 
 	return 0;
 
@@ -3030,9 +3054,11 @@ static int qcom_qmp_phy_com_exit(struct qmp_phy *qphy)
 	void __iomem *serdes = qphy->serdes;
 	int i = cfg->num_resets;
 
+//xlog(__func__, 0,0,0, qmp->init_count,qphy->index);
 	mutex_lock(&qmp->phy_mutex);
 	if (--qmp->init_count) {
 		mutex_unlock(&qmp->phy_mutex);
+//xlog(__func__, 3,0,0, qmp->init_count,qphy->index);
 		return 0;
 	}
 
@@ -3054,6 +3080,7 @@ static int qcom_qmp_phy_com_exit(struct qmp_phy *qphy)
 	regulator_bulk_disable(cfg->num_vregs, qmp->vregs);
 
 	mutex_unlock(&qmp->phy_mutex);
+//xlog(__func__, 2,0,0, qmp->init_count,qphy->index);
 
 	return 0;
 }
@@ -3065,6 +3092,7 @@ static int qcom_qmp_phy_init(struct phy *phy)
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
 	int ret;
 	dev_vdbg(qmp->dev, "Initializing QMP phy\n");
+//xlog(__func__, 1,0,0,0,qphy->index);
 
 	if (cfg->no_pcs_sw_reset) {
 		/*
@@ -3099,6 +3127,7 @@ static int qcom_qmp_phy_init(struct phy *phy)
 
 	if (cfg->type == PHY_TYPE_DP)
 		qcom_qmp_phy_dp_aux_init(qphy);
+//xlog(__func__, 2,0,0,0,0);
 
 	return 0;
 }
@@ -3115,6 +3144,7 @@ static int qcom_qmp_phy_power_on(struct phy *phy)
 	void __iomem *status;
 	unsigned int mask, val, ready;
 	int ret;
+//xlog(__func__, 1,0,0,0,qphy->index);
 
 	qcom_qmp_phy_serdes_init(qphy);
 
@@ -3199,6 +3229,7 @@ static int qcom_qmp_phy_power_on(struct phy *phy)
 			goto err_pcs_ready;
 		}
 	}
+//xlog(__func__, 2,0,0,0,qphy->index);
 	return 0;
 
 err_pcs_ready:
@@ -3214,6 +3245,8 @@ static int qcom_qmp_phy_power_off(struct phy *phy)
 {
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
+
+//xlog(__func__, 1,0,0,0,qphy->index);
 
 	clk_disable_unprepare(qphy->pipe_clk);
 
@@ -3237,6 +3270,7 @@ static int qcom_qmp_phy_power_off(struct phy *phy)
 					cfg->pwrdn_ctrl);
 		}
 	}
+//xlog(__func__, 2,0,0,0,qphy->index);
 
 	return 0;
 }
@@ -3246,10 +3280,12 @@ static int qcom_qmp_phy_exit(struct phy *phy)
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 	const struct qmp_phy_cfg *cfg = qphy->cfg;
 
+//xlog(__func__, 1,0,0,0,qphy->index);
 	if (cfg->has_lane_rst)
 		reset_control_assert(qphy->lane_rst);
 
 	qcom_qmp_phy_com_exit(qphy);
+//xlog(__func__, 2,0,0,0,qphy->index);
 
 	return 0;
 }
@@ -3283,6 +3319,9 @@ static int qcom_qmp_phy_set_mode(struct phy *phy,
 				 enum phy_mode mode, int submode)
 {
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
+
+//if (qphy->index == 1)
+//xlog(__func__, 1,0,0,mode, qphy->index);
 
 	qphy->mode = mode;
 
@@ -3344,6 +3383,7 @@ static int __maybe_unused qcom_qmp_phy_runtime_suspend(struct device *dev)
 
 	dev_vdbg(dev, "Suspending QMP phy, mode:%d\n", qphy->mode);
 
+//xlog(__func__, 1,0,0, qmp->init_count,qphy->index);
 	/* Supported only for USB3 PHY and luckily USB3 is the first phy */
 	if (cfg->type != PHY_TYPE_USB3)
 		return 0;
@@ -3357,6 +3397,7 @@ static int __maybe_unused qcom_qmp_phy_runtime_suspend(struct device *dev)
 
 	clk_disable_unprepare(qphy->pipe_clk);
 	clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
+//xlog(__func__, 2,0,0, qmp->init_count,qphy->index);
 
 	return 0;
 }
@@ -3370,6 +3411,7 @@ static int __maybe_unused qcom_qmp_phy_runtime_resume(struct device *dev)
 
 	dev_vdbg(dev, "Resuming QMP phy, mode:%d\n", qphy->mode);
 
+//xlog(__func__, 1,0,0, qmp->init_count,qphy->index);
 	/* Supported only for USB3 PHY and luckily USB3 is the first phy */
 	if (cfg->type != PHY_TYPE_USB3)
 		return 0;
@@ -3393,6 +3435,7 @@ static int __maybe_unused qcom_qmp_phy_runtime_resume(struct device *dev)
 	}
 
 	qcom_qmp_phy_disable_autonomous_mode(qphy);
+//xlog(__func__, 2,0,0, qmp->init_count,qphy->index);
 
 	return 0;
 }
@@ -3751,6 +3794,7 @@ int qcom_qmp_phy_create(struct device *dev, struct device_node *np, int id,
 	if (!qphy)
 		return -ENOMEM;
 
+//xlog(__func__, 0,0,0,id, cfg->type);
 	qphy->cfg = cfg;
 	qphy->serdes = serdes;
 	/*
@@ -3831,6 +3875,7 @@ int qcom_qmp_phy_create(struct device *dev, struct device_node *np, int id,
 			return PTR_ERR(qphy->lane_rst);
 		}
 	}
+//xlog(__func__, 1,0,0,id,cfg->type);
 
 	if (cfg->type == PHY_TYPE_UFS || cfg->type == PHY_TYPE_PCIE)
 		ops = &qcom_qmp_pcie_ufs_ops;
@@ -3852,6 +3897,7 @@ int qcom_qmp_phy_create(struct device *dev, struct device_node *np, int id,
 	qmp->phys[id] = qphy;
 	phy_set_drvdata(generic_phy, qphy);
 
+//xlog(__func__, 2,0,0,0,0);
 	return 0;
 }
 
@@ -3953,6 +3999,7 @@ static int qcom_qmp_phy_probe(struct platform_device *pdev)
 	int num, id, expected_phys;
 	int ret;
 
+//xlog(__func__, 1,0,0,0,0);
 	qmp = devm_kzalloc(dev, sizeof(*qmp), GFP_KERNEL);
 	if (!qmp)
 		return -ENOMEM;
@@ -4082,6 +4129,7 @@ static int qcom_qmp_phy_probe(struct platform_device *pdev)
 	else
 		pm_runtime_disable(dev);
 
+//xlog(__func__, 2,0,0,0,0);
 	return PTR_ERR_OR_ZERO(phy_provider);
 
 err_node_put:

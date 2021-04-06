@@ -63,6 +63,8 @@ static bool clk_branch2_check_halt(const struct clk_branch *br, bool enabling)
 	}
 }
 
+void xlog_dump(void);
+
 static int clk_branch_wait(const struct clk_branch *br, bool enabling,
 		bool (check_halt)(const struct clk_branch *, bool))
 {
@@ -88,8 +90,10 @@ static int clk_branch_wait(const struct clk_branch *br, bool enabling,
 				return 0;
 			udelay(1);
 		}
+		xlog_dump();
 		WARN(1, "%s status stuck at 'o%s'", name,
 				enabling ? "ff" : "n");
+
 		return -EBUSY;
 	}
 	return 0;
