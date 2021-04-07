@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cbd014_9c8925a8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T07:58:28Z",
+      "side": 1,
+      "message": "This comment can be on a single line.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 4
+      },
+      "revId": "74ce486a1c45db143d4d4112fb510e704bd806cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
