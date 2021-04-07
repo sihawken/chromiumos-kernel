@@ -27,6 +27,8 @@
 #include "ntp_internal.h"
 #include "timekeeping_internal.h"
 
+u64 kvm_get_suspend_time(void);
+
 #define TK_CLEAR_NTP		(1 << 0)
 #define TK_MIRROR		(1 << 1)
 #define TK_CLOCK_WAS_SET	(1 << 2)
@@ -887,6 +889,7 @@ void ktime_get_ts64(struct timespec64 *ts)
 	u64 nsec;
 
 	WARN_ON(timekeeping_suspended);
+	WARN_ON(kvm_get_suspend_time() != tk->suspend_time_injected);
 
 	do {
 		seq = read_seqcount_begin(&tk_core.seq);
@@ -2049,7 +2052,6 @@ static u64 logarithmic_accumulation(struct timekeeper *tk, u64 offset,
  * This function should be called under holding timekeeper_lock and
  * only from timekeeping_advance().
  */
-u64 kvm_get_suspend_time(void);
 static void timekeeping_inject_virtual_suspend_time(struct timekeeper *tk)
 {
 	struct timespec64 delta;
@@ -2067,10 +2069,15 @@ static void timekeeping_inject_virtual_suspend_time(struct timekeeper *tk)
 	delta = ns_to_timespec64(delta_ns);
 	// TODO: check if this addition keeps monotonicity of CLOCK_MONOTONIC
 	pr_notice("hikalium: %s tk_wall_to_mono prev=%ld\n", __func__, tk->wall_to_monotonic);
-	tk_set_wall_to_mono(tk, timespec64_sub(tk->wall_to_monotonic, delta));
+	__timekeeping_inject_sleeptime(tk, &delta);
 	pr_notice("hikalium: %s tk_wall_to_mono next=%ld\n", __func__, tk->wall_to_monotonic);
-	tk_update_sleep_time(tk, timespec64_to_ktime(delta));
+	// tk_set_wall_to_mono(tk, timespec64_sub(tk->wall_to_monotonic, delta));
+	// tk_update_sleep_time(tk, timespec64_to_ktime(delta));
 	tk->suspend_time_injected = suspend_time;
+
+	pr_notice("hikalium: %s tk->tkr_mono->clock->name=%s\n", __func__, tk->tkr_mono.clock->name);
+	pr_notice("hikalium: %s tk->tkr_raw->clock->name=%s\n", __func__, tk->tkr_raw.clock->name);
+
 }
 
 /*
