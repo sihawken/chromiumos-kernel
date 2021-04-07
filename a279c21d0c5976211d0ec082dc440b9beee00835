@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd6aae8_32d44595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:05:54Z",
+      "side": 1,
+      "message": "Follow-up of my previous comment: looking at the following patches, it seems like you want to use components for MT8173 and MT8183 as well, is this correct?\n\nI think this would work well from a code design point of view, but we are likely to meet resistance over changed (and incompatible) DT bindings. On the other hand, we already broke compatibility for the encoder, so maybe we can get a pass for this as well...",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e13858_4f68f7e7",
