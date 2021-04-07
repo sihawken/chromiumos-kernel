@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd51ad87_073672ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "There are several problems with this patch as it is today:\n\n1) We need to find a better way than using mtk_vcodec_dev for all components, as this is not going to be upstreamable. Most of mtk_vcodec_dev is useless for components, so we should instead have a dedicated component structure with the necessary, and maybe a pointer to the master mtk_vcodec_dev if needed.\n\n2) I\u0027m pretty sure this is going to break support for MT8183 and MT8173. Not only does this make the patch non-upstreamable, we are also likely to update older devices to 5.4 or 5.10 in the future so we need to maintain compatibility.\n\n3) The renumbering of registers is likely to break code that depends on them (e.g. vp8 which accesses VDEC_SYS). I believe that if we fix 1) this problem will also go away.\n\nCan you tell me if you see challenges in doing 1)? Maybe I can try to help split mtk_vcodec_dev into something more adequate for use with components, but I\u0027d like your thoughts first.",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e13858_4f68f7e7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "I would have expected LAT1 to also be in this array, why is it not?",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39fc7ae_c0a85a23",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "mtk_vdec_master_ops? (and also add _master to the bind/unbind functions for clarity).",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94078342_1057d1bc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "Can\u0027t this go beyond the bounds of reg_base?",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab73527_30b8f18a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "Isn\u0027t this going to break support for MT8183 and MT8173, which do not use components? Older devices are likely to be updated to 5.4 or 5.10 in the future, so we need to maintain compatibility with older chips.",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eabc18_09b72e52",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_hw.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "Most of the members of dev are left uninitialized and thus invalid. We should definitely have a dedicated structure for component devices with only the data needed for them.",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda901c4_2f931f51",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "Why are we reordering these values? This looks like it could break older devices. For instance vdec_vp8_if.c references VDEC_SYS, and after this change it will return a different value. This doesn\u0027t look safe?\n\nAfter looking at mtk_vcodec_get_reg_bases() I understand a bit better why this is done, but I think this is going to break older devices. If the component devices only need to misc register, we should rather have a dedicated structure for them (instead of reusing mtk_vcodec_dev) which only includes that specific register, while the master device would have access to all registers. This would also allow us to remove all the things from mtk_vcodec_dev that we don\u0027t need for component devices (like video_device, v4l2_device, etc.).",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27684af2_2f79ded7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T09:01:34Z",
+      "side": 1,
+      "message": "This looks a bit weird. mtk_vcodec_dev includes the v4l2_device, video_devices and v4l2_m2m_devs for decoder and encoder. Do we need to duplicate these devices for LAT0, LAT1 and CORE? This does not seem to be the case since there are no /dev/videoX device for e.g. LAT0 or LAT1. It looks more like we need to extract the parts that need to be duplicated into a new structure and use that here.",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
