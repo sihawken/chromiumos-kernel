@@ -9898,6 +9898,7 @@ void kvm_arch_timekeeping_resume(void)
 	mutex_lock(&kvm_lock);
 	list_for_each_entry(kvm, &vm_list, vm_list) {
 		kvm->suspend_time_ns += suspend_time_ns;
+		kvm->arch.kvmclock_offset -= suspend_time_ns;
 		pr_notice("hikalium: %s kvm@%p suspend_time_ns = %lu\n", __func__, kvm, kvm->suspend_time_ns);
 		kvm_for_each_vcpu(i, vcpu, kvm) {
 			pr_notice("hikalium: %s vcpu[%d]: %p\n", __func__, i,
