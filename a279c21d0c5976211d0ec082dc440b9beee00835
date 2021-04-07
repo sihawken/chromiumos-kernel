@@ -145,6 +145,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b0c03fc_1e07ab02",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-07T10:53:26Z",
+      "side": 1,
+      "message": "Can you document what each of these hardware are doing? This will make it much easier to understand the new driver architecture when it goes under upstream review.",
+      "revId": "a279c21d0c5976211d0ec082dc440b9beee00835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27684af2_2f79ded7",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 22
