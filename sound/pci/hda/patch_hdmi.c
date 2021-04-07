@@ -2694,12 +2694,9 @@ static void generic_acomp_pin_eld_notify(void *audio_ptr, int port, int dev_id)
 		return;
 	if (get_wcaps_type(get_wcaps(codec, pin_nid)) != AC_WID_PIN)
 		return;
-	/* skip notification during system suspend (but not in runtime PM);
-	 * the state will be updated at resume
-	 */
-	if (snd_power_get_state(codec->card) != SNDRV_CTL_POWER_D0)
+	/* skip notification if bus is in PM transition */
+	if (codec->core.dev.power.power_state.event != PM_EVENT_ON)
 		return;
-	/* ditto during suspend/resume process itself */
 	if (snd_hdac_is_in_pm(&codec->core))
 		return;
 
@@ -2897,12 +2894,9 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
 	pin_nid = intel_port2pin(codec, port);
 	if (!pin_nid)
 		return;
-	/* skip notification during system suspend (but not in runtime PM);
-	 * the state will be updated at resume
-	 */
-	if (snd_power_get_state(codec->card) != SNDRV_CTL_POWER_D0)
+	/* skip notification if bus is in PM transition */
+	if (codec->core.dev.power.power_state.event != PM_EVENT_ON)
 		return;
-	/* ditto during suspend/resume process itself */
 	if (snd_hdac_is_in_pm(&codec->core))
 		return;
 
