@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443b03aa_50b7030d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T06:34:15Z",
+      "side": 1,
+      "message": "Verified that this did not introduce any regression on Kukui, so we can merge.",
+      "revId": "c9e6841e6e88dc49f0793670a03143bcb0efa65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
