@@ -16,6 +16,23 @@
       "message": "please upstream this",
       "revId": "12d17f1398b7c0fdba7b74f64484ecd782b5f2b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab2d13b_fad0de52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-04-08T03:16:02Z",
+      "side": 1,
+      "message": "The commit message makes no sense.\n\nFix the commit message and send to upstream.",
+      "revId": "12d17f1398b7c0fdba7b74f64484ecd782b5f2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
