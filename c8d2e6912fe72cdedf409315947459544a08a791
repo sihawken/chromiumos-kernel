@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f09432f_926012e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-04-08T08:07:47Z",
+      "side": 1,
+      "message": "Can you clarify this is context only? I haven\u0027t checked carefully, but the code path looks different.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "c8d2e6912fe72cdedf409315947459544a08a791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
