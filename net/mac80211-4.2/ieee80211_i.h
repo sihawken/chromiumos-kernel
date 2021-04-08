@@ -1512,6 +1512,7 @@ ieee80211_have_rx_timestamp(struct ieee80211_rx_status *status)
 {
 	WARN_ON_ONCE(status->flag & RX_FLAG_MACTIME_START &&
 		     status->flag & RX_FLAG_MACTIME_END);
+<<<<<<< HEAD   (1a8d71 BACKPORT: mac80211: separate encoding/bandwidth from flags)
 <<<<<<< HEAD   (64ade1 Revert "CHROMIUM: mesh: Update mesh metric calculation to up)
 	return status->flag & (RX_FLAG_MACTIME_START | RX_FLAG_MACTIME_END);
 =======
@@ -1523,6 +1524,15 @@ ieee80211_have_rx_timestamp(struct ieee80211_rx_status *status)
 		return true;
 	return false;
 >>>>>>> CHANGE (c82c1e BACKPORT: mac80211: separate encoding/bandwidth from flags)
+=======
+	if (status->flag & (RX_FLAG_MACTIME_START | RX_FLAG_MACTIME_END))
+		return true;
+	/* can't handle HT/VHT preamble yet */
+	if (status->flag & RX_FLAG_MACTIME_PLCP_START &&
+	    !(status->flag & (RX_FLAG_HT | RX_FLAG_VHT)))
+		return true;
+	return false;
+>>>>>>> CHANGE (42e70f BACKPORT: mac80211: add RX_FLAG_MACTIME_PLCP_START)
 }
 
 u64 ieee80211_calculate_rx_timestamp(struct ieee80211_local *local,
