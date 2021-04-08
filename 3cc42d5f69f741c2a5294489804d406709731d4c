@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b18e295_b9f866dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-04-08T19:12:01Z",
+      "side": 1,
+      "message": "Tested on my Galith which has the same issue as Boten. The issue still happens. If hdmi is plugged when the device is suspend, there is no jack event at resume. After this point plugging and unpluging hdmi connector no longer generate any jack event. I can only recover from this state by playing directly to the hdmi pcm device, then plug and unplug events are reported again.\n\nWill debug and post details.",
+      "revId": "3cc42d5f69f741c2a5294489804d406709731d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
