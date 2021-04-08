@@ -98,6 +98,24 @@
       "parentUuid": "529773b6_ff3991b6",
       "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d800a32_957f4a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-04-08T15:16:02Z",
+      "side": 1,
+      "message": "They have replied the controllers starting from ThP2 and newer ones support the debug feature. So we will target for Kernel 4.4 and newer.",
+      "parentUuid": "ca4480cc_b6cf81dd",
+      "revId": "13eb43c4ba82d38b494de8846f5617311e2a756e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
