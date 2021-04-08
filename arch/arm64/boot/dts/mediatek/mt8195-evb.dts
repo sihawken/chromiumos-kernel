@@ -301,6 +301,7 @@
 	no-sdio;
 	no-sd;
 	hs400-ds-delay = <0x14c11>;
+	host_id = <0>;
 	vmmc-supply = <&mt6359_vemc_1_ldo_reg>;
 	vqmmc-supply = <&mt6359_vufs_ldo_reg>;
 	non-removable;
@@ -319,6 +320,7 @@
 	no-mmc;
 	no-sdio;
 	cd-gpios = <&pio 54 GPIO_ACTIVE_LOW>;
+	host_id = <1>;
 	/*vmmc-supply = <&mt_pmic_vmch_ldo_reg>;
 	vqmmc-supply = <&mt_pmic_vmc_ldo_reg>;*/
 };

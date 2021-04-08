@@ -446,6 +446,7 @@ struct msdc_host {
 	u32 src_clk_freq;	/* source clock frequency */
 	unsigned char timing;
 	bool vqmmc_enabled;
+	u32 host_id;
 	u32 latch_ck;
 	u32 hs400_ds_delay;
 	u32 hs200_cmd_int_delay; /* cmd internal delay for HS200/SDR104 */
@@ -1120,8 +1121,8 @@ static void msdc_track_cmd_data(struct msdc_host *host,
 				struct mmc_command *cmd, struct mmc_data *data)
 {
 	if (host->error)
-		dev_dbg(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X\n",
-			__func__, cmd->opcode, cmd->arg, host->error);
+		dev_err(host->dev, "%s: cmd=%d arg=%08X; host->error=0x%08X, MSDC_CFG = 0x%x, MSDC_PS = 0x%x\n",
+			__func__, cmd->opcode, cmd->arg, host->error, readl(host->base + MSDC_CFG), readl(host->base + MSDC_PS));
 }
 
 static void msdc_request_done(struct msdc_host *host, struct mmc_request *mrq)
@@ -1445,7 +1446,7 @@ static int msdc_ops_switch_volt(struct mmc_host *mmc, struct mmc_ios *ios)
 	struct msdc_host *host = mmc_priv(mmc);
 	int ret;
 
-	if (!IS_ERR(mmc->supply.vqmmc)) {
+	if (host->host_id == 0 && !IS_ERR(mmc->supply.vqmmc)) {
 		if (ios->signal_voltage != MMC_SIGNAL_VOLTAGE_330 &&
 		    ios->signal_voltage != MMC_SIGNAL_VOLTAGE_180) {
 			dev_err(host->dev, "Unsupported signal voltage!\n");
@@ -1465,6 +1466,15 @@ static int msdc_ops_switch_volt(struct mmc_host *mmc, struct mmc_ios *ios)
 		else
 			pinctrl_select_state(host->pinctrl, host->pins_default);
 	}
+
+	if (host->host_id == 1) {
+		/* Apply different pinctrl settings for different signal voltage */
+		if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_180)
+			pinctrl_select_state(host->pinctrl, host->pins_uhs);
+		else
+			pinctrl_select_state(host->pinctrl, host->pins_default);
+	}
+
 	return 0;
 }
 
@@ -1820,38 +1830,40 @@ static void msdc_ops_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 	msdc_set_buswidth(host, ios->bus_width);
 
 	/* Suspend/Resume will do power off/on */
-	switch (ios->power_mode) {
-	case MMC_POWER_UP:
-		if (!IS_ERR(mmc->supply.vmmc)) {
-			msdc_init_hw(host);
-			ret = mmc_regulator_set_ocr(mmc, mmc->supply.vmmc,
-					ios->vdd);
-			if (ret) {
-				dev_err(host->dev, "Failed to set vmmc power!\n");
-				return;
+	if (host->host_id == 0) {
+		switch (ios->power_mode) {
+		case MMC_POWER_UP:
+			if (!IS_ERR(mmc->supply.vmmc)) {
+				msdc_init_hw(host);
+				ret = mmc_regulator_set_ocr(mmc, mmc->supply.vmmc,
+						ios->vdd);
+				if (ret) {
+					dev_err(host->dev, "Failed to set vmmc power!\n");
+					return;
+				}
 			}
-		}
-		break;
-	case MMC_POWER_ON:
-		if (!IS_ERR(mmc->supply.vqmmc) && !host->vqmmc_enabled) {
-			ret = regulator_enable(mmc->supply.vqmmc);
-			if (ret)
-				dev_err(host->dev, "Failed to set vqmmc power!\n");
-			else
-				host->vqmmc_enabled = true;
-		}
-		break;
-	case MMC_POWER_OFF:
-		if (!IS_ERR(mmc->supply.vmmc))
-			mmc_regulator_set_ocr(mmc, mmc->supply.vmmc, 0);
+			break;
+		case MMC_POWER_ON:
+			if (!IS_ERR(mmc->supply.vqmmc) && !host->vqmmc_enabled) {
+				ret = regulator_enable(mmc->supply.vqmmc);
+				if (ret)
+					dev_err(host->dev, "Failed to set vqmmc power!\n");
+				else
+					host->vqmmc_enabled = true;
+			}
+			break;
+		case MMC_POWER_OFF:
+			if (!IS_ERR(mmc->supply.vmmc))
+				mmc_regulator_set_ocr(mmc, mmc->supply.vmmc, 0);
 
-		if (!IS_ERR(mmc->supply.vqmmc) && host->vqmmc_enabled) {
-			regulator_disable(mmc->supply.vqmmc);
-			host->vqmmc_enabled = false;
+			if (!IS_ERR(mmc->supply.vqmmc) && host->vqmmc_enabled) {
+				regulator_disable(mmc->supply.vqmmc);
+				host->vqmmc_enabled = false;
+			}
+			break;
+		default:
+			break;
 		}
-		break;
-	default:
-		break;
 	}
 
 	if (host->mclk != ios->clock || host->timing != ios->timing)
@@ -2498,9 +2510,21 @@ static int msdc_drv_probe(struct platform_device *pdev)
 			host->top_base = NULL;
 	}
 
-	ret = mmc_regulator_get_supply(mmc);
-	if (ret)
+	if (of_property_read_u32(pdev->dev.of_node, "host_id",
+	    &host->host_id)) {
+		dev_info(&pdev->dev, "Please add host_id at DTS!\n");
+		ret = -EINVAL;
 		goto host_free;
+	}
+
+	if (host->host_id == 0) {
+		ret = mmc_regulator_get_supply(mmc);
+		if (ret)
+			goto host_free;
+	} else {
+		mmc->ocr_avail = MMC_VDD_32_33 | MMC_VDD_33_34;
+		mmc->ocr_avail_mmc = MMC_VDD_32_33 | MMC_VDD_33_34;
+	}
 
 	ret = msdc_of_clock_parse(pdev, host);
 	if (ret)
