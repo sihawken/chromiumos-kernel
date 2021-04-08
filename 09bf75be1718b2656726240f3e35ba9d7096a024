@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177889a3_08f58a60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-04-08T13:46:53Z",
+      "side": 1,
+      "message": "Hana boards are dead due to b/184559695. This patch has nothing to do with bluethooth, so the Sheriff has aproved to chump it. https://chat.google.com/room/AAAAdpyFtWs/Z07pSJPoN3Q",
+      "revId": "09bf75be1718b2656726240f3e35ba9d7096a024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
