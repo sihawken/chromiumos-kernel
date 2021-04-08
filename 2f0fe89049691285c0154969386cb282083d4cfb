@@ -33,6 +33,23 @@
       "message": "Differ to Evan to confirm since this seems not impact on Boten only. ",
       "revId": "2f0fe89049691285c0154969386cb282083d4cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa765935_c44d77f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-04-08T08:41:05Z",
+      "side": 1,
+      "message": "Try to land this first to catch up schedule with Evan\u0027s comment. (self merge approve since Boten is still in DEV)\n\nHi Evan,\n\nFeel free to revert this if there are potential risks. Thanks! ",
+      "revId": "2f0fe89049691285c0154969386cb282083d4cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
