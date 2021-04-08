@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6046c1a4_987b0304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-04-08T06:10:42Z",
+      "side": 1,
+      "message": "I\u0027ve sent this upstream, but no feedback yet.",
+      "revId": "dfd90a40f42fe15e890a6dfa8a29689a5d78c904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
