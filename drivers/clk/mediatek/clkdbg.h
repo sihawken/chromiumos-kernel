@@ -49,11 +49,14 @@ struct cmd_fn {
 	.fn = _fn,		\
 }
 
+#define PWR_STA_GROUP_NR	2
 struct provider_clk {
 	const char *provider_name;
 	u32 idx;
 	struct clk *ck;
+	struct clk *bus_ck;
 	u32 pwr_mask;
+	u32 pwr_sta_group;
 };
 
 struct clkdbg_ops {
@@ -66,6 +69,8 @@ struct clkdbg_ops {
 	const char * const *(*get_pwr_names)(void);
 	void (*setup_provider_clk)(struct provider_clk *pvdck);
 	u32 (*get_spm_pwr_status)(void);
+	u32 *(*get_all_pwr_status)(void);
+	struct device_node *(*get_power_controller)(void);
 };
 
 void set_clkdbg_ops(const struct clkdbg_ops *ops);

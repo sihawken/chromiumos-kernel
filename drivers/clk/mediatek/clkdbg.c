@@ -37,8 +37,11 @@
 #define CLKDBG_DROP_GENPD_AS_IN_PARAM	1
 #define CLKDBG_GENPD_STATUS_5_10	1
 
-#define TOTAL_CLK_NUM	550
-#define TOTAL_PD_NUM	32
+#define TOTAL_CLK_NUM		1050
+#define MAX_SUBSYS_CLK_NUM	300
+/* NOTICE: to ensure null termination, always increase the maximum amount by one */
+#define TOTAL_PD_NUM		65
+#define TOTAL_DEV_STATE		(TOTAL_PD_NUM *3) /* clkdbg-pd, bring-up-pd, general user dev */
 
 #if !CLKDBG_CCF_API_4_4
 
@@ -178,38 +181,38 @@ static const char * const *get_all_clk_names(void)
 static const char * const *get_pwr_names(void)
 {
 	static const char * const default_pwr_names[] = {
-		[0]  = "(MD)",
-		[1]  = "(CONN)",
-		[2]  = "(DDRPHY)",
-		[3]  = "(DISP)",
-		[4]  = "(MFG)",
-		[5]  = "(ISP)",
-		[6]  = "(INFRA)",
-		[7]  = "(VDEC)",
-		[8]  = "(CPU, CA7_CPUTOP)",
-		[9]  = "(FC3, CA7_CPU0, CPUTOP)",
-		[10] = "(FC2, CA7_CPU1, CPU3)",
-		[11] = "(FC1, CA7_CPU2, CPU2)",
-		[12] = "(FC0, CA7_CPU3, CPU1)",
-		[13] = "(MCUSYS, CA7_DBG, CPU0)",
-		[14] = "(MCUSYS, VEN, BDP)",
-		[15] = "(CA15_CPUTOP, ETH, MCUSYS)",
-		[16] = "(CA15_CPU0, HIF)",
-		[17] = "(CA15_CPU1, CA15-CX0, INFRA_MISC)",
-		[18] = "(CA15_CPU2, CA15-CX1)",
-		[19] = "(CA15_CPU3, CA15-CPU0)",
-		[20] = "(VEN2, MJC, CA15-CPU1)",
-		[21] = "(VEN, CA15-CPUTOP)",
-		[22] = "(MFG_2D)",
-		[23] = "(MFG_ASYNC, DBG)",
-		[24] = "(AUDIO, MFG_2D)",
-		[25] = "(USB, VCORE_PDN, MFG_ASYNC)",
-		[26] = "(ARMPLL_DIV, CPUTOP_SRM_SLPB)",
-		[27] = "(MD2, CPUTOP_SRM_PDN)",
-		[28] = "(CPU3_SRM_PDN)",
-		[29] = "(CPU2_SRM_PDN)",
-		[30] = "(CPU1_SRM_PDN)",
-		[31] = "(CPU0_SRM_PDN)",
+		[0]  = "",
+		[1]  = "",
+		[2]  = "",
+		[3]  = "",
+		[4]  = "",
+		[5]  = "",
+		[6]  = "",
+		[7]  = "",
+		[8]  = "",
+		[9]  = "",
+		[10] = "",
+		[11] = "",
+		[12] = "",
+		[13] = "",
+		[14] = "",
+		[15] = "",
+		[16] = "",
+		[17] = "",
+		[18] = "",
+		[19] = "",
+		[20] = "",
+		[21] = "",
+		[22] = "",
+		[23] = "",
+		[24] = "",
+		[25] = "",
+		[26] = "",
+		[27] = "",
+		[28] = "",
+		[29] = "",
+		[30] = "",
+		[31] = "",
 	};
 
 	if (clkdbg_ops == NULL || clkdbg_ops->get_pwr_names == NULL)
@@ -390,31 +393,48 @@ static u32 read_spm_pwr_status(void)
 		return clkdbg_ops->get_spm_pwr_status();
 }
 
-static bool clk_hw_pwr_is_on(struct clk_hw *c_hw,
-			u32 spm_pwr_status, u32 pwr_mask)
+static u32 *read_all_pwr_status(void)
 {
-	if ((spm_pwr_status & pwr_mask) != pwr_mask)
+	if (clkdbg_ops == NULL || clkdbg_ops->get_all_pwr_status == NULL)
+		return NULL;
+	else
+		return clkdbg_ops->get_all_pwr_status();
+}
+
+static bool clk_hw_pwr_is_on(struct clk_hw *c_hw,
+			u32 pwr_status, struct provider_clk *pvdck)
+{
+	if (pvdck->bus_ck != NULL && !__clk_is_enabled(pvdck->bus_ck))
+		return false;
+
+	if ((pwr_status & pvdck->pwr_mask) != pvdck->pwr_mask)
 		return false;
 
 	return clk_hw_is_on(c_hw);
 }
 
-static bool pvdck_pwr_is_on(struct provider_clk *pvdck, u32 spm_pwr_status)
+static bool pvdck_pwr_is_on(struct provider_clk *pvdck, u32 pwr_status)
 {
 	struct clk *c = pvdck->ck;
 	struct clk_hw *c_hw = __clk_get_hw(c);
 
-	return clk_hw_pwr_is_on(c_hw, spm_pwr_status, pvdck->pwr_mask);
+	return clk_hw_pwr_is_on(c_hw, pwr_status, pvdck);
 }
 
 static bool pvdck_is_on(struct provider_clk *pvdck)
 {
-	u32 spm_pwr_status = 0;
+	u32 pwr_status = 0;
 
-	if (pvdck->pwr_mask != 0U)
-		spm_pwr_status = read_spm_pwr_status();
+	if (pvdck->pwr_mask != 0U) {
+		if (clkdbg_ops->get_all_pwr_status) {
+			u32 *val = read_all_pwr_status();
 
-	return pvdck_pwr_is_on(pvdck, spm_pwr_status);
+			pwr_status = val[pvdck->pwr_sta_group];
+		} else
+			pwr_status = read_spm_pwr_status();
+	}
+
+	return pvdck_pwr_is_on(pvdck, pwr_status);
 }
 
 static const char *ccf_state(struct clk_hw *hw)
@@ -525,7 +545,7 @@ struct provider_clk *get_all_provider_clks(void)
 		} else {
 			unsigned int i;
 
-			for (i = 0; i < 256; i++) {
+			for (i = 0; i < MAX_SUBSYS_CLK_NUM; i++) {
 				struct of_phandle_args pa;
 				struct clk *ck;
 
@@ -614,32 +634,56 @@ static int clkdbg_dump_muxes(struct seq_file *s, void *v)
 	return 0;
 }
 
-static void show_pwr_status(u32 spm_pwr_status)
+
+static void show_pwr_status(u32 *pwr_status)
 {
 	unsigned int i;
 	const char * const *pwr_name = get_pwr_names();
 
-	pr_info("SPM_PWR_STATUS: 0x%08x\n\n", spm_pwr_status);
+	if (clkdbg_ops->get_all_pwr_status) {
+		for (i = 0; i < PWR_STA_GROUP_NR; i++)
+			pr_info("SPM_PWR_STATUS[%d]: 0x%08x\n\n", i, pwr_status[i]);
 
-	for (i = 0; i < 32; i++) {
-		const char *st = (spm_pwr_status & BIT(i)) != 0U ? "ON" : "off";
+		for (i = 0; pwr_name[i] != NULL; i++) {
+			const char *st = (pwr_status[i / 32] & BIT(i % 32)) != 0U ? "ON" : "off";
 
-		pr_info("[%2d]: %3s: %s\n", i, st, pwr_name[i]);
-		mdelay(20);
+			pr_info("[%2d]: %3s: %s\n", i, st, pwr_name[i]);
+			mdelay(20);
+		}
+	} else {
+		pr_info("SPM_PWR_STATUS: 0x%08x\n\n", *pwr_status);
+
+		for (i = 0; i < 32; i++) {
+			const char *st = (*pwr_status & BIT(i)) != 0U ? "ON" : "off";
+
+			pr_info("[%2d]: %3s: %s\n", i, st, pwr_name[i]);
+			mdelay(20);
+		}
 	}
 }
 
-static int dump_pwr_status(u32 spm_pwr_status, struct seq_file *s)
+static int dump_pwr_status(u32 *pwr_status, struct seq_file *s)
 {
 	unsigned int i;
 	const char * const *pwr_name = get_pwr_names();
 
-	seq_printf(s, "SPM_PWR_STATUS: 0x%08x\n\n", spm_pwr_status);
+	if (clkdbg_ops->get_all_pwr_status) {
+		for (i = 0; i < PWR_STA_GROUP_NR; i++)
+			seq_printf(s, "SPM_PWR_STATUS[%d]: 0x%08x\n\n", i, pwr_status[i]);
 
-	for (i = 0; i < 32; i++) {
-		const char *st = (spm_pwr_status & BIT(i)) != 0U ? "ON" : "off";
+		for (i = 0; pwr_name[i] != NULL; i++) {
+			const char *st = (pwr_status[i / 32] & BIT(i % 32)) != 0U ? "ON" : "off";
 
-		seq_printf(s, "[%2d]: %3s: %s\n", i, st, pwr_name[i]);
+			seq_printf(s, "[%2d]: %3s: %s\n", i, st, pwr_name[i]);
+		}
+	} else {
+		seq_printf(s, "SPM_PWR_STATUS: 0x%08x\n\n", *pwr_status);
+
+		for (i = 0; i < 32; i++) {
+			const char *st = (*pwr_status & BIT(i)) != 0U ? "ON" : "off";
+
+			seq_printf(s, "[%2d]: %3s: %s\n", i, st, pwr_name[i]);
+		}
 	}
 
 	return 0;
@@ -647,7 +691,13 @@ static int dump_pwr_status(u32 spm_pwr_status, struct seq_file *s)
 
 static int clkdbg_pwr_status(struct seq_file *s, void *v)
 {
-	return dump_pwr_status(read_spm_pwr_status(), s);
+	u32 val;
+
+	if (clkdbg_ops->get_all_pwr_status)
+		return dump_pwr_status(read_all_pwr_status(), s);
+
+	val = read_spm_pwr_status();
+	return dump_pwr_status(&val, s);
 }
 
 static char last_cmd[128] = "null";
@@ -1177,11 +1227,20 @@ static int clkdbg_clr_flag(struct seq_file *s, void *v)
  * pm_domain support
  */
 
+static struct device_node *get_power_controller(void)
+{
+	if (clkdbg_ops == NULL || clkdbg_ops->get_power_controller  == NULL)
+		return of_find_node_with_property(NULL, "#power-domain-cells");
+	else
+		return clkdbg_ops->get_power_controller();
+}
+
+
 static struct generic_pm_domain **get_all_genpd(void)
 {
 	static struct generic_pm_domain *pds[TOTAL_PD_NUM];
 	static unsigned int num_pds;
-	const size_t maxpd = ARRAY_SIZE(pds);
+	const size_t maxpd = ARRAY_SIZE(pds) - 1; /* ensure null termination */
 	struct device_node *node;
 #if CLKDBG_PM_DOMAIN_API_4_9
 	struct platform_device *pdev;
@@ -1191,7 +1250,7 @@ static struct generic_pm_domain **get_all_genpd(void)
 	if (num_pds != 0)
 		goto out;
 
-	node = of_find_node_with_property(NULL, "#power-domain-cells");
+	node = get_power_controller();
 
 	if (node == NULL)
 		return NULL;
@@ -1240,7 +1299,7 @@ out:
 	return pds;
 }
 
-static struct platform_device *pdev_from_name(const char *name)
+static struct device *dev_from_name(const char *name)
 {
 	struct generic_pm_domain **pds = get_all_genpd();
 
@@ -1253,10 +1312,10 @@ static struct platform_device *pdev_from_name(const char *name)
 
 		list_for_each_entry(pdd, &pd->dev_list, list_node) {
 			struct device *dev = pdd->dev;
-			struct platform_device *pdev = to_platform_device(dev);
+			const char *devname = dev_name(dev);
 
-			if (strcmp(name, pdev->name) == 0)
-				return pdev;
+			if (devname && strcmp(name, devname) == 0)
+				return dev;
 		}
 	}
 
@@ -1374,11 +1433,10 @@ static void show_genpd_state(struct genpd_state *pdst)
 		for (i = 0; i < pdst->num_dev_state; i++) {
 			struct genpd_dev_state *devst = &pdst->dev_state[i];
 			struct device *dev = devst->dev;
-			struct platform_device *pdev = to_platform_device(dev);
 
 			pr_info("\t%c (%-19s %3d, %d, %10s)\n",
 				devst->active ? '+' : '-',
-				pdev->name,
+				dev_name(dev),
 				atomic_read(&dev->power.usage_count),
 				devst->disable_depth,
 				prm_status_name[devst->runtime_status]);
@@ -1427,11 +1485,10 @@ static void dump_genpd_state(struct genpd_state *pdst, struct seq_file *s)
 		for (i = 0; i < pdst->num_dev_state; i++) {
 			struct genpd_dev_state *devst = &pdst->dev_state[i];
 			struct device *dev = devst->dev;
-			struct platform_device *pdev = to_platform_device(dev);
 
 			seq_printf(s, "\t%c (%-19s %3d, %d, %10s)\n",
 				devst->active ? '+' : '-',
-				pdev->name,
+				dev_name(dev),
 				atomic_read(&dev->power.usage_count),
 				devst->disable_depth,
 				prm_status_name[devst->runtime_status]);
@@ -1441,7 +1498,7 @@ static void dump_genpd_state(struct genpd_state *pdst, struct seq_file *s)
 
 static void seq_print_all_genpd(struct seq_file *s)
 {
-	static struct genpd_dev_state devst[100];
+	static struct genpd_dev_state devst[TOTAL_DEV_STATE];
 	static struct genpd_state pdst[TOTAL_PD_NUM];
 
 	save_all_genpd_state(pdst, devst);
@@ -1461,7 +1518,7 @@ static int clkdbg_pm_runtime_enable(struct seq_file *s, void *v)
 	char *c = cmd;
 	char *ign;
 	char *dev_name;
-	struct platform_device *pdev;
+	struct device *dev;
 
 	strncpy(cmd, last_cmd, sizeof(cmd));
 	cmd[sizeof(cmd) - 1UL] = '\0';
@@ -1474,9 +1531,9 @@ static int clkdbg_pm_runtime_enable(struct seq_file *s, void *v)
 
 	seq_printf(s, "pm_runtime_enable(%s): ", dev_name);
 
-	pdev = pdev_from_name(dev_name);
-	if (pdev != NULL) {
-		pm_runtime_enable(&pdev->dev);
+	dev = dev_from_name(dev_name);
+	if (dev != NULL) {
+		pm_runtime_enable(dev);
 		seq_puts(s, "\n");
 	} else {
 		seq_puts(s, "NULL\n");
@@ -1491,7 +1548,7 @@ static int clkdbg_pm_runtime_disable(struct seq_file *s, void *v)
 	char *c = cmd;
 	char *ign;
 	char *dev_name;
-	struct platform_device *pdev;
+	struct device *dev;
 
 	strncpy(cmd, last_cmd, sizeof(cmd));
 	cmd[sizeof(cmd) - 1UL] = '\0';
@@ -1504,9 +1561,9 @@ static int clkdbg_pm_runtime_disable(struct seq_file *s, void *v)
 
 	seq_printf(s, "pm_runtime_disable(%s): ", dev_name);
 
-	pdev = pdev_from_name(dev_name);
-	if (pdev != NULL) {
-		pm_runtime_disable(&pdev->dev);
+	dev = dev_from_name(dev_name);
+	if (dev != NULL) {
+		pm_runtime_disable(dev);
 		seq_puts(s, "\n");
 	} else {
 		seq_puts(s, "NULL\n");
@@ -1521,7 +1578,7 @@ static int clkdbg_pm_runtime_get_sync(struct seq_file *s, void *v)
 	char *c = cmd;
 	char *ign;
 	char *dev_name;
-	struct platform_device *pdev;
+	struct device *dev;
 
 	strncpy(cmd, last_cmd, sizeof(cmd));
 	cmd[sizeof(cmd) - 1UL] = '\0';
@@ -1534,9 +1591,9 @@ static int clkdbg_pm_runtime_get_sync(struct seq_file *s, void *v)
 
 	seq_printf(s, "pm_runtime_get_sync(%s): ", dev_name);
 
-	pdev = pdev_from_name(dev_name);
-	if (pdev != NULL) {
-		int r = pm_runtime_get_sync(&pdev->dev);
+	dev = dev_from_name(dev_name);
+	if (dev != NULL) {
+		int r = pm_runtime_get_sync(dev);
 
 		seq_printf(s, "%d\n", r);
 	} else {
@@ -1552,7 +1609,7 @@ static int clkdbg_pm_runtime_put_sync(struct seq_file *s, void *v)
 	char *c = cmd;
 	char *ign;
 	char *dev_name;
-	struct platform_device *pdev;
+	struct device *dev;
 
 	strncpy(cmd, last_cmd, sizeof(cmd));
 	cmd[sizeof(cmd) - 1UL] = '\0';
@@ -1565,9 +1622,9 @@ static int clkdbg_pm_runtime_put_sync(struct seq_file *s, void *v)
 
 	seq_printf(s, "pm_runtime_put_sync(%s): ", dev_name);
 
-	pdev = pdev_from_name(dev_name);
-	if (pdev != NULL) {
-		int r = pm_runtime_put_sync(&pdev->dev);
+	dev = dev_from_name(dev_name);
+	if (dev != NULL) {
+		int r = pm_runtime_put_sync(dev);
 
 		seq_printf(s, "%d\n", r);
 	} else {
@@ -1872,7 +1929,7 @@ struct provider_clk_state {
 };
 
 struct save_point {
-	u32 spm_pwr_status;
+	u32 pwr_status[PWR_STA_GROUP_NR];
 	struct provider_clk_state clks_states[TOTAL_CLK_NUM];
 #if CLKDBG_PM_DOMAIN
 	struct genpd_state genpd_states[TOTAL_PD_NUM];
@@ -1884,13 +1941,20 @@ static struct save_point save_point_1;
 static struct save_point save_point_2;
 static struct save_point save_point_3;
 
-static void save_pwr_status(u32 *spm_pwr_status)
+static void save_pwr_status(u32 *pwr_status)
 {
-	*spm_pwr_status = read_spm_pwr_status();
+	if (clkdbg_ops->get_all_pwr_status) {
+		u32 *val = read_all_pwr_status();
+		int i;
+
+		for (i = 0; i < PWR_STA_GROUP_NR; i++)
+			pwr_status[i] = val[i];
+	} else
+		*pwr_status = read_spm_pwr_status();
 }
 
 static void save_all_clks_state(struct provider_clk_state *clks_states,
-				u32 spm_pwr_status)
+				u32 *pwr_status)
 {
 	struct provider_clk *pvdck = get_all_provider_clks();
 	struct provider_clk_state *st = clks_states;
@@ -1901,8 +1965,8 @@ static void save_all_clks_state(struct provider_clk_state *clks_states,
 
 		st->pvdck = pvdck;
 		st->prepared = clk_hw_is_prepared(c_hw);
-		st->enabled = clk_hw_pwr_is_on(c_hw, spm_pwr_status,
-							pvdck->pwr_mask);
+		st->enabled = clk_hw_pwr_is_on(c_hw, pwr_status[pvdck->pwr_sta_group],
+							pvdck);
 		st->enable_count = __clk_get_enable_count(c);
 		st->rate = clk_hw_get_rate(c_hw);
 		st->parent = IS_ERR_OR_NULL(c) ? NULL : clk_get_parent(c);
@@ -1951,7 +2015,7 @@ static void show_save_point(struct save_point *sp)
 		show_provider_clk_state(st);
 
 	pr_info("\n");
-	show_pwr_status(sp->spm_pwr_status);
+	show_pwr_status(sp->pwr_status);
 
 #if CLKDBG_PM_DOMAIN
 	pr_info("\n");
@@ -1961,8 +2025,8 @@ static void show_save_point(struct save_point *sp)
 
 static void store_save_point(struct save_point *sp)
 {
-	save_pwr_status(&sp->spm_pwr_status);
-	save_all_clks_state(sp->clks_states, sp->spm_pwr_status);
+	save_pwr_status(sp->pwr_status);
+	save_all_clks_state(sp->clks_states, sp->pwr_status);
 
 #if CLKDBG_PM_DOMAIN
 	save_all_genpd_state(sp->genpd_states, sp->genpd_dev_states);
@@ -1980,7 +2044,7 @@ static void dump_save_point(struct save_point *sp, struct seq_file *s)
 		dump_provider_clk_state(st, s);
 
 	seq_puts(s, "\n");
-	dump_pwr_status(sp->spm_pwr_status, s);
+	dump_pwr_status(sp->pwr_status, s);
 
 #if CLKDBG_PM_DOMAIN
 	seq_puts(s, "\n");
@@ -2009,13 +2073,13 @@ static int clkdbg_dump_suspend_clks_3(struct seq_file *s, void *v)
 static int clkdbg_dump_suspend_clks(struct seq_file *s, void *v)
 {
 	if (has_clkdbg_flag(CLKDBG_EN_SUSPEND_SAVE_3) &&
-			save_point_3.spm_pwr_status != 0U)
+			save_point_3.pwr_status[0] != 0U)
 		return clkdbg_dump_suspend_clks_3(s, v);
 	else if (has_clkdbg_flag(CLKDBG_EN_SUSPEND_SAVE_2) &&
-			save_point_2.spm_pwr_status != 0U)
+			save_point_2.pwr_status[0] != 0U)
 		return clkdbg_dump_suspend_clks_2(s, v);
 	else if (has_clkdbg_flag(CLKDBG_EN_SUSPEND_SAVE_1) &&
-			save_point_1.spm_pwr_status != 0U)
+			save_point_1.pwr_status[0] != 0U)
 		return clkdbg_dump_suspend_clks_1(s, v);
 
 	return 0;
