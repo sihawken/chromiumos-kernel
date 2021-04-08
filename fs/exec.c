@@ -1735,8 +1735,23 @@ static int __do_execve_file(int fd, struct filename *filename,
 	struct files_struct *displaced;
 	int retval;
 
+	char old_comm[TASK_COMM_LEN];
+	memcpy(old_comm, current->comm, TASK_COMM_LEN);
+
 	if (IS_ERR(filename))
 		return PTR_ERR(filename);
+
+
+	// pr_warn("%s fds not open at exec %s->%s (%d %d) (%d %d) (%d %d)", __FUNCTION__
+	// 	,old_comm
+	// 	,filename ? filename->name : ""
+	// 	,fd_is_open(0, current->files->fdt)
+	// 	,test_bit(0, current->files->fdt->close_on_exec)
+	// 	,fd_is_open(1, current->files->fdt)
+	// 	,test_bit(1, current->files->fdt->close_on_exec)
+	// 	,fd_is_open(2, current->files->fdt)
+	// 	,test_bit(2, current->files->fdt->close_on_exec)
+	// );
 
 	/*
 	 * We move the actual failure in case of RLIMIT_NPROC excess from
@@ -1836,6 +1851,20 @@ static int __do_execve_file(int fd, struct filename *filename,
 	retval = exec_binprm(bprm);
 	if (retval < 0)
 		goto out;
+
+	if (!(
+		fd_is_open(0, current->files->fdt)
+		&& fd_is_open(1, current->files->fdt)
+		&& fd_is_open(2, current->files->fdt)
+		)) {
+		pr_warn("%s fds not open at exec %s->%s %d %d %d", __FUNCTION__
+			,old_comm // this does not point to the parent now...
+			,current->comm
+			,fd_is_open(0, current->files->fdt)
+			,fd_is_open(1, current->files->fdt)
+			,fd_is_open(2, current->files->fdt)
+		);
+	}
 
 	/* execve succeeded */
 	current->fs->in_exec = 0;
