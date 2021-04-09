@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7bb907_c23b4057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-04-09T16:22:21Z",
+      "side": 1,
+      "message": "I checked with George yesterday and he mentioned that he will update the status after testing.\n\nIn fact, I think he mentioned it was verified in the bug before. \n\nIf I can find them, I will add those info here and move forward.",
+      "revId": "d42c5efd69ae49578dc8ae1ec150a1d7cc95f9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
