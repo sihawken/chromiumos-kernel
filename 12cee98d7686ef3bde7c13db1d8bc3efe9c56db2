@@ -16,6 +16,24 @@
       "message": "Alex, do we expect strago boards be updated to 5.4?",
       "revId": "12cee98d7686ef3bde7c13db1d8bc3efe9c56db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2bbeec_20be5186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-04-09T20:39:52Z",
+      "side": 1,
+      "message": "nope, no such plan exists",
+      "parentUuid": "54d0776f_0b6e70cd",
+      "revId": "12cee98d7686ef3bde7c13db1d8bc3efe9c56db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
