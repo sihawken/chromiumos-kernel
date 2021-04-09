@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cff8a7d_852fef17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1432880
+      },
+      "writtenOn": "2021-04-09T21:05:19Z",
+      "side": 1,
+      "message": "yes, if it was up to me. I want stuff to work reliably. Nobody likes flaky HW. I have another dirty hack for suspend, if it still acts up...",
+      "parentUuid": "10064a58_534510c4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbd416f0_29772a22",
         "filename": "drivers/usb/host/xhci-pci.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-09T20:33:59Z",
       "side": 1,
       "message": "This feels like a pretty big hammer. Does it impact resume time?",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae9445c_7599d78e",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1432880
+      },
+      "writtenOn": "2021-04-09T21:05:19Z",
+      "side": 1,
+      "message": "resume time is 320ms. What\u0027s the limit? I provided graphs from 9 machines over \u003e 2000 cycles. one machine is very dozey: 700ms!\nBig hammer for very broken IP. We can try to make it nicer in the future. but FSI is looming",
+      "parentUuid": "cbd416f0_29772a22",
       "range": {
         "startLine": 162,
         "startChar": 18,
