@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfd176d_8b4e4987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-04-11T14:38:44Z",
+      "side": 1,
+      "message": "Had to move the contition to the if to avoid:\n\n```\nchromeos-kernel-5_4-5.4.110-r2070: ld.lld: error: undefined symbol: dma_alloc_from_pool\nchromeos-kernel-5_4-5.4.110-r2070: \u003e\u003e\u003e referenced by direct.c\nchromeos-kernel-5_4-5.4.110-r2070: \u003e\u003e\u003e               dma/direct.o:(dma_direct_alloc) in archive kernel/built-in.a\nchromeos-kernel-5_4-5.4.110-r2070: \u003e\u003e\u003e referenced by direct.c\nchromeos-kernel-5_4-5.4.110-r2070: \u003e\u003e\u003e               dma/direct.o:(dma_direct_alloc_pages) in archive kernel/built-in.a\n```",
+      "revId": "e701b3c9caa7e0f6fcbed8e0e83b42e96a2b8ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
