@@ -822,6 +822,8 @@
 #define MSC_RAW			0x03
 #define MSC_SCAN		0x04
 #define MSC_TIMESTAMP		0x05
+#define MSC_TRANSDUCER_ID0	0x06 /* First 32 bits of transducer ID */
+#define MSC_TRANSDUCER_ID1	0x07 /* Second 32 bits of transducer ID, if needed */
 #define MSC_MAX			0x07
 #define MSC_CNT			(MSC_MAX+1)
 

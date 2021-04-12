@@ -984,7 +984,9 @@ static const char *absolutes[ABS_CNT] = {
 
 static const char *misc[MSC_MAX + 1] = {
 	[MSC_SERIAL] = "Serial",	[MSC_PULSELED] = "Pulseled",
-	[MSC_GESTURE] = "Gesture",	[MSC_RAW] = "RawData"
+	[MSC_GESTURE] = "Gesture",      [MSC_RAW] = "RawData",
+	[MSC_TRANSDUCER_ID0] = "TransducerID0",
+	[MSC_TRANSDUCER_ID1] = "TransducerID1",
 };
 
 static const char *leds[LED_MAX + 1] = {

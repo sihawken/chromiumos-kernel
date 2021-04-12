@@ -52,6 +52,7 @@ static const struct {
 #define map_rel(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_REL, (c))
 #define map_key(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_KEY, (c))
 #define map_led(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_LED, (c))
+#define map_msc(c)	hid_map_usage(hidinput, usage, &bit, &max, EV_MSC, (c))
 
 #define map_abs_clear(c)	hid_map_usage_clear(hidinput, usage, &bit, \
 		&max, EV_ABS, (c))
@@ -850,6 +851,10 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 			usage->code = MSC_SERIAL;
 			bit = input->mscbit;
 			max = MSC_MAX;
+                        set_bit(MSC_TRANSDUCER_ID0, input->mscbit);
+                        if (field->report_size > 32) {
+                                set_bit(MSC_TRANSDUCER_ID1, input->mscbit);
+                        }
 			break;
 
 		default:  goto unknown;
@@ -1277,7 +1282,7 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct 
 {
 	struct input_dev *input;
 	unsigned *quirks = &hid->quirks;
-	__s32 value = values[0];
+	__s32 value = values[0]; /* Most logic is unaware of long fields */
 
 	if (!usage->type)
 		return;
@@ -1291,6 +1296,17 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct 
 		return;
 
 	input = field->hidinput->input;
+
+	if (usage->type == EV_MSC && usage->code == MSC_SERIAL) {
+		/* min/max are limited to 32-bits by spec, and would clamp/truncate
+		 * a > 32 bit ID field; for tranducer ID we ignore those limits and
+		 * just publish the field as received.
+		 */
+		input_event(input, usage->type, MSC_TRANSDUCER_ID0, values[0]);
+		if (field->report_size > 32)
+			input_event(input, usage->type, MSC_TRANSDUCER_ID1, values[1]);
+		/* Fall through to report MSC_SERIAL */
+	}
 
 	if (usage->hat_min < usage->hat_max || usage->hat_dir) {
 		int hat_dir = usage->hat_dir;
