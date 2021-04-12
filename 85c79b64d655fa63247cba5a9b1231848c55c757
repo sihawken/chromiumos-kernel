@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df75c954_c19d5588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-12T05:33:35Z",
+      "side": 1,
+      "message": "This one is accepted into wireless-drivers-next, please help update the CL as FROMGIT, thanks.",
+      "revId": "85c79b64d655fa63247cba5a9b1231848c55c757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
