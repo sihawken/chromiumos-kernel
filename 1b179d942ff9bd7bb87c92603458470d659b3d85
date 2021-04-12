@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636ebd9f_fd94fdf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270030
+      },
+      "writtenOn": "2021-04-12T05:23:56Z",
+      "side": 1,
+      "message": "Cherry pick setup for Cozmo",
+      "revId": "1b179d942ff9bd7bb87c92603458470d659b3d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
