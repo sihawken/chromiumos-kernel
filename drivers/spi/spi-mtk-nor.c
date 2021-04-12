@@ -337,16 +337,43 @@ static void mtk_nor_setup_bus(struct mtk_nor *sp, const struct spi_mem_op *op)
 	mtk_nor_rmw(sp, MTK_NOR_REG_BUSCFG, reg, MTK_NOR_BUS_MODE_MASK);
 }
 
+void dump_register(struct mtk_nor *sp)
+{
+        int idx;
+
+    dev_err(sp->dev, "====================================================================================");
+    for (idx = 0; idx < 80; ++idx) {
+	    dev_err(sp->dev, "reg addr(%px)= 0x%x\n", sp->base + idx * 4, readl(sp->base + idx * 4));
+    }
+
+
+    for (idx = 0; idx < 12; ++idx) {
+	    dev_err(sp->dev, "reg addr(%px) = 0x%x\n", sp->base + 0x710 + idx * 4, readl(sp->base + 0x710 + idx * 4));
+    }
+
+    dev_err(sp->dev, "====================================================================================");
+}
+
 static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 			    dma_addr_t dma_addr)
 {
 	int ret = 0;
 	ulong delay;
 	u32 reg;
+    static int dma_read_cnt = 0;
+
+    if (from + length >= 0x800000) {
+        dev_err(sp->dev, "start address bigger than flash size\n");
+        return 0;
+    }
 
 	writel(from, sp->base + MTK_NOR_REG_DMA_FADR);
 	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
 	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
+
+    dev_err(sp->dev, "\n\n\n");
+    dev_err(sp->dev, "Before DMA read");
+    dump_register(sp);
 
 	if (sp->high_dma) {
 		writel(upper_32_bits(dma_addr),
@@ -363,19 +390,29 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	mtk_nor_rmw(sp, MTK_NOR_REG_DMA_CTL, MTK_NOR_DMA_START, 0);
 
 	delay = CLK_TO_US(sp, (length + 5) * BITS_PER_BYTE);
-
+#if 0
 	if (sp->has_irq) {
 		if (!wait_for_completion_timeout(&sp->op_done,
 						 (delay + 1) * 100))
 			ret = -ETIMEDOUT;
 	} else {
+#endif
 		ret = readl_poll_timeout(sp->base + MTK_NOR_REG_DMA_CTL, reg,
 					 !(reg & MTK_NOR_DMA_START), delay / 3,
 					 (delay + 1) * 100);
+	/* } */
+
+	dev_err(sp->dev, "\n\n\n");
+	dev_err(sp->dev, "After DMA read");
+	dump_register(sp);
+
+	if (ret < 0) {
+		dev_err(sp->dev, "cnt = %d, dma read timeout.\n", dma_read_cnt);
+	} else {
+		dev_err(sp->dev, "cnt = %d, dma read success.\n", dma_read_cnt);
 	}
 
-	if (ret < 0)
-		dev_err(sp->dev, "dma read timeout.\n");
+	dma_read_cnt++;
 
 	return ret;
 }
@@ -758,6 +795,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	struct clk *spi_clk, *ctlr_clk, *axi_clk;
 	int ret, irq;
 	unsigned long dma_bits;
+	unsigned int axi_clock;
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base))
@@ -825,6 +863,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 		return ret;
 
 	sp->spi_freq = clk_get_rate(sp->spi_clk);
+	axi_clock = clk_get_rate(sp->axi_clk);
 
 	mtk_nor_init(sp);
 
@@ -857,6 +896,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	pm_runtime_put_autosuspend(&pdev->dev);
 
 	dev_info(&pdev->dev, "spi frequency: %d Hz\n", sp->spi_freq);
+	dev_info(&pdev->dev, "axi frequency: %d Hz\n", axi_clock);
 
 	return 0;
 

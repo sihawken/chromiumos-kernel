@@ -1079,6 +1079,10 @@
 				 <&pericfg_ao CLK_PERI_AO_FLASHIF_FLASH>,
 				 <&pericfg_ao CLK_PERI_AO_FLASHIF_BUS>;
 			clock-names = "spi", "sf", "axi";
+			/* assigned-clocks = <&topckgen CLK_TOP_SPINOR_SEL>; */
+			/* assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D6_D8>; */
+			assigned-clocks = <&topckgen CLK_TOP_SPINOR_SEL>;
+			assigned-clock-parents = <&clk26m>;
 			interrupts = <GIC_SPI 825 IRQ_TYPE_LEVEL_HIGH 0>;
 			#address-cells = <1>;
 			#size-celli = <0>;
