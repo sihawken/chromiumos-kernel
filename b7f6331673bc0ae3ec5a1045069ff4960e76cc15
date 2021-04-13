@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f358c163_b34a178b",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 52
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-04-13T09:20:58Z",
+      "side": 1,
+      "message": "This needs to be on an independent CL (see https://crrev.com/c/2813625 for reference).",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "b7f6331673bc0ae3ec5a1045069ff4960e76cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
