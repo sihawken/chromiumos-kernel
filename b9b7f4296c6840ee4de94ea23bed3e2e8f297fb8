@@ -16,6 +16,23 @@
       "message": "Verified on my Galith. Also vereified on Boten according to comment#68 in the tracker.",
       "revId": "b9b7f4296c6840ee4de94ea23bed3e2e8f297fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd13d48_c56c3501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-04-13T17:14:22Z",
+      "side": 1,
+      "message": "Looks like the error is due to no servo connected to the dut, unrelated to this patch.",
+      "revId": "b9b7f4296c6840ee4de94ea23bed3e2e8f297fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
