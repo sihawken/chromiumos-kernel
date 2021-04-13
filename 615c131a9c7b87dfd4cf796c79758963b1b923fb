@@ -16,6 +16,23 @@
       "message": "Hi, please review this CL, thanks~!",
       "revId": "615c131a9c7b87dfd4cf796c79758963b1b923fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebbe5d7b_823b1c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2021-04-13T18:33:25Z",
+      "side": 1,
+      "message": "b/184669606#comment18 verified here.",
+      "revId": "615c131a9c7b87dfd4cf796c79758963b1b923fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
