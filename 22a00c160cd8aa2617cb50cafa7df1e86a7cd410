@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a96041_c91d12f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-04-13T10:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "831c1a8d_563f0ced",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "22a00c160cd8aa2617cb50cafa7df1e86a7cd410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a802c24e_175d3446",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-04-12T05:47:38Z",
       "side": 1,
       "message": "After a rough look, I think the BACKPORT/conflict is only contextual?\n\nPlease also describe what is conflicted/changed so it would be easier to review. Thanks.",
+      "revId": "22a00c160cd8aa2617cb50cafa7df1e86a7cd410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4bf167_65cb1fa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-04-13T10:17:53Z",
+      "side": 1,
+      "message": "Hi,\nFROMGIT CL has no conflict, so I don\u0027t mark it as BACKPORT.\n\nBesides, I update the messages of the follow-up BACKPORT CLs to describe what is conflicted. I am not sure if that is sufficient. If you would like to have more detailed info about conflicts, please let me know.\n\nThanks.",
+      "parentUuid": "a802c24e_175d3446",
       "revId": "22a00c160cd8aa2617cb50cafa7df1e86a7cd410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
