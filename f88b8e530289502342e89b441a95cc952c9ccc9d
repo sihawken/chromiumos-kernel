@@ -263,6 +263,30 @@
       },
       "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c320bd2a_63013c3e",
+        "filename": "include/media/vp9-ctrls.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-13T13:50:27Z",
+      "side": 1,
+      "message": "If we change this file we will have to re-sync the linux-headers package, and then land another fix in Chromium (and wait for uprev, etc). Since these headers are not the official ones, and the kernel code doesn\u0027t seem to use them, can we just drop this change?",
+      "parentUuid": "50f7fff1_85ec073e",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 33
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
