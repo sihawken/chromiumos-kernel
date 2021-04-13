@@ -382,7 +382,6 @@ static int virtio_gpu_resource_info_cros_ioctl(struct drm_device *dev,
 	struct virtio_gpu_object *qobj = NULL;
 	int ret = 0;
 
-	/* validate only as the extended info is returned in either case */
 	if (ri->type != VIRTGPU_RESOURCE_INFO_TYPE_DEFAULT &&
 	    ri->type != VIRTGPU_RESOURCE_INFO_TYPE_EXTENDED)
 		return -EINVAL;
@@ -395,6 +394,14 @@ static int virtio_gpu_resource_info_cros_ioctl(struct drm_device *dev,
 	ri->res_handle = qobj->hw_res_handle;
 	ri->size = qobj->gem_base.size;
 
+	if (ri->type == VIRTGPU_RESOURCE_INFO_TYPE_DEFAULT) {
+		ri->blob_mem = qobj->blob_mem;
+		goto out;
+	} else if (qobj->blob_mem == VIRTGPU_BLOB_MEM_GUEST) {
+		ret = -EINVAL;
+		goto out;
+	}
+
 	if (!qobj->create_callback_done) {
 		ret = wait_event_interruptible(vgdev->resp_wq,
 					       qobj->create_callback_done);
@@ -402,6 +409,7 @@ static int virtio_gpu_resource_info_cros_ioctl(struct drm_device *dev,
 			goto out;
 	}
 
+	ri->stride = 0;
 	if (qobj->num_planes) {
 		int i;
 
@@ -634,6 +642,8 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
 	bool use_dma_api = !virtio_has_iommu_quirk(vgdev->vdev);
 	bool mappable = rc_blob->blob_flags & VIRTGPU_BLOB_FLAG_MAPPABLE;
+	bool has_host  = (rc_blob->blob_mem == VIRTGPU_BLOB_MEM_HOST3D ||
+			  rc_blob->blob_mem == VIRTGPU_BLOB_MEM_HOST3D_GUEST);
 	bool has_guest = (rc_blob->blob_mem == VIRTGPU_BLOB_MEM_GUEST ||
 	                  rc_blob->blob_mem == VIRTGPU_BLOB_MEM_HOST3D_GUEST);
 
@@ -708,7 +718,8 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
 		goto err_free_ents;
 	}
 
-	if (has_guest) {
+	if (!has_host) {
+		/* guest-only blobs don't need a resource info callback */
 		virtio_gpu_cmd_resource_create_blob_guest(vgdev, obj, ctx_id,
 							  rc_blob->blob_mem,
 							  rc_blob->blob_flags,
