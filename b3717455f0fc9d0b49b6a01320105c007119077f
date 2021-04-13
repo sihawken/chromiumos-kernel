@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e81bda8f_f23b1c8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-13T21:33:49Z",
+      "side": 1,
+      "message": "nit - line lengths.",
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbd416f0_29772a22",
         "filename": "drivers/usb/host/xhci-pci.c",
         "patchSetId": 1
@@ -85,6 +102,30 @@
       "side": 1,
       "message": "resume time is 320ms. What\u0027s the limit? I provided graphs from 9 machines over \u003e 2000 cycles. one machine is very dozey: 700ms!\nBig hammer for very broken IP. We can try to make it nicer in the future. but FSI is looming",
       "parentUuid": "cbd416f0_29772a22",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463aa660_da6f39be",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-13T21:33:49Z",
+      "side": 1,
+      "message": "we need to measure on Morphius. Vilboz #\u0027s looked ok to me.",
+      "parentUuid": "7ae9445c_7599d78e",
       "range": {
         "startLine": 162,
         "startChar": 18,
