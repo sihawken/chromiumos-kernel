@@ -359,6 +359,30 @@
       },
       "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a25259f_07dc56ea",
+        "filename": "include/media/vp9-ctrls.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1458120
+      },
+      "writtenOn": "2021-04-14T03:17:50Z",
+      "side": 1,
+      "message": "To avoid touching the header file, maybe we can modify VDA (map reset_frame_context to enum v4l2_vp9_reset_frame_context)",
+      "parentUuid": "f2d98913_69f7d467",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 33
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
