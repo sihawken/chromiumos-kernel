@@ -158,6 +158,30 @@
       },
       "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16f393b_ff8d2da5",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1432880
+      },
+      "writtenOn": "2021-04-14T01:14:12Z",
+      "side": 1,
+      "message": "This patch will only address Vilboz for now. Do you want this for Morphius, too? If so you need to include 0x15e0/0x15e1 in the XHCI reset on resume quirk.",
+      "parentUuid": "96f90ab1_8e00cd97",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
