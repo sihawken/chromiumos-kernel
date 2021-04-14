@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1590b48e_a759eeae",
+        "filename": "drivers/net/wireless/realtek/rtw88/rtw8822c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3563,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-14T01:47:31Z",
+      "side": 1,
+      "message": "(I guess it is on purpose, but just curious about why) the dm_info-\u003ethermal_avg value used in this function seems to be updated in rtw8822c_pwr_track_path below, so it\u0027s using the value in previous round to decide?",
+      "revId": "647cfd2cfda6f0f3469f56421174ac012d75758c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
