@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed4b791_9ce6f09a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-04-14T02:53:38Z",
+      "side": 1,
+      "message": "Hi Guenter and Douglas,\n\nb/183574894 encountered an issue where time interval between i2c commands are too short for touch screen.\nOut partner found and kernel patch that can fix this issue and verified it worked.\nCould you please help to review if we have any concern to have this patch landed in our kernel repo?",
+      "revId": "8a3066a5b564c7745059000425229173eb261f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
