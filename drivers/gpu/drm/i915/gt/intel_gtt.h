@@ -242,6 +242,7 @@ struct i915_address_space {
 	struct mutex mutex; /* protects vma and our lists */
 #define VM_CLASS_GGTT 0
 #define VM_CLASS_PPGTT 1
+#define VM_CLASS_DPT 2
 
 	struct drm_i915_gem_object *scratch[4];
 	/**
@@ -251,6 +252,9 @@ struct i915_address_space {
 
 	/* Global GTT */
 	bool is_ggtt:1;
+
+	/* Display page table */
+	bool is_dpt:1;
 
 	/* Some systems support read-only mappings for GGTT and/or PPGTT */
 	bool has_read_only:1;
@@ -348,6 +352,7 @@ struct i915_ppgtt {
 };
 
 #define i915_is_ggtt(vm) ((vm)->is_ggtt)
+#define i915_is_dpt(vm) ((vm)->is_dpt)
 
 static inline bool
 i915_vm_is_4lvl(const struct i915_address_space *vm)
