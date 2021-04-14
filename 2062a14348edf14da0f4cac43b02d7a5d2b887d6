@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca84278_07ec1269",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-04-14T11:54:44Z",
+      "side": 1,
+      "message": "This is not context only. The if statement is dropped. We should say something like dropping ____ because encap offload for 4-address mode is not supported.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "2062a14348edf14da0f4cac43b02d7a5d2b887d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
