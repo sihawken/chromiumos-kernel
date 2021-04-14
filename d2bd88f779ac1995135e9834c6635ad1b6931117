@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31bbb47_82d8d7be",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-14T19:10:38Z",
+      "side": 1,
+      "message": "What about Thunderbolt docks with retimers? Has this been tested with those (if they exist) ?",
+      "range": {
+        "startLine": 1184,
+        "startChar": 5,
+        "endLine": 1184,
+        "endChar": 19
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad8f207_88c0d860",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-14T19:10:38Z",
+      "side": 1,
+      "message": "I think the if condition tree here is a little confusing.\n\nCan you please re-explain what the following two conditions address, and how?\n1. rt \u0026\u0026 sw \u003d\u003d rt-\u003eport-\u003esw\n2. !rt \u0026\u0026 tb_route(sw)\n\n1.) Was pre-existing so it sounds to me like the case of onboard retimers.\n\n2.) is a little confusing for me. tb_route(sw) suggests this is for a non-onboard retimer, but shouldn\u0027t those have rt !\u003d NULL ?",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
