@@ -65,6 +65,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cabb1ba_961413bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196184
+      },
+      "writtenOn": "2021-04-14T07:57:44Z",
+      "side": 1,
+      "message": "As result in b/174538960#comment252, 253, 261 got positive result on wifi sku.",
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd416f0_29772a22",
