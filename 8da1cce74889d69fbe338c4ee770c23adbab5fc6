@@ -16,6 +16,23 @@
       "message": "I\u0027m not familiar with this code and don\u0027t feel qualified to code review it.",
       "revId": "8da1cce74889d69fbe338c4ee770c23adbab5fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34a7c7c_d1d31b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-04-15T15:30:47Z",
+      "side": 1,
+      "message": "Harsha, Vamshi this is part of Amber Lake kernel uprev to 5.4\nCan you please take a look as those where adopted from Kaby Lake",
+      "revId": "8da1cce74889d69fbe338c4ee770c23adbab5fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
