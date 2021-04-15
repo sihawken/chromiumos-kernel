@@ -383,6 +383,30 @@
       },
       "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd5caf5_ab83cca2",
+        "filename": "include/media/vp9-ctrls.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-15T06:00:01Z",
+      "side": 1,
+      "message": "As discussed on the chat, the header will be left untouched and values will to adjusted in-driver to what the firmware expects.",
+      "parentUuid": "1a25259f_07dc56ea",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 33
+      },
+      "revId": "f88b8e530289502342e89b441a95cc952c9ccc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
