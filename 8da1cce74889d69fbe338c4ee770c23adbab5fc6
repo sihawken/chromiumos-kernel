@@ -33,6 +33,23 @@
       "message": "Harsha, Vamshi this is part of Amber Lake kernel uprev to 5.4\nCan you please take a look as those where adopted from Kaby Lake",
       "revId": "8da1cce74889d69fbe338c4ee770c23adbab5fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b84b2c4_5df779f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2021-04-15T15:46:45Z",
+      "side": 1,
+      "message": "Looks Good to me ",
+      "revId": "8da1cce74889d69fbe338c4ee770c23adbab5fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
