@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2563761_fcef4448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-15T00:10:13Z",
+      "side": 1,
+      "message": "Was it infeasible to backport the intel_dp_configure_protocol_converter() change? Could you please justify the reasoning for making this BACKPORT instead of backporting the dependency?",
+      "revId": "6431f08159f3cc2205afd7fa4767d8e0190c6dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
