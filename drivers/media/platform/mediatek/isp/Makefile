@@ -1,0 +1,8 @@
+obj-$(CONFIG_VIDEO_MEDIATEK_ISP_PASS1)	+= isp_50/
+
+obj-$(CONFIG_VIDEO_MEDIATEK_FD)		+= fd/
+
+obj-$(CONFIG_VIDEO_MEDIATEK_ISP_DIP)	+= isp_50/
+
+obj-$(CONFIG_MTK_SENINF)		+= isp_50/
+
