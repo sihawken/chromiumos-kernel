@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "648c1484_15497f1b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-15T18:02:35Z",
+      "side": 1,
+      "message": "What I mean is: just like Gatkex, can\u0027t a thunderbolt dock also have a retimer *inside* it? Does this CL handle that case too?",
+      "parentUuid": "cb8ca126_275cbdcc",
+      "range": {
+        "startLine": 1184,
+        "startChar": 5,
+        "endLine": 1184,
+        "endChar": 19
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fad8f207_88c0d860",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "RE:  rt \u0026\u0026 sw \u003d\u003d rt-\u003eport-\u003esw\nWe used to have a NULL pointer check for rt in line 1179 (base patch on the left).T This patch removes the null pointer check, so even \"switch devices\" can be passed to the following call in line 1186.\nThere are cases, where rt can be NULL and we avoid NULL pointer dereference by checking for non-NULL rt.\n\nRE: !rt \u0026\u0026 tb_route(sw)\nWe want to remove retimers that belong to external switches (met by tb_route(sw)) and by doing this only when we don\u0027t find a retimer device (met by !rt).\n\n1) Yes. Very close to what we reviewed earlier for onboard retimer removal. Just that we are focusing on non-onboard retimers here.\n\n2) A given USB4 port can have both retimer as well as an external switch as a child. The external switch that is connected to this USB4 port, will have its retimer as it\u0027s own child. Here, we just walk through all children connected to the USB4 port, accommodating both retimer as well as switch devices.\nIf rt!\u003dNULL, we encountered a retimer device and with !rt, we encounter a switch device.\n\nHope this clarifies.",
       "parentUuid": "fad8f207_88c0d860",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c1b1f1_ddb1e76b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-15T18:02:35Z",
+      "side": 1,
+      "message": "\u003e RE:  rt \u0026\u0026 sw \u003d\u003d rt-\u003eport-\u003esw\n\u003e We used to have a NULL pointer check for rt in line 1179 (base patch on the left).T This patch removes the null pointer check, so even \"switch devices\" can be passed to the following call in line 1186.\n\u003e There are cases, where rt can be NULL and we avoid NULL pointer dereference by checking for non-NULL rt.\n\nGot it.\n\n\u003e \n\u003e RE: !rt \u0026\u0026 tb_route(sw)\n\u003e We want to remove retimers that belong to external switches (met by tb_route(sw)) and by doing this only when we don\u0027t find a retimer device (met by !rt).\n\u003e \n\u003e 1) Yes. Very close to what we reviewed earlier for onboard retimer removal. Just that we are focusing on non-onboard retimers here.\n\u003e \n\u003e 2) A given USB4 port can have both retimer as well as an external switch as a child. The external switch that is connected to this USB4 port, will have its retimer as it\u0027s own child. Here, we just walk through all children connected to the USB4 port, accommodating both retimer as well as switch devices.\n\u003e If rt!\u003dNULL, we encountered a retimer device and with !rt, we encounter a switch device.\n\nWell, the thing is, for the non-onboard case, shouldn\u0027t it be sufficient to just check for tb_route(sw)? It sounds like |!tb_route(sw)| is what is being idiomatically used elsewhere in the code to check for \"is it an onboard retimer?\"\n\nThe |!rt| sounds extraneous here.\n\n\u003e \n\u003e Hope this clarifies.",
+      "parentUuid": "dcea05c7_60f28bfc",
       "range": {
         "startLine": 1185,
         "startChar": 11,
