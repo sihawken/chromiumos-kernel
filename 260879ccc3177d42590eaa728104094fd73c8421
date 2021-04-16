@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff4fd3f_1e0b427a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-16T08:00:42Z",
+      "side": 1,
+      "message": "Correct bug is b:149068426.",
+      "revId": "260879ccc3177d42590eaa728104094fd73c8421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "997effa8_95f29668",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
         "patchSetId": 1
