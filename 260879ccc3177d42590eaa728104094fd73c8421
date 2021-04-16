@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997effa8_95f29668",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-16T04:07:06Z",
+      "side": 1,
+      "message": "!63 \u003d\u003d 0. This needs to be ~63.",
+      "range": {
+        "startLine": 607,
+        "startChar": 50,
+        "endLine": 607,
+        "endChar": 53
+      },
+      "revId": "260879ccc3177d42590eaa728104094fd73c8421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f8b669_2ad121f7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-16T04:07:06Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 608,
+        "startChar": 50,
+        "endLine": 608,
+        "endChar": 53
+      },
+      "revId": "260879ccc3177d42590eaa728104094fd73c8421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
