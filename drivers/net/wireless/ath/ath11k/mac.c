@@ -15,6 +15,7 @@
 #include "testmode.h"
 #include "peer.h"
 #include "debugfs_sta.h"
+#include "hif.h"
 
 #define CHAN2G(_channel, _freq, _flags) { \
 	.band                   = NL80211_BAND_2GHZ, \
@@ -4381,10 +4382,43 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
 {
 	struct ath11k *ar = hw->priv;
 	struct ath11k_base *ab = ar->ab;
-	struct ath11k_pdev *pdev = ar->pdev;
+	struct ath11k_pdev *pdev;
 	int ret;
+	int i;
+
+	for (i = 0; i < ab->num_radios; i++) {
+		pdev = &ab->pdevs[i];
+		ar = pdev->ar;
+		if (!ar)
+			continue;
+
+		if (ar->state == ATH11K_STATE_ON)
+			break;
+	}
+
+	if (i == ab->num_radios) {
+		if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
+			return -EAGAIN;
+
+		ret = ath11k_qmi_firmware_start(ab, ATH11K_FIRMWARE_MODE_NORMAL);
+		if (ret) {
+			ath11k_err(ab, "failed to send qmi mode request: %d\n", ret);
+			return ret;
+		}
+
+		ret = ath11k_core_qmi_firmware_ready(ab, false);
+		if (ret) {
+			ath11k_err(ab, "failed to init core: %d\n", ret);
+			return ret;
+		}
+		clear_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
+	}
+
+	ar = hw->priv;
+	pdev = ar->pdev;
 
 	ath11k_mac_drain_tx(ar);
+
 	mutex_lock(&ar->conf_mutex);
 
 	switch (ar->state) {
@@ -4498,8 +4532,11 @@ err:
 static void ath11k_mac_op_stop(struct ieee80211_hw *hw)
 {
 	struct ath11k *ar = hw->priv;
+	struct ath11k_base *ab = ar->ab;
+	struct ath11k_pdev *pdev;
 	struct htt_ppdu_stats_info *ppdu_stats, *tmp;
 	int ret;
+	int i;
 
 	ath11k_mac_drain_tx(ar);
 
@@ -4528,6 +4565,29 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw)
 	synchronize_rcu();
 
 	atomic_set(&ar->num_pending_mgmt_tx, 0);
+
+	pdev = ar->pdev;
+
+	/* Disable IMPS */
+	if (ab->hw_params.idle_ps)
+		ath11k_wmi_pdev_set_param(ar, WMI_PDEV_PARAM_IDLE_PS_CONFIG,
+					  0, pdev->pdev_id);
+
+	for (i = 0; i < ab->num_radios; i++) {
+		pdev = &ab->pdevs[i];
+		ar = pdev->ar;
+		if (!ar || ar->state == ATH11K_STATE_OFF)
+			continue;
+		break;
+	}
+
+	/* All PDEVs on the SoC are down, time to power down
+	 * the device.
+	 */
+	if (i == ab->num_radios) {
+		msleep(500);
+		ath11k_core_halt_device(ab);
+	}
 }
 
 static void
