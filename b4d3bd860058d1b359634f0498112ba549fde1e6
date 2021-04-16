@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f15262_2df571ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-16T15:18:03Z",
+      "side": 1,
+      "message": "levinale@ for drivers/platform/x86/intel_pmc_core.c:\n    Conflict:\n        a9471b47cec60 (\"FROMLIST: platform/x86: intel_pmc_core: Remove global struct pmc_dev\")\n   against:\n        f135b89e286b5 (\"platform/x86: intel_pmc_core: Ignore GBE LTR on Tiger Lake platforms\")\n   f135b89e286b5 already applied: Keep local version\n",
+      "revId": "b4d3bd860058d1b359634f0498112ba549fde1e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
