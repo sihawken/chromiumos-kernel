@@ -4565,6 +4565,7 @@ static int btusb_probe(struct usb_interface *intf,
 		 * (DEVICE_REMOTE_WAKEUP)
 		 */
 		set_bit(BTUSB_WAKEUP_DISABLE, &data->flags);
+		hdev->wbs_pkt_len = 24;
 	}
 
 	if (!reset)
