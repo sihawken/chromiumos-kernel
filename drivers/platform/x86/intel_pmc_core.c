@@ -909,7 +909,11 @@ out_unlock:
 }
 DEFINE_SHOW_ATTRIBUTE(pmc_core_pll);
 
+<<<<<<< HEAD   (95684a Merge "CHROMIUM: Merge 'v5.10.28' into chromeos-5.10" into c)
 static int pmc_core_send_ltr_ignore(struct pmc_dev *pmcdev, u32 value)
+=======
+static int pmc_core_send_ltr_ignore(u32 value)
+>>>>>>> BRANCH (d8cf82 Linux 5.10.29)
 {
 	const struct pmc_reg_map *map = pmcdev->map;
 	u32 reg;
@@ -936,6 +940,7 @@ static ssize_t pmc_core_ltr_ignore_write(struct file *file,
 					 const char __user *userbuf,
 					 size_t count, loff_t *ppos)
 {
+<<<<<<< HEAD   (95684a Merge "CHROMIUM: Merge 'v5.10.28' into chromeos-5.10" into c)
 	struct seq_file *s = file->private_data;
 	struct pmc_dev *pmcdev = s->private;
 	u32 buf_size, value;
@@ -948,6 +953,18 @@ static ssize_t pmc_core_ltr_ignore_write(struct file *file,
 		return err;
 
 	err = pmc_core_send_ltr_ignore(pmcdev, value);
+=======
+	u32 buf_size, value;
+	int err;
+
+	buf_size = min_t(u32, count, 64);
+
+	err = kstrtou32_from_user(userbuf, buf_size, 10, &value);
+	if (err)
+		return err;
+
+	err = pmc_core_send_ltr_ignore(value);
+>>>>>>> BRANCH (d8cf82 Linux 5.10.29)
 
 	return err == 0 ? count : err;
 }
@@ -1555,6 +1572,15 @@ static int pmc_core_probe(struct platform_device *pdev)
 	if (pmcdev->map == &tgl_reg_map) {
 		dev_dbg(&pdev->dev, "ignoring GBE LTR\n");
 		pmc_core_send_ltr_ignore(pmcdev, 3);
+	}
+
+	/*
+	 * On TGL, due to a hardware limitation, the GBE LTR blocks PC10 when
+	 * a cable is attached. Tell the PMC to ignore it.
+	 */
+	if (pmcdev->map == &tgl_reg_map) {
+		dev_dbg(&pdev->dev, "ignoring GBE LTR\n");
+		pmc_core_send_ltr_ignore(3);
 	}
 
 	pmc_core_dbgfs_register(pmcdev);
