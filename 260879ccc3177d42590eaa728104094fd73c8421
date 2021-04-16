@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e303fc_4fb137d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-04-16T08:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff4fd3f_1e0b427a",
+      "revId": "260879ccc3177d42590eaa728104094fd73c8421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997effa8_95f29668",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2a57c8_1a0c052d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-04-16T08:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997effa8_95f29668",
+      "range": {
+        "startLine": 607,
+        "startChar": 50,
+        "endLine": 607,
+        "endChar": 53
+      },
+      "revId": "260879ccc3177d42590eaa728104094fd73c8421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f8b669_2ad121f7",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-16T04:07:06Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 608,
+        "startChar": 50,
+        "endLine": 608,
+        "endChar": 53
+      },
+      "revId": "260879ccc3177d42590eaa728104094fd73c8421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10586c6_2f0e9559",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-04-16T08:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56f8b669_2ad121f7",
       "range": {
         "startLine": 608,
         "startChar": 50,
