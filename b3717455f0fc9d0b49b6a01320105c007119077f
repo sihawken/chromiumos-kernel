@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c33613e_2b209517",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1432880
+      },
+      "writtenOn": "2021-04-16T18:19:10Z",
+      "side": 1,
+      "message": "https://partnerissuetracker.corp.google.com/issues/185554506\nETA 4/19\n\nhttps://partnerissuetracker.corp.google.com/issues/185554507\nETA 5/10",
+      "parentUuid": "600ecc7c_6a39b40b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81bda8f_f23b1c8f",
@@ -304,6 +328,30 @@
       "writtenOn": "2021-04-16T18:08:57Z",
       "side": 1,
       "message": "I agree should be ok, will check the lab results for delta after this lands.",
+      "parentUuid": "6ce2670f_94f370ff",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c35ea8c_bce069e2",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1432880
+      },
+      "writtenOn": "2021-04-16T18:19:10Z",
+      "side": 1,
+      "message": "320ms quoted by kernel for total resume time",
       "parentUuid": "6ce2670f_94f370ff",
       "range": {
         "startLine": 162,
