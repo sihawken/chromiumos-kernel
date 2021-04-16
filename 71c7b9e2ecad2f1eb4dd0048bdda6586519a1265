@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ca2517_7dd56525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-04-16T17:13:15Z",
+      "side": 1,
+      "message": "Can you please provide more context for future readers, e.g. provide more details on the problems that enabling the system IOMMU was creating for this driver. Perhaps along the lines of \"... The IPU driver allocates its own page table that is not mapped via the DMA, and thus the Intel IOMMU driver blocks access giving this error:...\"",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "71c7b9e2ecad2f1eb4dd0048bdda6586519a1265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a65b5e_86d39b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-04-16T17:13:15Z",
+      "side": 1,
+      "message": "Code looks OK to me. Can you please send this upstream and cherry-pick it FROMLIST? \n\n1 question I have is that this bug indeed found an issue that causes this driver to not work *if IOMMU is enabled*. And currently we are working around that by disabling IOMMU for this device (which I agree is acceptable given that this is a trusted internal device). Is the current thinking to keep this work around as permanent solution (because we do not see any future external devices having such IPU devices may be) ?",
+      "revId": "71c7b9e2ecad2f1eb4dd0048bdda6586519a1265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b819c193_ae7898c7",
+        "filename": "drivers/iommu/intel/iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-04-16T17:13:15Z",
+      "side": 1,
+      "message": "This magic numbers (device IDs) are used at multiple places in this file (and then also in your driver). Can you please use #defines for these. I will suggest (but not require, looking at the use of other device ids magic numbers in this file :-() moving them to pci_ids.h so that you can use them in multiple files (here, nd then in your driver).",
+      "range": {
+        "startLine": 60,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 33
+      },
+      "revId": "71c7b9e2ecad2f1eb4dd0048bdda6586519a1265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
