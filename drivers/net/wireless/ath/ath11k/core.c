@@ -664,7 +664,6 @@ err_qmi_deinit:
 static void ath11k_core_soc_destroy(struct ath11k_base *ab)
 {
 	ath11k_debugfs_soc_destroy(ab);
-	ath11k_dp_free(ab);
 	ath11k_reg_free(ab);
 	ath11k_qmi_deinit_service(ab);
 }
@@ -720,23 +719,22 @@ err_pdev_debug:
 
 static void ath11k_core_pdev_destroy(struct ath11k_base *ab)
 {
-	ath11k_spectral_deinit(ab);
-	ath11k_thermal_unregister(ab);
 	ath11k_mac_unregister(ab);
-	ath11k_hif_irq_disable(ab);
-	ath11k_dp_pdev_free(ab);
 	ath11k_debugfs_pdev_destroy(ab);
 }
 
 static int ath11k_core_start(struct ath11k_base *ab,
-			     enum ath11k_firmware_mode mode)
+			     enum ath11k_firmware_mode mode,
+			     bool qmi_mode_req)
 {
 	int ret;
 
-	ret = ath11k_qmi_firmware_start(ab, mode);
-	if (ret) {
-		ath11k_err(ab, "failed to attach wmi: %d\n", ret);
-		return ret;
+	if (qmi_mode_req) {
+		ret = ath11k_qmi_firmware_start(ab, mode);
+		if (ret) {
+			ath11k_err(ab, "failed to attach wmi: %d\n", ret);
+			return ret;
+		}
 	}
 
 	ret = ath11k_wmi_attach(ab);
@@ -848,7 +846,7 @@ err_firmware_stop:
 	return ret;
 }
 
-int ath11k_core_qmi_firmware_ready(struct ath11k_base *ab)
+int ath11k_core_qmi_firmware_ready(struct ath11k_base *ab, bool qmi_mode_req)
 {
 	int ret;
 
@@ -882,7 +880,7 @@ int ath11k_core_qmi_firmware_ready(struct ath11k_base *ab)
 		set_bit(ATH11K_FLAG_RAW_MODE, &ab->dev_flags);
 
 	mutex_lock(&ab->core_lock);
-	ret = ath11k_core_start(ab, ATH11K_FIRMWARE_MODE_NORMAL);
+	ret = ath11k_core_start(ab, ATH11K_FIRMWARE_MODE_NORMAL, qmi_mode_req);
 	if (ret) {
 		ath11k_err(ab, "failed to start core: %d\n", ret);
 		goto err_dp_free;
@@ -895,6 +893,9 @@ int ath11k_core_qmi_firmware_ready(struct ath11k_base *ab)
 	}
 	ath11k_hif_irq_enable(ab);
 	mutex_unlock(&ab->core_lock);
+
+	if (!test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags))
+		ath11k_core_halt_device(ab);
 
 	return 0;
 
@@ -932,7 +933,7 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
 
 	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
 
-	ret = ath11k_core_qmi_firmware_ready(ab);
+	ret = ath11k_core_qmi_firmware_ready(ab, true);
 	if (ret)
 		goto err_hal_srng_deinit;
 
@@ -1100,7 +1101,6 @@ void ath11k_core_deinit(struct ath11k_base *ab)
 	mutex_lock(&ab->core_lock);
 
 	ath11k_core_pdev_destroy(ab);
-	ath11k_core_stop(ab);
 
 	mutex_unlock(&ab->core_lock);
 
@@ -1155,6 +1155,21 @@ err_sc_free:
 	return NULL;
 }
 EXPORT_SYMBOL(ath11k_core_alloc);
+
+void ath11k_core_halt_device(struct ath11k_base *ab)
+{
+	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
+
+	mutex_lock(&ab->core_lock);
+	ath11k_core_stop(ab);
+	ath11k_spectral_deinit(ab);
+	ath11k_thermal_unregister(ab);
+	ath11k_hif_irq_disable(ab);
+	ath11k_dp_pdev_free(ab);
+	mutex_unlock(&ab->core_lock);
+
+	ath11k_dp_free(ab);
+}
 
 MODULE_DESCRIPTION("Core module for Qualcomm Atheros 802.11ax wireless LAN cards.");
 MODULE_LICENSE("Dual BSD/GPL");
