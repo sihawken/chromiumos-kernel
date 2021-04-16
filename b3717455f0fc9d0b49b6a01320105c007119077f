@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "600ecc7c_6a39b40b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-16T17:46:37Z",
+      "side": 1,
+      "message": "I think we should get a bug with an ETA for delivery upstream before we close this comment.",
+      "parentUuid": "5cff8a7d_852fef17",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e81bda8f_f23b1c8f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -233,6 +257,30 @@
       "side": 1,
       "message": "yes, we want this for morphius too: eventually. But we can do that separately.",
       "parentUuid": "f16f393b_ff8d2da5",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "b3717455f0fc9d0b49b6a01320105c007119077f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce2670f_94f370ff",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2021-04-16T17:46:37Z",
+      "side": 1,
+      "message": "Resume time limit: https://chromeos.google.com/partner/dlm/docs/latest-requirements/chromebook.html#performance-2\n\nfor s3, resume must take no longer than 1s to transition from suspend to active. That is Bios+Kernel time together. Our waiver is for 2.133s. Note the 500ms measurement error due to signing with developer keys/using test images. b/173167838\n\nVilboz14 is hovering around 1.95, and Vilboz is around 1.86 in Crosbolt. Dropping 500ms \u003d\u003e 1.4s / 1.3s. This seems like it should be ok.\n\nEd: you ok with this?\nJulian: 320ms additional kernel resume time, or just 320ms kernel time?",
+      "parentUuid": "a5ac0560_a97760e3",
       "range": {
         "startLine": 162,
         "startChar": 18,
