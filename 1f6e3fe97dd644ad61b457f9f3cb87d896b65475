@@ -16,6 +16,29 @@
       "message": "We are going to cherry pick to a new stability branch, not to mainline r90. Cindy will provide the stability branch:\nhttps://ci.chromium.org/ui/p/chromeos/builders/release/brancher/b8849770960823093920/overview\n  \"branch_name\": \"stabilize-13816.51.B\",\n",
       "revId": "1f6e3fe97dd644ad61b457f9f3cb87d896b65475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90a622d_11bf2a60",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2021-04-18T23:38:59Z",
+      "side": 1,
+      "message": "Lost the leading \u0027 \u0027.  Please align lines here and below (156) with opening \u0027(\u0027.",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "1f6e3fe97dd644ad61b457f9f3cb87d896b65475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
