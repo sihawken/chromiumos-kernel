@@ -73,6 +73,23 @@
       "message": "Test result from George. Thank you for the result. \n\nhttps://buganizer.corp.google.com/issues/176564122#comment100\n\n tested bit-stream with your patch, it works very well.\n\n#1: pass\n\n#2: can pass\n\n#4: can pass as expected",
       "revId": "d42c5efd69ae49578dc8ae1ec150a1d7cc95f9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dcf5d2_5a7fd962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-04-19T23:01:30Z",
+      "side": 1,
+      "message": "Hi Pi-Hsun, \n\nWas there any reason to revert some previous changes with patch set 13?",
+      "revId": "d42c5efd69ae49578dc8ae1ec150a1d7cc95f9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
