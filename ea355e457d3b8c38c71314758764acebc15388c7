@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbae4da_583c40af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-04-19T09:53:59Z",
+      "side": 1,
+      "message": "@Maharaja,\n\nCan you resolve the merge conflict and upload the patchset?",
+      "revId": "ea355e457d3b8c38c71314758764acebc15388c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
