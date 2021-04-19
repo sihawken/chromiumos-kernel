@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd974a0_5ef581e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-19T22:11:46Z",
+      "side": 1,
+      "message": "I don\u0027t think Realtek always hits CQ+2 on their own -- for one, they can\u0027t read our test results, so when it gets rejected, it\u0027s not easy for them to tell what\u0027s wrong.\n\nI\u0027ll submit the UPSTREAM and FROMGIT stuff. It\u0027s not clear if the FROMLIST stuff is the latest version.",
+      "revId": "647cfd2cfda6f0f3469f56421174ac012d75758c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1590b48e_a759eeae",
