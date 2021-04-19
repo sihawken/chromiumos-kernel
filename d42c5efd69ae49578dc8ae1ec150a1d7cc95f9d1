@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd9931d_7ea481a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-04-19T23:18:40Z",
+      "side": 1,
+      "message": "Added this in the title. Assumed this is needed for most of our changes for MTK. If there is nuance for different title pre-fix also needs to be used, please let me know.",
+      "parentUuid": "2c2c2152_46756897",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "d42c5efd69ae49578dc8ae1ec150a1d7cc95f9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4734ef94_39637365",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-04-14T03:00:44Z",
       "side": 1,
       "message": "Signed-off-by from author seems to be missing?",
+      "revId": "d42c5efd69ae49578dc8ae1ec150a1d7cc95f9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840ae1e8_b052df45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-04-19T23:18:40Z",
+      "side": 1,
+      "message": "Thank you Alex. I added before, but it was reverted. Added back.",
+      "parentUuid": "4734ef94_39637365",
       "revId": "d42c5efd69ae49578dc8ae1ec150a1d7cc95f9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
