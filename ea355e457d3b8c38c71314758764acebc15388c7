@@ -16,6 +16,23 @@
       "message": "@Maharaja,\n\nCan you resolve the merge conflict and upload the patchset?",
       "revId": "ea355e457d3b8c38c71314758764acebc15388c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08878ca5_98da6d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444986
+      },
+      "writtenOn": "2021-04-20T10:51:27Z",
+      "side": 1,
+      "message": "Functionality Test:\n\n- The non_aggr_sw_retry_thold debugfs was present after adding this CL\n- Successfully able to read and write the debugfs \n\nSanity Test:\n\nWe have carried Sanity test and below are the tests which we have carried with the results:\n- Connected a wireless STA on 5Ghz and run connect/disconnect test from wireless STA on 5GHz - Test duration 1hr\n- Run bi-directional traffic between the wirelessly connected 5GHz station with wired STA connected to Gale LAN0 - Test duration 1 hr\n\n\u003e Test results: There was no kernel panic, reboot etc observed during these 2hrs.\n",
+      "revId": "ea355e457d3b8c38c71314758764acebc15388c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
