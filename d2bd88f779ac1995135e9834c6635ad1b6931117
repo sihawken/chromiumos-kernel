@@ -374,6 +374,30 @@
       },
       "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c479480f_80ecedb9",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-20T22:55:20Z",
+      "side": 1,
+      "message": "\u003e case 2: rt is NULL\n\u003e if it is an external switch, just supply this switch as an argument to device_for_each_child_reverse(), so remove_retimer() can be called for its children. This is what L1185 achieves.\n\u003e \n\u003e RE: what situation exists where tb_route(sw) is not NULL, and rt !\u003d NULL,\n\u003e \n\u003e DUT (0) -\u003e GR (1) (via PORT B) -\u003e GR (2)\n\u003e \n\u003e In this case, if GR at depth 2 is removed, we would run into the above scenario.\n\u003e \n\u003e In this case, rt will be set and tb_route(sw) is non-zero.\n\nThis is the part I don\u0027t understand. GR (2) is an \"external switch\" here right? You just mentioned that that corresponds to \"case 2: rt is NULL\", but it\u0027s now being mentioned that rt !\u003d NULL.\n\n\n\u003e \n\u003e RE: why do you want to avoid calling remove_retimer in that case\n\u003e This will freely allow the removal of a retimer that belongs to GR (1), when GR(2) is removed, which is not intended in this case, per the above scenario. Hence, we avoid that scenario by limiting the check for switches (by using !rt).\n\nCan you elaborate on how this check prevents that, perhaps walking me through the exact invocations? The statements above seem a little contradictory to me, but I\u0027m going to assume that rt !\u003d NULL for GR(2). When GR(2) is unplugged:\n- tb_retimer_remove_all() is called for the switch on GR(2)\n- rt !\u003d NULL (and will always remain so for this call to tb_retimer_remove_all)\n- The clause on L1184 is satisfied, and the L1186 iterator is called.\n- What happens next? Why is GR(1) being mentioned here? And what is inaccurate in the above timeline? \n\nSorry for the extended questions (perhaps I don\u0027t have the model of switches and retimer devices down right), but we\u0027ve been bitten by this bit of code before, and I\u0027d like to completely understand what is being done here to prevent regressions.",
+      "parentUuid": "f6adec30_c89a8655",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
