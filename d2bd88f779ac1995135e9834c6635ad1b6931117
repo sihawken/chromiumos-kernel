@@ -209,6 +209,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b37e3a_1ed6e465",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-20T22:38:21Z",
+      "side": 1,
+      "message": "If the USB4 port reports that it does not have USB4 port capability, I am not sure if there is any way to enumerate that retimer. I am following it up with Mika to see if there is any way out there.",
+      "parentUuid": "df08ed62_60f724db",
+      "range": {
+        "startLine": 1184,
+        "startChar": 5,
+        "endLine": 1184,
+        "endChar": 19
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad8f207_88c0d860",
@@ -318,6 +342,30 @@
       "side": 1,
       "message": "I apologize but the above doesn\u0027t clarify things.\n\nIf tb_route(sw) is not 0/NULL, why does it matter what the value of |rt| is?  tb_route(sw) !\u003d 0/NULL should be sufficient to ascertain that this is a non-onboard switch.\n\nPut differently: what situation exists where tb_route(sw) is not NULL, and rt !\u003d NULL, and why do you want to avoid calling remove_retimer in that case?\n\nThe logic here sounds convoluted and it is a concern for me regarding implementation.",
       "parentUuid": "f01fd620_bb5b2575",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6adec30_c89a8655",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-20T22:38:21Z",
+      "side": 1,
+      "message": "RE: If tb_route(sw) is not 0/NULL, why does it matter what the value of |rt| is? \n\ncase 1: rt is non-NULL:\nif it is a retimer device (rt is not NULL), we still would want to ensure that the retimer that is being removed belongs to the switch that is being removed.\nThis is already taken care in L1184 with a check for matching switch.\n\ncase 2: rt is NULL\nif it is an external switch, just supply this switch as an argument to device_for_each_child_reverse(), so remove_retimer() can be called for its children. This is what L1185 achieves.\n\nRE: what situation exists where tb_route(sw) is not NULL, and rt !\u003d NULL,\n\nDUT (0) -\u003e GR (1) (via PORT B) -\u003e GR (2)\n\nIn this case, if GR at depth 2 is removed, we would run into the above scenario.\n\nIn this case, rt will be set and tb_route(sw) is non-zero.\n\nRE: why do you want to avoid calling remove_retimer in that case\nThis will freely allow the removal of a retimer that belongs to GR (1), when GR(2) is removed, which is not intended in this case, per the above scenario. Hence, we avoid that scenario by limiting the check for switches (by using !rt).",
+      "parentUuid": "6c10db53_f87c7118",
       "range": {
         "startLine": 1185,
         "startChar": 11,
