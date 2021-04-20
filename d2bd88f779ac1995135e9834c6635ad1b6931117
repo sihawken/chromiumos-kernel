@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b5dc5e_7af20d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339301
+      },
+      "writtenOn": "2021-04-20T18:14:22Z",
+      "side": 1,
+      "message": "Verified +1 based on the results posted in partner bug: https://partnerissuetracker.corp.google.com/issues/185219629",
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f31bbb47_82d8d7be",
