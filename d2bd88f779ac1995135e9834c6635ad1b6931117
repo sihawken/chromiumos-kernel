@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "692948c7_608db31d",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-20T19:51:19Z",
+      "side": 1,
+      "message": "If the USB4 capability is not going to be set, it effectively means that USB4 port of USB4/TBT3 does not support USB4 capability. So even if a retimer is present in that port, we can not interface to that retimer using USB4 retimer base spec.\n\nLet me find out if there is a way to interface to such retimers present in TBT3 devices with USB4 port capability not set. This is outside the scope of this particular CL/fix.\n\nWe just got the validation data in with no regressions. Jaya will be adding the missing validation data (cold boot cycles and typec mode tests) in the crosbug.",
+      "parentUuid": "c7509d32_bb371e44",
+      "range": {
+        "startLine": 1184,
+        "startChar": 5,
+        "endLine": 1184,
+        "endChar": 19
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad8f207_88c0d860",
