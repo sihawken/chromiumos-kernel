@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a74ad43_058dd1ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-04-20T02:03:09Z",
+      "side": 1,
+      "message": "Hi all,\n\nIn order to upstream, I push new patches to review.\n\n1: Using new struct mtk_vdec_comp_dev for component device\n2: For mt8183/mt8173 still using older non-component architecture\n3: Add new irq handler for component",
+      "revId": "a9921c2246d4121cd136912fa98f802f13a86859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
