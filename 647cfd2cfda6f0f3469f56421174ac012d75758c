@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d88c6e5_729966c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-20T05:16:23Z",
+      "side": 1,
+      "message": "I think the gap-k series is only rebased, CFO one is aligned with the accepted version (whitespace -\u003e tab change), and the statistic one is accepted as-is.\n\nLooks like there\u0027s failure in hatch-cq already. I\u0027ll submit all CLs to CQ later.",
+      "parentUuid": "2cd974a0_5ef581e4",
+      "revId": "647cfd2cfda6f0f3469f56421174ac012d75758c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1590b48e_a759eeae",
