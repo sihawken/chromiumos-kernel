@@ -55,7 +55,7 @@ ap_ts_pen_1v8: &i2c4 {
 
 &panel {
 	compatible = "samsung,atna33xc20";
-
+	bl-enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;
 	/delete-property/ backlight;
 };
 
