@@ -256,6 +256,17 @@
 };
 
 &pio {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pio_default>;
+
+	pio_default: pio_default {
+		wifi_enable {
+			pinmux = <PINMUX_GPIO58__FUNC_GPIO58>;
+			output-high;
+			drive-strength = <MTK_DRIVE_14mA>;
+		};
+	};
+	
 	cr50_irq: cr50_irq {
 		pins_bus {
 			pinmux = <PINMUX_GPIO88__FUNC_GPIO88>;
