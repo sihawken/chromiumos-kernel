@@ -1559,6 +1559,9 @@ out_unlock:
 }
 EXPORT_SYMBOL_GPL(kill_pid_usb_asyncio);
 
+
+extern int vshd_pid, logd_pid;
+
 /*
  * kill_something_info() interprets pid in interesting ways just like kill(2).
  *
@@ -1569,6 +1572,12 @@ EXPORT_SYMBOL_GPL(kill_pid_usb_asyncio);
 static int kill_something_info(int sig, struct kernel_siginfo *info, pid_t pid)
 {
 	int ret;
+
+	if (pid < 0 && (sig == SIGTERM || sig == SIGKILL) &&
+	        (pid == -vshd_pid || pid == -logd_pid) ) {
+	   pr_warn("HACK: protect service %d from signal %d\n", -pid, sig);
+	   return -EPERM;
+	}
 
 	if (pid > 0)
 		return kill_proc_info(sig, info, pid);
