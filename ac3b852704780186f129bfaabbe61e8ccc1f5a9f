@@ -16,6 +16,24 @@
       "message": "+hsinyi FYI, we\u0027ll need to figure out a way to boot both MT8183 and MT8195 on 5.10 kernel with different Mali drivers.",
       "revId": "ac3b852704780186f129bfaabbe61e8ccc1f5a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049510d7_10d2a260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-04-21T11:31:22Z",
+      "side": 1,
+      "message": "How about https://crrev.com/c/2843212 and https://crrev.com/c/2843709? I tested on kukui 5.10, should also worked on mt8195 after we add the flag",
+      "parentUuid": "5701c96d_784941e1",
+      "revId": "ac3b852704780186f129bfaabbe61e8ccc1f5a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
