@@ -16,6 +16,24 @@
       "message": "I\u0027m not familiar with the kernel code review process, does this need to upstream first?",
       "revId": "9e31cb8631b1c6b5812f03948a6d2acdbbf45f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e7ee0e_03afdd7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-04-22T05:43:57Z",
+      "side": 1,
+      "message": "IIUC, we don\u0027t need to upstream dts setting.",
+      "parentUuid": "4c55df3c_5326705b",
+      "revId": "9e31cb8631b1c6b5812f03948a6d2acdbbf45f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
