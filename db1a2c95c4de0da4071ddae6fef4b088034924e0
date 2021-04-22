@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab21901_630e5152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-04-22T01:22:40Z",
+      "side": 1,
+      "message": "This is a NOP but just change the file permission (upstream doesn\u0027t have such issue).",
+      "revId": "db1a2c95c4de0da4071ddae6fef4b088034924e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
