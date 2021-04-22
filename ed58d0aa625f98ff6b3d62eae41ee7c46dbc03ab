@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2235d6b8_1438d9ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-22T19:25:46Z",
+      "side": 1,
+      "message": "If you backported this patch, there would no longer be a conflict:\n\n```\ncommit 702c08d6d034868ee8025936f00ed56f005b2327\nAuthor: Jani Nikula \u003cjani.nikula@intel.com\u003e\nDate:   Wed Jan 13 16:37:26 2021 +0200\n\n    drm/i915/display: remove useless use of inline\n\n    skl_scaler_get_filter_select() isn\u0027t static and can\u0027t be inline.\n\n    Reviewed-by: Ville Syrjälä \u003cville.syrjala@linux.intel.com\u003e\n    Signed-off-by: Jani Nikula \u003cjani.nikula@intel.com\u003e\n    Link: https://patchwork.freedesktop.org/patch/msgid/20210113143726.19701-1-jani.nikula@intel.com\n```",
+      "revId": "ed58d0aa625f98ff6b3d62eae41ee7c46dbc03ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
