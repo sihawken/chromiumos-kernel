@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbfd811_162883bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-22T19:32:58Z",
+      "side": 1,
+      "message": "\u003e  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\u003e !! NOTE: This patch has been referenced in the Fixes: tag of another commit. If\n\u003e !!       you haven\u0027t already, consider backporting the following patch[es]:\n\u003e !!  c7da2782abca drm/i915: Make lspcon_init() static\n\u003e !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\nI don\u0027t see this patch in your set, is it not needed?\n\n\nThere\u0027s a lot of difference between this backport and the upstream version. Unfortunately I can\u0027t tell why because the conflict resolution description is the generic copypasta (which i complained about last week in a different patch).",
+      "revId": "b74d317336fe49793dcc7c7c18653d798cd5cca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
