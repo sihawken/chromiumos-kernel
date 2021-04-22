@@ -16,6 +16,23 @@
       "message": "LGTM, leaving for Grant to +2 in case he has any comments.",
       "revId": "1b409b443d32200a6fd480001779e6b7dbc54e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6511c939_d4b9f21e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-04-22T18:53:02Z",
+      "side": 1,
+      "message": "I\u0027m not thrilled with how more PCI IDs are listed here than in the IPU driver...but I don\u0027t expect that is a security issue. More important that Intel focus on IPU6 driver update and upstreaming.",
+      "revId": "1b409b443d32200a6fd480001779e6b7dbc54e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
