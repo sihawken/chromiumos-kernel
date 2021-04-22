@@ -1753,7 +1753,8 @@ static int _tmc_disable_etr_sink(struct coresight_device *csdev,
 	if ((drvdata->out_mode == TMC_ETR_OUT_MODE_USB
 		&& drvdata->byte_cntr->sw_usb)
 		|| drvdata->out_mode == TMC_ETR_OUT_MODE_MEM) {
-		if (drvdata->out_mode == TMC_ETR_OUT_MODE_MEM)
+		if (drvdata->out_mode == TMC_ETR_OUT_MODE_MEM
+		    && drvdata->mode == CS_MODE_SYSFS)
 			tmc_etr_byte_cntr_stop(drvdata->byte_cntr);
 		//else {
 		//	usb_bypass_stop(drvdata->byte_cntr);
@@ -1768,12 +1769,8 @@ static int _tmc_disable_etr_sink(struct coresight_device *csdev,
 
 static int tmc_disable_etr_sink(struct coresight_device *csdev)
 {
-	struct tmc_drvdata *drvdata = dev_get_drvdata(csdev->dev.parent);
-	int ret;
+	int ret = _tmc_disable_etr_sink(csdev, false);
 
-	mutex_lock(&drvdata->mem_lock);
-	ret = _tmc_disable_etr_sink(csdev, false);
-	mutex_unlock(&drvdata->mem_lock);
 	return ret;
 }
 
