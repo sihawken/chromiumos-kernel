@@ -145,22 +145,36 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
 	if (pdev->vendor == PCI_VENDOR_ID_AMD &&
 		(pdev->device == 0x145c ||
 		 pdev->device == 0x15e0 ||
+<<<<<<< HEAD   (9df8eb FROMLIST: rtw88: refine napi deinit flow)
 		pdev->device == 0x15e1 ||
 		pdev->device == 0x15e5 ||
 		pdev->device == 0x43bb))
+=======
+		 pdev->device == 0x15e1 ||
+		 pdev->device == 0x15e5 ||
+		 pdev->device == 0x43bb)) {
+>>>>>>> CHANGE (ef1be3 CHROMIUM: USB: (WIP) adding a fix for the AMD XHCI controlle)
 		xhci->quirks |= XHCI_SUSPEND_DELAY;
+	}
 
 	if (pdev->vendor == PCI_VENDOR_ID_AMD &&
+<<<<<<< HEAD   (9df8eb FROMLIST: rtw88: refine napi deinit flow)
 	    (pdev->device == 0x15e0 ||
 	    pdev->device == 0x15e1 ||
 	    pdev->device == 0x15e5))
+=======
+	    (pdev->device == 0x15e0 || pdev->device == 0x15e1 || pdev->device == 0x15e5))
+>>>>>>> CHANGE (ef1be3 CHROMIUM: USB: (WIP) adding a fix for the AMD XHCI controlle)
 		xhci->quirks |= XHCI_SNPS_BROKEN_SUSPEND;
 
+<<<<<<< HEAD   (9df8eb FROMLIST: rtw88: refine napi deinit flow)
 	if (pdev->vendor == PCI_VENDOR_ID_AMD && pdev->device == 0x15e5) {
 		xhci->quirks |= XHCI_DISABLE_SPARSE;
 		xhci->quirks |= XHCI_RESET_ON_RESUME;
 	}
 
+=======
+>>>>>>> CHANGE (ef1be3 CHROMIUM: USB: (WIP) adding a fix for the AMD XHCI controlle)
 	if (pdev->vendor == PCI_VENDOR_ID_AMD)
 		xhci->quirks |= XHCI_TRUST_TX_LENGTH;
 
