@@ -3,6 +3,7 @@
  * Copyright (C) 2021 MediaTek Inc.
  */
 /dts-v1/;
+#include <arm/cros-ec-keyboard.dtsi>
 #include <dt-bindings/gpio/gpio.h>
 #include "mt8195.dtsi"
 #include "mt6359.dtsi"
