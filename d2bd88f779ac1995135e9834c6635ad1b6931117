@@ -233,6 +233,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ccfe8c_86dbf739",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-22T19:49:17Z",
+      "side": 1,
+      "message": "Mika also confirmed that there is no way to support such retimers that are connected to USB4 ports that do not advertise \"usb4 port capability\" support.",
+      "parentUuid": "74b37e3a_1ed6e465",
+      "range": {
+        "startLine": 1184,
+        "startChar": 5,
+        "endLine": 1184,
+        "endChar": 19
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad8f207_88c0d860",
