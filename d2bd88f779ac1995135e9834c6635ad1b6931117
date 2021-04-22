@@ -257,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cbac9c_4df1cafd",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-22T20:21:42Z",
+      "side": 1,
+      "message": "Ack. Thanks for confirming.",
+      "parentUuid": "33ccfe8c_86dbf739",
+      "range": {
+        "startLine": 1184,
+        "startChar": 5,
+        "endLine": 1184,
+        "endChar": 19
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad8f207_88c0d860",
@@ -438,6 +462,30 @@
       "side": 1,
       "message": "Let me see if I can explain this right.\n\nRE: GR (2) is an \"external switch\" here right? You just mentioned that that corresponds to \"case 2: rt is NULL\", but it\u0027s now being mentioned that rt !\u003d NULL.\n\n\"case 2: rt is NULL\nif it is an external switch, just supply this switch as an argument to device_for_each_child_reverse(), so remove_retimer() can be called for its children. This is what L1185 achieves.\"\n\nThe above is a continuation after \"case 1: rt is non-NULL:\".\nThis should not be mixed up with the response after \"RE: what situation exists where tb_route(sw) is not NULL, and rt !\u003d NULL,\".\n\nRE: I\u0027m going to assume that rt !\u003d NULL for GR(2).\n\nWhen GR(2) is unplugged, we will see both rt !\u003d NULL as well as rt \u003d\u003d NULL, as both GR(2) as well as the retimer in GR(2) are children of that USB4 port to which GR(1) is connected.\n\ntb_retimer_remove_all() will be invoked with retimer device (if the switch has a retimer device) as well as switch device as an argument.\n\nRE: When GR(2) is removed, this will freely allow the removal of a retimer that belongs to GR (1)\n\nCorrection above.\n\"retimer that belongs to GR(1)\" should be replaced with \"retimer that does not belong to GR(2)\", which includes onboard retimers as well (which required this fix https://chromium.googlesource.com/chromiumos/third_party/kernel/+/5e4e80185d41b838efdd7ea84df8913f3e655d47).\n\nWe have spent considerable amount of time here.\n\nI think we can take care of this in 2 steps, to meet M91 certification needs.\n\n1) Merge this change which is backed by the validation data to unblock certification and\n2) Remove the !rt check in line 1185 and start a new round of validation. Once all data checks out well, we can merge that change.\n\nLet me know what you think.",
       "parentUuid": "c479480f_80ecedb9",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9555c44e_f43db2cd",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-22T20:21:42Z",
+      "side": 1,
+      "message": "\u003e tb_retimer_remove_all() will be invoked with retimer device (if the switch has a retimer device) as well as switch device as an argument.\n\u003e \n\u003e RE: When GR(2) is removed, this will freely allow the removal of a retimer that belongs to GR (1)\n\u003e \n\u003e Correction above.\n\u003e \"retimer that belongs to GR(1)\" should be replaced with \"retimer that does not belong to GR(2)\", which includes onboard retimers as well (which required this fix https://chromium.googlesource.com/chromiumos/third_party/kernel/+/5e4e80185d41b838efdd7ea84df8913f3e655d47).\n\u003e \n\nThis doesn\u0027t at all explain why this check addresses the case of GR(1) or \"retimer that does not belong to GR(2)\" when GR(2) is unplugged.\n\n\u003e We have spent considerable amount of time here.\n\nYes, I agree, and it is a time sink for us too, but that is not a justification to submit code that I frankly can\u0027t understand. Perhaps if the solution was better architected to begin with (back in M90) we wouldn\u0027t be spending all this time with fixes, and dealing with these edge-cases.\n\n\u003e \n\u003e I think we can take care of this in 2 steps, to meet M91 certification needs.\n\u003e \n\u003e 1) Merge this change which is backed by the validation data to unblock certification and\n\u003e 2) Remove the !rt check in line 1185 and start a new round of validation. Once all data checks out well, we can merge that change.\n\u003e \n\u003e Let me know what you think.\n\nI don\u0027t concur with this approach. Either the |!rt| is not required, in which it should be removed in this CL itself. Or it is required, in which you need to provide justification of why it is required and what specific case it solves.\n\nTo be clear: I am not opposed to this change, and it may seem like I\u0027m splitting hairs, but:\n- This code has caused a regression in the past, \n- I want to make sure any modification here actually addresses a specific issue.\n\nThe last time a fix was submitted, it was stated that it \"passed validation\" yet here we are with this CL. We would like to avoid this churn.\n\nPlease clearly detail the exact sequence of calls to tb_retimer_remove_all() for the topology you mention *when GR(2) is disconnected*, with what |rt| and |sw| should be for each invocation.\n\nAlso, as a follow up: Please state on the bug exactly what the \"certification\" requirements are. This will help us look at this CL on this platform, as well as implementations on future platforms, more holistically than this fragmented approach.",
+      "parentUuid": "dc6eece2_8caf234f",
       "range": {
         "startLine": 1185,
         "startChar": 11,
