@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9abc17_2fb18018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-04-22T14:43:08Z",
+      "side": 1,
+      "message": "LGTM, leaving for Grant to +2 in case he has any comments.",
+      "revId": "1b409b443d32200a6fd480001779e6b7dbc54e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
