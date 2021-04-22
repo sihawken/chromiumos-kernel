@@ -398,6 +398,30 @@
       },
       "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6eece2_8caf234f",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-22T01:28:00Z",
+      "side": 1,
+      "message": "Let me see if I can explain this right.\n\nRE: GR (2) is an \"external switch\" here right? You just mentioned that that corresponds to \"case 2: rt is NULL\", but it\u0027s now being mentioned that rt !\u003d NULL.\n\n\"case 2: rt is NULL\nif it is an external switch, just supply this switch as an argument to device_for_each_child_reverse(), so remove_retimer() can be called for its children. This is what L1185 achieves.\"\n\nThe above is a continuation after \"case 1: rt is non-NULL:\".\nThis should not be mixed up with the response after \"RE: what situation exists where tb_route(sw) is not NULL, and rt !\u003d NULL,\".\n\nRE: I\u0027m going to assume that rt !\u003d NULL for GR(2).\n\nWhen GR(2) is unplugged, we will see both rt !\u003d NULL as well as rt \u003d\u003d NULL, as both GR(2) as well as the retimer in GR(2) are children of that USB4 port to which GR(1) is connected.\n\ntb_retimer_remove_all() will be invoked with retimer device (if the switch has a retimer device) as well as switch device as an argument.\n\nRE: When GR(2) is removed, this will freely allow the removal of a retimer that belongs to GR (1)\n\nCorrection above.\n\"retimer that belongs to GR(1)\" should be replaced with \"retimer that does not belong to GR(2)\", which includes onboard retimers as well (which required this fix https://chromium.googlesource.com/chromiumos/third_party/kernel/+/5e4e80185d41b838efdd7ea84df8913f3e655d47).\n\nWe have spent considerable amount of time here.\n\nI think we can take care of this in 2 steps, to meet M91 certification needs.\n\n1) Merge this change which is backed by the validation data to unblock certification and\n2) Remove the !rt check in line 1185 and start a new round of validation. Once all data checks out well, we can merge that change.\n\nLet me know what you think.",
+      "parentUuid": "c479480f_80ecedb9",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
