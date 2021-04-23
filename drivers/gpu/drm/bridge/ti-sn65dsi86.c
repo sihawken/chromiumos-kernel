@@ -258,6 +258,7 @@ static void ti_sn65dsi86_enable_comms(struct ti_sn65dsi86 *pdata)
 {
 	mutex_lock(&pdata->comms_mutex);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	/* configure bridge ref_clk */
 	ti_sn_bridge_set_refclk_freq(pdata);
 
@@ -289,6 +290,7 @@ static void ti_sn65dsi86_disable_comms(struct ti_sn65dsi86 *pdata)
 {
 	mutex_lock(&pdata->comms_mutex);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	pdata->comms_enabled = false;
 	clk_disable_unprepare(pdata->refclk);
 
@@ -299,6 +301,8 @@ static int __maybe_unused ti_sn65dsi86_resume(struct device *dev)
 {
 	struct ti_sn65dsi86 *pdata = dev_get_drvdata(dev);
 	int ret;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	ret = regulator_bulk_enable(SN_REGULATOR_SUPPLY_NUM, pdata->supplies);
 	if (ret) {
@@ -325,6 +329,8 @@ static int __maybe_unused ti_sn65dsi86_suspend(struct device *dev)
 {
 	struct ti_sn65dsi86 *pdata = dev_get_drvdata(dev);
 	int ret;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	if (pdata->refclk)
 		ti_sn65dsi86_disable_comms(pdata);
@@ -929,6 +935,7 @@ static ssize_t ti_sn_aux_transfer(struct drm_dp_aux *aux,
 	pm_runtime_get_sync(pdata->dev);
 	mutex_lock(&pdata->comms_mutex);
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	/*
 	 * If someone tries to do a DDC over AUX transaction before pre_enable()
 	 * on a device without a dedicated reference clock then we just can't

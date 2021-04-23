@@ -330,6 +330,7 @@ static int panel_simple_disable(struct drm_panel *panel)
 static int panel_simple_suspend(struct device *dev)
 {
 	struct panel_simple *p = dev_get_drvdata(dev);
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
 
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
 	regulator_disable(p->supply);
@@ -346,12 +347,15 @@ static int panel_simple_unprepare(struct drm_panel *panel)
 	struct panel_simple *p = to_panel_simple(panel);
 	int ret;
 
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
+
 	/* Unpreparing when already unprepared is a no-op */
 	if (!p->prepared)
 		return 0;
 
 	pm_runtime_mark_last_busy(panel->dev);
 	ret = pm_runtime_put_autosuspend(panel->dev);
+	pr_info("DOUG: %s, ret=%d\n", __func__, ret);
 	if (ret < 0)
 		return ret;
 	p->prepared = false;
@@ -383,6 +387,8 @@ static int panel_simple_prepare_once(struct panel_simple *p)
 	int err;
 	int hpd_asserted;
 	unsigned long hpd_wait_us;
+
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
 
 	panel_simple_wait(p->unprepared_time, p->desc->delay.unprepare);
 
@@ -463,11 +469,14 @@ static int panel_simple_prepare(struct drm_panel *panel)
 	struct panel_simple *p = to_panel_simple(panel);
 	int ret;
 
+	pr_info("DOUG: %s, prepared=%d\n", __func__, p->prepared);
+
 	/* Preparing when already prepared is a no-op */
 	if (p->prepared)
 		return 0;
 
 	ret = pm_runtime_get_sync(panel->dev);
+	pr_info("DOUG: %s, ret=%d\n", __func__, ret);
 	if (ret < 0) {
 		pm_runtime_put_autosuspend(panel->dev);
 		return ret;
@@ -505,8 +514,11 @@ static int panel_simple_get_modes(struct drm_panel *panel,
 	if (p->ddc) {
 		pm_runtime_get_sync(panel->dev);
 
-		if (!p->edid)
+		if (!p->edid) {
+			pr_info("DOUG: %s %d\n", __func__, __LINE__);
 			p->edid = drm_get_edid(connector, p->ddc);
+			pr_info("DOUG: %s %d\n", __func__, __LINE__);
+		}
 
 		if (p->edid)
 			num += drm_add_edid_modes(connector, p->edid);
