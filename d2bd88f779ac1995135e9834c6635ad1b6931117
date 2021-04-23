@@ -494,6 +494,30 @@
       },
       "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c471654_4e258f8b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-23T19:43:39Z",
+      "side": 1,
+      "message": "Worked with Kranthi who has 2 GRs to study this.\nWe find that \"rt\" is not set in any of the scenarios of GR removal at depth 2 as well as depth 1. This is different from my earlier observations, when I had the fix https://hsdes.intel.com/appstore/article/#/18015839565, where I was using a TBT3 dock at depth 1.\n\nRE: code that I frankly can\u0027t understand\nLet me know if a quick hangout meeting would help.\n\nRE: if the solution was better architected to begin with (back in M90)\nThis was the best we could do at that time, given the test cases we had known at that time.\n\nRE: The last time a fix was submitted, it was stated that it \"passed validation\" yet here we are with this CL\nYes. This particular test was not part of the validation, but got notified by the certification team about this failure. Now, the new set of validation would cover this scenario. We already discussed this in the meeting.\n\nRE: Please clearly detail the exact sequence of calls to tb_retimer_remove_all()\nAs we see, rt is not set in any scenario.\n\nIf we remove the (!rt) check, we are allowing for device_for_each_child_reverse() to be called, when rt is set. This is not required for the fix, as we only need to allow for device_for_each_child_reverse() to be called when !rt, which is what this CL removes from line 1189 of the base patch.\nAgain, let me know if a hangout meeting would help.\n\nWe went ahead and removed !rt check and have not found any regressions (like removal of onboard retimers or retimers that do not belong to the switch being removed.).\n\nRE: Please state on the bug exactly what the \"certification\" requirements are\nThe bug description states the requirement (which is \"Voxel: USB4: Non onboard retimers are not removed during external switch removal\").\nThe certification team finds the above as an issue.",
+      "parentUuid": "9555c44e_f43db2cd",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
