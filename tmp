@@ -1,0 +1,673 @@
+./scripts/selinux/mdp/mdp.c:#ifdef CONFIG_BTRFS_FS
+./drivers/bluetooth/btrtl.h:#if IS_ENABLED(CONFIG_BT_RTL)
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_H4
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_BCSP
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_LL
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_ATH3K
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_3WIRE
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_INTEL
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_BCM
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_QCA
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_AG6XX
+./drivers/bluetooth/hci_uart.h:#ifdef CONFIG_BT_HCIUART_MRVL
+./drivers/bluetooth/hci_h5.c:#ifdef CONFIG_BT_HCIUART_RTL
+./drivers/bluetooth/hci_h5.c:#ifdef CONFIG_BT_HCIUART_RTL
+./drivers/bluetooth/hci_h5.c:#ifdef CONFIG_BT_HCIUART_RTL
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_INTEL
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_BCM
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_H4
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_BCSP
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_LL
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_ATH3K
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_3WIRE
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_INTEL
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_BCM
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_QCA
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_AG6XX
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_MRVL
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_H4
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_BCSP
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_LL
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_ATH3K
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_3WIRE
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_INTEL
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_BCM
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_QCA
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_AG6XX
+./drivers/bluetooth/hci_ldisc.c:#ifdef CONFIG_BT_HCIUART_MRVL
+./drivers/bluetooth/btusb.c:static bool enable_autosuspend = IS_ENABLED(CONFIG_BT_HCIBTUSB_AUTOSUSPEND);
+./drivers/bluetooth/btusb.c:static bool enable_interval = IS_ENABLED(CONFIG_BT_HCIBTUSB_INTERVAL);
+./drivers/bluetooth/btusb.c:	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_BCM) &&
+./drivers/bluetooth/btusb.c:	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_BCM) &&
+./drivers/bluetooth/btusb.c:	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_MTK) &&
+./drivers/bluetooth/btusb.c:	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_RTL) &&
+./drivers/bluetooth/btusb.c:	if (IS_ENABLED(CONFIG_BT_HCIBTUSB_BCM) && data->diag) {
+./drivers/bluetooth/btintel.h:#if IS_ENABLED(CONFIG_BT_INTEL)
+./drivers/bluetooth/btbcm.h:#if IS_ENABLED(CONFIG_BT_BCM)
+./drivers/bluetooth/btqca.h:#if IS_ENABLED(CONFIG_BT_QCA)
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIVHCI)	+= hci_vhci.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIUART)	+= hci_uart.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBCM203X)	+= bcm203x.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBPA10X)	+= bpa10x.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBFUSB)	+= bfusb.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIDTL1)	+= dtl1_cs.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBT3C)	+= bt3c_cs.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBLUECARD)	+= bluecard_cs.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBTUSB)	+= btusb.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBTSDIO)	+= btsdio.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_INTEL)		+= btintel.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_ATH3K)		+= ath3k.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_MRVL)		+= btmrvl.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_MRVL_SDIO)	+= btmrvl_sdio.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_MTKSDIO)	+= btmtksdio.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_MTKUART)	+= btmtkuart.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_QCOMSMD)	+= btqcomsmd.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_BCM)		+= btbcm.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_RTL)		+= btrtl.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_QCA)		+= btqca.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIUART_NOKIA)	+= hci_nokia.o
+./drivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIRSI)		+= btrsi.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_SERDEV)	+= hci_serdev.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_H4)	+= hci_h4.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_BCSP)	+= hci_bcsp.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_LL)	+= hci_ll.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_ATH3K)	+= hci_ath.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_3WIRE)	+= hci_h5.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_INTEL)	+= hci_intel.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_BCM)	+= hci_bcm.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_QCA)	+= hci_qca.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_AG6XX)	+= hci_ag6xx.o
+./drivers/bluetooth/Makefile:hci_uart-$(CONFIG_BT_HCIUART_MRVL)	+= hci_mrvl.o
+./drivers/isdn/capi/Kconfig:	  See CONFIG_BT_CMTP for the last remaining regular driver
+./drivers/isdn/capi/Makefile:obj-$(CONFIG_BT_CMTP)			+= kernelcapi.o
+./drivers/isdn/Makefile:obj-$(CONFIG_BT_CMTP)			+= capi/
+./drivers/memory/Makefile:obj-$(CONFIG_BT1_L2_CTL)	+= bt1-l2-ctl.o
+./drivers/Makefile:obj-$(CONFIG_BT)		+= bluetooth/
+./drivers/bus/Makefile:obj-$(CONFIG_BT1_APB)		+= bt1-apb.o
+./drivers/bus/Makefile:obj-$(CONFIG_BT1_AXI)		+= bt1-axi.o
+./drivers/nvdimm/nd.h:#if IS_ENABLED(CONFIG_BTT)
+./drivers/nvdimm/Makefile:libnvdimm-$(CONFIG_BTT) += btt_devs.o
+./lib/Makefile:obj-$(CONFIG_BTREE) += btree.o
+./arch/sh/configs/sdk7786_defconfig:CONFIG_BTRFS_FS=y
+./arch/sh/configs/urquell_defconfig:CONFIG_BTRFS_FS=y
+./arch/s390/configs/debug_defconfig:CONFIG_BTRFS_FS=y
+./arch/s390/configs/debug_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/s390/configs/debug_defconfig:CONFIG_BTRFS_DEBUG=y
+./arch/s390/configs/debug_defconfig:CONFIG_BTRFS_ASSERT=y
+./arch/s390/configs/defconfig:CONFIG_BTRFS_FS=y
+./arch/s390/configs/defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/arm/mach-pxa/gumstix.c:#ifdef CONFIG_BT
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT=m
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/nhk8815_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/zeus_defconfig:CONFIG_BT=m
+./arch/arm/configs/zeus_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/zeus_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/zeus_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/zeus_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/zeus_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/arm/configs/zeus_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/mvebu_v7_defconfig:CONFIG_BT=y
+./arch/arm/configs/mvebu_v7_defconfig:CONFIG_BT_MRVL=y
+./arch/arm/configs/mvebu_v7_defconfig:CONFIG_BT_MRVL_SDIO=y
+./arch/arm/configs/magician_defconfig:CONFIG_BT=m
+./arch/arm/configs/magician_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/magician_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/magician_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/magician_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/magician_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/magician_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/magician_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBTSDIO=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIDTL1=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBT3C=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBLUECARD=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIBTUART=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_MRVL=m
+./arch/arm/configs/pxa_defconfig:CONFIG_BT_MRVL_SDIO=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIDTL1=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIBT3C=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIBLUECARD=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIBTUART=m
+./arch/arm/configs/corgi_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIBTSDIO=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIUART_LL=y
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/mini2440_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/qcom_defconfig:CONFIG_BT=m
+./arch/arm/configs/qcom_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/qcom_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIBTSDIO=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIUART_NOKIA=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIUART_LL=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIUART_3WIRE=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_MRVL=m
+./arch/arm/configs/omap2plus_defconfig:CONFIG_BT_MRVL_SDIO=m
+./arch/arm/configs/bcm2835_defconfig:CONFIG_BT=y
+./arch/arm/configs/bcm2835_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/bcm2835_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT=m
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/cm_x300_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_LEDS=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIBTSDIO=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIUART_ATH3K=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIUART_INTEL=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIUART_AG6XX=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIUART_MRVL=y
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_MRVL=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_MRVL_SDIO=m
+./arch/arm/configs/exynos_defconfig:CONFIG_BT_ATH3K=m
+./arch/arm/configs/badge4_defconfig:CONFIG_BT=m
+./arch/arm/configs/badge4_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/badge4_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/u8500_defconfig:CONFIG_BT=y
+./arch/arm/configs/u8500_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/u8500_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/spitz_defconfig:CONFIG_BT=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIDTL1=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIBT3C=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIBLUECARD=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIBTUART=m
+./arch/arm/configs/spitz_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/simpad_defconfig:CONFIG_BT=m
+./arch/arm/configs/simpad_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/simpad_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/simpad_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/simpad_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/simpad_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_RFCOMM=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_BNEP=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HIDP=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIBTSDIO=m
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIUART=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_MRVL=m
+./arch/arm/configs/ezx_defconfig:CONFIG_BT_MRVL_SDIO=m
+./arch/arm/configs/omap1_defconfig:CONFIG_BT=y
+./arch/arm/configs/omap1_defconfig:CONFIG_BT_RFCOMM=y
+./arch/arm/configs/omap1_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/omap1_defconfig:CONFIG_BT_BNEP=y
+./arch/arm/configs/omap1_defconfig:CONFIG_BT_HIDP=y
+./arch/arm/configs/am200epdkit_defconfig:CONFIG_BT=m
+./arch/arm/configs/am200epdkit_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/am200epdkit_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/am200epdkit_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/am200epdkit_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/am200epdkit_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/arm/configs/davinci_all_defconfig:CONFIG_BT=m
+./arch/arm/configs/davinci_all_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/davinci_all_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/davinci_all_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/davinci_all_defconfig:CONFIG_BT_LEDS=y
+./arch/arm/configs/davinci_all_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/davinci_all_defconfig:CONFIG_BT_HCIUART_LL=y
+./arch/arm/configs/s5pv210_defconfig:CONFIG_BT=m
+./arch/arm/configs/s5pv210_defconfig:CONFIG_BT_RFCOMM=y
+./arch/arm/configs/s5pv210_defconfig:CONFIG_BT_BNEP=y
+./arch/arm/configs/s5pv210_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/s5pv210_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/imx_v6_v7_defconfig:CONFIG_BT=y
+./arch/arm/configs/imx_v6_v7_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/imx_v6_v7_defconfig:CONFIG_BT_HCIUART=y
+./arch/arm/configs/imx_v6_v7_defconfig:CONFIG_BT_HCIUART_LL=y
+./arch/arm/configs/viper_defconfig:CONFIG_BT=m
+./arch/arm/configs/viper_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/viper_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/viper_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/viper_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/viper_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/arm/configs/viper_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/multi_v7_defconfig:CONFIG_BT=m
+./arch/arm/configs/multi_v7_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/multi_v7_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/multi_v7_defconfig:CONFIG_BT_MRVL=m
+./arch/arm/configs/multi_v7_defconfig:CONFIG_BT_MRVL_SDIO=m
+./arch/arm/configs/tegra_defconfig:CONFIG_BT=y
+./arch/arm/configs/tegra_defconfig:CONFIG_BT_RFCOMM=y
+./arch/arm/configs/tegra_defconfig:CONFIG_BT_BNEP=y
+./arch/arm/configs/tegra_defconfig:CONFIG_BT_HIDP=y
+./arch/arm/configs/tegra_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm/configs/tegra_defconfig:CONFIG_BT_HCIUART=y
+./arch/arm/configs/tegra_defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm/configs/trizeps4_defconfig:CONFIG_BT=m
+./arch/arm/configs/trizeps4_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/trizeps4_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/trizeps4_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/trizeps4_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/trizeps4_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/trizeps4_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/colibri_pxa270_defconfig:CONFIG_BT=m
+./arch/arm/configs/colibri_pxa270_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/colibri_pxa270_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/colibri_pxa270_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/colibri_pxa270_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/colibri_pxa270_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/colibri_pxa270_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_RFCOMM=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_BNEP=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HIDP=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HCIUART=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HCIUART_LL=y
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/arm/configs/s3c2410_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/parisc/configs/generic-64bit_defconfig:CONFIG_BTRFS_FS=m
+./arch/x86/platform/intel-mid/device_libs/Makefile:obj-$(subst m,y,$(CONFIG_BT_HCIUART_BCM)) += platform_bt.o
+./arch/x86/configs/chromiumos-container-vm-x86_64_defconfig:CONFIG_BTRFS_FS=y
+./arch/x86/configs/chromiumos-container-vm-x86_64_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/x86/configs/chromiumos-jail-vm-x86_64_defconfig:# CONFIG_BT is not set
+./arch/x86/configs/chromiumos-jail-vm-x86_64_defconfig:# CONFIG_BTRFS_FS is not set
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT=m
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT_RFCOMM=m
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT_BNEP=m
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT_HIDP=m
+./arch/powerpc/configs/ps3_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT=m
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_RFCOMM=m
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_BNEP=m
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_HIDP=m
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/powerpc/configs/pmac32_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/powerpc/configs/powernv_defconfig:CONFIG_BTRFS_FS=m
+./arch/powerpc/configs/powernv_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/powerpc/configs/skiroot_defconfig:CONFIG_BTRFS_FS=m
+./arch/powerpc/configs/skiroot_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/powerpc/configs/pseries_defconfig:CONFIG_BTRFS_FS=m
+./arch/powerpc/configs/pseries_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/powerpc/configs/wii_defconfig:CONFIG_BT=y
+./arch/powerpc/configs/wii_defconfig:CONFIG_BT_RFCOMM=y
+./arch/powerpc/configs/wii_defconfig:CONFIG_BT_BNEP=y
+./arch/powerpc/configs/wii_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/powerpc/configs/wii_defconfig:CONFIG_BT_HIDP=y
+./arch/powerpc/configs/ppc64_defconfig:CONFIG_BTRFS_FS=m
+./arch/powerpc/configs/ppc64_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_RFCOMM=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_BNEP=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HIDP=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIUART=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIDTL1=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIBT3C=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIBLUECARD=m
+./arch/powerpc/configs/ppc6xx_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/mips/configs/ip27_defconfig:CONFIG_BTRFS_FS=m
+./arch/mips/configs/ip27_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/mips/configs/pistachio_defconfig:CONFIG_BT=m
+./arch/mips/configs/pistachio_defconfig:CONFIG_BT_RFCOMM=m
+./arch/mips/configs/pistachio_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/mips/configs/pistachio_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/mips/configs/pistachio_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/mips/configs/nlm_xlr_defconfig:CONFIG_BTRFS_FS=m
+./arch/mips/configs/nlm_xlr_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT_RFCOMM=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT_BNEP=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT_HIDP=y
+./arch/mips/configs/db1xxx_defconfig:CONFIG_BT_HCIBTUSB=y
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT=m
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_RFCOMM=m
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_BNEP=m
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_HIDP=m
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/mips/configs/lemote2f_defconfig:CONFIG_BTRFS_FS=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_RFCOMM=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_RFCOMM_TTY=y
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_BNEP=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_BNEP_MC_FILTER=y
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_BNEP_PROTO_FILTER=y
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HIDP=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIUART=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIUART_H4=y
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIUART_BCSP=y
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIBCM203X=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIBPA10X=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIBFUSB=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIDTL1=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIBT3C=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIBLUECARD=m
+./arch/mips/configs/mtx1_defconfig:CONFIG_BT_HCIVHCI=m
+./arch/mips/configs/nlm_xlp_defconfig:CONFIG_BTRFS_FS=m
+./arch/mips/configs/nlm_xlp_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/arm64/configs/chromiumos-container-vm-arm64_defconfig:CONFIG_BTRFS_FS=y
+./arch/arm64/configs/chromiumos-container-vm-arm64_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/arm64/configs/arm64_arcvm_defconfig:CONFIG_BTRFS_FS=y
+./arch/arm64/configs/arm64_arcvm_defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./arch/arm64/configs/defconfig:CONFIG_BT=m
+./arch/arm64/configs/defconfig:CONFIG_BT_HIDP=m
+./arch/arm64/configs/defconfig:# CONFIG_BT_LE is not set
+./arch/arm64/configs/defconfig:CONFIG_BT_LEDS=y
+./arch/arm64/configs/defconfig:# CONFIG_BT_DEBUGFS is not set
+./arch/arm64/configs/defconfig:CONFIG_BT_HCIBTUSB=m
+./arch/arm64/configs/defconfig:CONFIG_BT_HCIUART=m
+./arch/arm64/configs/defconfig:CONFIG_BT_HCIUART_LL=y
+./arch/arm64/configs/defconfig:CONFIG_BT_HCIUART_BCM=y
+./arch/arm64/configs/defconfig:CONFIG_BT_HCIUART_QCA=y
+./arch/arm64/configs/defconfig:CONFIG_BTRFS_FS=m
+./arch/arm64/configs/defconfig:CONFIG_BTRFS_FS_POSIX_ACL=y
+./net/bluetooth/selftest.c:#if IS_ENABLED(CONFIG_BT_SELFTEST_ECDH)
+./net/bluetooth/selftest.c:#if IS_MODULE(CONFIG_BT)
+./net/bluetooth/selftest.c:/* This is run when CONFIG_BT_SELFTEST=y and CONFIG_BT=m and is just a
+./net/bluetooth/selftest.c: * If CONFIG_BT_SELFTEST=n, then this code is not compiled at all.
+./net/bluetooth/selftest.c:/* This is run when CONFIG_BT_SELFTEST=y and CONFIG_BT=y and is run
+./net/bluetooth/selftest.c: * If CONFIG_BT_SELFTEST=n, then this code is not compiled at all.
+./net/bluetooth/amp.h:#if IS_ENABLED(CONFIG_BT_HS)
+./net/bluetooth/selftest.h:#if IS_ENABLED(CONFIG_BT_SELFTEST) && IS_MODULE(CONFIG_BT)
+./net/bluetooth/selftest.h:/* When CONFIG_BT_SELFTEST=y and the CONFIG_BT=m, then the self testing
+./net/bluetooth/selftest.h:/* When CONFIG_BT_SELFTEST=y and CONFIG_BT=y, then the self testing
+./net/bluetooth/selftest.h: * When CONFIG_BT_SELFTEST=n, then this turns into an empty call that
+./net/bluetooth/mgmt.c:			if (IS_ENABLED(CONFIG_BT_HS))
+./net/bluetooth/mgmt.c:	if (!IS_ENABLED(CONFIG_BT_HS))
+./net/bluetooth/mgmt.c:#ifdef CONFIG_BT_FEATURE_DEBUG
+./net/bluetooth/mgmt.c:#ifdef CONFIG_BT_FEATURE_DEBUG
+./net/bluetooth/mgmt.c:#ifdef CONFIG_BT_FEATURE_DEBUG
+./net/bluetooth/mgmt.c:#ifdef CONFIG_BT_FEATURE_DEBUG
+./net/bluetooth/mgmt.c:#ifdef CONFIG_BT_FEATURE_DEBUG
+./net/bluetooth/hidp/Makefile:obj-$(CONFIG_BT_HIDP) += hidp.o
+./net/bluetooth/msft.h:#if IS_ENABLED(CONFIG_BT_MSFTEXT)
+./net/bluetooth/cmtp/Makefile:obj-$(CONFIG_BT_CMTP) += cmtp.o
+./net/bluetooth/rfcomm/Makefile:obj-$(CONFIG_BT_RFCOMM) += rfcomm.o
+./net/bluetooth/rfcomm/Makefile:rfcomm-$(CONFIG_BT_RFCOMM_TTY)	+= tty.o
+./net/bluetooth/rfcomm/sock.c:#ifdef CONFIG_BT_RFCOMM_TTY
+./net/bluetooth/smp.c:#if IS_ENABLED(CONFIG_BT_SELFTEST_SMP)
+./net/bluetooth/smp.h:#if IS_ENABLED(CONFIG_BT_SELFTEST_SMP)
+./net/bluetooth/hci_debugfs.h:#if IS_ENABLED(CONFIG_BT_DEBUGFS)
+./net/bluetooth/Makefile:obj-$(CONFIG_BT)	+= bluetooth.o
+./net/bluetooth/Makefile:obj-$(CONFIG_BT_RFCOMM)	+= rfcomm/
+./net/bluetooth/Makefile:obj-$(CONFIG_BT_BNEP)	+= bnep/
+./net/bluetooth/Makefile:obj-$(CONFIG_BT_CMTP)	+= cmtp/
+./net/bluetooth/Makefile:obj-$(CONFIG_BT_HIDP)	+= hidp/
+./net/bluetooth/Makefile:obj-$(CONFIG_BT_6LOWPAN) += bluetooth_6lowpan.o
+./net/bluetooth/Makefile:bluetooth-$(CONFIG_BT_BREDR) += sco.o
+./net/bluetooth/Makefile:bluetooth-$(CONFIG_BT_HS) += a2mp.o amp.o
+./net/bluetooth/Makefile:bluetooth-$(CONFIG_BT_LEDS) += leds.o
+./net/bluetooth/Makefile:bluetooth-$(CONFIG_BT_MSFTEXT) += msft.o
+./net/bluetooth/Makefile:bluetooth-$(CONFIG_BT_DEBUGFS) += hci_debugfs.o
+./net/bluetooth/Makefile:bluetooth-$(CONFIG_BT_SELFTEST) += selftest.o
+./net/bluetooth/lib.c:#ifdef CONFIG_BT_FEATURE_DEBUG
+./net/bluetooth/hci_event.c:#if IS_ENABLED(CONFIG_BT_HS)
+./net/bluetooth/hci_event.c:#if IS_ENABLED(CONFIG_BT_HS)
+./net/bluetooth/a2mp.h:#if IS_ENABLED(CONFIG_BT_HS)
+./net/bluetooth/bnep/netdev.c:#ifdef CONFIG_BT_BNEP_MC_FILTER
+./net/bluetooth/bnep/netdev.c:#ifdef CONFIG_BT_BNEP_MC_FILTER
+./net/bluetooth/bnep/netdev.c:#ifdef CONFIG_BT_BNEP_PROTO_FILTER
+./net/bluetooth/bnep/netdev.c:#ifdef CONFIG_BT_BNEP_MC_FILTER
+./net/bluetooth/bnep/netdev.c:#ifdef CONFIG_BT_BNEP_PROTO_FILTER
+./net/bluetooth/bnep/core.c:#ifdef CONFIG_BT_BNEP_PROTO_FILTER
+./net/bluetooth/bnep/core.c:#ifdef CONFIG_BT_BNEP_PROTO_FILTER
+./net/bluetooth/bnep/core.c:#ifdef CONFIG_BT_BNEP_MC_FILTER
+./net/bluetooth/bnep/core.c:#ifdef CONFIG_BT_BNEP_MC_FILTER
+./net/bluetooth/bnep/core.c:#ifdef CONFIG_BT_BNEP_PROTO_FILTER
+./net/bluetooth/bnep/core.c:#ifdef CONFIG_BT_BNEP_PROTO_FILTER
+./net/bluetooth/bnep/core.c:#ifdef CONFIG_BT_BNEP_MC_FILTER
+./net/bluetooth/bnep/Makefile:obj-$(CONFIG_BT_BNEP) += bnep.o
+./net/bluetooth/leds.h:#if IS_ENABLED(CONFIG_BT_LEDS)
+./net/Makefile:obj-$(CONFIG_BT)		+= bluetooth/
+./include/net/bluetooth/rfcomm.h:#ifdef CONFIG_BT_RFCOMM_TTY
+./include/net/bluetooth/bluetooth.h:#if IS_ENABLED(CONFIG_BT_FEATURE_DEBUG)
+./include/net/bluetooth/bluetooth.h:#if IS_ENABLED(CONFIG_BT_FEATURE_DEBUG_FUNC_NAMES)
+./include/net/bluetooth/bluetooth.h:#if IS_ENABLED(CONFIG_BT_BREDR)
+./include/net/bluetooth/hci_core.h:#if IS_ENABLED(CONFIG_BT_LEDS)
+./include/net/bluetooth/hci_core.h:#if IS_ENABLED(CONFIG_BT_MSFTEXT)
+./include/net/bluetooth/hci_core.h:#if IS_ENABLED(CONFIG_BT_BREDR)
+./include/net/bluetooth/hci_core.h:#if IS_ENABLED(CONFIG_BT_MSFTEXT)
+./fs/btrfs/block-group.h:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/block-group.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/inode.c:		WARN(IS_ENABLED(CONFIG_BTRFS_DEBUG),
+./fs/btrfs/inode.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/print-tree.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/locking.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_FS_REF_VERIFY
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_ASSERT
+./fs/btrfs/ctree.h:#ifndef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_FS_POSIX_ACL
+./fs/btrfs/ctree.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/disk-io.c:		WARN(IS_ENABLED(CONFIG_BTRFS_DEBUG),
+./fs/btrfs/disk-io.c:		WARN_ON(IS_ENABLED(CONFIG_BTRFS_DEBUG));
+./fs/btrfs/disk-io.c:		WARN(IS_ENABLED(CONFIG_BTRFS_DEBUG),
+./fs/btrfs/disk-io.c:		WARN_ON(IS_ENABLED(CONFIG_BTRFS_DEBUG));
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/disk-io.c:		WARN_ON(IS_ENABLED(CONFIG_BTRFS_DEBUG));
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/disk-io.c:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/free-space-cache.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/free-space-cache.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/free-space-cache.c:#endif /* CONFIG_BTRFS_FS_RUN_SANITY_TESTS */
+./fs/btrfs/tests/extent-map-tests.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/tests/btrfs-tests.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/extent_io.h:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/extent_io.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/extent_io.h:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/extent-tree.c:			if (IS_ENABLED(CONFIG_BTRFS_DEBUG)) {
+./fs/btrfs/extent-tree.c:	if (IS_ENABLED(CONFIG_BTRFS_DEBUG)) {
+./fs/btrfs/extent-tree.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/extent-tree.c:			WARN_ON(IS_ENABLED(CONFIG_BTRFS_DEBUG));
+./fs/btrfs/qgroup.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/block-group.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/block-group.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/block-group.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/block-group.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/block-group.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/qgroup.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/qgroup.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/qgroup.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/qgroup.c:				WARN_ON(IS_ENABLED(CONFIG_BTRFS_DEBUG));
+./fs/btrfs/check-integrity.h:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/sysfs.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/sysfs.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/sysfs.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/sysfs.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/sysfs.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/free-space-cache.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/xattr.c:#ifdef CONFIG_BTRFS_FS_POSIX_ACL
+./fs/btrfs/Makefile:obj-$(CONFIG_BTRFS_FS) := btrfs.o
+./fs/btrfs/Makefile:btrfs-$(CONFIG_BTRFS_FS_POSIX_ACL) += acl.o
+./fs/btrfs/Makefile:btrfs-$(CONFIG_BTRFS_FS_CHECK_INTEGRITY) += check-integrity.o
+./fs/btrfs/Makefile:btrfs-$(CONFIG_BTRFS_FS_REF_VERIFY) += ref-verify.o
+./fs/btrfs/Makefile:btrfs-$(CONFIG_BTRFS_FS_RUN_SANITY_TESTS) += tests/free-space-tests.o \
+./fs/btrfs/extent_io.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/extent_io.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/extent_io.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/extent_io.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/extent_io.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/extent_io.c:	WARN_ON(IS_ENABLED(CONFIG_BTRFS_DEBUG));
+./fs/btrfs/disk-io.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/extent-io-tree.h:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/ref-verify.h:#ifdef CONFIG_BTRFS_FS_REF_VERIFY
+./fs/btrfs/ref-verify.h:#endif /* CONFIG_BTRFS_FS_REF_VERIFY */
+./fs/btrfs/backref.c:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/backref.c:		WARN_ON(IS_ENABLED(CONFIG_BTRFS_DEBUG));
+./fs/btrfs/free-space-tree.h:#ifdef CONFIG_BTRFS_FS_RUN_SANITY_TESTS
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_REF_VERIFY
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_REF_VERIFY
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_POSIX_ACL
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_REF_VERIFY
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_POSIX_ACL
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_DEBUG
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_ASSERT
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_CHECK_INTEGRITY
+./fs/btrfs/super.c:#ifdef CONFIG_BTRFS_FS_REF_VERIFY
+./fs/btrfs/locking.h:#ifdef CONFIG_BTRFS_DEBUG
+./fs/Makefile:obj-$(CONFIG_BTRFS_FS)		+= btrfs/
+./chromeos/config/armel/common.config:CONFIG_BT_HCIBTSDIO=m
+./chromeos/config/armel/common.config:CONFIG_BT_HCIUART=m
+./chromeos/config/armel/common.config:CONFIG_BT_HCIUART_ATH3K=y
+./chromeos/config/armel/common.config:CONFIG_BT_MRVL=m
+./chromeos/config/armel/common.config:CONFIG_BT_MRVL_SDIO=m
+./chromeos/config/x86_64/common.config:CONFIG_BT_ATH3K=m
+./chromeos/config/x86_64/common.config:CONFIG_BT_HCIBCM203X=m
+./chromeos/config/base.config:CONFIG_BT=m
+./chromeos/config/base.config:CONFIG_BT_FEATURE_DEBUG=y
+./chromeos/config/base.config:CONFIG_BT_FEATURE_DEBUG_FUNC_NAMES=y
+./chromeos/config/base.config:CONFIG_BT_HCIBFUSB=m
+./chromeos/config/base.config:CONFIG_BT_HCIBTUSB=m
+./chromeos/config/base.config:CONFIG_BT_HCIBTUSB_AUTOSUSPEND=y
+./chromeos/config/base.config:CONFIG_BT_HCIBTUSB_INTERVAL=y
+./chromeos/config/base.config:CONFIG_BT_HCIVHCI=m
+./chromeos/config/base.config:CONFIG_BT_HIDP=m
+./chromeos/config/base.config:CONFIG_BT_MSFTEXT=y
+./chromeos/config/base.config:CONFIG_BT_RFCOMM=m
+./chromeos/config/arm64/chromiumos-qualcomm.flavour.config:CONFIG_BT_HCIUART_QCA=y
+./chromeos/config/arm64/chromiumos-mediatek.flavour.config:CONFIG_BT_HCIBTUSB_MTK=y
+./chromeos/config/arm64/chromiumos-mediatek.flavour.config:CONFIG_BT_HCIUART_QCA=y
+./chromeos/config/arm64/chromiumos-mediatek.flavour.config:CONFIG_BT_HCIUART_RTL=y
+./chromeos/config/arm64/chromiumos-rockchip64.flavour.config:CONFIG_BT_HCIUART_H4=y
+./chromeos/config/arm64/chromiumos-rockchip64.flavour.config:CONFIG_BT_MRVL=m
+./chromeos/config/arm64/chromiumos-rockchip64.flavour.config:CONFIG_BT_MRVL_SDIO=m
+./chromeos/config/arm64/common.config:CONFIG_BT_HCIBTSDIO=m
+./chromeos/config/arm64/common.config:CONFIG_BT_HCIUART=m
+./chromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_BT_HCIBTUSB_MTK=y
+./chromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_BT_HCIUART_QCA=y
+./chromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_BT_HCIUART_RTL=y
+./chromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_BT_MRVL=m
+./chromeos/config/arm64/chromiumos-arm64.flavour.config:CONFIG_BT_MRVL_SDIO=m
+./tools/testing/selftests/kmod/config:CONFIG_BTRFS_FS=m
+./tools/testing/nvdimm/Kbuild:libnvdimm-$(CONFIG_BTT) += $(NVDIMM_SRC)/btt_devs.o
