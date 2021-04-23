@@ -179,6 +179,28 @@ static int _scpsys_bus_protect_disable(const struct scpsys_bus_prot_data *bpd,
 	return 0;
 }
 
+static int scpsys_regulator_get(struct generic_pm_domain *genpd)
+{
+	struct scpsys_domain *pd = container_of(genpd, struct scpsys_domain, genpd);
+	struct device_node *node;
+	struct device_node *root;
+
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_DOMAIN_SUPPLY) && !pd->supply) {
+		root = pd->scpsys->dev->of_node;
+		node = of_find_node_by_name(root, genpd->name);
+
+		if (node) {
+			pd->scpsys->dev->of_node = node;
+			pd->supply = devm_regulator_get(pd->scpsys->dev, "domain");
+			pd->scpsys->dev->of_node = root;
+			if (IS_ERR(pd->supply))
+				return -EINVAL;
+		}
+	}
+
+	return 0;
+}
+
 static int scpsys_bus_protect_disable(struct scpsys_domain *pd)
 {
 	int ret;
@@ -190,14 +212,22 @@ static int scpsys_bus_protect_disable(struct scpsys_domain *pd)
 	return _scpsys_bus_protect_disable(pd->data->bp_infracfg, pd->infracfg);
 }
 
-static int scpsys_regulator_enable(struct regulator *supply)
+static int scpsys_regulator_enable(struct generic_pm_domain *genpd)
 {
-	return supply ? regulator_enable(supply) : 0;
+	struct scpsys_domain *pd = container_of(genpd, struct scpsys_domain, genpd);
+	int ret = scpsys_regulator_get(genpd);
+
+	if (ret)
+		return ret;
+
+	return pd->supply ? regulator_enable(pd->supply) : 0;
 }
 
-static int scpsys_regulator_disable(struct regulator *supply)
+static int scpsys_regulator_disable(struct generic_pm_domain *genpd)
 {
-	return supply ? regulator_disable(supply) : 0;
+	struct scpsys_domain *pd = container_of(genpd, struct scpsys_domain, genpd);
+
+	return pd->supply ? regulator_disable(pd->supply) : 0;
 }
 
 static int scpsys_power_on(struct generic_pm_domain *genpd)
@@ -207,7 +237,7 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	bool tmp;
 	int ret;
 
-	ret = scpsys_regulator_enable(pd->supply);
+	ret = scpsys_regulator_enable(genpd);
 	if (ret)
 		return ret;
 
@@ -250,7 +280,7 @@ err_disable_subsys_clks:
 err_pwr_ack:
 	clk_bulk_disable_unprepare(pd->num_clks, pd->clks);
 err_reg:
-	scpsys_regulator_disable(pd->supply);
+	scpsys_regulator_disable(genpd);
 	return ret;
 }
 
@@ -286,7 +316,7 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 
 	clk_bulk_disable_unprepare(pd->num_clks, pd->clks);
 
-	scpsys_regulator_disable(pd->supply);
+	scpsys_regulator_disable(genpd);
 
 	return 0;
 }
@@ -296,7 +326,6 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 {
 	const struct scpsys_domain_data *domain_data;
 	struct scpsys_domain *pd;
-	struct device_node *root_node = scpsys->dev->of_node;
 	struct property *prop;
 	const char *clk_name;
 	int i, ret, num_clks;
@@ -328,25 +357,6 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 
 	pd->data = domain_data;
 	pd->scpsys = scpsys;
-
-	if (MTK_SCPD_CAPS(pd, MTK_SCPD_DOMAIN_SUPPLY)) {
-		/*
-		 * Find regulator in current power domain node.
-		 * devm_regulator_get() finds regulator in a node and its child
-		 * node, so set of_node to current power domain node then change
-		 * back to original node after regulator is found for current
-		 * power domain node.
-		 */
-		scpsys->dev->of_node = node;
-		pd->supply = devm_regulator_get(scpsys->dev, "domain");
-		scpsys->dev->of_node = root_node;
-		if (IS_ERR(pd->supply)) {
-			dev_err_probe(scpsys->dev, PTR_ERR(pd->supply),
-				      "%pOF: failed to get power supply.\n",
-				      node);
-			return ERR_CAST(pd->supply);
-		}
-	}
 
 	pd->infracfg = syscon_regmap_lookup_by_phandle_optional(node, "mediatek,infracfg");
 	if (IS_ERR(pd->infracfg))
@@ -628,6 +638,7 @@ static int scpsys_probe(struct platform_device *pdev)
 		dev_err(dev, "failed to add provider: %d\n", ret);
 		goto err_cleanup_domains;
 	}
+
 
 	return 0;
 
