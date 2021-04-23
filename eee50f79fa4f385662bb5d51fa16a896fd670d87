@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a90b6b_36142d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-04-23T04:08:53Z",
+      "side": 1,
+      "message": "That is the required patch for mt7921e driver which the firmware wants the proper AID passed and set from the mac80211. ",
+      "revId": "eee50f79fa4f385662bb5d51fa16a896fd670d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
