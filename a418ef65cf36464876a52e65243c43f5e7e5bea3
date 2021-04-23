@@ -16,6 +16,23 @@
       "message": "alex@ @tzung-bi PTAL. made changes to reflect your comments. ",
       "revId": "a418ef65cf36464876a52e65243c43f5e7e5bea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625eead4_1070b1eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-04-23T16:10:27Z",
+      "side": 1,
+      "message": "Thank you Alex!",
+      "revId": "a418ef65cf36464876a52e65243c43f5e7e5bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
