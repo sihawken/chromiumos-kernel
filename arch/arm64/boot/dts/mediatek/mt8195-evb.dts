@@ -31,6 +31,13 @@
 		reg = <0 0x40000000 0 0x3e605000>;
 	};
 
+	rt1015p {
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1019p_pins_default>;
+		compatible = "realtek,rt1019p";
+		sdb-gpios = <&pio 100 GPIO_ACTIVE_HIGH>;
+	};
+
 	usb_p0_vbus: regulator@2 {
 		compatible = "regulator-fixed";
 		regulator-name = "vbus0";
@@ -156,7 +163,6 @@
 &sound {
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
-	gpio = <&pio 100 GPIO_ACTIVE_HIGH>;
 	status = "okay";
 };
 
@@ -515,6 +521,13 @@
 				 <PINMUX_GPIO131__FUNC_SPINOR_IO3>;
 			drive-strength = <MTK_DRIVE_6mA>;
 			bias-pull-up;
+		};
+	};
+
+	rt1019p_pins_default: rt1019p_pins {
+		pins {
+			pinmux = <PINMUX_GPIO100__FUNC_GPIO100>;
+			output-low;
 		};
 	};
 
