@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94417162_4c0d5450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270030
+      },
+      "writtenOn": "2021-04-23T06:56:33Z",
+      "side": 1,
+      "message": "Cherry Pick to factory image",
+      "revId": "fa7cbfa4f261bf063d4cd8170daf06a9f2fb8452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
