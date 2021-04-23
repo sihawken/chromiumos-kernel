@@ -33,6 +33,23 @@
       "message": "I\u0027m not thrilled with how more PCI IDs are listed here than in the IPU driver...but I don\u0027t expect that is a security issue. More important that Intel focus on IPU6 driver update and upstreaming.",
       "revId": "1b409b443d32200a6fd480001779e6b7dbc54e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac95d8b_c742ba9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189530
+      },
+      "writtenOn": "2021-04-23T00:50:29Z",
+      "side": 1,
+      "message": "b/184662291#comment54\n\njean-wei.ting@quanta.corp-partner.google.com\u003cjean-wei.ting@quanta.corp-partner.google.com\u003e #54Apr 19, 2021 13:59\nCamera can work with crrev/c/2829978 .",
+      "revId": "1b409b443d32200a6fd480001779e6b7dbc54e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
