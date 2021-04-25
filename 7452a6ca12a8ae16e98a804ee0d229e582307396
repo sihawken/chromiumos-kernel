@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7349b3b0_fc110ebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-04-25T01:11:51Z",
+      "side": 1,
+      "message": "Hi Shou-Chieh\n\nThe owner of R91 has approved to merge，please help review.\n\nthanks",
+      "revId": "7452a6ca12a8ae16e98a804ee0d229e582307396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
