@@ -99,7 +99,6 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct cros_ec_sensorhub *sensor_hub = dev_get_drvdata(dev->parent);
 	struct iio_dev *indio_dev;
-	struct iio_buffer *buffer;
 	int ret;
 
 	indio_dev = devm_iio_device_alloc(dev, 0);
