@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc4e93b_6be0446e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155979
+      },
+      "writtenOn": "2021-04-26T18:24:30Z",
+      "side": 1,
+      "message": "Wrong patch, needs to be 426039",
+      "revId": "9e4ffc5002e2e859931ca1b7953c8d4ced8cdbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
