@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68707623_d3050e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-26T17:49:19Z",
+      "side": 1,
+      "message": "RE: I\u0027m not convinced everything on this CL is actually necessary and haven\u0027t seen the right justification for it\n\nI have tried my best explaining this.\n\nTo my understanding, I believe the changes in CL do the following.\n\n1) Fix the bug (Voxel: USB4: Non onboard retimers are not removed during external switch removal)\n2) Maintain the code path with corresponding conditions that was used in the baseline code.\n\nLet me follow up with a CL that removes !rt check and get details on certification requirements and share.",
+      "parentUuid": "08467719_d47fc7c1",
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f31bbb47_82d8d7be",
@@ -551,6 +569,30 @@
       "side": 1,
       "message": "\u003e is different from my earlier observations, when I had the fix https://hsdes.intel.com/appstore/article/#/18015839565, where I was using a TBT3 dock at depth 1.\n\nThis link doesn\u0027t work for me. (DNS_PROBE_FINISHED_NXDOMAIN). Perhaps there is a typo?\n\n\u003e RE: Please clearly detail the exact sequence of calls to tb_retimer_remove_all()\n\u003e As we see, rt is not set in any scenario.\n\u003e \n\u003e If we remove the (!rt) check, we are allowing for device_for_each_child_reverse() to be called, when rt is set. \n\nThat doesn\u0027t seem like a sufficient reason. device_for_each_child_reverse() *is* being called when rt is set (and |sw \u003d\u003d rt-\u003eport-\u003esw|) anyway.\n\nLet\u0027s try another approach: why should we avoid calling device_for_each_child_reverse() when the following conditions are true? :\n- rt !\u003d NULL\n- tb_route(sw) !\u003d 0 \n- sw  !\u003d rt-\u003eport-\u003esw\n\n\u003e This is not required for the fix, as we only need to allow for device_for_each_child_reverse() to be called when !rt, which is what this CL removes from line 1189 of the base patch.\n\u003e Again, let me know if a hangout meeting would help.\n\nWhat is being described here is the observation (\"rt is not set for these scenarios\"), and not the rationale (*why* is rt not set and why is checking for it to not be set so important). If you guys can determine the rationale, then yes, I\u0027d be happy to have a hangout since that will probably help me understand what I\u0027m missing.\n\n\u003e \n\u003e We went ahead and removed !rt check and have not found any regressions (like removal of onboard retimers or retimers that do not belong to the switch being removed.).\n\u003e \n\nGreat. So absent any other evidence or explanation, that tells me this check is not required.\n\nLet\u0027s get this in and as you suggested. Please provide a follow up CL which removes this check, since I haven\u0027t seen any justification for having it. I think we are approaching this solution the incorrect way (fixing a symptom rather than trying to understand why it is occurring).\n\n\u003e RE: Please state on the bug exactly what the \"certification\" requirements are\n\u003e The bug description states the requirement (which is \"Voxel: USB4: Non onboard retimers are not removed during external switch removal\").\n\u003e The certification team finds the above as an issue.\n\nIs it possible to list out all the certification requirements (which is what I was referring to), not just this one? Please list everything out in a partner issue, or provide a link to the document which lists these requirements. That is better than individual bugs for issues as they crop up. It will help us catch anything we miss in future CLs, and may be of use to future implementations/platforms.",
       "parentUuid": "8c471654_4e258f8b",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9283d90_71ef8de8",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-04-26T17:49:19Z",
+      "side": 1,
+      "message": "RE: Perhaps there is a typo?\nYes. Sorry.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/5e4e80185d41b838efdd7ea84df8913f3e655d47 is what I meant.\n\nRE: device_for_each_child_reverse() *is* being called when rt is set (and |sw \u003d\u003d rt-\u003eport-\u003esw|) anyway.\nPrecisely.\nBut this is not getting called when rt is set and sw !\u003d rt-\u003eport-\u003esw, with the current code.\nBy removing !rt check in line 1185, we are going to allow device_for_each_child_reverse() which is not required or part of this fix.\n\nRE: why should we avoid calling device_for_each_child_reverse() when the following conditions are true?\nIf this function is called for a GR switch at depth N-1, when a GR switch at depth N is removed or a when an external switch is plugged in, this may lead to incorrect removal of retimers at depth N-1. Apparently so far this is found to happen only when N\u003d0 and not for other values (2 thru 5), when a switch is connected and when a switch at depth N is removed.\nSo, we do not see any issues currently, if we don\u0027t avoid this.\n\nRE: why is checking for it to not be set so important\n\nCurrent code:\n\n1:\trt \u003d tb_to_retimer(\u0026port-\u003esw-\u003edev);\n2:\tif (!rt)\n3:\t\treturn;\n4:\t/* remove the retimers that belong to the switch being removed */\n5:\tif (port-\u003ecap_usb4 \u0026\u0026 sw \u003d\u003d rt-\u003eport-\u003esw)\n6:\t\tdevice_for_each_child_reverse(\u0026port-\u003esw-\u003edev, port,\n7:\t\t\t\t\t      remove_retimer);\n\nBug:\nVoxel: USB4: Non onboard retimers are not removed during external switch removal\n\nSolution:\nAllow for removal of retimers for external switches.\n\n - Remove !rt check (lines 2 and 3) \n - Improve the checks in line 5 as below.\n\n    i) Because control now comes to line 5 even when rt is NULL, protect against \n    NULL pointer access by changing sw \u003d\u003d rt-\u003eport-\u003esw check as below.\n\n    (rt \u0026\u0026 sw \u003d\u003d rt-\u003eport-\u003esw)\n\n    ii) Add a check for external switch by using tb_route(sw). Since !rt check at \n    lines 2 and 3 are removed, reinstate the same check here, to maintain the \n    conditions used in baseline code.\n    So, this check becomes (!rt \u0026\u0026 tb_route(sw))\n\n\nRE: So absent any other evidence or explanation, that tells me this check is not required\nAck. But this is not required or part of this fix, as this deviates from the current baseline code.\n\nRE: Please provide a follow up CL which removes this check\nAck\n\nRE: Please list everything out in a partner issue, or provide a link to the document which lists these requirements\nAck. Let me work with Shamile on this and get back with the document / details.",
+      "parentUuid": "3a45a802_86cc35bd",
       "range": {
         "startLine": 1185,
         "startChar": 11,
