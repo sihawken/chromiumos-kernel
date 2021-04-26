@@ -1173,6 +1173,10 @@ apicinterrupt3 HYPERVISOR_CALLBACK_VECTOR \
 	xen_hvm_callback_vector xen_evtchn_do_upcall
 #endif
 
+.global virtual_suspend_time_handler
+
+apicinterrupt3 POSTED_INTR_VECTOR \
+	virtual_suspend_time_vector virtual_suspend_time_handler
 
 #if IS_ENABLED(CONFIG_HYPERV)
 apicinterrupt3 HYPERVISOR_CALLBACK_VECTOR \
