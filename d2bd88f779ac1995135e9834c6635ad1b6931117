@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08467719_d47fc7c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-26T05:33:24Z",
+      "side": 1,
+      "message": "Thanks for your patience in working through the reviews here.\n\nI\u0027ve added some responses in the comments.\n\nIn short, I want to go on record as saying that I\u0027m not convinced everything on this CL is actually necessary and haven\u0027t seen the right justification for it (yet)\n\nThat said, I don\u0027t want to hold this up any longer, so let\u0027s get it in to satisfy the \"certification requirements\", but please:\n- provide a follow up CL which removes that !rt check as soon as possible,\n- provide a documentation listing all the \"certification requirements\" for this domain via partner tracker.\n\nBest regards,",
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f31bbb47_82d8d7be",
@@ -510,6 +527,30 @@
       "side": 1,
       "message": "Worked with Kranthi who has 2 GRs to study this.\nWe find that \"rt\" is not set in any of the scenarios of GR removal at depth 2 as well as depth 1. This is different from my earlier observations, when I had the fix https://hsdes.intel.com/appstore/article/#/18015839565, where I was using a TBT3 dock at depth 1.\n\nRE: code that I frankly can\u0027t understand\nLet me know if a quick hangout meeting would help.\n\nRE: if the solution was better architected to begin with (back in M90)\nThis was the best we could do at that time, given the test cases we had known at that time.\n\nRE: The last time a fix was submitted, it was stated that it \"passed validation\" yet here we are with this CL\nYes. This particular test was not part of the validation, but got notified by the certification team about this failure. Now, the new set of validation would cover this scenario. We already discussed this in the meeting.\n\nRE: Please clearly detail the exact sequence of calls to tb_retimer_remove_all()\nAs we see, rt is not set in any scenario.\n\nIf we remove the (!rt) check, we are allowing for device_for_each_child_reverse() to be called, when rt is set. This is not required for the fix, as we only need to allow for device_for_each_child_reverse() to be called when !rt, which is what this CL removes from line 1189 of the base patch.\nAgain, let me know if a hangout meeting would help.\n\nWe went ahead and removed !rt check and have not found any regressions (like removal of onboard retimers or retimers that do not belong to the switch being removed.).\n\nRE: Please state on the bug exactly what the \"certification\" requirements are\nThe bug description states the requirement (which is \"Voxel: USB4: Non onboard retimers are not removed during external switch removal\").\nThe certification team finds the above as an issue.",
       "parentUuid": "9555c44e_f43db2cd",
+      "range": {
+        "startLine": 1185,
+        "startChar": 11,
+        "endLine": 1185,
+        "endChar": 30
+      },
+      "revId": "d2bd88f779ac1995135e9834c6635ad1b6931117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a45a802_86cc35bd",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-26T05:33:24Z",
+      "side": 1,
+      "message": "\u003e is different from my earlier observations, when I had the fix https://hsdes.intel.com/appstore/article/#/18015839565, where I was using a TBT3 dock at depth 1.\n\nThis link doesn\u0027t work for me. (DNS_PROBE_FINISHED_NXDOMAIN). Perhaps there is a typo?\n\n\u003e RE: Please clearly detail the exact sequence of calls to tb_retimer_remove_all()\n\u003e As we see, rt is not set in any scenario.\n\u003e \n\u003e If we remove the (!rt) check, we are allowing for device_for_each_child_reverse() to be called, when rt is set. \n\nThat doesn\u0027t seem like a sufficient reason. device_for_each_child_reverse() *is* being called when rt is set (and |sw \u003d\u003d rt-\u003eport-\u003esw|) anyway.\n\nLet\u0027s try another approach: why should we avoid calling device_for_each_child_reverse() when the following conditions are true? :\n- rt !\u003d NULL\n- tb_route(sw) !\u003d 0 \n- sw  !\u003d rt-\u003eport-\u003esw\n\n\u003e This is not required for the fix, as we only need to allow for device_for_each_child_reverse() to be called when !rt, which is what this CL removes from line 1189 of the base patch.\n\u003e Again, let me know if a hangout meeting would help.\n\nWhat is being described here is the observation (\"rt is not set for these scenarios\"), and not the rationale (*why* is rt not set and why is checking for it to not be set so important). If you guys can determine the rationale, then yes, I\u0027d be happy to have a hangout since that will probably help me understand what I\u0027m missing.\n\n\u003e \n\u003e We went ahead and removed !rt check and have not found any regressions (like removal of onboard retimers or retimers that do not belong to the switch being removed.).\n\u003e \n\nGreat. So absent any other evidence or explanation, that tells me this check is not required.\n\nLet\u0027s get this in and as you suggested. Please provide a follow up CL which removes this check, since I haven\u0027t seen any justification for having it. I think we are approaching this solution the incorrect way (fixing a symptom rather than trying to understand why it is occurring).\n\n\u003e RE: Please state on the bug exactly what the \"certification\" requirements are\n\u003e The bug description states the requirement (which is \"Voxel: USB4: Non onboard retimers are not removed during external switch removal\").\n\u003e The certification team finds the above as an issue.\n\nIs it possible to list out all the certification requirements (which is what I was referring to), not just this one? Please list everything out in a partner issue, or provide a link to the document which lists these requirements. That is better than individual bugs for issues as they crop up. It will help us catch anything we miss in future CLs, and may be of use to future implementations/platforms.",
+      "parentUuid": "8c471654_4e258f8b",
       "range": {
         "startLine": 1185,
         "startChar": 11,
