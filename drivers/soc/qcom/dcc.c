@@ -439,7 +439,7 @@ struct dcc_config_entry *entry, struct dcc_cfg_attr *cfg, u32 *pos, u32 *total_l
 			ret = dcc_sram_writel(drvdata, cfg->link, cfg->sram_offset);
 			if (ret)
 				return ret;
-				cfg->sram_offset += 4;
+			cfg->sram_offset += 4;
 		}
 		dev_dbg(drvdata->dev, "DCC: sram address 0x%x\n", cfg->sram_offset);
 
