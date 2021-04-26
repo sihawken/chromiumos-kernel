@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544a678e_524d66d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-04-26T06:52:37Z",
+      "side": 1,
+      "message": "Put CR+2 as a short term solution. Longer term solution will be discussed in https://crbug.com/1201556 ",
+      "revId": "4d830c99afa6ce4b3af4c01bbd959cdf694e1fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
