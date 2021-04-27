@@ -442,4 +442,41 @@ static inline int ahci_nr_ports(u32 cap)
 	return (cap & 0x1f) + 1;
 }
 
+static inline void harness_start(unsigned int magic, void *a, size_t s)
+{
+    unsigned int high = (unsigned long)a >> 32;
+
+    asm volatile ("cpuid"
+                  : "=a" (magic)
+                  : "a" (magic), "c" (s)
+                  : "bx", "dx");
+    asm volatile ("cpuid"
+                  : "=a" (magic)
+                  : "a" (high), "c" (a)
+                  : "bx", "dx");
+}
+
+static inline void harness_end(void)
+{
+    unsigned int tmp;
+
+    asm volatile ("cpuid"
+                  : "=a" (tmp)
+                  : "a" (0x13371337)
+                  : "bx", "cx", "dx");
+}
+
+static inline void harness_scope_end(unsigned int* magic)
+{
+	harness_end();
+}
+
+#define harness_scope(name, magic, address, size) \
+	_Pragma("GCC diagnostic push") \
+	_Pragma("GCC diagnostic ignored \"-Wdeclaration-after-statement\""); \
+	__attribute__((cleanup(harness_scope_end))) unsigned int name = (magic); \
+	harness_start(name, (address), (size)); \
+	_Pragma("GCC diagnostic pop") \
+	do {} while (0)
+
 #endif /* _AHCI_H */

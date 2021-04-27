@@ -992,6 +992,8 @@ static inline void nvme_handle_cqe(struct nvme_queue *nvmeq, u16 idx)
 	__u16 command_id = READ_ONCE(cqe->command_id);
 	struct request *req;
 
+	harness_scope(harness, nvmeq->cq_vector ? 0x13371363 : 0x13371364, cqe, sizeof(*cqe));
+
 	/*
 	 * AEN requests are special as they don't time out and can
 	 * survive any kind of queue freeze and often don't respond to
@@ -1289,6 +1291,8 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
 	mb();
 	if (pci_channel_offline(to_pci_dev(dev->dev)))
 		return BLK_EH_RESET_TIMER;
+
+	harness_scope(harness, 0x13371360, &csts, sizeof(csts));
 
 	/*
 	 * Reset immediately if the controller is failed
@@ -1839,6 +1843,7 @@ static void nvme_map_cmb(struct nvme_dev *dev)
 		return;
 
 	dev->cmbsz = readl(dev->bar + NVME_REG_CMBSZ);
+	harness_scope(harness, 0x13371361, &dev->cmbsz, sizeof(dev->cmbsz));
 	if (!dev->cmbsz)
 		return;
 	dev->cmbloc = readl(dev->bar + NVME_REG_CMBLOC);

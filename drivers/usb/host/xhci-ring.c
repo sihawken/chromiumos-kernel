@@ -1586,6 +1586,9 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 		}
 	}
 
+	{
+	harness_scope(harness, 0x13371338, cmd_trb, sizeof(*cmd_trb));
+
 	cmd_type = TRB_FIELD_TO_TYPE(le32_to_cpu(cmd_trb->generic.field[3]));
 	switch (cmd_type) {
 	case TRB_ENABLE_SLOT:
@@ -1648,6 +1651,8 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 		xhci_mod_cmd_timer(xhci, XHCI_CMD_DEFAULT_TIMEOUT);
 	} else if (xhci->current_cmd == cmd) {
 		xhci->current_cmd = NULL;
+	}
+
 	}
 
 event_handled:
@@ -2784,6 +2789,9 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 	}
 
 	event = xhci->event_ring->dequeue;
+	{
+	harness_scope(harness, 0x13371339, event, sizeof(*event));
+
 	/* Does the HC or OS own the TRB? */
 	if ((le32_to_cpu(event->event_cmd.flags) & TRB_CYCLE) !=
 	    xhci->event_ring->cycle_state)
@@ -2821,6 +2829,9 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 		else
 			xhci_warn(xhci, "ERROR unknown event type %d\n", trb_type);
 	}
+
+	}
+
 	/* Any of the above functions may drop and re-acquire the lock, so check
 	 * to make sure a watchdog timer didn't mark the host as non-responsive.
 	 */
@@ -3749,6 +3760,10 @@ static int xhci_get_isoc_frame_id(struct xhci_hcd *xhci,
 	 * If bit [3] of IST is set to '1', software can add a TRB no later
 	 * than IST[2:0] Frames before that TRB is scheduled to be executed.
 	 */
+
+	{
+	harness_scope(harness, 0x13371343, &xhci->hcs_params2, sizeof(xhci->hcs_params2));
+
 	ist = HCS_IST(xhci->hcs_params2) & 0x7;
 	if (HCS_IST(xhci->hcs_params2) & (1 << 3))
 		ist <<= 3;
@@ -3800,6 +3815,8 @@ static int xhci_get_isoc_frame_id(struct xhci_hcd *xhci,
 				urb->start_frame = start_frame << 3;
 			ret = 0;
 		}
+	}
+
 	}
 
 	if (ret) {
