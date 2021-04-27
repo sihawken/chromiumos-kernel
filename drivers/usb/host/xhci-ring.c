@@ -584,8 +584,8 @@ void xhci_find_new_dequeue_state(struct xhci_hcd *xhci,
 			ep_index, stream_id);
 	if (!ep_ring) {
 		xhci_warn(xhci, "WARN can't find new dequeue state "
-				"for invalid stream ID %u.\n",
-				stream_id);
+                                "for invalid stream ID %u.\n",
+                                stream_id);
 		return;
 	}
 	/*
@@ -848,8 +848,8 @@ static void xhci_handle_cmd_stop_ep(struct xhci_hcd *xhci, int slot_id,
 	if (unlikely(TRB_TO_SUSPEND_PORT(le32_to_cpu(trb->generic.field[3])))) {
 		if (!xhci->devs[slot_id])
 			xhci_warn(xhci, "Stop endpoint command "
-				"completion for disabled slot %u\n",
-				slot_id);
+                                "completion for disabled slot %u\n",
+                                slot_id);
 		return;
 	}
 
@@ -897,7 +897,7 @@ static void xhci_handle_cmd_stop_ep(struct xhci_hcd *xhci, int slot_id,
 			 * submission.
 			 */
 			xhci_warn(xhci, "WARN Cancelled URB %p "
-					"has invalid stream ID %u.\n",
+                                       "has invalid stream ID %u.\n",
 					cur_td->urb,
 					cur_td->urb->stream_id);
 			goto remove_finished_td;
@@ -1394,7 +1394,7 @@ static void xhci_handle_cmd_config_ep(struct xhci_hcd *xhci, int slot_id,
 			return;
 		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
 				"Completed config ep cmd - "
-				"last ep index = %d, state = %d",
+                               "last ep index = %d, state = %d",
 				ep_index, ep_state);
 		/* Clear internal halted state and restart ring(s) */
 		virt_dev->eps[ep_index].ep_state &= ~EP_HALTED;
@@ -1586,6 +1586,9 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 		}
 	}
 
+	{
+	harness_scope(harness, 0x13371338, cmd_trb, sizeof(*cmd_trb));
+
 	cmd_type = TRB_FIELD_TO_TYPE(le32_to_cpu(cmd_trb->generic.field[3]));
 	switch (cmd_type) {
 	case TRB_ENABLE_SLOT:
@@ -1650,6 +1653,8 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 		xhci->current_cmd = NULL;
 	}
 
+	}
+
 event_handled:
 	xhci_complete_del_and_free_cmd(cmd, cmd_comp_code);
 
@@ -1673,7 +1678,7 @@ static void handle_device_notification(struct xhci_hcd *xhci,
 	slot_id = TRB_TO_SLOT_ID(le32_to_cpu(event->generic.field[3]));
 	if (!xhci->devs[slot_id]) {
 		xhci_warn(xhci, "Device Notification event for "
-				"unused slot %u\n", slot_id);
+                        "unused slot %u\n", slot_id);
 		return;
 	}
 
@@ -2543,7 +2548,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 		xhci_dbg(xhci, "underrun event on endpoint\n");
 		if (!list_empty(&ep_ring->td_list))
 			xhci_dbg(xhci, "Underrun Event for slot %d ep %d "
-					"still with TDs queued?\n",
+                                        "still with TDs queued?\n",
 				 TRB_TO_SLOT_ID(le32_to_cpu(event->flags)),
 				 ep_index);
 		goto cleanup;
@@ -2551,7 +2556,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 		xhci_dbg(xhci, "overrun event on endpoint\n");
 		if (!list_empty(&ep_ring->td_list))
 			xhci_dbg(xhci, "Overrun Event for slot %d ep %d "
-					"still with TDs queued?\n",
+                                        "still with TDs queued?\n",
 				 TRB_TO_SLOT_ID(le32_to_cpu(event->flags)),
 				 ep_index);
 		goto cleanup;
@@ -2673,7 +2678,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 				/* HC is busted, give up! */
 				xhci_err(xhci,
 					"ERROR Transfer event TRB DMA ptr not "
-					"part of current TD ep_index %d "
+                                        "part of current TD ep_index %d "
 					"comp_code %u\n", ep_index,
 					trb_comp_code);
 				trb_in_td(xhci, ep_ring->deq_seg,
@@ -2784,6 +2789,9 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 	}
 
 	event = xhci->event_ring->dequeue;
+	{
+	harness_scope(harness, 0x13371339, event, sizeof(*event));
+
 	/* Does the HC or OS own the TRB? */
 	if ((le32_to_cpu(event->event_cmd.flags) & TRB_CYCLE) !=
 	    xhci->event_ring->cycle_state)
@@ -2821,12 +2829,15 @@ static int xhci_handle_event(struct xhci_hcd *xhci)
 		else
 			xhci_warn(xhci, "ERROR unknown event type %d\n", trb_type);
 	}
+
+    }
+
 	/* Any of the above functions may drop and re-acquire the lock, so check
 	 * to make sure a watchdog timer didn't mark the host as non-responsive.
 	 */
 	if (xhci->xhc_state & XHCI_STATE_DYING) {
 		xhci_dbg(xhci, "xHCI host dying, returning from "
-				"event handler.\n");
+                                "event handler.\n");
 		return 0;
 	}
 
@@ -2920,6 +2931,7 @@ irqreturn_t xhci_irq(struct usb_hcd *hcd)
 
 	if (!hcd->msi_enabled) {
 		u32 irq_pending;
+
 		irq_pending = readl(&xhci->ir_set->irq_pending);
 		irq_pending |= IMAN_IP;
 		writel(irq_pending, &xhci->ir_set->irq_pending);
@@ -2928,7 +2940,7 @@ irqreturn_t xhci_irq(struct usb_hcd *hcd)
 	if (xhci->xhc_state & XHCI_STATE_DYING ||
 	    xhci->xhc_state & XHCI_STATE_HALTED) {
 		xhci_dbg(xhci, "xHCI dying, ignoring interrupt. "
-				"Shouldn't IRQs be disabled?\n");
+                                "Shouldn't IRQs be disabled?\n");
 		/* Clear the event handler busy flag (RW1C);
 		 * the event ring should be empty.
 		 */
@@ -3186,7 +3198,7 @@ static void check_trb_math(struct urb *urb, int running_total)
 {
 	if (unlikely(running_total != urb->transfer_buffer_length))
 		dev_err(&urb->dev->dev, "%s - ep %#x - Miscalculated tx length, "
-				"queued %#x (%d), asked for %#x (%d)\n",
+                                "queued %#x (%d), asked for %#x (%d)\n",
 				__func__,
 				urb->ep->desc.bEndpointAddress,
 				running_total, running_total,
@@ -3749,6 +3761,11 @@ static int xhci_get_isoc_frame_id(struct xhci_hcd *xhci,
 	 * If bit [3] of IST is set to '1', software can add a TRB no later
 	 * than IST[2:0] Frames before that TRB is scheduled to be executed.
 	 */
+
+	{
+	harness_scope(harness, 0x13371343, &xhci->hcs_params2, sizeof(xhci->hcs_params2));
+
+
 	ist = HCS_IST(xhci->hcs_params2) & 0x7;
 	if (HCS_IST(xhci->hcs_params2) & (1 << 3))
 		ist <<= 3;
@@ -3800,6 +3817,8 @@ static int xhci_get_isoc_frame_id(struct xhci_hcd *xhci,
 				urb->start_frame = start_frame << 3;
 			ret = 0;
 		}
+	}
+
 	}
 
 	if (ret) {
@@ -4132,7 +4151,7 @@ static int queue_command(struct xhci_hcd *xhci, struct xhci_command *cmd,
 		xhci_err(xhci, "ERR: No room for command on command ring\n");
 		if (command_must_succeed)
 			xhci_err(xhci, "ERR: Reserved TRB counting for "
-					"unfailable commands failed.\n");
+                                        "unfailable commands failed.\n");
 		return ret;
 	}
 
