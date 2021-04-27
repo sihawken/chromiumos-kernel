@@ -40,6 +40,7 @@ enum mtk_ddp_comp_type {
 	MTK_DISP_DPTX,
 	MTK_DISP_PSEUDO_OVL,
 	MTK_DISP_ETHDR,
+	MTK_DISP_VIRTUAL,
 	MTK_DDP_COMP_TYPE_MAX,
 };
 
@@ -62,6 +63,10 @@ struct mtk_ddp_comp_funcs {
 	int (*layer_check)(struct device *dev,
 			   unsigned int idx,
 			   struct mtk_plane_state *state);
+	void (*layer_on)(struct device *dev, unsigned int idx,
+			 struct cmdq_pkt *cmdq_pkt);
+	void (*layer_off)(struct device *dev, unsigned int idx,
+			  struct cmdq_pkt *cmdq_pkt);
 	void (*layer_config)(struct device *dev, unsigned int idx,
 			     struct mtk_plane_state *state,
 			     struct cmdq_pkt *cmdq_pkt);
@@ -161,6 +166,22 @@ static inline int mtk_ddp_comp_layer_check(struct mtk_ddp_comp *comp,
 	if (comp->funcs && comp->funcs->layer_check)
 		return comp->funcs->layer_check(comp->dev, idx, state);
 	return 0;
+}
+
+static inline void mtk_ddp_comp_layer_on(struct mtk_ddp_comp *comp,
+					unsigned int idx,
+					struct cmdq_pkt *handle)
+{
+   if (comp && comp->funcs && comp->funcs->layer_on)
+	   comp->funcs->layer_on(comp->dev, idx, handle);
+}
+
+static inline void mtk_ddp_comp_layer_off(struct mtk_ddp_comp *comp,
+					 unsigned int idx,
+					 struct cmdq_pkt *handle)
+{
+   if (comp && comp->funcs && comp->funcs->layer_off)
+	   comp->funcs->layer_off(comp->dev, idx, handle);
 }
 
 static inline void mtk_ddp_comp_layer_config(struct mtk_ddp_comp *comp,

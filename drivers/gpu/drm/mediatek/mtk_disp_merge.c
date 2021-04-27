@@ -353,9 +353,15 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 
 	switch (comp->id) {
 	case DDP_COMPONENT_MERGE0:
+#ifdef CONFIG_MTK_DUAL_DISP_PIPE_SUPPORT
+		merge_config.mode = 18;
+		merge_config.width_left = w / 2;
+		merge_config.width_right = w / 2;
+#else
 		merge_config.mode = 5;
 		merge_config.width_left = w;
 		merge_config.width_right = w;
+#endif
 		merge_config.height = h;
 		merge_config.swap = 0;
 		break;
@@ -423,44 +429,28 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 	break;
 	case 18:
 		mtk_ddp_write_mask(handle,
-			(merge_config.height << 16 | merge_config.width_left),
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_0, ~0);
-
+		(merge_config.height << 16 | merge_config.width_left),
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_0, ~0);
 		mtk_ddp_write_mask(handle,
-			(merge_config.height << 16 | merge_config.width_right),
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_1, ~0);
-
+		(merge_config.height << 16 | merge_config.width_right),
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_1, ~0);
 		mtk_ddp_write_mask(handle,
-			(merge_config.height << 16 | w),
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_4, ~0);
-
+		(merge_config.height << 16 | w),
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_4, ~0);
 		mtk_ddp_write_mask(handle,
-			(merge_config.height << 16 | merge_config.width_left),
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_24, ~0);
-
+		(merge_config.height << 16 | merge_config.width_left),
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_24, ~0);
 		mtk_ddp_write_mask(handle,
-			(merge_config.height << 16 | merge_config.width_right),
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_25, ~0);
-
+		(merge_config.height << 16 | merge_config.width_right),
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_25, ~0);
 		mtk_ddp_write_mask(handle,
-			(merge_config.height << 16 | merge_config.width_left),
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_26, ~0);
-
+		(merge_config.height << 16 | merge_config.width_left),
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_26, ~0);
 		mtk_ddp_write_mask(handle,
-			(merge_config.height << 16 | merge_config.width_right),
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_27, ~0);
-
-		mtk_ddp_write_mask(handle,
-			merge_config.swap,
-			&priv->cmdq_reg, priv->regs,
-			MT8195_DISP_MERGE_CFG_10, 0x1f);
+		(merge_config.height << 16 | merge_config.width_right),
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_27, ~0);
+		mtk_ddp_write_mask(handle, merge_config.swap,
+		&priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_CFG_10, 0x1f);
 	break;
 	default:
 	break;

@@ -166,7 +166,7 @@ void mtk_ethdr_layer_config(unsigned int idx,
 			0x30, ~0);
 
 		mtk_ddp_write_mask(cmdq_pkt,
-			(state->pending.y)<<16|state->pending.x,
+			(state->pending.dst_y)<<16|state->pending.dst_x,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].cmdq_base,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].regs,
 			0x34, ~0);
@@ -187,7 +187,7 @@ void mtk_ethdr_layer_config(unsigned int idx,
 			0x48, ~0);
 
 		mtk_ddp_write_mask(cmdq_pkt,
-			(state->pending.y)<<16|state->pending.x,
+			(state->pending.dst_y)<<16|state->pending.dst_x,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].cmdq_base,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].regs,
 			0x4C, ~0);
@@ -209,7 +209,7 @@ void mtk_ethdr_layer_config(unsigned int idx,
 			0x60, ~0);
 
 		mtk_ddp_write_mask(cmdq_pkt,
-			(state->pending.y)<<16|state->pending.x,
+			(state->pending.dst_y)<<16|state->pending.dst_x,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].cmdq_base,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].regs,
 			0x64, ~0);
@@ -230,7 +230,7 @@ void mtk_ethdr_layer_config(unsigned int idx,
 			0x78, ~0);
 
 		mtk_ddp_write_mask(cmdq_pkt,
-			(state->pending.y)<<16|state->pending.x,
+			(state->pending.dst_y)<<16|state->pending.dst_x,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].cmdq_base,
 			g_ethdr->ethdr_comp[ETHDR_DISP_MIXER].regs,
 			0x7C, ~0);

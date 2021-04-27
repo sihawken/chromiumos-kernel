@@ -652,7 +652,7 @@ void mtk_pseudo_ovl_layer_config(struct device *dev, unsigned int idx,
 		pending->enable, pending->format);
 	dev_dbg(dev, "addr 0x%lx, fb w:%d, {%d,%d,%d,%d}\n",
 		pending->addr, pending->pitch/fmt_info->cpp[0],
-		pending->x, pending->y, pending->width, pending->height);
+		pending->src_x, pending->src_y, pending->width, pending->height);
 
 	if (!pending->enable) {
 		mtk_ethdr_layer_off(idx, cmdq_pkt);
