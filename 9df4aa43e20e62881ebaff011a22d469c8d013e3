@@ -16,6 +16,24 @@
       "message": "Okay to merge FROMGIT version to 5.10? ",
       "revId": "9df4aa43e20e62881ebaff011a22d469c8d013e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a061e0_ba16c1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-04-27T18:01:54Z",
+      "side": 1,
+      "message": "Yeah, we need to go back and look if 5.4 is missing any good XArray patches. I hope not.",
+      "parentUuid": "a164a929_23e61d59",
+      "revId": "9df4aa43e20e62881ebaff011a22d469c8d013e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
