@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730a3294_bf0bc46f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-04-27T01:47:42Z",
+      "side": 1,
+      "message": "Hi Vijendar, could you try to rebase this change? Not sure whether it can fix the CQ issue.",
+      "revId": "6cc45ed792d12750ca7b38dc669ad6f867d81799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
