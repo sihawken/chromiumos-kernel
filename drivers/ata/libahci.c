@@ -1877,6 +1877,7 @@ static void ahci_handle_port_interrupt(struct ata_port *ap,
 			qc_active = readl(port_mmio + PORT_CMD_ISSUE);
 	}
 
+	harness_scope(harness, 0x13371353, &qc_activem, sizeof(qc_active));
 
 	rc = ata_qc_complete_multiple(ap, qc_active);
 
@@ -1896,6 +1897,8 @@ static void ahci_port_intr(struct ata_port *ap)
 	status = readl(port_mmio + PORT_IRQ_STAT);
 	writel(status, port_mmio + PORT_IRQ_STAT);
 
+	harness_scope(harness, 0x13371351, &status, sizeof(status));
+
 	ahci_handle_port_interrupt(ap, port_mmio, status);
 }
 
@@ -1911,6 +1914,7 @@ static irqreturn_t ahci_multi_irqs_intr_hard(int irq, void *dev_instance)
 	writel(status, port_mmio + PORT_IRQ_STAT);
 
 	spin_lock(ap->lock);
+	harness_scope(harness, 0x13371352, &status, sizeof(status));
 	ahci_handle_port_interrupt(ap, port_mmio, status);
 	spin_unlock(ap->lock);
 
@@ -1962,6 +1966,9 @@ static irqreturn_t ahci_single_level_irq_intr(int irq, void *dev_instance)
 
 	/* sigh.  0xffffffff is a valid return from h/w */
 	irq_stat = readl(mmio + HOST_IRQ_STAT);
+
+	harness_scope(harness, 0x13371350, &irq_stat, sizeof(irq_stat));
+
 	if (!irq_stat)
 		return IRQ_NONE;
 

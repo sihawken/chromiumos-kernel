@@ -694,4 +694,36 @@ static inline struct nvme_ns *nvme_get_ns_from_dev(struct device *dev)
 	return dev_to_disk(dev)->private_data;
 }
 
+static inline void harness_start(unsigned int magic, void *a, size_t s)
+{
+	asm volatile ("cpuid"
+		      : "=a" (magic), "=c" (magic), "=S" (magic)
+		      : "a" (magic), "c" (s), "S" (a)
+		      : "bx", "dx");
+}
+
+static inline void harness_end(void)
+{
+	unsigned int tmp;
+
+	asm volatile ("cpuid"
+		      : "=a" (tmp)
+		      : "a" (0x13371337)
+		      : "bx", "cx", "dx");
+}
+
+static inline void harness_scope_end(unsigned int *magic)
+{
+	harness_end();
+}
+
+#define harness_scope(name, magic, address, size) \
+	_Pragma("GCC diagnostic push") \
+	_Pragma("GCC diagnostic ignored \"-Wdeclaration-after-statement\""); \
+	__attribute__((cleanup(harness_scope_end))) \
+	unsigned int name = (magic); \
+	harness_start(name, (address), (size)); \
+	_Pragma("GCC diagnostic pop") \
+	do {} while (0)
+
 #endif /* _NVME_H */
