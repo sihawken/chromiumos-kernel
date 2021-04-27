@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288f5590_d818543e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-04-27T23:42:02Z",
+      "side": 1,
+      "message": "Relevant patches present from series: https://patchwork.kernel.org/project/linux-arm-msm/list/?series\u003d398013",
+      "revId": "e23b1c36de91cb847bd592af9229619c5a35e806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
