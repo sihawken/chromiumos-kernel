@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a192271c_f05352a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-27T20:26:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this matches the actual conflict resolution. It  looks like the conflict is that intel_dp_configure_protocol_converter() arguments were already backported in commit:\n\n```\ncommit a2989acadc8b6fb11a56442a1bb43b2370bd1f9f\nAuthor: Ville Syrjälä \u003cville.syrjala@linux.intel.com\u003e\nDate:   Mon Jan 18 17:43:55 2021 +0200\n\n    drm/i915: Only enable DFP 4:4:4-\u003e4:2:0 conversion when outputting YCbCr 4:4:4\n```\n\nSo the resolution is that you just picked up the delta between that stable commit and the upstream cherry-pick.",
+      "revId": "c6c8b394871a05b4bb1fd188a929e82913f59784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
