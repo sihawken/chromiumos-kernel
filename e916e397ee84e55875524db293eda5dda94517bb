@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660dc5f0_bb03429e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-27T21:35:41Z",
+      "side": 1,
+      "message": "This appears to be one of those cases where a change in the 5.10 kernel is tested on a system running a 5.4 kernel (probably because some tools built from the 5.10 kernel run on the 5.4-based system).",
+      "revId": "e916e397ee84e55875524db293eda5dda94517bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
