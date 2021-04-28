@@ -17,7 +17,9 @@ ap_h1_spi: &spi14 {};
 	compatible = "qcom,sc7280-idp2", "google,piglin", "qcom,sc7280";
 
 	aliases {
+		bluetooth0 = &bluetooth;
 		serial0 = &uart5;
+		hsuart0 = &uart7;
 	};
 
 	chosen {

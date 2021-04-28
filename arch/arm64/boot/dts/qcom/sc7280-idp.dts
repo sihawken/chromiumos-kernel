@@ -17,7 +17,9 @@
 	compatible = "qcom,sc7280-idp", "google,senor", "qcom,sc7280";
 
 	aliases {
+		bluetooth0 = &bluetooth;
 		serial0 = &uart5;
+		hsuart0 = &uart7;
 	};
 
 	chosen {
