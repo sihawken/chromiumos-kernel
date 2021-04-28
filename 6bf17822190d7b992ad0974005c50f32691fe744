@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67043232_f0a45dc5",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-04-28T14:28:34Z",
+      "side": 1,
+      "message": "Doesn\u0027t that mean that a l2cap_chan_hold() is missing somewhere ?",
+      "revId": "6bf17822190d7b992ad0974005c50f32691fe744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
