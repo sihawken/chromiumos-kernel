@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1806313f_1606e637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-04-28T00:11:27Z",
+      "side": 1,
+      "message": "Both patches present from series: https://patchwork.kernel.org/project/linux-clk/list/?series\u003d431741",
+      "revId": "68e6c14829cb041040ee07b9b59c3f525eaf8bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
