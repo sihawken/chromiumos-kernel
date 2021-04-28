@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d00e858_15b844bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2021-04-28T23:58:50Z",
+      "side": 1,
+      "message": "Hi Abhishek, just a quick question about the scope of the testing.\n\nDo you know which devices these patches were tested on? and do we know the scope of how these changes affect the performance of devices using other chip vendors on this kernel version? I mainly want to make sure that this doesn\u0027t cause a potential regression on other platforms.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
