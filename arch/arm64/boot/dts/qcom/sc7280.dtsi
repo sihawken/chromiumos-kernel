@@ -2601,6 +2601,20 @@
 			gpio-ranges = <&tlmm 0 0 175>;
 			wakeup-parent = <&pdc>;
 
+			bt_en_default: bt_en_default {
+				pinmux {
+					pins = "gpio85";
+					function = "gpio";
+				};
+
+				pinconf {
+					pins = "gpio85";
+					drive-strength = <2>;
+					output-low;
+					bias-pull-down;
+				};
+			};
+
 			qspi_clk: qspi-clk {
 				pins = "gpio14";
 				function = "qspi_clk";
