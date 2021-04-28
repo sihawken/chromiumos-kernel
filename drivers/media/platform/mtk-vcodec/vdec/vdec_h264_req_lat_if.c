@@ -512,6 +512,10 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		goto err_free_fb_out;
 	}
 
+	buf[bs->size] = 0;
+	buf[bs->size + 1] = 0;
+	buf[bs->size + 2] = 0x1;
+	buf[bs->size + 3] = 0xff;
 	inst->vsi->dec.nal_info = buf[nal_start_idx];
 	nal_type = NAL_TYPE(buf[nal_start_idx]);
 	mtk_vcodec_debug(inst, "\n + NALU[%d] type %d +\n", inst->num_nalu,
