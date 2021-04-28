@@ -1737,6 +1737,11 @@
                         #hwlock-cells = <1>;
                 };
 
+                tcsr_regs: syscon@1fc0000 {
+                        compatible = "syscon";
+                        reg = <0 0x01fc0000 0 0x30000>;
+                };
+
                 lpasscc: lpasscc@3000000 {
                         compatible = "qcom,sc7280-lpasscc";
                         reg = <0 0x03000000 0 0x40>,
@@ -3406,6 +3411,21 @@
 			power-domains = <&rpmhpd SC7280_CX>;
 			operating-points-v2 = <&qspi_opp_table>;
 			status = "disabled";
+		};
+
+		imem@146aa000 {
+			compatible = "syscon", "simple-mfd";
+			reg = <0 0x146aa000 0 0x2000>;
+
+			#address-cells = <2>;
+			#size-cells = <2>;
+
+			ranges = <0 0x0 0 0x146aa000 0 0x2000>;
+
+			pil-reloc@94c {
+				compatible = "qcom,pil-reloc-info";
+				reg = <0 0x94c 0 0xc8>;
+			};
 		};
 
 		apps_smmu: iommu@15000000 {
