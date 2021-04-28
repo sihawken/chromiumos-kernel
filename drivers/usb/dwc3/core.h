@@ -1110,6 +1110,9 @@ struct dwc3 {
 	bool                    need_phy_for_wakeup;
 	unsigned int            hs_phy_flags;
 
+	unsigned int            hs_phy_mode;
+	bool			phy_power_off;
+
 	struct ulpi		*ulpi;
 	bool			ulpi_ready;
 
