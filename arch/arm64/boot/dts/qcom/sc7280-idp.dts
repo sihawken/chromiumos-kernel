@@ -388,6 +388,10 @@
 	firmware-name = "mba.mbn", "qdsp6sw.mbn";
 };
 
+&remoteproc_wpss {
+	status = "okay";
+};
+
 &sdhc_1 {
 	status = "okay";
 
@@ -494,4 +498,11 @@
 	vdda-pll-supply = <&vreg_l10c_0p8>;
 	vdda33-supply = <&vreg_l2b_3p0>;
 	vdda18-supply = <&vreg_l1c_1p8>;
+};
+
+&wifi {
+	status = "okay";
+	wifi-firmware {
+		iommus = <&apps_smmu 0x1C02 0x1>;
+	};
 };
