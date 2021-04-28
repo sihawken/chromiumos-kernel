@@ -1730,7 +1730,7 @@ static int dwc3_suspend_common(struct dwc3 *dwc, pm_message_t msg)
 		break;
 	case DWC3_GCTL_PRTCAP_HOST:
 		dwc3_set_phy_speed_flags(dwc);
-		if (!PMSG_IS_AUTO(msg)) {
+		if (!PMSG_IS_AUTO(msg) && dwc->phy_power_off) {
 			if (usb_wakeup_enabled_descendants(hcd->self.root_hub))
 				dwc->need_phy_for_wakeup = true;
 			else
@@ -1793,7 +1793,7 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
 		spin_unlock_irqrestore(&dwc->lock, flags);
 		break;
 	case DWC3_GCTL_PRTCAP_HOST:
-		if (!PMSG_IS_AUTO(msg)) {
+		if (!PMSG_IS_AUTO(msg) && dwc->phy_power_off) {
 			if (!dwc->need_phy_for_wakeup) {
 				ret = dwc3_core_init_for_resume(dwc);
 				if (ret)
@@ -1801,7 +1801,10 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
 				dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST);
 				break;
 			}
+		} else {
+			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST);
 		}
+
 		/* Restore GUSB2PHYCFG bits that were modified in suspend */
 		reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
 		if (dwc->dis_u2_susphy_quirk)
