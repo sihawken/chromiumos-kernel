@@ -54,6 +54,10 @@ static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
 	.clk_driver = "clk-mt8195-vdo0",
 	.routes = mmsys_mt8195_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
+	.indep_sub_disp = true,
+	.clk_driver1 = "clk-mt8195-vdo1",
+	.indep_sub_disp_comp_len = ARRAY_SIZE(mmsys_mt8195_sub_disp_comp),
+	.indep_sub_disp_comp = mmsys_mt8195_sub_disp_comp,
 };
 
 struct mtk_mmsys {
