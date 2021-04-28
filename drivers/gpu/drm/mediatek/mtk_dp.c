@@ -119,7 +119,7 @@ static bool mdrv_DPTx_AuxWrite_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 				pData);
 	}
 
-	if (1) {//mtk_dp_debug_get()) {
+	if (0) {//mtk_dp_debug_get()) {
 		pr_info("Aux write cmd = %d, addr = 0x%x, len = %ld, %s\n",
 			ubCmd, usDPCDADDR, ubLength, bRet ? "Success" : "Fail");
 		for (loop = 0; loop < ubLength; loop++)
@@ -194,7 +194,7 @@ static bool mdrv_DPTx_AuxRead_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 				ubLength,
 				pRxBuf);
 
-	if (1) {//mtk_dp_debug_get()) {
+	if (0) {//mtk_dp_debug_get()) {
 		pr_info("Aux Read cmd = %d, addr = 0x%x, len = %ld, %s\n",
 			ubCmd, usDPCDADDR, ubLength, bRet ? "Success" : "Fail");
 		for (loop = 0; loop < ubLength; loop++)
