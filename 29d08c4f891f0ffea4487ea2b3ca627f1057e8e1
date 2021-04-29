@@ -16,6 +16,23 @@
       "message": "Hi Wentao,\nI am not sure why you need to cherry-pick the CL.  Could you apply merge request in the issue?",
       "revId": "29d08c4f891f0ffea4487ea2b3ca627f1057e8e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbcb213_c1f5c575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-04-29T01:01:14Z",
+      "side": 1,
+      "message": "Owner approved，we can trigger merge into R91",
+      "revId": "29d08c4f891f0ffea4487ea2b3ca627f1057e8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
