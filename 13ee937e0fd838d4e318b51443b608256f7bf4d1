@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec0a47a_42537570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-04-29T06:23:01Z",
+      "side": 1,
+      "message": "Hi, pi-cheng, \nThe patch is squash into \nCL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2839015",
+      "revId": "13ee937e0fd838d4e318b51443b608256f7bf4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
