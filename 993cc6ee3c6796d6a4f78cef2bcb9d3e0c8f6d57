@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e40df8_f86e473b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-04-29T01:02:25Z",
+      "side": 1,
+      "message": "Owner approved，we can trigger merge into R91.",
+      "revId": "993cc6ee3c6796d6a4f78cef2bcb9d3e0c8f6d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
