@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d5144648_57d1e69a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2021-04-29T16:48:32Z",
+      "side": 1,
+      "message": "I see, then yes I think this testing should be sufficient. LGTM.",
+      "parentUuid": "cc0c669f_0b330375",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b115555_b0f0f720",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
