@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93e75032_23f9ca82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-04-29T19:48:47Z",
+      "side": 1,
+      "message": "I had a look at both of the patches:\n- cb038357937e net: fix race between napi kthread mode and busy poll \nThe race situation should not be happening on 5.4 branch because busy_poll is not supported on 5.4 but the fix might be good to have as it makes the threaded napi logic more robust.\n- 27f0ad71699d net: fix hangup on napi_disable for threaded napi\nCan also be added.",
+      "parentUuid": "a67964f5_2c2222df",
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae5727fb_ea6c82e7",
         "filename": "include/linux/netdevice.h",
         "patchSetId": 1
