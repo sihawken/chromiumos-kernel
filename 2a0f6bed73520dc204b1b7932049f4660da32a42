@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d51b152_480c05fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-29T21:44:56Z",
+      "side": 1,
+      "message": "In theory we\u0027d probably get this from stable eventually, but shouldn\u0027t hurt to get it early. This has the potential to fix a rare crash w/ suspend/resume if an SD card is plugged in.",
+      "revId": "2a0f6bed73520dc204b1b7932049f4660da32a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
