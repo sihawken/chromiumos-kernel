@@ -87,6 +87,47 @@
       "message": "I think we\u0027ll want to pick the fixes discovered by Sean bot as well: \n\n27f0ad71699d net: fix hangup on napi_disable for threaded napi\ncb038357937e net: fix race between napi kthread mode and busy poll\n\nI\u0027m quite new to napi, but I think at least the first commit looks like something we might hit if we\u0027re going to enable this in ath10k.",
       "revId": "481769f8408c7609a064b09521c650328e0e7956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51336d23_d755b660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-29T18:42:47Z",
+      "side": 1,
+      "message": "+1 -- please read through Sean-bot\u0027s comments. Sometimes they\u0027re slightly off-base, but they often tell you useful things.",
+      "parentUuid": "2b115555_b0f0f720",
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5727fb_ea6c82e7",
+        "filename": "include/linux/netdevice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-29T18:42:47Z",
+      "side": 1,
+      "message": "please don\u0027t add features that aren\u0027t implemented, just because they\u0027re found in the context; drop this",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 78
+      },
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
