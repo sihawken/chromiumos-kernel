@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f84cd3b_70d52897",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-29T16:27:05Z",
+      "side": 0,
+      "message": "You dropped these when you moved these functions, it looks like these were left behind by another backport: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2685897\n\n\nThe author of that patch says \"Resolved conflicts due to not picking FRL(Fixed Rate Link) changes\". Since they didn\u0027t resolve the dependency this is now your problem :)",
+      "range": {
+        "startLine": 2391,
+        "startChar": 0,
+        "endLine": 2393,
+        "endChar": 25
+      },
+      "revId": "0f796ffcf465ea65afd7df7e502e3bc87de90934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
