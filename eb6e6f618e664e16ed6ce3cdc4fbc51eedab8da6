@@ -16,6 +16,24 @@
       "message": "Maharaja, this again run into merge conflicts. Can you please resolve this?",
       "revId": "eb6e6f618e664e16ed6ce3cdc4fbc51eedab8da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a78dce_cf632674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-04-29T11:07:48Z",
+      "side": 1,
+      "message": "I rebased and raised the last patch-set. I am not sure that why it is still showing the merge-conflict. This gerrit is applying cleanly in my repo\u0027s TOT.",
+      "parentUuid": "5b0fcd7e_bf6ae5a5",
+      "revId": "eb6e6f618e664e16ed6ce3cdc4fbc51eedab8da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
