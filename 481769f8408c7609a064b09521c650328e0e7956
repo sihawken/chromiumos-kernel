@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a67964f5_2c2222df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-29T18:52:53Z",
+      "side": 1,
+      "message": "\u003e cb038357937e net: fix race between napi kthread mode and busy poll\n\nHmm, that feature (busy poll) isn\u0027t present on this kernel, I think. On first glance, I can\u0027t tell if that patch is still applicable, but it\u0027s definitely worth investigation.",
+      "parentUuid": "51336d23_d755b660",
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae5727fb_ea6c82e7",
         "filename": "include/linux/netdevice.h",
         "patchSetId": 1
