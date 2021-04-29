@@ -46,6 +46,23 @@
       },
       "revId": "481769f8408c7609a064b09521c650328e0e7956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b115555_b0f0f720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-29T09:03:56Z",
+      "side": 1,
+      "message": "I think we\u0027ll want to pick the fixes discovered by Sean bot as well: \n\n27f0ad71699d net: fix hangup on napi_disable for threaded napi\ncb038357937e net: fix race between napi kthread mode and busy poll\n\nI\u0027m quite new to napi, but I think at least the first commit looks like something we might hit if we\u0027re going to enable this in ath10k.",
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
