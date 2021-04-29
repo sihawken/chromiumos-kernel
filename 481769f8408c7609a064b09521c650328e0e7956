@@ -22,6 +22,30 @@
       },
       "revId": "481769f8408c7609a064b09521c650328e0e7956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0c669f_0b330375",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-04-29T01:02:15Z",
+      "side": 1,
+      "message": "Good question. These patches provide an extra option to run NAPI poll in threaded context. By default NAPI will still run in softirq context. To enable this either we need to set call dev_set_threaded in vendor driver or enable it throught sysfs entry like wlan0/threaded ....\nI am enabling this for ath10 snoc drivers which is applicable for Trogdor family, so this change should not effect other platforms so I expect any regression to show up.",
+      "parentUuid": "5d00e858_15b844bc",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "481769f8408c7609a064b09521c650328e0e7956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
