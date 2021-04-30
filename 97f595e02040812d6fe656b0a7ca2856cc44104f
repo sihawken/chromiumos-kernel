@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd803d95_fa7b42b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2021-04-30T13:12:44Z",
+      "side": 1,
+      "message": "the cdc-acm fix needed for b/186731329 on Hatch",
+      "revId": "97f595e02040812d6fe656b0a7ca2856cc44104f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
