@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafedc9c_34784796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296031
+      },
+      "writtenOn": "2021-04-30T12:09:27Z",
+      "side": 1,
+      "message": "we need the cdc-acm fix for b/186731329",
+      "revId": "b810fa1dae3c3e9425555fae6c8a6b6c216a7b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
