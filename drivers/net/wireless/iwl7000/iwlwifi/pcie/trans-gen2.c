@@ -323,9 +323,13 @@ void iwl_trans_pcie_gen2_fw_alive(struct iwl_trans *trans, u32 scd_addr)
 	/* now that we got alive we can free the fw image & the context info.
 	 * paging memory cannot be freed included since FW will still use it
 	 */
+<<<<<<< HEAD   (37679a CHROMIUM: iwl7000: pcie: don't enable BHs with IRQs disabled)
 	if (trans->trans_cfg->device_family >= IWL_DEVICE_FAMILY_AX210)
 		iwl_pcie_ctxt_info_gen3_free(trans, true);
 	else
+=======
+	if (trans->trans_cfg->device_family < IWL_DEVICE_FAMILY_AX210)
+>>>>>>> BRANCH (9f89a0 CHROMIUM: MALI: GPUSWERRATA-1017)
 		iwl_pcie_ctxt_info_free(trans);
 
 	/*

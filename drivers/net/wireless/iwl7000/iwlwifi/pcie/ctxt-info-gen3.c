@@ -257,6 +257,16 @@ void iwl_pcie_ctxt_info_gen3_free(struct iwl_trans *trans, bool alive)
 	trans_pcie->ctxt_info_dma_addr = 0;
 	trans_pcie->ctxt_info_gen3 = NULL;
 
+<<<<<<< HEAD   (37679a CHROMIUM: iwl7000: pcie: don't enable BHs with IRQs disabled)
+=======
+	dma_free_coherent(trans->dev, trans->iml_len, trans_pcie->iml,
+			  trans_pcie->iml_dma_addr);
+	trans_pcie->iml_dma_addr = 0;
+	trans_pcie->iml = NULL;
+
+	iwl_pcie_ctxt_info_free_fw_img(trans);
+
+>>>>>>> BRANCH (9f89a0 CHROMIUM: MALI: GPUSWERRATA-1017)
 	dma_free_coherent(trans->dev, sizeof(*trans_pcie->prph_scratch),
 			  trans_pcie->prph_scratch,
 			  trans_pcie->prph_scratch_dma_addr);
