@@ -16,6 +16,23 @@
       "message": "I pushed this yesterday, but forgot to add reviewers",
       "revId": "37bf4d304e8df9c29f797e14c792fa40e685881a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e87e2a_d90b1309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-30T23:45:26Z",
+      "side": 1,
+      "message": "I\u0027m still not 100% clear on whether this is needed without:\n7fd3253a7de6 net: Introduce preferred busy-polling\n\nBut AFAICT, it won\u0027t hurt. Famous last words?",
+      "revId": "37bf4d304e8df9c29f797e14c792fa40e685881a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
