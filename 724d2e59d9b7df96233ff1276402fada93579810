@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d1a4e3_302b322d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-04-30T22:31:53Z",
+      "side": 1,
+      "message": "I\u0027ll admit, I\u0027m not 100% certain on all the logic here, but it\u0027s a faithful backport and looks correct. YOLO.\n\n(I\u0027d suggest giving this as much stress testing as reasonably possible. Cases to cover might include alternating heavy traffic, and interface down/up toggling, to stress the edge cases around starting and stopping the thread.)",
+      "revId": "724d2e59d9b7df96233ff1276402fada93579810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
