@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d89d50_70caad05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-30T17:18:44Z",
+      "side": 1,
+      "message": "Also b:186690075 I guess, but not super important.",
+      "revId": "ceb325824abd7bb420ddccbf656d7450a15a9b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
