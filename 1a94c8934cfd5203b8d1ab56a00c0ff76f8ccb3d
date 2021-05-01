@@ -52,6 +52,24 @@
       "parentUuid": "38580f09_5cb1124b",
       "revId": "1a94c8934cfd5203b8d1ab56a00c0ff76f8ccb3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b39172_21ca44e4",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T07:33:44Z",
+      "side": 1,
+      "message": "I believe that you only need to add:\n\nV4L2_CID_REGION_OF_INTEREST_AUTO",
+      "parentUuid": "06cd5893_aae7788c",
+      "revId": "1a94c8934cfd5203b8d1ab56a00c0ff76f8ccb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
