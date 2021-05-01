@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec6ef64_097ac972",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-01T06:46:01Z",
+      "side": 1,
+      "message": "Dont we have to also fill\n\nv4l2_ctrl_get_name() in v4l2-ctrls.c ?",
+      "revId": "1a94c8934cfd5203b8d1ab56a00c0ff76f8ccb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
