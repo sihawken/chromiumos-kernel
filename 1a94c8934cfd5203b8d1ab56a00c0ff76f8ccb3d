@@ -34,6 +34,24 @@
       "parentUuid": "aec6ef64_097ac972",
       "revId": "1a94c8934cfd5203b8d1ab56a00c0ff76f8ccb3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cd5893_aae7788c",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-01T07:12:10Z",
+      "side": 1,
+      "message": "```\n@@ -832,6 +832,14 @@ const char *v4l2_ctrl_get_name(u32 id)\nV4L2_CID_MIN_BUFFERS_FOR_OUTPUT:   return \"Min Number of Output Buffers\";\nV4L2_CID_ALPHA_COMPONENT:          return \"Alpha Component\";\nV4L2_CID_COLORFX_CBCR:             return \"Color Effects, CbCr\";\nV4L2_CID_REGION_OF_INTEREST_AUTO:                  return \"ROI Auto Controls\";\nV4L2_CID_REGION_OF_INTEREST_AUTO_IRIS:             return \"ROI Auto IRIS\";\nV4L2_CID_REGION_OF_INTEREST_AUTO_WHITE_BALANCE:    return \"ROI Auto White Balance\";\nV4L2_CID_REGION_OF_INTEREST_AUTO_FOCUS:            return \"ROI Auto Focus\";\nV4L2_CID_REGION_OF_INTEREST_AUTO_FACE_DETECT:      return \"ROI Auto Face Detect\";\nV4L2_CID_REGION_OF_INTEREST_AUTO_DETECT_AND_TRACK: return \"ROI Auto Detect and Track\";\nV4L2_CID_REGION_OF_INTEREST_AUTO_IMAGE_STABILIZATION:      return \"ROI Auto Image Stabilization\";\nV4L2_CID_REGION_OF_INTEREST_AUTO_HIGHER_QUALITY:   return \"ROI Auto High Quality\";\n \n```\n\nwould that be OK?",
+      "parentUuid": "38580f09_5cb1124b",
+      "revId": "1a94c8934cfd5203b8d1ab56a00c0ff76f8ccb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
