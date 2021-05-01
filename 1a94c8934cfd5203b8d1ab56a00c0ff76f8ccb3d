@@ -70,6 +70,24 @@
       "parentUuid": "06cd5893_aae7788c",
       "revId": "1a94c8934cfd5203b8d1ab56a00c0ff76f8ccb3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a88362_7b23fb30",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-01T08:08:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76b39172_21ca44e4",
+      "revId": "1a94c8934cfd5203b8d1ab56a00c0ff76f8ccb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
