@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37beec4e_db47e444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-05-03T07:35:24Z",
+      "side": 1,
+      "message": "I don\u0027t fully get the code path mentioned in $MSG, but the change makes no harm + I see other similar config change commands also need the mutex.",
+      "revId": "7d9ab30546e46409240be56e8f90e763a88e2807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
