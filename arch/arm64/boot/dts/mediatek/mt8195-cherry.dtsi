@@ -384,7 +384,7 @@
 };
 
 &mmc1 {
-	status = "okay";
+	status = "disabled";
 	pinctrl-names = "default", "state_uhs";
 	pinctrl-0 = <&mmc1_pins_default>;
 	pinctrl-1 = <&mmc1_pins_uhs>;
@@ -396,8 +396,8 @@
 	no-mmc;
 	no-sdio;
 	cd-gpios = <&pio 54 GPIO_ACTIVE_LOW>;
-	vmmc-supply = <&mt_pmic_vmch_ldo_reg>;
-	vqmmc-supply = <&mt_pmic_vmc_ldo_reg>;
+	/* vmmc-supply = <&mt_pmic_vmch_ldo_reg>; */
+	/* vqmmc-supply = <&mt_pmic_vmc_ldo_reg>; */
 };
 
 &pcie0 {
