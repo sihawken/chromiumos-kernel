@@ -34,6 +34,24 @@
       "parentUuid": "c8c9a396_64f68088",
       "revId": "a8a88fbef11b6f914a3af76e9ca413675aee11e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f44016_560503c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-03T04:26:02Z",
+      "side": 1,
+      "message": "\u003e make MALI_VALHALL_DEVFREQ depend on DEVFREQ_GOV_SIMPLE_ONDEMAND, DEVFREQ_THERMAL and PM_DEVFREQ\n\nYes.  This is the most common way (I have seen) to fix this kind of issue.",
+      "parentUuid": "6b5691b6_e1c81bab",
+      "revId": "a8a88fbef11b6f914a3af76e9ca413675aee11e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
