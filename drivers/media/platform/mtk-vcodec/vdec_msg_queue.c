@@ -255,3 +255,27 @@ int vdec_msg_queue_core_thead(void *data)
 	mtk_v4l2_debug(3, "Video Capture Thread End");
 	return 0;
 }
+
+int mtk_vdec_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename)
+{
+	struct file *file_path = NULL;
+	mm_segment_t old_fs;
+	long long int u4Begin_size = 0;
+
+	file_path = filp_open(filename, O_RDWR | O_CREAT, 0644);
+	if (IS_ERR(file_path)) {
+		printk("error open file name(%s)\n", filename);
+		return 0;
+	}
+
+	old_fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	printk("open file name(%s) sizeof = %d\n", filename, sizeof(buffer));
+	vfs_write(file_path, buffer, size, &u4Begin_size);
+
+	set_fs(old_fs);
+	filp_close(file_path, NULL);
+	file_path = NULL;
+	return 0;
+}
