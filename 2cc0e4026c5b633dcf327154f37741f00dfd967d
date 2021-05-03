@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a83a6b7d_96a10e11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-05-03T04:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f370e19_728c3b77",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5cd4f600_eab2aa54",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3901a764_5f57248c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-05-03T04:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd759e11_a1fba5f6",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74291c31_fbc85144",
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b8e0d9_eb8b8847",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-05-03T04:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74291c31_fbc85144",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3faee3f3_c9fe4703",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-05-03T04:22:17Z",
       "side": 1,
       "message": "What is the purpose of this read ?",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b506405d_e9fbebaf",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-05-03T04:45:39Z",
+      "side": 1,
+      "message": "Remove the read of i2s-\u003egrf as the value is not used.",
+      "parentUuid": "3faee3f3_c9fe4703",
       "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
