@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "07eaafc9_73e51068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2021-05-03T08:04:23Z",
+      "side": 1,
+      "message": "This patch is FROMLIST (and not BACKPORT) yet some parts of the upstream patch are missing.",
+      "revId": "0535fc61a34608f2f8970e29e8289f26e9ff16e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c2bd10e2_ca7408d9",
         "filename": "drivers/misc/intel/gna/gna_device.h",
         "patchSetId": 2
