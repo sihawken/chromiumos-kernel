@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f370e19_728c3b77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-03T04:22:17Z",
+      "side": 1,
+      "message": "The commit message could explain more about why we are making this change.\nIt would be helpful for upstream reviewer to understand the situation we are trying to avoid.",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd4f600_eab2aa54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-03T04:22:17Z",
+      "side": 1,
+      "message": "It will be better to post documentation change, driver change, and dts change separately (total 3 patches), and pick them using FROMLIST.",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd759e11_a1fba5f6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-03T04:22:17Z",
+      "side": 1,
+      "message": "Should this be removed ?",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74291c31_fbc85144",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-03T04:22:17Z",
+      "side": 1,
+      "message": "Is \u003c4 0 RK_FUNC_1 \u0026pcfg_pull_none\u003e; missing here ?",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3faee3f3_c9fe4703",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-03T04:22:17Z",
+      "side": 1,
+      "message": "What is the purpose of this read ?",
+      "revId": "2cc0e4026c5b633dcf327154f37741f00dfd967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
