@@ -16,6 +16,24 @@
       "message": "Fei, could you see if we need to select corresponding MALI configs (maybe in another CL)?",
       "revId": "a8a88fbef11b6f914a3af76e9ca413675aee11e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5691b6_e1c81bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-05-03T04:21:30Z",
+      "side": 1,
+      "message": "Looks like the needed Mali configs are selected by default, so we\u0027re good.\n\nI now doubt if CL:2844624 is necessary as it makes arm64 configs not intuitive:\n\nI used to add the Mali Kconfig CL to force select those common configs because I don\u0027t know whether CONFIG_DRM_POWERVR_ROGUE_1_10 will be enabled (see https://chromium.git.corp.google.com/chromiumos/third_party/kernel/+/b2e7d05a2b4579f8d5e2fe2f5f66d0a4470ad07a/drivers/gpu/drm/img-rogue/Kconfig)\n\nBut so far we know IMG driver is unused on 5.10, and DEVFREQ_THERMAL is widely used across platforms, so perhaps it\u0027s better to keep that in the common config and prevent driver-level Kconfigs to do the explicit selection on that (like, \"we know you need that, but no need to shout as that\u0027s the default\")\n\nSo, to replace this CL, I think I should just make MALI_VALHALL_DEVFREQ depend on DEVFREQ_GOV_SIMPLE_ONDEMAND, DEVFREQ_THERMAL and PM_DEVFREQ, WDYT?",
+      "parentUuid": "c8c9a396_64f68088",
+      "revId": "a8a88fbef11b6f914a3af76e9ca413675aee11e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
