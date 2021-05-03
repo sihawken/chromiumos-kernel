@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87d2479_fbdb1f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150364
+      },
+      "writtenOn": "2021-05-03T20:03:16Z",
+      "side": 1,
+      "message": "The link in the (git am...) line is incorrect (points to patch 1/13 rather than 2/13). Fixing it and will upload shortly.",
+      "parentUuid": "07eaafc9_73e51068",
+      "revId": "0535fc61a34608f2f8970e29e8289f26e9ff16e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c2bd10e2_ca7408d9",
