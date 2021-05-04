@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bf615b_27646003",
+        "filename": "arch/arm64/include/uapi/asm/hwcap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-04T21:18:38Z",
+      "side": 1,
+      "message": "This has moved upstream. I think what happened was this was developed and then a bunch of other hwcaps were also developed and Will merged the two branches together and put it into a release. Given that it was all pending in linux-next at the time this ABI was not set in stone until it reached Linus\u0027 tree and was in a final release. We should fix this to match the final ABI.\n\nI\u0027ll have to keep in mind that UAPI paths should match the final release and not the -rc version or original patch. Fun!",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "9fdb3816d6caeb44b8e8da22792021fb1057b098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
