@@ -16,6 +16,24 @@
       "message": "Could you please make sure that when this happens, SD_MODE is not turned on ?\nWe would need to do all we can to avoid bad situation.",
       "revId": "60190502153098963aff1b0ee16bd65cc02a4787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cb6515_9dafa950",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-05-05T03:29:27Z",
+      "side": 1,
+      "message": "If rockchip_snd_txctrl failed, the bclk is not enabled in the rockchip_i2s_trigger().",
+      "parentUuid": "f7cf5eea_c3f2e841",
+      "revId": "60190502153098963aff1b0ee16bd65cc02a4787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
