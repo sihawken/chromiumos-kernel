@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795e3901_1b1b7eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-05T07:00:29Z",
+      "side": 1,
+      "message": "Hi, this patch makes no sense to me.  You\u0027re changing all ARM64 Kconfig.",
+      "revId": "03bbf68b715e1cabd5c989d54006718a302cb21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
