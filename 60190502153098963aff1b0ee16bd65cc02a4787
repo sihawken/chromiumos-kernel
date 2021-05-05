@@ -34,6 +34,24 @@
       "parentUuid": "f7cf5eea_c3f2e841",
       "revId": "60190502153098963aff1b0ee16bd65cc02a4787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8aedb3_f427c258",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-05T03:47:54Z",
+      "side": 1,
+      "message": "Yes, it is great to block there. But it is better to also check how error code propagates and avoid SD_MODE from being turned on.",
+      "parentUuid": "96cb6515_9dafa950",
+      "revId": "60190502153098963aff1b0ee16bd65cc02a4787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
