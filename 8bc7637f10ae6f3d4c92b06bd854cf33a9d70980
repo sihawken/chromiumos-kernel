@@ -33,6 +33,24 @@
       "message": "Hi Brent, please also to post to upstream and we can take as FROMLIST.\nIt will make future uprev easier.\nThanks!",
       "revId": "8bc7637f10ae6f3d4c92b06bd854cf33a9d70980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c1c61a_fe4f652c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-05-05T10:38:50Z",
+      "side": 1,
+      "message": "The machine driver passed the review on SOF github. However, there are dependencies so it will go with other ADL commits to alsa-dev later. That\u0027s why machine driver CL is CHROMIUM.\n- https://github.com/thesofproject/linux/pull/2884",
+      "parentUuid": "1e701e3a_22d2454a",
+      "revId": "8bc7637f10ae6f3d4c92b06bd854cf33a9d70980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
