@@ -698,7 +698,7 @@
 			bias-pull-down;
 		};
 	};
-/*
+
 	subpmic_default: subpmicdefault {
 		subpmic_pin_irq: pin_irq {
 			pinmux = <PINMUX_GPIO130__FUNC_GPIO130>;
@@ -706,7 +706,6 @@
 			bias-pull-up;
 		};
 	};
-*/
 
 	touchpad_pins: touchpad-pins {
 		touchpad_int {
@@ -854,21 +853,19 @@
 	subpmic_mtk: mt6360_pmu@34 {
 		#interrupt-cells = <2>;
 		status = "ok";
-		compatible = "mediatek,mt6360_pmu";
+		compatible = "mediatek,mt6360";
 		reg = <0x34>;
 		wakeup-source;
 		interrupt-controller;
 
-/*
 		pinctrl-names = "default";
 		pinctrl-0 = <&subpmic_default>;
 
 		interrupt-parent = <&pio>;
 		interrupts = <130 IRQ_TYPE_EDGE_FALLING>;
 		interrupt-names = "IRQB";
-*/
 
-		ldo {
+		regulator {
 			compatible = "mediatek,mt6360_ldo";
 			mt_pmic_vfp_ldo_reg: ldo1 {
 				regulator-compatible = "LDO1";
