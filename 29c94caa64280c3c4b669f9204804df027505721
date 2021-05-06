@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0bd35d0_fdaaba2f",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T21:00:43Z",
+      "side": 1,
+      "message": "whoops, I had a typo this time. Should be `Thumb, now as of` or simply drop `no`.",
+      "revId": "29c94caa64280c3c4b669f9204804df027505721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
