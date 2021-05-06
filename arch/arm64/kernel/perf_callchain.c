@@ -82,13 +82,17 @@ static bool compat_is_ptr_executable(u32 ptr, u32 fp)
 	 * must point to the stack) then it's on the stack too.
 	 */
 	if ((ptr & ~0xfff) == (fp & ~0xfff))
-		return false;
+		trace_printk("DOUG: would return false, ptr=%#010x, fp=%#010x\n", ptr, fp);
+		//return false;
 
 	vma = find_vma(current->active_mm, (unsigned long)compat_ptr(ptr));
 
-	if (!vma)
+	if (!vma) {
+		trace_printk("DOUG: NULL vma\n");
 		return false;
+	}
 
+	trace_printk("DOUG: exec = %d\n", vma->vm_flags & VM_EXEC);
 	return vma->vm_flags & VM_EXEC;
 }
 
@@ -111,6 +115,7 @@ static int compat_perf_trace_1(u32 *fp, u32 *pc, u32 leaf_lr)
 	int err;
 
 	if (*pc & 1) {
+		trace_printk("DOUG: thumb (pc=%#010x)\n", *pc);
 		/*
 		 * Thumb mode.
 		 *
@@ -226,6 +231,7 @@ static int compat_perf_trace_1(u32 *fp, u32 *pc, u32 leaf_lr)
 	 * We will autodetect.
 	 */
 
+	trace_printk("DOUG: arm (pc=%#010x)\n", *pc);
 	/*
 	 * We'll start with reading whatever the FP points directly at. That
 	 * should be valid memory with all 3 supported layouts.
@@ -243,6 +249,8 @@ static int compat_perf_trace_1(u32 *fp, u32 *pc, u32 leaf_lr)
 	 * of which must be executable.
 	 */
 	if (!compat_is_ptr_executable(at_fp, *fp)) {
+		trace_printk("DOUG: clang or arm-gcc leaf\n");
+
 		/*
 		 * We need to tell the difference between gcc-leaf and clang.
 		 *
@@ -257,6 +265,7 @@ static int compat_perf_trace_1(u32 *fp, u32 *pc, u32 leaf_lr)
 		 */
 		if (!leaf_lr || compat_user_read(&at_at_fp, at_fp, 4) ||
 		    !compat_is_ptr_executable(at_at_fp, at_fp)) {
+			trace_printk("DOUG: clang\n");
 			/* It's clang; we already have new FP so get PC */
 			err = compat_user_read(pc, *fp + 4, 4);
 			if (err)
@@ -267,6 +276,7 @@ static int compat_perf_trace_1(u32 *fp, u32 *pc, u32 leaf_lr)
 			return 0;
 		}
 
+		trace_printk("DOUG: gcc-leaf\n");
 		/* It's gcc leaf */
 		*pc = leaf_lr;
 		*fp = at_fp;
@@ -279,6 +289,7 @@ static int compat_perf_trace_1(u32 *fp, u32 *pc, u32 leaf_lr)
 		return err;
 
 	if (!compat_is_ptr_executable(before_fp, *fp)) {
+		trace_printk("DOUG: gcc-ARM\n");
 		/* It's gcc-ARM */
 		*fp = before_fp;
 		*pc = at_fp;
@@ -287,6 +298,7 @@ static int compat_perf_trace_1(u32 *fp, u32 *pc, u32 leaf_lr)
 	}
 
 	/* APCS */
+	trace_printk("DOUG: APCS\n");
 	err = compat_user_read(frame_buf, *fp - 12, 12);
 	if (err)
 		return err;
@@ -323,6 +335,8 @@ static void compat_perf_callchain_user(struct perf_callchain_entry_ctx *entry,
 		fp = regs->compat_fp;
 	}
 
+	trace_printk("DOUG: Start of trace, pc=%#010x, fp=%#010x, thumb_mode=%d\n",
+		     regs->pc, fp, compat_thumb_mode(regs));
 	/* Trace as long as we have room and we have a 4-byte aligned FP. */
 	while ((entry->nr < entry->max_stack) && fp && !(fp & 0x3)) {
 		err = compat_perf_trace_1(&fp, &pc, leaf_lr);
@@ -355,6 +369,7 @@ static void compat_perf_callchain_user(struct perf_callchain_entry_ctx *entry,
 		leaf_lr = 0;
 
 		perf_callchain_store(entry, pc & ~BIT(0));
+		trace_printk("DOUG: Now pc=%#010x, fp=%#010x\n", pc, fp);
 	}
 }
 #endif /* CONFIG_COMPAT */
