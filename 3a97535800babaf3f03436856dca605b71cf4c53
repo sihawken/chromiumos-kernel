@@ -34,6 +34,24 @@
       "parentUuid": "d04efda6_c8b94448",
       "revId": "3a97535800babaf3f03436856dca605b71cf4c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c445e15_46e0a584",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:46:46Z",
+      "side": 1,
+      "message": "https://github.com/ARM-software/abi-aa/blob/main/aapcs32/aapcs32.rst#6214the-frame-pointer\n\n\"Unlike the APCS and its variants, the same frame pointer register is used for both the Arm and Thumb ISAs (including the Thumb-1 variant), this ensures that the frame chain can be constructed even when generating code that interworks between both the Arm and Thumb instruction sets. It is expected that Thumb-1 code will rarely, if ever, want to create stack frames - the choice of a high register therefore ensures that such code can conform minimally to the requirements of having a valid value stored in the frame pointer register without noticably reducing the number of registers available to normal code.\"",
+      "parentUuid": "3b02969a_1840348b",
+      "revId": "3a97535800babaf3f03436856dca605b71cf4c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
