@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc21e29_34dcc5b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:23:30Z",
+      "side": 1,
+      "message": "Probably worth flipping the order of R7 and R11 to coincide with the order of ARM vs. thumb on the line above?\n\nR7 -\u003e thumb\nR11 -\u003e ARM\n\nright?",
+      "revId": "5b3b145bca58f3987357ae750d19597268d9eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45153af3_5a72bd97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:23:30Z",
+      "side": 1,
+      "message": "Given a limitation in",
+      "revId": "5b3b145bca58f3987357ae750d19597268d9eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feac3b4e_f0e83a90",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:23:30Z",
+      "side": 1,
+      "message": "except",
+      "revId": "5b3b145bca58f3987357ae750d19597268d9eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad84222_cac34ad8",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:23:30Z",
+      "side": 1,
+      "message": "IIRC, ARM wants to change this in LLVM as some point. AAPCS does say R11 should be the FP. Perhaps worth a note that ARM is still waffling about this.\n\nAlso, should this read: `FP from R11 instead of R7`?",
+      "revId": "5b3b145bca58f3987357ae750d19597268d9eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098b6b8a_49f8d331",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:23:30Z",
+      "side": 1,
+      "message": "I think this comment illustrates why I think ARM should remove the following from AAPCS:\n\nThe AAPCS does not specify where, within a function\u0027s stack frame record, the frame chain data structure resides. This permits implementors the freedom to use whatever location will result in the most efficient code needed to establish the frame chain record.",
+      "revId": "5b3b145bca58f3987357ae750d19597268d9eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7370588_127211b1",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:23:30Z",
+      "side": 1,
+      "message": "look at",
+      "revId": "5b3b145bca58f3987357ae750d19597268d9eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
