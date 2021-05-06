@@ -2389,6 +2389,48 @@ static const struct dev_pm_ops anx7625_pm_ops = {
 			   anx7625_runtime_pm_resume, NULL)
 };
 
+static ssize_t dump_dpcd_show(struct device *dev, struct device_attribute *attr,
+			      char *buf)
+{
+	struct anx7625_data *ctx = dev_get_drvdata(dev);
+	int i, j;
+	int err;
+	u8 val[16];
+	char *str = buf, *end = buf + PAGE_SIZE;
+
+	pm_runtime_get_sync(dev);
+
+	str += scnprintf(str, end - str, "     ");
+	for (j = 0; j < 16; j++)
+		str += scnprintf(str, end - str, "  %x", j);
+	str += scnprintf(str, end - str, "\n");
+
+	for (i = 0; i < 0x300; i += 16) {
+		str += scnprintf(str, end - str, "%03x  ", i);
+		err = anx7625_aux_dpcd_read(ctx, 0, (i >> 8) & 0xFF,
+					    (i & 0xFF), 16, val);
+		for (j = 0; j < 16; j++) {
+			if (err < 0) {
+				str += scnprintf(str, end - str, " --");
+			} else {
+				str += scnprintf(str, end - str, " %02x", val[j]);
+			}
+		}
+		str += scnprintf(str, end - str, "\n");
+	}
+
+	pm_runtime_put(dev);
+
+	return str - buf;
+}
+
+static DEVICE_ATTR_RO(dump_dpcd);
+
+static const struct attribute *anx7625_attrs[] = {
+	&dev_attr_dump_dpcd.attr,
+	NULL,
+};
+
 static int anx7625_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
 {
@@ -2489,6 +2531,10 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	if (platform->pdata.is_dpi)
 		anx7625_register_audio(dev, platform);
+
+	ret = sysfs_create_files(&client->dev.kobj, anx7625_attrs);
+	if (ret < 0)
+		DRM_DEV_ERROR(dev, "sysfs file create failed!");
 
 	DRM_DEV_DEBUG_DRIVER(dev, "probe done\n");
 
