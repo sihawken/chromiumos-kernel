@@ -74,6 +74,7 @@ struct cmdq {
 	u32			irq_mask;
 	struct cmdq_thread	*thread;
 	struct clk		*clock;
+	struct clk		*clock1;
 	bool			suspended;
 	u8			shift_pa;
 };
@@ -121,9 +122,11 @@ static void cmdq_init(struct cmdq *cmdq)
 	int i;
 
 	WARN_ON(clk_enable(cmdq->clock) < 0);
+	WARN_ON(clk_enable(cmdq->clock1) < 0);
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+	clk_disable(cmdq->clock1);
 	clk_disable(cmdq->clock);
 }
 
@@ -258,6 +261,7 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_thread_disable(cmdq, thread);
+		clk_disable(cmdq->clock1);
 		clk_disable(cmdq->clock);
 	}
 }
@@ -303,6 +307,7 @@ static int cmdq_suspend(struct device *dev)
 	if (task_running)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
+	clk_unprepare(cmdq->clock1);
 	clk_unprepare(cmdq->clock);
 
 	return 0;
@@ -313,6 +318,7 @@ static int cmdq_resume(struct device *dev)
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 
 	WARN_ON(clk_prepare(cmdq->clock) < 0);
+	WARN_ON(clk_prepare(cmdq->clock1) < 0);
 	cmdq->suspended = false;
 	return 0;
 }
@@ -321,6 +327,7 @@ static int cmdq_remove(struct platform_device *pdev)
 {
 	struct cmdq *cmdq = platform_get_drvdata(pdev);
 
+	clk_unprepare(cmdq->clock1);
 	clk_unprepare(cmdq->clock);
 
 	return 0;
@@ -349,6 +356,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_enable(cmdq->clock) < 0);
+		WARN_ON(clk_enable(cmdq->clock1) < 0);
 		/*
 		 * The thread reset will clear thread related register to 0,
 		 * including pc, end, priority, irq, suspend and enable. Thus
@@ -420,6 +428,7 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+	clk_disable(cmdq->clock1);
 	clk_disable(cmdq->clock);
 done:
 	/*
@@ -463,6 +472,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
+	clk_disable(cmdq->clock1);
 	clk_disable(cmdq->clock);
 
 out:
@@ -547,10 +557,15 @@ static int cmdq_probe(struct platform_device *pdev)
 	dev_dbg(dev, "cmdq device: addr:0x%p, va:0x%p, irq:%d\n",
 		dev, cmdq->base, cmdq->irq);
 
-	cmdq->clock = devm_clk_get(dev, "gce");
+	cmdq->clock = devm_clk_get(dev, "gce0");
 	if (IS_ERR(cmdq->clock)) {
-		dev_err(dev, "failed to get gce clk\n");
+		dev_err(dev, "failed to get gce0 clk\n");
 		return PTR_ERR(cmdq->clock);
+	}
+	cmdq->clock1 = devm_clk_get(dev, "gce1");
+	if (IS_ERR(cmdq->clock1)) {
+		dev_err(dev, "failed to get gce1 clk\n");
+		return PTR_ERR(cmdq->clock1);
 	}
 
 	cmdq->mbox.dev = dev;
@@ -587,6 +602,7 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, cmdq);
 	WARN_ON(clk_prepare(cmdq->clock) < 0);
+	WARN_ON(clk_prepare(cmdq->clock1) < 0);
 
 	cmdq_init(cmdq);
 
