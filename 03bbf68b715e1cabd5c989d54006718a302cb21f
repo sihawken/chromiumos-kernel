@@ -16,6 +16,23 @@
       "message": "Hi, this patch makes no sense to me.  You\u0027re changing all ARM64 Kconfig.",
       "revId": "03bbf68b715e1cabd5c989d54006718a302cb21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0151cb7e_9a1a02ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498239
+      },
+      "writtenOn": "2021-05-06T00:43:35Z",
+      "side": 1,
+      "message": "@tinghan\nDoes this branch need to support MT8192?\nif yes, then which config is only for MT8192\nif no, I think this patch is not necessary",
+      "revId": "03bbf68b715e1cabd5c989d54006718a302cb21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
