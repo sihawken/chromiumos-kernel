@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "62301fe7_a430dc6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150364
+      },
+      "writtenOn": "2021-05-06T00:52:52Z",
+      "side": 1,
+      "message": "Alex, I\u0027m not quite sure what you\u0027re asking here. Can you clarify? Currently there is no v3 for this patch series.",
+      "parentUuid": "f0354ede_accfad13",
+      "revId": "fab2098f21b4c03b4b4d821cdf037cfb7bc27c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "524b2548_9a7e3b43",
