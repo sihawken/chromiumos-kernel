@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbb1b94_8e95d113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2021-05-06T22:09:41Z",
+      "side": 1,
+      "message": "Thanks for testing the patchset Gaggery.",
+      "revId": "3fc43750b2a786020f1da06820cf21a8f80cbe41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
