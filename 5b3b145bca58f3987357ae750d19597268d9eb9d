@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3c8a5e8_3c00d697",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1236529
+      },
+      "writtenOn": "2021-05-06T20:42:27Z",
+      "side": 1,
+      "message": "Perhaps worth putting that quote or citation in the comments?",
+      "parentUuid": "b2ea8079_ca773724",
+      "revId": "5b3b145bca58f3987357ae750d19597268d9eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7370588_127211b1",
         "filename": "arch/arm64/kernel/perf_callchain.c",
         "patchSetId": 1
