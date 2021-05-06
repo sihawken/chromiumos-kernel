@@ -16,6 +16,24 @@
       "message": "I would be even more precise here:\n\nThe 2019Q4 Issue of AAPCS revised the frame pointer to be R11 for BOTH ARM and Thumb, no as of 2021Q2 no such production compiler implements that change. There are rumors that toolchains may change to match this specification in the future.",
       "revId": "3a97535800babaf3f03436856dca605b71cf4c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b02969a_1840348b",
+        "filename": "arch/arm64/kernel/perf_callchain.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-06T20:43:03Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that have a really bad performance impact on Thumb code, though? The whole reason it\u0027s in R7 is that Thumb has a hard time accessing R11, right?",
+      "parentUuid": "d04efda6_c8b94448",
+      "revId": "3a97535800babaf3f03436856dca605b71cf4c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
