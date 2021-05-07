@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea42a22_4de50164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-07T22:48:52Z",
+      "side": 1,
+      "message": "+ Matthew -- one of us will probably figure out how we want to coordinate backports like this with Intel. Maybe file a bug for them, alongside a proposed alternative CL (e.g., maybe checking `\u003c5.4 or \u003e\u003d5.5?`)",
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d601361_5bdf49b3",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-07T22:48:52Z",
+      "side": 1,
+      "message": "hmm, we don\u0027t normally want random CHROMIUM definitions in common files. I think Google will need to coordinate a better solution",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 38
+      },
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
