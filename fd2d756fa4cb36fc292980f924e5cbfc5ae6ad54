@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c191b75c_00fed78b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-05-07T18:41:15Z",
+      "side": 1,
+      "message": "This is a dup of the automagic upstream commit handled by crrev/c/2879071",
+      "revId": "fd2d756fa4cb36fc292980f924e5cbfc5ae6ad54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
