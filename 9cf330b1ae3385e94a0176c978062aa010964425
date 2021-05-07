@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce344d9e_f5357ec4",
+        "filename": "include/linux/netdevice.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-07T00:26:45Z",
+      "side": 1,
+      "message": "in reviewing the cherry-picks, I see you also dragged this along accidentally. I guess it\u0027s not so harmful, but would have been better not to.\n\nAt least it\u0027s not a macro, so it\u0027s hard for someone to accidentally (and incorrectly) build some #ifdef logic around it. But it does make it more likely that someone will accidentally backport some other feature depending on it, and not notice that it doesn\u0027t work correctly, b/c the compiler accepted it...",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 53
+      },
+      "revId": "9cf330b1ae3385e94a0176c978062aa010964425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3819efc7_71186410",
+        "filename": "include/linux/netdevice.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-07T00:26:45Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 46
+      },
+      "revId": "9cf330b1ae3385e94a0176c978062aa010964425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
