@@ -401,4 +401,13 @@ config VIRTIO_IOMMU
 
 	  Say Y here if you intend to run this kernel as a guest.
 
+config QCOM_IOMMU_DEBUG
+	tristate "IOMMU debugging and testing"
+	depends on DEBUG_FS
+	help
+	  This option is used to enable profiling and debugging in
+	  the IOMMU framework code. IOMMU profiling and debugging
+	  can be done through the debugfs nodes which this option
+	  makes available.
+
 endif # IOMMU_SUPPORT

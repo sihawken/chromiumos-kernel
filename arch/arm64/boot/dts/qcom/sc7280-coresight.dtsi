@@ -2048,6 +2048,32 @@
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
+
+	iommu_test_device {
+	        compatible = "qcom,iommu-debug-test";
+
+	        usecase0_apps {
+	                compatible = "qcom,iommu-debug-usecase";
+	                iommus = <&apps_smmu 0x0 0>;
+	        };
+
+	        usecase3_apps_dma {
+	                compatible = "qcom,iommu-debug-usecase";
+	                iommus = <&apps_smmu 0x1 0>;
+	                dma-coherent;
+	        };
+
+	        usecase5_adreno {
+	                compatible = "qcom,iommu-debug-usecase";
+	                iommus = <&adreno_smmu 0x7 0x0>;
+	        };
+
+	        usecase6_adreno_dma {
+	                compatible = "qcom,iommu-debug-usecase";
+	                iommus = <&adreno_smmu 0x407 0x0>;
+	                dma-coherent;
+	        };
+	};
 };
 
 &etf {
