@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1219592_d8a96bd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-07T08:10:11Z",
+      "side": 1,
+      "message": "\"error\" was a better name anyway since we only explicitly jump there in case of error. :) ",
+      "revId": "df639af2ca5423e2cd08bd652eec3e94663834ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
