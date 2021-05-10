@@ -580,70 +580,6 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	{"ADDA_OUTPUT", NULL, "ADDA Playback"},
 };
 
-static int mt8195_adda_loopback_put(struct snd_kcontrol *kcontrol,
-				     struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	long enable = ucontrol->value.integer.value[0];
-	unsigned int reg = 0;
-	unsigned int mask = 0;
-	unsigned int value;
-
-	if (!strcmp(kcontrol->id.name, "ADDA_Loopback1_Switch")) {
-		reg = AFE_ADDA_MTKAIF_CFG0;
-		mask = (MTKAIF_IF_LOOPBACK1 |
-			MTKAIF_TXIF_PROTOCOL2 |
-			MTKAIF_TXIF_8TO5);
-	} else if (!strcmp(kcontrol->id.name, "ADDA_Loopback3_Switch")) {
-		reg = AFE_ADDA_UL_SRC_CON0;
-		mask = UL_LOOPBACK_MODE_CTL;
-	} else if (!strcmp(kcontrol->id.name, "ADDA6_Loopback1_Switch")) {
-		reg = AFE_ADDA6_MTKAIF_CFG0;
-		mask = MTKAIF_IF_LOOPBACK1;
-	} else if (!strcmp(kcontrol->id.name, "ADDA6_Loopback3_Switch")) {
-		reg = AFE_ADDA6_UL_SRC_CON0;
-		mask = UL_LOOPBACK_MODE_CTL;
-	}
-
-	value = (enable ? mask : 0);
-
-	if (reg)
-		regmap_update_bits(afe->regmap, reg, mask, value);
-
-	return 0;
-}
-
-static int mt8195_adda_loopback_get(struct snd_kcontrol *kcontrol,
-				     struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int reg = 0;
-	unsigned int mask = 0;
-	unsigned int value = 0;
-
-	if (!strcmp(kcontrol->id.name, "ADDA_Loopback1_Switch")) {
-		reg = AFE_ADDA_MTKAIF_CFG0;
-		mask = MTKAIF_IF_LOOPBACK1;
-	} else if (!strcmp(kcontrol->id.name, "ADDA_Loopback3_Switch")) {
-		reg = AFE_ADDA_UL_SRC_CON0;
-		mask = UL_LOOPBACK_MODE_CTL;
-	} else if (!strcmp(kcontrol->id.name, "ADDA6_Loopback1_Switch")) {
-		reg = AFE_ADDA6_MTKAIF_CFG0;
-		mask = MTKAIF_IF_LOOPBACK1;
-	} else if (!strcmp(kcontrol->id.name, "ADDA6_Loopback3_Switch")) {
-		reg = AFE_ADDA6_UL_SRC_CON0;
-		mask = UL_LOOPBACK_MODE_CTL;
-	}
-
-	if (reg)
-		regmap_read(afe->regmap, reg, &value);
-
-	ucontrol->value.integer.value[0] = ((value & mask) ? 1 : 0);
-	return 0;
-}
-
 static int mt8195_adda_dl_gain_put(struct snd_kcontrol *kcontrol,
 				     struct snd_ctl_elem_value *ucontrol)
 {
@@ -735,18 +671,6 @@ static int mt8195_adda_dmic_set(struct snd_kcontrol *kcontrol,
 }
 
 static const struct snd_kcontrol_new mtk_dai_adda_controls[] = {
-	SOC_SINGLE_BOOL_EXT("ADDA_Loopback1_Switch", 0,
-			    mt8195_adda_loopback_get,
-			    mt8195_adda_loopback_put),
-	SOC_SINGLE_BOOL_EXT("ADDA_Loopback3_Switch", 0,
-			    mt8195_adda_loopback_get,
-			    mt8195_adda_loopback_put),
-	SOC_SINGLE_BOOL_EXT("ADDA6_Loopback1_Switch", 0,
-			    mt8195_adda_loopback_get,
-			    mt8195_adda_loopback_put),
-	SOC_SINGLE_BOOL_EXT("ADDA6_Loopback3_Switch", 0,
-			    mt8195_adda_loopback_get,
-			    mt8195_adda_loopback_put),
 	SOC_SINGLE_EXT("ADDA_DL_Gain", SND_SOC_NOPM, 0, 65535, 0,
 			    mt8195_adda_dl_gain_get,
 			    mt8195_adda_dl_gain_put),
@@ -915,6 +839,7 @@ static const struct snd_soc_dai_ops mtk_dai_adda_ops = {
 				SNDRV_PCM_RATE_192000)
 
 #define MTK_ADDA_FORMATS (SNDRV_PCM_FMTBIT_S16_LE |\
+			  SNDRV_PCM_FMTBIT_S24_LE |\
 			  SNDRV_PCM_FMTBIT_S32_LE)
 
 static struct snd_soc_dai_driver mtk_dai_adda_driver[] = {

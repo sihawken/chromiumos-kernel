@@ -99,49 +99,6 @@ static const struct snd_soc_dapm_route mtk_dai_pcm_routes[] = {
 	{"PCM1 Capture", NULL, "PCM1_INPUT"},
 };
 
-static int pcm_tx_rx_lpbk_en_get(
-	struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component =
-		snd_soc_kcontrol_component(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int value = 0;
-
-	regmap_read(afe->regmap, PCM_INTF_CON2, &value);
-
-	value &= PCM_INTF_CON2_PCM_TX2RX_LPBK;
-	value = !!value;
-
-	ucontrol->value.integer.value[0] = value;
-
-	return 0;
-}
-
-static int pcm_tx_rx_lpbk_en_put(
-	struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component =
-		snd_soc_kcontrol_component(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	long val = 0;
-
-	if (ucontrol->value.integer.value[0])
-		val |= PCM_INTF_CON2_PCM_TX2RX_LPBK;
-
-	regmap_update_bits(afe->regmap, PCM_INTF_CON2,
-		PCM_INTF_CON2_PCM_TX2RX_LPBK, val);
-
-	return 0;
-}
-
-static const struct snd_kcontrol_new mtk_dai_pcm_controls[] = {
-	SOC_SINGLE_BOOL_EXT("pcm_tx_rx_lpbk_en", 0,
-		pcm_tx_rx_lpbk_en_get,
-		pcm_tx_rx_lpbk_en_put),
-};
-
 static void mtk_dai_pcm_enable(struct mtk_base_afe *afe)
 {
 	regmap_update_bits(afe->regmap, PCM_INTF_CON1,
@@ -374,6 +331,7 @@ static const struct snd_soc_dai_ops mtk_dai_pcm_ops = {
 #define MTK_PCM_RATES (SNDRV_PCM_RATE_8000_48000)
 
 #define MTK_PCM_FORMATS (SNDRV_PCM_FMTBIT_S16_LE |\
+			 SNDRV_PCM_FMTBIT_S24_LE |\
 			 SNDRV_PCM_FMTBIT_S32_LE)
 
 static struct snd_soc_dai_driver mtk_dai_pcm_driver[] = {
@@ -431,8 +389,6 @@ int mt8195_dai_pcm_register(struct mtk_base_afe *afe)
 	dai->num_dapm_widgets = ARRAY_SIZE(mtk_dai_pcm_widgets);
 	dai->dapm_routes = mtk_dai_pcm_routes;
 	dai->num_dapm_routes = ARRAY_SIZE(mtk_dai_pcm_routes);
-	dai->controls = mtk_dai_pcm_controls;
-	dai->num_controls = ARRAY_SIZE(mtk_dai_pcm_controls);
 
 	return init_pcmif_priv_data(afe);
 }

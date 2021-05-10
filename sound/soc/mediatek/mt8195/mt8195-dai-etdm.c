@@ -274,12 +274,14 @@ static int get_etdm_cowork_master_id(struct snd_soc_dai *dai)
 }
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o048_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I020 Switch", AFE_CONN48, 20, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I022 Switch", AFE_CONN48, 22, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I046 Switch", AFE_CONN48_1, 14, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I070 Switch", AFE_CONN48_2, 6, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o049_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I021 Switch", AFE_CONN49, 21, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I023 Switch", AFE_CONN49, 23, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I047 Switch", AFE_CONN49_1, 15, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I071 Switch", AFE_CONN49_2, 7, 1, 0),
@@ -396,13 +398,17 @@ static const struct snd_kcontrol_new mtk_dai_etdm_o071_mix[] = {
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o072_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I020 Switch", AFE_CONN72, 20, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I022 Switch", AFE_CONN72, 22, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I046 Switch", AFE_CONN72_1, 14, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I070 Switch", AFE_CONN72_2, 6, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o073_mix[] = {
+	SOC_DAPM_SINGLE_AUTODISABLE("I021 Switch", AFE_CONN73, 21, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I023 Switch", AFE_CONN73, 23, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I047 Switch", AFE_CONN73_1, 15, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I071 Switch", AFE_CONN73_2, 7, 1, 0),
 };
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o074_mix[] = {
@@ -756,235 +762,6 @@ static int mt8195_etdm_clk_src_sel_get(struct snd_kcontrol *kcontrol,
 	return 0;
 }
 
-static int mt8195_etdmin_lpbk_src_put(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int source = ucontrol->value.enumerated.item[0];
-	unsigned int value = 0;
-	unsigned int reg = 0;
-	unsigned int val;
-	unsigned int mask;
-
-	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Loopback_Source")) {
-		if (source == ETDM_IN_FROM_PAD)
-			value = COWORK_ETDM_IN1_M;
-		else if (source == ETDM_IN_FROM_ETDM_OUT1)
-			value = COWORK_ETDM_OUT1_M;
-		else if (source == ETDM_IN_FROM_ETDM_OUT2)
-			value = COWORK_ETDM_OUT2_M;
-		reg = ETDM_COWORK_CON1;
-		mask = (ETDM_IN1_SDATA0_SEL_MASK | ETDM_IN1_SDATA_SEL_MASK);
-		val = ((ETDM_IN1_SDATA0_SEL_MASK & ETDM_IN1_SDATA0_SEL(value)) |
-			(ETDM_IN1_SDATA_SEL_MASK & ETDM_IN1_SDATA_SEL(value)));
-	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Loopback_Source"))  {
-		if (source == ETDM_IN_FROM_PAD)
-			value = COWORK_ETDM_IN2_M;
-		else if (source == ETDM_IN_FROM_ETDM_OUT1)
-			value = COWORK_ETDM_OUT1_M;
-		else if (source == ETDM_IN_FROM_ETDM_OUT2)
-			value = COWORK_ETDM_OUT2_M;
-		reg = ETDM_COWORK_CON3;
-		mask = (ETDM_IN2_SDATA0_SEL_MASK | ETDM_IN2_SDATA_SEL_MASK);
-		val = ((ETDM_IN2_SDATA0_SEL_MASK & ETDM_IN2_SDATA0_SEL(value)) |
-			(ETDM_IN2_SDATA_SEL_MASK & ETDM_IN2_SDATA_SEL(value)));
-	}
-	if (reg)
-		regmap_update_bits(afe->regmap, reg, mask, val);
-
-	return 0;
-}
-
-static int mt8195_etdmin_lpbk_src_get(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int reg = 0;
-	unsigned int value = 0;
-	unsigned int mask = 0;
-	unsigned int shift = 0;
-
-	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Loopback_Source")) {
-		reg = ETDM_COWORK_CON1;
-		mask = ETDM_IN1_SDATA0_SEL_MASK;
-		shift = ETDM_IN1_SDATA0_SEL_SHIFT;
-	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Loopback_Source")) {
-		reg = ETDM_COWORK_CON3;
-		mask = ETDM_IN2_SDATA0_SEL_MASK;
-		shift = ETDM_IN2_SDATA0_SEL_SHIFT;
-	}
-
-	if (reg)
-		regmap_read(afe->regmap, reg, &value);
-
-	value &= mask;
-	value >>= shift;
-
-	if (value == COWORK_ETDM_OUT1_M)
-		ucontrol->value.enumerated.item[0] = ETDM_IN_FROM_ETDM_OUT1;
-	else if (value == COWORK_ETDM_OUT2_M)
-		ucontrol->value.enumerated.item[0] = ETDM_IN_FROM_ETDM_OUT2;
-	else
-		ucontrol->value.enumerated.item[0] = ETDM_IN_FROM_PAD;
-	return 0;
-}
-
-static int mt8195_etdmin_slv_clk_put(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int source = ucontrol->value.enumerated.item[0];
-	unsigned int value = 0;
-	unsigned int reg = 0;
-	unsigned int val;
-	unsigned int mask;
-
-	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Slave_Clock_Source")) {
-		if (source == ETDM_IN_SLAVE_FROM_PAD)
-			value = COWORK_ETDM_IN1_S;
-		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT1)
-			value = COWORK_ETDM_OUT1_M;
-		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT2)
-			value = COWORK_ETDM_OUT2_M;
-		reg = ETDM_COWORK_CON1;
-		mask = ETDM_IN1_SLAVE_SEL_MASK;
-		val = ETDM_IN1_SLAVE_SEL(value);
-	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Slave_Clock_Source")) {
-		if (source == ETDM_IN_SLAVE_FROM_PAD)
-			value = COWORK_ETDM_IN2_S;
-		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT1)
-			value = COWORK_ETDM_OUT1_M;
-		else if (source == ETDM_IN_SLAVE_FROM_ETDM_OUT2)
-			value = COWORK_ETDM_OUT2_M;
-		reg = ETDM_COWORK_CON2;
-		mask = ETDM_IN2_SLAVE_SEL_MASK;
-		val = ETDM_IN2_SLAVE_SEL(value);
-	}
-
-	if (reg)
-		regmap_update_bits(afe->regmap, reg, mask, val);
-
-	return 0;
-}
-
-static int mt8195_etdmin_slv_clk_get(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int reg = 0;
-	unsigned int value = 0;
-	unsigned int mask = 0;
-	unsigned int shift = 0;
-
-	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Slave_Clock_Source")) {
-		reg = ETDM_COWORK_CON1;
-		mask = ETDM_IN1_SLAVE_SEL_MASK;
-		shift = ETDM_IN1_SLAVE_SEL_SHIFT;
-	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Slave_Clock_Source")) {
-		reg = ETDM_COWORK_CON2;
-		mask = ETDM_IN2_SLAVE_SEL_MASK;
-		shift = ETDM_IN2_SLAVE_SEL_SHIFT;
-	}
-
-	if (reg)
-		regmap_read(afe->regmap, reg, &value);
-
-	value &= mask;
-	value >>= shift;
-
-	if (value == COWORK_ETDM_OUT1_M)
-		ucontrol->value.enumerated.item[0] =
-			ETDM_IN_SLAVE_FROM_ETDM_OUT1;
-	else if (value == COWORK_ETDM_OUT2_M)
-		ucontrol->value.enumerated.item[0] =
-			ETDM_IN_SLAVE_FROM_ETDM_OUT2;
-	else
-		ucontrol->value.enumerated.item[0] =
-			ETDM_IN_SLAVE_FROM_PAD;
-	return 0;
-}
-
-static int mt8195_etdmout_slv_clk_put(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int source = ucontrol->value.enumerated.item[0];
-	unsigned int value = 0;
-	unsigned int reg = 0;
-	unsigned int val;
-	unsigned int mask;
-
-	if (!strcmp(kcontrol->id.name, "ETDM_OUT1_Slave_Clock_Source")) {
-		if (source == ETDM_OUT_SLAVE_FROM_PAD)
-			value = COWORK_ETDM_OUT1_S;
-		else if (source == ETDM_OUT_SLAVE_FROM_ETDM_IN1)
-			value = COWORK_ETDM_IN1_M;
-		else if (source == ETDM_OUT_SLAVE_FROM_ETDM_IN2)
-			value = COWORK_ETDM_IN2_M;
-		reg = ETDM_COWORK_CON0;
-		mask = ETDM_OUT1_SLAVE_SEL_MASK;
-		val = ETDM_OUT1_SLAVE_SEL(value);
-	} else if (!strcmp(kcontrol->id.name, "ETDM_OUT2_Slave_Clock_Source")) {
-		if (source == ETDM_OUT_SLAVE_FROM_PAD)
-			value = COWORK_ETDM_OUT2_S;
-		else if (source == ETDM_OUT_SLAVE_FROM_ETDM_IN1)
-			value = COWORK_ETDM_IN1_M;
-		else if (source == ETDM_OUT_SLAVE_FROM_ETDM_IN2)
-			value = COWORK_ETDM_IN2_M;
-		reg = ETDM_COWORK_CON2;
-		mask = ETDM_OUT2_SLAVE_SEL_MASK;
-		val = ETDM_OUT2_SLAVE_SEL(value);
-	}
-
-	if (reg)
-		regmap_update_bits(afe->regmap, reg, mask, val);
-
-	return 0;
-}
-
-static int mt8195_etdmout_slv_clk_get(struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
-{
-	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int reg = 0;
-	unsigned int value = 0;
-	unsigned int mask = 0;
-	unsigned int shift = 0;
-
-	if (!strcmp(kcontrol->id.name, "ETDM_IN1_Slave_Clock_Source")) {
-		reg = ETDM_COWORK_CON0;
-		mask = ETDM_OUT1_SLAVE_SEL_MASK;
-		shift = ETDM_OUT1_SLAVE_SEL_SHIFT;
-	} else if (!strcmp(kcontrol->id.name, "ETDM_IN2_Slave_Clock_Source")) {
-		reg = ETDM_COWORK_CON2;
-		mask = ETDM_OUT2_SLAVE_SEL_MASK;
-		shift = ETDM_OUT2_SLAVE_SEL_SHIFT;
-	}
-
-	if (reg)
-		regmap_read(afe->regmap, reg, &value);
-
-	value &= mask;
-	value >>= shift;
-
-	if (value == COWORK_ETDM_IN1_M)
-		ucontrol->value.enumerated.item[0] =
-			ETDM_OUT_SLAVE_FROM_ETDM_IN1;
-	else if (value == COWORK_ETDM_IN2_M)
-		ucontrol->value.enumerated.item[0] =
-			ETDM_OUT_SLAVE_FROM_ETDM_IN2;
-	else
-		ucontrol->value.enumerated.item[0] =
-			ETDM_OUT_SLAVE_FROM_PAD;
-	return 0;
-}
-
 static const struct snd_kcontrol_new mtk_dai_etdm_controls[] = {
 	SOC_ENUM_EXT("ETDM_OUT1_Clock_Source", etdmout_clk_src_enum,
 		mt8195_etdm_clk_src_sel_get,
@@ -1001,27 +778,6 @@ static const struct snd_kcontrol_new mtk_dai_etdm_controls[] = {
 	SOC_ENUM_EXT("ETDM_IN2_Clock_Source", etdmout_clk_src_enum,
 		mt8195_etdm_clk_src_sel_get,
 		mt8195_etdm_clk_src_sel_put),
-
-	SOC_ENUM_EXT("ETDM_IN1_Loopback_Source", etdmin_loopback_src_enum,
-		mt8195_etdmin_lpbk_src_get,
-		mt8195_etdmin_lpbk_src_put),
-	SOC_ENUM_EXT("ETDM_IN2_Loopback_Source", etdmin_loopback_src_enum,
-		mt8195_etdmin_lpbk_src_get,
-		mt8195_etdmin_lpbk_src_put),
-
-	SOC_ENUM_EXT("ETDM_IN1_Slave_Clock_Source", etdmin_slv_clk_enum,
-		mt8195_etdmin_slv_clk_get,
-		mt8195_etdmin_slv_clk_put),
-	SOC_ENUM_EXT("ETDM_IN2_Slave_Clock_Source", etdmin_slv_clk_enum,
-		mt8195_etdmin_slv_clk_get,
-		mt8195_etdmin_slv_clk_put),
-
-	SOC_ENUM_EXT("ETDM_OUT1_Slave_Clock_Source", etdmout_slv_clk_enum,
-		mt8195_etdmout_slv_clk_get,
-		mt8195_etdmout_slv_clk_put),
-	SOC_ENUM_EXT("ETDM_OUT2_Slave_Clock_Source", etdmout_slv_clk_enum,
-		mt8195_etdmout_slv_clk_get,
-		mt8195_etdmout_slv_clk_put),
 };
 
 static const struct snd_soc_dapm_widget mtk_dai_etdm_widgets[] = {
@@ -1276,6 +1032,9 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"ETDM1 Playback", NULL, "O094"},
 	{"ETDM1 Playback", NULL, "O095"},
 
+	{"O048", "I020 Switch", "I020"},
+	{"O049", "I021 Switch", "I021"},
+
 	{"O048", "I022 Switch", "I022"},
 	{"O049", "I023 Switch", "I023"},
 	{"O050", "I024 Switch", "I024"},
@@ -1329,6 +1088,9 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"O048", "I070 Switch", "I070"},
 	{"O049", "I071 Switch", "I071"},
 
+	{"O072", "I020 Switch", "I020"},
+	{"O073", "I021 Switch", "I021"},
+
 	{"O072", "I022 Switch", "I022"},
 	{"O073", "I023 Switch", "I023"},
 	{"O074", "I024 Switch", "I024"},
@@ -1378,6 +1140,9 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"O093", "I067 Switch", "I067"},
 	{"O094", "I068 Switch", "I068"},
 	{"O095", "I069 Switch", "I069"},
+
+	{"O072", "I070 Switch", "I070"},
+	{"O073", "I071 Switch", "I071"},
 
 	{"HDMI_CH0_MUX", "CH0", "DL10"},
 	{"HDMI_CH0_MUX", "CH1", "DL10"},
