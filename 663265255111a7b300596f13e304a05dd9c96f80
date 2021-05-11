@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25994c58_b0155897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-11T11:10:20Z",
+      "side": 1,
+      "message": "Hi Abhishek, please review whether this is what you expected on last bringup discussion.\n\nHi Hilda, we think Upstream mantainers are not too happy with the last approach to declare RTL chip capabilities directly under hci_h5, so we would like to revert that and submit a replacement patch.\nTherefore, I reworked your suspend-resume patch to be independent of the reverted patch. \nPlease take a look at the relation chain (located on top right side of the page), and tell me whether this looks good.\n\nThanks~!",
+      "revId": "663265255111a7b300596f13e304a05dd9c96f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
