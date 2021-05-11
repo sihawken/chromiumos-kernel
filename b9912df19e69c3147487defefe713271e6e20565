@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3be2c31_ec259071",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T20:21:56Z",
+      "side": 1,
+      "message": "Right. This came through stable and makes sense.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "b9912df19e69c3147487defefe713271e6e20565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a7cff5_ce926766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T20:21:56Z",
+      "side": 1,
+      "message": "Resolution looks right and not much we can do to avoid the backport since it was caused by a previous stable patch.",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "b9912df19e69c3147487defefe713271e6e20565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8084ad0_9d3210c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T20:21:56Z",
+      "side": 1,
+      "message": "* 10 patch series upstream (https://lore.kernel.org/kvm/20191021152823.14882-1-steven.price@arm.com/)\n* We already picked 2 of the patches earlier (CL:2379948, CL:2379943)\n* No obvious missing/related patches.\n* Patch seem sane to take\n* Backport makes sense.",
+      "revId": "b9912df19e69c3147487defefe713271e6e20565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
