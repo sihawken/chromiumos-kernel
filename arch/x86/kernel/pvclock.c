@@ -42,6 +42,8 @@ void pvclock_touch_watchdogs(void)
 	clocksource_touch_watchdog();
 	rcu_cpu_stall_reset();
 	reset_hung_task_detector();
+
+	pr_err("VCPU-%d pvclock touches watchdogs()\n", smp_processor_id());
 }
 
 static atomic64_t last_value = ATOMIC64_INIT(0);
