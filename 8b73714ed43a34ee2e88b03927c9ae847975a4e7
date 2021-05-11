@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b441c5_9640a494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T21:29:49Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that this part needs to be HACKed in, does it?",
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b92929_be33016f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T21:29:49Z",
+      "side": 1,
+      "message": "I\u0027m confused. Why not use the existing \"enable-gpios\"? I don\u0027t _think_ that\u0027s being used for anything and it feels like it would be a perfect fit for you, wouldn\u0027t it?",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8543ff79_6f74313c",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T21:29:49Z",
+      "side": 1,
+      "message": "Don\u0027t need these. We already have linux/gpio/consumer, don\u0027t we?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302e0c31_50fd1cf2",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T21:29:49Z",
+      "side": 1,
+      "message": "Can you use the existing p-\u003eenable_gpio?\n\nYou also shouldn\u0027t need to set the direction. That\u0027s handled for you.",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf3e8fc_6398658b",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T21:29:49Z",
+      "side": 1,
+      "message": "This is really needed? Can you point me to the part of the datasheet that specifies it? If you really need it then you should send an upstream patch for it. Also, probably you want to call it \"disable_to_power_off\".",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 42
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a649dee_c8362228",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T21:29:49Z",
+      "side": 1,
+      "message": "If you really need this, it should be upstreamed.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 41
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ecbb89_2d7ea13f",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-11T21:29:49Z",
+      "side": 1,
+      "message": "Should just use the \"enable\" GPIO?",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 2
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
