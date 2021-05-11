@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebefa79_b28d7001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-11T20:35:27Z",
+      "side": 1,
+      "message": "Sure. I\u0027ll do it if this fails dry-run.",
+      "parentUuid": "25488b74_4bf9c97e",
+      "revId": "b954859a687a89781e89b2ea171ab230389c768a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7199bba0_dcc2ed5b",
