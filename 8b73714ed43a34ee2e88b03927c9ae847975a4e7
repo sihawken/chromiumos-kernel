@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b50886f_679c9113",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ddd262_d19b6a4e",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 42
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a649dee_c8362228",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Can you help us upstream, thanks a lot",
       "parentUuid": "2a649dee_c8362228",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 41
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7e4445_7ed3bd80",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5329f227_fdfb56e8",
       "range": {
         "startLine": 411,
         "startChar": 0,
