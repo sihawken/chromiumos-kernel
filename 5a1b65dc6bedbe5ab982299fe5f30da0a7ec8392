@@ -16,6 +16,24 @@
       "message": "Works, but adds a lot of time to shutdown. Are we sure this is what we want?",
       "revId": "5a1b65dc6bedbe5ab982299fe5f30da0a7ec8392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd1bfcb_8a85d1d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-12T16:30:30Z",
+      "side": 1,
+      "message": "\u003e Works, but adds a lot of time to shutdown. Are we sure this is what we want?\n\nActually, without kasan and serial console, I guess it\u0027s not too much. I saw about 150ms then. Still a bit annoying to kill 150 ms when we\u0027re just about to reboot...",
+      "parentUuid": "7e3bad43_b52b4757",
+      "revId": "5a1b65dc6bedbe5ab982299fe5f30da0a7ec8392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
