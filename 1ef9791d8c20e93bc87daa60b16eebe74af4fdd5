@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45528fac_c8729ccd",
+        "filename": "drivers/net/wireless/ar10k/mac80211/rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-12T22:49:28Z",
+      "side": 1,
+      "message": "funky: http://git.kernel.org/linus/99cd25810e326c62f5a51fa6f0dd1e848060680f",
+      "range": {
+        "startLine": 1990,
+        "startChar": 0,
+        "endLine": 1992,
+        "endChar": 38
+      },
+      "revId": "1ef9791d8c20e93bc87daa60b16eebe74af4fdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
