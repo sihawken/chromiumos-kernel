@@ -16,6 +16,24 @@
       "message": "Hi Hilda,\nThanks for the patch. \nI have verified this works (from our conversation on email thread).\n\nHowever, we generally avoid merging CHROMIUM patch.\nCould you try to upstream the solution first?\n\nThanks!",
       "revId": "dbc0eeffa788980b556f6648abeae1115e0d1bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f519567c_5008b133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-05-12T11:04:44Z",
+      "side": 1,
+      "message": "Because the two changes are different with upstream, so tag with CHROMIUM.\nIf need, I will submit changes to upstream.\n\nThank you.",
+      "parentUuid": "88ed751d_b1274715",
+      "revId": "dbc0eeffa788980b556f6648abeae1115e0d1bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
