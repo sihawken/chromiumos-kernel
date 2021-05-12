@@ -34,6 +34,24 @@
       "parentUuid": "88ed751d_b1274715",
       "revId": "dbc0eeffa788980b556f6648abeae1115e0d1bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6e2fc4_00abdbee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-12T16:50:23Z",
+      "side": 1,
+      "message": "Yes, it is still preferable if we can have an upstreamed version.\n\nThen, we can backport the change here, or better if we can cherry-pick other missing patches from upstream so the upstreamed patch can be cherry-picked cleanly.",
+      "parentUuid": "f519567c_5008b133",
+      "revId": "dbc0eeffa788980b556f6648abeae1115e0d1bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
