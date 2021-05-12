@@ -16,6 +16,24 @@
       "message": "4.14 kernel?",
       "revId": "d9ae5e45efe7f846a5a61ea6dc5345b0412884d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63787720_59cf75c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-12T22:30:42Z",
+      "side": 1,
+      "message": "Let me double check, why I had to drop this.",
+      "parentUuid": "ecef818e_064a89fc",
+      "revId": "d9ae5e45efe7f846a5a61ea6dc5345b0412884d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
