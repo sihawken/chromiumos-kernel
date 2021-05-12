@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac75a1e_6e5db129",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41b92929_be33016f",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8543ff79_6f74313c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d0c7f7_aaffd117",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8543ff79_6f74313c",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "302e0c31_50fd1cf2",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-05-11T21:29:49Z",
       "side": 1,
       "message": "Can you use the existing p-\u003eenable_gpio?\n\nYou also shouldn\u0027t need to set the direction. That\u0027s handled for you.",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26400167_c2a8d00a",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "302e0c31_50fd1cf2",
       "range": {
         "startLine": 349,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33ddd262_d19b6a4e",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:08:32Z",
+      "side": 1,
+      "message": "According to the timing requirements of samsung， b:181690025",
+      "parentUuid": "acf3e8fc_6398658b",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 42
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a649dee_c8362228",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 5
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5329f227_fdfb56e8",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:08:32Z",
+      "side": 1,
+      "message": "Can you help us upstream, thanks a lot",
+      "parentUuid": "2a649dee_c8362228",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 41
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36ecbb89_2d7ea13f",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 5
@@ -146,6 +266,30 @@
       "writtenOn": "2021-05-11T21:29:49Z",
       "side": 1,
       "message": "Should just use the \"enable\" GPIO?",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 2
+      },
+      "revId": "8b73714ed43a34ee2e88b03927c9ae847975a4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8197548_561b56e2",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-05-12T05:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36ecbb89_2d7ea13f",
       "range": {
         "startLine": 413,
         "startChar": 0,
