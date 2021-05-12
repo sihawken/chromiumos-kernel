@@ -34,6 +34,24 @@
       "parentUuid": "7e3bad43_b52b4757",
       "revId": "5a1b65dc6bedbe5ab982299fe5f30da0a7ec8392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfba504_2af8f657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-12T18:59:54Z",
+      "side": 1,
+      "message": "We certainly don\u0027t need to do all the stuff in dwc3_remove(). Perhaps improve upon it upstream so that it is faster? It\u0027s not clear to me why there are usb transactions during shutdown though. Is anything necessary here?",
+      "parentUuid": "fcd1bfcb_8a85d1d3",
+      "revId": "5a1b65dc6bedbe5ab982299fe5f30da0a7ec8392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
