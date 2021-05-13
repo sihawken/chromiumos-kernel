@@ -50,6 +50,24 @@
       "message": "LGTM with nit",
       "revId": "663265255111a7b300596f13e304a05dd9c96f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84dc48f_95f62d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-05-13T10:22:55Z",
+      "side": 1,
+      "message": "Hi Archie, \nThis looks good for me.\nThank you!",
+      "parentUuid": "25994c58_b0155897",
+      "revId": "663265255111a7b300596f13e304a05dd9c96f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
