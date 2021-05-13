@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1910a4af_acda7a4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-13T13:55:23Z",
+      "side": 1,
+      "message": "I think what landed upstream is exactly what was picked. Still OK (IMO) to revert and re-pick just to get the clean UPSTREAM tag and help the patches robot, but might be nice to mention that here in the future.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "265161ef7958cb5070574b7ae8e708805506b5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
