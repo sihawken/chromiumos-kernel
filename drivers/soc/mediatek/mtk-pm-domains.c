@@ -71,16 +71,28 @@ static bool scpsys_domain_is_on(struct scpsys_domain *pd)
 
 static int scpsys_sram_enable(struct scpsys_domain *pd)
 {
-	u32 pdn_ack = pd->data->sram_pdn_ack_bits;
+	u32 ack_mask, ack_sta;
 	struct scpsys *scpsys = pd->scpsys;
 	unsigned int tmp;
 	int ret;
 
-	regmap_clear_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_SLP)) {
+		regmap_set_bits(scpsys->base, pd->data->ctl_offs,
+					pd->data->sram_slp_bits);
+		ack_mask = pd->data->sram_slp_ack_bits;
+		ack_sta = ack_mask;
+	} else {
+		regmap_clear_bits(scpsys->base, pd->data->ctl_offs,
+					pd->data->sram_pdn_bits);
+		ack_mask = pd->data->sram_pdn_ack_bits;
+		ack_sta = 0;
+	}
+
 
 	/* Either wait until SRAM_PDN_ACK all 1 or 0 */
 	ret = regmap_read_poll_timeout(scpsys->base, pd->data->ctl_offs, tmp,
-				       (tmp & pdn_ack) == 0, MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
+				       (tmp & ack_mask) == ack_sta, MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
+
 	if (ret < 0)
 		return ret;
 
@@ -95,7 +107,7 @@ static int scpsys_sram_enable(struct scpsys_domain *pd)
 
 static int scpsys_sram_disable(struct scpsys_domain *pd)
 {
-	u32 pdn_ack = pd->data->sram_pdn_ack_bits;
+	u32 ack_mask, ack_sta;
 	struct scpsys *scpsys = pd->scpsys;
 	unsigned int tmp;
 
@@ -105,12 +117,24 @@ static int scpsys_sram_disable(struct scpsys_domain *pd)
 		regmap_clear_bits(scpsys->base, pd->data->ctl_offs, PWR_SRAM_ISOINT_B_BIT);
 	}
 
-	regmap_set_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_SLP)) {
+		regmap_clear_bits(scpsys->base, pd->data->ctl_offs,
+					pd->data->sram_slp_bits);
+		ack_mask = pd->data->sram_slp_bits;
+		ack_sta = 0;
+	} else {
+		regmap_set_bits(scpsys->base, pd->data->ctl_offs,
+					pd->data->sram_pdn_bits);
+		ack_mask = pd->data->sram_pdn_bits;
+		ack_sta = ack_mask;
+	}
+
 
 	/* Either wait until SRAM_PDN_ACK all 1 or 0 */
 	return regmap_read_poll_timeout(scpsys->base, pd->data->ctl_offs, tmp,
-					(tmp & pdn_ack) == pdn_ack, MTK_POLL_DELAY_US,
+					(tmp & ack_mask) == ack_sta, MTK_POLL_DELAY_US,
 					MTK_POLL_TIMEOUT);
+
 }
 
 static int _scpsys_bus_protect_enable(const struct scpsys_bus_prot_data *bpd, struct regmap *regmap)
@@ -207,12 +231,20 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	int ret;
 
 	ret = scpsys_regulator_enable(pd->supply);
-	if (ret)
+	if (ret) {
+		pr_err("[%s][%d]\n", __func__, __LINE__);
 		return ret;
+	}
 
 	ret = clk_bulk_prepare_enable(pd->num_clks, pd->clks);
-	if (ret)
+	if (ret) {
+		pr_err("[%s][%d]\n", __func__, __LINE__);
 		goto err_reg;
+	}
+
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_EXT_BUCK_ISO))
+		regmap_clear_bits(scpsys->base, pd->data->ext_buck_iso_offs,
+						pd->data->ext_buck_iso_mask);
 
 	/* subsys power on */
 	regmap_set_bits(scpsys->base, pd->data->ctl_offs, PWR_ON_BIT);
@@ -221,24 +253,33 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	/* wait until PWR_ACK = 1 */
 	ret = readx_poll_timeout(scpsys_domain_is_on, pd, tmp, tmp, MTK_POLL_DELAY_US,
 				 MTK_POLL_TIMEOUT);
-	if (ret < 0)
+	if (ret < 0) {
+		pr_err("[%s][%d]\n", __func__, __LINE__);
 		goto err_pwr_ack;
+	}
 
 	regmap_clear_bits(scpsys->base, pd->data->ctl_offs, PWR_CLK_DIS_BIT);
 	regmap_clear_bits(scpsys->base, pd->data->ctl_offs, PWR_ISO_BIT);
 	regmap_set_bits(scpsys->base, pd->data->ctl_offs, PWR_RST_B_BIT);
 
 	ret = clk_bulk_prepare_enable(pd->num_subsys_clks, pd->subsys_clks);
-	if (ret)
+	if (ret) {
+		pr_err("[%s][%d]\n", __func__, __LINE__);
 		goto err_pwr_ack;
+	}
 
 	ret = scpsys_sram_enable(pd);
-	if (ret < 0)
+	if (ret < 0) {
+		pr_err("[%s][%d]\n", __func__, __LINE__);
 		goto err_disable_subsys_clks;
+	}
 
 	ret = scpsys_bus_protect_disable(pd);
-	if (ret < 0)
+	if (ret < 0) {
+		pr_err("[%s][%d]\n", __func__, __LINE__);
 		goto err_disable_sram;
+	}
+
 
 	return 0;
 
@@ -267,6 +308,10 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	ret = scpsys_sram_disable(pd);
 	if (ret < 0)
 		return ret;
+
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_EXT_BUCK_ISO))
+		regmap_set_bits(scpsys->base, pd->data->ext_buck_iso_offs,
+						pd->data->ext_buck_iso_mask);
 
 	clk_bulk_disable_unprepare(pd->num_subsys_clks, pd->subsys_clks);
 
@@ -302,6 +347,7 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 	struct clk *clk;
 	int clk_ind = 0;
 	u32 id;
+
 
 	ret = of_property_read_u32(node, "reg", &id);
 	if (ret) {
@@ -436,6 +482,13 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 
 	pd->genpd.power_off = scpsys_power_off;
 	pd->genpd.power_on = scpsys_power_on;
+
+
+	//if (!strcmp("adsp", pd->genpd.name)) {
+	//		pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
+	//		pr_info("[%s][%d] adsp always on\n", __func__, __LINE__);
+	//}
+
 
 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
 		pm_genpd_init(&pd->genpd, NULL, true);

@@ -13,6 +13,7 @@
 #include "ops.h"
 
 extern struct snd_sof_dsp_ops sof_imx8_ops;
+extern struct snd_sof_dsp_ops sof_mt8192_ops;
 
 /* platform specific devices */
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_IMX8)
@@ -24,6 +25,15 @@ static struct sof_dev_desc sof_of_imx8qxp_desc = {
 	.ops = &sof_imx8_ops,
 };
 #endif
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8192)
+static struct sof_dev_desc sof_of_mt8192_desc = {
+	.default_fw_path = "mt8192/sof",
+	.default_tplg_path = "mt8192/sof-tplg",
+	.default_fw_filename = "sof-mt8192.ri",
+	.nocodec_tplg_filename = "sof-mt8192-nocodec.tplg",
+	.ops = &sof_mt8192_ops,
+};
+#endif
 
 static const struct dev_pm_ops sof_of_pm = {
 	SET_SYSTEM_SLEEP_PM_OPS(snd_sof_suspend, snd_sof_resume)
@@ -33,10 +43,12 @@ static const struct dev_pm_ops sof_of_pm = {
 
 static void sof_of_probe_complete(struct device *dev)
 {
+#if !IS_ENABLED(CONFIG_SND_SOC_SOF_MT8192)
 	/* allow runtime_pm */
 	pm_runtime_set_autosuspend_delay(dev, SND_SOF_SUSPEND_DELAY_MS);
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_enable(dev);
+#endif
 }
 
 static int sof_of_probe(struct platform_device *pdev)
@@ -103,6 +115,9 @@ static int sof_of_remove(struct platform_device *pdev)
 static const struct of_device_id sof_of_ids[] = {
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_IMX8)
 	{ .compatible = "fsl,imx8qxp-dsp", .data = &sof_of_imx8qxp_desc},
+#endif
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8192)
+	{ .compatible = "mediatek,mt8192-audio_dsp", .data = &sof_of_mt8192_desc},
 #endif
 	{ }
 };

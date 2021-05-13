@@ -13,6 +13,7 @@
 
 #include <linux/mutex.h>
 #include <linux/types.h>
+#include <sound/sof/ipc-mtk.h>
 
 #include "sof-priv.h"
 #include "sof-audio.h"
@@ -20,6 +21,7 @@
 
 static void ipc_trace_message(struct snd_sof_dev *sdev, u32 msg_id);
 static void ipc_stream_message(struct snd_sof_dev *sdev, u32 msg_cmd);
+static void ipc_test_message(struct snd_sof_dev *sdev, u32 msg_cmd);
 
 /*
  * IPC message Tx/Rx message handling.
@@ -218,7 +220,6 @@ static int tx_wait_done(struct snd_sof_ipc *ipc, struct snd_sof_ipc_msg *msg,
 	struct snd_sof_dev *sdev = ipc->sdev;
 	struct sof_ipc_cmd_hdr *hdr = msg->msg_data;
 	int ret;
-
 	/* wait for DSP IPC completion */
 	ret = wait_event_timeout(msg->waitq, msg->ipc_complete,
 				 msecs_to_jiffies(sdev->ipc_timeout));
@@ -253,7 +254,6 @@ static int sof_ipc_tx_message_unlocked(struct snd_sof_ipc *ipc, u32 header,
 	struct snd_sof_dev *sdev = ipc->sdev;
 	struct snd_sof_ipc_msg *msg;
 	int ret;
-
 	if (ipc->disable_ipc_tx)
 		return -ENODEV;
 
@@ -309,7 +309,6 @@ int sof_ipc_tx_message(struct snd_sof_ipc *ipc, u32 header,
 		.state = SOF_DSP_PM_D0,
 	};
 	int ret;
-
 	/* ensure the DSP is in D0 before sending a new IPC */
 	ret = snd_sof_dsp_set_power_state(ipc->sdev, &target_state);
 	if (ret < 0) {
@@ -336,7 +335,6 @@ int sof_ipc_tx_message_no_pm(struct snd_sof_ipc *ipc, u32 header,
 	if (msg_bytes > SOF_IPC_MSG_MAX_SIZE ||
 	    reply_bytes > SOF_IPC_MSG_MAX_SIZE)
 		return -ENOBUFS;
-
 	/* Serialise IPC TX */
 	mutex_lock(&ipc->tx_mutex);
 
@@ -360,7 +358,6 @@ void snd_sof_ipc_reply(struct snd_sof_dev *sdev, u32 msg_id)
 			msg_id);
 		return;
 	}
-
 	/* wake up and return the error if we have waiters on this message ? */
 	msg->ipc_complete = true;
 	wake_up(&msg->waitq);
@@ -373,7 +370,6 @@ void snd_sof_ipc_msgs_rx(struct snd_sof_dev *sdev)
 	struct sof_ipc_cmd_hdr hdr;
 	u32 cmd, type;
 	int err = 0;
-
 	/* read back header */
 	snd_sof_ipc_msg_data(sdev, NULL, &hdr, sizeof(hdr));
 	ipc_log_header(sdev->dev, "ipc rx", hdr.cmd);
@@ -411,6 +407,9 @@ void snd_sof_ipc_msgs_rx(struct snd_sof_dev *sdev)
 	case SOF_IPC_GLB_TRACE_MSG:
 		ipc_trace_message(sdev, type);
 		break;
+	case SOF_IPC_GLB_TEST_MSG:
+		ipc_test_message(sdev, type);
+		break;
 	default:
 		dev_err(sdev->dev, "error: unknown DSP message 0x%x\n", cmd);
 		break;
@@ -420,6 +419,22 @@ void snd_sof_ipc_msgs_rx(struct snd_sof_dev *sdev)
 }
 EXPORT_SYMBOL(snd_sof_ipc_msgs_rx);
 
+static void ipc_test_message(struct snd_sof_dev *sdev, u32 msg_id)
+{
+	struct sof_ipc_test test;
+	switch (msg_id) {
+	case SOF_IPC_TEST_IPC_FLOOD:
+		/* read back full message */
+		snd_sof_ipc_msg_data(sdev, NULL, &test, sizeof(test));
+		dev_info(sdev->dev, "SOF_IPC_TEST_IPC_FLOOD count:%x\n", test.count);
+		break;
+	default:
+		dev_err(sdev->dev, "error: unhandled trace message %x\n",
+			msg_id);
+		break;
+	}
+}
+
 /*
  * IPC trace mechanism.
  */
@@ -427,7 +442,6 @@ EXPORT_SYMBOL(snd_sof_ipc_msgs_rx);
 static void ipc_trace_message(struct snd_sof_dev *sdev, u32 msg_id)
 {
 	struct sof_ipc_dma_trace_posn posn;
-
 	switch (msg_id) {
 	case SOF_IPC_TRACE_DMA_POSITION:
 		/* read back full message */
@@ -452,7 +466,6 @@ static void ipc_period_elapsed(struct snd_sof_dev *sdev, u32 msg_id)
 	struct sof_ipc_stream_posn posn;
 	struct snd_sof_pcm *spcm;
 	int direction;
-
 	spcm = snd_sof_find_spcm_comp(scomp, msg_id, &direction);
 	if (!spcm) {
 		dev_err(sdev->dev,
@@ -482,7 +495,6 @@ static void ipc_xrun(struct snd_sof_dev *sdev, u32 msg_id)
 	struct sof_ipc_stream_posn posn;
 	struct snd_sof_pcm *spcm;
 	int direction;
-
 	spcm = snd_sof_find_spcm_comp(scomp, msg_id, &direction);
 	if (!spcm) {
 		dev_err(sdev->dev, "error: XRUN for unknown stream, msg_id %d\n",
@@ -509,7 +521,6 @@ static void ipc_stream_message(struct snd_sof_dev *sdev, u32 msg_cmd)
 	/* get msg cmd type and msd id */
 	u32 msg_type = msg_cmd & SOF_CMD_TYPE_MASK;
 	u32 msg_id = SOF_IPC_MESSAGE_ID(msg_cmd);
-
 	switch (msg_type) {
 	case SOF_IPC_STREAM_POSITION:
 		ipc_period_elapsed(sdev, msg_id);
@@ -532,7 +543,6 @@ int snd_sof_ipc_stream_posn(struct snd_soc_component *scomp,
 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
 	struct sof_ipc_stream stream;
 	int err;
-
 	/* read position via slower IPC */
 	stream.hdr.size = sizeof(stream);
 	stream.hdr.cmd = SOF_IPC_GLB_STREAM_MSG | SOF_IPC_STREAM_POSITION;
@@ -596,7 +606,6 @@ static int sof_set_get_large_ctrl_data(struct snd_sof_dev *sdev,
 	size_t pl_size;
 	int err;
 	int i;
-
 	/* allocate max ipc size because we have at least one */
 	partdata = kzalloc(SOF_IPC_MSG_MAX_SIZE, GFP_KERNEL);
 	if (!partdata)
@@ -672,7 +681,6 @@ int snd_sof_ipc_set_get_comp_data(struct snd_sof_control *scontrol,
 	struct sof_ipc_ctrl_data_params sparams;
 	size_t send_bytes;
 	int err;
-
 	/* read or write firmware volume */
 	if (scontrol->readback_offset != 0) {
 		/* write/read value header via mmaped region */
@@ -780,7 +788,6 @@ int snd_sof_ipc_valid(struct snd_sof_dev *sdev)
 {
 	struct sof_ipc_fw_ready *ready = &sdev->fw_ready;
 	struct sof_ipc_fw_version *v = &ready->version;
-
 	dev_info(sdev->dev,
 		 "Firmware info: version %d:%d:%d-%s\n",  v->major, v->minor,
 		 v->micro, v->tag);
@@ -835,7 +842,6 @@ struct snd_sof_ipc *snd_sof_ipc_init(struct snd_sof_dev *sdev)
 	ipc = devm_kzalloc(sdev->dev, sizeof(*ipc), GFP_KERNEL);
 	if (!ipc)
 		return NULL;
-
 	mutex_init(&ipc->tx_mutex);
 	ipc->sdev = sdev;
 	msg = &ipc->msg;

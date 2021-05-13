@@ -234,6 +234,7 @@ int snd_sof_init_trace(struct snd_sof_dev *sdev)
 	/* allocate trace page table buffer */
 	ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, sdev->dev,
 				  PAGE_SIZE, &sdev->dmatp);
+
 	if (ret < 0) {
 		dev_err(sdev->dev,
 			"error: can't alloc page table for trace %d\n", ret);
@@ -243,6 +244,7 @@ int snd_sof_init_trace(struct snd_sof_dev *sdev)
 	/* allocate trace data buffer */
 	ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV_SG, sdev->dev,
 				  DMA_BUF_SIZE_FOR_TRACE, &sdev->dmatb);
+
 	if (ret < 0) {
 		dev_err(sdev->dev,
 			"error: can't alloc buffer for trace %d\n", ret);
@@ -283,6 +285,7 @@ EXPORT_SYMBOL(snd_sof_init_trace);
 int snd_sof_trace_update_pos(struct snd_sof_dev *sdev,
 			     struct sof_ipc_dma_trace_posn *posn)
 {
+
 	if (!sdev->dtrace_is_supported)
 		return 0;
 
@@ -302,6 +305,7 @@ int snd_sof_trace_update_pos(struct snd_sof_dev *sdev,
 /* an error has occurred within the DSP that prevents further trace */
 void snd_sof_trace_notify_for_error(struct snd_sof_dev *sdev)
 {
+
 	if (!sdev->dtrace_is_supported)
 		return;
 
