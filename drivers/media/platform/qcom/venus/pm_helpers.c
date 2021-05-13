@@ -84,11 +84,11 @@ static void core_clks_disable(struct venus_core *core)
 static int core_clks_set_rate(struct venus_core *core, unsigned long freq)
 {
 	int ret;
-
+/*
 	ret = dev_pm_opp_set_rate(core->dev, freq);
 	if (ret)
 		return ret;
-
+*/
 	ret = clk_set_rate(core->vcodec0_clks[0], freq);
 	if (ret)
 		return ret;
@@ -940,7 +940,7 @@ static int core_get_v4(struct venus_core *core)
 
 	if (legacy_binding)
 		return 0;
-
+/*
 	core->opp_table = dev_pm_opp_set_clkname(dev, "core");
 	if (IS_ERR(core->opp_table))
 		return PTR_ERR(core->opp_table);
@@ -955,12 +955,13 @@ static int core_get_v4(struct venus_core *core)
 			return ret;
 		}
 	}
-
+*/
 	ret = vcodec_domains_get(core);
 	if (ret) {
-		if (core->has_opp_table)
+/*		if (core->has_opp_table)
 			dev_pm_opp_of_remove_table(dev);
 		dev_pm_opp_put_clkname(core->opp_table);
+*/
 		return ret;
 	}
 
@@ -969,17 +970,17 @@ static int core_get_v4(struct venus_core *core)
 
 static void core_put_v4(struct venus_core *core)
 {
-	struct device *dev = core->dev;
+//	struct device *dev = core->dev;
 
 	if (legacy_binding)
 		return;
 
 	vcodec_domains_put(core);
-
+/*
 	if (core->has_opp_table)
 		dev_pm_opp_of_remove_table(dev);
 	dev_pm_opp_put_clkname(core->opp_table);
-
+*/
 }
 
 static int core_power_v4(struct venus_core *core, int on)
