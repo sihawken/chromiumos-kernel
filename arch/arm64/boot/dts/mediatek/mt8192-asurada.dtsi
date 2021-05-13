@@ -1460,20 +1460,12 @@
 
 	uart1_pins: uart1-pins {
 		pins_rx {
-			pinmux = <PINMUX_GPIO94__FUNC_URXD1>;
+			pinmux = <PINMUX_GPIO94__FUNC_ADSP_URXD0>;
 			input-enable;
 			bias-pull-up;
 		};
 		pins_tx {
-			pinmux = <PINMUX_GPIO95__FUNC_UTXD1>;
-		};
-		pins_cts {
-			pinmux = <PINMUX_GPIO166__FUNC_UCTS1>;
-			input-enable;
-		};
-		pins_rts {
-			pinmux = <PINMUX_GPIO167__FUNC_URTS1>;
-			output-enable;
+			pinmux = <PINMUX_GPIO95__FUNC_ADSP_UTXD0>;
 		};
 	};
 
