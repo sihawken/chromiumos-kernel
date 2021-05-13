@@ -420,6 +420,8 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 	if (err < 0)
 		return err;
 
+	pr_info("%s pkt 0x%X\n", __func__, pkt);
+
 	pkt->cb.cb = cb;
 	pkt->cb.data = data;
 	pkt->async_cb.cb = cmdq_pkt_flush_async_cb;
@@ -469,6 +471,9 @@ static void cmdq_pkt_flush_cb(struct cmdq_cb_data data)
 	struct cmdq_flush_completion *cmplt;
 
 	cmplt = (struct cmdq_flush_completion *)data.data;
+
+	pr_info("%s sta %d\n", __func__, data.sta);
+
 	if (data.sta != CMDQ_CB_NORMAL)
 		cmplt->err = true;
 	else
@@ -480,6 +485,8 @@ int cmdq_pkt_flush(struct cmdq_pkt *pkt)
 {
 	struct cmdq_flush_completion cmplt;
 	int err;
+
+	pr_info("%s pkt 0x%p\n", __func__, pkt);
 
 	init_completion(&cmplt.cmplt);
 	err = cmdq_pkt_flush_async(pkt, cmdq_pkt_flush_cb, &cmplt);
