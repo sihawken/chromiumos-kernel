@@ -16,11 +16,15 @@
 #include <linux/compiler_types.h>
 #include <linux/io.h>
 #include <linux/of_address.h>
+#include <linux/fs.h>
 
 #include "mmsys_reg_base.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-debug.h"
 #include "mtk-mdp3-regs.h"
+
+extern void* vb_va[IMG_MAX_PLANES];
+extern unsigned int DumpSize[IMG_MAX_PLANES];
 
 struct mdp_module_base_va {
 	void __iomem *MDP_RDMA0;
@@ -552,6 +556,9 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 	uint32_t value[18];
 	uint32_t state;
 	uint32_t grep;
+	uint32_t dump_size;
+	unsigned char iova_0[] = "/lib/firmware/dump_debug_y.bin";
+	unsigned char iova_1[] = "/lib/firmware/dump_debug_uv.bin";
 
 	if (!base) {
 		mdp_err("=============== [MDP] %s Status ===============\n",
@@ -613,6 +620,14 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 		value[15] & 0xFFF, (value[15] >> 16) & 0xFFF);
 
 	mdp_err("RDMA grep:%d => suggest to ask SMI help:%d\n", grep, grep);
+
+	mdp_err("=============== [MDP] %s dump buffer start ===============\n", label);
+
+	if(vb_va[0] != NULL)
+		mdp_dump_buffer((unsigned char *)vb_va[0], DumpSize[0], iova_0);
+
+	if(vb_va[1] != NULL)
+		mdp_dump_buffer((unsigned char *)vb_va[1], DumpSize[1], iova_1);
 }
 
 static void mdp_dump_rot_common(void __iomem *base, const char *label)
@@ -988,5 +1003,35 @@ void mdp_debug_deinit(void)
 {
 	mdp_deinit_module_base_VA();
 	mdp_unmap_mmsys_VA();
+}
+
+int mdp_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename)
+{
+	struct file *file_path = NULL;
+	mm_segment_t old_fs;
+	long long int u4Begin_size = 0;
+
+	if(buffer == NULL || filename == NULL) {
+		printk("Null pointer check fail\n");
+		return 0;
+	}
+
+	file_path = filp_open(filename, O_RDWR | O_CREAT, 0644);
+	if (IS_ERR(file_path))	{
+		printk("error open file name(%s)\n", filename);
+		return 0;
+	}
+
+	old_fs = get_fs();
+	set_fs(KERNEL_DS);
+	vfs_write(file_path, buffer, size, &u4Begin_size);
+	set_fs(old_fs);
+	filp_close(file_path, NULL);
+
+	printk("moudy dump %x, %s, %x-%x\n", (uintptr_t)buffer, filename, size, u4Begin_size);
+
+	file_path = NULL;
+
+	return 1;
 }
 

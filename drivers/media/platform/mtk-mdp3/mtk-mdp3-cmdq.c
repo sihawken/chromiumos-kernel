@@ -20,6 +20,9 @@
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 
+extern void* vb_va[IMG_MAX_PLANES];
+extern unsigned int DumpSize[IMG_MAX_PLANES];
+
 struct mdp_path {
 	struct mdp_dev		*mdp_dev;
 	struct mdp_comp_ctx	comps[MDP_PATH_MAX_COMPS];
@@ -396,6 +399,8 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	unsigned char dump0[] = "/lib/firmware/dump_err_y.bin";
+	unsigned char dump1[] = "/lib/firmware/dump_err_uv.bin";
 
 	if (!data.data) {
 		mdp_err("%s:no callback data\n", __func__);
@@ -411,6 +416,11 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	if (data.sta == CMDQ_CB_ERROR) {
 		struct mdp_func_struct *p_func = mdp_get_func();
 
+		mdp_err("%s:async flush fail\n", __func__);
+		if(vb_va[0] != NULL)
+			mdp_dump_buffer((unsigned char *)vb_va[0], DumpSize[0], dump0);
+		if(vb_va[1] != NULL)
+			mdp_dump_buffer((unsigned char *)vb_va[1], DumpSize[1], dump1);
 		p_func->mdp_dump_mmsys_config();
 		mdp_dump_info(~0, 1);
 	}
@@ -434,6 +444,8 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_cmd cmd;
 	struct mdp_path path;
 	int i, ret;
+	unsigned char dump0[] = "/lib/firmware/dump_cb_y.bin";
+	unsigned char dump1[] = "/lib/firmware/dump_cb_uv.bin";
 
 	if (atomic_read(&mdp->suspended))
 		return -ECANCELED;
@@ -529,6 +541,11 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		ret = cmdq_pkt_flush_async(cmd.pkt,
 					   mdp_handle_cmdq_callback,
 					   (void *)cb_param);
+		if(vb_va[0] != NULL)
+			mdp_dump_buffer((unsigned char *)vb_va[0], DumpSize[0], dump0);
+		if(vb_va[1] != NULL)
+			mdp_dump_buffer((unsigned char *)vb_va[1], DumpSize[1], dump1);
+
 		if (ret) {
 			mdp_err("%s:cmdq_pkt_flush_async fail!\n", __func__);
 			kfree(cb_param);

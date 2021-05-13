@@ -22,6 +22,10 @@
 #include "mdp_reg_color.h"
 #include "mdp_reg_hdr.h"
 #include "isp_reg.h"
+#include "mtk-mdp3-debug.h"
+
+extern void* vb_va[IMG_MAX_PLANES];
+extern unsigned int DumpSize[IMG_MAX_PLANES];
 
 static s64 get_comp_flag(const struct mdp_comp_ctx *ctx)
 {
@@ -64,6 +68,8 @@ static int config_rdma_frame(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd,
 	bool en_ufo = MDP_COLOR_IS_UFP(colorformat);
 	phys_addr_t base = ctx->comp->reg_base;
 	u16 subsys_id = ctx->comp->subsys_id;
+	unsigned char dump0[] = "/lib/firmware/dump_comp_y.bin";
+	unsigned char dump1[] = "/lib/firmware/dump_comp_uv.bin";
 
 #if RDMA_SUPPORT_10BIT
 	if (block10bit)
@@ -124,6 +130,14 @@ static int config_rdma_frame(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd,
 	/* Setup color transform */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_TRANSFORM_0,
 		     rdma->transform, 0x0F110000);
+
+	printk("moudy debug size %x = %x , %x = %x \n", DumpSize[0], (rdma->iova_end[0] - rdma->iova[0]), DumpSize[1], (rdma->iova_end[1] - rdma->iova[1]));
+
+	if(vb_va[0] != NULL)
+		mdp_dump_buffer((unsigned char *)vb_va[0], DumpSize[0], dump0);
+
+	if(vb_va[1] != NULL)
+		mdp_dump_buffer((unsigned char *)vb_va[1], DumpSize[1], dump1);
 
 	return 0;
 }
