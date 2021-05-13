@@ -171,6 +171,8 @@ static void cmdq_task_insert_into_thread(struct cmdq_task *task)
 			&thread->task_busy_list, typeof(*task), list_entry);
 	u64 *prev_task_base = prev_task->pkt->va_base;
 
+	pr_info("%s\n", __func__);
+
 	/* let previous task jump to this task */
 	dma_sync_single_for_cpu(dev, prev_task->pa_base,
 				prev_task->pkt->cmd_buf_size, DMA_TO_DEVICE);
@@ -270,17 +272,24 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	 * reset / disable this GCE thread, so we need to check the enable
 	 * bit of this GCE thread.
 	 */
-	if (!(readl(thread->base + CMDQ_THR_ENABLE_TASK) & CMDQ_THR_ENABLED))
+	if (!(readl(thread->base + CMDQ_THR_ENABLE_TASK) & CMDQ_THR_ENABLED)) {
+		pr_info("invalid irq flag 0x%X\n", irq_flag);
 		return;
+	}
 
 	if (irq_flag & CMDQ_THR_IRQ_ERROR)
 		err = true;
 	else if (irq_flag & CMDQ_THR_IRQ_DONE)
 		err = false;
-	else
+	else {
+		pr_info("invalid irq flag 0x%X\n", irq_flag);
 		return;
+	}
 
 	curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) << cmdq->shift_pa;
+
+	pr_info("curr_pa 0x%X irq_flag 0x%X\n",
+		curr_pa, irq_flag);
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
@@ -297,11 +306,19 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 			kfree(task);
 		}
 
+		pr_info("curr_task 0x%p curr_pa 0x%X task_end_pa 0x%X cmd_buf_size 0x%X irq_flag 0x%X\n",
+			curr_task,
+			curr_pa,
+			task_end_pa,
+			task->pkt->cmd_buf_size,
+			irq_flag);
+
 		if (curr_task)
 			break;
 	}
 
 	if (list_empty(&thread->task_busy_list)) {
+		pr_info("busy list is empty, diable cmdq\n");
 		cmdq_thread_disable(cmdq, thread);
 		clk_disable(cmdq->clock);
 	}
@@ -316,6 +333,8 @@ static irqreturn_t cmdq_irq_handler(int irq, void *dev)
 	irq_status = readl(cmdq->base + CMDQ_CURR_IRQ_STATUS) & cmdq->irq_mask;
 	if (!(irq_status ^ cmdq->irq_mask))
 		return IRQ_NONE;
+
+	pr_info("%s irq_status 0x%X\n", __func__, irq_status);
 
 	for_each_clear_bit(bit, &irq_status, cmdq->thread_nr) {
 		struct cmdq_thread *thread = &cmdq->thread[bit];
@@ -383,8 +402,10 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	WARN_ON(cmdq->suspended);
 
 	task = kzalloc(sizeof(*task), GFP_ATOMIC);
-	if (!task)
+	if (!task) {
+		pr_info("%s alloc task mem fail!\n", __func__);
 		return -ENOMEM;
+	}
 
 	task->cmdq = cmdq;
 	INIT_LIST_HEAD(&task->list_entry);
@@ -392,9 +413,14 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->thread = thread;
 	task->pkt = pkt;
 
+	pr_info("%s pkt 0x%p pa_base 0x%X buf_size 0x%X\n",
+		__func__, pkt, pkt->pa_base, pkt->cmd_buf_size);
+
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_enable(cmdq->clock) < 0);
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
+
+		pr_info("%s task list empty\n", __func__);
 
 		writel(task->pa_base >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_CURR_ADDR);
@@ -410,6 +436,12 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 			cmdq->shift_pa;
 		end_pa = readl(thread->base + CMDQ_THR_END_ADDR) <<
 			cmdq->shift_pa;
+
+		pr_info("%s atomic_exec %d curr_pa 0x%X end_pa 0x%X\n",
+			__func__,
+			thread->atomic_exec,
+			curr_pa,
+			end_pa);
 
 		/*
 		 * Atomic execution should remove the following wfe, i.e. only
