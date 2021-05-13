@@ -705,6 +705,13 @@
 						};
 					};
 				};
+				power-domain@MT8192_POWER_DOMAIN_ADSP {
+					reg = <MT8192_POWER_DOMAIN_ADSP>;
+					clocks = <&topckgen CLK_TOP_ADSP_SEL>;
+					clock-names = "adsp";
+					mediatek,infracfg = <&infracfg>;
+					#power-domain-cells = <0>;
+				};
 			};
 		};
 
@@ -2115,5 +2122,44 @@
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8192_POWER_DOMAIN_MDP>;
 		};
+	};
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		adsp_mem_reserved: reserve-memory-adsp_share {
+			compatible = "shared-dma-pool";
+			reg = <0 0x50000000 0 0x1a00000>;
+			no-map;
+		};
+	};
+
+	adsp: adsp@10803000 {
+		compatible = "mediatek,mt8192-audio_dsp";
+		reg = <0 0x10800000 0 0xC000>, /* Configure Register */
+		      <0 0x10500000 0 0x40000>, /* TSIP-L2TCM */
+		      <0 0x10806000 0 0x1000>,
+		      <0 0x10807000 0 0x1000>,
+		      <0 0x10820000 0 0x20000>,
+			  <0 0x10840000 0 0x10000>;
+		reg-names = "cfg", "TSIP-L2TCM", "mbox0", "mbox1", "DTCM-C0", "ITCM--C0";
+		interrupts = <GIC_SPI 451 IRQ_TYPE_LEVEL_HIGH 0>, /* MBOX0 */
+			<GIC_SPI 452 IRQ_TYPE_LEVEL_HIGH 0>; /* MBOX1 */
+		interrupt-names = "mbox0", "mbox1";
+		power-domains = <&spm MT8192_POWER_DOMAIN_ADSP>;
+		clocks = <&scp_adsp CLK_SCP_ADSP_AUDIODSP>,
+			<&topckgen CLK_TOP_ADSP_SEL>,
+			<&clk26m>,
+			<&topckgen CLK_TOP_ADSPPLL>,
+			<&topckgen CLK_TOP_SCP_SEL>;
+		clock-names = "clk_scp_adsp_adiodsp",
+			"clk_top_adsp_sel",
+			"clk_clk26m",
+			"clk_top_adsppll",
+			"clk_top_scp_sel";
+		memory-region = <&adsp_mem_reserved>;
+		#mbox-cells = <1>;
+		mboxes = <&adsp 0>, <&adsp 1>;
 	};
 };

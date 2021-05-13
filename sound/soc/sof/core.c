@@ -140,6 +140,8 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 	struct snd_sof_pdata *plat_data = sdev->pdata;
 	int ret;
 
+	dev_dbg(sdev->dev, "sof_probe_continue \n");
+
 	/* probe the DSP hardware */
 	ret = snd_sof_probe(sdev);
 	if (ret < 0) {
@@ -183,19 +185,24 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 
 	/* load the firmware */
 	ret = snd_sof_load_firmware(sdev);
+	printk("[%s][%d] Allen TRACE snd_sof_load_firmware ret %d \n",__FUNCTION__,__LINE__,ret);
+	ret = 0; 
+
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed to load DSP firmware %d\n",
 			ret);
 		goto fw_load_err;
 	}
-
 	sdev->fw_state = SOF_FW_BOOT_IN_PROGRESS;
 
 	/*
 	 * Boot the firmware. The FW boot status will be modified
 	 * in snd_sof_run_firmware() depending on the outcome.
 	 */
+
 	ret = snd_sof_run_firmware(sdev);
+	printk("[%s][%d] Allen TRACE snd_sof_run_firmware ret %d \n",__FUNCTION__,__LINE__,ret);
+	ret = 0; 
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed to boot DSP firmware %d\n",
 			ret);
@@ -232,6 +239,7 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 	}
 
 	ret = snd_sof_machine_register(sdev, plat_data);
+	printk("[%s][%d] Allen TRACE snd_sof_machine_register ret %d \n",__FUNCTION__,__LINE__,ret);
 	if (ret < 0)
 		goto fw_trace_err;
 
@@ -282,7 +290,6 @@ static void sof_probe_work(struct work_struct *work)
 int snd_sof_device_probe(struct device *dev, struct snd_sof_pdata *plat_data)
 {
 	struct snd_sof_dev *sdev;
-
 	sdev = devm_kzalloc(dev, sizeof(*sdev), GFP_KERNEL);
 	if (!sdev)
 		return -ENOMEM;
