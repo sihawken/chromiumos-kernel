@@ -34,6 +34,41 @@
       "parentUuid": "13a2da73_fed3885c",
       "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fa182e_354e0407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-14T09:13:16Z",
+      "side": 1,
+      "message": "I think Lukasz meant that he already tested it and it worked, hence he gave his V+1.",
+      "parentUuid": "915bb025_595327a3",
+      "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8e5256_49977c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-05-14T09:13:16Z",
+      "side": 1,
+      "message": "LGTM, but I wonder if this is something we want to merge ASAP or we can still wait for some more progress upstream? Lukasz, any thoughts?",
+      "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
