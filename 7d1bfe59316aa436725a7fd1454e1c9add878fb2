@@ -69,6 +69,42 @@
       "message": "LGTM, but I wonder if this is something we want to merge ASAP or we can still wait for some more progress upstream? Lukasz, any thoughts?",
       "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f11a39_88099d1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-05-14T09:36:56Z",
+      "side": 1,
+      "message": "I think we can wait a little with a merge, but also it might be worth to ask in the upstream thread if there are any concerns.",
+      "parentUuid": "9b8e5256_49977c47",
+      "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08cfa67_08a167a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-05-14T09:36:56Z",
+      "side": 1,
+      "message": "Yeap, I did basic validation applying this patch on 5.4 and simply use of google meet to check if camera works.",
+      "parentUuid": "a7fa182e_354e0407",
+      "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
