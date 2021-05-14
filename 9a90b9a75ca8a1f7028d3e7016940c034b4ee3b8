@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0f27a5_0d272356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-05-14T14:20:38Z",
+      "side": 1,
+      "message": "Two comments:\n(1) Let\u0027s wait for the upstream to accept the patch, and then use BACKPORT: FROMGIT here.\n(2) It would be safer to verify that this patch does not break the other chips that use alt setting 1.",
+      "revId": "9a90b9a75ca8a1f7028d3e7016940c034b4ee3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
