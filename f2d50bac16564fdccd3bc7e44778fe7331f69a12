@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1215470a_c29e4640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-14T12:25:52Z",
+      "side": 1,
+      "message": "Hi, please review this bunch of CLs, thanks!\n\nReplacement is following the table here:\nhttps://docs.google.com/spreadsheets/d/1cHq39jkLd-N71aKKGx85eBS7n63XMHid9p2IGcwwQ20/edit?resourcekey\u003d0-mpyXIpXywDIo3NB96rTZSw#gid\u003d0\n\nHowever I end up merging group A and E since they are closely related.",
+      "revId": "f2d50bac16564fdccd3bc7e44778fe7331f69a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
