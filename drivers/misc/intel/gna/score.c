@@ -108,7 +108,7 @@ static int gna_mem_patch_memory(struct gna_private *gna_priv, struct gna_buffer 
 		return ret;
 
 	if (buffer->patch_count) {
-		vaddr = vm_map_ram(mo->pages, mo->num_pinned, 0);
+		vaddr = vm_map_ram(mo->pages, mo->num_pinned, 0, PAGE_KERNEL);
 		if (!vaddr)
 			return -ENOMEM;
 
@@ -186,7 +186,7 @@ static int gna_copy_gmm_config(struct gna_private *gna_priv,
 		return -EFAULT;
 	}
 
-	vaddr = vm_map_ram(mo->pages, mo->num_pinned, 0);
+	vaddr = vm_map_ram(mo->pages, mo->num_pinned, 0, PAGE_KERNEL);
 	if (!vaddr) {
 		dev_dbg(gna_dev(gna_priv), "mapping failed\n");
 		return -EFAULT;
