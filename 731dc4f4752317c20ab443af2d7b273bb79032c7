@@ -16,6 +16,24 @@
       "message": "Awaiting for the merge approval",
       "revId": "731dc4f4752317c20ab443af2d7b273bb79032c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d22c34_166bbb76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418383
+      },
+      "writtenOn": "2021-05-16T01:28:46Z",
+      "side": 1,
+      "message": "hi,Zhouhao, I see this CL already got Code-Review +2 , can we merge this CL now ?",
+      "parentUuid": "7eed7ba1_19072b7d",
+      "revId": "731dc4f4752317c20ab443af2d7b273bb79032c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
