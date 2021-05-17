@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06763dcb_0ea014a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-05-17T10:40:43Z",
+      "side": 1,
+      "message": "This is part of backport/forwardport for http://issuetracker.google.com/issues/187666859.",
+      "revId": "46a71794671e38a603b94f280d9d9db78249b9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
