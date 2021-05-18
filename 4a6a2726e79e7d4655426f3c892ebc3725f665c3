@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "816d2e21_511a2e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-18T09:27:52Z",
+      "side": 1,
+      "message": "I\u0027d prefer we use a different approach here and fail the read to tell upper layers.",
+      "revId": "4a6a2726e79e7d4655426f3c892ebc3725f665c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9d62ed14_e8112e17",
         "filename": "drivers/gpu/drm/msm/dp/dp_aux.c",
         "patchSetId": 4
