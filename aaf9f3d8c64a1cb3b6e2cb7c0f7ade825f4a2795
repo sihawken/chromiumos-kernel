@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d92ae0_dbdf884a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-05-18T02:56:45Z",
+      "side": 1,
+      "message": "Dropped issue tracker reference fro 4.19 to 5.4 uprev, and added 5.4 to 5.10 uprev reference.\nAlso replaced old chromium issue tracker reference with new issue tracker reference.\n\nThis was build tested only. However the diff is the same as what was on the 5.4 branch.",
+      "revId": "aaf9f3d8c64a1cb3b6e2cb7c0f7ade825f4a2795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
