@@ -73,7 +73,7 @@
 		regulator-max-microvolt = <5000000>;
 		enable-active-high;
 		regulator-always-on;
-		/* gpio = <&pio 131 GPIO_ACTIVE_HIGH>; */
+		gpio = <&pio 131 GPIO_ACTIVE_HIGH>;
 	};
 
 	usb_p3_vbus: regulator@5 {
