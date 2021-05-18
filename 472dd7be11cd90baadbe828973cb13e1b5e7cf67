@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8313e40_bff047bc",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T10:39:14Z",
+      "side": 1,
+      "message": "maybe WARN()?",
+      "revId": "472dd7be11cd90baadbe828973cb13e1b5e7cf67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
