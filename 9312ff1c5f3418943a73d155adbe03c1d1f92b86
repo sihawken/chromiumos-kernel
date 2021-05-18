@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13208287_76a94415",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:05:20Z",
+      "side": 1,
+      "message": "Maybe you could split this patch and improve the subject so it is clear that you are only adding helpers.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c39a289_a3c0e506",
         "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
         "patchSetId": 1
@@ -14,6 +37,47 @@
       "writtenOn": "2021-05-18T10:11:31Z",
       "side": 1,
       "message": "Where is this used?",
+      "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4589fd_70e06a3b",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:05:20Z",
+      "side": 1,
+      "message": "If you plan to use it in future patches, please rework the commit message to make it clear and make only that change.\n\nThanks :)",
+      "parentUuid": "0c39a289_a3c0e506",
+      "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f301aeef_2e0b8898",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:05:20Z",
+      "side": 1,
+      "message": "Have you considered using devm_ ? that way the memory is automatically free when the device stops living. \n\nThis will simplify the code. You might be able to get rid of most of these patches.",
+      "range": {
+        "startLine": 1098,
+        "startChar": 1,
+        "endLine": 1098,
+        "endChar": 15
+      },
       "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +101,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8ccf312_d84b6155",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:05:20Z",
+      "side": 1,
+      "message": "The function is so simple that might be a good candidate to inline it in the .h file.",
+      "parentUuid": "38a1cbc9_b3090046",
+      "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429f15e6_8a3b00d6",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:05:20Z",
+      "side": 1,
+      "message": "WARN()",
+      "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1db5da22_fdf9699e",
         "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
         "patchSetId": 1
@@ -48,6 +147,24 @@
       "writtenOn": "2021-05-18T10:11:31Z",
       "side": 1,
       "message": "It is usually prefered\n kzalloc(sizeof(*gpio_num_info), GPF_KERNEL)",
+      "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e29ff9_0f9f7da7",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T14:05:20Z",
+      "side": 1,
+      "message": "Also, why don\u0027t we embed gpio_num_info into cam-sensor_power_ctrl_t? That way there is no need to alloc/free the structure\n\nstruct cam_sensor_power_ctrl_t {\n...\n   struct msm_camera_gpio_num_info *gpio_num_info;\n...\n}\n\nThere is also the possibility to use the devm_ functions, that will ease the memory handling.",
+      "parentUuid": "1db5da22_fdf9699e",
       "revId": "9312ff1c5f3418943a73d155adbe03c1d1f92b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
