@@ -1153,9 +1153,8 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
 					      &flags);
 		if (status == 0xffffffff)
 			goto error;
-
-		xhci_dbg(xhci, "Get port status %d-%d read: 0x%x, return 0x%x",
-			 hcd->self.busnum, wIndex + 1, temp, status);
+		xhci_err(xhci, "%s:Get port status %d-%d read: 0x%x, return 0x%x",
+			 __func__, hcd->self.busnum, wIndex + 1, temp, status);
 
 		put_unaligned(cpu_to_le32(status), (__le32 *) buf);
 		/* if USB 3.1 extended port status return additional 4 bytes */

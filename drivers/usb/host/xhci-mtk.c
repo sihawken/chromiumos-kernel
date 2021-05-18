@@ -371,6 +371,68 @@ static void xhci_mtk_clks_disable(struct xhci_hcd_mtk *mtk)
 	clk_disable_unprepare(mtk->ref_clk);
 }
 
+
+static int xhci_mtk_clks_enable_1(struct xhci_hcd_mtk *mtk)
+{
+	int ret;
+
+	ret = clk_prepare_enable(mtk->ref_clk);
+	if (ret) {
+		dev_err(mtk->dev, "failed to enable ref_clk\n");
+		goto ref_clk_err;
+	}
+
+	ret = clk_prepare_enable(mtk->sys_clk);
+	if (ret) {
+		dev_err(mtk->dev, "failed to enable sys_clk\n");
+		goto sys_clk_err;
+	}
+
+	ret = clk_prepare_enable(mtk->xhci_clk);
+	if (ret) {
+		dev_err(mtk->dev, "failed to enable xhci_clk\n");
+		goto xhci_clk_err;
+	}
+	#if 0
+	ret = clk_prepare_enable(mtk->mcu_clk);
+	if (ret) {
+		dev_err(mtk->dev, "failed to enable mcu_clk\n");
+		goto mcu_clk_err;
+	}
+
+	ret = clk_prepare_enable(mtk->dma_clk);
+	if (ret) {
+		dev_err(mtk->dev, "failed to enable dma_clk\n");
+		goto dma_clk_err;
+	}
+	#endif
+	printk("%s DONE\n", __func__);
+
+	return 0;
+
+//dma_clk_err:
+	//clk_disable_unprepare(mtk->mcu_clk);
+//mcu_clk_err:
+	//clk_disable_unprepare(mtk->xhci_clk);
+xhci_clk_err:
+	clk_disable_unprepare(mtk->sys_clk);
+sys_clk_err:
+	clk_disable_unprepare(mtk->ref_clk);
+ref_clk_err:
+	return ret;
+}
+
+static void xhci_mtk_clks_disable_1(struct xhci_hcd_mtk *mtk)
+{
+	#if 0
+	clk_disable_unprepare(mtk->dma_clk);
+	clk_disable_unprepare(mtk->mcu_clk);
+	#endif
+	clk_disable_unprepare(mtk->xhci_clk);
+	clk_disable_unprepare(mtk->sys_clk);
+	clk_disable_unprepare(mtk->ref_clk);
+}
+
 /* only clocks can be turn off for ip-sleep wakeup mode */
 static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
 {
@@ -761,7 +823,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	del_timer_sync(&xhci->shared_hcd->rh_timer);
 
 	xhci_mtk_host_disable(mtk);
-	xhci_mtk_clks_disable(mtk);
+	xhci_mtk_clks_disable_1(mtk);
 	usb_wakeup_set(mtk, true);
 
 	return 0;
@@ -773,8 +835,9 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 
+	printk("%s start-1\n", __func__);
 	usb_wakeup_set(mtk, false);
-	xhci_mtk_clks_enable(mtk);
+	xhci_mtk_clks_enable_1(mtk);
 	xhci_mtk_host_enable(mtk);
 
 	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
