@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c87751_81e538a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-05-19T02:58:41Z",
+      "side": 1,
+      "message": "Also note that the reason and background for the change comes first. The actual change is not described in detail as it will be obvious to anyone looking at the commit body.",
+      "parentUuid": "1790a2e0_a44f8fe9",
+      "revId": "93b0fa49a73ded3b55c46d25987a51ed0df7a28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb04fac7_8015be38",
         "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
         "patchSetId": 1
