@@ -59,7 +59,7 @@
 
 	/* chosen */
 	chosen: chosen {
-		bootargs = "earlycon=uart8250,mmio32,0x11001100, has_battery_removed=0 androidboot.boot_devices=bootdevice,soc/11230000.mmc,11230000.mmc androidboot.fstab_suffix=emmc bootopt=64S3,32N2,64N2 buildvariant=userdebug root=/dev/mmcblk0p30 androidboot.verifiedbootstate=orange androidboot.selinux=permissive androidboot.atm=disabled androidboot.meta_log_disable=0 nokaslr mtk_printk_ctrl.disable_uart=0 ddebug_query=\"file *mediatek* +p ; file *gpu* =_\" androidboot.serialno=0123456789ABCDEF androidboot.bootreason=usb gpt=1 initcall_debug=1 usb2jtag_mode=0";
+		bootargs = "earlycon=uart8250,mmio32,0x11001100, has_battery_removed=0 androidboot.boot_devices=bootdevice,soc/11230000.mmc,11230000.mmc androidboot.fstab_suffix=emmc bootopt=64S3,32N2,64N2 buildvariant=userdebug root=/dev/mmcblk1p9 androidboot.verifiedbootstate=orange androidboot.selinux=permissive androidboot.atm=disabled androidboot.meta_log_disable=0 nokaslr mtk_printk_ctrl.disable_uart=0 ddebug_query=\"file *mediatek* +p ; file *gpu* =_\" androidboot.serialno=0123456789ABCDEF androidboot.bootreason=usb gpt=1 initcall_debug=1 usb2jtag_mode=0";
 		kaslr-seed = <0 0>;
 	};
 
