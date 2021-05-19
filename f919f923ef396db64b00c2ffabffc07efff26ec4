@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb0082b_869941af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-05-19T01:20:55Z",
+      "side": 1,
+      "message": "First time looking at this code, so excuse any dumb questions I might have.",
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31620f8c_bd5adfeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-05-19T01:20:55Z",
+      "side": 1,
+      "message": "sgtm, should I file a bug against Intel?",
+      "parentUuid": "fea42a22_4de50164",
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d601361_5bdf49b3",
@@ -37,6 +72,23 @@
         "endLine": 264,
         "endChar": 38
       },
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae83a0d0_2c1bac55",
+        "filename": "net/wireless/nl80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-05-19T01:20:55Z",
+      "side": 1,
+      "message": "It looks like this was also changed in the original patch. Does this need to be updated here as well?",
       "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
