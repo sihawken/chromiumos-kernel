@@ -813,6 +813,13 @@ config QCOM_WDT
 	  To compile this driver as a module, choose M here: the
 	  module will be called qcom_wdt.
 
+config QCOM_WDT_BITE_ON_PANIC
+	bool "Force watchdog bite on panic"
+	depends on QCOM_WDT
+	help
+	  This forces a watchdog bite on kernel panic. This provides additional
+	  debugging information enabling context collection.
+
 config MESON_GXBB_WATCHDOG
 	tristate "Amlogic Meson GXBB SoCs watchdog support"
 	depends on ARCH_MESON || COMPILE_TEST
