@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4759848_2f8e0bad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-19T00:37:11Z",
+      "side": 1,
+      "message": "PTAL. I had to reduce the scope of the lock a bit. I merged this CL with the reland, so the changes to review are in patchset 1.\n\nEventually we will have to do a thorough investigation of threading issues in the virtio driver in b/187470003, but for now let\u0027s focus on patching the worst offenders as this causes a lot of instability.",
+      "revId": "31a6eabca9e765ea391026c4f9f0b9f2820df182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
