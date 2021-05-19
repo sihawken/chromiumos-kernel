@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1790a2e0_a44f8fe9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-05-19T02:55:44Z",
+      "side": 1,
+      "message": "You typically shouldn\u0027t mention the kernel (which is an implementation) as the direct reason for the change unless absolutely necessary. The error or warning messages are merely a symptom, and unfortunately they sometimes don\u0027t even match what the bindings require.\n\nInstead you could first mention that the device tree binding requires a power-supply, and it is missing.\n\nSo I would probably reword it as something like.\n\n\u003d\u003d\u003d\n\nThe backlight is missing a power supply that is required by the device tree binding. This results in a notice from the Linux kernel:\n\n\u003cinsert message\u003e\n\nAdd a device node describing the regulator that provides power to the backlight, and tie it into the backlight node.",
+      "revId": "93b0fa49a73ded3b55c46d25987a51ed0df7a28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb04fac7_8015be38",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-05-19T02:55:44Z",
+      "side": 1,
+      "message": "There are no controls for the added regulator. So, are there regulators present in the design? Or are the power supply pins tied/connected directly to PP3300? If it is the latter, you should describe it as such and not add bogus regulators.\n\nUnfortunately I don\u0027t have access to design schematics yet, so I can\u0027t check.",
+      "revId": "93b0fa49a73ded3b55c46d25987a51ed0df7a28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed844ab_8d45a514",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-05-19T02:55:44Z",
+      "side": 1,
+      "message": "The \"fixedregulator@N\" node name is not a good one, for two reasons:\n1) The @N generates multiple warnings, one being that it describes an address, but the node is missing a \"reg\" property. If this is to be upstreamed, it will need to be fixed.\n2) Removing the @N you still need a way to make the node name unique and identifiable.\n\nJust follow the example below, pp3300-dpbrdg. Note that underscores are not valid in node names.\n\nAlso this is missing an upstream supply, as is most other fixed regulators in this file, don\u0027t list their upstream regulator. In this case it would be whatever regulator that provides the PP3300 rail.",
+      "revId": "93b0fa49a73ded3b55c46d25987a51ed0df7a28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
