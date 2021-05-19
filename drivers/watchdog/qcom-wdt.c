@@ -11,7 +11,9 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/panic_notifier.h>
 #include <linux/platform_device.h>
+#include <linux/pm.h>
 #include <linux/slab.h>
 #include <linux/watchdog.h>
 #include <linux/of_device.h>
@@ -163,7 +165,12 @@ void qcom_wdt_bite(void)
 	if (!wdata)
 		return;
 
-	pr_info("Causing a watchdog bite!");
+	pr_info("Causing an APPS watchdog bite!");
+	pr_emerg("Wdog - STS: 0x%x, CTL: 0x%x, BARK TIME: 0x%x, BITE TIME: 0x%x",
+		__raw_readl(wdt_addr(wdata, WDT_STS)),
+		__raw_readl(wdt_addr(wdata, WDT_EN)),
+		__raw_readl(wdt_addr(wdata, WDT_BARK_TIME)),
+		__raw_readl(wdt_addr(wdata, WDT_BITE_TIME)));
 
 	/*
 	 * Trigger watchdog bite:
@@ -181,13 +188,10 @@ void qcom_wdt_bite(void)
 	 * Actually make sure the above sequence hits hardware before sleeping.
 	 */
 	wmb();
+	mdelay(10000);
 
-	msleep(150);
-	pr_err("Wdog - STS: 0x%x, CTL: 0x%x, BARK TIME: 0x%x, BITE TIME: 0x%x",
-		__raw_readl(wdt_addr(wdata, WDT_STS)),
-		__raw_readl(wdt_addr(wdata, WDT_EN)),
-		__raw_readl(wdt_addr(wdata, WDT_BARK_TIME)),
-		__raw_readl(wdt_addr(wdata, WDT_BITE_TIME)));
+	while (1)
+		udelay(1);
 }
 
 static int qcom_wdt_restart(struct watchdog_device *wdd, unsigned long action,
@@ -315,6 +319,22 @@ static const struct qcom_wdt_match_data match_data_apcs_tmr = {
 static const struct qcom_wdt_match_data match_data_kpss = {
 	.offset = reg_offset_data_kpss,
 	.pretimeout = true,
+};
+
+static int qcom_wdt_panic_handler(struct notifier_block *self,
+				unsigned long v, void *p)
+{
+	if (IS_ENABLED(CONFIG_QCOM_WDT_BITE_ON_PANIC) && in_panic) {
+	        pr_emerg("Triggering watchdog bite\n");
+		qcom_wdt_bite();
+	}
+
+	return NOTIFY_DONE;
+}
+
+static struct notifier_block qcom_wdt_panic_notifier = {
+	.notifier_call = qcom_wdt_panic_handler,
+	.priority = INT_MAX,
 };
 
 static int qcom_wdt_probe(struct platform_device *pdev)
@@ -453,6 +473,13 @@ static int qcom_wdt_probe(struct platform_device *pdev)
 		return ret;
 
 	platform_set_drvdata(pdev, wdt);
+
+	ret = atomic_notifier_chain_register(&panic_notifier_list,
+					     &qcom_wdt_panic_notifier);
+	if (ret)
+		dev_err(dev, "%s: unable to register notifier: %d\n",
+		       __func__, ret);
+
 	return 0;
 }
 
