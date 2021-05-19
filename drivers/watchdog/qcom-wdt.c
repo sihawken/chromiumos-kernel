@@ -58,7 +58,6 @@ struct qcom_wdt {
 	unsigned long		rate;
 	void __iomem		*base;
 	const u32		*layout;
-	cpumask_t		alive_mask;
 };
 
 static void __iomem *wdt_addr(struct qcom_wdt *wdt, enum wdt_reg reg)
@@ -79,34 +78,6 @@ static irqreturn_t qcom_wdt_isr(int irq, void *arg)
 	watchdog_notify_pretimeout(wdd);
 
 	return IRQ_HANDLED;
-}
-
-static void keep_alive_response(void *info)
-{
-	int cpu = smp_processor_id();
-	struct qcom_wdt *wdt = (struct qcom_wdt *)info;
-
-	cpumask_set_cpu(cpu, &wdt->alive_mask);
-	/* Make sure alive mask is cleared and set in order */
-	smp_mb();
-}
-
-/*
- * If this function does not return, it implies one of the
- * other cpu's is not responsive.
- */
-static void ping_other_cpus(struct qcom_wdt *wdt)
-{
-	int cpu;
-
-	cpumask_clear(&wdt->alive_mask);
-	/* Make sure alive mask is cleared and set in order */
-	smp_mb();
-	for_each_online_cpu(cpu) {
-		/*if (!cpu_isolated(cpu))*/
-			smp_call_function_single(cpu, keep_alive_response,
-						 wdt, 1);
-	}
 }
 
 static int qcom_wdt_start(struct watchdog_device *wdd)
@@ -133,9 +104,6 @@ static int qcom_wdt_stop(struct watchdog_device *wdd)
 static int qcom_wdt_ping(struct watchdog_device *wdd)
 {
 	struct qcom_wdt *wdt = to_qcom_wdt(wdd);
-
-	/* ping other CPUs here */
-	ping_other_cpus(wdt);
 
 	writel(1, wdt_addr(wdt, WDT_RST));
 	return 0;
@@ -325,8 +293,6 @@ static int qcom_wdt_probe(struct platform_device *pdev)
 	}
 
 	wdt->dev = &pdev->dev;
-
-	cpumask_clear(&wdt->alive_mask);
 
 	/* check if there is pretimeout support */
 	irq = platform_get_irq_optional(pdev, 0);
