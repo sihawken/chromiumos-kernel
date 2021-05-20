@@ -124,6 +124,24 @@
       "parentUuid": "7046e4d8_28827c2e",
       "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88b9fc9_4273c2ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-20T06:04:14Z",
+      "side": 1,
+      "message": "You\u0027re right, thanks! I\u0027ve been staring at this code for so long I\u0027m starting to mix things up. The only functions being executed while holding the lock are:\n- virtio_video_try_encoder_cmd\n- v4l2_m2m_get_vq\n- vb2_clear_last_buffer_dequeued\n- v4l2_dbg\n\nAll of these seem like they should be safe. I\u0027ll submit v3. Thanks for the discussion!",
+      "parentUuid": "e392dea9_6e3de4f2",
+      "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
