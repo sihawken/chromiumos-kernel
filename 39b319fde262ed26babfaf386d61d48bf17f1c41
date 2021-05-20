@@ -106,6 +106,24 @@
       "parentUuid": "f2f604ca_f65b848b",
       "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e392dea9_6e3de4f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-20T05:50:49Z",
+      "side": 1,
+      "message": "AFAICT v3 does not lock while holding v4l2_m2m_buf_done() or virtio_video_queue_eos_event(). Actually it doesn\u0027t hold the lock for much longer or for any operation that may call back into our code. It\u0027s perfectly safe, and actually safer than v4.",
+      "parentUuid": "7046e4d8_28827c2e",
+      "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
