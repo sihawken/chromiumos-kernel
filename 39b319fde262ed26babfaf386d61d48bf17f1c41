@@ -52,6 +52,24 @@
       "parentUuid": "3c090866_f8f65c81",
       "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e747a4_ea91d7c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-20T03:16:42Z",
+      "side": 1,
+      "message": "It should work fine for the draining case, as calls to virtio_video_try_encoder_cmd are properly synchronized by the V4L2Encoder.\n\nWhat happened earlier was:\n- virtio_video_encoder_cmd starts a drain operation by calling virtio_video_cmd_stream_drain.\n- virtio_video_buf_done is called to finalize the drain, the state is changed to STREAM_STATE_RUNNING.\n- virtio_video_encoder_cmd continues and changes the state to STREAM_STATE_DRAIN\n- The V4L2Encoder tries to restart the device, virtio_video_try_encoder_cmd fails because the state is STREAM_STATE_DRAIN.\n\nWhat happens now is:\n- virtio_video_encoder_cmd claims the stream lock and starts a drain operation by calling virtio_video_cmd_stream_drain\n- virtio_video_buf_done is called to finalize the drain, it waits for the stream mutex to unlock before changing the stream state.\n- virtio_video_encoder_cmd continues, changes the state to STREAM_STATE_DRAIN and unlocks the mutex.\n- virtio_video_buf_done continuous and changes the state to STREAM_STATE_RUNNING\n- The V4L2Encoder tries to restart the device, virtio_video_try_encoder_cmd works because the state is STREAM_STATE_RUNNING.",
+      "parentUuid": "9841eaa5_ce7ee210",
+      "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
