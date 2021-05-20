@@ -88,6 +88,24 @@
       "parentUuid": "a6e747a4_ea91d7c9",
       "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7046e4d8_28827c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-20T05:17:32Z",
+      "side": 1,
+      "message": "The aim of this CL is not to fix general threading issues in the virtio device, but just fix this one particular case while draining. I\u0027m sure there are plenty more threading issues that need to be tackled, which are out of the scope of this CL.\n\nI\u0027m mostly worried about holding the lock while calling v4l2_m2m_buf_done()\nand virtio_video_queue_eos_event(), and would like to avoid any changes of a deadlock. As any subtle change can cause hard to track down issues such as the one in b/188009828 I would like to play it as safe as possible at the moment, until we are in a better state.\n\nThe tests are rather unstable at the moment, so it\u0027s impossible to say for sure if a particular change is safe or not. Running the tests takes a long time, so I can only do a limited number of runs, and hope the results are representative.",
+      "parentUuid": "f2f604ca_f65b848b",
+      "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
