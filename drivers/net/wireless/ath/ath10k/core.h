@@ -93,6 +93,7 @@
 #define ATH10K_SMBIOS_BDF_EXT_MAGIC "BDF_"
 
 #define ATH10K_MAX_RETRY_COUNT 30
+#define ATH10K_TID_MAX_RETRY_COUNT 127
 
 /* Default Airtime weight multipler (Tuned for multiclient performance) */
 #define ATH10K_AIRTIME_WEIGHT_MULTIPLIER  4

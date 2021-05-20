@@ -6823,10 +6823,16 @@ ath10k_mac_parse_tid_config(struct ath10k *ar,
 
 	if (changed & IEEE80211_TID_CONF_RETRY) {
 		if (tid_conf->retry_long == -1) {
-			if (vif->retry_long[arg->tid])
+			if (vif->retry_long[arg->tid]) {
 				arg->retry_count = vif->retry_long[arg->tid];
-			else
-				arg->retry_count = ATH10K_MAX_RETRY_COUNT;
+			} else {
+				if (test_bit(
+				    WMI_SERVICE_PEER_TID_CONFIG_RETRY_COUNT,
+				    ar->wmi.svc_map))
+					arg->retry_count = ATH10K_TID_MAX_RETRY_COUNT;
+				else
+					arg->retry_count = ATH10K_MAX_RETRY_COUNT;
+			}
 		} else {
 			arg->retry_count = tid_conf->retry_long;
 		}
@@ -9499,7 +9505,13 @@ int ath10k_mac_register(struct ath10k *ar)
 				      NL80211_EXT_FEATURE_PER_TID_TX_BITRATE_MASK);
 		wiphy_ext_feature_set(ar->hw->wiphy,
 				      NL80211_EXT_FEATURE_PER_STA_TX_BITRATE_MASK);
-		ar->hw->wiphy->max_data_retry_count = ATH10K_MAX_RETRY_COUNT;
+		if (test_bit(WMI_SERVICE_PEER_TID_CONFIG_RETRY_COUNT,
+			     ar->wmi.svc_map))
+			ar->hw->wiphy->max_data_retry_count =
+						ATH10K_TID_MAX_RETRY_COUNT;
+		else
+			ar->hw->wiphy->max_data_retry_count =
+						ATH10K_MAX_RETRY_COUNT;
 		ar->hw->wiphy->flags |= WIPHY_FLAG_HAS_MAX_DATA_RETRY_COUNT;
 	} else {
 		ar->ops->set_tid_config = NULL;
