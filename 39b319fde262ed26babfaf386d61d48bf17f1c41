@@ -16,6 +16,24 @@
       "message": "This actually looks better than the original CL, so let\u0027s see how it performs.",
       "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c090866_f8f65c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288602
+      },
+      "writtenOn": "2021-05-20T02:16:00Z",
+      "side": 1,
+      "message": "Thanks for reviewing! Just to absolutely be on the safe side until we can do a proper investigation of all threading, I reduced the scope of the lock even more to the absolute required minimum to fix b/186588566.\n\nLet me know if you prefer this version, or the earlier version, Thanks!",
+      "parentUuid": "76cfade1_5246ec43",
+      "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
