@@ -34,6 +34,24 @@
       "parentUuid": "76cfade1_5246ec43",
       "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9841eaa5_ce7ee210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-20T03:02:42Z",
+      "side": 1,
+      "message": "The earlier version is the correct one. virtio_video_try_encoder_cmd() checks stream-\u003estate and returns an error if it is already draining. Unless you lock before calling it, you are vulnerable to a race condition between the time when virtio_video_try_encoder_cmd() is called and the time when you update the state in virtio_video_encoder_cmd().",
+      "parentUuid": "3c090866_f8f65c81",
+      "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
