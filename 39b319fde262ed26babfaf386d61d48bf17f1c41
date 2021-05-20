@@ -70,6 +70,24 @@
       "parentUuid": "9841eaa5_ce7ee210",
       "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f604ca_f65b848b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-05-20T03:24:33Z",
+      "side": 1,
+      "message": "This may work properly with the V4L2Encoder but a kernel interface should assume that user-space is malevolent and will misuse it if possible. Right now there is potential for misuse.\n\nThese is also the fact the START command is not protected at all with the current code.\n\nIncluding the call to virtio_video_try_encoder_cmd() in the locked area should not create any additional issue AFAICT and is safer. Have you seen any issue with v3 during testing? If not let\u0027s merge that one.",
+      "parentUuid": "a6e747a4_ea91d7c9",
+      "revId": "39b319fde262ed26babfaf386d61d48bf17f1c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
