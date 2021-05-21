@@ -105,6 +105,23 @@
       "parentUuid": "a7fa182e_354e0407",
       "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a94746_d4bfd45d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-05-21T03:41:16Z",
+      "side": 1,
+      "message": "There doesn\u0027t seem to be a lot of upstream discussions going on (https://lore.kernel.org/linux-media/20210421100413.8121-1-shawnx.tu@intel.com/T/#m99e4d1a4e15aa446ef03dc49ba38b5d8de880b9f). Shall we merge this?",
+      "revId": "7d1bfe59316aa436725a7fd1454e1c9add878fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
