@@ -34,6 +34,24 @@
       "parentUuid": "e8313e40_bff047bc",
       "revId": "472dd7be11cd90baadbe828973cb13e1b5e7cf67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19651e9b_52630184",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-21T11:56:17Z",
+      "side": 1,
+      "message": "should be \n\nif (WARN(!soc_info, \"SoC info is NULL!\\n\"))\n   return;\n\nor even\n\nif (WARN(!soc_info))\n   return;",
+      "parentUuid": "0094800b_3e1cbd60",
+      "revId": "472dd7be11cd90baadbe828973cb13e1b5e7cf67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
