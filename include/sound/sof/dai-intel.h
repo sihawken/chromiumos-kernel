@@ -67,7 +67,9 @@ struct sof_ipc_dai_ssp_params {
 	/* data */
 	uint32_t sample_valid_bits;
 	uint16_t tdm_slot_width;
-	uint16_t reserved2;	/* alignment */
+	uint16_t clk_early_start;	/* MCLK/BCLK will start at the
+					 * hw_params stage if the flag is set
+					 */
 
 	/* MCLK */
 	uint32_t mclk_direction;
