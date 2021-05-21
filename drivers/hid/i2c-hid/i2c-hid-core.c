@@ -158,6 +158,9 @@ struct i2c_hid {
 
 	bool			irq_wake_enabled;
 	struct mutex		reset_lock;
+	struct mutex		raw_lock;
+	struct mutex		cmd_lock;
+	struct mutex		args_lock;
 
 	struct i2chid_ops	*ops;
 };
@@ -227,6 +230,7 @@ static int __i2c_hid_command(struct i2c_client *client,
 	bool wait = command->wait;
 	unsigned int registerIndex = command->registerIndex;
 
+	mutex_lock(&ihid->cmd_lock);
 	/* special case for hid_descr_cmd */
 	if (command == &hid_descr_cmd) {
 		cmd->c.reg = ihid->wHIDDescRegister;
@@ -267,8 +271,10 @@ static int __i2c_hid_command(struct i2c_client *client,
 	if (data_len > 0)
 		clear_bit(I2C_HID_READ_PENDING, &ihid->flags);
 
-	if (ret != msg_num)
+	if (ret != msg_num) {
+		mutex_unlock(&ihid->cmd_lock);
 		return ret < 0 ? ret : -EIO;
+	}
 
 	ret = 0;
 
@@ -283,6 +289,7 @@ static int __i2c_hid_command(struct i2c_client *client,
 		i2c_hid_dbg(ihid, "%s: finished.\n", __func__);
 	}
 
+	mutex_unlock(&ihid->cmd_lock);
 	return ret;
 }
 
@@ -362,6 +369,7 @@ static int i2c_hid_set_or_send_report(struct i2c_client *client, u8 reportType,
 	if (!use_data && maxOutputLength == 0)
 		return -ENOSYS;
 
+	mutex_lock(&ihid->args_lock);
 	if (reportID >= 0x0F) {
 		args[index++] = reportID;
 		reportID = 0x0F;
@@ -393,9 +401,11 @@ static int i2c_hid_set_or_send_report(struct i2c_client *client, u8 reportType,
 		reportType, args, args_len, NULL, 0);
 	if (ret) {
 		dev_err(&client->dev, "failed to set a report to device.\n");
+		mutex_unlock(&ihid->args_lock);
 		return ret;
 	}
 
+	mutex_unlock(&ihid->args_lock);
 	return data_len;
 }
 
@@ -597,6 +607,9 @@ static int i2c_hid_alloc_buffers(struct i2c_hid *ihid, size_t report_size)
 	ihid->rawbuf = kzalloc(report_size, GFP_KERNEL);
 	ihid->argsbuf = kzalloc(args_len, GFP_KERNEL);
 	ihid->cmdbuf = kzalloc(sizeof(union command) + args_len, GFP_KERNEL);
+	mutex_init(&ihid->raw_lock);
+	mutex_init(&ihid->cmd_lock);
+	mutex_init(&ihid->args_lock);
 
 	if (!ihid->inbuf || !ihid->rawbuf || !ihid->argsbuf || !ihid->cmdbuf) {
 		i2c_hid_free_buffers(ihid);
@@ -623,17 +636,22 @@ static int i2c_hid_get_raw_report(struct hid_device *hid,
 	/* +2 bytes to include the size of the reply in the query buffer */
 	ask_count = min(count + 2, (size_t)ihid->bufsize);
 
+	mutex_lock(&ihid->raw_lock);
 	ret = i2c_hid_get_report(client,
 			report_type == HID_FEATURE_REPORT ? 0x03 : 0x01,
 			report_number, ihid->rawbuf, ask_count);
 
-	if (ret < 0)
+	if (ret < 0) {
+		mutex_unlock(&ihid->raw_lock);
 		return ret;
+	}
 
 	ret_count = ihid->rawbuf[0] | (ihid->rawbuf[1] << 8);
 
-	if (ret_count <= 2)
+	if (ret_count <= 2) {
+		mutex_unlock(&ihid->raw_lock);
 		return 0;
+	}
 
 	ret_count = min(ret_count, ask_count);
 
@@ -641,6 +659,7 @@ static int i2c_hid_get_raw_report(struct hid_device *hid,
 	count = min(count, ret_count - 2);
 	memcpy(buf, ihid->rawbuf + 2, count);
 
+	mutex_unlock(&ihid->raw_lock);
 	return count;
 }
 
@@ -925,6 +944,7 @@ static ssize_t hid_desc_show(struct device *dev, struct device_attribute *attr,
 		__u8 hdesc_buffer[sizeof(struct i2c_hid_desc)];
 	} hdesc_u;
 	struct i2c_client *client = to_i2c_client(dev);
+	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	unsigned int dsize;
 	int ret;
 
@@ -934,8 +954,13 @@ static ssize_t hid_desc_show(struct device *dev, struct device_attribute *attr,
 	if (i2c_hid_get_dmi_i2c_hid_desc_override(client->name))
 		return sprintf(buf, "HID DESC QUIRK\n");
 
+	/* Lock if there is reset pending so as not to miss reset complete
+	 * interrupt. Not sure if necessary, perhaps only SET_REPORT needs it.
+	 */
+	mutex_lock(&ihid->reset_lock);
 	ret = i2c_hid_command(client, &hid_descr_cmd, &hdesc_u.hdesc_buffer[0],
 			      max_dsize);
+	mutex_unlock(&ihid->reset_lock);
 	if (ret)
 		return ret;
 
