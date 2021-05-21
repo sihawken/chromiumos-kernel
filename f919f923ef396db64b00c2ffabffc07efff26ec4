@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5d84b06_9fe872ae",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-05-21T22:11:15Z",
+      "side": 1,
+      "message": "Filed b/188718186. Let\u0027s change this to v5.4, and then keep it v5.7 starting on line 2184 below.",
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d601361_5bdf49b3",
         "filename": "include/net/cfg80211.h",
         "patchSetId": 2
