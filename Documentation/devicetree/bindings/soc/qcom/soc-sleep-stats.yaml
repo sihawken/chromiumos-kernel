@@ -30,17 +30,19 @@ required:
   - compatible
   - reg
 
+additionalProperties: false
+
 examples:
   # Example of rpmh sleep stats
   - |
     rpmh-sleep-stats@c3f0000 {
       compatible = "qcom,rpmh-sleep-stats";
-      reg = <0 0xc3f0000 0 0x400>;
+      reg = <0x0c3f0000 0x400>;
     };
   # Example of rpm sleep stats
   - |
     rpm-sleep-stats@4690000 {
       compatible = "qcom,rpm-sleep-stats";
-      reg = <0 0x04690000 0 0x400>;
+      reg = <0x04690000 0x400>;
     };
 ...
