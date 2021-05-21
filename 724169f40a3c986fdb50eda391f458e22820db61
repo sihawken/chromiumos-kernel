@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a722c4da_ff331717",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-21T22:51:53Z",
+      "side": 1,
+      "message": "IMO we should pick more patches rather than doing a BACKPORT. This is a driver that\u0027s:\n* mostly isolated, so we can pretty much pick patches to it from upstream without backporting a tons of patches outside the driver.\n* under active development and test so we\u0027re likely to notice if anything breaks.\n* new and so likely that we\u0027re going to need more fixes in the future.\n\nFor such drivers my general policy is to pick nearly all patches that land upstream so that we can stay really close to them. It means we find out about bugs that showed upstream sooner, but that\u0027s not necessarily a bad thing.\n\n...so I\u0027d rather pick some of the pile of other patches that have landed upstream even we don\u0027t strictly need them in 5.4 which then means we don\u0027t need to resolve conflicts manually.\n\nNOTE: the worst part about doing things the BACKPORT method is that it inevitably leads to more BACKPORTs in the future. Sooner or later we\u0027ll realize that we actually _did_ need one of the patches below this one. If we land a BACKPORT now then when we later need the other patch then _it_ will also need to be a BACKPORT.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cef72c3_fb719c04",
@@ -31,6 +54,23 @@
       "writtenOn": "2021-05-21T21:28:40Z",
       "side": 1,
       "message": "Taking a look...",
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d993849_e05a080c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-21T22:51:53Z",
+      "side": 1,
+      "message": "I\u0027d rather try harder to avoid the BACKPORT by picking extra patches here. There are _a lot_ of IPA patches that are upstream an not in our tree. While they\u0027re all tiny little things and not strictly necessary, I\u0027d rather stay close to upstream. If there are bugs upstream then we need to find them anyway.",
       "revId": "724169f40a3c986fdb50eda391f458e22820db61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
