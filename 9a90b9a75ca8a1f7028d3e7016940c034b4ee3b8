@@ -16,6 +16,24 @@
       "message": "Two comments:\n(1) Let\u0027s wait for the upstream to accept the patch, and then use BACKPORT: FROMGIT here.\n(2) It would be safer to verify that this patch does not break the other chips that use alt setting 1.",
       "revId": "9a90b9a75ca8a1f7028d3e7016940c034b4ee3b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5d6344_4df3fd1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-23T17:29:34Z",
+      "side": 1,
+      "message": "(1) Accepted. Now updated to use FROMGIT. \n(2) Currently we don\u0027t have any device using alt settings 1 aside from RTK though...",
+      "parentUuid": "5e0f27a5_0d272356",
+      "revId": "9a90b9a75ca8a1f7028d3e7016940c034b4ee3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd913c21_a2c9961f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-23T17:29:34Z",
+      "side": 1,
+      "message": "Will verify this Monday.",
+      "revId": "8f0b33a0ff6c49064fc121c97d3d9829b2c7e334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2302b9bc_1970ee17",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4609,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-23T17:29:34Z",
+      "side": 1,
+      "message": "Hey Hilda,\nDoes every RTL board that support USB altsettings 1 also supports USB altsettings 3?\n\nIf that\u0027s the case we can remove the altsettings 1 on the else part.",
+      "range": {
+        "startLine": 4609,
+        "startChar": 2,
+        "endLine": 4609,
+        "endChar": 37
+      },
+      "revId": "8f0b33a0ff6c49064fc121c97d3d9829b2c7e334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
