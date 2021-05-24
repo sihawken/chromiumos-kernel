@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54e069e_c55bf014",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-05-24T15:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d84b06_9fe872ae",
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d601361_5bdf49b3",
@@ -83,6 +101,30 @@
       "writtenOn": "2021-05-07T22:48:52Z",
       "side": 1,
       "message": "hmm, we don\u0027t normally want random CHROMIUM definitions in common files. I think Google will need to coordinate a better solution",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 38
+      },
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a820a1_4dbd011a",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-05-24T15:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d601361_5bdf49b3",
       "range": {
         "startLine": 264,
         "startChar": 0,
