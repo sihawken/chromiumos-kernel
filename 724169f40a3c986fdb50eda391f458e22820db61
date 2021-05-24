@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ba65ed_1c122ad7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-24T20:28:04Z",
+      "side": 1,
+      "message": "I certainly have done large picks like this, but yeah it might be a few batches. We could also get other people\u0027s opinions on this. I have a strong bias towards keeping closer to upstream to keep picks cleaner, but certainly it\u0027s a judgement call...\n\nAdding Evan in case he wants to chime in.",
+      "parentUuid": "8375c607_5510b893",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cef72c3_fb719c04",
