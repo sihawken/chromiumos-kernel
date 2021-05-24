@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa97a40e_172c7d35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-24T19:40:32Z",
+      "side": 1,
+      "message": "Makes sense that we don\u0027t really need the v4.5 stuff. However, I have a suspicion that it with the rate of changes happening in the code and the fact that everything is mixed together that _not_ picking the v4.5 stuff will end up being more work than picking it in the long term...",
+      "parentUuid": "921c56c3_41a42f2a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cef72c3_fb719c04",
