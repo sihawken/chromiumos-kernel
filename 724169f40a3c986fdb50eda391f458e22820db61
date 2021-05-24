@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9917d28e_378495f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-05-24T21:44:33Z",
+      "side": 1,
+      "message": "My own (admittedly rough) estimate showed something like 108 missing patches, which is still a lot:\n$ git log --oneline m/main..linux/master drivers/net/ipa/  | wc -l\n313\n$ git log --oneline linux/master..m/main drivers/net/ipa/  | wc -l\n205\n\nI have a similar instinct to Doug that keeping the IPA driver close to upstream is a better call long term. We got some pushback at one point from Ryan though about balancing this against other priorities.\n\nThe approach taken so far of taking only needed patches (and skipping the IPA v4.5 stuff) makes sense if you\u0027re only taking surgical bugfixes that cherry-pick cleanly, and don\u0027t anticipate taking a lot of them. However at a certain point the entanglement starts preventing you from picking cleanly. There\u0027s a tipping point where you end up spending more time trying to figure out exactly the right graph of patches to pick than it would have taken you to just stay fully up to date. I think that\u0027s where the judgment call aspect of it comes in: predicting how many more patches you\u0027ll take, how tangled will they be with the patches you\u0027re skipping, and when we\u0027ll abandon 5.4.\n\nI agree clean picks are important for long term maintenance. If it were me I would probably just keep pulling in the dependent patches to at least see how insane it gets.",
+      "parentUuid": "e3ba65ed_1c122ad7",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cef72c3_fb719c04",
