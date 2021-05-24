@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "921c56c3_41a42f2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-05-24T18:18:41Z",
+      "side": 1,
+      "message": "Yeah, it make sense to avoid BACKPORT and be nearly upstream. I tried to cherry-pick required missing patches and that created a chain effect of the missing patches (20+ patches and still counting). Nearly all of the missing patches are related to IPA v4.5 and above which are not supported/required on current sc7180 IPA version. From the discussion with Evan and Ryan sometime back, the consensus was to take only required bug fixes and avoid new IPA 4.5+ patches since the trogdor IPA driver was bug free and adding unrelated IPA v4.5+ patches may introduce new bugs. I believe there would be very few bug fixes related to current IPA version. \n\nI\u0027m still in the process to find out all missing patches necessary to get a clean cherry-pick.",
+      "parentUuid": "a722c4da_ff331717",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cef72c3_fb719c04",
