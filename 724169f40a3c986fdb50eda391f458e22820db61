@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "98026a35_49628bcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-05-24T22:21:36Z",
+      "side": 1,
+      "message": "Sounds good. Agreed that picking only bug fixes would get harder as both branches are diverging more and more. I started picking up only dependent patch series and count is already 30, but still getting conflicts. In that case it is best to pull in all upstream patches.",
+      "parentUuid": "4be5142c_8364133a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cef72c3_fb719c04",
