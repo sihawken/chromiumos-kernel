@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31deaeed_b8ae854c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-05-24T20:10:55Z",
+      "side": 1,
+      "message": "Reverting \"x86/build: Propagate $(CLANG_FLAGS) to $(REALMODE_FLAGS)\" did address the build issue.",
+      "revId": "b441a6e95f69f0222a98918112807f46467bcd3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
