@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8375c607_5510b893",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-05-24T20:03:31Z",
+      "side": 1,
+      "message": "There are ~250 patches to make IPA up to date with the upstream. Would it be still late or unsafe to cherry-pick those patches at this stage of the project? I believe those would be eventually added thru kernel v5.10. \n\nIf we plan to move ahead, 250 seems like big number to merge it at once and may be we can spread it out in 3-4 chunks with a week of intervals?",
+      "parentUuid": "fa97a40e_172c7d35",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 71
+      },
+      "revId": "724169f40a3c986fdb50eda391f458e22820db61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0cef72c3_fb719c04",
