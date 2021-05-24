@@ -39,6 +39,30 @@
       },
       "revId": "8f0b33a0ff6c49064fc121c97d3d9829b2c7e334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb72ecbe_c4908172",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4609,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-05-24T08:22:17Z",
+      "side": 1,
+      "message": "Hi Archie,\nYes, RTL board that support USB alt settings 1 also supports USB alt settings 3.",
+      "parentUuid": "2302b9bc_1970ee17",
+      "range": {
+        "startLine": 4609,
+        "startChar": 2,
+        "endLine": 4609,
+        "endChar": 37
+      },
+      "revId": "8f0b33a0ff6c49064fc121c97d3d9829b2c7e334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
