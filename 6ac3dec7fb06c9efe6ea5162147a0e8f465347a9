@@ -51,6 +51,24 @@
       "parentUuid": "9115af86_08062b00",
       "revId": "6ac3dec7fb06c9efe6ea5162147a0e8f465347a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e372d9ef_6ea7256b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-24T19:02:49Z",
+      "side": 1,
+      "message": "No, that\u0027s confusing -- that\u0027s an iwl7000 merge, and it only touches stuff in drivers/net/wireless/iwl7000. In fact, I don\u0027t even know why it lists \"nl80211: fix memory leak ...\", because it doesn\u0027t include that change at all... I think Intel has too many bots in their process...\n\nThe bug is getting introduced right now (in this CL) and we still need to backport that for the main (non-iwl7000) tree.\n\nI\u0027ll call this CR-1 until we get the bug fixed.",
+      "parentUuid": "a71f7672_a5687c4a",
+      "revId": "6ac3dec7fb06c9efe6ea5162147a0e8f465347a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
