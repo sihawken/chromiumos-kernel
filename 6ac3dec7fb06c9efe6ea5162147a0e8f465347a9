@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29272d6_00f0265f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-05-24T13:42:11Z",
+      "side": 1,
+      "message": "Thanks, this lgtm! I\u0027ll +1 for now and leave it to Brian to take one more look.\n\nAlso, please resolve the comments when you\u0027ve addressed them.",
+      "revId": "6ac3dec7fb06c9efe6ea5162147a0e8f465347a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

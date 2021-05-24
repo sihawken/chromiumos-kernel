@@ -126,6 +126,24 @@
       "parentUuid": "ae83a0d0_2c1bac55",
       "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f507486_5e867654",
+        "filename": "net/wireless/nl80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-05-24T13:42:11Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right, my mistake. It\u0027s fine as is then.",
+      "parentUuid": "0df28e8b_3d12f3f7",
+      "revId": "f919f923ef396db64b00c2ffabffc07efff26ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
