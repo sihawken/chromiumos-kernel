@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2985d84f_e794031f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-05-24T09:46:42Z",
+      "side": 1,
+      "message": "Please add b:187912480",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "b8b8e837215f942611fcfd433a023f3ebb4effb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edcb77de_00c865c2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
