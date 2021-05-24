@@ -87,6 +87,24 @@
       "parentUuid": "e372d9ef_6ea7256b",
       "revId": "6ac3dec7fb06c9efe6ea5162147a0e8f465347a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938bf777_ceea6160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-24T19:26:15Z",
+      "side": 1,
+      "message": "No worries. Let\u0027s figure the (good!) iwl7000 questions separately. The only action left for this series (I think) is to backport the above bugfix.",
+      "parentUuid": "dcb206c8_57b3bea0",
+      "revId": "6ac3dec7fb06c9efe6ea5162147a0e8f465347a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
