@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3ed1e4_45c0ca99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-05-24T15:21:05Z",
+      "side": 1,
+      "message": "Looks like people didn\u0027t run olddefconfig for a while. Oh well. Strictly speaking that should be done in a separate commit, but it doesn\u0027t really make a difference.\n",
+      "revId": "fb9adbe6ad05820a4bc83303312b97f204240df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
