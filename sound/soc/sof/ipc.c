@@ -13,6 +13,9 @@
 
 #include <linux/mutex.h>
 #include <linux/types.h>
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+#include <sound/sof/ipc-mtk.h>
+#endif
 
 #include "sof-priv.h"
 #include "sof-audio.h"
@@ -20,6 +23,9 @@
 
 static void ipc_trace_message(struct snd_sof_dev *sdev, u32 msg_id);
 static void ipc_stream_message(struct snd_sof_dev *sdev, u32 msg_cmd);
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+static void ipc_test_message(struct snd_sof_dev *sdev, u32 msg_cmd);
+#endif
 
 /*
  * IPC message Tx/Rx message handling.
@@ -402,6 +408,11 @@ void snd_sof_ipc_msgs_rx(struct snd_sof_dev *sdev)
 	case SOF_IPC_GLB_TRACE_MSG:
 		ipc_trace_message(sdev, type);
 		break;
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	case SOF_IPC_GLB_TEST_MSG:
+		ipc_test_message(sdev, type);
+		break;
+#endif
 	default:
 		dev_err(sdev->dev, "error: unknown DSP message 0x%x\n", cmd);
 		break;
@@ -411,6 +422,23 @@ void snd_sof_ipc_msgs_rx(struct snd_sof_dev *sdev)
 }
 EXPORT_SYMBOL(snd_sof_ipc_msgs_rx);
 
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+static void ipc_test_message(struct snd_sof_dev *sdev, u32 msg_id)
+{
+	struct sof_ipc_test test;
+	switch (msg_id) {
+	case SOF_IPC_TEST_IPC_FLOOD:
+		/* read back full message */
+		snd_sof_ipc_msg_data(sdev, NULL, &test, sizeof(test));
+		dev_info(sdev->dev, "SOF_IPC_TEST_IPC_FLOOD count:%x\n", test.count);
+		break;
+	default:
+		dev_err(sdev->dev, "error: unhandled trace message %x\n",
+			msg_id);
+		break;
+	}
+}
+#endif
 /*
  * IPC trace mechanism.
  */

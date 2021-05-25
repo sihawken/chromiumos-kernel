@@ -67,6 +67,9 @@ struct sof_dev_desc {
 	struct snd_soc_acpi_mach *alt_machines;
 
 	bool use_acpi_target_states;
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	bool no_ignore_machine;
+#endif
 
 	/* Platform resource indexes in BAR / ACPI resources. */
 	/* Must set to -1 if not used - add new items to end */
