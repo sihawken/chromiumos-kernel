@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10357281_e9823a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-25T21:18:50Z",
+      "side": 1,
+      "message": "Thanks. If it isn\u0027t pressing I\u0027d like to pick this up as FROMGIT.",
+      "revId": "3c1896d0954367ffe584fcad4cd306a60ece4629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
