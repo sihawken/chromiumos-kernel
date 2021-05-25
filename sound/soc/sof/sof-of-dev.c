@@ -15,6 +15,7 @@
 extern struct snd_sof_dsp_ops sof_imx8_ops;
 extern struct snd_sof_dsp_ops sof_imx8x_ops;
 extern struct snd_sof_dsp_ops sof_imx8m_ops;
+extern struct snd_sof_dsp_ops sof_mt8195_ops;
 
 /* platform specific devices */
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_IMX8)
@@ -44,6 +45,16 @@ static struct sof_dev_desc sof_of_imx8mp_desc = {
 	.ops = &sof_imx8m_ops,
 };
 #endif
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+static struct sof_dev_desc sof_of_mt8195_desc = {
+	.no_ignore_machine = true,
+	.default_fw_path = "mt8195/sof",
+	.default_tplg_path = "mt8195/sof-tplg",
+	.default_fw_filename = "sof-mt8195.ri",
+	.nocodec_tplg_filename = "sof-mt8195-nocodec.tplg",
+	.ops = &sof_mt8195_ops,
+};
+#endif
 
 static const struct dev_pm_ops sof_of_pm = {
 	.prepare = snd_sof_prepare,
@@ -62,7 +73,10 @@ static void sof_of_probe_complete(struct device *dev)
 	pm_runtime_enable(dev);
 
 	pm_runtime_mark_last_busy(dev);
+#if !IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	/*TODO: MTK : stop aplay error if there is no such patch */
 	pm_runtime_put_autosuspend(dev);
+#endif
 }
 
 static int sof_of_probe(struct platform_device *pdev)
@@ -121,6 +135,9 @@ static const struct of_device_id sof_of_ids[] = {
 #endif
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_IMX8M)
 	{ .compatible = "fsl,imx8mp-dsp", .data = &sof_of_imx8mp_desc},
+#endif
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	{ .compatible = "mediatek,mt8195-audio_dsp", .data = &sof_of_mt8195_desc},
 #endif
 	{ }
 };

@@ -67,6 +67,7 @@ struct sof_dev_desc {
 	struct snd_soc_acpi_mach *alt_machines;
 
 	bool use_acpi_target_states;
+	bool no_ignore_machine;
 
 	/* Platform resource indexes in BAR / ACPI resources. */
 	/* Must set to -1 if not used - add new items to end */
