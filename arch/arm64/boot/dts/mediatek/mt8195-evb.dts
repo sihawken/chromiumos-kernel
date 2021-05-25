@@ -212,6 +212,13 @@
 };
 
 &sound {
+//	pinctrl-names = "default";
+//	pinctrl-0 = <&aud_pins_default>;
+//	status = "okay";
+	status = "disabled";
+};
+
+&adsp {
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
 	status = "okay";
