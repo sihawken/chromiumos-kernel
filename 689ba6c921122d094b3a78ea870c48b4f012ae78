@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84dcd6b8_2911bd02",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-25T23:18:39Z",
+      "side": 1,
+      "message": "I wonder if we want these too:\n\n539a36ba2f07 cfg80211: remove struct ieee80211_he_bss_color\n75e6b594bbae cfg80211: invert HE BSS color \u0027disabled\u0027 to \u0027enabled\u0027",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 29
+      },
+      "revId": "689ba6c921122d094b3a78ea870c48b4f012ae78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

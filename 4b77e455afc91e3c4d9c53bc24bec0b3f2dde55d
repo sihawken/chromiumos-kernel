@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b198d2_e1b80f6a",
+        "filename": "include/net/mac80211.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-25T23:18:39Z",
+      "side": 0,
+      "message": "drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.c:1287:19: error: no member named \u0027bss_color\u0027 in \u0027struct ieee80211_bss_conf\u0027\nchromeos-kernel-5_4-5.4.121-r2239:                                 vif-\u003ebss_conf.bss_color;\nchromeos-kernel-5_4-5.4.121-r2239:                                 ~~~~~~~~~~~~~ ^\nchromeos-kernel-5_4-5.4.121-r2239: 1 error generated.\n\nI guess this just landed :(\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2908931\n\nso we\u0027ll want to flip this into BACKPORT, and fix up mt76 at the same time...",
+      "range": {
+        "startLine": 497,
+        "startChar": 4,
+        "endLine": 497,
+        "endChar": 13
+      },
+      "revId": "4b77e455afc91e3c4d9c53bc24bec0b3f2dde55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
