@@ -1547,7 +1547,7 @@ irqreturn_t mtk_jpegenc_hw_irq_handler(int irq, void *priv)
 		goto irq_end;
 	}
 
-	result_size = mtk_jpeg_enc_get_file_size(jpeg->reg_base[MTK_JPEGENC_HW0]);
+	result_size = mtk_jpeg_enc_get_file_size(jpeg->reg_base[0]);
 	vb2_set_plane_payload(&dst_buf->vb2_buf, 0, result_size);
 
 	buf_state = VB2_BUF_STATE_DONE;
