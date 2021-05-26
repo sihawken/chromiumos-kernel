@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438add10_6b0111ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T22:34:47Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 44b958a68618^..44b958a68618\n* We don\u0027t really care about 32-bit targets, but matching upstream is nice and it shouldn\u0027t hurt. If there are bugs they need to be tracked down and fixed upstream anyway.\n* I can\u0027t wait buy up old 32-bit ARM Android phones, refurbish them, and ship Chrome OS for phones on them! It\u0027s gonna be great!",
+      "revId": "bf4d6253c423b7645882bc5ca42507153f7e6f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
