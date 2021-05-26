@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9975a5e3_a333f3f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T17:43:22Z",
+      "side": 1,
+      "message": "Starting the review. I have a few meetings but I\u0027ll try to get through it by the end of the day. Probably it will be pretty easy other than the lack of Link: tags in IPA. :(",
+      "revId": "952de76e2a683b3a9da7ea717f60248702f85ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
