@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf719f69_c3ca13df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T21:31:17Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 87f75e5860e0^..87f75e5860e0\n* We don\u0027t need the v4.5 stuff for sc7180, but keeping IPA matching upstream makes it easier / safer to pick bugfixes that we _do_ need.\n",
+      "revId": "95c4e1965ea793b578cc3c008ecd923a0ccac99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
