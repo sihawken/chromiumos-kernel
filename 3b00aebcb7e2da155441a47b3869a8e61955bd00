@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47587bfb_6818c016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T23:55:04Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline cbd312539284^..cbd312539284\n* These are all just small cleanups. Taking to match upstream and smooth future picks.\n",
+      "revId": "3b00aebcb7e2da155441a47b3869a8e61955bd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
