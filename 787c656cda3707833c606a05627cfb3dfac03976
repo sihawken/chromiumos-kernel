@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b13377_4eddf607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T21:41:46Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 7e34984cc6f5^..7e34984cc6f5\n* The patch series had two other patches that are needed, but they aren\u0027t technically needed till the next patch. Marking this one +2 and will mark the next V-1.",
+      "revId": "787c656cda3707833c606a05627cfb3dfac03976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
