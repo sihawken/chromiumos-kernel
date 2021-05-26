@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "899921d1_65b85147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T23:28:16Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 6cb502a3684e^1..6cb502a3684e\n* Looks like most of this is cleanup or prep for newer/older IPA versions, which we don\u0027t need. However, matching upstream makes picking patches that we _do_ need easier. LGTM.\n",
+      "revId": "68de17bf3f15c0caf1acd385d6f9cf2ececb18a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
