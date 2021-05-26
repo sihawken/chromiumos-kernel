@@ -22,6 +22,30 @@
       },
       "revId": "4b77e455afc91e3c4d9c53bc24bec0b3f2dde55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8513f20_97609071",
+        "filename": "include/net/mac80211.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-05-26T16:43:47Z",
+      "side": 0,
+      "message": "I fixed it and marked as BACKPORT.",
+      "parentUuid": "93b198d2_e1b80f6a",
+      "range": {
+        "startLine": 497,
+        "startChar": 4,
+        "endLine": 497,
+        "endChar": 13
+      },
+      "revId": "4b77e455afc91e3c4d9c53bc24bec0b3f2dde55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

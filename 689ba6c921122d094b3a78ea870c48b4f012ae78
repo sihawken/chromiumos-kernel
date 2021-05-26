@@ -22,6 +22,30 @@
       },
       "revId": "689ba6c921122d094b3a78ea870c48b4f012ae78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526fd7da_1a1bb18c",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-05-26T16:43:47Z",
+      "side": 1,
+      "message": "I added them and others with code dependency.",
+      "parentUuid": "84dcd6b8_2911bd02",
+      "range": {
+        "startLine": 284,
+        "startChar": 7,
+        "endLine": 284,
+        "endChar": 29
+      },
+      "revId": "689ba6c921122d094b3a78ea870c48b4f012ae78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
