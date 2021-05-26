@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56cc3985_d000c094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-05-26T23:16:35Z",
+      "side": 1,
+      "message": "I uploaded a superset of these patches a few minutes before these were posted. You can find it here:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2921221/2",
+      "revId": "e09c73ee4b8b5890f47a3053311de27b85b078d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
