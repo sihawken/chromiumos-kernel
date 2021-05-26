@@ -34,6 +34,24 @@
       "parentUuid": "9975a5e3_a333f3f7",
       "revId": "952de76e2a683b3a9da7ea717f60248702f85ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377b9bcc_68863605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T17:55:15Z",
+      "side": 1,
+      "message": "Don\u0027t worry about it. I _think_ that I\u0027ve found something almost as good in the case of IPA to help me identify patches that belong together. Dave Miller seems to like using merges, so I can do (for instance):\n\n```\n$ git log --oneline 5b489fea977c^1..5b489fea977c\n5b489fea977c Merge branch \u0027ipa-next\u0027\n927c5043459e net: ipa: add IPA v4.11 configuration data\nfbb763e7e736 net: ipa: add IPA v4.5 configuration data\nc88c34fcf8f5 net: ipa: disable checksum offload for IPA v4.5+\nc3264fee72e7 dt-bindings: net: qcom,ipa: add some compatible strings\n```\n\nThat lets me see that patches that were merged together and also a summary of the patches and what they do.",
+      "parentUuid": "709ae263_b4fb79d0",
+      "revId": "952de76e2a683b3a9da7ea717f60248702f85ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
