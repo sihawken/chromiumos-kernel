@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a6bdc0_0adaae85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T23:23:53Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline 6cb502a3684e^1..6cb502a3684e\n* Looks like most of this is cleanup or prep for newer/older IPA versions, which we don\u0027t need. However, matching upstream makes picking patches that we _do_ need easier. LGTM.\n* Cover letter says that this _doesn\u0027t_ affect sdm845 or sc7180, but still nice to take to match upstream.",
+      "revId": "0cae38770c64931fe77bab3048c0230fc8246623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
