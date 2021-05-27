@@ -16,6 +16,40 @@
       "message": "Please review, thanks",
       "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907c4dc5_16b9a155",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-27T08:21:53Z",
+      "side": 1,
+      "message": "Why do we have the conditional check here?\nAren\u0027t we supposed to default it to enable?",
+      "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "094a5ed9_f3f9cc67",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-27T08:21:53Z",
+      "side": 1,
+      "message": "Also here",
+      "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
