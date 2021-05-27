@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fa549ce_59fdd4c5",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-05-27T09:20:22Z",
+      "side": 1,
+      "message": "This is to replace the code in old version line 984. Not very sure why it is here.",
+      "parentUuid": "907c4dc5_16b9a155",
+      "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "094a5ed9_f3f9cc67",
         "filename": "net/bluetooth/hci_request.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-27T08:21:53Z",
       "side": 1,
       "message": "Also here",
+      "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff75fb93_0c59b1b1",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-05-27T09:20:22Z",
+      "side": 1,
+      "message": "Same reason as above.",
+      "parentUuid": "094a5ed9_f3f9cc67",
       "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
