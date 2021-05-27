@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d86b146_1492af5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:51:16Z",
+      "side": 1,
+      "message": "* Smooths picking future patches that we need.\n* No obvious dependencies missing.\n* Seems sane to pick.\n* We don\u0027t plan to build as a module right now, but doesn\u0027t hurt.",
+      "revId": "942de6ecbf87a602d5e7d191f51a0d837e5735f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
