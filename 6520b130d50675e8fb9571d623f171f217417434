@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d354ca4_632b7758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T16:40:01Z",
+      "side": 1,
+      "message": "Singleton patch fixing another patch we\u0027re picking. LGTM.\n\nTrue link to original posting: https://patchwork.kernel.org/project/linux-arm-kernel/patch/20200818111057.19755-1-tingwei@codeaurora.org/",
+      "revId": "6520b130d50675e8fb9571d623f171f217417434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
