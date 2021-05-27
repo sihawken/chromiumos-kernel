@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d5b502_a1dd199f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-05-27T06:10:23Z",
+      "side": 1,
+      "message": "I had to pick up this partial patch: `f516fb704d02 dt-bindings: Whitespace clean-ups in schema files.\n\nThis is required to get a clean cherry-pick for patch: `c3264fee72e7 dt-bindings: net: qcom,ipa: add some compatible strings\u0027",
+      "revId": "b0e27b1441aff8b35aa0f60dfd1f5909124dc422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
