@@ -21,6 +21,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad78b4e9_55b2ebf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-05-27T08:00:37Z",
+      "side": 1,
+      "message": "We can not submit upstream this driver. It needs to be reworked like the SX9310 did.\nI am working on it, but I first need to fix cros-config to pass the proper configuration parameters.\nAt best, we can use the CHROMIUM tag.",
+      "revId": "6669e10752312fe639ffe36ff3196df4aaf8e9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1303b830_00e29ad0",
         "filename": "Documentation/devicetree/bindings/iio/proximity/sx932x.txt",
         "patchSetId": 1
