@@ -52,6 +52,23 @@
       "parentUuid": "709ae263_b4fb79d0",
       "revId": "952de76e2a683b3a9da7ea717f60248702f85ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f656b05_2621086f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T00:02:48Z",
+      "side": 1,
+      "message": "This seems to be a singleton fix upstream. ...and now with the 90+ patches we picked it picks cleanly. Yay! LGTM.",
+      "revId": "952de76e2a683b3a9da7ea717f60248702f85ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
