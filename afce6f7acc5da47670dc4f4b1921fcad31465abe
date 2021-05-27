@@ -53,6 +53,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ed93f3_fbfc0300",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-27T09:43:26Z",
+      "side": 1,
+      "message": "Ah, looks like a patch that is handled quite differently in upstream, possibly using features that is not supported in older kernels. Ack.",
+      "parentUuid": "3fa549ce_59fdd4c5",
+      "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb7700e_e2bbe99e",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-27T09:43:26Z",
+      "side": 1,
+      "message": "nit: default value and comment not needed",
+      "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "094a5ed9_f3f9cc67",
@@ -84,6 +119,24 @@
       "side": 1,
       "message": "Same reason as above.",
       "parentUuid": "094a5ed9_f3f9cc67",
+      "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72314ae_708cb361",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-27T09:43:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff75fb93_0c59b1b1",
       "revId": "afce6f7acc5da47670dc4f4b1921fcad31465abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
