@@ -571,7 +571,7 @@ static const struct adsp_pil_data adsp_resource_init = {
 	.sysmon_name = "adsp",
 	.ssctl_id = 0x14,
 	.is_wpss = false,
-	.auto_boot = true;
+	.auto_boot = true,
 	.clk_ids = (const char*[]) {
 		"sway_cbcr", "lpass_ahbs_aon_cbcr", "lpass_ahbm_aon_cbcr",
 		"qdsp6ss_xo", "qdsp6ss_sleep", "qdsp6ss_core", NULL
@@ -586,7 +586,7 @@ static const struct adsp_pil_data cdsp_resource_init = {
 	.sysmon_name = "cdsp",
 	.ssctl_id = 0x17,
 	.is_wpss = false,
-	.auto_boot = true;
+	.auto_boot = true,
 	.clk_ids = (const char*[]) {
 		"sway", "tbu", "bimc", "ahb_aon", "q6ss_slave", "q6ss_master",
 		"q6_axim", NULL
@@ -601,7 +601,7 @@ static const struct adsp_pil_data wpss_resource_init = {
 	.sysmon_name = "wpss",
 	.ssctl_id = 0x19,
 	.is_wpss = true,
-	.auto_boot = false;
+	.auto_boot = false,
 	.clk_ids = (const char*[]) {
 		"gcc_wpss_ahb_bdg_mst_clk", "gcc_wpss_ahb_clk",
 		"gcc_wpss_rscp_clk", NULL
