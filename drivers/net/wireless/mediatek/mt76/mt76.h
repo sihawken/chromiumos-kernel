@@ -758,6 +758,21 @@ enum mt76_phy_type {
 
 extern struct ieee80211_rate mt76_rates[12];
 
+#define MT76_VENDOR_ID 0x14c3
+
+enum mt76_vendor_cmd {
+	MT76_VENDOR_CMD_SET_SAR = 0,
+	MT76_VENDOR_CMD_MAX,
+};
+
+enum mt76_vendor_cmd_set_sar_attr {
+	MT76_VENDOR_CMD_SET_SAR_ATTR_INVALID,
+	MT76_VENDOR_CMD_SET_SAR_ATTR_DYNAMIC,
+	MT76_VENDOR_CMD_SET_SAR_ATTR_GEO,
+	MT76_VENDOR_CMD_SET_SAR_ATTR_NUM,
+	MT76_VENDOR_CMD_SET_SAR_ATTR_MAX = MT76_VENDOR_CMD_SET_SAR_ATTR_NUM - 1,
+};
+
 #define __mt76_rr(dev, ...)	(dev)->bus->rr((dev), __VA_ARGS__)
 #define __mt76_wr(dev, ...)	(dev)->bus->wr((dev), __VA_ARGS__)
 #define __mt76_rmw(dev, ...)	(dev)->bus->rmw((dev), __VA_ARGS__)

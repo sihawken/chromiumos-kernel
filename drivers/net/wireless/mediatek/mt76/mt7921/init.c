@@ -24,6 +24,60 @@ static const struct ieee80211_iface_combination if_comb[] = {
 	}
 };
 
+static const struct nla_policy
+mt7921_vendor_attr_set_sar_policy[MT76_VENDOR_CMD_SET_SAR_ATTR_NUM] = {
+	[MT76_VENDOR_CMD_SET_SAR_ATTR_DYNAMIC] = { .type = NLA_U8 },
+	[MT76_VENDOR_CMD_SET_SAR_ATTR_GEO] = { .type = NLA_U8 },
+};
+
+static int mt7921_vendor_set_sar_power_limit(struct wiphy *wiphy,
+					    struct wireless_dev *wdev,
+					    const void *data, int data_len)
+{
+	struct ieee80211_hw *hw = wiphy_to_ieee80211_hw(wiphy);
+	struct mt7921_dev *dev = mt7921_hw_dev(hw);
+	struct mt7921_phy *phy = mt7921_hw_phy(hw);
+	struct nlattr *tb[MT76_VENDOR_CMD_SET_SAR_ATTR_NUM];
+	int ret;
+
+	if (!data || data_len == 0)
+		return -EINVAL;
+	ret = nla_parse(tb, MT76_VENDOR_CMD_SET_SAR_ATTR_MAX, data, data_len,
+			 mt7921_vendor_attr_set_sar_policy, NULL);
+	if (ret)
+		return ret;
+
+	mt7921_mutex_acquire(dev);
+	if (tb[MT76_VENDOR_CMD_SET_SAR_ATTR_DYNAMIC]) {
+		dev->mt76.dynamic_sar_mode =
+			nla_get_u8(tb[MT76_VENDOR_CMD_SET_SAR_ATTR_DYNAMIC]);
+	}
+
+	if (tb[MT76_VENDOR_CMD_SET_SAR_ATTR_GEO]) {
+		dev->mt76.geo_sar_mode =
+			nla_get_u8(tb[MT76_VENDOR_CMD_SET_SAR_ATTR_GEO]);
+	}
+
+	ret = mt76_connac_mcu_set_rate_txpower(phy->mt76);
+	mt7921_mutex_release(dev);
+
+	return ret;
+}
+
+static const struct wiphy_vendor_command mt7921_vendor_commands[] = {
+	{
+		.info = {
+			.vendor_id = MT76_VENDOR_ID,
+			.subcmd = MT76_VENDOR_CMD_SET_SAR,
+		},
+		.flags = WIPHY_VENDOR_CMD_NEED_WDEV |
+			WIPHY_VENDOR_CMD_NEED_RUNNING,
+		.doit = mt7921_vendor_set_sar_power_limit,
+		.policy = mt7921_vendor_attr_set_sar_policy,
+		.maxattr = MT76_VENDOR_CMD_SET_SAR_ATTR_MAX,
+	},
+};
+
 static void
 mt7921_regd_notifier(struct wiphy *wiphy,
 		     struct regulatory_request *request)
@@ -75,6 +129,9 @@ mt7921_init_wiphy(struct ieee80211_hw *hw)
 
 	wiphy->features |= NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
 	wiphy_ext_feature_set(wiphy, NL80211_EXT_FEATURE_SET_SCAN_DWELL);
+
+	wiphy->vendor_commands = mt7921_vendor_commands;
+	wiphy->n_vendor_commands = ARRAY_SIZE(mt7921_vendor_commands);
 
 	ieee80211_hw_set(hw, SINGLE_SCAN_ON_ALL_BANDS);
 	ieee80211_hw_set(hw, HAS_RATE_CONTROL);
