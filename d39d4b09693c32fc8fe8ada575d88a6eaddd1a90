@@ -16,6 +16,24 @@
       "message": "Have you checked with the defconfig script that the config is normalized on this kernel tree ?",
       "revId": "d39d4b09693c32fc8fe8ada575d88a6eaddd1a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a0b5c2_812a00be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346383
+      },
+      "writtenOn": "2021-05-31T06:20:55Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not too familiar with this. Can you elaborate? I tried searching but didn\u0027t get to a good answer.",
+      "parentUuid": "3d8e589f_81945b51",
+      "revId": "d39d4b09693c32fc8fe8ada575d88a6eaddd1a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
