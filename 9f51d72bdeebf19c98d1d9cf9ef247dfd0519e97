@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdd0113_6a1baa01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-05-31T12:56:39Z",
+      "side": 1,
+      "message": "Per upstream maintainer\u0027s request, this patch is split out from the next patch \"PRE-UPSTREAM: Bluetooth: support link statistics telemetry events\".",
+      "revId": "9f51d72bdeebf19c98d1d9cf9ef247dfd0519e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
