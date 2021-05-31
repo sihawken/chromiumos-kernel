@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f79b4c_f77ab3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-05-31T05:18:54Z",
+      "side": 1,
+      "message": "We are approaching FSI. Let\u0027s merge this as CHROMIUM first while negotiating with upstream.",
+      "revId": "d849444f63563b1b7b7d37fdc633e88b9c9d72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
