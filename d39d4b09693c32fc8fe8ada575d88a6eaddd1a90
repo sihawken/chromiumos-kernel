@@ -34,6 +34,24 @@
       "parentUuid": "3d8e589f_81945b51",
       "revId": "d39d4b09693c32fc8fe8ada575d88a6eaddd1a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c033790_65d5d596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2021-05-31T06:26:10Z",
+      "side": 1,
+      "message": "See the guide at http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration",
+      "parentUuid": "b9a0b5c2_812a00be",
+      "revId": "d39d4b09693c32fc8fe8ada575d88a6eaddd1a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
