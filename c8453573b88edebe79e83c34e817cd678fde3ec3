@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef3806c_55807e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-31T18:26:17Z",
+      "side": 1,
+      "message": "I saw Srinivas commented on the patch, but I don\u0027t quite understand the suggestion.",
+      "revId": "c8453573b88edebe79e83c34e817cd678fde3ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4f1db1_28c8a684",
