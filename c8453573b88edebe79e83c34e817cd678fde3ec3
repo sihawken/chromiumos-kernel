@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe31202_9e84c4ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2021-05-31T18:22:48Z",
+      "side": 1,
+      "message": "Could Srini please comment on the chmap changing support ? Thanks!",
+      "revId": "c8453573b88edebe79e83c34e817cd678fde3ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4f1db1_28c8a684",
