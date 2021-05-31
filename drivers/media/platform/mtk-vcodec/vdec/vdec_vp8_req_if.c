@@ -234,7 +234,7 @@ static void vdec_vp8_slice_get_decode_parameters(
 {
 	const struct v4l2_ctrl_vp8_frame *frame_header =
 		vdec_vp8_slice_get_ctrl_ptr(inst->ctx,
-			V4L2_CTRL_TYPE_VP8_FRAME);
+			V4L2_CID_STATELESS_VP8_FRAME);
 	struct mtk_vcodec_ctx *ctx = inst->ctx;
 	struct vb2_queue *vq;
 	struct vb2_buffer *vb;
