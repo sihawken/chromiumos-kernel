@@ -1037,6 +1037,8 @@ static int soc_pcm_hw_free(struct snd_pcm_substream *substream)
 static int soc_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
 {
 	int ret = -EINVAL;
+	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
+	struct snd_soc_card *card = rtd->card;
 
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
@@ -1055,13 +1057,23 @@ static int soc_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		ret = snd_soc_pcm_dai_trigger(substream, cmd);
-		if (ret < 0)
-			break;
+		if (card->dai_order) {
+			ret = snd_soc_pcm_component_trigger(substream, cmd);
+			if (ret < 0)
+				break;
 
-		ret = snd_soc_pcm_component_trigger(substream, cmd);
-		if (ret < 0)
-			break;
+			ret = snd_soc_pcm_dai_trigger(substream, cmd);
+			if (ret < 0)
+				break;
+		} else {
+			ret = snd_soc_pcm_dai_trigger(substream, cmd);
+			if (ret < 0)
+				break;
+
+			ret = snd_soc_pcm_component_trigger(substream, cmd);
+			if (ret < 0)
+				break;
+		}
 
 		ret = snd_soc_link_trigger(substream, cmd);
 		break;

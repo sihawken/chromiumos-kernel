@@ -441,6 +441,7 @@ static int cz_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	card = &cz_card;
 	cz_card.dev = &pdev->dev;
+	cz_card.dai_order = 0x01;
 	platform_set_drvdata(pdev, card);
 	snd_soc_card_set_drvdata(card, machine);
 	ret = devm_snd_soc_register_card(&pdev->dev, &cz_card);
