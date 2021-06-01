@@ -41,10 +41,10 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
-	rt1015p {
+	rt1019p {
+		compatible = "realtek,rt1019p";
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt1019p_pins_default>;
-		compatible = "realtek,rt1019p";
 		sdb-gpios = <&pio 100 GPIO_ACTIVE_HIGH>;
 	};
 
