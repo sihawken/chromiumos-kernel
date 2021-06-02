@@ -1014,8 +1014,9 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	}
 
 	/* No change needs to be made, let's exit early. */
-	if (typec->ports[port_num]->mux_flags == mux_resp.flags &&
-	    typec->ports[port_num]->role == resp.role)
+	if ( (mux_resp.flags == USB_PD_MUX_NONE)|| 
+		(typec->ports[port_num]->mux_flags == mux_resp.flags &&
+	    typec->ports[port_num]->role == resp.role))
 		return 0;
 
 	typec->ports[port_num]->mux_flags = mux_resp.flags;
