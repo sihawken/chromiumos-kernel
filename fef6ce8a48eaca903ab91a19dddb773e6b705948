@@ -16,6 +16,23 @@
       "message": "LGTM. Leaving to Doug to CR+2.",
       "revId": "fef6ce8a48eaca903ab91a19dddb773e6b705948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2e64fd_d0bdedce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-02T14:42:29Z",
+      "side": 1,
+      "message": "Seems to boot and there coresight devices are still in sysfs. Sending this in.",
+      "revId": "fef6ce8a48eaca903ab91a19dddb773e6b705948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
