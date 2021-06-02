@@ -269,8 +269,10 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	/* Enable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
+		printk("moudy debug mux ofst %x, value %d \n", set->reg, set->value);
 		MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, set->value,
 				  0xFFFFFFFF);
+		mdp_debug_write_mmsys(set->reg, set->value);
 	}
 	/* Config sub-frame information */
 	for (index = (config->num_components - 1); index >= 0; index--) {
@@ -304,8 +306,8 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	/* Disable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, 0,
-				  0xFFFFFFFF);
+		//MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, 0,
+		//		  0xFFFFFFFF);
 	}
 	return 0;
 }
@@ -337,7 +339,8 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 	}
 
 	/* Config path sub-frames */
-	for (count = 0; count < config->num_subfrms; count++) {
+	//for (count = 0; count < config->num_subfrms; count++) {
+	for (count = 0; count < 2; count++) {
 		ret = mdp_path_config_subfrm(cmd, path, count);
 		if (ret)
 			return ret;
@@ -361,10 +364,8 @@ static void mdp_auto_release_work(struct work_struct *work)
 				auto_release_work);
 	mdp = cb_param->mdp;
 
-	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-			    cb_param->num_comps);
-	mdp_comp_clock_off(&mdp->pdev->dev, &mdp->mm_mutex);
-	pm_runtime_put_sync(&mdp->pdev->dev);
+	//mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
+	//		    cb_param->num_comps);
 
 	kfree(cb_param->comps);
 	kfree(cb_param);
@@ -389,9 +390,11 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	if (cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
 #ifdef MDP_DEBUG
-	if (data.sta == CMDQ_CB_ERROR) {
+	//if (data.sta == CMDQ_CB_ERROR) {
+	{
 		struct mdp_func_struct *p_func = mdp_get_func();
 
+		printk("moudy debug after flush \n");
 		p_func->mdp_dump_mmsys_config();
 		mdp_dump_info(~0, 1);
 	}
@@ -409,10 +412,8 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		mdp_err("%s:queue_work fail!\n", __func__);
-		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-				    cb_param->num_comps);
-		mdp_comp_clock_off(&mdp->pdev->dev, &mdp->mm_mutex);
-		pm_runtime_put_sync(&mdp->pdev->dev);
+		//mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
+		//		    cb_param->num_comps);
 
 		kfree(cb_param->comps);
 		kfree(cb_param);
@@ -500,8 +501,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_destory_pkt;
 	}
 
-	pm_runtime_get_sync(&mdp->pdev->dev);
-    mdp_comp_clock_on(&mdp->pdev->dev, &mdp->mm_mutex);
 	for (i = 0; i < param->config->num_components; i++)
 			mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
 
@@ -551,7 +550,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		cb_param->comps = comps;
 		cb_param->num_comps = param->config->num_components;
 		cb_param->mdp_ctx = param->mdp_ctx;
-
+printk("moudy debug before flush \n");
 		cmdq_pkt_finalize(cmd.pkt);
 		ret = cmdq_pkt_flush_async(cmd.pkt,
 					   mdp_handle_cmdq_callback,
@@ -568,11 +567,9 @@ err_clock_off:
 		for (i = 0; i < param->config->num_components; i++)
 			mdp_comp_clock_off(&mdp->pdev->dev, path.comps[i].comp);
 	} else {
-		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-					    cb_param->num_comps);
+		//mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
+					    //cb_param->num_comps);
 	}
-	mdp_comp_clock_off(&mdp->pdev->dev, &mdp->mm_mutex);
-	pm_runtime_put_sync(&mdp->pdev->dev);
 err_destory_pkt:
 	cmdq_pkt_destroy(cmd.pkt);
 	atomic_dec(&mdp->job_count);
