@@ -34,6 +34,24 @@
       "parentUuid": "fe3ea879_78e695b6",
       "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38b3f55_9b56c2f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-06-03T19:20:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27b82ae6_dff202bf",
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
