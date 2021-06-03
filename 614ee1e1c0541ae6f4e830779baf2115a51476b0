@@ -205,6 +205,30 @@
       },
       "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148e98be_83e67848",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-06-03T23:44:17Z",
+      "side": 1,
+      "message": "Yes we have Intel internal register files which show the offset as 0x160. Also with the same offset we are able to get TCSS working. \nWhy is the same not reflected in EDS, I am not sure about that. I will check internally and get back here.",
+      "parentUuid": "dd925771_5422890f",
+      "range": {
+        "startLine": 568,
+        "startChar": 15,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
