@@ -16,6 +16,24 @@
       "message": "Can we add Cq-depend: to this coreboot patch https://review.coreboot.org/c/coreboot/+/54859",
       "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b82ae6_dff202bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-06-03T19:01:45Z",
+      "side": 1,
+      "message": "I don\u0027t think so, since it\u0027s not a Chrome OS Gerrit instance.",
+      "parentUuid": "fe3ea879_78e695b6",
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
