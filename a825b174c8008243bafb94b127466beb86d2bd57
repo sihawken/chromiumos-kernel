@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2241252_f801fbdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-06-03T01:10:29Z",
+      "side": 1,
+      "message": "Won\u0027t we get this change via normal stable merge? Why does this need to be merged separately?",
+      "revId": "a825b174c8008243bafb94b127466beb86d2bd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
