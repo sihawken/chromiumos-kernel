@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a938bf_936a9a18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-06-03T15:25:54Z",
+      "side": 1,
+      "message": "Conflicts:\n1. drivers/spi/spi-geni-qcom.c\n  merge 977c34b50e6b spi: spi-geni-qcom: Fix use-after-free on unbind\n2. drivers/gpu/drm/i915/display/intel_dp.c\n  merge c561d83be40f drm/i915/display: fix compiler warning about array overrun",
+      "revId": "648629d37d1c91b64474685930789f77983f73a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
