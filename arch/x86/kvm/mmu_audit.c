@@ -96,6 +96,7 @@ static void audit_mappings(struct kvm_vcpu *vcpu, u64 *sptep, int level)
 	gfn_t gfn;
 	kvm_pfn_t pfn;
 	hpa_t hpa;
+	bool should_put;
 
 	sp = page_header(__pa(sptep));
 
@@ -111,7 +112,7 @@ static void audit_mappings(struct kvm_vcpu *vcpu, u64 *sptep, int level)
 		return;
 
 	gfn = kvm_mmu_page_get_gfn(sp, sptep - sp->spt);
-	pfn = kvm_vcpu_gfn_to_pfn_atomic(vcpu, gfn);
+	pfn = kvm_vcpu_gfn_to_pfn_atomic(vcpu, gfn, &should_put);
 
 	if (is_error_pfn(pfn))
 		return;
