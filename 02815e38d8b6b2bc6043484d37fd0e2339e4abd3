@@ -34,6 +34,24 @@
       "message": "Azhar, please ensure the coreboot patch is submitted, now that the kernel patch has been posted upstream.",
       "revId": "02815e38d8b6b2bc6043484d37fd0e2339e4abd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "465f9ea4_c891f555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177294
+      },
+      "writtenOn": "2021-06-03T02:25:32Z",
+      "side": 1,
+      "message": "Thanks Prashant, I was waiting for it to land on usb-testing/usb-next on Greg\u0027s branch. I saw your comment on the other CL.",
+      "parentUuid": "7740511d_9839b2f7",
+      "revId": "02815e38d8b6b2bc6043484d37fd0e2339e4abd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
