@@ -52,6 +52,24 @@
       "parentUuid": "7740511d_9839b2f7",
       "revId": "02815e38d8b6b2bc6043484d37fd0e2339e4abd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fb4cc9_ea25552b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-06-03T14:15:20Z",
+      "side": 1,
+      "message": "Prashant, the patch has now landed on usb-testing, we can change the tag to FROMGIT.",
+      "parentUuid": "465f9ea4_c891f555",
+      "revId": "02815e38d8b6b2bc6043484d37fd0e2339e4abd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
