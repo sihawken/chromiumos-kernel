@@ -92,6 +92,30 @@
       },
       "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc56b64f_bb50477e",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1327490
+      },
+      "writtenOn": "2021-06-03T20:59:02Z",
+      "side": 1,
+      "message": "I guess if I squint hard enough, I can convince myself that both data sheets (TGL and ADL) are trying to say the same thing (both are in IOM PID REGBAR), but the EDS still says the bottom 32 bits are 0060, not 160",
+      "parentUuid": "9797376e_3f19325a",
+      "range": {
+        "startLine": 568,
+        "startChar": 15,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
