@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8745fde0_31be1d6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-06-03T22:41:16Z",
+      "side": 1,
+      "message": "Marking as V-1 till we have some clarity on the register offset value.",
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9797376e_3f19325a",
@@ -156,6 +173,30 @@
       "side": 1,
       "message": "Exact quotes from the datasheets:\nTGL\n```\nREGBAR + 560h\n```\n\nADL:\n```\nREGBAR + C10060h\n```\n\nwhere in ADL\u0027s case, I would interpret the 0xC1 prefix as the IOM\u0027s PID",
       "parentUuid": "0324ce68_0a517227",
+      "range": {
+        "startLine": 568,
+        "startChar": 15,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd925771_5422890f",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-06-03T22:41:16Z",
+      "side": 1,
+      "message": "Hmm. Azhar, have you confirmed that 0x160 is the right value? It seems to be at odds with what the data sheet says.\n\nCan you point to the documentation which specifies why this offset is 0x160?",
+      "parentUuid": "6acf9219_00578ad2",
       "range": {
         "startLine": 568,
         "startChar": 15,
