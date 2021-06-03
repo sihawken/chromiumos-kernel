@@ -642,10 +642,132 @@
 		num-lanes = <1>;
 		bus-range = <0x1 0x1>;
 
-		rtw_wifi: rtw_wifi@0,0 {
+		mtk_wifi: mtk_wifi@0,0 {
 			reg = <0x83010000 0x0 0x00000000 0x0 0x00100000
 			       0x83010000 0x0 0x00100000 0x0 0x00100000>;
 			memory-region = <&wifi_restricted_dma_region>;
+
+			power-limits {
+				r0 {
+					country = "static_sar";
+					txpower-2g {
+						b0 {
+							channels = <1 14>;
+							txs_delta = <0 38 38>;
+						};
+					};
+					txpower-5g {
+						b0 {
+							channels = <36 64>;
+							txs_delta = <0 38 38>;
+						};
+						b1 {
+							channels = <100 144>;
+							txs_delta = <0 38 38>;
+						};
+						b2 {
+							channels = <149 177>;
+							txs_delta = <0 38 38>;
+						};
+					};
+				};
+
+				r1 {
+					country = "dynamic_sar_1";
+					txpower-2g {
+						b0 {
+							channels = <1 14>;
+							txs_delta = <0 37 37>;
+						};
+					};
+					txpower-5g {
+						b0 {
+							channels = <36 64>;
+							txs_delta = <0 36 36>;
+						};
+						b1 {
+							channels = <100 144>;
+							txs_delta = <0 35 35>;
+						};
+						b2 {
+							channels = <149 177>;
+							txs_delta = <0 34 34>;
+						};
+					};
+				};
+
+				r2 {
+					country = "dynamic_sar_2";
+					txpower-2g {
+						b0 {
+							channels = <1 14>;
+							txs_delta = <0 36 36>;
+						};
+					};
+					txpower-5g {
+						b0 {
+							channels = <36 64>;
+							txs_delta = <0 34 34>;
+						};
+						b1 {
+							channels = <100 144>;
+							txs_delta = <0 33 33>;
+						};
+						b2 {
+							channels = <149 177>;
+							txs_delta = <0 32 32>;
+						};
+					};
+				};
+
+				r3 {
+					country = "geo_sar_0";
+					txpower-2g {
+						b0 {
+							channels = <1 14>;
+							txs_delta = <0 35 35>;
+						};
+					};
+					txpower-5g {
+						b0 {
+							channels = <36 177>;
+							txs_delta = <0 33 33>;
+						};
+					};
+				};
+
+				r4 {
+					country = "geo_sar_1";
+					txpower-2g {
+						b0 {
+							channels = <1 14>;
+							txs_delta = <0 35 35>;
+						};
+					};
+					txpower-5g {
+						b0 {
+							channels = <36 177>;
+							txs_delta = <0 33 33>;
+						};
+					};
+				};
+
+				r5 {
+					country = "geo_sar_2";
+					txpower-2g {
+						b0 {
+							channels = <1 14>;
+							txs_delta = <0 35 35>;
+						};
+					};
+					txpower-5g {
+						b0 {
+							channels = <36 177>;
+							txs_delta = <0 33 33>;
+						};
+					};
+				};
+			};
 		};
 	};
 };
