@@ -69,6 +69,29 @@
       "message": "Marking this as +2 so that it can be merged when appropriate.",
       "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9797376e_3f19325a",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1327490
+      },
+      "writtenOn": "2021-06-03T20:19:08Z",
+      "side": 1,
+      "message": "I\u0027m confused, EDS Vol 2b v0.8 shows this offset to be 0xc10060, as if it lives in the PID_IOM REGBAR space (0xc1zzzz), and not just a straight offset from REGBAR",
+      "range": {
+        "startLine": 568,
+        "startChar": 15,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
