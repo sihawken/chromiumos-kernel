@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12181d09_3ea281b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-03T11:31:36Z",
+      "side": 1,
+      "message": "drivers/net/wireless/ath/ath10k/htt_rx.c:\n    Upstream version of \u0027ath10k: add CCMP PN replay protection for fragmented frames for PCIe\u0027\n    did not have the unnecessary/unused \u0027more_frags\u0027 variable.",
+      "revId": "e6c0545408f20c5db17519228962e1942852195c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
