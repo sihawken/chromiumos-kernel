@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58719450_40e9e595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-06-04T20:05:28Z",
+      "side": 1,
+      "message": "Thanks Alex for reviews! Could you please help to review rest of the series?",
+      "revId": "06b3c26c5549e8a666b59078b62da9db379ccb28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
