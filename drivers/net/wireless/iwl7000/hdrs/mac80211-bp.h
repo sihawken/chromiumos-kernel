@@ -2168,7 +2168,7 @@ static inline size_t cfg80211_rekey_akm(struct cfg80211_gtk_rekey_data *data)
 #endif
 }
 
-#if CFG80211_VERSION < KERNEL_VERSION(5,7,0)
+#if CFG80211_VERSION < KERNEL_VERSION(5,4,0)
 /**
  * struct cfg80211_he_bss_color - AP settings for BSS coloring
  *
@@ -2181,7 +2181,9 @@ struct cfg80211_he_bss_color {
 	bool disabled;
 	bool partial;
 };
+#endif
 
+#if CFG80211_VERSION < KERNEL_VERSION(5,7,0)
 /**
  * enum nl80211_tid_config - TID config state
  * @NL80211_TID_CONFIG_ENABLE: Enable config for the TID
@@ -2578,9 +2580,27 @@ static inline void dev_sw_netstats_rx_add(struct net_device *dev, unsigned int l
 
 #endif /* < 5.10 */
 
+<<<<<<< HEAD   (d910fd CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
 #if CFG80211_VERSION < KERNEL_VERSION(5,11,0) &&     \
 	(CFG80211_VERSION < KERNEL_VERSION(5,4,0) || \
 	 CFG80211_VERSION >= KERNEL_VERSION(5,5,0))
+=======
+#if CFG80211_VERSION < KERNEL_VERSION(5,13,0)
+#define ieee80211_data_to_8023_exthdr iwl7000_ieee80211_data_to_8023_exthdr
+int ieee80211_data_to_8023_exthdr(struct sk_buff *skb, struct ethhdr *ehdr,
+				  const u8 *addr, enum nl80211_iftype iftype,
+				  u8 data_offset, bool is_amsdu);
+
+#define ieee80211_data_to_8023 iwl7000_ieee80211_data_to_8023
+static inline int ieee80211_data_to_8023(struct sk_buff *skb, const u8 *addr,
+					 enum nl80211_iftype iftype)
+{
+	return ieee80211_data_to_8023_exthdr(skb, NULL, addr, iftype, 0, false);
+}
+#endif /* CFG80211_VERSION < KERNEL_VERSION(5,13,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(5,4,0)
+>>>>>>> BRANCH (154fdb UPSTREAM: drm/i915/display/fbc: Make fences a nice-to-have f)
 enum nl80211_sar_type {
 	NL80211_SAR_TYPE_NONE,
 };

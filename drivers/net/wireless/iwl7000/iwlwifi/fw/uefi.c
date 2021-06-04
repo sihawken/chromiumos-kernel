@@ -216,8 +216,11 @@ void *iwl_uefi_get_reduced_power(struct iwl_trans *trans, size_t *len)
 	unsigned long package_size;
 	int err;
 
+<<<<<<< HEAD   (d910fd CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
 	*len = 0;
 
+=======
+>>>>>>> BRANCH (154fdb UPSTREAM: drm/i915/display/fbc: Make fences a nice-to-have f)
 	reduce_power_efivar = kzalloc(sizeof(*reduce_power_efivar), GFP_KERNEL);
 	if (!reduce_power_efivar)
 		return ERR_PTR(-ENOMEM);
@@ -236,6 +239,10 @@ void *iwl_uefi_get_reduced_power(struct iwl_trans *trans, size_t *len)
 	package = kmalloc(package_size, GFP_KERNEL);
 	if (!package) {
 		package = ERR_PTR(-ENOMEM);
+<<<<<<< HEAD   (d910fd CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
+=======
+		*len = 0;
+>>>>>>> BRANCH (154fdb UPSTREAM: drm/i915/display/fbc: Make fences a nice-to-have f)
 		goto out;
 	}
 
