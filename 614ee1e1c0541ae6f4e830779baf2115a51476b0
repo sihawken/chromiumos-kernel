@@ -229,6 +229,30 @@
       },
       "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5096300_51a3bf79",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-06-04T03:53:26Z",
+      "side": 1,
+      "message": "Found this partner bug: https://partnerissuetracker.corp.google.com/u/0/issues/184658568#comment1 to update the EDS where the offset needs too be updated as \n\nIOM_PORT_STATUS[0] - REGBAR + C10160h\nIOM_PORT_STATUS[1] - REGBAR + C10164h\nIOM_PORT_STATUS[2] - REGBAR + C10168h\nIOM_PORT_STATUS[3] - REGBAR + C1016Ch",
+      "parentUuid": "148e98be_83e67848",
+      "range": {
+        "startLine": 568,
+        "startChar": 15,
+        "endLine": 568,
+        "endChar": 20
+      },
+      "revId": "614ee1e1c0541ae6f4e830779baf2115a51476b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
