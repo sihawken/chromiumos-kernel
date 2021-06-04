@@ -1013,11 +1013,11 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
 err_ce_free:
 	ath11k_ce_free_pipes(ab);
 
-err_fw_deinit:
-	ath11k_ahb_fw_resource_deinit(ab);
-
 err_hal_srng_deinit:
 	ath11k_hal_srng_deinit(ab);
+
+err_fw_deinit:
+	ath11k_ahb_fw_resource_deinit(ab);
 
 err_core_free:
 	ath11k_core_free(ab);
