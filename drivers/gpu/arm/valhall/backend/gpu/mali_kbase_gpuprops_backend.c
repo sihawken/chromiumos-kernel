@@ -47,8 +47,8 @@ int kbase_backend_gpuprops_get(struct kbase_device *kbdev,
 	 */
 	if ((registers.gpu_id & GPU_ID_VERSION_PRODUCT_ID) \
 		== GPU_ID2_PRODUCT_MAKE(9, 0, 9, 3)) {
-		registers.gpu_id = GPU_ID2_PRODUCT_MAKE(9, 0, 9, 1) + \
-			GPU_ID_VERSION_ID & registers.gpu_id;
+		registers.gpu_id = GPU_ID2_PRODUCT_MAKE(9, 0, 9, 1) +
+			(GPU_ID2_VERSION & registers.gpu_id);
 		dev_info(kbdev->dev,
 			"Detected G-57 variant with GPU ID %08x. "
 			"Changing the ID to %08x.",
