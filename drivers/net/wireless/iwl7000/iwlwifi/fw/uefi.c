@@ -216,8 +216,11 @@ void *iwl_uefi_get_reduced_power(struct iwl_trans *trans, size_t *len)
 	unsigned long package_size;
 	int err;
 
+<<<<<<< HEAD   (88024f CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
 	*len = 0;
 
+=======
+>>>>>>> BRANCH (e20fbb UPSTREAM: clk: fixed: fix double free in resource managed fi)
 	reduce_power_efivar = kzalloc(sizeof(*reduce_power_efivar), GFP_KERNEL);
 	if (!reduce_power_efivar)
 		return ERR_PTR(-ENOMEM);
@@ -236,6 +239,10 @@ void *iwl_uefi_get_reduced_power(struct iwl_trans *trans, size_t *len)
 	package = kmalloc(package_size, GFP_KERNEL);
 	if (!package) {
 		package = ERR_PTR(-ENOMEM);
+<<<<<<< HEAD   (88024f CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
+=======
+		*len = 0;
+>>>>>>> BRANCH (e20fbb UPSTREAM: clk: fixed: fix double free in resource managed fi)
 		goto out;
 	}
 

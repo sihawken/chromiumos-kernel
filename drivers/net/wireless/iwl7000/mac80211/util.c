@@ -1962,8 +1962,12 @@ static int ieee80211_build_preq_ies_band(struct ieee80211_sub_if_data *sdata,
 		*offset = noffset;
 	}
 
+<<<<<<< HEAD   (88024f CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
 	iftype = ieee80211_vif_type_p2p(&sdata->vif);
 	he_cap = ieee80211_get_he_iftype_cap(sband, iftype);
+=======
+	he_cap = ieee80211_get_he_sta_cap(sband);
+>>>>>>> BRANCH (e20fbb UPSTREAM: clk: fixed: fix double free in resource managed fi)
 	if (he_cap &&
 	    cfg80211_any_usable_channels(local->hw.wiphy, BIT(sband->band),
 					 IEEE80211_CHAN_NO_HE)) {
