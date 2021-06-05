@@ -63,6 +63,24 @@
       "message": "nit: extra blank line",
       "revId": "1d0387bcbb15a170716139c26f57fe2b457e6745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ca7cf1_452a080c",
+        "filename": "drivers/media/platform/camx/cam_sync/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-05T06:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dcb2d0a_e322d6c7",
+      "revId": "1d0387bcbb15a170716139c26f57fe2b457e6745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
