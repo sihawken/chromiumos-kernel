@@ -87,6 +87,7 @@ static int is_hardlockup_buddy_cpu(unsigned int cpu)
 	return 0;
 }
 
+static unsigned long hardlockup_allcpu_dumped;
 void watchdog_check_hardlockup(void)
 {
 	unsigned int next_cpu;
@@ -116,8 +117,13 @@ void watchdog_check_hardlockup(void)
 		if (per_cpu(hard_watchdog_warn, next_cpu) == true)
 			return;
 
-		if (hardlockup_panic)
+		if (hardlockup_panic) {
+			pr_err("--- [DUMP] Start ---\n");
+			if (!test_and_set_bit(0, &hardlockup_allcpu_dumped))
+				trigger_allbutself_cpu_backtrace();
+			pr_err("--- [DUMP] End ---\n");
 			panic("Watchdog detected hard LOCKUP on cpu %u", next_cpu);
+		}
 		else
 			WARN(1, "Watchdog detected hard LOCKUP on cpu %u", next_cpu);
 
