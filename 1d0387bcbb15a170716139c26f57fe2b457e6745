@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "924a556e_b19ba71d",
+        "filename": "drivers/media/platform/camx/cam_smmu/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-07T13:56:09Z",
+      "side": 1,
+      "message": "\u003e Done!.\n\u003e \n\u003e btw, I have fixed it manually, (and it is quite boring :P) do you know of any code formater for Kconfig files\n\nJust `sed`. ;-)",
+      "parentUuid": "667f28f3_3907d34c",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 8
+      },
+      "revId": "1d0387bcbb15a170716139c26f57fe2b457e6745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dcb2d0a_e322d6c7",
