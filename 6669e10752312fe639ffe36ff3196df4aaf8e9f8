@@ -934,6 +934,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe00c86_2ce39431",
+        "filename": "drivers/iio/proximity/sx932x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2021-06-07T02:05:25Z",
+      "side": 1,
+      "message": "remove it and build pass.",
+      "parentUuid": "1301d32a_da430f10",
+      "revId": "6669e10752312fe639ffe36ff3196df4aaf8e9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b4900747_4c354ab9",
@@ -965,6 +983,24 @@
       "writtenOn": "2021-06-05T04:25:45Z",
       "side": 1,
       "message": "Remove, see above.",
+      "revId": "6669e10752312fe639ffe36ff3196df4aaf8e9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4fefb8_a3e6c93d",
+        "filename": "drivers/iio/proximity/sx932x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2021-06-07T02:05:25Z",
+      "side": 1,
+      "message": "remove it and build pass.",
+      "parentUuid": "b9961924_3fa13a8b",
       "revId": "6669e10752312fe639ffe36ff3196df4aaf8e9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
