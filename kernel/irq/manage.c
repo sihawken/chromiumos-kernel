@@ -1237,10 +1237,14 @@ static bool irq_supports_nmi(struct irq_desc *desc)
 	/* Only IRQs directly managed by the root irqchip can be set as NMI */
 	if (d->parent_data)
 		return false;
+
+    pr_err("[TINGHAN] %s %d\n", __func__, __LINE__);
 #endif
 	/* Don't support NMIs for chips behind a slow bus */
 	if (d->chip->irq_bus_lock || d->chip->irq_bus_sync_unlock)
 		return false;
+
+    pr_err("[TINGHAN] %s %d IRQCHIP_SUPPORTS_NMI %d\n", __func__, __LINE__, d->chip->flags & IRQCHIP_SUPPORTS_NMI);
 
 	return d->chip->flags & IRQCHIP_SUPPORTS_NMI;
 }
@@ -2532,11 +2536,21 @@ int request_percpu_nmi(unsigned int irq, irq_handler_t handler,
 
 	desc = irq_to_desc(irq);
 
+    pr_err("[TINGHAN] %s %d %x %d %d %d %d cpu_number %x\n", __func__, __LINE__,
+            desc,
+            !irq_settings_can_request(desc),
+            !irq_settings_is_per_cpu_devid(desc),
+            irq_settings_can_autoenable(desc),
+            !irq_supports_nmi(desc),
+	    *(int *)dev_id);
+
 	if (!desc || !irq_settings_can_request(desc) ||
 	    !irq_settings_is_per_cpu_devid(desc) ||
 	    irq_settings_can_autoenable(desc) ||
 	    !irq_supports_nmi(desc))
 		return -EINVAL;
+
+    pr_err("[TINGHAN] %s %d desc->istate & IRQS_NMI %d\n", __func__, __LINE__, desc->istate & IRQS_NMI);
 
 	/* The line cannot already be NMI */
 	if (desc->istate & IRQS_NMI)

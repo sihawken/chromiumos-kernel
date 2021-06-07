@@ -16,6 +16,10 @@
 static struct irq_desc *ipi_nmi_desc __read_mostly;
 static int ipi_nmi_id __read_mostly;
 
+static int set_smp_dynamic_ipi_result;
+static int set_smp_dynamic_ipi_in;
+static int set_smp_dynamic_ipi_ipi;
+
 bool arm64_supports_nmi(void)
 {
 	if (ipi_nmi_desc)
@@ -34,6 +38,9 @@ void arm64_send_nmi(cpumask_t *mask)
 
 bool arch_trigger_cpumask_backtrace(const cpumask_t *mask, bool exclude_self)
 {
+    pr_err("%s %d ipi_nmi_desc %d set_smp_dynamic_ipi_in %d set_smp_dynamic_ipi_result %d set_smp_dynamic_ipi_ipi %d\n", __func__, __LINE__,
+            ipi_nmi_desc, set_smp_dynamic_ipi_in, set_smp_dynamic_ipi_result, set_smp_dynamic_ipi_ipi);
+
 	if (!ipi_nmi_desc)
 		return false;
 
@@ -72,7 +79,12 @@ void dynamic_ipi_teardown(int cpu)
 
 void __init set_smp_dynamic_ipi(int ipi)
 {
-	if (!request_percpu_nmi(ipi, ipi_nmi_handler, "IPI", &cpu_number)) {
+	set_smp_dynamic_ipi_in = 1;
+	set_smp_dynamic_ipi_result = request_percpu_nmi(ipi, ipi_nmi_handler, "IPI", &cpu_number);
+	set_smp_dynamic_ipi_ipi = ipi;
+
+	/* if (!request_percpu_nmi(ipi, ipi_nmi_handler, "IPI", &cpu_number)) { */
+	if (!set_smp_dynamic_ipi_result) {
 		ipi_nmi_desc = irq_to_desc(ipi);
 		ipi_nmi_id = ipi;
 	}
