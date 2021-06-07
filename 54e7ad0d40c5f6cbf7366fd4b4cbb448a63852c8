@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273686f1_8e8ab4ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457792
+      },
+      "writtenOn": "2021-06-07T21:59:16Z",
+      "side": 1,
+      "message": "Error when running hook script: \n\n[COMMIT 5/5 54e7ad0d40c5] FROMLIST: dma-buf: Add dma_fence_array_for_each (v2)\n[FAILED] chromiumos/third_party/kernel: checkpatch_check\n    ./scripts/checkpatch.pl errors/warnings\n    \n    ERROR: Missing Signed-off-by: line by nominal patch author \u0027\"Christian König\" \u003cckoenig.leichtzumerken@gmail.com\u003e\u0027\n    \n    total: 1 errors, 0 warnings, 57 lines checked\n    \n    NOTE: For some of the reported defects, checkpatch may be able to\n          mechanically convert to the typical style using --fix or --fix-inplace.\n    \n    \"[PATCH] FROMLIST: dma-buf: Add dma_fence_array_for_each (v2)\" has style problems, please review.\n    \n    NOTE: Ignored message types: FILE_PATH_CHANGES GERRIT_CHANGE_ID\n    \n    NOTE: If any of the errors are false positives, please report\n          them to the maintainer, see CHECKPATCH in MAINTAINERS.",
+      "revId": "54e7ad0d40c5f6cbf7366fd4b4cbb448a63852c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
