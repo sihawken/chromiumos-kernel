@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0
+# chromeos-kernel-upstream leaf change for Oak
 VERSION = 5
 PATCHLEVEL = 11
 SUBLEVEL = 0
