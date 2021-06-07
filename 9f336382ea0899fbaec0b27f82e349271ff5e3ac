@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2d9733_3f813a18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-06-07T13:41:05Z",
+      "side": 1,
+      "message": "I believe you didn\u0027t test this since you don\u0027t have any boards yet. Maybe remove it for now?",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "9f336382ea0899fbaec0b27f82e349271ff5e3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9a0ed9_a2ba1380",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-06-07T13:41:05Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "9f336382ea0899fbaec0b27f82e349271ff5e3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aecd7ec_b401bb97",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-06-07T13:41:05Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 5,
+        "startChar": 13,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "9f336382ea0899fbaec0b27f82e349271ff5e3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
