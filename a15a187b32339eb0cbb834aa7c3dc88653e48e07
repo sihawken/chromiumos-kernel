@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d5f18d1_a71528a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-06-07T08:49:58Z",
+      "side": 1,
+      "message": "Done in ps#2",
+      "parentUuid": "171de021_f98f4940",
+      "revId": "a15a187b32339eb0cbb834aa7c3dc88653e48e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e99c0d6_3e14561a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-07T08:43:39Z",
       "side": 1,
       "message": "maybe change the naming?  (xxx_H)",
+      "range": {
+        "startLine": 1055,
+        "startChar": 47,
+        "endLine": 1055,
+        "endChar": 59
+      },
+      "revId": "a15a187b32339eb0cbb834aa7c3dc88653e48e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ab2ec5_10742df0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-06-07T08:49:58Z",
+      "side": 1,
+      "message": "Done in ps#2, thanks",
+      "parentUuid": "a7e1d8fd_8aa57ca5",
       "range": {
         "startLine": 1055,
         "startChar": 47,
