@@ -901,31 +901,44 @@ bool pm_wakeup_pending(void)
 		pm_print_active_wakeup_sources();
 	}
 
+	if (atomic_read(&pm_abort_suspend) > 0) {
+		pr_err("pm_abort_suspend = %d & aborts system suspend\n",
+		       atomic_read(&pm_abort_suspend) > 0);
+	}
 	return ret || atomic_read(&pm_abort_suspend) > 0;
 }
 
 void pm_system_wakeup(void)
 {
+	dump_stack();
 	atomic_inc(&pm_abort_suspend);
 	s2idle_wake();
+	pr_err("pm_abort_suspend = %d\n", atomic_read(&pm_abort_suspend));
 }
 EXPORT_SYMBOL_GPL(pm_system_wakeup);
 
 void pm_system_cancel_wakeup(void)
 {
+	dump_stack();
 	atomic_dec_if_positive(&pm_abort_suspend);
+	pr_err("pm_abort_suspend = %d\n", atomic_read(&pm_abort_suspend));
 }
 
 void pm_wakeup_clear(bool reset)
 {
 	pm_wakeup_irq = 0;
 	if (reset)
+	{
+		dump_stack();
 		atomic_set(&pm_abort_suspend, 0);
+		pr_err("pm_abort_suspend = %d\n", atomic_read(&pm_abort_suspend));
+	}
 }
 
 void pm_system_irq_wakeup(unsigned int irq_number)
 {
 	if (pm_wakeup_irq == 0) {
+		pr_err("pm_system_irq_wakeup() is called & pm_system_wakeup() will be called\n");
 		pm_wakeup_irq = irq_number;
 		pm_system_wakeup();
 	}

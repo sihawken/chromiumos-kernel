@@ -6,6 +6,7 @@
 #include <linux/rcupdate.h>
 #include <linux/vmalloc.h>
 #include <linux/reboot.h>
+#include <linux/suspend.h>
 
 /*
  *	Notifier list for kernel code which wants to be called
@@ -95,7 +96,15 @@ static int notifier_call_chain(struct notifier_block **nl,
 			continue;
 		}
 #endif
+		if (val == PM_SUSPEND_PREPARE)
+			pr_info("Debug: calling %pF(0x%lx)\n",
+				nb->notifier_call, val);
+
 		ret = nb->notifier_call(nb, val, v);
+
+		if (val == PM_SUSPEND_PREPARE)
+			pr_info("Debug: call %pF(0x%lx), ret = 0x%x\n",
+				nb->notifier_call, val, ret);
 
 		if (nr_calls)
 			(*nr_calls)++;

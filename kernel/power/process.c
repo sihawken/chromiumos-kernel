@@ -135,10 +135,19 @@ static int try_to_freeze_tasks(bool user_only)
 int freeze_processes(void)
 {
 	int error;
+	ktime_t start, end, elapsed;
+	unsigned int elapsed_msecs;
 
+	pr_info("Debug: monitor UMH_FREEZING\n");
+	start = ktime_get_boottime();
 	error = __usermodehelper_disable(UMH_FREEZING);
 	if (error)
 		return error;
+	end = ktime_get_boottime();
+	elapsed = ktime_sub(end, start);
+	elapsed_msecs = ktime_to_ms(elapsed);
+	pr_info("Debug: monitor UMH_FREEZING done (elapsed %d.%03d seconds)\n",
+		elapsed_msecs / 1000, elapsed_msecs % 1000);
 
 	/* Make sure this task doesn't get frozen */
 	current->flags |= PF_SUSPEND_TASK;
@@ -147,6 +156,8 @@ int freeze_processes(void)
 		atomic_inc(&system_freezing_cnt);
 
 	pm_wakeup_clear(true);
+	pr_info("Debug: monitor FUSP\n");
+	start = ktime_get_boottime();
 	pr_info("Freezing user space processes ... ");
 	pm_freezing = true;
 	error = try_to_freeze_tasks(true);
@@ -156,6 +167,11 @@ int freeze_processes(void)
 	}
 	pr_cont("\n");
 	BUG_ON(in_atomic());
+	end = ktime_get_boottime();
+	elapsed = ktime_sub(end, start);
+	elapsed_msecs = ktime_to_ms(elapsed);
+	pr_info("Debug: monitor FUSP done (elapsed %d.%03d seconds)\n",
+		elapsed_msecs / 1000, elapsed_msecs % 1000);
 
 	/*
 	 * Now that the whole userspace is frozen we need to disbale

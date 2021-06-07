@@ -344,17 +344,26 @@ static int suspend_test(int level)
 static int suspend_prepare(suspend_state_t state)
 {
 	int error, nr_calls = 0;
+	ktime_t start, end, elapsed;
+	unsigned int elapsed_msecs;
 
 	if (!sleep_state_supported(state))
 		return -EPERM;
 
 	pm_prepare_console();
 
+	pr_info("Debug: monitor PM notify(PM_SUSPEND_PREPARE)\n");
+	start = ktime_get_boottime();
 	error = __pm_notifier_call_chain(PM_SUSPEND_PREPARE, -1, &nr_calls);
 	if (error) {
 		nr_calls--;
 		goto Finish;
 	}
+	end = ktime_get_boottime();
+	elapsed = ktime_sub(end, start);
+	elapsed_msecs = ktime_to_ms(elapsed);
+	pr_info("Debug: monitor PM notify(PM_SUSPEND_PREPARE) done (elapsed %d.%03d seconds)\n",
+		elapsed_msecs / 1000, elapsed_msecs % 1000);
 
 	trace_suspend_resume(TPS("freeze_processes"), 0, true);
 	error = suspend_freeze_processes();
@@ -365,6 +374,7 @@ static int suspend_prepare(suspend_state_t state)
 	suspend_stats.failed_freeze++;
 	dpm_save_failed_step(SUSPEND_FREEZE);
  Finish:
+	pr_info("Debug: monitor PM notify(PM_SUSPEND_PREPARE) aborts, error = %d\n", error);
 	__pm_notifier_call_chain(PM_POST_SUSPEND, nr_calls, NULL);
 	pm_restore_console();
 	return error;
