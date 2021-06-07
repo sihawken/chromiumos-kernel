@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7008eb5_ffddc5df",
+        "filename": "drivers/mfd/mt6360-core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-07T11:01:39Z",
+      "side": 1,
+      "message": "nit: sort the LDOs",
+      "revId": "60996cef47035a17ccee9f4ed08c16cb44ba7cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
