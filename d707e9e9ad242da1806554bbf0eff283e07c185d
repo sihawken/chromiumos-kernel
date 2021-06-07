@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9311e351_387173c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457792
+      },
+      "writtenOn": "2021-06-07T21:57:08Z",
+      "side": 1,
+      "message": "Error when running hook script:\n\n[COMMIT 3/5 d707e9e9ad24] FROMLIST: dma-buf: Add dma_resv_get_singleton_unlocked (v5)\n[FAILED] chromiumos/third_party/kernel: checkpatch_check\n    ./scripts/checkpatch.pl errors/warnings\n    \n    ERROR: Macros with complex values should be enclosed in parentheses\n    #75: FILE: drivers/dma-buf/dma-resv.c:55:\n    +#define dma_fence_deep_dive_for_each(fence, chain, index, head)\t\\\n    +\tdma_fence_chain_for_each(chain, head)\t\t\t\\\n    +\t\tdma_fence_array_for_each(fence, index, chain)\n    \n    ERROR: \"(foo*)\" should be \"(foo *)\"\n    #129: FILE: drivers/dma-buf/dma-resv.c:570:\n    +\tfences \u003d kmalloc_array(num_fences, sizeof(struct dma_fence*),\n    \n    total: 2 errors, 0 warnings, 118 lines checked\n    \n    NOTE: For some of the reported defects, checkpatch may be able to\n          mechanically convert to the typical style using --fix or --fix-inplace.\n    \n    \"[PATCH] FROMLIST: dma-buf: Add dma_resv_get_singleton_unlocked (v5)\" has style problems, please review.\n    \n    NOTE: Ignored message types: FILE_PATH_CHANGES GERRIT_CHANGE_ID\n    \n    NOTE: If any of the errors are false positives, please report\n          them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "d707e9e9ad242da1806554bbf0eff283e07c185d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
