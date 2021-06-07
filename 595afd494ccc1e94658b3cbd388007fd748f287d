@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec134803_11aac9f8",
+        "filename": "drivers/mfd/mt6360-core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-07T10:51:54Z",
+      "side": 1,
+      "message": "Keep file mode as 644. This patch is changing that to 755.",
+      "revId": "595afd494ccc1e94658b3cbd388007fd748f287d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554f783a_704b1ade",
+        "filename": "drivers/mfd/mt6360-core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-07T10:51:54Z",
+      "side": 1,
+      "message": "Why not putting all the Linux header together in lexicographical order?",
+      "revId": "595afd494ccc1e94658b3cbd388007fd748f287d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351e4d57_ea466b3b",
+        "filename": "drivers/mfd/mt6360-core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-07T10:51:54Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed?  I can still build the kernel ToT#46 without slab.h",
+      "revId": "595afd494ccc1e94658b3cbd388007fd748f287d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
