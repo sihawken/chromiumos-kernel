@@ -432,6 +432,7 @@ struct anx7625_data {
 	struct device *codec_dev;
 
 	struct anx7625_port_data typec_ports[2];
+	int powered;
 };
 
 #endif  /* __ANX7625_H__ */

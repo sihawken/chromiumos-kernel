@@ -1129,6 +1129,7 @@ static void anx7625_power_on(struct anx7625_data *ctx)
 	gpiod_set_value(ctx->pdata.gpio_reset, 1);
 	usleep_range(10000, 11000);
 
+	ctx->powered = 1;
 	DRM_DEV_DEBUG_DRIVER(dev, "power on !\n");
 	return;
 reg_err:
@@ -1156,6 +1157,7 @@ static void anx7625_power_standby(struct anx7625_data *ctx)
 	if (ret < 0)
 		DRM_DEV_DEBUG_DRIVER(dev, "cannot disable supplies %d\n", ret);
 
+	ctx->powered = 0;
 	DRM_DEV_DEBUG_DRIVER(dev, "power down\n");
 }
 
@@ -1421,7 +1423,7 @@ static void anx7625_work_func(struct work_struct *work)
 
 	mutex_lock(&ctx->lock);
 
-	if (pm_runtime_suspended(&ctx->client->dev))
+	if (!ctx->powered)
 		goto unlock;
 
 	event = anx7625_hpd_change_detect(ctx);
