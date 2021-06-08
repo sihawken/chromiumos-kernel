@@ -3330,32 +3330,39 @@ static void amdgpu_dm_update_backlight_caps(struct amdgpu_display_manager *dm)
 {
 #if defined(CONFIG_ACPI)
 	struct amdgpu_dm_backlight_caps caps;
-
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	memset(&caps, 0, sizeof(caps));
 
 	if (dm->backlight_caps.caps_valid)
 		return;
 
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	amdgpu_acpi_get_backlight_caps(dm->adev, &caps);
 	if (caps.caps_valid) {
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 		dm->backlight_caps.caps_valid = true;
-		if (caps.aux_support)
+		if (caps.aux_support) {
+			printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 			return;
+		}
 		dm->backlight_caps.min_input_signal = caps.min_input_signal;
 		dm->backlight_caps.max_input_signal = caps.max_input_signal;
 	} else {
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 		dm->backlight_caps.min_input_signal =
 				AMDGPU_DM_DEFAULT_MIN_BACKLIGHT;
 		dm->backlight_caps.max_input_signal =
 				AMDGPU_DM_DEFAULT_MAX_BACKLIGHT;
 	}
 #else
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	if (dm->backlight_caps.aux_support)
 		return;
 
 	dm->backlight_caps.min_input_signal = AMDGPU_DM_DEFAULT_MIN_BACKLIGHT;
 	dm->backlight_caps.max_input_signal = AMDGPU_DM_DEFAULT_MAX_BACKLIGHT;
 #endif
+	printk(KERN_CRIT"SSS %s min_input_signal %d max_input_signal %d %d\n",__func__,dm->backlight_caps.min_input_signal,dm->backlight_caps.max_input_signal,__LINE__);
 }
 
 static int get_brightness_range(const struct amdgpu_dm_backlight_caps *caps,
@@ -3364,11 +3371,14 @@ static int get_brightness_range(const struct amdgpu_dm_backlight_caps *caps,
 	if (!caps)
 		return 0;
 
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	if (caps->aux_support) {
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 		// Firmware limits are in nits, DC API wants millinits.
 		*max = 1000 * caps->aux_max_input_signal;
 		*min = 1000 * caps->aux_min_input_signal;
 	} else {
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 		// Firmware limits are 8-bit, PWM control is 16-bit.
 		*max = 0x101 * caps->max_input_signal;
 		*min = 0x101 * caps->min_input_signal;
@@ -3381,6 +3391,7 @@ static u32 convert_brightness_from_user(const struct amdgpu_dm_backlight_caps *c
 {
 	unsigned min, max;
 
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	if (!get_brightness_range(caps, &min, &max))
 		return brightness;
 
@@ -3394,11 +3405,14 @@ static u32 convert_brightness_to_user(const struct amdgpu_dm_backlight_caps *cap
 {
 	unsigned min, max;
 
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	if (!get_brightness_range(caps, &min, &max))
 		return brightness;
 
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	if (brightness < min)
 		return 0;
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	// Rescale min..max to 0..255
 	return DIV_ROUND_CLOSEST(AMDGPU_MAX_BL_LEVEL * (brightness - min),
 				 max - min);
@@ -3412,18 +3426,24 @@ static int amdgpu_dm_backlight_update_status(struct backlight_device *bd)
 	u32 brightness;
 	bool rc;
 
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	amdgpu_dm_update_backlight_caps(dm);
 	caps = dm->backlight_caps;
 
 	link = (struct dc_link *)dm->backlight_link;
 
 	brightness = convert_brightness_from_user(&caps, bd->props.brightness);
+	printk(KERN_CRIT"SSS %s brightness %u %d\n",__func__,brightness,__LINE__);
 	// Change brightness based on AUX property
-	if (caps.aux_support)
+	if (caps.aux_support) {
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 		rc = dc_link_set_backlight_level_nits(link, true, brightness,
 						      AUX_BL_DEFAULT_TRANSITION_TIME_MS);
-	else
+	}
+	else {
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 		rc = dc_link_set_backlight_level(dm->backlight_link, brightness, 0);
+	}
 
 	return rc ? 0 : 1;
 }
@@ -3433,6 +3453,7 @@ static int amdgpu_dm_backlight_get_brightness(struct backlight_device *bd)
 	struct amdgpu_display_manager *dm = bl_get_data(bd);
 	struct amdgpu_dm_backlight_caps caps;
 
+	printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 	amdgpu_dm_update_backlight_caps(dm);
 	caps = dm->backlight_caps;
 
@@ -3441,15 +3462,23 @@ static int amdgpu_dm_backlight_get_brightness(struct backlight_device *bd)
 		u32 avg, peak;
 		bool rc;
 
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
 		rc = dc_link_get_backlight_level_nits(link, &avg, &peak);
-		if (!rc)
+		if (!rc) {
+			printk(KERN_CRIT"SSS %s brightness %d %d\n",__func__,bd->props.brightness,__LINE__);
 			return bd->props.brightness;
+		}
+		printk(KERN_CRIT"SSS %s brightness %d %d\n",__func__,convert_brightness_to_user(&caps, avg),__LINE__);
 		return convert_brightness_to_user(&caps, avg);
 	} else {
 		int ret = dc_link_get_backlight_level(dm->backlight_link);
 
-		if (ret == DC_ERROR_UNEXPECTED)
+		printk(KERN_CRIT"SSS %s %d\n",__func__,__LINE__);
+		if (ret == DC_ERROR_UNEXPECTED) {
+			printk(KERN_CRIT"SSS %s brightness %d %d\n",__func__,bd->props.brightness,__LINE__);
 			return bd->props.brightness;
+		}
+		printk(KERN_CRIT"SSS %s brightness %d %d\n",__func__,convert_brightness_to_user(&caps, ret),__LINE__);
 		return convert_brightness_to_user(&caps, ret);
 	}
 }
