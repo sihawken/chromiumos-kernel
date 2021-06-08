@@ -331,6 +331,7 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
 			offset = __ffs(status);
 			mask_offset = eint_num >> 5;
 			index = eint_num + offset;
+			pr_err("EINT: eint %d  wakeup \n", index);
 			virq = irq_find_mapping(eint->domain, index);
 			status &= ~BIT(offset);
 
