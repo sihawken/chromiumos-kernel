@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28630c7f_b8a75ef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-08T08:42:51Z",
+      "side": 1,
+      "message": "* Patch 15/28 of the series \"coresight: etm4x: Support for system instructions\".\n* It fixes exception level filtering.\n* We need the patch series to apply future ETM patches cleanly.",
+      "revId": "baf4717e6f51e1957af8c1e7bbef49f6bf63c68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
