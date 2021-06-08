@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1582cdae_318c05f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2021-06-08T22:04:42Z",
+      "side": 1,
+      "message": "BT offload DAI link was added in tgl-013-drop-stable based tplg, thus the corresponding m/c changes to avoid tplg load failure.",
+      "revId": "c836ed39da5dcc005964fe7d48ee5459a444057a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
