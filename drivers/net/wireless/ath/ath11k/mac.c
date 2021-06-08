@@ -4393,7 +4393,8 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
 		if (!ar)
 			continue;
 
-		if (ar->state == ATH11K_STATE_ON)
+		if (ar->state == ATH11K_STATE_ON ||
+		    ar->state == ATH11K_STATE_RESTARTING)
 			break;
 	}
 
