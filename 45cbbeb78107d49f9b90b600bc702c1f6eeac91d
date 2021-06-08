@@ -39,6 +39,69 @@
       "message": "Please also vote for the \"Verified\" field if the CL had been tested. Thanks!",
       "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c4d696_9405e42e",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-08T16:39:52Z",
+      "side": 1,
+      "message": "Sort order is wrong--it should be alphabetical. Thus this should go after all the \"lazor\" entries and before \"pompom\".",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9e4928_3cd7e325",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-08T16:39:52Z",
+      "side": 1,
+      "message": "You don\u0027t _really_ need a separate dts / dtsi when there\u0027s only one revision. Maybe just combine into just a dts file (like homestar).",
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c23f51e_3f647c65",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-08T16:39:52Z",
+      "side": 1,
+      "message": "As far as I can tell this panel has a touchscreen as part of it. Assuming that\u0027s correct. You should add in this file somewhere:\n\n```\nap_ts_pen_1v8: \u0026i2c4 {\n\tstatus \u003d \"okay\";\n\tclock-frequency \u003d \u003c400000\u003e;\n\n\tap_ts: touchscreen@10 {\n\t\tcompatible \u003d \"hid-over-i2c\";\n\t\treg \u003d \u003c0x10\u003e;\n\t\tpinctrl-names \u003d \"default\";\n\t\tpinctrl-0 \u003d \u003c\u0026ts_int_l\u003e, \u003c\u0026ts_reset_l\u003e;\n\n\t\tinterrupt-parent \u003d \u003c\u0026tlmm\u003e;\n\t\tinterrupts \u003d \u003c9 IRQ_TYPE_LEVEL_LOW\u003e;\n\n\t\tpost-power-on-delay-ms \u003d \u003c20\u003e;\n\t\thid-descr-addr \u003d \u003c0x0001\u003e;\n\n\t\tvdd-supply \u003d \u003c\u0026pp3300_ts\u003e;\n\t};\n};\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
