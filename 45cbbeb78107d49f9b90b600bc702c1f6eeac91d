@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73995e80_a5a2a9f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-06-08T16:11:05Z",
+      "side": 1,
+      "message": "I\u0027d suggest to make this more specific - how do you build this (sample command?) , and specify the result too (guess it\u0027s a pass?) \n\nThanks!",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9984d2_35cde95f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-06-08T16:11:05Z",
+      "side": 1,
+      "message": "Please also vote for the \"Verified\" field if the CL had been tested. Thanks!",
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
