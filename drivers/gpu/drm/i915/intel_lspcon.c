@@ -74,7 +74,12 @@ static enum drm_lspcon_mode lspcon_wait_mode(struct intel_lspcon *lspcon,
 	DRM_DEBUG_KMS("Waiting for LSPCON mode %s to settle\n",
 		      lspcon_mode_name(mode));
 
+<<<<<<< HEAD   (e3d689 HACK: CHROMIUM: HID: usbhid: Reset MIMO touch when wedged)
 	wait_for((current_mode = lspcon_get_current_mode(lspcon)) == mode, 400);
+=======
+	wait_for((current_mode = lspcon_get_current_mode(lspcon)) == mode,
+		      1000);
+>>>>>>> CHANGE (bef14e CHROMIUM: drm/i915/lspcon: 1000ms LSPCON timeout)
 	if (current_mode != mode)
 		DRM_ERROR("LSPCON mode hasn't settled\n");
 
