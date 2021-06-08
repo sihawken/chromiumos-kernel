@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424ccf5c_d92b59cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-06-08T22:19:13Z",
+      "side": 1,
+      "message": "I think this looks pretty decent, just a couple of nits...",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c32c14_026382c9",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-06-08T22:19:13Z",
+      "side": 1,
+      "message": "This is not a hot path, I\u0027d drop unlikely. Also I think the style is to have logical operators et the end of the lines, not at beginning.",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5401e2_d994c8ff",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-06-08T22:19:13Z",
+      "side": 1,
+      "message": "Indent with tab here and below.",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413fb6a6_85d3995f",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-06-08T22:19:13Z",
+      "side": 1,
+      "message": "I am not a huge fan of these bitmasks, if you want to use them maybe switch to GENMASK_ULL()? Or, maybe something like below?\n\nu64 sn;\nu32 sn_hi, sn_low;\n\n...\n\nif (top) {\n        sn_hi \u003d value;\n        sn_low \u003d (u32)dev-\u003ebattery_serial_number;\n} else {\n        sn_hi \u003d (u32)(dev-\u003ebattery_serial_number \u003e\u003e 32);\n        sn_low \u003d value;\n}\n\nsn \u003d ((u64)sn_hi \u003c\u003c 32) | sn_low;\n\n...",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
