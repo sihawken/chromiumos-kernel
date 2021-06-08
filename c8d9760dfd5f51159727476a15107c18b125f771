@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a1ff12_64ee0d8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-08T07:44:09Z",
+      "side": 1,
+      "message": "Singleton patch https://lore.kernel.org/patchwork/patch/1290090/ to fix the commit:\n\n6a0953ce7de9 (\"coresight: cti: Add CPU idle pm notifer to CTI devices\")",
+      "revId": "c8d9760dfd5f51159727476a15107c18b125f771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
