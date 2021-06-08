@@ -102,6 +102,30 @@
       },
       "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b0fbb4_d6ca4ee3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-06-08T16:54:07Z",
+      "side": 1,
+      "message": "Yunlong, can you clarify?\nI thought ECS\u0027s plan is to build non-touchscreen SKU only.",
+      "parentUuid": "6c23f51e_3f647c65",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
