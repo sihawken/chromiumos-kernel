@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139249d8_0b955d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-08T08:11:42Z",
+      "side": 1,
+      "message": "* Patch 5/26 of the series https://lists.linaro.org/pipermail/coresight/2020-October/005059.html.\n* We need this patch to apply \"f5bd52 coresight: etm4x: Convert all register accesses\" cleanly.",
+      "revId": "3aa95b128e3dabc47964c0945b83eafea53b7158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
