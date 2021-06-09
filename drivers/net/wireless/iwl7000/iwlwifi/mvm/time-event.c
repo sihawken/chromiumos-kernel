@@ -695,7 +695,12 @@ static bool __iwl_mvm_remove_time_event(struct iwl_mvm *mvm,
 			/* Session protection is still ongoing. Cancel it */
 			iwl_mvm_cancel_session_protection(mvm, mvmvif, id);
 			if (iftype == NL80211_IFTYPE_P2P_DEVICE) {
+<<<<<<< HEAD   (88024f CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
 				iwl_mvm_p2p_roc_finished(mvm);
+=======
+				set_bit(IWL_MVM_STATUS_NEED_FLUSH_P2P, &mvm->status);
+				iwl_mvm_roc_finished(mvm);
+>>>>>>> BRANCH (e20fbb UPSTREAM: clk: fixed: fix double free in resource managed fi)
 			}
 		}
 		return false;
@@ -1023,7 +1028,11 @@ void iwl_mvm_stop_roc(struct iwl_mvm *mvm, struct ieee80211_vif *vif)
 		if (vif->type == NL80211_IFTYPE_P2P_DEVICE) {
 			iwl_mvm_cancel_session_protection(mvm, mvmvif,
 							  mvmvif->time_event_data.id);
+<<<<<<< HEAD   (88024f CHROMIUM: iwl7000: mvm: add lmac/umac PC info in case of err)
 			iwl_mvm_p2p_roc_finished(mvm);
+=======
+			set_bit(IWL_MVM_STATUS_NEED_FLUSH_P2P, &mvm->status);
+>>>>>>> BRANCH (e20fbb UPSTREAM: clk: fixed: fix double free in resource managed fi)
 		} else {
 			iwl_mvm_remove_aux_roc_te(mvm, mvmvif,
 						  &mvmvif->time_event_data);
