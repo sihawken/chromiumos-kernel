@@ -1804,34 +1804,6 @@
 			reg-names = "dcc-base", "dcc-ram-base";
 		};
 
-                cnoc2: interconnect@1500000 {
-                        reg = <0 0x1500000 0 0x1000>;
-                        compatible = "qcom,sc7280-cnoc2";
-                        #interconnect-cells = <2>;
-                        qcom,bcm-voters = <&apps_bcm_voter>;
-                };
-
-                cnoc3: interconnect@1502000 {
-                        reg = <0 0x1502000 0 0x1000>;
-                        compatible = "qcom,sc7280-cnoc3";
-                        #interconnect-cells = <2>;
-                        qcom,bcm-voters = <&apps_bcm_voter>;
-                };
-
-                mc_virt: interconnect@1580000 {
-                        reg = <0 0x1580000 0 0x4>;
-                        compatible = "qcom,sc7280-mc-virt";
-                        #interconnect-cells = <2>;
-                        qcom,bcm-voters = <&apps_bcm_voter>;
-                };
-
-                system_noc: interconnect@1680000 {
-                        reg = <0 0x1680000 0 0x15480>;
-                        compatible = "qcom,sc7280-system-noc";
-                        #interconnect-cells = <2>;
-                        qcom,bcm-voters = <&apps_bcm_voter>;
-                };
-
                 pcie1_phy: phy@1c0e000 {
                         compatible = "qcom,sm8250-qmp-gen3x2-pcie-phy";
                         reg = <0 0x01c0e000 0 0x1c0>;
