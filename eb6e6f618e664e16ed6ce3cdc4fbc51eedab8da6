@@ -34,6 +34,24 @@
       "parentUuid": "5b0fcd7e_bf6ae5a5",
       "revId": "eb6e6f618e664e16ed6ce3cdc4fbc51eedab8da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "704473bd_66b9b819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-06-09T03:49:13Z",
+      "side": 1,
+      "message": "Dheeraj,\n\nI tried raising the new patchset to resolve the merge conflict. But it is not happening. In my local workspace, this CL is cherry-picked properly w/o any conflicts.\nWe can give a try only after th dependency CL(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2576307/4) merged in the tree.\n\nCould you please merge this dependency CL (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2576307/) 1st and then we can try resolving the merge conflicts in this CL?\n\nRegards,\nMahaaraja",
+      "parentUuid": "19a78dce_cf632674",
+      "revId": "eb6e6f618e664e16ed6ce3cdc4fbc51eedab8da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
