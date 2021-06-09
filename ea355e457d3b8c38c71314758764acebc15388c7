@@ -33,6 +33,24 @@
       "message": "Functionality Test:\n\n- The non_aggr_sw_retry_thold debugfs was present after adding this CL\n- Successfully able to read and write the debugfs \n\nSanity Test:\n\nWe have carried Sanity test and below are the tests which we have carried with the results:\n- Connected a wireless STA on 5Ghz and run connect/disconnect test from wireless STA on 5GHz - Test duration 1hr\n- Run bi-directional traffic between the wirelessly connected 5GHz station with wired STA connected to Gale LAN0 - Test duration 1 hr\n\n\u003e Test results: There was no kernel panic, reboot etc observed during these 2hrs.\n",
       "revId": "ea355e457d3b8c38c71314758764acebc15388c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76993af1_62c44533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2021-06-09T03:51:14Z",
+      "side": 1,
+      "message": "Dheeraj,\n\nI tried raising the new patchset to resolve the merge conflict. But it is not happening. In my local workspace, this CL is cherry-picked properly w/o any conflicts.\nWe can give a try only after th dependency CL(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2576307/4) merged in the tree.\n\nCould you please merge this dependency CL (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2576307/) 1st and then we can try resolving the merge conflicts in this CL?\n\nRegards,\nMahaaraja",
+      "parentUuid": "1fbae4da_583c40af",
+      "revId": "ea355e457d3b8c38c71314758764acebc15388c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
