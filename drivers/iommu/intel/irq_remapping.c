@@ -802,15 +802,19 @@ static inline void set_irq_posting_cap(void)
 		 * should have X86_FEATURE_CX16 support, this has been confirmed
 		 * with Intel hardware guys.
 		 */
-		if (boot_cpu_has(X86_FEATURE_CX16))
-			intel_irq_remap_ops.capability |= 1 << IRQ_POSTING_CAP;
-
-		for_each_iommu(iommu, drhd)
-			if (!cap_pi_support(iommu->cap)) {
-				intel_irq_remap_ops.capability &=
-						~(1 << IRQ_POSTING_CAP);
-				break;
-			}
+		if (boot_cpu_has(X86_FEATURE_CX16)) {
+			for_each_iommu(iommu, drhd)
+				if (cap_pi_support(iommu->cap)) {
+					/*
+					 * Platform is regarded as pi-support,
+					 * when at least one of the iommus
+					 * has pi cap.
+					 */
+					intel_irq_remap_ops.capability |=
+						1 << IRQ_POSTING_CAP;
+					break;
+				}
+		}
 	}
 }
 
