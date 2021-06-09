@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23471922_0f825b57",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-09T20:58:34Z",
+      "side": 1,
+      "message": "Noted, thanks.",
+      "parentUuid": "e3c32c14_026382c9",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b5401e2_d994c8ff",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-08T22:19:13Z",
       "side": 1,
       "message": "Indent with tab here and below.",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f724a0f_7e420a2a",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-09T20:58:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b5401e2_d994c8ff",
       "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2021-06-08T22:19:13Z",
       "side": 1,
       "message": "I am not a huge fan of these bitmasks, if you want to use them maybe switch to GENMASK_ULL()? Or, maybe something like below?\n\nu64 sn;\nu32 sn_hi, sn_low;\n\n...\n\nif (top) {\n        sn_hi \u003d value;\n        sn_low \u003d (u32)dev-\u003ebattery_serial_number;\n} else {\n        sn_hi \u003d (u32)(dev-\u003ebattery_serial_number \u003e\u003e 32);\n        sn_low \u003d value;\n}\n\nsn \u003d ((u64)sn_hi \u003c\u003c 32) | sn_low;\n\n...",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f79d20_aa93f9b8",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-09T20:58:34Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll look at those alternatives. That could also prevent needing the (u64)(u32)(s32 value) chained cast, which almost deserves a comment.",
+      "parentUuid": "413fb6a6_85d3995f",
       "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
