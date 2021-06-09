@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edbef43_bebe6e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-09T20:02:32Z",
+      "side": 1,
+      "message": "Oops, thanks! Usually I remember about 5.10 but not always.",
+      "revId": "70862b3f0af96c5e3b2cf7e000abdf630e2f6751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
