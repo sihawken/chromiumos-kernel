@@ -16,6 +16,23 @@
       "message": "* Patch 16 of a 28-part series posted to lists.\n* We\u0027ve already landed 1-5; 6+ are in this series and in order.\n* No obvious missing dependencies.\n* I don\u0027t think we have a burning need for this series, but if it makes future patches that we care about easier to pick then it should be fine.\n",
       "revId": "c487cb7ab09f354e01c96ef7b18a2ba65547d746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd3cd1f_00892f17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-09T02:10:29Z",
+      "side": 1,
+      "message": "* Patch 16/28 of the series \"coresight: etm4x: Support for system instructions\".\n* Clean-up for the ETM exception level filtering.\n* We need the patch series to apply future ETM patches cleanly.",
+      "revId": "c487cb7ab09f354e01c96ef7b18a2ba65547d746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
