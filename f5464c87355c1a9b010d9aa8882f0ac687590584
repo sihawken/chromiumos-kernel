@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fa9a4f_c843a509",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-09T22:21:38Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:2950556 ?",
+      "revId": "f5464c87355c1a9b010d9aa8882f0ac687590584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
