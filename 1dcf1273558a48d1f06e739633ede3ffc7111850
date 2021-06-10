@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba71d95f_018fdb29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2021-06-10T15:54:43Z",
+      "side": 1,
+      "message": "On v4.4, we get the slice_total and subslice_total fields from the intel_device_info struct returned by intel_info() (which in turn is obtained using INTEL_INFO(dev_priv) instead of i915-\u003egt.info). The reason is that intel_device_info on v4.4 does not have a separate sseu member.",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698ef086_db119e95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2021-06-10T15:54:43Z",
+      "side": 1,
+      "message": "Can you explain more why this can be done? I looked through the code, and here\u0027s my understanding (I don\u0027t know if it\u0027s correct):\n\n- It doesn\u0027t look like slice_mask is simply a rename of slice_total.\n- slice_mask seems to be a bitmask where each set bit represents a slice.\n- slice_total seems to be the number of set bits in that mask.\n- So when you do ffs(sseu-\u003eslice_mask) - 1, you\u0027re getting the first slice.\n- However, I\u0027m not sure what ffs(info-\u003eslice_total) - 1 means: ffs(info-\u003eslice_total) would give you the first set bit in the slice_total not the mask that it was calculated from. Are you sure you didn\u0027t mean info-\u003eslice_total - 1 to maybe represent the last slice? I just don\u0027t know how based on just the slice_total you can pick a slice that is enabled.",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8571651e_c8e7ef7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2021-06-10T15:54:43Z",
+      "side": 1,
+      "message": "I also need more detailed justification for this equality. I couldn\u0027t understand it as much as slice_mask vs. slice_total because I haven\u0027t understood the meaning of the return value of intel_sseu_get_subslices().",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb64b911_5cadd83c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2021-06-10T15:54:43Z",
+      "side": 1,
+      "message": "4.4",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f76d365_b4b69088",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2021-06-10T15:54:43Z",
+      "side": 1,
+      "message": "Can you also explain why \"Trust programmed MCR in read_subslice_reg\" wouldn\u0027t need to be backported for v4.4?",
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9d3c91_545df44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2021-06-10T15:54:43Z",
+      "side": 1,
+      "message": "Thanks Cooper. A few questions to get started.",
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
