@@ -16,6 +16,24 @@
       "message": "cq depend to new patch",
       "revId": "70f619a247c6868ca1cfc5c3df6a5620512acee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12cc51f_cbd6eb41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-06-10T02:16:23Z",
+      "side": 1,
+      "message": "add Cq-Depend: chromium:2946884 (depend with BACKPORT: FROMGIT: ASoC: Intel: add sof-cs42l42 machine driver)",
+      "parentUuid": "72a25756_ce9c2190",
+      "revId": "70f619a247c6868ca1cfc5c3df6a5620512acee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
