@@ -90,6 +90,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfef6382_fe9377d7",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-10T21:12:10Z",
+      "side": 1,
+      "message": "Oh, this is a bug; by filtering each 32-bit half against zero, it would not be able to set a new S/N that was had a hi or lo word that was actually 0, instead the last set word would stick. Instead we need to compare the entire dword to 0 when we flush the result.",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "413fb6a6_85d3995f",
         "filename": "drivers/hid/hid-input.c",
         "patchSetId": 2
