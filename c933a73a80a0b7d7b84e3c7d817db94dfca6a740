@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32af74ae_3193c663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-06-10T21:34:07Z",
+      "side": 1,
+      "message": "Seems like it was a series of 4?\n\nhttps://patchwork.kernel.org/project/linux-pm/list/?series\u003d335707\n\nshould we pick the other two?\n\n8aaf6264fc7f opp: Remove _dev_pm_opp_find_and_remove_table() wrapper\nf3364e17d571 opp: Split out _opp_set_rate_zero()",
+      "revId": "c933a73a80a0b7d7b84e3c7d817db94dfca6a740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
