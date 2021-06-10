@@ -16,6 +16,24 @@
       "message": "Seems like it was a series of 4?\n\nhttps://patchwork.kernel.org/project/linux-pm/list/?series\u003d335707\n\nshould we pick the other two?\n\n8aaf6264fc7f opp: Remove _dev_pm_opp_find_and_remove_table() wrapper\nf3364e17d571 opp: Split out _opp_set_rate_zero()",
       "revId": "c933a73a80a0b7d7b84e3c7d817db94dfca6a740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72846dc5_35cfd07d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-10T21:39:05Z",
+      "side": 1,
+      "message": "\u003e Seems like it was a series of 4?\n\u003e \n\u003e https://patchwork.kernel.org/project/linux-pm/list/?series\u003d335707\n\u003e \n\u003e should we pick the other two?\n\u003e \n\u003e 8aaf6264fc7f opp: Remove _dev_pm_opp_find_and_remove_table() wrapper\n\u003e f3364e17d571 opp: Split out _opp_set_rate_zero()\n\nSure, I\u0027ll throw them up. I had them locally and then too them out since they\u0027re basically no-ops, so unless we\u0027re picking more patches in OPP we don\u0027t _really_ need them.",
+      "parentUuid": "32af74ae_3193c663",
+      "revId": "c933a73a80a0b7d7b84e3c7d817db94dfca6a740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
