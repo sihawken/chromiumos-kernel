@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e40e336_9f9b598d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-06-11T16:53:23Z",
+      "side": 1,
+      "message": "Verified on Brya with this patch and the Cq-Depend one, HDMI and type-C hotplug work successfully.",
+      "revId": "24b9f214ba79873da72b48a4f69c82da573400dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
