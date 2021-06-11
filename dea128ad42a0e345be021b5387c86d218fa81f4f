@@ -16,6 +16,24 @@
       "message": "The CQ error is weird.  But maybe it needs a rebase.",
       "revId": "dea128ad42a0e345be021b5387c86d218fa81f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50387fd_88b59c53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-06-11T04:56:25Z",
+      "side": 1,
+      "message": "Yes, the build error message is because another patch that is Cq-Depended needs to be rebased",
+      "parentUuid": "b544e16b_54410300",
+      "revId": "dea128ad42a0e345be021b5387c86d218fa81f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
