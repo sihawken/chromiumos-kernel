@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cddb628_82e64336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-11T18:02:37Z",
+      "side": 1,
+      "message": "* This is a singleton patch which fixes commit 88f11864cf1d (CL:2955007).",
+      "revId": "69f7c834bf019b477149523f909299f331fbb669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
