@@ -148,7 +148,6 @@ struct cam_soc_gpio_data {
  * @rgltr:                  Array of associated regulator resources
  * @rgltr_delay:            Array of regulator delay values
  * @num_pds:                Number of power domains
- * @pds_name:               Array of power domain names
  * @pds:                    Array of associated power domain resources
  * @num_clk:                Number of clocks
  * @clk_name:               Array of clock names
@@ -196,7 +195,6 @@ struct cam_hw_soc_info {
 	uint32_t                        rgltr_delay[CAM_SOC_MAX_REGULATOR];
 
 	uint32_t                        num_pds;
-	const char                     *pds_name[CAM_SOC_MAX_POWER_DOMAINS];
 	struct device                  *pds[CAM_SOC_MAX_POWER_DOMAINS];
 
 	uint32_t                        use_shared_clk;

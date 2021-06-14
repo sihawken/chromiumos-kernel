@@ -1163,7 +1163,7 @@ static int cam_soc_util_get_dt_regulator_info
 static int cam_soc_util_get_dt_power_domain_info
 	(struct cam_hw_soc_info *soc_info)
 {
-	int rc = 0, count = 0, i = 0;
+	int rc = 0, i = 0;
 	struct device_node *of_node = NULL;
 
 	if (!soc_info || !soc_info->dev) {
@@ -1172,50 +1172,38 @@ static int cam_soc_util_get_dt_power_domain_info
 	}
 
 	of_node = soc_info->dev->of_node;
-
-	soc_info->num_pds = 0;
-	count = of_property_count_strings(of_node, "power-domain-names");
-	if (count != -EINVAL) {
-		if (count <= 0) {
-			CAM_ERR(CAM_UTIL, "no power domains found");
-			count = 0;
-			return -EINVAL;
-		}
-
-		soc_info->num_pds = count;
-
-	} else {
-		CAM_DBG(CAM_UTIL, "No power-domain node found");
-		return 0;
-	}
+	soc_info->num_pds = of_count_phandle_with_args(of_node, "power-domains",
+		"#power-domain-cells");
+	CAM_DBG(CAM_UTIL, "%d power domains found", soc_info->num_pds);
 
 	for (i = 0; i < soc_info->num_pds; i++) {
-		rc = of_property_read_string_index(of_node,
-			"power-domain-names", i, &soc_info->pds_name[i]);
-		CAM_DBG(CAM_UTIL, "pds_name[%d] = %s",
-			i, soc_info->pds_name[i]);
-		if (rc) {
-			CAM_ERR(CAM_UTIL, "no power domain resource at cnt=%d",
-				i);
-			return -ENODEV;
-		}
-
 		soc_info->pds[i] = genpd_dev_pm_attach_by_id(soc_info->dev, i);
 		if (!soc_info->pds[i])
 			rc = -ENODEV;
 		else
 			rc = IS_ERR(soc_info->pds[i]) ?
-				    PTR_ERR(soc_info->pds[i]) : 0;
-		if (rc == -EPROBE_DEFER) {
+				PTR_ERR(soc_info->pds[i]) : 0;
+
+		/*
+		 * If only one power-domain is defined in dtsi than
+		 * genpd_dev_pm_attach attaches power-domain in probe and
+		 * later calling genpd_dev_pm_attach_by_id returns -EEXIST.
+		 * genpd_dev_pm_attach does not enable power-domain.
+		 */
+		if (rc == -EEXIST && soc_info->num_pds == 1) {
+			pm_runtime_enable(soc_info->dev);
+			soc_info->pds[0] = soc_info->dev;
+		}
+		else if (rc == -EPROBE_DEFER) {
 			return rc;
 		} else if (rc < 0) {
-			CAM_ERR(CAM_ISP, "Failed to attach power domain %s: %d",
-				soc_info->pds_name[i], rc);
+			CAM_ERR(CAM_UTIL,
+				"Failed to attach power domain %d: %d",	i, rc);
 			return rc;
 		}
 	}
 
-	return rc;
+	return 0;
 }
 
 int cam_soc_util_get_dt_properties(struct cam_hw_soc_info *soc_info)
@@ -1541,8 +1529,7 @@ int cam_soc_util_power_domain_enable_default(
 				INT_MAX);
 			rc = pm_runtime_get_sync(soc_info->pds[j]);
 			if (rc) {
-				CAM_ERR(CAM_UTIL, "%s enable failed",
-					soc_info->pds_name[j]);
+				CAM_ERR(CAM_UTIL, "%d pd enable failed", j);
 				goto disable_pds;
 			}
 		}
@@ -1712,6 +1699,14 @@ int cam_soc_util_release_platform_resource(struct cam_hw_soc_info *soc_info)
 			regulator_put(soc_info->rgltr[i]);
 			soc_info->rgltr[i] = NULL;
 		}
+	}
+
+	if (soc_info->num_pds == 1) {
+		if (soc_info->pds[0]) {
+			pm_runtime_disable(soc_info->pds[0]);
+			soc_info->pds[0] = NULL;
+		}
+		soc_info->num_pds = 0;
 	}
 
 	for (i = soc_info->num_reg_map - 1; i >= 0; i--) {
