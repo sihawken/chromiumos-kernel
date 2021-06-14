@@ -1528,14 +1528,14 @@ int cam_soc_util_power_domain_enable_default(
 			dev_pm_genpd_set_performance_state(soc_info->pds[j],
 				INT_MAX);
 			rc = pm_runtime_get_sync(soc_info->pds[j]);
-			if (rc) {
+			if (rc < 0) {
 				CAM_ERR(CAM_UTIL, "%d pd enable failed", j);
 				goto disable_pds;
 			}
 		}
 	}
 
-	return rc;
+	return 0;
 
 disable_pds:
 	for (j--; j >= 0; j--) {
