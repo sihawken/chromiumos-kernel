@@ -634,6 +634,8 @@ static int ath11k_core_soc_create(struct ath11k_base *ab)
 {
 	int ret;
 
+	printk("inside ath11k core soc \n");
+
 	ret = ath11k_qmi_init_service(ab);
 	if (ret) {
 		ath11k_err(ab, "failed to initialize qmi :%d\n", ret);
@@ -651,6 +653,8 @@ static int ath11k_core_soc_create(struct ath11k_base *ab)
 		ath11k_err(ab, "failed to power up :%d\n", ret);
 		goto err_debugfs_reg;
 	}
+
+	printk("ending ath11k core soc \n");
 
 	return 0;
 
@@ -672,6 +676,8 @@ static void ath11k_core_soc_destroy(struct ath11k_base *ab)
 static int ath11k_core_pdev_create(struct ath11k_base *ab)
 {
 	int ret;
+
+	printk("Inside ath11k core pdev create\n");
 
 	ret = ath11k_debugfs_pdev_create(ab);
 	if (ret) {
@@ -703,6 +709,8 @@ static int ath11k_core_pdev_create(struct ath11k_base *ab)
 		ath11k_err(ab, "failed to init spectral %d\n", ret);
 		goto err_thermal_unregister;
 	}
+
+	printk("End of ath11k pdev create\n");
 
 	return 0;
 
@@ -1091,6 +1099,9 @@ int ath11k_core_init(struct ath11k_base *ab)
 		return ret;
 	}
 
+	/*printk("trying qmi fw ready\n");
+	ret = ath11k_core_qmi_firmware_ready(ab);
+	printk("ending qmi fw ready ret= %d\n",ret);*/
 	return 0;
 }
 EXPORT_SYMBOL(ath11k_core_init);

@@ -89,7 +89,6 @@ struct ath11k_pci {
 	unsigned long flags;
 	u16 link_ctl;
 
-	const struct ath11k_msi_config *msi_config;
 	unsigned long irq_flags;
 	void (*ext_grp_disable)(struct ath11k_ext_irq_grp *irq_grp);
 	void (*ext_grp_enable)(struct ath11k_ext_irq_grp *irq_grp);

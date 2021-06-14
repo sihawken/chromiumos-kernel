@@ -636,11 +636,12 @@ static irqreturn_t ath11k_pci_ce_interrupt_handler(int irq, void *arg)
 {
 	struct ath11k_ce_pipe *ce_pipe = arg;
 	struct ath11k_base *ab = ce_pipe->ab;
+	int irq_idx;
 
 	/* last interrupt received for this CE */
 	ce_pipe->timestamp = jiffies;
 
-	int irq_idx = ATH11K_PCI_IRQ_CE0_OFFSET + ce_pipe->pipe_num;
+	irq_idx = ATH11K_PCI_IRQ_CE0_OFFSET + ce_pipe->pipe_num;
 
 	if (!ab->ce_irq_enabled_flag)
 		return IRQ_HANDLED;
@@ -758,6 +759,7 @@ static int ath11k_pci_ext_grp_napi_poll(struct napi_struct *napi, int budget)
 static irqreturn_t ath11k_pci_ext_interrupt_handler(int irq, void *arg)
 {
 	struct ath11k_ext_irq_grp *irq_grp = arg;
+	int i;
 
 	if (!irq_grp->ab->ext_irq_enabled_flag)
 		return IRQ_HANDLED;
@@ -925,7 +927,7 @@ static void ath11k_pci_init_irq_handlers(struct ath11k_pci *ab_pci, bool multipl
 		ab_pci->ext_grp_disable = ath11k_pci_ext_grp_disable_multiple_msi;
 		ab_pci->ce_irq_enable = ath11k_pci_ce_irq_enable_multiple_msi;
 		ab_pci->ce_irq_disable = ath11k_pci_ce_irq_disable_multiple_msi;
-		ab_pci->msi_config = &msi_config;
+		ab_pci->msi_config = &ath11k_msi_config[0];
 		ab_pci->irq_flags = IRQF_SHARED;
 	} else {
 		ab_pci->vectors_32_capability = false;
@@ -1323,12 +1325,16 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
 	u32 soc_hw_version_major, soc_hw_version_minor;
 	int ret;
 
+	printk("Inside ath11k probe 0\n");
+
 	ab = ath11k_core_alloc(&pdev->dev, sizeof(*ab_pci), ATH11K_BUS_PCI,
 			       &ath11k_pci_bus_params);
 	if (!ab) {
 		dev_err(&pdev->dev, "failed to allocate ath11k base\n");
 		return -ENOMEM;
 	}
+
+	printk("Inside ath11k probe 1\n");
 
 	ab->dev = &pdev->dev;
 	pci_set_drvdata(pdev, ab);
@@ -1345,6 +1351,8 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
 		ath11k_err(ab, "failed to claim device: %d\n", ret);
 		goto err_free_core;
 	}
+
+	printk("Inside ath11k probe 2\n");
 
 	switch (pci_dev->device) {
 	case QCA6390_DEVICE_ID:
@@ -1389,15 +1397,21 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
 		goto err_pci_free_region;
 	}
 
+	printk("Inside ath11k probe 3\n");
+
 	ret = ath11k_pci_enable_msi(ab_pci);
 	if (ret) {
 		ath11k_err(ab, "failed to enable msi: %d\n", ret);
 		goto err_pci_free_region;
 	}
 
+	printk("Inside ath11k probe 4\n");
+
 	ret = ath11k_core_pre_init(ab);
 	if (ret)
 		goto err_pci_disable_msi;
+
+	printk("Inside ath11k probe 5\n");
 
 	ret = ath11k_mhi_register(ab_pci);
 	if (ret) {
@@ -1405,9 +1419,13 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
 		goto err_pci_disable_msi;
 	}
 
+	printk("Inside ath11k probe 6\n");
+
 	ret = ath11k_hal_srng_init(ab);
 	if (ret)
 		goto err_mhi_unregister;
+
+	printk("Inside ath11k probe 7\n");
 
 	ret = ath11k_ce_alloc_pipes(ab);
 	if (ret) {
@@ -1415,13 +1433,19 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
 		goto err_hal_srng_deinit;
 	}
 
+	printk("Inside ath11k probe 8\n");
+
 	ath11k_pci_init_qmi_ce_config(ab);
+
+	printk("Inside ath11k probe 9\n");
 
 	ret = ath11k_pci_config_irq(ab);
 	if (ret) {
 		ath11k_err(ab, "failed to config irq: %d\n", ret);
 		goto err_ce_free;
 	}
+
+	printk("Inside ath11k probe 10\n");
 
 	/* kernel may allocate a dummy vector before request_irq and
 	 * then allocate a real vector when request_irq is called.
@@ -1434,11 +1458,16 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
 		goto err_ce_free;
 	}
 
+	printk("Inside ath11k probe 11\n");
+
 	ret = ath11k_core_init(ab);
 	if (ret) {
 		ath11k_err(ab, "failed to init core: %d\n", ret);
 		goto err_free_irq;
 	}
+
+	printk("ath11k pci probe completed\n");
+
 	return 0;
 
 err_free_irq:
