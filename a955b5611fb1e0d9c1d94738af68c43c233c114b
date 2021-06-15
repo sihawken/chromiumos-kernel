@@ -16,6 +16,52 @@
       "message": "Waiting for SmartLock E2E validation help from hansberry@.",
       "revId": "a955b5611fb1e0d9c1d94738af68c43c233c114b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd83c47d_dc83b64f",
+        "filename": "net/bluetooth/hci_conn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-06-15T23:30:56Z",
+      "side": 1,
+      "message": "Q: How do we select the value? I imagine this would work only for the advertiser with relatively small advertising interval?",
+      "range": {
+        "startLine": 1232,
+        "startChar": 64,
+        "endLine": 1232,
+        "endChar": 68
+      },
+      "revId": "a955b5611fb1e0d9c1d94738af68c43c233c114b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced05ef5_9e91ec9d",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-06-15T23:30:56Z",
+      "side": 1,
+      "message": "Where is the reference of this variable?",
+      "range": {
+        "startLine": 2652,
+        "startChar": 22,
+        "endLine": 2652,
+        "endChar": 29
+      },
+      "revId": "a955b5611fb1e0d9c1d94738af68c43c233c114b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
