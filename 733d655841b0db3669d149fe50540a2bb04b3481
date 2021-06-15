@@ -16,6 +16,23 @@
       "message": "if its a modified upstream patch then lable is just BACKPORT",
       "revId": "733d655841b0db3669d149fe50540a2bb04b3481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c7f9bb_a8002a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-06-15T01:17:35Z",
+      "side": 1,
+      "message": "build pass on kernel 5.10 ",
+      "revId": "733d655841b0db3669d149fe50540a2bb04b3481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
