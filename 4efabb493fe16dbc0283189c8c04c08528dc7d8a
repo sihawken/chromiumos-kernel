@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6905c2_e3c12299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-15T13:47:24Z",
+      "side": 1,
+      "message": "\u003e Verified +1\n\nIf you answer yes or no to the question (ideally with some sort of evidence, maybe posted on the bug) then you could probably get a +2.",
+      "revId": "4efabb493fe16dbc0283189c8c04c08528dc7d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59b9690c_9891f0f1",
