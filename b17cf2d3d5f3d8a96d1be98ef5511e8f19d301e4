@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772fe79b_69acbdda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-06-15T01:19:52Z",
+      "side": 1,
+      "message": "build pass on kernel 5.10 ",
+      "revId": "b17cf2d3d5f3d8a96d1be98ef5511e8f19d301e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
