@@ -16,6 +16,23 @@
       "message": "enable auxadc in dts. please add in TOT. \nThanks.",
       "revId": "fe7b7ce7b0812f749a359d628a274f24d3b72b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1438ee55_4208c099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1503192
+      },
+      "writtenOn": "2021-06-15T03:29:03Z",
+      "side": 1,
+      "message": "enable auxadc in devicetree. Please add to TOT.\nThanks",
+      "revId": "fe7b7ce7b0812f749a359d628a274f24d3b72b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
