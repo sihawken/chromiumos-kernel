@@ -792,7 +792,7 @@ alloc_pdp(struct i915_address_space *vm)
 
 	GEM_BUG_ON(!use_4lvl(vm));
 
-	pdp = kzalloc(sizeof(*pdp), GFP_KERNEL);
+	pdp = kzalloc(sizeof(*pdp), I915_GFP_ALLOW_FAIL);
 	if (!pdp)
 		return ERR_PTR(-ENOMEM);
 
