@@ -35,7 +35,7 @@ void ath11k_coredump_m3_dump(struct ath11k_base *ab,
 			     struct ath11k_qmi_m3_dump_upload_req_data *event_data)
 {
 	struct target_mem_chunk *target_mem = ab->qmi.target_mem;
-	struct ath11k_m3_dump_segment *segment;
+	struct ath11k_dump_segment *segment;
 	struct ath11k_dump_file_data *file_data;
 	size_t header_size;
 	int ret = 0, i;
@@ -72,38 +72,39 @@ void ath11k_coredump_m3_dump(struct ath11k_base *ab,
 
 	file_data->num_seg = 1;
 	file_data->seg_size = sizeof(*segment);
+	file_data->pdev_id = event_data->pdev_id;
 
 	/* copy segment details to file */
 	buf += offsetof(struct ath11k_dump_file_data, seg);
-	file_data->seg = (struct ath11k_m3_dump_segment *)buf;
+	file_data->seg = (struct ath11k_dump_segment *)buf;
 
-	segment->addr = ioremap(target_mem[i].paddr, target_mem[i].size);
-	if (!segment->addr) {
+	segment->vaddr = ioremap(target_mem[i].paddr, target_mem[i].size);
+	if (!segment->vaddr) {
 		ath11k_warn(ab, "qmi failed to ioremap M3 dump region\n");
 		ret = -ENOMEM;
 		vfree(segment);
 		goto send_resp;
 	}
 
-	segment->size = event_data->size;
-	segment->pdev_id = event_data->pdev_id;
-	segment->timestamp = ktime_to_ms(ktime_get());
+	segment->len = event_data->size;
+	segment->type = ATH11K_FW_M3_DUMP_DATA;
+	segment->addr = target_mem[i].paddr;
 
 	memcpy(file_data->seg, segment, sizeof(*segment));
 
-	dump = vzalloc(header_size + segment->size);
+	dump = vzalloc(header_size + segment->len);
 	if (!dump) {
 		ret = -ENOMEM;
 		goto send_resp;
 	}
 
 	memcpy(dump, (void *)file_data, header_size);
-	memcpy(dump + header_size, segment->addr, segment->size);
+	memcpy(dump + header_size, segment->vaddr, segment->len);
 
-	dev_coredumpv(ab->dev, dump, header_size + segment->size,
+	dev_coredumpv(ab->dev, dump, header_size + segment->len,
 		      GFP_KERNEL);
 
-	iounmap(segment->addr);
+	iounmap(segment->vaddr);
 
 send_resp:
 	ret = ath11k_qmi_m3_dump_upload_done_ind_send(ab, event_data->pdev_id, ret);
