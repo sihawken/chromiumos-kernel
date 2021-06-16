@@ -31,7 +31,7 @@ static int vid_out_queue_setup(struct vb2_queue *vq,
 	unsigned int size = dev->bytesperline_out[0] * h + vfmt->data_offset[0];
 	unsigned p;
 
-	for (p = vfmt->buffers; p < vfmt->planes; p++)
+	for (p = vfmt->buffers; p < vfmt->planes;p++)
 		size += dev->bytesperline_out[p] * h / vfmt->vdownsampling[p] +
 			vfmt->data_offset[p];
 
