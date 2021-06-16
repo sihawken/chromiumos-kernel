@@ -149,7 +149,7 @@ static int gna_devm_register_misc_dev(struct device *parent, struct miscdevice *
 
 static void gna_pm_init(struct device *dev)
 {
-	pm_runtime_set_autosuspend_delay(dev, 200);
+	pm_runtime_set_autosuspend_delay(dev, 2000);
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_allow(dev);
