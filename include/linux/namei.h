@@ -80,7 +80,7 @@ extern void unlock_rename(struct dentry *, struct dentry *);
 
 extern int __must_check nd_jump_link(struct path *path);
 
-extern int nameidata_set_temporary(const char __user *dir_name);
+extern int nameidata_set_temporary(struct filename *name);
 extern void nameidata_restore_temporary(void);
 extern int nameidata_get_total_link_count(void);
 

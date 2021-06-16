@@ -3243,7 +3243,8 @@ long do_mount(const char *dev_name, const char __user *dir_name,
 	int ret;
 
 #ifdef CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
-	ret = nameidata_set_temporary(dir_name);
+	ret = nameidata_set_temporary(getname_flags(
+		dir_name, LOOKUP_FOLLOW, NULL));
 	if (ret)
 		return ret;
 

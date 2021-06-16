@@ -19,10 +19,24 @@ int __init init_mount(const char *dev_name, const char *dir_name,
 	struct path path;
 	int ret;
 
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
+	ret = nameidata_set_temporary(getname_kernel(dir_name));
+	if (ret)
+		return ret;
+
+	ret = kern_path(dir_name, LOOKUP_FOLLOW, &path);
+	if (ret) {
+		nameidata_restore_temporary();
+		return ret;
+	}
+	ret = path_mount(dev_name, &path, type_page, flags, data_page);
+	nameidata_restore_temporary();
+#else
 	ret = kern_path(dir_name, LOOKUP_FOLLOW, &path);
 	if (ret)
 		return ret;
 	ret = path_mount(dev_name, &path, type_page, flags, data_page);
+#endif /* CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT */
 	path_put(&path);
 	return ret;
 }

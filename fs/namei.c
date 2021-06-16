@@ -1027,18 +1027,16 @@ int sysctl_protected_regular __read_mostly;
  * nameidata_set_temporary - Used by Chromium OS LSM to check
  * whether a mount point includes traversing symlinks.
  */
-int nameidata_set_temporary(const char __user *dir_name)
+int nameidata_set_temporary(struct filename *name)
 {
 	struct nameidata *tmp;
-	struct filename *name;
 
-	tmp = kmalloc(sizeof(*tmp), GFP_KERNEL);
-	if (unlikely(!tmp))
-		return -ENOMEM;
-	name = getname_flags(dir_name, LOOKUP_FOLLOW, NULL);
-	if (IS_ERR(name)) {
-		kfree(tmp);
+	if (IS_ERR(name))
 		return PTR_ERR(name);
+	tmp = kmalloc(sizeof(*tmp), GFP_KERNEL);
+	if (unlikely(!tmp)) {
+		putname(name);
+		return -ENOMEM;
 	}
 	set_nameidata(tmp, AT_FDCWD, name);
 	return 0;
