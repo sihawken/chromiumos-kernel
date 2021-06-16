@@ -22,6 +22,30 @@
       },
       "revId": "9b4be99a5755fd37bc8f7f7cb1373b53179f457d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326f8d63_d37a029a",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2396,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-06-16T17:37:07Z",
+      "side": 0,
+      "message": "Sorry about that, I see now that this is because of the change in include/net/cfg80211.h to include the `bool reconnect` parameter.",
+      "parentUuid": "041d9ab9_5ff36502",
+      "range": {
+        "startLine": 2396,
+        "startChar": 0,
+        "endLine": 2396,
+        "endChar": 98
+      },
+      "revId": "9b4be99a5755fd37bc8f7f7cb1373b53179f457d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
