@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "43fc4613_6c30851c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-06-16T08:18:38Z",
+      "side": 1,
+      "message": "I\u0027ve added specific test command.",
+      "parentUuid": "73995e80_a5a2a9f0",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2d9984d2_35cde95f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef3481c_43bb109a",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-06-16T08:18:38Z",
+      "side": 1,
+      "message": "The order has been adjusted.",
+      "parentUuid": "27c4d696_9405e42e",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 56
+      },
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e9e4928_3cd7e325",
@@ -77,6 +125,24 @@
       "writtenOn": "2021-06-08T16:39:52Z",
       "side": 1,
       "message": "You don\u0027t _really_ need a separate dts / dtsi when there\u0027s only one revision. Maybe just combine into just a dts file (like homestar).",
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64921fd7_fe881744",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-06-16T08:18:38Z",
+      "side": 1,
+      "message": "In patchset4,it has been combined into a dts file.",
+      "parentUuid": "9e9e4928_3cd7e325",
       "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +184,30 @@
       "side": 1,
       "message": "Yunlong, can you clarify?\nI thought ECS\u0027s plan is to build non-touchscreen SKU only.",
       "parentUuid": "6c23f51e_3f647c65",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "45cbbeb78107d49f9b90b600bc702c1f6eeac91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43082a6_77091654",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-06-16T08:18:38Z",
+      "side": 1,
+      "message": "We have reexamined it.\nPazquel is a non-touchscreen sku, we do not add the settings related to touchscreen in the DT.\nThank you for your suggestion.",
+      "parentUuid": "09b0fbb4_d6ca4ee3",
       "range": {
         "startLine": 16,
         "startChar": 45,

@@ -39,6 +39,30 @@
       },
       "revId": "4efabb493fe16dbc0283189c8c04c08528dc7d8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3aa1c7_65988433",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2021-06-16T08:18:38Z",
+      "side": 1,
+      "message": "non-touchscreen sku\nThe panel timing(KD) bound in another project would also work for this starry panel which Pazquel uses,that\u0027s why we put two components into the Pazquel DT.",
+      "parentUuid": "59b9690c_9891f0f1",
+      "range": {
+        "startLine": 23,
+        "startChar": 46,
+        "endLine": 23,
+        "endChar": 76
+      },
+      "revId": "4efabb493fe16dbc0283189c8c04c08528dc7d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
