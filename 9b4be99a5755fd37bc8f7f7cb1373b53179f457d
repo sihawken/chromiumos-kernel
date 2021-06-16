@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041d9ab9_5ff36502",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2396,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-06-16T17:11:30Z",
+      "side": 0,
+      "message": "This change is unrelated (and touches another driver altogether) and should be removed.",
+      "range": {
+        "startLine": 2396,
+        "startChar": 0,
+        "endLine": 2396,
+        "endChar": 98
+      },
+      "revId": "9b4be99a5755fd37bc8f7f7cb1373b53179f457d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
