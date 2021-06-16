@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818cb474_8a822610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-06-16T13:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db149397_f790c3f1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "c49fb064cd5bcbf525b69a00cca3574a9eabb365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64f9d679_c33309d3",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-16T03:22:10Z",
       "side": 1,
       "message": "please also add this bug: b:156570472, this patch in a candidate for fixing this issue.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "c49fb064cd5bcbf525b69a00cca3574a9eabb365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1347f08_32792c98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-06-16T13:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64f9d679_c33309d3",
       "range": {
         "startLine": 16,
         "startChar": 0,
