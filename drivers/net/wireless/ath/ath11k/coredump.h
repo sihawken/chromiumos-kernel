@@ -8,11 +8,20 @@
 
 #define ATH11K_FW_CRASH_DUMP_VERSION 1
 
-struct ath11k_m3_dump_segment {
-	u32 pdev_id;
-	u32 size;
-	u64 timestamp;
-	char *addr;
+enum ath11k_fw_crash_dump_type {
+	ATH11K_FW_CRASH_PAGING_DATA,
+	ATH11K_FW_CRASH_RDDM_DATA,
+	ATH11K_FW_REMOTE_MEM_DATA,
+	ATH11K_FW_QDSS_DUMP_DATA,
+	ATH11K_FW_M3_DUMP_DATA,
+	ATH11K_FW_CRASH_DUMP_MAX,
+};
+
+struct ath11k_dump_segment {
+	u64 addr;
+	u32 *vaddr;
+	unsigned int len;
+	unsigned int type;
 };
 
 struct ath11k_dump_file_data {
@@ -28,6 +37,8 @@ struct ath11k_dump_file_data {
 	__le64 tv_sec;
 	/* time-of-day stamp, nano-seconds */
 	__le64 tv_nsec;
+	/* pdev id of the radio */
+	__le32 pdev_id;
 	/* room for growth w/out changing binary format */
 	u8 unused[8];
 	/* number of segments */
@@ -35,7 +46,7 @@ struct ath11k_dump_file_data {
 	/* ath11k_dump_segment struct size */
 	__le32 seg_size;
 
-	struct ath11k_m3_dump_segment *seg;
+	struct ath11k_dump_segment *seg;
 	/* struct ath11k_dump_segment + more */
 
 	u8 data[0];
