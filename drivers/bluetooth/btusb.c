@@ -559,6 +559,7 @@ struct btusb_data {
 	int suspend_count;
 
 	int (*recv_event)(struct btusb_data *data, struct sk_buff *skb);
+	int (*recv_acl)(struct btusb_data *data, struct sk_buff *skb);
 	int (*recv_bulk)(struct btusb_data *data, void *buffer, int count);
 
 	int (*setup_on_usb)(struct hci_dev *hdev);
@@ -786,7 +787,7 @@ static int btusb_recv_bulk(struct btusb_data *data, void *buffer, int count)
 
 		if (!hci_skb_expect(skb)) {
 			/* Complete frame */
-			btusb_recv_acl(data, skb);
+			data->recv_acl(data, skb);
 			skb = NULL;
 		}
 	}
@@ -3535,6 +3536,23 @@ static int btusb_mtk_shutdown(struct hci_dev *hdev)
 	return 0;
 }
 
+static int btusb_recv_acl_mtk(struct btusb_data *data, struct sk_buff *skb)
+{
+	int err;
+
+	if (skb->data[0] == 0x6f && skb->data[1] == 0xfc) {
+		usb_disable_autosuspend(data->udev);
+		err = hci_recv_diag(data->hdev, skb);
+	} else if ((skb->data[0] == 0xff || skb->data[0] == 0xfe) &&
+		   skb->data[1] == 0x05) {
+		err = hci_recv_diag(data->hdev, skb);
+	} else {
+		err = btusb_recv_acl(data, skb);
+	}
+
+	return err;
+}
+
 MODULE_FIRMWARE(FIRMWARE_MT7663);
 MODULE_FIRMWARE(FIRMWARE_MT7668);
 #endif
@@ -4181,6 +4199,7 @@ static int btusb_probe(struct usb_interface *intf,
 		data->recv_event = btusb_recv_evt;
 		data->recv_bulk = btusb_recv_bulk;
 	}
+	data->recv_acl = btusb_recv_acl;
 
 	hdev = hci_alloc_dev();
 	if (!hdev)
@@ -4311,6 +4330,7 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->shutdown = btusb_mtk_shutdown;
 		hdev->manufacturer = 70;
 		set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
+		data->recv_acl = btusb_recv_acl_mtk;
 	}
 #endif
 
