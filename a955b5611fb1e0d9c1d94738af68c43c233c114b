@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143a9e9e_5fbbbac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229022
+      },
+      "writtenOn": "2021-06-17T00:20:23Z",
+      "side": 1,
+      "message": "Apologies for the delayed review here, I was having a lot of issues with my chromiumos checkout today.\n\nRan tests with and without the patch, and then looked at chrome://histograms to find the mean latency. 300 ms difference verified!\n\nWithout patch:\nSmartLock...ShowLockScreenToShowFirstStatusToUserDuration: mean: 1880ms (15 samples)\n\nWith patch:\nSmartLock...ShowLockScreenToShowFirstStatusToUserDuration: mean: 1540ms (15 samples)\n",
+      "revId": "a955b5611fb1e0d9c1d94738af68c43c233c114b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd83c47d_dc83b64f",
