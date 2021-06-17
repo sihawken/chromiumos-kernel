@@ -496,6 +496,7 @@ static int hw_atl_b0_hw_ring_tx_xmit(struct aq_hw_s *self,
 	bool is_gso = false;
 
 	buff = &ring->buff_ring[ring->sw_tail];
+	harness_scope(0x13375491, buff, sizeof(*buff));
 	pkt_len = (buff->is_eop && buff->is_sop) ? buff->len : buff->len_pkt;
 
 	for (frag_count = 0; frag_count < frags; frag_count++) {
@@ -693,6 +694,8 @@ static int hw_atl_b0_hw_ring_rx_receive(struct aq_hw_s *self,
 		unsigned int is_rx_check_sum_enabled = 0U;
 		unsigned int pkt_type = 0U;
 		u8 rx_stat = 0U;
+
+		harness_scope(0x13375490, rxd_wb, sizeof(*rxd_wb));
 
 		if (!(rxd_wb->status & 0x1U)) { /* RxD is not done */
 			break;

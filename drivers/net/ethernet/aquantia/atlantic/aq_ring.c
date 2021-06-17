@@ -226,6 +226,8 @@ bool aq_ring_tx_clean(struct aq_ring_s *self)
 	     budget && self->sw_head != self->hw_head; budget--) {
 		struct aq_ring_buff_s *buff = &self->buff_ring[self->sw_head];
 
+		harness_scope(0x13375470, buff, sizeof(*buff));
+
 		if (likely(buff->is_mapped)) {
 			if (unlikely(buff->is_sop)) {
 				if (!buff->is_eop &&
@@ -299,6 +301,9 @@ int aq_ring_rx_clean(struct aq_ring_s *self,
 		unsigned int i = 0U;
 		u16 hdr_len;
 
+		{
+		harness_scope(0x13375471, buff, sizeof(*buff));
+
 		if (buff->is_cleaned)
 			continue;
 
@@ -342,12 +347,13 @@ int aq_ring_rx_clean(struct aq_ring_s *self,
 			++self->stats.rx.errors;
 			continue;
 		}
-
+		}
 		dma_sync_single_range_for_cpu(aq_nic_get_dev(self->aq_nic),
 					      buff->rxdata.daddr,
 					      buff->rxdata.pg_off,
 					      buff->len, DMA_FROM_DEVICE);
 
+		harness_scope(0x13375472, buff, sizeof(*buff));
 		/* for single fragment packets use build_skb() */
 		if (buff->is_eop &&
 		    buff->len <= AQ_CFG_RX_FRAME_MAX - AQ_SKB_ALIGN) {
@@ -475,6 +481,8 @@ void aq_ring_rx_deinit(struct aq_ring_s *self)
 	for (; self->sw_head != self->sw_tail;
 		self->sw_head = aq_ring_next_dx(self, self->sw_head)) {
 		struct aq_ring_buff_s *buff = &self->buff_ring[self->sw_head];
+
+		harness_scope(0x13375473, buff, sizeof(*buff));
 
 		aq_free_rxpage(&buff->rxdata, aq_nic_get_dev(self->aq_nic));
 	}

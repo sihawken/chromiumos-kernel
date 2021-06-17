@@ -432,6 +432,8 @@ static unsigned int aq_nic_map_skb(struct aq_nic_s *self,
 	struct aq_ring_buff_s *dx_buff = &ring->buff_ring[dx];
 	bool need_context_tag = false;
 
+	harness_scope(0x13375480, dx_buff, sizeof(*dx_buff));
+
 	dx_buff->flags = 0U;
 
 	if (unlikely(skb_is_gso(skb))) {
@@ -550,6 +552,8 @@ mapping_error:
 	     ret > 0;
 	     --ret, dx = aq_ring_next_dx(ring, dx)) {
 		dx_buff = &ring->buff_ring[dx];
+
+		harness_scope(0x13375481, dx_buff, sizeof(*dx_buff));
 
 		if (!dx_buff->is_gso && !dx_buff->is_vlan && dx_buff->pa) {
 			if (unlikely(dx_buff->is_sop)) {
