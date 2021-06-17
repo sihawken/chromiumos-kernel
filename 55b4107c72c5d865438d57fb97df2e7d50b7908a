@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89294f09_4f4119b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-17T16:16:23Z",
+      "side": 1,
+      "message": "Without a commit description or bug, it\u0027s hard to say, but I\u0027m having a hard time parsing this patch. In drm_atomic_check_only() allow_modeset is checked, so it will fail the check for these commits.\n\nAre you trying to avoid this check failure?\n\nIf so, what will happen with these commits? Are they just dropped?",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
