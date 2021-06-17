@@ -110,6 +110,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0933638_a7c18c23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-17T14:49:41Z",
+      "side": 1,
+      "message": "This \"Trust programmed MCR in read_subslice_reg\" is only used when GPU HANG to write error log to print slice/subslice, and v4.4 didn\u0027t add this patch (https://patchwork.freedesktop.org/patch/111507/ drm/i915: Try to print INSTDONE bits for all slice/subslice).\nFor our case, I think we don\u0027t need to add error log print function since it don\u0027t impact functionatliy just print slice/subslice log into gpu error log.",
+      "parentUuid": "4f76d365_b4b69088",
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ce9d3c91_545df44e",
