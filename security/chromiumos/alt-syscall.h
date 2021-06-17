@@ -67,6 +67,7 @@ struct syscall_whitelist {
         unsigned int nr_compat_whitelist;
 #endif
         bool permissive;
+        struct alt_sys_call_table *alt_table;
 };
 
 static struct alt_sys_call_table default_table;
@@ -83,12 +84,6 @@ static struct alt_sys_call_table default_table;
                 .alt = (sys_call_ptr_t)func,                            \
         }
 #define COMPAT_SYSCALL_ENTRY(name) COMPAT_SYSCALL_ENTRY_ALT(name, NULL)
-
-/*
- * If an alt_syscall table allows prctl(), override it to prevent a process
- * from changing its syscall table.
- */
-static asmlinkage long alt_sys_prctl(struct pt_regs *regs);
 
 #ifdef CONFIG_COMPAT
 #define SYSCALL_WHITELIST_COMPAT(x)                                     \
@@ -306,6 +301,8 @@ static asmlinkage long alt_sys_prctl(struct pt_regs *regs);
 #define __NR_compat_splice      __NR_ia32_splice
 #define __NR_compat_stat        __NR_ia32_stat
 #define __NR_compat_statfs      __NR_ia32_statfs
+#define __NR_compat_swapon      __NR_ia32_swapon
+#define __NR_compat_swapoff     __NR_ia32_swapoff
 #define __NR_compat_symlink     __NR_ia32_symlink
 #define __NR_compat_symlinkat   __NR_ia32_symlinkat
 #define __NR_compat_sync        __NR_ia32_sync
@@ -379,7 +376,12 @@ static asmlinkage long alt_sys_prctl(struct pt_regs *regs);
 #define __NR_compat_statfs64    __NR_ia32_statfs64
 #define __NR_compat_truncate64  __NR_ia32_truncate64
 #define __NR_compat_ugetrlimit  __NR_ia32_ugetrlimit
+
+#define __NR_compat_syscalls    __NR_syscall_compat_max
 #endif
 #endif
+
+int chromiumos_disable_syscall(unsigned int nr);
+int chromiumos_disable_compat_syscall(unsigned int nr);
 
 #endif /* ALT_SYSCALL_H */

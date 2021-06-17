@@ -16,6 +16,7 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/alt-syscall.h>
 #include <linux/capability.h>
 #include <linux/cred.h>
 #include <linux/dcache.h>
@@ -26,10 +27,12 @@
 #include <linux/string.h>
 #include <linux/uaccess.h>
 
+#include "alt-syscall.h"
 #include "inode_mark.h"
 
 static struct dentry *chromiumos_dir;
 static struct dentry *chromiumos_inode_policy_dir;
+static struct dentry *chromiumos_syscall_policy_dir;
 
 struct chromiumos_inode_policy_file_entry {
 	const char *name;
@@ -182,6 +185,75 @@ static const struct file_operations chromiumos_inode_policy_file_fops = {
 	.write = chromiumos_inode_file_write,
 };
 
+struct chromiumos_syscall_policy_file_entry {
+	const char *name;
+	unsigned int syscall_nr;
+#ifdef CONFIG_COMPAT
+	unsigned int compat_syscall_nr;
+#endif
+	struct dentry *dentry;
+};
+
+#ifdef CONFIG_COMPAT
+#define SYSCALL_POLICY_FILE(_name) {			\
+	.name = #_name,					\
+	.syscall_nr = __NR_ ## _name,			\
+	.compat_syscall_nr = __NR_compat_ ## _name	\
+}
+#else
+#define SYSCALL_POLICY_FILE(_name) {			\
+	.name = #_name,					\
+	.syscall_nr = __NR_ ## _name,			\
+	.compat_syscall_nr = -1				\
+}
+#endif
+
+static struct chromiumos_syscall_policy_file_entry
+		chromiumos_syscall_policy_files[] = {
+
+	SYSCALL_POLICY_FILE(swapon),
+	SYSCALL_POLICY_FILE(swapoff),
+};
+
+static ssize_t chromiumos_syscall_file_write(
+	struct file *file,
+	const char __user *buf,
+	size_t len,
+	loff_t *ppos)
+{
+	struct chromiumos_syscall_policy_file_entry *file_entry =
+		file->f_inode->i_private;
+	struct path path = {};
+	char value;
+
+	if (!capable(CAP_SYS_ADMIN))
+		return -EPERM;
+
+	if (*ppos != 0)
+		return -EINVAL;
+
+	if (copy_from_user(&value, buf, 1))
+		return -EFAULT;
+
+	if (value != '0')
+		return -EINVAL;
+
+	if (file_entry->syscall_nr != -1)
+		chromiumos_disable_syscall(file_entry->syscall_nr);
+
+#ifdef CONFIG_COMPAT
+	if (file_entry->compat_syscall_nr != -1)
+		chromiumos_disable_compat_syscall(
+			file_entry->compat_syscall_nr);
+#endif
+
+	return len;
+}
+
+static const struct file_operations chromiumos_syscall_policy_file_fops = {
+	.write = chromiumos_syscall_file_write,
+};
+
 static void chromiumos_shutdown_securityfs(void)
 {
 	int i;
@@ -195,7 +267,15 @@ static void chromiumos_shutdown_securityfs(void)
 
 	securityfs_remove(chromiumos_inode_policy_dir);
 	chromiumos_inode_policy_dir = NULL;
+	for (i = 0; i < ARRAY_SIZE(chromiumos_syscall_policy_files); ++i) {
+		struct chromiumos_syscall_policy_file_entry *entry =
+			&chromiumos_syscall_policy_files[i];
+		securityfs_remove(entry->dentry);
+		entry->dentry = NULL;
+	}
 
+	securityfs_remove(chromiumos_syscall_policy_dir);
+	chromiumos_syscall_policy_dir = NULL;
 	securityfs_remove(chromiumos_dir);
 	chromiumos_dir = NULL;
 }
@@ -226,6 +306,27 @@ static int chromiumos_init_securityfs(void)
 		entry->dentry = securityfs_create_file(
 			entry->name, 0200, chromiumos_inode_policy_dir,
 			entry, &chromiumos_inode_policy_file_fops);
+		if (IS_ERR(entry->dentry)) {
+			ret = PTR_ERR(entry->dentry);
+			goto error;
+		}
+	}
+
+	chromiumos_syscall_policy_dir =
+		securityfs_create_dir(
+			"syscall_policies",
+			chromiumos_dir);
+	if (!chromiumos_syscall_policy_dir) {
+		ret = PTR_ERR(chromiumos_syscall_policy_dir);
+		goto error;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(chromiumos_syscall_policy_files); ++i) {
+		struct chromiumos_syscall_policy_file_entry *entry =
+			&chromiumos_syscall_policy_files[i];
+		entry->dentry = securityfs_create_file(
+			entry->name, 0200, chromiumos_syscall_policy_dir,
+			entry, &chromiumos_syscall_policy_file_fops);
 		if (IS_ERR(entry->dentry)) {
 			ret = PTR_ERR(entry->dentry);
 			goto error;

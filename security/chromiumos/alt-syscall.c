@@ -24,6 +24,12 @@
 
 #include <asm/unistd.h>
 
+/*
+ * If an alt_syscall table allows prctl(), override it to prevent a process
+ * from changing its syscall table.
+ */
+static asmlinkage long alt_sys_prctl(struct pt_regs *regs);
+
 #include "alt-syscall.h"
 #include "android_whitelists.h"
 #include "complete_whitelists.h"
@@ -480,7 +486,7 @@ alt_syscall_apply_compat_whitelist(const struct syscall_whitelist *wl,
 }
 #endif /* CONFIG_COMPAT */
 
-static int alt_syscall_init_one(const struct syscall_whitelist *wl)
+static int alt_syscall_init_one(struct syscall_whitelist *wl)
 {
 	struct alt_sys_call_table *t;
 	int err;
@@ -501,8 +507,68 @@ static int alt_syscall_init_one(const struct syscall_whitelist *wl)
 	if (err)
 		return err;
 
+	wl->alt_table = t;
 	return register_alt_sys_call_table(t);
 }
+
+int chromiumos_disable_syscall(unsigned int nr)
+{
+	unsigned int i;
+
+	if (nr >= NR_syscalls)
+		return -EINVAL;
+
+	for (i = 0; i < ARRAY_SIZE(whitelists); i++) {
+		struct syscall_whitelist *wl = &whitelists[i];
+		struct alt_sys_call_table *t = wl->alt_table;
+
+		if (t == NULL)
+			return -EAGAIN;
+
+		WARN_ON(t->size < NR_syscalls);
+
+		t->table[nr] = (sys_call_ptr_t)block_syscall;
+	}
+
+	WARN_ON(default_table.size < NR_syscalls);
+
+	default_table.table[nr] = (sys_call_ptr_t)block_syscall;
+	return 0;
+}
+
+#ifdef CONFIG_COMPAT
+
+int chromiumos_disable_compat_syscall(unsigned int nr)
+{
+	unsigned int i;
+
+	if (nr >= __NR_compat_syscalls)
+		return -EINVAL;
+
+	for (i = 0; i < ARRAY_SIZE(whitelists); i++) {
+		struct syscall_whitelist *wl = &whitelists[i];
+		struct alt_sys_call_table *t = wl->alt_table;
+
+		if (t == NULL)
+			return -EAGAIN;
+
+		WARN_ON(t->compat_size < __NR_compat_syscalls);
+
+		t->compat_table[nr] = (sys_call_ptr_t)block_syscall;
+	}
+
+	WARN_ON(default_table.compat_size < __NR_compat_syscalls);
+
+	default_table.compat_table[nr] = (sys_call_ptr_t)block_syscall;
+	return 0;
+}
+#else
+int chromiumos_disable_compat_syscall(unsigned int nr)
+{
+	return 0;
+}
+
+#endif /* CONFIG_COMPAT */
 
 /*
  * Register an alternate syscall table for each whitelist.  Note that the
