@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b91b83_06655d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-06-17T21:58:14Z",
+      "side": 1,
+      "message": "Is there a plan to UPSTREAM/FROMGIT/FROMLIST this change?",
+      "revId": "01b014a6ab69359af5a64441c603926b7fa266cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
