@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b508a527_faacae13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-17T15:03:26Z",
+      "side": 1,
+      "message": "You can refer to this patch (https://patchwork.freedesktop.org/patch/108171/ drm/i915: sseu: Convert slice count field to mask), this patch replace \"slice_total\" by \"slice_mask\" on v4.14 kernel.\nLet me know your thought if still need to back this \"Convert slice count field to mask\" patch to v4.4",
+      "parentUuid": "698ef086_db119e95",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8571651e_c8e7ef7b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
