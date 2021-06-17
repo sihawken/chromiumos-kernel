@@ -16,6 +16,24 @@
       "message": "oops, this never got picked to 5.4?\nhttps://b.corp.google.com/issues/191218829",
       "revId": "5794b80e9963d122fe6e401ea41d2d84ef1ca443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a779f5ae_bbf3da7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-06-17T22:46:41Z",
+      "side": 1,
+      "message": "hmm, but 5.4 got it via -stable:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2257392\n\nSo I\u0027m not sure what b/191218829 is about.",
+      "parentUuid": "614f717c_28b7465f",
+      "revId": "5794b80e9963d122fe6e401ea41d2d84ef1ca443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
