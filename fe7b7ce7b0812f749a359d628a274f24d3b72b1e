@@ -33,6 +33,23 @@
       "message": "enable auxadc in devicetree. Please add to TOT.\nThanks",
       "revId": "fe7b7ce7b0812f749a359d628a274f24d3b72b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882fa503_7bfadd0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-06-17T03:06:09Z",
+      "side": 1,
+      "message": "Please split mt8195.dtsi and mt8195-cherry.dts to different patches",
+      "revId": "fe7b7ce7b0812f749a359d628a274f24d3b72b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
