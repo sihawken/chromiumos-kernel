@@ -64,6 +64,25 @@ do {								\
 } while (0)
 #endif
 
+#ifndef COLOR_DDP_STR_CONVERT
+static int COLOR_DDP_STR_CONVERT(char *p, unsigned int *val, unsigned int *pattern)
+{
+	char *end;
+
+	*val = strtoul(p, &end, 10);
+
+	if(*end != '@')
+		return -EINVAL;
+
+	p = end + 1;
+
+	*pattern = strtoul(p, &end, 16);
+
+	return 0;
+}
+#endif
+
+
 struct mtk_drm_dbg_reg_def {
 	u32 offset;
 	const char *name;
@@ -738,14 +757,12 @@ static int mtk_drm_dbg_process_cmd(char *cmd)
 	} else if (strncmp(opt, "color:", 6) == 0) {
 		char *p = (char *)opt + 6;
 		unsigned enable = 0;
-		unsigned pattern = 0x920701;
+		unsigned pattern = 0x0;
 		unsigned pattern_reg = 0x14009420;
 
-		DDP_STR_CONVERT(&p, &enable, uint, goto errcode);
+		COLOR_DDP_STR_CONVERT(p, &enable, &pattern);
 
-		if (enable)
-			pattern = 0x920701;
-		else
+		if (!enable)
 			pattern = 0;
 
 		printk("color pattern enable 0x%X pattern 0x%X\n", enable, pattern);
