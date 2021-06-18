@@ -16,6 +16,24 @@
       "message": "Is there a plan to UPSTREAM/FROMGIT/FROMLIST this change?",
       "revId": "01b014a6ab69359af5a64441c603926b7fa266cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e421004_0fbb1f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426690
+      },
+      "writtenOn": "2021-06-18T08:51:41Z",
+      "side": 1,
+      "message": "Yes, we are still refining this patch and will upstream soon.",
+      "parentUuid": "d5b91b83_06655d83",
+      "revId": "01b014a6ab69359af5a64441c603926b7fa266cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
