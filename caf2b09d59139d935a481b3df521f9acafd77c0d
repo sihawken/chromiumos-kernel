@@ -16,6 +16,24 @@
       "message": "Can we add b/188718186 here too?",
       "revId": "caf2b09d59139d935a481b3df521f9acafd77c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4ba4df_deaff8a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-06-18T15:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e8d636_c42e8a67",
+      "revId": "caf2b09d59139d935a481b3df521f9acafd77c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
