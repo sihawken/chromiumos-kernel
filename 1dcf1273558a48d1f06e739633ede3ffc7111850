@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d40e4b6_c04f24ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-18T06:10:12Z",
+      "side": 1,
+      "message": "I submitted 6 upstream patchsets for sseu to align slice_mask/subslice_mask, please review these patchset.\nAfter these patches be merged, then I\u0027ll modify this patch to use slice_mask \u0026 subslice_mask.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2971899/1\nUPSTREAM: drm/i915: sseu: Add debug printf for slice/subslice masks\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2971898/1\nUPSTREAM: drm/i915: sseu: Convert subslice count fields to subslice mask\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2971897/1\nUPSTREAM: drm/i915: sseu: Convert slice count field to mask\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2971896/1\nUPSTREAM: drm/i915: sseu: Simplify debugfs status/info printing\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2971895/1\nUPSTREAM: drm/i915: sseu: Use sseu_dev_info in device info\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2971894/1\nUPSTREAM: drm/i915: sseu: Move sseu_dev_status to i915_drv.h",
+      "parentUuid": "b508a527_faacae13",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8571651e_c8e7ef7b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
