@@ -428,7 +428,7 @@ static const struct ov8856_reg mode_3264x2448_regs[] = {
 	{0x3810, 0x00},
 	{0x3811, 0x04},
 	{0x3812, 0x00},
-	{0x3813, 0x01},
+	{0x3813, 0x02},
 	{0x3814, 0x01},
 	{0x3815, 0x01},
 	{0x3816, 0x00},
@@ -821,7 +821,7 @@ static const struct ov8856_reg mode_1632x1224_regs[] = {
 	{0x3810, 0x00},
 	{0x3811, 0x02},
 	{0x3812, 0x00},
-	{0x3813, 0x01},
+	{0x3813, 0x02},
 	{0x3814, 0x03},
 	{0x3815, 0x01},
 	{0x3816, 0x00},
@@ -940,6 +940,11 @@ static const char * const ov8856_test_pattern_menu[] = {
 	"Top-Bottom Darker Color Bar",
 	"Right-Left Darker Color Bar",
 	"Bottom-Top Darker Color Bar"
+};
+
+static const u32 ov8856_mbus_codes[] = {
+	MEDIA_BUS_FMT_SBGGR10_1X10,
+	MEDIA_BUS_FMT_SGRBG10_1X10
 };
 
 static const s64 link_freq_menu_items[] = {
@@ -1279,9 +1284,17 @@ static int ov8856_init_controls(struct ov8856 *ov8856)
 static void ov8856_update_pad_format(const struct ov8856_mode *mode,
 				     struct v4l2_mbus_framefmt *fmt)
 {
+	int index = ARRAY_SIZE(ov8856_mbus_codes);
+
+	while (--index)
+		if (ov8856_mbus_codes[index] == fmt->code)
+			break;
+	if (index < 0)
+		index = 0;
+
 	fmt->width = mode->width;
 	fmt->height = mode->height;
-	fmt->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+	fmt->code = ov8856_mbus_codes[index];
 	fmt->field = V4L2_FIELD_NONE;
 }
 
@@ -1519,11 +1532,10 @@ static int ov8856_enum_mbus_code(struct v4l2_subdev *sd,
 				 struct v4l2_subdev_pad_config *cfg,
 				 struct v4l2_subdev_mbus_code_enum *code)
 {
-	/* Only one bayer order GRBG is supported */
-	if (code->index > 0)
+	if (code->index >= ARRAY_SIZE(ov8856_mbus_codes))
 		return -EINVAL;
 
-	code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+	code->code = ov8856_mbus_codes[code->index];
 
 	return 0;
 }
@@ -1535,7 +1547,8 @@ static int ov8856_enum_frame_size(struct v4l2_subdev *sd,
 	if (fse->index >= ARRAY_SIZE(supported_modes))
 		return -EINVAL;
 
-	if (fse->code != MEDIA_BUS_FMT_SGRBG10_1X10)
+	if ((fse->code != ov8856_mbus_codes[0]) &&
+		(fse->code != ov8856_mbus_codes[1]))
 		return -EINVAL;
 
 	fse->min_width = supported_modes[fse->index].width;
