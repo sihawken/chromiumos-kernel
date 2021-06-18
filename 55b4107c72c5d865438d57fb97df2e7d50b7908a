@@ -34,6 +34,24 @@
       "parentUuid": "89294f09_4f4119b5",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905b0144_fe5ebcab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-18T13:52:14Z",
+      "side": 1,
+      "message": "\u003e With changes from this MR the commit passes without problems.\n\nI\u0027m still having trouble understanding this.\n\nDoes it actually complete the page flip (ie: new pixels on the display)? Or does the driver just do nothing in this case?\n\nIf the flip is completed, why does evdi_painter_needs_full_modeset() return true when in fact a full modeset is _not_ needed. If the flip operation is a no-op, that\u0027s breaking the contract with userspace. Maybe there\u0027s a third option I\u0027m not seeing?",
+      "parentUuid": "69a0b295_09fe6a14",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
