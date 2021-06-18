@@ -16,6 +16,24 @@
       "message": "Without a commit description or bug, it\u0027s hard to say, but I\u0027m having a hard time parsing this patch. In drm_atomic_check_only() allow_modeset is checked, so it will fail the check for these commits.\n\nAre you trying to avoid this check failure?\n\nIf so, what will happen with these commits? Are they just dropped?",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a0b295_09fe6a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490890
+      },
+      "writtenOn": "2021-06-18T12:17:35Z",
+      "side": 1,
+      "message": "Yes, we want to avoid check failure. With changes from this MR the commit passes without problems.\n\nThe original problem we\u0027re fixing is as follow:\nSetup: The dock with 3 outputs.\n1. Attach monitors in following order: HDMI, DP1, DP2.\n2. Go to setting and change to clone mode.\n3. Detach DP2 monitor.\n4. All monitors does not display pixels.\n\nWhen problem occurs we can observe a commit error failure in chrome logs:\nERROR chrome[3257:3271]: [hardware_display_plane_manager_atomic.cc(281)] Failed to commit properties for page flip.: Invalid argument (22)\n\n\ndrm_atomic_check_only calls atomic_check function from the driver and then it checks if allow_modeset flag is respected. If the flag is set to false then crtc should not require full modeset.\n\nEvdi driver is not taking into account this flag when forcing full modeset. Forcing it even if the flag is false. In such case the full modeset check mentioned above fails and returns -EINVAL.",
+      "parentUuid": "89294f09_4f4119b5",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
