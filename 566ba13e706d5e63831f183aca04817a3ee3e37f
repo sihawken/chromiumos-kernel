@@ -34,6 +34,24 @@
       "parentUuid": "b765dcd4_6810d728",
       "revId": "566ba13e706d5e63831f183aca04817a3ee3e37f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87714c62_0b058183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-18T20:40:02Z",
+      "side": 1,
+      "message": "\u003e Strange that it passed for same file before. May be some benign config was updated recently.\n\nIt\u0027s because you didn\u0027t use the UI to pick. https://crbug.com/1221631",
+      "parentUuid": "717f10d4_c67b0bce",
+      "revId": "566ba13e706d5e63831f183aca04817a3ee3e37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
