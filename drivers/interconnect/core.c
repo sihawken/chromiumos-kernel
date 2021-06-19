@@ -1113,7 +1113,16 @@ void icc_sync_state(struct device *dev)
 			if (n->init_avg || n->init_peak) {
 				n->init_avg = 0;
 				n->init_peak = 0;
-				aggregate_requests(n);
+				if (hlist_empty(&n->req_list)) {
+					if (p->pre_aggregate)
+						p->pre_aggregate(n);
+
+					p->aggregate(n, 0, 0, 0, &n->avg_bw,
+						&n->peak_bw);
+				} else {
+					aggregate_requests(n);
+				}
+
 				p->set(n, n);
 			}
 		}
