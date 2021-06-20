@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "919689a7_2a5c6934",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "134f4159_be99267a",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d65105b_fe20b0d3",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-20T17:53:31Z",
       "side": 1,
       "message": "This overwrites rc.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d779f1c_be89d632",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d65105b_fe20b0d3",
       "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35b17a4_01172dc6",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d6b5a0_1edd6b6f",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76df0180_83c3808d",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-06-20T17:53:31Z",
       "side": 1,
       "message": "This should be after the rc check. Otherwise ptr-\u003edt_cdm_client_name[i] is invalid if rc \u003c 0.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400afdd5_a73a34a2",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76df0180_83c3808d",
       "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53327422_a5364800",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439f7454_4991f396",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33c81a21_658451ed",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-06-20T17:53:31Z",
       "side": 1,
       "message": "... and\n       return 0;",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475807f0_9a2a7119",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c81a21_658451ed",
       "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83eaff2_52ed5dcc",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "I belive it does not take into consideration the operators order",
+      "parentUuid": "c738b79e_08e703dd",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ab53632_6ab19f31",
@@ -133,6 +259,24 @@
       "writtenOn": "2021-06-20T17:53:31Z",
       "side": 1,
       "message": "rc was checked above already and will never be !\u003d 0 here.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a391964c_e2443bdf",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab53632_6ab19f31",
       "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ce470c_65e233ac",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd04ff3c_ede7842b",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e58ea819_e1bb34c3",
@@ -167,6 +329,24 @@
       "writtenOn": "2021-06-20T17:53:31Z",
       "side": 1,
       "message": "If client_indx is invalid we can\u0027t check if it is registered. Actually, it can\u0027t really be registered because the index is invalid.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79036cad_09f9b68c",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e58ea819_e1bb34c3",
       "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e907ade9_cb6c7f56",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c82dab75_fca913dd",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a7016c_4716802e",
@@ -201,6 +399,24 @@
       "writtenOn": "2021-06-20T17:53:31Z",
       "side": 1,
       "message": "always true here.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61aa02e6_516d0fa4",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a7016c_4716802e",
       "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -222,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfee5636_5383c91b",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23101d78_dbd7c866",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "221d8684_c88071de",
@@ -239,6 +473,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efaa5a08_2fa68f9c",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_rd_ver1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "221d8684_c88071de",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa20fb2_c739ca28",
@@ -252,6 +504,24 @@
       "writtenOn": "2021-06-20T17:53:31Z",
       "side": 1,
       "message": "Why not just int ?",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba403f24_93c5896b",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_ver2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T18:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa20fb2_c739ca28",
       "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
