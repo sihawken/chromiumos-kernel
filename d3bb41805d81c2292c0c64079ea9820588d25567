@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e136d36_33b8087e",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:11:14Z",
+      "side": 1,
+      "message": "This is wrong. dt_num_supported_clients is assigned from of_property_count_strings() which can return negative values.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874df506_78869cbd",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:11:14Z",
+      "side": 1,
+      "message": "Bad idea with idx \u003c 0. The entire code is bad: The check if client_indx is valid happens after locking this mutex which is indexed by the bad client_indx. The check for idx \u003c 0 and CAM_CPAS_CLIENT_VALID() must be done before mutex_lock().",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135844c1_63b15138",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:11:14Z",
+      "side": 1,
+      "message": "CAM_CPAS_CLIENT_REGISTERED() will try to dereference cpas_core-\u003ecpas_client if the index is deemed \"valid\". This should not happen if idx \u003c 0, but is still bad code.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a18b0dc_0fc93423",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:11:14Z",
+      "side": 1,
+      "message": "If idx \u003c 0, client_idx will be a huge value, and an access to cpas_core-\u003ecpas_client[client_indx] will probably result in a crash. The error message is nonsense, though: cpas_core-\u003ecpas_client[client_indx] with an invalid client_indx will always be junk, even if the code doesn\u0027t crash.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78219694_84eb7aad",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_rd_ver1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:11:14Z",
+      "side": 1,
+      "message": "cam_vfe_bus_get_rm_idx() can return a negative value and will do so on error.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c218adb_0ead0b9e",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_ver2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:11:14Z",
+      "side": 1,
+      "message": "cam_vfe_bus_get_wm_idx() can and will return a negative value on error.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce5d1bd_206e412a",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_cci/cam_cci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T11:11:14Z",
+      "side": 1,
+      "message": "assignment is unnecessary; it will always be overwritten.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
