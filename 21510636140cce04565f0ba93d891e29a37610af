@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427ccea6_789b422b",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "What happened to the rc \u003c 0 case ?",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c2fcff_a8536647",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "Those assignments will be ignored by the caller and are pointless.",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf345779_e3cae058",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "What an awkward message. Oh well.",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a12535a_8165bb08",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "This will now show 0.",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a34713_2afdc302",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_util.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "... but that isn\u0027t really different to this one. Someone apparently doesn\u0027t trust the compiler to realize that * has precedence over +, that both * and + have precedence over \u003e, and that all of those have precedence over boolean expressions.\n\nIn a way this is harmful: It creates the impression that there is something special in those experssions, while in reality that is not the case.",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f15392_1b7692f3",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "client_idx and idx are always the same here (well, not really, because client_idx is unsigned, but displaying something like 4294967294 instead of -2 doesn\u0027t really add value), and rc is always 0. Also, rc is always 0 here.",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0189ed_18a088b1",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "registered",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd6a030_7371d732",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "rc is always 0 here.",
+      "revId": "21510636140cce04565f0ba93d891e29a37610af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

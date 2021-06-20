@@ -246,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f27bc7f_73c9ee66",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T19:08:14Z",
+      "side": 1,
+      "message": "if (!reg_cont-\u003ecount ||\n    reg_cont-\u003ecount * sizeof(uint32_t) + \n        dm_get_cmd_header_size(CAM_CDM_CMD_REG_CONT) \u003e cmd_buf_size)\nwould do exactly the same. There is an unnecessary set of () around the left part of the second expression, and another set of unnecessary () around the entire second expression.",
+      "parentUuid": "d83eaff2_52ed5dcc",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ab53632_6ab19f31",
