@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134f4159_be99267a",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "Initialization is now unnecessary.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d65105b_fe20b0d3",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "This overwrites rc.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d6b5a0_1edd6b6f",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "This is a change in behavior: Previously, 0 was accepted with no message, and dt_cdm_shared was set to true. Either case, the code does not really make sense: If of_property_count_strings() returned an error, nothing is ultimately done. Something like\n\n    rc \u003d of_property_count_strings(...);\n    if (rc \u003c 0)\n        return rc;\n        \nwould be more appropriate. That still leaves the question what to do if rc \u003d\u003d 0. The old code would in that situation set ptr-\u003edt_cdm_shared \u003d true; and ptr-\u003edt_num_supported_clients \u003d 0;, but ultimately return -EINVAL. I think we should do the same, ie the check should be something like\n\n    if (rc \u003d\u003d 0 || rc \u003e CAM_PER_CDM_MAX_REGISTERED_CLIENTS) {\n        CAM_ERR(CAM_CDM, \"Invalid number of clients: count\u003d%d\", rc);\n\treturn -EINVAL;\n    }\n    ptr-\u003edt_num_supported_clients \u003d rc;\n    ptr-\u003edt_cdm_shared \u003d true;\n\n    for(...) { ...}\n\n    return 0; // also see below",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76df0180_83c3808d",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "This should be after the rc check. Otherwise ptr-\u003edt_cdm_client_name[i] is invalid if rc \u003c 0.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439f7454_4991f396",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "This is awkward. Just return rc here.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c81a21_658451ed",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "... and\n       return 0;",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c738b79e_08e703dd",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_util.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "doesn\u0027t checkpatch still complain about an excessive number of () ?",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab53632_6ab19f31",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "rc was checked above already and will never be !\u003d 0 here.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd04ff3c_ede7842b",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "This will always be false here.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58ea819_e1bb34c3",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "If client_indx is invalid we can\u0027t check if it is registered. Actually, it can\u0027t really be registered because the index is invalid.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82dab75_fca913dd",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "This is still broken if client_indx is invalid.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a7016c_4716802e",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "always true here.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23101d78_dbd7c866",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "The above two messages would now always be true. Better change the message to \"client already registered\" or similar.",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "221d8684_c88071de",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_rd_ver1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "Why not just int ?",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa20fb2_c739ca28",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_ver2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-06-20T17:53:31Z",
+      "side": 1,
+      "message": "Why not just int ?",
+      "revId": "db1369b7af95258837ea90edfe343c989a9172c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
