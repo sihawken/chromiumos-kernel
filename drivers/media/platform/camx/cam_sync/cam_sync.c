@@ -15,6 +15,7 @@
 #include <linux/module.h>
 #include <linux/irqflags.h>
 #include <linux/module.h>
+#include <linux/poll.h>
 #include <linux/platform_device.h>
 #include <linux/debugfs.h>
 #include "cam_sync_util.h"
@@ -793,19 +794,21 @@ static long cam_sync_dev_ioctl(struct file *filep, void *fh,
 	return rc;
 }
 
-static unsigned int cam_sync_poll(struct file *f,
-	struct poll_table_struct *pll_table)
+static __poll_t cam_sync_poll(struct file *f,
+			      struct poll_table_struct *pll_table)
 {
-	int rc = 0;
 	struct v4l2_fh *eventq = f->private_data;
+	__poll_t rc = 0;
 
-	if (!eventq)
-		return -EINVAL;
+	if (!eventq) {
+		rc |= EPOLLERR | EPOLLNVAL;
+		return rc;
+	}
 
 	poll_wait(f, &eventq->wait, pll_table);
 
 	if (v4l2_event_pending(eventq))
-		rc = POLLPRI;
+		rc |= EPOLLPRI;
 
 	return rc;
 }

@@ -12,6 +12,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/poll.h>
 #include <linux/slab.h>
 #include <linux/platform_device.h>
 #include <media/v4l2-fh.h>
@@ -131,18 +132,20 @@ end:
 	return rc;
 }
 
-static unsigned int cam_req_mgr_poll(struct file *f,
-	struct poll_table_struct *pll_table)
+static __poll_t cam_req_mgr_poll(struct file *f,
+				 struct poll_table_struct *pll_table)
 {
-	int rc = 0;
+	__poll_t rc = 0
 	struct v4l2_fh *eventq = f->private_data;
 
-	if (!eventq)
-		return -EINVAL;
+	if (!eventq) {
+		rc |= EPOLLERR | EPOLLNVAL;
+		return rc;
+	}
 
 	poll_wait(f, &eventq->wait, pll_table);
 	if (v4l2_event_pending(eventq))
-		rc = POLLPRI;
+		rc |= EPOLLPRI;
 
 	return rc;
 }
