@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2a02e9_488f14aa",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_soc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e136d36_33b8087e",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "874df506_78869cbd",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-20T11:11:14Z",
       "side": 1,
       "message": "Bad idea with idx \u003c 0. The entire code is bad: The check if client_indx is valid happens after locking this mutex which is indexed by the bad client_indx. The check for idx \u003c 0 and CAM_CPAS_CLIENT_VALID() must be done before mutex_lock().",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6561cb0_43925003",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874df506_78869cbd",
       "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b402ef07_6a90b73e",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "135844c1_63b15138",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a18b0dc_0fc93423",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-06-20T11:11:14Z",
       "side": 1,
       "message": "If idx \u003c 0, client_idx will be a huge value, and an access to cpas_core-\u003ecpas_client[client_indx] will probably result in a crash. The error message is nonsense, though: cpas_core-\u003ecpas_client[client_indx] with an invalid client_indx will always be junk, even if the code doesn\u0027t crash.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d804531a_633c4dbf",
+        "filename": "drivers/media/platform/camx/cam_cpas/cam_cpas_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a18b0dc_0fc93423",
       "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0f20cc_bd4c6761",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_rd_ver1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78219694_84eb7aad",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c218adb_0ead0b9e",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2a9274_987d808c",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/cam_vfe_bus_ver2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c218adb_0ead0b9e",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce5d1bd_206e412a",
@@ -116,6 +224,24 @@
       "writtenOn": "2021-06-20T11:11:14Z",
       "side": 1,
       "message": "assignment is unnecessary; it will always be overwritten.",
+      "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929e9a95_7fb36415",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_cci/cam_cci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-20T15:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce5d1bd_206e412a",
       "revId": "d3bb41805d81c2292c0c64079ea9820588d25567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
