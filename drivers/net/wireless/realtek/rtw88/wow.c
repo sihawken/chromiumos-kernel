@@ -848,6 +848,7 @@ int rtw_wow_resume(struct rtw_dev *rtwdev)
 {
 	int ret;
 
+	pr_info(" \n %s %d -----\n", __func__, __LINE__);
 	/* If wowlan mode is not enabled, do nothing */
 	if (!test_bit(RTW_FLAG_WOWLAN, rtwdev->flags)) {
 		rtw_err(rtwdev, "wow is not enabled\n");
@@ -872,6 +873,8 @@ int rtw_wow_resume(struct rtw_dev *rtwdev)
 	ret = rtw_wow_restore_ps(rtwdev);
 	if (ret)
 		rtw_err(rtwdev, "failed to restore ps to normal mode\n");
+
+	pr_info(" \n %s %d -----\n", __func__, __LINE__);
 
 out:
 	rtw_wow_clear_wakeups(rtwdev);

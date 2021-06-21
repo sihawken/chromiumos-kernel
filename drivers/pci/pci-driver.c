@@ -925,6 +925,31 @@ static int pci_pm_resume_noirq(struct device *dev)
 	if (pm && pm->resume_noirq)
 		return pm->resume_noirq(dev);
 
+	{
+		void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+		int i;
+
+		pr_info( "\n %s %d ---> 0x150 val=0x%08x\n", __func__, __LINE__, readl(pic_base + 0x150));
+		for (i = 0; i<512;) {
+			pr_info( "%08x  %08x  %08x  %08x\n", readl(pic_base + i + 0x0), readl(pic_base + i + 0x4), readl(pic_base + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_info(" \n -----------RC configuration space-------- \n");
+		writel(0x1f0000, pic_base + 0x140);
+		for (i = 0; i<256; ) {
+			pr_info( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + 0x1000 + i + 0xc));
+			i += 16;
+		}
+
+		pr_info(" \n -----------EP configuration space-------- \n");
+		writel(0x1f0100, pic_base + 0x140);
+		for (i = 0; i<256;) {
+			pr_info( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + 0x1000 + i + 0xc));
+			i += 16;
+		}
+	}
+
 	return 0;
 }
 

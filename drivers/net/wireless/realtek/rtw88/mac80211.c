@@ -798,6 +798,7 @@ static int rtw_ops_suspend(struct ieee80211_hw *hw,
 	struct rtw_dev *rtwdev = hw->priv;
 	int ret;
 
+	pr_info(" \n %s %d -----\n", __func__, __LINE__);
 	mutex_lock(&rtwdev->mutex);
 	ret = rtw_wow_suspend(rtwdev, wowlan);
 	if (ret)
@@ -812,11 +813,15 @@ static int rtw_ops_resume(struct ieee80211_hw *hw)
 	struct rtw_dev *rtwdev = hw->priv;
 	int ret;
 
+	pr_info(" \n %s %d -----\n", __func__, __LINE__);
+
 	mutex_lock(&rtwdev->mutex);
 	ret = rtw_wow_resume(rtwdev);
 	if (ret)
 		rtw_err(rtwdev, "failed to resume for wow %d\n", ret);
 	mutex_unlock(&rtwdev->mutex);
+
+	pr_info(" \n %s %d -----\n", __func__, __LINE__);
 
 	return ret ? 1 : 0;
 }
