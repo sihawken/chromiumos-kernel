@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f1b2df_7163c8fa",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-21T21:50:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23471922_0f825b57",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b5401e2_d994c8ff",
@@ -105,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2add44f_7335fea0",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-21T21:50:35Z",
+      "side": 1,
+      "message": "Note, moved to next patch.",
+      "parentUuid": "dfef6382_fe9377d7",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "413fb6a6_85d3995f",
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Thanks, I\u0027ll look at those alternatives. That could also prevent needing the (u64)(u32)(s32 value) chained cast, which almost deserves a comment.",
       "parentUuid": "413fb6a6_85d3995f",
+      "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c847ad_a4b305d9",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2021-06-21T21:50:35Z",
+      "side": 1,
+      "message": "Note, moved to next patch.",
+      "parentUuid": "33f79d20_aa93f9b8",
       "revId": "07bc58e894a2c11ce7dc012ecc6b079594bdb232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
