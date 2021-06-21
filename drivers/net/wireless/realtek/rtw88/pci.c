@@ -1483,11 +1483,15 @@ static void rtw_pci_phy_cfg(struct rtw_dev *rtwdev)
 
 static int __maybe_unused rtw_pci_suspend(struct device *dev)
 {
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
+
 	return 0;
 }
 
 static int __maybe_unused rtw_pci_resume(struct device *dev)
 {
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
+
 	return 0;
 }
 

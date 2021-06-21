@@ -531,8 +531,11 @@ static void pci_pm_default_resume(struct pci_dev *pci_dev)
 static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
 {
 	pci_power_up(pci_dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_update_current_state(pci_dev, PCI_D0);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_state(pci_dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_pme_restore(pci_dev);
 }
 
@@ -802,6 +805,31 @@ static int pci_pm_suspend_noirq(struct device *dev)
 		goto Fixup;
 	}
 
+	if (strcmp(dev->driver->name, "rtw_8822ce") == 0)
+	{
+		void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+		int i;
+
+		pr_crit( "\n %s %d ---> 0x150 val=0x%08x\n", __func__, __LINE__, readl(pic_base + 0x150));
+		for (i = 0; i<512;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + i + 0x0), readl(pic_base + i + 0x4), readl(pic_base + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------RC configuration space-------- \n");
+		writel(0x1f0000, pic_base + 0x140);
+		for (i = 0; i<256; ) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------EP configuration space-------- \n");
+		writel(0x1f0100, pic_base + 0x140);
+		for (i = 0; i<256;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + 0x1000 + i + 0xc));
+			i += 16;
+		}
+	}
 	if (pm->suspend_noirq) {
 		pci_power_t prev = pci_dev->current_state;
 		int error;
@@ -893,6 +921,7 @@ static int pci_pm_resume_noirq(struct device *dev)
 	pci_power_t prev_state = pci_dev->current_state;
 	bool skip_bus_pm = pci_dev->skip_bus_pm;
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (dev_pm_may_skip_resume(dev))
 		return 0;
 
@@ -901,6 +930,7 @@ static int pci_pm_resume_noirq(struct device *dev)
 	 * during system suspend, so update their runtime PM status to "active"
 	 * as they are going to be put into D0 shortly.
 	 */
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (dev_pm_smart_suspend_and_suspended(dev))
 		pm_runtime_set_active(dev);
 
@@ -913,17 +943,47 @@ static int pci_pm_resume_noirq(struct device *dev)
 	if (!(skip_bus_pm && pm_suspend_no_platform()))
 		pci_pm_default_resume_early(pci_dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_fixup_device(pci_fixup_resume_early, pci_dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pcie_pme_root_status_cleanup(pci_dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (!skip_bus_pm && prev_state == PCI_D3cold)
 		pci_bridge_wait_for_secondary_bus(pci_dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (pci_has_legacy_pm_support(pci_dev))
 		return 0;
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (pm && pm->resume_noirq)
 		return pm->resume_noirq(dev);
+
+	{
+		void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+		int i;
+
+		pr_crit( "\n %s %d ---> 0x150 val=0x%08x\n", __func__, __LINE__, readl(pic_base + 0x150));
+		for (i = 0; i<512;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + i + 0x0), readl(pic_base + i + 0x4), readl(pic_base + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------RC configuration space-------- \n");
+		writel(0x1f0000, pic_base + 0x140);
+		for (i = 0; i<256; ) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------EP configuration space-------- \n");
+		writel(0x1f0100, pic_base + 0x140);
+		for (i = 0; i<256;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + 0x1000 + i + 0xc));
+			i += 16;
+		}
+	}
 
 	return 0;
 }

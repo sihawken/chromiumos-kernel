@@ -4719,11 +4719,13 @@ void pci_bridge_wait_for_secondary_bus(struct pci_dev *dev)
 	if (pci_dev_is_disconnected(dev))
 		return;
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (!pci_is_bridge(dev) || !dev->bridge_d3)
 		return;
 
 	down_read(&pci_bus_sem);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	/*
 	 * We only deal with devices that are present currently on the bus.
 	 * For any hot-added devices the access delay is handled in pciehp
@@ -4746,6 +4748,7 @@ void pci_bridge_wait_for_secondary_bus(struct pci_dev *dev)
 				 bus_list);
 	up_read(&pci_bus_sem);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	/*
 	 * Conventional PCI and PCI-X we need to wait Tpvrh + Trhfa before
 	 * accessing the device after reset (that is 1000 ms + 100 ms). In
@@ -4778,6 +4781,7 @@ void pci_bridge_wait_for_secondary_bus(struct pci_dev *dev)
 	if (!pcie_downstream_port(dev))
 		return;
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (pcie_get_speed_cap(dev) <= PCIE_SPEED_5_0GT) {
 		pci_dbg(dev, "waiting %d ms for downstream link\n", delay);
 		msleep(delay);
@@ -4790,6 +4794,7 @@ void pci_bridge_wait_for_secondary_bus(struct pci_dev *dev)
 		}
 	}
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (!pci_device_is_present(child)) {
 		pci_dbg(child, "waiting additional %d ms to become accessible\n", delay);
 		msleep(delay);
