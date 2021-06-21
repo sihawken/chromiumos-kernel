@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d203486c_33cfa4e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-21T05:14:10Z",
+      "side": 1,
+      "message": "resolved by backporting all sseu patches to align kernel v4.14",
+      "parentUuid": "ba71d95f_018fdb29",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "698ef086_db119e95",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42642bbb_d4c2b0a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-21T05:14:10Z",
+      "side": 1,
+      "message": "resolved by backporting all sseu patches to align kernel v4.14",
+      "parentUuid": "6d40e4b6_c04f24ed",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8571651e_c8e7ef7b",
@@ -118,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c1fc06_846c49ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-21T05:14:10Z",
+      "side": 1,
+      "message": "resolved by backporting all sseu patches to align kernel v4.14",
+      "parentUuid": "8571651e_c8e7ef7b",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb64b911_5cadd83c",
@@ -131,6 +203,30 @@
       "writtenOn": "2021-06-10T15:54:43Z",
       "side": 1,
       "message": "4.4",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "1dcf1273558a48d1f06e739633ede3ffc7111850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725a0600_d4837b4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-21T05:14:10Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "bb64b911_5cadd83c",
       "range": {
         "startLine": 88,
         "startChar": 10,
