@@ -1589,9 +1589,38 @@ static void pci_restore_rebar_state(struct pci_dev *pdev)
  */
 void pci_restore_state(struct pci_dev *dev)
 {
+//	struct device *dev = &pci_dev->dev;
+
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
+	{
+		void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+		int i;
+
+		pr_crit( "\n %s %d ---> 0x150 val=0x%08x\n", __func__, __LINE__, readl(pic_base + 0x150));
+		for (i = 0; i<512;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + i + 0x0), readl(pic_base + i + 0x4), readl(pic_base + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------RC configuration space-------- \n");
+		writel(0x1f0000, pic_base + 0x140);
+		for (i = 0; i<256; ) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------EP configuration space-------- \n");
+		writel(0x1f0100, pic_base + 0x140);
+		for (i = 0; i<512;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + 0x1000 + i + 0xc));
+			i += 16;
+		}
+	}
+
 	if (!dev->state_saved)
 		return;
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pcie_disable_aspm(dev);
 
 	/*
@@ -1599,28 +1628,69 @@ void pci_restore_state(struct pci_dev *dev)
 	 * LTR itself (in the PCIe capability).
 	 */
 	pci_restore_ltr_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_aspm_l1ss_state(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_pcie_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_pasid_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_pri_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_ats_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_vc_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_rebar_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_dpc_state(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_cleanup_aer_error_status_regs(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_config_space(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_pcix_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_msi_state(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	/* Restore ACS and IOV configuration state */
 	pci_enable_acs(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_iov_state(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pcie_restore_aspm_control(dev);
+
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
+	{
+		void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+		int i;
+
+		pr_crit( "\n %s %d ---> 0x150 val=0x%08x\n", __func__, __LINE__, readl(pic_base + 0x150));
+		for (i = 0; i<512;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + i + 0x0), readl(pic_base + i + 0x4), readl(pic_base + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------RC configuration space-------- \n");
+		writel(0x1f0000, pic_base + 0x140);
+		for (i = 0; i<256; ) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + i + 0xc));
+			i += 16;
+		}
+
+		pr_crit(" \n -----------EP configuration space-------- \n");
+		writel(0x1f0100, pic_base + 0x140);
+		for (i = 0; i<512;) {
+			pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + 0x1000 + i + 0xc));
+			i += 16;
+		}
+	}
 
 	dev->state_saved = false;
 }

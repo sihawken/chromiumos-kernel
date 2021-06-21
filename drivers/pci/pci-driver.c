@@ -532,7 +532,9 @@ static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
 {
 	pci_power_up(pci_dev);
 	pci_update_current_state(pci_dev, PCI_D0);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_state(pci_dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_pme_restore(pci_dev);
 }
 
@@ -893,6 +895,7 @@ static int pci_pm_resume_noirq(struct device *dev)
 	pci_power_t prev_state = pci_dev->current_state;
 	bool skip_bus_pm = pci_dev->skip_bus_pm;
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (dev_pm_may_skip_resume(dev))
 		return 0;
 
@@ -901,6 +904,7 @@ static int pci_pm_resume_noirq(struct device *dev)
 	 * during system suspend, so update their runtime PM status to "active"
 	 * as they are going to be put into D0 shortly.
 	 */
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	if (dev_pm_smart_suspend_and_suspended(dev))
 		pm_runtime_set_active(dev);
 
@@ -913,6 +917,7 @@ static int pci_pm_resume_noirq(struct device *dev)
 	if (!(skip_bus_pm && pm_suspend_no_platform()))
 		pci_pm_default_resume_early(pci_dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_fixup_device(pci_fixup_resume_early, pci_dev);
 	pcie_pme_root_status_cleanup(pci_dev);
 
