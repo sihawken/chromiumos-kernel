@@ -108,14 +108,14 @@ static void mdp_init_module_base_VA(void)
 	} else
 		mdp_err("%s:MDP_RDMA node missing!\n", __func__);
 
-	mod_base_va->MDP_RSZ0 = mdp_alloc_reference_VA_by_name("mdp_rsz0");
-	mod_base_va->MDP_RSZ1 = mdp_alloc_reference_VA_by_name("mdp_rsz1");
-	mod_base_va->MDP_WROT0 = mdp_alloc_reference_VA_by_name("mdp_wrot0");
-	mod_base_va->MDP_WDMA = mdp_alloc_reference_VA_by_name("mdp_wdma0");
-	mod_base_va->MDP_TDSHP = mdp_alloc_reference_VA_by_name("mdp_tdshp0");
-	mod_base_va->MDP_COLOR = mdp_alloc_reference_VA_by_name("mdp_color0");
-	mod_base_va->MDP_AAL = mdp_alloc_reference_VA_by_name("mdp_aal0");
-	mod_base_va->MDP_CCORR = mdp_alloc_reference_VA_by_name("mdp_ccorr0");
+	mod_base_va->MDP_RSZ0 = mdp_alloc_reference_VA_by_name("mdp3-rsz0");
+	mod_base_va->MDP_RSZ1 = mdp_alloc_reference_VA_by_name("mdp3-rsz1");
+	mod_base_va->MDP_WROT0 = mdp_alloc_reference_VA_by_name("mdp3-wrot0");
+	mod_base_va->MDP_WDMA = mdp_alloc_reference_VA_by_name("mdp3-wdma0");
+	mod_base_va->MDP_TDSHP = mdp_alloc_reference_VA_by_name("mdp3-tdshp0");
+	mod_base_va->MDP_COLOR = mdp_alloc_reference_VA_by_name("mdp3-color0");
+	mod_base_va->MDP_AAL = mdp_alloc_reference_VA_by_name("mdp3-aal0");
+	mod_base_va->MDP_CCORR = mdp_alloc_reference_VA_by_name("mdp3-ccorr0");
 	mod_base_va->SMI_LARB0 =
 		mdp_alloc_reference_VA_by_name("mediatek,larb");
 }
