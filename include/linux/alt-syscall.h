@@ -34,7 +34,10 @@ int arch_set_sys_call_table(struct alt_sys_call_table *table);
 
 int register_alt_sys_call_table(struct alt_sys_call_table *table);
 int set_alt_sys_call_table(char __user *name);
-
+sys_call_ptr_t arch_replace_default_sys_call(unsigned int nr,
+	sys_call_ptr_t func);
+sys_call_ptr_t arch_replace_default_compat_sys_call(unsigned int nr,
+	sys_call_ptr_t func);
 #else
 
 struct alt_sys_call_table;
@@ -54,6 +57,12 @@ static inline int register_alt_sys_call_table(struct alt_sys_call_table *table)
 static inline int set_alt_sys_call_table(char __user *name)
 {
 	return -ENOSYS;
+}
+static sys_call_ptr_t arch_replace_default_sys_call(unsigned int nr,
+	sys_call_ptr_t func)
+{
+
+	return ERR_PTR(-ENOSYS);
 }
 #endif
 

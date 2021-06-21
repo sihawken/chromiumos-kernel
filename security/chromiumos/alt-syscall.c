@@ -514,6 +514,7 @@ static int alt_syscall_init_one(struct syscall_whitelist *wl)
 int chromiumos_disable_syscall(unsigned int nr)
 {
 	unsigned int i;
+	sys_call_ptr_t prev;
 
 	if (nr >= NR_syscalls)
 		return -EINVAL;
@@ -530,9 +531,10 @@ int chromiumos_disable_syscall(unsigned int nr)
 		t->table[nr] = (sys_call_ptr_t)block_syscall;
 	}
 
-	WARN_ON(default_table.size < NR_syscalls);
-
-	default_table.table[nr] = (sys_call_ptr_t)block_syscall;
+	/* Fixup default_table too if it's used after init. */
+	prev = arch_replace_default_sys_call(nr, (sys_call_ptr_t)block_syscall);
+	if (IS_ERR(prev))
+		return PTR_ERR(prev);
 	return 0;
 }
 
@@ -541,6 +543,7 @@ int chromiumos_disable_syscall(unsigned int nr)
 int chromiumos_disable_compat_syscall(unsigned int nr)
 {
 	unsigned int i;
+	sys_call_ptr_t prev;
 
 	if (nr >= __NR_compat_syscalls)
 		return -EINVAL;
@@ -557,9 +560,13 @@ int chromiumos_disable_compat_syscall(unsigned int nr)
 		t->compat_table[nr] = (sys_call_ptr_t)block_syscall;
 	}
 
-	WARN_ON(default_table.compat_size < __NR_compat_syscalls);
+	/* Fixup default_table too if it's used after init. */
+	prev = arch_replace_default_compat_sys_call(
+		nr, (sys_call_ptr_t)block_syscall);
 
-	default_table.compat_table[nr] = (sys_call_ptr_t)block_syscall;
+	if (IS_ERR(prev))
+		return PTR_ERR(prev);
+
 	return 0;
 }
 #else

@@ -76,3 +76,35 @@ int arch_set_sys_call_table(struct alt_sys_call_table *entry)
 
 	return 0;
 }
+
+/*
+ * Replace the syscall in the default table with the given function,
+ * and return the previous value.
+ */
+sys_call_ptr_t arch_replace_default_sys_call(unsigned int nr,
+	sys_call_ptr_t func)
+{
+
+	if (nr > __NR_syscalls)
+		return ERR_PTR(-EINVAL);
+
+	return xchg(&sys_call_table[nr], func);
+}
+
+#ifdef CONFIG_COMPAT
+sys_call_ptr_t arch_replace_default_compat_sys_call(unsigned int nr,
+	sys_call_ptr_t func)
+{
+
+	if (nr > __NR_compat_syscalls)
+		return ERR_PTR(-EINVAL);
+
+	return xchg(&compat_sys_call_table[nr], func);
+}
+#else
+sys_call_ptr_t arch_replace_default_compat_sys_call(unsigned int nr,
+	sys_call_ptr_t func)
+{
+	return ERR_PTR(-EINVAL);
+}
+#endif

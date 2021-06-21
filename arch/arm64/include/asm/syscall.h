@@ -11,10 +11,20 @@
 
 typedef long (*syscall_fn_t)(const struct pt_regs *regs);
 
+/* The only difference between these two should be const. */
+#ifdef CONFIG_ALT_SYSCALL
+extern syscall_fn_t sys_call_table[];
+#else
 extern const syscall_fn_t sys_call_table[];
+#endif
 
 #ifdef CONFIG_COMPAT
+/* The only difference between these two should be const. */
+#ifdef CONFIG_ALT_SYSCALL
+extern syscall_fn_t compat_sys_call_table[];
+#else
 extern const syscall_fn_t compat_sys_call_table[];
+#endif
 #endif
 
 #define sys_call_ptr_t syscall_fn_t	/* Needed for alt-syscall	*/

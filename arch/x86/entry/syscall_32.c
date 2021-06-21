@@ -22,7 +22,12 @@ extern asmlinkage long sys_ni_syscall(unsigned long, unsigned long, unsigned lon
 
 #define __SYSCALL_I386(nr, sym, qual) [nr] = sym,
 
+/* The only difference between these two should be const. */
+#ifdef CONFIG_ALT_SYSCALL
+__visible sys_call_ptr_t ia32_sys_call_table[__NR_syscall_compat_max+1] = {
+#else
 __visible const sys_call_ptr_t ia32_sys_call_table[__NR_syscall_compat_max+1] = {
+#endif
 	/*
 	 * Smells like a compiler bug -- it doesn't work
 	 * when the & below is removed.

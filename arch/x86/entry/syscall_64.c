@@ -24,7 +24,12 @@ SYSCALL_DEFINE0(ni_syscall)
 #define __SYSCALL_64(nr, sym, qual) [nr] = sym,
 #define __SYSCALL_X32(nr, sym, qual)
 
+/* The only difference between these two should be const. */
+#ifdef CONFIG_ALT_SYSCALL
+asmlinkage sys_call_ptr_t sys_call_table[__NR_syscall_max+1] = {
+#else
 asmlinkage const sys_call_ptr_t sys_call_table[__NR_syscall_max+1] = {
+#endif
 	/*
 	 * Smells like a compiler bug -- it doesn't work
 	 * when the & below is removed.
