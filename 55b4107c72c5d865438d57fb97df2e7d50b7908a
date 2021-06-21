@@ -70,6 +70,24 @@
       "parentUuid": "905b0144_fe5ebcab",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c24751_97e01fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-21T17:38:44Z",
+      "side": 1,
+      "message": "Thanks for the explanations.\n\nDoes painter disconnect/connect result in a uevent to force a modeset? It\u0027s odd that userspace is trying to flip on a display before modeset, When we switch from painter to alt-mode, presumably the connector/device will change for that display, right (ie: it goes from evdi connected to i915 connected)?\n\nDo you think this is a bug in Chrome?",
+      "parentUuid": "4abd5dff_526ac708",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
