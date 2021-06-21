@@ -52,6 +52,24 @@
       "parentUuid": "cd84fd42_a9dbb6b4",
       "revId": "2e2d9de8a429e83db468e26ac85ad7f523084d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "654eba7e_c97f07d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-21T15:00:51Z",
+      "side": 1,
+      "message": "\u003e Ok looking at the bindings, its already merged when sc7280 bindings were merged. So I suppose we are good with this patch.\n\nWhoops, sorry about that. Thanks!",
+      "parentUuid": "18d06393_fedb7bf2",
+      "revId": "2e2d9de8a429e83db468e26ac85ad7f523084d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
