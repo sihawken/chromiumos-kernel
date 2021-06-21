@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "741b1d60_4a636229",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-21T13:27:00Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)",
+      "revId": "864b0071eb679b295abe8faf53dd6e95c9b723b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d506c2be_80e742d6",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-21T13:27:00Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)",
+      "revId": "864b0071eb679b295abe8faf53dd6e95c9b723b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0e2e686e_5dd6718b",
+        "filename": "drivers/media/platform/camx/cam_sync/cam_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-21T13:27:00Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)",
+      "revId": "864b0071eb679b295abe8faf53dd6e95c9b723b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dbb8b1e9_455cf4c5",
+        "filename": "drivers/media/platform/camx/cam_sync/cam_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-06-21T13:27:00Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)",
+      "revId": "864b0071eb679b295abe8faf53dd6e95c9b723b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
