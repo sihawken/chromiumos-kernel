@@ -184,6 +184,19 @@ static int chromiumos_security_file_open(struct file *file)
 	enum chromiumos_inode_security_policy policy;
 	struct dentry *dentry = file->f_path.dentry;
 
+	if (IS_SWAPFILE(file->f_mapping->host)) {
+		policy = chromiumos_get_inode_security_policy(
+			dentry, dentry->d_inode,
+			CHROMIUMOS_SWAP_OPEN);
+
+		WARN(policy == CHROMIUMOS_INODE_POLICY_BLOCK,
+		     "Blocked swap access for path %x:%x:%s\n",
+		     MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev),
+		     dentry_path(dentry, accessed_path, PATH_MAX));
+
+		return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
+	}
+
 	/* Returns 0 if file is not a FIFO */
 	if (!S_ISFIFO(file->f_inode->i_mode))
 		return 0;

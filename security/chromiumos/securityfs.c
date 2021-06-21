@@ -88,6 +88,10 @@ static struct chromiumos_inode_policy_file_entry
 	 .handle_write = chromiumos_inode_policy_file_write,
 	 .type = CHROMIUMOS_FIFO_ACCESS,
 	 .policy = CHROMIUMOS_INODE_POLICY_INHERIT},
+	{.name = "block_swap",
+	 .handle_write = chromiumos_inode_policy_file_write,
+	 .type = CHROMIUMOS_SWAP_OPEN,
+	 .policy = CHROMIUMOS_INODE_POLICY_BLOCK},
 	{.name = "flush_policies",
 	 .handle_write = &chromiumos_inode_policy_file_flush_write},
 };
