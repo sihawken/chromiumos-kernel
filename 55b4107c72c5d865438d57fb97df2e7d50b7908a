@@ -52,6 +52,24 @@
       "parentUuid": "69a0b295_09fe6a14",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abd5dff_526ac708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490890
+      },
+      "writtenOn": "2021-06-21T13:11:20Z",
+      "side": 1,
+      "message": "Sometimes, I had to replug the monitor to reproduce the issue. I see something like this:\n1. Dock has 3 outputs attached in clone mode. Driver receives atomic_check calls with allow_modeset unset (due to updates on screen).\n2. User unplugs the monitor: painter is disconnected from driver.\n3. User plugs the monitor back: painter is connected, sets its own field \u0027needs_full_modeset\u0027 to True.\n4. evdi_detect returns monitor connected.\n5. Driver still receives atomic_check calls with allow_modeset unset. Also for the freshly replugged monitor. Evdi wants to set the mode. If it enforces the modeset change a check will fail - bug will happen.\n6. If the force modeset is skipped (as in the MR), then another evdi_detect is called, followed by evdi_painter_get_edid_copy.\n7. Driver receives atomic_check call with allow_modeset\u003d1. It enforces full modeset.\n8. Mode change event is sent to user mode.\n9. Pixels are visible on the screen.\n\nThis looks like it will fail to display pixels for the just connected monitor before mode is set. Since device does not have mode set it will be unable to correctly display the update.\n\nIs this atomic_check call from step no. 5 expected? Can driver prevent it from happening?\n\nNote about replugging vs unpluggin the monitor:\nIn case of this dock a simple unplug monitor action can lead to disconnect painter followed by connect painter, like in this example. The reason is that HDMI monitor is switching back from altmode.",
+      "parentUuid": "905b0144_fe5ebcab",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
