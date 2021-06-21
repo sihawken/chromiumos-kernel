@@ -1574,26 +1574,14 @@
 
 		mmsys: syscon@14000000 {
 			compatible = "mediatek,mt8183-mmsys", "syscon";
+			mdp-comps = "mediatek,mt8183-mdp-dl", "mediatek,mt8183-mdp-dl";
+			mdp-comp-ids = <0 1>;
 			reg = <0 0x14000000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
-		};
-
-		mdp_camin@14000000 {
-			compatible = "mediatek,mt8183-mdp-dl";
-			mediatek,mdp-id = <0>;
-			reg = <0 0x14000000 0 0x1000>;
-			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_DL_TXCK>,
-				<&mmsys CLK_MM_MDP_DL_RX>;
-		};
-
-		mdp_camin2@14000000 {
-			compatible = "mediatek,mt8183-mdp-dl";
-			mediatek,mdp-id = <1>;
-			reg = <0 0x14000000 0 0x1000>;
-			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
-			clocks = <&mmsys CLK_MM_IPU_DL_TXCK>,
+				<&mmsys CLK_MM_MDP_DL_RX>,
+				<&mmsys CLK_MM_IPU_DL_TXCK>,
 				<&mmsys CLK_MM_IPU_DL_RX>;
 		};
 
@@ -1610,6 +1598,7 @@
 			iommus = <&iommu M4U_PORT_MDP_RDMA0>;
 			mediatek,mmsys = <&mmsys>;
 			mediatek,mm-mutex = <&mutex>;
+			mediatek,imgsys = <&imgsys>;
 			mediatek,mailbox-gce = <&gce>;
 			mboxes = <&gce 20 CMDQ_THR_PRIO_LOWEST 0>,
 				<&gce 21 CMDQ_THR_PRIO_LOWEST 0>,
@@ -1652,18 +1641,6 @@
 				<CMDQ_EVENT_SPE_B_DONE>;
 		};
 
-		mdp_imgi@15020000 {
-			compatible = "mediatek,mt8183-mdp-imgi";
-			mediatek,mdp-id = <0>;
-			reg = <0 0x15020000 0 0x1000>;
-			mediatek,gce-client-reg = <&gce SUBSYS_1502XXXX 0 0x1000>;
-		};
-
-		mdp_img2o@15020000 {
-			compatible = "mediatek,mt8183-mdp-exto";
-			mediatek,mdp-id = <1>;
-		};
-
 		mdp_rsz0: mdp_rsz0@14003000 {
 			compatible = "mediatek,mt8183-mdp-rsz";
 			mediatek,mdp-id = <0>;
@@ -1683,6 +1660,8 @@
 		mdp_wrot0: mdp_wrot0@14005000 {
 			compatible = "mediatek,mt8183-mdp-wrot";
 			mediatek,mdp-id = <0>;
+			mdp-comps = "mediatek,mt8183-mdp-path";
+			mdp-comp-ids = <0>;
 			reg = <0 0x14005000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x5000 0x1000>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
@@ -1690,24 +1669,16 @@
 			iommus = <&iommu M4U_PORT_MDP_WROT0>;
 		};
 
-		mdp_path0_sout@14005000 {
-			compatible = "mediatek,mt8183-mdp-path";
-			mediatek,mdp-id = <0>;
-		};
-
 		mdp_wdma: mdp_wdma@14006000 {
 			compatible = "mediatek,mt8183-mdp-wdma";
 			mediatek,mdp-id = <0>;
+			mdp-comps = "mediatek,mt8183-mdp-path";
+			mdp-comp-ids = <1>;
 			reg = <0 0x14006000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x6000 0x1000>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
 			clocks = <&mmsys CLK_MM_MDP_WDMA0>;
 			iommus = <&iommu M4U_PORT_MDP_WDMA0>;
-		};
-
-		mdp_path1_sout@14006000 {
-			compatible = "mediatek,mt8183-mdp-path";
-			mediatek,mdp-id = <1>;
 		};
 
 		display_components: dispsys@14000000 {
@@ -1901,7 +1872,11 @@
 
 		imgsys: syscon@15020000 {
 			compatible = "mediatek,mt8183-imgsys", "syscon";
+			mediatek,mdp-id = <0>;
+			mdp-comps = "mediatek,mt8183-mdp-imgi", "mediatek,mt8183-mdp-exto";
+			mdp-comp-ids = <0 1>;
 			reg = <0 0x15020000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1502XXXX 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
