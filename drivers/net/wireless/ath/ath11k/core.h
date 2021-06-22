@@ -888,6 +888,8 @@ struct ath11k_base {
 		u32 msi_addr_hi;
 	} msi;
 
+	bool is_qdss_started;
+
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
 };
