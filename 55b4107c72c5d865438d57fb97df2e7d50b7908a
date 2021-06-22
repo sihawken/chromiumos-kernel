@@ -106,6 +106,24 @@
       "parentUuid": "23c24751_97e01fdc",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a381d6_4ccbbc26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-06-22T14:25:33Z",
+      "side": 1,
+      "message": "\u003e I thought that we may use allow_modeset flag to distinguish whether we can do a mode change or not\n\nIt is, this flag is issued by userspace to tell the kernel whether or not it can do a modeset as part of the commit. If allow_modeset is false, the kernel must not do a modeset and instead fail the commit. This is why I was asking if the commit was actually succeeding or dropping the commit on the floor silently.\n\nSo if chrome is sending a commit with allow_modeset false to a display which has been disconnected/re-connected, it sounds like a bug in userspace. Could you provide details on how to reproduce this so I can try it out locally?",
+      "parentUuid": "284eff4f_b788847e",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
