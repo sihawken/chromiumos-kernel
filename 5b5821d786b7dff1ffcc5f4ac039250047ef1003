@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee8ef98_b074e2c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-22T21:18:47Z",
+      "side": 1,
+      "message": "Wow, that\u0027s a lot of \"Fixes\". Looks like you got them all and this seems fine to take. I believe we\u0027re taking this to make future picks easier / cleaner.",
+      "revId": "5b5821d786b7dff1ffcc5f4ac039250047ef1003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
