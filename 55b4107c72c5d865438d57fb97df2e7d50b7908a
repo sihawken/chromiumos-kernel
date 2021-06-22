@@ -88,6 +88,24 @@
       "parentUuid": "4abd5dff_526ac708",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284eff4f_b788847e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490890
+      },
+      "writtenOn": "2021-06-22T10:34:56Z",
+      "side": 1,
+      "message": "Thank you for helping with this.\n\nWhen disconnect/connect sequence happens I see three udev change events. Two of them for evdi and one for intel.\nUDEV  [303.327043] change   /devices/pci0000:00/0000:00:02.0/drm/card0 (drm)\nUDEV  [304.460576] change   /devices/platform/evdi.1/drm/card3 (drm)\nUDEV  [304.464141] change   /devices/platform/evdi.1/drm/card3 (drm)\n\n\u003eWhen we switch from painter to alt-mode, presumably the connector/device will change for that display, right\nThat\u0027s correct the connectors are changing from intel to evdi (or other way around in case the the display is switching to alt-mode).\n\nI thought that we may use allow_modeset flag to distinguish whether we can do a mode change or not. If the page flip\u0027s atomic_check should not happen before mode is set then I guess that\u0027s a problem I see.",
+      "parentUuid": "23c24751_97e01fdc",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
