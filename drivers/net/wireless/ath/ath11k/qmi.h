@@ -29,6 +29,7 @@
 #define ATH11K_QMI_CALDB_SIZE			0x480000
 #define ATH11K_QMI_BDF_EXT_STR_LENGTH		0x20
 #define ATH11K_QMI_FW_MEM_REQ_SEGMENT_CNT	3
+#define QMI_WLANFW_MAX_STR_LEN_V01		16
 #define ATH11K_QMI_IPQ8074_M3_DUMP_ADDRESS	0x51000000
 #define ATH11K_QMI_IPQ6018_M3_DUMP_ADDRESS	0x50100000
 #define ATH11K_QMI_M3_DUMP_SIZE			0x100000
@@ -78,6 +79,7 @@ enum ath11k_qmi_event_type {
 	ATH11K_QMI_EVENT_FW_INIT_DONE,
 	ATH11K_QMI_EVENT_M3_DUMP_UPLOAD_REQ,
 	ATH11K_QMI_EVENT_QDSS_TRACE_REQ_MEM,
+	ATH11K_QMI_EVENT_QDSS_TRACE_SAVE,
 	ATH11K_QMI_EVENT_MAX,
 };
 
@@ -231,6 +233,9 @@ struct qmi_wlanfw_host_cap_resp_msg_v01 {
 #define QMI_WLANFW_QDSS_STOP_ALL_TRACE					0x3f
 #define QMI_WLFW_QDSS_TRACE_MEM_INFO_REQ_V01				0x0040
 #define QMI_WLFW_QDSS_TRACE_REQ_MEM_IND_V01				0x003F
+#define QMI_WLFW_QDSS_TRACE_SAVE_IND_V01				0x0041
+#define QMI_QDSS_TRACE_SEG_LEN_MAX					32
+#define QMI_QDSS_INTERNAL_MEM						1
 
 struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01 {
 	u8 total_size_valid;
@@ -343,6 +348,27 @@ struct qmi_wlanfw_mem_seg_resp_s_v01 {
 struct qmi_wlanfw_respond_mem_req_msg_v01 {
 	u32 mem_seg_len;
 	struct qmi_wlanfw_mem_seg_resp_s_v01 mem_seg[ATH11K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01];
+};
+
+struct qmi_wlanfw_qdss_trace_save_ind_msg_v01 {
+	u32 source;
+	u32 total_size;
+	u8 mem_seg_valid;
+	u32 mem_seg_len;
+	struct qmi_wlanfw_mem_seg_resp_s_v01 mem_seg[ATH11K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01];
+	u8 file_name_valid;
+	char file_name[QMI_WLANFW_MAX_STR_LEN_V01 + 1];
+};
+
+struct qdss_trace_mem_seg {
+	u64 addr;
+	u32 size;
+};
+
+struct ath11k_qmi_event_qdss_trace_save_data {
+	u32 total_size;
+	u32 mem_seg_len;
+	struct qdss_trace_mem_seg mem_seg[QMI_QDSS_TRACE_SEG_LEN_MAX];
 };
 
 struct qmi_wlanfw_respond_mem_resp_msg_v01 {
@@ -539,7 +565,6 @@ struct qmi_wlanfw_m3_info_resp_msg_v01 {
 #define QMI_WLANFW_WLAN_MODE_RESP_V01			0x0022
 #define QMI_WLANFW_WLAN_CFG_REQ_V01			0x0023
 #define QMI_WLANFW_WLAN_CFG_RESP_V01			0x0023
-#define QMI_WLANFW_MAX_STR_LEN_V01			16
 #define QMI_WLANFW_MAX_NUM_CE_V01			12
 #define QMI_WLANFW_MAX_NUM_SVC_V01			24
 #define QMI_WLANFW_MAX_NUM_SHADOW_REG_V01		24
