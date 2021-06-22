@@ -906,8 +906,10 @@ int ath11k_debugfs_pdev_create(struct ath11k_base *ab)
 	debugfs_create_file("simulate_fw_crash", 0600, ab->debugfs_soc, ab,
 			    &fops_simulate_fw_crash);
 
-	debugfs_create_file("trace_qdss", 0600, ab->debugfs_soc, ab,
-			    &fops_trace_qdss);
+	if (ab->hw_params.is_qdss_support) {
+		debugfs_create_file("trace_qdss", 0600, ab->debugfs_soc, ab,
+				    &fops_trace_qdss);
+	}
 
 	debugfs_create_file("soc_dp_stats", 0600, ab->debugfs_soc, ab,
 			    &fops_soc_dp_stats);

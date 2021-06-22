@@ -166,6 +166,7 @@ struct ath11k_hw_params {
 	bool wow_over_smp2p;
 	bool fw_reset_cold_boot;
 	u32 m3_addr;
+	bool is_qdss_support;
 };
 
 struct ath11k_hw_ops {

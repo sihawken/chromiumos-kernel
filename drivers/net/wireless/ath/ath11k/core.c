@@ -78,6 +78,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.fix_l1ss = true,
 		.wow_over_smp2p = false,
 		.m3_addr = ATH11K_QMI_IPQ8074_M3_DUMP_ADDRESS,
+		.is_qdss_support = false,
 	},
 	{
 		.hw_rev = ATH11K_HW_IPQ6018_HW10,
@@ -122,6 +123,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.fix_l1ss = true,
 		.wow_over_smp2p = false,
 		.m3_addr = ATH11K_QMI_IPQ6018_M3_DUMP_ADDRESS,
+		.is_qdss_support = false,
 	},
 	{
 		.name = "qca6390 hw2.0",
@@ -164,6 +166,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_ipq8074),
 		.fix_l1ss = true,
 		.wow_over_smp2p = false,
+		.is_qdss_support = false,
 	},
 	{
 		.name = "qcn9074 hw1.0",
@@ -204,6 +207,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_qcn9074),
 		.fix_l1ss = true,
 		.wow_over_smp2p = false,
+		.is_qdss_support = true,
 	},
 	{
 		.name = "wcn6855 hw2.0",
@@ -246,6 +250,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_desc_sz = sizeof(struct hal_rx_desc_wcn6855),
 		.fix_l1ss = false,
 		.wow_over_smp2p = false,
+		.is_qdss_support = false,
 	},
 	{
 		.name = "wcn6750 hw1.0",
@@ -288,6 +293,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.fix_l1ss = true,
 		.hal_desc_sz = sizeof(struct hal_rx_desc_qcn9074),
 		.wow_over_smp2p = true,
+		.is_qdss_support = true,
 	},
 };
 
@@ -900,7 +906,8 @@ static int ath11k_core_start(struct ath11k_base *ab)
 		goto err_reo_cleanup;
 	}
 
-	ath11k_qmi_send_qdss_config(ab);
+	if (ab->hw_params.is_qdss_support)
+		ath11k_qmi_send_qdss_config(ab);
 
 	return 0;
 
