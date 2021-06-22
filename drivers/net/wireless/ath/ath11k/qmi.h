@@ -77,6 +77,7 @@ enum ath11k_qmi_event_type {
 	ATH11K_QMI_EVENT_POWER_DOWN,
 	ATH11K_QMI_EVENT_FW_INIT_DONE,
 	ATH11K_QMI_EVENT_M3_DUMP_UPLOAD_REQ,
+	ATH11K_QMI_EVENT_QDSS_TRACE_REQ_MEM,
 	ATH11K_QMI_EVENT_MAX,
 };
 
@@ -152,6 +153,8 @@ struct ath11k_qmi {
 	u32 mem_seg_count;
 	u32 target_mem_mode;
 	bool target_mem_delayed;
+	struct target_mem_chunk qdss_target_mem[ATH11K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01];
+	u32 qdss_mem_seg_len;
 	u8 cal_done;
 	struct target_info target;
 	struct m3_mem_region m3_mem;
@@ -223,6 +226,11 @@ struct qmi_wlanfw_host_cap_resp_msg_v01 {
 #define QMI_WLANFW_QDSS_TRACE_CONFIG_DOWNLOAD_REQ_MSG_V01_MAX_LEN	6167
 #define QMI_WLANFW_QDSS_TRACE_CONFIG_DOWNLOAD_REQ_V01			0x0044
 #define ATH11K_QMI_QDSS_CONFIG_FILE_NAME "qdss_trace_config.bin"
+#define QMI_WLANFW_QDSS_TRACE_MODE_REQ_V01				0x0045
+#define QMI_WLANFW_QDSS_TRACE_MODE_REQ_MSG_V01_MAX_LEN			18
+#define QMI_WLANFW_QDSS_STOP_ALL_TRACE					0x3f
+#define QMI_WLFW_QDSS_TRACE_MEM_INFO_REQ_V01				0x0040
+#define QMI_WLFW_QDSS_TRACE_REQ_MEM_IND_V01				0x003F
 
 struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01 {
 	u8 total_size_valid;
@@ -355,6 +363,24 @@ struct qmi_wlanfw_fw_cold_cal_done_ind_msg_v01 {
 
 struct qmi_wlfw_fw_init_done_ind_msg_v01 {
 	char placeholder;
+};
+
+enum wlfw_qdss_trace_mode_enum_v01 {
+	WLFW_QDSS_TRACE_MODE_ENUM_MIN_VAL_V01 = INT_MIN,
+	QMI_WLANFW_QDSS_TRACE_OFF_V01 = 0,
+	QMI_WLANFW_QDSS_TRACE_ON_V01 = 1,
+	WLFW_QDSS_TRACE_MODE_ENUM_MAX_VAL_V01 = INT_MAX,
+};
+
+struct qmi_wlanfw_qdss_trace_mode_req_msg_v01 {
+	u8 mode_valid;
+	enum wlfw_qdss_trace_mode_enum_v01 mode;
+	u8 option_valid;
+	u64 option;
+};
+
+struct qmi_wlanfw_qdss_trace_mode_resp_msg_v01 {
+	struct qmi_response_type_v01 resp;
 };
 
 #define QMI_WLANFW_CAP_REQ_MSG_V01_MAX_LEN		0

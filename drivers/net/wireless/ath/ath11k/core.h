@@ -794,6 +794,7 @@ struct ath11k_base {
 	} msi;
 
 	void (*fw_crash)(struct ath11k_base *);
+	bool is_qdss_started;
 
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
