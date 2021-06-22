@@ -98,6 +98,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.threaded_napi = false,
 		.tcl_wbm_map = ath11k_hw_tcl_wbm_ring_map_ipq8074,
 		.smp2p_wow_exit = false,
+		.is_qdss_support = false,
 	},
 	{
 		.hw_rev = ATH11K_HW_IPQ6018_HW10,
@@ -158,6 +159,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.threaded_napi = false,
 		.tcl_wbm_map = ath11k_hw_tcl_wbm_ring_map_ipq8074,
 		.smp2p_wow_exit = false,
+		.is_qdss_support = false,
 	},
 	{
 		.name = "qca6390 hw2.0",
@@ -217,6 +219,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.threaded_napi = false,
 		.tcl_wbm_map = ath11k_hw_tcl_wbm_ring_map_ipq8074,
 		.smp2p_wow_exit = false,
+		.is_qdss_support = false,
 	},
 	{
 		.name = "qcn9074 hw1.0",
@@ -276,6 +279,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.threaded_napi = false,
 		.tcl_wbm_map = ath11k_hw_tcl_wbm_ring_map_ipq8074,
 		.smp2p_wow_exit = false,
+		.is_qdss_support = true,
 	},
 	{
 		.name = "wcn6855 hw2.0",
@@ -335,6 +339,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.threaded_napi = false,
 		.tcl_wbm_map = ath11k_hw_tcl_wbm_ring_map_ipq8074,
 		.smp2p_wow_exit = false,
+		.is_qdss_support = false,
 	},
 	{
 		.name = "wcn6750 hw1.0",
@@ -1053,7 +1058,8 @@ static int ath11k_core_start(struct ath11k_base *ab)
 		goto err_reo_cleanup;
 	}
 
-	ath11k_qmi_send_qdss_config(ab);
+	if (ab->hw_params.is_qdss_support)
+		ath11k_qmi_send_qdss_config(ab);
 
 	return 0;
 
