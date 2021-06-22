@@ -1,0 +1,9 @@
+config MTK_APUSYS_SUPPORT
+	tristate "APUSYS driver"
+	select RPMSG
+	help
+	  Enable Mediatek APUSYS feature for centralize control.
+	  Middleware and APU scheduler will control memory,
+	  QoS, and normal/deadline command queue in central layer.
+	  Support multiple, multicore APU command scheduling and
+	  execution in low level driver.
