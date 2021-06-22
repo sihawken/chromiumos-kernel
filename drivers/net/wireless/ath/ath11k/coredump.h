@@ -10,6 +10,7 @@
 
 enum ath11k_fw_crash_dump_type {
 	ATH11K_FW_MSA_DUMP_DATA,
+	ATH11K_FW_QDSS_DUMP_DATA,
 	ATH11K_FW_CRASH_DUMP_MAX,
 };
 
@@ -61,10 +62,18 @@ struct ath11k_msa_dump {
 #ifdef CONFIG_DEV_COREDUMP
 void ath11k_coredump_msa(struct ath11k_base *ab,
 			 struct ath11k_msa_dump *msa_data);
+void ath11k_coredump_qdss_dump(struct ath11k_base *ab,
+			       struct ath11k_qmi_event_qdss_trace_save_data *ev);
 #else
 static inline void
 ath11k_coredump_msa(struct ath11k_base *ab,
 		    struct ath11k_msa_dump *msa_data)
+{
+}
+
+static void
+ath11k_coredump_qdss_dump(struct ath11k_base *ab,
+			  struct ath11k_qmi_event_qdss_trace_save_data *ev)
 {
 }
 #endif /* CONFIG_DEV_COREDUMP */

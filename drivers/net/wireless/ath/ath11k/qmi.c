@@ -9,6 +9,7 @@
 #include "qmi.h"
 #include "core.h"
 #include "debug.h"
+#include "coredump.h"
 #include <linux/of.h>
 #include <linux/firmware.h>
 #include <linux/of_device.h>
@@ -3452,8 +3453,10 @@ static void ath11k_qmi_event_qdss_trace_req_mem_hdlr(struct ath11k_qmi *qmi)
 static void ath11k_qmi_event_qdss_trace_save_hdlr(struct ath11k_qmi *qmi,
 						  void *data)
 {
+	struct ath11k_qmi_event_qdss_trace_save_data *event_data = data;
 	struct ath11k_base *ab = qmi->ab;
 
+	ath11k_coredump_qdss_dump(ab, event_data);
 	ab->qmi.qdss_mem_seg_len = 0;
 	ab->is_qdss_started = false;
 }
