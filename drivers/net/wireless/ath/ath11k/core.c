@@ -900,6 +900,8 @@ static int ath11k_core_start(struct ath11k_base *ab)
 		goto err_reo_cleanup;
 	}
 
+	ath11k_qmi_send_qdss_config(ab);
+
 	return 0;
 
 err_reo_cleanup:
