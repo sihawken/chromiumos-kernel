@@ -1778,6 +1778,14 @@ static struct pdev_drv pderv[] = {
 	PDEV_DRV("clkdbg-pd29"),
 	PDEV_DRV("clkdbg-pd30"),
 	PDEV_DRV("clkdbg-pd31"),
+	PDEV_DRV("clkdbg-pd32"),
+	PDEV_DRV("clkdbg-pd33"),
+	PDEV_DRV("clkdbg-pd34"),
+	PDEV_DRV("clkdbg-pd35"),
+	PDEV_DRV("clkdbg-pd36"),
+	PDEV_DRV("clkdbg-pd37"),
+	PDEV_DRV("clkdbg-pd38"),
+	PDEV_DRV("clkdbg-pd39"),
 };
 
 static void reg_pdev_drv(const char *pdname, struct seq_file *s)
