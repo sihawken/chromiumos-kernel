@@ -63,6 +63,8 @@ int ath11k_qmi_m3_dump_upload_done_ind_send(struct ath11k_base *ab,
 					    u32 pdev_id, int status);
 void ath11k_coredump_m3_dump(struct ath11k_base *ab,
 			     struct ath11k_qmi_m3_dump_upload_req_data *ev);
+void ath11k_coredump_qdss_dump(struct ath11k_base *ab,
+			       struct ath11k_qmi_event_qdss_trace_save_data *ev);
 void ath11k_coredump_msa_dump(struct ath11k_base *ab,
 			      struct ath11k_msa_dump *msa_data);
 #endif

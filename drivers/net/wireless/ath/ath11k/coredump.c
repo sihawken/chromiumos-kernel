@@ -115,6 +115,76 @@ send_resp:
 	vfree(segment);
 }
 
+
+void ath11k_coredump_qdss_dump(struct ath11k_base *ab,
+			       struct ath11k_qmi_event_qdss_trace_save_data *event_data)
+{
+	struct ath11k_dump_segment *segment, *tmp;
+	struct ath11k_dump_file_data *file_data;
+	size_t header_size;
+	int len, num_seg, i, dump_sz;
+	u8 *buf, *dump;
+
+	num_seg = event_data->mem_seg_len;
+	len = sizeof(*segment);
+	segment = vzalloc(len * num_seg);
+	if (!segment)
+		return;
+
+	header_size = sizeof(struct ath11k_dump_file_data);
+	header_size += num_seg * sizeof(*segment);
+	header_size = PAGE_ALIGN(header_size);
+	buf = vzalloc(header_size);
+	if (!buf) {
+		vfree(segment);
+		return;
+	}
+
+	file_data = (struct ath11k_dump_file_data *)buf;
+
+	ath11k_coredump_update_hdr(ab, file_data, header_size);
+
+	file_data->num_seg = num_seg;
+	file_data->seg_size = sizeof(*segment);
+
+	/* copy segment details to file */
+	buf += offsetof(struct ath11k_dump_file_data, seg);
+	file_data->seg = (struct ath11k_dump_segment *)buf;
+	tmp = segment;
+
+	for (i = 0; i < num_seg; i++) {
+		tmp->len = event_data->mem_seg[i].size;
+		tmp->vaddr = ab->qmi.qdss_target_mem[0].vaddr;
+		tmp->addr = ab->qmi.qdss_target_mem[0].paddr;
+		tmp->type = ATH11K_FW_QDSS_DUMP_DATA;
+		tmp++;
+	}
+
+	memcpy(file_data->seg, segment, num_seg * sizeof(*segment));
+
+	dump_sz = ab->qmi.qdss_target_mem[0].size;
+	dump = vzalloc(header_size + dump_sz);
+	if (!dump) {
+		vfree(buf);
+		vfree(segment);
+		return;
+	}
+
+	memcpy(dump, (void *)file_data, header_size);
+	memcpy(dump + header_size, ab->qmi.qdss_target_mem[0].vaddr, dump_sz);
+
+	dev_coredumpv(ab->dev, dump, header_size + dump_sz, GFP_KERNEL);
+
+	dma_free_coherent(ab->dev,
+			  ab->qmi.qdss_target_mem[0].size,
+			  ab->qmi.qdss_target_mem[0].vaddr,
+			  ab->qmi.qdss_target_mem[0].paddr);
+	ab->qmi.qdss_target_mem[i].vaddr = NULL;
+
+	vfree(buf);
+	vfree(segment);
+}
+
 void ath11k_coredump_msa_dump(struct ath11k_base *ab,
 			      struct ath11k_msa_dump *msa_data)
 {

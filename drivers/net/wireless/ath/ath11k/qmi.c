@@ -3608,8 +3608,10 @@ static void ath11k_qmi_event_qdss_trace_req_mem_hdlr(struct ath11k_qmi *qmi)
 static void ath11k_qmi_event_qdss_trace_save_hdlr(struct ath11k_qmi *qmi,
 						  void *data)
 {
+	struct ath11k_qmi_event_qdss_trace_save_data *event_data = data;
 	struct ath11k_base *ab = qmi->ab;
 
+	ath11k_coredump_qdss_dump(ab, event_data);
 	ab->qmi.qdss_mem_seg_len = 0;
 	ab->is_qdss_started = false;
 }
