@@ -957,12 +957,21 @@ static int __maybe_unused mtk_pcie_turn_off_link(struct mtk_pcie_port *port)
 				   50 * USEC_PER_MSEC);
 }
 
+void dump_state3(void)
+{
+        void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+
+        pr_crit( "\n 0x150=0x%08x 0x180=0x%08x 0x184=0x%08x\n", readl(pic_base + 0x150), readl(pic_base + 0x180), readl(pic_base + 0x184));
+        pr_crit( " 0xC00=0x%08x 0xC04=0x%08x 0xC08=0x%08x\n", readl(pic_base + 0xC00), readl(pic_base + 0xC04), readl(pic_base + 0xC08));
+}
+
 static int __maybe_unused mtk_pcie_suspend_noirq(struct device *dev)
 {
 	struct mtk_pcie_port *port = dev_get_drvdata(dev);
 	int err;
 	u32 val;
 
+	dump_state3();
 	/* Trigger link to L2 state */
 	err = mtk_pcie_turn_off_link(port);
 	if (err) {

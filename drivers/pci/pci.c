@@ -1583,12 +1583,23 @@ static void pci_restore_rebar_state(struct pci_dev *pdev)
 	}
 }
 
+void dump_state(void)
+{
+	void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+
+	pr_crit( "\n 0x150=0x%08x 0x180=0x%08x 0x184=0x%08x\n", readl(pic_base + 0x150), readl(pic_base + 0x180), readl(pic_base + 0x184));
+	pr_crit( " 0xC00=0x%08x 0xC04=0x%08x 0xC08=0x%08x\n", readl(pic_base + 0xC00), readl(pic_base + 0xC04), readl(pic_base + 0xC08));
+	pr_crit( " 0x1050=0x%08x 0x1054=0x%08x 0x105c=0x%08x\n", readl(pic_base + 0x1050), readl(pic_base + 0x1054), readl(pic_base + 0x105c));
+}
+
 /**
  * pci_restore_state - Restore the saved state of a PCI device
  * @dev: PCI device that we're dealing with
  */
 void pci_restore_state(struct pci_dev *dev)
 {
+	struct device *dev2 = &dev->dev;
+
 	if (!dev->state_saved)
 		return;
 
@@ -1614,7 +1625,13 @@ void pci_restore_state(struct pci_dev *dev)
 	pci_restore_config_space(dev);
 
 	pci_restore_pcix_state(dev);
+	pr_info(" \n %s %d -----\n", __func__, __LINE__);
+
+	if (strcmp(dev2->driver->name, "rtw_8822ce") == 0)
+		dump_state();
 	pci_restore_msi_state(dev);
+	if (strcmp(dev2->driver->name, "rtw_8822ce") == 0)
+		dump_state();
 
 	/* Restore ACS and IOV configuration state */
 	pci_enable_acs(dev);
