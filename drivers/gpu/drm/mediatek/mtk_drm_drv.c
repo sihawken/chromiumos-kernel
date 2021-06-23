@@ -551,7 +551,7 @@ static const struct of_device_id mtk_drm_of_ids[] = {
 	  .data = &mt8173_mmsys_driver_data},
 	{ .compatible = "mediatek,mt8183-mmsys",
 	  .data = &mt8183_mmsys_driver_data},
-	{.compatible = "mediatek,mt8195-vdosys",
+	{ .compatible = "mediatek,mt8195-vdosys0",
 	  .data = &mt8195_mmsys_driver_data},
 	{ }
 };

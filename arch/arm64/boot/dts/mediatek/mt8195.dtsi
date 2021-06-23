@@ -2615,18 +2615,13 @@
 
 		vdosys0: syscon@1c01a000 {
 			compatible = "mediatek,mt8195-vdosys0", "syscon";
-			reg = <0 0x1c01a000 0 0x1000>;
-			#clock-cells = <1>;
-		};
-
-		vdosys_config@1c01a000 {
-			compatible = "mediatek,mt8195-vdosys";
-			reg = <0 0x1c01a000 0 0x1000>,<0 0x1c100000 0 0x1000>;
-			reg-names = "vdosys0_config","vdosys1_config";
-			iommus = <&iommu_vdo M4U_PORT_L0_DISP_RDMA0>;
-			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS0>;
+			reg = <0 0x1c01a000 0 0x1000>,
+			      <0 0x1c100000 0 0x1000>;
+			reg-names = "vdosys0",
+				    "vdosys1";
 			mboxes = <&gce1 0 0 CMDQ_THR_PRIO_4>,
 				 <&gce1 1 0 CMDQ_THR_PRIO_4>;
+			#clock-cells = <1>;
 		};
 
 		smi_common0: smi@1c01b000 {
