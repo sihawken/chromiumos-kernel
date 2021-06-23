@@ -32,6 +32,8 @@ struct mtk_crtc_state {
 	unsigned int			pending_vrefresh;
 };
 
+static struct  mtk_drm_crtc *mtk_crtc_slot[MAX_CRTC];
+
 static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
 {
 	return container_of(c, struct mtk_drm_crtc, base);
@@ -682,6 +684,8 @@ static int mtk_drm_crtc_init(struct drm_device *drm,
 			cursor = &mtk_crtc->planes[i];
 	}
 
+	pr_info("dev(%s) layer_nr=%d, pipe=%d", dev_name(drm->dev), mtk_crtc->layer_nr, pipe);
+
 	ret = drm_crtc_init_with_planes(drm, &mtk_crtc->base, primary, cursor,
 					&mtk_crtc_funcs, NULL);
 	if (ret)
@@ -750,21 +754,46 @@ static int mtk_drm_crtc_init_comp_planes(struct drm_device *drm_dev,
 	return 0;
 }
 
-int mtk_drm_crtc_create(struct drm_device *drm_dev,
-			const enum mtk_ddp_comp_id *path, unsigned int path_len)
+int mtk_drm_crtc_create(struct drm_device *drm_dev)
 {
 	struct mtk_drm_private *priv = drm_dev->dev_private;
+	const enum mtk_ddp_comp_id *path;
+	unsigned int path_len;
 	struct device *dev = drm_dev->dev;
 	struct mtk_drm_crtc *mtk_crtc;
 	unsigned int num_comp_planes = 0;
-	int pipe = priv->num_pipes;
+	int pipe = 0;
 	int ret;
 	int i;
+	int created_cnt = 0;
 	bool has_ctm = false;
 	uint gamma_lut_size = 0;
 
-	if (!path)
+	pr_info("%s %d", __func__, __LINE__);
+
+	if (priv->data->main_len) {
+		/*
+		 * We currently support two fixed data streams, each optional,
+		 * and each statically assigned to a crtc:
+		 * OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> DSI0 ...
+		 */
+		pipe = 0;
+		path = priv->data->main_path;
+		path_len = priv->data->main_len;
+	} else if (priv->data->ext_len) {
+		/* ... and OVL1 -> COLOR1 -> GAMMA -> RDMA1 -> DPI0. */
+		pipe = 1;
+		path = priv->data->ext_path;
+		path_len = priv->data->ext_len;
+	} else if (priv->data->third_len) {
+		/* Use OVL device for all DMA memory allocations */
+		pipe = 2;
+		path = priv->data->third_path;
+		path_len = priv->data->third_len;
+	} else {
+		dev_err(dev, "Not creating crtc because no path data!");
 		return 0;
+	}
 
 	for (i = 0; i < path_len; i++) {
 		enum mtk_ddp_comp_id comp_id = path[i];
@@ -778,6 +807,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			return 0;
 		}
 	}
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	mtk_crtc = devm_kzalloc(dev, sizeof(*mtk_crtc), GFP_KERNEL);
 	if (!mtk_crtc)
@@ -798,6 +829,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		dev_err(dev, "Failed to get mutex: %d\n", ret);
 		return ret;
 	}
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		enum mtk_ddp_comp_id comp_id = path[i];
@@ -823,11 +856,17 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		}
 	}
 
+	pr_info("%s %d", __func__, __LINE__);
+
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		num_comp_planes += mtk_drm_crtc_num_comp_planes(mtk_crtc, i);
 
 	mtk_crtc->planes = devm_kcalloc(dev, num_comp_planes,
 					sizeof(struct drm_plane), GFP_KERNEL);
+
+	pr_info("%s %d pipe =%d", __func__, __LINE__, pipe);
+
+	mtk_crtc_slot[pipe] = mtk_crtc;
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		ret = mtk_drm_crtc_init_comp_planes(drm_dev, mtk_crtc, i,
@@ -836,15 +875,30 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			return ret;
 	}
 
-	ret = mtk_drm_crtc_init(drm_dev, mtk_crtc, pipe);
-	if (ret < 0)
-		return ret;
+	for (i = 0; i < MAX_CRTC; i++)
+		if (mtk_crtc_slot[i])
+			created_cnt++;
+
+	pr_info("%s %d created_cnt=%d", __func__, __LINE__, created_cnt);
+
+	if (created_cnt == priv->data->mmsys_dev_num) {
+		pr_info("%s %d", __func__, __LINE__);
+		for (i = 0; i < MAX_CRTC; i++) {
+			if (mtk_crtc_slot[i]) {
+				ret = mtk_drm_crtc_init(drm_dev, mtk_crtc_slot[i], i);
+				if (ret < 0)
+					return ret;
+			}
+		}
+	}
+	pr_info("%s %d", __func__, __LINE__);
 
 	if (gamma_lut_size)
 		drm_mode_crtc_set_gamma_size(&mtk_crtc->base, gamma_lut_size);
 	drm_crtc_enable_color_mgmt(&mtk_crtc->base, 0, has_ctm, gamma_lut_size);
-	priv->num_pipes++;
 	mutex_init(&mtk_crtc->hw_lock);
+
+	pr_info("%s %d", __func__, __LINE__);
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	mtk_crtc->cmdq_client =
@@ -856,6 +910,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			drm_crtc_index(&mtk_crtc->base));
 		mtk_crtc->cmdq_client = NULL;
 	}
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	if (mtk_crtc->cmdq_client) {
 		ret = of_property_read_u32_index(priv->mutex_node,
@@ -870,5 +926,6 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		}
 	}
 #endif
+	pr_info("%s-", __func__);
 	return 0;
 }
