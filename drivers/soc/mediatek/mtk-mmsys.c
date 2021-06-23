@@ -46,14 +46,18 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.num_routes = ARRAY_SIZE(mmsys_mt8183_routing_table),
 };
 
-static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
+static const struct mtk_mmsys_driver_data mt8195_vdosys0_driver_data = {
 	.clk_driver = "clk-mt8195-vdo0",
 	.routes = mmsys_mt8195_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
 	.indep_sub_disp = true,
-	.clk_driver1 = "clk-mt8195-vdo1",
 	.indep_sub_disp_comp_len = ARRAY_SIZE(mmsys_mt8195_sub_disp_comp),
 	.indep_sub_disp_comp = mmsys_mt8195_sub_disp_comp,
+};
+
+static const struct mtk_mmsys_driver_data mt8195_vdosys1_driver_data = {
+	.clk_driver = "clk-mt8195-vdo1",
+	.num_routes = 0,
 };
 
 struct mtk_mmsys {
@@ -132,20 +136,32 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	struct platform_device *drm;
 	struct mtk_mmsys *mmsys;
 	int ret;
+	int alias_id = 0;
+
+	dev_info(dev, "%s+", __func__);
 
 	mmsys = devm_kzalloc(dev, sizeof(*mmsys), GFP_KERNEL);
 	if (!mmsys)
 		return -ENOMEM;
 
+	alias_id = of_alias_get_id(dev->of_node, "mmsys");
+	dev_info(dev, "%s: alias_id=%d", __func__, alias_id);
+	if (alias_id != 0) {
+		clks = platform_device_register_data(&pdev->dev, mmsys->data->clk_driver,
+					 PLATFORM_DEVID_AUTO, NULL, 0);
+		if (IS_ERR(clks))
+			return PTR_ERR(clks);
+
+		return 0;
+	}
+
+	mmsys->data = of_device_get_match_data(&pdev->dev);
 	mmsys->regs = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(mmsys->regs)) {
 		ret = PTR_ERR(mmsys->regs);
 		dev_err(dev, "Failed to ioremap mmsys registers: %d\n", ret);
 		return ret;
 	}
-
-	mmsys->data = of_device_get_match_data(&pdev->dev);
-
 	if (mmsys->data->indep_sub_disp) {
 		mmsys->regs1 = devm_platform_ioremap_resource(pdev, 1);
 		if (IS_ERR(mmsys->regs1)) {
@@ -154,21 +170,12 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 			return ret;
 		}
 	}
-
 	platform_set_drvdata(pdev, mmsys);
 
 	clks = platform_device_register_data(&pdev->dev, mmsys->data->clk_driver,
-					     PLATFORM_DEVID_AUTO, NULL, 0);
+						 PLATFORM_DEVID_AUTO, NULL, 0);
 	if (IS_ERR(clks))
 		return PTR_ERR(clks);
-
-	if (mmsys->data->indep_sub_disp) {
-		clks1 = platform_device_register_data(&pdev->dev,
-					mmsys->data->clk_driver1,
-					PLATFORM_DEVID_AUTO, NULL, 0);
-		if (IS_ERR(clks1))
-			return PTR_ERR(clks1);
-	}
 
 	drm = platform_device_register_data(&pdev->dev, "mediatek-drm",
 					    PLATFORM_DEVID_AUTO, NULL, 0);
@@ -176,6 +183,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		platform_device_unregister(clks);
 		return PTR_ERR(drm);
 	}
+
+	dev_info(dev, "%s-", __func__);
 
 	return 0;
 }
@@ -206,8 +215,8 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 		.data = &mt8183_mmsys_driver_data,
 	},
 	{
-		.compatible = "mediatek,mt8195-vdosys",
-		.data = &mt8195_mmsys_driver_data,
+		.compatible = "mediatek,mt8195-mmsys",
+		.data = &mt8195_vdosys0_driver_data,
 	},
 	{ }
 };
