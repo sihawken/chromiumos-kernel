@@ -51,7 +51,6 @@ static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
 	.routes = mmsys_mt8195_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
 	.indep_sub_disp = true,
-	.clk_driver1 = "clk-mt8195-vdo1",
 	.indep_sub_disp_comp_len = ARRAY_SIZE(mmsys_mt8195_sub_disp_comp),
 	.indep_sub_disp_comp = mmsys_mt8195_sub_disp_comp,
 };
@@ -162,14 +161,6 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	if (IS_ERR(clks))
 		return PTR_ERR(clks);
 
-	if (mmsys->data->indep_sub_disp) {
-		clks1 = platform_device_register_data(&pdev->dev,
-					mmsys->data->clk_driver1,
-					PLATFORM_DEVID_AUTO, NULL, 0);
-		if (IS_ERR(clks1))
-			return PTR_ERR(clks1);
-	}
-
 	drm = platform_device_register_data(&pdev->dev, "mediatek-drm",
 					    PLATFORM_DEVID_AUTO, NULL, 0);
 	if (IS_ERR(drm)) {
@@ -206,7 +197,7 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 		.data = &mt8183_mmsys_driver_data,
 	},
 	{
-		.compatible = "mediatek,mt8195-vdosys",
+		.compatible = "mediatek,mt8195-mmsys",
 		.data = &mt8195_mmsys_driver_data,
 	},
 	{ }
