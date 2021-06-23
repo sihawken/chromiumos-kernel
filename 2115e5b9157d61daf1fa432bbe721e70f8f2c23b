@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dbfb26_56e702b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-23T21:25:02Z",
+      "side": 1,
+      "message": "Upstream this landed _before_ the other two patches but it\u0027s not critical to land this one in the same order, so +2.",
+      "revId": "2115e5b9157d61daf1fa432bbe721e70f8f2c23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
