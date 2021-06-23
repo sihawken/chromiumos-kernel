@@ -16,6 +16,23 @@
       "message": "Please Veriied +1",
       "revId": "d1a84542459737aae11da29bdf0cf7814a60acf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa0c91b_cc124529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-06-23T08:28:55Z",
+      "side": 1,
+      "message": "And apply for the R92 merge-request.",
+      "revId": "d1a84542459737aae11da29bdf0cf7814a60acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
