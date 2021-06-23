@@ -30,13 +30,15 @@ struct mtk_mmsys_driver_data {
 
 	bool shadow_register;
 	unsigned int indep_sub_disp_path;
+	unsigned int mmsys_id;
+	unsigned int mmsys_dev_num;
 };
 
 struct mtk_drm_private {
 	struct drm_device *drm;
 	struct device *dma_dev;
 
-	unsigned int num_pipes;
+	bool mtk_drm_bound;
 
 	struct device_node *mutex_node;
 	struct device *mutex_dev;
@@ -45,6 +47,13 @@ struct mtk_drm_private {
 	struct mtk_ddp_comp ddp_comp[DDP_COMPONENT_ID_MAX];
 	const struct mtk_mmsys_driver_data *data;
 	struct drm_atomic_state *suspend_state;
+};
+
+/* duplicate with mmsys private data */
+struct mtk_mmsys_private {
+	void __iomem *regs_reserved;
+	void *data_reserved;
+	struct mtk_drm_private *drm_private;
 };
 
 extern struct platform_driver mtk_disp_ccorr_driver;

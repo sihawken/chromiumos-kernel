@@ -217,13 +217,42 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.ext_len = ARRAY_SIZE(mt8183_mtk_ddp_ext),
 };
 
-static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
+static const struct mtk_mmsys_driver_data mt8195_vdosys0_driver_data = {
 	.main_path = mt8195_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt8195_mtk_ddp_main),
+	.mmsys_id = 0,
+	.mmsys_dev_num = 2,
+};
+
+static const struct mtk_mmsys_driver_data mt8195_vdosys1_driver_data = {
 	.ext_path = mt8195_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8195_mtk_ddp_ext),
 	.indep_sub_disp_path = BIT(1),
+	.mmsys_id = 1,
+	.mmsys_dev_num = 2,
 };
+
+static const struct of_device_id mtk_drm_of_ids[] = {
+	{ .compatible = "mediatek,mt2701-mmsys",
+	  .data = &mt2701_mmsys_driver_data},
+	{ .compatible = "mediatek,mt7623-mmsys",
+	  .data = &mt7623_mmsys_driver_data},
+	{ .compatible = "mediatek,mt2712-mmsys",
+	  .data = &mt2712_mmsys_driver_data},
+	{ .compatible = "mediatek,mt8173-mmsys",
+	  .data = &mt8173_mmsys_driver_data},
+	{ .compatible = "mediatek,mt8183-mmsys",
+	  .data = &mt8183_mmsys_driver_data},
+	{ .compatible = "mediatek,mt8195-vdosys0",
+	  .data = &mt8195_vdosys0_driver_data},
+	{ .compatible = "mediatek,mt8195-vdosys1",
+	  .data = &mt8195_vdosys1_driver_data},
+	{ }
+};
+MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
+
+static struct mtk_drm_private *drm_dev_private[MAX_CRTC];
+static bool mode_config_inited = false;
 
 static int mtk_drm_kms_init(struct drm_device *drm)
 {
@@ -245,50 +274,42 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	}
 	private->mutex_dev = &pdev->dev;
 
-	ret = drmm_mode_config_init(drm);
-	if (ret)
-		goto put_mutex_dev;
+	if (!mode_config_inited) {
+		ret = drmm_mode_config_init(drm);
+		if (ret)
+			goto put_mutex_dev;
 
-	drm->mode_config.min_width = 64;
-	drm->mode_config.min_height = 64;
+		drm->mode_config.min_width = 64;
+		drm->mode_config.min_height = 64;
 
-	/*
-	 * set max width and height as default value(4096x4096).
-	 * this value would be used to check framebuffer size limitation
-	 * at drm_mode_addfb().
-	 */
-	drm->mode_config.max_width = 4096;
-	drm->mode_config.max_height = 4096;
-	drm->mode_config.funcs = &mtk_drm_mode_config_funcs;
-	drm->mode_config.helper_private = &mtk_drm_mode_config_helpers;
+		/*
+		 * set max width and height as default value(4096x4096).
+		 * this value would be used to check framebuffer size limitation
+		 * at drm_mode_addfb().
+		 */
+		drm->mode_config.max_width = 4096;
+		drm->mode_config.max_height = 4096;
+		drm->mode_config.funcs = &mtk_drm_mode_config_funcs;
+		drm->mode_config.helper_private = &mtk_drm_mode_config_helpers;
+		mode_config_inited = true;
+	}
 
 	ret = component_bind_all(drm->dev, drm);
 	if (ret)
 		goto put_mutex_dev;
 
-	/*
-	 * We currently support two fixed data streams, each optional,
-	 * and each statically assigned to a crtc:
-	 * OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> DSI0 ...
-	 */
-	ret = mtk_drm_crtc_create(drm, private->data->main_path,
-				  private->data->main_len);
-	if (ret < 0)
-		goto err_component_unbind;
-	/* ... and OVL1 -> COLOR1 -> GAMMA -> RDMA1 -> DPI0. */
-	ret = mtk_drm_crtc_create(drm, private->data->ext_path,
-				  private->data->ext_len);
-	if (ret < 0)
-		goto err_component_unbind;
-
-	ret = mtk_drm_crtc_create(drm, private->data->third_path,
-				  private->data->third_len);
+	ret = mtk_drm_crtc_create(drm);
 	if (ret < 0)
 		goto err_component_unbind;
 
 	/* Use OVL device for all DMA memory allocations */
-	np = private->comp_node[private->data->main_path[0]] ?:
-	     private->comp_node[private->data->ext_path[0]];
+	if (private->data->main_path)
+		np = private->comp_node[private->data->main_path[0]];
+	else if (private->data->ext_path)
+		np = private->comp_node[private->data->ext_path[0]];
+	else if (private->data->third_path)
+		np = private->comp_node[private->data->third_path[0]];
+
 	pdev = of_find_device_by_node(np);
 	if (!pdev) {
 		ret = -ENODEV;
@@ -399,28 +420,122 @@ static int compare_of(struct device *dev, void *data)
 	return dev->of_node == data;
 }
 
+static bool mtk_drm_check_last_drm_bind(struct device *dev)
+{
+	struct device_node *phandle = dev->parent->of_node;
+	struct device_node *node;
+	const struct of_device_id *of_id;
+	struct mtk_drm_private *drm_priv = dev_get_drvdata(dev);
+	int cnt = 0;
+
+	if (!drm_priv->data || !drm_priv->data->mmsys_dev_num)
+		return false;
+
+	for_each_child_of_node(phandle->parent, node) {
+		struct platform_device *pdev;
+		struct mtk_mmsys_private *mmsys_priv;
+
+		of_id = of_match_node(mtk_drm_of_ids, node);
+		if (!of_id)
+			continue;
+
+		pdev = of_find_device_by_node(node);
+		if (!pdev)
+			continue;
+
+		mmsys_priv = dev_get_drvdata(&pdev->dev);
+		if (!mmsys_priv)
+			continue;
+
+		drm_priv = mmsys_priv->drm_private;
+		if(drm_priv && drm_priv->mtk_drm_bound)
+			cnt++;
+	}
+
+	return (drm_priv->data->mmsys_dev_num == cnt);
+}
+
+static bool mtk_drm_find_drm_dev(struct device *dev, struct drm_device **drm)
+{
+	struct device_node *phandle = dev->parent->of_node;
+	struct mtk_drm_private *drm_priv = dev_get_drvdata(dev);
+	struct device_node *node;
+	const struct of_device_id *of_id;
+
+	if (!drm_priv->data || !drm_priv->data->mmsys_dev_num)
+		return false;
+
+	for_each_child_of_node(phandle->parent, node) {
+		struct platform_device *pdev;
+		struct mtk_mmsys_private *mmsys_priv;
+
+		of_id = of_match_node(mtk_drm_of_ids, node);
+		if (!of_id)
+			continue;
+
+		pdev = of_find_device_by_node(node);
+		if (!pdev)
+			continue;
+
+		mmsys_priv = dev_get_drvdata(&pdev->dev);
+		if (!mmsys_priv)
+			continue;
+
+		drm_priv = mmsys_priv->drm_private;
+		if (drm_priv && drm_priv->mtk_drm_bound) {
+			*drm = mmsys_priv->drm_private->drm;
+			return true;
+		}
+	}
+
+	return false;
+}
+
 static int mtk_drm_bind(struct device *dev)
 {
-	struct mtk_drm_private *private = dev_get_drvdata(dev);
+	struct mtk_drm_private *drm_priv = dev_get_drvdata(dev);
+	struct device_node *phandle = dev->parent->of_node;
 	struct drm_device *drm;
 	int ret;
 
-	drm = drm_dev_alloc(&mtk_drm_driver, dev);
-	if (IS_ERR(drm))
-		return PTR_ERR(drm);
+	if (!mtk_drm_find_drm_dev(dev, &drm)) {
+		drm = drm_dev_alloc(&mtk_drm_driver, dev);
+		if (IS_ERR(drm))
+			return PTR_ERR(drm);
+	}
 
-	drm->dev_private = private;
-	private->drm = drm;
+	if (!drm_dev_private[drm_priv->data->mmsys_id]) {
+		dev_err(dev,
+				"%s drm_dev_private[%d] is NULL!",
+				drm_priv->data->mmsys_id);
+		ret = -EINVAL;
+		goto err_free;
+	}
+
+	drm->dev_private = drm_dev_private[drm_priv->data->mmsys_id];
+	drm->dev = dev;
+	drm_priv->drm = drm;
+	drm_priv->mtk_drm_bound = true;
 
 	ret = mtk_drm_kms_init(drm);
 	if (ret < 0)
 		goto err_free;
 
-	ret = drm_dev_register(drm, 0);
-	if (ret < 0)
-		goto err_deinit;
+	if (drm_priv->data && drm_priv->data->mmsys_dev_num) {
+		struct mtk_mmsys_private *mmsys_priv;
 
-	drm_fbdev_generic_setup(drm, 32);
+		mmsys_priv = dev_get_drvdata(drm_priv->mmsys_dev);
+		mmsys_priv->drm_private = drm_priv;
+		dev_set_drvdata(drm_priv->mmsys_dev, mmsys_priv);
+	}
+
+	if (mtk_drm_check_last_drm_bind(dev)) {
+		ret = drm_dev_register(drm, 0);
+		if (ret < 0)
+			goto err_deinit;
+
+		drm_fbdev_generic_setup(drm, 32);
+	}
 
 	return 0;
 
@@ -438,7 +553,7 @@ static void mtk_drm_unbind(struct device *dev)
 	drm_dev_unregister(private->drm);
 	mtk_drm_kms_deinit(private->drm);
 	drm_dev_put(private->drm);
-	private->num_pipes = 0;
+	private->mtk_drm_bound = false;
 	private->drm = NULL;
 }
 
@@ -540,49 +655,35 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ }
 };
 
-static const struct of_device_id mtk_drm_of_ids[] = {
-	{ .compatible = "mediatek,mt2701-mmsys",
-	  .data = &mt2701_mmsys_driver_data},
-	{ .compatible = "mediatek,mt7623-mmsys",
-	  .data = &mt7623_mmsys_driver_data},
-	{ .compatible = "mediatek,mt2712-mmsys",
-	  .data = &mt2712_mmsys_driver_data},
-	{ .compatible = "mediatek,mt8173-mmsys",
-	  .data = &mt8173_mmsys_driver_data},
-	{ .compatible = "mediatek,mt8183-mmsys",
-	  .data = &mt8183_mmsys_driver_data},
-	{.compatible = "mediatek,mt8195-vdosys",
-	  .data = &mt8195_mmsys_driver_data},
-	{ }
-};
-MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
-
 static int mtk_drm_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *phandle = dev->parent->of_node;
 	const struct of_device_id *of_id;
+	const struct mtk_mmsys_driver_data *drv_data;
 	struct mtk_drm_private *private;
 	struct device_node *node;
 	struct component_match *match = NULL;
 	int ret;
 	int i;
 
-	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
-	if (!private)
+	of_id = of_match_node(mtk_drm_of_ids, phandle);
+	if (!of_id)
+		return -ENODEV;
+
+	drv_data = of_id->data;
+	drm_dev_private[drv_data->mmsys_id] =
+		devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
+	if (!drm_dev_private[drv_data->mmsys_id])
 		return -ENOMEM;
 
+	private = drm_dev_private[drv_data->mmsys_id];
+	private->data = drv_data;
 	private->mmsys_dev = dev->parent;
 	if (!private->mmsys_dev) {
 		dev_err(dev, "Failed to get MMSYS device\n");
 		return -ENODEV;
 	}
-
-	of_id = of_match_node(mtk_drm_of_ids, phandle);
-	if (!of_id)
-		return -ENODEV;
-
-	private->data = of_id->data;
 
 	/* Iterate over sibling DISP function blocks */
 	for_each_child_of_node(phandle->parent, node) {
@@ -612,6 +713,36 @@ static int mtk_drm_probe(struct platform_device *pdev)
 			dev_warn(dev, "Skipping unknown component %pOF\n",
 				 node);
 			continue;
+		}
+
+		/* find comp_id in main_path */
+		if (private->data->main_path && private->data->main_len) {
+			for (i = 0; i < private->data->main_len; i++)
+				if (private->data->main_path[i] == comp_id)
+					break;
+
+			if (i == private->data->main_len)
+				continue;
+		}
+
+		/* find comp_id in ext_path */
+		if (private->data->ext_path && private->data->ext_len) {
+			for (i = 0; i < private->data->ext_len; i++)
+				if (private->data->ext_path[i] == comp_id)
+					break;
+
+			if (i == private->data->ext_len)
+				continue;
+		}
+
+		/* find comp_id in third_path */
+		if (private->data->third_path && private->data->third_len) {
+			for (i = 0; i < private->data->third_len; i++)
+				if (private->data->third_path[i] == comp_id)
+					break;
+
+			if (i == private->data->third_len)
+				continue;
 		}
 
 		private->comp_node[comp_id] = of_node_get(node);

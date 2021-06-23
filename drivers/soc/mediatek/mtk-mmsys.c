@@ -46,47 +46,23 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.num_routes = ARRAY_SIZE(mmsys_mt8183_routing_table),
 };
 
-static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
+static const struct mtk_mmsys_driver_data mt8195_vdosys0_driver_data = {
 	.clk_driver = "clk-mt8195-vdo0",
 	.routes = mmsys_mt8195_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
-	.indep_sub_disp = true,
-	.clk_driver1 = "clk-mt8195-vdo1",
-	.indep_sub_disp_comp_len = ARRAY_SIZE(mmsys_mt8195_sub_disp_comp),
-	.indep_sub_disp_comp = mmsys_mt8195_sub_disp_comp,
+};
+
+static const struct mtk_mmsys_driver_data mt8195_vdosys1_driver_data = {
+	.clk_driver = "clk-mt8195-vdo1",
+	.routes = mmsys_mt8195_routing_table,
+	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
 };
 
 struct mtk_mmsys {
 	void __iomem *regs;
-	void __iomem *regs1;
 	const struct mtk_mmsys_driver_data *data;
+	void *drm_private;
 };
-
-static bool mtk_mmsys_comp_in_sub_disp(struct device *dev,
-	enum mtk_ddp_comp_id comp_id)
-{
-	int i;
-	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
-
-	if (mmsys->data->indep_sub_disp_comp_len) {
-		for (i = 0; i < mmsys->data->indep_sub_disp_comp_len; i++) {
-			if(mmsys->data->indep_sub_disp_comp[i] == comp_id)
-				return true;
-		}
-	}
-	return false;
-}
-
-static void __iomem * mtk_mmsys_get_comp_config_base(struct device *dev,
-                       enum mtk_ddp_comp_id comp_id)
-{
-	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
-
-	if (mtk_mmsys_comp_in_sub_disp(dev, comp_id))
-		return mmsys->regs1;
-	else
-		return mmsys->regs;
-}
 
 void mtk_mmsys_ddp_connect(struct device *dev,
 			   enum mtk_ddp_comp_id cur,
@@ -94,7 +70,7 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const struct mtk_mmsys_routes *routes = mmsys->data->routes;
-	void __iomem *reg_base = mtk_mmsys_get_comp_config_base(dev, cur);
+	void __iomem *reg_base = mmsys->regs;
 	u32 reg;
 	int i;
 
@@ -112,7 +88,7 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const struct mtk_mmsys_routes *routes = mmsys->data->routes;
-	void __iomem *reg_base = mtk_mmsys_get_comp_config_base(dev, cur);
+	void __iomem *reg_base = mmsys->regs;
 	u32 reg;
 	int i;
 
@@ -128,7 +104,6 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct platform_device *clks;
-	struct platform_device *clks1;
 	struct platform_device *drm;
 	struct mtk_mmsys *mmsys;
 	int ret;
@@ -145,30 +120,12 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	}
 
 	mmsys->data = of_device_get_match_data(&pdev->dev);
-
-	if (mmsys->data->indep_sub_disp) {
-		mmsys->regs1 = devm_platform_ioremap_resource(pdev, 1);
-		if (IS_ERR(mmsys->regs1)) {
-			ret = PTR_ERR(mmsys->regs1);
-			dev_err(dev, "Failed to ioremap mmsys registers 1: %d\n", ret);
-			return ret;
-		}
-	}
-
 	platform_set_drvdata(pdev, mmsys);
 
 	clks = platform_device_register_data(&pdev->dev, mmsys->data->clk_driver,
 					     PLATFORM_DEVID_AUTO, NULL, 0);
 	if (IS_ERR(clks))
 		return PTR_ERR(clks);
-
-	if (mmsys->data->indep_sub_disp) {
-		clks1 = platform_device_register_data(&pdev->dev,
-					mmsys->data->clk_driver1,
-					PLATFORM_DEVID_AUTO, NULL, 0);
-		if (IS_ERR(clks1))
-			return PTR_ERR(clks1);
-	}
 
 	drm = platform_device_register_data(&pdev->dev, "mediatek-drm",
 					    PLATFORM_DEVID_AUTO, NULL, 0);
@@ -206,8 +163,12 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 		.data = &mt8183_mmsys_driver_data,
 	},
 	{
-		.compatible = "mediatek,mt8195-vdosys",
-		.data = &mt8195_mmsys_driver_data,
+		.compatible = "mediatek,mt8195-vdosys0",
+		.data = &mt8195_vdosys0_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8195-vdosys1",
+		.data = &mt8195_vdosys1_driver_data,
 	},
 	{ }
 };
