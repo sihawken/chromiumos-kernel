@@ -124,6 +124,24 @@
       "parentUuid": "284eff4f_b788847e",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8849f39_3c3ebeb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490890
+      },
+      "writtenOn": "2021-06-23T14:16:59Z",
+      "side": 1,
+      "message": "Steps to reproduce:\n1. Attach HDMI and 2x DP monitors to alt-mode capable docking station and attach it to CrBook (I used samus and eve boards).\n2. Change layout to mirror\n3. Detach HDMI monitor, wait for changes -\u003e OK\n4. Replug HDMI monitor, wait for changes -\u003e OK\n5. Detach DP1 monitor, wait for changes -\u003e OK\n6. Replug DP1 monitor, wait for changes -\u003e OK\n7. Detach DP2 monitor, wait for changes -\u003e NOK\n8. Replug DP2 monitor, wait for changes -\u003e NOK\n\nMost of the time, after point 7. I see the problem with atomic_check. All monitors attached to dock are blank.",
+      "parentUuid": "d5a381d6_4ccbbc26",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
