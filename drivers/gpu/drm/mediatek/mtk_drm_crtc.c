@@ -763,8 +763,12 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	bool has_ctm = false;
 	uint gamma_lut_size = 0;
 
-	if (!path)
+	pr_info("%s+  path_len=%d", __func__, path_len);
+
+	if (!path || !path_len)
 		return 0;
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	for (i = 0; i < path_len; i++) {
 		enum mtk_ddp_comp_id comp_id = path[i];
@@ -778,6 +782,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			return 0;
 		}
 	}
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	mtk_crtc = devm_kzalloc(dev, sizeof(*mtk_crtc), GFP_KERNEL);
 	if (!mtk_crtc)
@@ -798,6 +804,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		dev_err(dev, "Failed to get mutex: %d\n", ret);
 		return ret;
 	}
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		enum mtk_ddp_comp_id comp_id = path[i];
@@ -823,11 +831,15 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		}
 	}
 
+	pr_info("%s %d", __func__, __LINE__);
+
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		num_comp_planes += mtk_drm_crtc_num_comp_planes(mtk_crtc, i);
 
 	mtk_crtc->planes = devm_kcalloc(dev, num_comp_planes,
 					sizeof(struct drm_plane), GFP_KERNEL);
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		ret = mtk_drm_crtc_init_comp_planes(drm_dev, mtk_crtc, i,
@@ -835,6 +847,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		if (ret)
 			return ret;
 	}
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	ret = mtk_drm_crtc_init(drm_dev, mtk_crtc, pipe);
 	if (ret < 0)
@@ -846,6 +860,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	priv->num_pipes++;
 	mutex_init(&mtk_crtc->hw_lock);
 
+	pr_info("%s %d", __func__, __LINE__);
+
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	mtk_crtc->cmdq_client =
 			cmdq_mbox_create(mtk_crtc->mmsys_dev,
@@ -856,6 +872,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			drm_crtc_index(&mtk_crtc->base));
 		mtk_crtc->cmdq_client = NULL;
 	}
+
+	pr_info("%s %d", __func__, __LINE__);
 
 	if (mtk_crtc->cmdq_client) {
 		ret = of_property_read_u32_index(priv->mutex_node,
@@ -870,5 +888,6 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		}
 	}
 #endif
+	pr_info("%s-", __func__);
 	return 0;
 }

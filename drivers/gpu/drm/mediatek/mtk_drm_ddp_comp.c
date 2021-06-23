@@ -526,6 +526,8 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 	enum mtk_ddp_comp_type type;
 	struct mtk_ddp_comp_dev *priv;
 
+	pr_info("%s comp_id:%d +", __func__, comp_id);
+
 	if (comp_id < 0 || comp_id >= DDP_COMPONENT_ID_MAX)
 		return -EINVAL;
 
@@ -555,8 +557,11 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 	    type == MTK_DISP_PWM ||
 	    type == MTK_DISP_RDMA ||
 	    type == MTK_DISP_PSEUDO_OVL ||
-	    type == MTK_DISP_ETHDR)
+	    type == MTK_DISP_ETHDR) {
+
+		pr_info("%s-", __func__);
 		return 0;
+	}
 
 	priv = devm_kzalloc(comp->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -573,6 +578,8 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 #endif
 
 	platform_set_drvdata(comp_pdev, priv);
+
+	pr_info("%s-", __func__);
 
 	return 0;
 }

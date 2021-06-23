@@ -35,6 +35,7 @@ struct mtk_mmsys_driver_data {
 struct mtk_drm_private {
 	struct drm_device *drm;
 	struct device *dma_dev;
+	bool drm_dev_allocated;
 
 	unsigned int num_pipes;
 

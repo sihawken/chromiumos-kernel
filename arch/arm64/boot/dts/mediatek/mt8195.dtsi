@@ -1356,7 +1356,7 @@
 		};
 
 		mmc0: mmc@11230000 {
-			compatible = "mediatek,mt8195-mmc", 
+			compatible = "mediatek,mt8195-mmc",
 				     "mediatek,mt8192-mmc",
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11230000 0 0x10000>,
@@ -1370,7 +1370,7 @@
 		};
 
 		mmc1: mmc@11240000 {
-			compatible = "mediatek,mt8195-mmc", 
+			compatible = "mediatek,mt8195-mmc",
 				     "mediatek,mt8192-mmc",
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11240000 0 0x1000>,
@@ -2616,17 +2616,8 @@
 		vdosys0: syscon@1c01a000 {
 			compatible = "mediatek,mt8195-vdosys0", "syscon";
 			reg = <0 0x1c01a000 0 0x1000>;
+			mboxes = <&gce1 0 0 CMDQ_THR_PRIO_4>;
 			#clock-cells = <1>;
-		};
-
-		vdosys_config@1c01a000 {
-			compatible = "mediatek,mt8195-vdosys";
-			reg = <0 0x1c01a000 0 0x1000>,<0 0x1c100000 0 0x1000>;
-			reg-names = "vdosys0_config","vdosys1_config";
-			iommus = <&iommu_vdo M4U_PORT_L0_DISP_RDMA0>;
-			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS0>;
-			mboxes = <&gce1 0 0 CMDQ_THR_PRIO_4>,
-				 <&gce1 1 0 CMDQ_THR_PRIO_4>;
 		};
 
 		smi_common0: smi@1c01b000 {
@@ -2659,6 +2650,7 @@
 		vdosys1: syscon@1c100000 {
 			compatible = "mediatek,mt8195-vdosys1", "syscon";
 			reg = <0 0x1c100000 0 0x1000>;
+			mboxes = <&gce1 1 0 CMDQ_THR_PRIO_4>;
 			#clock-cells = <1>;
 		};
 

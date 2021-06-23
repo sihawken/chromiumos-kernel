@@ -136,11 +136,6 @@
     #define DISP_DP_INTF0_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1<<0)
     #define DISP_DP_INTF0_SEL_IN_FROM_VDO0_DSC_DL_ASYNC_MOUT (2<<0)
 
-static const enum mtk_ddp_comp_id mmsys_mt8195_sub_disp_comp[] = {
-	DDP_COMPONENT_PSEUDO_OVL, DDP_COMPONENT_ETHDR,
-	DDP_COMPONENT_MERGE5, DDP_COMPONENT_DP_INTF1
-};
-
 static const struct mtk_mmsys_routes mmsys_mt8195_routing_table[] = {
 	{
 		DDP_COMPONENT_OVL0, DDP_COMPONENT_RDMA0,
