@@ -52,6 +52,24 @@
       "parentUuid": "68327565_6560a6d9",
       "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0bb965d_afc246e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-06-24T14:20:41Z",
+      "side": 1,
+      "message": "Yes, anything before (am from) should be the original text and anything after our local annotations.\n\nNot sure what is your fromupstream.py, but I\u0027m getting an error:\n\n tfiga@tfiga:~/v5.4\n  (smmu-inval-asid)$ \n../../../platform/dev/contrib/fromupstream.py --bug b:188367151 --test \"Unmap speeds are better\" https://patchwork.kerne\nl.org/patch/1450852\n Don\u0027t know what \"https://patchwork.kernel.org/patch/1450852\" means.",
+      "parentUuid": "e9010b3a_c9e7cde6",
+      "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
