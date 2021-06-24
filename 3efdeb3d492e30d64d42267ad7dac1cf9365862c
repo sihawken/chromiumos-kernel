@@ -70,6 +70,24 @@
       "parentUuid": "e9010b3a_c9e7cde6",
       "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daae0141_21a20b29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1326443
+      },
+      "writtenOn": "2021-06-24T14:59:42Z",
+      "side": 1,
+      "message": "Ok I was using a very old fromupstream.py, sorry about that. Now I switched to the one in contrib/fromupstream.py and its all fine. Will post again.",
+      "parentUuid": "c0bb965d_afc246e4",
+      "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
