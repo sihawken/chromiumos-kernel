@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "350efdf8_107f73a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-24T03:12:46Z",
+      "side": 1,
+      "message": "Thanks for reviewing, fixed.",
+      "parentUuid": "0c6cb9fa_83f72b6a",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "ee356e2d18667316043b957c90e227cd1f9a2551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb26007e_23d1bb44",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-24T00:08:37Z",
       "side": 1,
       "message": "dev_priv",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "ee356e2d18667316043b957c90e227cd1f9a2551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a48e747_9dc957fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-24T03:12:46Z",
+      "side": 1,
+      "message": "Thanks for finding this error commit log, fixed.",
+      "parentUuid": "cb26007e_23d1bb44",
       "range": {
         "startLine": 39,
         "startChar": 24,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2cc450_00611709",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-24T03:12:46Z",
+      "side": 1,
+      "message": "Thanks for finding this error commit log, fixed.",
+      "parentUuid": "2935e132_4349f77e",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "ee356e2d18667316043b957c90e227cd1f9a2551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d30720e_75dab16d",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00395a8f_689c394d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-24T03:12:46Z",
+      "side": 1,
+      "message": "Thanks for adding this log, updated.",
+      "parentUuid": "2d30720e_75dab16d",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 49
+      },
+      "revId": "ee356e2d18667316043b957c90e227cd1f9a2551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76deb73e_a103647d",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-06-24T00:08:37Z",
       "side": 1,
       "message": "https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v4.4/drivers/gpu/drm/i915/i915_drv.h;l\u003d3659-3661;drc\u003db29138a9ef31afc7a7c4a7e0e430079daad7ec16 for a more up-to-date version.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 188
+      },
+      "revId": "ee356e2d18667316043b957c90e227cd1f9a2551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d54ff8_21271b79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-24T03:12:46Z",
+      "side": 1,
+      "message": "Thanks for adding this log, updated.",
+      "parentUuid": "76deb73e_a103647d",
       "range": {
         "startLine": 107,
         "startChar": 4,
@@ -146,6 +266,30 @@
       "writtenOn": "2021-06-24T00:08:37Z",
       "side": 1,
       "message": "Shouldn\u0027t this be\n\n  const struct sseu_dev_info *sseu \u003d \u0026INTEL_INFO(dev_priv)-\u003esseu;\n  \nsince your patches moved things like slice_total to sseu_dev_info?\n\nAnd consequently, this means changing lns. 877-878 to:\n\n  slice \u003d ffs(sseu-\u003eslice_mask) - 1;\n  subslice \u003d ffs(sseu-\u003esubslice_mask);",
+      "range": {
+        "startLine": 860,
+        "startChar": 1,
+        "endLine": 860,
+        "endChar": 61
+      },
+      "revId": "ee356e2d18667316043b957c90e227cd1f9a2551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca2e7b1_3cd64541",
+        "filename": "drivers/gpu/drm/i915/intel_ringbuffer.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1134319
+      },
+      "writtenOn": "2021-06-24T03:12:46Z",
+      "side": 1,
+      "message": "Thanks for finding this error. sorry, I forgot to run \"git add .\" before push patchset12.",
+      "parentUuid": "d19bfb56_6f21d2ae",
       "range": {
         "startLine": 860,
         "startChar": 1,
