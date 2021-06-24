@@ -34,6 +34,24 @@
       "parentUuid": "13d4b923_e6fe8d7f",
       "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9010b3a_c9e7cde6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1326443
+      },
+      "writtenOn": "2021-06-24T11:47:47Z",
+      "side": 1,
+      "message": "I checked again, I get the same 404 error when I open the url but the upstream.py script works fine with the link, so my guess would be problem on the patchwork side. \n\npython fromupstream.py --bug b:188367151 --test \"Unmap speeds are better\" https://patchwork.kernel.org/patch/1450852\n\nAlso this adds the link after signed-off automatically, I can amend it if required but is it a rule to be that way always? Can u try once on your end?",
+      "parentUuid": "68327565_6560a6d9",
+      "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
