@@ -51,6 +51,24 @@
       "parentUuid": "38c7f9bb_a8002a7e",
       "revId": "733d655841b0db3669d149fe50540a2bb04b3481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc5fc18_2cb2fe08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-06-24T01:56:05Z",
+      "side": 1,
+      "message": "change the label to \"BACKPORT: ASoC: cs42l42: Use bclk from hw_params if set_sysclk was not called\"",
+      "parentUuid": "67ca6073_934724d3",
+      "revId": "733d655841b0db3669d149fe50540a2bb04b3481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
