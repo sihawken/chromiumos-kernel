@@ -88,6 +88,24 @@
       "parentUuid": "c0bb965d_afc246e4",
       "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bceacb6_4a9dcb57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1326443
+      },
+      "writtenOn": "2021-06-24T15:07:06Z",
+      "side": 1,
+      "message": "Have sent a new one here - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2984348",
+      "parentUuid": "daae0141_21a20b29",
+      "revId": "3efdeb3d492e30d64d42267ad7dac1cf9365862c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
