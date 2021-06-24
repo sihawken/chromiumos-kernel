@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43008770_43ff5e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1282737
+      },
+      "writtenOn": "2021-06-24T15:25:24Z",
+      "side": 1,
+      "message": "Cooper: I took the liberty of modifying the commit message to avoid undesired text wrapping.\n\nGiving final approval based on email thread with Tvrkto.",
+      "revId": "63cbe51140b1ed874825cfd31a3f9b1f1402f3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
