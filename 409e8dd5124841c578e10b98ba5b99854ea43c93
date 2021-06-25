@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8d4e18_03b040bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-06-25T16:45:00Z",
+      "side": 1,
+      "message": "Please review RMNet patches. \n\nNote: I had to revert and then reapply patch: \"net: rmnet: fix lower interface leak\". This was required to cleanly apply patch: \"net: rmnet: print error message when command fails\". I can BACKPORT this patch if revert/reapply is not the correct way.",
+      "revId": "409e8dd5124841c578e10b98ba5b99854ea43c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
