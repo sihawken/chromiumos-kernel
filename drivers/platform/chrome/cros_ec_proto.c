@@ -734,6 +734,8 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
 	if (wake_event) {
 		event_type = ec_dev->event_data.event_type;
 		host_event = cros_ec_get_host_event(ec_dev);
+		dev_err(ec_dev->dev, "fei: %s: wakeup event! event_type: 0x%X, host_event: 0x%X, has_more_events: %d",
+			__func__, event_type, host_event, *has_more_events);
 
 		/*
 		 * Sensor events need to be parsed by the sensor sub-device.

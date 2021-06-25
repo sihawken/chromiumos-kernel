@@ -72,8 +72,10 @@ static bool cros_ec_handle_event(struct cros_ec_device *ec_dev)
 	 * cros_ec_get_next_event() returned an error (default value for
 	 * wake_event is true)
 	 */
-	if (wake_event && device_may_wakeup(ec_dev->dev))
+	if (wake_event && device_may_wakeup(ec_dev->dev)) {
+		dev_err(ec_dev->dev, "fei: %s: wake event from EC, so calling pm_wakeup_event", __func__);
 		pm_wakeup_event(ec_dev->dev, 0);
+	}
 
 	if (ret > 0)
 		blocking_notifier_call_chain(&ec_dev->event_notifier,
