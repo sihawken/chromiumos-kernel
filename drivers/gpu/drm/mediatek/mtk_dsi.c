@@ -974,8 +974,10 @@ static int mtk_dsi_encoder_init(struct drm_device *drm, struct mtk_dsi *dsi)
 		DRM_ERROR("Failed to encoder init to drm\n");
 		return ret;
 	}
+	printk("Nancy %s-%d+++ ", __func__, __LINE__);
 
 	dsi->encoder.possible_crtcs = mtk_drm_find_possible_crtc_by_comp(drm, dsi->host.dev);
+	printk("Nancy %s-%d--- ", __func__, __LINE__);
 
 	ret = drm_bridge_attach(&dsi->encoder, &dsi->bridge, NULL,
 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
