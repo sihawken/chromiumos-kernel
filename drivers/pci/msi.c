@@ -454,6 +454,7 @@ static void __pci_restore_msix_state(struct pci_dev *dev)
 void pci_restore_msi_state(struct pci_dev *dev)
 {
 	__pci_restore_msi_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	__pci_restore_msix_state(dev);
 }
 EXPORT_SYMBOL_GPL(pci_restore_msi_state);
