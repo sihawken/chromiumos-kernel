@@ -1501,6 +1501,7 @@ EXPORT_SYMBOL(pci_save_state);
 static void pci_restore_config_dword(struct pci_dev *pdev, int offset,
 				     u32 saved_val, int retry, bool force)
 {
+	struct device *dev2 = &pdev->dev;
 	u32 val;
 
 	pci_read_config_dword(pdev, offset, &val);
@@ -1519,6 +1520,10 @@ static void pci_restore_config_dword(struct pci_dev *pdev, int offset,
 			return;
 
 		mdelay(1);
+		if (strcmp(dev2->driver->name, "rtw_8822ce") == 0)
+		{
+			pr_crit(" -> retry= %d \n", retry);
+		}
 	}
 }
 
@@ -1611,10 +1616,14 @@ void pci_restore_state(struct pci_dev *dev)
 
 	pci_cleanup_aer_error_status_regs(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_config_space(dev);
 
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_pcix_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 	pci_restore_msi_state(dev);
+	pr_crit(" \n %s %d -----\n", __func__, __LINE__);
 
 	/* Restore ACS and IOV configuration state */
 	pci_enable_acs(dev);
