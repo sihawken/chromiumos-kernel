@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2074807e_f691dcfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-06-28T15:05:56Z",
+      "side": 1,
+      "message": "https://patchwork.kernel.org/project/linux-acpi/patch/20210617164212.584-3-mario.limonciello@amd.com/#24261393 says it was applied to 5.14. Could you respin these patches as FROMGIT?",
+      "revId": "c4ac00106fa90c6a694c137bc9040a2aa37368ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
