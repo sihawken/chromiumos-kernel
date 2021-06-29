@@ -4,6 +4,7 @@ PATCHLEVEL = 13
 SUBLEVEL = 0
 EXTRAVERSION = -rc7
 NAME = Opossums on Parade
+# tip change for chromeos-kernel-upstream on 5.13-rc7 to get UI to show
 
 # *DOCUMENTATION*
 # To see a list of typical targets execute "make help"
