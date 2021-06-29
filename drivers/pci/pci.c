@@ -1583,12 +1583,37 @@ static void pci_restore_rebar_state(struct pci_dev *pdev)
 	}
 }
 
+void dump_state(void)
+{
+	void __iomem *pic_base = ioremap(0x11230000, 0x2000);
+	int i;
+
+	pr_crit( "\n %s %d ---> 0x150 val=0x%08x\n", __func__, __LINE__, readl(pic_base + 0x150));
+	pr_crit(" \n --RC config space-- AER \n");
+	writel(0x1f0000, pic_base + 0x140);
+	for (i = 0; i < 48; ) {
+		pr_crit( " 0x1050=0x%08x \n", readl(pic_base + 0x1050));
+		pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1200 + i), readl(pic_base + 0x1204 + i), readl(pic_base + 0x1208 + i), readl(pic_base + i + 0x120c));
+		i += 16;
+	}
+
+	pr_crit(" \n ---EP config space-- \n");
+	writel(0x1f0100, pic_base + 0x140);
+	for (i = 0; i < 256;) {
+		pr_crit( "%08x \n", readl(pic_base + 0x1000 + i + 0x0));
+		pr_crit( " 0x1050=0x%08x \n", readl(pic_base + 0x1050));
+		pr_crit( "%08x  %08x  %08x  %08x\n", readl(pic_base + 0x1000 + i + 0x0), readl(pic_base + 0x1000 + i + 0x4), readl(pic_base + 0x1000 + i + 0x8), readl(pic_base + 0x1000 + i + 0xc));
+		i += 16;
+	}
+}
+
 /**
  * pci_restore_state - Restore the saved state of a PCI device
  * @dev: PCI device that we're dealing with
  */
 void pci_restore_state(struct pci_dev *dev)
 {
+
 	if (!dev->state_saved)
 		return;
 
@@ -1612,6 +1637,8 @@ void pci_restore_state(struct pci_dev *dev)
 	pci_cleanup_aer_error_status_regs(dev);
 
 	pci_restore_config_space(dev);
+
+		dump_state();
 
 	pci_restore_pcix_state(dev);
 	pci_restore_msi_state(dev);
