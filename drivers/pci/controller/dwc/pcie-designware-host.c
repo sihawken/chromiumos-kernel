@@ -57,9 +57,18 @@ irqreturn_t dw_handle_msi_irq(struct pcie_port *pp)
 {
 	int i, pos, irq;
 	unsigned long val;
+	unsigned long flags;
 	u32 status, num_ctrls;
 	irqreturn_t ret = IRQ_NONE;
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+
+	raw_spin_lock_irqsave(&pp->cfg_lock, flags);
+
+	if (pci->suspending) {
+		dev_dbg(pci->dev, "pcie is in suspend state.\n");
+		raw_spin_unlock_irqrestore(&pp->cfg_lock, flags);
+		return IRQ_HANDLED;
+	}
 
 	num_ctrls = pp->num_vectors / MAX_MSI_IRQS_PER_CTRL;
 
@@ -81,6 +90,8 @@ irqreturn_t dw_handle_msi_irq(struct pcie_port *pp)
 			pos++;
 		}
 	}
+
+	raw_spin_unlock_irqrestore(&pp->cfg_lock, flags);
 
 	return ret;
 }
@@ -131,6 +142,11 @@ static void dw_pci_bottom_mask(struct irq_data *d)
 
 	raw_spin_lock_irqsave(&pp->lock, flags);
 
+	if (!pp->msi_access) {
+		raw_spin_unlock_irqrestore(&pp->lock, flags);
+		return;
+	}
+
 	ctrl = d->hwirq / MAX_MSI_IRQS_PER_CTRL;
 	res = ctrl * MSI_REG_CTRL_BLOCK_SIZE;
 	bit = d->hwirq % MAX_MSI_IRQS_PER_CTRL;
@@ -149,6 +165,11 @@ static void dw_pci_bottom_unmask(struct irq_data *d)
 	unsigned long flags;
 
 	raw_spin_lock_irqsave(&pp->lock, flags);
+
+	if (!pp->msi_access) {
+		raw_spin_unlock_irqrestore(&pp->lock, flags);
+		return;
+	}
 
 	ctrl = d->hwirq / MAX_MSI_IRQS_PER_CTRL;
 	res = ctrl * MSI_REG_CTRL_BLOCK_SIZE;
@@ -275,7 +296,7 @@ static void dw_pcie_free_msi(struct pcie_port *pp)
 	}
 }
 
-static void dw_pcie_msi_init(struct pcie_port *pp)
+void dw_pcie_msi_init(struct pcie_port *pp)
 {
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 	u64 msi_target = (u64)pp->msi_data;
@@ -287,34 +308,14 @@ static void dw_pcie_msi_init(struct pcie_port *pp)
 	dw_pcie_writel_dbi(pci, PCIE_MSI_ADDR_LO, lower_32_bits(msi_target));
 	dw_pcie_writel_dbi(pci, PCIE_MSI_ADDR_HI, upper_32_bits(msi_target));
 }
+EXPORT_SYMBOL_GPL(dw_pcie_msi_init);
 
-int dw_pcie_host_init(struct pcie_port *pp)
+static int dw_pcie_get_resources(struct pcie_port *pp)
 {
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 	struct device *dev = pci->dev;
-	struct device_node *np = dev->of_node;
-	struct platform_device *pdev = to_platform_device(dev);
 	struct resource_entry *win;
 	struct pci_host_bridge *bridge;
-	struct resource *cfg_res;
-	int ret;
-
-	raw_spin_lock_init(&pci->pp.lock);
-
-	cfg_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "config");
-	if (cfg_res) {
-		pp->cfg0_size = resource_size(cfg_res);
-		pp->cfg0_base = cfg_res->start;
-	} else if (!pp->va_cfg0_base) {
-		dev_err(dev, "Missing *config* reg space\n");
-	}
-
-	if (!pci->dbi_base) {
-		struct resource *dbi_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "dbi");
-		pci->dbi_base = devm_pci_remap_cfg_resource(dev, dbi_res);
-		if (IS_ERR(pci->dbi_base))
-			return PTR_ERR(pci->dbi_base);
-	}
 
 	bridge = devm_pci_alloc_host_bridge(dev, 0);
 	if (!bridge)
@@ -356,10 +357,44 @@ int dw_pcie_host_init(struct pcie_port *pp)
 		}
 	}
 
+	return 0;
+}
+
+int dw_pcie_host_init(struct pcie_port *pp)
+{
+	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+	struct device *dev = pci->dev;
+	struct device_node *np = dev->of_node;
+	struct platform_device *pdev = to_platform_device(dev);
+	struct pci_host_bridge *bridge;
+	struct resource *cfg_res;
+	int ret;
+
+	raw_spin_lock_init(&pci->pp.lock);
+
+	cfg_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "config");
+	if (cfg_res) {
+			pp->cfg0_size = resource_size(cfg_res);
+			pp->cfg0_base = cfg_res->start;
+		} else if (!pp->va_cfg0_base) {
+			dev_err(dev, "Missing *config* reg space\n");
+		}
+
+	if (!pci->dbi_base) {
+		struct resource *dbi_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "dbi");
+		pci->dbi_base = devm_pci_remap_cfg_resource(dev, dbi_res);
+		if (IS_ERR(pci->dbi_base))
+			return PTR_ERR(pci->dbi_base);
+	}
+
+	if (pp->resume_in_progress != true )
+		dw_pcie_get_resources(pp);
+
 	if (pci->link_gen < 1)
 		pci->link_gen = of_pci_get_max_link_speed(np);
 
 	if (pci_msi_enabled()) {
+		pp->msi_access = true;
 		pp->has_msi_ctrl = !(pp->ops->msi_host_init ||
 				     of_property_read_bool(np, "msi-parent") ||
 				     of_property_read_bool(np, "msi-map"));
@@ -408,6 +443,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
 		}
 	}
 
+	bridge = pp->bridge;
 	/* Set default bus ops */
 	bridge->ops = &dw_pcie_ops;
 	bridge->child_ops = &dw_child_pcie_ops;
@@ -460,6 +496,9 @@ static void __iomem *dw_pcie_other_conf_map_bus(struct pci_bus *bus,
 	u32 busdev;
 	struct pcie_port *pp = bus->sysdata;
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+
+	if (pp->suspending)
+		return NULL;
 
 	/*
 	 * Checking whether the link is up here is a last line of defense
@@ -529,7 +568,7 @@ void __iomem *dw_pcie_own_conf_map_bus(struct pci_bus *bus, unsigned int devfn, 
 	struct pcie_port *pp = bus->sysdata;
 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
 
-	if (PCI_SLOT(devfn) > 0)
+	if (PCI_SLOT(devfn) > 0 || pp->suspending)
 		return NULL;
 
 	return pci->dbi_base + where;
