@@ -791,6 +791,8 @@ do \
 		mdp_dbg(1, "SrcBuf Base[0x%08x], Sz[0x%08x]\n",
 				va_base, va_size);
 
+		return;
+
 		srcBufSize = va_size;
 		srcDataSize = yHeaderSize + yDataSize + cHeaderSize + cDataSize;
 		if(srcDataSize > srcBufSize)

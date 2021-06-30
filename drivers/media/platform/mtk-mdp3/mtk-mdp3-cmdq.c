@@ -686,6 +686,72 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 	return 0;
 }
 
+static int mdp_hyfbc_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
+	struct mdp_path *path, struct mdp_cmdq_param *param)
+{
+#define BYTE_PER_MB_Y				(4)
+#define BYTE_PER_MB_C				(2)
+
+#define CEIL(a, b) ((a%b==0)? (a/b): (a/b+1))
+#define ALIGN_UP(val, a)						\
+({												\
+	typeof(val) _a = (a);						\
+	(_a==0)? val : ((val+(_a-1))/(_a)*(_a));	\
+})
+
+#define is_rdma(id) \
+    (mdp_comp_matches[id].type == MDP_COMP_TYPE_RDMA)
+#define RDMA_WROT_ID_OFT			(45)
+
+	const struct img_config *config = path->config;
+	struct mdp_m2m_ctx *ctx;
+	struct mdp_comp_ctx *comp_ctx = &path->comps[0];
+	const struct mdp_rdma_data *rdma = &comp_ctx->param->rdma;
+	struct hyfbcPatchStruct hyfbc;
+	struct mdp_frame *frame;
+	enum mdp_comp_id wrot_id;
+	int ret = 0;
+
+	// First engine should be rdma engine
+	if (!is_rdma(config->components[0].type))
+	{
+		mdp_err("Not RDMA engine (id), end patch.", config->components[0].type);
+		goto EXIT;
+	}
+
+	wrot_id = config->components[0].type + RDMA_WROT_ID_OFT;
+
+	ctx = (struct mdp_m2m_ctx *)param->mdp_ctx;
+	frame = &ctx->curr_param.output;
+
+	hyfbc.is10b = (MDP_COLOR_IS_10BIT(frame->mdp_fmt->mdp_color));
+	hyfbc.width_in_mb = CEIL(frame->format.fmt.pix_mp.width , 16);;
+	hyfbc.height_in_mb = CEIL(frame->format.fmt.pix_mp.height, 16);;
+	hyfbc.w_stride_in_mb = CEIL(ALIGN_UP(frame->stride.width, 32), 16);
+	hyfbc.h_stride_in_mb = CEIL(ALIGN_UP(frame->stride.height, 32), 16);
+	hyfbc.byte_per_mb = BYTE_PER_MB_Y;
+	hyfbc.pa_base = rdma->ufo_dec_y;
+
+	ret = mdp_hyfbc_patch(mdp, cmd, &hyfbc, wrot_id);
+	if (ret)
+	{
+		mdp_err("mdp_hyfbc_patch: y patch fail.");
+		goto EXIT;
+	}
+
+	hyfbc.byte_per_mb = BYTE_PER_MB_C;
+	hyfbc.pa_base = rdma->ufo_dec_c;
+
+	ret = mdp_hyfbc_patch(mdp, cmd, &hyfbc, wrot_id);
+	if (ret)
+	{
+		mdp_err("mdp_hyfbc_patch: c patch fail.");
+	}
+
+EXIT:
+	return ret;
+}
+
 static void mdp_auto_release_work(struct work_struct *work)
 {
 	struct mdp_cmdq_cb_param *cb_param;
@@ -842,6 +908,12 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 
 			mdp_comp_clock_on(&mdp->pdev->dev, path_info[PATH_1].comps[i].comp);
 	    }
+	}
+
+	/* HYFBC Patch */
+	ret = mdp_hyfbc_config(mdp, &cmd, &path_info[PATH_0], param);
+	if (ret) {
+		mdp_err("%s:mdp_hyfbc_config fail!\n", __func__);
 	}
 
 	ret = mdp_path_config(mdp, &cmd, &path_info[PATH_0]);

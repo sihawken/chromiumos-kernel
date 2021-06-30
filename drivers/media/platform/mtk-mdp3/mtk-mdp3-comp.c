@@ -25,6 +25,7 @@
 #include "mdp_reg_ovl.h"
 #include "mdp_reg_pad.h"
 #include "isp_reg.h"
+#include "mmsys_mutex.h"
 
 //Roy Define
 //p.Cflags = append(p.Cflags, "-DDYN_CONTRAST_VERSION=2")
@@ -1026,6 +1027,8 @@ static int init_wrot(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	/* Reset WROT */
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_SOFT_RST, 0x01, 0x00000001);
 	MM_REG_POLL(cmd, subsys_id, base, VIDO_SOFT_RST_STAT, 0x01, 0x00000001);
+	/* Reset setting */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL, 0x0, 0xFFFFFFFF);
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_SOFT_RST, 0x00, 0x00000001);
 	MM_REG_POLL(cmd, subsys_id, base, VIDO_SOFT_RST_STAT, 0x00, 0x00000001);
 	return 0;
@@ -2022,3 +2025,218 @@ int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
 	return 0;
 }
 
+int mdp_hyfbc_patch(struct mdp_dev *mdp, struct mdp_cmd *cmd,
+		struct hyfbcPatchStruct *hyfbc, enum mdp_comp_id wrot)
+{
+#define is_wrot(id) \
+    (mdp_comp_matches[id].type == MDP_COMP_TYPE_WROT)
+#define is_wrot0(id) \
+    (mdp_comp_matches[id].type == MDP_COMP_TYPE_WROT) && \
+    (mdp_comp_matches[id].alias_id == 0)
+
+#define byte2pixel(byte) (byte/2)
+
+	phys_addr_t base = mdp->comp[wrot]->reg_base;
+	u16 subsys_id = mdp->comp[wrot]->subsys_id;
+
+	phys_addr_t vpp0_base = mdp->mmsys.reg_base;
+	u16 vpp0_id = mdp->mmsys.subsys_id;
+
+	phys_addr_t vpp1_base = mdp->vppsys.reg_base;
+	u16 vpp1_id = mdp->vppsys.subsys_id;
+
+	phys_addr_t vpp0_mutex = mdp->mm_mutex.reg_base;
+	u16 vpp0_mutex_id = mdp->mm_mutex.subsys_id;
+
+	phys_addr_t vpp1_mutex = mdp->vpp_mutex.reg_base;
+	u16 vpp1_mutex_id = mdp->vpp_mutex.subsys_id;
+
+	u32 offset = hyfbc->width_in_mb * hyfbc->byte_per_mb;
+	u32 mutex_id;
+	u32 mutex2_id;
+
+	if(!is_wrot(wrot))
+	{
+		mdp_err("Invalid wrot id %d",wrot);
+		return -EINVAL;
+	}
+
+	mdp_dbg(2, "10b(%d), size_mb(%d, %d), stride(%d, %d), byte(%d), addr(0x%x)\n",
+		hyfbc->is10b,
+		hyfbc->width_in_mb,
+		hyfbc->height_in_mb,
+		hyfbc->w_stride_in_mb,
+		hyfbc->h_stride_in_mb,
+		hyfbc->byte_per_mb,
+		hyfbc->pa_base);
+
+	// Enable DCM (VPP02VPP1_RELAY)
+	MM_REG_WRITE_MASK(cmd, vpp0_id, vpp0_base, VPPSYS0_HW_DCM_1ST_DIS0, 0x0, 0x4000);
+
+	/* Reset WROT */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_SOFT_RST, 0x01, 0x00000001);
+	MM_REG_POLL(cmd, subsys_id, base, VIDO_SOFT_RST_STAT, 0x01, 0x00000001);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_SOFT_RST, 0x00, 0x00000001);
+	MM_REG_POLL(cmd, subsys_id, base, VIDO_SOFT_RST_STAT, 0x00, 0x00000001);
+
+	/* Write frame base address */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_BASE_ADDR, (hyfbc->pa_base + offset),
+			0xFFFFFFFF);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_BASE_ADDR_C, 0x0,
+			0xFFFFFFFF);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_BASE_ADDR_V, 0x0,
+			0xFFFFFFFF);
+
+	/* Write frame related registers */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL, 0x5020,
+			0xF131512F);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_BKGD,
+			((hyfbc->is10b)? 0xC8E438 : 0x18f4f8), 0xFFFFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_SCAN_10BIT, 0x0, 0x0000000F);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_PENDING_ZERO, 0x0, 0x04000000);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL_2, 0x0, 0x00000007);
+
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_PVRIC,  0x0, 0x03);
+	/* Write pre-ultra threshold */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_DMA_PREULTRA, 0x8804c,
+			0x00FFFFFF);
+	/* Write frame Y pitch */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_STRIDE,
+			(hyfbc->w_stride_in_mb * hyfbc->byte_per_mb), 0x0000FFFF);
+	/* Write frame UV pitch */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_STRIDE_C, 0x0,
+			0x0000FFFF);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_STRIDE_V, 0x0,
+			0x0000FFFF);
+	/* Write matrix control */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAT_CTRL, 0x60,
+			0x000000F3);
+
+	/* Set the fixed ALPHA as 0xFF */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_DITHER, 0xFF000000,
+			0xFF000000);
+	/* Set VIDO_EOL_SEL */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_RSV_1, 0x80000000,
+			0x80000000);
+	/* Set VIDO_FIFO_TEST */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_FIFO_TEST,
+		     0x200, 0x00000FFF);
+
+	/* Filter enable */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE, 0x0,
+		     0x00000077);
+
+	/* Turn off WROT dma dcm */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_ROT_EN, (0x1 << 23) +
+                                                    (0x1 << 20), 0x00900000);
+
+	/* Set mutex modules */
+	switch(wrot)
+	{
+		case MDP_COMP_WROT0:
+			mutex_id = 2;
+			MM_REG_WRITE(cmd, vpp0_mutex_id, vpp0_mutex, MM_MUTEX_MOD,
+				     0x800, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp0_mutex_id, vpp0_mutex, MM_MUTEX_MOD1,
+				     0x0, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp0_mutex_id, vpp0_mutex, MM_MUTEX_SOF,
+				     0x0, 0x00000007);
+			break;
+		case MDP_COMP_WROT1:
+			mutex2_id = 1;
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_MOD,
+				     0x80000000, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_MOD1,
+				     0x0, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_SOF,
+				     0x0, 0x00000007);
+			break;
+		case MDP_COMP_WROT2:
+			mutex2_id = 2;
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_MOD,
+				     0x0, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_MOD1,
+				     0x1, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_SOF,
+				     0x0, 0x00000007);
+			break;
+		case MDP_COMP_WROT3:
+			mutex2_id = 3;
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_MOD,
+				     0x0, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_MOD1,
+				     0x2, 0x0FFFFFFF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_SOF,
+				     0x0, 0x00000007);
+			break;
+		default:
+			break;
+	}
+
+	/* Write Y pixel offset */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_OFST_ADDR,
+		     0x0, 0x0FFFFFFF);
+	/* Write U pixel offset */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_OFST_ADDR_C,
+		     0x0, 0x0FFFFFFF);
+	/* Write V pixel offset */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_OFST_ADDR_V,
+		     0x0, 0x0FFFFFFF);
+	/* Write source size */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_IN_SIZE,
+		(hyfbc->height_in_mb << 16) | byte2pixel(hyfbc->byte_per_mb), 0xFFFFFFFF);
+	/* Write target size */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_TAR_SIZE,
+		(hyfbc->height_in_mb << 16) | byte2pixel(hyfbc->byte_per_mb), 0xFFFFFFFF);
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CROP_OFST, 0x0,
+		0xFFFFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
+		((byte2pixel(hyfbc->byte_per_mb) << 16) | 0x400), 0xFFFF7F00);
+
+	// Set wrot interrupt bit for debug, this bit will clear to 0 after wrot done.
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_INT, 0x1, VIDO_INT_MASK);
+
+	/* Enable WROT */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_ROT_EN, 0x01, 0x00000001);
+
+	switch(wrot)
+	{
+		case MDP_COMP_WROT0:
+			MM_REG_CLEAR(cmd, WROT0_SOF);
+			MM_REG_WRITE(cmd, vpp0_mutex_id, vpp0_mutex, MM_MUTEX_EN, 0x1,
+				     0x00000001);
+			MM_REG_WAIT(cmd, WROT0_SOF);
+		    MM_REG_WAIT(cmd, WROT0_FRAME_DONE);
+			break;
+		case MDP_COMP_WROT1:
+			MM_REG_CLEAR(cmd, WROT1_SOF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_EN, 0x1,
+				     0x00000001);
+			MM_REG_WAIT(cmd, WROT1_SOF);
+		    MM_REG_WAIT(cmd, WROT1_FRAME_DONE);
+			break;
+		case MDP_COMP_WROT2:
+			MM_REG_CLEAR(cmd, WROT2_SOF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_EN, 0x1,
+				     0x00000001);
+			MM_REG_WAIT(cmd, WROT2_SOF);
+		    MM_REG_WAIT(cmd, WROT2_FRAME_DONE);
+			break;
+		case MDP_COMP_WROT3:
+			MM_REG_CLEAR(cmd, WROT3_SOF);
+			MM_REG_WRITE(cmd, vpp1_mutex_id, vpp1_mutex, VPP_MUTEX_EN, 0x1,
+				     0x00000001);
+			MM_REG_WAIT(cmd, WROT3_SOF);
+		    MM_REG_WAIT(cmd, WROT3_FRAME_DONE);
+			break;
+		default:
+			break;
+	}
+
+	/* Disable WROT */
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_ROT_EN, 0x00, 0x00000001);
+
+	return 0;
+}

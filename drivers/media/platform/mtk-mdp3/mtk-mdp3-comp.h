@@ -245,6 +245,16 @@ struct mdp_comp_ops {
 	int (*post_process)(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd);
 };
 
+struct hyfbcPatchStruct {
+    bool is10b;
+    u32 width_in_mb;
+    u32 height_in_mb;
+    u32 w_stride_in_mb;
+    u32 h_stride_in_mb;
+    u32 byte_per_mb;
+    u32 pa_base;
+};
+
 struct mdp_dev;
 
 int mdp_component_init(struct mdp_dev *mdp);
@@ -252,8 +262,10 @@ void mdp_component_deinit(struct mdp_dev *mdp);
 void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp);
 void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp);
 int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
-		      const struct img_compparam *param,
-	const struct img_ipi_frameparam *frame);
+							const struct img_compparam *param,
+							const struct img_ipi_frameparam *frame);
+int mdp_hyfbc_patch(struct mdp_dev *mdp, struct mdp_cmd *cmd,
+					struct hyfbcPatchStruct *hyfbc, enum mdp_comp_id wrot);
 
 #endif  /* __MTK_MDP3_COMP_H__ */
 
