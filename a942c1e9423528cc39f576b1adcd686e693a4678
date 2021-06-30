@@ -16,6 +16,24 @@
       "message": "Please make this BUG\u003db:186387242",
       "revId": "a942c1e9423528cc39f576b1adcd686e693a4678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b7946e_7fc33635",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1379411
+      },
+      "writtenOn": "2021-06-30T12:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d9472e_ff49a700",
+      "revId": "a942c1e9423528cc39f576b1adcd686e693a4678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
