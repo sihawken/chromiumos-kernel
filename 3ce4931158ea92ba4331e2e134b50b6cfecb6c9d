@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db03e8ce_e50c5881",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-30T05:49:22Z",
+      "side": 1,
+      "message": "nit: put this before merge0 so they\u0027re sorted by address.",
+      "revId": "3ce4931158ea92ba4331e2e134b50b6cfecb6c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
