@@ -1086,6 +1086,9 @@ static inline int mmu_notifier_retry_hva(struct kvm *kvm,
 		return 1;
 	return 0;
 }
+
+void kvm_mmu_notifier_clear_young_walk(struct mmu_notifier *mn,
+				       struct mmu_notifier_walk *walk);
 #endif
 
 #ifdef CONFIG_HAVE_KVM_IRQ_ROUTING
