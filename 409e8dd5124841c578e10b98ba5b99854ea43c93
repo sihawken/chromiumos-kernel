@@ -33,6 +33,24 @@
       "message": "Following the Link tag shows that this was from a 2-patch series. Though this was patch #2, it was landed first (see the message from the list when it was applied). We might want the other patch too, though? I mentioned this in the bug.\n",
       "revId": "409e8dd5124841c578e10b98ba5b99854ea43c93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358d4e60_38e8d345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2021-07-01T21:08:40Z",
+      "side": 1,
+      "message": "The below other patch is not required as MHI network driver is not required on sc7180\n\n`c1fcda2bdfd0 net: mhi-net: Add re-aggregation of fragmented packets`",
+      "parentUuid": "fad524e5_55eb59a9",
+      "revId": "409e8dd5124841c578e10b98ba5b99854ea43c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
