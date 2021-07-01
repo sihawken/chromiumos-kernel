@@ -164,6 +164,7 @@ struct ath11k_hw_params {
 	u32 hal_desc_sz;
 	bool fix_l1ss;
 	bool wow_over_smp2p;
+	bool fw_reset_cold_boot;
 };
 
 struct ath11k_hw_ops {

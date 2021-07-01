@@ -4402,13 +4402,7 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
 		if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
 			return -EAGAIN;
 
-		ret = ath11k_qmi_firmware_start(ab, ATH11K_FIRMWARE_MODE_NORMAL);
-		if (ret) {
-			ath11k_err(ab, "failed to send qmi mode request: %d\n", ret);
-			return ret;
-		}
-
-		ret = ath11k_core_qmi_firmware_ready(ab, false);
+		ret = ath11k_core_qmi_firmware_ready(ab);
 		if (ret) {
 			ath11k_err(ab, "failed to init core: %d\n", ret);
 			return ret;
