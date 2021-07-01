@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3eb3e0_bb405196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-07-01T02:52:29Z",
+      "side": 1,
+      "message": "Conflicts: Makefile\n1. stable-merge/v4.4.274 962f58fe28f1f Move -Wno-unused-but-set-variable out of GCC only block\n2. merge/chromeos-4.4 2a336172e7aa8f FROMGIT: kbuild: clang: add -no-integrated-as to KBUILD_[AC]FLAGS\n\nSolution: keep both",
+      "revId": "f56ebd3fd05414a64ddc1774cd3afd3534f12ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
