@@ -3395,6 +3395,10 @@ static void ath10k_regd_update(struct ath10k *ar)
 					    wmi_dfs_reg);
 	if (ret)
 		ath10k_warn(ar, "failed to set pdev regdomain: %d\n", ret);
+
+	ret = ath10k_mac_set_sar_power(ar);
+	if (ret)
+		ath10k_warn(ar, "failed to set sar power: %d\n", ret);
 }
 
 static void ath10k_mac_update_channel_list(struct ath10k *ar,
