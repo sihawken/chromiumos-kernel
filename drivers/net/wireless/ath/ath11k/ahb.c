@@ -964,6 +964,7 @@ static int ath11k_ahb_fw_resources_init(struct ath11k_base *ab)
 	}
 
 	ab_ahb->fw.iommu_domain = iommu_dom;
+	ab_ahb->fw.init_done = true;
 	of_node_put(node);
 
 	return 0;
@@ -1165,6 +1166,25 @@ qmi_fail:
 	return 0;
 }
 
+static void ath11k_ahb_shutdown(struct platform_device *pdev)
+{
+	struct ath11k_base *ab = platform_get_drvdata(pdev);
+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+
+	if (!ab_ahb->fw.init_done)
+		return;
+
+	cancel_work_sync(&ab->restart_work);
+	ath11k_core_deinit(ab);
+
+	ath11k_ahb_free_irq(ab);
+	ath11k_ahb_fw_resource_deinit(ab);
+	ath11k_hal_srng_deinit(ab);
+	ath11k_ce_free_pipes(ab);
+	ath11k_core_free(ab);
+	platform_set_drvdata(pdev, NULL);
+}
+
 static struct platform_driver ath11k_ahb_driver = {
 	.driver         = {
 		.name   = "ath11k",
@@ -1172,6 +1192,7 @@ static struct platform_driver ath11k_ahb_driver = {
 	},
 	.probe  = ath11k_ahb_probe,
 	.remove = ath11k_ahb_remove,
+	.shutdown = ath11k_ahb_shutdown,
 };
 
 static int ath11k_ahb_init(void)
