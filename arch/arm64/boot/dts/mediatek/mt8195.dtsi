@@ -2413,8 +2413,7 @@
 			clocks = <&clk26m>;
 			clock-names = "bclk";
 			#iommu-cells = <1>;
-			/* power-domains = <&apuspm MT8195_POWER_DOMAIN_APUSYS_TOP>; */
-			status = "disabled";
+			power-domains = <&apuspm 0>;
 		};
 
 		iommu_apu1: iommu@19015000 {
@@ -2461,6 +2460,41 @@
 		apu_vcore: syscon@19029000 {
 			compatible = "mediatek,mt8195-apu_vcore", "syscon";
 			reg = <0 0x19029000 0 0x1000>;
+		};
+
+		apusys_rv@19001000 {
+			compatible = "mediatek,apusys_rv";
+			reg = <0 0x19000000 0 0x1000>,
+			      <0 0x19001000 0 0x1000>,
+			      <0 0x19002000 0 0x10>,
+			      <0 0x19021000 0 0x1000>,
+			      <0 0x190f2000 0 0x1000>,
+			      <0 0x1df00000 0 0x20000>;
+			reg-names = "apu_mbox",
+				    "md32_sysctrl",
+				    "apu_wdt",
+				    "apu_sctrl_reviser",
+				    "apu_ao_ctl",
+				    "md32_tcm";
+			mediatek,apusys_power = <&apusys_power>;
+			iommus = <&iommu_apu0 M4U_PORT_L31_APU_DATA>;
+			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 436 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "apu_wdt",
+					  "mbox0_irq";
+			apu_ctrl {
+				compatible = "mediatek,apu-ctrl-rpmsg";
+				mtk,rpmsg-name = "apu-ctrl-rpmsg";
+			};
+		};
+
+		
+		apusys_sw_logger {
+			compatible = "mediatek,apusys_sw_logger";
+			//@@@ reg = <0 0x190e1000 0 0x1000>;
+			reg = <0 0x19000000 0 0x1000>;
+			reg-names = "apu_mbox";
+			iommus = <&iommu_apu0 M4U_PORT_L31_APU_DATA>;
 		};
 
 		apuspm: power-domain@190f0000 {
