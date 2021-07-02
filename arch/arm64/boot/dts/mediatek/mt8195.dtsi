@@ -25,6 +25,8 @@
 	aliases {
 		dpi1 = &disp_dpi1;
 		merge5 = &merge5;
+		gce0 = &gce;
+		gce1 = &gce1;
 		dp-intf0 = &dp_intf0;
 		dp-intf1 = &dp_intf1;
 	};
@@ -1114,20 +1116,18 @@
 			compatible = "mediatek,mt8195-gce";
 			reg = <0 0x10320000 0 0x4000>;
 			interrupts = <GIC_SPI 226 IRQ_TYPE_LEVEL_HIGH 0>;
-			#mbox-cells = <3>;
-			clocks = <&infracfg_ao CLK_INFRA_AO_GCE>,
-				 <&infracfg_ao CLK_INFRA_AO_GCE2>;
-			clock-names = "gce", "gce1";
+			#mbox-cells = <1>;
+			clocks = <&infracfg_ao CLK_INFRA_AO_GCE>;
+			clock-names = "gce";
 		};
 
 		gce1: disp_mailbox@10330000 {
 			compatible = "mediatek,mt8195-gce";
 			reg = <0 0x10330000 0 0x4000>;
 			interrupts = <GIC_SPI 228 IRQ_TYPE_LEVEL_HIGH 0>;
-			#mbox-cells = <3>;
-			clocks = <&infracfg_ao CLK_INFRA_AO_GCE>,
-				 <&infracfg_ao CLK_INFRA_AO_GCE2>;
-			clock-names = "gce", "gce1";
+			#mbox-cells = <1>;
+			clocks = <&infracfg_ao CLK_INFRA_AO_GCE2>;
+			clock-names = "gce";
 		};
 
 		uart0: serial@11001100 {
@@ -1356,7 +1356,7 @@
 		};
 
 		mmc0: mmc@11230000 {
-			compatible = "mediatek,mt8195-mmc", 
+			compatible = "mediatek,mt8195-mmc",
 				     "mediatek,mt8192-mmc",
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11230000 0 0x10000>,
@@ -1370,7 +1370,7 @@
 		};
 
 		mmc1: mmc@11240000 {
-			compatible = "mediatek,mt8195-mmc", 
+			compatible = "mediatek,mt8195-mmc",
 				     "mediatek,mt8192-mmc",
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11240000 0 0x1000>,
