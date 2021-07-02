@@ -1,0 +1,346 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e4eb56e3_0deaa407",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#42: FILE: drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c:3439:\n+\tctx_data-\u003ehfi_frame_process.submit_timestamp[idx] \u003d cam_common_util_get_curr_timestamp();\n\nWARNING:LONG_LINE: line over 80 characters\n#66: FILE: drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c:4551:\n+\tif (ktime_us_delta(cur_time, frm_process-\u003esubmit_timestamp[i]) \u003c CAM_ICP_CTX_RESPONSE_TIME_THRESHOLD) {\n\nWARNING:LONG_LINE: line over 80 characters\n#73: FILE: drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c:4554:\n+\t\t\tktime_to_timespec64(frm_process-\u003esubmit_timestamp[i]).tv_sec,\n\nWARNING:LONG_LINE: line over 80 characters\n#74: FILE: drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c:4555:\n+\t\t\tktime_to_timespec64(frm_process-\u003esubmit_timestamp[i]).tv_nsec / NSEC_PER_USEC,\n\nWARNING:LONG_LINE: line over 80 characters\n#86: FILE: drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c:4563:\n+\t\tktime_to_timespec64(frm_process-\u003esubmit_timestamp[i]).tv_nsec / NSEC_PER_USEC,\n\nWARNING:LONG_LINE: line over 80 characters\n#101: FILE: drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c:4590:\n+\t*addr++ \u003d ktime_to_timespec64(frm_process-\u003esubmit_timestamp[i]).tv_nsec / NSEC_PER_USEC;\n\nWARNING:LONG_LINE: line over 80 characters\n#167: FILE: drivers/media/platform/camx/cam_isp/cam_isp_context.c:136:\n+\t\t\t*addr++ \u003d ktime_to_timespec64(record-\u003etimestamp).tv_nsec / NSEC_PER_USEC;\n\nWARNING:LONG_LINE: line over 80 characters\n#191: FILE: drivers/media/platform/camx/cam_isp/cam_isp_context.c:2331:\n+\t\t\treq_isp-\u003eevent_timestamp[CAM_ISP_CTX_EVENT_APPLY]) \u003c CAM_ISP_CTX_RESPONSE_TIME_THRESHOLD) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#191: FILE: drivers/media/platform/camx/cam_isp/cam_isp_context.c:2331:\n+\t\tif (ktime_us_delta(cur_time,\n+\t\t\treq_isp-\u003eevent_timestamp[CAM_ISP_CTX_EVENT_APPLY]) \u003c CAM_ISP_CTX_RESPONSE_TIME_THRESHOLD) {\n\nWARNING:LONG_LINE: line over 80 characters\n#305: FILE: drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c:1085:\n+\tif (ktime_us_delta(cur_time, p_cfg_req-\u003esubmit_timestamp) \u003c CAM_JPEG_RESPONSE_TIME_THRESHOLD) {\n\nWARNING:LONG_LINE: line over 80 characters\n#314: FILE: drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c:1090:\n+\t\t\tktime_to_timespec64(p_cfg_req-\u003esubmit_timestamp).tv_nsec / NSEC_PER_USEC,\n\nWARNING:LONG_LINE: line over 80 characters\n#328: FILE: drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c:1100:\n+\t\tktime_to_timespec64(p_cfg_req-\u003esubmit_timestamp).tv_nsec / NSEC_PER_USEC,\n\nWARNING:LONG_LINE: line over 80 characters\n#343: FILE: drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c:1128:\n+\t*addr++ \u003d ktime_to_timespec64(p_cfg_req-\u003esubmit_timestamp).tv_nsec / NSEC_PER_USEC;\n\nWARNING:LONG_LINE: line over 80 characters\n#385: FILE: drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c:106:\n+\tif (ktime_us_delta(cur_time, req-\u003esubmit_timestamp) \u003c CAM_LRME_RESPONSE_TIME_THRESHOLD) {\n\nWARNING:LONG_LINE: line over 80 characters\n#393: FILE: drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c:110:\n+\t\t\tktime_to_timespec64(req-\u003esubmit_timestamp).tv_nsec / NSEC_PER_USEC,\n\nWARNING:LONG_LINE: line over 80 characters\n#406: FILE: drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c:119:\n+\t\tktime_to_timespec64(req-\u003esubmit_timestamp).tv_nsec / NSEC_PER_USEC,\n\nWARNING:LONG_LINE: line over 80 characters\n#421: FILE: drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c:140:\n+\t*addr++ \u003d ktime_to_timespec64(req-\u003esubmit_timestamp).tv_nsec / NSEC_PER_USEC;\n\ntotal: 0 errors, 16 warnings, 1 checks, 409 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5d127eec_d98ab7bd",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3439,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e40e1b9b_ebc31f1b",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4551,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5827509b_4e6b7ed3",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4554,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7458a410_0bcfefe1",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4555,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aafe2378_7dc4fb3e",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4563,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "87bccca4_9b2893ad",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4590,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c386e286_a58b957d",
+        "filename": "drivers/media/platform/camx/cam_isp/cam_isp_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7c1aebf7_0529c6cc",
+        "filename": "drivers/media/platform/camx/cam_isp/cam_isp_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "443d7e04_80991fea",
+        "filename": "drivers/media/platform/camx/cam_isp/cam_isp_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f9c65263_5c984146",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "019811c0_02f70a81",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "16629819_f61d7961",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7bc459d2_5efc4b10",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/cam_jpeg_hw_mgr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f3bc975e_456e266b",
+        "filename": "drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "546267d2_79fd115c",
+        "filename": "drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "85510cb3_bf7b3f90",
+        "filename": "drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b44454c1_4a95e5b8",
+        "filename": "drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw/cam_lrme_hw_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-02T06:38:00Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "13fdbab2a69f096cc0e4a82e0a7de02421f8ede9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
