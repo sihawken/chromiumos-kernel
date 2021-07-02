@@ -19,7 +19,7 @@
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
-#define CMDQ_GCE_NUM_MAX		(4)
+#define CMDQ_GCE_NUM_MAX		(2)
 
 #define CMDQ_CURR_IRQ_STATUS		0x10
 #define CMDQ_SYNC_TOKEN_UPDATE		0x68
@@ -539,6 +539,9 @@ static int cmdq_probe(struct platform_device *pdev)
 	struct cmdq *cmdq;
 	int err, i;
 	struct gce_plat *plat_data;
+	struct device_node *phandle = dev->of_node;
+	struct device_node *node;
+	int alias_id = 0;
 
 	cmdq = devm_kzalloc(dev, sizeof(*cmdq), GFP_KERNEL);
 	if (!cmdq)
@@ -575,19 +578,23 @@ static int cmdq_probe(struct platform_device *pdev)
 	dev_dbg(dev, "cmdq device: addr:0x%p, va:0x%p, irq:%d\n",
 		dev, cmdq->base, cmdq->irq);
 
-	for (i = 0; i < cmdq->gce_num; i++) {
-		char gce_clk_name[8] = "gce";
-
-		if (i > 0)
-			snprintf(gce_clk_name, 8, "gce%d", i);
-
-		cmdq->clock[i] = devm_clk_get(dev, gce_clk_name);
-		if (IS_ERR(cmdq->clock[i])) {
-			dev_err(dev, "failed to get gce clk: %s\n", gce_clk_name);
-			return PTR_ERR(cmdq->clock[i]);
+	if (cmdq->gce_num > 1) {
+		for_each_child_of_node(phandle->parent, node) {
+			alias_id = of_alias_get_id(node, "gce");
+			if (alias_id < cmdq->gce_num) {
+				cmdq->clock[alias_id] = of_clk_get(node, 0);
+				if (IS_ERR(cmdq->clock[alias_id])) {
+					dev_err(dev, "failed to get gce clk: %d\n", alias_id);
+					return PTR_ERR(cmdq->clock[alias_id]);
+				}
+			}
 		}
-
-		dev_dbg(dev, "gce_clk_name:%s", gce_clk_name);
+	} else {
+		cmdq->clock[alias_id] = devm_clk_get(&pdev->dev, "gce");
+		if (IS_ERR(cmdq->clock[alias_id])) {
+			dev_err(dev, "failed to get gce clk\n");
+			return PTR_ERR(cmdq->clock[alias_id]);
+		}
 	}
 
 	cmdq->mbox.dev = dev;
