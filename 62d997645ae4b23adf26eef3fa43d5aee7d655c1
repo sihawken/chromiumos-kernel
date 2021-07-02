@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9216a94_3ed07d8c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-07-02T04:37:14Z",
+      "side": 1,
+      "message": "why hdmi node must be here? it cannot be sorted by register base inside soc?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "62d997645ae4b23adf26eef3fa43d5aee7d655c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921b6929_645f6114",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-07-02T04:37:14Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 302,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 18
+      },
+      "revId": "62d997645ae4b23adf26eef3fa43d5aee7d655c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
