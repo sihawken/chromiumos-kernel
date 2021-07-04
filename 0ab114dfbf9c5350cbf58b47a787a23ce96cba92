@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b996aa71_2a8ceab0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-04T13:14:14Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#37: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c:136:\n+static __poll_t cam_req_mgr_poll(struct file *f,\n \tstruct poll_table_struct *pll_table)\n\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)\n#44: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c:141:\n+\t\treturn EPOLLNVAL;\n\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)\n#49: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c:145:\n+\t\treturn EPOLLPRI;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#74: FILE: drivers/media/platform/camx/cam_sync/cam_sync.c:798:\n+static __poll_t cam_sync_poll(struct file *f,\n \tstruct poll_table_struct *pll_table)\n\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)\n#81: FILE: drivers/media/platform/camx/cam_sync/cam_sync.c:803:\n+\t\treturn EPOLLNVAL;\n\nWARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)\n#87: FILE: drivers/media/platform/camx/cam_sync/cam_sync.c:808:\n+\t\treturn EPOLLPRI;\n\ntotal: 0 errors, 4 warnings, 2 checks, 63 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "0ab114dfbf9c5350cbf58b47a787a23ce96cba92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5a71459_cdf5f398",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-04T13:14:14Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0ab114dfbf9c5350cbf58b47a787a23ce96cba92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5749aad1_c96dee76",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-04T13:14:14Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)",
+      "revId": "0ab114dfbf9c5350cbf58b47a787a23ce96cba92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eaf4544e_990dd543",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-04T13:14:14Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)",
+      "revId": "0ab114dfbf9c5350cbf58b47a787a23ce96cba92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f29b459_1fab0180",
+        "filename": "drivers/media/platform/camx/cam_sync/cam_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-04T13:14:14Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "0ab114dfbf9c5350cbf58b47a787a23ce96cba92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dc380091_ee243f96",
+        "filename": "drivers/media/platform/camx/cam_sync/cam_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-04T13:14:14Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLNVAL)",
+      "revId": "0ab114dfbf9c5350cbf58b47a787a23ce96cba92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1fdf1f4e_266bdd82",
+        "filename": "drivers/media/platform/camx/cam_sync/cam_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-04T13:14:14Z",
+      "side": 1,
+      "message": "WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EPOLLPRI)",
+      "revId": "0ab114dfbf9c5350cbf58b47a787a23ce96cba92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
