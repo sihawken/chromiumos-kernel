@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd07a93_74a07640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-07-05T18:40:52Z",
+      "side": 1,
+      "message": "excluding ADL, can we patch the other names in these drivers? I can see platforms that run this kernel being left out of the diff. How many more patches would we need?",
+      "revId": "161525015d3e0d8bf5f24a73cc6d4b5866aafd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
