@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2924d4_736ee152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-07-05T07:54:30Z",
+      "side": 1,
+      "message": "I think we can abandon this and the other patch, right?\n",
+      "revId": "6fcb1893eae8b9a70db487ae1ba57faf6bdd753d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
