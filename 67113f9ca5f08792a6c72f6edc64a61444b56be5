@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8cd73dd7_a3c2c830",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T22:12:13Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#219: FILE: drivers/media/platform/camx/cam_isp/cam_isp_context.c:2335:\n+\t\ttm \u003d ktime_to_timespec64(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#222: FILE: drivers/media/platform/camx/cam_isp/cam_isp_context.c:2338:\n+\t\tdiff \u003d ktime_us_delta(cur_time,\n+\t\t\treq_isp-\u003eevent_timestamp[CAM_ISP_CTX_EVENT_APPLY]);\n\ntotal: 0 errors, 0 warnings, 2 checks, 453 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "67113f9ca5f08792a6c72f6edc64a61444b56be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "40ab871c_56c012e7",
+        "filename": "drivers/media/platform/camx/cam_isp/cam_isp_context.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2335,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T22:12:13Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "67113f9ca5f08792a6c72f6edc64a61444b56be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b980a3b2_d0927ede",
+        "filename": "drivers/media/platform/camx/cam_isp/cam_isp_context.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-05T22:12:13Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "67113f9ca5f08792a6c72f6edc64a61444b56be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
