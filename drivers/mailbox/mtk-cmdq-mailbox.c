@@ -315,7 +315,7 @@ static int cmdq_suspend(struct device *dev)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
 	for (i = 0; i < cmdq->gce_num; i++)
-		clk_disable(cmdq->clock[i]);
+		clk_unprepare(cmdq->clock[i]);
 
 	return 0;
 }
