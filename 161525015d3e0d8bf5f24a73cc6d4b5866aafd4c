@@ -16,6 +16,24 @@
       "message": "excluding ADL, can we patch the other names in these drivers? I can see platforms that run this kernel being left out of the diff. How many more patches would we need?",
       "revId": "161525015d3e0d8bf5f24a73cc6d4b5866aafd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c98b80_8665a6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2021-07-05T19:35:59Z",
+      "side": 1,
+      "message": "yeah i think it\u0027s probably cleaner to also cherry-pick the following before this patch:\n24e46fb811e9 ASoC: Intel: bxt_da7219_max98357a: shrink platform_id below 20 characters\nbc47256afef3 ASoC: Intel: glk_rt5682_max98357a: shrink platform_id below 20 characters\n94efd726b947 ASoC: Intel: kbl_da7219_max98357a: shrink platform_id below 20 characters\n1cc04d195dc2 ASoC: Intel: sof_da7219_max98373: shrink platform_id below 20 characters",
+      "parentUuid": "bdd07a93_74a07640",
+      "revId": "161525015d3e0d8bf5f24a73cc6d4b5866aafd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
