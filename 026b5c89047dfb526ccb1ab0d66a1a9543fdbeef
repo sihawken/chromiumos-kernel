@@ -43,6 +43,44 @@
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
       "key": {
+        "uuid": "a52bb598_3619b387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:15:21Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#102: \nnew file mode 100644\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?\n#1418: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-hw.h:51:\n+#define DIP_MCOLOR_IS_UV_COPLANE(c)\t((DIP_MCOLOR_GET_PLANE_COUNT(c) \u003d\u003d \\\n+\t\t\t\t\t  2) \u0026\u0026 \\\n+\t\t\t\t\t DIP_MCOLOR_IS_YUV(c))\n\nERROR:SPACING: space prohibited before that close parenthesis \u0027)\u0027\n#1811: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-sys.c:282:\n+\t    ipi_param-\u003eusage \u003d\u003d IMG_IPI_DEINIT )\n\nWARNING:SELF_ASSIGNMENT: Do not use self-assignments to avoid compiler warnings\n#2401: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c:341:\n+\tstruct mtk_dip_dev *dip_dev \u003d dip_dev;\n\ntotal: 1 errors, 2 warnings, 1 checks, 4225 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "026b5c89047dfb526ccb1ab0d66a1a9543fdbeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fa1cbbc8_fa10ec4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:15:21Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "026b5c89047dfb526ccb1ab0d66a1a9543fdbeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "17433794_f57b13da",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-hw.h",
         "patchSetId": 8
@@ -52,6 +90,25 @@
         "id": 1459152
       },
       "writtenOn": "2021-07-06T17:15:13Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?",
+      "revId": "026b5c89047dfb526ccb1ab0d66a1a9543fdbeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "20b91005_85f4d80d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-hw.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:15:21Z",
       "side": 1,
       "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?",
       "revId": "026b5c89047dfb526ccb1ab0d66a1a9543fdbeef",
@@ -81,6 +138,25 @@
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
       "key": {
+        "uuid": "1dbda60a_63836f6e",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-sys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:15:21Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space prohibited before that close parenthesis \u0027)\u0027",
+      "revId": "026b5c89047dfb526ccb1ab0d66a1a9543fdbeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "3a6ad2d1_a7e8c339",
         "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
         "patchSetId": 8
@@ -90,6 +166,25 @@
         "id": 1459152
       },
       "writtenOn": "2021-07-06T17:15:13Z",
+      "side": 1,
+      "message": "WARNING:SELF_ASSIGNMENT: Do not use self-assignments to avoid compiler warnings",
+      "revId": "026b5c89047dfb526ccb1ab0d66a1a9543fdbeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "67cb52bc_efff3204",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:15:21Z",
       "side": 1,
       "message": "WARNING:SELF_ASSIGNMENT: Do not use self-assignments to avoid compiler warnings",
       "revId": "026b5c89047dfb526ccb1ab0d66a1a9543fdbeef",
