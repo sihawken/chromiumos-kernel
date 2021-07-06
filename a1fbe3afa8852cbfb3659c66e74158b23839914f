@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1832ec1c_73936d30",
+        "filename": "drivers/media/platform/mtk-isp/fd/mtk_fd_40.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-06T17:49:07Z",
+      "side": 1,
+      "message": "but we can still add it, right?",
+      "parentUuid": "747d98b9_adc06df4",
+      "revId": "a1fbe3afa8852cbfb3659c66e74158b23839914f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
