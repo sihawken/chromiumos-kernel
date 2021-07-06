@@ -34,6 +34,24 @@
       "parentUuid": "bdd07a93_74a07640",
       "revId": "161525015d3e0d8bf5f24a73cc6d4b5866aafd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b321b742_78e9302d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-06T01:52:30Z",
+      "side": 1,
+      "message": "Patches are added to the list but I create a new commit for this one so the conflicts would be correct in the commit message.",
+      "parentUuid": "93c98b80_8665a6e5",
+      "revId": "161525015d3e0d8bf5f24a73cc6d4b5866aafd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
