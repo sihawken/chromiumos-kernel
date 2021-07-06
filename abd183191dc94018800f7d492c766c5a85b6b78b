@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "db23f47a_222668fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:56:19Z",
+      "side": 1,
+      "message": "WARNING:DT_SCHEMA_BINDING_PATCH: DT bindings should be in DT schema format. See: Documentation/devicetree/writing-schema.rst",
+      "revId": "abd183191dc94018800f7d492c766c5a85b6b78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c8bfe100_4cc75f72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:56:19Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "abd183191dc94018800f7d492c766c5a85b6b78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "35f74c4d_c78d6656",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:56:19Z",
+      "side": 1,
+      "message": "WARNING:BAD_SIGN_OFF: Duplicate signature",
+      "revId": "abd183191dc94018800f7d492c766c5a85b6b78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4ff53cdb_0e366218",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:56:19Z",
+      "side": 1,
+      "message": "WARNING:BAD_SIGN_OFF: Duplicate signature\n#32: \nSigned-off-by: Bibby Hsieh \u003cbibby.hsieh@mediatek.com\u003e\n\nWARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#36: \nnew file mode 100644\n\nWARNING:DT_SCHEMA_BINDING_PATCH: DT bindings should be in DT schema format. See: Documentation/devicetree/writing-schema.rst\n\ntotal: 0 errors, 3 warnings, 0 checks, 73 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "abd183191dc94018800f7d492c766c5a85b6b78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
