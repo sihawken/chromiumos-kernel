@@ -55,4 +55,13 @@ config MTK_DPTX_SUPPORT
 	help
 	  DRM/KMS DPTX driver for Mediatek SoCs
 
+config MTK_EXT_PREFER_HDMI
+	tristate "DRM external output prepare for Mediatek SoCs"
+	depends on DRM_MEDIATEK
+	depends on DRM_MEDIATEK_HDMI
+	select GENERIC_PHY
+	help
+	  DRM/KMS External output prepare for Mediatek Socs.
+	  Choose this option to set HDMI as the preferable output.
+
 source "drivers/gpu/drm/mediatek/mediatek_v2/Kconfig"

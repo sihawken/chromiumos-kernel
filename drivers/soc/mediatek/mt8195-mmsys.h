@@ -138,7 +138,7 @@
 
 static const enum mtk_ddp_comp_id mmsys_mt8195_sub_disp_comp[] = {
 	DDP_COMPONENT_PSEUDO_OVL, DDP_COMPONENT_ETHDR,
-	DDP_COMPONENT_MERGE5, DDP_COMPONENT_DP_INTF1
+	DDP_COMPONENT_MERGE5, DDP_COMPONENT_DP_INTF1, DDP_COMPONENT_DPI1
 };
 
 static const struct mtk_mmsys_routes mmsys_mt8195_routing_table[] = {
