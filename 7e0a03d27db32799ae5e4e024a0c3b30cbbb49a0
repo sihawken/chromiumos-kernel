@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 14 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
       "revId": "7e0a03d27db32799ae5e4e024a0c3b30cbbb49a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc6d80fa_7bf5d7f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:43:41Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC [M]  drivers/media/i2c/dw9768.o\n  CC [M]  drivers/media/i2c/ov02a10.o\n  UPD     kernel/config_data\n  GZIP    kernel/config_data.gz\n  CC [M]  kernel/configs.o\n.\n  CHECK   drivers/media/i2c/dw9768.c\n  CHECK   kernel/configs.c\n  CHECK   drivers/media/i2c/ov02a10.c\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  LD [M]  kernel/configs.ko\n  CC [M]  drivers/media/i2c/dw9768.mod.o\n  CC [M]  drivers/media/i2c/ov02a10.mod.o\n  LD [M]  drivers/media/i2c/dw9768.ko\n  LD [M]  drivers/media/i2c/ov02a10.ko\n",
+      "revId": "7e0a03d27db32799ae5e4e024a0c3b30cbbb49a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6d3ceb3_22000307",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T21:43:41Z",
+      "side": 1,
+      "message": "drivers/media/i2c/ov02a10.c:391:19: warning: cast to restricted __le16\n",
+      "revId": "7e0a03d27db32799ae5e4e024a0c3b30cbbb49a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
