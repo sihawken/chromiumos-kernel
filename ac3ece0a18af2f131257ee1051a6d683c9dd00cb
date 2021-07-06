@@ -18,6 +18,25 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 31 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
       "revId": "ac3ece0a18af2f131257ee1051a6d683c9dd00cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c72adac2_4f9c9514",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T17:16:01Z",
+      "side": 1,
+      "message": "total: 0 errors, 0 warnings, 0 checks, 31 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
+      "revId": "ac3ece0a18af2f131257ee1051a6d683c9dd00cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
