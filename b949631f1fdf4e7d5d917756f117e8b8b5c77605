@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e5edec_cb14825d",
+        "filename": "drivers/media/platform/mtk-mdp3/mmsys_reg_base.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-06T17:54:58Z",
+      "side": 1,
+      "message": "It uses different variables of cmd",
+      "parentUuid": "4d7440a5_0a2f0bfb",
+      "revId": "b949631f1fdf4e7d5d917756f117e8b8b5c77605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
