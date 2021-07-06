@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "255bc337_0533dfa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:57:59Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "76d4714d7e482fcf2ae4203b7a9798d9bc3a253a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "55b27b6d_998a53df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:57:59Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#102: \nnew file mode 100644\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?\n#1418: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-hw.h:51:\n+#define DIP_MCOLOR_IS_UV_COPLANE(c)\t((DIP_MCOLOR_GET_PLANE_COUNT(c) \u003d\u003d \\\n+\t\t\t\t\t  2) \u0026\u0026 \\\n+\t\t\t\t\t DIP_MCOLOR_IS_YUV(c))\n\nERROR:SPACING: space prohibited before that close parenthesis \u0027)\u0027\n#1811: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-sys.c:282:\n+\t    ipi_param-\u003eusage \u003d\u003d IMG_IPI_DEINIT )\n\nWARNING:SELF_ASSIGNMENT: Do not use self-assignments to avoid compiler warnings\n#2401: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c:341:\n+\tstruct mtk_dip_dev *dip_dev \u003d dip_dev;\n\ntotal: 1 errors, 2 warnings, 1 checks, 4225 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "76d4714d7e482fcf2ae4203b7a9798d9bc3a253a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a9aca2f2_69bc3335",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-hw.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:57:59Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?",
+      "revId": "76d4714d7e482fcf2ae4203b7a9798d9bc3a253a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a1b6db5_06a5eb80",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-sys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:57:59Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space prohibited before that close parenthesis \u0027)\u0027",
+      "revId": "76d4714d7e482fcf2ae4203b7a9798d9bc3a253a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "339fe48d_3e7ad03c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-06T18:57:59Z",
+      "side": 1,
+      "message": "WARNING:SELF_ASSIGNMENT: Do not use self-assignments to avoid compiler warnings",
+      "revId": "76d4714d7e482fcf2ae4203b7a9798d9bc3a253a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
