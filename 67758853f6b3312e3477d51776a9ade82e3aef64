@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc15537_ce510f95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-07T15:01:44Z",
+      "side": 1,
+      "message": "Wait, the commit message says there is a conflict but the conflict isn\u0027t listed in the auto merge. This is odd. Need to examine further.\n",
+      "revId": "67758853f6b3312e3477d51776a9ade82e3aef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
