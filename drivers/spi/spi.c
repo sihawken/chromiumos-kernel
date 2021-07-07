@@ -1121,6 +1121,13 @@ static int spi_transfer_wait(struct spi_controller *ctlr,
 	struct spi_statistics *stats = &msg->spi->statistics;
 	u32 speed_hz = xfer->speed_hz;
 	unsigned long long ms;
+	void __iomem* gpio_base1;
+	void __iomem* gpio_base2;
+	void __iomem* gpio_base3;
+
+	gpio_base1 = ioremap(0x10000068, 0x4);
+	gpio_base2 = ioremap(0x10001094, 0x4);
+	gpio_base3 = ioremap(0x1100a01c, 0x8);
 
 	if (spi_controller_is_slave(ctlr)) {
 		if (wait_for_completion_interruptible(&ctlr->xfer_completion)) {
@@ -1133,7 +1140,7 @@ static int spi_transfer_wait(struct spi_controller *ctlr,
 
 		ms = 8LL * 1000LL * xfer->len;
 		do_div(ms, speed_hz);
-		ms += ms + 200; /* some tolerance */
+		ms += ms + 5000; /* some tolerance */
 
 		if (ms > UINT_MAX)
 			ms = UINT_MAX;
@@ -1146,6 +1153,10 @@ static int spi_transfer_wait(struct spi_controller *ctlr,
 			SPI_STATISTICS_INCREMENT_FIELD(stats, timedout);
 			dev_err(&msg->spi->dev,
 				"SPI transfer timed out\n");
+			printk("read 0x10000068 spi_transfer_wait : 0x%x \n", readl(gpio_base1));
+			printk("read 0x10001094 spi_transfer_wait : 0x%x \n", readl(gpio_base2));
+			printk("read 0x1100a01c spi_transfer_wait : 0x%x \n", readl(gpio_base3));
+			printk("read 0x1100a020 spi_transfer_wait : 0x%x \n", readl(gpio_base3 + 4));
 			return -ETIMEDOUT;
 		}
 	}
