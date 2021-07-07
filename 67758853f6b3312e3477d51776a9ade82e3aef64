@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4c2d3b83_e2ce2955",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-07T15:15:33Z",
+      "side": 1,
+      "message": "Neither does git. It\u0027s not showing up in \u0027git show\u0027 as well. I think that\u0027s as intended. Maybe merge-kernel is remembering that but I think it\u0027s good to call out what transpired.\n\nWhat happened is someone pulled in an upstream patch, then that patch landed in the merge and happened to conflict with another patch that was pulled in that did not yet make it in from the merge. Little messy but was pretty simple at the same time.",
+      "parentUuid": "e4ba23e6_05d8664d",
+      "revId": "67758853f6b3312e3477d51776a9ade82e3aef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cc15537_ce510f95",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
