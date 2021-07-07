@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc08570_a2fcc77c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-07T21:50:35Z",
+      "side": 1,
+      "message": "This is the kind of patch that causes breakage for us given our defconfig strategy. Added a Cq-Depend on a patch to adapt.",
+      "revId": "cd7669601dd87e3fa7c53ce1b79f181399b2f315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
