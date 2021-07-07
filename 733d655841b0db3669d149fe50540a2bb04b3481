@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "358a1ed8_213addb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-07T20:25:08Z",
+      "side": 1,
+      "message": "change the label to \"BACKPORT: ASoC: cs42l42: Use bclk from hw_params if set_sysclk was not called\"",
+      "parentUuid": "3edd7451_28f7b92c",
+      "revId": "733d655841b0db3669d149fe50540a2bb04b3481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38c7f9bb_a8002a7e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
