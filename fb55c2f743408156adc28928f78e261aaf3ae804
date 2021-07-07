@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efdc73c_37bc6b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-07-07T22:49:11Z",
+      "side": 1,
+      "message": "It looks like this is included in crrev/c/3009850 and that this change likely wants to be abandoned.",
+      "revId": "fb55c2f743408156adc28928f78e261aaf3ae804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
