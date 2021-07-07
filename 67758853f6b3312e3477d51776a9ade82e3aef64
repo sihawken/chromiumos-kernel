@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e4ba23e6_05d8664d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-07T15:11:41Z",
+      "side": 1,
+      "message": "Answering my own question. This is an off Gerrit artifact: The conflict resolution keeps the current code in place, and Gerrit doesn\u0027t record that in its merge list.",
+      "parentUuid": "99367a35_9dca6ea6",
+      "revId": "67758853f6b3312e3477d51776a9ade82e3aef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cc15537_ce510f95",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
