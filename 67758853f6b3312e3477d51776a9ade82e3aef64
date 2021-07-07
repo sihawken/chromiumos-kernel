@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6d801b_4393b021",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-07T15:11:21Z",
+      "side": 1,
+      "message": "There were markers to be examined, but it turns out the conflict became a no-op, with no changes needed, so it was the same as what it was pre-merge.  It might be good if you want to run through this to double check me on that.",
+      "parentUuid": "99367a35_9dca6ea6",
+      "revId": "67758853f6b3312e3477d51776a9ade82e3aef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2cc15537_ce510f95",
