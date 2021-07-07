@@ -16,6 +16,23 @@
       "message": "Cherry pick to factory branch for Elan touchpad issue\n",
       "revId": "26a9328acd25120dcb0e339b26b8ccab13d7b28b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1688b90d_19af46e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270030
+      },
+      "writtenOn": "2021-07-07T08:12:53Z",
+      "side": 1,
+      "message": "Execute emerge-jacuzzi chromeos-kernel-4_19 ok without any error",
+      "revId": "26a9328acd25120dcb0e339b26b8ccab13d7b28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
