@@ -16,6 +16,23 @@
       "message": "+ Fritz for review from the video team.",
       "revId": "8d54e5fe0f34f15dd818f539dd054b1df70e13da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11c40db_09eaad94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-07-07T22:22:14Z",
+      "side": 1,
+      "message": "These should be posted to the mailing list first.  There should not be a need to CHROMIUM them.",
+      "revId": "8d54e5fe0f34f15dd818f539dd054b1df70e13da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
