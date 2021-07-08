@@ -18,6 +18,63 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 8 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
       "revId": "0e31741f94e533a3c71056b7c679974826f50211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "19c88ca8_af935915",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-08T10:41:18Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   drivers/media/usb/uvc/uvc_video.c\n  CC [M]  drivers/media/usb/uvc/uvc_video.o\n  LD [M]  drivers/media/usb/uvc/uvcvideo.o\n  Building modules, stage 2.\n  MODPOST 263 modules\n  CC [M]  drivers/media/usb/uvc/uvcvideo.mod.o\n  LD [M]  drivers/media/usb/uvc/uvcvideo.ko\n",
+      "revId": "0e31741f94e533a3c71056b7c679974826f50211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "839d46aa_08bf9d1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-08T10:41:18Z",
+      "side": 1,
+      "message": "drivers/media/usb/uvc/uvc_video.c:27:2: warning: tesing cop\ndrivers/media/usb/uvc/uvc_video.c:27:2: warning: #warning tesing cop [-Wcpp]\n   27 | #warning tesing cop\n      |  ^~~~~~~\n",
+      "revId": "0e31741f94e533a3c71056b7c679974826f50211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "245c652d_0987d1db",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-08T10:41:18Z",
+      "side": 1,
+      "message": "drivers/media/usb/uvc/uvc_video.c:27:2: warning: tesing cop\ndrivers/media/usb/uvc/uvc_video.c:27:2: warning: #warning tesing cop [-Wcpp]\n",
+      "revId": "0e31741f94e533a3c71056b7c679974826f50211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
