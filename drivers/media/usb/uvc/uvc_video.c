@@ -24,6 +24,8 @@
 
 #include "uvcvideo.h"
 
+#warning tesing cop
+
 /* ------------------------------------------------------------------------
  * UVC Controls
  */
