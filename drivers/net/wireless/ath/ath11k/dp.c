@@ -1151,3 +1151,18 @@ void ath11k_dp_shadow_init_timer(struct ath11k_base *ab,
 	timer_setup(&update_timer->timer,
 		    ath11k_dp_shadow_timer_handler, 0);
 }
+
+void ath11k_dp_update_wbm_idle_ring_hp(struct ath11k_base *ab)
+{
+	struct ath11k_dp *dp = &ab->dp;
+	struct hal_srng *srng;
+
+	if (!ab->hw_params.supports_shadow_regs)
+		return;
+
+	srng = &ab->hal.srng_list[dp->wbm_idle_ring.ring_id];
+
+	spin_lock_bh(&srng->lock);
+	ath11k_hal_srng_access_end(ab, srng);
+	spin_unlock_bh(&srng->lock);
+}
