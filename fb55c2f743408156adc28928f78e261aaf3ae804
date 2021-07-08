@@ -16,6 +16,24 @@
       "message": "It looks like this is included in crrev/c/3009850 and that this change likely wants to be abandoned.",
       "revId": "fb55c2f743408156adc28928f78e261aaf3ae804",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cbde63_3d766fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426690
+      },
+      "writtenOn": "2021-07-08T05:20:42Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the same patch. Abandon it.",
+      "parentUuid": "4efdc73c_37bc6b74",
+      "revId": "fb55c2f743408156adc28928f78e261aaf3ae804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
