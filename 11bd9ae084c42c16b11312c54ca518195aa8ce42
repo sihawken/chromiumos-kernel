@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fe63ea_cb97c5e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-08T04:29:38Z",
+      "side": 1,
+      "message": "Hi reviewers,\n\nThis series of CLs are for upstreaming local changes that we push into chromium tree, and also implement the runtime suspend on top of that.\n\nThe first few CLs of this series is for bringing our tree to upstream state, such that the last few patches can be cleanly applied on both our tree and upstream\u0027s tree.\n\nI tried to follow the pattern of btusb.c (e.g. quirk assignment there instead of in btrtl.c, use wakeup_disable instead of wakeup_enable).\n\nPlease review the whole series, thanks.",
+      "revId": "11bd9ae084c42c16b11312c54ca518195aa8ce42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
