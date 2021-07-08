@@ -246,6 +246,7 @@ struct mtk_i2c {
 	bool have_pmic;			/* can use i2c pins from PMIC */
 	bool use_push_pull;		/* IO config push-pull mode */
 	bool default_timing_adjust;	/* no timing adjust mode */
+	bool use_clock_div_constraint; /* need clock div constraint */
 
 	u16 irq_stat;			/* interrupt status */
 	unsigned int clk_src_div;
@@ -689,6 +690,15 @@ static int mtk_i2c_calculate_speed(struct mtk_i2c *i2c, unsigned int clk_src,
 	base_step_cnt = max_step_cnt;
 	/* Find the best combination */
 	opt_div = DIV_ROUND_UP(clk_src >> 1, target_speed);
+	if (!i2c->default_timing_adjust && i2c->use_clock_div_constraint) {
+		if (i2c->dev_comp->ltiming_adjust) {
+			if (i2c->ac_timing.inter_clk_div > 1)
+				opt_div++;
+			else if (i2c->ac_timing.inter_clk_div == 0)
+				opt_div--;
+		}
+	}
+
 	best_mul = MAX_SAMPLE_CNT_DIV * max_step_cnt;
 
 	/* Search for the best pair (sample_cnt, step_cnt) with
@@ -815,6 +825,7 @@ static int mtk_i2c_set_speed_adjust_timing(struct mtk_i2c *i2c,
 
 	for (clk_div = 1; clk_div <= max_clk_div; clk_div++) {
 		clk_src = parent_clk / clk_div;
+		i2c->ac_timing.inter_clk_div = clk_div - 1;
 
 		if (target_speed > I2C_MAX_FAST_MODE_PLUS_FREQ) {
 			/* Set master code speed register */
@@ -1216,6 +1227,8 @@ static int mtk_i2c_parse_dt(struct device_node *np, struct mtk_i2c *i2c)
 		of_property_read_bool(np, "mediatek,use-push-pull");
 	i2c->default_timing_adjust =
 		of_property_read_bool(np, "mediatek,default-timing-adjust");
+	i2c->use_clock_div_constraint =
+		of_property_read_bool(np, "mediatek,use-clock-div-constraint");
 
 	return 0;
 }
