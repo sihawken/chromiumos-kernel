@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14510d2_681c186f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2021-07-08T08:17:30Z",
+      "side": 1,
+      "message": "Merge-Request to M-92 had been approved.\n",
+      "revId": "db36ee61238ab808dfaa75db3b0132750a6e2c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
