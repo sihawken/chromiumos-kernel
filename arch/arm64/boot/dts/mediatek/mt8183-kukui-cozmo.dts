@@ -13,6 +13,7 @@
 };
 
 &i2c2 {
+	mediatek,use-clock-div-constraint;
 	clock-stretch-ns = <25000>;
 
 	trackpad@2c {
