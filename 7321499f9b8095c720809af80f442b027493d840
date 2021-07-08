@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255e14dc_e20f634a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T16:15:13Z",
+      "side": 1,
+      "message": "132db9357282. You\u0027re missing the \u00272\u0027 at the end.",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "7321499f9b8095c720809af80f442b027493d840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ac8727_e67d3dd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T16:15:13Z",
+      "side": 1,
+      "message": "Not a huge deal, but I think the official length is 1 less for things like \"fixes\", so just `132db9357282`",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "7321499f9b8095c720809af80f442b027493d840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d854e5c_f8a244b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T16:15:13Z",
+      "side": 1,
+      "message": "Aside from some issues in the commit message, I think this is not quite right. Specifically:\n* The patch you\u0027re partly picking doesn\u0027t _add_ this file, it renames it (AKA moves it to a different directory). So to make it a proper \"partial pick\" this should be a simple rename.\n* If you just turn this into a simple rename, you\u0027ll notice that it doesn\u0027t actually avoid conflicts on the future patch. You need to take commit acfcf23597d6 (\"docs: networking: device drivers: convert qualcomm/rmnet.txt to ReST\") first. ...but in order to take that you need a BACKPORT of commit 9c3194dd93b0 (\"MAINTAINERS: Add maintainers for rmnet\"). I\u0027d probably just that as a backport since it\u0027s simple context conflicts.\n* It turns out that picking the rename isn\u0027t actually needed to avoid conflicts at all. If you temporarily do `git config merge.renamelimit 12000`.\n\n\nSo in summary, I\u0027d expect these patches:\n\n```\nUPSTREAM: docs: networking: Add documentation for MAPv5\nUPSTREAM: docs: networking: device drivers: convert qualcomm/rmnet.txt to ReST\nBACKPORT: MAINTAINERS: Add maintainers for rmnet\n```\n\n...and (assuming you set your `merge.renamelimit`) you can skip the partial pick of commit 132db9357282 (\"docs: networking: reorganize driver documentation again\").\n\n",
+      "revId": "7321499f9b8095c720809af80f442b027493d840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
