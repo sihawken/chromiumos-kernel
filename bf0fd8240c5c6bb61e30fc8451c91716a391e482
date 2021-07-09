@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a972d1_e98fe73c",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-07-09T07:19:41Z",
+      "side": 1,
+      "message": "need modify this value to 32",
+      "revId": "bf0fd8240c5c6bb61e30fc8451c91716a391e482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
