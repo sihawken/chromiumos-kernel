@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c9bb4e8b_51de120c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:07:58Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#96: \nnew file mode 100644\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?\n#1412: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-hw.h:51:\n+#define DIP_MCOLOR_IS_UV_COPLANE(c)\t((DIP_MCOLOR_GET_PLANE_COUNT(c) \u003d\u003d \\\n+\t\t\t\t\t  2) \u0026\u0026 \\\n+\t\t\t\t\t DIP_MCOLOR_IS_YUV(c))\n\nWARNING:SELF_ASSIGNMENT: Do not use self-assignments to avoid compiler warnings\n#2395: FILE: drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c:341:\n+\tstruct mtk_dip_dev *dip_dev \u003d dip_dev;\n\ntotal: 0 errors, 2 warnings, 1 checks, 4225 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "e8a13d2fc500b5fe83517edc38c1026d639c71ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d8063740_4006df55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:07:58Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "e8a13d2fc500b5fe83517edc38c1026d639c71ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d837b5da_ad360250",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-hw.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:07:58Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027c\u0027 - possible side-effects?",
+      "revId": "e8a13d2fc500b5fe83517edc38c1026d639c71ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a6919d9_43fe1756",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/dip/mtk_dip-v4l2.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:07:58Z",
+      "side": 1,
+      "message": "WARNING:SELF_ASSIGNMENT: Do not use self-assignments to avoid compiler warnings",
+      "revId": "e8a13d2fc500b5fe83517edc38c1026d639c71ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
