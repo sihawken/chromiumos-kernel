@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "789f03df_caed8ee8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:30:16Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: spinlock_t definition without comment\n#72: FILE: drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_workq.h:92:\n+\tspinlock_t\t\t   lock_irq;\n\ntotal: 0 errors, 0 warnings, 1 checks, 38 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "3b98d6ab4870deee951bcb677c60c631898542aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fe9aabce_aed4de9f",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_workq.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T11:30:16Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: spinlock_t definition without comment",
+      "revId": "3b98d6ab4870deee951bcb677c60c631898542aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
