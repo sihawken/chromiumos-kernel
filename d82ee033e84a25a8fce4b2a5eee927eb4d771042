@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4785c53d_190faf15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2021-07-09T02:01:58Z",
+      "side": 1,
+      "message": "in the first version dither patch\nhttps://patchwork.kernel.org/project/linux-mediatek/patch/1553667561-25447-13-git-send-email-yongqiang.niu@mediatek.com/\ndither 6 setting is included in that patch\nbit 1 is lfsr_en( \"Enables LFSR-type dithering\"), need enable\nbit 2 is rdither_en(Enables running order dithering), need disable \nin this issue \nhttps://partnerissuetracker.corp.google.com/issues/190643544",
+      "revId": "d82ee033e84a25a8fce4b2a5eee927eb4d771042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
