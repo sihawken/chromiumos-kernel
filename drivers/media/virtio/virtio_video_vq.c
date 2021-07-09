@@ -549,8 +549,15 @@ int virtio_video_cmd_resource_create_object(
 
 	req_p->planes_layout =
 		cpu_to_le32(VIRTIO_VIDEO_PLANES_LAYOUT_SINGLE_BUFFER);
+<<<<<<< HEAD   (75cee7 CHROMIUM: mm: multigenerational lru: enable by default)
 	for (i = 0; i < num_planes; i++)
 		req_p->plane_offsets[i] = plane_offsets[i];
+=======
+	for (i = 0; i < num_planes; i++) {
+		req_p->num_entries[i] = cpu_to_le32(1);
+		req_p->plane_offsets[i] = cpu_to_le32(plane_offsets[i]);
+	}
+>>>>>>> CHANGE (97ba7a CHROMIUM: drivers: media: virtio: add missing num_entries)
 
 	vbuf->data_buf = ents;
 	vbuf->data_size = sizeof(*ents);
