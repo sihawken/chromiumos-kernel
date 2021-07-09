@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03c8fb3_d0341e2b",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-07-09T02:34:27Z",
+      "side": 0,
+      "message": "Preferred keep these quirks were in btrtl.c\nIf set quirk in btusb.c, it would be maintain by pid.\nThe previous consensus was prevent all the VID:PID whack a mole we\u0027ve been playing.(About the VID:PID adding could refer to here: https://partnerissuetracker.corp.google.com/issues/177182285)",
+      "range": {
+        "startLine": 676,
+        "startChar": 5,
+        "endLine": 676,
+        "endChar": 21
+      },
+      "revId": "6aaa1f9bba650cdbbe137d235b49a47e95461201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
