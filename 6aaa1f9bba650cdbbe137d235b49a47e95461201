@@ -22,6 +22,30 @@
       },
       "revId": "6aaa1f9bba650cdbbe137d235b49a47e95461201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad2e057_5271a320",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-09T04:33:39Z",
+      "side": 0,
+      "message": "I see, it looks like we want these quirks stay here.\nHowever the last time I did this, the maintainers attitude is not the most welcoming.\n\nThen I shall first try without this patch... Let\u0027s see if upstream can accept the rest of the patches.",
+      "parentUuid": "d03c8fb3_d0341e2b",
+      "range": {
+        "startLine": 676,
+        "startChar": 5,
+        "endLine": 676,
+        "endChar": 21
+      },
+      "revId": "6aaa1f9bba650cdbbe137d235b49a47e95461201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

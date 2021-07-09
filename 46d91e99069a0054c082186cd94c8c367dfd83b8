@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53d866e_dc7030b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-09T04:33:39Z",
+      "side": 1,
+      "message": "😞",
+      "parentUuid": "eda89b08_d9ac9697",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39730d06_5d971525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-09T04:33:39Z",
+      "side": 1,
+      "message": "Thanks for the review.\n\nHi Hilda, could you also review the rest of the CLs?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3012466\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3012467\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2952920\n\nthanks!",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc75b1e6_e2a9483b",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-07-09T01:08:30Z",
       "side": 1,
       "message": "Would change this to H5_SIMULTANEOUS_DISCOVERY. Yes it\u0027s applicable to all of Realtek but I don\u0027t think that\u0027s what we should be storing in device info.",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5c2723_743ec535",
+        "filename": "drivers/bluetooth/hci_h5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-09T04:33:39Z",
+      "side": 1,
+      "message": "Yeah, agreed.\nThis is just how they are doing it in btusb.c.",
+      "parentUuid": "bcd7fe54_487461ba",
       "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
