@@ -46,6 +46,30 @@
       },
       "revId": "6aaa1f9bba650cdbbe137d235b49a47e95461201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a727caa_922797fe",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-07-09T05:13:44Z",
+      "side": 0,
+      "message": "I see the upstream already approve this patch (https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/drivers/bluetooth/btrtl.c?id\u003d3011faa29bc6f45d1388b8588cb9c5a5154927e7).\nMaybe we can feel reassured now. 😊",
+      "parentUuid": "6ad2e057_5271a320",
+      "range": {
+        "startLine": 676,
+        "startChar": 5,
+        "endLine": 676,
+        "endChar": 21
+      },
+      "revId": "6aaa1f9bba650cdbbe137d235b49a47e95461201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

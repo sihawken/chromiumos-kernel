@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce79b71a_9abe9fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2021-07-09T05:13:44Z",
+      "side": 1,
+      "message": "Ok, we will review the rest of the CLs.",
+      "parentUuid": "fac20e1a_4fb11d78",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc75b1e6_e2a9483b",
