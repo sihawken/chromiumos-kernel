@@ -71,6 +71,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac20e1a_4fb11d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-09T05:08:56Z",
+      "side": 1,
+      "message": "Marking as resolved since I put a more general comment.",
+      "parentUuid": "b2d9b521_34ef4253",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ac872d_8a58583f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-09T05:08:56Z",
+      "side": 1,
+      "message": "Hi reviewers,\n\nSince we prefer not to move quirks setting to hci_h5 and btusb, let\u0027s drop this patch.\n\nOther changes which is done in this CL (e.g. introducing device_info struct) has been moved to the next CL (i.e. 3012466) in the CL series.\n\nPlease review the rest of the CL series:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3012466\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3012467\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2952920\n\nThanks! ",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc75b1e6_e2a9483b",
