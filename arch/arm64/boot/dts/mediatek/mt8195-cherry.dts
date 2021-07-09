@@ -765,6 +765,13 @@
 	};
 };
 
+&ddr_emi {
+	dvfsrc_test-perf {
+		vcore-supply = <&mt6359_vcore_buck_reg>;
+		status = "okay";
+	};
+};
+
 &disp_dpi1 {
 	status = "okay";
 	port {

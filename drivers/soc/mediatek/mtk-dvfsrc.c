@@ -137,6 +137,10 @@ static int dvfsrc_wait_for_vcore_level(struct mtk_dvfsrc *dvfsrc, u32 level)
 					 POLL_TIMEOUT);
 }
 
+u32 dvfsrc_sw_bw = 0;
+u32 dvfsrc_peak_bw = 0;
+u32 dvfsrc_hrt_bw = 0;
+
 static int mt6873_get_target_level(struct mtk_dvfsrc *dvfsrc)
 {
 	return dvfsrc_read(dvfsrc, DVFSRC_TARGET_LEVEL);
@@ -181,6 +185,7 @@ static void mt6873_set_dram_bw(struct mtk_dvfsrc *dvfsrc, u64 bw)
 	bw = div_u64(kbps_to_mbps(bw), 100);
 	bw = min_t(u64, bw, 0xFF);
 	dvfsrc_write(dvfsrc, DVFSRC_SW_BW, bw);
+	dvfsrc_sw_bw = bw;
 }
 
 static void mt6873_set_dram_peak_bw(struct mtk_dvfsrc *dvfsrc, u64 bw)
@@ -188,6 +193,7 @@ static void mt6873_set_dram_peak_bw(struct mtk_dvfsrc *dvfsrc, u64 bw)
 	bw = div_u64(kbps_to_mbps(bw), 100);
 	bw = min_t(u64, bw, 0xFF);
 	dvfsrc_write(dvfsrc, DVFSRC_SW_PEAK_BW, bw);
+	dvfsrc_peak_bw = bw;
 }
 
 static void mt6873_set_dram_hrtbw(struct mtk_dvfsrc *dvfsrc, u64 bw)
@@ -195,6 +201,7 @@ static void mt6873_set_dram_hrtbw(struct mtk_dvfsrc *dvfsrc, u64 bw)
 	bw = div_u64((kbps_to_mbps(bw) + 29), 30);
 	bw = min_t(u64, bw, 0x3FF);
 	dvfsrc_write(dvfsrc, DVFSRC_SW_HRT_BW, bw);
+	dvfsrc_hrt_bw = bw;
 }
 
 static void mt6873_set_vcore_level(struct mtk_dvfsrc *dvfsrc, u32 level)
@@ -208,6 +215,32 @@ static void mt6873_set_vscp_level(struct mtk_dvfsrc *dvfsrc, u32 level)
 {
 	dvfsrc_rmw(dvfsrc, DVFSRC_VCORE_REQUEST, level, 0x7, 12);
 }
+
+static void print_all_vcore_dvfs_info(struct mtk_dvfsrc *dvfsrc)
+{
+	u32 curr_level;
+	u32 vore_level;
+	u32 target_level;
+
+	/* HW level 0 is begin from 0x1, and max opp is 0x1*/
+	curr_level = ffs(dvfsrc_read(dvfsrc, DVFSRC_LEVEL));
+	if (curr_level > dvfsrc->curr_opps->num_opp)
+		curr_level = 0;
+	else
+		curr_level = dvfsrc->curr_opps->num_opp - curr_level;
+
+    vore_level = (dvfsrc_read(dvfsrc, DVFSRC_SW_REQ) >> 4) & 0x7;
+    target_level = dvfsrc_read(dvfsrc, DVFSRC_TARGET_LEVEL);
+
+	dev_warn(dvfsrc->dev,
+		 "curr_level: %d, vore_level: 0x%x, target_level: 0x%x\n",
+		 curr_level, vore_level, target_level);
+
+	dev_warn(dvfsrc->dev,
+		 "dvfsrc_sw_bw: %d, dvfsrc_peak_bw: 0x%x, dvfsrc_hrt_bw: 0x%x\n",
+		 dvfsrc_sw_bw, dvfsrc_peak_bw, dvfsrc_hrt_bw);
+}
+
 
 static int mt8183_wait_for_opp_level(struct mtk_dvfsrc *dvfsrc, u32 level)
 {
@@ -279,15 +312,17 @@ void mtk_dvfsrc_send_request(const struct device *dev, u32 cmd, u64 data)
 	int ret, state;
 	struct mtk_dvfsrc *dvfsrc = dev_get_drvdata(dev);
 
-	dev_dbg(dvfsrc->dev, "cmd: %d, data: %llu\n", cmd, data);
+	dev_err(dvfsrc->dev, "cmd: %d, data: %llu\n", cmd, data);
 
 	switch (cmd) {
 	case MTK_DVFSRC_CMD_BW_REQUEST:
 		dvfsrc->dvd->set_dram_bw(dvfsrc, data);
+		print_all_vcore_dvfs_info(dvfsrc);
 		return;
 	case MTK_DVFSRC_CMD_PEAK_BW_REQUEST:
 		if (dvfsrc->dvd->set_dram_peak_bw)
 			dvfsrc->dvd->set_dram_peak_bw(dvfsrc, data);
+		print_all_vcore_dvfs_info(dvfsrc);
 		return;
 	case MTK_DVFSRC_CMD_OPP_REQUEST:
 		if (dvfsrc->dvd->set_opp_level)
@@ -299,8 +334,10 @@ void mtk_dvfsrc_send_request(const struct device *dev, u32 cmd, u64 data)
 	case MTK_DVFSRC_CMD_HRTBW_REQUEST:
 		if (dvfsrc->dvd->set_dram_hrtbw)
 			dvfsrc->dvd->set_dram_hrtbw(dvfsrc, data);
-		else
+		else {
+			print_all_vcore_dvfs_info(dvfsrc);
 			return;
+		}
 		break;
 	case MTK_DVFSRC_CMD_VSCP_REQUEST:
 		dvfsrc->dvd->set_vscp_level(dvfsrc, data);
@@ -325,6 +362,7 @@ void mtk_dvfsrc_send_request(const struct device *dev, u32 cmd, u64 data)
 			 cmd, data,
 			 dvfsrc->dvd->get_current_level(dvfsrc),
 			 dvfsrc->dvd->get_target_level(dvfsrc));
+		print_all_vcore_dvfs_info(dvfsrc);
 		return;
 	}
 
@@ -345,7 +383,7 @@ void mtk_dvfsrc_send_request(const struct device *dev, u32 cmd, u64 data)
 			 dvfsrc->dvd->get_current_level(dvfsrc),
 			 dvfsrc->dvd->get_target_level(dvfsrc));
 	}
-
+    print_all_vcore_dvfs_info(dvfsrc);
 }
 EXPORT_SYMBOL(mtk_dvfsrc_send_request);
 
