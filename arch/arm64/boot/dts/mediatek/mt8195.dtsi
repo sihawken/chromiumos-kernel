@@ -755,6 +755,9 @@
 				regulator-max-microvolt = <750000>;
 				regulator-always-on;
 			};
+			dvfsrc_test-perf {
+				compatible = "mediatek,dvfsrc_test-perf";
+			};
 		};
 
 		cec: cec@10014000 {
