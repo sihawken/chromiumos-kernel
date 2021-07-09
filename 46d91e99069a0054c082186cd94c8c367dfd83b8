@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda89b08_d9ac9697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-07-09T01:08:30Z",
+      "side": 1,
+      "message": "I think upstream prefers quirks to be handled by the transport driver but I feel like that results in more work for controllers that are on multiple transports 😞\n\nI\u0027ll yield to upstream\u0027s opinion on this though.",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc75b1e6_e2a9483b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-07-09T01:08:30Z",
+      "side": 1,
+      "message": "Missed a bunch.... this is partly why I preferred these quirks were in btrtl.c",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd7fe54_487461ba",
+        "filename": "drivers/bluetooth/hci_h5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-07-09T01:08:30Z",
+      "side": 1,
+      "message": "Would change this to H5_SIMULTANEOUS_DISCOVERY. Yes it\u0027s applicable to all of Realtek but I don\u0027t think that\u0027s what we should be storing in device info.",
+      "revId": "46d91e99069a0054c082186cd94c8c367dfd83b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
