@@ -16,6 +16,24 @@
       "message": "please add reason for revert",
       "revId": "dfa2172a05b376ff2c2dfbe4d797530e1c4acab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5499b829_d2f49048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-07-11T01:45:37Z",
+      "side": 1,
+      "message": "I am so sorry that late to reply you. I added reason on the commit message. \"Reason for revert: This patch is on Broonie git now so using FORMGIT tag instead of FROMLIST.\"",
+      "parentUuid": "1c33abad_eccda24a",
+      "revId": "dfa2172a05b376ff2c2dfbe4d797530e1c4acab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
