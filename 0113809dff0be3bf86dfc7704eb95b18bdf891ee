@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f82b1f_82afc5d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-07-12T10:05:43Z",
+      "side": 1,
+      "message": "Hi Hilda, I just want to confirm that currently RTL8822 is treated as wakeup disabled on upstream. If this patch is accepted upstream, it will cause the state to be wakeup enabled.\n\nPlease make sure this won\u0027t break any expectation for the non-Google machines that runs RTL8822.",
+      "revId": "0113809dff0be3bf86dfc7704eb95b18bdf891ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
