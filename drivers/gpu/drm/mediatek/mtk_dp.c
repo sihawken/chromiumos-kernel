@@ -192,7 +192,7 @@ static bool mdrv_DPTx_AuxRead_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 static void mdrv_DPTx_InitVariable(struct mtk_dp *mtk_dp)
 {
 	mtk_dp->training_info.ubDPSysVersion = DP_VERSION_14;
-	mtk_dp->training_info.ubLinkRate = DP_LINKRATE_HBR2;
+	mtk_dp->training_info.ubLinkRate = DP_LINKRATE_HBR3;
 	mtk_dp->training_info.ubLinkLaneCount = DP_LANECOUNT_4;
 	mtk_dp->training_info.bSinkEXTCAP_En = false;
 	mtk_dp->training_info.bSinkSSC_En = false;
