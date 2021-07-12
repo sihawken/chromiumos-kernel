@@ -2365,11 +2365,9 @@ static int __maybe_unused anx7625_resume(struct device *dev)
 {
 	struct anx7625_data *ctx = dev_get_drvdata(dev);
 
-	if (!ctx->pdata.intp_irq)
-		return 0;
-
 	if (!pm_runtime_enabled(dev) || !pm_runtime_suspended(dev)) {
-		enable_irq(ctx->pdata.intp_irq);
+		if (ctx->pdata.intp_irq)
+			enable_irq(ctx->pdata.intp_irq);
 		anx7625_runtime_pm_resume(dev);
 	}
 
@@ -2380,12 +2378,11 @@ static int __maybe_unused anx7625_suspend(struct device *dev)
 {
 	struct anx7625_data *ctx = dev_get_drvdata(dev);
 
-	if (!ctx->pdata.intp_irq)
-		return 0;
-
+	printk(KERN_ERR "%d %d\n", pm_runtime_enabled(dev), pm_runtime_suspended(dev));
 	if (!pm_runtime_enabled(dev) || !pm_runtime_suspended(dev)) {
 		anx7625_runtime_pm_suspend(dev);
-		disable_irq(ctx->pdata.intp_irq);
+		if (ctx->pdata.intp_irq)
+			disable_irq(ctx->pdata.intp_irq);
 	}
 
 	return 0;
