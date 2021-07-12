@@ -16,6 +16,24 @@
       "message": "Probably should have had:\n\n```\nFixes: a51627c5df58 (\"iommu/arm-smmu-qcom: hook up qcom_smmu_impl for ACPI boot\")\n```",
       "revId": "b1220215f1db54a7d1a9a3fd1f02ffbc43998138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c062e1_5c94db81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-12T15:30:05Z",
+      "side": 1,
+      "message": "NOTE: I\u0027m not suggesting you add it here. I\u0027m simply noting that when this was landed upstream it should have had it.",
+      "parentUuid": "7c7b6526_331ab425",
+      "revId": "b1220215f1db54a7d1a9a3fd1f02ffbc43998138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
