@@ -223,6 +223,11 @@
 			no-map;
 		};
 	};
+
+	scp_demo {
+		compatible = "mtk_scp_demo";
+		mediatek,scp = <&scp>;
+	};
 };
 
 &afe {
