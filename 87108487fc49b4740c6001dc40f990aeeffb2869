@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407b6d2a_cee83479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-07-12T15:35:05Z",
+      "side": 1,
+      "message": "Hi Sumeet,\nDoes this fix an issue you were seeing on some devices? Or you just suspect this issue to be out there? Does it need to be applied to 5.4 as well?",
+      "revId": "87108487fc49b4740c6001dc40f990aeeffb2869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
