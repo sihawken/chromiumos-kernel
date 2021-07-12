@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9592376b_49e12b03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-12T15:15:20Z",
+      "side": 1,
+      "message": "Singleton patch upstream. We don\u0027t need this, but fine to take to make future picks easier. LGTM.",
+      "revId": "12b7265cd57f0fb140f16add34e11ea0b18705d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
