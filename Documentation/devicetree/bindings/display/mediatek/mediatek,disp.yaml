@@ -230,6 +230,19 @@ properties:
       - items:
           - const: mediatek,mt8173-disp-od
 
+      # RDMA: read DMA
+      - items:
+          - const: mediatek,mt8195-vdo1-rdma
+
+      # MERGE: merge streams from two RDMA sources
+      - items:
+          - const: mediatek,mt8195-vdo1-merge
+
+      # ETHDR: see Documentation/devicetree/bindings/display/mediatek/mediatek,ethdr.yaml
+      # for details.
+      - items:
+          - const: mediatek,mt8195-disp-ethdr
+
   reg:
     description: Physical base address and length of the function block register space.
 

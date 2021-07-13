@@ -38,6 +38,7 @@ enum mtk_ddp_comp_type {
 	MTK_DISP_MERGE,
 	MTK_DP_INTF,
 	MTK_DISP_DPTX,
+	MTK_DISP_PSEUDO_OVL,
 	MTK_DDP_COMP_TYPE_MAX,
 };
 
@@ -192,6 +193,8 @@ int mtk_ddp_comp_get_id(struct device_node *node,
 			enum mtk_ddp_comp_type comp_type);
 unsigned int mtk_drm_find_possible_crtc_by_comp(struct drm_device *drm,
 						struct device *dev);
+struct device *mtk_drm_find_next_comp(struct drm_device *drm,
+				      struct device *dev);
 int mtk_ddp_comp_init(struct device_node *comp_node, struct mtk_ddp_comp *comp,
 		      enum mtk_ddp_comp_id comp_id);
 enum mtk_ddp_comp_type mtk_ddp_comp_get_type(enum mtk_ddp_comp_id comp_id);
