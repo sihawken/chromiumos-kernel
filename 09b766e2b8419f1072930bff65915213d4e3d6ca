@@ -85,6 +85,24 @@
       "message": "I had to do a similar change for my upstream port:\n\nhttps://github.com/Gnurou/linux/commit/ebd03490798e15d6b70ddd309e02ccbead852c4f\n\nBut yours is better, TIL about dma_coerce_mask_and_coherent()!",
       "revId": "09b766e2b8419f1072930bff65915213d4e3d6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba2aebb_58ae1930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-07-13T06:36:01Z",
+      "side": 1,
+      "message": "Kernel would crash without this (as it does with upstream), so yes this is needed. 5.4 is ok though.",
+      "parentUuid": "0c398e96_acc16167",
+      "revId": "09b766e2b8419f1072930bff65915213d4e3d6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
