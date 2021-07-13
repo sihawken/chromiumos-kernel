@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "058d6471_0f41b530",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-13T06:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6de7617_e18753cb",
+      "revId": "09b766e2b8419f1072930bff65915213d4e3d6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d333f8b9_8dc37625",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Kernel would crash without this (as it does with upstream), so yes this is needed. 5.4 is ok though.",
       "parentUuid": "0c398e96_acc16167",
+      "revId": "09b766e2b8419f1072930bff65915213d4e3d6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663762af_aeafbe94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-13T06:55:30Z",
+      "side": 1,
+      "message": "With the later 3 patches, I was seeing byte buffer video playback in ARCVM hang because this was causing a failure when trying to map the dma buffer during __prepare_dmabuf.\n\nThe last patch in this change does fix a crash in virtio-gpu, though.",
+      "parentUuid": "cba2aebb_58ae1930",
       "revId": "09b766e2b8419f1072930bff65915213d4e3d6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
