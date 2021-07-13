@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855767c1_90a4c50d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2021-07-13T04:11:51Z",
+      "side": 1,
+      "message": "Access to vblank_cb and vblank_cb_data should be atomic. That means read this variable should be in spin_lock.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "a00ac79e2bdc022fd6421a99d023999113924e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
