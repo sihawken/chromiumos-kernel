@@ -64,6 +64,29 @@ static int virtio_gpu_vram_mmap(struct drm_gem_object *obj,
 	return ret;
 }
 
+struct sg_table *virtio_gpu_vram_map_dma_buf(struct virtio_gpu_object *bo,
+					     struct device *dev)
+{
+	struct virtio_gpu_device *vgdev = bo->base.base.dev->dev_private;
+	struct sg_table *sgt;
+
+	// Virtio devices can access the dma-buf via its UUID. Return a stub
+	// sg_table so the dma-buf API (dma_buf_map_attachment) works.
+	if (!is_virtio_device(dev) || !vgdev->has_resource_assign_uuid)
+		return ERR_PTR(-EIO);
+
+	sgt = kzalloc(sizeof(*sgt), GFP_KERNEL);
+	if (!sgt)
+		return ERR_PTR(-ENOMEM);
+
+	return sgt;
+}
+
+void virtio_gpu_vram_unmap_dma_buf(struct sg_table *sgt)
+{
+	kfree(sgt);
+}
+
 static const struct drm_gem_object_funcs virtio_gpu_vram_funcs = {
 	.open = virtio_gpu_gem_object_open,
 	.close = virtio_gpu_gem_object_close,
