@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d333f8b9_8dc37625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-07-13T06:29:12Z",
+      "side": 1,
+      "message": "A check was added to the dma helpers [1] in 5.9 that requires that dma_mask be initialized.\n\n\n[1] https://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10-arcvm/kernel/dma/mapping.c;rcl\u003d7cfc6861b888d5e449b4c93905a24d64aadb9837;l\u003d149",
+      "revId": "09b766e2b8419f1072930bff65915213d4e3d6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
