@@ -22,6 +22,29 @@
       },
       "revId": "773a13792f97fa1826e4e7b3ad9adef5c83cd381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbfd1a4_30c14481",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2021-07-13T07:28:22Z",
+      "side": 1,
+      "message": "I think you don\u0027t need this modification because vblank_cb and vblank_cb_data would be valid together.",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 31
+      },
+      "revId": "773a13792f97fa1826e4e7b3ad9adef5c83cd381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
