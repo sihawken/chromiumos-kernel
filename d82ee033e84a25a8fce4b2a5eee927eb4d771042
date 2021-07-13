@@ -34,6 +34,23 @@
       "parentUuid": "4785c53d_190faf15",
       "revId": "d82ee033e84a25a8fce4b2a5eee927eb4d771042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df460d4_b23da9d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-13T05:59:39Z",
+      "side": 1,
+      "message": "Hi, will you use the commit message to send to upstream mailing list?",
+      "revId": "d82ee033e84a25a8fce4b2a5eee927eb4d771042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
