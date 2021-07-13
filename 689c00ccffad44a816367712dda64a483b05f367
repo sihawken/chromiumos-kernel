@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f261427e_6c449d2c",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-13T10:50:01Z",
+      "side": 1,
+      "message": "oneOf means only one. But controller and rmda uses two. And per offline discussion, controller and rdma are always bind in same node (for all SoC), so \n\n- items:\n  # controller node and read RDMA\n    - enum:\n      - mediatek,mt8183-mdp3-rdma\n    - const: mediatek,mt8183-mdp3",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "689c00ccffad44a816367712dda64a483b05f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c35429b_636695c3",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-13T10:50:01Z",
+      "side": 1,
+      "message": "similar to the question in driver CL, these nodes are not in dts and are created from other mdp3 sibling nodes.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "689c00ccffad44a816367712dda64a483b05f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f361864_cf2fa7c6",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-13T10:50:01Z",
+      "side": 1,
+      "message": "why 4?",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "689c00ccffad44a816367712dda64a483b05f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f7736d_c2f3722d",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-13T10:50:01Z",
+      "side": 1,
+      "message": "why 3?",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "689c00ccffad44a816367712dda64a483b05f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a5474b_61accf30",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-13T10:50:01Z",
+      "side": 1,
+      "message": "why 6?",
+      "range": {
+        "startLine": 85,
+        "startChar": 14,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "689c00ccffad44a816367712dda64a483b05f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc89513_2ccba556",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-13T10:50:01Z",
+      "side": 1,
+      "message": "nit: dont\u0027 use _, use - instead.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 11
+      },
+      "revId": "689c00ccffad44a816367712dda64a483b05f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c583103_e34d33b7",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-mdp3.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-13T10:50:01Z",
+      "side": 1,
+      "message": "briefly describe what these are.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "689c00ccffad44a816367712dda64a483b05f367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
