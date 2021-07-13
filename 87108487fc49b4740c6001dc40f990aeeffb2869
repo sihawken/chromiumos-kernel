@@ -16,6 +16,24 @@
       "message": "Hi Sumeet,\nDoes this fix an issue you were seeing on some devices? Or you just suspect this issue to be out there? Does it need to be applied to 5.4 as well?",
       "revId": "87108487fc49b4740c6001dc40f990aeeffb2869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf53c80_6ae01f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384633
+      },
+      "writtenOn": "2021-07-13T05:56:36Z",
+      "side": 1,
+      "message": "Hi Evan,\nYes, this is the fix for an issue observed on some devices. This is applicable for 5.4 as well.",
+      "parentUuid": "407b6d2a_cee83479",
+      "revId": "87108487fc49b4740c6001dc40f990aeeffb2869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
