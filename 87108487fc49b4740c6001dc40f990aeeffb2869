@@ -34,6 +34,24 @@
       "parentUuid": "407b6d2a_cee83479",
       "revId": "87108487fc49b4740c6001dc40f990aeeffb2869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b93b8888_f6998b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-07-13T15:17:42Z",
+      "side": 1,
+      "message": "Ah ok. Is there a Buganizer number for the BUG\u003d line, or was the issue only observed within Intel? If you cherry-pick it over to 5.4, I can approve it there as well.",
+      "parentUuid": "2bf53c80_6ae01f3d",
+      "revId": "87108487fc49b4740c6001dc40f990aeeffb2869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
