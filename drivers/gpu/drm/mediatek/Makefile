@@ -5,7 +5,9 @@ obj-$(CONFIG_DRM_MEDIATEK) += mediatek_v2/
 else
 mediatek-drm-y := mtk_disp_ccorr.o \
 		  mtk_disp_color.o \
+		  mtk_disp_dsc.o \
 		  mtk_disp_gamma.o \
+		  mtk_disp_merge.o \
 		  mtk_disp_ovl.o \
 		  mtk_disp_rdma.o \
 		  mtk_drm_crtc.o \
