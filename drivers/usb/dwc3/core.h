@@ -1107,8 +1107,6 @@ struct dwc3 {
 	struct phy		*usb3_generic_phy;
 
 	bool			phys_ready;
-	bool                    need_phy_for_wakeup;
-	unsigned int            hs_phy_flags;
 
 	unsigned int            hs_phy_mode;
 	bool			phy_power_off;
