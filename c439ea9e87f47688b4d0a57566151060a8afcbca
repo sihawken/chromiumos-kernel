@@ -16,6 +16,24 @@
       "message": "FWIW, patchwork says Accepted already. If Felix doesn\u0027t tend to rebase his tree, then we might call this FROMGIT?\n\nhttps://github.com/nbd168/wireless/commits/mt76",
       "revId": "c439ea9e87f47688b4d0a57566151060a8afcbca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51af907c_e6befe0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-07-14T23:01:05Z",
+      "side": 1,
+      "message": "I am not aware Felix just merged those patches early today.\n\nHe shouldn\u0027t tend to rebase his tree as all mt76 developers all fork from his tree.\nI also like to use FROMGIT instead of FROMLIST as much as possible. I will do it. Thanks for let me know your opinion.",
+      "parentUuid": "5c5469f5_7f04cc9b",
+      "revId": "c439ea9e87f47688b4d0a57566151060a8afcbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
