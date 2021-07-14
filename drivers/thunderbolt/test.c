@@ -303,8 +303,8 @@ static struct tb_switch *alloc_dev_default(struct kunit *test,
 	if (port->dual_link_port && upstream_port->dual_link_port) {
 		port->dual_link_port->remote = upstream_port->dual_link_port;
 		upstream_port->dual_link_port->remote = port->dual_link_port;
-	}
 
+<<<<<<< HEAD   (c42b84 UPSTREAM: drm/amd/display: Revert "Guard ASSR with internal )
 	if (bonded) {
 		/* Bonding is used */
 		port->bonded = true;
@@ -315,6 +315,15 @@ static struct tb_switch *alloc_dev_default(struct kunit *test,
 		upstream_port->total_credits *= 2;
 		upstream_port->dual_link_port->bonded = true;
 		upstream_port->dual_link_port->total_credits = 0;
+=======
+		if (bonded) {
+			/* Bonding is used */
+			port->bonded = true;
+			port->dual_link_port->bonded = true;
+			upstream_port->bonded = true;
+			upstream_port->dual_link_port->bonded = true;
+		}
+>>>>>>> BRANCH (43b074 Linux 5.10.50)
 	}
 
 	return sw;

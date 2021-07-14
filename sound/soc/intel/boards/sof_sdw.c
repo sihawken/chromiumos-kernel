@@ -210,6 +210,7 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 		.driver_data = (void *)(SOF_RT711_JD_SRC_JD1 |
 					SOF_SDW_TGL_HDMI |
 					SOF_RT715_DAI_ID_FIX |
+<<<<<<< HEAD   (c42b84 UPSTREAM: drm/amd/display: Revert "Guard ASSR with internal )
 					SOF_SDW_PCH_DMIC |
 					SOF_BT_OFFLOAD_SSP(2) |
 					SOF_SSP_BT_OFFLOAD_PRESENT),
@@ -225,6 +226,9 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 					SOF_SDW_FOUR_SPK |
 					SOF_BT_OFFLOAD_SSP(2) |
 					SOF_SSP_BT_OFFLOAD_PRESENT),
+=======
+					SOF_SDW_PCH_DMIC),
+>>>>>>> BRANCH (43b074 Linux 5.10.50)
 	},
 	{}
 };

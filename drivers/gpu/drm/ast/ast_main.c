@@ -413,7 +413,11 @@ struct ast_private *ast_device_create(const struct drm_driver *drv,
 
 	pci_set_drvdata(pdev, dev);
 
+<<<<<<< HEAD   (c42b84 UPSTREAM: drm/amd/display: Revert "Guard ASSR with internal )
 	ast->regs = pci_iomap(pdev, 1, 0);
+=======
+	ast->regs = pcim_iomap(pdev, 1, 0);
+>>>>>>> BRANCH (43b074 Linux 5.10.50)
 	if (!ast->regs)
 		return ERR_PTR(-EIO);
 
@@ -429,7 +433,11 @@ struct ast_private *ast_device_create(const struct drm_driver *drv,
 
 	/* "map" IO regs if the above hasn't done so already */
 	if (!ast->ioregs) {
+<<<<<<< HEAD   (c42b84 UPSTREAM: drm/amd/display: Revert "Guard ASSR with internal )
 		ast->ioregs = pci_iomap(pdev, 2, 0);
+=======
+		ast->ioregs = pcim_iomap(pdev, 2, 0);
+>>>>>>> BRANCH (43b074 Linux 5.10.50)
 		if (!ast->ioregs)
 			return ERR_PTR(-EIO);
 	}
