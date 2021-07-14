@@ -34,4 +34,6 @@ config MHI_WWAN_CTRL
 	  To compile this driver as a module, choose M here: the module will be
 	  called mhi_wwan_ctrl.
 
+source "drivers/net/wwan/ccci/Kconfig"
+
 endif # WWAN
