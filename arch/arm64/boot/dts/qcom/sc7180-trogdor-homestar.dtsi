@@ -92,6 +92,7 @@ ap_ts_pen_1v8: &i2c4 {
 
 &sdhc_2 {
 	status = "okay";
+	max-frequency = <100000000>;
 };
 
 &secondary_mi2s {
