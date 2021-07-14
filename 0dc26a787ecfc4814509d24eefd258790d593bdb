@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026ba397_25baa213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T04:00:12Z",
+      "side": 1,
+      "message": "please run make dt_binding_check DT_SCHEMA_FILES\u003dDocuemntation/.....mdp3.yaml to check the doc",
+      "revId": "0dc26a787ecfc4814509d24eefd258790d593bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
