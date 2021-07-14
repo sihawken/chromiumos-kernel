@@ -46,6 +46,30 @@
       },
       "revId": "eb575faf350d3756a38d31fa856eb6feb295f102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee45595_24742c2a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T06:18:36Z",
+      "side": 1,
+      "message": "It\u0027s not called anywhere in the code and it\u0027s not exported to driver attribute.",
+      "parentUuid": "7401f5db_ed75b929",
+      "range": {
+        "startLine": 3045,
+        "startChar": 15,
+        "endLine": 3045,
+        "endChar": 32
+      },
+      "revId": "eb575faf350d3756a38d31fa856eb6feb295f102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
