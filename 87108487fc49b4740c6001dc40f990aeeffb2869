@@ -52,6 +52,24 @@
       "parentUuid": "2bf53c80_6ae01f3d",
       "revId": "87108487fc49b4740c6001dc40f990aeeffb2869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97470578_fbf350bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384633
+      },
+      "writtenOn": "2021-07-14T05:56:06Z",
+      "side": 1,
+      "message": "Updated BUG info. Also, cherry-pick the same patch 3026091 for 5.4 and added you as reviewer.",
+      "parentUuid": "b93b8888_f6998b66",
+      "revId": "87108487fc49b4740c6001dc40f990aeeffb2869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
