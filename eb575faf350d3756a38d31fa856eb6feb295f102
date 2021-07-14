@@ -70,6 +70,30 @@
       },
       "revId": "eb575faf350d3756a38d31fa856eb6feb295f102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fd5a60_d7ae62d9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-14T06:38:31Z",
+      "side": 1,
+      "message": "It\u0027s registered at \nstatic DEVICE_ATTR_RO(print_timing);\nstatic DEVICE_ATTR_WO(force_pwronoff);\nstatic DEVICE_ATTR_RW(enable_drv_hold);",
+      "parentUuid": "2ee45595_24742c2a",
+      "range": {
+        "startLine": 3045,
+        "startChar": 15,
+        "endLine": 3045,
+        "endChar": 32
+      },
+      "revId": "eb575faf350d3756a38d31fa856eb6feb295f102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
