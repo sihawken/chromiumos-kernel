@@ -2970,9 +2970,9 @@
 	thermal_zones: thermal-zones {
 		soc_max {
 			polling-delay = <1000>; /* milliseconds */
-			polling-delay-passive = <1000>; /* milliseconds */
+			polling-delay-passive = <100>; /* milliseconds */
 			thermal-sensors = <&lvts 0>;
-			sustainable-power = <1500>;
+			sustainable-power = <4000>;
 
 			trips {
 				threshold: trip-point@0 {
@@ -2982,7 +2982,7 @@
 				};
 
 				target: target@1 {
-					temperature = <85000>;
+					temperature = <90000>;
 					hysteresis = <2000>;
 					type = "passive";
 				};
