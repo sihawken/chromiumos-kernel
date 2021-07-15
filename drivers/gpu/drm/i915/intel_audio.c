@@ -509,6 +509,8 @@ void intel_audio_codec_enable(struct intel_encoder *intel_encoder)
 	struct i915_audio_component *acomp = dev_priv->audio_component;
 	enum port port = intel_encoder->port;
 
+	pr_info("%s: enter", __func__);
+
 	connector = drm_select_eld(encoder);
 	if (!connector)
 		return;
@@ -536,8 +538,11 @@ void intel_audio_codec_enable(struct intel_encoder *intel_encoder)
 	dev_priv->dig_port_map[port] = intel_encoder;
 	mutex_unlock(&dev_priv->av_mutex);
 
-	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify)
+	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify) {
+		pr_info("%s: calling pin_eld_notify", __func__);
 		acomp->audio_ops->pin_eld_notify(acomp->audio_ops->audio_ptr, (int) port);
+	} else
+		pr_info("%s: no pin_eld_notify", __func__);
 }
 
 /**
@@ -554,6 +559,8 @@ void intel_audio_codec_disable(struct intel_encoder *intel_encoder)
 	struct i915_audio_component *acomp = dev_priv->audio_component;
 	enum port port = intel_encoder->port;
 
+	pr_info("%s: enter", __func__);
+
 	if (dev_priv->display.audio_codec_disable)
 		dev_priv->display.audio_codec_disable(intel_encoder);
 
@@ -562,8 +569,11 @@ void intel_audio_codec_disable(struct intel_encoder *intel_encoder)
 	dev_priv->dig_port_map[port] = NULL;
 	mutex_unlock(&dev_priv->av_mutex);
 
-	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify)
+	if (acomp && acomp->audio_ops && acomp->audio_ops->pin_eld_notify) {
+		pr_info("%s: calling pin_eld_notify", __func__);
 		acomp->audio_ops->pin_eld_notify(acomp->audio_ops->audio_ptr, (int) port);
+	} else
+		pr_info("%s: no pin_eld_notify", __func__);
 }
 
 /**
