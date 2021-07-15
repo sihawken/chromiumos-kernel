@@ -127,6 +127,7 @@ int drm_dp_aux_backlight_disable(struct drm_dp_aux_backlight *aux_bl)
 		return 0;
 
 	gpiod_set_value_cansleep(aux_bl->enable_gpio, 0);
+	pr_info("DOUG: turning off the backlight enable GPIO\n");
 
 	ret = backlight_disable(aux_bl->bd);
 	if (ret < 0)
