@@ -196,11 +196,16 @@ void machine_restart(char *cmd)
 	if (efi_enabled(EFI_RUNTIME_SERVICES))
 		efi_reboot(reboot_mode, NULL);
 
+	pr_err("dfd:[%s]\n", __func__);
+
 	/* Now call the architecture specific reboot code. */
-	if (arm_pm_restart)
+	if (0) {// (arm_pm_restart){
+		pr_err("dfd:[%s]arm_pm_restart\n", __func__);
 		arm_pm_restart(reboot_mode, cmd);
-	else
+	} else {
+		pr_err("dfd:[%s]do_kernel_restart\n", __func__);
 		do_kernel_restart(cmd);
+	}
 
 	/*
 	 * Whoops - the architecture was unable to reboot.
