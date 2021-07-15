@@ -70,8 +70,11 @@ static void mdw_cmd_put_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 			}
 		}
 	}
+	if (c->cmdbufs->handle == -1)
+		pr_info("Skip handle(%d)(0x%llx)", c->cmdbufs->handle, c->cmdbufs->device_va);
+	else
+		mdw_mem_free(mpriv, c->cmdbufs);
 
-	mdw_mem_free(mpriv, c->cmdbufs);
 	c->cmdbufs = NULL;
 }
 
