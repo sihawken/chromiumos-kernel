@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2110ec19_ae0add65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-07-15T14:33:00Z",
+      "side": 1,
+      "message": "FYI, this caused a conflict in my latest drm forklift.\n\nI\u0027ve reverted and re-applied it in this merge commit:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3031741",
+      "revId": "4ed1a5f50b6ee45e067898963287dca0ac886bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
