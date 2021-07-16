@@ -1,0 +1,688 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af6b85c5_38b088a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "WARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully\n#24: FILE: drivers/gpu/drm/bridge/Kconfig:107:\n+config DRM_ITE_IT6505\n\nWARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?\n#47: \nnew file mode 100644\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027x\u0027 may be better as \u0027(x)\u0027 to avoid precedence issues\n#103: FILE: drivers/gpu/drm/bridge/ite-it6505.c:52:\n+#define BIT_OFFSET(x) ((x - INT_STATUS_01) * BITS_PER_BYTE)\n\nCHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment\n#455: FILE: drivers/gpu/drm/bridge/ite-it6505.c:404:\n+\tstruct mutex extcon_lock;\n\nCHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment\n#456: FILE: drivers/gpu/drm/bridge/ite-it6505.c:405:\n+\tstruct mutex mode_lock;\n\nCHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment\n#457: FILE: drivers/gpu/drm/bridge/ite-it6505.c:406:\n+\tstruct mutex aux_lock;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#559: FILE: drivers/gpu/drm/bridge/ite-it6505.c:508:\n+static int it6505_write(struct it6505 *it6505, unsigned int reg_addr,\n+\t\t      unsigned int reg_val)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#576: FILE: drivers/gpu/drm/bridge/ite-it6505.c:525:\n+static int it6505_set_bits(struct it6505 *it6505, unsigned int reg,\n+\t\t\t unsigned int mask, unsigned int value)\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#583: FILE: drivers/gpu/drm/bridge/ite-it6505.c:532:\n+\t\tDRM_DEV_ERROR(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#593: FILE: drivers/gpu/drm/bridge/ite-it6505.c:542:\n+static void it6505_debug_print(struct it6505 *it6505, unsigned int reg,\n+\t\t\t     const char *prefix)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1279: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1228:\n+\tit6505_set_bits(it6505, REG_CLK_CTRL0, M_PCLK_DELAY,\n+\t\tmode-\u003eclock \u003c ADJUST_PHASE_THRESHOLD ? PIXEL_CLK_DELAY : 0);\n\nWARNING:MINMAX: min() should probably be min_t(int, it6505-\u003elink_rate_bw_code, MAX_LINK_RATE)\n#1495: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1444:\n+\tit6505-\u003elink_rate_bw_code \u003d min((int)it6505-\u003elink_rate_bw_code,\n \t\t\t\t\tMAX_LINK_RATE);\n\nWARNING:MINMAX: min() should probably be min_t(int, it6505-\u003elane_count, MAX_LANE_COUNT)\n#1501: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1450:\n+\tit6505-\u003elane_count \u003d min((int)it6505-\u003elane_count, MAX_LANE_COUNT);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1604: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1553:\n+\tit6505_set_bits(it6505, REG_TRAIN_CTRL0,\n+\t\t\t\tFORCE_CR_DONE | FORCE_EQ_DONE, 0x00);\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027link_training_state \u003e 0\u0027\n#1612: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1561:\n+\t\tif ((link_training_state \u003e 0) \u0026\u0026\n+\t\t    (link_training_state \u0026 LINK_STATE_NORP)) {\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1668: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1617:\n+static bool it6505_step_train_lane_voltage_pre_emphasis_set(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1679: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1628:\n+\t\tif (it6505_check_voltage_swing_max(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1688: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1637:\n+\t\tif (it6505_check_pre_emphasis_max(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1719: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1668:\n+\t\tif (!it6505_step_train_lane_voltage_pre_emphasis_set(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1743: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1692:\n+\t\t\t\tdrm_dp_get_adjust_request_pre_emphasis(\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027voltage_swing_adjust \u003d\u003d\n \t\t\t     lane_voltage_pre_emphasis-\u003evoltage_swing[j]\u0027\n#1746: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1695:\n+\t\t\tif ((voltage_swing_adjust \u003d\u003d\n+\t\t\t     lane_voltage_pre_emphasis-\u003evoltage_swing[j]) \u0026\u0026\n+\t\t\t    (pre_emphasis_adjust \u003d\u003d\n+\t\t\t     lane_voltage_pre_emphasis-\u003epre_emphasis[j])) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027pre_emphasis_adjust \u003d\u003d\n \t\t\t     lane_voltage_pre_emphasis-\u003epre_emphasis[j]\u0027\n#1746: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1695:\n+\t\t\tif ((voltage_swing_adjust \u003d\u003d\n+\t\t\t     lane_voltage_pre_emphasis-\u003evoltage_swing[j]) \u0026\u0026\n+\t\t\t    (pre_emphasis_adjust \u003d\u003d\n+\t\t\t     lane_voltage_pre_emphasis-\u003epre_emphasis[j])) {\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1789: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1738:\n+\t\tif (!it6505_step_train_lane_voltage_pre_emphasis_set(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1815: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1764:\n+\t\t\t\tdrm_dp_get_adjust_request_pre_emphasis(\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027down_stream_count \u003e MAX_HDCP_DOWN_STREAM_COUNT\u0027\n#1991: FILE: drivers/gpu/drm/bridge/ite-it6505.c:1940:\n+\tif (!down_stream_count ||\n+\t    (down_stream_count \u003e MAX_HDCP_DOWN_STREAM_COUNT)) {\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][3] !\u003d av[i][0]\u0027\n#2055: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2004:\n+\t\tif ((bv[i][3] !\u003d av[i][0]) || (bv[i][2] !\u003d av[i][1]) ||\n+\t\t    (bv[i][1] !\u003d av[i][2]) || (bv[i][0] !\u003d av[i][3]))\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][2] !\u003d av[i][1]\u0027\n#2055: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2004:\n+\t\tif ((bv[i][3] !\u003d av[i][0]) || (bv[i][2] !\u003d av[i][1]) ||\n+\t\t    (bv[i][1] !\u003d av[i][2]) || (bv[i][0] !\u003d av[i][3]))\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][1] !\u003d av[i][2]\u0027\n#2055: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2004:\n+\t\tif ((bv[i][3] !\u003d av[i][0]) || (bv[i][2] !\u003d av[i][1]) ||\n+\t\t    (bv[i][1] !\u003d av[i][2]) || (bv[i][0] !\u003d av[i][3]))\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][0] !\u003d av[i][3]\u0027\n#2055: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2004:\n+\t\tif ((bv[i][3] !\u003d av[i][0]) || (bv[i][2] !\u003d av[i][1]) ||\n+\t\t    (bv[i][1] !\u003d av[i][2]) || (bv[i][0] !\u003d av[i][3]))\n\nCHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027ret \u003c 0\u0027\n#2122: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2071:\n+\tif ((ret \u003c 0) || !drm_dp_channel_eq_ok(link_status, it6505-\u003elane_count)\n+\t    || !it6505_get_video_status(it6505)) {\n\nCHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line\n#2123: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2072:\n+\tif ((ret \u003c 0) || !drm_dp_channel_eq_ok(link_status, it6505-\u003elane_count)\n+\t    || !it6505_get_video_status(it6505)) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#2674: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2623:\n+\t\tit6505-\u003esink_count \u003d DP_GET_SINK_COUNT(it6505_dpcd_read(it6505,\n+\t\t\t\t\t\t       DP_SINK_COUNT));\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#2788: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2737:\n+static int __maybe_unused it6505_audio_setup_hw_params(struct it6505 *it6505,\n+\t\t\t\t\tstruct hdmi_codec_params *params)\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#2955: FILE: drivers/gpu/drm/bridge/ite-it6505.c:2904:\n+\tconnector \u003d drm_atomic_get_new_connector_for_encoder(\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cDRM_MODE_CONNECTOR_DisplayPort\u003e\n#3300: FILE: drivers/gpu/drm/bridge/ite-it6505.c:3249:\n+\tit6505-\u003ebridge.type \u003d DRM_MODE_CONNECTOR_DisplayPort;\n\ntotal: 0 errors, 4 warnings, 31 checks, 3319 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c1218db3_2531deb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027pre_emphasis_adjust \u003d\u003d",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "96600725_2d650834",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8e4e56b0_f6e40391",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027voltage_swing_adjust \u003d\u003d",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ece8fc8b_26f9f31c",
+        "filename": "drivers/gpu/drm/bridge/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "WARNING:CONFIG_DESCRIPTION: please write a paragraph that describes the config symbol fully",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ac0e5cb3_ac569f98",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027x\u0027 may be better as \u0027(x)\u0027 to avoid precedence issues",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c5fab05_eefcb6c2",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "73232ede_8c812b24",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d5165fd2_dc6d5161",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d658d514_510f3fe0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a6db4a26_5d5a89a7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff547ec9_ae4eaa28",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "207843ee_721e45d1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6e670086_e1c01ad2",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2548db52_803e7b04",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "WARNING:MINMAX: min() should probably be min_t(int, it6505-\u003elink_rate_bw_code, MAX_LINK_RATE)",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7e8551dd_3bcce87e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "WARNING:MINMAX: min() should probably be min_t(int, it6505-\u003elane_count, MAX_LANE_COUNT)",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e385cff0_238537cd",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "37ea534c_bcfa5e1b",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027link_training_state \u003e 0\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ceb13c55_73be9226",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5ccd54c9_81540aee",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ed01f1b_875404ee",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5b1e215_be693ed7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7e14cc74_c6a6bfd0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "917e7e08_b7b32e3f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "44b8fcf8_554a54ae",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "946128be_e444d054",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027down_stream_count \u003e MAX_HDCP_DOWN_STREAM_COUNT\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "926b6d16_13c27729",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][3] !\u003d av[i][0]\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "14e5d797_1fb509ae",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][2] !\u003d av[i][1]\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bda8f4f3_c6900961",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][0] !\u003d av[i][3]\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a5ff2e3e_5218561e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027bv[i][1] !\u003d av[i][2]\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "31bfd924_aaa43903",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:UNNECESSARY_PARENTHESES: Unnecessary parentheses around \u0027ret \u003c 0\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc6ae619_43b86f38",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:LOGICAL_CONTINUATIONS: Logical continuations should be on the previous line",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "117911d8_f9455e2a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2623,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8679289e_c391e5d7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "44b0cda4_05bf41d1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6cb90790_84c75807",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T03:58:51Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cDRM_MODE_CONNECTOR_DisplayPort\u003e",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
