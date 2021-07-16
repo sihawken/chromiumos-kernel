@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b5a94d_b01324a0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-16T05:53:35Z",
+      "side": 1,
+      "message": "\u003e drivers/gpu/drm/bridge/ite-it6505.c:2824:17: warning: unused variable ‘dev’ [-Wunused-variable]\n\u003e  2824 |  struct device *dev \u003d \u0026it6505-\u003eclient-\u003edev;\n\u003e       |                 ^~~\n\u003e \n\nPlease fix.",
+      "parentUuid": "5e444b53_7acdfd77",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
