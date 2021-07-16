@@ -16,6 +16,24 @@
       "message": "Replied on the mailing list.",
       "revId": "64fc7cd4840f373cae6a55154366af1d986367ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c8585c_fbe60118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-07-16T07:05:28Z",
+      "side": 1,
+      "message": "hi Tzung-Bi,\nsorry to reply here first.\nUsing the way to pass the parameter \"inter_clk_div\" to mtk_i2c_calculate_speed() looks like a hack.  inter_clk_div is set again[1] next to the for loop.\n--\u003eWhy it is a hack? Do you mean we may add another parameter in mtk_i2c_calculate_speed(), and pass (clk_div - 1) to it?",
+      "parentUuid": "3ce81dab_4b11f347",
+      "revId": "64fc7cd4840f373cae6a55154366af1d986367ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
