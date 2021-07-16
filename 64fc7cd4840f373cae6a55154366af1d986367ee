@@ -34,6 +34,24 @@
       "parentUuid": "3ce81dab_4b11f347",
       "revId": "64fc7cd4840f373cae6a55154366af1d986367ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab6a574_01fb1c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-16T07:48:18Z",
+      "side": 1,
+      "message": "Looks like to me:\nYou are using i2c-\u003eac_timing.inter_clk_div as a temporary place for passing the parameter so that the variable is over-written multiple times in the loop.\n\nAfter the loop, i2c-\u003eac_timing.inter_clk_div is still over-written again.",
+      "parentUuid": "55c8585c_fbe60118",
+      "revId": "64fc7cd4840f373cae6a55154366af1d986367ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
