@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b66965f_7ffd9d73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-16T17:06:50Z",
+      "side": 1,
+      "message": "\u003e You can also take the other DTS files in the same directory as a reference.\n\nI meant, you can check out the git history of those files.",
+      "parentUuid": "7e441d0f_a6017653",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15ab2d66_a9cadaa7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
