@@ -109,6 +109,23 @@
       "message": "Do we need to factor out sc7180-trogdor-pazquel.dtsi, like the other models do?",
       "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5380e9_18d15aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-16T19:03:54Z",
+      "side": 1,
+      "message": "The question is: are all pazqual devices LTE or only some of them? If they are all LTE then this is fine. If some are and some aren\u0027t then we need to factory out based on sku.",
+      "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
