@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e441d0f_a6017653",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-16T16:57:45Z",
+      "side": 1,
+      "message": "Please fix the subject line by following https://chromium.googlesource.com/chromiumos/docs/+/main/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport.\n\nYou can also take the other DTS files in the same directory as a reference.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc91e394_8ad0eb55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-16T16:57:45Z",
+      "side": 1,
+      "message": "Did you build for trogdor?\ni.e. `cros-workon-trogdor start chromeos-kernel-5_4` and\n`emerge-trogdor chromeos-kernel-5_4`",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
