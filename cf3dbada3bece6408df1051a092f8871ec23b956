@@ -77,6 +77,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f9bae63_ba337e7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T04:08:44Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/bridge/ite-it6505.c: In function ‘it6505_bridge_mode_set’:\ndrivers/gpu/drm/bridge/ite-it6505.c:2824:17: warning: unused variable ‘dev’ [-Wunused-variable]\n 2824 |  struct device *dev \u003d \u0026it6505-\u003eclient-\u003edev;\n      |                 ^~~\n",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "20418bab_31f7b1cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T04:08:44Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  UPD     kernel/config_data\n  GZIP    kernel/config_data.gz\n  CC [M]  kernel/configs.o\n  CC      drivers/gpu/drm/bridge/ite-it6505.o\n  CHECK   kernel/configs.c\n  CHECK   drivers/gpu/drm/bridge/ite-it6505.c\n  AR      drivers/gpu/drm/bridge/built-in.a\n  AR      drivers/gpu/drm/built-in.a\n  AR      drivers/gpu/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n  LD [M]  kernel/configs.ko\n",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
@@ -643,6 +681,25 @@
       "writtenOn": "2021-07-16T03:58:51Z",
       "side": 1,
       "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5e444b53_7acdfd77",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-16T04:08:44Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/bridge/ite-it6505.c:2824:17: warning: unused variable ‘dev’ [-Wunused-variable]\n 2824 |  struct device *dev \u003d \u0026it6505-\u003eclient-\u003edev;\n      |                 ^~~\n",
       "revId": "cf3dbada3bece6408df1051a092f8871ec23b956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
