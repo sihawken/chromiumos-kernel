@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c53518_9b127f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-07-16T01:55:54Z",
+      "side": 1,
+      "message": "The kernel build bot has reported this problem as well, and I have fixed it that will include in next submission.\n\nBy the way, do I need to land major fixes based on v5 driver? Or, you can wait for v6?\nIf I need to land hot fixes, which tag should I take? CHROMIUM: or WIP: ?\n\n\n",
+      "revId": "9618e6970d452bcdd354046379cff9cb33a54db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
