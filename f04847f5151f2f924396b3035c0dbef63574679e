@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15ab2d66_a9cadaa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-16T16:58:50Z",
+      "side": 1,
+      "message": "This bug has been closed. We recall there is another bug for bringing up Pazquel LTE?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc91e394_8ad0eb55",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
