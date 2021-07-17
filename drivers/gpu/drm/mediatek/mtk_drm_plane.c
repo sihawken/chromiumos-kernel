@@ -178,6 +178,10 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
 									   plane);
 	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+
+	if (new_state->crtc->cursor)
+		mtk_plane_state = to_mtk_plane_state(plane->state);
+
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
@@ -203,6 +207,9 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 		mtk_plane_atomic_disable(plane, state);
 		return;
 	}
+
+	if (new_state->crtc->cursor)
+		mtk_plane_state = to_mtk_plane_state(plane->state);
 
 	gem = fb->obj[0];
 	mtk_gem = to_mtk_gem_obj(gem);
