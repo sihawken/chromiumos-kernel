@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2916bf_ce669cc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-07-17T19:00:09Z",
+      "side": 1,
+      "message": "please remove the cherry-picked from lines in CHROMIUM patches, it confuses the bots",
+      "revId": "db590ac2f533c48e446f2ff9bede7dd25b3c71e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
