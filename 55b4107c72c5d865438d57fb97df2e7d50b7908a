@@ -160,6 +160,23 @@
       "parentUuid": "a8849f39_3c3ebeb4",
       "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a5048e_e757e8a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2021-07-19T10:49:18Z",
+      "side": 1,
+      "message": "I am trying to understand the logic flow here.\nIf new painter is created it requires a modeset as returned by evdi_painter_needs_full_modeset()\n\nSo a flip (which has allow_modeset set to false) should fail the check.\n\nIt seems to me adding \"if (state-\u003eallow_modeset\" here, while it makes the check pass, it just masks the problem, because there should have been a modeset from Chrome to reset painter-\u003eneeds_full_modeset flag before. \n\nHas there been a modeset from Chrome or is it missing? Under what circumstances painter is recreated and painter-\u003eneeds_full_modeset is set to true?",
+      "revId": "55b4107c72c5d865438d57fb97df2e7d50b7908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
