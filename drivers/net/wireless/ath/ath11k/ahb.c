@@ -17,6 +17,7 @@
 #include "pci_cmn.h"
 #include <linux/soc/qcom/smem.h>
 #include <linux/soc/qcom/smem_state.h>
+#include "coredump.h"
 
 static const struct of_device_id ath11k_ahb_of_match[] = {
 	/* TODO: Should we change the compatible string to something similar
@@ -413,6 +414,18 @@ static void ath11k_ahb_free_irq(struct ath11k_base *ab)
 	}
 
 	ath11k_ahb_free_ext_irq(ab);
+}
+
+static void ath11k_ahb_msa_dump_upload(struct ath11k_base *ab)
+{
+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+	struct ath11k_msa_dump msa_data;
+
+	msa_data.paddr = ab_ahb->fw.msa_paddr;
+	msa_data.vaddr = ab_ahb->fw.msa_vaddr;
+	msa_data.size = ab_ahb->fw.msa_size;
+
+	ath11k_coredump_msa_dump(ab, &msa_data);
 }
 
 static void ath11k_ahb_ce_tasklet(struct tasklet_struct *t)
@@ -1063,6 +1076,7 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
 	ab->pdev = pdev;
 	ab->hw_rev = hw_rev;
 	platform_set_drvdata(pdev, ab);
+	ab->fw_crash = ath11k_ahb_msa_dump_upload;
 
 	ret = ath11k_ahb_setup_resources(ab);
 	if (ret)
