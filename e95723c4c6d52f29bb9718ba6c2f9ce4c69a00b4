@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7610d8_6cf08376",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-07-19T18:56:25Z",
+      "side": 1,
+      "message": "Some of the CLs in the series touch the core files other than SDIO. Would need to monitor performance and func tests after these changes merge. I will monitor the functional and perf tests from my end.",
+      "revId": "e95723c4c6d52f29bb9718ba6c2f9ce4c69a00b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
