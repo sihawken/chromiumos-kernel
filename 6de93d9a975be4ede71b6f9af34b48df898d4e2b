@@ -16,6 +16,24 @@
       "message": "The other 3 changes the original CL is based on are also necessary for video playback to work.",
       "revId": "6de93d9a975be4ede71b6f9af34b48df898d4e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41194120_f5284e45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2021-07-19T08:18:17Z",
+      "side": 1,
+      "message": "Oops, I see. I created 2 CLs cp (I think the last 1 is depending on the other CL). Could you +2 them?",
+      "parentUuid": "60e5bf90_eaeebe6c",
+      "revId": "6de93d9a975be4ede71b6f9af34b48df898d4e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
