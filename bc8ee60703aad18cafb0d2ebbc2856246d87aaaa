@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bccc5571_7ab6daf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2021-07-19T07:33:44Z",
+      "side": 1,
+      "message": "PTAL\n\nstabilize-14093 is an experimental branch to test switching \ncandidate boards to ARCVM/R. It isn\u0027t a user-visible build.\nNeeded only for trying out Eve/Zork-arc-r with the fixes.",
+      "revId": "bc8ee60703aad18cafb0d2ebbc2856246d87aaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
