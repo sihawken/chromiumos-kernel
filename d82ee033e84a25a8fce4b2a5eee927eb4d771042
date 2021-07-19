@@ -51,6 +51,24 @@
       "message": "Hi, will you use the commit message to send to upstream mailing list?",
       "revId": "d82ee033e84a25a8fce4b2a5eee927eb4d771042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82b4975_7b9c41a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511040
+      },
+      "writtenOn": "2021-07-19T07:40:53Z",
+      "side": 1,
+      "message": "Please point out where have problem,I will modified it",
+      "parentUuid": "1df460d4_b23da9d4",
+      "revId": "d82ee033e84a25a8fce4b2a5eee927eb4d771042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
