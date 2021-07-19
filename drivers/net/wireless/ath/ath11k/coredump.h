@@ -14,6 +14,7 @@ enum ath11k_fw_crash_dump_type {
 	ATH11K_FW_REMOTE_MEM_DATA,
 	ATH11K_FW_QDSS_DUMP_DATA,
 	ATH11K_FW_M3_DUMP_DATA,
+	ATH11K_FW_MSA_DUMP_DATA,
 	ATH11K_FW_CRASH_DUMP_MAX,
 };
 
@@ -52,8 +53,16 @@ struct ath11k_dump_file_data {
 	u8 data[0];
 } __packed;
 
+struct ath11k_msa_dump {
+	u64 paddr;
+	u32 *vaddr;
+	u64 size;
+};
+
 int ath11k_qmi_m3_dump_upload_done_ind_send(struct ath11k_base *ab,
 					    u32 pdev_id, int status);
 void ath11k_coredump_m3_dump(struct ath11k_base *ab,
 			     struct ath11k_qmi_m3_dump_upload_req_data *ev);
+void ath11k_coredump_msa_dump(struct ath11k_base *ab,
+			      struct ath11k_msa_dump *msa_data);
 #endif

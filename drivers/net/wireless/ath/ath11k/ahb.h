@@ -41,4 +41,5 @@ static inline struct ath11k_ahb *ath11k_ahb_priv(struct ath11k_base *ab)
 {
 	return (struct ath11k_ahb *)ab->drv_priv;
 }
+
 #endif

@@ -9,6 +9,7 @@
 #include "core.h"
 #include "debug.h"
 #include "coredump.h"
+#include "ahb.h"
 #include <linux/of.h>
 #include <linux/firmware.h>
 #include <linux/of_device.h>
@@ -3105,6 +3106,7 @@ static void ath11k_qmi_ops_del_server(struct qmi_handle *qmi_hdl,
 	struct ath11k_qmi *qmi = container_of(qmi_hdl, struct ath11k_qmi, handle);
 	struct ath11k_base *ab = qmi->ab;
 
+	ab->fw_crash(ab);
 	ath11k_dbg(ab, ATH11K_DBG_QMI, "qmi wifi fw del server\n");
 	ath11k_qmi_driver_event_post(qmi, ATH11K_QMI_EVENT_SERVER_EXIT, NULL);
 }
