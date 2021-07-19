@@ -781,6 +781,8 @@ struct ath11k_base {
 		u32 msi_addr_hi;
 	} msi;
 
+	void (*fw_crash)(struct ath11k_base *);
+
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
 };
