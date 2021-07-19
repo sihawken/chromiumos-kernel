@@ -27,6 +27,18 @@ ap_h1_spi: &spi14 {};
 	};
 };
 
+&apps_rsc {
+	pmg1110-regulators {
+		compatible = "qcom,pmg1110-rpmh-regulators";
+		qcom,pmic-id = "k";
+
+		vreg_s1k_1p0: smps1 {
+			regulator-min-microvolt = <1010000>;
+			regulator-max-microvolt = <1170000>;
+		};
+	};
+};
+
 &tlmm {
         ap_ec_int_l: ap-ec-int-l {
                 pins = "gpio18";
