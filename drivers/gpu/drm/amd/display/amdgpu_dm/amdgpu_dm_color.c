@@ -342,7 +342,12 @@ int amdgpu_dm_update_crtc_color_mgmt(struct dm_crtc_state *crtc)
 	bool is_legacy;
 	int r;
 
+<<<<<<< HEAD   (debc94 CHROMIUM: ASoC: Intel: sof_cs42l42: use helper function to g)
 	if ((r = amdgpu_dm_verify_lut_sizes(&crtc->base)))
+=======
+	r = amdgpu_dm_verify_lut_sizes(&crtc->base);
+	if (r)
+>>>>>>> BRANCH (795e84 Linux 5.4.133)
 		return r;
 
 	degamma_lut = __extract_blob_lut(crtc->base.degamma_lut, &degamma_size);
