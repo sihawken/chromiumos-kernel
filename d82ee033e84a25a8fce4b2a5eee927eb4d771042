@@ -176,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f483589_76cab7d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-19T08:15:49Z",
+      "side": 1,
+      "message": "The patch is upstreamed here: https://patchwork.kernel.org/project/linux-mediatek/patch/1626681126-29270-2-git-send-email-yongqiang.niu@mediatek.com/\n\nPlease update this as fromlist, and rebase to 5.4 main",
+      "parentUuid": "b8548e7d_57d18c31",
+      "revId": "d82ee033e84a25a8fce4b2a5eee927eb4d771042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8f20b3b_bae4d0d6",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 2
