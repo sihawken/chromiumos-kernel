@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ca80b0_db596f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-20T07:57:15Z",
+      "side": 1,
+      "message": "please use v5: https://patchwork.kernel.org/project/linux-mediatek/patch/1626762588-6020-2-git-send-email-yongqiang.niu@mediatek.com/",
+      "revId": "0a8503741757954ec8de3bf3c6227dc2aeafa790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
