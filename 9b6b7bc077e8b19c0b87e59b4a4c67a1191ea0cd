@@ -16,6 +16,24 @@
       "message": "would be better for metrics/bot purposes to revert and reland",
       "revId": "9b6b7bc077e8b19c0b87e59b4a4c67a1191ea0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b50847_61d42966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2021-07-20T03:09:28Z",
+      "side": 1,
+      "message": "Sure Curtis. will do that. since its a bit behind, there are more commit to be reverted and relanded.\n\n1 QQ : once we revert and reland, should we add TAG as RELAND:UPSTREAM ?",
+      "parentUuid": "35539b79_eadb8e99",
+      "revId": "9b6b7bc077e8b19c0b87e59b4a4c67a1191ea0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
