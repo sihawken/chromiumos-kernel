@@ -6,6 +6,10 @@
 #ifndef __MTK_MMSYS_H
 #define __MTK_MMSYS_H
 
+#include <linux/mailbox_controller.h>
+#include <linux/mailbox/mtk-cmdq-mailbox.h>
+#include <linux/soc/mediatek/mtk-cmdq.h>
+
 enum mtk_ddp_comp_id;
 struct device;
 
@@ -52,7 +56,7 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_DP_INTF1,
 	DDP_COMPONENT_DPTX,
 	DDP_COMPONENT_PSEUDO_OVL,
-	DDP_COMPONENT_ETHDR,
+	//DDP_COMPONENT_ETHDR,
 	DDP_COMPONENT_ID_MAX,
 };
 
@@ -63,5 +67,8 @@ void mtk_mmsys_ddp_connect(struct device *dev,
 void mtk_mmsys_ddp_disconnect(struct device *dev,
 			      enum mtk_ddp_comp_id cur,
 			      enum mtk_ddp_comp_id next);
+
+void mtk_mmsys_ddp_onfig(struct device *dev, char* name, u32 val,
+			 struct cmdq_pkt *cmdq_pkt);
 
 #endif /* __MTK_MMSYS_H */
