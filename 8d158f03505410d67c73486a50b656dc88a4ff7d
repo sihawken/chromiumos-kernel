@@ -70,6 +70,30 @@
       },
       "revId": "8d158f03505410d67c73486a50b656dc88a4ff7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49a9f5f_17818eff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-07-20T07:53:49Z",
+      "side": 1,
+      "message": "Thank you Daolong. \nIn this case, Please James and Daolong help to test it on more mt8183 devices and update here. Thanks.",
+      "parentUuid": "5a3a430b_206e77fa",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "8d158f03505410d67c73486a50b656dc88a4ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
