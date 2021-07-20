@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1011271_8b7cb31b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-20T04:50:20Z",
+      "side": 1,
+      "message": "Is this description related to the issue?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "8b3ec3085225ef7aaa6627ee2b2acfd95a070a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022f6084_754fa314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-20T04:50:20Z",
+      "side": 1,
+      "message": "please don\u0027t put this link in commit message. Please describe the issue in text.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "8b3ec3085225ef7aaa6627ee2b2acfd95a070a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58eec85c_b47b6482",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-20T04:50:20Z",
+      "side": 1,
+      "message": "please use hash_id (\"commit_message\") to describe the patch you want to fix.\n\nIf this is fixing some patch, you should also add Fixes:",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 178
+      },
+      "revId": "8b3ec3085225ef7aaa6627ee2b2acfd95a070a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae8c72a_5a180d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-20T04:50:20Z",
+      "side": 1,
+      "message": "please fix commit message and in the patch send to the list as well",
+      "revId": "8b3ec3085225ef7aaa6627ee2b2acfd95a070a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
