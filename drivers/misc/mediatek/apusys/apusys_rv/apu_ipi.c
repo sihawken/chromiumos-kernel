@@ -20,7 +20,8 @@ static const char *ipi_lock_name[APU_IPI_MAX] = {
 	"init",
 	"name-service",
 	"power-on-dummy",
-	"apu-ctrl"
+	"apu-ctrl",
+	"apu-mdw"
 };
 static struct lock_class_key ipi_lock_key[APU_IPI_MAX];
 
@@ -370,7 +371,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
 	int i, ret;
-
+printk("%s %d: 11111111111111 \n", __FUNCTION__, __LINE__);
 	mutex_init(&apu->send_lock);
 
 	for (i = 0; i < APU_IPI_MAX; i++) {
