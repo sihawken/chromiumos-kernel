@@ -34,6 +34,24 @@
       "parentUuid": "35539b79_eadb8e99",
       "revId": "9b6b7bc077e8b19c0b87e59b4a4c67a1191ea0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d0e641_6c68b702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-07-20T03:44:40Z",
+      "side": 1,
+      "message": "No need to add RELAND, just UPSTREAM. thanks for checking 😊",
+      "parentUuid": "84b50847_61d42966",
+      "revId": "9b6b7bc077e8b19c0b87e59b4a4c67a1191ea0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
