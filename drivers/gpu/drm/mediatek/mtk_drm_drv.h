@@ -51,6 +51,7 @@ struct mtk_drm_private {
 /* duplicate with mmsys private data */
 struct mtk_mmsys_private {
 	void __iomem *regs_reserved;
+	struct cmdq_client_reg cmdq_base_reserved;
 	void *data_reserved;
 	struct mtk_drm_private *drm_private;
 };
@@ -66,7 +67,6 @@ extern struct platform_driver mtk_dpi_driver;
 extern struct platform_driver mtk_dsi_driver;
 extern struct platform_driver mtk_dpintf_driver;
 extern struct platform_driver mtk_dp_tx_driver;
-extern struct platform_driver mtk_disp_pseudo_ovl_driver;
 extern struct platform_driver mtk_ethdr_driver;
 
 #endif /* MTK_DRM_DRV_H */
