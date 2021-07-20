@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d31cd8_2d097593",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-07-20T07:06:40Z",
+      "side": 1,
+      "message": "Hi Daolong,\nSeems that this CL will affect all mt8183 projects, right?\nDo we need to test it on more mt8183 projects to avoid breaking other projects?\n\nAfter applying this CL, do we have to review / update clock-stretch-ns (or any other configs) for all the other launched projects?",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "8d158f03505410d67c73486a50b656dc88a4ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
