@@ -46,6 +46,30 @@
       },
       "revId": "8d158f03505410d67c73486a50b656dc88a4ff7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3a430b_206e77fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1416957
+      },
+      "writtenOn": "2021-07-20T07:32:48Z",
+      "side": 1,
+      "message": "yes, it will affect all mt8183 projects.\nIt is better to test more mt8183 projects. \nBecause according to our theoretical calculation results, other projects will be better:\nAfter applying this CL,\nthe project without default-timing-adjust and clock-stretch-ns, tSU,STA will be 16ns more than before.\nthe project with only default-timing-adjust(willow), tSU,STA will be same as before.\nthe project with only clock-stretch-ns(fennel), tSU,STA will be 16ns more than before.\n\nso no need to update clock-stretch-ns.",
+      "parentUuid": "404173a1_1755121e",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "8d158f03505410d67c73486a50b656dc88a4ff7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
