@@ -68,6 +68,11 @@ void lkdtm_WARNING(void)
 	WARN_ON(1);
 }
 
+void lkdtm_WARNING_ONCE(void)
+{
+	WARN_ON_ONCE(1);
+}
+
 void lkdtm_EXCEPTION(void)
 {
 	*((volatile int *) 0) = 0;
