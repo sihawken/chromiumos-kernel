@@ -74,7 +74,7 @@ struct cmdq {
 	u32			thread_nr;
 	u32			irq_mask;
 	struct cmdq_thread	*thread;
-	struct clk		*clock[CMDQ_GCE_NUM_MAX];
+	struct clk_bulk_data	clocks[CMDQ_GCE_NUM_MAX];
 	bool			suspended;
 	u8			shift_pa;
 	u32			gce_num;
@@ -123,15 +123,13 @@ static void cmdq_init(struct cmdq *cmdq)
 {
 	int i;
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		WARN_ON(clk_enable(cmdq->clock[i]) < 0);
+	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
 
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_disable(cmdq->clock[i]);
+	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -264,12 +262,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	}
 
 	if (list_empty(&thread->task_busy_list)) {
-		int i;
-
 		cmdq_thread_disable(cmdq, thread);
-
-		for (i = 0; i < cmdq->gce_num; i++)
-			clk_disable(cmdq->clock[i]);
+		clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 	}
 }
 
@@ -314,8 +308,7 @@ static int cmdq_suspend(struct device *dev)
 	if (task_running)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_unprepare(cmdq->clock[i]);
+	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
 
 	return 0;
 }
@@ -323,11 +316,8 @@ static int cmdq_suspend(struct device *dev)
 static int cmdq_resume(struct device *dev)
 {
 	struct cmdq *cmdq = dev_get_drvdata(dev);
-	int i;
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		WARN_ON(clk_prepare(cmdq->clock[i]) < 0);
-
+	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
 	cmdq->suspended = false;
 	return 0;
 }
@@ -335,11 +325,8 @@ static int cmdq_resume(struct device *dev)
 static int cmdq_remove(struct platform_device *pdev)
 {
 	struct cmdq *cmdq = platform_get_drvdata(pdev);
-	int i;
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_unprepare(cmdq->clock[i]);
-
+	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
 	return 0;
 }
 
@@ -365,10 +352,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->pkt = pkt;
 
 	if (list_empty(&thread->task_busy_list)) {
-		int i;
-
-		for (i = 0; i < cmdq->gce_num; i++)
-			WARN_ON(clk_enable(cmdq->clock[i]) < 0);
+		WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
 
 		/*
 		 * The thread reset will clear thread related register to 0,
@@ -442,9 +426,8 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_disable(cmdq->clock[i]);
 done:
 	/*
 	 * The thread->task_busy_list empty means thread already disable. The
@@ -488,9 +471,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
-
-	for (i = 0; i < cmdq->gce_num; i++)
-		clk_disable(cmdq->clock[i]);
+	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 out:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
@@ -580,21 +561,28 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	if (cmdq->gce_num > 1) {
 		for_each_child_of_node(phandle->parent, node) {
-			alias_id = of_alias_get_id(node, "gce");
+			char clk_name[32] = "gce";
+
+			alias_id = of_alias_get_id(node, clk_name);
 			if (alias_id < cmdq->gce_num) {
-				cmdq->clock[alias_id] = of_clk_get(node, 0);
-				if (IS_ERR(cmdq->clock[alias_id])) {
+				snprintf(clk_name, sizeof(clk_name),
+					 "%s%d", clk_name, alias_id);
+				cmdq->clocks[alias_id].id = clk_name;
+				cmdq->clocks[alias_id].clk = of_clk_get(node, 0);
+				if (IS_ERR(cmdq->clocks[alias_id].clk)) {
 					dev_err(dev, "failed to get gce clk: %d\n",
 						alias_id);
-					return PTR_ERR(cmdq->clock[alias_id]);
+					return PTR_ERR(cmdq->clocks[alias_id].clk);
 				}
 			}
 		}
 	} else {
-		cmdq->clock[alias_id] = devm_clk_get(&pdev->dev, "gce");
-		if (IS_ERR(cmdq->clock[alias_id])) {
+		cmdq->clocks[alias_id].id = "gce";
+		cmdq->clocks[alias_id].clk =
+			devm_clk_get(&pdev->dev, cmdq->clocks[alias_id].id);
+		if (IS_ERR(cmdq->clocks[alias_id].clk)) {
 			dev_err(dev, "failed to get gce clk\n");
-			return PTR_ERR(cmdq->clock[alias_id]);
+			return PTR_ERR(cmdq->clocks[alias_id].clk);
 		}
 	}
 
@@ -632,8 +620,11 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, cmdq);
 
-	for (i = 0; i < cmdq->gce_num; i++)
-		WARN_ON(clk_prepare(cmdq->clock[i]) < 0);
+	err = clk_bulk_prepare(cmdq->gce_num, cmdq->clocks);
+	if (err < 0) {
+		dev_err(dev, "failed to clk_bulk_prepare: %d\n", err);
+		return err;
+	}
 
 	cmdq_init(cmdq);
 
