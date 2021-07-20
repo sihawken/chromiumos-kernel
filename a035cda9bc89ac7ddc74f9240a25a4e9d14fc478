@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8223c471_987a2fd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-20T19:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebbe20b8_f3e0f27c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "a035cda9bc89ac7ddc74f9240a25a4e9d14fc478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a4ae11_57df612a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-20T02:19:06Z",
       "side": 1,
       "message": "And remove this part",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "a035cda9bc89ac7ddc74f9240a25a4e9d14fc478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbb59a3_c1d43327",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-20T19:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a4ae11_57df612a",
       "range": {
         "startLine": 17,
         "startChar": 1,
