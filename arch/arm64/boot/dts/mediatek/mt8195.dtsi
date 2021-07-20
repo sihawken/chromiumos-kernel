@@ -2521,6 +2521,11 @@
 				compatible = "mediatek,apu-ctrl-rpmsg";
 				mtk,rpmsg-name = "apu-ctrl-rpmsg";
 			};
+
+			apu_mdw {
+				compatible = "mediatek,apu-mdw-rpmsg";
+				mtk,rpmsg-name = "apu-mdw-rpmsg";
+			};
 		};
 
 		apusys_sw_logger {
@@ -2601,6 +2606,24 @@
 		apu_acc: syscon@190f4000 {
 			compatible = "mediatek,mt8195-apu_acc", "syscon";
 			reg = <0 0x190f4000 0 0x100>;
+		};
+
+		mtk_apu_mem_code: mtk_apu_mem_code {
+		        compatible = "mediatek, apu_mem_code";
+			type = <1>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			iommus = <&iommu_apu0 M4U_PORT_L31_APU_DATA>;
+		};
+
+		mtk_apu_mem_data: mtk_apu_mem_data {
+		        compatible = "mediatek, apu_mem_data";
+			type = <2>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			iommus = <&iommu_apu0 M4U_PORT_L31_APU_DATA>;
+		};
+
+		mtk_mdla {
+			compatible = "mediatek,rv";
 		};
 
 		vencsys: syscon@1a000000 {

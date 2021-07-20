@@ -1,25 +1,25 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2019 MediaTek Inc.
+ * Copyright (c) 2020 MediaTek Inc.
  */
 
 #ifndef __APUSYS_DEVICE_H__
 #define __APUSYS_DEVICE_H__
 
+#include <linux/dma-buf.h>
+
 /* device type */
 enum {
 	APUSYS_DEVICE_NONE,
 
-	APUSYS_DEVICE_SAMPLE = 1,
-	APUSYS_DEVICE_MDLA = 2,
-	APUSYS_DEVICE_VPU = 3,
-	APUSYS_DEVICE_EDMA = 4,
-	APUSYS_DEVICE_EDMA_3_0 = 5,
+	APUSYS_DEVICE_SAMPLE,
+	APUSYS_DEVICE_MDLA,
+	APUSYS_DEVICE_VPU,
+	APUSYS_DEVICE_EDMA,
 	APUSYS_DEVICE_RT = 32,
-	APUSYS_DEVICE_SAMPLE_RT = 33,
-	APUSYS_DEVICE_MDLA_RT = 34,
-	APUSYS_DEVICE_VPU_RT = 35,
-	APUSYS_DEVICE_LAST,
+	APUSYS_DEVICE_SAMPLE_RT,
+	APUSYS_DEVICE_MDLA_RT,
+	APUSYS_DEVICE_VPU_RT,
 
 	APUSYS_DEVICE_MAX = 64, //total support 64 different devices
 };
@@ -65,21 +65,36 @@ struct apusys_power_hnd {
 	uint32_t timeout;
 };
 
+#if 0
+/**< apusys kernel memory */
 struct apusys_kmem {
-	unsigned long long uva;
-	unsigned long long kva;
-	unsigned int iova;
-	unsigned int size;
-	unsigned int iova_size;
-
-	unsigned int align;
-	unsigned int cache;
+	unsigned long long uva; /**< user space virtual address (for debug) */
+	unsigned long long kva; /**< mapped kernel space virtual address */
+	unsigned int iova; /**< mapped kernel space virtual address */
+	unsigned int size; /**< mapped kernel space virtual address */
+	unsigned int iova_size; /**< iova size get from shared fd */
+	unsigned int align; /**< memory alignment */
+	unsigned int cache; /**< non-cached(0), cached(1) */
 
 	int mem_type;
-	int fd;
-	unsigned long long khandle;
+	/**< memory types:
+	 *  APUSYS_MEM_DRAM_ION, APUSYS_MEM_DRAM_DMA, APUSYS_MEM_VLM
+	 */
+
+	int fd; /**< file descriptor shared from ION or DMA buffer */
 	int property;
+	/**< source of the memory:
+	 *  APUSYS_MEM_PROP_ALLOC, APUSYS_MEM_PROP_IMPORT
+	 */
+
+	unsigned long long khandle; /**< [ION] kernel handle imported from fd */
+
+	struct dma_buf *d; /**< [AOSP] DMA buffer */
+	struct dma_buf_attachment *attach;
+	/**< [AOSP] DMA buffer attachment used to get scatter list table */
+	struct sg_table *sgt; /**< [AOSP] scatter list table used to map iova */
 };
+#endif
 
 struct apusys_mdla_data {
 	uint64_t pmu_kva;
@@ -117,6 +132,28 @@ struct apusys_cmd_hnd {
 	int ctx_id;
 };
 
+struct apusys_cmdbuf {
+	void *kva;
+	unsigned int size;
+};
+
+struct apusys_cmd_handle {
+	struct apusys_cmdbuf *cmdbufs;
+	unsigned int num_cmdbufs;
+
+	uint64_t kid;
+	uint32_t subcmd_idx;
+	uint32_t boost;
+	uint32_t ip_time;
+
+	uint32_t multicore_total;
+	int cluster_size;
+
+	int (*context_callback)(int a, int b, uint8_t c);
+	uint32_t vlm_ctx;
+};
+
+
 struct apusys_firmware_hnd {
 	char name[32];
 	uint32_t magic; // for user checking byself
@@ -142,13 +179,16 @@ struct apusys_preempt_hnd {
 };
 
 /* device definition */
+#define APUSYS_DEVICE_META_SIZE (32)
+
 struct apusys_device {
 	int dev_type;
 	int idx;
 	int preempt_type;
 	uint8_t preempt_level;
+	char meta_data[APUSYS_DEVICE_META_SIZE];
 
-	void *private; // record private structure
+	void *private; // for hw driver to record private structure
 
 	int (*send_cmd)(int type, void *hnd, struct apusys_device *dev);
 };
@@ -190,16 +230,14 @@ struct apusys_device {
  *      success: 0
  *      fail: linux error code (negative value)
  */
-extern int apusys_register_device(struct apusys_device *dev);
-extern int apusys_unregister_device(struct apusys_device *dev);
+int apusys_register_device(struct apusys_device *dev);
+int apusys_unregister_device(struct apusys_device *dev);
 
-extern uint64_t apusys_mem_query_kva(uint32_t iova);
-extern uint32_t apusys_mem_query_iova(uint64_t kva);
+uint64_t apusys_mem_query_kva(uint64_t iova);
+uint64_t apusys_mem_query_iova(uint64_t kva);
 
-extern int apusys_mem_flush(struct apusys_kmem *mem);
-extern int apusys_mem_invalidate(struct apusys_kmem *mem);
-
-extern struct device *mdw_device;
+int apusys_mem_flush(struct apusys_kmem *mem);
+int apusys_mem_invalidate(struct apusys_kmem *mem);
 
 
 #endif

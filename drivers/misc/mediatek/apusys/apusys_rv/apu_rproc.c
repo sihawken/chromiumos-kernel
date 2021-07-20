@@ -174,7 +174,7 @@ static int apu_probe(struct platform_device *pdev)
 	int ret = 0;
 	struct device_node *apupower_node;
 	struct platform_device *apupower_pdev;
-
+printk("%s %d: 11111111111111 \n", __FUNCTION__, __LINE__);
 	ret = device_rename(dev, "apusys_rv");
 	if(ret) {
 		dev_info(dev, "unable to modify device name\n");
