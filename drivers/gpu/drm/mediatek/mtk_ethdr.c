@@ -8,14 +8,19 @@
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_address.h>
+#include <linux/pm_runtime.h>
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#include <linux/soc/mediatek/mtk-mmsys.h>
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
-#include "mtk_ethdr.h"
+#include "mtk_disp_pseudo_ovl.h"
 
+#define MIX_INTEN		0x4
+	#define MIX_FME_CPL_INTEN	BIT(1)
+#define MIX_INTSTA		0x8
 #define MIX_EN			0xc
 #define MIX_RST			0x14
 #define MIX_ROI_SIZE		0x18
@@ -45,19 +50,8 @@
 #define VDO1_CONFIG_SW0_RST_B 0x1d0
 #define VDO1_CONFIG_SW1_RST_B 0x1d4
 	#define HDR_ASYNC_RESET_BIT (BIT(19) | BIT(20) | BIT(21) | BIT(22) | BIT(23))
-#define VDO1_CONFIG_HDR_BE_ASYNC_CFG_WD 0xe70
-#define VDO1_CONFIG_HDR_TOP_CFG 0xd00
-	#define HDR_ALPHA_SEL_MIXER_IN1 BIT(20)
-	#define HDR_ALPHA_SEL_MIXER_IN2 BIT(21)
-	#define HDR_ALPHA_SEL_MIXER_IN3 BIT(22)
-	#define HDR_ALPHA_SEL_MIXER_IN4 BIT(23)
-#define VDO1_CONFIG_MIXER_IN1_ALPHA 0xd30
-#define VDO1_CONFIG_MIXER_IN2_ALPHA 0xd34
-#define VDO1_CONFIG_MIXER_IN3_ALPHA 0xd38
-#define VDO1_CONFIG_MIXER_IN4_ALPHA 0xd3c
-	#define DEFAULT_9BIT_ALPHA 0x01000100
-#define VDO1_CONFIG_MIXER_IN4_PAD   0xd4c
 
+#define DEFAULT_9BIT_ALPHA	0x100
 #define	MIXER_ALPHA_AEN		BIT(8)
 #define	MIXER_ALPHA		0xff
 #define ETHDR_CLK_NUM		13
@@ -84,6 +78,11 @@ struct mtk_ethdr {
 	struct cmdq_client_reg top_cmdq_base;
 	struct mtk_ethdr_comp ethdr_comp[ETHDR_ID_MAX];
 	struct clk_bulk_data ethdr_clk[ETHDR_CLK_NUM];
+	struct device *pseudo_ovl_dev;
+	struct device *mmsys_dev;
+	void (*vblank_cb)(void *data);
+	void *vblank_cb_data;
+	int irq;
 };
 
 static const char * const ethdr_comp_str[] = {
@@ -113,36 +112,40 @@ static const char * const ethdr_clk_str[] = {
 	"vdo_be_async",
 };
 
-static const unsigned int alpha_source_sel[] = {
-	HDR_ALPHA_SEL_MIXER_IN1,
-	HDR_ALPHA_SEL_MIXER_IN2,
-	HDR_ALPHA_SEL_MIXER_IN3,
-	HDR_ALPHA_SEL_MIXER_IN4,
-};
-
-void mtk_ethdr_layer_on(struct device *dev, unsigned int idx,
-			struct cmdq_pkt *cmdq_pkt)
+void mtk_ethdr_enable_vblank(struct device *dev,
+			     void (*vblank_cb)(void *),
+			     void *vblank_cb_data)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
-	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
 
-	dev_dbg(dev, "%s+ idx:%d", __func__, idx);
+	priv->vblank_cb = vblank_cb;
+	priv->vblank_cb_data = vblank_cb_data;
 
-	if (idx < 4)
-		mtk_ddp_write_mask(cmdq_pkt, BIT(idx), &mixer->cmdq_base,
-				   mixer->regs, MIX_SRC_CON, BIT(idx));
+	writel(MIX_FME_CPL_INTEN, priv->ethdr_comp[ETHDR_MIXER].regs + MIX_INTEN);
 }
 
-void mtk_ethdr_layer_off(struct device *dev, unsigned int idx,
-			 struct cmdq_pkt *cmdq_pkt)
+void mtk_ethdr_disable_vblank(struct device *dev)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
-	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
 
-	dev_dbg(dev, "%s+ idx:%d", __func__, idx);
+	priv->vblank_cb = NULL;
+	priv->vblank_cb_data = NULL;
 
-	if (idx < 4)
-		mtk_ddp_write(cmdq_pkt, 0, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_SIZE(idx));
+	writel(0x0, priv->ethdr_comp[ETHDR_MIXER].regs + MIX_INTEN);
+}
+
+static irqreturn_t mtk_ethdr_irq_handler(int irq, void *dev_id)
+{
+	struct mtk_ethdr *priv = dev_id;
+
+	writel(0x0, priv->ethdr_comp[ETHDR_MIXER].regs + MIX_INTSTA);
+
+	if (!priv->vblank_cb)
+		return IRQ_NONE;
+
+	priv->vblank_cb(priv->vblank_cb_data);
+
+	return IRQ_HANDLED;
 }
 
 void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,
@@ -157,21 +160,33 @@ void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,
 	unsigned int alpha_con = 0;
 	unsigned int fmt = 0;
 
-	if (state->base.fb && state->base.fb->format->has_alpha) {
-		alpha_con = MIXER_ALPHA_AEN | MIXER_ALPHA;
-		mtk_ddp_write_mask(cmdq_pkt, 0, &priv->top_cmdq_base, priv->top_regs,
-				   VDO1_CONFIG_HDR_TOP_CFG, alpha_source_sel[idx]);
-	} else {
-		mtk_ddp_write_mask(cmdq_pkt, ~0, &priv->top_cmdq_base, priv->top_regs,
-				   VDO1_CONFIG_HDR_TOP_CFG, alpha_source_sel[idx]);
-	}
+	dev_dbg(dev, "%s+ idx:%d", __func__, idx);
 
 	if (idx >= 4)
 		return;
 
+	mtk_pseudo_ovl_layer_config(priv->pseudo_ovl_dev, idx, state, cmdq_pkt);
+
+	if (!pending->enable) {
+		mtk_ddp_write(cmdq_pkt, 0, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_SIZE(idx));
+		return;
+	}
+
+	if (state->base.fb && state->base.fb->format->has_alpha) {
+		alpha_con = MIXER_ALPHA_AEN | MIXER_ALPHA;
+		mtk_mmsys_ddp_config(priv->mmsys_dev, MMSYS_CONFIG_HDR_ALPHA_SEL,
+				     idx + 1, 0, cmdq_pkt);
+	} else {
+		mtk_mmsys_ddp_config(priv->mmsys_dev, MMSYS_CONFIG_HDR_ALPHA_SEL,
+				     idx + 1, 1, cmdq_pkt);
+	}
+
 	mtk_ddp_write(cmdq_pkt, src_size, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_SIZE(idx));
 	mtk_ddp_write(cmdq_pkt, offset, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_OFFSET(idx));
-	mtk_ddp_write_mask(cmdq_pkt, alpha_con, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_CON(idx), 0x1ff);
+	mtk_ddp_write_mask(cmdq_pkt, alpha_con, &mixer->cmdq_base, mixer->regs, MIX_L_SRC_CON(idx),
+			   0x1ff);
+	mtk_ddp_write_mask(cmdq_pkt, BIT(idx), &mixer->cmdq_base, mixer->regs, MIX_SRC_CON,
+			   BIT(idx));
 }
 
 void mtk_ethdr_config(struct device *dev, unsigned int w,
@@ -185,8 +200,11 @@ void mtk_ethdr_config(struct device *dev, unsigned int w,
 	struct mtk_ethdr_comp *gfx_fe1 = &priv->ethdr_comp[ETHDR_GFX_FE1];
 	struct mtk_ethdr_comp *vdo_be = &priv->ethdr_comp[ETHDR_VDO_BE];
 	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
+	int i;
 
 	dev_dbg(dev, "%s-w:%d, h:%d\n", __func__, w, h);
+
+	mtk_pseudo_ovl_config(priv->pseudo_ovl_dev, w, h, vrefresh, bpc, cmdq_pkt);
 
 	mtk_ddp_write(cmdq_pkt, HDR_VDO_FE_0804_BYPASS_ALL, &vdo_fe0->cmdq_base,
 		      vdo_fe0->regs, HDR_VDO_FE_0804_HDR_DM_FE);
@@ -217,24 +235,26 @@ void mtk_ethdr_config(struct device *dev, unsigned int w,
 	mtk_ddp_write_mask(cmdq_pkt, MIX_SRC_L0_EN, &mixer->cmdq_base, mixer->regs,
 		      MIX_SRC_CON, MIX_SRC_L0_EN);
 
-	mtk_ddp_write(cmdq_pkt, (h << 16) | (w / 2), &priv->top_cmdq_base,
-		      priv->top_regs, VDO1_CONFIG_HDR_BE_ASYNC_CFG_WD);
-	mtk_ddp_write(cmdq_pkt, 0, &priv->top_cmdq_base, priv->top_regs,
-		      VDO1_CONFIG_MIXER_IN4_PAD);
-	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
-		      VDO1_CONFIG_MIXER_IN1_ALPHA);
-	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
-		      VDO1_CONFIG_MIXER_IN2_ALPHA);
-	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
-		      VDO1_CONFIG_MIXER_IN3_ALPHA);
-	mtk_ddp_write(cmdq_pkt, DEFAULT_9BIT_ALPHA, &priv->top_cmdq_base, priv->top_regs,
-		      VDO1_CONFIG_MIXER_IN4_ALPHA);
+	mtk_mmsys_ddp_config(priv->mmsys_dev, MMSYS_CONFIG_HDR_BE_ASYNC_WIDTH, 0,
+			     (w / 2), cmdq_pkt);
+	mtk_mmsys_ddp_config(priv->mmsys_dev, MMSYS_CONFIG_HDR_BE_ASYNC_HEIGHT, 0,
+			     h, cmdq_pkt);
+	mtk_mmsys_ddp_config(priv->mmsys_dev, MMSYS_CONFIG_MIXER_IN_CH_SWAP, 4, 0, cmdq_pkt);
+
+	for (i = 1; i <= 4; i++) {
+		mtk_mmsys_ddp_config(priv->mmsys_dev, MMSYS_CONFIG_MIXER_IN_ALPHA_ODD, i,
+				     DEFAULT_9BIT_ALPHA, cmdq_pkt);
+		mtk_mmsys_ddp_config(priv->mmsys_dev, MMSYS_CONFIG_MIXER_IN_ALPHA_EVEN, i,
+				     DEFAULT_9BIT_ALPHA, cmdq_pkt);
+	}
 }
 
 void mtk_ethdr_start(struct device *dev)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
 	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
+
+	mtk_pseudo_ovl_start(priv->pseudo_ovl_dev);
 
 	mtk_ddp_write(NULL, 1, &mixer->cmdq_base, mixer->regs, MIX_EN);
 }
@@ -243,6 +263,8 @@ void mtk_ethdr_stop(struct device *dev)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
 	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
+
+	mtk_pseudo_ovl_stop(priv->pseudo_ovl_dev);
 
 	mtk_ddp_write(NULL, 0, &mixer->cmdq_base, mixer->regs, MIX_EN);
 	mtk_ddp_write(NULL, 1, &mixer->cmdq_base, mixer->regs, MIX_RST);
@@ -263,6 +285,8 @@ int mtk_ethdr_clk_enable(struct device *dev)
 	int i, ret;
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
 
+	mtk_pseudo_ovl_clk_enable(priv->pseudo_ovl_dev);
+
 	ret = clk_bulk_prepare_enable(ETHDR_CLK_NUM, priv->ethdr_clk);
 	if (ret)
 		dev_err(dev,
@@ -275,22 +299,40 @@ void mtk_ethdr_clk_disable(struct device *dev)
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
 	int i;
 
+	mtk_pseudo_ovl_clk_disable(priv->pseudo_ovl_dev);
+
 	clk_bulk_disable_unprepare(ETHDR_CLK_NUM, priv->ethdr_clk);
+}
+
+unsigned int mtk_ethdr_layer_nr(struct device *dev)
+{
+	return 4;
 }
 
 static int mtk_ethdr_bind(struct device *dev, struct device *master,
 			  void *data)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
+	struct platform_device *pseudo_ovl;
 	struct drm_device *drm_dev = data;
 	struct mtk_drm_private *drm_private = drm_dev->dev_private;
-	struct device *mmsys_dev = drm_private->mmsys_dev;
 
-	priv->top_regs = of_iomap(mmsys_dev->of_node, 0);
+	priv->mmsys_dev = drm_private->mmsys_dev;
+	priv->top_regs = of_iomap(priv->mmsys_dev->of_node, 0);
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (cmdq_dev_get_client_reg(mmsys_dev, &priv->top_cmdq_base, 0))
+	if (cmdq_dev_get_client_reg(priv->mmsys_dev, &priv->top_cmdq_base, 0))
 		dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");
 #endif
+
+	/* Bring up pseudo ovl rdma and merge */
+	pseudo_ovl = platform_device_register_data(dev, "mediatek-disp-pseudo-ovl",
+						   PLATFORM_DEVID_AUTO, (void *)priv->mmsys_dev,
+						   sizeof(*priv->mmsys_dev));
+	if (IS_ERR(pseudo_ovl))
+		return PTR_ERR(pseudo_ovl);
+
+	priv->pseudo_ovl_dev = &pseudo_ovl->dev;
+
 	return 0;
 }
 
@@ -335,6 +377,19 @@ static int mtk_ethdr_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+	priv->irq = platform_get_irq(pdev, 0);
+	if (priv->irq < 0)
+		priv->irq = 0;
+
+	if (priv->irq) {
+		ret = devm_request_irq(dev, priv->irq, mtk_ethdr_irq_handler,
+				       IRQF_TRIGGER_NONE, dev_name(dev), priv);
+		if (ret < 0) {
+			dev_err(dev, "Failed to request irq %d: %d\n", priv->irq, ret);
+			return ret;
+		}
+	}
+
 	platform_set_drvdata(pdev, priv);
 
 	ret = component_add(dev, &mtk_ethdr_component_ops);
@@ -342,6 +397,7 @@ static int mtk_ethdr_probe(struct platform_device *pdev)
 		dev_notice(dev, "Failed to add component: %d\n", ret);
 
 	dev_info(dev, "%s-\n", __func__);
+	pm_runtime_enable(dev);
 
 	return ret;
 }
@@ -349,6 +405,7 @@ static int mtk_ethdr_probe(struct platform_device *pdev)
 static int mtk_ethdr_remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mtk_ethdr_component_ops);
+	pm_runtime_disable(&pdev->dev);
 	return 0;
 }
 

@@ -164,7 +164,6 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
 	DDP_COMPONENT_PSEUDO_OVL,
-	DDP_COMPONENT_ETHDR,
 	DDP_COMPONENT_MERGE5,
 	DDP_COMPONENT_DP_INTF1,
 };
@@ -743,10 +742,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_PWM },
 	{ .compatible = "mediatek,mt8173-disp-od",
 	  .data = (void *)MTK_DISP_OD },
-	{ .compatible = "mediatek,mt8195-disp-pseudo-ovl",
-	  .data = (void *)MTK_DISP_PSEUDO_OVL },
 	{ .compatible = "mediatek,mt8195-disp-ethdr",
-	  .data = (void *)MTK_DISP_ETHDR },
+	  .data = (void *)MTK_DISP_PSEUDO_OVL },
 	{ }
 };
 
@@ -836,7 +833,6 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		if (comp_type == MTK_DISP_CCORR ||
 		    comp_type == MTK_DISP_COLOR ||
 		    comp_type == MTK_DISP_DSC ||
-		    comp_type == MTK_DISP_ETHDR ||
 		    comp_type == MTK_DISP_GAMMA ||
 		    comp_type == MTK_DISP_MERGE ||
 		    comp_type == MTK_DP_INTF ||
@@ -949,7 +945,6 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 #else
 	&mtk_dsi_driver,
 #endif
-	&mtk_disp_pseudo_ovl_driver,
 	&mtk_ethdr_driver,
 };
 

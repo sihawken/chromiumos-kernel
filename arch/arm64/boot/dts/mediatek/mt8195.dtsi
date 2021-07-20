@@ -2731,7 +2731,7 @@
 		};
 
 		vdo1_rdma0: vdo1_rdma@1c104000 {
-			compatible = "mediatek,mt8195-vdo1-rdma", "mediatek,mt8195-disp-pseudo-ovl";
+			compatible = "mediatek,mt8195-vdo1-rdma";
 			reg = <0 0x1c104000 0 0x1000>;
 			interrupts = <GIC_SPI 495 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA0>;

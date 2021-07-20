@@ -10,13 +10,14 @@
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
 #include "mtk_drm_drv.h"
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_mdp_rdma.h"
-#include "mtk_ethdr.h"
+#include "mtk_disp_pseudo_ovl.h"
 
 #define DISP_MERGE_ENABLE	0x0
 	#define MERGE_ENABLE BIT(0)
@@ -36,10 +37,6 @@
 #define DISP_MERGE_MUTE_0	0xf00
 
 #define VDO1_CONFIG_SW0_RST_B 0x1d0
-#define VDO1_CONFIG_MERGE0_ASYNC_CFG_WD 0xe30
-#define VDO1_CONFIG_MERGE1_ASYNC_CFG_WD 0xe40
-#define VDO1_CONFIG_MERGE2_ASYNC_CFG_WD 0xe50
-#define VDO1_CONFIG_MERGE3_ASYNC_CFG_WD 0xe60
 
 #define MTK_PSEUDO_OVL_SINGLE_PIPE_MAX_WIDTH 1920
 
@@ -97,7 +94,7 @@ struct mtk_disp_pseudo_ovl {
 	struct cmdq_client_reg top_cmdq_base;
 	void __iomem *top_regs;
 	const struct pseudo_ovl_data *data;
-	struct device *next_dev;
+	struct device *mmsys_dev;
 };
 
 static const char * const pseudo_ovl_comp_str[] = {
@@ -134,13 +131,6 @@ static const struct pseudo_ovl_comp_match comp_matches[PSEUDO_OVL_ID_MAX] = {
 	[PSEUDO_OVL_MERGE1] =	{ PSEUDO_OVL_TYPE_MERGE, 2 },
 	[PSEUDO_OVL_MERGE2] =	{ PSEUDO_OVL_TYPE_MERGE, 3 },
 	[PSEUDO_OVL_MERGE3] =	{ PSEUDO_OVL_TYPE_MERGE, 4 },
-};
-
-static const unsigned int merge_async_offset[] = {
-	VDO1_CONFIG_MERGE0_ASYNC_CFG_WD,
-	VDO1_CONFIG_MERGE1_ASYNC_CFG_WD,
-	VDO1_CONFIG_MERGE2_ASYNC_CFG_WD,
-	VDO1_CONFIG_MERGE3_ASYNC_CFG_WD,
 };
 
 static const unsigned int merge_async_reset_bit[] = {
@@ -210,14 +200,7 @@ static void mtk_pseudo_ovl_merge_config(struct mtk_pseudo_ovl_comp *comp,
 	mtk_ddp_write_mask(cmdq_pkt, CFG_10_NO_SWAP, &comp->cmdq_base,
 			   comp->regs, DISP_MERGE_CFG_10, ~0);
 	mtk_ddp_write_mask(cmdq_pkt, 1, &comp->cmdq_base, comp->regs,
-			   DISP_MERGE_ENABLE, ~0);
-}
-
-unsigned int mtk_pseudo_ovl_layer_nr(struct device *dev)
-{
-	struct mtk_disp_pseudo_ovl *pseudo_ovl = dev_get_drvdata(dev);
-
-	return pseudo_ovl->data->layer_nr;
+			   DISP_MERGE_ENABLE, MERGE_ENABLE);
 }
 
 void mtk_pseudo_ovl_layer_config(struct device *dev, unsigned int idx,
@@ -245,9 +228,8 @@ void mtk_pseudo_ovl_layer_config(struct device *dev, unsigned int idx,
 	merge = &pseudo_ovl->pseudo_ovl_comp[PSEUDO_OVL_MERGE_BASE + idx];
 
 	if (!pending->enable) {
-		mtk_ethdr_layer_off(pseudo_ovl->next_dev, idx, cmdq_pkt);
 		mtk_ddp_write_mask(cmdq_pkt, 0x0, &merge->cmdq_base, merge->regs,
-				   DISP_MERGE_ENABLE, 0x1);
+				   DISP_MERGE_ENABLE, MERGE_ENABLE);
 		mtk_mdp_rdma_stop(rdma_l->regs, cmdq_pkt, &rdma_l->cmdq_base);
 		mtk_mdp_rdma_stop(rdma_r->regs, cmdq_pkt, &rdma_r->cmdq_base);
 		return;
@@ -269,9 +251,11 @@ void mtk_pseudo_ovl_layer_config(struct device *dev, unsigned int idx,
 	}
 
 	mtk_pseudo_ovl_merge_config(merge, &merge_cfg, cmdq_pkt);
-	mtk_ddp_write_mask(cmdq_pkt, (pending->height << 16 | (pending->width / 2)),
-			   &pseudo_ovl->top_cmdq_base, pseudo_ovl->top_regs,
-			   merge_async_offset[idx], ~0);
+
+	mtk_mmsys_ddp_config(pseudo_ovl->mmsys_dev, MMSYS_CONFIG_MERGE_ASYNC_WIDTH,
+			     idx, pending->width / 2, cmdq_pkt);
+	mtk_mmsys_ddp_config(pseudo_ovl->mmsys_dev, MMSYS_CONFIG_MERGE_ASYNC_HEIGHT,
+			     idx, pending->height, cmdq_pkt);
 
 	rdma_config.source_width = pending->pitch / fmt_info->cpp[0];
 	rdma_config.csc_enable = fmt_info->is_yuv ? true : false;
@@ -289,7 +273,7 @@ void mtk_pseudo_ovl_layer_config(struct device *dev, unsigned int idx,
 	mtk_mdp_rdma_config(rdma_r->regs, &rdma_config, cmdq_pkt, &rdma_r->cmdq_base);
 
 	mtk_ddp_write_mask(cmdq_pkt, 0x1, &merge->cmdq_base, merge->regs,
-			   DISP_MERGE_ENABLE, 0x1);
+			   DISP_MERGE_ENABLE, MERGE_ENABLE);
 	mtk_ddp_write_mask(cmdq_pkt, 0x0, &merge->cmdq_base, merge->regs,
 			   DISP_MERGE_MUTE_0, 0x1);
 
@@ -298,9 +282,6 @@ void mtk_pseudo_ovl_layer_config(struct device *dev, unsigned int idx,
 		mtk_mdp_rdma_start(rdma_r->regs, cmdq_pkt, &rdma_r->cmdq_base);
 	else
 		mtk_mdp_rdma_stop(rdma_r->regs, cmdq_pkt, &rdma_r->cmdq_base);
-
-	mtk_ethdr_layer_config(pseudo_ovl->next_dev, idx, state, cmdq_pkt);
-	mtk_ethdr_layer_on(pseudo_ovl->next_dev, idx, cmdq_pkt);
 }
 
 void mtk_pseudo_ovl_config(struct device *dev, unsigned int w, unsigned int h,
@@ -310,6 +291,7 @@ void mtk_pseudo_ovl_config(struct device *dev, unsigned int w, unsigned int h,
 	struct mtk_disp_pseudo_ovl *pseudo_ovl = dev_get_drvdata(dev);
 
 	dev_info(dev, "%s w:%d, h:%d\n", __func__, w, h);
+
 	mtk_pseudo_ovl_fifo_setting(pseudo_ovl, cmdq_pkt);
 }
 
@@ -415,35 +397,6 @@ void mtk_pseudo_ovl_clk_disable(struct device *dev)
 	}
 }
 
-static int mtk_disp_pseudo_ovl_bind(struct device *dev, struct device *master,
-				    void *data)
-{
-	struct mtk_disp_pseudo_ovl *pseudo_ovl = dev_get_drvdata(dev);
-	struct drm_device *drm_dev = data;
-	struct mtk_drm_private *drm_private = drm_dev->dev_private;
-	struct device *mmsys_dev = drm_private->mmsys_dev;
-
-	pseudo_ovl->next_dev = mtk_drm_find_next_comp(drm_dev, dev);
-
-	pseudo_ovl->top_regs = of_iomap(mmsys_dev->of_node, 0);
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (cmdq_dev_get_client_reg(mmsys_dev, &pseudo_ovl->top_cmdq_base, 0))
-		dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");
-#endif
-
-	return 0;
-}
-
-static void mtk_disp_pseudo_ovl_unbind(struct device *dev, struct device *master,
-				       void *data)
-{
-}
-
-static const struct component_ops mtk_disp_pseudo_ovl_component_ops = {
-	.bind	= mtk_disp_pseudo_ovl_bind,
-	.unbind = mtk_disp_pseudo_ovl_unbind,
-};
-
 static int pseudo_ovl_comp_get_id(struct device *dev, struct device_node *node,
 				  enum mtk_pseudo_ovl_comp_type type)
 {
@@ -540,7 +493,7 @@ static int pseudo_ovl_comp_init(struct device *dev)
 	struct device_node *node, *parent;
 	int i, ret;
 
-	parent = dev->of_node->parent;
+	parent = dev->parent->of_node->parent;
 
 	for_each_child_of_node(parent, node) {
 		const struct of_device_id *of_id;
@@ -574,53 +527,6 @@ static int pseudo_ovl_comp_init(struct device *dev)
 	return 0;
 }
 
-static int mtk_disp_pseudo_ovl_probe(struct platform_device *pdev)
-{
-	struct mtk_disp_pseudo_ovl *priv;
-	struct device *dev = &pdev->dev;
-	int ret;
-	int i;
-
-	dev_info(dev, "%s+\n", __func__);
-
-	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-	if (!priv)
-		return -ENOMEM;
-
-	priv->data = of_device_get_match_data(dev);
-
-	platform_set_drvdata(pdev, priv);
-
-	ret = pseudo_ovl_comp_init(dev);
-	if (ret) {
-		dev_notice(dev, "pseudo_ovl comp init fail\n");
-		return ret;
-	}
-
-	ret = component_add(dev, &mtk_disp_pseudo_ovl_component_ops);
-	if (ret != 0) {
-		dev_notice(dev, "Failed to add component: %d\n", ret);
-
-		for (i = PSEUDO_OVL_MDP_RDMA0; i < PSEUDO_OVL_MERGE_BASE; i++)
-			pm_runtime_disable(priv->pseudo_ovl_comp[i].dev);
-	}
-	dev_info(dev, "%s-\n", __func__);
-	return ret;
-}
-
-static int mtk_disp_pseudo_ovl_remove(struct platform_device *pdev)
-{
-	struct mtk_disp_pseudo_ovl *pseudo_ovl = dev_get_drvdata(&pdev->dev);
-	int i;
-
-	component_del(&pdev->dev, &mtk_disp_pseudo_ovl_component_ops);
-
-	for (i = PSEUDO_OVL_MDP_RDMA0; i < PSEUDO_OVL_MERGE_BASE; i++)
-		pm_runtime_disable(pseudo_ovl->pseudo_ovl_comp[i].dev);
-
-	return 0;
-}
-
 static const struct pseudo_ovl_data mt8195_pseudo_ovl_driver_data = {
 	.layer_nr = 4,
 	.fifo.read_request_type = 7,
@@ -636,13 +542,62 @@ static const struct pseudo_ovl_data mt8195_pseudo_ovl_driver_data = {
 	.fifo.ultra_l_con_0 = 104,
 };
 
-static const struct of_device_id mtk_disp_pseudo_ovl_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8195-disp-pseudo-ovl",
+static const struct of_device_id pseudo_ovl_driver_dt_match[] = {
+	{ .compatible = "mediatek,mt8195-disp-ethdr",
 	  .data = &mt8195_pseudo_ovl_driver_data},
 	{},
 };
-
 MODULE_DEVICE_TABLE(of, mtk_disp_pseudo_ovl_driver_dt_match);
+
+static int mtk_disp_pseudo_ovl_probe(struct platform_device *pdev)
+{
+	struct mtk_disp_pseudo_ovl *priv;
+	struct device *dev = &pdev->dev;
+	struct device_node *phandle = dev->parent->of_node;
+	const struct of_device_id *of_id;
+	int ret;
+	int i;
+
+	dev_info(dev, "%s+\n", __func__);
+
+	of_id = of_match_node(pseudo_ovl_driver_dt_match, phandle);
+	if (!of_id)
+		return -ENODEV;
+
+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+	if (!priv)
+		return -ENOMEM;
+
+	priv->mmsys_dev = pdev->dev.platform_data;
+	priv->top_regs = of_iomap(priv->mmsys_dev->of_node, 0);
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	if (cmdq_dev_get_client_reg(priv->mmsys_dev, &priv->top_cmdq_base, 0))
+		dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");
+#endif
+
+	priv->data = of_id->data;
+	platform_set_drvdata(pdev, priv);
+
+	ret = pseudo_ovl_comp_init(dev);
+	if (ret) {
+		dev_notice(dev, "pseudo_ovl comp init fail\n");
+		return ret;
+	}
+
+	dev_info(dev, "%s-\n", __func__);
+	return ret;
+}
+
+static int mtk_disp_pseudo_ovl_remove(struct platform_device *pdev)
+{
+	struct mtk_disp_pseudo_ovl *pseudo_ovl = dev_get_drvdata(&pdev->dev);
+	int i;
+
+	for (i = PSEUDO_OVL_MDP_RDMA0; i < PSEUDO_OVL_MERGE_BASE; i++)
+		pm_runtime_disable(pseudo_ovl->pseudo_ovl_comp[i].dev);
+
+	return 0;
+}
 
 struct platform_driver mtk_disp_pseudo_ovl_driver = {
 	.probe = mtk_disp_pseudo_ovl_probe,
@@ -650,6 +605,6 @@ struct platform_driver mtk_disp_pseudo_ovl_driver = {
 	.driver = {
 			.name = "mediatek-disp-pseudo-ovl",
 			.owner = THIS_MODULE,
-			.of_match_table = mtk_disp_pseudo_ovl_driver_dt_match,
 		},
 };
+module_platform_driver(mtk_disp_pseudo_ovl_driver);
