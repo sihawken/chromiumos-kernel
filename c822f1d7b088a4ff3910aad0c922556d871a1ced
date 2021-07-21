@@ -16,6 +16,23 @@
       "message": "Hi Daniel, can you please have a close look at the way I merged the\nnet/bluetooth/hci_event.c?",
       "revId": "c822f1d7b088a4ff3910aad0c922556d871a1ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcda9f0c_f93b99db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-21T23:20:19Z",
+      "side": 1,
+      "message": "I\u0027m fighting rerere so don\u0027t review for now. I\u0027ll ping when ready.",
+      "revId": "c822f1d7b088a4ff3910aad0c922556d871a1ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
