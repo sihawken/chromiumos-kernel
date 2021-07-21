@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5d190a_fa667e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-21T23:10:42Z",
+      "side": 1,
+      "message": "Hi Daniel, can you please have a close look at the way I merged the\nnet/bluetooth/hci_event.c?",
+      "revId": "c822f1d7b088a4ff3910aad0c922556d871a1ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
