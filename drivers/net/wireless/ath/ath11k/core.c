@@ -17,8 +17,8 @@
 
 unsigned int ath11k_debug_mask;
 EXPORT_SYMBOL(ath11k_debug_mask);
-module_param_named(debug_mask, ath11k_debug_mask, uint, 0644);
-MODULE_PARM_DESC(debug_mask, "Debugging mask");
+/*module_param_named(debug_mask, ath11k_debug_mask, uint, 0644);
+MODULE_PARM_DESC(debug_mask, "Debugging mask");*/
 
 static unsigned int ath11k_crypto_mode;
 module_param_named(crypto_mode, ath11k_crypto_mode, uint, 0644);

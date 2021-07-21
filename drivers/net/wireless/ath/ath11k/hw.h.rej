@@ -1,0 +1,10 @@
+--- drivers/net/wireless/ath/ath11k/hw.h
++++ drivers/net/wireless/ath/ath11k/hw.h
+@@ -161,6 +161,7 @@ struct ath11k_hw_params {
+ 	bool idle_ps;
+ 	bool cold_boot_calib;
+ 	bool supports_suspend;
++	bool lmac_interrupt;
+ };
+ 
+ struct ath11k_hw_ops {

@@ -1,0 +1,21 @@
+--- drivers/net/wireless/ath/ath11k/dp_tx.c
++++ drivers/net/wireless/ath/ath11k/dp_tx.c
+@@ -791,9 +791,15 @@ int ath11k_dp_tx_htt_srng_setup(struct ath11k_base *ab, u32 ring_id,
+ 	cmd->ring_tail_off32_remote_addr_hi = (u64)tp_addr >>
+ 					      HAL_ADDR_MSB_REG_SHIFT;
+ 
+-	cmd->ring_msi_addr_lo = params.msi_addr & 0xffffffff;
+-	cmd->ring_msi_addr_hi = ((uint64_t)(params.msi_addr) >> 32) & 0xffffffff;
+-	cmd->msi_data = params.msi_data;
++	if (ab->hw_params.lmac_interrupt) {
++		cmd->ring_msi_addr_lo = lower_32_bits(params.msi_addr);
++		cmd->ring_msi_addr_hi = upper_32_bits(params.msi_addr);
++		cmd->msi_data = params.msi_data;
++	} else {
++		cmd->ring_msi_addr_lo = 0;
++		cmd->ring_msi_addr_hi = 0;
++		cmd->msi_data = 0;
++	}
+ 
+ 	cmd->intr_info = FIELD_PREP(
+ 			HTT_SRNG_SETUP_CMD_INTR_INFO_BATCH_COUNTER_THRESH,

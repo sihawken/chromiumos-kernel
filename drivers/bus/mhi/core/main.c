@@ -378,6 +378,7 @@ irqreturn_t mhi_irq_handler(int irq_number, void *dev)
 	dma_addr_t ptr = er_ctxt->rp;
 	void *dev_rp;
 
+	printk("Inside mhi interrupt irq\n");
 	if (!is_valid_ring_ptr(ev_ring, ptr)) {
 		dev_err(&mhi_cntrl->mhi_dev->dev,
 			"Event ring rp points outside of the event ring\n");

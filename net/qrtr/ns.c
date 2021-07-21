@@ -678,6 +678,8 @@ static void qrtr_ns_worker(struct work_struct *work)
 	struct kvec iv;
 	int ret;
 
+	printk("Abhi: Inside qrtr_ns_worker\n");
+
 	msg.msg_name = (struct sockaddr *)&sq;
 	msg.msg_namelen = sizeof(sq);
 
@@ -710,17 +712,21 @@ static void qrtr_ns_worker(struct work_struct *work)
 		ret = 0;
 		switch (cmd) {
 		case QRTR_TYPE_HELLO:
+			printk("Abhi Inside qrtr Hello\n");
 			ret = ctrl_cmd_hello(&sq);
 			break;
 		case QRTR_TYPE_BYE:
+			printk("Abhi Inside qrtr Bye\n"); 
 			ret = ctrl_cmd_bye(&sq);
 			break;
 		case QRTR_TYPE_DEL_CLIENT:
+			printk("Abhi Inside qrtr Del Client\n"); 
 			ret = ctrl_cmd_del_client(&sq,
 					le32_to_cpu(pkt->client.node),
 					le32_to_cpu(pkt->client.port));
 			break;
 		case QRTR_TYPE_NEW_SERVER:
+			printk("Abhi Inside qrtr New Server\n"); 
 			ret = ctrl_cmd_new_server(&sq,
 					le32_to_cpu(pkt->server.service),
 					le32_to_cpu(pkt->server.instance),
@@ -728,6 +734,7 @@ static void qrtr_ns_worker(struct work_struct *work)
 					le32_to_cpu(pkt->server.port));
 			break;
 		case QRTR_TYPE_DEL_SERVER:
+			printk("Abhi Inside Del Server\n"); 
 			ret = ctrl_cmd_del_server(&sq,
 					 le32_to_cpu(pkt->server.service),
 					 le32_to_cpu(pkt->server.instance),
@@ -735,15 +742,20 @@ static void qrtr_ns_worker(struct work_struct *work)
 					 le32_to_cpu(pkt->server.port));
 			break;
 		case QRTR_TYPE_EXIT:
+			printk("Abhi Inside qrtr Exit\n"); 
 		case QRTR_TYPE_PING:
+			printk("Abhi Inside qrtr Ping\n"); 
 		case QRTR_TYPE_RESUME_TX:
+			printk("Abhi Inside qrtr Resume\n"); 
 			break;
 		case QRTR_TYPE_NEW_LOOKUP:
+			printk("Abhi Inside qrtr New Look up\n"); 
 			ret = ctrl_cmd_new_lookup(&sq,
 					 le32_to_cpu(pkt->server.service),
 					 le32_to_cpu(pkt->server.instance));
 			break;
 		case QRTR_TYPE_DEL_LOOKUP:
+			printk("Abhi Inside qrtr Del Lookup\n");
 			ctrl_cmd_del_lookup(&sq,
 				    le32_to_cpu(pkt->server.service),
 				    le32_to_cpu(pkt->server.instance));
@@ -767,6 +779,8 @@ void qrtr_ns_init(void)
 {
 	struct sockaddr_qrtr sq;
 	int ret;
+
+	printk("Abhi: Inside qrtr init\n");
 
 	INIT_LIST_HEAD(&qrtr_ns.lookups);
 	INIT_WORK(&qrtr_ns.work, qrtr_ns_worker);

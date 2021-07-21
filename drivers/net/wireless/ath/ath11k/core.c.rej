@@ -1,0 +1,28 @@
+--- drivers/net/wireless/ath/ath11k/core.c
++++ drivers/net/wireless/ath/ath11k/core.c
+@@ -69,6 +69,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
+ 		.idle_ps = false,
+ 		.cold_boot_calib = true,
+ 		.supports_suspend = false,
++		.lmac_interrupt = true,
+ 	},
+ 	{
+ 		.hw_rev = ATH11K_HW_IPQ6018_HW10,
+@@ -108,6 +109,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
+ 		.idle_ps = false,
+ 		.cold_boot_calib = true,
+ 		.supports_suspend = false,
++		.lmac_interrupt = true,
+ 	},
+ 	{
+ 		.name = "qca6390 hw2.0",
+@@ -146,7 +148,8 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
+ 		.idle_ps = true,
+ 		.cold_boot_calib = false,
+ 		.supports_suspend = true,
+-	},
++		.lmac_interrupt = false,
++	}
+ };
+ 
+ int ath11k_core_suspend(struct ath11k_base *ab)
