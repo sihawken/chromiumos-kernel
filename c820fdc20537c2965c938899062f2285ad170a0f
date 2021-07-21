@@ -16,6 +16,40 @@
       "message": "Careful attention for this one conflict, please:\n\n\nnet/bluetooth/hci_event.c\n\nkept the first if ev-\u003ehandle, but used upstream if (ev-\u003estatus):\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n  if (!ev-\u003ehandle)\n    hdev-\u003eext_directed_advertising \u003d false;\n\n  if (ev-\u003estatus)\n    goto cleanup_instance;\n||||||| fcfbdfe9626e\n  if (ev-\u003estatus)\n    return;\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n  if (ev-\u003estatus) {\n    struct adv_info *adv;\n\n    adv \u003d hci_find_adv_instance(hdev, ev-\u003ehandle);\n    if (!adv)\n      return;\n\n    /* Remove advertising as it has been terminated */\n    hci_remove_adv_instance(hdev, ev-\u003ehandle);\n    mgmt_advertising_removed(NULL, hdev, ev-\u003ehandle);\n\n    return;\n  }\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.198\n\nalso added if (ev-\u003estatus !\u003d HCI_ERROR_CANCELLED_BY_HOST at the start\nof cleanup_insteace to match that in 5.10\n",
       "revId": "c820fdc20537c2965c938899062f2285ad170a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18237a98_0a10a6f4",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5284,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-21T22:46:32Z",
+      "side": 1,
+      "message": "This can not be correct; if ev-\u003estatus is !\u003d 0 the above goto is executed. I think the proper fix is to drop this part. Compare with upstream code to be sure.",
+      "revId": "c820fdc20537c2965c938899062f2285ad170a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a523051_b19e8f76",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5319,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-21T22:46:32Z",
+      "side": 1,
+      "message": "Alignment is wrong (tabs replaced with spaces). Not sure if anything really needs to change here. Again, pleae compare with upstream code.",
+      "revId": "c820fdc20537c2965c938899062f2285ad170a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
