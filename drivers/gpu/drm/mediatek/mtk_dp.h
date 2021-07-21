@@ -87,53 +87,6 @@ enum DPTx_FEC_ERROR_COUNT_TYPE {
 	FEC_PARITY_BIT_ERROR_COUNT             = 0x5,
 };
 
-struct DP_CTS_AUTO_REQ {
-	unsigned int test_link_training;
-	unsigned int test_pattern_req;
-	unsigned int test_edid_read;
-	unsigned int test_link_rate;	//06h:1.62Gbps, 0Ah:2.7Gbps
-	unsigned int test_lane_count;
-	//01h:color ramps,02h:black&white vertical,03h:color square
-	unsigned int test_pattern;
-	unsigned int test_h_total;
-	unsigned int test_v_total;
-	unsigned int test_h_start;
-	unsigned int test_v_start;
-	unsigned int test_hsync_width;
-	unsigned int test_hsync_polarity;
-	unsigned int test_vsync_width;
-	unsigned int test_vsync_polarity;
-	unsigned int test_h_width;
-	unsigned int test_v_height;
-	unsigned int test_sync_clk;
-	unsigned int test_color_fmt;
-	unsigned int test_dynamic_range;
-	unsigned int test_YCbCr_coefficient;
-	unsigned int test_bit_depth;
-	unsigned int test_refresh_denominator;
-	unsigned int test_interlaced;
-	unsigned int test_refresh_rate_numerator;
-	unsigned int test_aduio_channel_count;
-	unsigned int test_aduio_samling_rate;
-};
-
-enum DPTx_PG_Sel {
-	DPTx_PG_20bit	= 0,
-	DPTx_PG_80bit	= 1,
-	DPTx_PG_11bit	= 2,
-	DPTx_PG_8bit	= 3,
-	DPTx_PG_PRBS7	= 4,
-};
-
-enum DP_POWER_STATUS_TYPE {
-	DP_POWER_STATUS_NONE = 0,
-	DP_POWER_STATUS_AC_ON,
-	DP_POWER_STATUS_DC_ON,
-	DP_POWER_STATUS_PS_ON,
-	DP_POWER_STATUS_DC_OFF,
-	DP_POWER_STATUS_POWER_SAVING,
-};
-
 enum DP_LANECOUNT {
 	DP_LANECOUNT_1 = 0x1,
 	DP_LANECOUNT_2 = 0x2,
@@ -271,5 +224,6 @@ void mtk_dp_power_save(unsigned int status);
 void mtk_dp_set_adjust_phy(uint8_t c0, uint8_t cp1);
 int mdrv_DPTx_set_reTraining(struct mtk_dp *mtk_dp);
 void mdrv_DPTx_PatternSet(bool enable, int resolution);
-
+void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp);
+void mdrv_DPTx_CheckSinkESI(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD2002);
 #endif //__MTK_DP__H__

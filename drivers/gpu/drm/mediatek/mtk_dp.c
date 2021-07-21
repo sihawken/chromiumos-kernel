@@ -404,7 +404,7 @@ static void mdrv_DPTx_Set_MISC(struct mtk_dp *mtk_dp)
 	mhal_DPTx_SetMISC(mtk_dp, DPTX_MISC.ucMISC);
 }
 
-static void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp)
+void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp)
 {
 	mhal_DPTx_EnableBypassMSA(mtk_dp, false);
 	mdrv_DPTx_CalculateMN(mtk_dp);
@@ -494,16 +494,6 @@ static bool mdrv_DPTx_CheckSinkLock(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDP
 	}
 
 	return bLocked;
-}
-
-static void mdrv_DPTx_CheckSinkESI(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDPCD2002)
-{
-	u8 ubTempValue;
-
-	if (pDPCD20x[0x1]&BIT0) { // not support, clrear it.
-		ubTempValue = BIT0;
-		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00201, &ubTempValue, 0x1);
-	}
 }
 
 static void mdrv_DPTx_CheckSinkHPDEvent(struct mtk_dp *mtk_dp)
@@ -628,12 +618,6 @@ int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp)
 			mtk_dp->edid = NULL;
 			ret = DPTX_PLUG_OUT;
 		}
-	}
-
-	if (mtk_dp->training_info.usPHY_STS & HPD_INT_EVNET) {
-		dev_info(mtk_dp->dev, "HPD_INT_EVNET\n");
-		mtk_dp->training_info.usPHY_STS &= ~HPD_INT_EVNET;
-		mdrv_DPTx_CheckSinkHPDEvent(mtk_dp);
 	}
 
 	return ret;
@@ -1470,6 +1454,10 @@ static void mdrv_DPTx_HPD_HandleInISR(struct mtk_dp *mtk_dp)
 		dev_info(mtk_dp->dev, "HPD_DISCON_ISR\n");
 		queue_work(mtk_dp->workqueue, &mtk_dp->work);
 	}
+
+	if (mtk_dp->training_info.usPHY_STS & HPD_INT_EVNET)
+		queue_work(mtk_dp->workqueue, &mtk_dp->work);
+
 }
 
 static int DPTx_Int_Count;
@@ -1782,6 +1770,12 @@ static void mtk_dp_work_func(struct work_struct *work)
 	if (mtk_dp->bridge_attached) {
 		dev_info(mtk_dp->dev, "%s event = %d \n", __func__, event);
 		drm_helper_hpd_irq_event(mtk_dp->bridge.dev);
+	}
+
+	if (mtk_dp->training_info.usPHY_STS & HPD_INT_EVNET) {
+		dev_info(mtk_dp->dev, "HPD_INT_EVNET\n");
+		mtk_dp->training_info.usPHY_STS &= ~HPD_INT_EVNET;
+		mdrv_DPTx_CheckSinkHPDEvent(mtk_dp);
 	}
 }
 
