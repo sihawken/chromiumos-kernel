@@ -22,6 +22,30 @@
       },
       "revId": "5dbee6fd754e85cb4d42f2c61b70352dc120b975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093d2cb0_be90873c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-22T11:46:04Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, thanks for your comment. I have 2 question,\n1. One parameter of drm_atomic_get_new_connector_for_encoder(...) is \"struct drm_atomic_state\", how can I get this atomic state in .atomic_enable() (the atomic_enable use drm_bridge_state) interface.\n2. Do I need to call interface \"drm_connector_helper_add()\" and \"drm_connector_register()\" after call drm_atomic_get_new_connector_for_encoder(), and delete line 1811 to 1833?",
+      "parentUuid": "6d154339_ef59952c",
+      "range": {
+        "startLine": 1836,
+        "startChar": 8,
+        "endLine": 1836,
+        "endChar": 56
+      },
+      "revId": "5dbee6fd754e85cb4d42f2c61b70352dc120b975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
