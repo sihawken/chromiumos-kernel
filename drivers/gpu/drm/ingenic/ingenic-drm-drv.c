@@ -569,6 +569,7 @@ static void ingenic_drm_plane_atomic_update(struct drm_plane *plane,
 		if (priv->soc_info->map_noncoherent)
 			drm_fb_cma_sync_non_coherent(&priv->drm, oldstate, newstate);
 
+<<<<<<< HEAD   (7713d7 UPSTREAM: mt76: mt7915: fix PHY mode for DBDC)
 		crtc_state = newstate->crtc->state;
 
 		addr = drm_fb_cma_get_gem_addr(newstate->fb, newstate, 0);
@@ -578,6 +579,10 @@ static void ingenic_drm_plane_atomic_update(struct drm_plane *plane,
 
 		if (!priv->soc_info->has_osd || plane == &priv->f0)
 			hwdesc = &priv->dma_hwdescs->hwdesc_f0;
+=======
+		if (!priv->soc_info->has_osd || plane == &priv->f0)
+			hwdesc = priv->dma_hwdesc_f0;
+>>>>>>> BRANCH (4a23f1 CHROMIUM: Revert "Revert "drm/ast: Remove reference to struc)
 		else
 			hwdesc = &priv->dma_hwdescs->hwdesc_f1;
 
