@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/reset.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -87,6 +88,9 @@ void mtk_merge_stop(struct device *dev)
 	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
 
 	writel(0x0, priv->regs + DISP_REG_MERGE_CTRL);
+
+	if (priv->async_clk)
+		device_reset_optional(dev);
 }
 
 static void mtk_merge_fifo_setting(struct mtk_disp_merge *priv,
