@@ -16,6 +16,24 @@
       "message": "What is this for ? It only changes position of one option...",
       "revId": "bc8898387201757fd2afaac4661aeebbbaccc4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3530d2_222820a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492926
+      },
+      "writtenOn": "2021-07-22T18:46:32Z",
+      "side": 1,
+      "message": "Whenever olddefconfig is run by anyone this option moves around in the config.\n\nThis CL normalizes the config so that subsequent runs of olddefconfig no longer cause this churn.",
+      "parentUuid": "5d0b1a5f_99e22ba3",
+      "revId": "bc8898387201757fd2afaac4661aeebbbaccc4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
