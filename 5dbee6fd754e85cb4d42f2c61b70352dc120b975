@@ -46,6 +46,30 @@
       },
       "revId": "5dbee6fd754e85cb4d42f2c61b70352dc120b975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3aa12e_e284d124",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-22T11:54:01Z",
+      "side": 1,
+      "message": "1. suppose struct drm_bridge_state *bridge_state, bridge_state-\u003ebase.state can give drm_atomic_state.\n2. since you can get connector in atomic_enable(), you don\u0027t need to create connector in this bridge driver, so you can remove drm_connector_helper_add() and drm_connector_register() and remove the connector related functions",
+      "parentUuid": "093d2cb0_be90873c",
+      "range": {
+        "startLine": 1836,
+        "startChar": 8,
+        "endLine": 1836,
+        "endChar": 56
+      },
+      "revId": "5dbee6fd754e85cb4d42f2c61b70352dc120b975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
