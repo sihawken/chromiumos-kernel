@@ -232,6 +232,19 @@ properties:
       - items:
           - const: mediatek,mt8173-disp-od
 
+      # RDMA: read DMA
+      - items:
+          - const: mediatek,mt8195-vdo1-rdma
+
+      # MERGE: merge streams from two RDMA sources
+      - items:
+          - const: mediatek,mt8195-vdo1-merge
+
+      # ETHDR: see Documentation/devicetree/bindings/display/mediatek/mediatek,ethdr.yaml
+      # for details.
+      - items:
+          - const: mediatek,mt8195-disp-ethdr
+
   reg:
     description: Physical base address and length of the function block register space.
 
@@ -462,3 +475,30 @@ examples:
     dsc0: disp_dsc_wrap@1c009000 {
         /* See mediatek,dsc.yaml for details */
     };
+
+    vdo1_rdma0: vdo1_rdma@1c104000 {
+        compatible = "mediatek,mt8195-vdo1-rdma";
+        reg = <0 0x1c104000 0 0x1000>;
+        interrupts = <GIC_SPI 495 IRQ_TYPE_LEVEL_HIGH 0>;
+        clocks = <&vdosys1 CLK_VDO1_MDP_RDMA0>;
+        power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
+        iommus = <&iommu_vdo M4U_PORT_L2_MDP_RDMA0>;
+        mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x4000 0x1000>;
+    };
+
+    merge1: disp_vpp_merge@1c10c000 {
+        compatible = "mediatek,mt8195-vdo1-merge";
+        reg = <0 0x1c10c000 0 0x1000>;
+        interrupts = <GIC_SPI 503 IRQ_TYPE_LEVEL_HIGH 0>;
+        clocks = <&vdosys1 CLK_VDO1_VPP_MERGE0>,
+                 <&vdosys1 CLK_VDO1_MERGE0_DL_ASYNC>;
+        clock-names = "merge","merge_async";
+        power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
+        mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0xc000 0x1000>;
+        resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE0_DL_ASYNC>;
+    };
+
+    disp_ethdr@1c114000 {
+        /* See mediatek,ethdr.yaml for details */
+    };
+
