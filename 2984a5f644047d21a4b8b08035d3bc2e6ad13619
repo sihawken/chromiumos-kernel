@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9bd28a2_cd48cdb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444986
+      },
+      "writtenOn": "2021-07-22T10:52:39Z",
+      "side": 1,
+      "message": "Functionality Test:\nDumping memory stats while after the iperf traffic:\ncat /sys/kernel/debug/ieee80211/phy0/ath10k/memory_stats\nMemory Stats:\nmalloc size : 1109816\nce_ring_alloc size: 117408\ndma_alloc size:: 835636\ntx_dma_alloc size: 0\nskb_alloc size: 0\nhtc_skb_alloc size: 0\nhtt_tx_alloc size: 0\nwmi_alloc size: 0\nrx_post_buf size: 0\nnetbufs_rx_alloc size: 0\nrx_desc size: 1647044608\npeer_object size : 7448\nfifo_alloc size: 49152\n\nTotal size: 1649164068\n\nrx_buf count: 0\npeer_cache count: 819200\n\n\ncat /sys/kernel/debug/ieee80211/phy1/ath10k/memory_stats                                                                        \nMemory Stats:\nmalloc size : 1340832\nce_ring_alloc size: 153104\ndma_alloc size:: 3845792\ntx_dma_alloc size: 264772\nskb_alloc size: 925052\nhtc_skb_alloc size: 0\nhtt_tx_alloc size: 896\nwmi_alloc size: 896\nrx_post_buf size: 2809600\nnetbufs_rx_alloc size: 0\nrx_desc size: 2880768\npeer_object size : 5320\nfifo_alloc size: 98304\n\nTotal size: 12325336\n\nrx_buf count: 3\npeer_cache count: 3829404\n\nSanity Test:\n\nWe have carried Sanity test and below are the tests which we have carried with the results:\n\nConnected a wireless STA on 5Ghz and 2.4Ghz to Mistral and run connect/disconnect test from wireless STA’s on both 5GHz and 2.4Ghz - Test duration 1hr\n\nRun bi-directional traffic between the wirelessly connected 5GHz and 2.4Ghz station with wired STA connected to Mistral LAN0 - Test duration 2 days\n\nTest results: There was no kernel panic, reboot etc observed during this period.\n",
+      "revId": "2984a5f644047d21a4b8b08035d3bc2e6ad13619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
