@@ -87,6 +87,9 @@ properties:
       The available clocks are defined in dt-bindings/clock/mt*-clk.h
     const: 1
 
+  "#reset-cells":
+    const: 1
+
   mboxes:
     description: |
       Client use mailbox to communicate with GCE, it should have this

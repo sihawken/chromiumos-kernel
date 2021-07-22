@@ -36,6 +36,7 @@ enum mtk_ddp_comp_type {
 	MTK_DISP_BLS,
 	MTK_DISP_DSC,
 	MTK_DISP_MERGE,
+	MTK_DISP_PSEUDO_OVL,
 	MTK_DDP_COMP_TYPE_MAX,
 };
 
