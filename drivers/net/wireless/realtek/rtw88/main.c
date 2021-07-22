@@ -502,6 +502,84 @@ int rtw_dump_reg(struct rtw_dev *rtwdev, const u32 addr, const u32 size)
 }
 EXPORT_SYMBOL(rtw_dump_reg);
 
+void rtw_store_dfs_flag(struct ieee80211_hw *hw)
+{
+	struct wiphy *wiphy = hw->wiphy;
+	struct rtw_dev *rtwdev = hw->priv;
+	struct ieee80211_channel *ch;
+	struct ieee80211_supported_band *sband;
+	int i;
+
+	if (!wiphy || !wiphy->bands[NL80211_BAND_5GHZ])
+		return;
+
+	/* Currently mac80211 just don't allow active scan on DFS channels
+	 * because DFS master support is not yet implemented for client dvices.
+	 * This behavoir will make client impossible to connet to hidden AP
+	 * on DFS channels. To pratice the feature, a common way is to dismiss
+	 * the limit for a periond of time after hearing beacon in DFS channels.
+	 * So we take advantage of beacon hint in cfg80211, by replacing
+	 * IEEE80211_CHAN_RADAR of channel flags with IEEE80211_CHAN_NO_IR.
+	 */
+	sband = wiphy->bands[NL80211_BAND_5GHZ];
+	mutex_lock(&rtwdev->dfs_mutex);
+	rtwdev->dfs_channel_map = 0;
+	for (i = 0; i < sband->n_channels; i++) {
+		ch = &sband->channels[i];
+		if (ch->flags & IEEE80211_CHAN_DISABLED)
+			continue;
+		if (ch->flags & IEEE80211_CHAN_RADAR) {
+			rtw_dbg(rtwdev, RTW_DBG_REGD,
+				"set channel(%d) RADAR flags to NO_IR",
+				ch->hw_value);
+			ch->beacon_found = false;
+			ch->flags |= IEEE80211_CHAN_NO_IR;
+			ch->flags &= ~IEEE80211_CHAN_RADAR;
+			rtwdev->dfs_channel_map |= BIT(i);
+		}
+	}
+	mutex_unlock(&rtwdev->dfs_mutex);
+}
+
+static void rtw_dfs_work(struct work_struct *work)
+{
+	struct rtw_dev *rtwdev = container_of(work, struct rtw_dev,
+					      dfs_work.work);
+	struct ieee80211_hw *hw = rtwdev->hw;
+	struct wiphy *wiphy = hw->wiphy;
+	struct ieee80211_channel *ch;
+	struct ieee80211_supported_band *sband;
+	int i;
+
+	if (!wiphy || !wiphy->bands[NL80211_BAND_5GHZ])
+		return;
+
+	ieee80211_queue_delayed_work(rtwdev->hw, &rtwdev->dfs_work,
+				     RTW_DFS_DELAY_TIME);
+
+	if (!rtwdev->dfs_channel_map)
+		return;
+
+	/* Based on the design of beacon hint, active scan is always allowed
+	 * after beacon is probed in current channel. But we need to avoid it
+	 * once radar signal exits. So restore IEEE80211_CHAN_NO_IR periodically
+	 * to keep monitoring if no beacon is found, maybe due to radar signal.
+	 */
+	sband = wiphy->bands[NL80211_BAND_5GHZ];
+	mutex_lock(&rtwdev->dfs_mutex);
+	for (i = 0; i < sband->n_channels; i++) {
+		ch = &sband->channels[i];
+		if (rtwdev->dfs_channel_map & BIT(i)) {
+			ch->beacon_found = false;
+			ch->flags |= IEEE80211_CHAN_NO_IR;
+			rtw_dbg(rtwdev, RTW_DBG_REGD,
+				"restore NO_IR flag for channel(%d)\n",
+				 ch->hw_value);
+		}
+	}
+	mutex_unlock(&rtwdev->dfs_mutex);
+}
+
 void rtw_vif_assoc_changed(struct rtw_vif *rtwvif,
 			   struct ieee80211_bss_conf *conf)
 {
@@ -1823,6 +1901,7 @@ int rtw_core_init(struct rtw_dev *rtwdev)
 	rtwdev->tx_wq = alloc_workqueue("rtw_tx_wq", WQ_UNBOUND | WQ_HIGHPRI, 0);
 
 	INIT_DELAYED_WORK(&rtwdev->watch_dog_work, rtw_watch_dog_work);
+	INIT_DELAYED_WORK(&rtwdev->dfs_work, rtw_dfs_work);
 	INIT_DELAYED_WORK(&coex->bt_relink_work, rtw_coex_bt_relink_work);
 	INIT_DELAYED_WORK(&coex->bt_reenable_work, rtw_coex_bt_reenable_work);
 	INIT_DELAYED_WORK(&coex->defreeze_work, rtw_coex_defreeze_work);
@@ -1987,6 +2066,10 @@ int rtw_register_hw(struct rtw_dev *rtwdev, struct ieee80211_hw *hw)
 	rtwdev->bf_info.bfer_mu_cnt = 0;
 	rtwdev->bf_info.bfer_su_cnt = 0;
 
+	mutex_init(&rtwdev->dfs_mutex);
+	ieee80211_queue_delayed_work(rtwdev->hw, &rtwdev->dfs_work,
+				     RTW_DFS_DELAY_TIME);
+
 	return 0;
 }
 EXPORT_SYMBOL(rtw_register_hw);
@@ -1995,6 +2078,8 @@ void rtw_unregister_hw(struct rtw_dev *rtwdev, struct ieee80211_hw *hw)
 {
 	struct rtw_chip_info *chip = rtwdev->chip;
 
+	cancel_delayed_work_sync(&rtwdev->dfs_work);
+	mutex_destroy(&rtwdev->dfs_mutex);
 	ieee80211_unregister_hw(hw);
 	rtw_unset_supported_band(hw, chip);
 }
