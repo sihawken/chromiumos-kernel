@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85d76411_014c81dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517229
+      },
+      "writtenOn": "2021-07-22T14:19:48Z",
+      "side": 1,
+      "message": "Updated one comment after receiving an off line explanation from Tina.",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6643dab_ef4fb86f",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 2
@@ -31,6 +48,24 @@
       "writtenOn": "2021-07-21T14:59:46Z",
       "side": 1,
       "message": "You may be able to use dma_get_max_seg_size() instead of PAGE_SIZE here and in the loop below to end up with a more compact scatter list. I think it would definitely help for TLB trashing when the mapping operation ends up programming the hardware iommu. Maybe even for software?\n\nThe part I am not clear is, if vfd-\u003epfn are guest physical addresses, and we are running in a scenario where GPU is passed through, does that mean that the IOMMU GPU is using is the hardware one? In that case how does programming it with guest physical addresses here ends up working? Maybe I am simply not understanding yet how GPU pass through works.",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96a14ff_12070c25",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1517229
+      },
+      "writtenOn": "2021-07-22T14:19:48Z",
+      "side": 1,
+      "message": "Second paragraph, the part about different physical addresses and how IOMMU setup works, was explained to me by Tina off line in the meantime. So it is not relevant any more.",
+      "parentUuid": "a6643dab_ef4fb86f",
       "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
