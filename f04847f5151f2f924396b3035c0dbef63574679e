@@ -143,6 +143,24 @@
       "message": "Yunlong, what\u0027s the next step here?",
       "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719e91c7_d2a3b79d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-07-22T17:21:37Z",
+      "side": 1,
+      "message": "Do you intend to move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3043807?\n\nIf so, please abandon this patch.",
+      "parentUuid": "184ec9fe_68eb48de",
+      "revId": "f04847f5151f2f924396b3035c0dbef63574679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
