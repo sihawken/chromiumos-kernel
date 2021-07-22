@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a35ac98_812ec350",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5284,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-22T16:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18237a98_0a10a6f4",
+      "revId": "c820fdc20537c2965c938899062f2285ad170a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a523051_b19e8f76",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Also, the define does not exist in chromeos-4.19 ?",
       "parentUuid": "8a523051_b19e8f76",
+      "revId": "c820fdc20537c2965c938899062f2285ad170a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab18da10_2cee508c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5319,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-22T16:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1445a15d_e139f58c",
       "revId": "c820fdc20537c2965c938899062f2285ad170a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
