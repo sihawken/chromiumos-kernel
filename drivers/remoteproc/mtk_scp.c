@@ -16,6 +16,14 @@
 #include <linux/remoteproc.h>
 #include <linux/remoteproc/mtk_scp.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
+#include <linux/hrtimer.h>
+#include <linux/spinlock.h>
+#include <linux/jiffies.h>
+#include <linux/timer.h>
+#include <linux/kthread.h>
+#include <linux/delay.h>
+#include <linux/random.h>
+
 
 #include "mtk_common.h"
 #include "remoteproc_internal.h"
@@ -720,6 +728,54 @@ static void scp_remove_rpmsg_subdev(struct mtk_scp *scp)
 	}
 }
 
+
+
+
+static struct hrtimer test_timer;
+static spinlock_t test_lock;
+static struct task_struct * cancel_thread_task;
+static struct task_struct * start_thread_task;
+static atomic_t start_hrtimer_count = ATOMIC_INIT(0);
+static atomic_t cancel_hrtimer_count = ATOMIC_INIT(0);
+ 
+static int hrtimer_cancel_thread (void *arg) {
+    unsigned long flags;
+    printk("Allen hrtimer test: cancel thread start...\n");
+    msleep(31 * 1000);
+    while(1) {
+        spin_lock_irqsave(&test_lock, flags);
+        if(hrtimer_cancel(&test_timer)) {
+            atomic_inc(&cancel_hrtimer_count);
+        }
+        spin_unlock_irqrestore(&test_lock, flags);
+        msleep(1 * 10);
+    }
+    return 0;
+}
+ 
+static int hrtimer_start_thread (void *arg) {
+    int time = 0;
+    printk("Allen hrtimer test: start thread start...\n");
+    msleep(30 * 1000);
+    while(true) {
+        time = get_random_int();
+        time = time % 50;
+        if (time < 0) time = time + 50;
+        if (! hrtimer_active(&test_timer)) {
+            atomic_inc(&start_hrtimer_count);
+            hrtimer_start(&test_timer,ktime_set(time / 1000, (time % 1000) * 1000000), HRTIMER_MODE_REL);
+        }
+        msleep(1 * 10);
+    }
+    return 0;
+}
+ 
+static enum hrtimer_restart hrtimer_timer_func(struct hrtimer *timer) {
+    //do nothing, just delay.
+    udelay(500 + get_random_int()%500);
+    return HRTIMER_NORESTART;
+}
+
 static int scp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -730,6 +786,23 @@ static int scp_probe(struct platform_device *pdev)
 	char *fw_name = "scp.img";
 	int ret, i;
 
+
+    printk("[%s][%d] Allen  test \n",__FUNCTION__,__LINE__);
+
+    spin_lock_init(&test_lock);
+    hrtimer_init(&test_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+    test_timer.function = hrtimer_timer_func;
+	printk("[%s][%d] Allen  cancel_thread_task create \n",__FUNCTION__,__LINE__);
+
+    cancel_thread_task = kthread_create(hrtimer_cancel_thread, NULL, "hrt_cancel_thread");
+
+	printk("[%s][%d] Allen  start_thread_task create \n",__FUNCTION__,__LINE__);
+
+    start_thread_task = kthread_run(hrtimer_start_thread, NULL, "hrt_start_thread");
+    kthread_bind(cancel_thread_task, 5);
+    wake_up_process(cancel_thread_task);
+	
+	
 	rproc = rproc_alloc(dev,
 			    np->name,
 			    &scp_ops,
