@@ -74,6 +74,7 @@ struct mtk_iommu_domain;
 struct mtk_iommu_bank_data {
 	void __iomem			*base;
 	int				irq;
+	int				id;
 	struct device			*pdev;
 	struct mtk_iommu_data		*pdata;   /* parent data */
 	spinlock_t			tlb_lock; /* lock for tlb range flush */

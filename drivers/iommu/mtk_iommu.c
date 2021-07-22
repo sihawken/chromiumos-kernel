@@ -241,17 +241,23 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 {
 	struct list_head *head = bank->pdata->hw_list;
 	bool has_pm = !!bank->pdev->pm_domain;
-	void __iomem *base = bank->base;
 	struct mtk_iommu_data *data;
+	void __iomem *base;
 	unsigned long flags;
 	int ret;
 	u32 tmp;
 
+
 	for_each_m4u(data, head) {
 		if (has_pm) {
-			if (pm_runtime_resume_and_get(data->dev) < 0)
+			ret = pm_runtime_resume_and_get(data->dev);
+			if (ret < 0) {
+				dev_warn(data->dev, "tlb flush pm get fail %d.\n", ret);
 				continue;
+			}
 		}
+
+		base = data->bank[bank->id].base;
 
 		spin_lock_irqsave(&bank->tlb_lock, flags);
 		writel_relaxed(F_INVLD_EN1 | F_INVLD_EN0,
@@ -275,7 +281,7 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 		spin_unlock_irqrestore(&bank->tlb_lock, flags);
 
 		if (has_pm)
-			pm_runtime_put(bank->pdev);
+			pm_runtime_put(data->dev);
 	}
 }
 
@@ -1018,6 +1024,7 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		if (bank->irq < 0)
 			return bank->irq;
 		bank->pdev = dev;
+		bank->id = i;
 		bank->pdata = data;
 		spin_lock_init(&bank->tlb_lock);
 	} while (++i < data->plat_data->bank_nr);
