@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a39b3a_d9e0c720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-07-23T05:14:23Z",
+      "side": 1,
+      "message": "building is failing in make allyesconfig for arm systems, please bisect your patches and fix\n\nchromeos-kernel-4_14-4.14.240-r1666: ERROR: \"__bad_cmpxchg\" [sound/soc/sof/intel/snd-sof-intel-hda-common.ko] undefined!",
+      "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
