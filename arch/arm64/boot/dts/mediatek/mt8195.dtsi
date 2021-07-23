@@ -2581,6 +2581,8 @@
 				      "clk_apupll_apupll2";
 			apusys,thermal-zones = "vpu1", "vpu2";
 
+			iommus = <&iommu_apu1 M4U_PORT_L31_APU_DATA>;
+
 			apu_combo_iommu0 {
 				compatible = "mediatek,apu_combo_iommu0";
 				iommus = <&iommu_apu0 M4U_PORT_L31_APU_DATA>;
