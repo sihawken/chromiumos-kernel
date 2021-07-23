@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ec07a2_90ef4bf1",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-23T05:48:53Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, seems get \"drm_connector\" through drm_atomic_get_new_connector_for_encoder(...) is not good method, because in function \"anx7625_connector_atomic_commit(...)\", I couldn\u0027t get private pointer of \"struct anx7625_data\" by \"connector_toanx7625(...)\", code as following:\nstatic inline struct anx7625_data *connector_to_anx7625(struct drm_connector *c)\n{\n        return container_of(c, struct anx7625_data, connector);\n}\nstatic void anx7625_connector_atomic_commit(struct drm_connector *conn,\n                                            struct drm_connector_state *state)\n{\n        struct anx7625_data *ctx \u003d connector_to_anx7625(conn);\n        ......\n}\n\nAlso, I looked up the drm connector source code, and didn\u0027t found any way to get \"anx7625_data\" struct by drm_connector pointer.\n\nDo you have any idea about how to get \"anx7625_data\" structure pointer in function \"anx7625_connector_atomic_commit(...)\" through drm_connector pointer?\nThanks,\nXin",
+      "range": {
+        "startLine": 2041,
+        "startChar": 1,
+        "endLine": 2042,
+        "endChar": 29
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
