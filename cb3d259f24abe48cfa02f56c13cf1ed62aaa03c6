@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf8f75a_e1aadfbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-07-23T00:05:05Z",
+      "side": 1,
+      "message": "Do we already have a bug to track upstreaming of this series?",
+      "revId": "cb3d259f24abe48cfa02f56c13cf1ed62aaa03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
