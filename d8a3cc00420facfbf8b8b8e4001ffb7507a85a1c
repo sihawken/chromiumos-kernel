@@ -34,6 +34,24 @@
       "parentUuid": "b0a39b3a_d9e0c720",
       "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f50cf90_7786dfa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-23T07:37:36Z",
+      "side": 1,
+      "message": "Hi Curtis,\n\nThe compile of snd-sof-intel-hda-common.ko on board arm-generic is successful with following extra options added to chromeos/config/armel/chromiumos-arm.flavour.config.\n\nCONFIG_SND_SOC_SOF_TOPLEVEL\u003dy\nCONFIG_PCI\u003dy\nCONFIG_SND_SOC_SOF_PCI\u003dm\nCONFIG_COMPILE_TEST\u003dy\nCONFIG_SND_SOC_SOF_INTEL_TOPLEVEL\u003dy\nCONFIG_SND_SOC_SOF_GEMINILAKE_SUPPORT\u003dy\n\nWould you tell me how to try the \u0027allyesconfig\u0027?\n\n\nRegards,\nBrent",
+      "parentUuid": "999344ef_428ca09d",
+      "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
