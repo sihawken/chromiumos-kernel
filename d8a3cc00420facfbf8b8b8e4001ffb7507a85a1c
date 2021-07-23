@@ -106,6 +106,24 @@
       "parentUuid": "f5066df8_0893d6a1",
       "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606fce6f_56add268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-23T17:10:10Z",
+      "side": 1,
+      "message": "Fix is applied to other CL 2944494 which needed to be reviewed:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2944494/11\n\nI tested it on a reworked octopus and checked the sof log to make sure it works as expected.",
+      "parentUuid": "c9b93f82_e76702d5",
+      "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
