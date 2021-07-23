@@ -70,6 +70,24 @@
       "parentUuid": "7f50cf90_7786dfa0",
       "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5066df8_0893d6a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-23T12:57:38Z",
+      "side": 1,
+      "message": "The patchset 11 should fix this issue. I will submit issues to SOF github for discussion first.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2944494/11",
+      "parentUuid": "cfc6d071_806e217f",
+      "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
