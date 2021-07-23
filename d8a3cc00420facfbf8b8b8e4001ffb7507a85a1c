@@ -52,6 +52,24 @@
       "parentUuid": "999344ef_428ca09d",
       "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc6d071_806e217f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-23T11:52:05Z",
+      "side": 1,
+      "message": "I think I got the problem.\n\nNew code in hda-dai.c is using set_mask_bits() macro to handle bitmap. This macro is based on cmpxchg() function which eventually calls assembly code in cmpxchg.h for optimization. However, ARMv6 only supports 32-bits operands while sof_ipc_dai_config::flags is a 8 bit integer.\n\nI will update the patch by removing the set_mask_bits() macro used in had-dai.c.",
+      "parentUuid": "7f50cf90_7786dfa0",
+      "revId": "d8a3cc00420facfbf8b8b8e4001ffb7507a85a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
