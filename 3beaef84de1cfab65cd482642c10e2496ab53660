@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e1008d_c631ee25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-07-26T06:00:15Z",
+      "side": 1,
+      "message": "Sorry about the terrible response time on this merge.\n\nYen-lin and others suggested landing the series with a merge commit (i.e., https://g3doc.corp.google.com/company/teams/chromeos/subteams/platforms/kernel/landing-a-merge-commit-with-the-cq.md?cl\u003dhead [google link only]).\n\nI deferred in part because I wanted a bisectable commit history, and in part because I thought the CQ could handle ~240 commits / iteration.\n\nFor a baseline, the bisectable history is probably not necessary. Because the CQ seems to handle ~50 commits / CQ iteration (based on gerrit quota, at least), the series should have been landed as a merge commit.\n\nGoing forward, I\u0027ll do this next time.",
+      "revId": "3beaef84de1cfab65cd482642c10e2496ab53660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
