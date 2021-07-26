@@ -2569,6 +2569,12 @@ static bool mt8195_is_volatile_reg(struct device *dev, unsigned int reg)
 	/* these auto-gen reg has read-only bit, so put it as volatile */
 	/* volatile reg cannot be cached, so cannot be set when power off */
 	switch (reg) {
+	case AUDIO_TOP_CON0:
+	case AUDIO_TOP_CON1:
+	case AUDIO_TOP_CON3:
+	case AUDIO_TOP_CON4:
+	case AUDIO_TOP_CON5:
+	case AUDIO_TOP_CON6:
 	case ASYS_IRQ_CLR:
 	case ASYS_IRQ_STATUS:
 	case ASYS_IRQ_MON1:
@@ -3022,6 +3028,11 @@ static const struct reg_sequence mt8195_afe_reg_defaults[] = {
 	{ ETDM_IN2_CON4, 0x12000100 },
 };
 
+static const struct reg_sequence mt8195_cg_patch[] = {
+	{ AUDIO_TOP_CON0, 0xfffffffb },
+	{ AUDIO_TOP_CON1, 0xfffffffa },
+};
+
 static int mt8195_afe_init_registers(struct mtk_base_afe *afe)
 {
 	return regmap_multi_reg_write(afe->regmap,
@@ -3048,6 +3059,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 {
 	struct mtk_base_afe *afe;
 	struct mt8195_afe_private *afe_priv;
+	struct resource *res;
 	struct device *dev = &pdev->dev;
 	int i, irq_id, ret;
 	struct snd_soc_component *component;
@@ -3068,6 +3080,11 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 	afe_priv = afe->platform_priv;
 	afe->dev = &pdev->dev;
 
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	afe->base_addr = devm_ioremap_resource(&pdev->dev, res);
+	if (IS_ERR(afe->base_addr))
+		return PTR_ERR(afe->base_addr);
+
 	/* initial audio related clock */
 	ret = mt8195_afe_init_clock(afe);
 	if (ret) {
@@ -3076,17 +3093,6 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 	}
 
 	spin_lock_init(&afe_priv->afe_ctrl_lock);
-
-	/* regmap init */
-	afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
-	if (IS_ERR(afe->regmap))
-		return PTR_ERR(afe->regmap);
-
-	ret = regmap_attach_dev(dev, afe->regmap, &mt8195_afe_regmap_config);
-	if (ret) {
-		dev_err(dev, "regmap_attach_dev fail, ret %d\n", ret);
-		return ret;
-	}
 
 	mutex_init(&afe->irq_alloc_lock);
 
@@ -3157,23 +3163,33 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, afe);
 
+	mt8195_afe_parse_of(afe, pdev->dev.of_node);
+
 	pm_runtime_enable(dev);
 	if (!pm_runtime_enabled(dev)) {
 		ret = mt8195_afe_runtime_resume(dev);
 		if (ret)
-			goto err_pm_disable;
+			return ret;
 	}
 
 	/* enable clock for regcache get default value from hw */
 	afe_priv->pm_runtime_bypass_reg_ctl = true;
 	pm_runtime_get_sync(dev);
 
-	ret = regmap_reinit_cache(afe->regmap, &mt8195_afe_regmap_config);
-	if (ret) {
-		dev_dbg(dev, "regmap_reinit_cache fail, ret %d\n", ret);
+	afe->regmap = devm_regmap_init_mmio(&pdev->dev, afe->base_addr,
+					    &mt8195_afe_regmap_config);
+	if (IS_ERR(afe->regmap)) {
+		ret = PTR_ERR(afe->regmap);
 		goto err_pm_put;
 	}
-	mt8195_afe_parse_of(afe, pdev->dev.of_node);
+
+
+	ret = regmap_register_patch(afe->regmap, mt8195_cg_patch,
+				    ARRAY_SIZE(mt8195_cg_patch));
+	if (ret < 0) {
+		dev_err(dev, "Failed to apply cg patch\n");
+		goto err_pm_put;
+	}
 
 	/* register component */
 	ret = devm_snd_soc_register_component(dev, &mt8195_afe_component,
@@ -3219,7 +3235,6 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 
 err_pm_put:
 	pm_runtime_put_sync(dev);
-err_pm_disable:
 	pm_runtime_disable(dev);
 
 	return ret;
@@ -3227,11 +3242,15 @@ err_pm_disable:
 
 static int mt8195_afe_pcm_dev_remove(struct platform_device *pdev)
 {
+	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
+
 	snd_soc_unregister_component(&pdev->dev);
+
 	pm_runtime_disable(&pdev->dev);
 	if (!pm_runtime_status_suspended(&pdev->dev))
 		mt8195_afe_runtime_suspend(&pdev->dev);
 
+	mt8195_afe_deinit_clock(afe);
 	return 0;
 }
 

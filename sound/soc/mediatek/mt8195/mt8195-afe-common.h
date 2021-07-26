@@ -124,6 +124,7 @@ struct clk;
 
 struct mt8195_afe_private {
 	struct clk **clk;
+	struct clk_lookup **lookup;
 	struct regmap *topckgen;
 	int pm_runtime_bypass_reg_ctl;
 #ifdef CONFIG_DEBUG_FS

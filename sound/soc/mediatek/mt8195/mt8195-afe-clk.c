@@ -12,6 +12,7 @@
 #include "mt8195-afe-common.h"
 #include "mt8195-afe-clk.h"
 #include "mt8195-reg.h"
+#include "mt8195-audsys-clk.h"
 
 static const char *aud_clks[MT8195_CLK_NUM] = {
 	/* xtal */
@@ -115,6 +116,8 @@ int mt8195_afe_init_clock(struct mtk_base_afe *afe)
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int i;
 
+	mt8195_audsys_clk_register(afe);
+
 	afe_priv->clk =
 		devm_kcalloc(afe->dev, MT8195_CLK_NUM, sizeof(*afe_priv->clk),
 			     GFP_KERNEL);
@@ -132,6 +135,11 @@ int mt8195_afe_init_clock(struct mtk_base_afe *afe)
 	}
 
 	return 0;
+}
+
+void mt8195_afe_deinit_clock(struct mtk_base_afe *afe)
+{
+	mt8195_audsys_clk_unregister(afe);
 }
 
 int mt8195_afe_enable_clk(struct mtk_base_afe *afe, struct clk *clk)
