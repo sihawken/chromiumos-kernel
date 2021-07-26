@@ -715,7 +715,11 @@ static inline void snd_intel8x0_update(struct intel8x0 *chip, struct ichdev *ich
 	int status, civ, i, step;
 	int ack = 0;
 
+<<<<<<< HEAD   (082d9f CHROMIUM: drm/virtio: return blob_mem as default for resourc)
 	if (!(ichdev->prepared || chip->in_measurement) || ichdev->suspended)
+=======
+	if (!ichdev->prepared || ichdev->suspended)
+>>>>>>> BRANCH (0050b3 ANDROID:  abi_gki_aarch64_qcom: Add additional symbols for a)
 		return;
 
 	spin_lock_irqsave(&chip->reg_lock, flags);
