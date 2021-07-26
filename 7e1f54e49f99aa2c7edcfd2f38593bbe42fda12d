@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e7f1d5b_27447ba8",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-26T09:07:24Z",
+      "side": 1,
+      "message": "Here will be panic if I get drm_connector through \"drm_atomic_get_new_connector_for_encoder()\".",
+      "range": {
+        "startLine": 1750,
+        "startChar": 28,
+        "endLine": 1750,
+        "endChar": 48
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17711686_538d8856",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 7
@@ -110,6 +133,30 @@
       "side": 1,
       "message": "I think you should also handle when the value is DRM_MODE_CONTENT_PROTECTION_DESIRED too. after the hw change is done, update the value to DRM_MODE_CONTENT_PROTECTION_ENABLED with drm_hdcp_update_content_protection()? see https://01.org/linuxgraphics/gfx-docs/drm/gpu/drm-kms-helpers.html#c.drm_hdcp_update_content_protection",
       "parentUuid": "a870f5d6_2761c59a",
+      "range": {
+        "startLine": 1769,
+        "startChar": 11,
+        "endLine": 1769,
+        "endChar": 46
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a985c1_f6f684a6",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-26T09:07:24Z",
+      "side": 1,
+      "message": "OK, got it.",
+      "parentUuid": "8cbe98e6_5574d75b",
       "range": {
         "startLine": 1769,
         "startChar": 11,
@@ -253,6 +300,30 @@
       "side": 1,
       "message": "\u0026drm_bridge_funcs.mode_fixup() is not called when \u0026drm_bridge_funcs.atomic_check() is implemented. And this driver already implemented mode_fixup(). So you might have to change it, see drm_atomic_bridge_check().\n\nyou still need to register connector to update the content_protection_property.",
       "parentUuid": "9e592e7c_36006c7e",
+      "range": {
+        "startLine": 2041,
+        "startChar": 1,
+        "endLine": 2042,
+        "endChar": 29
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3316159_e7a4cf9e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-26T09:07:24Z",
+      "side": 1,
+      "message": "That\u0027s problem. In the original patch, I have a drm_connector variable in \"anx7625_data\", and I can use \"container_of(c, struct anx7625_data, connector)\" to get \"anx7625_data\". But if use \"drm_atomic_get_new_connector_for_encoder\" to get a drm_connector pointer, then I cannot get bridge private data(anx7625_data) pointer in connector helper function through \"container_of(...)\".",
+      "parentUuid": "c418ea66_51cd81a9",
       "range": {
         "startLine": 2041,
         "startChar": 1,
