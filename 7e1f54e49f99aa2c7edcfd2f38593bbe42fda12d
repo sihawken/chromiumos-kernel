@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc7e1cd3_786a7563",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-26T06:15:22Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, based on Sean\u0027s requirement, the HDCP enable request control by userspace. It can be enabled in any time, so I removed DTS control flag.\nThanks,\nXin",
+      "parentUuid": "17711686_538d8856",
+      "range": {
+        "startLine": 1769,
+        "startChar": 11,
+        "endLine": 1769,
+        "endChar": 46
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80ec07a2_90ef4bf1",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 7
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "drm_connector_helper_funcs.atomic_commit() is only called in drm_atomic_helper_commit_writebacks(), and this function is \ncalled in drm_atomic_helper_commit_modeset_enables(), which will call drm_atomic_bridge_chain_enable() first for all bridge chains. drm_atomic_bridge_chain_enable() will call drm_bridge_funcs.atomic_enable.\n\ncan you move the content_protection value checking here?\nyou can get drm_connector_state by connector-\u003estate",
       "parentUuid": "80ec07a2_90ef4bf1",
+      "range": {
+        "startLine": 2041,
+        "startChar": 1,
+        "endLine": 2042,
+        "endChar": 29
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb11b42f_25e8950a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-26T06:15:22Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, based on Sean\u0027s requirement, I cannot move the content_protection checking to here, I need response userspace request(HDCP enable/disable) in any time.\nThanks,\nXin",
+      "parentUuid": "a7a15bcc_3a3b82e6",
       "range": {
         "startLine": 2041,
         "startChar": 1,
