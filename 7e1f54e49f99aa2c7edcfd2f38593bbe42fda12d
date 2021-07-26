@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a870f5d6_2761c59a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-26T06:54:36Z",
+      "side": 1,
+      "message": "Sorry, should be DRM_MODE_CONTENT_PROTECTION_UNDESIRED for disable HDCP.\nThanks,\nXin",
+      "parentUuid": "197deb8c_d246cdba",
+      "range": {
+        "startLine": 1769,
+        "startChar": 11,
+        "endLine": 1769,
+        "endChar": 46
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80ec07a2_90ef4bf1",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 7
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "atomic_commit seems only called in drm_atomic_helper_commit_modeset_enables(), where this function will also call drm_bridge_funcs.atomic_enable() first. Or perhaps you should check the value change in atomic_check?",
       "parentUuid": "eb11b42f_25e8950a",
+      "range": {
+        "startLine": 2041,
+        "startChar": 1,
+        "endLine": 2042,
+        "endChar": 29
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e592e7c_36006c7e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-07-26T06:54:36Z",
+      "side": 1,
+      "message": "Do you mean move the HDCP DESIRE/ENABLE check in bridge helper callback function atomic_check() to check? And no need to get drm_connector by \"drm_atomic_get_new_connector_for_encoder()\"?\nThanks!",
+      "parentUuid": "73891c8f_fe358785",
       "range": {
         "startLine": 2041,
         "startChar": 1,
