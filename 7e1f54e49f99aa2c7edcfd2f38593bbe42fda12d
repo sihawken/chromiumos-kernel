@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cbe98e6_5574d75b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-26T07:51:40Z",
+      "side": 1,
+      "message": "I think you should also handle when the value is DRM_MODE_CONTENT_PROTECTION_DESIRED too. after the hw change is done, update the value to DRM_MODE_CONTENT_PROTECTION_ENABLED with drm_hdcp_update_content_protection()? see https://01.org/linuxgraphics/gfx-docs/drm/gpu/drm-kms-helpers.html#c.drm_hdcp_update_content_protection",
+      "parentUuid": "a870f5d6_2761c59a",
+      "range": {
+        "startLine": 1769,
+        "startChar": 11,
+        "endLine": 1769,
+        "endChar": 46
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80ec07a2_90ef4bf1",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 7
@@ -205,6 +229,30 @@
       "side": 1,
       "message": "Do you mean move the HDCP DESIRE/ENABLE check in bridge helper callback function atomic_check() to check? And no need to get drm_connector by \"drm_atomic_get_new_connector_for_encoder()\"?\nThanks!",
       "parentUuid": "73891c8f_fe358785",
+      "range": {
+        "startLine": 2041,
+        "startChar": 1,
+        "endLine": 2042,
+        "endChar": 29
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c418ea66_51cd81a9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-26T07:51:40Z",
+      "side": 1,
+      "message": "\u0026drm_bridge_funcs.mode_fixup() is not called when \u0026drm_bridge_funcs.atomic_check() is implemented. And this driver already implemented mode_fixup(). So you might have to change it, see drm_atomic_bridge_check().\n\nyou still need to register connector to update the content_protection_property.",
+      "parentUuid": "9e592e7c_36006c7e",
       "range": {
         "startLine": 2041,
         "startChar": 1,
