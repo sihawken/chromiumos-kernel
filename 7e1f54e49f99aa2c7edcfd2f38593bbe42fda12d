@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "197deb8c_d246cdba",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-26T06:29:39Z",
+      "side": 1,
+      "message": "this is not related to dts. according to document, DRM_MODE_CONTENT_PROTECTION_DESIRED means userspace requested HDCP, any reason why do you disable HDCP when the value is DESIRED? thanks",
+      "parentUuid": "dc7e1cd3_786a7563",
+      "range": {
+        "startLine": 1769,
+        "startChar": 11,
+        "endLine": 1769,
+        "endChar": 46
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80ec07a2_90ef4bf1",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 7
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Hi Hsin-Yi, based on Sean\u0027s requirement, I cannot move the content_protection checking to here, I need response userspace request(HDCP enable/disable) in any time.\nThanks,\nXin",
       "parentUuid": "a7a15bcc_3a3b82e6",
+      "range": {
+        "startLine": 2041,
+        "startChar": 1,
+        "endLine": 2042,
+        "endChar": 29
+      },
+      "revId": "7e1f54e49f99aa2c7edcfd2f38593bbe42fda12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73891c8f_fe358785",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-07-26T06:29:39Z",
+      "side": 1,
+      "message": "atomic_commit seems only called in drm_atomic_helper_commit_modeset_enables(), where this function will also call drm_bridge_funcs.atomic_enable() first. Or perhaps you should check the value change in atomic_check?",
+      "parentUuid": "eb11b42f_25e8950a",
       "range": {
         "startLine": 2041,
         "startChar": 1,
