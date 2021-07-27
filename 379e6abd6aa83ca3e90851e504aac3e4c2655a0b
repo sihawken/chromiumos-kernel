@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1e3606_8d88d047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-07-27T16:59:51Z",
+      "side": 1,
+      "message": "Awesome! I have verified with my Brya that this is working. Thanks for the fast patch. Let\u0027s upstream this first, as nobody is blocked by this. \n\n-1 CR just to make sure not accidentally submit this. ",
+      "revId": "379e6abd6aa83ca3e90851e504aac3e4c2655a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
