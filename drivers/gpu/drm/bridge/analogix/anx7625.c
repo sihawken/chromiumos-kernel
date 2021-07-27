@@ -14,6 +14,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
+#include <linux/timer.h>
 #include <linux/types.h>
 #include <linux/usb/typec.h>
 #include <linux/usb/typec_dp.h>
@@ -29,6 +30,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_dp_helper.h>
 #include <drm/drm_edid.h>
+#include <drm/drm_hdcp.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_of.h>
 #include <drm/drm_panel.h>
@@ -307,7 +309,7 @@ static int anx7625_aux_dpcd_read(struct anx7625_data *ctx,
 				 AP_AUX_ADDR_7_0, addrl);
 	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
 				 AP_AUX_ADDR_15_8, addrm);
-	ret |= anx7625_write_and(ctx, ctx->i2c.rx_p0_client,
+	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
 				 AP_AUX_ADDR_19_16, addrh);
 
 	/* Enable aux access */
@@ -775,15 +777,74 @@ static int anx7625_dpi_config(struct anx7625_data *ctx)
 	return ret;
 }
 
-static int anx7625_hdcp_setting(struct anx7625_data *ctx)
+static int anx7625_read_flash_status(struct anx7625_data *ctx)
+{
+	return anx7625_reg_read(ctx, ctx->i2c.rx_p0_client, R_RAM_CTRL);
+}
+
+static int anx7625_hdcp_key_probe(struct anx7625_data *ctx)
+{
+	int ret, val;
+	struct device *dev = &ctx->client->dev;
+	u8 ident[32];
+
+	ret = anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
+				FLASH_ADDR_HIGH, 0x91);
+	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
+				 FLASH_ADDR_LOW, 0xA0);
+	if (ret < 0) {
+		DRM_DEV_ERROR(dev, "IO error : set key flash address.\n");
+		return ret;
+	}
+
+	ret = anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
+				FLASH_LEN_HIGH, (FLASH_BUF_LEN - 1) >> 8);
+	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
+				 FLASH_LEN_LOW, (FLASH_BUF_LEN - 1) & 0xFF);
+	if (ret < 0) {
+		DRM_DEV_ERROR(dev, "IO error : set key flash len.\n");
+		return ret;
+	}
+
+	ret = anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
+				R_FLASH_RW_CTRL, FLASH_READ);
+	ret |= readx_poll_timeout(anx7625_read_flash_status,
+				  ctx, val,
+				  ((val & FLASH_DONE) || (val < 0)),
+				  2000,
+				  2000 * 150);
+	if (ret) {
+		DRM_DEV_ERROR(dev, "flash read access fail!\n");
+		return -EIO;
+	}
+
+	ret = anx7625_reg_block_read(ctx, ctx->i2c.rx_p0_client,
+				     FLASH_BUF_BASE_ADDR,
+				     FLASH_BUF_LEN, ident);
+	if (ret < 0) {
+		DRM_DEV_ERROR(dev, "read flash data fail!\n");
+		return -EIO;
+	}
+
+	if (ident[29] == 0xFF && ident[30] == 0xFF && ident[31] == 0xFF)
+		return -EINVAL;
+
+	return 0;
+}
+
+static int anx7625_hdcp_config(struct anx7625_data *ctx, bool on)
 {
 	u8 bcap;
+	int ret;
 	struct device *dev = &ctx->client->dev;
 
-	if (!ctx->pdata.hdcp_support || !ctx->hdcp_en) {
-		DRM_DEV_DEBUG_DRIVER(dev, "hdcp_support(%d), hdcp_en(%d)\n",
-				     ctx->pdata.hdcp_support, ctx->hdcp_en);
-		DRM_DEV_DEBUG_DRIVER(dev, "disable HDCP by config\n");
+	ret = anx7625_hdcp_key_probe(ctx);
+	if (ret || !on) {
+		if (ret)
+			DRM_DEV_DEBUG_DRIVER(dev, "no key found, disable HDCP\n");
+		else
+			DRM_DEV_DEBUG_DRIVER(dev, "disable HDCP\n");
+
 		return anx7625_write_and(ctx, ctx->i2c.rx_p1_client,
 					 0xee, 0x9f);
 	}
@@ -797,7 +858,16 @@ static int anx7625_hdcp_setting(struct anx7625_data *ctx)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "enable HDCP 1.4\n");
 
-	return anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xee, 0x20);
+	ret = anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xee, 0x20);
+
+	/* Try auth flag */
+	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xec, 0x10);
+	/* Interrupt for DRM */
+	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xff, 0x01);
+	if (ret < 0)
+		DRM_DEV_ERROR(dev, "fail to enable HDCP\n");
+
+	return ret;
 }
 
 static void anx7625_dp_start(struct anx7625_data *ctx)
@@ -819,7 +889,10 @@ static void anx7625_dp_start(struct anx7625_data *ctx)
 		DRM_DEV_ERROR(dev, "IO error : enable video fail\n");
 
 	/* HDCP config */
-	anx7625_hdcp_setting(ctx);
+	if (ctx->hdcp_en)
+		anx7625_hdcp_config(ctx, true);
+	else
+		anx7625_hdcp_config(ctx, false);
 
 	if (ctx->pdata.is_dpi)
 		ret = anx7625_dpi_config(ctx);
@@ -828,6 +901,8 @@ static void anx7625_dp_start(struct anx7625_data *ctx)
 
 	if (ret < 0)
 		DRM_DEV_ERROR(dev, "MIPI phy setup error.\n");
+
+	ctx->dp_en = 1;
 }
 
 static void anx7625_dp_stop(struct anx7625_data *ctx)
@@ -857,6 +932,8 @@ static void anx7625_dp_stop(struct anx7625_data *ctx)
 	data = 0;
 	anx7625_aux_dpcd_read(ctx, 0x00, 0x06, 0x00, 1, &data);
 	DRM_DEV_DEBUG_DRIVER(dev, "DPCD 0x600:0x%x\n", data);
+
+	ctx->dp_en = 0;
 
 	return;
 }
@@ -1260,6 +1337,7 @@ static void anx7625_stop_dp_work(struct anx7625_data *ctx)
 {
 	ctx->hpd_status = 0;
 	ctx->hpd_high_cnt = 0;
+	ctx->hdcp_en = 0;
 	ctx->display_timing_valid = 0;
 }
 
@@ -1622,9 +1700,6 @@ static int anx7625_parse_dt(struct device *dev,
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "found MIPI DSI host node.\n");
 
-	if (of_property_read_bool(np, "analogix,hdcp-support"))
-		pdata->hdcp_support = 1;
-
 	pdata->tx_rx_to_two_ports =
 		of_property_read_bool(dev->of_node, "anx,tx-rx-to-two-ports");
 
@@ -1755,6 +1830,83 @@ static void anx7625_bridge_detach(struct drm_bridge *bridge)
 		device_link_del(ctx->link);
 }
 
+static inline struct anx7625_data *connector_to_anx7625(struct drm_connector *c)
+{
+	return container_of(c, struct anx7625_data, connector);
+}
+
+void hdcp_check_callback(struct timer_list *t)
+{
+	struct anx7625_data *ctx = from_timer(ctx, t, hdcp_timer);
+	struct device *dev = &ctx->client->dev;
+	u8 status;
+
+	anx7625_aux_dpcd_read(ctx, 0x00, 0x02, 0x00, 1, &status);
+	DRM_DEV_DEBUG_DRIVER(dev, "sink HDCP status check: %.02x\n", status);
+	if (status & BIT(6)) {
+		drm_hdcp_update_content_protection(&ctx->connector,
+					DRM_MODE_CONTENT_PROTECTION_ENABLED);
+		ctx->hdcp_cp = DRM_MODE_CONTENT_PROTECTION_ENABLED;
+		DRM_DEV_DEBUG_DRIVER(dev, "update CP to ENABLE\n");
+	}
+
+	del_timer(&ctx->hdcp_timer);
+}
+
+static int anx7625_connector_atomic_check(struct drm_connector *conn,
+					  struct drm_atomic_state *state)
+{
+	struct anx7625_data *ctx = connector_to_anx7625(conn);
+	struct device *dev = &ctx->client->dev;
+	int cp;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "hdcp state check\n");
+	cp = conn->state->content_protection;
+	if (cp == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+		if (ctx->hdcp_en) {
+			DRM_DEV_DEBUG_DRIVER(dev, "no need re-enable HDCP\n");
+			return 0;
+		}
+
+		ctx->hdcp_en = 1;
+
+		DRM_DEV_DEBUG_DRIVER(dev, "enable HDCP\n");
+		if (ctx->dp_en)
+			anx7625_hdcp_config(ctx, true);
+
+		timer_setup(&ctx->hdcp_timer, hdcp_check_callback, 0);
+		mod_timer(&ctx->hdcp_timer, jiffies + msecs_to_jiffies(5000));
+	}
+
+	if (cp == DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
+		if (ctx->hdcp_cp != DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+			DRM_ERROR("current CP is not DESIRED\n");
+			return -EINVAL;
+		}
+
+		ctx->hdcp_cp = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
+	}
+
+	if (cp == DRM_MODE_CONTENT_PROTECTION_ENABLED) {
+		DRM_ERROR("Userspace illegal set to PROTECTION ENABLE\n");
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static struct drm_connector_helper_funcs anx7625_connector_helper_funcs = {
+	.atomic_check = anx7625_connector_atomic_check
+};
+
+static const struct drm_connector_funcs anx7625_connector_funcs = {
+	.fill_modes = drm_helper_probe_single_connector_modes,
+	.destroy = drm_connector_cleanup,
+	.reset = drm_atomic_helper_connector_reset,
+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state
+};
+
 static int anx7625_bridge_attach(struct drm_bridge *bridge,
 				 enum drm_bridge_attach_flags flags)
 {
@@ -1770,6 +1922,40 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 		DRM_DEV_ERROR(dev, "Parent encoder object not found");
 		return -ENODEV;
 	}
+
+	err = drm_connector_init(bridge->dev, &ctx->connector,
+				 &anx7625_connector_funcs,
+				 ctx->bridge.type);
+	if (err) {
+		DRM_DEV_ERROR(dev, "Fail to initialize connector: %d\n", err);
+		return err;
+	}
+
+	drm_connector_helper_add(&ctx->connector,
+				 &anx7625_connector_helper_funcs);
+
+	err = drm_connector_register(&ctx->connector);
+	if (err) {
+		DRM_DEV_ERROR(dev, "Fail to register connector: %d\n", err);
+		return err;
+	}
+
+	err = drm_connector_attach_encoder(&ctx->connector, bridge->encoder);
+	if (err) {
+		DRM_DEV_ERROR(dev, "Fail to attach encoder: %d\n", err);
+		drm_connector_unregister(&ctx->connector);
+		return err;
+	}
+
+	err =
+        drm_connector_attach_content_protection_property(&ctx->connector,
+							 false);
+	if (err) {
+		DRM_DEV_ERROR(dev, "attach content protection: %d\n", err);
+		return err;
+        }
+
+	ctx->hdcp_cp = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
 
 	if (!ctx->pdata.is_dpi) {
 		err = anx7625_attach_dsi(ctx);
