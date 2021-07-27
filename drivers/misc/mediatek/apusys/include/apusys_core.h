@@ -16,8 +16,8 @@ int power_wrapper_init(struct apusys_core_info *apu_core_info);
 void power_wrapper_uninit(void);
 int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
-//int mdla_init(struct apusys_core_info *info);
-//void mdla_exit(void);
+int mdla_init(struct apusys_core_info *info);
+void mdla_exit(void);
 int apumem_init(struct apusys_core_info *info);
 void apumem_exit(void);
 
@@ -29,7 +29,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 	power_wrapper_init,
 	apumem_init,
 	mdw_init,
-	//mdla_init,
+	mdla_init,
 };
 
 /*
@@ -37,7 +37,7 @@ static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
  * call exit function in order at apusys.ko exit stage
  */
 static void (*apusys_post_exit_func[])(void) = {
-	//mdla_exit,
+	mdla_exit,
 	mdw_exit,
 	apumem_exit,
 	power_wrapper_uninit,
