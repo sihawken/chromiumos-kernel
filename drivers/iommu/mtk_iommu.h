@@ -97,6 +97,8 @@ struct mtk_iommu_data {
 	struct dma_iommu_mapping	*mapping; /* For mtk_iommu_v1.c */
 	struct regmap			*pericfg;
 
+	struct regmap			*clk_cfg;
+	u32				clk_offset;
 
 	struct list_head		*hw_list;
 	struct list_head		hw_list_head;
