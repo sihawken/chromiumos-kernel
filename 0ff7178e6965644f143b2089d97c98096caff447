@@ -16,6 +16,23 @@
       "message": "Should have only one hashtag, not two. Also, two CLs again. Please abandon the other one.",
       "revId": "0ff7178e6965644f143b2089d97c98096caff447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda22e61_a8d64607",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-28T22:48:51Z",
+      "side": 1,
+      "message": "reverse order of kfree calls, please, to match the incoming code.",
+      "revId": "0ff7178e6965644f143b2089d97c98096caff447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
