@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae2482f_77245908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480515
+      },
+      "writtenOn": "2021-07-28T08:06:31Z",
+      "side": 1,
+      "message": "Thanks for the comments.",
+      "parentUuid": "c8d4ad04_379b0cf0",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b278120_f7641347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480515
+      },
+      "writtenOn": "2021-07-28T08:06:31Z",
+      "side": 1,
+      "message": "Thanks for the comments.",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6643dab_ef4fb86f",
@@ -70,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ae664e_e7bee6f6",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1480515
+      },
+      "writtenOn": "2021-07-28T08:06:31Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. It seems if we use dma_get_max_seg_size(), we may need to set the max size first by using dma_set_max_seg_size(). I think we can set it with UINT_MAX. Since the memory of the buffer is physically contiguous from guest point of view, one entry is enough here.",
+      "parentUuid": "e96a14ff_12070c25",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6e9db31_98ce1d9d",
@@ -83,6 +136,24 @@
       "writtenOn": "2021-07-21T14:59:46Z",
       "side": 1,
       "message": "I think you don\u0027t need to set the length field.",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdd9786_8026b1cc",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1480515
+      },
+      "writtenOn": "2021-07-28T08:06:31Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "f6e9db31_98ce1d9d",
       "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c45d02_cb5ccbcd",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1480515
+      },
+      "writtenOn": "2021-07-28T08:06:31Z",
+      "side": 1,
+      "message": "Yes, the dma_buf object is freed by dma_buf_release().\n\nIs the question about what would happen if we let a dma-buf be accessed by a device meanwhile we close and release the dma-buf object?\nWell, in general, it\u0027s driver\u0027s (e.g. dma-buf importer) responsibility to guarantee that this situation won\u0027t happen. On the other hand, if this situation happens, it won\u0027t always cause iommu hardware fault. It depends on whether the dma address being used is still valid. But anyway, driver shouldn\u0027t expect everything can go well under this situation.\n\nThanks for the question. It reminds me of a potential lifetime issue of the VFD (virtual file descriptor) and its dma-buf object. In the next version, we need to add some logic to make sure that the VFD\u0027s lifetime is longer than its dma-buf object.",
+      "parentUuid": "2dd47b76_fca20591",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37c96a0_d2872c74",
@@ -121,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7496ee3_f5bb0a47",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1480515
+      },
+      "writtenOn": "2021-07-28T08:06:31Z",
+      "side": 1,
+      "message": "virtwl_vfd_fops already has the support of mmap which maps the device memory to user space. Agree that we need to add some unsupported error code. Thanks.",
+      "parentUuid": "a37c96a0_d2872c74",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2a80acf_e89a6ad6",
@@ -134,6 +241,24 @@
       "writtenOn": "2021-07-21T14:59:46Z",
       "side": 1,
       "message": "Is vfd-\u003edev used anywhere?",
+      "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f90758d_d97bc64c",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1480515
+      },
+      "writtenOn": "2021-07-28T08:06:31Z",
+      "side": 1,
+      "message": "No, it isn\u0027t 😊.",
+      "parentUuid": "b2a80acf_e89a6ad6",
       "revId": "2793b8f5ed426b5b3b5245b8de1dcbe0a8be2077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
