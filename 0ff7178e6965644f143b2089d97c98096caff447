@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710912e8_c59e3a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-07-28T21:55:32Z",
+      "side": 1,
+      "message": "Should have only one hashtag, not two. Also, two CLs again. Please abandon the other one.",
+      "revId": "0ff7178e6965644f143b2089d97c98096caff447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
