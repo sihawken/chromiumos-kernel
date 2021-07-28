@@ -13,7 +13,6 @@
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox_client.h>
 #include <sound/sof.h>
-#include "adsp_reg.h"
 #include "../ops.h"
 
 struct mtk_adsp_ipi;
