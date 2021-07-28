@@ -33,6 +33,24 @@
       "message": "reverse order of kfree calls, please, to match the incoming code.",
       "revId": "0ff7178e6965644f143b2089d97c98096caff447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c108889_5adbb367",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-28T23:55:19Z",
+      "side": 1,
+      "message": "ok this is fixed now. PTAL.",
+      "parentUuid": "fda22e61_a8d64607",
+      "revId": "0ff7178e6965644f143b2089d97c98096caff447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
