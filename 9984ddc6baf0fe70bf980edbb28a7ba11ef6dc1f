@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef57c4f8_3c020f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-28T16:44:38Z",
+      "side": 1,
+      "message": "Merge notes:\n\ndrivers/usb/core/hub.c:\n\nincoming patch conflicts with cherry-picked cache mainly in comments. taking the\nnewer upcstream version.\n\n\n\n\n\ndrivers/usb/core/hub.c:\nincoming just added a function next to a chromeos function. accepted both.\n\n",
+      "revId": "9984ddc6baf0fe70bf980edbb28a7ba11ef6dc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
