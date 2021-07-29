@@ -169,7 +169,8 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 	ret = clk_prepare_enable(scp->clk);
 	if (ret) {
 		dev_err(scp->dev, "failed to enable clock\n");
-		goto unlock_mutex;
+		mutex_unlock(&scp->send_lock);
+		return -EINVAL;
 	}
 
 	 /* Wait until SCP receives the last command */
@@ -191,6 +192,7 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 	/* send the command to SCP */
 	writel(scp->data->host_to_scp_int_bit,
 	       scp->reg_base + scp->data->host_to_scp_reg);
+	mutex_unlock(&scp->send_lock);
 
 	if (wait) {
 		/* wait for SCP's ACK */
@@ -207,8 +209,6 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 
 clock_disable:
 	clk_disable_unprepare(scp->clk);
-unlock_mutex:
-	mutex_unlock(&scp->send_lock);
 
 	return ret;
 }
