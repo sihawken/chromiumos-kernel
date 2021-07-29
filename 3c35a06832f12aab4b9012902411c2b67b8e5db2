@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d531b216_2debe4e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-07-29T13:42:32Z",
+      "side": 1,
+      "message": "Missed closed paren during the merge, and so the build failed. Unable to do local build on 4.4 to catch this earlier, due to known read overflow compiler errors on this branch:\n\nIn function ‘memcpy’,\n    inlined from ‘bcm_sf2_sw_get_strings’ at ../drivers/net/dsa/bcm_sf2.c:101:3:\n../include/linux/string.h:302:4: error: call to ‘__read_overflow2’ declared with attribute error: detected read beyond size of object passed as 2nd parameter",
+      "revId": "3c35a06832f12aab4b9012902411c2b67b8e5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
