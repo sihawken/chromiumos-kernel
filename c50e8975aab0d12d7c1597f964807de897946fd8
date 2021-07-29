@@ -16,6 +16,23 @@
       "message": "Hi Biboshan,\n\nThanks for the CL. Sergey might have more information on the performance impact from THP.\n\nFor Googlers: go/arcvm-thp",
       "revId": "c50e8975aab0d12d7c1597f964807de897946fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d68740_ad08fa40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2021-07-29T18:37:59Z",
+      "side": 1,
+      "message": "Hi, we always appreciate new ideas and contributions, so thank you very much. I believe we already have a strategy in place for how we will explore hugepages within CrOS.\n\nI think the idea Sergey has been exploring was something along the lines of the THP approach to hugepages, https://www.kernel.org/doc/Documentation/vm/transhuge.txt\n\n",
+      "revId": "c50e8975aab0d12d7c1597f964807de897946fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
