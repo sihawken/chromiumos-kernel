@@ -46,6 +46,30 @@
       },
       "revId": "35cc13407db0e24603453c14cdb18a57c3daa6ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2132eb2a_e825f0d1",
+        "filename": "drivers/gpu/drm/drm_dp_aux_backlight.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-29T19:58:19Z",
+      "side": 1,
+      "message": "It just means that Linux will return the \"cached\" value, AKA the value that you last set into sysfs.",
+      "parentUuid": "a1710ed2_5e4beb4c",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "35cc13407db0e24603453c14cdb18a57c3daa6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
