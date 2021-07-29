@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2b45de_d769c396",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-07-29T18:14:15Z",
+      "side": 1,
+      "message": "Hi Biboshan,\n\nThanks for the CL. Sergey might have more information on the performance impact from THP.\n\nFor Googlers: go/arcvm-thp",
+      "revId": "c50e8975aab0d12d7c1597f964807de897946fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
