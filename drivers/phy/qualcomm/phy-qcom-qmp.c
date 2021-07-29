@@ -4044,6 +4044,9 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 			goto err_rst;
 		}
 	}
+	
+	/* Unprepare the PCIe clocks which are enabled in boot stage */
+	clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
 
 	ret = clk_bulk_prepare_enable(cfg->num_clks, qmp->clks);
 	if (ret) {
