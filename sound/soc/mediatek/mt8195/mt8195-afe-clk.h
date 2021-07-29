@@ -175,6 +175,8 @@ struct mtk_base_afe;
 
 int mt8195_afe_get_mclk_source_clk_id(int sel);
 int mt8195_afe_get_mclk_source_rate(struct mtk_base_afe *afe, int apll);
+long mt8195_afe_clk_round_rate(struct mtk_base_afe *afe, struct clk *clk,
+	unsigned long rate);
 int mt8195_afe_get_default_mclk_source_by_rate(int rate);
 int mt8195_afe_init_clock(struct mtk_base_afe *afe);
 int mt8195_afe_enable_clk(struct mtk_base_afe *afe, struct clk *clk);

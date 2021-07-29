@@ -1817,14 +1817,6 @@ static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 	regmap_update_bits(afe->regmap, etdm_reg.con1, mask, val);
 
 	if (etdm_data->mclk_freq) {
-		apll = etdm_data->mclk_apll;
-		apll_clk_id = mt8195_afe_get_mclk_source_clk_id(apll);
-		if (apll_clk_id < 0)
-			return apll_clk_id;
-
-		/* select apll */
-		ret = mt8195_afe_set_clk_parent(afe, afe_priv->clk[clk_id],
-						afe_priv->clk[apll_clk_id]);
 		if (ret)
 			return ret;
 
@@ -2026,33 +2018,22 @@ static int mtk_dai_etdm_cal_mclk(struct mtk_base_afe *afe, int freq, int dai_id)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
+	int clkdiv_id = mtk_dai_etdm_get_clkdiv_id_by_dai_id(dai_id);
 	int apll;
 	int apll_rate;
+	long rate;
 
 	if (freq == 0) {
 		etdm_data->mclk_freq = freq;
 		return 0;
 	}
 
-	if (etdm_data->mclk_fixed_apll == 0)
-		apll = mt8195_afe_get_default_mclk_source_by_rate(freq);
-	else
-		apll = etdm_data->mclk_apll;
-
-	apll_rate = mt8195_afe_get_mclk_source_rate(afe, apll);
-
-	if (freq > apll_rate) {
-		dev_info(afe->dev, "freq %d > apll rate %d\n", freq, apll_rate);
+	rate = mt8195_afe_clk_round_rate(afe, afe_priv->clk[clkdiv_id], freq);
+	if (rate != freq) {
+		dev_info(afe->dev, "Unable to generate requested MCLK frequency\n");
 		return -EINVAL;
 	}
 
-	if (apll_rate % freq != 0) {
-		dev_info(afe->dev, "APLL%d cannot generate freq Hz\n", apll);
-		return -EINVAL;
-	}
-
-	if (etdm_data->mclk_fixed_apll == 0)
-		etdm_data->mclk_apll = apll;
 	etdm_data->mclk_freq = freq;
 
 	return 0;

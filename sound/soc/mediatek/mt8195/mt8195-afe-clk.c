@@ -188,6 +188,11 @@ int mt8195_afe_get_mclk_source_rate(struct mtk_base_afe *afe, int apll)
 	return clk_get_rate(afe_priv->clk[clk_id]);
 }
 
+long mt8195_afe_clk_round_rate(struct mtk_base_afe *afe, struct clk *clk, unsigned long rate)
+{
+	return clk_round_rate(clk, rate);
+}
+
 int mt8195_afe_get_default_mclk_source_by_rate(int rate)
 {
 	return ((rate % 8000) == 0) ?
