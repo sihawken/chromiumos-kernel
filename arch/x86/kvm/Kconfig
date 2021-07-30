@@ -132,7 +132,7 @@ config KVM_MMU_AUDIT
 config KVM_VIRT_SUSPEND_TIMING
 	bool "Virtual suspend time injection"
 	depends on KVM=y
-	default n
+	default y
 	help
 	 This option makes the host's suspension reflected on the guest's clocks.
 	 In other words, guest's CLOCK_MONOTONIC will stop and
