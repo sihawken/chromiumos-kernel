@@ -34,6 +34,24 @@
       "parentUuid": "2ac8723b_8e75ea47",
       "revId": "344c4ab3564f12d3ca95dac2eacf0e1cfbee0d5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6299685_313f359e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-07-30T05:26:41Z",
+      "side": 1,
+      "message": "Understood. It looks like these can all be tagged as FROMGIT, since it looks like they have landed in Alex\u0027s tree:\n\nhttps://gitlab.freedesktop.org/agd5f/linux/-/commits/amd-staging-drm-next",
+      "parentUuid": "be644a71_a13b8af0",
+      "revId": "344c4ab3564f12d3ca95dac2eacf0e1cfbee0d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
