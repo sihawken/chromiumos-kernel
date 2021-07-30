@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac8723b_8e75ea47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-07-30T03:55:00Z",
+      "side": 1,
+      "message": "Since this and \"Check pmops..\" are both FROMLIST, why is this another patch rather than a revision to the \"Check pmops...\" patch?",
+      "revId": "344c4ab3564f12d3ca95dac2eacf0e1cfbee0d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
