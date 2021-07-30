@@ -1623,7 +1623,7 @@ static const struct mdp_comp_match mdp_comp_matches[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_VPP1_SOUT] =		{ MDP_COMP_TYPE_DUMMY, 7 },
 
 };
-*/
+
 static const char * const gce_event_names[MDP_MAX_EVENT_COUNT] = {
     [RDMA0_SOF]         = "RDMA0_SOF",
     [RDMA0_FRAME_DONE]  = "RDMA0_FRAME_DONE",
@@ -1641,7 +1641,7 @@ static const char * const gce_event_names[MDP_MAX_EVENT_COUNT] = {
     [WROT1_FRAME_DONE]  = "WROT1_FRAME_DONE",
     [WROT2_FRAME_DONE]  = "WROT2_FRAME_DONE",
     [WROT3_FRAME_DONE]  = "WROT3_FRAME_DONE",
-};
+};*/
 
 static const struct of_device_id mdp_comp_dt_ids[] = {
 	{
@@ -1690,7 +1690,7 @@ static const struct of_device_id mdp_comp_dt_ids[] = {
 	{}
 };
 
-static int mdp_comp_get_id(struct device *dev, struct device_node *node,
+int mdp_comp_get_id(struct device *dev, struct device_node *node,
 			   enum mdp_comp_type type)
 {
 	u32 alias_id;
@@ -1807,7 +1807,7 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
     }
 }
 
-static int mdp_mm_init(struct mdp_dev *mdp,
+int mdp_mm_init(struct mdp_dev *mdp,
 		       struct mdp_comp *comp, const char *ref_name)
 {
 	struct device_node *node;
@@ -1829,7 +1829,18 @@ static int mdp_mm_init(struct mdp_dev *mdp,
 	return 0;
 }
 
-static int mdp_comp_init(struct device *dev, struct mdp_dev *mdp,
+int mdp_mmsys_init(struct device *dev, struct mdp_dev *mdp,
+			 struct device_node *node, struct mdp_comp *comp)
+{
+	__mdp_comp_init(mdp, node, comp);
+	mdp_get_subsys_id(dev, node, comp);
+	of_node_put(node);
+	if (!comp->reg_base)
+		return -EINVAL;
+	return 0;
+}
+
+int mdp_comp_init(struct device *dev, struct mdp_dev *mdp,
 			 struct device_node *node, struct mdp_comp *comp,
 			 enum mdp_comp_id id)
 {
@@ -1915,8 +1926,8 @@ int mdp_component_init(struct mdp_dev *mdp)
 			return -ENODEV;
 		}
 		mdp->event[i] = (event_id < 0) ? -i : event_id;
-		dev_info(dev, "Get event %s id:%d\n",
-			 gce_event_names[i], mdp->event[i]);
+		//dev_info(dev, "Get event %s id:%d\n",
+			// gce_event_names[i], mdp->event[i]);
 	}
 
 	ret = mdp_mm_init(mdp, &mdp->mmsys, "mediatek,mmsys");

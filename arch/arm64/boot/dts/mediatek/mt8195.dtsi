@@ -2031,6 +2031,22 @@
 			reg = <0 0x14000000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce0 SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
+			mediatek,gce-events = <CMDQ_EVENT_VPP0_MDP_RDMA_SOF>,
+								<CMDQ_EVENT_VPP0_MDP_WROT_SOF>,
+								<CMDQ_EVENT_VPP0_MDP_RDMA_FRAME_DONE>,
+								<CMDQ_EVENT_VPP0_MDP_WROT_VIDO_WDONE>,
+								<CMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_SOF>,
+								<CMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_SOF>,
+								<CMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_SOF>,
+								<CMDQ_EVENT_VPP1_SVPP1_MDP_WROT_SOF>,
+								<CMDQ_EVENT_VPP1_SVPP2_MDP_WROT_SOF>,
+								<CMDQ_EVENT_VPP1_SVPP3_MDP_WROT_SOF>,
+								<CMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_FRAME_DONE>,
+								<CMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_FRAME_DONE>,
+								<CMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_FRAME_DONE>,
+								<CMDQ_EVENT_VPP1_SVPP1_MDP_WROT_FRAME_DONE>,
+								<CMDQ_EVENT_VPP1_SVPP2_MDP_WROT_FRAME_DONE>,
+								<CMDQ_EVENT_VPP1_SVPP3_MDP_WROT_FRAME_DONE>;			
 		};
 
 		vpp0_mutex: vpp0_mutex@1400f000 {
@@ -2082,112 +2098,12 @@
 				 <&iommu_vpp M4U_PORT_L6_SVPP3_MDP_WROT>;
 			clocks = <&vppsys0 CLK_VPP0_MDP_RDMA>;
 			clock-names = "MDP_RDMA0";
-			mediatek,mmsys2 = <&vppsys1>;
-			mediatek,mm-mutex2 = <&vpp1_mutex>;
-			mediatek,mmsys = <&vppsys0>;
-			mediatek,mm-mutex   = <&vpp0_mutex>;
 			mboxes =
 				<&gce0 12 CMDQ_THR_PRIO_1>,
 				<&gce0 13 CMDQ_THR_PRIO_1>,
 				<&gce0 14 CMDQ_THR_PRIO_1>,
 				<&gce0 21 CMDQ_THR_PRIO_1>,
 				<&gce0 22 CMDQ_THR_PRIO_1>;
-			/* To be removed after DRM enabled --> */
-			/* To Do: refine after mdp3 */
-			mdp_rdma0  = <&mdp_rdma0>;
-			mdp_rdma1  = <&svpp1_mdp_rdma>;
-			mdp_rdma2  = <&svpp2_mdp_rdma>;
-			mdp_rdma3  = <&svpp3_mdp_rdma>;
-			mdp_stitch = <&mdp_stitch0>;
-			mdp_rsz0   = <&mdp_rsz0>;
-			mdp_rsz1   = <&svpp1_mdp_rsz>;
-			mdp_rsz2   = <&svpp2_mdp_rsz>;
-			mdp_rsz3   = <&svpp3_mdp_rsz>;
-			mdp_wrot0  = <&mdp_wrot0>;
-			mdp_wrot1  = <&svpp1_mdp_wrot>;
-			mdp_wrot2  = <&svpp2_mdp_wrot>;
-			mdp_wrot3  = <&svpp3_mdp_wrot>;
-			mdp_tdshp0 = <&mdp_tdshp0>;
-			mdp_tdshp1 = <&svpp1_mdp_tdshp>;
-			mdp_tdshp2 = <&svpp2_mdp_tdshp>;
-			mdp_tdshp3 = <&svpp3_mdp_tdshp>;
-			mdp_aal0   = <&mdp_aal0>;
-			mdp_aal1   = <&svpp1_mdp_aal>;
-			mdp_aal2   = <&svpp2_mdp_aal>;
-			mdp_aal3   = <&svpp3_mdp_aal>;
-			mdp_color0 = <&mdp_color0>;
-			mdp_color1 = <&svpp1_mdp_color>;
-			mdp_color2 = <&svpp2_mdp_color>;
-			mdp_color3 = <&svpp3_mdp_color>;
-			mdp_hdr0   = <&mdp_hdr0>;
-			mdp_hdr1   = <&svpp1_mdp_hdr>;
-			mdp_hdr2   = <&svpp2_mdp_hdr>;
-			mdp_hdr3   = <&svpp3_mdp_hdr>;
-			mdp_fg0    = <&mdp_fg0>;
-			mdp_fg1    = <&svpp1_mdp_fg>;
-			mdp_fg2    = <&svpp2_mdp_fg>;
-			mdp_fg3    = <&svpp3_mdp_fg>;
-			mdp_tcc0   = <&mdp_tcc0>;
-			mdp_tcc1   = <&svpp1_mdp_tcc>;
-			mdp_ovl0   = <&mdp_ovl0>;
-			mdp_ovl1   = <&svpp1_mdp_ovl>;
-			mdp_pad0   = <&mdp_pad0>;
-			mdp_pad1   = <&svpp1_mdp_pad>;
-			mdp_pad2   = <&svpp2_mdp_pad>;
-			mdp_pad3   = <&svpp3_mdp_pad>;
-			mdp_split  = <&vpp_split0>;
-			mdp_merge2 = <&svpp2_mdp_merge>;
-			mdp_merge3 = <&svpp3_mdp_merge>;
-			mediatek,gce-events = <CMDQ_EVENT_VPP0_MDP_RDMA_SOF>,
-								<CMDQ_EVENT_VPP0_MDP_WROT_SOF>,
-								<CMDQ_EVENT_VPP0_MDP_RDMA_FRAME_DONE>,
-								<CMDQ_EVENT_VPP0_MDP_WROT_VIDO_WDONE>,
-								<CMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_SOF>,
-								<CMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_SOF>,
-								<CMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_SOF>,
-								<CMDQ_EVENT_VPP1_SVPP1_MDP_WROT_SOF>,
-								<CMDQ_EVENT_VPP1_SVPP2_MDP_WROT_SOF>,
-								<CMDQ_EVENT_VPP1_SVPP3_MDP_WROT_SOF>,
-								<CMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_FRAME_DONE>,
-								<CMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_FRAME_DONE>,
-								<CMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_FRAME_DONE>,
-								<CMDQ_EVENT_VPP1_SVPP1_MDP_WROT_FRAME_DONE>,
-								<CMDQ_EVENT_VPP1_SVPP2_MDP_WROT_FRAME_DONE>,
-								<CMDQ_EVENT_VPP1_SVPP3_MDP_WROT_FRAME_DONE>;
-			/* To Do: refine after DRM enabled */
-			thread_count = <24>;
-			mediatek,mailbox-gce = <&gce0>;
-			disp_mutex_reg = <0x14120000 0x1000>;
-			g3d_config_base = <0x13000000 0 0xffff0000>;
-			mmsys_config_base = <0x13000000 1 0xffff0000>;
-			disp_dither_base = <0x1c007000 2 0xffff0000>;
-			mm_na_base = <0x14020000 3 0xffff0000>;
-			imgsys_base = <0x15020000 4 0xffff0000>;
-			vdec_gcon_base = <0x18800000 5 0xffff0000>;
-			venc_gcon_base = <0x18810000 6 0xffff0000>;
-			conn_peri_base = <0x18820000 7 0xffff0000>;
-			topckgen_base = <0x18830000 8 0xffff0000>;
-			kp_base = <0x18840000 9 0xffff0000>;
-			scp_sram_base = <0x10000000 10 0xffff0000>;
-			infra_na3_base = <0x10010000 11 0xffff0000>;
-			infra_na4_base = <0x10020000 12 0xffff0000>;
-			scp_base = <0x10030000 13 0xffff0000>;
-			mcucfg_base = <0xc530000 14 0xffff0000>;
-			gcpu_base = <0x10050000 15 0xffff0000>;
-			usb0_base = <0x10200000 16 0xffff0000>;
-			usb_sif_base = <0x10280000 17 0xffff0000>;
-			audio_base = <0x17000000 18 0xffff0000>;
-			vdec_base = <0x17010000 19 0xffff0000>;
-			msdc2_base = <0x17020000 20 0xffff0000>;
-			vdec1_base = <0x17030000 21 0xffff0000>;
-			msdc3_base = <0x18000000 22 0xffff0000>;
-			ap_dma_base = <0x18010000 23 0xffff0000>;
-			gce_base = <0x10320000 24 0xffff0000>;
-			vdec2_base = <0x18040000 25 0xffff0000>;
-			vdec3_base = <0x18050000 26 0xffff0000>;
-			camsys_base = <0x18080000 27 0xffff0000>;
-			camsys1_base = <0x180a0000 28 0xffff0000>;
-			camsys2_base = <0x180b0000 29 0xffff0000>;
 		};
 
 		mdp_fg0: mdp_fg0@14002000 {

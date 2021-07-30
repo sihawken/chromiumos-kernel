@@ -115,6 +115,7 @@ enum mdp_comp_id {
 	MDP_MAX_COMP_COUNT	/* ALWAYS keep at the end */
 };
 
+#if 0
 enum mdp_comp_event {
     RDMA0_SOF,
     WROT0_SOF,
@@ -134,6 +135,7 @@ enum mdp_comp_event {
     WROT3_FRAME_DONE,
 	MDP_MAX_EVENT_COUNT	/* ALWAYS keep at the end */
 };
+#endif
 
 struct mdp_comp_match {
 	enum mdp_comp_type	type;
@@ -249,11 +251,20 @@ struct mdp_dev;
 
 int mdp_component_init(struct mdp_dev *mdp);
 void mdp_component_deinit(struct mdp_dev *mdp);
+int mdp_mm_init(struct mdp_dev *mdp,
+				struct mdp_comp *comp, const char *ref_name);
+int mdp_mmsys_init(struct device *dev, struct mdp_dev *mdp,
+				struct device_node *node, struct mdp_comp *comp);
+int mdp_comp_get_id(struct device *dev, struct device_node *node,
+				enum mdp_comp_type type);
+int mdp_comp_init(struct device *dev, struct mdp_dev *mdp,
+				struct device_node *node, struct mdp_comp *comp,
+				enum mdp_comp_id id);
 void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp);
 void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp);
 int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
-		      const struct img_compparam *param,
-	const struct img_ipi_frameparam *frame);
+				const struct img_compparam *param,
+				const struct img_ipi_frameparam *frame);
 
 #endif  /* __MTK_MDP3_COMP_H__ */
 

@@ -18,7 +18,7 @@
 
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
-#define MDP_DEBUG
+//#define MDP_DEBUG
 
 struct mdp_func_struct {
 	void (*mdp_dump_mmsys_config)(void);

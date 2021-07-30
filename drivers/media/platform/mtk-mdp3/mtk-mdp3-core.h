@@ -36,6 +36,42 @@ enum MUTEX_SRC_ENUM
     SRC_HDMI_DELAYED_VSYNC_SPLIT = 9,
 };
 
+enum mdp_mmsys_type {
+	MDP_MMSYS_TYPE_INVALID = 0,
+
+	MDP_MMSYS_TYPE_VPPSYS0,
+	MDP_MMSYS_TYPE_VPPSYS1,
+	MDP_MMSYS_TYPE_MUTEX0,
+	MDP_MMSYS_TYPE_MUTEX1,
+	MDP_MMSYS_TYPE_COUNT	/* ALWAYS keep at the end */
+};
+
+enum mdp_comp_event {
+    RDMA0_SOF,
+    WROT0_SOF,
+    RDMA0_FRAME_DONE,
+    WROT0_FRAME_DONE,
+    RDMA1_SOF,
+    RDMA2_SOF,
+    RDMA3_SOF,
+    WROT1_SOF,
+    WROT2_SOF,
+    WROT3_SOF,
+    RDMA1_FRAME_DONE,
+    RDMA2_FRAME_DONE,
+    RDMA3_FRAME_DONE,
+    WROT1_FRAME_DONE,
+    WROT2_FRAME_DONE,
+    WROT3_FRAME_DONE,
+	MDP_MAX_EVENT_COUNT	/* ALWAYS keep at the end */
+};
+
+struct mtk_mmsys_mdp_driver_data {
+    enum mdp_mmsys_type type;
+	const enum mdp_comp_event *event;
+	unsigned int event_len;
+};
+
 struct mdp_dev {
 	struct platform_device	*pdev;
 	struct mdp_comp		mmsys;
@@ -71,10 +107,20 @@ struct mdp_dev {
 	atomic_t		cmdq_count;
 };
 
+/* duplicate with mmsys private data */
+struct mtk_mmsys_private {
+	void __iomem *regs_reserved;
+	void __iomem *regs_reserved1;
+	void *data_reserved;
+	struct mdp_dev *mdp_private;
+};
+
 int mdp_vpu_get_locked(struct mdp_dev *mdp);
 void mdp_vpu_put_locked(struct mdp_dev *mdp);
 int mdp_vpu_register(struct mdp_dev *mdp);
 void mdp_vpu_unregister(struct mdp_dev *mdp);
+
+extern struct platform_driver mtk_mdp_rdma_driver;
 
 extern int mtk_mdp_debug;
 

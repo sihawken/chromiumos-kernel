@@ -3,6 +3,7 @@
 mtk-mdp3-objs += mtk-mdp3-core.o mtk-mdp3-vpu.o mtk-mdp3-regs.o
 mtk-mdp3-objs += mtk-mdp3-m2m.o
 mtk-mdp3-objs += mtk-mdp3-comp.o mtk-mdp3-cmdq.o
+mtk-mdp3-objs += mtk-mdp3-rdma.o
 
 mtk-mdp3-objs += mtk-mdp3-debug.o
 
