@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011e84f5_cad92d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516397
+      },
+      "writtenOn": "2021-08-02T05:46:40Z",
+      "side": 1,
+      "message": "Hi Douglas,\nThis is my initial thoughts. It would be great if you could help to see where there are obvious problems.",
+      "revId": "8ab96ba74c52cdc41e66cd9ac264059d37c73dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
