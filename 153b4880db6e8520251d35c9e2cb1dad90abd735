@@ -16,6 +16,23 @@
       "message": "LGTM, differ to Evan to review. Thanks!",
       "revId": "153b4880db6e8520251d35c9e2cb1dad90abd735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6e34b6_830926ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-08-02T17:46:53Z",
+      "side": 1,
+      "message": "Looks ok, though this could be marked UPSTREAM: now.",
+      "revId": "153b4880db6e8520251d35c9e2cb1dad90abd735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
