@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0 */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2019 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -19,7 +19,7 @@
 	cmdq_pkt_wfe((cmd)->pkt, (cmd)->event[(evt)], true)
 
 #define MM_REG_WAIT_NO_CLEAR(cmd, evt) \
-	cmdq_pkt_wait_no_clear((cmd)->pkt, (cmd)->event[(evt)])
+	cmdq_pkt_wfe((cmd)->pkt, (cmd)->event[(evt)], false)
 
 #define MM_REG_CLEAR(cmd, evt) \
 	cmdq_pkt_clear_event((cmd)->pkt, (cmd)->event[(evt)])

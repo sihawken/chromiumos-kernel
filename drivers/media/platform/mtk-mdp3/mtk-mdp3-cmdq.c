@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -55,6 +55,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 {
 	const struct img_config *config = path->config;
 	const struct mdp_comp_ctx *ctx;
+	struct device *dev = &path->mdp_dev->pdev->dev;
 	phys_addr_t mm_mutex = path->mdp_dev->mm_mutex.reg_base;
 	s32 mutex_id = -1;
 	u32 mutex_sof = 0;
@@ -86,48 +87,48 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		 *  23 mdp_aal
 		 *  24 mdp_ccorr
 		 **********************************************/
-		case MDP_AAL0:
+		case MDP_COMP_AAL0:
 			subfrm->mutex_mod |= 1 << 23;
 			break;
-		case MDP_CCORR0:
+		case MDP_COMP_CCORR0:
 			subfrm->mutex_mod |= 1 << 24;
 			break;
-		case MDP_COLOR0:
+		case MDP_COMP_COLOR0:
 			if (mdp_color)
 				subfrm->mutex_mod |= 1 << 13;
 			break;
-		case MDP_WDMA:
+		case MDP_COMP_WDMA:
 			subfrm->mutex_mod |= 1 << 8;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_WDMA;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WDMA;
 			break;
-		case MDP_WROT0:
+		case MDP_COMP_WROT0:
 			subfrm->mutex_mod |= 1 << 7;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_WROT0;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WROT0;
 			break;
-		case MDP_TDSHP0:
+		case MDP_COMP_TDSHP0:
 			subfrm->mutex_mod |= 1 << 6;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_TDSHP0;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_TDSHP0;
 			break;
-		case MDP_SCL1:
+		case MDP_COMP_RSZ1:
 			subfrm->mutex_mod |= 1 << 5;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL1;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ1;
 			break;
-		case MDP_SCL0:
+		case MDP_COMP_RSZ0:
 			subfrm->mutex_mod |= 1 << 4;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL0;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ0;
 			break;
-		case MDP_RDMA0:
+		case MDP_COMP_RDMA0:
 			mutex_id = DISP_MUTEX_MDP_FIRST + 1;
 			subfrm->mutex_mod |= 1 << 2;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_RDMA0;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RDMA0;
 			break;
-		case MDP_IMGI:
+		case MDP_COMP_ISP_IMGI:
 			mutex_id = DISP_MUTEX_MDP_FIRST;
 			break;
-		case MDP_WPEI:
+		case MDP_COMP_WPEI:
 			mutex_id = DISP_MUTEX_MDP_FIRST + 3;
 			break;
-		case MDP_WPEI2:
+		case MDP_COMP_WPEI2:
 			mutex_id = DISP_MUTEX_MDP_FIRST + 4;
 			break;
 		default:
@@ -137,7 +138,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 	subfrm->mutex_id = mutex_id;
 	if (-1 == mutex_id) {
-		mdp_err("No mutex assigned");
+		dev_err(dev, "No mutex assigned");
 		return -EINVAL;
 	}
 
@@ -155,12 +156,13 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			       const struct mdp_path *path,
 			       struct mdp_cmd *cmd)
 {
+	struct device *dev = &path->mdp_dev->pdev->dev;
 	phys_addr_t mm_mutex = path->mdp_dev->mm_mutex.reg_base;
 	s32 mutex_id = subfrm->mutex_id;
 	u8 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
 
 	if (-1 == mutex_id) {
-		mdp_err("Incorrect mutex id");
+		dev_err(dev, "Incorrect mutex id");
 		return -EINVAL;
 	}
 
@@ -171,25 +173,22 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		/* Clear SOF event for each engine */
 		for (index = 0; index < subfrm->num_sofs; index++) {
 			switch (subfrm->sofs[index]) {
-			case MDP_RDMA0:
+			case MDP_COMP_RDMA0:
 				MM_REG_CLEAR(cmd, RDMA0_SOF);
 				break;
-			case MDP_TDSHP0:
+			case MDP_COMP_TDSHP0:
 				MM_REG_CLEAR(cmd, TDSHP0_SOF);
 				break;
-			case MDP_SCL0:
+			case MDP_COMP_RSZ0:
 				MM_REG_CLEAR(cmd, RSZ0_SOF);
 				break;
-			case MDP_SCL1:
+			case MDP_COMP_RSZ1:
 				MM_REG_CLEAR(cmd, RSZ1_SOF);
 				break;
-			case MDP_WDMA:
+			case MDP_COMP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
 				break;
-			case MDP_WROT0:
-#if WROT0_DISP_SRAM_SHARING
-				MM_REG_WAIT_NO_CLEAR(cmd, WROT0_SRAM_READY);
-#endif
+			case MDP_COMP_WROT0:
 				MM_REG_CLEAR(cmd, WROT0_SOF);
 				break;
 			default:
@@ -204,22 +203,22 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
 			switch (subfrm->sofs[index]) {
-			case MDP_RDMA0:
+			case MDP_COMP_RDMA0:
 				MM_REG_WAIT(cmd, RDMA0_SOF);
 				break;
-			case MDP_TDSHP0:
+			case MDP_COMP_TDSHP0:
 				MM_REG_WAIT(cmd, TDSHP0_SOF);
 				break;
-			case MDP_SCL0:
+			case MDP_COMP_RSZ0:
 				MM_REG_WAIT(cmd, RSZ0_SOF);
 				break;
-			case MDP_SCL1:
+			case MDP_COMP_RSZ1:
 				MM_REG_WAIT(cmd, RSZ1_SOF);
 				break;
-			case MDP_WDMA:
+			case MDP_COMP_WDMA:
 				MM_REG_WAIT(cmd, WDMA0_SOF);
 				break;
-			case MDP_WROT0:
+			case MDP_COMP_WROT0:
 				MM_REG_WAIT(cmd, WROT0_SOF);
 				break;
 			default:
@@ -374,14 +373,16 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	struct device *dev;
 
 	if (!data.data) {
-		mdp_err("%s:no callback data\n", __func__);
+		pr_info("%s:no callback data\n", __func__);
 		return;
 	}
 
 	cb_param = (struct mdp_cmdq_cb_param *)data.data;
 	mdp = cb_param->mdp;
+	dev = &mdp->pdev->dev;
 
 	if (cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
@@ -406,7 +407,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	cmdq_pkt_destroy(cb_param->pkt);
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
-		mdp_err("%s:queue_work fail!\n", __func__);
+		dev_err(dev, "%s:queue_work fail!\n", __func__);
 		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 				    cb_param->num_comps);
 
@@ -424,6 +425,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_path path;
 	struct mdp_cmdq_cb_param *cb_param = NULL;
 	struct mdp_comp *comps = NULL;
+	struct device *dev = &mdp->pdev->dev;
 	int i, ret;
 
 	if (atomic_read(&mdp->suspended))
@@ -460,7 +462,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	}
 
 	for (i = 0; i < param->config->num_components; i++)
-			mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
+		mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
 
 	ret = mdp_path_config(mdp, &cmd, &path);
 	if (ret) {
@@ -497,7 +499,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 				   mdp_handle_cmdq_callback,
 				   (void *)cb_param);
 	if (ret) {
-		mdp_err("%s:cmdq_pkt_flush_async fail!\n", __func__);
+		dev_err(dev, "cmdq_pkt_flush_async fail!\n");
 		goto err_clock_off;
 	}
 	return 0;

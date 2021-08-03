@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -148,7 +148,7 @@ static int mdp_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, mdp);
 #ifdef MDP_DEBUG
 	mdp_debug_init(pdev);
-#endif
+#endif	
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 
