@@ -40,7 +40,6 @@ struct adsp_mbox_ch_info {
 #define ADSP_IPI_OP_REQ 0x1
 #define ADSP_IPI_OP_RSP 0x2
 
-int adsp_mbox_init(struct snd_sof_dev *sdev);
 void adsp_ipi_request(struct snd_sof_dev *sdev, int idx, struct mtk_adsp_ipi_ops *ops);
 void *adsp_ipi_get_data(struct mtk_adsp_ipi *ipi);
 void adsp_ipi_send(struct snd_sof_dev *sdev, int idx, uint32_t op);

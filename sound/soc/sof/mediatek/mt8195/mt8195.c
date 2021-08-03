@@ -19,14 +19,13 @@
 #include <linux/module.h>
 #include <sound/sof.h>
 #include <sound/sof/xtensa.h>
-#include "../adsp_ipc.h"
+#include "mt8195-ipc.h"
 #include "../adsp_helper.h"
 #include "mt8195.h"
 #include "mt8195-clk.h"
 #include "../../ops.h"
 #include "../../sof-audio.h"
 
-int trace_boot_event;
 static struct adsp_chip_info *adsp_info;
 
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
@@ -77,102 +76,18 @@ static int mt8195_get_window_offset(struct snd_sof_dev *sdev, u32 id)
 	return MBOX_OFFSET;
 }
 
-static void mt8195_get_reply(struct snd_sof_dev *sdev)
-{
-	struct snd_sof_ipc_msg *msg = sdev->msg;
-	struct sof_ipc_reply reply;
-	int ret = 0;
-
-	if (!msg) {
-		dev_warn(sdev->dev, "unexpected ipc interrupt\n");
-		return;
-	}
-
-	/* get reply */
-	sof_mailbox_read(sdev, sdev->host_box.offset, &reply, sizeof(reply));
-
-	if (reply.error < 0) {
-		memcpy(msg->reply_data, &reply, sizeof(reply));
-		ret = reply.error;
-	} else {
-		/* reply has correct size? */
-		if (reply.hdr.size != msg->reply_size) {
-			dev_err(sdev->dev, "error: reply expected %zu got %u bytes\n",
-				msg->reply_size, reply.hdr.size);
-			ret = -EINVAL;
-		}
-
-		/* read the message */
-		if (msg->reply_size > 0)
-			sof_mailbox_read(sdev, sdev->host_box.offset,
-					 msg->reply_data, msg->reply_size);
-	}
-
-	msg->reply_error = ret;
-}
-
-static void mt8195_dsp_handle_reply(struct mtk_adsp_ipi *ipi)
-{
-	struct adsp_priv *priv = adsp_ipi_get_data(ipi);
-	unsigned long flags;
-
-	spin_lock_irqsave(&priv->sdev->ipc_lock, flags);
-	mt8195_get_reply(priv->sdev);
-	snd_sof_ipc_reply(priv->sdev, 0);
-	spin_unlock_irqrestore(&priv->sdev->ipc_lock, flags);
-}
-
-static void mt8195_dsp_handle_request(struct mtk_adsp_ipi *ipi)
-{
-	struct adsp_priv *priv = adsp_ipi_get_data(ipi);
-	u32 p; /* panic code */
-
-	/* Read the message from the debug box. */
-	sof_mailbox_read(priv->sdev, priv->sdev->debug_box.offset + 4,
-			 &p, sizeof(p));
-
-	/* Check to see if the message is a panic code 0x0dead*** */
-	if ((p & SOF_IPC_PANIC_MAGIC_MASK) == SOF_IPC_PANIC_MAGIC) {
-		snd_sof_dsp_panic(priv->sdev, p);
-	} else {
-		snd_sof_ipc_msgs_rx(priv->sdev);
-
-		/* tell DSP cmd is done */
-		adsp_ipi_send(priv->sdev, ADSP_IPI_MBOX_RSP, ADSP_IPI_OP_RSP);
-	}
-}
-
-static void mt8195_dsp_handle_debug_message(struct mtk_adsp_ipi *ipi)
-{
-	trace_boot_event = *(u32 *)DSP_MBOX_OUT_MSG0(2);
-}
-
-static struct mtk_adsp_ipi_ops mt8195_ipi_dsp_reply = {
-	.handle_recv		= mt8195_dsp_handle_reply,
-};
-
-static struct mtk_adsp_ipi_ops mt8195_ipi_dsp_request = {
-	.handle_recv		= mt8195_dsp_handle_request,
-};
-
-static struct mtk_adsp_ipi_ops mt8195_debug_dsp_message = {
-	.handle_recv		= mt8195_dsp_handle_debug_message,
-};
 
 static int mt8195_ipi_init(struct snd_sof_dev *sdev)
 {
 	int ret;
 
-	ret = adsp_mbox_init(sdev);
+	ret = mt8195_mbox_init(sdev);
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed to init adsp ipi device:%d\n",
 			ret);
 		return ret;
 	}
 
-	adsp_ipi_request(sdev, 0, &mt8195_ipi_dsp_reply);
-	adsp_ipi_request(sdev, 1, &mt8195_ipi_dsp_request);
-    adsp_ipi_request(sdev, 2, &mt8195_debug_dsp_message);
 	return ret;
 }
 
