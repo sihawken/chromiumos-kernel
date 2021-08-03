@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0 */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -29,13 +29,13 @@ struct mdp_ipi_init_msg {
 	u64	drv_data;
 	u32	work_addr;	/* [in] working buffer address */
 	u32	work_size;	/* [in] working buffer size */
-} __attribute__ ((__packed__));
+} __packed;
 
 struct mdp_ipi_deinit_msg {
 	u32	status;
 	u64	drv_data;
 	u32	work_addr;
-} __attribute__ ((__packed__));
+} __packed;
 
 enum mdp_config_id {
 	MDP_DEV_M2M = 0,

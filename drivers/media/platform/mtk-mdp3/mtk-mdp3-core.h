@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0 */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -9,6 +9,8 @@
 
 #include <media/v4l2-device.h>
 #include <media/v4l2-mem2mem.h>
+#include <linux/soc/mediatek/mtk-mmsys.h>
+#include <linux/soc/mediatek/mtk-mutex.h>
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-vpu.h"
 
@@ -24,8 +26,8 @@ enum mdp_buffer_usage {
 
 struct mdp_dev {
 	struct platform_device	*pdev;
-	struct mdp_comp		mmsys;
-	struct mdp_comp		mm_mutex;
+	struct device		*mdp_mmsys;
+	struct mtk_mutex	*mdp_mutex[MDP_PIPE_MAX];
 	struct mdp_comp		*comp[MDP_MAX_COMP_COUNT];
 	s32			event[MDP_MAX_EVENT_COUNT];
 
@@ -55,32 +57,6 @@ int mdp_vpu_get_locked(struct mdp_dev *mdp);
 void mdp_vpu_put_locked(struct mdp_dev *mdp);
 int mdp_vpu_register(struct mdp_dev *mdp);
 void mdp_vpu_unregister(struct mdp_dev *mdp);
-
-extern int mtk_mdp_debug;
-
-#define DEBUG
-#if defined(DEBUG)
-
-#define mdp_dbg(level, fmt, ...)\
-	do {\
-		if (mtk_mdp_debug >= (level))\
-			pr_info("[MTK-MDP3] %d %s:%d: " fmt,\
-				level, __func__, __LINE__, ##__VA_ARGS__);\
-	} while (0)
-
-#define mdp_err(fmt, ...)\
-	pr_err("[MTK-MDP3][ERR] %s:%d: " fmt, __func__, __LINE__,\
-		##__VA_ARGS__)
-
-#else
-
-#define mdp_dbg(level, fmt, ...)	do {} while (0)
-#define mdp_err(fmt, ...)		do {} while (0)
-
-#endif
-
-#define mdp_dbg_enter() mdp_dbg(3, "+")
-#define mdp_dbg_leave() mdp_dbg(3, "-")
 
 #endif  /* __MTK_MDP3_CORE_H__ */
 
