@@ -17,7 +17,6 @@
 #include <linux/io.h>
 #include <linux/of_address.h>
 
-#include "mmsys_reg_base.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-debug.h"
 #include "mtk-mdp3-regs.h"
