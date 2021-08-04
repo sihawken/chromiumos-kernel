@@ -2549,12 +2549,18 @@
 
 		apusys_power: apusys_power@190f1000 {
 			compatible = "mediatek,apusys_power";
-			reg = <0 0x190f1000 0 0x1000>,
+			reg = <0 0x19000600 0 0x100>,
 			      <0 0x190f0000 0 0x1000>,
-			      <0 0x19029000 0 0x1000>;
-			reg-names = "apusys_pcu",
+			      <0 0x190f1000 0 0x1000>;
+			reg-names = "apu_swap",
 				    "apusys_rpc",
-				    "apusys_vcore";
+				    "apusys_pcu";
+			mediatek,scpsys = <&scpsys>;
+			mediatek,apu-conn = <&apu_conn>;
+			mediatek,apu-conn1 = <&apu_conn1>;
+			mediatek,apu-vcore = <&apu_vcore>;
+			mediatek,apu-acc = <&apu_acc>;
+			mediatek,apu-pll = <&apusys_pll>;
 			power-domains = <&apuspm 0>;
 			clocks = <&apusys_pll CLK_APUSYS_PLL_APUPLL>,
 				 <&apusys_pll CLK_APUSYS_PLL_NPUPLL>,
