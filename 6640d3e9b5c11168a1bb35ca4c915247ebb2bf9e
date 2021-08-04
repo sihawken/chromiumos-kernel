@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db935839_03303d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-04T23:22:18Z",
+      "side": 1,
+      "message": "Thanks for those catches. PTAL.",
+      "revId": "6640d3e9b5c11168a1bb35ca4c915247ebb2bf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5420dbf5_48e3009f",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccde273_108efa54",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-04T23:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5420dbf5_48e3009f",
+      "revId": "6640d3e9b5c11168a1bb35ca4c915247ebb2bf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "977a7da6_17cc675b",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-08-04T18:39:01Z",
       "side": 1,
       "message": "Why did you drop the empty line here above ?",
+      "revId": "6640d3e9b5c11168a1bb35ca4c915247ebb2bf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cfa32f_946ab61b",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4273,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-04T23:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "977a7da6_17cc675b",
       "revId": "6640d3e9b5c11168a1bb35ca4c915247ebb2bf9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
