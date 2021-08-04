@@ -343,6 +343,10 @@
 	regulator-always-on;
 };
 
+&mt6359_vufs_ldo_reg {
+        regulator-always-on;
+};
+
 &gpu {
 	supply-names = "mali","mali_sram";
 	mali-supply = <&mt6315_7_vbuck1>;
