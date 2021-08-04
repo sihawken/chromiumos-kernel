@@ -55,3 +55,7 @@ config MTK_SENINF
 	    capture application such as video recording and still image
 	    capture.
 
+config MTK_IMGSYS_VER
+	string "Mediatek IMGSYS driver version"
+	help
+	    This option describes the hardware version of imgsys.
