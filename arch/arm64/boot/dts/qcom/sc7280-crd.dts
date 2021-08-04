@@ -57,6 +57,19 @@ ap_h1_spi: &spi14 {};
         };
 };
 
+&dsi0 {
+       status = "disabled";
+
+};
+
+&dsi_phy {
+       status = "disabled";
+};
+
+&msm_edp {
+	status = "okay";
+};
+
 &ap_ec_spi {
 	status = "okay";
 	cros_ec: ec@0 {
