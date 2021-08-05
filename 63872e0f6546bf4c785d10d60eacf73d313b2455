@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6025ec9d_9561e1e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-05T15:52:57Z",
+      "side": 1,
+      "message": "single pick from a larger series, which is fine since we don\u0027t really care about SDX55",
+      "revId": "63872e0f6546bf4c785d10d60eacf73d313b2455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
