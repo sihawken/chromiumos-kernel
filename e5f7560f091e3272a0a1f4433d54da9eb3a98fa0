@@ -22,6 +22,30 @@
       },
       "revId": "e5f7560f091e3272a0a1f4433d54da9eb3a98fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f30367_d87b4b2e",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-08-05T10:19:49Z",
+      "side": 1,
+      "message": "right. it is fixed in the latest patch: https://crrev.com/c/3061777. Thanks!",
+      "parentUuid": "5e56e6b4_a602d6cd",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1290,
+        "endChar": 9
+      },
+      "revId": "e5f7560f091e3272a0a1f4433d54da9eb3a98fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
