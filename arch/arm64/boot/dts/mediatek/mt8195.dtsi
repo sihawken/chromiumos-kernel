@@ -2164,6 +2164,23 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS1>;
 		};
 
+		iommu1: mm-iommu@14018000 {
+			compatible = "mediatek,mt8195-m4u";
+			reg = <0 0x14018000 0 0x1000>,
+				  <0 0x14016000 0 0x1000>,
+				  <0 0x14017000 0 0x1000>;
+			mediatek,larbs = <&larb1 &larb3 &larb4 &larb6 &larb8
+					  &larb12 &larb14 &larb16 &larb18
+					  &larb20 &larb22 &larb23 &larb26
+					  &larb27>;
+			interrupts = <GIC_SPI 594 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&vppsys0 CLK_VPP0_SMI_IOMMU>,
+				 <&vppsys0 CLK_VPP0_SMI_RSI>;
+			clock-names = "bclk", "rsi";
+			#iommu-cells = <1>;
+			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS0>;
+		};
+
 		imgsys: syscon@15000000 {
 			compatible = "mediatek,mt8195-imgsys", "syscon";
 			reg = <0 0x15000000 0 0x1000>;
@@ -2872,6 +2889,38 @@
 			#clock-cells = <1>;
 		};
 
+		camisp: camisp@16000000 {
+			compatible = "mediatek,mt8195-camisp";
+			reg = <0 0x16000000 0 0x1000>;
+			mediatek,ccd = <&remoteproc_ccd>;
+			power-domains = <&spm MT8195_POWER_DOMAIN_CAM>;
+			operating-points-v2 = <&opp_table_cam>;
+		};
+
+		remoteproc_ccd: remoteproc_ccd@16030000 {
+			compatible = "mediatek,ccd";
+			reg = <0 0x16030000 0 0x10000>;
+			iommus = <&iommu1 M4U_PORT_L16_CAM_IMGO_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_CQI_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_CQI_R2>,
+				 <&iommu1 M4U_PORT_L16_CAM_BPCI_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_LSCI_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_RAWI_R2>,
+				 <&iommu1 M4U_PORT_L16_CAM_RAWI_R3>,
+				 <&iommu1 M4U_PORT_L16_CAM_UFDI_R2>,
+				 <&iommu1 M4U_PORT_L16_CAM_UFDI_R3>,
+				 <&iommu1 M4U_PORT_L16_CAM_RAWI_R4>,
+				 <&iommu1 M4U_PORT_L16_CAM_RAWI_R5>,
+				 <&iommu1 M4U_PORT_L16_CAM_AAI_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_FHO_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_AAO_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_TSFSO_R1>,
+				 <&iommu1 M4U_PORT_L16_CAM_FLKO_R1>;
+			msg_dev {
+				mtk,rpmsg-name = "mtk_ccd_msgdev";
+			};
+		};
+
 		larb13: larb@16001000 {
 			compatible = "mediatek,mt8195-smi-larb";
 			reg = <0 0x16001000 0 0x1000>;
@@ -2896,6 +2945,31 @@
 				 <&vppsys0 CLK_VPP0_GALS_IMGSYS_CAMSYS>;
 			clock-names = "apb", "smi", "gals", "gals1", "gals2";
 			power-domains = <&spm MT8195_POWER_DOMAIN_CAM>;
+		};
+
+		seninf_top: seninf_top@16007000 {
+			compatible = "mediatek,seninf-core";
+			reg = <0 0x16007000 0 0x8000>,
+				  <0 0x11E50000 0 0xc000>;
+			reg-names = "base", "ana-rx";
+			interrupts = <GIC_SPI 738 IRQ_TYPE_LEVEL_HIGH 0>;
+			power-domains = <&spm MT8195_POWER_DOMAIN_CSI_RX_TOP>,
+					<&spm MT8195_POWER_DOMAIN_CAM>;
+
+			operating-points-v2 = <&opp_table_cam>;
+
+			clocks = <&camsys CLK_CAM_SENINF>,
+				 <&topckgen CLK_TOP_SENINF_SEL>,
+				 <&topckgen CLK_TOP_SENINF1_SEL>,
+				 <&topckgen CLK_TOP_SENINF2_SEL>,
+				 <&topckgen CLK_TOP_SENINF3_SEL>,
+				 <&topckgen CLK_TOP_CAMTM_SEL>;
+			clock-names = "clk_cam_seninf",
+					  "clk_top_seninf",
+					  "clk_top_seninf1",
+					  "clk_top_seninf2",
+					  "clk_top_seninf3",
+					  "clk_top_camtm";
 		};
 
 		larb16: larb@16012000 {
@@ -3612,6 +3686,26 @@
 		compatible = "mediatek,mt8195-hdmi-ddc";
 		clocks = <&clk26m>;
 		clock-names = "ddc-i2c";
+	};
+
+	opp_table_cam: opp-table-cam {
+		compatible = "operating-points-v2";
+		opp-0 {
+			opp-hz = /bits/ 64 <273000000>;
+			opp-microvolt = <550000>;
+		};
+		opp-1 {
+			opp-hz = /bits/ 64 <392000000>;
+			opp-microvolt = <600000>;
+		};
+		opp-2 {
+			opp-hz = /bits/ 64 <416000000>;
+			opp-microvolt = <650000>;
+		};
+		opp-3 {
+			opp-hz = /bits/ 64 <499000000>;
+			opp-microvolt = <750000>;
+		};
 	};
 
 	sound: mt8195-sound {
