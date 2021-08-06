@@ -16,6 +16,24 @@
       "message": "Commit message and contents of patch look like two completely different patches.",
       "revId": "1cee2c514f116cf087ea7de025f457edfb048320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7f8826_ede916c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2021-08-06T23:58:54Z",
+      "side": 1,
+      "message": "Whoops, best guess is I must have messed something up while resolving a merge conflict. Sorry about that. I\u0027ll try to figure out what happened. Thanks!",
+      "parentUuid": "129356bd_ee4d204c",
+      "revId": "1cee2c514f116cf087ea7de025f457edfb048320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
