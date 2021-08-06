@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b9fc3a_171c519a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2021-08-06T23:48:59Z",
+      "side": 1,
+      "message": "This patch was fetched from https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d885480b084696331bea61a4f7eba10652999a9c1",
+      "revId": "1161433a00e35523798c66910365a159220d0dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
