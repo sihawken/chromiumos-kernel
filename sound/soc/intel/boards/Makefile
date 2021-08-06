@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 snd-soc-hsw-rt5640-objs := hsw_rt5640.o
+ccflags-y += -DDEBUG
+EXTRA_CFLAGS += -DDEBUG
 snd-soc-sst-bdw-rt5650-mach-objs := bdw-rt5650.o
 snd-soc-sst-bdw-rt5677-mach-objs := bdw-rt5677.o
 snd-soc-bdw-rt286-objs := bdw_rt286.o
