@@ -16,6 +16,24 @@
       "message": "Tianshu, do you want me to resolve the conflict or would you prefer to handle it on your side?",
       "revId": "4bbf5371f763a400326b2881c556fd4d388ea11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1900260_7d55c510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-08-06T01:20:58Z",
+      "side": 1,
+      "message": "Sergey, I made a rebase and upload the patch set 4.",
+      "parentUuid": "876c4528_2a1b3dd6",
+      "revId": "4bbf5371f763a400326b2881c556fd4d388ea11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
