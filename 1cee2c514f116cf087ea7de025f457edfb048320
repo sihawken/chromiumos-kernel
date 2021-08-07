@@ -34,6 +34,23 @@
       "parentUuid": "129356bd_ee4d204c",
       "revId": "1cee2c514f116cf087ea7de025f457edfb048320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaaf931_9a68f7d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2021-08-07T01:17:38Z",
+      "side": 1,
+      "message": "The commit message format is not correct either.\n\nkernel CLs require tags like UPSTREAM/BACKPORT/FROMGIT/CHROMIUM etc. and needto maintain most of upstream commit message including original sha.\n\nplease see https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2750043 for an upstream cherry pick CL.\n\nDid you use the fromupstream script?",
+      "revId": "1cee2c514f116cf087ea7de025f457edfb048320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
