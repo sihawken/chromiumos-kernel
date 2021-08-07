@@ -16,6 +16,24 @@
       "message": "This patch was fetched from https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d885480b084696331bea61a4f7eba10652999a9c1",
       "revId": "1161433a00e35523798c66910365a159220d0dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa39d95f_7ce83d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2021-08-07T01:49:15Z",
+      "side": 1,
+      "message": "Instead of the upstream commit as your link references to, we should cherry-pick the backport for 4.4 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv4.4.278\u0026id\u003d962f58fe28f1f04ba191506886fb043df4f385ac",
+      "parentUuid": "e1b9fc3a_171c519a",
+      "revId": "1161433a00e35523798c66910365a159220d0dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
