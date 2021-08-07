@@ -51,6 +51,24 @@
       "message": "The commit message format is not correct either.\n\nkernel CLs require tags like UPSTREAM/BACKPORT/FROMGIT/CHROMIUM etc. and needto maintain most of upstream commit message including original sha.\n\nplease see https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2750043 for an upstream cherry pick CL.\n\nDid you use the fromupstream script?",
       "revId": "1cee2c514f116cf087ea7de025f457edfb048320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eade728_50d018fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2021-08-07T01:24:44Z",
+      "side": 1,
+      "message": "Thanks. I did use the script, but I think the script may not have completed successfully due to merge conflicts. It gave me the first patchset of this CL, which I realized had some things in the commit message that surprised me (though not the things you asked for), so I removed some of them. I can keep trying to play with the script to see if I can get it to work.",
+      "parentUuid": "faaaf931_9a68f7d0",
+      "revId": "1cee2c514f116cf087ea7de025f457edfb048320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
