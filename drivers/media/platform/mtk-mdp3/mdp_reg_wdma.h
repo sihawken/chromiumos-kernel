@@ -7,8 +7,6 @@
 #ifndef __MDP_REG_WDMA_H__
 #define __MDP_REG_WDMA_H__
 
-#include "mmsys_reg_base.h"
-
 #define WDMA_EN                 0x008
 #define WDMA_RST                0x00c
 #define WDMA_CFG                0x014

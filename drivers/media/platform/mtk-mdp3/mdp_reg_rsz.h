@@ -7,8 +7,6 @@
 #ifndef __MDP_REG_RSZ_H__
 #define __MDP_REG_RSZ_H__
 
-#include "mmsys_reg_base.h"
-
 #define PRZ_ENABLE                                        0x000
 #define PRZ_CONTROL_1                                     0x004
 #define PRZ_CONTROL_2                                     0x008

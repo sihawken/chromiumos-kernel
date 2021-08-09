@@ -96,13 +96,17 @@ static int mdp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mdp_dev *mdp;
-	int ret;
+	int ret, i;
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
 	if (!mdp)
 		return -ENOMEM;
 
 	mdp->pdev = pdev;
+	mdp->mdp_mmsys = dev;
+	for(i=0; i<MDP_PIPE_MAX; i++)
+		mdp->mdp_mutex[i] = mtk_mutex_mdp_get(&mdp->pdev->dev, i);
+
 	ret = mdp_component_init(mdp);
 	if (ret) {
 		dev_err(dev, "Failed to initialize mdp components\n");

@@ -7,8 +7,10 @@
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/of_device.h>
+#include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
+#include <linux/soc/mediatek/mtk-cmdq.h>
 
 #include "mtk-mmsys.h"
 #include "mt8183-mmsys.h"
@@ -43,11 +45,16 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.clk_driver = "clk-mt8183-mm",
 	.routes = mmsys_mt8183_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8183_routing_table),
+	.mdp_routes = mmsys_mt8183_mdp_routing_table,
+	.mdp_num_routes = ARRAY_SIZE(mmsys_mt8183_mdp_routing_table),
+	.mdp_isp_ctrl = mmsys_mt8183_mdp_isp_ctrl_table,
 };
 
 struct mtk_mmsys {
 	void __iomem *regs;
 	const struct mtk_mmsys_driver_data *data;
+	phys_addr_t addr;
+	u8 subsys_id;
 };
 
 void mtk_mmsys_ddp_connect(struct device *dev,
@@ -84,12 +91,100 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_disconnect);
 
+void mtk_mmsys_mdp_connect(struct device *dev, struct mmsys_cmdq_cmd *cmd,
+			   enum mtk_mdp_comp_id cur,
+			   enum mtk_mdp_comp_id next)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_routes *routes = mmsys->data->mdp_routes;
+	int i;
+
+	WARN_ON(routes == NULL);
+	for (i = 0; i < mmsys->data->mdp_num_routes; i++)
+		if (cur == routes[i].from_comp && next == routes[i].to_comp)
+			MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr, routes[i].addr, routes[i].val, 0xFFFFFFFF);
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_connect);
+
+void mtk_mmsys_mdp_disconnect(struct device *dev, struct mmsys_cmdq_cmd *cmd,
+			      enum mtk_mdp_comp_id cur,
+			      enum mtk_mdp_comp_id next)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_routes *routes = mmsys->data->mdp_routes;
+	int i;
+
+	for (i = 0; i < mmsys->data->mdp_num_routes; i++)
+		if (cur == routes[i].from_comp && next == routes[i].to_comp) {
+			MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr, routes[i].addr, 0, 0xFFFFFFFF);
+		}
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_disconnect);
+
+void mtk_mmsys_mdp_isp_init(struct device *dev, struct mmsys_cmdq_cmd *cmd, enum mtk_mdp_comp_id id)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const unsigned int *isp_ctrl = mmsys->data->mdp_isp_ctrl;
+
+	/* Direct link */
+	if (id == MDP_COMP_CAMIN) {
+		/* Reset MDP_DL_ASYNC_TX */
+		/* Bit  3: MDP_DL_ASYNC_TX / MDP_RELAY */
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW0_RST_B], 0x0,
+			     0x00000008);
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW0_RST_B], 1 << 3,
+			     0x00000008);
+		/* Reset MDP_DL_ASYNC_RX */
+		/* Bit  10: MDP_DL_ASYNC_RX */
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW1_RST_B], 0x0,
+			     0x00000400);
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW1_RST_B], 1 << 10,
+			     0x00000400);
+
+		/* Enable sof mode */
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_ISP_RELAY_CFG_WD], 0 << 31,
+			     0x80000000);
+	}
+
+	if (id == MDP_COMP_CAMIN2) {
+		/* Reset MDP_DL_ASYNC2_TX */
+		/* Bit  4: MDP_DL_ASYNC2_TX / MDP_RELAY2 */
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW0_RST_B], 0x0,
+			     0x00000010);
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW0_RST_B], 1 << 4,
+			     0x00000010);
+		/* Reset MDP_DL_ASYNC2_RX */
+		/* Bit  11: MDP_DL_ASYNC2_RX */
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW1_RST_B], 0x0,
+			     0x00000800);
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_MMSYS_SW1_RST_B], 1 << 11,
+			     0x00000800);
+
+		/* Enable sof mode */
+		MM_REG_WRITE(cmd, mmsys->subsys_id, mmsys->addr,
+				isp_ctrl[ISP_CTRL_IPU_RELAY_CFG_WD], 0 << 31,
+			     0x80000000);
+	}
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_isp_init);
+
 static int mtk_mmsys_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct platform_device *clks;
 	struct platform_device *drm;
 	struct mtk_mmsys *mmsys;
+	struct resource res;
+	struct cmdq_client_reg *cmdq_reg;
 	int ret;
 
 	mmsys = devm_kzalloc(dev, sizeof(*mmsys), GFP_KERNEL);
@@ -103,7 +198,24 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	if (of_address_to_resource(dev->of_node, 0, &res) < 0)
+		mmsys->addr = 0L;
+	else
+		mmsys->addr = 0L | res.start;
+
+	cmdq_reg = kzalloc(sizeof(*cmdq_reg), GFP_KERNEL);
+	if (!cmdq_reg)
+		return -ENOMEM;
+	if (cmdq_dev_get_client_reg(dev, cmdq_reg, 0) != 0) {
+		dev_err(dev, "cmdq_dev_get_subsys fail!\n");
+		kfree(cmdq_reg);
+		return -EINVAL;
+	}
+	mmsys->subsys_id = cmdq_reg->subsys;
+	kfree(cmdq_reg);
+
 	mmsys->data = of_device_get_match_data(&pdev->dev);
+
 	platform_set_drvdata(pdev, mmsys);
 
 	clks = platform_device_register_data(&pdev->dev, mmsys->data->clk_driver,
