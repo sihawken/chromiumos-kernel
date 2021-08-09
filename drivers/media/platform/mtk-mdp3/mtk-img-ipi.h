@@ -248,7 +248,7 @@ struct isp_data {
 
 struct img_compparam {
 	u16 type; /* enum mdp_comp_type */
-	u16 id; /* enum mdp_comp_id */
+	u16 id; /* enum mtk_mdp_comp_id */
 	u32 input;
 	u32 outputs[IMG_MAX_HW_OUTPUTS];
 	u32 num_outputs;

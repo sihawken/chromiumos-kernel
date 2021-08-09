@@ -12,7 +12,6 @@
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-regs.h"
 
-#include "mdp-platform.h"
 #include "mmsys_config.h"
 #include "mdp_reg_rdma.h"
 #include "mdp_reg_ccorr.h"
@@ -1145,7 +1144,7 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 }
 
 static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
-			 struct mdp_comp *comp, enum mdp_comp_id id)
+			 struct mdp_comp *comp, enum mtk_mdp_comp_id id)
 {
 	struct device *dev = &mdp->pdev->dev;
 	int clk_num;
@@ -1179,7 +1178,7 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 
 static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 					struct device_node *node,
-					enum mdp_comp_id id)
+					enum mtk_mdp_comp_id id)
 {
 	struct device *dev = &mdp->pdev->dev;
 	struct mdp_comp *comp;
@@ -1264,12 +1263,28 @@ static int mdp_mm_init(struct mdp_dev *mdp, struct mdp_comp *comp,
 {
 	struct device_node *node;
 	struct device *dev = &mdp->pdev->dev;
+	struct platform_device *pdev;
+	struct device *mutex_dev;
+	char *test = "mediatek,mm-mutex";
+	int i;
 
 	node = of_parse_phandle(dev->of_node, ref_name, 0);
 	if (!node) {
 		dev_err(dev, "Failed to parse dt %s\n", ref_name);
 		return -EINVAL;
 	}
+	printk("moudy debug node name %s, %s \n", node->name, node->full_name);
+
+	pdev = of_find_device_by_node(node);
+	if (!pdev) {
+		dev_err(dev, "Failed to get dev %s\n", ref_name);
+		of_node_put(node);
+		return -EINVAL;
+	}
+
+	if(strcmp(ref_name,test) == 0)
+		for(i=0; i<MDP_PIPE_MAX; i++)
+			mdp->mdp_mutex[i] = mtk_mutex_mdp_get(&pdev->dev, i);
 
 	__mdp_comp_init(mdp, node, comp);
 	mdp_get_subsys_id(dev, node, comp);

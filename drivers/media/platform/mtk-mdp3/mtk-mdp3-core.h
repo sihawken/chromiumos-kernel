@@ -9,6 +9,8 @@
 
 #include <media/v4l2-device.h>
 #include <media/v4l2-mem2mem.h>
+#include <linux/soc/mediatek/mtk-mmsys.h>
+#include <linux/soc/mediatek/mtk-mutex.h>
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-vpu.h"
 
@@ -26,6 +28,7 @@ struct mdp_dev {
 	struct platform_device	*pdev;
 	struct mdp_comp		mmsys;
 	struct mdp_comp		mm_mutex;
+	struct mtk_mutex	*mdp_mutex[MDP_PIPE_MAX];
 	struct mdp_comp		*comp[MDP_MAX_COMP_COUNT];
 	s32			event[MDP_MAX_EVENT_COUNT];
 
