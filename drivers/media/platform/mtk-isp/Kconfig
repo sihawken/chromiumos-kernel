@@ -57,3 +57,7 @@ config MTK_SENINF
 	    capture application such as video recording and still image
 	    capture.
 
+config VIDEO_MEDIATEK_ISP_IMGSYS
+    bool "Mediatek pass 2 image processing function"
+    help
+        MTK Pass 2 driver
