@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af2c15e_f72e6613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-08-09T10:09:01Z",
+      "side": 1,
+      "message": "The commit 6976f3cf34a1a drm/i915: Revert \"drm/i915/gem: Asynchronous cmdparser\" in v5.10.57 breaks at least one commits in chromeos-5.10 branch and the commit \"057d3c817e96 UPSTREAM: drm/i915: Move cmd parser pinning to execbuffer\" is one of them.\nThis makes it very difficult to keep 057d3c817e96 and other related features in chromeos-5.10 without reverting the commit. The solution here is to revert 6976f3cf34a1a from stable release for now.",
+      "revId": "efc78e34b577ed15c6d41ea6cd065e37f5ea8234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
