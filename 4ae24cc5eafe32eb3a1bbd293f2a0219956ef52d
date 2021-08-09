@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec16647_9058d0e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-08-09T21:35:26Z",
+      "side": 1,
+      "message": "Oh, this is my bad. I had thought that since the chunk below went to put_device on error, this one could too. I see now that even a failed call to device_register() requires a device_put(), which is where that reference comes from.",
+      "revId": "4ae24cc5eafe32eb3a1bbd293f2a0219956ef52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
