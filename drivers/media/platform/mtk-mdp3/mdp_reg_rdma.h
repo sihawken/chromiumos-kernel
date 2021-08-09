@@ -7,8 +7,6 @@
 #ifndef __MDP_REG_RDMA_H__
 #define __MDP_REG_RDMA_H__
 
-#include "mmsys_reg_base.h"
-
 #define MDP_RDMA_EN                     0x000
 #define MDP_RDMA_RESET                  0x008
 #define MDP_RDMA_CON                    0x020

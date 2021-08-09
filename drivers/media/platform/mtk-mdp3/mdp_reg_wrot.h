@@ -7,8 +7,6 @@
 #ifndef __MDP_REG_WROT_H__
 #define __MDP_REG_WROT_H__
 
-#include "mmsys_reg_base.h"
-
 #define VIDO_CTRL                   0x000
 #define VIDO_MAIN_BUF_SIZE          0x008
 #define VIDO_SOFT_RST               0x010

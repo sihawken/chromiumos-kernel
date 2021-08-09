@@ -1,13 +1,11 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2019 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
-#ifndef __MMSYS_CONFIG_H__
-#define __MMSYS_CONFIG_H__
-
-#include "mmsys_reg_base.h"
+#ifndef __MDP_REG_ISP_H__
+#define __MDP_REG_ISP_H__
 
 #define MMSYS_SW0_RST_B               0x140
 #define MMSYS_SW1_RST_B               0x144

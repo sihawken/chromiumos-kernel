@@ -103,6 +103,14 @@ static int mdp_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	mdp->pdev = pdev;
+	//ret = mdp_mm_init(mdp, &mdp->mmsys, "mediatek,mmsys");
+	//if (ret)
+		//goto err_return;
+
+	//ret = mdp_mm_init(mdp, &mdp->mm_mutex, "mediatek,mm-mutex");
+	//if (ret)
+		//goto err_return;
+
 	ret = mdp_component_init(mdp);
 	if (ret) {
 		dev_err(dev, "Failed to initialize mdp components\n");

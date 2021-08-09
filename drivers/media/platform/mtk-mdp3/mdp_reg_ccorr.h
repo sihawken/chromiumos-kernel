@@ -7,8 +7,6 @@
 #ifndef __MDP_REG_CCORR_H__
 #define __MDP_REG_CCORR_H__
 
-#include "mmsys_reg_base.h"
-
 #define MDP_CCORR_EN                0x000
 #define MDP_CCORR_CFG               0x020
 #define MDP_CCORR_SIZE              0x030
