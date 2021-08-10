@@ -7,7 +7,9 @@
 #include "mtk_cam-seninf.h"
 #include "mtk_cam-seninf-hw.h"
 #include "mtk_cam-seninf-regs.h"
+#ifdef PANDA_WAIT_SENSOR_OWNER
 #include "imgsensor-user.h"
+#endif
 
 #define SET_DI_CTRL(ptr, s, vc) do { \
 	SENINF_BITS(ptr, SENINF_CSI2_S##s##_DI_CTRL, \
@@ -1908,7 +1910,7 @@ ssize_t mtk_cam_seninf_show_status(struct device *dev,
 				mtk_cam_seninf_get_cammux_ctrl(ctx, vc->cam),
 				mtk_cam_seninf_get_cammux_exp(ctx, vc->cam),
 				mtk_cam_seninf_get_cammux_res(ctx, vc->cam));
-
+#ifdef PANDA_WAIT_SENSOR_OWNER
 			if (vc->feature == VC_RAW_DATA ||
 				vc->feature == VC_STAGGER_NE ||
 				vc->feature == VC_STAGGER_ME ||
@@ -1931,6 +1933,7 @@ ssize_t mtk_cam_seninf_show_status(struct device *dev,
 				SHOW(buf, len, "\tline_time %lld us\n",
 				     meter.line_time_in_us);
 			}
+#endif
 		}
 	}
 

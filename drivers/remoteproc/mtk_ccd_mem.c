@@ -12,6 +12,7 @@
 #include <linux/uaccess.h>
 #include <linux/sched/signal.h>
 #include <linux/sched/task.h>
+#include <linux/slab.h>
 #include <linux/platform_data/mtk_ccd.h>
 #include <linux/remoteproc/mtk_ccd_mem.h>
 #include <linux/rpmsg/mtk_ccd_rpmsg.h>
@@ -86,9 +87,16 @@ static dma_addr_t mtk_ccd_buf_get_daddr(struct mtk_ccd_buf *buf)
 
 static void *mtk_ccd_buf_get_vaddr(struct mtk_ccd_buf *buf)
 {
-	if (!buf->vaddr && buf->db_attach)
-		buf->vaddr = dma_buf_vmap(buf->db_attach->dmabuf);
+	int ret;
+	struct dma_buf_map map;
 
+	if (!buf->vaddr && buf->db_attach) {
+		ret = dma_buf_vmap(buf->db_attach->dmabuf, &map);
+		if (ret)
+			return NULL;
+	}
+
+	buf->vaddr = map.vaddr;
 	return buf->vaddr;
 }
 
@@ -286,10 +294,12 @@ static void *mtk_ccd_dmabuf_ops_kmap(struct dma_buf *dbuf, unsigned long pgnum)
 	return buf->vaddr ? buf->vaddr + pgnum * PAGE_SIZE : NULL;
 }
 
-static void *mtk_ccd_dmabuf_ops_vmap(struct dma_buf *dbuf)
+static int mtk_ccd_dmabuf_ops_vmap(struct dma_buf *dbuf, struct dma_buf_map *map)
 {
 	struct mtk_ccd_buf *buf = dbuf->priv;
-	return buf->vaddr;
+	/* not sure if this change correct or not */
+	dma_buf_map_set_vaddr(map, buf->vaddr);
+	return 0;
 }
 
 static int mtk_ccd_dmabuf_ops_mmap(struct dma_buf *dbuf,
@@ -303,7 +313,6 @@ static const struct dma_buf_ops mtk_ccd_dmabuf_ops = {
 	.detach = mtk_ccd_dmabuf_ops_detach,
 	.map_dma_buf = mtk_ccd_dmabuf_ops_map,
 	.unmap_dma_buf = mtk_ccd_dmabuf_ops_unmap,
-	.map = mtk_ccd_dmabuf_ops_kmap,
 	.vmap = mtk_ccd_dmabuf_ops_vmap,
 	.mmap = mtk_ccd_dmabuf_ops_mmap,
 	.release = mtk_ccd_dmabuf_ops_release,
@@ -495,7 +504,7 @@ int mtk_ccd_get_fd(struct mtk_ccd *ccd, struct mtk_ccd_buf *buf, int ori_fd)
 	unsigned long irqs;
 	struct task_struct *task = NULL;
 	struct files_struct *f = NULL;
-	struct sighand_struct *sighand;
+	struct sighand_struct *sighand = NULL;
 	spinlock_t      siglock;
 	struct dma_buf *dbuf;
 

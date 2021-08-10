@@ -2,6 +2,7 @@
 //
 // Copyright (c) 2018 MediaTek Inc.
 
+#include <linux/compat.h>
 #include <linux/dma-mapping.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
@@ -79,7 +80,7 @@ static int ccd_start(struct rproc *rproc)
 	return ret;
 }
 
-static void *ccd_da_to_va(struct rproc *rproc, u64 da, int len)
+static void *ccd_da_to_va(struct rproc *rproc, u64 da, size_t len)
 {
 	struct mtk_ccd *ccd = (struct mtk_ccd *)rproc->priv;
 

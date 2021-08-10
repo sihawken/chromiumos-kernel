@@ -31,7 +31,9 @@
 #include "mtk_cam-seninf.h"
 #include "mtk_cam-seninf-hw.h"
 #include "mtk_cam-seninf-route.h"
+#ifdef PANDA_WAIT_SENSOR_OWNER
 #include "imgsensor-user.h"
+#endif
 
 
 #define V4L2_CID_MTK_SENINF_BASE	(V4L2_CID_USER_BASE | 0xf000)
@@ -809,12 +811,14 @@ static int get_mbus_config(struct seninf_ctx *ctx, struct v4l2_subdev *sd)
 	struct v4l2_mbus_config cfg;
 	int ret;
 
+#ifdef PANDA_WAIT_SENSOR_OWNER
 	ret = v4l2_subdev_call(sd, video, g_mbus_config, &cfg);
 	if (ret) {
 		dev_warn(ctx->dev, "no g_mbus_config in %s\n",
 			 sd->entity.name);
 		return -1;
 	}
+#endif
 
 	ctx->is_cphy = cfg.type == V4L2_MBUS_CSI2_CPHY;
 
@@ -885,7 +889,7 @@ int update_isp_clk(struct seninf_ctx *ctx)
 static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 {
 	int ret;
-	struct workqueue_struct *wq_to_stop;
+	struct workqueue_struct *wq_to_stop = NULL;
 	unsigned long flags = 0;
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
 
@@ -1126,11 +1130,13 @@ static int mtk_cam_seninf_set_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_TEST_PATTERN:
 		ret = seninf_test_pattern(ctx, ctrl->val);
 		break;
+#ifdef PANDA_WAIT_SENSOR_OWNER
 	case V4L2_CID_MTK_SENINF_S_STREAM:
 		{
 			ret = seninf_s_stream(&ctx->subdev, ctrl->val);
 		}
 		break;
+#endif
 #ifdef SENINF_DEBUG
 	case V4L2_CID_MTK_TEST_STREAMON:
 		ret = seninf_test_streamon(ctx, ctrl->val);
@@ -1170,7 +1176,9 @@ static const struct v4l2_ctrl_config cfg_test_streamon = {
 
 static const struct v4l2_ctrl_config cfg_s_stream = {
 	.ops = &seninf_ctrl_ops,
+#ifdef PANDA_WAIT_SENSOR_OWNER
 	.id = V4L2_CID_MTK_SENINF_S_STREAM,
+#endif
 	.name = "set_stream",
 	.type = V4L2_CTRL_TYPE_BOOLEAN,
 	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
