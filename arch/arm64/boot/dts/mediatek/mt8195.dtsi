@@ -2542,6 +2542,16 @@
 				compatible = "mediatek,apu-ctrl-rpmsg";
 				mtk,rpmsg-name = "apu-ctrl-rpmsg";
 			};
+
+			apu_pwr_tx {
+				compatible = "mediatek,apupwr-tx-rpmsg";
+				mtk,rpmsg-name = "apupwr-tx-rpmsg";
+			};
+
+			apu_pwr_rx {
+				compatible = "mediatek,apupwr-rx-rpmsg";
+				mtk,rpmsg-name = "apupwr-rx-rpmsg";
+			};
 		};
 
 		apusys_sw_logger {
