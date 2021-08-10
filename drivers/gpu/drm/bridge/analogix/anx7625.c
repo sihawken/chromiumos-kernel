@@ -194,7 +194,7 @@ static int anx7625_config_bit_matrix(struct anx7625_data *ctx)
 	int i, ret;
 
 	ret = anx7625_write_or(ctx, ctx->i2c.tx_p2_client,
-			       AUDIO_CONTROL_REGISTER, 0x80);
+			       AUDIO_CONTROL_REGISTER, 0x88);
 	for (i = 0; i < 13; i++)
 		ret |= anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
 					 VIDEO_BIT_MATRIX_12 + i,
