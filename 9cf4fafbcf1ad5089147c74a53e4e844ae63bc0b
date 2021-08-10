@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6fed22_4fce6f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "Thanks for the patches. Apologies for the delay, just got back from being OOO. Overall mostly pretty good. I recommend looking into using the SOF api to update register values. Also please remove your whitespace changes before sending upstream and remove any debug code. Lastly please make sure to run checkpatch on your patches before sending them and fixing any feedback, thanks again and looking forward to using this system.",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07eeae2f_1e8c9be4",
+        "filename": "include/sound/sof.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "please comment what this means.",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecd0927_4b12926a",
+        "filename": "include/uapi/sound/sof/tokens.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "note these may have change, AMD just pushed tokens as well to adopt their platform and there might be a ID collision upstream.",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0515baf_57af8395",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-afe-pcm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 3221,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "extraneous change?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d56ef7_0c5de060",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "please avoid making whitespace changes in this series, it will be hard enough to review as is.",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb55f81_d3032c8d",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "this is the same condition as line below, this is not needed",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cfb4fa_434af795",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "does this pass checkpatch? this seems indented way too far",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370f4dc4_9f502271",
+        "filename": "sound/soc/sof/Kconfig",
+        "patchSetId": 29
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "does this config really need to exist? Shouldnt you just add MTK to the description of SND_SOC_SOF_OF?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a653cc7a_8486f595",
+        "filename": "sound/soc/sof/mediatek/Kconfig",
+        "patchSetId": 29
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t this option be selectable?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0241442e_88eb5f1d",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "why not use the \"update bits\" handlers SOF provides?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c770dcc_246a2283",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "debug line?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b7c6ba_a5c96256",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "what is the TODO here?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5c7528_d7820b22",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "dbg on channels like others?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2fe569_8695a8a9",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "what is the issue here?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958a6241_7b09680d",
+        "filename": "sound/soc/sof/sof-of-dev.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "path should be just mediatek/sof or mtk/sof",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95962afe_7f37452a",
+        "filename": "sound/soc/sof/sof-of-dev.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-10T22:55:17Z",
+      "side": 1,
+      "message": "what is the error here? this seems a bit hacky",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
