@@ -21,18 +21,19 @@
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-debug.h"
 #include "mtk-mdp3-regs.h"
+#include "mtk-mdp3-comp.h"
 
 struct mdp_module_base_va {
-	void __iomem *MDP_RDMA0;
-	void __iomem *MDP_RSZ0;
-	void __iomem *MDP_RSZ1;
-	void __iomem *MDP_TDSHP;
-	void __iomem *MDP_COLOR;
-	void __iomem *MDP_AAL;
-	void __iomem *MDP_CCORR;
-	void __iomem *MDP_WROT0;
-	void __iomem *MDP_WDMA;
-	void __iomem *SMI_LARB0;
+	void __iomem *MDP_RDMA0_VA;
+	void __iomem *MDP_RSZ0_VA;
+	void __iomem *MDP_RSZ1_VA;
+	void __iomem *MDP_TDSHP_VA;
+	void __iomem *MDP_COLOR_VA;
+	void __iomem *MDP_AAL_VA;
+	void __iomem *MDP_CCORR_VA;
+	void __iomem *MDP_WROT0_VA;
+	void __iomem *MDP_WDMA_VA;
+	void __iomem *SMI_LARB0_VA;
 };
 
 struct RegDef {
@@ -50,15 +51,15 @@ struct mdp_debug_context {
 static struct mdp_debug_context g_mdp_debug;
 
 #define MMSYS_CONFIG_BASE	g_mdp_debug.mdp_mmsys_base_va
-#define MDP_RDMA0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RDMA0
-#define MDP_RSZ0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RSZ0
-#define MDP_RSZ1_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RSZ1
-#define MDP_TDSHP_BASE		g_mdp_debug.mdp_mod_base_va.MDP_TDSHP
-#define MDP_COLOR_BASE		g_mdp_debug.mdp_mod_base_va.MDP_COLOR
-#define MDP_AAL_BASE		g_mdp_debug.mdp_mod_base_va.MDP_AAL
-#define MDP_CCORR_BASE		g_mdp_debug.mdp_mod_base_va.MDP_CCORR
-#define MDP_WROT0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WROT0
-#define MDP_WDMA_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WDMA
+#define MDP_RDMA0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RDMA0_VA
+#define MDP_RSZ0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RSZ0_VA
+#define MDP_RSZ1_BASE		g_mdp_debug.mdp_mod_base_va.MDP_RSZ1_VA
+#define MDP_TDSHP_BASE		g_mdp_debug.mdp_mod_base_va.MDP_TDSHP_VA
+#define MDP_COLOR_BASE		g_mdp_debug.mdp_mod_base_va.MDP_COLOR_VA
+#define MDP_AAL_BASE		g_mdp_debug.mdp_mod_base_va.MDP_AAL_VA
+#define MDP_CCORR_BASE		g_mdp_debug.mdp_mod_base_va.MDP_CCORR_VA
+#define MDP_WROT0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WROT0_VA
+#define MDP_WDMA_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WDMA_VA
 
 #define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
 #define MDP_REG_SET32(addr, val)	writel(val, addr)
@@ -103,20 +104,20 @@ static void mdp_init_module_base_VA(void)
 	if (rdma_node) {
 		va = of_iomap(rdma_node, 0);
 		of_node_put(rdma_node);
-		mod_base_va->MDP_RDMA0 = va;
+		mod_base_va->MDP_RDMA0_VA = va;
 		mdp_dbg(2, "MDP_RDMA va: 0x%p\n", va);
 	} else
 		mdp_err("%s:MDP_RDMA node missing!\n", __func__);
 
-	mod_base_va->MDP_RSZ0 = mdp_alloc_reference_VA_by_name("mdp3-rsz0");
-	mod_base_va->MDP_RSZ1 = mdp_alloc_reference_VA_by_name("mdp3-rsz1");
-	mod_base_va->MDP_WROT0 = mdp_alloc_reference_VA_by_name("mdp3-wrot0");
-	mod_base_va->MDP_WDMA = mdp_alloc_reference_VA_by_name("mdp3-wdma0");
-	mod_base_va->MDP_TDSHP = mdp_alloc_reference_VA_by_name("mdp3-tdshp0");
-	mod_base_va->MDP_COLOR = mdp_alloc_reference_VA_by_name("mdp3-color0");
-	mod_base_va->MDP_AAL = mdp_alloc_reference_VA_by_name("mdp3-aal0");
-	mod_base_va->MDP_CCORR = mdp_alloc_reference_VA_by_name("mdp3-ccorr0");
-	mod_base_va->SMI_LARB0 =
+	mod_base_va->MDP_RSZ0_VA = mdp_alloc_reference_VA_by_name("mdp3-rsz0");
+	mod_base_va->MDP_RSZ1_VA = mdp_alloc_reference_VA_by_name("mdp3-rsz1");
+	mod_base_va->MDP_WROT0_VA = mdp_alloc_reference_VA_by_name("mdp3-wrot0");
+	mod_base_va->MDP_WDMA_VA = mdp_alloc_reference_VA_by_name("mdp3-wdma0");
+	mod_base_va->MDP_TDSHP_VA = mdp_alloc_reference_VA_by_name("mdp3-tdshp0");
+	mod_base_va->MDP_COLOR_VA = mdp_alloc_reference_VA_by_name("mdp3-color0");
+	mod_base_va->MDP_AAL_VA = mdp_alloc_reference_VA_by_name("mdp3-aal0");
+	mod_base_va->MDP_CCORR_VA = mdp_alloc_reference_VA_by_name("mdp3-ccorr0");
+	mod_base_va->SMI_LARB0_VA =
 		mdp_alloc_reference_VA_by_name("mediatek,larb");
 }
 
@@ -124,16 +125,16 @@ static void mdp_deinit_module_base_VA(void)
 {
 	struct mdp_module_base_va *mod_base_va = &(g_mdp_debug.mdp_mod_base_va);
 
-	mdp_free_module_base_VA(mod_base_va->MDP_RDMA0);
-	mdp_free_module_base_VA(mod_base_va->MDP_RSZ0);
-	mdp_free_module_base_VA(mod_base_va->MDP_RSZ1);
-	mdp_free_module_base_VA(mod_base_va->MDP_WROT0);
-	mdp_free_module_base_VA(mod_base_va->MDP_WDMA);
-	mdp_free_module_base_VA(mod_base_va->MDP_TDSHP);
-	mdp_free_module_base_VA(mod_base_va->MDP_COLOR);
-	mdp_free_module_base_VA(mod_base_va->MDP_AAL);
-	mdp_free_module_base_VA(mod_base_va->MDP_CCORR);
-	mdp_free_module_base_VA(mod_base_va->SMI_LARB0);
+	mdp_free_module_base_VA(mod_base_va->MDP_RDMA0_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_RSZ0_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_RSZ1_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_WROT0_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_WDMA_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_TDSHP_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_COLOR_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_AAL_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_CCORR_VA);
+	mdp_free_module_base_VA(mod_base_va->SMI_LARB0_VA);
 	memset(mod_base_va, 0, sizeof(struct mdp_module_base_va));
 }
 
