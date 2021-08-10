@@ -28,3 +28,4 @@ config
 mt8195.dtsi
 mt8195-cherry.dtsi
 cherry TOT
+IST TOT
