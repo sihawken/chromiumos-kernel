@@ -7,6 +7,7 @@
 #ifndef __MDP_PLATFORM_H__
 #define __MDP_PLATFORM_H__
 
+
 /* Platform options */
 #define MM_MUTEX_MOD_OFFSET	0x30
 #define MM_MUTEX_SOF_OFFSET	0x2c
