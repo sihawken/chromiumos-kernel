@@ -4,6 +4,7 @@
  */
 
 #include <linux/ctype.h>
+#include <linux/dmi.h>
 #include <linux/module.h>
 #include <linux/pci.h>
 #include "pci.h"
@@ -173,6 +174,26 @@ static int __init pci_drivers_allowlist_init(void)
 }
 late_initcall(pci_drivers_allowlist_init);
 
+
+static bool device_is_internal(struct pci_dev *pdev)
+{
+	/*
+	 * Special case for 5G modem on Brya. The 5G modem has a new driver which
+	 * hasn't been fuzzed so security team doesn't want it to bind to any
+	 * external device, so the driver isn't in the allowlist. But the device
+	 * is marked as external by the BIOS because security team would like the
+	 * IOMMU to be strict for that device. Special case here to treat it as
+	 * internal device so that the internal device can be bound to the driver.
+	 */
+	if (dmi_match(DMI_SYS_VENDOR, "Google") &&
+	    dmi_match(DMI_PRODUCT_NAME, "Brya") &&
+	    pdev->vendor == 0x14c3 && pdev->device == 0x4d75 &&
+	    pdev->bus->number == 2 & pdev->devfn == 0)
+		return true;
+	else
+		return false;
+}
+
 static bool pci_driver_is_allowed(const char *name)
 {
 	struct allowlist_entry *entry;
@@ -204,6 +225,12 @@ bool pci_allowed_to_attach(struct pci_driver *drv, struct pci_dev *dev)
 	/* Allow trusted devices */
 	if (!dev->untrusted) {
 		reason = "trusted device";
+		goto allowed;
+	}
+
+	/* Allow special internal devices */
+	if (device_is_internal(dev)) {
+		reason = "internal device";
 		goto allowed;
 	}
 
