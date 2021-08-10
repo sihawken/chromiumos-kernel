@@ -64,11 +64,12 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 	/* Default value */
 	memset(subfrm, 0, sizeof(*subfrm));
-
+#if 0
 	for (index = 0; index < config->num_components; index++) {
 		ctx = &path->comps[index];
 		if (is_output_disable(ctx->param, count))
 			continue;
+
 		switch (ctx->comp->id) {
 		/**********************************************
 		 * Name            MSB LSB
@@ -134,7 +135,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 			break;
 		}
 	}
-
+#endif
 	subfrm->mutex_id = mutex_id;
 	if (-1 == mutex_id) {
 		mdp_err("No mutex assigned");
@@ -171,22 +172,22 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		/* Clear SOF event for each engine */
 		for (index = 0; index < subfrm->num_sofs; index++) {
 			switch (subfrm->sofs[index]) {
-			case MDP_RDMA0:
+			case MT8183_MDP_COMP_RDMA0:
 				MM_REG_CLEAR(cmd, RDMA0_SOF);
 				break;
-			case MDP_TDSHP0:
+			case MT8183_MDP_COMP_TDSHP0:
 				MM_REG_CLEAR(cmd, TDSHP0_SOF);
 				break;
-			case MDP_SCL0:
+			case MT8183_MDP_COMP_RSZ0:
 				MM_REG_CLEAR(cmd, RSZ0_SOF);
 				break;
-			case MDP_SCL1:
+			case MT8183_MDP_COMP_RSZ1:
 				MM_REG_CLEAR(cmd, RSZ1_SOF);
 				break;
-			case MDP_WDMA:
+			case MT8183_MDP_COMP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
 				break;
-			case MDP_WROT0:
+			case MT8183_MDP_COMP_WROT0:
 #if WROT0_DISP_SRAM_SHARING
 				MM_REG_WAIT_NO_CLEAR(cmd, WROT0_SRAM_READY);
 #endif
@@ -204,22 +205,22 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
 			switch (subfrm->sofs[index]) {
-			case MDP_RDMA0:
+			case MT8183_MDP_COMP_RDMA0:
 				MM_REG_WAIT(cmd, RDMA0_SOF);
 				break;
-			case MDP_TDSHP0:
+			case MT8183_MDP_COMP_TDSHP0:
 				MM_REG_WAIT(cmd, TDSHP0_SOF);
 				break;
-			case MDP_SCL0:
+			case MT8183_MDP_COMP_RSZ0:
 				MM_REG_WAIT(cmd, RSZ0_SOF);
 				break;
-			case MDP_SCL1:
+			case MT8183_MDP_COMP_RSZ1:
 				MM_REG_WAIT(cmd, RSZ1_SOF);
 				break;
-			case MDP_WDMA:
+			case MT8183_MDP_COMP_WDMA:
 				MM_REG_WAIT(cmd, WDMA0_SOF);
 				break;
-			case MDP_WROT0:
+			case MT8183_MDP_COMP_WROT0:
 				MM_REG_WAIT(cmd, WROT0_SOF);
 				break;
 			default:
