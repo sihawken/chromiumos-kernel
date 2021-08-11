@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99dcb66_e470fd85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-11T21:08:02Z",
+      "side": 1,
+      "message": "I suppose we only pick this to keep git happy, and hence don\u0027t need the other patch of the series (\"pinctrl: qcom-pmic-gpio: Add support for pmx55\")",
+      "revId": "4de4ecd5ee3b593189f0fc929d148be291abad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
