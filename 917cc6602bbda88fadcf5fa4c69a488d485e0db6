@@ -16,6 +16,23 @@
       "message": "Daniel, can you please test this CL along with the other test CL https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3088552/? The main thing to check is if your driver can attach to the device. If so, please attach a dmesg log to the b/195152713 to confirm.",
       "revId": "917cc6602bbda88fadcf5fa4c69a488d485e0db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "116abd94_1d31a6c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-08-11T20:29:52Z",
+      "side": 1,
+      "message": "I shall send this patch to CQ tomorrow if there are no more comments from anyone else. ",
+      "revId": "917cc6602bbda88fadcf5fa4c69a488d485e0db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
