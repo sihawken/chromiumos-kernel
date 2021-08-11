@@ -50,6 +50,41 @@
       "message": "+1 for the idea of doing a small / self-contained CHROMIUM patch for 5.10 and then revisiting when we get to 5.15 and may have the option for strict-by-default and the ability to make udev rules to make transition things one-at-a-time to non-strict.\n\nOne question though: wouldn\u0027t it be slightly better to have the BIOS mark this as _internal_ and then have the kernel special case be to make the IOMMU strict anyway? That feels like it\u0027s a better long-term solution. Why? Looking forward, we want to uprev the kernel on this device to one that can transition devices from \"strict\" to non-strict (udev rule) and also one that can make things \"strict\" by default. Once we do that, we\u0027d like to drop this CHROMIUM patch.\n\n...but we won\u0027t be able to drop this patch without revving the BIOS, right? The BIOS will be marking the device as \"external\" and thus it won\u0027t allow the driver to attach to it without the hack, right?\n",
       "revId": "917cc6602bbda88fadcf5fa4c69a488d485e0db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f243f7_f2537e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-08-11T22:27:45Z",
+      "side": 1,
+      "message": "Very good catch indeed! \n\nNow that I tried to do what you mentioned, I realized that some more issues that need to be solved (for ARM / AMD) too so lets take this discussion back to the bug.",
+      "parentUuid": "19d48509_62c00c41",
+      "revId": "917cc6602bbda88fadcf5fa4c69a488d485e0db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5675671e_edd05982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-08-11T22:27:45Z",
+      "side": 1,
+      "message": "Lets hold this, and reach a conclusion on the bug first.",
+      "revId": "917cc6602bbda88fadcf5fa4c69a488d485e0db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
