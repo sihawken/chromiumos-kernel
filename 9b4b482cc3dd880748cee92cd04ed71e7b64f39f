@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12d3d65_a820b6af",
+        "filename": "arch/x86/kvm/svm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5871,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-11T04:16:40Z",
+      "side": 1,
+      "message": "Shall we boost in case of `SVM_EXIT_NMI` too?",
+      "revId": "9b4b482cc3dd880748cee92cd04ed71e7b64f39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
