@@ -34,6 +34,24 @@
       "parentUuid": "d12d3d65_a820b6af",
       "revId": "9b4b482cc3dd880748cee92cd04ed71e7b64f39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3548a42f_60c46a01",
+        "filename": "arch/x86/kvm/svm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5871,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-11T05:26:27Z",
+      "side": 1,
+      "message": "We discussed this with Suleiman offline, so just for visibility. The case that we talked about is:\n\n```\nVMENTER vcpu0\n      take the lock\nVMEXIT\nhost NMI\nhost NMI iret\nhost IRQ\nhost IRQ iret -\u003e schedule_out vcpu0\n```\n\nSince there is no VMENTER after NMI iret there is no INTR VMEXIT and boosting is not enabled.\n\nBut this will need TIF_NEED_RESCHED to be set for the IRQ iret to preempt VCPU. Which is probably pretty unlikely.",
+      "parentUuid": "00883151_6c19f2b2",
+      "revId": "9b4b482cc3dd880748cee92cd04ed71e7b64f39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
