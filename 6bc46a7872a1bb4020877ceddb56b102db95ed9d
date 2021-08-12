@@ -67,6 +67,24 @@
       "message": "Never mind, this doesn\u0027t result in any changes for other config files, so it is ok from my perspective.\n",
       "revId": "6bc46a7872a1bb4020877ceddb56b102db95ed9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb411153_6df0327d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492926
+      },
+      "writtenOn": "2021-08-12T16:24:48Z",
+      "side": 1,
+      "message": "Sorry that it wasn\u0027t mentioned in the original commit message but I did run olddefconfig on this config (and it didn\u0027t cause any additional config option churn.) It must have slipped my mind to include that step in the list of commands, apologies.",
+      "parentUuid": "92a6fdc4_1825da65",
+      "revId": "6bc46a7872a1bb4020877ceddb56b102db95ed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
