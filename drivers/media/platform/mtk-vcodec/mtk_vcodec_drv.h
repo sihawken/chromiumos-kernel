@@ -582,6 +582,7 @@ struct mtk_vcodec_dev {
 
 	struct device_node *enc_comp_node[MTK_VENC_HW_MAX];
 	void *enc_comp_dev[MTK_VENC_HW_MAX];
+	struct mutex send_mutex;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

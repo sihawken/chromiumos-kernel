@@ -90,8 +90,11 @@ static int vpu_enc_send_msg(struct venc_vpu_inst *vpu, void *msg,
 		return -EINVAL;
 	}
 
+	mutex_lock(&vpu->ctx->dev->send_mutex);
 	status = mtk_vcodec_fw_ipi_send(vpu->ctx->dev->fw_handler, vpu->id, msg,
 					len, 2000);
+	mutex_unlock(&vpu->ctx->dev->send_mutex);
+
 	if (status) {
 		mtk_vcodec_err(vpu, "vpu_ipi_send msg_id %x len %d fail %d",
 			       *(uint32_t *)msg, len, status);

@@ -393,6 +393,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 
 	mutex_init(&dev->dev_mutex);
 	spin_lock_init(&dev->irqlock);
+	mutex_init(&dev->send_mutex);
 
 	snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s",
 		 "[MTK_V4L2_VENC]");
