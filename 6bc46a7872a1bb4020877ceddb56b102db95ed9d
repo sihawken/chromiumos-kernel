@@ -50,6 +50,23 @@
       "message": "Adding a new config file affects all other configurations. Just adding the new file without running \"chromeos/scripts/kernelconfig olddefconfig\" will create a mess for everyone else. Please don\u0027t do that.\nAlso, it would be better to use a config file generated with \"chromeos/scripts/kernelconfig genconfig\" as base for the new configuration file to avoid pitfalls with changed configuration flag defaults since v5.4.\n\n",
       "revId": "6bc46a7872a1bb4020877ceddb56b102db95ed9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a6fdc4_1825da65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-12T16:19:39Z",
+      "side": 1,
+      "message": "Never mind, this doesn\u0027t result in any changes for other config files, so it is ok from my perspective.\n",
+      "revId": "6bc46a7872a1bb4020877ceddb56b102db95ed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
