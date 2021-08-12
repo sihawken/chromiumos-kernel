@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2393e61_8899d362",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-img-ipi.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 1,
+      "message": "per discussion offline, these seems like platform configs. If we add these here, we\u0027ll need to change SCP. \nIf future SoC\u0027s want to add their own configs, all other SoCs\u0027 have to modify SCP as well.\n\nIs it possible to add platform configs as quriks? If it\u0027s not feasible, then we might have to update SCP. The other cons for the SCP approach is that it makes kernel bisecting harder.",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 22
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50419951_2975b9c2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 1,
+      "message": "Any special reason why the indent is like this?",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8fcf3ae_3e03626b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 1,
+      "message": "dbg",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 10
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db8dbc5_8170e1c7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 1,
+      "message": "dev_err",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 10
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c0cfc9_f9d192ad",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 1,
+      "message": "dbg or info?",
+      "range": {
+        "startLine": 683,
+        "startChar": 1,
+        "endLine": 683,
+        "endChar": 9
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960d21ec_29f74b88",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 1,
+      "message": "should be error(pr_err) instead of info.",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 9
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3d15b2_5ddbf2b9",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 1,
+      "message": "Should this be info or dbg? same question for below",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 9
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

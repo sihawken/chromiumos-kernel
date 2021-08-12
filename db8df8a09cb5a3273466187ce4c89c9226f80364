@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7500497d_2f89ba4d",
+        "filename": "drivers/media/platform/mtk-mdp3/isp_reg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 0,
+      "message": "So these are not used in mt8183, but used in other SoC?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a64c72_eade1b5c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-12T04:27:09Z",
+      "side": 0,
+      "message": "Should you still check if this is valid?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 6
+      },
+      "revId": "db8df8a09cb5a3273466187ce4c89c9226f80364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
