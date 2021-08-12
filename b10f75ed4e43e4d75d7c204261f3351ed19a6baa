@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650f55e4_32228e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-12T12:50:13Z",
+      "side": 1,
+      "message": "The backlight needs a 3.3V voltage, can I add this control？",
+      "revId": "b10f75ed4e43e4d75d7c204261f3351ed19a6baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
