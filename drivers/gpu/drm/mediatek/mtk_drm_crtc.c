@@ -635,10 +635,6 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int ret;
-	int crtc_index = drm_crtc_index(crtc);
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
-	int route_index;
-	int i;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 
