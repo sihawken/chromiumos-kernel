@@ -22,6 +22,8 @@
 #include <dt-bindings/soc/qcom,rpmh-rsc.h>
 #include <dt-bindings/thermal/thermal.h>
 #include <dt-bindings/dma/qcom-gpi.h>
+#include <dt-bindings/clock/qcom,lpassaudiocc-sc7280.h>
+#include <dt-bindings/clock/qcom,lpasscorecc-sc7280.h>
 
 / {
 	interrupt-parent = <&intc>;
@@ -2101,7 +2103,7 @@
 			reg = <0 0x01fc0000 0 0x30000>;
 		};
 
-		lpasscc: lpasscc@3000000 {
+		lpasscc_pil: lpasscc@3000000 {
 			compatible = "qcom,sc7280-lpasscc";
 			reg = <0 0x03000000 0 0x40>,
 			      <0 0x03c04000 0 0x4>,
@@ -2110,7 +2112,51 @@
 			clocks = <&gcc GCC_CFG_NOC_LPASS_CLK>;
 			clock-names = "iface";
 			#clock-cells = <1>;
+			status = "disabled";
 		};
+
+                lpass_hm: clock-controller@3c00000{
+                        compatible = "qcom,sc7280-lpasshm";
+                        reg = <0 0x3c00000 0 0x28>;
+                        reg-names = "lpass_hm_core";
+                        clocks = <&gcc GCC_CFG_NOC_LPASS_CLK>;
+                        clock-names = "cfg_ahb";
+                        #clock-cells = <1>;
+                        #power-domain-cells = <1>;
+                };
+
+                lpasscc: clock-controller@3900000 {
+                        compatible = "qcom,sc7280-lpasscorecc";
+                        reg = <0  0x03900000 0 0x50000>;
+                        reg-names = "lpass_core_cc";
+                        clocks = <&gcc GCC_CFG_NOC_LPASS_CLK>,
+                               <&rpmhcc RPMH_CXO_CLK>;
+                        clock-names = "iface", "bi_tcxo";
+                        power-domains = <&lpass_hm 0>;
+                        #clock-cells = <1>;
+                        #power-domain-cells = <1>;
+                };
+
+                lpass_aon: clock-controller@3380000 {
+                        compatible = "qcom,sc7280-lpassaoncc";
+                        reg = <0  0x03380000 0 0x30000>;
+                        reg-names = "lpass_aon_cc";
+                        clocks = <&rpmhcc RPMH_CXO_CLK>,
+					<&lpasscc LPASS_CORE_CC_CORE_CLK>;
+                        clock-names = "bi_tcxo", "iface";
+                        #clock-cells = <1>;
+                        #power-domain-cells = <1>;
+                };
+
+                lpass_audiocc: clock-controller@03300000 {
+                        compatible = "qcom,sc7280-lpassaudiocc";
+                        reg = <0  0x03300000 0 0x30000>;
+                        reg-names = "lpass_aon_cc";
+                        clocks = <&rpmhcc RPMH_CXO_CLK>, <&lpass_aon LPASS_AON_CC_MAIN_RCG_CLK_SRC>;
+                        clock-names = "bi_tcxo", "lpass_aon_cc_main_rcg_clk_src";
+                        power-domains = <&lpass_aon 0>;
+                        #clock-cells = <1>;
+                };
 
 		lpass_ag_noc: interconnect@3c40000 {
 			reg = <0 0x03c40000 0 0xf080>;
