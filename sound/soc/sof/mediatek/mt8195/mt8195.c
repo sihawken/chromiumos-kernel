@@ -40,18 +40,6 @@ static void *get_adsp_chip_data(void)
 	return (void *)adsp_info;
 }
 
-void __iomem *get_adsp_reg_base(void)
-{
-	struct adsp_chip_info *adsp;
-
-	adsp = get_adsp_chip_data();
-	if (!adsp)
-		return NULL;
-
-	return adsp->va_cfgreg;
-}
-EXPORT_SYMBOL(get_adsp_reg_base);
-
 void __iomem *get_mbox_reg_base(u32 id)
 {
 	struct adsp_chip_info *adsp;
@@ -291,7 +279,7 @@ static int mt8195_run(struct snd_sof_dev *sdev)
 	adsp_bootup_addr = SRAM_PHYS_BASE_FROM_DSP_VIEW;
 	dev_info(sdev->dev, "[ADSP] HIFIxDSP boot from base : 0x%08X\n",
 		adsp_bootup_addr);
-	hifixdsp_boot_sequence(adsp_bootup_addr);
+	hifixdsp_boot_sequence((void *)sdev, adsp_bootup_addr);
 
 	return ret;
 }
@@ -332,7 +320,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	sdev->pdata->hw_pdata = priv;
 	priv->dev = sdev->dev;
 	priv->sdev = sdev;
-	dev_info(sdev->dev, "%s\n", __func__);
 
 	priv->adsp = devm_kzalloc(&pdev->dev, sizeof(struct adsp_chip_info),
 				  GFP_KERNEL);
@@ -418,6 +405,8 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		goto err_pm_disable;
 	}
 
+	sdev->bar[DSP_REG_BAR] = adsp_info->va_cfgreg;
+
 	sdev->mmio_bar = mailbox_type;
 	sdev->mailbox_bar = mailbox_type;
 
@@ -468,7 +457,7 @@ static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 	dev_info(sdev->dev, "%s\n", __func__);
 
 	/*stall and reset dsp*/
-	hifixdsp_shutdown();
+	hifixdsp_shutdown(sdev);
 
 	/*turn off adsp clock*/
 	adsp_clock_off(&pdev->dev);
@@ -597,7 +586,10 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 	.block_read	= sof_block_read,
 	.block_write	= sof_block_write,
 
-	/* Module IO */
+	/* Register IO */
+	.write		= sof_io_write,
+	.read		= sof_io_read,
+	.write64	= sof_io_write64,
 	.read64	= sof_io_read64,
 
 	/* ipc */

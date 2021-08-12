@@ -67,6 +67,8 @@ struct sof_dev_desc {
 	struct snd_soc_acpi_mach *alt_machines;
 
 	bool use_acpi_target_states;
+
+	/*set to 1 to not use ignore_machine and still use the original platform driver*/
 	bool no_ignore_machine;
 
 	/* Platform resource indexes in BAR / ACPI resources. */

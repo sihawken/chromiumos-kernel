@@ -48,8 +48,8 @@ static struct sof_dev_desc sof_of_imx8mp_desc = {
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
 static struct sof_dev_desc sof_of_mt8195_desc = {
 	.no_ignore_machine = true,
-	.default_fw_path = "mt8195/sof",
-	.default_tplg_path = "mt8195/sof-tplg",
+	.default_fw_path = "mediatek/sof",
+	.default_tplg_path = "mediatek/sof-tplg",
 	.default_fw_filename = "sof-mt8195.ri",
 	.nocodec_tplg_filename = "sof-mt8195-nocodec.tplg",
 	.ops = &sof_mt8195_ops,

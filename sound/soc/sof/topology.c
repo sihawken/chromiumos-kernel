@@ -3101,6 +3101,9 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 	u32 size = sizeof(*config);
 	int ret;
 
+	/* handle master/slave and inverted clocks */
+	sof_dai_set_format(hw_config, config);
+
 	/* init IPC */
 	memset(&config->afe, 0, sizeof(struct sof_ipc_dai_afe_params));
 	config->hdr.size = size;
@@ -3115,7 +3118,7 @@ static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 		return ret;
 	}
 
-	dev_info(scomp->dev, "AFE config rate %d channes %d format:%d\n",
+	dev_info(scomp->dev, "AFE config rate %d channels %d format:%d\n",
 		 config->afe.rate, config->afe.channels, config->afe.format);
 
 	dai = snd_soc_find_dai(link->cpus);
@@ -3421,7 +3424,7 @@ static int sof_link_load(struct snd_soc_component *scomp, int index,
 		ret = sof_link_esai_load(scomp, index, link, cfg, hw_config + curr_conf, config);
 		break;
 	case SOF_DAI_MEDIATEK_AFE:
-		ret = sof_link_afe_load(scomp, index, link, cfg, hw_config, config);
+		ret = sof_link_afe_load(scomp, index, link, cfg, hw_config + curr_conf, config);
 		break;
 	default:
 		dev_err(scomp->dev, "error: invalid DAI type %d\n", common_config.type);
