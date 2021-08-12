@@ -56,6 +56,30 @@
       },
       "revId": "48672f5539772ce1d0328fca417c41922b79fce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b50f8a_2094b4ed",
+        "filename": "drivers/iommu/intel/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-08-12T18:53:34Z",
+      "side": 1,
+      "message": "Will do. However, I\u0027d like t catch all Brya Platforms.\n\nWould dmi_match(DMI_PRODUCT_FAMILY, \"Google_Brya0\") catch all OEM products that are based on Brya? Why that \"0\"?",
+      "parentUuid": "2e37c862_d40c582c",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "48672f5539772ce1d0328fca417c41922b79fce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
