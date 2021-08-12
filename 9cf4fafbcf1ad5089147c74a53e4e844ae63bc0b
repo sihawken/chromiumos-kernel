@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2de8610a_8bf675de",
+        "filename": "include/sound/sof.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "OK. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/2/include/sound/sof.h#71",
+      "parentUuid": "07eeae2f_1e8c9be4",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ecd0927_4b12926a",
         "filename": "include/uapi/sound/sof/tokens.h",
         "patchSetId": 29
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-10T22:55:17Z",
       "side": 1,
       "message": "note these may have change, AMD just pushed tokens as well to adopt their platform and there might be a ID collision upstream.",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0899492_45e44633",
+        "filename": "include/uapi/sound/sof/tokens.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "Thanks for reminding, currently I don\u0027t see AMD modify tokens.h in the PR https://github.com/thesofproject/linux/pull/3054/files. I will follow up it if they modify it.",
+      "parentUuid": "5ecd0927_4b12926a",
       "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00262c1d_546e1abe",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-afe-pcm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 3221,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "Yes, it can be rollback.",
+      "parentUuid": "c0515baf_57af8395",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84d56ef7_0c5de060",
         "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
         "patchSetId": 29
@@ -82,6 +136,24 @@
       "writtenOn": "2021-08-10T22:55:17Z",
       "side": 1,
       "message": "please avoid making whitespace changes in this series, it will be hard enough to review as is.",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57c2850_b9ed47bb",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "It is upstream code for normal audio. And it is modified in this patch(https://patchwork.kernel.org/project/linux-mediatek/patch/20210629014736.31153-8-trevor.wu@mediatek.com/). I won\u0027t provide the modidification for SOF-audio upstream.",
+      "parentUuid": "84d56ef7_0c5de060",
       "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0531b5da_e06403c5",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "fixed https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/2/sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c#b742",
+      "parentUuid": "9eb55f81_d3032c8d",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4cfb4fa_434af795",
         "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
         "patchSetId": 29
@@ -116,6 +206,24 @@
       "writtenOn": "2021-08-10T22:55:17Z",
       "side": 1,
       "message": "does this pass checkpatch? this seems indented way too far",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fcef6a_be34a4ea",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "Thanks for reminding. fixed at https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/2/sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c#752",
+      "parentUuid": "d4cfb4fa_434af795",
       "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f2af6ec_e913afc5",
+        "filename": "sound/soc/sof/mediatek/Kconfig",
+        "patchSetId": 29
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "It should be selectable. I will modify the statement. Thanks!\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/1/sound/soc/sof/mediatek/Kconfig",
+      "parentUuid": "a653cc7a_8486f595",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0241442e_88eb5f1d",
         "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
         "patchSetId": 29
@@ -167,6 +293,24 @@
       "writtenOn": "2021-08-10T22:55:17Z",
       "side": 1,
       "message": "why not use the \"update bits\" handlers SOF provides?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d39b08_87f49d78",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "Thanks for suggestion. I will use common api for it.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/2/sound/soc/sof/mediatek/mt8195/mt8195-loader.c#b31",
+      "parentUuid": "0241442e_88eb5f1d",
       "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +334,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09262907_a6369d0f",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "yes, it is for debug but I remove it since there is checkpatch warning\" tracing logging\".",
+      "parentUuid": "1c770dcc_246a2283",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11b7c6ba_a5c96256",
         "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
         "patchSetId": 29
@@ -201,6 +363,24 @@
       "writtenOn": "2021-08-10T22:55:17Z",
       "side": 1,
       "message": "what is the TODO here?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e20b288_916113d6",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "It can be removed and I provide a patch to remove it already.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3058779/9/sound/soc/sof/mediatek/mt8195/mt8195.c#b416",
+      "parentUuid": "11b7c6ba_a5c96256",
       "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -224,6 +404,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "020e5c41_53f4970b",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "ok. also add dbg for channels.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/1/sound/soc/sof/pcm.c",
+      "parentUuid": "de5c7528_d7820b22",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a2fe569_8695a8a9",
         "filename": "sound/soc/sof/pcm.c",
         "patchSetId": 29
@@ -235,6 +433,24 @@
       "writtenOn": "2021-08-10T22:55:17Z",
       "side": 1,
       "message": "what is the issue here?",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d515101_6915cab6",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "Because mediatek audio front end is controlled in AP side, and we want to reuse normal alsa platform drivers. But ignore_machine will be checked in the soc_check_tplg_fes function then override normal BEs. I will attach this design document we provide before in the chat for your reference. Thanks!",
+      "parentUuid": "3a2fe569_8695a8a9",
       "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +474,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e48e5621_f15db9c2",
+        "filename": "sound/soc/sof/sof-of-dev.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "fixed at https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/2/sound/soc/sof/sof-of-dev.c#51",
+      "parentUuid": "958a6241_7b09680d",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95962afe_7f37452a",
         "filename": "sound/soc/sof/sof-of-dev.c",
         "patchSetId": 29
@@ -269,6 +503,24 @@
       "writtenOn": "2021-08-10T22:55:17Z",
       "side": 1,
       "message": "what is the error here? this seems a bit hacky",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99349223_a27070d1",
+        "filename": "sound/soc/sof/sof-of-dev.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-12T07:47:40Z",
+      "side": 1,
+      "message": "This issue is power off when autosuspend works. I think it can be removed and use pm_runtime_get_sync before DSP is running. I provide a patch to remove it https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3058779.",
+      "parentUuid": "95962afe_7f37452a",
       "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
