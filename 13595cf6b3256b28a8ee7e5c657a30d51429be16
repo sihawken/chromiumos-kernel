@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41db5aa_3f0817cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2021-08-12T23:35:21Z",
+      "side": 1,
+      "message": "This commit is necessary to apply v9 of the strobing patches (https://lore.kernel.org/lkml/20210723165444.1048-1-mike.leach@linaro.org/).",
+      "revId": "13595cf6b3256b28a8ee7e5c657a30d51429be16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
