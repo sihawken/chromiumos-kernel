@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6949dd_a0d6a861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-12T18:51:14Z",
+      "side": 1,
+      "message": "Will let others do the detailed review, but +1 for the idea of doing a small / self-contained CHROMIUM patch for 5.10 and then revisiting when we get to 5.15 and may have the option for strict-by-default and the ability to make udev rules to make transition things one-at-a-time to non-strict.\n",
+      "revId": "48672f5539772ce1d0328fca417c41922b79fce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "334efdde_8019c996",
