@@ -17,57 +17,53 @@
 #include <sound/sof.h>
 #include <sound/sof/xtensa.h>
 #include "mt8195.h"
+#include "../../ops.h"
 
-void hifixdsp_boot_sequence(u32 boot_addr)
+void hifixdsp_boot_sequence(void *pdev, u32 boot_addr)
 {
-	u32 val;
+	struct snd_sof_dev *sdev = pdev;
 
 	/* ADSP bootup base */
-	writel(boot_addr, DSP_ALTRESETVEC);
+	snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_ALTRESETVEC, boot_addr);
 
 	/* pull high RunStall (set bit3 to 1) */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << RUNSTALL);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				RUNSTALL, RUNSTALL);
 
 	/* pull high StatVectorSel to use AltResetVec (set bit4 to 1) */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << STATVECTOR_SEL);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				DSP_RESET_SW, DSP_RESET_SW);
 
 	/* toggle  Dreset & BReset */
 	/* pull high DReset & BReset */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << BRESET_SW) | (0x1 << DRESET_SW);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				BRESET_SW | DRESET_SW,
+				BRESET_SW | DRESET_SW);
 
 	/* pull low DReset & BReset */
-	val = readl(DSP_RESET_SW);
-	val &= ~((u32)((0x1 << BRESET_SW) | (0x1 << DRESET_SW)));
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				BRESET_SW | DRESET_SW,
+				0);
 
 	/* Enable PDebug */
-	val = readl(DSP_PDEBUGBUS0);
-	val |= (0x1 << PDEBUG_ENABLE);
-	writel(val, DSP_PDEBUGBUS0);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_PDEBUGBUS0,
+				PDEBUG_ENABLE,
+				PDEBUG_ENABLE);
 
 	/* release RunStall (set bit3 to 0) */
-	val = readl(DSP_RESET_SW);
-	val &= ~((u32)(0x1 << RUNSTALL));
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				RUNSTALL, 0);
 }
 
-void hifixdsp_shutdown(void)
+void hifixdsp_shutdown(void *pdev)
 {
-	u32 val;
+	struct snd_sof_dev *sdev = pdev;
 
 	/* Clear to 0 firstly */
-	val = 0x0;
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_RESET_SW, 0x0);
 
 	/* RUN_STALL pull high again to reset */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << RUNSTALL);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				RUNSTALL, RUNSTALL);
 }
 
