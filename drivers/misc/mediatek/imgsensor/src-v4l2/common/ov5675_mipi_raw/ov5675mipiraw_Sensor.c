@@ -42,110 +42,114 @@ static void capture_setting(struct subdrv_ctx *ctx, kal_uint16 currefps);
 #define SETTLE_DELAY 180
 
 static struct imgsensor_info_struct imgsensor_info = {
-	.sensor_id = OV5675MIPI_SENSOR_ID,	/* record sensor id defined in Kd_imgsensor.h */
+    .sensor_id = OV5675MIPI_SENSOR_ID,	/* record sensor id defined in Kd_imgsensor.h */
+    .checksum_value = 0x6252c5ee,	/* checksum value for Camera Auto Test */
+    .pre = {
+    	.pclk = 45000000,	/* 45000000      //record different mode's pclk */
+    	.linelength = 750,	/* record different mode's linelength */
+    	.framelength = 2000,	/* record different mode's framelength */
+    	.startx = 0,	/* record different mode's startx of grabwindow */
+    	.starty = 0,	/* record different mode's starty of grabwindow */
+    	.grabwindow_width = 2592,	/* 2592  //record different mode's width of grabwindow */
+    	.grabwindow_height = 1944,	/* 1944,             //record different mode's height of grabwindow */
+    	/*       following for MIPIDataLowPwr2HighSpeedSettleDelayCount by different scenario   */
+    	.mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns, 20 */
+    	.mipi_pixel_rate = 174000000,
+    	/*       following for GetDefaultFramerateByScenario()  */
+    	.max_framerate = 300,
+    	},
+    .cap = {
+    	.pclk = 45000000,
+    	.linelength = 750,
+    	.framelength = 2000,
+    	.startx = 0,
+    	.starty = 0,
+    	.grabwindow_width = 2592,
+    	.grabwindow_height = 1944,
+    	.mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
+        .mipi_pixel_rate = 174000000,
+    	.max_framerate = 300,
+    	},
+    .cap1 = {
+        .pclk = 45000000,
+        .linelength = 750,
+        .framelength = 2000,
+        .startx = 0,
+        .starty = 0,
+        .grabwindow_width = 2592,
+        .grabwindow_height = 1944,
+        .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
+        .mipi_pixel_rate = 174000000,
+        .max_framerate = 150,
+        },
+    /* full size */
+    .normal_video = {
+        .pclk = 45000000,
+        .linelength = 750,
+        .framelength = 2000,
+        .startx = 0,
+        .starty = 0,
+        .grabwindow_width = 2592,
+        .grabwindow_height = 1944,
+        .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
+        .mipi_pixel_rate = 174000000,
+        .max_framerate = 300,
+        },
+    .hs_video = {
+        .pclk = 45000000,
+        .linelength = 750,
+        .framelength = 500,
+        .startx = 0,
+        .starty = 0,
+        .grabwindow_width = 640,
+        .grabwindow_height = 480,
+        .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
+        .mipi_pixel_rate = 174000000,
+        .max_framerate = 1200,
+        },
+    .slim_video = {
+        .pclk = 45000000,
+        .linelength = 750,
+        .framelength = 2000,
+        .startx = 0,
+        .starty = 0,
+        .grabwindow_width = 1280,
+        .grabwindow_height = 960,
+        .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
+        .mipi_pixel_rate = 87000000,
+        .max_framerate = 300,
+        },
+    .margin = 4,		/* sensor framelength & shutter margin */
+    .min_shutter = 4,	/* min shutter */
+	.min_gain = BASEGAIN,
+	.max_gain = BASEGAIN * 16,
+	.min_gain_iso = 100,
+	.exp_step = 2,
+	.gain_step = 1,
+	.gain_type = 0,
+    .max_frame_length = 0x7FFF,	/* max framelength by sensor register's limitation */
+    .ae_shut_delay_frame = 0,
+    .ae_sensor_gain_delay_frame = 0,
+    .ae_ispGain_delay_frame = 2,	/* isp gain delay frame for AE cycle */
+    .ihdr_support = 0,	/* 1, support; 0,not support */
+    .ihdr_le_firstline = 0,	/* 1,le first ; 0, se first */
+    .sensor_mode_num = 5,	/* support sensor mode num */
 
-	.checksum_value = 0x6252c5ee,	/* checksum value for Camera Auto Test */
+    .pre_delay_frame = 2,   /* enter preview delay frame num */
+    .cap_delay_frame = 2,	/* enter capture delay frame num */
+    .video_delay_frame = 2,	/* enter video delay frame num */
+    .hs_video_delay_frame = 2,	/* enter high speed video  delay frame num */
+    .slim_video_delay_frame = 2,	/* enter slim video delay frame num */
 
-	.pre = {
-		.pclk = 45000000,	/* 45000000      //record different mode's pclk */
-		.linelength = 750,	/* record different mode's linelength */
-		.framelength = 2000,	/* record different mode's framelength */
-		.startx = 0,	/* record different mode's startx of grabwindow */
-		.starty = 0,	/* record different mode's starty of grabwindow */
-		.grabwindow_width = 2592,	/* 2592  //record different mode's width of grabwindow */
-		.grabwindow_height = 1944,	/* 1944,             //record different mode's height of grabwindow */
-		/*       following for MIPIDataLowPwr2HighSpeedSettleDelayCount by different scenario   */
-		.mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns, 20 */
-		.mipi_pixel_rate = 174000000,
-		/*       following for GetDefaultFramerateByScenario()  */
-		.max_framerate = 300,
-		},
-	.cap = {
-		.pclk = 45000000,
-		.linelength = 750,
-		.framelength = 2000,
-		.startx = 0,
-		.starty = 0,
-		.grabwindow_width = 2592,
-		.grabwindow_height = 1944,
-		.mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
-    .mipi_pixel_rate = 174000000,
-		.max_framerate = 300,
-		},
-	.cap1 = {
-		 .pclk = 45000000,
-		 .linelength = 750,
-		 .framelength = 2000,
-		 .startx = 0,
-		 .starty = 0,
-		 .grabwindow_width = 2592,
-		 .grabwindow_height = 1944,
-		 .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
-     .mipi_pixel_rate = 174000000,
-		 .max_framerate = 150,
-		 },
-	/* full size */
-	.normal_video = {
-			 .pclk = 45000000,
-			 .linelength = 750,
-			 .framelength = 2000,
-			 .startx = 0,
-			 .starty = 0,
-			 .grabwindow_width = 2592,
-			 .grabwindow_height = 1944,
-			 .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
-       .mipi_pixel_rate = 174000000,
-			 .max_framerate = 300,
-			 },
-	.hs_video = {
-		     .pclk = 45000000,
-		     .linelength = 750,
-		     .framelength = 500,
-		     .startx = 0,
-		     .starty = 0,
-		     .grabwindow_width = 640,
-		     .grabwindow_height = 480,
-		     .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
-         .mipi_pixel_rate = 174000000,
-		     .max_framerate = 1200,
-		     },
-	.slim_video = {
-		       .pclk = 45000000,
-		       .linelength = 750,
-		       .framelength = 2000,
-		       .startx = 0,
-		       .starty = 0,
-		       .grabwindow_width = 1280,
-		       .grabwindow_height = 960,
-		       .mipi_data_lp2hs_settle_dc = SETTLE_DELAY,	/* unit , ns */
-           .mipi_pixel_rate = 87000000,
-		       .max_framerate = 300,
-		       },
-	.margin = 4,		/* sensor framelength & shutter margin */
-	.min_shutter = 4,	/* min shutter */
-	.max_frame_length = 0x7FFF,	/* max framelength by sensor register's limitation */
-	.ae_shut_delay_frame = 0,
-	.ae_sensor_gain_delay_frame = 0,
-	.ae_ispGain_delay_frame = 2,	/* isp gain delay frame for AE cycle */
-	.ihdr_support = 0,	/* 1, support; 0,not support */
-	.ihdr_le_firstline = 0,	/* 1,le first ; 0, se first */
-	.sensor_mode_num = 5,	/* support sensor mode num */
-
-	.pre_delay_frame = 2,   /* enter preview delay frame num */
-	.cap_delay_frame = 2,	/* enter capture delay frame num */
-	.video_delay_frame = 2,	/* enter video delay frame num */
-	.hs_video_delay_frame = 2,	/* enter high speed video  delay frame num */
-	.slim_video_delay_frame = 2,	/* enter slim video delay frame num */
-
-	.isp_driving_current = ISP_DRIVING_8MA,	/* mclk driving current */
-	.sensor_interface_type = SENSOR_INTERFACE_TYPE_MIPI,	/* sensor_interface_type */
-	.mipi_sensor_type = MIPI_OPHY_NCSI2,	/* 0,MIPI_OPHY_NCSI2;  1,MIPI_OPHY_CSI2 */
-	.mipi_settle_delay_mode = MIPI_SETTLEDELAY_MANUAL,
-	.sensor_output_dataformat = SENSOR_OUTPUT_FORMAT_RAW_B,	/* sensor output first pixel color */
-	.mclk = 24,		/* mclk value, suggest 24 or 26 for 24Mhz or 26Mhz */
-	.mipi_lane_num = SENSOR_MIPI_2_LANE,	/* mipi lane num */
-	.i2c_addr_table = {0x6c, 0xff},	/* record sensor support all write id addr, only supprt 4must end with 0xff */
-};
+    .isp_driving_current = ISP_DRIVING_8MA,	/* mclk driving current */
+    .sensor_interface_type = SENSOR_INTERFACE_TYPE_MIPI,	/* sensor_interface_type */
+    .mipi_sensor_type = MIPI_OPHY_NCSI2,	/* 0,MIPI_OPHY_NCSI2;  1,MIPI_OPHY_CSI2 */
+    .mipi_settle_delay_mode = MIPI_SETTLEDELAY_MANUAL,
+    .sensor_output_dataformat = SENSOR_OUTPUT_FORMAT_RAW_B,	/* sensor output first pixel color */
+    .mclk = 24,		/* mclk value, suggest 24 or 26 for 24Mhz or 26Mhz */
+    .mipi_lane_num = SENSOR_MIPI_2_LANE,	/* mipi lane num */
+    .i2c_addr_table = {0x6c, 0xff},	/* record sensor support all write id addr, only supprt 4must end with 0xff */
+    };
 
 /* Sensor output window information */
 static struct SENSOR_WINSIZE_INFO_STRUCT imgsensor_winsize_info[5] = {
@@ -1502,8 +1506,35 @@ static int feature_control(struct subdrv_ctx *ctx, MSDK_SENSOR_FEATURE_ENUM feat
 	MSDK_SENSOR_REG_INFO_STRUCT *sensor_reg_data = 
 	   (MSDK_SENSOR_REG_INFO_STRUCT *) feature_para;
 
-	cam_pr_debug("feature_id = %d\n", feature_id);
 	switch (feature_id) {
+	case SENSOR_FEATURE_GET_OUTPUT_FORMAT_BY_SCENARIO:
+		switch (*feature_data) {
+		case SENSOR_SCENARIO_ID_NORMAL_CAPTURE:
+		case SENSOR_SCENARIO_ID_NORMAL_VIDEO:
+		case SENSOR_SCENARIO_ID_HIGHSPEED_VIDEO:
+		case SENSOR_SCENARIO_ID_SLIM_VIDEO:
+		case SENSOR_SCENARIO_ID_NORMAL_PREVIEW:
+			*(feature_data + 1)
+			= (enum ACDK_SENSOR_OUTPUT_DATA_FORMAT_ENUM)
+				imgsensor_info.sensor_output_dataformat;
+			break;
+		}
+	break;
+	case SENSOR_FEATURE_GET_ANA_GAIN_TABLE:
+		break;
+	case SENSOR_FEATURE_GET_GAIN_RANGE_BY_SCENARIO:
+		*(feature_data + 1) = imgsensor_info.min_gain;
+		*(feature_data + 2) = imgsensor_info.max_gain;
+		break;
+	case SENSOR_FEATURE_GET_BASE_GAIN_ISO_AND_STEP:
+		*(feature_data + 0) = imgsensor_info.min_gain_iso;
+		*(feature_data + 1) = imgsensor_info.gain_step;
+		*(feature_data + 2) = imgsensor_info.gain_type;
+		break;
+	case SENSOR_FEATURE_GET_MIN_SHUTTER_BY_SCENARIO:
+		*(feature_data + 1) = imgsensor_info.min_shutter;
+		*(feature_data + 2) = imgsensor_info.exp_step;
+		break;
 	case SENSOR_FEATURE_GET_PERIOD:
 		*feature_return_para_16++ = ctx->line_length;
 		*feature_return_para_16 = ctx->frame_length;
@@ -1578,8 +1609,8 @@ static int feature_control(struct subdrv_ctx *ctx, MSDK_SENSOR_FEATURE_ENUM feat
 		ctx->ihdr_mode = *feature_data;
 		break;
 	case SENSOR_FEATURE_GET_CROP_INFO:
-		cam_pr_debug("SENSOR_FEATURE_GET_CROP_INFO scenarioId:%d\n",
-			(UINT32)*feature_data);
+//		cam_pr_debug("SENSOR_FEATURE_GET_CROP_INFO scenarioId:%d\n",
+//			(UINT32)*feature_data);
 		wininfo = (struct SENSOR_WINSIZE_INFO_STRUCT *)
 			(uintptr_t)(*(feature_data+1));
 
