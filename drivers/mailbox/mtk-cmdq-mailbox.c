@@ -88,6 +88,9 @@ struct cmdq {
 	bool			suspended;
 	u8			shift_pa;
 	u32			gce_num;
+	spinlock_t		lock;
+	u32		clk_on_num;
+	u32		clk_off_num;
 };
 
 struct gce_plat {
@@ -103,6 +106,32 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 	return cmdq->shift_pa;
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
+
+static void cmdq_clk_enable(struct cmdq *cmdq)
+{
+	u32 i;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cmdq->lock, flags);
+
+	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+	cmdq->clk_on_num++;
+
+	spin_unlock_irqrestore(&cmdq->lock, flags);
+}
+
+static void cmdq_clk_disable(struct cmdq *cmdq)
+{
+	u32 i;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cmdq->lock, flags);
+
+	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
+	cmdq->clk_off_num++;
+
+	spin_unlock_irqrestore(&cmdq->lock, flags);
+}
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -133,13 +162,15 @@ static void cmdq_init(struct cmdq *cmdq)
 {
 	int i;
 
-	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+	cmdq_clk_enable(cmdq);
+	pr_info("%s: cmdq_clk_enable=%d", __func__, cmdq->clk_on_num);
 
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
+	cmdq_clk_disable(cmdq);
+	pr_info("%s: cmdq_clk_disable=%d", __func__, cmdq->clk_off_num);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -273,7 +304,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_thread_disable(cmdq, thread);
-		clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
+		cmdq_clk_disable(cmdq);
+		pr_info("%s: cmdq_clk_disable=%d", __func__, cmdq->clk_off_num);
 	}
 }
 
@@ -361,8 +393,15 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->thread = thread;
 	task->pkt = pkt;
 
+	pr_info("%s: empty_list=%d", __func__, list_empty(&thread->task_busy_list));
+
+	if(cmdq->clk_off_num > cmdq->clk_on_num)
+		pr_err("%s: clk_off_num(%d) is > clk_on_num(%d), may cause gce cmd fail!!!!",
+			__func__, cmdq->clk_off_num, cmdq->clk_on_num);
+
 	if (list_empty(&thread->task_busy_list)) {
-		WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+		cmdq_clk_enable(cmdq);
+		pr_info("%s: cmdq_clk_enable=%d", __func__, cmdq->clk_on_num);
 
 		/*
 		 * The thread reset will clear thread related register to 0,
@@ -382,7 +421,8 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
 	} else {
-		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
+		/* no warn on here to prevent slow down cpu */
+		cmdq_thread_suspend(cmdq, thread);
 		curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) <<
 			cmdq->shift_pa;
 		end_pa = readl(thread->base + CMDQ_THR_END_ADDR) <<
@@ -426,8 +466,10 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 
 	/* make sure executed tasks have success callback */
 	cmdq_thread_irq_handler(cmdq, thread);
-	if (list_empty(&thread->task_busy_list))
+	if (list_empty(&thread->task_busy_list)) {
+		cmdq_thread_resume(thread);
 		goto done;
+	}
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
@@ -436,8 +478,8 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
-
+	cmdq_clk_disable(cmdq);
+	pr_info("%s: cmdq_clk_disable=%d", __func__, cmdq->clk_off_num);
 done:
 	/*
 	 * The thread->task_busy_list empty means thread already disable. The
@@ -480,8 +522,8 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
-	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
-
+	cmdq_clk_disable(cmdq);
+	pr_info("%s: cmdq_clk_disable=%d", __func__, cmdq->clk_off_num);
 out:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	return 0;
@@ -628,6 +670,10 @@ static int cmdq_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, cmdq);
 
 	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
+
+	spin_lock_init(&cmdq->lock);
+	cmdq->clk_on_num = 0;
+	cmdq->clk_off_num = 0;
 
 	cmdq_init(cmdq);
 
