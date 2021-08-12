@@ -5159,6 +5159,50 @@ static int handle_task_switch(struct kvm_vcpu *vcpu)
 			       reason, has_error_code, error_code);
 }
 
+static int speculative_ept_fault_around(struct kvm_vcpu *vcpu,
+					gpa_t gpa,
+					u64 error_code)
+{
+	int exit_qualification;
+	gpa_t gpa_s, gpa_e;
+	bool prefault;
+
+	exit_qualification = vcpu->arch.exit_qualification;
+	prefault = (exit_qualification & EPT_VIOLATION_EXECUTABLE) ||
+		(exit_qualification & EPT_VIOLATION_ACC_READ) ||
+		(exit_qualification & EPT_VIOLATION_ACC_WRITE) ||
+		(exit_qualification & EPT_VIOLATION_ACC_INSTR);
+
+	if (!prefault)
+		return 0;
+
+	gpa_s = min(gpa, gpa - 2 * PAGE_SIZE);
+	gpa_e = max(gpa, gpa + 12 * PAGE_SIZE);
+
+	while (gpa_s < gpa_e) {
+		/*
+		 * This will be handled separately, since this gpa is the
+		 * reason we have EPT violation in the first place.
+		 */
+		if (gpa_s == gpa) {
+			gpa_s += PAGE_SIZE;
+			continue;
+		}
+
+		/*
+		 * XXX: we pass error_code of the faulty gpa
+		 *
+		 * We also ignore the return code.
+		 */
+		vcpu->arch.mmu->page_fault(vcpu, gpa_s,
+					   lower_32_bits(error_code),
+					   true);
+		gpa_s += PAGE_SIZE;
+	}
+
+	return 0;
+}
+
 static int handle_ept_violation(struct kvm_vcpu *vcpu)
 {
 	unsigned long exit_qualification;
@@ -5200,6 +5244,9 @@ static int handle_ept_violation(struct kvm_vcpu *vcpu)
 	       PFERR_GUEST_FINAL_MASK : PFERR_GUEST_PAGE_MASK;
 
 	vcpu->arch.exit_qualification = exit_qualification;
+
+	speculative_ept_fault_around(vcpu, gpa, error_code);
+
 	return kvm_mmu_page_fault(vcpu, gpa, error_code, NULL, 0);
 }
 
