@@ -9,10 +9,10 @@
 #include <linux/slab.h>
 #include <linux/of_device.h>
 
-
 #include "mdw_mem_rsc.h"
 #include "mdw_cmn.h"
 #include "mdw_mem.h"
+#include "mdw_trace.h"
 
 struct mdw_mem_dma_attachment {
 	struct sg_table sgt;
@@ -49,9 +49,9 @@ struct mdw_mem_dma_mgr {
 };
 
 #define mdw_mem_dma_show(d) \
-	mdw_mem_debug("mem(%p/%d/0x%llx/0x%x/0x%llx/0x%x)(%d)\n", \
+	mdw_mem_debug("mem(%p/%d/0x%llx/0x%x/0x%llx/0x%x/%d)(%d)\n", \
 	d->mmem, d->mmem->handle, (uint64_t)d->mmem->vaddr, d->mmem->size, \
-	d->dma_addr, d->dma_size, current->pid)
+	d->dma_addr, d->dma_size, d->mmem->need_handle, current->pid)
 
 
 static struct mdw_mem_dma_mgr mdmgr;
@@ -198,14 +198,14 @@ struct mdw_mem *mdw_mem_dma_get(int handle)
 
 	dma_buf_put(dbuf);
 	if (!m) {
-		mdw_mem_debug("handle(%d) not belong APU\n", handle);
+		mdw_mem_debug("handle(%d) not belong to apu\n", handle);
 		return NULL;
 	}
 
 	return m->mmem;
 }
 
-int mdw_mem_dma_alloc(struct mdw_mem *mem, bool need_handle)
+int mdw_mem_dma_alloc(struct mdw_mem *mem)
 {
 	struct mdw_mem_dma *mdbuf = NULL;
 	int ret = 0;
@@ -225,27 +225,39 @@ int mdw_mem_dma_alloc(struct mdw_mem *mem, bool need_handle)
 	mdw_mem_debug("alloc mem(%p)(%u/%u)\n",
 		mem, mem->size, mdbuf->dma_size);
 
-
-	if (mem->flags & (1ULL << MDW_MEM_IOCTL_ALLOC_32BIT)) {
-		dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_CODE);
-		mdw_mem_debug("Code %x dev %s\n", mem->flags, dev_name(dev));
-	} else {
+	if (mem->flags & (1ULL << MDW_MEM_IOCTL_ALLOC_HIGHADDR)) {
 		dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_DATA);
-		mdw_mem_debug("data %x dev %s\n", mem->flags, dev_name(dev));
+		if (dev)
+			mdw_mem_debug("data %x dev %s\n",
+				mem->flags, dev_name(dev));
+	} else {
+		dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_CODE);
+		if (dev)
+			mdw_mem_debug("code %x dev %s\n",
+				mem->flags, dev_name(dev));
 	}
 
 	if (!dev) {
-		mdw_drv_err("Dev Invalid\n");
+		mdw_drv_err("dev invalid\n");
 		ret = -ENOMEM;
 		goto free_mdw_dbuf;
 	}
+
+	mdw_trace_begin("%s|size(%u) align(%u)",
+		__func__, mem->size, mem->align);
 
 	/* TODO, handle cache */
 	mdbuf->a.vaddr = dma_alloc_coherent(dev, mdbuf->dma_size,
 		&mdbuf->dma_addr, GFP_KERNEL);
 
-	if (!mdbuf->a.vaddr)
+	mdw_trace_end("%s|size(%u/%u) align(%u)",
+		__func__, mem->size, mdbuf->dma_size, mem->align);
+
+	if (!mdbuf->a.vaddr) {
+		mdw_drv_err("alloc Fail\n");
+		ret = -ENOMEM;
 		goto free_mdw_dbuf;
+	}
 
 	/* export as dma-buf */
 	exp_info.ops = &mdw_dmabuf_ops;
@@ -254,8 +266,11 @@ int mdw_mem_dma_alloc(struct mdw_mem *mem, bool need_handle)
 	exp_info.priv = mdbuf;
 
 	mdbuf->dbuf = dma_buf_export(&exp_info);
-	if (IS_ERR(mdbuf->dbuf))
+	if (IS_ERR(mdbuf->dbuf)) {
+		mdw_drv_err("dma_buf_export Fail\n");
+		ret = -ENOMEM;
 		goto free_dma_buf;
+	}
 
 	mdbuf->dbuf->priv = mdbuf;
 	mdbuf->mmem = mem;
@@ -272,7 +287,7 @@ int mdw_mem_dma_alloc(struct mdw_mem *mem, bool need_handle)
 	mutex_unlock(&mdmgr.mtx);
 
 	/* internal use, don't export fd */
-	if (need_handle == false) {
+	if (mem->need_handle == false) {
 		mem->handle = -1;
 		goto out;
 	}
@@ -356,10 +371,10 @@ int mdw_mem_dma_import(struct mdw_mem *mem)
 
 	// Import Use 32 Bit Buffer
 	dev = mdw_mem_rsc_get_dev(APUSYS_MEMORY_CODE);
-	mdw_mem_debug("Code %x dev %s\n", mem->flags, dev_name(dev));
-
-	if (!dev) {
-		mdw_drv_err("Dev Invalid\n");
+	if (dev) {
+		mdw_mem_debug("code %x dev %s\n", mem->flags, dev_name(dev));
+	} else {
+		mdw_drv_err("dev invalid\n");
 		ret = -ENOMEM;
 		goto put_dbuf;
 	}
@@ -479,7 +494,7 @@ uint64_t mdw_mem_dma_query_iova(uint64_t kva)
 {
 	struct mdw_mem_dma *pos = NULL, *tmp = NULL;
 	struct mdw_mem *m = NULL;
-	uint64_t iova;
+	uint64_t iova = 0;
 
 	mutex_lock(&mdmgr.mtx);
 	list_for_each_entry_safe(pos, tmp, &mdmgr.mems, m_item) {

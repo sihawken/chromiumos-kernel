@@ -11,3 +11,4 @@ obj-$(CONFIG_MTK_APUSYS_SUPPORT) += midware/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += dma_buf/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += vpu/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mdla/
+obj-$(CONFIG_FTRACE) += util/

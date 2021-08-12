@@ -65,8 +65,7 @@ struct apusys_power_hnd {
 	uint32_t timeout;
 };
 
-#if 0
-/**< apusys kernel memory */
+/* apusys kernel memory */
 struct apusys_kmem {
 	unsigned long long uva; /**< user space virtual address (for debug) */
 	unsigned long long kva; /**< mapped kernel space virtual address */
@@ -94,7 +93,6 @@ struct apusys_kmem {
 	/**< [AOSP] DMA buffer attachment used to get scatter list table */
 	struct sg_table *sgt; /**< [AOSP] scatter list table used to map iova */
 };
-#endif
 
 struct apusys_mdla_data {
 	uint64_t pmu_kva;
@@ -235,6 +233,8 @@ int apusys_unregister_device(struct apusys_device *dev);
 
 uint64_t apusys_mem_query_kva(uint64_t iova);
 uint64_t apusys_mem_query_iova(uint64_t kva);
+int apusys_mem_flush_kva(void *kva, uint32_t size);
+int apusys_mem_invalidate_kva(void *kva, uint32_t size);
 
 int apusys_mem_flush(struct apusys_kmem *mem);
 int apusys_mem_invalidate(struct apusys_kmem *mem);

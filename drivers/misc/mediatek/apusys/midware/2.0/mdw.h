@@ -3,8 +3,8 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
-#ifndef __APUSYS_MDW_H__
-#define __APUSYS_MDW_H__
+#ifndef __MTK_APU_MDW_H__
+#define __MTK_APU_MDW_H__
 
 #include <linux/miscdevice.h>
 #include <linux/iopoll.h>
@@ -18,12 +18,10 @@
 #include <linux/slab.h>
 #include <linux/dma-fence.h>
 
-#include "apusys_drv.h"
 #include "apusys_core.h"
 #include "apusys_device.h"
+#include "mdw_ioctl.h"
 #include "mdw_import.h"
-
-//#define MDW_UP_POC_SUPPORT
 
 #define MDW_NAME "apusys"
 #define MDW_DEV_MAX (APUSYS_DEVICE_MAX)
@@ -37,7 +35,8 @@
 #define MDW_ALIGN(x, align) ((x+align-1) & (~(align-1)))
 
 enum mdw_info_type {
-	MDW_INFO_UPLOG,
+	MDW_INFO_KLOG,
+	MDW_INFO_ULOG,
 	MDW_INFO_PREEMPT_POLICY,
 	MDW_INFO_SCHED_POLICY,
 
@@ -64,6 +63,7 @@ struct mdw_mem {
 	unsigned int align;
 	uint64_t flags;
 	struct mdw_fpriv *mpriv;
+	bool need_handle;
 
 	/* out */
 	int handle;
@@ -74,8 +74,6 @@ struct mdw_mem {
 
 	/* control */
 	enum mdw_mem_type type;
-	bool is_invalid;
-	bool is_released;
 	struct list_head u_item;
 	struct list_head m_item;
 	struct kref map_ref;
@@ -96,19 +94,21 @@ enum mdw_driver_type {
 struct mdw_device {
 	enum mdw_driver_type driver_type;
 	union {
-	struct platform_device *pdev;
+		struct platform_device *pdev;
 		struct rpmsg_device *rpdev;
 	};
 	struct device *dev;
-	struct miscdevice misc_dev;
+	struct miscdevice *misc_dev;
 
 	uint64_t vlm_start;
 	uint32_t vlm_size;
 
-	uint32_t version;
+	uint32_t mdw_ver;
 	uint32_t dsp_mask;
 	uint32_t dla_mask;
 	uint32_t dma_mask;
+
+	uint32_t uapi_ver;
 
 	unsigned long dev_mask[BITS_TO_LONGS(MDW_DEV_MAX)];
 	struct mdw_dinfo *dinfos[MDW_DEV_MAX];
@@ -121,36 +121,39 @@ struct mdw_fpriv {
 	struct mdw_device *mdev;
 
 	struct list_head mems;
-	struct idr cmds_idr;
+	struct list_head cmds;
 	struct mutex mtx;
+
+	/* ref count for cmd/mem */
+	struct kref ref;
+	void (*get)(struct mdw_fpriv *mpriv);
+	void (*put)(struct mdw_fpriv *mpriv);
+};
+
+struct mdw_exec_info {
+	struct mdw_cmd_exec_info c;
+	struct mdw_subcmd_exec_info sc;
 };
 
 struct mdw_subcmd_kinfo {
 	struct mdw_subcmd_info *info; //c->subcmds
 	struct mdw_subcmd_cmdbuf *cmdbufs; //from usr
-	struct mdw_mem **ori_mems; //pointer to original buf
+	struct mdw_mem **ori_cbs; //pointer to original cmdbuf
+	struct mdw_subcmd_exec_info *sc_einfo;
 	uint64_t *kvaddrs; //pointer to duplicated buf
 	uint64_t *daddrs; //pointer to duplicated buf
 	void *priv; //mdw_ap_sc
 };
 
-enum mdw_cmd_state {
-	MDW_CMD_STATE_IDLE, //ready to exec
-	MDW_CMD_STATE_WAIT, //wait for other fence
-	MDW_CMD_STATE_RUN, //executing
-	MDW_CMD_STATE_DONE, //done
-};
-
 struct mdw_fence {
 	struct dma_fence base_fence;
 	struct mdw_device *mdev;
-	void *priv;
+	spinlock_t lock;
 };
 
 struct mdw_cmd {
 	pid_t pid;
 	pid_t tgid;
-	int id;
 	uint64_t kid;
 	uint64_t uid;
 	uint64_t usr_id;
@@ -158,18 +161,21 @@ struct mdw_cmd {
 	uint32_t hardlimit;
 	uint32_t softlimit;
 	uint32_t power_save;
+	uint32_t power_plcy;
+	uint32_t power_dtime;
+	uint32_t app_type;
 	uint32_t num_subcmds;
 	struct mdw_subcmd_info *subcmds; //from usr
 	struct mdw_subcmd_kinfo *ksubcmds;
 	uint32_t num_cmdbufs;
 	uint32_t size_cmdbufs;
 	struct mdw_mem *cmdbufs;
+	struct mdw_mem *exec_infos;
+	struct mdw_exec_info *einfos;
 	uint8_t *adj_matrix;
 
-	int state;
 	struct mutex mtx;
-	struct kref ref;
-	spinlock_t fence_lock;
+	struct list_head u_item;
 
 	struct mdw_fpriv *mpriv;
 	int (*complete)(struct mdw_cmd *c, int ret);
@@ -186,12 +192,12 @@ struct mdw_dev_func {
 	void (*sw_deinit)(struct mdw_device *mdev);
 
 	int (*run_cmd)(struct mdw_fpriv *mpriv, struct mdw_cmd *c);
-	int (*lock)(void);
-	int (*unlock)(void);
-	int (*set_power)(uint32_t type, uint32_t idx, uint32_t boost);
-	int (*ucmd)(uint32_t type, void *vaddr, uint32_t size);
-	int (*set_param)(enum mdw_info_type type, uint32_t val);
-	uint32_t (*get_info)(enum mdw_info_type type);
+	int (*lock)(struct mdw_device *mdev);
+	int (*unlock)(struct mdw_device *mdev);
+	int (*set_power)(struct mdw_device *mdev, uint32_t type, uint32_t idx, uint32_t boost);
+	int (*ucmd)(struct mdw_device *mdev, uint32_t type, void *vaddr, uint32_t size);
+	int (*set_param)(struct mdw_device *mdev, enum mdw_info_type type, uint32_t val);
+	uint32_t (*get_info)(struct mdw_device *mdev, enum mdw_info_type type);
 };
 
 void mdw_ap_set_func(struct mdw_device *mdev);
