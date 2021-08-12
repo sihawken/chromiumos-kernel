@@ -85,6 +85,23 @@
       "message": "Lets hold this, and reach a conclusion on the bug first.",
       "revId": "917cc6602bbda88fadcf5fa4c69a488d485e0db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3be235_789986ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-08-12T00:23:01Z",
+      "side": 1,
+      "message": "Here is the new CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3089503",
+      "revId": "917cc6602bbda88fadcf5fa4c69a488d485e0db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
