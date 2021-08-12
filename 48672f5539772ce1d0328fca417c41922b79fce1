@@ -16,6 +16,29 @@
       "message": "static? inline?",
       "revId": "48672f5539772ce1d0328fca417c41922b79fce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e37c862_d40c582c",
+        "filename": "drivers/iommu/intel/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327490
+      },
+      "writtenOn": "2021-08-12T14:17:20Z",
+      "side": 1,
+      "message": "nit: just\n```\nreturn dmi_match(DMI_SYS_VENDOR, \"Google\") \u0026\u0026\n\t    dmi_match(DMI_PRODUCT_NAME, \"Brya\") \u0026\u0026\n\t    pdev-\u003evendor \u003d\u003d 0x14c3 \u0026\u0026 pdev-\u003edevice \u003d\u003d 0x4d75 \u0026\u0026\n\t    parent \u0026\u0026 parent-\u003ebus-\u003enumber \u003d\u003d 0 \u0026\u0026\n\t    parent-\u003edevfn \u003d\u003d PCI_DEVFN(0x1C, 0);\n```",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "48672f5539772ce1d0328fca417c41922b79fce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
