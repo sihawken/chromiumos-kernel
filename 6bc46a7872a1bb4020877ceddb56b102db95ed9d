@@ -33,6 +33,23 @@
       "message": "Adding Guenter to the list of reviewers just to make sure this is OK from the perspective of the kernel team.\n\nI assume it\u0027s fine since it\u0027s the same as we did for 5.4 but I would prefer a sanity check before merging new files into their repository.",
       "revId": "6bc46a7872a1bb4020877ceddb56b102db95ed9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82005e51_559f6352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-12T16:06:10Z",
+      "side": 1,
+      "message": "Adding a new config file affects all other configurations. Just adding the new file without running \"chromeos/scripts/kernelconfig olddefconfig\" will create a mess for everyone else. Please don\u0027t do that.\nAlso, it would be better to use a config file generated with \"chromeos/scripts/kernelconfig genconfig\" as base for the new configuration file to avoid pitfalls with changed configuration flag defaults since v5.4.\n\n",
+      "revId": "6bc46a7872a1bb4020877ceddb56b102db95ed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
