@@ -59,6 +59,13 @@ static const struct dmi_system_id sof_tplg_table[] = {
 		},
 		.driver_data = "sof-adl-rt5682-ssp0-max98373-ssp2.tplg",
 	},
+	{
+		.callback = sof_tplg_cb,
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Felwinter"),
+		},
+		.driver_data = "sof-adl-max98360a-4ch-rt5682.tplg",
+	},
 	{}
 };
 
