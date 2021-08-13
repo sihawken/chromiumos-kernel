@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4750d0ea_47dd31ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      sound/core/pcm_native.o\n.\n  CHECK   sound/core/pcm_native.c\n  AR      sound/core/built-in.a\n  AR      sound/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0307c957_fb46353d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c: In function ‘constrain_mask_params’:\nsound/core/pcm_native.c:273:18: warning: variable ‘old_mask’ set but not used [-Wunused-but-set-variable]\n  273 |  struct snd_mask old_mask;\n      |                  ^~~~~~~~\nsound/core/pcm_native.c: In function ‘constrain_interval_params’:\nsound/core/pcm_native.c:309:22: warning: variable ‘old_interval’ set but not used [-Wunused-but-set-variable]\n  309 |  struct snd_interval old_interval;\n      |                      ^~~~~~~~~~~~\nsound/core/pcm_native.c: In function ‘constrain_params_by_rules’:\nsound/core/pcm_native.c:350:22: warning: variable ‘old_interval’ set but not used [-Wunused-but-set-variable]\n  350 |  struct snd_interval old_interval;\n      |                      ^~~~~~~~~~~~\nsound/core/pcm_native.c:349:18: warning: variable ‘old_mask’ set but not used [-Wunused-but-set-variable]\n  349 |  struct snd_mask old_mask;\n      |                  ^~~~~~~~\nsound/core/pcm_native.c: In function ‘snd_pcm_hw_params_choose’:\nsound/core/pcm_native.c:634:22: warning: variable ‘old_interval’ set but not used [-Wunused-but-set-variable]\n  634 |  struct snd_interval old_interval;\n      |                      ^~~~~~~~~~~~\nsound/core/pcm_native.c:633:18: warning: variable ‘old_mask’ set but not used [-Wunused-but-set-variable]\n  633 |  struct snd_mask old_mask;\n      |                  ^~~~~~~~\nsound/core/pcm_native.c:95:1: warning: context imbalance in \u0027snd_pcm_group_lock\u0027 - different lock contexts for basic block\nsound/core/pcm_native.c:96:1: warning: context imbalance in \u0027snd_pcm_group_unlock\u0027 - unexpected unlock\nsound/core/pcm_native.c:97:1: warning: context imbalance in \u0027snd_pcm_group_lock_irq\u0027 - different lock contexts for basic block\nsound/core/pcm_native.c:98:1: warning: context imbalance in \u0027snd_pcm_group_unlock_irq\u0027 - unexpected unlock\nsound/core/pcm_native.c:145:9: warning: context imbalance in \u0027snd_pcm_stream_lock_nested\u0027 - different lock contexts for basic block\nsound/core/pcm_native.c:171:9: warning: context imbalance in \u0027_snd_pcm_stream_lock_irqsave\u0027 - different lock contexts for basic block\nsound/core/pcm_native.c:188:39: warning: context imbalance in \u0027snd_pcm_stream_unlock_irqrestore\u0027 - unexpected unlock\nsound/core/pcm_native.c:1200:52: warning: context imbalance in \u0027snd_pcm_action_group\u0027 - unexpected unlock\nsound/core/pcm_native.c:1271:37: warning: context imbalance in \u0027snd_pcm_stream_group_ref\u0027 - different lock contexts for basic block\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "206a7d3f_13e70c44",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:95:1: warning: context imbalance in \u0027snd_pcm_group_lock\u0027 - different lock contexts for basic block\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "46ea2ba8_5adeccce",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:96:1: warning: context imbalance in \u0027snd_pcm_group_unlock\u0027 - unexpected unlock\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fe31c859_18e9c68e",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:97:1: warning: context imbalance in \u0027snd_pcm_group_lock_irq\u0027 - different lock contexts for basic block\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "433e93a0_b3c44f84",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:98:1: warning: context imbalance in \u0027snd_pcm_group_unlock_irq\u0027 - unexpected unlock\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df54c614_0a869133",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:145:9: warning: context imbalance in \u0027snd_pcm_stream_lock_nested\u0027 - different lock contexts for basic block\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80fe0158_768b02e9",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:171:9: warning: context imbalance in \u0027_snd_pcm_stream_lock_irqsave\u0027 - different lock contexts for basic block\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "53db86ae_d41971f2",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:188:39: warning: context imbalance in \u0027snd_pcm_stream_unlock_irqrestore\u0027 - unexpected unlock\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ab26643c_31c6da82",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:273:18: warning: variable ‘old_mask’ set but not used [-Wunused-but-set-variable]\n  273 |  struct snd_mask old_mask;\n      |                  ^~~~~~~~\nsound/core/pcm_native.c: In function ‘constrain_interval_params’:\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "696a4005_59c59702",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:309:22: warning: variable ‘old_interval’ set but not used [-Wunused-but-set-variable]\n  309 |  struct snd_interval old_interval;\n      |                      ^~~~~~~~~~~~\nsound/core/pcm_native.c: In function ‘constrain_params_by_rules’:\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9df7dcac_e1a1d221",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:349:18: warning: variable ‘old_mask’ set but not used [-Wunused-but-set-variable]\n  349 |  struct snd_mask old_mask;\n      |                  ^~~~~~~~\nsound/core/pcm_native.c: In function ‘snd_pcm_hw_params_choose’:\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f34a6c48_f767d037",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:350:22: warning: variable ‘old_interval’ set but not used [-Wunused-but-set-variable]\n  350 |  struct snd_interval old_interval;\n      |                      ^~~~~~~~~~~~\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a822372_8c9fcd47",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:633:18: warning: variable ‘old_mask’ set but not used [-Wunused-but-set-variable]\n  633 |  struct snd_mask old_mask;\n      |                  ^~~~~~~~\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3dab8ccc_d9775f6c",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:634:22: warning: variable ‘old_interval’ set but not used [-Wunused-but-set-variable]\n  634 |  struct snd_interval old_interval;\n      |                      ^~~~~~~~~~~~\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0020174a_36633a6d",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:1200:52: warning: context imbalance in \u0027snd_pcm_action_group\u0027 - unexpected unlock\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d98ea20a_f40564c8",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-13T01:03:23Z",
+      "side": 1,
+      "message": "sound/core/pcm_native.c:1271:37: warning: context imbalance in \u0027snd_pcm_stream_group_ref\u0027 - different lock contexts for basic block\n",
+      "revId": "c15c3df5f1f89527feb1029f7d9bf7e1b552fa2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
