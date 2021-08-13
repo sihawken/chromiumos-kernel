@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f89d38_bab470ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-13T15:55:06Z",
+      "side": 1,
+      "message": "You could put something more useful here like:\n\n```\nTEST\u003don homestar:\n  grep skin /sys/class/thermal/thermal_zone*/type\n    \u003d\u003e /sys/class/thermal/thermal_zoneN/type:skin-temp-thermal\n  cat /sys/class/thermal/thermal_zoneN/temp\n    \u003d\u003e varying value between 20C and 60C\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "aac1cd48e97e13617b941296538b19b561f269f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c23ea7c_a075a19e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-13T15:55:06Z",
+      "side": 1,
+      "message": "overall this looks good to me, one thing you could try is whether \u0027sustainable-power\u0027 can be increased for homestar.",
+      "revId": "aac1cd48e97e13617b941296538b19b561f269f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c5d580_67ca5974",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-13T15:55:06Z",
+      "side": 1,
+      "message": "This value has an impact on the amount of thermal throttling that is applied when the trip points are reached. The value of 814 was determined for a device with a smaller form factor, it can possibly be higher for homestar.\n\nSome values you could try are 948 (1.7 GHz CPU frequency) and 1166 (1.8 GHz).",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "aac1cd48e97e13617b941296538b19b561f269f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
