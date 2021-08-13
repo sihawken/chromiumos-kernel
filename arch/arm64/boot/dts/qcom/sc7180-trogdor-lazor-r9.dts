@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Google Lazor board device tree source
+ *
+ * Copyright 2021 Google LLC.
+ */
+
+/dts-v1/;
+
+#include "sc7180-trogdor-lazor.dtsi"
+#include "sc7180-lite.dtsi"
+
+/ {
+	model = "Google Lazor (rev9+)";
+	compatible = "google,lazor", "qcom,sc7180";
+};
+
+&ps8640_bridge {
+	status = "okay";
+};
+
+&ps8640_out {
+	remote-endpoint = <&panel_in_edp0>;
+};
+
+&sn65dsi86_bridge {
+	status = "disabled";
+};
+
+/ {
+	pp3300_brij_ps8640: pp3300-brij-ps8640 {
+		status = "okay";
+	};
+
+	panel_ps8640: panel {
+		compatible = "boe,nv133fhm-n62";
+		power-supply = <&pp3300_dx_edp>;
+		ddc-i2c-bus = <&edp_brij_i2c>;
+		backlight = <&backlight>;
+
+		port {
+			panel_in_edp0: endpoint {
+				remote-endpoint = <&ps8640_out>;
+			};
+		};
+	};
+};
