@@ -27,6 +27,7 @@
 #include <linux/scatterlist.h>
 #include <uapi/media/cam_req_mgr.h>
 #include <linux/debugfs.h>
+#include <linux/dma-mapping.h>
 #include "cam_smmu_api.h"
 #include "cam_debug_util.h"
 
@@ -2344,6 +2345,8 @@ static int cam_populate_smmu_context_banks(struct device *dev,
 	/* increment count to next bank */
 	iommu_cb_set.cb_init_count++;
 
+	set_dma_ops(dev, NULL);
+	dma_set_mask(dev, DMA_BIT_MASK(64));
 	CAM_DBG(CAM_SMMU, "X: cb init count :%d", iommu_cb_set.cb_init_count);
 
 cb_init_fail:
