@@ -448,6 +448,11 @@ static void update_config(void *handle, struct cp_psp_stream_config *config)
 	struct mod_hdcp_display *display = &hdcp_work[link_index].display;
 	struct mod_hdcp_link *link = &hdcp_work[link_index].link;
 	struct drm_connector_state *conn_state;
+<<<<<<< HEAD   (6010c4 FROMLIST: nvme-pci: disable write zeros support on specific )
+=======
+	struct dc_sink *sink = NULL;
+	bool link_is_hdcp14 = false;
+>>>>>>> CHANGE (dab08f UPSTREAM: drm/amd/display: Fix for null pointer access for d)
 
 	if (config->dpms_off) {
 		hdcp_remove_display(hdcp_work, link_index, aconnector);
