@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a89675_5a4db855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114649
+      },
+      "writtenOn": "2021-08-14T00:55:06Z",
+      "side": 1,
+      "message": "one of the issues was the cable to the monitor, switching to a better cable worked",
+      "revId": "6b10229dde9a10a461123cb61bb9f65d85675d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
