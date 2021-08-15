@@ -16,6 +16,23 @@
       "message": "manually merged out the v2 patch of:\ne2d0f8e7c981 FROMGIT: Bluetooth: defer cleanup of resources in hci_unregister_dev()\n\nand merged in the v4 patch of:\nd6ef8bb00aa6 Bluetooth: defer cleanup of resources in hci_unregister_dev()\n\nPlease check those conflicting files carefully.",
       "revId": "c28236485f15561d5fbc24212a10f343260374d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "068b643d_92a725ad",
+        "filename": "net/bluetooth/hci_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-08-15T16:40:25Z",
+      "side": 1,
+      "message": "This seems wrong. This and the attribute in line 105 are not touched by the merge.\n\nUpstream has bt_host_release() right before bt_host. Maybe better move it there ?",
+      "revId": "c28236485f15561d5fbc24212a10f343260374d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
