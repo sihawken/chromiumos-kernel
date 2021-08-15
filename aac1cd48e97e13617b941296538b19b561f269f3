@@ -62,6 +62,30 @@
       },
       "revId": "aac1cd48e97e13617b941296538b19b561f269f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89bb53e_bc1e8723",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1516278
+      },
+      "writtenOn": "2021-08-15T13:41:06Z",
+      "side": 1,
+      "message": "If this value is high, our D cover temperature will be higher than Spec, and the safety test will fail. Now our shell temperature can just meet the spec of safety test.\nIf this value is adjusted back to 948 or 1166, then our trigger point value will decrease. I wonder if this is acceptable.",
+      "parentUuid": "20c5d580_67ca5974",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "aac1cd48e97e13617b941296538b19b561f269f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
