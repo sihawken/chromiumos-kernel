@@ -33,6 +33,24 @@
       "message": "This seems wrong. This and the attribute in line 105 are not touched by the merge.\n\nUpstream has bt_host_release() right before bt_host. Maybe better move it there ?",
       "revId": "c28236485f15561d5fbc24212a10f343260374d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66032102_64b3c5b8",
+        "filename": "net/bluetooth/hci_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-15T17:21:31Z",
+      "side": 1,
+      "message": "Sigh. Yes I caught this during the diffs, fixed it, but I managed to bring it back with my messy set of manipulations.",
+      "parentUuid": "068b643d_92a725ad",
+      "revId": "c28236485f15561d5fbc24212a10f343260374d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
