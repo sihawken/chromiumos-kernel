@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f09cca0_25848c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-15T16:14:30Z",
+      "side": 1,
+      "message": "manually merged out the v2 patch of:\ne2d0f8e7c981 FROMGIT: Bluetooth: defer cleanup of resources in hci_unregister_dev()\n\nand merged in the v4 patch of:\nd6ef8bb00aa6 Bluetooth: defer cleanup of resources in hci_unregister_dev()\n\nPlease check those conflicting files carefully.",
+      "revId": "c28236485f15561d5fbc24212a10f343260374d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
