@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd54d527_7d066979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511472
+      },
+      "writtenOn": "2021-08-16T15:58:38Z",
+      "side": 1,
+      "message": "OK sure I\u0027ve replaced the original location of bt_host_release",
+      "revId": "454a7f0d0b01d58b51e21abdf21fa91d8d45dbe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
