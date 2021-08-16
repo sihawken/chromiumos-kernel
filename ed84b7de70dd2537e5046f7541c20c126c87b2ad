@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7ff3ef_71c52570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-16T19:28:44Z",
+      "side": 1,
+      "message": "Hello, Archie:\n\nThank you very much for the detailed explanation and helped out trying on a different platform. \n\nI uploaded a new patch to check the USB alt setting after the `if (id-\u003edriver_info \u0026 BTUSB_AMP)`, let me know what you think!",
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
