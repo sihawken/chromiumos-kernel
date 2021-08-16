@@ -1603,6 +1603,54 @@ int uvc_ctrl_get(struct uvc_video_chain *chain,
 	return __uvc_ctrl_get(chain, ctrl, mapping, &xctrl->value);
 }
 
+static int validate_roi_rectangle(struct uvc_video_chain *chain,
+				  struct uvc_control *ctrl,
+				  struct uvc_control_mapping *mapping)
+{
+	struct uvc_roi_rect *roi_min;
+	struct uvc_roi_rect *roi_cur;
+	u8 query;
+
+	/*
+	 * This function should be called under chain->ctrl_mutex so that we
+	 * don't race with uvc_ioctl_g_roi_target().
+	 */
+	if (WARN_ON(sizeof(struct uvc_roi_rect) != ctrl->info.size))
+		return -EINVAL;
+
+	roi_cur = (struct uvc_roi_rect *)uvc_ctrl_data(ctrl,
+						       UVC_CTRL_DATA_CURRENT);
+	roi_min = (struct uvc_roi_rect *)uvc_ctrl_data(ctrl,
+						       UVC_CTRL_DATA_MIN);
+
+	/*
+	 * Some firmwares have all zeroes in GET_CURRENT configuration. If
+	 * GET_MIN does not permit 0,0,0,0 ROI rectangle, then we will be
+	 * unable to set auto-controls value without first setting ROI
+	 * rectangle and re-reading current configuration.
+	 *
+	 * Use GET_DEF configuraiotn for such devices.
+	 *
+	 */
+	if (roi_cur->bottom < roi_min->bottom ||
+	    roi_cur->right < roi_min->right ||
+	    roi_cur->left < roi_min->left ||
+	    roi_cur->top < roi_min->top ||
+	    roi_cur->bottom == 0 || roi_cur->right == 0) {
+		query = UVC_GET_DEF;
+	} else {
+		/*
+		 * Re-read current configuration, in case if rectangle
+		 * has been updated by uvc_ioctl_g_roi_target().
+		 */
+		query = UVC_GET_CUR;
+	}
+
+	return uvc_query_ctrl(chain->dev, query, ctrl->entity->id,
+			      chain->dev->intfnum, ctrl->info.selector,
+			      roi_cur, ctrl->info.size);
+}
+
 int uvc_ctrl_set(struct uvc_fh *handle,
 	struct v4l2_ext_control *xctrl)
 {
@@ -1680,6 +1728,14 @@ int uvc_ctrl_set(struct uvc_fh *handle,
 	default:
 		value = xctrl->value;
 		break;
+	}
+
+	if (xctrl->id == V4L2_CID_REGION_OF_INTEREST_AUTO) {
+		ret = validate_roi_rectangle(chain, ctrl, mapping);
+		if (ret < 0)
+			return ret;
+
+		ctrl->loaded = 1;
 	}
 
 	/* If the mapping doesn't span the whole UVC control, the current value

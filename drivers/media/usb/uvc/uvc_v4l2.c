@@ -1181,15 +1181,6 @@ static int uvc_ioctl_querymenu(struct file *file, void *fh,
 	return uvc_query_v4l2_menu(chain, qm);
 }
 
-/* UVC 1.5 ROI rectangle is half the size of v4l2_rect */
-struct uvc_roi_rect {
-	__u16			top;
-	__u16			left;
-	__u16			bottom;
-	__u16			right;
-	__u16			auto_controls;
-} __packed;
-
 static int uvc_ioctl_g_roi_target(struct file *file, void *fh,
 				  struct v4l2_selection *sel)
 {
