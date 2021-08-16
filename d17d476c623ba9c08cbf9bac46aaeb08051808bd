@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c754e3_72b7c451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-16T07:31:15Z",
+      "side": 1,
+      "message": "Looks good to me. Archie, do you have any concern? Thanks!",
+      "revId": "d17d476c623ba9c08cbf9bac46aaeb08051808bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
