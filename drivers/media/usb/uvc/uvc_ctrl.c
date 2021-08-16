@@ -1603,6 +1603,58 @@ int uvc_ctrl_get(struct uvc_video_chain *chain,
 	return __uvc_ctrl_get(chain, ctrl, mapping, &xctrl->value);
 }
 
+static int validate_roi_rectangle(struct uvc_control *ctrl,
+				  struct uvc_control_mapping *mapping)
+{
+	struct uvc_roi_rect *cur, *test;
+	u8 query;
+
+	if (WARN_ON(sizeof(struct uvc_roi_rect) != ctrl->info.size))
+		return -EINVAL;
+
+	mapping->get(mapping, UVC_GET_MIN,
+		     uvc_ctrl_data(ctrl, UVC_CTRL_DATA_MIN));
+	mapping->get(mapping, UVC_GET_DEF,
+		     uvc_ctrl_data(ctrl, UVC_CTRL_DATA_DEF));
+	mapping->get(mapping, UVC_GET_CUR,
+		     uvc_ctrl_data(ctrl, UVC_CTRL_DATA_CURRENT));
+
+	cur = (struct uvc_roi_rect *)uvc_ctrl_data(ctrl, UVC_CTRL_DATA_CURRENT);
+	test = (struct uvc_roi_rect *)uvc_ctrl_data(ctrl, UVC_CTRL_DATA_MIN);
+
+	/*
+	 * Some firmwares have all zeroes in GET_CURRENT configuration. If
+	 * GET_MIN does not permit 0,0,0,0 ROI rectangle, then we will be
+	 * unable to set auto-controls value without first setting ROI
+	 * rectangle and re-reading current configuration.
+	 *
+	 * Use GET_DEF configuration for such devices.
+	 *
+	 */
+	if (cur->bottom < test->bottom || cur->right < test->right ||
+	    cur->left < test->left || cur->top < test->top ||
+	    cur->bottom == 0 || cur->right == 0) {
+		test = (struct uvc_roi_rect *)uvc_ctrl_data(ctrl,
+							    UVC_CTRL_DATA_DEF);
+		memcpy(cur, test, sizeof(struct uvc_roi_rect));
+	}
+	return 0;
+}
+
+struct uvc_roi_rect *uvc_current_roi_rect(struct uvc_video_chain *chain)
+{
+	struct uvc_control_mapping *mapping;
+	struct uvc_control *ctrl;
+
+	ctrl = uvc_find_control(chain, V4L2_CID_REGION_OF_INTEREST_AUTO,
+				&mapping);
+	if (!ctrl)
+		return NULL;
+
+	return (struct uvc_roi_rect *)uvc_ctrl_data(ctrl,
+						    UVC_CTRL_DATA_CURRENT);
+}
+
 int uvc_ctrl_set(struct uvc_fh *handle,
 	struct v4l2_ext_control *xctrl)
 {
@@ -2076,7 +2128,8 @@ static int uvc_ctrl_add_info(struct uvc_device *dev, struct uvc_control *ctrl,
  * Add a control mapping to a given control.
  */
 static int __uvc_ctrl_add_mapping(struct uvc_device *dev,
-	struct uvc_control *ctrl, const struct uvc_control_mapping *mapping)
+				  struct uvc_control *ctrl,
+				  const struct uvc_control_mapping *mapping)
 {
 	struct uvc_control_mapping *map;
 	unsigned int size;
@@ -2107,6 +2160,9 @@ static int __uvc_ctrl_add_mapping(struct uvc_device *dev,
 	uvc_trace(UVC_TRACE_CONTROL,
 		"Adding mapping '%s' to control %pUl/%u.\n",
 		map->name, ctrl->info.entity, ctrl->info.selector);
+
+	if (ctrl->entity->id == V4L2_CID_REGION_OF_INTEREST_AUTO)
+		validate_roi_rectangle(ctrl, map);
 
 	return 0;
 }

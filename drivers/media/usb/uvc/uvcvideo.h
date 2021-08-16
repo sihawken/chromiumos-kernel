@@ -287,6 +287,18 @@ struct uvc_format_desc {
 	u32 fcc;
 };
 
+/* UVC 1.5 ROI rectangle is half the size of v4l2_rect */
+struct uvc_roi_rect {
+	__u16			top;
+	__u16			left;
+	__u16			bottom;
+	__u16			right;
+	__u16			auto_controls;
+} __packed;
+
+struct uvc_video_chain;
+struct uvc_roi_rect *uvc_current_roi_rect(struct uvc_video_chain *chain);
+
 /* The term 'entity' refers to both UVC units and UVC terminals.
  *
  * The type field is either the terminal type (wTerminalType in the terminal
