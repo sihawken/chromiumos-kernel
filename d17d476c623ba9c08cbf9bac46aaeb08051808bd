@@ -33,6 +33,41 @@
       "message": "I remembered that Archie did that with some reason. So I will let Archie to make the decision. Thanks.",
       "revId": "d17d476c623ba9c08cbf9bac46aaeb08051808bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c6386a_d353e5e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-16T08:14:53Z",
+      "side": 1,
+      "message": "Hi Michael,\n\nNAK because the execution of events are as follows:\n(1) btusb_probe() set the hdev-\u003ewbs_pkt_len\n(2) on SCO connection, sco.c:sco_connect() is called and set the value of sco_pinfo-\u003ewbs_pkt_len \u003d hdev-\u003ewbs_pkt_len\n(3) cras queries the value of sco_pinfo-\u003ewbs_pkt_len via sco.c:sco_sock_getsockopt()\n(4) btusb_work() received air_mode \u003d\u003d HCI_NOTIFY_ENABLE_SCO_TRANSP and call btusb_switch_alt_setting()\n\nIf setting hdev-\u003ewbs_pkt_len is moved to (4), cras will not get the correct pkt_len for the first time we connect SCO.\nNote that since the value is cached, subsequent connection is done using the correct pkt_len.",
+      "revId": "d17d476c623ba9c08cbf9bac46aaeb08051808bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f142ee9_a55663c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-16T08:14:53Z",
+      "side": 1,
+      "message": "Basically I just CP changes from kernel v5.4 to v5.10 and make no other modifications.",
+      "parentUuid": "71d4d501_d3cabb50",
+      "revId": "d17d476c623ba9c08cbf9bac46aaeb08051808bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
