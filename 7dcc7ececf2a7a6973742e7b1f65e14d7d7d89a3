@@ -16,6 +16,23 @@
       "message": "Hi, please review this CL series, thanks~!\n\nNot required in the other kernel versions because they are done as part of stable kernel merge while this one isn\u0027t.",
       "revId": "7dcc7ececf2a7a6973742e7b1f65e14d7d7d89a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bc5924_1391928f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-08-16T06:30:08Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "7dcc7ececf2a7a6973742e7b1f65e14d7d7d89a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
