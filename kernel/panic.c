@@ -229,6 +229,7 @@ void panic(const char *fmt, ...)
 	in_panic = 1;
 
 	pr_emerg("Kernel panic - not syncing: %s\n", buf);
+	trigger_all_cpu_backtrace();
 #ifdef CONFIG_DEBUG_BUGVERBOSE
 	/*
 	 * Avoid nested stack-dumping if a panic occurs during oops processing
