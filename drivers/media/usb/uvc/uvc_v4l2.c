@@ -1208,30 +1208,25 @@ static int uvc_ioctl_g_roi_target(struct file *file, void *fh,
 		return -EINVAL;
 	}
 
-	/* hcd requires transfer buffer to be DMA capable */
-	roi = kzalloc(sizeof(struct uvc_roi_rect), GFP_KERNEL);
-	if (!roi)
-		return -ENOMEM;
-
 	/*
 	 * Synchronize with uvc_ioctl_query_ext_ctrl() that can set
 	 * ROI auto_controls concurrently.
 	 */
 	mutex_lock(&chain->ctrl_mutex);
 
-	ret = uvc_query_ctrl(stream->dev, query, 1, stream->dev->intfnum,
-			     UVC_CT_REGION_OF_INTEREST_CONTROL, roi,
-			     sizeof(struct uvc_roi_rect));
-	if (!ret) {
+	roi = uvc_ctrl_roi_rect(chain, query);
+	if (roi) {
 		/* ROI left, top, right, bottom are global coordinates. */
 		sel->r.left	= roi->left;
 		sel->r.top	= roi->top;
 		sel->r.width	= roi->right - roi->left + 1;
 		sel->r.height	= roi->bottom - roi->top + 1;
+		ret = 0;
+	} else {
+		ret = -EINVAL;
 	}
 
 	mutex_unlock(&chain->ctrl_mutex);
-	kfree(roi);
 	return ret;
 }
 
@@ -1322,11 +1317,6 @@ static int uvc_ioctl_s_roi(struct file *file, void *fh,
 	struct uvc_roi_rect *roi;
 	int ret;
 
-	/* hcd requires transfer buffer to be DMA capable */
-	roi = kzalloc(sizeof(struct uvc_roi_rect), GFP_KERNEL);
-	if (!roi)
-		return -ENOMEM;
-
 	/*
 	 * Synchronize with uvc_ioctl_query_ext_ctrl() that can set
 	 * ROI auto_controls concurrently.
@@ -1334,17 +1324,20 @@ static int uvc_ioctl_s_roi(struct file *file, void *fh,
 	mutex_lock(&chain->ctrl_mutex);
 
 	/*
-	 * Get current ROI configuration. We are especially interested in
-	 * ->auto_controls, because we will use GET_CUR ->auto_controls
-	 * value for SET_CUR. Some firmwares require sizeof(uvc_roi_rect)
-	 * to be 5 * sizeof(__u16) so we need to set correct rectangle
-	 * dimensions and correct auto_controls value.
+	 * Get current ROI configuration, stored in UVC control data.
+	 * First, we need ->auto_controls, which is handled by UVC control
+	 * code.
+	 *
+	 * Second, the rectangle value, which is passed via v4l2 selection
+	 * API, must also be stored in UVC control data, so that when use
+	 * changes auto_controls, it will use most recent ROI rectangle
+	 * value and new auto_controls value.
 	 */
-	ret = uvc_query_ctrl(stream->dev, UVC_GET_CUR, 1, stream->dev->intfnum,
-			     UVC_CT_REGION_OF_INTEREST_CONTROL, roi,
-			     sizeof(struct uvc_roi_rect));
-	if (ret)
-		goto out;
+	roi = uvc_ctrl_roi_rect(chain, UVC_GET_CUR);
+	if (!roi) {
+		mutex_unlock(&chain->ctrl_mutex);
+		return -EINVAL;
+	}
 
 	mutex_lock(&stream->mutex);
 
@@ -1362,12 +1355,24 @@ static int uvc_ioctl_s_roi(struct file *file, void *fh,
 	ret = uvc_query_ctrl(stream->dev, UVC_SET_CUR, 1, stream->dev->intfnum,
 			     UVC_CT_REGION_OF_INTEREST_CONTROL, roi,
 			     sizeof(struct uvc_roi_rect));
+	if (ret)
+		goto out;
 
-	mutex_unlock(&stream->mutex);
+	ret = uvc_query_ctrl(stream->dev, UVC_GET_CUR, 1, stream->dev->intfnum,
+			     UVC_CT_REGION_OF_INTEREST_CONTROL, roi,
+			     sizeof(struct uvc_roi_rect));
+	if (ret)
+		goto out;
+
+	sel->r.left	= roi->left;
+	sel->r.top	= roi->top;
+	sel->r.width	= roi->right - roi->left + 1;
+	sel->r.height	= roi->bottom - roi->top + 1;
 
 out:
+	mutex_unlock(&stream->mutex);
+
 	mutex_unlock(&chain->ctrl_mutex);
-	kfree(roi);
 	return ret;
 }
 
