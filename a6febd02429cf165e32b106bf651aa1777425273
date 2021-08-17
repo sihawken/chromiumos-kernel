@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f624b654_0967d018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-08-17T14:11:39Z",
+      "side": 1,
+      "message": "the CQ build failed with \u0027failed to install chromeos-base/missive-0.0.1-r74\u0027, which doesn\u0027t seem to be related with this CL. Trying again ...",
+      "revId": "a6febd02429cf165e32b106bf651aa1777425273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
