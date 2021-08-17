@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c58965_b15a2ed8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-img-ipi.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T03:31:28Z",
+      "side": 1,
+      "message": "Thanks for recommend.\nMove platform config to driver private data",
+      "parentUuid": "d2393e61_8899d362",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 22
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50419951_2975b9c2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-12T04:27:09Z",
       "side": 1,
       "message": "Any special reason why the indent is like this?",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 438,
+        "endChar": 15
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fbd44f_56f8227f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T03:31:28Z",
+      "side": 1,
+      "message": "Thanks for the recommend, it is meaningless in ChromeOS",
+      "parentUuid": "50419951_2975b9c2",
       "range": {
         "startLine": 436,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a48ab72_0fb01993",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T03:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8fcf3ae_3e03626b",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 10
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6db8dbc5_8170e1c7",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-12T04:27:09Z",
       "side": 1,
       "message": "dev_err",
+      "range": {
+        "startLine": 493,
+        "startChar": 2,
+        "endLine": 493,
+        "endChar": 10
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11365866_58a06288",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T03:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db8dbc5_8170e1c7",
       "range": {
         "startLine": 493,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2691c61a_d23b4313",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T03:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c0cfc9_f9d192ad",
+      "range": {
+        "startLine": 683,
+        "startChar": 1,
+        "endLine": 683,
+        "endChar": 9
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "960d21ec_29f74b88",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41aaa73e_cd6a71f9",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T03:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960d21ec_29f74b88",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 9
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a3d15b2_5ddbf2b9",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-08-12T04:27:09Z",
       "side": 1,
       "message": "Should this be info or dbg? same question for below",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 9
+      },
+      "revId": "3174d8a7be356d0521db82f6efdd012b38148d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d770db83_def1e6c4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-17T03:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3d15b2_5ddbf2b9",
       "range": {
         "startLine": 420,
         "startChar": 2,
