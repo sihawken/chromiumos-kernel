@@ -73,6 +73,30 @@
       },
       "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52e9f2c_804e50cb",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4737,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-17T03:16:28Z",
+      "side": 1,
+      "message": "Or perhaps, we can insert this assignment in the else{} block of \nif (id-\u003edriver_info \u0026 BTUSB_AMP)\n\nbtusb_find_altsetting needs data-\u003eisoc and the only assignment to data-\u003eisoc is there.",
+      "parentUuid": "cd65b180_ac87d9f8",
+      "range": {
+        "startLine": 4737,
+        "startChar": 16,
+        "endLine": 4737,
+        "endChar": 17
+      },
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
