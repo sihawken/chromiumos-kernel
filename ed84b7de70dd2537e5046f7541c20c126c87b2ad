@@ -97,6 +97,30 @@
       },
       "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3d7386_ecc5e729",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4737,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-17T03:57:13Z",
+      "side": 1,
+      "message": "We can certainly move this down or into the else block. As for checking Alt 1, this logic is preferring Alt 6 over 3 and default 1, which is consist with the upstream logic when SCO connection is up, check code block start with:\n else if (data-\u003eair_mode \u003d\u003d HCI_NOTIFY_ENABLE_SCO_TRANSP)",
+      "parentUuid": "a52e9f2c_804e50cb",
+      "range": {
+        "startLine": 4737,
+        "startChar": 16,
+        "endLine": 4737,
+        "endChar": 17
+      },
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
