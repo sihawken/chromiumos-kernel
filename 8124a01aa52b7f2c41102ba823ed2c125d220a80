@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44b4a8f_04183fb1",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-17T09:20:04Z",
+      "side": 1,
+      "message": "\u003e kernel/dma/swiotlb.c:123:14: warning: symbol \u0027max_segment\u0027 was not declared. Should it be static?\n\u003e \n\nThis warning is preexisting and unrelated to this patch.",
+      "parentUuid": "c295707a_d995546c",
+      "revId": "8124a01aa52b7f2c41102ba823ed2c125d220a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
