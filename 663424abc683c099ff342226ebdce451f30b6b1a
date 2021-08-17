@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b1aa3f_4d37700b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-debug.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-17T12:24:25Z",
+      "side": 0,
+      "message": "reminder: when upstreaming, the debug function can be split into another patch.",
+      "revId": "663424abc683c099ff342226ebdce451f30b6b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

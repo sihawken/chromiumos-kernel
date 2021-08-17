@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e8a39f_a6d0a359",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-17T12:24:25Z",
+      "side": 1,
+      "message": "this can be null, so also need to check it. Same for the below codes.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e124f279_e61991ab",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-17T12:24:25Z",
+      "side": 1,
+      "message": "the declared type is bool, so use bool here.",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400569d0_a5b01131",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-17T12:24:25Z",
+      "side": 1,
+      "message": "goto err_return;\nso that we can get debug message",
+      "range": {
+        "startLine": 124,
+        "startChar": 10,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f78be0_bae7e0e4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-17T12:24:25Z",
+      "side": 1,
+      "message": "should check if this return error.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
