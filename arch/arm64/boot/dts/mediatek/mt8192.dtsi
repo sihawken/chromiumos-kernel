@@ -2037,9 +2037,19 @@
 				mtk,rpmsg-name = "apupwr-rx-rpmsg";
 			};
 
-			apu_mdw {
+			apu_mdw_rpmsg {
 				compatible = "mediatek,apu-mdw-rpmsg";
 				mtk,rpmsg-name = "apu-mdw-rpmsg";
+			};
+
+			mdla_tx_rpmsg {
+			    compatible = "mediatek,mdla-tx-rpmsg";
+			    mtk,rpmsg-name = "mdla-tx-rpmsg";
+			};
+
+			mdla_rx_rpmsg {
+			    compatible = "mediatek,mdla-rx-rpmsg";
+			    mtk,rpmsg-name = "mdla-rx-rpmsg";
 			};
 		};
 
@@ -2137,8 +2147,12 @@
 			#clock-cells = <1>;
 		};
 
-		mtk_mdla {
-			compatible = "mediatek,rv";
+		mdla {
+		    compatible = "mediatek, mdla-rv";
+		    core_num = <1>;
+		    version = <0x68790200>;
+		    dma-ranges = <0x0 0x0 0x0 0x0 0x1 0x0>;
+		    iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
 		};
 
 		apuspm: power-domain@190f0000 {
