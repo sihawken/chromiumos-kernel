@@ -145,6 +145,30 @@
       },
       "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa2e5ca_1eb8ef0a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4737,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-17T14:36:23Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t notice your comment this morning...\n\nI was afraid of some chip that doesn\u0027t support all of the alt settings. It\u0027s because Intel (or is it Joseph?) does the btusb_find_altsetting() check before assigning wbs_len \u003d size_altsettings[6], implying that some of them might not support altsettings 6 and we should leave the default value.\n\nBut of course this assumption might be incorrect and there is no such a case. Even when there is, I don\u0027t think assignment to this variable will bring anything bad, because such chips shouldn\u0027t have the WBS_QUIRK set.\n\nSo yeah, I don\u0027t think that matters much.",
+      "parentUuid": "0e571b19_46d11569",
+      "range": {
+        "startLine": 4737,
+        "startChar": 16,
+        "endLine": 4737,
+        "endChar": 17
+      },
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
