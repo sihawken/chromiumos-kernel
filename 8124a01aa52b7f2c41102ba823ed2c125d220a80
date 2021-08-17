@@ -17,6 +17,24 @@
       "parentUuid": "c295707a_d995546c",
       "revId": "8124a01aa52b7f2c41102ba823ed2c125d220a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9265074_2179b244",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-17T13:15:08Z",
+      "side": 1,
+      "message": "Hi Chen\n\nCop still does not know if a warning is related or not to a CL, it only shows the warnings output by gcc after compiling its \"father\".\n\nI am working into adding that feature. Probably stole it, I mean, leaverage it, from kernel-ci.\n\nThanks for dogfooding cop!",
+      "parentUuid": "e44b4a8f_04183fb1",
+      "revId": "8124a01aa52b7f2c41102ba823ed2c125d220a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
