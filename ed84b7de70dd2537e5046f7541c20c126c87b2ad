@@ -121,6 +121,30 @@
       },
       "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e571b19_46d11569",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4737,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-17T04:01:56Z",
+      "side": 1,
+      "message": "In the other words, the btusb is going switch to first 6, then 3 if 6 is not available, then default 1 if 3 is not available at the SCO connect time. We can simply align with this logic, and rely on the existing error reporting:\n\nif (btusb_switch_alt_setting(hdev, new_alts) \u003c 0)\n\t\t\tbt_dev_err(hdev, \"set USB alt:(%d) failed!\", new_alts);\n\t\t\t\nLet me know what you think",
+      "parentUuid": "bd3d7386_ecc5e729",
+      "range": {
+        "startLine": 4737,
+        "startChar": 16,
+        "endLine": 4737,
+        "endChar": 17
+      },
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
