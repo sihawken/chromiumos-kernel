@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc8b4458_b0b746c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T07:51:07Z",
+      "side": 1,
+      "message": "Does this modify need to upstream, can you help me if necessary? I have no upstream experience before this,thanks.",
+      "parentUuid": "dd16749c_b3703607",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b10f75ed4e43e4d75d7c204261f3351ed19a6baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25dfe83d_74025aa9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-16T14:57:50Z",
       "side": 1,
       "message": "This (and the subject line) really doesn\u0027t describe what you\u0027re doing here. What you\u0027re doing is just adding support for controlling the 3.3V regulator to an existing panel driver. You should say that. You should also say:\n* Why wasn\u0027t this regulator needed before?\n* Is this exactly the same panel that was supported before, or a slightly different model? If it\u0027s a different model then you should add a new compatible string.\n* You should update the devicetree bindings to talk about the 3.3V regulator.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "b10f75ed4e43e4d75d7c204261f3351ed19a6baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcf98c3_fe4a6306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-17T07:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25dfe83d_74025aa9",
       "range": {
         "startLine": 9,
         "startChar": 0,
