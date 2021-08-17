@@ -16,6 +16,63 @@
       "message": "Hello, Archie:\n\nThank you very much for the detailed explanation and helped out trying on a different platform. \n\nI uploaded a new patch to check the USB alt setting after the `if (id-\u003edriver_info \u0026 BTUSB_AMP)`, let me know what you think!",
       "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c8dc27_4775f63d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-17T03:11:36Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nAdded a few comments.",
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a43643_18c6f62e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4725,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-17T03:11:36Z",
+      "side": 1,
+      "message": "I just noticed that this if block is put way higher in kernel v5.4 that\u0027s why we don\u0027t observe the problem with btusb_alt_settings there.",
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd65b180_ac87d9f8",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4737,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-17T03:11:36Z",
+      "side": 1,
+      "message": "Should we check for btusb_find_altsetting(data, 1) though?\nAlso perhaps consider moving this assignment down below after checking all of the (id-\u003edriver_info \u0026 blah)?\n\nSide note: from upstream discussion, it looks like there are some setups out there that doesn\u0027t properly work in altsettings 3 (although it is supported), and we have RTK chips that has issue with altsettings 1 (although it is supported). This will work for us but there will be some people out there unhappy with this settings, so it might be hard to upstream.",
+      "range": {
+        "startLine": 4737,
+        "startChar": 16,
+        "endLine": 4737,
+        "endChar": 17
+      },
+      "revId": "ed84b7de70dd2537e5046f7541c20c126c87b2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
