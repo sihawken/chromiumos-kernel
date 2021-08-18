@@ -35,6 +35,24 @@
       "parentUuid": "e44b4a8f_04183fb1",
       "revId": "8124a01aa52b7f2c41102ba823ed2c125d220a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d28c8ae_4699025c",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-08-18T02:28:57Z",
+      "side": 1,
+      "message": "\u003e Hi Chen\n\u003e \n\u003e Cop still does not know if a warning is related or not to a CL, it only shows the warnings output by gcc after compiling its \"father\".\n\nI understand. Does give an opportunity to do some clean up here. :)\n\n\u003e I am working into adding that feature. Probably stole it, I mean, leaverage it, from kernel-ci.\n\u003e \n\u003e Thanks for dogfooding cop!\n\nGlad to help.\n\nBTW, how do we get the bot to remove the CR-1 once things are fixed up?",
+      "parentUuid": "c9265074_2179b244",
+      "revId": "8124a01aa52b7f2c41102ba823ed2c125d220a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
