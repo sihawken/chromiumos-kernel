@@ -53,6 +53,24 @@
       "parentUuid": "c9265074_2179b244",
       "revId": "8124a01aa52b7f2c41102ba823ed2c125d220a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4709b4_46b15ec8",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-18T10:39:50Z",
+      "side": 1,
+      "message": "I am relying right now in the \"gerrit algorithm\" to clear the votes when the CL change. But does not seem to be the best 😞\n\nI wanted to avoid having my own database with the votes, but seems like there is no way around it.",
+      "parentUuid": "5d28c8ae_4699025c",
+      "revId": "8124a01aa52b7f2c41102ba823ed2c125d220a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
