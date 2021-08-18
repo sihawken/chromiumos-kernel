@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e52f204_56732884",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-18T10:10:35Z",
+      "side": 1,
+      "message": "why some are device *dev \u003d ctx-\u003ecomp-\u003emdp_dev-\u003emdp_mmsys; and some are device *dev \u003d \u0026ctx-\u003ecomp-\u003emdp_dev-\u003epdev-\u003edev; (eg. the function below). are they different?",
+      "range": {
+        "startLine": 618,
+        "startChar": 22,
+        "endLine": 618,
+        "endChar": 52
+      },
+      "revId": "b3043a7628c483e6b774fee98e73b951a8b03123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6a825a_825b0e70",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-18T10:10:35Z",
+      "side": 1,
+      "message": "it\u0027s dbg originally",
+      "range": {
+        "startLine": 623,
+        "startChar": 2,
+        "endLine": 623,
+        "endChar": 10
+      },
+      "revId": "b3043a7628c483e6b774fee98e73b951a8b03123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
