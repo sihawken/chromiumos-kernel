@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c97070b_5328f7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-08-18T04:25:46Z",
+      "side": 1,
+      "message": "Please check b/197036690.",
+      "revId": "ab4bfe7e764fd7f12e95b1e467e7964bc9edb8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5bf376_29259c27",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 32
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-08-18T04:25:46Z",
+      "side": 1,
+      "message": "rename the file to mt8195-tomato.dtb",
+      "range": {
+        "startLine": 42,
+        "startChar": 31,
+        "endLine": 42,
+        "endChar": 53
+      },
+      "revId": "ab4bfe7e764fd7f12e95b1e467e7964bc9edb8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f7feae_74541edb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-tomato-rev1.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-08-18T04:25:46Z",
+      "side": 1,
+      "message": "\"google,tomato\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "ab4bfe7e764fd7f12e95b1e467e7964bc9edb8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
