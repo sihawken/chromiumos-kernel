@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c39100_3ecd1a8a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-18T12:09:05Z",
+      "side": 1,
+      "message": "Generally, components set their own domains, but some exceptions (such as direct-link)  need to be configured with MMSYS reg. settings.",
+      "parentUuid": "4e52f204_56732884",
+      "range": {
+        "startLine": 618,
+        "startChar": 22,
+        "endLine": 618,
+        "endChar": 52
+      },
+      "revId": "b3043a7628c483e6b774fee98e73b951a8b03123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f6a825a_825b0e70",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-18T10:10:35Z",
       "side": 1,
       "message": "it\u0027s dbg originally",
+      "range": {
+        "startLine": 623,
+        "startChar": 2,
+        "endLine": 623,
+        "endChar": 10
+      },
+      "revId": "b3043a7628c483e6b774fee98e73b951a8b03123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73298c06_8a517369",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-18T12:09:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f6a825a_825b0e70",
       "range": {
         "startLine": 623,
         "startChar": 2,

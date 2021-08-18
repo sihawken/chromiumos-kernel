@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17987744_228638b6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-18T12:09:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42e8a39f_a6d0a359",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e124f279_e61991ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-17T12:24:25Z",
       "side": 1,
       "message": "the declared type is bool, so use bool here.",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e758357c_82220f46",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-18T12:09:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e124f279_e61991ab",
       "range": {
         "startLine": 25,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68973a6f_956657d8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-18T12:09:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "400569d0_a5b01131",
+      "range": {
+        "startLine": 124,
+        "startChar": 10,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89f78be0_bae7e0e4",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-17T12:24:25Z",
       "side": 1,
       "message": "should check if this return error.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "1a37b92d449d5703e4d8d6be122f06b17e00a15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d6cacc_00fa5f6c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-08-18T12:09:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89f78be0_bae7e0e4",
       "range": {
         "startLine": 136,
         "startChar": 2,
