@@ -3,19 +3,46 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
-#ifndef APU_H_
-#define APU_H_
+#ifndef APU_H
+#define APU_H
 #include <linux/platform_device.h>
 #include <linux/spinlock.h>
 
 #include "apu_ipi.h"
+#include "apu_config.h"
 
 /* setup the SMC command ops */
 #define MTK_SIP_APU_START_MCU	(0x00)
 #define MTK_SIP_APU_STOP_MCU	(0x01)
 
+struct mtk_apu;
+
+struct mtk_apu_hw_ops {
+	int (*init)(struct mtk_apu *apu);
+	int (*exit)(struct mtk_apu *apu);
+	int (*start)(struct mtk_apu *apu);
+	int (*stop)(struct mtk_apu *apu);
+	int (*apu_memmap_init)(struct mtk_apu *apu);
+	void (*apu_memmap_remove)(struct mtk_apu *apu);
+	void (*cg_gating)(struct mtk_apu *apu);
+	void (*cg_ungating)(struct mtk_apu *apu);
+	void (*rv_cachedump)(struct mtk_apu *apu);
+};
+
+#define F_PRELOAD_FIRMWARE	BIT(0)
+#define F_AUTO_BOOT		BIT(1)
+#define F_BYPASS_IOMMU		BIT(2)
+#define F_SECURE_BOOT		BIT(3)
+#define F_SECURE_COREDUMP	BIT(4)
+
+struct mtk_apu_platdata {
+	uint32_t flags;
+	struct mtk_apu_hw_ops ops;
+};
+
 struct mtk_apu {
 	struct rproc *rproc;
+	struct platform_device *pdev;
 	struct device *dev;
 	void *md32_tcm;
 	void *apu_sctrl_reviser;
@@ -24,7 +51,6 @@ struct mtk_apu {
 	void *md32_sysctrl;
 	void *md32_debug_apb;
 	void *apu_mbox;
-	struct ion_client *ion_client;
 	void *coredump_buf;
 	dma_addr_t coredump_da;
 	int wdt_irq_number;
@@ -57,29 +83,31 @@ struct mtk_apu {
 	struct work_struct timesync_work;
 
 	struct rproc_subdev *rpmsg_subdev;
+
+	struct mtk_apu_platdata	*platdata;
 	struct device *power_dev;
 };
 
-#define TCM_SIZE            (128UL * 1024UL)
-#define DRAM_SIZE           (1024UL * 1024UL * 2)
+#define TCM_SIZE (128UL * 1024UL)
+#define CODE_BUF_SIZE (1024UL * 1024UL)
 /* first 128kB is only for bootstrap */
-#define DRAM_DUMP_SIZE      (DRAM_SIZE - TCM_SIZE)
-#define CONFIG_SIZE         (round_up(sizeof(struct config_v1), PAGE_SIZE))
-#define REG_SIZE            (4UL * 151UL)
-#define TBUF_SIZE           (4UL * 32UL)
-#define CACHE_DUMP_SIZE     (37UL * 1024UL)
-#define DRAM_OFFSET         (0x00000UL)
-#define DRAM_DUMP_OFFSET    (TCM_SIZE)
-#define TCM_OFFSET          (0x1d700000UL)
-#define APU_IOMMU_BOUNDARY  (0x0UL)
-#define DRAM_IOVA_ADDR      (DRAM_OFFSET | APU_IOMMU_BOUNDARY << 32)
+#define DRAM_DUMP_SIZE (CODE_BUF_SIZE - TCM_SIZE)
+#define CONFIG_SIZE (round_up(sizeof(struct config_v1), PAGE_SIZE))
+#define REG_SIZE (4UL * 151UL)
+#define TBUF_SIZE (4UL * 32UL)
+#define CACHE_DUMP_SIZE (37UL * 1024UL)
+#define DRAM_OFFSET (0x00000UL)
+#define DRAM_DUMP_OFFSET (TCM_SIZE)
+#define TCM_OFFSET (0x1d700000UL)
+#define CODE_BUF_DA (DRAM_OFFSET)
 
 struct apu_coredump {
 	char tcmdump[TCM_SIZE];
 	char ramdump[DRAM_DUMP_SIZE];
 	char regdump[REG_SIZE];
 	char tbufdump[TBUF_SIZE];
-};
+	uint32_t cachedump[CACHE_DUMP_SIZE/sizeof(uint32_t)];
+} __attribute__ ((__packed__));
 #define COREDUMP_SIZE       (round_up(sizeof(struct apu_coredump), PAGE_SIZE))
 
 int apu_mem_init(struct mtk_apu *apu);
@@ -98,16 +126,13 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 int apu_sysfs_init(struct platform_device *pdev);
 void apu_sysfs_remove(struct platform_device *pdev);
-
-void apu_reset_mcu(struct mtk_apu *apu);
-int apu_start_mcu(struct mtk_apu *apu);
-int apu_stop_mcu(struct mtk_apu *apu);
-
 int apu_coredump_init(struct mtk_apu *apu);
 void apu_coredump_remove(struct mtk_apu *apu);
 void apu_setup_dump(struct mtk_apu *apu, dma_addr_t da);
 int apu_timesync_init(struct mtk_apu *apu);
 void apu_timesync_remove(struct mtk_apu *apu);
+
+extern const struct mtk_apu_platdata mt8192_platdata;
 
 extern int vpu_set_init_info(struct mtk_apu *apu);
 #endif /* APU_H_ */

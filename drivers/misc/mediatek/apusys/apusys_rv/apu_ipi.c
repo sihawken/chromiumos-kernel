@@ -30,8 +30,8 @@ static const char *ipi_lock_name[APU_IPI_MAX] = {
 
 static struct lock_class_key ipi_lock_key[APU_IPI_MAX];
 
-static unsigned int tx_serial_no = 0;
-static unsigned int rx_serial_no = 0;
+static unsigned int tx_serial_no;
+static unsigned int rx_serial_no;
 
 static inline void dump_msg_buf(struct mtk_apu *apu, void *data, uint32_t len)
 {
@@ -39,15 +39,27 @@ static inline void dump_msg_buf(struct mtk_apu *apu, void *data, uint32_t len)
 	uint32_t i;
 	int size = 64, num;
 	uint8_t buf[64], *ptr = buf;
+	int ret;
 
 	dev_info(dev, "===== dump message =====\n");
 	for (i = 0; i < len; i++) {
 		num = snprintf(ptr, size, "%02x ", ((uint8_t *)data)[i]);
+		if (num <= 0) {
+			dev_info(dev, "%s: snprintf return error(num = %d)\n",
+				__func__, num);
+			return;
+		}
 		size -= num;
 		ptr += num;
 
-		if ((i + 1) % 4 == 0)
-			snprintf(ptr++, size--, " ");
+		if ((i + 1) % 4 == 0) {
+			ret = snprintf(ptr++, size--, " ");
+			if (ret <= 0) {
+				dev_info(dev, "%s: snprintf return error(ret = %d)\n",
+					__func__, ret);
+				return;
+			}
+		}
 
 		if ((i + 1) % 16 == 0 || (i + 1) >= len) {
 			dev_info(dev, "%s\n", buf);
@@ -67,9 +79,8 @@ static uint32_t calculate_csum(void *data, uint32_t len)
 		csum += *(((uint32_t *)data) + i);
 
 	ptr = (uint8_t *)data + len / sizeof(csum) * sizeof(csum);
-	for (i = 0; i < (len % sizeof(csum)); i++) {
+	for (i = 0; i < (len % sizeof(csum)); i++)
 		res |= *(ptr + i) << i * 8;
-	}
 
 	csum += res;
 
@@ -213,7 +224,12 @@ static irqreturn_t apu_ipi_handler(int irq, void *priv)
 	struct mtk_share_obj *recv_obj = apu->recv_buf;
 	ipi_handler_t handler;
 	u32 id, len, calc_csum;
-	u32 temp_buf[APU_SHARE_BUFFER_SIZE / 4];
+	u32 temp_buf[APU_SHARE_BUFFER_SIZE / 4] = {0};
+
+	hdr.id = 0;
+	hdr.len = 0;
+	hdr.serial_no = 0;
+	hdr.csum = 0;
 
 	ktime_get_ts64(&ts);
 
@@ -376,6 +392,9 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
 	int i, ret;
+
+	tx_serial_no = 0;
+	rx_serial_no = 0;
 
 	mutex_init(&apu->send_lock);
 

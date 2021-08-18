@@ -3,8 +3,8 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
-#ifndef APU_EXCEP_H_
-#define APU_EXCEP_H_
+#ifndef APU_EXCEP_H
+#define APU_EXCEP_H
 
 #define MON_PC (0x838)
 #define MON_LR (0x83c)
@@ -41,4 +41,4 @@
 int apu_excep_init(struct platform_device *pdev, struct mtk_apu *apu);
 void apu_excep_remove(struct platform_device *pdev, struct mtk_apu *apu);
 
-#endif /* APU_EXCEP_H_ */
+#endif /* APU_EXCEP_H */

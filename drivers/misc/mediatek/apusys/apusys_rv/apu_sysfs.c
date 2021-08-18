@@ -23,7 +23,7 @@ static ssize_t rv33_coredump(struct file *filep,
 	dev = container_of(kobj, struct device, kobj);
 	pdev = container_of(dev, struct platform_device, dev);
 	apu = platform_get_drvdata(pdev);
-	coredump_length = TCM_SIZE + DRAM_DUMP_SIZE + REG_SIZE + TBUF_SIZE;
+	coredump_length = sizeof(struct apu_coredump);
 
 	if (offset >= 0 && offset < coredump_length) {
 		if ((offset + size) > coredump_length)
@@ -53,7 +53,7 @@ int apu_sysfs_init(struct platform_device *pdev)
 
 	ret = sysfs_create_bin_file(&dev->kobj, &bin_attr_core_dump);
 	if (ret < 0) {
-		pr_info("%s: sysfs create fail for core_dump(%d)\n",
+		dev_info(dev, "%s: sysfs create fail for core_dump(%d)\n",
 			__func__, ret);
 		goto end;
 	}
