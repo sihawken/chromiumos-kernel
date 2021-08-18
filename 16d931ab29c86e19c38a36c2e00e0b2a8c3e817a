@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945a91bb_748d14ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T17:02:57Z",
+      "side": 1,
+      "message": "This is better, but I\u0027d go even further. Specifically the way that this is abstracted is that you\u0027re writing a patch to support this new feature of the panel regardless of what board it\u0027s on. So I\u0027d write it like this:\n\n```\ndrm/panel: boe-tv101wum-nl6: Support enabling a 3.3V rail\n\nThe auo,b101uan08.3 panel (already supported by this driver) has\na 3.3V rail that needs to be turned on. For previous users of\nthis panel this voltage was directly output by pmic. On a new \nuser (the not-yet-upstream sc7180-trogdor-mrbland board) we need\nto turn the 3.3V rail on. Add support in the driver for this.\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7b2ce6_646cec45",
+        "filename": "Documentation/devicetree/bindings/display/panel/boe,tv101wum-nl6.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T17:02:57Z",
+      "side": 1,
+      "message": "You\u0027ll need to add pp3300-supply here. Usually upstream also likes it if the patch editing the bindings is a separate patch. That patch would probably have a subject line:\n\n```\ndt-bindings: drm/panel: boe-tv101wum-nl6: Support enabling a 3.3V rail\n```",
+      "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0243d3_e640ae19",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T17:02:57Z",
+      "side": 1,
+      "message": "Please confirm that there are no delays required in the timing specs between 3.3V and 1.8V rails.",
+      "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

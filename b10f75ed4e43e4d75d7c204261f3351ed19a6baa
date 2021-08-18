@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb4c5850_cbcf116f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-18T17:02:57Z",
+      "side": 1,
+      "message": "There\u0027s no time like now to get started! Maybe \u003chttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-11217.B/kernel_faq.md#How-do-I-send-a-patch-upstream\u003e is a good place to start?",
+      "parentUuid": "cc8b4458_b0b746c3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b10f75ed4e43e4d75d7c204261f3351ed19a6baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25dfe83d_74025aa9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
