@@ -116,6 +116,24 @@
       "parentUuid": "6a0243d3_e640ae19",
       "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c62c66_cfef5dc6",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-19T14:36:41Z",
+      "side": 1,
+      "message": "OK, thanks. Marking \"Resolved\"",
+      "parentUuid": "3d58485b_efb5c19b",
+      "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
