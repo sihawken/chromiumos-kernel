@@ -1342,7 +1342,7 @@ restart:
 		 */
 		hpet = is_hpet_enabled();
 		tsc_start = tsc_read_refs(&ref_start, hpet);
-		schedule_delayed_work(&tsc_irqwork, HZ);
+		schedule_delayed_work(&tsc_irqwork, HZ/2);
 		return;
 	}
 
