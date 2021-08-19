@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b482bd_4a3b8a03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-19T14:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945a91bb_748d14ad",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a7b2ce6_646cec45",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f196af_35702459",
+        "filename": "Documentation/devicetree/bindings/display/panel/boe,tv101wum-nl6.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-19T14:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7b2ce6_646cec45",
+      "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a0243d3_e640ae19",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-08-18T17:02:57Z",
       "side": 1,
       "message": "Please confirm that there are no delays required in the timing specs between 3.3V and 1.8V rails.",
+      "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d58485b_efb5c19b",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-19T14:23:01Z",
+      "side": 1,
+      "message": "There is no requirement in the spec.",
+      "parentUuid": "6a0243d3_e640ae19",
       "revId": "16d931ab29c86e19c38a36c2e00e0b2a8c3e817a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
