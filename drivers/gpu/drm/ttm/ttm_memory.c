@@ -503,6 +503,23 @@ static void ttm_check_swapping(struct ttm_mem_global *glob)
 
 }
 
+static void show_ram_usage(struct ttm_mem_zone *zone) {
+	static uint64_t lasted_show;
+	static time64_t shown_time;
+	time64_t now = ktime_get_seconds();
+	int64_t diff;
+	if (now == shown_time)
+		return;
+	diff = zone->used_mem - lasted_show;
+	if (diff < 0) diff = -diff;
+	if ((diff >> 20) && 50 * diff > lasted_show) {
+		lasted_show = zone->used_mem;
+		shown_time = now;
+		pr_warn("lepton zone %s change to %lld M\n",
+			zone->name, zone->used_mem >> 20);
+	}
+}
+
 static void ttm_mem_global_free_zone(struct ttm_mem_global *glob,
 				     struct ttm_mem_zone *single_zone,
 				     uint64_t amount)
@@ -516,6 +533,7 @@ static void ttm_mem_global_free_zone(struct ttm_mem_global *glob,
 		if (single_zone && zone != single_zone)
 			continue;
 		zone->used_mem -= amount;
+		show_ram_usage(zone);
 	}
 	spin_unlock(&glob->lock);
 }
@@ -584,6 +602,7 @@ static int ttm_mem_global_reserve(struct ttm_mem_global *glob,
 			if (single_zone && zone != single_zone)
 				continue;
 			zone->used_mem += amount;
+			show_ram_usage(zone);
 		}
 	}
 
