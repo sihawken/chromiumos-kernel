@@ -128,6 +128,9 @@ bool early_boot_irqs_disabled __read_mostly;
 enum system_states system_state __read_mostly;
 EXPORT_SYMBOL(system_state);
 
+void *ath11k_base_ptr;
+EXPORT_SYMBOL(ath11k_base_ptr);
+
 /*
  * Boot command-line arguments
  */
