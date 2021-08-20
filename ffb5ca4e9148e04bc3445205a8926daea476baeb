@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3ec51b_ee9498d1",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-20T10:11:52Z",
+      "side": 1,
+      "message": "nit: I think the devices are sored by idVendor",
+      "revId": "ffb5ca4e9148e04bc3445205a8926daea476baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
