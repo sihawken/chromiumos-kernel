@@ -1648,7 +1648,7 @@ static void btusb_notify(struct hci_dev *hdev, unsigned int evt)
 	if (hci_conn_num(hdev, SCO_LINK) != data->sco_num) {
 		data->sco_num = hci_conn_num(hdev, SCO_LINK);
 		data->air_mode = evt;
-		schedule_work(&data->work);
+		//schedule_work(&data->work);
 	}
 }
 
@@ -5013,7 +5013,7 @@ static int btusb_resume(struct usb_interface *intf)
 	play_deferred(data);
 	clear_bit(BTUSB_SUSPENDING, &data->flags);
 	spin_unlock_irq(&data->txlock);
-	schedule_work(&data->work);
+	//schedule_work(&data->work);
 
 	return 0;
 
