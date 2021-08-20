@@ -14,21 +14,23 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_disp_drv.h"
+#include "mtk_disp_merge.h"
 
 #define DISP_REG_MERGE_CTRL		0x000
 #define MERGE_EN				1
 #define DISP_REG_MERGE_CFG_0		0x010
+#define DISP_REG_MERGE_CFG_1		0x014
 #define DISP_REG_MERGE_CFG_4		0x020
 #define DISP_REG_MERGE_CFG_10		0x038
 /* no swap */
 #define SWAP_MODE				0
 #define FLD_SWAP_MODE				GENMASK(4, 0)
 #define DISP_REG_MERGE_CFG_12		0x040
-#define CFG_10_10_1PI_2PO_BUF_MODE		6
-#define CFG_10_10_2PI_2PO_BUF_MODE		8
 #define FLD_CFG_MERGE_MODE			GENMASK(4, 0)
 #define DISP_REG_MERGE_CFG_24		0x070
 #define DISP_REG_MERGE_CFG_25		0x074
+#define DISP_REG_MERGE_CFG_26		0x078
+#define DISP_REG_MERGE_CFG_27		0x07c
 #define DISP_REG_MERGE_CFG_36		0x0a0
 #define ULTRA_EN				1
 #define PREULTRA_EN				1
@@ -68,6 +70,8 @@
 #define FLD_PREULTRA_TH_LOW		GENMASK(15, 0)
 #define FLD_PREULTRA_TH_HIGH		GENMASK(31, 16)
 
+#define DISP_REG_MERGE_MUTE_0		0xf00
+
 struct mtk_disp_merge {
 	void __iomem *regs;
 	struct clk *clk;
@@ -91,6 +95,30 @@ void mtk_merge_stop(struct device *dev)
 
 	if (priv->async_clk)
 		device_reset_optional(dev);
+}
+
+void mtk_merge_enable(struct device *dev, struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
+
+	mtk_ddp_write(cmdq_pkt, 1, &priv->cmdq_reg, priv->regs,
+		      DISP_REG_MERGE_CTRL);
+}
+
+void mtk_merge_disable(struct device *dev, struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
+
+	mtk_ddp_write(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs,
+		      DISP_REG_MERGE_CTRL);
+}
+
+void mtk_merge_unmute(struct device *dev, struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
+
+	mtk_ddp_write(cmdq_pkt, 0x0, &priv->cmdq_reg, priv->regs,
+		      DISP_REG_MERGE_MUTE_0);
 }
 
 static void mtk_merge_fifo_setting(struct mtk_disp_merge *priv,
@@ -128,7 +156,7 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 		      unsigned int bpc, struct cmdq_pkt *handle)
 {
 	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
-	unsigned int mode = CFG_10_10_1PI_2PO_BUF_MODE;
+	unsigned int mode = MTK_DISP_MERGE_10_10_1PI_2PO_BUF_MODE;
 
 	if (!h || !w) {
 		dev_err(dev, "%s: input width(%d) or height(%d) is invalid\n", __func__, w, h);
@@ -137,7 +165,7 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 
 	if (priv->fifo_en) {
 		mtk_merge_fifo_setting(priv, handle);
-		mode = CFG_10_10_2PI_2PO_BUF_MODE;
+		mode = MTK_DISP_MERGE_10_10_2PI_2PO_BUF_MODE;
 	}
 
 	mtk_ddp_write(handle, h << 16 | w, &priv->cmdq_reg, priv->regs,
@@ -151,6 +179,48 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 	mtk_ddp_write_mask(handle, SWAP_MODE, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_MERGE_CFG_10, FLD_SWAP_MODE);
 	mtk_ddp_write_mask(handle, mode, &priv->cmdq_reg, priv->regs,
+			   DISP_REG_MERGE_CFG_12, FLD_CFG_MERGE_MODE);
+}
+
+void mtk_merge_advance_config(struct device *dev, struct mtk_disp_merge_config *config,
+			      struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
+
+	switch (config->mode) {
+	case MTK_DISP_MERGE_10_10_1PI_2PO_BUF_MODE:
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_0);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->out_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_4);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_24);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_25);
+		break;
+	case MTK_DISP_MERGE_11_10_1PI_2PO_MERGE:
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_0);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[1]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_1);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->out_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_4);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_24);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[1]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_25);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[0]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_26);
+		mtk_ddp_write(cmdq_pkt, (config->in_h << 16 | config->in_w[1]),
+			      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_27);
+		break;
+	default:
+		break;
+	}
+
+	mtk_ddp_write_mask(cmdq_pkt, SWAP_MODE, &priv->cmdq_reg, priv->regs,
+			   DISP_REG_MERGE_CFG_10, FLD_SWAP_MODE);
+	mtk_ddp_write_mask(cmdq_pkt, config->mode, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_MERGE_CFG_12, FLD_CFG_MERGE_MODE);
 }
 

@@ -2830,7 +2830,7 @@
 		};
 
 		merge1: disp_vpp_merge@1c10c000 {
-			compatible = "mediatek,mt8195-vdo1-merge";
+			compatible = "mediatek,mt8195-disp-merge";
 			reg = <0 0x1c10c000 0 0x1000>;
 			interrupts = <GIC_SPI 503 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&vdosys1 CLK_VDO1_VPP_MERGE0>,
@@ -2842,7 +2842,7 @@
 		};
 
 		merge2: disp_vpp_merge@1c10d000 {
-			compatible = "mediatek,mt8195-vdo1-merge";
+			compatible = "mediatek,mt8195-disp-merge";
 			reg = <0 0x1c10d000 0 0x1000>;
 			interrupts = <GIC_SPI 504 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&vdosys1 CLK_VDO1_VPP_MERGE1>,
@@ -2854,7 +2854,7 @@
 		};
 
 		merge3: disp_vpp_merge@1c10e000 {
-			compatible = "mediatek,mt8195-vdo1-merge";
+			compatible = "mediatek,mt8195-disp-merge";
 			reg = <0 0x1c10e000 0 0x1000>;
 			interrupts = <GIC_SPI 505 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&vdosys1 CLK_VDO1_VPP_MERGE2>,
@@ -2866,7 +2866,7 @@
 		};
 
 		merge4: disp_vpp_merge@1c10f000 {
-			compatible = "mediatek,mt8195-vdo1-merge";
+			compatible = "mediatek,mt8195-disp-merge";
 			reg = <0 0x1c10f000 0 0x1000>;
 			interrupts = <GIC_SPI 506 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&vdosys1 CLK_VDO1_VPP_MERGE3>,
