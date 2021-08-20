@@ -1177,6 +1177,24 @@ static int uvc_ioctl_querymenu(struct file *file, void *fh,
 	return uvc_query_v4l2_menu(chain, qm);
 }
 
+static void validate_roi_bounds(struct uvc_streaming *stream,
+				struct uvc_roi *roi)
+{
+	lockdep_assert_held(&stream->mutex);
+
+	if (roi->wROI_Bottom >= stream->cur_frame->wHeight)
+		roi->wROI_Bottom = stream->cur_frame->wHeight - 1;
+
+	if (roi->wROI_Right >= stream->cur_frame->wWidth)
+		roi->wROI_Right = stream->cur_frame->wWidth - 1;
+
+	if (roi->wROI_Top >= roi->wROI_Bottom)
+		roi->wROI_Top = 0;
+
+	if (roi->wROI_Left >= roi->wROI_Right)
+		roi->wROI_Left = 0;
+}
+
 static int uvc_ioctl_g_roi_target(struct file *file, void *fh,
 				  struct v4l2_selection *sel)
 {
@@ -1212,9 +1230,11 @@ static int uvc_ioctl_g_roi_target(struct file *file, void *fh,
 
 	roi = uvc_ctrl_roi(chain, query);
 	if (!roi) {
-		ret = -EINVAL;
-		goto out;
+		mutex_unlock(&chain->ctrl_mutex);
+		return -EINVAL;
 	}
+
+	mutex_lock(&stream->mutex);
 
 	/*
 	 * This reads actual configuration from the firmware and at the
@@ -1226,6 +1246,14 @@ static int uvc_ioctl_g_roi_target(struct file *file, void *fh,
 	if (ret)
 		goto out;
 
+	/*
+	 * Some firmwares set MAX to 0,0,65536,65536
+	 *
+	 * Limit MAX to frame dimensions
+	 */
+	if (query == UVC_GET_MAX)
+		validate_roi_bounds(stream, roi);
+
 	/* ROI left, top, right, bottom are global coordinates. */
 	sel->r.top	= roi->wROI_Top;
 	sel->r.left	= roi->wROI_Left;
@@ -1233,6 +1261,7 @@ static int uvc_ioctl_g_roi_target(struct file *file, void *fh,
 	sel->r.width	= roi->wROI_Right - roi->wROI_Left + 1;
 
 out:
+	mutex_unlock(&stream->mutex);
 	mutex_unlock(&chain->ctrl_mutex);
 	return ret;
 }
@@ -1293,28 +1322,6 @@ static int uvc_ioctl_g_selection(struct file *file, void *fh,
 	return -EINVAL;
 }
 
-static void validate_roi_bounds(struct uvc_streaming *stream,
-				struct v4l2_selection *sel)
-{
-	lockdep_assert_held(&stream->mutex);
-
-	if (sel->r.left > USHRT_MAX)
-		sel->r.left = 0;
-
-	if (sel->r.top > USHRT_MAX)
-		sel->r.top = 0;
-
-	if (sel->r.width + sel->r.left > USHRT_MAX || !sel->r.width) {
-		sel->r.left = 0;
-		sel->r.width = stream->cur_frame->wWidth;
-	}
-
-	if (sel->r.height + sel->r.top > USHRT_MAX || !sel->r.height) {
-		sel->r.top = 0;
-		sel->r.height = stream->cur_frame->wHeight;
-	}
-}
-
 static int uvc_ioctl_s_roi(struct file *file, void *fh,
 			   struct v4l2_selection *sel)
 {
@@ -1353,8 +1360,6 @@ static int uvc_ioctl_s_roi(struct file *file, void *fh,
 	if (ret)
 		goto out;
 
-	validate_roi_bounds(stream, sel);
-
 	/*
 	 * ROI left, top, right, bottom are global coordinates.
 	 * Note that we use ->auto_controls value which we read earlier.
@@ -1364,11 +1369,28 @@ static int uvc_ioctl_s_roi(struct file *file, void *fh,
 	roi->wROI_Bottom	= sel->r.height + sel->r.top - 1;
 	roi->wROI_Right		= sel->r.width + sel->r.left - 1;
 
+	validate_roi_bounds(stream, roi);
+
 	ret = uvc_query_ctrl(stream->dev, UVC_SET_CUR, 1, stream->dev->intfnum,
 			     UVC_CT_REGION_OF_INTEREST_CONTROL, roi,
 			     sizeof(struct uvc_roi));
 	if (ret)
 		goto out;
+
+	/*
+	 * Let user-space know whether we or the firmware have corrected
+	 * ROI rectangle's dimensions.
+	 */
+	ret = uvc_query_ctrl(stream->dev, UVC_GET_CUR, 1, stream->dev->intfnum,
+			     UVC_CT_REGION_OF_INTEREST_CONTROL, roi,
+			     sizeof(struct uvc_roi));
+	if (ret)
+		goto out;
+
+	sel->r.top	= roi->wROI_Top;
+	sel->r.left	= roi->wROI_Left;
+	sel->r.height	= roi->wROI_Bottom - roi->wROI_Top + 1;
+	sel->r.width	= roi->wROI_Right - roi->wROI_Left + 1;
 
 out:
 	mutex_unlock(&stream->mutex);
