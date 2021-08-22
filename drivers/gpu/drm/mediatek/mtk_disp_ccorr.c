@@ -93,13 +93,16 @@ static u16 mtk_ctm_s31_32_to_s1_n(u64 in, u32 n)
 	/* Sign bit. */
 	r = in & BIT_ULL(63) ? BIT(n + 1) : 0;
 
-	if ((in & GENMASK_ULL(62, 33)) > 0) {
-		/* identity value 0x100000000 -> 0x400(mt8183), */
-		/* identity value 0x100000000 -> 0x800(mt8192), */
-		/* if bigger this, set it to max 0x7ff. */
-		r |= GENMASK(n, 0);
+	if ((in & GENMASK_ULL(62, 32)) > 0) {
+		/* if input valuse is the identity value in = 0x100000000,
+		 * set the return value to GENMASK((n - 1), 0) as max value.
+		 * E.g. BIT(martix_bits) of each SoC:
+		 * mt8183 BIT(martix_bits) = 0x400, set it to 0x3ff.
+		 * mt8192 BIT(martix_bits) = 0x800, set it to 0x7ff.
+		 * mt8195 BIT(martix_bits) = 0x1000, set it to 0xfff. */
+		r |= GENMASK((n - 1), 0);
 	} else {
-		/* take the n+1 most important bits. */
+		/* take the (n + 1) as most important bits. */
 		r |= (in >> (32 - n)) & GENMASK(n, 0);
 	}
 
@@ -202,7 +205,7 @@ static int mtk_disp_ccorr_remove(struct platform_device *pdev)
 }
 
 static const struct mtk_disp_ccorr_data mt8183_ccorr_driver_data = {
-	.matrix_bits = 10,
+	.matrix_bits = 12,
 };
 
 static const struct of_device_id mtk_disp_ccorr_driver_dt_match[] = {
