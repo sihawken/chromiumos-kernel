@@ -16,6 +16,24 @@
       "message": "Is there a patch that was missing that can correct the WWAN_CORE/WWAN disagreement here? Perhaps it can also resolve the backport difference in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3086249 as well.",
       "revId": "74481cd3f54ab2ab813ce601ec8cf6ffc9eebaec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea0a6bb_b2eb2203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492217
+      },
+      "writtenOn": "2021-08-23T11:08:28Z",
+      "side": 1,
+      "message": "Fixed and re-submitted an upstream patch.",
+      "parentUuid": "6f51ea52_f8d255bf",
+      "revId": "74481cd3f54ab2ab813ce601ec8cf6ffc9eebaec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
