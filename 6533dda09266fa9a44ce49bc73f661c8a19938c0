@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cc6b0343_1b4d9e6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-23T01:00:33Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      block/bio.o\n  CC      block/elevator.o\n  CC      block/blk-core.o\n  CC      block/blk-sysfs.o\n  CC      block/blk-flush.o\n  CC      kernel/trace/blktrace.o\n  CHECK   block/blk-flush.c\n  CC      block/blk-settings.o\n  CC      block/blk-ioc.o\n  CC      block/blk-map.o\n  CC      block/blk-exec.o\n  CHECK   block/elevator.c\n  CC      block/blk-merge.o\n  CHECK   block/blk-sysfs.c\n  CC      block/blk-timeout.o\n  CC      block/blk-lib.o\n  CC      block/blk-mq.o\n  CHECK   block/bio.c\n  CHECK   block/blk-exec.c\n  CHECK   block/blk-ioc.c\n  CC      block/blk-mq-tag.o\n  CHECK   block/blk-settings.c\n  CHECK   block/blk-timeout.c\n  CHECK   block/blk-map.c\n  CC      block/blk-stat.o\n  CC      block/blk-mq-sysfs.o\n  CC      block/blk-mq-cpumap.o\n  CC      block/blk-mq-sched.o\n  CC      block/ioctl.o\n  CHECK   block/blk-lib.c\n  CC      block/genhd.o\n  CHECK   block/blk-merge.c\n  CC      block/partitions/core.o\n  CHECK   block/blk-core.c\n  CC      block/partitions/mac.o\n  CHECK   kernel/trace/blktrace.c\n  CHECK   block/blk-mq-cpumap.c\n  CHECK   block/blk-stat.c\n  CC      block/bounce.o\n  CHECK   block/blk-mq-tag.c\n  CHECK   block/blk-mq-sysfs.c\n  CC      block/blk-cgroup.o\n  AR      kernel/trace/built-in.a\n  AR      kernel/built-in.a\n  CC      block/mq-deadline.o\n  CC      block/kyber-iosched.o\n  CC      block/bfq-iosched.o\n  CHECK   block/blk-mq-sched.c\n  CC      block/bio-integrity.o\n  CC      block/blk-integrity.o\n  CHECK   block/partitions/mac.c\n  CHECK   block/ioctl.c\n  CC      block/partitions/msdos.o\n  CHECK   block/partitions/core.c\n  CC      block/partitions/efi.o\n  CHECK   block/bounce.c\n  CHECK   block/mq-deadline.c\n  CHECK   block/genhd.c\n  CHECK   block/bio-integrity.c\n.\n  CHECK   block/blk-mq.c\n  CHECK   block/partitions/msdos.c\n  CHECK   block/blk-integrity.c\n  CHECK   block/kyber-iosched.c\n  CHECK   block/blk-cgroup.c\n  CHECK   block/partitions/efi.c\n  AR      block/partitions/built-in.a\n  CHECK   block/bfq-iosched.c\n  AR      block/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "6533dda09266fa9a44ce49bc73f661c8a19938c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "26f3b5f7_1b5fdf95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-23T01:00:33Z",
+      "side": 1,
+      "message": "stderr:\nblock/blk-cgroup.c:608:5: warning: context imbalance in \u0027blkg_conf_prep\u0027 - wrong count at exit\nblock/partitions/efi.c:341: warning: Function parameter or member \u0027ignored\u0027 not described in \u0027is_gpt_valid\u0027\n",
+      "revId": "6533dda09266fa9a44ce49bc73f661c8a19938c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
