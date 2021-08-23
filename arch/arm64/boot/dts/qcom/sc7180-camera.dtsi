@@ -25,6 +25,10 @@
 		smmu_intf = <&smmu>;
 	};
 
+	pseudo: qcom,cam-pseudo-dev {
+		compatible = "qcom,cam-pseudo-dev";
+	};
+
 	smmu: cam_smmu {
 		compatible = "qcom,msm-cam-smmu";
 

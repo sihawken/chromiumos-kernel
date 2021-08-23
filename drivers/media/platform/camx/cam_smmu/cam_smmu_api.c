@@ -1326,7 +1326,7 @@ static int cam_smmu_map_buffer_validate(struct dma_buf *buf,
 		return rc;
 	}
 
-	attach = dma_buf_attach(buf, cb->dev);
+	attach = dma_buf_attach(buf, cam_pseudo_dev);
 	if (IS_ERR_OR_NULL(attach)) {
 		rc = PTR_ERR(attach);
 		CAM_ERR(CAM_SMMU, "Error: dma buf attach failed");
@@ -1365,7 +1365,7 @@ static int cam_smmu_map_buffer_validate(struct dma_buf *buf,
 	CAM_DBG(CAM_SMMU,
 		"DMA buf: %pK, device: %pK, attach: %pK, table: %pK",
 		(void *)buf,
-		(void *)iommu_cb_set.cb_info[idx].dev,
+		(void *)cam_pseudo_dev,
 		(void *)attach, (void *)table);
 	CAM_DBG(CAM_SMMU, "table sgl: %pK, rc: %d, dma_address: 0x%x",
 		(void *)table->sgl, rc,
