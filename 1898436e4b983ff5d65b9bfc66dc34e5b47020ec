@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b81aea3_295eabc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-08-23T07:46:57Z",
+      "side": 1,
+      "message": "This fix has been verified as per https://b.corp.google.com/issues/192044565#comment96. The issue of \"failed to get DHCP IP address for Primary/Guest\" is not seen with 72hrs+ test with the fix.",
+      "revId": "1898436e4b983ff5d65b9bfc66dc34e5b47020ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
