@@ -34,6 +34,24 @@
       "parentUuid": "ad3ec51b_ee9498d1",
       "revId": "ffb5ca4e9148e04bc3445205a8926daea476baeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4844997a_56f003d4",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-23T07:20:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "439ad478_5cd2658d",
+      "revId": "ffb5ca4e9148e04bc3445205a8926daea476baeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
