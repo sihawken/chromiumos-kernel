@@ -24,6 +24,8 @@
 #include <linux/spinlock_types.h>
 #include <linux/mutex.h>
 
+extern struct device *cam_pseudo_dev;
+
 /* Enum for possible CAM SMMU operations */
 enum cam_smmu_ops_param {
 	CAM_SMMU_ATTACH,
