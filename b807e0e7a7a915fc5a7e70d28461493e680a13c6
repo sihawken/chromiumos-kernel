@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf8b21c_82156795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-23T10:51:12Z",
+      "side": 1,
+      "message": "There\u0027s only 1 sku for kenzo, so don\u0027t need to rename it. Or will there be more sku in the future?",
+      "revId": "b807e0e7a7a915fc5a7e70d28461493e680a13c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
