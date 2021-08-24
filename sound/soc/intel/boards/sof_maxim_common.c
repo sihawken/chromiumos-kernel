@@ -138,6 +138,20 @@ EXPORT_SYMBOL_NS(max_98373_set_codec_conf, SND_SOC_INTEL_SOF_MAXIM_COMMON);
  * Maxim MAX98390
  */
 
+static const struct snd_kcontrol_new max_98390_kcontrols[] = {
+        SOC_DAPM_PIN_SWITCH("LR Spk"),
+        SOC_DAPM_PIN_SWITCH("RR Spk"),
+        SOC_DAPM_PIN_SWITCH("LF Spk"),
+        SOC_DAPM_PIN_SWITCH("RF Spk"),
+};
+
+static const struct snd_soc_dapm_widget max_98390_dapm_widgets[] = {
+        SND_SOC_DAPM_SPK("LR Spk", NULL),
+        SND_SOC_DAPM_SPK("RR Spk", NULL),
+        SND_SOC_DAPM_SPK("LF Spk", NULL),
+        SND_SOC_DAPM_SPK("RF Spk", NULL),
+};
+
 const struct snd_soc_dapm_route max_98390_dapm_routes[] = {
          /* speaker */
          { "LR Spk", NULL, "Left Rear BE_OUT" },
@@ -198,19 +212,19 @@ static int max_98390_hw_params(struct snd_pcm_substream *substream,
         for_each_rtd_codec_dais(rtd, j, codec_dai) {
                 if (!strcmp(codec_dai->component->name, MAX_98390_DEV0_NAME)) {
                         /* DEV0 tdm slot configuration */
-                        snd_soc_dai_set_tdm_slot(codec_dai, 0x01, 1, 4, 32);
+                        snd_soc_dai_set_tdm_slot(codec_dai, 0x03, 3, 4, 32);
                 }
                 if (!strcmp(codec_dai->component->name, MAX_98390_DEV1_NAME)) {
                         /* DEV1 tdm slot configuration */
-                        snd_soc_dai_set_tdm_slot(codec_dai, 0x02, 2, 4, 32);
+                        snd_soc_dai_set_tdm_slot(codec_dai, 0x0c, 3, 4, 32);
                 }
                 if (!strcmp(codec_dai->component->name, MAX_98390_DEV2_NAME)) {
                         /* DEVi2 tdm slot configuration */
-                        snd_soc_dai_set_tdm_slot(codec_dai, 0x04, 4, 4, 32);
+                        snd_soc_dai_set_tdm_slot(codec_dai, 0x03, 3, 4, 32);
                 }
                 if (!strcmp(codec_dai->component->name, MAX_98390_DEV3_NAME)) {
                         /* DEV3 tdm slot configuration */
-                        snd_soc_dai_set_tdm_slot(codec_dai, 0x08, 8, 4, 32);
+                        snd_soc_dai_set_tdm_slot(codec_dai, 0x0c, 3, 4, 32);
                 }
         }
         return 0;
@@ -220,6 +234,21 @@ int max_98390_spk_codec_init(struct snd_soc_pcm_runtime *rtd)
  {
          struct snd_soc_card *card = rtd->card;
          int ret;
+
+        ret = snd_soc_dapm_new_controls(&card->dapm, max_98390_dapm_widgets,
+                                        ARRAY_SIZE(max_98390_dapm_widgets));
+        if (ret) {
+                dev_err(rtd->dev, "unable to add dapm controls, ret %d\n", ret);
+                /* Don't need to add routes if widget addition failed */
+                return ret;
+        }
+
+        ret = snd_soc_add_card_controls(card, max_98390_kcontrols,
+                                        ARRAY_SIZE(max_98390_kcontrols));
+        if (ret) {
+                dev_err(rtd->dev, "unable to add card controls, ret %d\n", ret);
+                return ret;
+        }
 
          ret = snd_soc_dapm_add_routes(&card->dapm, max_98390_dapm_routes,
                                        ARRAY_SIZE(max_98390_dapm_routes));
