@@ -1,3 +1,6 @@
+ccflags-y += -DDEBUG
+EXTRA_CFLAGS += -DDEBUG
+
 # SPDX-License-Identifier: GPL-2.0-only
 snd-soc-sst-haswell-objs := haswell.o
 snd-soc-sst-bdw-rt5650-mach-objs := bdw-rt5650.o
