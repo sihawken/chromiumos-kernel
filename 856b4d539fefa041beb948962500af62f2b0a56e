@@ -16,6 +16,23 @@
       "message": "The conversation on the list didn\u0027t seem too happy with this change so deferring review to Curtis.",
       "revId": "856b4d539fefa041beb948962500af62f2b0a56e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a718be2_42ea34dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T06:30:04Z",
+      "side": 1,
+      "message": "ditto comments on other patch, this change was misshandled, but we shouldnt go back to broken behaviour",
+      "revId": "856b4d539fefa041beb948962500af62f2b0a56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
