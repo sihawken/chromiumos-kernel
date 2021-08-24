@@ -636,6 +636,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "570a7b30_6cf97199",
+        "filename": "sound/soc/sof/pcm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "020e5c41_53f4970b",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a2fe569_8695a8a9",

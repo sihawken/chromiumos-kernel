@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69661f71_92fbdd11",
+        "filename": "include/sound/sof.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "is the comment for this in a later PR?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c4049d_9677b782",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "this is no longer aligned",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eddc5e0_8af4233e",
+        "filename": "sound/soc/sof/mediatek/adsp_reg.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "intended indentation?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7b59ca_2423719e",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-clk.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "bits api? not sure if this was updated",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54273b59_504105b4",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "this is using the sof bits api in a later CL right? Anything preventing us from squashing these CLs to make it clearer what is fixed?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8bd7c1_ae2bd1ea",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "status of these 2 TODOS?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbc90bd_f7454d28",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "is this remove later?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2def4aa_263c1aab",
+        "filename": "sound/soc/sof/topology.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "typo channels",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58df5aef_faea751a",
+        "filename": "sound/soc/sof/topology.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T22:03:21Z",
+      "side": 1,
+      "message": "why is this hardcoded to invalid?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
