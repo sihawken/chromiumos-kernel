@@ -217,7 +217,8 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	}
 
 	for (r_idx = 0; r_idx < kbdev->nr_regulators; r_idx++) {
-		error = regulator_enable(kbdev->regulators[r_idx]);
+		if (!regulator_is_enabled(kbdev->regulators[r_idx]))
+			error = regulator_enable(kbdev->regulators[r_idx]);
 		if (error < 0) {
 			dev_err(kbdev->dev,
 				"Power on reg %d failed error = %d\n",
