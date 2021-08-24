@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05156ee7_8f50caa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T20:52:25Z",
+      "side": 1,
+      "message": "just BACKPORT",
+      "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb69ea4f_30468cf0",
+        "filename": "sound/soc/soc-topology.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-24T20:52:25Z",
+      "side": 1,
+      "message": "This was a bad change that was reverted in 543466ef3571069b8eb13a8ff7c7cfc8d8a75c43, current ToT references the type",
+      "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
