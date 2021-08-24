@@ -547,6 +547,13 @@ u64 ktime_get_real_fast_ns(void)
 }
 EXPORT_SYMBOL_GPL(ktime_get_real_fast_ns);
 
+u64 ktime_get_offs_boot_ns(void)
+{
+	struct timekeeper *tk = &tk_core.timekeeper;
+	return ktime_to_ns(tk->offs_boot);
+}
+EXPORT_SYMBOL_GPL(ktime_get_offs_boot_ns);
+
 /**
  * halt_fast_timekeeper - Prevent fast timekeeper from accessing clocksource.
  * @tk: Timekeeper to snapshot.
@@ -1684,6 +1691,8 @@ void timekeeping_resume(void)
 	u64 cycle_now, nsec;
 	bool inject_sleeptime = false;
 
+	pr_notice("hikalium: timekeeping_resume\n");
+
 	read_persistent_clock64(&ts_new);
 
 	clockevents_resume();
@@ -1717,9 +1726,6 @@ void timekeeping_resume(void)
 	if (inject_sleeptime) {
 		suspend_timing_needed = false;
 		__timekeeping_inject_sleeptime(tk, &ts_delta);
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
-		kvm_arch_timekeeping_inject_sleeptime(&ts_delta);
-#endif
 	}
 
 	/* Re-base the last cycle value */
@@ -1803,6 +1809,8 @@ int timekeeping_suspend(void)
 	tick_suspend();
 	clocksource_suspend();
 	clockevents_suspend();
+
+	pr_notice("hikalium: timekeeping_suspend\n");
 
 	return 0;
 }

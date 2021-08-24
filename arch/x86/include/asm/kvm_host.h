@@ -78,6 +78,8 @@
 #define KVM_REQ_HV_STIMER		KVM_ARCH_REQ(22)
 #define KVM_REQ_LOAD_EOI_EXITMAP	KVM_ARCH_REQ(23)
 #define KVM_REQ_GET_VMCS12_PAGES	KVM_ARCH_REQ(24)
+#define KVM_REQ_SUSPEND_TIME_ADJUSTMENT	KVM_ARCH_REQ(25)
+#define KVM_REQ_SUSPEND_TIME_INJECTION	KVM_ARCH_REQ(26)
 
 #define CR0_RESERVED_BITS                                               \
 	(~(unsigned long)(X86_CR0_PE | X86_CR0_MP | X86_CR0_EM | X86_CR0_TS \
@@ -767,6 +769,10 @@ struct kvm_vcpu_arch {
 		struct gfn_to_hva_cache data;
 	} preempt_count;
 #endif
+
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+	u64 suspend_time_ns;
+#endif /* KVM_VIRT_SUSPEND_TIMING */
 
 	/*
 	 * Indicate whether the access faults on its page table in guest

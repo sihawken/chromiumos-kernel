@@ -2292,6 +2292,7 @@ static void kvm_cpu_vmxoff(void)
 
 static void hardware_disable(void)
 {
+	pr_notice("hikalium: %s\n", __func__);
 	vmclear_local_loaded_vmcss();
 	kvm_cpu_vmxoff();
 }

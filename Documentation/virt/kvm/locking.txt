@@ -213,3 +213,5 @@ Comment:	This is a per-CPU lock and it is used for VT-d posted-interrupts.
 		wakeup notification event since external interrupts from the
 		assigned devices happens, we will find the vCPU on the list to
 		wakeup.
+
+// TODO(hikalium): add here

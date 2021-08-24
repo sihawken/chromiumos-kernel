@@ -510,7 +510,8 @@ struct kvm {
 #endif
 #ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
 	u64 suspend_time_ns;
-	bool suspend_injection_requested;
+	spinlock_t suspend_time_ns_lock;
+	u64 base_offs_boot_ns;
 #endif
 };
 
@@ -1482,9 +1483,5 @@ int kvm_vm_create_worker_thread(struct kvm *kvm, kvm_vm_thread_fn_t thread_fn,
 #ifdef CONFIG_HAVE_KVM_MAY_PREEMPT
 bool kvm_arch_may_preempt(struct kvm_vcpu *vcpu, struct task_struct *prev);
 #endif /* CONFIG_HAVE_KVM_MAY_PREEMPT */
-
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
-void kvm_arch_timekeeping_inject_sleeptime(const struct timespec64 *delta);
-#endif /* CONFIG_KVM_VIRT_SUSPEND_TIMING */
 
 #endif

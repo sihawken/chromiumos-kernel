@@ -1743,11 +1743,8 @@ static void kvm_write_suspend_time(struct kvm *kvm)
 	st.suspend_time_ns = kvm->suspend_time_ns;
 	kvm_write_guest_cached(kvm, &ka->suspend_time, &st, sizeof(st));
 }
-
-static void kvm_make_suspend_time_interrupt(struct kvm_vcpu *vcpu)
-{
-	kvm_queue_interrupt(vcpu, VIRT_SUSPEND_TIMING_VECTOR, false);
-	kvm_make_request(KVM_REQ_EVENT, vcpu);
+static bool virt_suspend_time_enabled(struct kvm *kvm) {
+	return kvm->arch.msr_suspend_time & KVM_MSR_ENABLED;
 }
 #endif
 
@@ -5018,6 +5015,11 @@ static int kvm_arch_suspend_notifier(struct kvm *kvm)
 				vcpu->vcpu_id, ret);
 			break;
 		}
+		if (virt_suspend_time_enabled(kvm)) {
+			pr_notice("hikalium: %s: request KVM_REQ_SUSPEND_TIME_ADJUSTMENT for vcpu %px\n",
+				__func__, vcpu);
+			kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu);
+		}
 	}
 	mutex_unlock(&kvm->lock);
 
@@ -8210,6 +8212,70 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	bool req_immediate_exit = false;
 
 	if (kvm_request_pending(vcpu)) {
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+		if (kvm_check_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu)) {
+			u64 suspend_time_ns = ktime_get_offs_boot_ns() - vcpu->kvm->base_offs_boot_ns;
+			struct kvm_lapic_irq irq = {
+				.delivery_mode = APIC_DM_FIXED,
+				.vector = VIRT_SUSPEND_TIMING_VECTOR
+			};
+			u64 vcpu_last_suspend_time_ns;
+			s64 adj;
+
+			pr_notice("hikalium: KVM_REQ_SUSPEND_TIME_ADJUSTMENT for vcpu %px. suspend time = %llu\n", vcpu, suspend_time_ns);
+
+			/* Do per-vcpu adjustment (tsc) */
+			/* tsc_offset_adjustment is in host's TSC rate so use cpu_tsc_khz. */
+			vcpu_last_suspend_time_ns = suspend_time_ns - vcpu->arch.suspend_time_ns;
+			if(vcpu_last_suspend_time_ns == 0) {
+				/* It looks like the suspend is not happened yet. Retry. */
+				pr_notice("hikalium: vcpu=%px: retry per-vcpu suspend injection.\n");
+				kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJUSTMENT, vcpu);
+			} else {
+				vcpu->arch.suspend_time_ns = suspend_time_ns;
+				adj = __this_cpu_read(cpu_tsc_khz) * (vcpu_last_suspend_time_ns / 1000000);
+
+				//vcpu->arch.tsc_offset_adjustment -= adj;
+
+				adjust_tsc_offset_host(vcpu, -adj);
+
+				/* This request will be processed before entering the guest. */
+				kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
+				pr_notice("hikalium: vcpu=%px: per-vcpu suspend injection: %llu ns", vcpu, vcpu_last_suspend_time_ns);
+				pr_notice("hikalium: vcpu=%px: TSC adjustment: adj= %llu\n", vcpu, adj);
+				pr_notice("hikalium: vcpu=%px: __this_cpu_read(cpu_tsc_khz)= %llu\n", vcpu, __this_cpu_read(cpu_tsc_khz));
+				kvm_write_suspend_time(vcpu->kvm);
+				if(!kvm_apic_set_irq(vcpu, &irq, NULL)){
+					pr_notice("hikalium: vcpu=%px: intr injection failed\n", vcpu);
+				} else {
+					pr_notice("hikalium: vcpu=%px: intr injection done\n", vcpu);
+				}
+			}
+
+			/* Do kvm-wide adjustment (kvm-clock) */
+			spin_lock(&vcpu->kvm->suspend_time_ns_lock);
+			if(vcpu->kvm->suspend_time_ns < suspend_time_ns) {
+				u64 last_suspend_duration = suspend_time_ns - vcpu->kvm->suspend_time_ns;
+				pr_notice("hikalium: kvm-wide suspend injection: %llu ns", last_suspend_duration);
+				/*
+				 * Move the offset of kvm_clock here as if it is stopped
+				 * during the suspension.
+				 */
+				vcpu->kvm->arch.kvmclock_offset -= last_suspend_duration;
+
+				/* suspend_time is accumulated per VM. */
+				vcpu->kvm->suspend_time_ns += last_suspend_duration;
+				/*
+				 * This adjustment will be reflected to the struct provided
+				 * from the guest via MSR_KVM_HOST_SUSPEND_TIME before
+				 * the notification interrupt is injected.
+				 */
+				kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_CLOCK_UPDATE);
+			}
+			spin_unlock(&vcpu->kvm->suspend_time_ns_lock);
+
+		}
+#endif
 		if (kvm_check_request(KVM_REQ_GET_VMCS12_PAGES, vcpu)) {
 			if (unlikely(!kvm_x86_ops->get_vmcs12_pages(vcpu))) {
 				r = 0;
@@ -8596,6 +8662,7 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 	int r;
 	struct kvm *kvm = vcpu->kvm;
 
+	pr_notice("hikalium: %s: enter for vcpu=%px", __func__, vcpu);
 	vcpu->srcu_idx = srcu_read_lock(&kvm->srcu);
 	vcpu->arch.l1tf_flush_l1d = true;
 
@@ -8612,14 +8679,7 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 		kvm_clear_request(KVM_REQ_PENDING_TIMER, vcpu);
 		if (kvm_cpu_has_pending_timer(vcpu))
 			kvm_inject_pending_timer_irqs(vcpu);
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
-		if (kvm->suspend_injection_requested &&
-			kvm_vcpu_ready_for_interrupt_injection(vcpu)) {
-			kvm_write_suspend_time(kvm);
-			kvm_make_suspend_time_interrupt(vcpu);
-			kvm->suspend_injection_requested = false;
-		}
-#endif
+
 		if (dm_request_for_irq_injection(vcpu) &&
 			kvm_vcpu_ready_for_interrupt_injection(vcpu)) {
 			r = 0;
@@ -8644,6 +8704,7 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 	}
 
 	srcu_read_unlock(&kvm->srcu, vcpu->srcu_idx);
+	pr_notice("hikalium: %s: exit for vcpu=%px", __func__, vcpu);
 
 	return r;
 }
@@ -9525,6 +9586,8 @@ int kvm_arch_hardware_enable(void)
 	u64 local_tsc;
 	u64 max_tsc = 0;
 	bool stable, backwards_tsc = false;
+
+	pr_notice("hikalium: %s\n", __func__);
 
 	kvm_shared_msr_cpu_online();
 	ret = kvm_x86_ops->hardware_enable();
@@ -10626,50 +10689,6 @@ int kvm_spec_ctrl_test_value(u64 value)
 	return ret;
 }
 EXPORT_SYMBOL_GPL(kvm_spec_ctrl_test_value);
-
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
-void kvm_arch_timekeeping_inject_sleeptime(const struct timespec64 *delta)
-{
-	struct kvm_vcpu *vcpu;
-	u64 suspend_time_ns;
-	struct kvm *kvm;
-	s64 adj;
-	int i;
-
-	suspend_time_ns = timespec64_to_ns(delta);
-	adj = tsc_khz * (suspend_time_ns / 1000000);
-	/*
-	 * Adjust TSCs on all vcpus and kvmclock as if they are stopped
-	 * during host's suspension.
-	 * Also, cummulative suspend time is recorded in kvm structure and
-	 * the update will be notified via an interrupt for each vcpu.
-	 */
-	mutex_lock(&kvm_lock);
-	list_for_each_entry(kvm, &vm_list, vm_list) {
-		if (!(kvm->arch.msr_suspend_time & KVM_MSR_ENABLED))
-			continue;
-
-		kvm_for_each_vcpu(i, vcpu, kvm)
-			vcpu->arch.tsc_offset_adjustment -= adj;
-
-		/*
-		 * Move the offset of kvm_clock here as if it is stopped
-		 * during the suspension.
-		 */
-		kvm->arch.kvmclock_offset -= suspend_time_ns;
-
-		/* suspend_time is accumulated per VM. */
-		kvm->suspend_time_ns += suspend_time_ns;
-		kvm->suspend_injection_requested = true;
-		/*
-		 * This adjustment will be reflected to the struct provided
-		 * from the guest via MSR_KVM_HOST_SUSPEND_TIME before
-		 * the notification interrupt is injected.
-		 */
-	}
-	mutex_unlock(&kvm_lock);
-}
-#endif
 
 EXPORT_TRACEPOINT_SYMBOL_GPL(kvm_exit);
 EXPORT_TRACEPOINT_SYMBOL_GPL(kvm_fast_mmio);
