@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c25dfd_d2a91453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2021-08-24T04:37:09Z",
+      "side": 1,
+      "message": "The conversation on the list didn\u0027t seem too happy with this change so deferring review to Curtis.",
+      "revId": "856b4d539fefa041beb948962500af62f2b0a56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
