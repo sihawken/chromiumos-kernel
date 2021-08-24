@@ -121,7 +121,7 @@ config KVM_HETEROGENEOUS_RT
 
 config KVM_VIRT_SUSPEND_TIMING
 	bool "Virtual suspend time injection"
-	depends on KVM=y
+	depends on KVM=y && HAVE_KVM_PM_NOTIFIER
 	default n
 	help
 	 This option makes the host's suspension reflected on the guest's clocks.

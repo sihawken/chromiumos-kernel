@@ -616,6 +616,7 @@ static void kvm_init_pm_notifier(struct kvm *kvm)
 	/* Suspend KVM before we suspend ftrace, RCU, etc. */
 	kvm->pm_notifier.priority = INT_MAX;
 	register_pm_notifier(&kvm->pm_notifier);
+	pr_notice("hikalium: kvm_init_pm_notifier ENABLED for kvm %xp\n", kvm);
 }
 
 static void kvm_destroy_pm_notifier(struct kvm *kvm)
@@ -624,6 +625,7 @@ static void kvm_destroy_pm_notifier(struct kvm *kvm)
 }
 #else /* !CONFIG_HAVE_KVM_PM_NOTIFIER */
 static void kvm_init_pm_notifier(struct kvm *kvm)
+	pr_notice("hikalium: kvm_init_pm_notifier DISABLED for kvm %xp\n", kvm);
 {
 }
 
@@ -813,6 +815,10 @@ static struct kvm *kvm_create_vm(unsigned long type)
 	r = hardware_enable_all();
 	if (r)
 		goto out_err_no_disable;
+
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+	kvm->base_offs_boot_ns = ktime_get_offs_boot_ns();
+#endif
 
 #ifdef CONFIG_HAVE_KVM_IRQFD
 	INIT_HLIST_HEAD(&kvm->irq_ack_notifier_list);
