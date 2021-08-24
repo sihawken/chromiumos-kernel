@@ -15,7 +15,7 @@
 #include "hif.h"
 #include "wow.h"
 
-unsigned int ath11k_debug_mask;
+unsigned int ath11k_debug_mask=0x00004000;
 EXPORT_SYMBOL(ath11k_debug_mask);
 module_param_named(debug_mask, ath11k_debug_mask, uint, 0644);
 MODULE_PARM_DESC(debug_mask, "Debugging mask");
@@ -688,12 +688,19 @@ success:
 
 static void ath11k_core_stop(struct ath11k_base *ab)
 {
+
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"ath11k_core_stop start ab:%p ar:%p",ab,ab->pdevs[0].ar);
+
 	if (!test_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags))
 		ath11k_qmi_firmware_stop(ab);
 
 	ath11k_hif_stop(ab);
 	ath11k_wmi_detach(ab);
 	ath11k_dp_pdev_reo_cleanup(ab);
+
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"ath11k_core_stop end ab:%p ar:%p",ab,ab->pdevs[0].ar);
 
 	/* De-Init of components as needed */
 }
@@ -981,9 +988,12 @@ int ath11k_core_qmi_firmware_ready(struct ath11k_base *ab)
 	ath11k_hif_irq_enable(ab);
 	mutex_unlock(&ab->core_lock);
 
-	if (!test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags))
-		ath11k_core_halt_device(ab);
+	ath11k_dbg(ab, ATH11K_DBG_CRASH, "In qmi fw ready ab->dev_flags:%d ",ab->dev_flags);
 
+	if (!test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags)) {
+		ath11k_dbg(ab, ATH11K_DBG_CRASH, "qmi fw ready calling halt device");
+		ath11k_core_halt_device(ab);
+	}
 	return 0;
 
 err_core_stop:
@@ -1257,6 +1267,8 @@ void ath11k_core_halt_device(struct ath11k_base *ab)
 	ath11k_spectral_deinit(ab);
 	ath11k_thermal_unregister(ab);
 	ath11k_hif_irq_disable(ab);
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"Before pdev free ab:%p ar:%p",ab->pdevs[0].ar);
 	ath11k_dp_pdev_free(ab);
 	mutex_unlock(&ab->core_lock);
 

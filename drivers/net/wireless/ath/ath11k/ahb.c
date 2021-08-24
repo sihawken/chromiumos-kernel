@@ -1153,12 +1153,17 @@ static int ath11k_ahb_remove(struct platform_device *pdev)
 	struct ath11k_base *ab = platform_get_drvdata(pdev);
 	unsigned long left;
 
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"ath11k_ahb_remove start ab:%p ar:%p",ab,ab->pdevs[0].ar);
+
 	if (test_bit(ATH11K_FLAG_QMI_FAIL, &ab->dev_flags)) {
 		ath11k_ahb_power_down(ab);
 		ath11k_debugfs_soc_destroy(ab);
 		ath11k_qmi_deinit_service(ab);
 		goto qmi_fail;
 	}
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"ath11k_ahb_remove after core deinit ab:%p ar:%p",ab,ab->pdevs[0].ar);
 
 	reinit_completion(&ab->driver_recovery);
 
@@ -1180,6 +1185,8 @@ qmi_fail:
 	ath11k_ce_free_pipes(ab);
 	ath11k_core_free(ab);
 	platform_set_drvdata(pdev, NULL);
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"ath11k_ahb_remove qmi_fail ab:%p ar:%p" ,ab,ab->pdevs[0].ar);
 
 	return 0;
 }
@@ -1188,6 +1195,9 @@ static void ath11k_ahb_shutdown(struct platform_device *pdev)
 {
 	struct ath11k_base *ab = platform_get_drvdata(pdev);
 	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"ath11k_ahb_shutdown start ab:%p ar:%p",ab,ab->pdevs[0].ar);
 
 	if (!ab_ahb->fw.init_done)
 		return;
@@ -1201,6 +1211,8 @@ static void ath11k_ahb_shutdown(struct platform_device *pdev)
 	ath11k_ce_free_pipes(ab);
 	ath11k_core_free(ab);
 	platform_set_drvdata(pdev, NULL);
+	ath11k_dbg(ab, ATH11K_DBG_CRASH,
+				"ath11k_ahb_shutdown end %p ar:%p",ab,ab->pdevs[0].ar);
 }
 
 static struct platform_driver ath11k_ahb_driver = {

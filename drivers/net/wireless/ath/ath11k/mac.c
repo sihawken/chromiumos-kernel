@@ -4408,6 +4408,9 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
 		if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
 			return -EAGAIN;
 
+		ath11k_dbg(ab, ATH11K_DBG_CRASH,
+					"Calling ath11k_core_qmi_firmware_ready from op_start");
+
 		ret = ath11k_core_qmi_firmware_ready(ab);
 		if (ret) {
 			ath11k_err(ab, "failed to init core: %d\n", ret);
@@ -4589,6 +4592,8 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw)
 	 */
 	if (i == ab->num_radios) {
 		msleep(500);
+		ath11k_dbg(ab, ATH11K_DBG_CRASH,
+					"ath11k_mac_op_stop calling halt device api %p",ab);
 		ath11k_core_halt_device(ab);
 	}
 }

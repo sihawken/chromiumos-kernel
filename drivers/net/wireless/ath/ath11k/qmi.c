@@ -3175,6 +3175,8 @@ static void ath11k_qmi_driver_event_work(struct work_struct *work)
 
 			break;
 		case ATH11K_QMI_EVENT_FW_READY:
+			ath11k_dbg(ab, ATH11K_DBG_CRASH,
+						"qmi ab->dev_flags:%d ",ab->dev_flags);
 			/* For targets requiring a FW restart upon cold
 			 * boot completion, there is no need to process
 			 * FW ready; such targets will receive FW init
@@ -3184,6 +3186,7 @@ static void ath11k_qmi_driver_event_work(struct work_struct *work)
 				clear_bit(ATH11K_FLAG_CRASH_FLUSH,
 					  &ab->dev_flags);
 				clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+				ath11k_dbg(ab, ATH11K_DBG_CRASH, "Calling qmi fw ready");
 				ath11k_core_qmi_firmware_ready(ab);
 				set_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags);
 			}
