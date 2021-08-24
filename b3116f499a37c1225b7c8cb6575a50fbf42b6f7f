@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2718df0_a7973b26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2021-08-24T12:28:30Z",
+      "side": 1,
+      "message": "Hi Hsin, this is a fix we found applicable to 1.13 and there might be more as well that are being looked at from IMG. I am using the bug from the 1.13 uprev, do we need a more specific bug for it?\n\nThanks\nLuigi",
+      "revId": "b3116f499a37c1225b7c8cb6575a50fbf42b6f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
