@@ -1835,10 +1835,11 @@
 		};
 
                 dcc@010a2000{
-                        compatible = "qcom,sc7280-dcc", "qcom,dcc";
-                        reg = <0x0 0x117f000 0x0 0x1000>,
-                              <0x0 0x1112000 0x0 0x6000>;
-                        reg-names = "dcc-base", "dcc-ram-base";
+			compatible = "qcom,sc7280-dcc", "qcom,dcc";
+			reg = <0x0 0x117f000 0x0 0x1000>,
+			      <0x0 0x1112000 0x0 0x6000>;
+			reg-names = "dcc-base", "dcc-ram-base";
+			iommus = <&apps_smmu 0x0420 0>;
                 };
 
 		cnoc2: interconnect@1500000 {
