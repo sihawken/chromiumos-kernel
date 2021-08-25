@@ -255,7 +255,7 @@ static void dip_runner_func(struct work_struct *work)
 	 */
 	pm_runtime_get_sync(dip_dev->dev);
 	mdp_cmdq_sendtask(dip_dev->mdp_pdev, config_data,
-			  &req->img_fparam.frameparam, NULL,
+			  &req->img_fparam.frameparam, NULL, true,
 			  dip_mdp_cb_func, req);
 }
 
