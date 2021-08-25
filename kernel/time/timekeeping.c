@@ -2058,6 +2058,8 @@ void timekeeping_inject_virtual_suspend_time(void)
 	struct timespec64 delta;
 	u64 suspend_time;
 
+	pr_notice("hikalium: %s\n", __func__);
+
 	raw_spin_lock_irqsave(&timekeeper_lock, flags);
 	suspend_time = kvm_get_suspend_time();
 	if (suspend_time > tk->suspend_time_injected) {
@@ -2068,9 +2070,11 @@ void timekeeping_inject_virtual_suspend_time(void)
 		 */
 		delta = ns_to_timespec64(suspend_time - tk->suspend_time_injected);
 		__timekeeping_inject_sleeptime(tk, &delta);
+		pr_notice("hikalium: injection! %+ld (%ld total)\n", suspend_time - tk->suspend_time_injected, suspend_time);
 		tk->suspend_time_injected = suspend_time;
 	}
 	raw_spin_unlock_irqrestore(&timekeeper_lock, flags);
+	pr_notice("hikalium: %s done\n", __func__);
 }
 #endif
 

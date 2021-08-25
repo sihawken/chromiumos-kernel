@@ -311,10 +311,12 @@ __visible void __irq_entry virtual_suspend_time_handler(struct pt_regs *regs)
 
 	entering_irq();
 
+	pr_notice("hikalium: %s\n", __func__);
+
 	timekeeping_inject_virtual_suspend_time();
+	ack_APIC_irq();
 
 	exiting_irq();
-
 	set_irq_regs(old_regs);
 }
 #endif
