@@ -16,6 +16,24 @@
       "message": "Please resolve with upstream whether this really should be a separate driver or just extra tables in the existing driver. See \u003chttps://lore.kernel.org/dri-devel/YSPAseE6WD8dDRuz@ravnborg.org/\u003e",
       "revId": "e9dcb2b9ef0180a2f8d05eb74c6dd83adfea490d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be262ae_8ad54a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-25T13:32:26Z",
+      "side": 1,
+      "message": "This driver support boe tv1110c9m-ll3 and inx hj110iz-01a panel.The IC chip is used NT36523, which is a new IC.\n\n1: panel-boe-tv101wum-nl6.c driver cannot meet the timing requirements of the current two panel.\n\n2: The screen cannot be work in HS mode, panel-boe-tv101wum-nl6.c will switch to HS mode when boe_panel_enter_sleep_mode.\n\nstatic int boe_panel_enter_sleep_mode(struct boe_panel *boe)\n{\n        struct mipi_dsi_device *dsi \u003d boe-\u003edsi;\n        int ret;\n\n        dsi-\u003emode_flags \u0026\u003d ~MIPI_DSI_MODE_LPM;\n        ...\n        ...\n}",
+      "parentUuid": "7250e98d_75bfe21f",
+      "revId": "e9dcb2b9ef0180a2f8d05eb74c6dd83adfea490d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
