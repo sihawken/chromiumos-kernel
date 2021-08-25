@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "485769fc_cfc0a6de",
+        "filename": "include/uapi/sound/sof/tokens.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "ok.I will check it when PR.",
+      "parentUuid": "a78761b7_5b42eb0d",
+      "revId": "9cf4fafbcf1ad5089147c74a53e4e844ae63bc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0515baf_57af8395",
         "filename": "sound/soc/mediatek/mt8195/mt8195-afe-pcm.c",
         "patchSetId": 29

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14f031fe_11fcd06e",
+        "filename": "include/sound/sof.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "comment is here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/5/include/sound/sof.h#70",
+      "parentUuid": "69661f71_92fbdd11",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29c4049d_9677b782",
         "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
         "patchSetId": 35
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-24T22:03:21Z",
       "side": 1,
       "message": "this is no longer aligned",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a695a300_9610f4c1",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "Yes, but it is ASoC code and will be fixed by ASoC part upstream so I don\u0027t fix it in this patch.",
+      "parentUuid": "29c4049d_9677b782",
       "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10cc659e_6ed57ba5",
+        "filename": "sound/soc/sof/mediatek/adsp_reg.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "Yes, it define the usage of DSP_RESET_SW, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/5/sound/soc/sof/mediatek/mt8195/mt8195.h#37",
+      "parentUuid": "2eddc5e0_8af4233e",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff7b59ca_2423719e",
         "filename": "sound/soc/sof/mediatek/mt8195/mt8195-clk.c",
         "patchSetId": 35
@@ -65,6 +119,24 @@
       "writtenOn": "2021-08-24T22:03:21Z",
       "side": 1,
       "message": "bits api? not sure if this was updated",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af744805_af57f182",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-clk.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "I refine code to remove unnecessary setting https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3058779/15/sound/soc/sof/mediatek/mt8195/mt8195-clk.c#186",
+      "parentUuid": "ff7b59ca_2423719e",
       "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "caeeb508_a42d3cfb",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195-loader.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "Yes, it modify it in the patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/5/sound/soc/sof/mediatek/mt8195/mt8195-loader.c#27",
+      "parentUuid": "54273b59_504105b4",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e8bd7c1_ae2bd1ea",
         "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
         "patchSetId": 35
@@ -99,6 +189,24 @@
       "writtenOn": "2021-08-24T22:03:21Z",
       "side": 1,
       "message": "status of these 2 TODOS?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8265fe_27c094bb",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "After checking, I think these TODOs can be removed.",
+      "parentUuid": "0e8bd7c1_ae2bd1ea",
       "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2ec6a01_1356da00",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "Yes, I will remove it.",
+      "parentUuid": "8dbc90bd_f7454d28",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2def4aa_263c1aab",
         "filename": "sound/soc/sof/topology.c",
         "patchSetId": 35
@@ -139,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8bc3f26_67937eca",
+        "filename": "sound/soc/sof/topology.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "Fixed it. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/6/sound/soc/sof/topology.c#3121",
+      "parentUuid": "a2def4aa_263c1aab",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58df5aef_faea751a",
         "filename": "sound/soc/sof/topology.c",
         "patchSetId": 35
@@ -150,6 +294,24 @@
       "writtenOn": "2021-08-24T22:03:21Z",
       "side": 1,
       "message": "why is this hardcoded to invalid?",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec19f3a_ac7b3ccd",
+        "filename": "sound/soc/sof/topology.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:35:29Z",
+      "side": 1,
+      "message": "We reference the code in intel sof_link_hda_load, this is initial value and be set in hw_params. Currently we use handshake in dsp firmware to get the dma, but we still keep the code.",
+      "parentUuid": "58df5aef_faea751a",
       "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
