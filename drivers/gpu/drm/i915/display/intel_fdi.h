@@ -24,4 +24,5 @@ void hsw_fdi_link_train(struct intel_encoder *encoder,
 
 void intel_fdi_link_train(struct intel_crtc *crtc,
 			  const struct intel_crtc_state *crtc_state);
+void lpt_fdi_program_mphy(struct drm_i915_private *i915);
 #endif
