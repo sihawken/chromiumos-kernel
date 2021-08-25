@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1805ac7e_a1107ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-08-25T19:17:44Z",
+      "side": 1,
+      "message": "@Joshua and Michael,\n\nPlease help with merging this patch. The Bluetooth on the MT8195 board has to rely on the patch to work.\n\nthanks,\nSean",
+      "revId": "f7f35a8b36a49f215fbd8d44f0ac2459d8af0b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
