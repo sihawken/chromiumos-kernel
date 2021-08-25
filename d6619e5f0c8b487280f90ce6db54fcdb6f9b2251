@@ -248,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a98c03c_4f91930d",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-08-25T05:41:02Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090053/7/sound/soc/sof/mediatek/mt8195/mt8195.c#286",
+      "parentUuid": "d2ec6a01_1356da00",
+      "revId": "d6619e5f0c8b487280f90ce6db54fcdb6f9b2251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2def4aa_263c1aab",
         "filename": "sound/soc/sof/topology.c",
         "patchSetId": 35
