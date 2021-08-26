@@ -51,6 +51,24 @@
       "parentUuid": "eb69ea4f_30468cf0",
       "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d3fd26_ffa0156e",
+        "filename": "sound/soc/soc-topology.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-26T18:47:01Z",
+      "side": 1,
+      "message": "i think 1 is the most reasonable as well.",
+      "parentUuid": "204d7fda_1b04bcfd",
+      "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
