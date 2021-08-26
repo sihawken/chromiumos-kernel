@@ -33,6 +33,24 @@
       "message": "This was a bad change that was reverted in 543466ef3571069b8eb13a8ff7c7cfc8d8a75c43, current ToT references the type",
       "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204d7fda_1b04bcfd",
+        "filename": "sound/soc/soc-topology.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2021-08-26T05:34:35Z",
+      "side": 1,
+      "message": "I realized that 543466ef3571069b8eb13a8ff7c7cfc8d8a75c43 is already in cros-kernel 5.4 branch. It is in this squash commit (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2674531) titled with \"ASoC: topology: Fix memory corruption in soc_tplg_denum_create_values()\"\n\nThen what is the proper way to solve this?\n1. Manually modify this line to \"sizeof(*se-\u003edobj.control.dvalues),\", then this commit should be able to be titled with \"UPSTREAM:\".\n2. Cherry-pick 543466ef3571069b8eb13a8ff7c7cfc8d8a75c43 again after this commit.\n\nI think 1 is more reasonable. What is your suggestion?",
+      "parentUuid": "eb69ea4f_30468cf0",
+      "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
