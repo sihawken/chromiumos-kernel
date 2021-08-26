@@ -1,0 +1,498 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f07d6b43_e00af105",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      kernel/cred.o\n  CHECK   kernel/cred.c\n.\n  AR      kernel/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "27569865_eac341cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "stderr:\nkernel/cred.c:147:9: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:147:9:    struct cred *\nkernel/cred.c:147:9:    struct cred const [noderef] __rcu *\nkernel/cred.c:148:9: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:148:9:    struct cred *\nkernel/cred.c:148:9:    struct cred const [noderef] __rcu *\nkernel/cred.c:164:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:164:9:    expected struct atomic_t const [usertype] *v\nkernel/cred.c:164:9:    got struct atomic_t const [noderef] __rcu *\nkernel/cred.c:164:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:164:9:    expected struct cred const *cred\nkernel/cred.c:164:9:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:168:17: warning: cast removes address space \u0027__rcu\u0027 of expression\nkernel/cred.c:174:17: warning: cast removes address space \u0027__rcu\u0027 of expression\nkernel/cred.c:268:13: warning: incorrect type in assignment (different address spaces)\nkernel/cred.c:268:13:    expected struct cred const *old\nkernel/cred.c:268:13:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:357:42: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:357:42:    expected struct cred const *cred\nkernel/cred.c:357:42:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:357:30: warning: incorrect type in assignment (different address spaces)\nkernel/cred.c:357:30:    expected struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:357:30:    got struct cred const *\nkernel/cred.c:358:27: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:358:27:    expected struct cred const *cred\nkernel/cred.c:358:27:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:359:41: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:359:41:    expected struct cred const *_cred\nkernel/cred.c:359:41:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:360:17: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:360:17:    expected struct atomic_t const [usertype] *v\nkernel/cred.c:360:17:    got struct atomic_t const [noderef] __rcu *\nkernel/cred.c:360:17: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:360:17:    expected struct cred const *cred\nkernel/cred.c:360:17:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:400:32: warning: incorrect type in assignment (different address spaces)\nkernel/cred.c:400:32:    expected struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:400:32:    got struct cred const *\nkernel/cred.c:452:38: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:452:38:    expected struct cred const *old\nkernel/cred.c:452:38:    got struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:458:9: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:458:9:    struct cred const [noderef] __rcu *\nkernel/cred.c:458:9:    struct cred const *\nkernel/cred.c:558:41: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:558:41:    expected struct cred const *old\nkernel/cred.c:558:41:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:599:46: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:599:46:    expected struct cred const *override\nkernel/cred.c:599:46:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:671:38: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:671:38:    expected struct cred const *old\nkernel/cred.c:671:38:    got struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:849:21: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:849:21:    struct cred const *\nkernel/cred.c:849:21:    struct cred const [noderef] __rcu *\nkernel/cred.c:896:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:896:21:    expected struct cred const *cred\nkernel/cred.c:896:21:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:896:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:896:21:    expected struct cred const *cred\nkernel/cred.c:896:21:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:900:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:900:21:    expected struct cred const *cred\nkernel/cred.c:900:21:    got struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:900:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:900:21:    expected struct cred const *cred\nkernel/cred.c:900:21:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:900:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:900:21:    expected struct cred const *cred\nkernel/cred.c:900:21:    got struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:900:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:900:21:    expected struct cred const *cred\nkernel/cred.c:900:21:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:912:31: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:912:31:    expected struct cred const *cred\nkernel/cred.c:912:31:    got struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:914:39: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:914:39:    expected struct cred const *cred\nkernel/cred.c:914:39:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:926:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:926:9:    expected struct atomic_t const [usertype] *v\nkernel/cred.c:926:9:    got struct atomic_t const [noderef] __rcu *\nkernel/cred.c:926:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:926:9:    expected struct cred const *cred\nkernel/cred.c:926:9:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:353:19: warning: dereference of noderef expression\nkernel/cred.c:363:30: warning: dereference of noderef expression\nkernel/cred.c:363:30: warning: dereference of noderef expression\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "09a0cb07_82f8215e",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:147:9: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:147:9:    struct cred *\nkernel/cred.c:147:9:    struct cred const [noderef] __rcu *\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "06d4c19d_cf0e353a",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:148:9: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:148:9:    struct cred *\nkernel/cred.c:148:9:    struct cred const [noderef] __rcu *\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cc651bac_a91071e3",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:164:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:164:9:    expected struct atomic_t const [usertype] *v\nkernel/cred.c:164:9:    got struct atomic_t const [noderef] __rcu *\nkernel/cred.c:164:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:164:9:    expected struct cred const *cred\nkernel/cred.c:164:9:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ab97268_44f1ce22",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:168:17: warning: cast removes address space \u0027__rcu\u0027 of expression\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2ca4a487_0269f1ed",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:174:17: warning: cast removes address space \u0027__rcu\u0027 of expression\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2441df1d_8a216a60",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:268:13: warning: incorrect type in assignment (different address spaces)\nkernel/cred.c:268:13:    expected struct cred const *old\nkernel/cred.c:268:13:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ebf1598b_d263ae19",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:353:19: warning: dereference of noderef expression\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0b9be4b7_49c28200",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:357:42: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:357:42:    expected struct cred const *cred\nkernel/cred.c:357:42:    got struct cred const [noderef] __rcu *cred\nkernel/cred.c:357:30: warning: incorrect type in assignment (different address spaces)\nkernel/cred.c:357:30:    expected struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:357:30:    got struct cred const *\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3a0cb243_25a45195",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:358:27: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:358:27:    expected struct cred const *cred\nkernel/cred.c:358:27:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "952ae986_cc32f7b9",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:359:41: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:359:41:    expected struct cred const *_cred\nkernel/cred.c:359:41:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4f20bde5_42b1c896",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:360:17: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:360:17:    expected struct atomic_t const [usertype] *v\nkernel/cred.c:360:17:    got struct atomic_t const [noderef] __rcu *\nkernel/cred.c:360:17: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:360:17:    expected struct cred const *cred\nkernel/cred.c:360:17:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a40e78ab_0083d3a5",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:363:30: warning: dereference of noderef expression\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4ebb8156_cab101b9",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:400:32: warning: incorrect type in assignment (different address spaces)\nkernel/cred.c:400:32:    expected struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:400:32:    got struct cred const *\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "84f9215c_f8c516b7",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:452:38: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:452:38:    expected struct cred const *old\nkernel/cred.c:452:38:    got struct cred const [noderef] __rcu *real_cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ee1bdfa7_77c9d123",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:458:9: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:458:9:    struct cred const [noderef] __rcu *\nkernel/cred.c:458:9:    struct cred const *\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "04e57e1b_19b48be8",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:558:41: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:558:41:    expected struct cred const *old\nkernel/cred.c:558:41:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bca467ab_6859d64d",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:599:46: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:599:46:    expected struct cred const *override\nkernel/cred.c:599:46:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6dce2122_2aee963a",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:671:38: warning: incorrect type in initializer (different address spaces)\nkernel/cred.c:671:38:    expected struct cred const *old\nkernel/cred.c:671:38:    got struct cred const [noderef] __rcu *real_cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5288b0f5_6421e59f",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:849:21: error: incompatible types in comparison expression (different address spaces):\nkernel/cred.c:849:21:    struct cred const *\nkernel/cred.c:849:21:    struct cred const [noderef] __rcu *\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "71e92f08_4e33d0c1",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:896:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:896:21:    expected struct cred const *cred\nkernel/cred.c:896:21:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d9b70e8a_b4633ad8",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:900:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:900:21:    expected struct cred const *cred\nkernel/cred.c:900:21:    got struct cred const [noderef] __rcu *real_cred\nkernel/cred.c:900:21: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:900:21:    expected struct cred const *cred\nkernel/cred.c:900:21:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e870f3fc_1369a3e6",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:912:31: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:912:31:    expected struct cred const *cred\nkernel/cred.c:912:31:    got struct cred const [noderef] __rcu *real_cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4b6d4efa_58feeda1",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:914:39: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:914:39:    expected struct cred const *cred\nkernel/cred.c:914:39:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1284f354_90c303fc",
+        "filename": "kernel/cred.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-08-26T01:10:43Z",
+      "side": 1,
+      "message": "kernel/cred.c:926:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:926:9:    expected struct atomic_t const [usertype] *v\nkernel/cred.c:926:9:    got struct atomic_t const [noderef] __rcu *\nkernel/cred.c:926:9: warning: incorrect type in argument 1 (different address spaces)\nkernel/cred.c:926:9:    expected struct cred const *cred\nkernel/cred.c:926:9:    got struct cred const [noderef] __rcu *cred\n",
+      "revId": "10bd7c3afbe71582e1aff20973097c2ad7b5bd0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
