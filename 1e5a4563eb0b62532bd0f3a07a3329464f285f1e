@@ -69,6 +69,24 @@
       "parentUuid": "204d7fda_1b04bcfd",
       "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca82f691_3ca35626",
+        "filename": "sound/soc/soc-topology.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-26T18:48:33Z",
+      "side": 1,
+      "message": "actually you will likely still be BACKPORT because the deletion diff is different.",
+      "parentUuid": "24d3fd26_ffa0156e",
+      "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
