@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fada92_59a03185",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-08-26T13:28:50Z",
+      "side": 1,
+      "message": "@David, could you confirm the sof_nau8825_trigger still must have? If yes, I think maintainers will concern the pcm_trigger behavior. \nIs it doable to use sof_nau8825_hw_params for one time config?",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd02b64_ec442d3a",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-08-26T13:28:50Z",
+      "side": 1,
+      "message": "@David, can snd_soc_dai_set_sysclk have to set when dapm on every time? Any _init func can handle it one time?",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def5cadb_694f0ebf",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-08-26T13:28:50Z",
+      "side": 1,
+      "message": "Hi David,\n  Thanks for pointing out! As you mentioned, change back to mono dai name.\n\n        {\n                .name \u003d \"RTL1019:00\",\n                .dai_name \u003d \"HiFi\",\n        }",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
