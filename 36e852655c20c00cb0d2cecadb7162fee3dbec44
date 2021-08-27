@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884fb6e9_fa07ede2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-27T14:50:35Z",
+      "side": 1,
+      "message": "I had a few nits upstream, but otherwise this looks good to me. My suggestion:\n1. Wait until Monday to see if Sam makes any comments on your existing patch.\n2. If no comments, post a v4 on Monday with my nits fixed. Make sure to carry forward Reviewed-by tags that you got from me and anyone else (like Rob).\n3. Assuming things look good, we could land your v4 in the Chrome OS tree and use a tracking bug to make sure that things land upstream.",
+      "revId": "36e852655c20c00cb0d2cecadb7162fee3dbec44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
