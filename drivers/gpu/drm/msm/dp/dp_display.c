@@ -119,41 +119,43 @@ struct dp_display_private {
 	struct dp_audio *audio;
 };
 
+struct msm_dp_config_desc {
+	phys_addr_t io_start;
+	unsigned int connector_type;
+};
+
 struct msm_dp_config {
-	phys_addr_t io_start[3];
+	struct msm_dp_config_desc desc[3];
 	size_t num_dp;
 };
 
 static const struct msm_dp_config sc7180_dp_cfg = {
-	.io_start = { 0x0ae90000 },
+	.desc = { { 0x0ae90000, DRM_MODE_CONNECTOR_DisplayPort } },
 	.num_dp = 1,
 };
 
 static const struct msm_dp_config sc8180x_dp_cfg = {
-	.io_start = { 0xae90000, 0xae98000, 0 },
+	.desc = {
+		{ 0xae90000, DRM_MODE_CONNECTOR_DisplayPort },
+		{ 0xae98000, DRM_MODE_CONNECTOR_DisplayPort },
+		{ 0xae9a000, DRM_MODE_CONNECTOR_eDP },
+	},
 	.num_dp = 3,
 };
 
-static const struct msm_dp_config sc8180x_edp_cfg = {
-	.io_start = { 0, 0, 0xae9a000 },
-	.num_dp = 3,
-};
-
-static const struct msm_dp_config sc7280_edp_cfg = {
-	.io_start = { 0xaea0000, 0 },
-	.num_dp = 2,
-};
-
-static const struct msm_dp_config sc7280_dp_cfg = { 
-	.io_start = { 0, 0xae90000 },
+static const struct msm_dp_config sc7280_dp_cfg = {
+	.desc = {
+		{ 0xaea0000, DRM_MODE_CONNECTOR_eDP },
+		{ 0xae90000, DRM_MODE_CONNECTOR_DisplayPort },
+	},
 	.num_dp = 2,
 };
 
 static const struct of_device_id dp_dt_match[] = {
 	{ .compatible = "qcom,sc7180-dp", .data = &sc7180_dp_cfg },
 	{ .compatible = "qcom,sc8180x-dp", .data = &sc8180x_dp_cfg },
-	{ .compatible = "qcom,sc8180x-edp", .data = &sc8180x_edp_cfg },
-	{ .compatible = "qcom,sc7280-edp", .data = &sc7280_edp_cfg },
+	{ .compatible = "qcom,sc8180x-edp", .data = &sc8180x_dp_cfg },
+	{ .compatible = "qcom,sc7280-edp", .data = &sc7280_dp_cfg },
 	{ .compatible = "qcom,sc7280-dp", .data = &sc7280_dp_cfg },
 	{}
 };
@@ -1249,7 +1251,7 @@ static int dp_display_get_id(struct platform_device *pdev)
 		return -EINVAL;
 
 	for (i = 0; i < cfg->num_dp; i++) {
-		if (cfg->io_start[i] == res->start)
+		if (cfg->desc[i].io_start == res->start)
 			return i;
 	}
 
@@ -1261,6 +1263,7 @@ static int dp_display_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 	struct dp_display_private *dp;
+	const struct msm_dp_config *cfg;
 
 	if (!pdev || !pdev->dev.of_node) {
 		DRM_ERROR("pdev not found\n");
@@ -1271,9 +1274,11 @@ static int dp_display_probe(struct platform_device *pdev)
 	if (!dp)
 		return -ENOMEM;
 
+	cfg = of_device_get_match_data(&pdev->dev);
 	dp->id = dp_display_get_id(pdev);
 	if (dp->id < 0)
 		return -EINVAL;
+	dp->dp_display.connector_type = cfg->desc[dp->id].connector_type;
 
 	dp->pdev = pdev;
 	dp->name = "drm_dp";
