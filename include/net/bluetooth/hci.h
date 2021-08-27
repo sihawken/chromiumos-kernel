@@ -236,6 +236,11 @@ enum {
 
 	/* This quirk will be set when running on Intel StP controller */
 	HCI_QUIRK_INTEL_STP_CONTROLLER,
+
+	/* This quirk prevents RTL8822 to perform remote wake on system
+	 * suspend to save power.
+	 */
+	HCI_QUIRK_DISABLE_REMOTE_WAKE,
 };
 
 /* HCI device flags */
