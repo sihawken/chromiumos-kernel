@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51c1099_f9861286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-08-27T10:02:23Z",
+      "side": 1,
+      "message": "I don’t know why the merge conflict is prompted, and there is no conflict in my cherry-pick.",
+      "revId": "c5f28370753b8665b9d304b32592ea461d44cf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
