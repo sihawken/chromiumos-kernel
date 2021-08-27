@@ -33,6 +33,23 @@
       "message": "Hi Hsin-Yi, wondering if you could help review drm/mediatek part, especially drivers/gpu/drm/mediatek/mtk_disp_aal.c? Thanks.",
       "revId": "6ec5cd72b4add2bc7f3492748691450356f65e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748eeb92_ceb8d71b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-08-27T08:31:48Z",
+      "side": 1,
+      "message": "verified for the mtk aal change.",
+      "revId": "6ec5cd72b4add2bc7f3492748691450356f65e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
