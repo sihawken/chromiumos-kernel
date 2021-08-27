@@ -721,6 +721,10 @@
 };
 */
 
+&edp_phy {
+	status = "okay";
+};
+
 /* TODO: display stuff */
 
 &gpi_dma0 {
@@ -813,13 +817,7 @@ ap_h1_i2c: &i2c12 {
 };
 
 &msm_edp {
-	// HACK: sc7280.dtsi is crap
-	/delete-property/panel-en-gpio;
-
-	panel-hpd-gpio = <&tlmm 18 GPIO_PULL_DOWN>;
-	panel-bklt-gpio = <&pm8350c_gpios 3 GPIO_ACTIVE_HIGH>;
-	panel-pwm-gpio = <&pm8350c_gpios 8 GPIO_ACTIVE_HIGH>;
-
+	data-lanes = <0 1>;
 	ports {
 		port@1 {
 			reg = <1>;

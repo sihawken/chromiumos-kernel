@@ -53,6 +53,8 @@ ap_ts_pen: &i2c13 {
 
 	/* b/197825925 */
 	no-hpd;
+	/delete-property/pinctrl-names;
+	/delete-property/pinctrl-0;
 };
 
 &sdhc_2 {
