@@ -332,7 +332,7 @@ static int dp_parser_find_panel(struct dp_parser *parser)
 	struct device_node *np = parser->pdev->dev.of_node;
 	int rc;
 
-	rc = drm_of_find_panel_or_bridge(np, 2, 0, &parser->drm_panel, NULL);
+	rc = drm_of_find_panel_or_bridge(np, 1, 0, &parser->drm_panel, NULL);
 	if (rc == -ENODEV)
 		rc = 0;
 	else if (rc)
