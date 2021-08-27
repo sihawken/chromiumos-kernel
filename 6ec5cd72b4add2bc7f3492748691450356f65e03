@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed78f69_bdcac5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-08-27T07:53:16Z",
+      "side": 1,
+      "message": "Conflicts:\n  1. drivers/soc/mediatek/mtk-mmsys.c\n    Use chromeos-5.10 version which applied fd4ccde2687ee that hasn\u0027t been seen on \n    stable release.\n  2. drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h:\n  3. drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c:\n    Use chromeos-5.10 versions as it has applied the following updates which haven\u0027t been seen on stable release:\n    55d402037c06c FROMGIT: drm/mediatek: Use struct cmdq_client_reg to gather cmdq variable\n    80cec0a69868c FROMGIT: drm/mediatek: Change sub driver interface from mtk_ddp_comp to device\n    \nThe following file is modified for \"8dfdeeb1e98ed drm/mediatek: Add AAL output size configuration\", this should require a review from the corresponding team.\n  - drivers/gpu/drm/mediatek/mtk_disp_aal.c\n  ",
+      "revId": "6ec5cd72b4add2bc7f3492748691450356f65e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
