@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91543ffc_4bd90a68",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-08-27T06:12:28Z",
+      "side": 1,
+      "message": "Hi Mac,\nAs nau8825 on SKL\u0027s Chromebook, MCLK/FS does not output when the back-end DAI op hw_param is called, so we have to move clock related setting from sof_nau8825_hw_params to sof_nau8825_trigger. The above action can reduce pop noise. If I2S clock can output earlier, maybe we can move clock related setting to sof_nau8825_hw_params and confirm pop sound again.",
+      "parentUuid": "b1fada92_59a03185",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecd02b64_ec442d3a",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "277d1eca_73253159",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-08-27T06:12:28Z",
+      "side": 1,
+      "message": "Yes, it have to set the codec\u0027s clock to INTERNAL with a lower operating frequency for button detection. At the same time, the system may not have any rendering/capturing operations. So the following DAPM_EVENT should be OFF as if (!SND_SOC_DAPM_EVENT_ON(event)). I\u0027ll check the above on platform.",
+      "parentUuid": "ecd02b64_ec442d3a",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "def5cadb_694f0ebf",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2021-08-26T13:28:50Z",
       "side": 1,
       "message": "Hi David,\n  Thanks for pointing out! As you mentioned, change back to mono dai name.\n\n        {\n                .name \u003d \"RTL1019:00\",\n                .dai_name \u003d \"HiFi\",\n        }",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b55ca99_7c05c084",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-08-27T06:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def5cadb_694f0ebf",
       "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
