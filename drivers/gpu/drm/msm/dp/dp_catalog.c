@@ -195,7 +195,7 @@ int dp_catalog_aux_clear_hw_interrupts(struct dp_catalog *dp_catalog)
  * This function reset AUX controller
  *
  * NOTE: reset AUX controller will also clear any pending HPD related interrupts
- * 
+ *
  */
 void dp_catalog_aux_reset(struct dp_catalog *dp_catalog)
 {
@@ -492,7 +492,7 @@ int dp_catalog_ctrl_set_pattern(struct dp_catalog *dp_catalog,
  * This function reset the DP controller
  *
  * NOTE: reset DP controller will also clear any pending HPD related interrupts
- * 
+ *
  */
 void dp_catalog_ctrl_reset(struct dp_catalog *dp_catalog)
 {
@@ -555,6 +555,9 @@ void dp_catalog_hpd_config_intr(struct dp_catalog *dp_catalog,
 
 	u32 config = dp_read_aux(catalog, REG_DP_DP_HPD_INT_MASK);
 
+	// Don't ever en
+	en = false;
+
 	config = (en ? config | intr_mask : config & ~intr_mask);
 
 	DRM_DEBUG_DP("intr_mask=%#x config=%#x\n", intr_mask, config);
@@ -567,18 +570,18 @@ void dp_catalog_ctrl_hpd_config(struct dp_catalog *dp_catalog)
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 
-	u32 reftimer = dp_read_aux(catalog, REG_DP_DP_HPD_REFTIMER);
+//	u32 reftimer = dp_read_aux(catalog, REG_DP_DP_HPD_REFTIMER);
 
-	/* enable HPD plug and unplug interrupts */
+	/* don't enable HPD plug and unplug interrupts */
 	dp_catalog_hpd_config_intr(dp_catalog,
-		DP_DP_HPD_PLUG_INT_MASK | DP_DP_HPD_UNPLUG_INT_MASK, true);
+		DP_DP_HPD_PLUG_INT_MASK | DP_DP_HPD_UNPLUG_INT_MASK, false);
 
-	/* Configure REFTIMER and enable it */
-	reftimer |= DP_DP_HPD_REFTIMER_ENABLE;
-	dp_write_aux(catalog, REG_DP_DP_HPD_REFTIMER, reftimer);
+	/* Don't configure REFTIMER and enable it */
+//	reftimer |= DP_DP_HPD_REFTIMER_ENABLE;
+//	dp_write_aux(catalog, REG_DP_DP_HPD_REFTIMER, reftimer);
 
-	/* Enable HPD */
-	dp_write_aux(catalog, REG_DP_DP_HPD_CTRL, DP_DP_HPD_CTRL_HPD_EN);
+	/* Don't Enable HPD */
+	dp_write_aux(catalog, REG_DP_DP_HPD_CTRL, 0 /*DP_DP_HPD_CTRL_HPD_EN*/);
 }
 
 u32 dp_catalog_link_is_connected(struct dp_catalog *dp_catalog)
