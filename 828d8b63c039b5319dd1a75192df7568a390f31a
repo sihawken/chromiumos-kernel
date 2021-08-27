@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6928d6_6b97449a",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-08-27T06:29:42Z",
+      "side": 1,
+      "message": "Hi Mac,\nAccording to this variant of adl_mx98360a_nau8825, I need to wait for your comment due to it might be the follow up project. Currently, if it is not necessary, we can remove it.",
+      "revId": "828d8b63c039b5319dd1a75192df7568a390f31a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
