@@ -1458,13 +1458,13 @@ void msm_dp_irq_postinstall(struct msm_dp *dp_display)
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
-	if (of_property_read_bool(dp->pdev->dev.of_node, "no-hpd")) {
-		dp_hpd_connect(dp->usbpd, true);
-	} else {
+//	if (of_property_read_bool(dp->pdev->dev.of_node, "no-hpd")) {
+//		dp_hpd_connect(dp->usbpd, true);
+//	} else {
 		dp_hpd_event_setup(dp);
 
 		dp_add_event(dp, EV_HPD_INIT_SETUP, 0, 1);
-	}
+//	}
 }
 
 void msm_dp_debugfs_init(struct msm_dp *dp_display, struct drm_minor *minor)
