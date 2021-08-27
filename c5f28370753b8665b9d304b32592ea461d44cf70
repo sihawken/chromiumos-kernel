@@ -16,6 +16,24 @@
       "message": "I don’t know why the merge conflict is prompted, and there is no conflict in my cherry-pick.",
       "revId": "c5f28370753b8665b9d304b32592ea461d44cf70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a1f644_e15d633a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-27T14:47:36Z",
+      "side": 1,
+      "message": "\u003e I don’t know why the merge conflict is prompted, and there is no conflict in my cherry-pick.\n\nIn the upper left corner? Yeah, ignore that. It\u0027s confusing / meaningless. It just means that your patch can\u0027t land in the tree without its parent patches.",
+      "parentUuid": "f51c1099_f9861286",
+      "revId": "c5f28370753b8665b9d304b32592ea461d44cf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
