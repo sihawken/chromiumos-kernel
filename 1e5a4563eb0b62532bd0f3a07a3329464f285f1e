@@ -87,6 +87,24 @@
       "parentUuid": "24d3fd26_ffa0156e",
       "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36039db8_b7d9987a",
+        "filename": "sound/soc/soc-topology.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2021-08-27T05:48:19Z",
+      "side": 1,
+      "message": "Looks like UPSTREAM: is ok ;)",
+      "parentUuid": "ca82f691_3ca35626",
+      "revId": "1e5a4563eb0b62532bd0f3a07a3329464f285f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
