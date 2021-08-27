@@ -16,6 +16,23 @@
       "message": "Mark this verified.",
       "revId": "2f4151f48bcfad955e0553f42f2a89b7ad77f333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff3a0f0_cac81b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2021-08-27T11:17:06Z",
+      "side": 1,
+      "message": "DFS channel Test\n\n        a) check no probe request is sent if no AP exists\n        b) check probe request is sent after power on one AP;\n           power off AP, check no probe req is sent after 10s\n        c) connect to AP with hidden SSID\n        d) disconnect AP and repeat step a,b,c",
+      "revId": "2f4151f48bcfad955e0553f42f2a89b7ad77f333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
