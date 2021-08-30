@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "970c9165_3fa0d125",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1239490
+      },
+      "writtenOn": "2021-08-30T09:53:46Z",
+      "side": 1,
+      "message": "According to  mach table, add MAX98360A?",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aca7784_6b9179c8",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1239490
+      },
+      "writtenOn": "2021-08-30T09:53:46Z",
+      "side": 1,
+      "message": "The nau8825 driver doesn\u0027t support the disabling path currently. The function should be synchronized together between the machine and codec.",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1fada92_59a03185",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
@@ -67,6 +101,23 @@
       "side": 1,
       "message": "Yes, it have to set the codec\u0027s clock to INTERNAL with a lower operating frequency for button detection. At the same time, the system may not have any rendering/capturing operations. So the following DAPM_EVENT should be OFF as if (!SND_SOC_DAPM_EVENT_ON(event)). I\u0027ll check the above on platform.",
       "parentUuid": "ecd02b64_ec442d3a",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf12fff7_311a065a",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1239490
+      },
+      "writtenOn": "2021-08-30T09:53:46Z",
+      "side": 1,
+      "message": "SND_SOC_DAPM_PRE_PMU is not used here. Please remove the flag.",
       "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
