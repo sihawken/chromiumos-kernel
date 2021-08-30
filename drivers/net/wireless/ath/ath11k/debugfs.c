@@ -861,12 +861,24 @@ ath11k_debugfs_write_trace_qdss(struct file *file,
 		goto out;
 	}
 
+	if (!(ab->hw_params.is_qdss_support && ath11k_enable_qdss)) {
+		ret = -ENOTSUPP;
+		goto out;
+	}
+
 	if (qdss_enable) {
 		if (ab->is_qdss_started) {
 			ret = count;
 			goto out;
 		}
-		ath11k_qmi_send_qdss_config(ab);
+
+		ret = ath11k_qmi_send_qdss_trace_mode_req(ab, QMI_WLANFW_QDSS_TRACE_ON_V01);
+		if (ret < 0) {
+			ath11k_warn(ab, "failed to send QDSS trace mode req:%d\n", ret);
+			goto out;
+		}
+
+		ab->is_qdss_started = true;
 	} else {
 		if (!ab->is_qdss_started) {
 			ret = count;

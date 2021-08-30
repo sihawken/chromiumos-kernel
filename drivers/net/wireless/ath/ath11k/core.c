@@ -906,9 +906,6 @@ static int ath11k_core_start(struct ath11k_base *ab)
 		goto err_reo_cleanup;
 	}
 
-	if (ab->hw_params.is_qdss_support)
-		ath11k_qmi_send_qdss_config(ab);
-
 	return 0;
 
 err_reo_cleanup:
@@ -1271,6 +1268,9 @@ void ath11k_core_halt_device(struct ath11k_base *ab)
 	if (ath11k_ftm_mode)
 		return;
 
+	if (ab->hw_params.is_qdss_support && ath11k_enable_qdss)
+		return;
+
 	mutex_lock(&ab->core_lock);
 	ath11k_core_stop(ab);
 	ath11k_spectral_deinit(ab);
@@ -1283,6 +1283,42 @@ void ath11k_core_halt_device(struct ath11k_base *ab)
 
 	ath11k_dp_free(ab);
 	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
+}
+
+int ath11k_core_start_device(struct ath11k_base *ab)
+{
+	int i;
+	int ret = 0;
+	struct ath11k_pdev *pdev;
+	struct ath11k *ar;
+
+	if (ab->hw_params.is_qdss_support && ath11k_enable_qdss)
+		return ret;
+
+	for (i = 0; i < ab->num_radios; i++) {
+		pdev = &ab->pdevs[i];
+		ar = pdev->ar;
+		if (!ar)
+			continue;
+
+		if (ar->state == ATH11K_STATE_ON ||
+		    ar->state == ATH11K_STATE_RESTARTING)
+			break;
+	}
+
+	if (i == ab->num_radios) {
+		if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
+			return -EAGAIN;
+
+		ret = ath11k_core_qmi_firmware_ready(ab);
+		if (ret) {
+			ath11k_err(ab, "failed to init core: %d\n", ret);
+			return ret;
+		}
+		clear_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
+	}
+
+	return ret;
 }
 
 MODULE_DESCRIPTION("Core module for Qualcomm Atheros 802.11ax wireless LAN cards.");

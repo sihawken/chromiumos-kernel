@@ -4386,37 +4386,17 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
 	struct ath11k_base *ab = ar->ab;
 	struct ath11k_pdev *pdev;
 	int ret;
-	int i;
 
 	if (ath11k_ftm_mode) {
 		ath11k_err(ab, "fail to start mac operations in ftm mode\n");
 		return -EWOULDBLOCK;
 	}
 
-	for (i = 0; i < ab->num_radios; i++) {
-		pdev = &ab->pdevs[i];
-		ar = pdev->ar;
-		if (!ar)
-			continue;
-
-		if (ar->state == ATH11K_STATE_ON ||
-		    ar->state == ATH11K_STATE_RESTARTING)
-			break;
-	}
-
-	if (i == ab->num_radios) {
-		if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
-			return -EAGAIN;
-
-		ath11k_dbg(ab, ATH11K_DBG_CRASH,
-					"Calling ath11k_core_qmi_firmware_ready from op_start");
-
-		ret = ath11k_core_qmi_firmware_ready(ab);
-		if (ret) {
-			ath11k_err(ab, "failed to init core: %d\n", ret);
-			return ret;
-		}
-		clear_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
+	ret = ath11k_core_start_device(ab);
+	if (ret) {
+		if (ret != -EAGAIN)
+			ath11k_err(ab, "failed to start device : %d\n", ret);
+		return ret;
 	}
 
 	ar = hw->priv;

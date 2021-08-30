@@ -122,6 +122,7 @@ void ath11k_coredump_qdss_dump(struct ath11k_base *ab,
 	struct ath11k_dump_segment *segment, *tmp;
 	struct ath11k_dump_file_data *file_data;
 	size_t header_size;
+	size_t offset;
 	int len, num_seg, i, dump_sz;
 	u8 *buf, *dump;
 
@@ -154,34 +155,43 @@ void ath11k_coredump_qdss_dump(struct ath11k_base *ab,
 
 	for (i = 0; i < num_seg; i++) {
 		tmp->len = event_data->mem_seg[i].size;
-		tmp->vaddr = ab->qmi.qdss_target_mem[0].vaddr;
-		tmp->addr = ab->qmi.qdss_target_mem[0].paddr;
+		tmp->vaddr = event_data->mem_seg[i].vaddr;
+		tmp->addr = event_data->mem_seg[i].paddr;
 		tmp->type = ATH11K_FW_QDSS_DUMP_DATA;
 		tmp++;
 	}
 
 	memcpy(file_data->seg, segment, num_seg * sizeof(*segment));
 
-	dump_sz = ab->qmi.qdss_target_mem[0].size;
+	dump_sz = event_data->total_size;
 	dump = vzalloc(header_size + dump_sz);
 	if (!dump) {
-		vfree(buf);
-		vfree(segment);
-		return;
+		ath11k_warn(ab, "failed to allocate memory for msa dump\n");
+		goto err_free_file_data;
 	}
 
 	memcpy(dump, (void *)file_data, header_size);
-	memcpy(dump + header_size, ab->qmi.qdss_target_mem[0].vaddr, dump_sz);
+	offset = header_size;
+
+	for (i = 0; i < num_seg; i++) {
+		if (!event_data->mem_seg[i].vaddr) {
+			ath11k_warn(ab, "vaddr is null for QDSS seg id : %d\n", i);
+			goto err_free_dump;
+		}
+
+		memcpy(dump + offset, event_data->mem_seg[i].vaddr,
+		       event_data->mem_seg[i].size);
+		offset += event_data->mem_seg[i].size;
+	}
 
 	dev_coredumpv(ab->dev, dump, header_size + dump_sz, GFP_KERNEL);
+	goto err_free_file_data;
 
-	dma_free_coherent(ab->dev,
-			  ab->qmi.qdss_target_mem[0].size,
-			  ab->qmi.qdss_target_mem[0].vaddr,
-			  ab->qmi.qdss_target_mem[0].paddr);
-	ab->qmi.qdss_target_mem[i].vaddr = NULL;
+err_free_dump:
+	vfree(dump);
 
-	vfree(buf);
+err_free_file_data:
+	vfree(file_data);
 	vfree(segment);
 }
 

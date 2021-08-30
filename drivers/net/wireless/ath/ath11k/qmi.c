@@ -24,6 +24,11 @@ module_param_named(cold_boot_cal, ath11k_cold_boot_cal, bool, 0644);
 MODULE_PARM_DESC(cold_boot_cal,
 		 "Decrease the channel switch time but increase the driver load time (Default: true)");
 
+bool ath11k_enable_qdss = 0;
+EXPORT_SYMBOL(ath11k_enable_qdss);
+module_param_named(enable_qdss, ath11k_enable_qdss, bool, 0644);
+MODULE_PARM_DESC(enable_qdss, "Enables QDSS HW traces support");
+
 static struct qmi_elem_info qmi_wlanfw_host_cap_req_msg_v01_ei[] = {
 	{
 		.data_type	= QMI_OPT_FLAG,
@@ -1926,6 +1931,45 @@ struct qmi_elem_info qmi_wlanfw_qdss_trace_save_ind_msg_v01_ei[] = {
 	},
 };
 
+struct qmi_elem_info qmi_wlfw_qdss_trace_free_ind_msg_v01_ei[] = {
+	{
+		.data_type      = QMI_OPT_FLAG,
+		.elem_len       = 1,
+		.elem_size      = sizeof(u8),
+		.array_type       = NO_ARRAY,
+		.tlv_type       = 0x10,
+		.offset         = offsetof(struct
+					   qmi_wlfw_qdss_trace_free_ind_msg_v01,
+					   mem_seg_valid),
+	},
+	{
+		.data_type      = QMI_DATA_LEN,
+		.elem_len       = 1,
+		.elem_size      = sizeof(u8),
+		.array_type       = NO_ARRAY,
+		.tlv_type       = 0x10,
+		.offset         = offsetof(struct
+					   qmi_wlfw_qdss_trace_free_ind_msg_v01,
+					   mem_seg_len),
+	},
+	{
+		.data_type      = QMI_STRUCT,
+		.elem_len       = ATH11K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01,
+		.elem_size      = sizeof(struct qmi_wlanfw_mem_seg_resp_s_v01),
+		.array_type       = VAR_LEN_ARRAY,
+		.tlv_type       = 0x10,
+		.offset         = offsetof(struct
+					   qmi_wlfw_qdss_trace_free_ind_msg_v01,
+					   mem_seg),
+		.ei_array      = qmi_wlanfw_mem_seg_resp_s_v01_ei,
+	},
+	{
+		.data_type      = QMI_EOTI,
+		.array_type       = NO_ARRAY,
+		.tlv_type       = QMI_COMMON_TLV_TYPE,
+	},
+};
+
 static struct qmi_elem_info qmi_wlanfw_mem_ready_ind_msg_v01_ei[] = {
 	{
 		.data_type = QMI_EOTI,
@@ -2274,6 +2318,25 @@ out:
 	return ret;
 }
 
+static void ath11k_qmi_free_qdss_mem_chunk(struct ath11k_base *ab)
+{
+	int i;
+
+	if (!(ab->hw_params.is_qdss_support && ath11k_enable_qdss))
+		return;
+
+	for (i = 0; i < ab->qmi.qdss_mem_seg_len; i++) {
+		if (!ab->qmi.qdss_target_mem[i].vaddr)
+			continue;
+
+		dma_free_coherent(ab->dev,
+				  ab->qmi.qdss_target_mem[i].size,
+				  ab->qmi.qdss_target_mem[i].vaddr,
+				  ab->qmi.qdss_target_mem[i].paddr);
+		ab->qmi.qdss_target_mem[i].vaddr = NULL;
+	}
+}
+
 static void ath11k_qmi_free_target_mem_chunk(struct ath11k_base *ab)
 {
 	int i;
@@ -2290,17 +2353,6 @@ static void ath11k_qmi_free_target_mem_chunk(struct ath11k_base *ab)
 				  ab->qmi.target_mem[i].vaddr,
 				  ab->qmi.target_mem[i].paddr);
 		ab->qmi.target_mem[i].vaddr = NULL;
-	}
-
-	for (i = 0; i < ab->qmi.qdss_mem_seg_len; i++) {
-		if (!ab->qmi.qdss_target_mem[i].vaddr)
-			continue;
-
-		dma_free_coherent(ab->dev,
-				  ab->qmi.qdss_target_mem[i].size,
-				  ab->qmi.qdss_target_mem[i].vaddr,
-				  ab->qmi.qdss_target_mem[i].paddr);
-		ab->qmi.qdss_target_mem[i].vaddr = NULL;
 	}
 }
 
@@ -3589,18 +3641,6 @@ static void ath11k_qmi_event_qdss_trace_req_mem_hdlr(struct ath11k_qmi *qmi)
 		return;
 	}
 
-	/* After qdss_trace_mem_info(QMI_WLFW_QDSS_TRACE_MEM_INFO_REQ_V01),
-	 * the firmware will take one second at max
-	 * for its configuration. We shouldn't send qdss_trace request
-	 * before that.
-	 */
-	msleep(1000);
-	ret = ath11k_qmi_send_qdss_trace_mode_req(ab, QMI_WLANFW_QDSS_TRACE_ON_V01);
-	if (ret < 0) {
-		ath11k_warn(ab, "failed to send QDSS trace mode req:%d\n", ret);
-		return;
-	}
-
 	ab->is_qdss_started = true;
 	ath11k_dbg(ab, ATH11K_DBG_QMI, "qmi QDSS started\n");
 }
@@ -3612,8 +3652,23 @@ static void ath11k_qmi_event_qdss_trace_save_hdlr(struct ath11k_qmi *qmi,
 	struct ath11k_base *ab = qmi->ab;
 
 	ath11k_coredump_qdss_dump(ab, event_data);
-	ab->qmi.qdss_mem_seg_len = 0;
 	ab->is_qdss_started = false;
+}
+
+static void ath11k_qmi_event_qdss_trace_free_hdlr(struct ath11k_qmi *qmi)
+{
+	struct ath11k_base *ab = qmi->ab;
+	int i;
+
+	for (i = 0; i < ab->qmi.qdss_mem_seg_len; i++) {
+		dma_free_coherent(ab->dev,
+				  ab->qmi.qdss_target_mem[i].size,
+				  ab->qmi.qdss_target_mem[i].vaddr,
+				  ab->qmi.qdss_target_mem[i].paddr);
+		ab->qmi.qdss_target_mem[i].vaddr = NULL;
+	}
+
+	ab->qmi.qdss_mem_seg_len = 0;
 }
 
 static void ath11k_qmi_qdss_trace_req_mem_ind_cb(struct qmi_handle *qmi_hdl,
@@ -3641,6 +3696,35 @@ static void ath11k_qmi_qdss_trace_req_mem_ind_cb(struct qmi_handle *qmi_hdl,
 	ath11k_qmi_driver_event_post(qmi,
 				     ATH11K_QMI_EVENT_QDSS_TRACE_REQ_MEM,
 				     NULL);
+}
+
+static void
+ath11k_qmi_convert_qdss_pa_to_va(struct ath11k_qmi *qmi,
+				 struct ath11k_qmi_event_qdss_trace_save_data *event_data)
+{
+	int i;
+	int j;
+	u64 offset;
+	u64 paddr;
+	u32 size;
+	struct target_mem_chunk *mem_chunk;
+
+	for (i = 0 ; i < event_data->mem_seg_len; i++) {
+		paddr = event_data->mem_seg[i].paddr;
+		size = event_data->mem_seg[i].size;
+
+		for (j = 0; j < qmi->qdss_mem_seg_len; j++) {
+			mem_chunk = &qmi->qdss_target_mem[j];
+
+			if (paddr >= mem_chunk->paddr &&
+			    paddr < mem_chunk->paddr + mem_chunk->size &&
+			    paddr + size <= mem_chunk->paddr + mem_chunk->size) {
+				offset = paddr - mem_chunk->paddr;
+				event_data->mem_seg[i].vaddr = (void *)mem_chunk->vaddr + offset;
+				break;
+			}
+		}
+	}
 }
 
 static void ath11k_qmi_qdss_trace_save_ind_cb(struct qmi_handle *qmi_hdl,
@@ -3674,18 +3758,34 @@ static void ath11k_qmi_qdss_trace_save_ind_cb(struct qmi_handle *qmi_hdl,
 
 		event_data->mem_seg_len = ind_msg->mem_seg_len;
 		for (i = 0; i < ind_msg->mem_seg_len; i++) {
-			event_data->mem_seg[i].addr = ind_msg->mem_seg[i].addr;
+			event_data->mem_seg[i].paddr = ind_msg->mem_seg[i].addr;
 			event_data->mem_seg[i].size = ind_msg->mem_seg[i].size;
 		}
 	}
 
 	event_data->total_size = ind_msg->total_size;
+	ath11k_qmi_convert_qdss_pa_to_va(qmi, event_data);
 	ath11k_qmi_driver_event_post(qmi, ATH11K_QMI_EVENT_QDSS_TRACE_SAVE,
 				     event_data);
 	return;
 
 free_event_data:
 	kfree(event_data);
+}
+
+static void ath11k_qmi_qdss_trace_free_ind_cb(struct qmi_handle *qmi_hdl,
+					      struct sockaddr_qrtr *sq,
+					      struct qmi_txn *txn,
+					      const void *data)
+{
+	struct ath11k_qmi *qmi = container_of(qmi_hdl,
+					      struct ath11k_qmi,
+					      handle);
+	struct ath11k_base *ab = qmi->ab;
+
+	ath11k_dbg(ab, ATH11K_DBG_QMI, "qmi qdss trace free indication\n");
+	ath11k_qmi_driver_event_post(qmi, ATH11K_QMI_EVENT_QDSS_TRACE_FREE,
+				     NULL);
 }
 
 int ath11k_qmi_send_qdss_config(struct ath11k_base *ab)
@@ -3775,6 +3875,14 @@ static const struct qmi_msg_handler ath11k_qmi_msg_handlers[] = {
 			sizeof(struct qmi_wlanfw_qdss_trace_save_ind_msg_v01),
 		.fn = ath11k_qmi_qdss_trace_save_ind_cb,
 	},
+	{
+		.type = QMI_INDICATION,
+		.msg_id = QMI_WLFW_QDSS_TRACE_FREE_IND_V01,
+		.ei = qmi_wlfw_qdss_trace_free_ind_msg_v01_ei,
+		.decoded_size =
+			sizeof(struct qmi_wlfw_qdss_trace_free_ind_msg_v01),
+		.fn = ath11k_qmi_qdss_trace_free_ind_cb,
+	},
 };
 
 static int ath11k_qmi_ops_new_server(struct qmi_handle *qmi_hdl,
@@ -3845,6 +3953,7 @@ static void ath11k_qmi_driver_event_work(struct work_struct *work)
 		case ATH11K_QMI_EVENT_SERVER_EXIT:
 			set_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
 			set_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+			ath11k_qmi_free_qdss_mem_chunk(ab);
 			break;
 		case ATH11K_QMI_EVENT_REQUEST_MEM:
 			ret = ath11k_qmi_event_mem_request(qmi);
@@ -3858,6 +3967,10 @@ static void ath11k_qmi_driver_event_work(struct work_struct *work)
 			break;
 		case ATH11K_QMI_EVENT_FW_INIT_DONE:
 			clear_bit(ATH11K_FLAG_QMI_FAIL, &ab->dev_flags);
+
+			if (ath11k_enable_qdss && ab->hw_params.is_qdss_support)
+				ath11k_qmi_send_qdss_config(ab);
+
 			if (test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags)) {
 				ath11k_hal_dump_srng_stats(ab);
 				queue_work(ab->workqueue, &ab->restart_work);
@@ -3903,6 +4016,9 @@ static void ath11k_qmi_driver_event_work(struct work_struct *work)
 			break;
 		case ATH11K_QMI_EVENT_QDSS_TRACE_SAVE:
 			ath11k_qmi_event_qdss_trace_save_hdlr(qmi, event->data);
+			break;
+		case ATH11K_QMI_EVENT_QDSS_TRACE_FREE:
+			ath11k_qmi_event_qdss_trace_free_hdlr(qmi);
 			break;
 		default:
 			ath11k_warn(ab, "invalid qmi event type: %d", event->type);
@@ -3960,5 +4076,6 @@ void ath11k_qmi_deinit_service(struct ath11k_base *ab)
 	destroy_workqueue(ab->qmi.event_wq);
 	ath11k_qmi_m3_free(ab);
 	ath11k_qmi_free_target_mem_chunk(ab);
+	ath11k_qmi_free_qdss_mem_chunk(ab);
 }
 EXPORT_SYMBOL(ath11k_qmi_deinit_service);
