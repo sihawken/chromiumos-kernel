@@ -1558,6 +1558,18 @@ static int dcc_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static void dcc_shutdown(struct platform_device *pdev)
+{
+	struct dcc_drvdata *drvdata = platform_get_drvdata(pdev);
+	int ret;
+
+	dcc_disable(drvdata);
+
+	ret = dcc_remove(pdev);
+	if (ret)
+		dev_err(&pdev->dev, "failed to shutdown\n");
+}
+
 static const struct of_device_id dcc_match_table[] = {
 	{ .compatible = "qcom,sm8150-dcc", .data = &sm8150_cfg },
 	{ .compatible = "qcom,sc7280-dcc", .data = &sc7280_cfg }
@@ -1566,6 +1578,7 @@ static const struct of_device_id dcc_match_table[] = {
 static struct platform_driver dcc_driver = {
 	.probe					= dcc_probe,
 	.remove					= dcc_remove,
+	.shutdown				= dcc_shutdown,
 	.driver					= {
 		.name		= "msm-dcc",
 		.of_match_table	= dcc_match_table,
