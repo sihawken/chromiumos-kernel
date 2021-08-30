@@ -399,6 +399,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.threaded_napi = true,
 		.tcl_wbm_map = ath11k_hw_tcl_wbm_ring_map_wcn6750,
 		.smp2p_wow_exit = true,
+		.is_qdss_support = true,
 	},
 };
 
@@ -1058,9 +1059,6 @@ static int ath11k_core_start(struct ath11k_base *ab)
 		goto err_reo_cleanup;
 	}
 
-	if (ab->hw_params.is_qdss_support)
-		ath11k_qmi_send_qdss_config(ab);
-
 	return 0;
 
 err_reo_cleanup:
@@ -1462,7 +1460,8 @@ static int ath11k_core_suspend_target(struct ath11k_base *ab, u32 suspend_opt)
 
 void ath11k_core_stop_device(struct ath11k_base *ab)
 {
-	if ((!ab->hw_params.non_wow_suspend || ath11k_ftm_mode) &&
+	if ((!ab->hw_params.non_wow_suspend || ath11k_ftm_mode ||
+	     (ab->hw_params.is_qdss_support && ath11k_enable_qdss)) &&
 	    !test_bit(ATH11K_FLAG_UNREGISTERING, &ab->dev_flags))
 		return;
 
@@ -1484,7 +1483,8 @@ int ath11k_core_start_device(struct ath11k_base *ab)
 	struct ath11k_pdev *pdev;
 	struct ath11k *ar;
 
-	if (!ab->hw_params.non_wow_suspend &&
+	if ((!ab->hw_params.non_wow_suspend ||
+	     (ab->hw_params.is_qdss_support && ath11k_enable_qdss)) &&
 	    !test_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags))
 		return 0;
 

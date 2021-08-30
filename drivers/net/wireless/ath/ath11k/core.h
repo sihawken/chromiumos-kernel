@@ -134,6 +134,7 @@ enum ath11k_firmware_mode {
 };
 
 extern bool ath11k_cold_boot_cal;
+extern bool ath11k_enable_qdss;
 
 #define ATH11K_IRQ_NUM_MAX 52
 #define ATH11K_EXT_IRQ_NUM_MAX	16
@@ -1072,7 +1073,6 @@ int ath11k_core_fetch_board_data_api_1(struct ath11k_base *ab,
 void ath11k_core_free_bdf(struct ath11k_base *ab, struct ath11k_board_data *bd);
 int ath11k_core_check_dt(struct ath11k_base *ath11k);
 
-int ath11k_qmi_send_qdss_config(struct ath11k_base *ab);
 void ath11k_core_halt(struct ath11k *ar);
 int ath11k_core_resume(struct ath11k_base *ab);
 int ath11k_core_suspend(struct ath11k_base *ab);
