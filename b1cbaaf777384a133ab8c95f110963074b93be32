@@ -16,6 +16,24 @@
       "message": "\u003c\u0026vencsys CLK_VENC_VENC\u003e,\n\u003c\u0026vencsys CLK_VENC_GALS\u003e;",
       "revId": "b1cbaaf777384a133ab8c95f110963074b93be32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298728df_6a050561",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1484568
+      },
+      "writtenOn": "2021-08-30T03:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def73849_1c89933f",
+      "revId": "b1cbaaf777384a133ab8c95f110963074b93be32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
