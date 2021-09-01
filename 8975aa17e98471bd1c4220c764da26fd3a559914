@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c20fd992_f587dc7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-01T01:02:09Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   net/bluetooth/hci_core.c\n  CC [M]  net/bluetooth/hci_core.o\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  LD [M]  net/bluetooth/bluetooth.o\nmake[1]: \u0027arch/arm64/boot/Image.gz\u0027 is up to date.\n  Building modules, stage 2.\n  MODPOST 210 modules\n  CC      net/bluetooth/bluetooth.mod.o\n  LD [M]  net/bluetooth/bluetooth.ko\n",
+      "revId": "8975aa17e98471bd1c4220c764da26fd3a559914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "57ac3110_6e840c2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-01T01:02:09Z",
+      "side": 1,
+      "message": "stderr:\nnet/bluetooth/hci_core.c: note: in included file (through include/linux/uaccess.h, include/linux/crypto.h):\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\n./arch/arm64/include/asm/uaccess.h:100:24: warning: incorrect type in argument 1 (different base types)\n./arch/arm64/include/asm/uaccess.h:100:24:    expected void const volatile [noderef] \u003casn:1\u003e *\n./arch/arm64/include/asm/uaccess.h:100:24:    got unsigned long addr\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from include/linux/mutex.h:19,\n                 from include/linux/rfkill.h:35,\n                 from net/bluetooth/hci_core.c:29:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from include/linux/if_ether.h:23,\n                 from include/uapi/linux/ethtool.h:17,\n                 from include/linux/ethtool.h:17,\n                 from include/linux/netdevice.h:42,\n                 from include/net/sock.h:51,\n                 from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/linux/skbuff.h: In function ‘skb_add_data’:\ninclude/linux/skbuff.h:2687:23: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]\n 2687 |          \u0026csum, from) \u003d\u003d copy) {\n      |                       ^~\ninclude/linux/skbuff.h:2691:60: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]\n 2691 |  } else if (copy_from_iter(skb_put(skb, copy), copy, from) \u003d\u003d copy)\n      |                                                            ^~\ninclude/linux/skbuff.h: In function ‘skb_can_coalesce’:\ninclude/linux/skbuff.h:2705:14: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n 2705 |          off \u003d\u003d frag-\u003epage_offset + skb_frag_size(frag);\n      |              ^~\ninclude/linux/skbuff.h: In function ‘memcpy_from_msg’:\ninclude/linux/skbuff.h:2933:51: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]\n 2933 |  return copy_from_iter(data, len, \u0026msg-\u003emsg_iter) \u003d\u003d len ? 0 : -EFAULT;\n      |                                                   ^~\ninclude/linux/skbuff.h: In function ‘memcpy_to_msg’:\ninclude/linux/skbuff.h:2938:49: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]\n 2938 |  return copy_to_iter(data, len, \u0026msg-\u003emsg_iter) \u003d\u003d len ? 0 : -EFAULT;\n      |                                                 ^~\nIn file included from include/net/inet_frag.h:4,\n                 from include/net/netns/ipv4.h:9,\n                 from include/net/net_namespace.h:17,\n                 from include/linux/netdevice.h:43,\n                 from include/net/sock.h:51,\n                 from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/linux/rhashtable.h: In function ‘rht_grow_above_75’:\ninclude/linux/rhashtable.h:264:34: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  264 |  return atomic_read(\u0026ht-\u003enelems) \u003e (tbl-\u003esize / 4 * 3) \u0026\u0026\n      |                                  ^\ninclude/linux/rhashtable.h: In function ‘rht_shrink_below_30’:\ninclude/linux/rhashtable.h:277:34: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  277 |  return atomic_read(\u0026ht-\u003enelems) \u003c (tbl-\u003esize * 3 / 10) \u0026\u0026\n      |                                  ^\ninclude/linux/rhashtable.h: In function ‘rht_grow_above_100’:\ninclude/linux/rhashtable.h:289:34: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  289 |  return atomic_read(\u0026ht-\u003enelems) \u003e tbl-\u003esize \u0026\u0026\n      |                                  ^\ninclude/linux/rhashtable.h: In function ‘rht_grow_above_max’:\ninclude/linux/rhashtable.h:302:34: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n  302 |         atomic_read(\u0026ht-\u003enelems) \u003e\u003d ht-\u003ep.insecure_max_entries;\n      |                                  ^~\nIn file included from include/net/sock.h:51,\n                 from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/linux/netdevice.h: In function ‘__skb_gro_checksum_validate_needed’:\ninclude/linux/netdevice.h:2413:34: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n 2413 |   skb_checksum_start_offset(skb) \u003c\n      |                                  ^\nIn file included from include/uapi/linux/stddef.h:1,\n                 from include/linux/stddef.h:4,\n                 from ./include/uapi/linux/posix_types.h:4,\n                 from include/uapi/linux/types.h:13,\n                 from include/linux/types.h:5,\n                 from include/uapi/linux/rfkill.h:22,\n                 from include/linux/rfkill.h:21,\n                 from net/bluetooth/hci_core.c:29:\ninclude/linux/netdevice.h: In function ‘get_netdev_rx_queue_index’:\ninclude/linux/netdevice.h:3051:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]\n 3051 |  BUG_ON(index \u003e\u003d dev-\u003enum_rx_queues);\n      |               ^~\ninclude/linux/compiler.h:182:42: note: in definition of macro ‘unlikely’\n  182 | # define unlikely(x) __builtin_expect(!!(x), 0)\n      |                                          ^\ninclude/linux/netdevice.h:3051:2: note: in expansion of macro ‘BUG_ON’\n 3051 |  BUG_ON(index \u003e\u003d dev-\u003enum_rx_queues);\n      |  ^~~~~~\nIn file included from include/net/sock.h:51,\n                 from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/linux/netdevice.h: In function ‘netif_msg_init’:\ninclude/linux/netdevice.h:3325:37: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]\n 3325 |  if (debug_value \u003c 0 || debug_value \u003e\u003d (sizeof(u32) * 8))\n      |                                     ^~\nIn file included from include/net/rtnetlink.h:5,\n                 from include/net/sch_generic.h:12,\n                 from include/linux/filter.h:16,\n                 from include/net/sock.h:63,\n                 from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/net/netlink.h: In function ‘nlmsg_ok’:\ninclude/net/netlink.h:345:18: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘const unsigned int’} and ‘int’ [-Wsign-compare]\n  345 |   nlh-\u003enlmsg_len \u003c\u003d remaining);\n      |                  ^~\ninclude/net/netlink.h: In function ‘nlmsg_parse’:\ninclude/net/netlink.h:380:21: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘const unsigned int’} and ‘int’ [-Wsign-compare]\n  380 |  if (nlh-\u003enlmsg_len \u003c nlmsg_msg_size(hdrlen))\n      |                     ^\ninclude/net/netlink.h: In function ‘nlmsg_validate’:\ninclude/net/netlink.h:413:21: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘const unsigned int’} and ‘int’ [-Wsign-compare]\n  413 |  if (nlh-\u003enlmsg_len \u003c nlmsg_msg_size(hdrlen))\n      |                     ^\nIn file included from include/net/sch_generic.h:12,\n                 from include/linux/filter.h:16,\n                 from include/net/sock.h:63,\n                 from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/net/rtnetlink.h: In function ‘rtnl_msg_family’:\ninclude/net/rtnetlink.h:20:21: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]\n   20 |  if (nlmsg_len(nlh) \u003e\u003d sizeof(struct rtgenmsg))\n      |                     ^~\nIn file included from include/uapi/linux/stddef.h:1,\n                 from include/linux/stddef.h:4,\n                 from ./include/uapi/linux/posix_types.h:4,\n                 from include/uapi/linux/types.h:13,\n                 from include/linux/types.h:5,\n                 from include/uapi/linux/rfkill.h:22,\n                 from include/linux/rfkill.h:21,\n                 from net/bluetooth/hci_core.c:29:\ninclude/net/sch_generic.h: In function ‘qdisc_cb_private_validate’:\ninclude/net/sch_generic.h:267:33: warning: comparison of integer expressions of different signedness: ‘long unsigned int’ and ‘int’ [-Wsign-compare]\n  267 |  BUILD_BUG_ON(sizeof(qcb-\u003edata) \u003c sz);\n      |                                 ^\ninclude/linux/compiler.h:495:19: note: in definition of macro ‘__compiletime_assert’\n  495 |   bool __cond \u003d !(condition);    \\\n      |                   ^~~~~~~~~\ninclude/linux/compiler.h:515:2: note: in expansion of macro ‘_compiletime_assert’\n  515 |  _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)\n      |  ^~~~~~~~~~~~~~~~~~~\ninclude/linux/build_bug.h:47:37: note: in expansion of macro ‘compiletime_assert’\n   47 | #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)\n      |                                     ^~~~~~~~~~~~~~~~~~\ninclude/linux/build_bug.h:71:2: note: in expansion of macro ‘BUILD_BUG_ON_MSG’\n   71 |  BUILD_BUG_ON_MSG(condition, \"BUILD_BUG_ON failed: \" #condition)\n      |  ^~~~~~~~~~~~~~~~\ninclude/net/sch_generic.h:267:2: note: in expansion of macro ‘BUILD_BUG_ON’\n  267 |  BUILD_BUG_ON(sizeof(qcb-\u003edata) \u003c sz);\n      |  ^~~~~~~~~~~~\nIn file included from include/net/sock.h:63,\n                 from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/linux/filter.h: In function ‘bpf_needs_clear_a’:\ninclude/linux/filter.h:517:16: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘const unsigned int’} and ‘int’ [-Wsign-compare]\n  517 |   if (first-\u003ek \u003d\u003d SKF_AD_OFF + SKF_AD_ALU_XOR_X)\n      |                ^~\nIn file included from include/net/bluetooth/bluetooth.h:29,\n                 from net/bluetooth/hci_core.c:37:\ninclude/net/sock.h: In function ‘skb_do_copy_data_nocache’:\ninclude/net/sock.h:1883:54: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]\n 1883 |   if (csum_and_copy_from_iter(to, copy, \u0026csum, from) !\u003d copy)\n      |                                                      ^~\ninclude/net/sock.h:1887:46: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]\n 1887 |   if (copy_from_iter_nocache(to, copy, from) !\u003d copy)\n      |                                              ^~\ninclude/net/sock.h:1889:44: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]\n 1889 |  } else if (copy_from_iter(to, copy, from) !\u003d copy)\n      |                                            ^~\nnet/bluetooth/hci_core.c: In function ‘hci_inquiry_cache_lookup_resolve’:\nnet/bluetooth/hci_core.c:1078:51: warning: comparison of integer expressions of different signedness: ‘enum \u003canonymous\u003e’ and ‘int’ [-Wsign-compare]\n 1078 |   if (!bacmp(bdaddr, BDADDR_ANY) \u0026\u0026 e-\u003ename_state \u003d\u003d state)\n      |                                                   ^~\nnet/bluetooth/hci_core.c: In function ‘hci_chan_sent’:\nnet/bluetooth/hci_core.c:4266:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4266 |   if (hci_conn_num(hdev, type) \u003d\u003d conn_num)\n      |                                ^~\nnet/bluetooth/hci_core.c: In function ‘hci_prio_recalculate’:\nnet/bluetooth/hci_core.c:4342:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4342 |   if (hci_conn_num(hdev, type) \u003d\u003d num)\n      |                                ^~\nnet/bluetooth/hci_core.c: In function ‘hci_sched_sco’:\nnet/bluetooth/hci_core.c:4385:19: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4385 |    if (conn-\u003esent \u003d\u003d ~0)\n      |                   ^~\nnet/bluetooth/hci_core.c: In function ‘hci_sched_esco’:\nnet/bluetooth/hci_core.c:4409:19: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4409 |    if (conn-\u003esent \u003d\u003d ~0)\n      |                   ^~\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/seqlock.h:35,\n                 from include/linux/time.h:5,\n                 from include/uapi/linux/timex.h:56,\n                 from include/linux/timex.h:56,\n                 from include/linux/sched.h:19,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from include/linux/stat.h:5,\n                 from include/linux/module.h:10,\n                 from net/bluetooth/bluetooth.mod.c:1:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "revId": "8975aa17e98471bd1c4220c764da26fd3a559914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9539f877_01016236",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-01T01:02:09Z",
+      "side": 1,
+      "message": "net/bluetooth/hci_core.c:1078:51: warning: comparison of integer expressions of different signedness: ‘enum \u003canonymous\u003e’ and ‘int’ [-Wsign-compare]\n 1078 |   if (!bacmp(bdaddr, BDADDR_ANY) \u0026\u0026 e-\u003ename_state \u003d\u003d state)\n      |                                                   ^~\nnet/bluetooth/hci_core.c: In function ‘hci_chan_sent’:\n",
+      "revId": "8975aa17e98471bd1c4220c764da26fd3a559914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "405a7850_128212c4",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4266,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-01T01:02:09Z",
+      "side": 1,
+      "message": "net/bluetooth/hci_core.c:4266:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4266 |   if (hci_conn_num(hdev, type) \u003d\u003d conn_num)\n      |                                ^~\nnet/bluetooth/hci_core.c: In function ‘hci_prio_recalculate’:\n",
+      "revId": "8975aa17e98471bd1c4220c764da26fd3a559914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "89ed2d09_8c677896",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4342,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-01T01:02:09Z",
+      "side": 1,
+      "message": "net/bluetooth/hci_core.c:4342:32: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4342 |   if (hci_conn_num(hdev, type) \u003d\u003d num)\n      |                                ^~\nnet/bluetooth/hci_core.c: In function ‘hci_sched_sco’:\n",
+      "revId": "8975aa17e98471bd1c4220c764da26fd3a559914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b9945577_be0cdc5d",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-01T01:02:09Z",
+      "side": 1,
+      "message": "net/bluetooth/hci_core.c:4385:19: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4385 |    if (conn-\u003esent \u003d\u003d ~0)\n      |                   ^~\nnet/bluetooth/hci_core.c: In function ‘hci_sched_esco’:\n",
+      "revId": "8975aa17e98471bd1c4220c764da26fd3a559914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "400420fe_f174afc5",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4409,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-01T01:02:09Z",
+      "side": 1,
+      "message": "net/bluetooth/hci_core.c:4409:19: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]\n 4409 |    if (conn-\u003esent \u003d\u003d ~0)\n      |                   ^~\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/seqlock.h:35,\n                 from include/linux/time.h:5,\n                 from include/uapi/linux/timex.h:56,\n                 from include/linux/timex.h:56,\n                 from include/linux/sched.h:19,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from include/linux/stat.h:5,\n                 from include/linux/module.h:10,\n                 from net/bluetooth/bluetooth.mod.c:1:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "revId": "8975aa17e98471bd1c4220c764da26fd3a559914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
