@@ -91,6 +91,10 @@ struct cmdq_pkt {
 	struct cmdq_task_cb	async_cb;
 	void			*cl;
 	void			*crtc;
+	u64			rec_submit;
+	u64			rec_trigger;
+	u64			rec_irq;
+	u64			rec_done;
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);
