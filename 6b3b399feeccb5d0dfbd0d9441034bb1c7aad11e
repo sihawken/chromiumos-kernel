@@ -16,6 +16,23 @@
       "message": "Hayes,\nthanks for posting the patches to Chrome OS kernel repo. I would approve this patch except I don\u0027t know if this will interfere with patches AlvinSA Chen (compal) has submitted. I\u0027ll add him to CC and he can perhaps provide feedback.\n\nI also don\u0027t want to waste your time backporting patches to all the other kernels we support (in order to keep drivers consistent across all the devices we support). I\u0027ll follow up later with cherrypicks to other kernels: chromeos-5.4, -4.19, -4.4 (I\u0027m ignoring 4.14 for now but might have to include that).",
       "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d87487_10e4431e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-01T19:15:05Z",
+      "side": 1,
+      "message": "+AlvinSA Chen (compal)",
+      "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
