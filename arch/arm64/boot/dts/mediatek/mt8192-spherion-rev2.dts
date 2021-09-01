@@ -26,11 +26,21 @@
 
 &i2c0 {
 	/* elan touchscreen */
-	touchscreen: touchscreen@10 {
+	touchscreen@10 {
 		compatible =  "elan,ekth3500";
 		reg = <0x10>;
 		interrupt-parent = <&pio>;
 		interrupts = <21 IRQ_TYPE_LEVEL_LOW>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
+	};
+	/* raydium touchscreen */
+	touchscreen@39 {
+		compatible =  "raydium,rm32380";
+		reg = <0x39>;
+		interrupt-parent = <&pio>;
+		interrupts = <21 IRQ_TYPE_EDGE_FALLING>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
