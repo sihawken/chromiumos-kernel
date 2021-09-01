@@ -2314,7 +2314,7 @@
 			};
 		};
 
-		funnel@6041000 {
+		funnel_in0: funnel@6041000 {
 			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
 			reg = <0 0x06041000 0 0x1000>;
 
@@ -2342,7 +2342,7 @@
 			};
 		};
 
-		funnel@6042000 {
+		funnel_in1: funnel@6042000 {
 			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
 			reg = <0 0x06042000 0 0x1000>;
 
@@ -2458,7 +2458,7 @@
 			};
 		};
 
-		funnel@6b04000 {
+		funnel_swao: funnel@6b04000 {
 			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
 			reg = <0 0x06b04000 0 0x1000>;
 
@@ -2772,7 +2772,7 @@
 			};
 		};
 
-		funnel@7810000 {
+		funnel_apss_merg: funnel@7810000 {
 			compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
 			reg = <0 0x07810000 0 0x1000>;
 
