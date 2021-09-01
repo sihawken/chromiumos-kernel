@@ -16,6 +16,8 @@
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/of_device.h>
+#include <linux/ktime.h>
+#include <linux/iommu.h>
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
@@ -54,7 +56,7 @@
 
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
-
+#define CMDQ_GET_TIME_US	(ktime_to_ns(ktime_get())/1000)
 /*
  * instruction time-out
  * cycles to issue instruction time-out interrupt for wait and poll instructions
@@ -91,6 +93,7 @@ struct cmdq {
 	u8			shift_pa;
 	bool			control_by_sw;
 	u32			gce_num;
+	struct iommu_domain *domain;
 };
 
 struct gce_plat {
@@ -107,6 +110,42 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 	return cmdq->shift_pa;
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
+
+static void *cmdq_map_va_from_iova(struct cmdq *cmdq,
+    unsigned long iova)
+{
+    phys_addr_t pa;
+    void __iomem *va;
+
+    pa = iommu_iova_to_phys(cmdq->domain, iova);
+    va = phys_to_virt(pa);
+
+    return va;
+}
+
+static void cmdq_dump_pkt_buffer(struct cmdq *cmdq, struct cmdq_task *task)
+{
+	int i, j;
+
+	for (i = 0; i < task->pkt->cmd_buf_size; i+=8) {
+		// check the instruction offset is MDP_RDMA_UFO_DEC_LENGTH_BASE_Y
+		if ((readl(task->pkt->va_base+i+4) & 0x00000fff) == 0xf20) {
+			unsigned long iova = readl(task->pkt->va_base);
+			void *va = cmdq_map_va_from_iova(cmdq, iova);
+			unsigned char *buf = (unsigned char *)va;
+			if (va) {
+				pr_info("va: 0x%lx, dump first 16 bytes of RDMA output buffer:", (unsigned long)va);
+				pr_info("0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x",
+					*buf, *(buf+1), *(buf+2), *(buf+3), *(buf+4), *(buf+5), *(buf+6), *(buf+7),
+					*(buf+8), *(buf+9), *(buf+10), *(buf+11), *(buf+12), *(buf+13), *(buf+14), *(buf+15));
+			} else {
+				pr_info("failed to cmdq_map_va_from_iova(iova=0x%lx, va=0x%lx)", iova, (unsigned long)va);
+			}
+		}
+
+		//pr_info("cmd_buf[%d]=0x%08x0x%8\n", i, readl(task->pkt->va_base+4), readl(task->pkt->va_base));
+	}
+}
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -208,6 +247,7 @@ static void cmdq_task_exec_done(struct cmdq_task *task, enum cmdq_cb_status sta)
 	WARN_ON(cb->cb == (cmdq_async_flush_cb)NULL);
 	data.sta = sta;
 	data.data = cb->data;
+	((struct cmdq_pkt*)data.data)->rec_irq = CMDQ_GET_TIME_US;
 	cb->cb(data);
 
 	list_del(&task->list_entry);
@@ -381,7 +421,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		       thread->base + CMDQ_THR_CURR_ADDR);
 		writel((task->pa_base + pkt->cmd_buf_size) >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_END_ADDR);
-
+		cmdq_dump_pkt_buffer(cmdq, task);
 		writel(CMDQ_INSTN_TIMEOUT_CYCLES, thread->base + CMDQ_THR_INSTN_TIMEOUT_CYCLES);
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
@@ -392,6 +432,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 			cmdq->shift_pa;
 		end_pa = readl(thread->base + CMDQ_THR_END_ADDR) <<
 			cmdq->shift_pa;
+		cmdq_dump_pkt_buffer(cmdq, task);
 		/* check boundary */
 		if (curr_pa == end_pa - CMDQ_INST_SIZE ||
 		    curr_pa == end_pa) {
@@ -407,6 +448,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		cmdq_thread_resume(thread);
 	}
 	list_move_tail(&task->list_entry, &thread->task_busy_list);
+	pkt->rec_trigger = CMDQ_GET_TIME_US;
 
 	return 0;
 }
@@ -636,6 +678,10 @@ static int cmdq_probe(struct platform_device *pdev)
 	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
 
 	cmdq_init(cmdq);
+
+	cmdq->domain = iommu_get_domain_for_dev(dev);
+	if (!cmdq->domain)
+	    pr_err("Could not gce iommu domain");
 
 	return 0;
 }
