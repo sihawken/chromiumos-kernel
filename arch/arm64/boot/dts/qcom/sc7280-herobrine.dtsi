@@ -1044,6 +1044,7 @@ ap_ec_spi: &spi8 {
 };
 
 ap_spi_fp: &spi11 {
+	status = "okay";
 	pinctrl-0 = <&qup_spi11_data_clk>, <&qup_spi11_cs_gpio_init_high>, <&qup_spi11_cs_gpio>;
 	cs-gpios = <&tlmm 47 GPIO_ACTIVE_LOW>;
 
@@ -1053,7 +1054,7 @@ ap_spi_fp: &spi11 {
 		interrupt-parent = <&tlmm>;
 		interrupts = <61 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&fp_to_ap_irq_l>;
+		pinctrl-0 = <&fp_to_ap_irq_l>, <&fp_rst_l>, <&fpmcu_boot0>;
 		spi-max-frequency = <3000000>;
 	};
 };
@@ -1396,6 +1397,20 @@ ap_spi_fp: &spi11 {
 		function = "gpio";
 		drive-strength = <2>;
 		/* Has external pulldown */
+		bias-disable;
+	};
+
+	fpmcu_boot0: fpmcu-boot0 {
+		pins = "gpio77";
+		function = "gpio";
+		output-low;
+		bias-disable;
+	};
+
+	fp_rst_l: fp-rst-l {
+		pins = "gpio78";
+		function = "gpio";
+		output-high;
 		bias-disable;
 	};
 
