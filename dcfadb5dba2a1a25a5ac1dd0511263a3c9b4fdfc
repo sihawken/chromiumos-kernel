@@ -1,0 +1,764 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "936cdb48_57d7b1bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#49: FILE: drivers/gpu/drm/i915/i915_drv.c:2799:\n+\tDOWNSTREAM_DRM_IOCTL_DEF_DRV(I915_PXP_OPS, i915_pxp_ops_ioctl, DRM_RENDER_ALLOW),\n\nWARNING:LONG_LINE: line over 80 characters\n#154: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.c:247:\n+\tstruct downstream_drm_i915_pxp_set_session_status_params __user *uparams \u003d\n\nWARNING:LONG_LINE: line over 80 characters\n#191: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.c:284:\n+int i915_pxp_ops_ioctl(struct drm_device *dev, void *data, struct drm_file *drmfile)\n\nWARNING:LONG_LINE: line over 80 characters\n#205: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.c:298:\n+\t\tpxp_ops-\u003estatus \u003d DOWNSTREAM_DRM_I915_PXP_OP_STATUS_SESSION_NOT_AVAILABLE;\n\nWARNING:LONG_LINE: line over 80 characters\n#219: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.c:312:\n+\t\tpxp_ops-\u003estatus \u003d DOWNSTREAM_DRM_I915_PXP_OP_STATUS_RETRY_REQUIRED;\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:ExO)\n#263: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:45:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)\n#263: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:45:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n   ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)\n#263: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:45:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:OxW)\n#263: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:45:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n       ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:ExO)\n#264: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:46:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)\n#264: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:46:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n   ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)\n#264: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:46:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:OxE)\n#264: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:46:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n       ^\n\nWARNING:LONG_LINE: line over 80 characters\n#267: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:49:\n+int i915_pxp_ops_ioctl(struct drm_device *dev, void *data, struct drm_file *drmfile);\n\nWARNING:LONG_LINE: line over 80 characters\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n\nWARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:ExO)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n   ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003e\u0027 (ctx:OxW)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n       ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n                                    ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n                                         ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n                                             ^\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cImplement\u003e\n#268: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:50:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e 64e4729a5eac (CHROMIUM: drm/i915/pxp: Implement ioctl actions to manage a user session)\n\nWARNING:LONG_LINE: line over 80 characters\n#277: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.h:72:\n+static inline int i915_pxp_ops_ioctl(struct drm_device *dev, void *data, struct drm_file *drmfile)\n\nWARNING:LONG_LINE: line over 80 characters\n#307: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_cmd.c:116:\n+\tcs \u003d intel_ring_begin(rq, SESSION_TERMINATION_LEN(hweight32(mask)) + WAIT_LEN);\n\nWARNING:LONG_LINE: line over 80 characters\n#456: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:129:\n+\t__init_session_entry(\u0026pxp-\u003earb_session, NULL, DOWNSTREAM_DRM_I915_PXP_MODE_HM, ARB_SESSION);\n\nWARNING:LONG_LINE_COMMENT: line over 80 characters\n#468: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:141:\n+ * intel_pxp_sm_ioctl_reserve_session - To reserve an available protected session.\n\nWARNING:LONG_LINE: line over 80 characters\n#475: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:148:\n+int intel_pxp_sm_ioctl_reserve_session(struct intel_pxp *pxp, struct drm_file *drmfile,\n\nWARNING:LONG_LINE_COMMENT: line over 80 characters\n#511: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:184:\n+ * intel_pxp_sm_ioctl_terminate_session - To terminate an active HW session and free its entry.\n\nWARNING:LONG_LINE_COMMENT: line over 80 characters\n#514: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:187:\n+ * @session_id: Session identifier of the session, containing type and index info\n\nWARNING:LONG_LINE_COMMENT: line over 80 characters\n#542: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:215:\n+ * intel_pxp_sm_ioctl_mark_session_in_play - Put an reserved session to \"in_play\" state\n\nWARNING:LONG_LINE_COMMENT: line over 80 characters\n#545: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:218:\n+ * @session_id: Session identifier of the session, containing type and index info\n\nWARNING:LONG_LINE: line over 80 characters\n#598: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:282:\n+\tfor_each_set_bit(idx, pxp-\u003ereserved_sessions, INTEL_PXP_MAX_HWDRM_SESSIONS) {\n\nWARNING:LONG_LINE: line over 80 characters\n#609: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:293:\n+\tfor_each_set_bit(idx, pxp-\u003ereserved_sessions, INTEL_PXP_MAX_HWDRM_SESSIONS) {\n\nWARNING:LONG_LINE: line over 80 characters\n#685: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.h:20:\n+int intel_pxp_sm_ioctl_reserve_session(struct intel_pxp *pxp, struct drm_file *drmfile,\n\nWARNING:LONG_LINE_COMMENT: line over 80 characters\n#715: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_types.h:28:\n+\t/** @drmfile: pointer to drm_file, which is allocated on device file open() call */\n\nCHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment\n#749: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_types.h:89:\n+\tstruct mutex session_mutex;\n\ntotal: 8 errors, 21 warnings, 10 checks, 678 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5a26a5f7_c8ebf2b4",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ec4228f7_a6f24158",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "edb787e4_743847a3",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c1824342_3ddb0652",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "74693901_c249a034",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1016c4ee_5b227468",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:OxW)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa9f9209_a04f5342",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "29266834_99e2c3fa",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:ExO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "985efa19_05b1aa43",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9ea71db7_f2a8d49e",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:ExO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "08ce38d5_fcb5ef14",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "773bdbae_5142f320",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:OxE)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "86eedf98_a62fa4f0",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8cd04b2e_3848f9ac",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0f68e24a_635e6ef8",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fec68720_abd83ff6",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2b243006_6b5137a9",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "045a7f08_7b25e180",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "84720791_0daa333a",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:ExO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36f33822_c86c4265",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003e\u0027 (ctx:OxW)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ee3a363c_7344ec5b",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cImplement\u003e",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f22ebb5_d6953184",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxV)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9983c6c2_add8205a",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "daf6375c_069a69fc",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df402cae_5566f51c",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9976e75f_9766cd88",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d7b6c55a_57396268",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_cmd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5f73d47_50ff9341",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dfb18709_c0716d3b",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9701befc_8759274f",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "149c3192_384f7a21",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "126cc5a9_0b33ca30",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0bc58f44_e40bb224",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0890f955_d8754c06",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eab3692b_edaa0b1a",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b8ea8390_f52bf120",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "936d79bc_8b6c1848",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "18e09bf7_2f964fbe",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "618f33ff_4b321fd4",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:09Z",
+      "side": 1,
+      "message": "CHECK:UNCOMMENTED_DEFINITION: struct mutex definition without comment",
+      "revId": "dcfadb5dba2a1a25a5ac1dd0511263a3c9b4fdfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
