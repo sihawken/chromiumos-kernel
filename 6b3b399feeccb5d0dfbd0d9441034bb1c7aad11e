@@ -51,6 +51,24 @@
       "parentUuid": "89d7423a_5374ab02",
       "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a863547_031dcf4d",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-09-02T02:06:58Z",
+      "side": 1,
+      "message": "\u003e drivers/net/usb/r8152.c:992: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:992: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e \n\nThe following patch would fix it.",
+      "parentUuid": "b2f20737_d4bb75ab",
+      "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
