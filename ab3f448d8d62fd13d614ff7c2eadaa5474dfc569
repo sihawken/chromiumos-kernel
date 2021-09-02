@@ -1,0 +1,1372 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bf55ceb6_4f7b4215",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0ac213e_32b6c0dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro\n#35: FILE: drivers/soc/mediatek/mt8195-mmsys.h:15:\n+\t#define SEL_IN_VPP_MERGE_FROM_DISP_DITHER1\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#38: FILE: drivers/soc/mediatek/mt8195-mmsys.h:18:\n+\t#define SEL_IN_DSC_WRAP0_IN_FROM_VPP_MERGE\t(1 \u003c\u003c 4)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#40: FILE: drivers/soc/mediatek/mt8195-mmsys.h:20:\n+\t#define SEL_IN_DSC_WRAP1_IN_FROM_VPP_MERGE\t(1 \u003c\u003c 5)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#42: FILE: drivers/soc/mediatek/mt8195-mmsys.h:22:\n+\t#define SEL_IN_SINA_VIRTUAL0_FROM_DSC_WRAP1_OUT\t(1 \u003c\u003c 8)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#45: FILE: drivers/soc/mediatek/mt8195-mmsys.h:25:\n+\t#define SEL_IN_DP_INTF0_FROM_VPP_MERGE\t\t(1 \u003c\u003c 12)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#48: FILE: drivers/soc/mediatek/mt8195-mmsys.h:28:\n+\t#define SEL_IN_DSI0_FROM_DISP_DITHER0\t\t(1 \u003c\u003c 16)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#50: FILE: drivers/soc/mediatek/mt8195-mmsys.h:30:\n+\t#define SEL_IN_DSI1_FROM_VPP_MERGE\t\t(1 \u003c\u003c 17)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#52: FILE: drivers/soc/mediatek/mt8195-mmsys.h:32:\n+\t#define SEL_IN_DISP_WDMA1_FROM_VPP_MERGE\t(1 \u003c\u003c 20)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#54: FILE: drivers/soc/mediatek/mt8195-mmsys.h:34:\n+\t#define SEL_IN_DSC_WRAP1_OUT_FROM_DISP_DITHER1\t(1 \u003c\u003c 21)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#56: FILE: drivers/soc/mediatek/mt8195-mmsys.h:36:\n+\t#define SEL_IN_DISP_WDMA0_FROM_VPP_MERGE\t(1 \u003c\u003c 22)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#59: FILE: drivers/soc/mediatek/mt8195-mmsys.h:39:\n+\t#define SOUT_DISP_DITHER0_TO_DSI0\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#61: FILE: drivers/soc/mediatek/mt8195-mmsys.h:41:\n+\t#define SOUT_DISP_DITHER1_TO_VPP_MERGE\t\t(1 \u003c\u003c 1)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#64: FILE: drivers/soc/mediatek/mt8195-mmsys.h:44:\n+\t#define SOUT_VDO1_VIRTUAL0_TO_DP_INTF0\t\t(1 \u003c\u003c 4)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#66: FILE: drivers/soc/mediatek/mt8195-mmsys.h:46:\n+\t#define SOUT_VPP_MERGE_TO_DP_INTF0\t\t(1 \u003c\u003c 8)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#71: FILE: drivers/soc/mediatek/mt8195-mmsys.h:51:\n+\t#define SOUT_VPP_MERGE_TO_DISP_WDMA0\t\t(1 \u003c\u003c 11)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#73: FILE: drivers/soc/mediatek/mt8195-mmsys.h:53:\n+\t#define SOUT_DSC_WRAP0_OUT_TO_SINB_VIRTUAL0\t(1 \u003c\u003c 12)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#76: FILE: drivers/soc/mediatek/mt8195-mmsys.h:56:\n+\t#define SOUT_DSC_WRAP1_OUT_TO_DP_INTF0\t\t(1 \u003c\u003c 16)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#82: FILE: drivers/soc/mediatek/mt8195-mmsys.h:62:\n+    #define SOUT_TO_VPP_MERGE0_P1_SEL (1 \u003c\u003c 0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#102: FILE: drivers/soc/mediatek/mt8195-mmsys.h:82:\n+    #define MERGE4_SOUT_TO_VDOSYS0 (0\u003c\u003c0)\n                                      ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#103: FILE: drivers/soc/mediatek/mt8195-mmsys.h:83:\n+    #define MERGE4_SOUT_TO_DPI0_SEL (1\u003c\u003c0)\n                                       ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#103: FILE: drivers/soc/mediatek/mt8195-mmsys.h:83:\n+    #define MERGE4_SOUT_TO_DPI0_SEL (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#104: FILE: drivers/soc/mediatek/mt8195-mmsys.h:84:\n+    #define MERGE4_SOUT_TO_DPI1_SEL (2\u003c\u003c0)\n                                       ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#105: FILE: drivers/soc/mediatek/mt8195-mmsys.h:85:\n+    #define MERGE4_SOUT_TO_DP_INTF0_SEL (3\u003c\u003c0)\n                                           ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#108: FILE: drivers/soc/mediatek/mt8195-mmsys.h:88:\n+    #define VPP_MERGE0_P0_SEL_IN_FROM_SVPP2 (0\u003c\u003c0)\n                                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#109: FILE: drivers/soc/mediatek/mt8195-mmsys.h:89:\n+    #define VPP_MERGE0_P0_SEL_IN_FROM_MDP_RDMA0 (1\u003c\u003c0)\n                                                   ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#109: FILE: drivers/soc/mediatek/mt8195-mmsys.h:89:\n+    #define VPP_MERGE0_P0_SEL_IN_FROM_MDP_RDMA0 (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#111: FILE: drivers/soc/mediatek/mt8195-mmsys.h:91:\n+    #define VPP_MERGE0_P1_SEL_IN_FROM_SVPP3 (0\u003c\u003c0)\n                                               ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#112: FILE: drivers/soc/mediatek/mt8195-mmsys.h:92:\n+    #define VPP_MERGE0_P1_SEL_IN_FROM_MDP_RDMA1 (1\u003c\u003c0)\n                                                   ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#112: FILE: drivers/soc/mediatek/mt8195-mmsys.h:92:\n+    #define VPP_MERGE0_P1_SEL_IN_FROM_MDP_RDMA1 (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#114: FILE: drivers/soc/mediatek/mt8195-mmsys.h:94:\n+    #define VPP_MERGE1_P0_SEL_IN_FROM_VPP3_ASYNC_SOUT (0\u003c\u003c0)\n                                                         ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#115: FILE: drivers/soc/mediatek/mt8195-mmsys.h:95:\n+    #define VPP_MERGE1_P0_SEL_IN_FROM_MDP_RDMA2 (1\u003c\u003c0)\n                                                   ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#115: FILE: drivers/soc/mediatek/mt8195-mmsys.h:95:\n+    #define VPP_MERGE1_P0_SEL_IN_FROM_MDP_RDMA2 (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#118: FILE: drivers/soc/mediatek/mt8195-mmsys.h:98:\n+    #define MIXER_IN1_SEL_IN_FROM_HDR_VDO_FE0 (0\u003c\u003c0)\n                                                 ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#119: FILE: drivers/soc/mediatek/mt8195-mmsys.h:99:\n+    #define MIXER_IN1_SEL_IN_FROM_MERGE0_ASYNC_SOUT (1\u003c\u003c0)\n                                                       ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#119: FILE: drivers/soc/mediatek/mt8195-mmsys.h:99:\n+    #define MIXER_IN1_SEL_IN_FROM_MERGE0_ASYNC_SOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#121: FILE: drivers/soc/mediatek/mt8195-mmsys.h:101:\n+    #define MIXER_IN2_SEL_IN_FROM_HDR_VDO_FE1 (0\u003c\u003c0)\n                                                 ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#122: FILE: drivers/soc/mediatek/mt8195-mmsys.h:102:\n+    #define MIXER_IN2_SEL_IN_FROM_MERGE1_ASYNC_SOUT (1\u003c\u003c0)\n                                                       ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#122: FILE: drivers/soc/mediatek/mt8195-mmsys.h:102:\n+    #define MIXER_IN2_SEL_IN_FROM_MERGE1_ASYNC_SOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#124: FILE: drivers/soc/mediatek/mt8195-mmsys.h:104:\n+    #define MIXER_IN3_SEL_IN_FROM_HDR_GFX_FE0 (0\u003c\u003c0)\n                                                 ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#125: FILE: drivers/soc/mediatek/mt8195-mmsys.h:105:\n+    #define MIXER_IN3_SEL_IN_FROM_MERGE2_ASYNC_SOUT (1\u003c\u003c0)\n                                                       ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#125: FILE: drivers/soc/mediatek/mt8195-mmsys.h:105:\n+    #define MIXER_IN3_SEL_IN_FROM_MERGE2_ASYNC_SOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#127: FILE: drivers/soc/mediatek/mt8195-mmsys.h:107:\n+    #define MIXER_IN4_SEL_IN_FROM_HDR_GFX_FE1 (0\u003c\u003c0)\n                                                 ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#128: FILE: drivers/soc/mediatek/mt8195-mmsys.h:108:\n+    #define MIXER_IN4_SEL_IN_FROM_MERGE3_ASYNC_SOUT (1\u003c\u003c0)\n                                                       ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#128: FILE: drivers/soc/mediatek/mt8195-mmsys.h:108:\n+    #define MIXER_IN4_SEL_IN_FROM_MERGE3_ASYNC_SOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#130: FILE: drivers/soc/mediatek/mt8195-mmsys.h:110:\n+    #define MIXER_SOUT_SEL_IN_FROM_DISP_MIXER (0\u003c\u003c0)\n                                                 ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#131: FILE: drivers/soc/mediatek/mt8195-mmsys.h:111:\n+    #define MIXER_SOUT_SEL_IN_FROM_MIXER_IN1_SOUT (1\u003c\u003c0)\n                                                     ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#131: FILE: drivers/soc/mediatek/mt8195-mmsys.h:111:\n+    #define MIXER_SOUT_SEL_IN_FROM_MIXER_IN1_SOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#132: FILE: drivers/soc/mediatek/mt8195-mmsys.h:112:\n+    #define MIXER_SOUT_SEL_IN_FROM_MIXER_IN2_SOUT (2\u003c\u003c0)\n                                                     ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#133: FILE: drivers/soc/mediatek/mt8195-mmsys.h:113:\n+    #define MIXER_SOUT_SEL_IN_FROM_MIXER_IN3_SOUTR (3\u003c\u003c0)\n                                                      ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#134: FILE: drivers/soc/mediatek/mt8195-mmsys.h:114:\n+    #define MIXER_SOUT_SEL_IN_FROM_MIXER_IN4_SOUTR (4\u003c\u003c0)\n                                                      ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#136: FILE: drivers/soc/mediatek/mt8195-mmsys.h:116:\n+    #define MERGE4_ASYNC_SEL_IN_FROM_HDR_VDO_BE0 (0\u003c\u003c0)\n                                                    ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#137: FILE: drivers/soc/mediatek/mt8195-mmsys.h:117:\n+    #define MERGE4_ASYNC_SEL_IN_FROM_MIXER_OUT_SOUT (1\u003c\u003c0)\n                                                       ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#137: FILE: drivers/soc/mediatek/mt8195-mmsys.h:117:\n+    #define MERGE4_ASYNC_SEL_IN_FROM_MIXER_OUT_SOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#138: FILE: drivers/soc/mediatek/mt8195-mmsys.h:118:\n+    #define MERGE4_ASYNC_SEL_IN_FROM_MERGE0_ASYNC_SOUT (2\u003c\u003c0)\n                                                          ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#139: FILE: drivers/soc/mediatek/mt8195-mmsys.h:119:\n+    #define MERGE4_ASYNC_SEL_IN_FROM_MERGE1_ASYNC_SOUT (3\u003c\u003c0)\n                                                          ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#140: FILE: drivers/soc/mediatek/mt8195-mmsys.h:120:\n+    #define MERGE4_ASYNC_SEL_IN_FROM_MERGE2_ASYNC_SOUT (4\u003c\u003c0)\n                                                          ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#141: FILE: drivers/soc/mediatek/mt8195-mmsys.h:121:\n+    #define MERGE4_ASYNC_SEL_IN_FROM_MERGE3_ASYNC_SOUT (5\u003c\u003c0)\n                                                          ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#143: FILE: drivers/soc/mediatek/mt8195-mmsys.h:123:\n+    #define DISP_DPI0_SEL_IN_FROM_VPP_MERGE4_MOUT (0\u003c\u003c0)\n                                                     ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#144: FILE: drivers/soc/mediatek/mt8195-mmsys.h:124:\n+    #define DISP_DPI0_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1\u003c\u003c0)\n                                                              ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#144: FILE: drivers/soc/mediatek/mt8195-mmsys.h:124:\n+    #define DISP_DPI0_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#145: FILE: drivers/soc/mediatek/mt8195-mmsys.h:125:\n+    #define DISP_DPI0_SEL_IN_FROM_VDO0_DSC_DL_ASYNC_MOUT (2\u003c\u003c0)\n                                                            ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#147: FILE: drivers/soc/mediatek/mt8195-mmsys.h:127:\n+    #define DISP_DPI1_SEL_IN_FROM_VPP_MERGE4_MOUT (0\u003c\u003c0)\n                                                     ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#148: FILE: drivers/soc/mediatek/mt8195-mmsys.h:128:\n+    #define DISP_DPI1_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1\u003c\u003c0)\n                                                              ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#148: FILE: drivers/soc/mediatek/mt8195-mmsys.h:128:\n+    #define DISP_DPI1_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#149: FILE: drivers/soc/mediatek/mt8195-mmsys.h:129:\n+    #define DISP_DPI1_SEL_IN_FROM_VDO0_DSC_DL_ASYNC_MOUT (2\u003c\u003c0)\n                                                            ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#151: FILE: drivers/soc/mediatek/mt8195-mmsys.h:131:\n+    #define DISP_DP_INTF0_SEL_IN_FROM_VPP_MERGE4_MOUT (0\u003c\u003c0)\n                                                         ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#152: FILE: drivers/soc/mediatek/mt8195-mmsys.h:132:\n+    #define DISP_DP_INTF0_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1\u003c\u003c0)\n                                                                  ^\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#152: FILE: drivers/soc/mediatek/mt8195-mmsys.h:132:\n+    #define DISP_DP_INTF0_SEL_IN_FROM_VDO0_MERGE_DL_ASYNC_MOUT (1\u003c\u003c0)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)\n#153: FILE: drivers/soc/mediatek/mt8195-mmsys.h:133:\n+    #define DISP_DP_INTF0_SEL_IN_FROM_VDO0_DSC_DL_ASYNC_MOUT (2\u003c\u003c0)\n                                                                ^\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#233: FILE: include/linux/soc/mediatek/mtk-mmsys.h:62:\n+};\n+extern struct mtk_mmsys_conn_funcs mt2701_mmsys_funcs;\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 1 warnings, 70 checks, 210 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d49090d1_06b35319",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9661d20d_1231849b",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ad628948_6ec34487",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5a3df7bf_74342b63",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "567607e7_d712107a",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fdefc8ed_422874dd",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7f101132_1d9abaf5",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3e22d05d_170c1c60",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1d042c7_7370e913",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7ff27fe5_cbeaa9d0",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "61dda99b_b9fca795",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8c1f0f2f_2f5ba885",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b725626f_ebee074d",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "33784dc0_ccf23511",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "755865c1_9eee33a3",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b7e49c84_dc8a1ae0",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1491964c_d69558ba",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "273058b1_643d9995",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7723c517_409bed5f",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "81065e3c_a04499aa",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3d617e8c_e342fbc1",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d77c8ea7_62135457",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc51f268_d40f3ec0",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8ca3eb60_0f4385cf",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb216c2d_d4b26e09",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d66ea12b_56cf5f20",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0967e03a_58733fcf",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ace55123_2a84e06a",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1296b3d8_79ca8591",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c25726f_abb1c472",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f1cedac_3121c299",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6c1db26_d6ff2b82",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c76b612_fc996229",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "64f635f3_2b4c1254",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8eab715_edb97496",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bac69835_f1b9fd78",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f5e2d8f3_067eef4e",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1b18b5ac_3111f5ca",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9f7025e3_f893d500",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eaa4248e_66a93753",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80150fd5_db208832",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d8398f6d_f3f6e3b4",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "43e5fed3_f5c830c9",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "54f7ab82_e7598f58",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bdcc59cc_31612707",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "300355b1_40732bb3",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7c6fd81a_a96d4017",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b4928651_ddcde8a2",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ffa2ba56_123b64b0",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ac7a279a_dd7aea45",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b404e824_16ccf95e",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "57bf66e8_8a0e4bd5",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cce8fa55_0ea44c6b",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a6b6e412_dc41d869",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4f556160_3a89207e",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ab7a2424_783cc85d",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "39259e8b_335575a1",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2340a640_6c71a529",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a5f5e80f_f32e3e54",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "21d98043_54d48899",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c1a8a51_5f55a1f7",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "14c27a8a_0dda5060",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8b4d7dc1_5fd0e650",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "98f9b204_2657f510",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ac375c71_c6c4addc",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b43cc096_def7e243",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "788a56b7_83e65b60",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2c6dd1a6_d17db5fd",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3129be15_314fe90f",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:VxV)",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62113b83_6f7b32fa",
+        "filename": "include/linux/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 71
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:00:47Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
