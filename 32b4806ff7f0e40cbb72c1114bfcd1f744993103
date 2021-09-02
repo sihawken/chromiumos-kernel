@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f4600ca6_8ff03396",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:22Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027",
+      "revId": "32b4806ff7f0e40cbb72c1114bfcd1f744993103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cbdc1900_ef79b350",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:22Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027\n#35: FILE: drivers/gpu/drm/mediatek/mtk_drm_drv.c:164:\n+static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] \u003d {\n+\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"jason-jh.lin\" \u003cjason-jh.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Jason-JH.Lin \u003cjason-jh.lin@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 1 warnings, 1 checks, 102 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "32b4806ff7f0e40cbb72c1114bfcd1f744993103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "349d9a1c_47d71680",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:54:22Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027",
+      "revId": "32b4806ff7f0e40cbb72c1114bfcd1f744993103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
