@@ -1,0 +1,384 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8d30d9c7_00d51222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "92961073_6f730dfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#82: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:128:\n+\tuint32_t msg_id;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#83: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:129:\n+\tuint32_t inst_id;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#84: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:130:\n+\tuint32_t data[4];\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#85: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:131:\n+\tuint32_t param_type;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#86: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:132:\n+\tuint32_t codec_type;\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#89: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:135:\n+\n+\n\nWARNING:TYPO_SPELLING: \u0027exeuction\u0027 may be misspelled - perhaps \u0027execution\u0027?\n#93: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:139:\n+ * @status\t: VPU exeuction result\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#99: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:145:\n+\tuint32_t msg_id;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027s32\u0027 over \u0027int32_t\u0027\n#100: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:146:\n+\tint32_t status;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027\n#101: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:147:\n+\tuint64_t ap_inst_addr;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#102: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:148:\n+\tuint32_t data[4];\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#103: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:149:\n+\tuint32_t param_type;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#104: FILE: drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h:150:\n+\tuint32_t reserved;\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#116: FILE: drivers/media/platform/mtk-vcodec/vdec_vpu_if.c:57:\n+static void handle_get_param_msg_ack(\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#125: FILE: drivers/media/platform/mtk-vcodec/vdec_vpu_if.c:66:\n+\tswitch(msg-\u003eparam_type) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#155: FILE: drivers/media/platform/mtk-vcodec/vdec_vpu_if.c:245:\n+int vpu_dec_get_param(struct vdec_vpu_inst *vpu, uint32_t *data,\n+\tunsigned int len, unsigned int param_type)\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#193: FILE: drivers/media/platform/mtk-vcodec/vdec_vpu_if.h:32:\n+ * @fb_sz ^I: frame buffer size of each plane$\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#219: FILE: drivers/media/platform/mtk-vcodec/vdec_vpu_if.h:120:\n+int vpu_dec_get_param(struct vdec_vpu_inst *vpu, uint32_t *data,\n+\tunsigned int len, unsigned int param_type);\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027\n\ntotal: 1 errors, 3 warnings, 15 checks, 174 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "deb61bd4_53a392f6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e37400f5_103951a1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "444d89de_be8666e7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "50cd94e5_b0e3b451",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "809d4ff3_460c2442",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "edc29d32_bf2b17c6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1e9ffdbe_35e8e0ec",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "WARNING:TYPO_SPELLING: \u0027exeuction\u0027 may be misspelled - perhaps \u0027execution\u0027?",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "03fa7889_ede53861",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c06359c3_40b824a9",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027s32\u0027 over \u0027int32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f26704b8_183eb248",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "98fcfdd6_44071cfe",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2cb2d11c_27740e6e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "91264ebf_3964b2dd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b51fe941_b8eb21ae",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "17e54bcb_808d2c3b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e60fe515_ca79b455",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7387ddc2_7a4d0884",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "361d55ca_07a4aee4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:37Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
