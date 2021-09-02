@@ -96,6 +96,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b3657bde_a00b023f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:32Z",
+      "side": 1,
+      "message": "In file included from ./include/linux/device.h:15,\n                 from ./include/linux/of_platform.h:9,\n                 from drivers/gpu/drm/mediatek/mtk_dp.c:9:\ndrivers/gpu/drm/mediatek/mtk_dp.c: In function ‘mtk_dp_bdg_detect’:\ndrivers/gpu/drm/mediatek/mtk_dp.c:1870:24: warning: too many arguments for format [-Wformat-extra-args]\n 1870 |  dev_info(mtk_dp-\u003edev, \"%s \\n\", __func__, (ret \u003d\u003d 1) ? \"connected\" : \"disconnected\");\n      |                        ^~~~~~~\n./include/linux/dev_printk.h:19:22: note: in definition of macro ‘dev_fmt’\n   19 | #define dev_fmt(fmt) fmt\n      |                      ^~~\ndrivers/gpu/drm/mediatek/mtk_dp.c:1870:2: note: in expansion of macro ‘dev_info’\n 1870 |  dev_info(mtk_dp-\u003edev, \"%s \\n\", __func__, (ret \u003d\u003d 1) ? \"connected\" : \"disconnected\");\n      |  ^~~~~~~~\ndrivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[4]: *** Waiting for unfinished jobs....\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[3]: *** Waiting for unfinished jobs....\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "447d6428_81632e80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:32Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/gpu/drm/mediatek/mtk_dp.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n.\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp.c\n  CC      drivers/gpu/drm/drm_plane.o\n  CC      drivers/gpu/drm/drm_property.o\n  CC      drivers/gpu/drm/drm_color_mgmt.o\n  CC      drivers/gpu/drm/drm_print.o\n  CC      drivers/gpu/drm/drm_dumb_buffers.o\n  CC      drivers/gpu/drm/drm_mode_config.o\n  CC      drivers/gpu/drm/drm_vblank.o\n  CC      drivers/gpu/drm/drm_syncobj.o\n  CC      drivers/gpu/drm/drm_lease.o\n  CC      drivers/gpu/drm/drm_writeback.o\n  CC      drivers/gpu/drm/drm_client.o\n  CC      drivers/gpu/drm/drm_client_modeset.o\n  CC      drivers/gpu/drm/drm_atomic_uapi.o\n  CHECK   drivers/gpu/drm/drm_print.c\n  CHECK   drivers/gpu/drm/drm_dumb_buffers.c\n  CHECK   drivers/gpu/drm/drm_writeback.c\n  CHECK   drivers/gpu/drm/drm_plane.c\n  CHECK   drivers/gpu/drm/drm_color_mgmt.c\n  CHECK   drivers/gpu/drm/drm_client.c\n  CHECK   drivers/gpu/drm/drm_property.c\n  CHECK   drivers/gpu/drm/drm_mode_config.c\n  CHECK   drivers/gpu/drm/drm_lease.c\n  CHECK   drivers/gpu/drm/drm_syncobj.c\n  CHECK   drivers/gpu/drm/drm_vblank.c\n  CHECK   drivers/gpu/drm/drm_client_modeset.c\n  CHECK   drivers/gpu/drm/drm_atomic_uapi.c\n",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
