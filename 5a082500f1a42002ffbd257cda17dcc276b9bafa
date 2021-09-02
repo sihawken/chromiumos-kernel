@@ -16,6 +16,23 @@
       "message": "Verified by validation team",
       "revId": "5a082500f1a42002ffbd257cda17dcc276b9bafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b1e85c_21219a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425110
+      },
+      "writtenOn": "2021-09-02T19:29:35Z",
+      "side": 1,
+      "message": "Hi @Daniel, Regarding \"Verified +1\" is it needed in every single commit or just the top one?\nValidation team sanity tested V3.5.",
+      "revId": "5a082500f1a42002ffbd257cda17dcc276b9bafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
