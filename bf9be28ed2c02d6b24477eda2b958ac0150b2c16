@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f7a6ae_d27f5bf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e stdout:\n\u003e scripts/kconfig/conf  --olddefconfig Kconfig\n\u003e #\n\u003e # configuration written to .config\n\u003e #\n\u003e scripts/kconfig/conf  --syncconfig Kconfig\n\u003e   CALL    scripts/atomic/check-atomics.sh\n\u003e   CALL    scripts/checksyscalls.sh\n\u003e   CHK     include/generated/compile.h\n\u003e   CC [M]  drivers/net/usb/r8152.o\n\u003e   CHECK   drivers/net/usb/r8152.c\n\u003e   Building modules, stage 2.\n\u003e   MODPOST 262 modules\n\u003e   CC [M]  drivers/net/usb/r8152.mod.o\n\u003e   LD [M]  drivers/net/usb/r8152.ko\n\u003e \n\nPlease fix.",
+      "parentUuid": "54c79224_4496881b",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d626ec74_1e0330de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e stderr:\n\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_mac\u0027\n\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_mac\u0027\n\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "c555d6fd_1abdbe0c",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f546eb6_57bd374a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e stderr:\n\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_mac\u0027\n\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_mac\u0027\n\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e \n\nPlease fix.",
+      "parentUuid": "c555d6fd_1abdbe0c",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b13dd69_be8fac4e",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_mac\u0027\n\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_mac\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "9a9bfc22_e3fa31d7",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28ad6a5_de243539",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_mac\u0027\n\u003e drivers/net/usb/r8152.c:928: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_mac\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "9a9bfc22_e3fa31d7",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380de516_0b583d70",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "34841ae5_dc69e4be",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901ecec2_bb25aa4e",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e drivers/net/usb/r8152.c:941: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_patch_key\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "34841ae5_dc69e4be",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5789181_b7a891d7",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "4f025374_1cf527ea",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53da55d_f0236651",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-02T10:57:14Z",
+      "side": 1,
+      "message": "\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027blk_hdr\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_pre\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027mode_post\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e drivers/net/usb/r8152.c:980: warning: Function parameter or member \u0027reserved\u0027 not described in \u0027fw_phy_nc\u0027\n\u003e \n\nNot introduced by this CL.",
+      "parentUuid": "4f025374_1cf527ea",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
