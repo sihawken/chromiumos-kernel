@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 16 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "fb8cb8201104942b87efc108d900fa49cc99e515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "34ef113b_c9a451b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:41:23Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  DTC     arch/arm64/boot/dts/mediatek/mt8195-evb.dtb\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n",
+      "revId": "fb8cb8201104942b87efc108d900fa49cc99e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3bbabcbd_0829269e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:41:23Z",
+      "side": 1,
+      "message": "Error: arch/arm64/boot/dts/mediatek/mt8195.dtsi:591.16-17 syntax error\nFATAL ERROR: Unable to parse input tree\nmake[2]: *** [scripts/Makefile.lib:326: arch/arm64/boot/dts/mediatek/mt8195-evb.dtb] Error 1\nmake[1]: *** [scripts/Makefile.build:497: arch/arm64/boot/dts/mediatek] Error 2\nmake: *** [Makefile:1363: dtbs] Error 2\nmake: *** Waiting for unfinished jobs....\n",
+      "revId": "fb8cb8201104942b87efc108d900fa49cc99e515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
