@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "515b4760_40d926e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:24:19Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#67: FILE: sound/soc/codecs/rt5682.c:2953:\n+\t\t\tRT5682_SAR_BUTDET_RST_MASK | RT5682_SAR_SEL_MB1_MB2_MASK, 0);\n\nWARNING:LONG_LINE: line over 80 characters\n#76: FILE: sound/soc/codecs/rt5682.c:2973:\n+\t\t\tRT5682_SAR_BUTDET_MODE_MASK | RT5682_SAR_SEL_MB1_MB2_MASK,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#76: FILE: sound/soc/codecs/rt5682.c:2973:\n+\t\tsnd_soc_component_update_bits(component, RT5682_SAR_IL_CMD_1,\n+\t\t\tRT5682_SAR_BUTDET_MODE_MASK | RT5682_SAR_SEL_MB1_MB2_MASK,\n\nWARNING:LONG_LINE: line over 80 characters\n#77: FILE: sound/soc/codecs/rt5682.c:2974:\n+\t\t\tRT5682_SAR_BUTDET_POW_NORM | RT5682_SAR_SEL_MB1_MB2_AUTO);\n\ntotal: 0 errors, 3 warnings, 1 checks, 44 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "8ece4b175d97f784a527106fcffced95d973f1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "15f3b6ad_e0e35ece",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2953,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:24:19Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "8ece4b175d97f784a527106fcffced95d973f1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5257e11f_5c08a5ce",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:24:19Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8ece4b175d97f784a527106fcffced95d973f1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "86bb58c5_f4b2b585",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:24:19Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "8ece4b175d97f784a527106fcffced95d973f1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1b7e62f8_f1f3efeb",
+        "filename": "sound/soc/codecs/rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T08:24:19Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "8ece4b175d97f784a527106fcffced95d973f1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
