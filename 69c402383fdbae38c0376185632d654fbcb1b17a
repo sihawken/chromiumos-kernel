@@ -20,6 +20,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "92257b10_72917a41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:12:03Z",
+      "side": 1,
+      "message": "enus/hfi_cmds.c\n  CHECK   drivers/media/platform/qcom/venus/firmware.c\n  CC [M]  drivers/media/platform/qcom/venus/hfi_platform_v4.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_platform_v6.o\n  CC [M]  drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform.c\n  CC [M]  drivers/media/platform/qcom/venus/vdec.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v4.c\n  CC [M]  drivers/media/platform/qcom/venus/vdec_ctrls.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c_table.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_platform_v6.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_msgs.c\n  CC [M]  drivers/media/platform/qcom/venus/venc.o\n  CHECK   drivers/media/platform/qcom/venus/hfi_parser.c\n  CC [M]  drivers/media/platform/qcom/venus/venc_ctrls.o\n  CHECK   drivers/media/platform/qcom/venus/hfi.c\n  CHECK   drivers/media/platform/qcom/venus/helpers.c\n  CHECK   drivers/media/platform/qcom/venus/dbgfs.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_venus.c\n  CHECK   drivers/net/wireless/mac80211_hwsim.c\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  CHECK   drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.c\n  CHECK   drivers/media/platform/qcom/venus/pm_helpers.c\n  CHECK   drivers/media/platform/qcom/venus/vdec_ctrls.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  CHECK   drivers/media/platform/qcom/venus/venc_ctrls.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  CHECK   drivers/media/platform/qcom/venus/vdec.c\n  CHECK   drivers/media/platform/qcom/venus/venc.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-dec.o\n  LD [M]  drivers/media/platform/qcom/venus/venus-enc.o\n  AR      drivers/media/built-in.a\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  AR      drivers/net/wireless/built-in.a\n  AR      drivers/net/built-in.a\n",
+      "revId": "69c402383fdbae38c0376185632d654fbcb1b17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
