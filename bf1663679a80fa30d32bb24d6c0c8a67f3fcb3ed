@@ -18,6 +18,177 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 65 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ce7d38f6_ba5eed3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n  CC [M]  drivers/bluetooth/btintel.o\n  CHECK   drivers/bluetooth/btintel.c\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  CC [M]  drivers/bluetooth/btintel.mod.o\n  LD [M]  drivers/bluetooth/btintel.ko\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6b1f529_8e61fefd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/bluetooth/btintel.c:1335:5: warning: no previous prototype for ‘btintel_reset_debug_features’ [-Wmissing-prototypes]\n 1335 | int btintel_reset_debug_features(struct hci_dev *hdev,\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/bluetooth/btintel.c:1377:5: warning: no previous prototype for ‘btintel_set_quality_report’ [-Wmissing-prototypes]\n 1377 | int btintel_set_quality_report(struct hci_dev *hdev, bool enable)\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/bluetooth/btintel.c:1040:25: warning: cast to restricted __le32\ndrivers/bluetooth/btintel.c:1335:5: warning: symbol \u0027btintel_reset_debug_features\u0027 was not declared. Should it be static?\ndrivers/bluetooth/btintel.c:1377:5: warning: symbol \u0027btintel_set_quality_report\u0027 was not declared. Should it be static?\ndrivers/bluetooth/btintel.c:1793:25: warning: cast to restricted __le16\ndrivers/bluetooth/btintel.c:1802:25: warning: cast to restricted __le16\ndrivers/bluetooth/btintel.c:1803:25: warning: cast to restricted __le16\ndrivers/bluetooth/btintel.c:1804:25: warning: cast to restricted __le16\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "da103a4d_8e6f05bd",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1040:25: warning: cast to restricted __le32\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "243eafaf_1c216804",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1335:5: warning: no previous prototype for ‘btintel_reset_debug_features’ [-Wmissing-prototypes]\n 1335 | int btintel_reset_debug_features(struct hci_dev *hdev,\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/bluetooth/btintel.c:1335:5: warning: symbol \u0027btintel_reset_debug_features\u0027 was not declared. Should it be static?\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cbfed7e5_42534fd6",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1377:5: warning: no previous prototype for ‘btintel_set_quality_report’ [-Wmissing-prototypes]\n 1377 | int btintel_set_quality_report(struct hci_dev *hdev, bool enable)\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/bluetooth/btintel.c:1377:5: warning: symbol \u0027btintel_set_quality_report\u0027 was not declared. Should it be static?\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff89e338_1662ed18",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1793:25: warning: cast to restricted __le16\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cc01817d_8aa49365",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1802:25: warning: cast to restricted __le16\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ea58903e_b20ae894",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1803:25: warning: cast to restricted __le16\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e8c2354e_7ba6eb65",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:42Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1804:25: warning: cast to restricted __le16\n",
+      "revId": "bf1663679a80fa30d32bb24d6c0c8a67f3fcb3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
