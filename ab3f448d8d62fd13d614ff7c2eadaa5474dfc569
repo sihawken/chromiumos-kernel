@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9dbe9f3d_1abade94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:25:22Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/soc/mediatek/mtk-mmsys.o\n  CC      drivers/soc/mediatek/mtk-mutex.o\n  CHECK   drivers/soc/mediatek/mtk-mmsys.c\n  CHECK   drivers/soc/mediatek/mtk-mutex.c\n  AR      drivers/soc/mediatek/built-in.a\n  AR      drivers/soc/built-in.a\n  CC      drivers/gpu/drm/mediatek/mtk_disp_aal.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_ccorr.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_color.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_gamma.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_ovl.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_rdma.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_crtc.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_drv.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_gem.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_plane.o\n  CC      drivers/gpu/drm/mediatek/mtk_dsi.o\n  CC      drivers/gpu/drm/mediatek/mtk_dpi.o\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_color.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_aal.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_gamma.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_rdma.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_drv.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_crtc.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_ovl.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_ccorr.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_gem.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_plane.c\n.\n  CHECK   drivers/gpu/drm/mediatek/mtk_dpi.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_dsi.c\n  AR      drivers/gpu/drm/mediatek/built-in.a\n  AR      drivers/gpu/drm/built-in.a\n  AR      drivers/gpu/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "199fd570_a2ea267b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T06:25:22Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/soc/mediatek/mtk-mutex.c:514:24: warning: symbol \u0027mtk_mutex_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_color.c:168:24: warning: symbol \u0027mtk_disp_color_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:161:24: warning: symbol \u0027mtk_disp_aal_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:38: warning: Function parameter or member \u0027clk\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:38: warning: Function parameter or member \u0027regs\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:38: warning: Function parameter or member \u0027cmdq_reg\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:38: warning: Function parameter or member \u0027data\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_gamma.c:193:24: warning: symbol \u0027mtk_disp_gamma_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_rdma.c:380:24: warning: symbol \u0027mtk_disp_rdma_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_drm_gem.c:286:27: warning: Using plain integer as NULL pointer\ndrivers/gpu/drm/mediatek/mtk_disp_ovl.c:487:24: warning: symbol \u0027mtk_disp_ovl_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:215:24: warning: symbol \u0027mtk_disp_ccorr_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027clk\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027regs\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027cmdq_reg\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027data\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_dpi.c:954:24: warning: symbol \u0027mtk_dpi_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_dsi.c:1212:24: warning: symbol \u0027mtk_dsi_driver\u0027 was not declared. Should it be static?\n",
+      "revId": "ab3f448d8d62fd13d614ff7c2eadaa5474dfc569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
