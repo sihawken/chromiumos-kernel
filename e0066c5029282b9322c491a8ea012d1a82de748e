@@ -18,6 +18,25 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 7 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "e0066c5029282b9322c491a8ea012d1a82de748e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "94e6dba0_96579a38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T05:17:28Z",
+      "side": 1,
+      "message": "/platform/mtk-vcodec/mtk-vcodec-enc.o\n  LD [M]  drivers/media/platform/qcom/venus/venus-core.o\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_soc.c\n  CHECK   drivers/media/platform/qcom/venus/vdec_ctrls.c\n  CHECK   drivers/media/platform/mtk-vcodec/mtk_vcodec_fw_scp.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_core.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor/built-in.a\n  CHECK   drivers/media/platform/qcom/venus/venc_ctrls.c\n  CHECK   drivers/media/platform/qcom/venus/venc.c\n  LD [M]  drivers/media/platform/mtk-vcodec/mtk-vcodec-common.o\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/cam_sensor_util.c\n  LD [M]  drivers/media/platform/qcom/venus/venus-enc.o\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils/built-in.a\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_qup_i2c.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_cci_i2c.c\n  CHECK   drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/cam_vfe_core.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_eeprom/cam_eeprom_soc.c\n  CHECK   drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/cam_sensor_spi.c\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/built-in.a\n  CHECK   drivers/media/platform/qcom/venus/vdec.c\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_eeprom/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/cam_sensor_io/built-in.a\n  LD [M]  drivers/media/platform/qcom/venus/venus-dec.o\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_sensor_module/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/isp_hw_mgr/built-in.a\n  AR      drivers/media/platform/camx/cam_isp/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n",
+      "revId": "e0066c5029282b9322c491a8ea012d1a82de748e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
