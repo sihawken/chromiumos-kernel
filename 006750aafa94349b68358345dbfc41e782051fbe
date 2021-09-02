@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b9a9a4a_f026954a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#38: FILE: drivers/gpu/drm/i915/pxp/intel_pxp.c:313:\n+static int pxp_query_tag(struct intel_pxp *pxp, struct downstream_drm_i915_pxp_ops *pxp_ops)\n\nWARNING:LONG_LINE: line over 80 characters\n#92: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:33:\n+static u32 set_pxp_tag(struct intel_pxp *pxp, int session_idx, int protection_mode)\n\nWARNING:LONG_LINE: line over 80 characters\n#113: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:54:\n+\tpxp_tag |\u003d FIELD_PREP(DOWNSTREAM_DRM_I915_PXP_TAG_SESSION_ID_MASK, session_idx);\n\nWARNING:LONG_LINE: line over 80 characters\n#144: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:148:\n+\t__init_session_entry(pxp, session, drmfile, protection_mode, session_index);\n\nWARNING:LONG_LINE: line over 80 characters\n#153: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:167:\n+\t__init_session_entry(pxp, \u0026pxp-\u003earb_session, NULL, DOWNSTREAM_DRM_I915_PXP_MODE_HM, ARB_SESSION);\n\nWARNING:LONG_LINE: line over 80 characters\n#212: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_session.c:329:\n+\tpxp-\u003earb_session.tag \u003d set_pxp_tag(pxp, ARB_SESSION, DOWNSTREAM_DRM_I915_PXP_MODE_HM);\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#270: FILE: include/uapi/drm/i915_drm_downstream.h:74:\n+        __u32 session_is_alive;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#270: FILE: include/uapi/drm/i915_drm_downstream.h:74:\n+        __u32 session_is_alive;$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#272: FILE: include/uapi/drm/i915_drm_downstream.h:76:\n+        /*$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#273: FILE: include/uapi/drm/i915_drm_downstream.h:77:\n+         * in  - Session ID, out pxp tag.$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#274: FILE: include/uapi/drm/i915_drm_downstream.h:78:\n+         * Tag format:$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#275: FILE: include/uapi/drm/i915_drm_downstream.h:79:\n+         * bits   0-6: session id$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#276: FILE: include/uapi/drm/i915_drm_downstream.h:80:\n+         * bit      7: rsvd$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#277: FILE: include/uapi/drm/i915_drm_downstream.h:81:\n+         * bits  8-15: instance id$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#278: FILE: include/uapi/drm/i915_drm_downstream.h:82:\n+         * bit     16: session enabled$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#279: FILE: include/uapi/drm/i915_drm_downstream.h:83:\n+         * bit     17: mode hm$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#280: FILE: include/uapi/drm/i915_drm_downstream.h:84:\n+         * bit     18: rsvd$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#281: FILE: include/uapi/drm/i915_drm_downstream.h:85:\n+         * bit     19: mode sm$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#282: FILE: include/uapi/drm/i915_drm_downstream.h:86:\n+         * bits 20-31: rsvd$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#283: FILE: include/uapi/drm/i915_drm_downstream.h:87:\n+         */$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#284: FILE: include/uapi/drm/i915_drm_downstream.h:88:\n+        __u32 pxp_tag;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#284: FILE: include/uapi/drm/i915_drm_downstream.h:88:\n+        __u32 pxp_tag;$\n\ntotal: 14 errors, 8 warnings, 0 checks, 244 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "10871814_51d39559",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "61f4ca97_fc570259",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff1d8893_9419e99c",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f1bd483_1a9eb46e",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "16d19c54_faa71f14",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1b7af919_03bd3b3d",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c6c4eeff_0e8c1598",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1e81e567_69bcd109",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c78e1377_1314b2f2",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "271da907_aa1d5409",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "22726664_d492b2e0",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "48e29549_156d57e9",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a6cf7583_533d2c14",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80374c0d_4261ed34",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ec001683_ad5f238d",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b6da1213_7a702632",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eec0eede_dec74704",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "baad177f_2b9b8a4e",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1641dd57_4d3275be",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e3508f3b_bcecf16f",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4eb741b5_f5acf479",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8e8365f7_750b77a7",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:48Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "006750aafa94349b68358345dbfc41e782051fbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
