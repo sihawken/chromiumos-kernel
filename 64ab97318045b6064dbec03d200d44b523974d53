@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efe1ccb_ffeef314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2021-09-02T17:43:51Z",
+      "side": 1,
+      "message": "Daniel, this is yet-to-be up-streamed v3.5. Please review/approve/merge. Thanks.\nPlease raise partner issues, if any, on the driver. ",
+      "revId": "64ab97318045b6064dbec03d200d44b523974d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
