@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd7c119_4e154993",
+        "filename": "Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2021-09-02T23:24:45Z",
+      "side": 0,
+      "message": "Would be good to point out in commit message that \"--gcc-toolchain\" is already added at lines 615. So the removed lines were already redundant.",
+      "revId": "638a1e7f7887e101b885bdfabbff64dcf941e4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
