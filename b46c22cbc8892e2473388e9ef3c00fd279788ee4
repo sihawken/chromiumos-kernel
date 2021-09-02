@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7fb1b0d6_da5d96f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T07:32:38Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#71: FILE: sound/soc/intel/boards/sof_rt5682.c:175:\n+\t\t\trt5682s_sel_asrc_clk_src(component, RT5682S_DA_STEREO1_FILTER |\n\nWARNING:LONG_LINE: line over 80 characters\n#75: FILE: sound/soc/intel/boards/sof_rt5682.c:179:\n+\t\t\trt5682_sel_asrc_clk_src(component, RT5682_DA_STEREO1_FILTER |\n\ntotal: 0 errors, 2 warnings, 0 checks, 152 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "b46c22cbc8892e2473388e9ef3c00fd279788ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "78475106_d2603f48",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T07:32:38Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "b46c22cbc8892e2473388e9ef3c00fd279788ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c0a7086_51d3dc61",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T07:32:38Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "b46c22cbc8892e2473388e9ef3c00fd279788ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
