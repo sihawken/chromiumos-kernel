@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f80c198_db6bf0c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:22:46Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#114: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1011-rt5682.c:62:\n+static int mt8195_rt5682_etdm_hw_params(struct snd_pcm_substream *substream,\n+\t\t\t\t       struct snd_pcm_hw_params *params)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#164: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1011-rt5682.c:112:\n+static int mt8195_rt1011_etdm_hw_params(struct snd_pcm_substream *substream,\n+\t\t\t\tstruct snd_pcm_hw_params *params)\n\nWARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif\n#188: FILE: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1011-rt5682.c:136:\n+#if 0\n\ntotal: 0 errors, 1 warnings, 2 checks, 1179 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "2fe116e551d6cdbcdfa07150ba95c071fd484cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "174b79ac_23e6e630",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1011-rt5682.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:22:46Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "2fe116e551d6cdbcdfa07150ba95c071fd484cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7f071e75_872f37fa",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1011-rt5682.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:22:46Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "2fe116e551d6cdbcdfa07150ba95c071fd484cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "937455fa_3a69fdca",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359-rt1011-rt5682.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:22:46Z",
+      "side": 1,
+      "message": "WARNING:IF_0: Consider removing the code enclosed by this #if 0 and its #endif",
+      "revId": "2fe116e551d6cdbcdfa07150ba95c071fd484cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
