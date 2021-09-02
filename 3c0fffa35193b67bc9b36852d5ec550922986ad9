@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 22 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "3c0fffa35193b67bc9b36852d5ec550922986ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "041615ec_435bd9a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T11:18:07Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  DTC     arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-willow-sku0.dtb\n  DTC     arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-willow-sku1.dtb\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n",
+      "revId": "3c0fffa35193b67bc9b36852d5ec550922986ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "650874e3_eff3ea37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T11:18:07Z",
+      "side": 1,
+      "message": "stderr:\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:523.27-527.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/cam0@2: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:529.27-533.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/cam1@2: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:961.30-965.8: Warning (unit_address_vs_reg): /soc/thermal-zones/cpu_thermal/trips/trip-point@0: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:967.27-971.8: Warning (unit_address_vs_reg): /soc/thermal-zones/cpu_thermal/trips/trip-point@1: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:318.16-324.4: Warning (unit_address_vs_reg): /soc/mali@13040000/power_model@0: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:325.16-328.4: Warning (unit_address_vs_reg): /soc/mali@13040000/power_model@1: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:111.36-115.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1493.26-1499.6: Warning (unit_address_format): /soc/usb-phy@11f40000/usb-phy@0700: unit name should not have leading 0s\narch/arm64/boot/dts/mediatek/mt8183.dtsi:953.32-1072.5: Warning (simple_bus_reg): /soc/thermal-zones: missing or empty reg/ranges property\n  also defined at arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:1055.16-1067.3\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1540.29-1543.5: Warning (simple_bus_reg): /soc/mali_gpu_core1: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1545.29-1548.5: Warning (simple_bus_reg): /soc/mali_gpu_core2: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1550.29-1671.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1886.22-1898.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14014000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:282.7-311.3\n  also defined at arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi:103.7-113.3\narch/arm64/boot/dts/mediatek/mt8183.dtsi:938.29-951.5: Warning (unique_unit_address): /soc/thermal@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8183.dtsi:2004.28-2008.5: Warning (unique_unit_address): /soc/syscon@16000000: duplicate unit-address (also used in node /soc/vcodec@16000000)\narch/arm64/boot/dts/mediatek/mt8183.dtsi:2118.27-2122.5: Warning (unique_unit_address): /soc/syscon@1a000000: duplicate unit-address (also used in node /soc/camisp@1a000000)\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:523.27-527.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/cam0@2: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:529.27-533.4: Warning (unit_address_vs_reg): /soc/pinctrl@10005000/cam1@2: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:961.30-965.8: Warning (unit_address_vs_reg): /soc/thermal-zones/cpu_thermal/trips/trip-point@0: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:967.27-971.8: Warning (unit_address_vs_reg): /soc/thermal-zones/cpu_thermal/trips/trip-point@1: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:318.16-324.4: Warning (unit_address_vs_reg): /soc/mali@13040000/power_model@0: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:325.16-328.4: Warning (unit_address_vs_reg): /soc/mali@13040000/power_model@1: node has a unit name, but no reg or ranges property\narch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:111.36-115.5: Warning (unit_address_vs_reg): /reserved-memory/scp_mem_region: node has a reg or ranges property, but no unit name\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1493.26-1499.6: Warning (unit_address_format): /soc/usb-phy@11f40000/usb-phy@0700: unit name should not have leading 0s\narch/arm64/boot/dts/mediatek/mt8183.dtsi:953.32-1072.5: Warning (simple_bus_reg): /soc/thermal-zones: missing or empty reg/ranges property\n  also defined at arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:1055.16-1067.3\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1540.29-1543.5: Warning (simple_bus_reg): /soc/mali_gpu_core1: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1545.29-1548.5: Warning (simple_bus_reg): /soc/mali_gpu_core2: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1550.29-1671.5: Warning (simple_bus_reg): /soc/opp_table0: missing or empty reg/ranges property\narch/arm64/boot/dts/mediatek/mt8183.dtsi:1886.22-1898.5: Warning (avoid_unnecessary_addr_size): /soc/dsi@14014000: unnecessary #address-cells/#size-cells without \"ranges\" or child \"reg\" property\n  also defined at arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi:282.7-311.3\n  also defined at arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi.dtsi:103.7-113.3\narch/arm64/boot/dts/mediatek/mt8183.dtsi:938.29-951.5: Warning (unique_unit_address): /soc/thermal@1100b000: duplicate unit-address (also used in node /soc/svs@1100b000)\narch/arm64/boot/dts/mediatek/mt8183.dtsi:2004.28-2008.5: Warning (unique_unit_address): /soc/syscon@16000000: duplicate unit-address (also used in node /soc/vcodec@16000000)\narch/arm64/boot/dts/mediatek/mt8183.dtsi:2118.27-2122.5: Warning (unique_unit_address): /soc/syscon@1a000000: duplicate unit-address (also used in node /soc/camisp@1a000000)\n",
+      "revId": "3c0fffa35193b67bc9b36852d5ec550922986ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
