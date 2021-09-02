@@ -37,6 +37,44 @@
       "message": "WARNING:BAD_SIGN_OFF: Duplicate signature",
       "revId": "699c98184cc01e6598f62cf14d509f6ade4fd1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "012fafd3_8612b835",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:44:23Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n  CC      drivers/memory/mtk-smi.o\n  CHECK   drivers/memory/mtk-smi.c\n  AR      drivers/memory/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.symvers\n  MODINFO modules.builtin.modinfo\n  GEN     modules.builtin\n  LD      .tmp_vmlinux.kallsyms1\n  KSYMS   .tmp_vmlinux.kallsyms1.S\n  AS      .tmp_vmlinux.kallsyms1.S\n  LD      .tmp_vmlinux.kallsyms2\n  KSYMS   .tmp_vmlinux.kallsyms2.S\n  AS      .tmp_vmlinux.kallsyms2.S\n  LD      vmlinux\n  SORTTAB vmlinux\n  SYSMAP  System.map\n  MODPOST modules-only.symvers\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n  GEN     Module.symvers\n",
+      "revId": "699c98184cc01e6598f62cf14d509f6ade4fd1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "492bf475_81117244",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:44:23Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "699c98184cc01e6598f62cf14d509f6ade4fd1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
