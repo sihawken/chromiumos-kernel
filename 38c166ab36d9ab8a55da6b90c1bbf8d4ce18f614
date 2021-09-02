@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d08e6e_d8e4c27a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-09-02T14:03:28Z",
+      "side": 1,
+      "message": "Splitting code and DTS changes.",
+      "revId": "38c166ab36d9ab8a55da6b90c1bbf8d4ce18f614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
