@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "666b288d_784256fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:13Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters\n#108: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_tee.c:19:\n+ * i915_pxp_tee_component_bind - bind function to pass the function pointers to pxp_tee\n\nWARNING:LONG_LINE_COMMENT: line over 80 characters\n#113: FILE: drivers/gpu/drm/i915/pxp/intel_pxp_tee.c:24:\n+ * This bind function is called during the system boot or resume from system sleep.\n\ntotal: 0 errors, 2 warnings, 0 checks, 145 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "e997c2ef6fb6a46143bc1e0f3b3aedd97e7a9efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4479ff96_df92b368",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:13Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "e997c2ef6fb6a46143bc1e0f3b3aedd97e7a9efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3e9a0a81_d18c7a38",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:13Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_COMMENT: line over 80 characters",
+      "revId": "e997c2ef6fb6a46143bc1e0f3b3aedd97e7a9efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
