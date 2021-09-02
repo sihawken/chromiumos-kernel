@@ -1,0 +1,270 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "67b69d52_9e635e5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#66: FILE: drivers/gpu/drm/mediatek/mtk_dpi.c:967:\n+\n+\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#72: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.c\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#110: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.c:583:\n+static int mtk_drm_crtc_update_output(struct drm_crtc *crtc,\n+\t\t\t\tstruct drm_atomic_state *state)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#128: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.c:601:\n+\tdev_dbg(dev, \"connector change:%d, encoder mask0x%x for crtc%d\",\n+\t\t\t\tcrtc_state-\u003econnectors_changed, crtc_index,\n\nWARNING:ONE_SEMICOLON: Statements terminations use 1 semicolon\n#156: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.c:629:\n+\t\t\treturn -ENODEV;;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#161: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.c:634:\n+\t\tdev_dbg(dev, \"Add comp %d at path index %d\",\n+\t\t\t\tcomp_id, mtk_crtc-\u003eddp_comp_nr_ori + i);\n\nCHECK:MULTIPLE_ASSIGNMENTS: multiple assignments should be avoided\n#210: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.c:911:\n+\tmtk_crtc-\u003eddp_comp_nr_ori \u003d mtk_crtc-\u003eddp_comp_nr \u003d path_len;\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#231: FILE: drivers/gpu/drm/mediatek/mtk_drm_crtc.h\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#277: FILE: drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c:459:\n+static bool mtk_drm_find_comp_in_ddp_conn_path(struct device *dev,\n+\t\t\t\t     const struct mtk_drm_route *routes,\n\nCHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!routes\"\n#284: FILE: drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c:466:\n+\tif (routes \u003d\u003d NULL)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#302: FILE: drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c:504:\n+\telse if (mtk_drm_find_comp_in_ddp_conn_path(dev,\n+\t\t\t\t\t  private-\u003edata-\u003eext_conn_routes,\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#343: FILE: drivers/gpu/drm/mediatek/mtk_drm_drv.c\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"Nancy.Lin\" \u003cnancy.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Nancy Lin \u003cnancy.lin@mediatek.com\u003e\u0027\n\ntotal: 3 errors, 2 warnings, 8 checks, 375 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8db179e8_d051bccc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fde3df3a_f503fb4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: \"Nancy.Lin\" \u003cnancy.lin@mediatek.com\u003e\u0027 !\u003d \u0027Signed-off-by: Nancy Lin \u003cnancy.lin@mediatek.com\u003e\u0027",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "92a913c0_22fa9f50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4467aa27_20e3487d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f7cff1e5_4e053737",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2f28c1bc_f2ca833f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a45eb28c_8b94462e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2f9c8433_fe5243f8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "WARNING:ONE_SEMICOLON: Statements terminations use 1 semicolon",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7ce73885_d59cd938",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "131113d8_e915f5db",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:MULTIPLE_ASSIGNMENTS: multiple assignments should be avoided",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cfba91d2_d5fcc488",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3aec9756_34bb551f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!routes\"",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3575932a_2c681cd1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T15:58:19Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "8245c18a6f59b0517f8ab43f4f63154a102843a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
