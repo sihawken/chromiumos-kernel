@@ -1,0 +1,403 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "729ab6ce_57b24d74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7ae683d5_ba15848f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc46087a_c82f7659",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ee5cd3ad_6023a784",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#15: FILE: drivers/regulator/core.c\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#23: FILE: drivers/regulator/core.c:2716:\n+  if (ret \u003c 0)$\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (2, 4)\n#23: FILE: drivers/regulator/core.c:2716:\n+  if (ret \u003c 0)\n+    dump_stack();\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#24: FILE: drivers/regulator/core.c:2717:\n+    dump_stack();$\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#31: FILE: drivers/regulator/helpers.c\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#49: FILE: drivers/regulator/helpers.c:73:\n+\tret \u003d regmap_update_bits(rdev-\u003eregmap, rdev-\u003edesc-\u003eenable_reg,\n \t\t\t\t  rdev-\u003edesc-\u003eenable_mask, val);\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#50: FILE: drivers/regulator/helpers.c:74:\n+  if (ret \u003c 0)$\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (2, 4)\n#50: FILE: drivers/regulator/helpers.c:74:\n+  if (ret \u003c 0)\n+    dump_stack();\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#51: FILE: drivers/regulator/helpers.c:75:\n+    dump_stack();$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#53: FILE: drivers/regulator/helpers.c:77:\n+  return ret;$\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#59: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c\n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (16, 6)\n#69: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1200:\n+\t\tif (time_after(jiffies, timeout)) {\n+      if (fp(wrp) \u003d\u003d 0) {\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#70: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1201:\n+      if (fp(wrp) \u003d\u003d 0) {$\n\nWARNING:BRACES: braces {} are not necessary for single statement blocks\n#70: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1201:\n+      if (fp(wrp) \u003d\u003d 0) {\n+        dev_err(wrp-\u003edev, \"[PWRAP] FSM Timeout\\n\");\n+      }\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#71: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1202:\n+        dev_err(wrp-\u003edev, \"[PWRAP] FSM Timeout\\n\");$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#71: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1202:\n+        dev_err(wrp-\u003edev, \"[PWRAP] FSM Timeout\\n\");$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#72: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1203:\n+      }$\n\nERROR:CODE_INDENT: code indent should use tabs where possible\n#73: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1204:\n+ ^I^I^Ireturn fp(wrp) ? 0 : -ETIMEDOUT;$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#73: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1204:\n+ ^I^I^Ireturn fp(wrp) ? 0 : -ETIMEDOUT;$\n\nWARNING:LEADING_SPACE: please, no spaces at the start of a line\n#73: FILE: drivers/soc/mediatek/mtk-pmic-wrap.c:1204:\n+ ^I^I^Ireturn fp(wrp) ? 0 : -ETIMEDOUT;$\n\ntotal: 5 errors, 14 warnings, 1 checks, 43 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a0fe6540_d577e2fe",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (2, 4)",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c8774800_12b0770f",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c4f3bf32_868e98ed",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "56450785_533061d1",
+        "filename": "drivers/regulator/helpers.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "155e7236_e301f2e8",
+        "filename": "drivers/regulator/helpers.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (2, 4)",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a9552f85_d202f7c8",
+        "filename": "drivers/regulator/helpers.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "77d06bbf_fde726f4",
+        "filename": "drivers/regulator/helpers.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3d4c822b_62c4d4fd",
+        "filename": "drivers/regulator/helpers.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "031af443_bb338fad",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (16, 6)",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "274e8025_20792880",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:BRACES: braces {} are not necessary for single statement blocks",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d74056a_3fa2bfa3",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa377b7a_aff4766b",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5dc905c4_cecaa3a7",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a25b982b_d926132c",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aa618bf7_c56075be",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:LEADING_SPACE: please, no spaces at the start of a line",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f650ac1d_fa1d291e",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f311d849_7d0fc842",
+        "filename": "drivers/soc/mediatek/mtk-pmic-wrap.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:29:51Z",
+      "side": 1,
+      "message": "ERROR:CODE_INDENT: code indent should use tabs where possible",
+      "revId": "c3ea3d1accbc2624e6562157453274a510ba8f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
