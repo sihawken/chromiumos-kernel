@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b7cdcee4_ba8e84f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:04:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#38: FILE: drivers/block/zram/zram_drv.c:66:\n+static void zram_set_entry(struct zram *zram, u32 index,\n+\t\tstruct zram_entry *entry)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#59: FILE: drivers/block/zram/zram_drv.c:780:\n+static struct zram_entry *zram_entry_alloc(struct zram *zram,\n+\t\t\t\t\tunsigned int len, gfp_t flags)\n\nCHECK:SPACING: spaces preferred around that \u0027|\u0027 (ctx:VxV)\n#64: FILE: drivers/block/zram/zram_drv.c:785:\n+\t\t\tflags \u0026 ~(__GFP_HIGHMEM|__GFP_MOVABLE));\n \t\t\t                       ^\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#78: FILE: drivers/block/zram/zram_drv.c:799:\n+static inline void zram_entry_free(struct zram *zram,\n+\t\t\tstruct zram_entry *entry)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#188: FILE: drivers/block/zram/zram_drv.c:1041:\n+\t\tentry \u003d zram_entry_alloc(zram, comp_len,\n \t\t\t\t__GFP_KSWAPD_RECLAIM |\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#198: FILE: drivers/block/zram/zram_drv.c:1049:\n+\t\tentry \u003d zram_entry_alloc(zram, comp_len,\n \t\t\t\tGFP_NOIO | __GFP_HIGHMEM |\n\ntotal: 0 errors, 0 warnings, 6 checks, 212 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "60248259ddc5cada310b0b2a6106354dc9cad2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "493c46b9_4bad036e",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:04:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "60248259ddc5cada310b0b2a6106354dc9cad2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "30e574f7_4266b2a1",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:04:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "60248259ddc5cada310b0b2a6106354dc9cad2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8130464d_a5bdf02c",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:04:12Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027|\u0027 (ctx:VxV)",
+      "revId": "60248259ddc5cada310b0b2a6106354dc9cad2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2be3004d_276fd904",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:04:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "60248259ddc5cada310b0b2a6106354dc9cad2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7803d801_70013ccc",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:04:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "60248259ddc5cada310b0b2a6106354dc9cad2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5a572423_a754a9ab",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:04:12Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "60248259ddc5cada310b0b2a6106354dc9cad2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
