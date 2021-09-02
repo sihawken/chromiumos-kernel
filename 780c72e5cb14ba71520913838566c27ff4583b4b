@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "14876c46_d90a4a72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:07:16Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n  CC [M]  drivers/net/wireless/realtek/rtw88/main.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/mac80211.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/util.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/debug.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/tx.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rx.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/mac.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/phy.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/coex.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/efuse.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/fw.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/ps.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/sec.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/bf.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/wow.o\n  CHECK   drivers/net/wireless/realtek/rtw88/util.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/vndcmd.o\n  CHECK   drivers/net/wireless/realtek/rtw88/mac80211.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rx.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/regd.o\n  CHECK   drivers/net/wireless/realtek/rtw88/tx.c\n  CHECK   drivers/net/wireless/realtek/rtw88/debug.c\n  CHECK   drivers/net/wireless/realtek/rtw88/ps.c\n  CHECK   drivers/net/wireless/realtek/rtw88/mac.c\n  CHECK   drivers/net/wireless/realtek/rtw88/efuse.c\n  CHECK   drivers/net/wireless/realtek/rtw88/sec.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b_table.o\n  CHECK   drivers/net/wireless/realtek/rtw88/main.c\n  CHECK   drivers/net/wireless/realtek/rtw88/bf.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c_table.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/pci.o\n  CHECK   drivers/net/wireless/realtek/rtw88/wow.c\n  CHECK   drivers/net/wireless/realtek/rtw88/phy.c\n  CHECK   drivers/net/wireless/realtek/rtw88/vndcmd.c\n  CHECK   drivers/net/wireless/realtek/rtw88/fw.c\n  CHECK   drivers/net/wireless/realtek/rtw88/regd.c\n  CHECK   drivers/net/wireless/realtek/rtw88/coex.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b_table.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c_table.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.ko\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.ko\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.ko\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.ko\n",
+      "revId": "780c72e5cb14ba71520913838566c27ff4583b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b2fca20d_c3ba261c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T21:07:16Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/net/wireless/realtek/rtw88/vndcmd.c:127:6: warning: no previous prototype for ‘rtw_register_vndcmd’ [-Wmissing-prototypes]\n  127 | void rtw_register_vndcmd(struct ieee80211_hw *hw)\n      |      ^~~~~~~~~~~~~~~~~~~\ndrivers/net/wireless/realtek/rtw88/vndcmd.c:127:6: warning: symbol \u0027rtw_register_vndcmd\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1709:5: warning: no previous prototype for ‘rtw_pci_probe’ [-Wmissing-prototypes]\n 1709 | int rtw_pci_probe(struct pci_dev *pdev,\n      |     ^~~~~~~~~~~~~\ndrivers/net/wireless/realtek/rtw88/pci.c:1792:6: warning: no previous prototype for ‘rtw_pci_remove’ [-Wmissing-prototypes]\n 1792 | void rtw_pci_remove(struct pci_dev *pdev)\n      |      ^~~~~~~~~~~~~~\ndrivers/net/wireless/realtek/rtw88/pci.c:1815:6: warning: no previous prototype for ‘rtw_pci_shutdown’ [-Wmissing-prototypes]\n 1815 | void rtw_pci_shutdown(struct pci_dev *pdev)\n      |      ^~~~~~~~~~~~~~~~\ndrivers/net/wireless/realtek/rtw88/rtw8822c.c: In function ‘rtw8822c_dpk_dc_corr_check’:\ndrivers/net/wireless/realtek/rtw88/rtw8822c.c:3256:5: warning: variable ‘corr_val’ set but not used [-Wunused-but-set-variable]\n 3256 |  u8 corr_val, corr_idx;\n      |     ^~~~~~~~\ndrivers/net/wireless/realtek/rtw88/rtw8822b.c:2497:22: warning: symbol \u0027rtw8822b_hw_spec\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1543:1: warning: symbol \u0027rtw_pm_ops\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1709:5: warning: symbol \u0027rtw_pci_probe\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1792:6: warning: symbol \u0027rtw_pci_remove\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/pci.c:1815:6: warning: symbol \u0027rtw_pci_shutdown\u0027 was not declared. Should it be static?\ndrivers/net/wireless/realtek/rtw88/rtw8822c.c:5274:22: warning: symbol \u0027rtw8822c_hw_spec\u0027 was not declared. Should it be static?\n",
+      "revId": "780c72e5cb14ba71520913838566c27ff4583b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
