@@ -16,6 +16,24 @@
       "message": "Since it is a local patch, prefix with \"CHROMIUM: ...\"\n\nAlso needs signed off by at end of commit mesg.\n`git commit -s --amend ` will do that for you.",
       "revId": "4eda801b2688d7209778e037436e4e428a14efdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adadee5_edb5dcea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2021-09-02T23:13:03Z",
+      "side": 1,
+      "message": "Thanks! Should be fixed now.",
+      "parentUuid": "f6aa2733_e3b13f91",
+      "revId": "4eda801b2688d7209778e037436e4e428a14efdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
