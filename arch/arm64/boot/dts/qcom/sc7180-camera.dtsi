@@ -868,24 +868,8 @@
 			reg-cam-base = <0x4e000>;
 			interrupt-names = "cam-jpeg-enc";
 			interrupts = <GIC_SPI 474 IRQ_TYPE_LEVEL_HIGH>;
-			clock-names = "camera_ahb",
-				"camera_axi",
-				"soc_ahb_clk",
-				"cpas_ahb_clk",
-				"camnoc_axi_clk",
-				"jpegenc_clk_src",
-				"jpegenc_clk";
-			clocks = <&camcc GCC_CAMERA_AHB_CLK>,
-				<&camcc GCC_CAMERA_HF_AXI_CLK>,
-				<&camcc CAM_CC_SOC_AHB_CLK>,
-				<&camcc CAM_CC_CPAS_AHB_CLK>,
-				<&camcc CAM_CC_CAMNOC_AXI_CLK>,
-				<&camcc CAM_CC_JPEG_CLK_SRC>,
-				<&camcc CAM_CC_JPEG_CLK>;
-
-			clock-rates = <0 0 0 0 0 600000000 0>;
-			src-clock-name = "jpegenc_clk_src";
-			clock-cntl-level = "turbo";
+			clock-names = "jpegenc_clk";
+			clocks = <&camcc CAM_CC_JPEG_CLK>;
 		};
 
 		cam_jpeg_dma: qcom,jpegdma@ac52000 {
