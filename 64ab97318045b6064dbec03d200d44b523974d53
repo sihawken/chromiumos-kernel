@@ -16,6 +16,24 @@
       "message": "Daniel, this is yet-to-be up-streamed v3.5. Please review/approve/merge. Thanks.\nPlease raise partner issues, if any, on the driver. ",
       "revId": "64ab97318045b6064dbec03d200d44b523974d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d97a6d8_8ed4ec1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-09-02T17:59:29Z",
+      "side": 1,
+      "message": "Hi Chiran, does \"yet-to-be upstreamed\" mean that the 3.5 version will be submitted upstream? Or will there be another iteration first?\n\nCan you let me know what differences v3 vs v3.5 has? Functional differences? Known issues?\n\nAnd then it looks like these patches have some issues, i.e. missing Signed-off-by tag or mis-matching email. Additionally, please add the \"verified\" label from your side.",
+      "parentUuid": "0efe1ccb_ffeef314",
+      "revId": "64ab97318045b6064dbec03d200d44b523974d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
