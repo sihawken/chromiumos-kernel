@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "92b0f463_be5b7a9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:27:55Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cDRM_MODE_CONNECTOR_eDP\u003e\n#60: FILE: drivers/gpu/drm/mediatek/mtk_dp.c:2336:\n+\t\tmtk_dp-\u003ebridge.type \u003d DRM_MODE_CONNECTOR_eDP;\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cDRM_MODE_CONNECTOR_DisplayPort\u003e\n#62: FILE: drivers/gpu/drm/mediatek/mtk_dp.c:2338:\n+\t\tmtk_dp-\u003ebridge.type \u003d DRM_MODE_CONNECTOR_DisplayPort;\n\ntotal: 0 errors, 0 warnings, 2 checks, 126 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "b8b64e6c71fff743dd8e48544b4a6dee465f6134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3ab66ffd_50af8b6a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:27:55Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cDRM_MODE_CONNECTOR_eDP\u003e",
+      "revId": "b8b64e6c71fff743dd8e48544b4a6dee465f6134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "79c94f9a_04a0e613",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:27:55Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cDRM_MODE_CONNECTOR_DisplayPort\u003e",
+      "revId": "b8b64e6c71fff743dd8e48544b4a6dee465f6134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
