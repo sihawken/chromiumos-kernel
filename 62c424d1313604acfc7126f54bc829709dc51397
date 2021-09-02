@@ -20,6 +20,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df5412a0_7ef68ff5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:28Z",
+      "side": 1,
+      "message": "In file included from ./include/linux/printk.h:7,\n                 from ./include/linux/kernel.h:16,\n                 from ./include/asm-generic/bug.h:20,\n                 from ./arch/arm64/include/asm/bug.h:26,\n                 from ./include/linux/bug.h:5,\n                 from ./include/linux/io.h:11,\n                 from drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h:9,\n                 from drivers/gpu/drm/mediatek/mtk_dp_common.h:9,\n                 from drivers/gpu/drm/mediatek/mtk_dp_hal.h:9,\n                 from drivers/gpu/drm/mediatek/mtk_dp_hal.c:6:\ndrivers/gpu/drm/mediatek/mtk_dp_hal.c: In function ‘mtk_dp_atf_call’:\n./include/linux/kern_levels.h:5:18: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 5 has type ‘long unsigned int’ [-Wformat\u003d]\n    5 | #define KERN_SOH \"\\001\"  /* ASCII Start Of Header */\n      |                  ^~~~~~\n./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’\n   14 | #define KERN_INFO KERN_SOH \"6\" /* informational */\n      |                   ^~~~~~~~\n./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’\n  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)\n      |         ^~~~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_debug.h:22:4: note: in expansion of macro ‘pr_info’\n   22 |    pr_info(\"[DPTX]\"pr_fmt(fmt), ##arg);     \\\n      |    ^~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_hal.c:83:2: note: in expansion of macro ‘DPTXDBG’\n   83 |  DPTXDBG(\"%s cmd 0x%x, p1 0x%x, ret 0x%x-0x%x\",\n      |  ^~~~~~~\n./include/linux/kern_levels.h:5:18: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 6 has type ‘long unsigned int’ [-Wformat\u003d]\n    5 | #define KERN_SOH \"\\001\"  /* ASCII Start Of Header */\n      |                  ^~~~~~\n./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’\n   14 | #define KERN_INFO KERN_SOH \"6\" /* informational */\n      |                   ^~~~~~~~\n./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’\n  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)\n      |         ^~~~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_debug.h:22:4: note: in expansion of macro ‘pr_info’\n   22 |    pr_info(\"[DPTX]\"pr_fmt(fmt), ##arg);     \\\n      |    ^~~~~~~\ndrivers/gpu/drm/mediatek/mtk_dp_hal.c:83:2: note: in expansion of macro ‘DPTXDBG’\n   83 |  DPTXDBG(\"%s cmd 0x%x, p1 0x%x, ret 0x%x-0x%x\",\n      |  ^~~~~~~\ndrivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[4]: *** Waiting for unfinished jobs....\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[3]: *** Waiting for unfinished jobs....\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "62c424d1313604acfc7126f54bc829709dc51397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "578b344c_0b48d15a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T16:12:28Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/gpu/drm/mediatek/mtk_dp.o\n  CC      drivers/gpu/drm/mediatek/mtk_dp_hal.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp_hal.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_dp.c\n.\n  CC      drivers/gpu/drm/drm_atomic.o\n  CC      drivers/gpu/drm/drm_bridge.o\n  CHECK   drivers/gpu/drm/drm_bridge.c\n  CHECK   drivers/gpu/drm/drm_atomic.c\n",
+      "revId": "62c424d1313604acfc7126f54bc829709dc51397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
