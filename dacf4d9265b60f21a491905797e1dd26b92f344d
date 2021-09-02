@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 163 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "dacf4d9265b60f21a491905797e1dd26b92f344d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62e7457b_58c70f66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:34:51Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/soc/mediatek/mtk-mmsys.o\n  CC      drivers/soc/mediatek/mtk-mutex.o\n  CHECK   drivers/soc/mediatek/mtk-mmsys.c\n  CHECK   drivers/soc/mediatek/mtk-mutex.c\n  AR      drivers/soc/mediatek/built-in.a\n  AR      drivers/soc/built-in.a\n.\n  CC      drivers/gpu/drm/mediatek/mtk_disp_aal.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_ccorr.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_color.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_gamma.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_merge.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_ovl.o\n  CC      drivers/gpu/drm/mediatek/mtk_disp_rdma.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_crtc.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_drv.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_gem.o\n  CC      drivers/gpu/drm/mediatek/mtk_drm_plane.o\n  CC      drivers/gpu/drm/mediatek/mtk_dsi.o\n  CC      drivers/gpu/drm/mediatek/mtk_dpi.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_aal.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_ccorr.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_color.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_merge.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_gamma.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_ovl.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_gem.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_disp_rdma.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_drv.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_plane.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_drm_crtc.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_dpi.c\n  CHECK   drivers/gpu/drm/mediatek/mtk_dsi.c\n",
+      "revId": "dacf4d9265b60f21a491905797e1dd26b92f344d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b7ceaaa4_e134083c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:34:51Z",
+      "side": 1,
+      "message": "drivers/soc/mediatek/mtk-mutex.c:606:24: warning: symbol \u0027mtk_mutex_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:208:41: warning: ‘mt8195_ccorr_driver_data’ defined but not used [-Wunused-const-variable\u003d]\n  208 | static const struct mtk_disp_ccorr_data mt8195_ccorr_driver_data \u003d {\n      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:160:24: warning: symbol \u0027mtk_disp_aal_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:37: warning: Function parameter or member \u0027clk\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:37: warning: Function parameter or member \u0027regs\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:37: warning: Function parameter or member \u0027cmdq_reg\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_aal.c:37: warning: Function parameter or member \u0027data\u0027 not described in \u0027mtk_disp_aal\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:221:24: warning: symbol \u0027mtk_disp_ccorr_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_color.c:164:24: warning: symbol \u0027mtk_disp_color_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027clk\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027regs\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027cmdq_reg\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_ccorr.c:46: warning: Function parameter or member \u0027data\u0027 not described in \u0027mtk_disp_ccorr\u0027\ndrivers/gpu/drm/mediatek/mtk_disp_gamma.c:187:24: warning: symbol \u0027mtk_disp_gamma_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_drm_gem.c:286:27: warning: Using plain integer as NULL pointer\ndrivers/gpu/drm/mediatek/mtk_disp_ovl.c:479:24: warning: symbol \u0027mtk_disp_ovl_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_disp_rdma.c:380:24: warning: symbol \u0027mtk_disp_rdma_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[4]: *** Waiting for unfinished jobs....\ndrivers/gpu/drm/mediatek/mtk_dpi.c:954:24: warning: symbol \u0027mtk_dpi_driver\u0027 was not declared. Should it be static?\ndrivers/gpu/drm/mediatek/mtk_dsi.c:1212:24: warning: symbol \u0027mtk_dsi_driver\u0027 was not declared. Should it be static?\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "dacf4d9265b60f21a491905797e1dd26b92f344d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
