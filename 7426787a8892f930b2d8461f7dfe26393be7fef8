@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "737aee70_12e92a36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:27Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/nvmem/core.o\n  CC      drivers/interconnect/qcom/bcm-voter.o\n  CC      drivers/nvmem/mtk-efuse.o\n  CC      drivers/nvmem/qfprom.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n  CC      drivers/nvmem/rockchip-efuse.o\n  CC      drivers/interconnect/core.o\n  CC      drivers/interconnect/bulk.o\n  CHECK   drivers/nvmem/mtk-efuse.c\n  CHECK   drivers/interconnect/qcom/bcm-voter.c\n  CC      drivers/interconnect/qcom/osm-l3.o\n  CC      drivers/interconnect/qcom/icc-rpmh.o\n  CHECK   drivers/nvmem/qfprom.c\n  CHECK   drivers/interconnect/bulk.c\n  CC      drivers/interconnect/qcom/sc7180.o\n  CHECK   drivers/nvmem/rockchip-efuse.c\n  CHECK   drivers/nvmem/core.c\n  CC      drivers/interconnect/qcom/sc7280.o\n  CC      drivers/interconnect/qcom/sdm845.o\n  CHECK   drivers/interconnect/qcom/osm-l3.c\n  AR      drivers/nvmem/built-in.a\n  CHECK   drivers/interconnect/qcom/icc-rpmh.c\n  CHECK   drivers/interconnect/qcom/sc7180.c\n  CHECK   drivers/interconnect/core.c\n  CHECK   drivers/interconnect/qcom/sc7280.c\n  CHECK   drivers/interconnect/qcom/sdm845.c\n  AR      drivers/interconnect/qcom/built-in.a\n  AR      drivers/interconnect/built-in.a\n",
+      "revId": "7426787a8892f930b2d8461f7dfe26393be7fef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ce9e313d_bb1dd106",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:27Z",
+      "side": 1,
+      "message": "drivers/interconnect/qcom/bcm-voter.c:79:77: warning: restricted __le16 degrades to integer\ndrivers/interconnect/qcom/bcm-voter.c:83:78: warning: restricted __le16 degrades to integer\ndrivers/interconnect/qcom/bcm-voter.c:89:66: warning: incorrect type in argument 2 (different base types)\ndrivers/interconnect/qcom/bcm-voter.c:89:66:    expected unsigned int [usertype] base\ndrivers/interconnect/qcom/bcm-voter.c:89:66:    got restricted __le32 [usertype] unit\ndrivers/interconnect/qcom/bcm-voter.c:92:66: warning: incorrect type in argument 2 (different base types)\ndrivers/interconnect/qcom/bcm-voter.c:92:66:    expected unsigned int [usertype] base\ndrivers/interconnect/qcom/bcm-voter.c:92:66:    got restricted __le32 [usertype] unit\ndrivers/interconnect/qcom/bcm-voter.c:124:21: warning: restricted __le32 degrades to integer\ndrivers/interconnect/qcom/bcm-voter.c:124:21: warning: restricted __le32 degrades to integer\ndrivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake[1]: *** Waiting for unfinished jobs....\ndrivers/interconnect/qcom/icc-rpmh.c:164:28: warning: incorrect type in assignment (different base types)\ndrivers/interconnect/qcom/icc-rpmh.c:164:28:    expected restricted __le32 [usertype] unit\ndrivers/interconnect/qcom/icc-rpmh.c:164:28:    got unsigned int [usertype]\ndrivers/interconnect/qcom/icc-rpmh.c:165:29: warning: incorrect type in assignment (different base types)\ndrivers/interconnect/qcom/icc-rpmh.c:165:29:    expected restricted __le16 [usertype] width\ndrivers/interconnect/qcom/icc-rpmh.c:165:29:    got unsigned short [usertype]\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "7426787a8892f930b2d8461f7dfe26393be7fef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
