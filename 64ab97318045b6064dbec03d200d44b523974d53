@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa2f4df_e0ed8a4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2021-09-02T19:19:49Z",
+      "side": 1,
+      "message": "\u003e stdout:\n\u003e #\n\u003e # configuration written to .config\n\u003e #\n\u003e   SYNC    include/config/auto.conf.cmd\n\u003e   CALL    scripts/atomic/check-atomics.sh\n\u003e   CALL    scripts/checksyscalls.sh\n\u003e   CHK     include/generated/compile.h\n\u003e .\n\u003e \n\nPlease fix.",
+      "parentUuid": "08c86eb2_429fa069",
+      "revId": "64ab97318045b6064dbec03d200d44b523974d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0efe1ccb_ffeef314",
@@ -32,6 +50,24 @@
       "side": 1,
       "message": "Hi Chiran, does \"yet-to-be upstreamed\" mean that the 3.5 version will be submitted upstream? Or will there be another iteration first?\n\nCan you let me know what differences v3 vs v3.5 has? Functional differences? Known issues?\n\nAnd then it looks like these patches have some issues, i.e. missing Signed-off-by tag or mis-matching email. Additionally, please add the \"verified\" label from your side.",
       "parentUuid": "0efe1ccb_ffeef314",
+      "revId": "64ab97318045b6064dbec03d200d44b523974d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a174c3_244a2bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2021-09-02T19:19:49Z",
+      "side": 1,
+      "message": "\"yet-to-be upstream\" \u003d\u003d not upstreamed yet, going to through internal reviews. We will upstream at v5.\nMost likely there will be v4, v4.5 before upstream submission.\n\nDiff between v3 vs v3.5: Mostly addressing comments on v3. About 50% comments addressed. Other minor refactoring. In terms of functionality not much change. There are couple of fixes: 1. rmmod issue fixed. 2. On Some platform S0ix has issues, that is fixed.\n\nWill check for missing Signed-Off tags.\nGiven I am submitting these, I will ask someone else to do quick verification and do verified+1.",
+      "parentUuid": "8d97a6d8_8ed4ec1f",
       "revId": "64ab97318045b6064dbec03d200d44b523974d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
