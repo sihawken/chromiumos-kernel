@@ -1,0 +1,1030 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07c05f93_c5758a72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9aaf6116_b367f9fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027cond\u0027 may be better as \u0027(cond)\u0027 to avoid precedence issues\n#42: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:10:\n+#define GET_MTK_VDEC_FLAG(cond, flag) \\\n+\t{ dst_param-\u003econd \u003d ((src_param-\u003eflags \u0026 flag) ? (1) : (0)); }\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027flag\u0027 may be better as \u0027(flag)\u0027 to avoid precedence issues\n#42: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:10:\n+#define GET_MTK_VDEC_FLAG(cond, flag) \\\n+\t{ dst_param-\u003econd \u003d ((src_param-\u003eflags \u0026 flag) ? (1) : (0)); }\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027param\u0027 - possible side-effects?\n#44: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:12:\n+#define GET_MTK_VDEC_PARAM(param) \\\n+\t{ dst_param-\u003eparam \u003d src_param-\u003eparam; }\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027param\u0027 may be better as \u0027(param)\u0027 to avoid precedence issues\n#44: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:12:\n+#define GET_MTK_VDEC_PARAM(param) \\\n+\t{ dst_param-\u003eparam \u003d src_param-\u003eparam; }\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#55: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:23:\n+void mtk_vdec_h264_fill_dpb_info(struct mtk_vcodec_ctx *ctx,\n+\tstruct slice_api_h264_decode_param *decode_params,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#106: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:74:\n+void mtk_vdec_h264_copy_sps_params(struct mtk_h264_sps_param *dst_param,\n+\tconst struct v4l2_ctrl_h264_sps *src_param)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#119: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:87:\n+\tGET_MTK_VDEC_FLAG(separate_colour_plane_flag,\n+\t\tV4L2_H264_SPS_FLAG_SEPARATE_COLOUR_PLANE);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#121: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:89:\n+\tGET_MTK_VDEC_FLAG(qpprime_y_zero_transform_bypass_flag,\n+\t\tV4L2_H264_SPS_FLAG_QPPRIME_Y_ZERO_TRANSFORM_BYPASS);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#123: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:91:\n+\tGET_MTK_VDEC_FLAG(delta_pic_order_always_zero_flag,\n+\t\tV4L2_H264_SPS_FLAG_DELTA_PIC_ORDER_ALWAYS_ZERO);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#125: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:93:\n+\tGET_MTK_VDEC_FLAG(frame_mbs_only_flag,\n+\t\tV4L2_H264_SPS_FLAG_FRAME_MBS_ONLY);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#127: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:95:\n+\tGET_MTK_VDEC_FLAG(mb_adaptive_frame_field_flag,\n+\t\tV4L2_H264_SPS_FLAG_MB_ADAPTIVE_FRAME_FIELD);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#129: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:97:\n+\tGET_MTK_VDEC_FLAG(direct_8x8_inference_flag,\n+\t\tV4L2_H264_SPS_FLAG_DIRECT_8X8_INFERENCE);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#133: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:101:\n+void mtk_vdec_h264_copy_pps_params(struct mtk_h264_pps_param *dst_param,\n+\tconst struct v4l2_ctrl_h264_pps *src_param)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#143: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:111:\n+\tGET_MTK_VDEC_FLAG(entropy_coding_mode_flag,\n+\t\tV4L2_H264_PPS_FLAG_ENTROPY_CODING_MODE);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#145: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:113:\n+\tGET_MTK_VDEC_FLAG(pic_order_present_flag,\n+\t\tV4L2_H264_PPS_FLAG_BOTTOM_FIELD_PIC_ORDER_IN_FRAME_PRESENT);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#147: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:115:\n+\tGET_MTK_VDEC_FLAG(weighted_pred_flag,\n+\t\tV4L2_H264_PPS_FLAG_WEIGHTED_PRED);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#149: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:117:\n+\tGET_MTK_VDEC_FLAG(deblocking_filter_control_present_flag,\n+\t\tV4L2_H264_PPS_FLAG_DEBLOCKING_FILTER_CONTROL_PRESENT);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#151: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:119:\n+\tGET_MTK_VDEC_FLAG(constrained_intra_pred_flag,\n+\t\tV4L2_H264_PPS_FLAG_CONSTRAINED_INTRA_PRED);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#153: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:121:\n+\tGET_MTK_VDEC_FLAG(redundant_pic_cnt_present_flag,\n+\t\tV4L2_H264_PPS_FLAG_REDUNDANT_PIC_CNT_PRESENT);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#155: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:123:\n+\tGET_MTK_VDEC_FLAG(transform_8x8_mode_flag,\n+\t\tV4L2_H264_PPS_FLAG_TRANSFORM_8X8_MODE);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#157: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:125:\n+\tGET_MTK_VDEC_FLAG(scaling_matrix_present_flag,\n+\t\tV4L2_H264_PPS_FLAG_SCALING_MATRIX_PRESENT);\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#160: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:128:\n+void mtk_vdec_h264_copy_slice_hd_params(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#194: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:162:\n+\tGET_MTK_VDEC_FLAG(direct_spatial_mv_pred_flag,\n+\t\tV4L2_H264_SLICE_FLAG_DIRECT_SPATIAL_MV_PRED);\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#197: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:165:\n+void mtk_vdec_h264_copy_scaling_matrix(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#208: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:176:\n+void mtk_vdec_h264_copy_decode_params(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#238: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:206:\n+static bool mtk_vdec_h264_dpb_entry_match(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#254: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:222:\n+void mtk_vdec_h264_update_dpb(const struct v4l2_ctrl_h264_decode_params *dec_param,\n+\tstruct v4l2_h264_dpb_entry *dpb)\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#317: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c:285:\n+unsigned int mtk_vdec_h264_get_mv_buf_size(\n\nWARNING:SPDX_LICENSE_TAG: Improper SPDX comment style for \u0027drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h\u0027, please use \u0027/*\u0027 instead\n#342: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:1:\n+// SPDX-License-Identifier: GPL-2.0\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#342: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:1:\n+// SPDX-License-Identifier: GPL-2.0\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027\n#495: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:154:\n+\tuint64_t vdec_fb_va;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027\n#496: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:155:\n+\tuint64_t y_fb_dma;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027\n#497: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:156:\n+\tuint64_t c_fb_dma;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027s32\u0027 over \u0027int32_t\u0027\n#498: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:157:\n+\tint32_t poc;\n\nCHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027\n#499: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:158:\n+\tuint32_t reserved;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#516: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:175:\n+void mtk_vdec_h264_fill_dpb_info(struct mtk_vcodec_ctx *ctx,\n+\tstruct slice_api_h264_decode_param *decode_params,\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#525: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:184:\n+void mtk_vdec_h264_copy_sps_params(struct mtk_h264_sps_param *dst_param,\n+\tconst struct v4l2_ctrl_h264_sps *src_param);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#533: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:192:\n+void mtk_vdec_h264_copy_pps_params(struct mtk_h264_pps_param *dst_param,\n+\tconst struct v4l2_ctrl_h264_pps *src_param);\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#541: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:200:\n+void mtk_vdec_h264_copy_slice_hd_params(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#551: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:210:\n+void mtk_vdec_h264_copy_scaling_matrix(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#561: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:220:\n+void mtk_vdec_h264_copy_decode_params(\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#566: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:225:\n+\n+\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#572: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:231:\n+void mtk_vdec_h264_update_dpb(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#588: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h:247:\n+unsigned int mtk_vdec_h264_get_mv_buf_size(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#974: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:106:\n+\t\tmtk_vdec_h264_get_ctrl_ptr(inst-\u003ectx,\n+\t\tV4L2_CID_STATELESS_H264_DECODE_PARAMS);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#978: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:109:\n+\t\tmtk_vdec_h264_get_ctrl_ptr(inst-\u003ectx,\n+\t\tV4L2_CID_STATELESS_H264_SPS);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#985: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:114:\n+\t\tmtk_vdec_h264_get_ctrl_ptr(inst-\u003ectx,\n+\t\tV4L2_CID_STATELESS_H264_SCALING_MATRIX);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1004: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:126:\n+\tmtk_vdec_h264_copy_scaling_matrix(\u0026slice_param-\u003escaling_matrix,\n+\t\tscaling_matrix);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1006: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:128:\n+\tmtk_vdec_h264_copy_decode_params(\u0026slice_param-\u003edecode_params,\n+\t\tdec_params, inst-\u003edpb);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1008: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:130:\n+\tmtk_vdec_h264_fill_dpb_info(inst-\u003ectx, \u0026slice_param-\u003edecode_params,\n+\t\tslice_param-\u003eh264_dpb_info);\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#1031: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:179:\n+\tunsigned int buf_sz \u003d mtk_vdec_h264_get_mv_buf_size(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1042: FILE: drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c:334:\n+\t\tmtk_vdec_h264_get_ctrl_ptr(inst-\u003ectx,\n+\t\tV4L2_CID_STATELESS_H264_DECODE_PARAMS);\n\nWARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 3 warnings, 50 checks, 1007 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "396dc91e_5b29cac4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027cond\u0027 may be better as \u0027(cond)\u0027 to avoid precedence issues",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "22993e3e_4156a83c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027flag\u0027 may be better as \u0027(flag)\u0027 to avoid precedence issues",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25da2148_de14a244",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027param\u0027 - possible side-effects?",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6090e729_6f7bd7e8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027param\u0027 may be better as \u0027(param)\u0027 to avoid precedence issues",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1cdb6c4e_580357e8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4d95d2fe_8e19279f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff2473dd_b18a7034",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "51412c3a_001b8e35",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "288780d3_cf0736f8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aaeadd31_d5f024a6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6d88f0ca_6e0921da",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df643e65_364dfaf5",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3aee25ab_6884bfa0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c3c34029_6e15cafc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6a2d072_2f2453ce",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c969ee22_d6bc65db",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "16aed537_4023d09d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8ab064ed_0bda2094",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "74b004de_387f0100",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ca56c2b4_cd050e0e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "46e9a626_e3f8234b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ac694616_68cff76c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dbe3037d_ed3bb035",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9928455b_ef2f8121",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cbb97294_42cea29b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ebe396c_b5e64934",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0e7f9d6b_c6485ea2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "86b64658_73c4d469",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "238f3d3e_c80e30c4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cdd63e49_2fdec38a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Improper SPDX comment style for \u0027drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h\u0027, please use \u0027/*\u0027 instead",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a714dddc_b025c864",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4f3fe219_a2a8ba56",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "42066cc9_dfbdbbf8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u64\u0027 over \u0027uint64_t\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f65cd8a9_80a01a97",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027s32\u0027 over \u0027int32_t\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f16912c3_c194a97f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PREFER_KERNEL_TYPES: Prefer kernel type \u0027u32\u0027 over \u0027uint32_t\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "be34f7c8_efacafdd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "00de652d_c51bf93a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "53e48688_f1bc4b43",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "68e93b12_a70d9a29",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4e859482_034619d5",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4f5046f3_18096064",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "097029c3_119d6ad6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "94473d55_9045cb61",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8d545315_9acbcd1b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_common.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b814a11c_466e8cfc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1de0b59d_96307642",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d44cf230_c7790d77",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "332d7b6e_d1f15260",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c936d975_aa5a5c0e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1bc92286_2fa1cf90",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a5611872_54f0337f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c3f05107_1c1c0491",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_req_if.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:45:28Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
