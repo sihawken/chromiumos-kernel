@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "164bff7f_01691d76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:30:21Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!routes\"\n#331: FILE: drivers/soc/mediatek/mtk-mmsys.c:142:\n+\tWARN_ON(routes \u003d\u003d NULL);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#440: FILE: drivers/soc/mediatek/mtk-mmsys.c:251:\n+\t\t\tcmdq_pkt_write_mask(cmd-\u003epkt, mmsys-\u003esubsys_id, reg,\n+\t\t\t\t     (camin_h \u003c\u003c 16) + camin_w, 0x3FFF3FFF);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#446: FILE: drivers/soc/mediatek/mtk-mmsys.c:257:\n+\t\t\tcmdq_pkt_write_mask(cmd-\u003epkt, mmsys-\u003esubsys_id, reg,\n+\t\t\t\t     (camin_h \u003c\u003c 16) + camin_w, 0x3FFF3FFF);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#454: FILE: drivers/soc/mediatek/mtk-mmsys.c:265:\n+\t\t\tcmdq_pkt_write_mask(cmd-\u003epkt, mmsys-\u003esubsys_id, reg,\n+\t\t\t\t     (camin_h \u003c\u003c 16) + camin_w, 0x3FFF3FFF);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#459: FILE: drivers/soc/mediatek/mtk-mmsys.c:270:\n+\t\t\tcmdq_pkt_write_mask(cmd-\u003epkt, mmsys-\u003esubsys_id, reg,\n+\t\t\t\t     (camin_h \u003c\u003c 16) + camin_w, 0x3FFF3FFF);\n\ntotal: 0 errors, 0 warnings, 5 checks, 558 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "a54acac59d02eca1299ede1e0826f07433145c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c4649696_a07ed398",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:30:21Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"!routes\"",
+      "revId": "a54acac59d02eca1299ede1e0826f07433145c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4738246_aafac16e",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:30:21Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "a54acac59d02eca1299ede1e0826f07433145c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "72194aab_a4c82793",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:30:21Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "a54acac59d02eca1299ede1e0826f07433145c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af36ecee_32499835",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:30:21Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "a54acac59d02eca1299ede1e0826f07433145c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a5c6c38_e05ea932",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:30:21Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "a54acac59d02eca1299ede1e0826f07433145c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
