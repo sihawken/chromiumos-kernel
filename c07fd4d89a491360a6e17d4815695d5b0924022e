@@ -37,6 +37,25 @@
       "message": "ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)",
       "revId": "c07fd4d89a491360a6e17d4815695d5b0924022e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "77519a84_9d43e74f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:42:42Z",
+      "side": 1,
+      "message": "/802/p8022.ko\n  LD [M]  net/802/psnap.ko\n  LD [M]  net/802/stp.ko\n  LD [M]  net/bluetooth/hidp/hidp.ko\n  LD [M]  net/bluetooth/bluetooth.ko\n  LD [M]  net/bluetooth/rfcomm/rfcomm.ko\n  LD [M]  net/bridge/bridge.ko\n  LD [M]  net/dns_resolver/dns_resolver.ko\n  LD [M]  net/ipv4/ip_tunnel.ko\n  LD [M]  net/ipv4/tcp_lp.ko\n  LD [M]  net/ipv4/udp_tunnel.ko\n  LD [M]  net/ipv6/ah6.ko\n  LD [M]  net/ipv6/esp6.ko\n  LD [M]  net/ipv6/ip6_udp_tunnel.ko\n  LD [M]  net/ipv6/netfilter/ip6t_REJECT.ko\n  LD [M]  net/ipv6/netfilter/ip6t_ipv6header.ko\n  LD [M]  net/ipv6/netfilter/ip6table_nat.ko\n  LD [M]  net/ipv6/sit.ko\n  LD [M]  net/llc/llc.ko\n  LD [M]  net/mac80211/mac80211.ko\n  LD [M]  net/netfilter/nf_conntrack_ftp.ko\n  LD [M]  net/netfilter/nf_conntrack_tftp.ko\n  LD [M]  net/netfilter/nf_nat_ftp.ko\n  LD [M]  net/netfilter/nf_nat_tftp.ko\n  LD [M]  net/netfilter/xt_MASQUERADE.ko\n  LD [M]  net/netfilter/xt_cgroup.ko\n  LD [M]  net/sched/cls_u32.ko\n  LD [M]  net/sched/sch_codel.ko\n  LD [M]  net/sched/sch_fq_codel.ko\n  LD [M]  net/sched/sch_htb.ko\n  LD [M]  net/sched/sch_ingress.ko\n  LD [M]  net/sched/sch_netem.ko\n  LD [M]  net/sched/sch_tbf.ko\n  LD [M]  net/sunrpc/auth_gss/auth_rpcgss.ko\n  LD [M]  net/sunrpc/sunrpc.ko\n  LD [M]  net/wireless/cfg80211.ko\n  LD [M]  sound/core/seq/snd-seq-dummy.ko\n  LD [M]  sound/core/seq/snd-seq-midi-event.ko\n  LD [M]  sound/core/seq/snd-seq-midi.ko\n  LD [M]  sound/core/seq/snd-seq.ko\n  LD [M]  sound/core/snd-hrtimer.ko\n  LD [M]  sound/core/snd-hwdep.ko\n  LD [M]  sound/core/snd-seq-device.ko\n  LD [M]  sound/core/snd-rawmidi.ko\n  LD [M]  sound/drivers/snd-aloop.ko\n  LD [M]  sound/soc/codecs/snd-soc-adau7002.ko\n  LD [M]  sound/soc/codecs/snd-soc-ssm4567.ko\n  LD [M]  sound/soc/qcom/snd-soc-lpass-cpu.ko\n  LD [M]  sound/soc/qcom/snd-soc-lpass-hdmi.ko\n  LD [M]  sound/soc/qcom/snd-soc-lpass-platform.ko\n  LD [M]  sound/soc/qcom/snd-soc-lpass-sc7180.ko\n  LD [M]  sound/soc/qcom/snd-soc-qcom-common.ko\n  LD [M]  sound/soc/qcom/snd-soc-sc7180.ko\n  LD [M]  sound/usb/snd-usb-audio.ko\n  LD [M]  sound/usb/snd-usbmidi-lib.ko\n",
+      "revId": "c07fd4d89a491360a6e17d4815695d5b0924022e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
