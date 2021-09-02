@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f3f83ed_0e64c4b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:26Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/perf/arm_pmu.o\n  CC      drivers/ras/ras.o\n  CC      drivers/perf/arm_pmu_platform.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n  CC      drivers/ras/debugfs.o\n  AR      drivers/hwtracing/intel_th/built-in.a\n  CC      drivers/hwtracing/coresight/coresight-core.o\n  CC      drivers/hwtracing/coresight/coresight-etm-perf.o\n  CC      drivers/hwtracing/coresight/coresight-platform.o\n  CC      drivers/android/binder.o\n  CHECK   drivers/perf/arm_pmu_platform.c\n  CC      drivers/android/binder_alloc.o\n  CHECK   drivers/perf/arm_pmu.c\n  CHECK   drivers/ras/ras.c\n  CHECK   drivers/ras/debugfs.c\n  CC      drivers/hwtracing/coresight/coresight-sysfs.o\n  CC      drivers/hwtracing/coresight/coresight-tmc-core.o\n  AR      drivers/perf/built-in.a\n  CC      drivers/hwtracing/coresight/coresight-tmc-etf.o\n  CC      drivers/hwtracing/coresight/coresight-tmc-etr.o\n  AR      drivers/ras/built-in.a\n  CHECK   drivers/hwtracing/coresight/coresight-platform.c\n  CC      drivers/hwtracing/coresight/coresight-funnel.o\n  CHECK   drivers/hwtracing/coresight/coresight-etm-perf.c\n  CC      drivers/hwtracing/coresight/coresight-replicator.o\n  CC      drivers/hwtracing/coresight/coresight-etm4x-core.o\n  CHECK   drivers/hwtracing/coresight/coresight-core.c\n  CC      drivers/hwtracing/coresight/coresight-etm4x-sysfs.o\n  CHECK   drivers/hwtracing/coresight/coresight-sysfs.c\n  CHECK   drivers/android/binder_alloc.c\n  CHECK   drivers/hwtracing/coresight/coresight-tmc-etf.c\n  CHECK   drivers/hwtracing/coresight/coresight-tmc-core.c\n  CHECK   drivers/hwtracing/coresight/coresight-funnel.c\n  CHECK   drivers/hwtracing/coresight/coresight-tmc-etr.c\n  CHECK   drivers/hwtracing/coresight/coresight-replicator.c\n  CHECK   drivers/hwtracing/coresight/coresight-etm4x-core.c\n  CHECK   drivers/hwtracing/coresight/coresight-etm4x-sysfs.c\n  AR      drivers/hwtracing/coresight/built-in.a\n  CHECK   drivers/android/binder.c\n  AR      drivers/android/built-in.a\n",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25770c5d_dd50f024",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:26Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake[1]: *** Waiting for unfinished jobs....\ndrivers/hwtracing/coresight/coresight-core.c:440: warning: Function parameter or member \u0027csdev\u0027 not described in \u0027coresight_disable_source\u0027\ndrivers/hwtracing/coresight/coresight-core.c:670: warning: Function parameter or member \u0027csdev\u0027 not described in \u0027coresight_get_ref\u0027\ndrivers/hwtracing/coresight/coresight-core.c:687: warning: Function parameter or member \u0027csdev\u0027 not described in \u0027coresight_put_ref\u0027\ndrivers/hwtracing/coresight/coresight-core.c:758: warning: Function parameter or member \u0027sink\u0027 not described in \u0027_coresight_build_path\u0027\ndrivers/android/binder_alloc.c:980: warning: Function parameter or member \u0027lru\u0027 not described in \u0027binder_alloc_free_page\u0027\ndrivers/android/binder.c:4808:24: warning: incorrect type in return expression (different base types)\ndrivers/android/binder.c:4808:24:    expected restricted __poll_t\ndrivers/android/binder.c:4808:24:    got int\ndrivers/android/binder.c:486: warning: Function parameter or member \u0027pid\u0027 not described in \u0027binder_proc\u0027\ndrivers/android/binder.c:486: warning: Function parameter or member \u0027tsk\u0027 not described in \u0027binder_proc\u0027\ndrivers/android/binder.c:549: warning: Function parameter or member \u0027looper_need_return\u0027 not described in \u0027binder_thread\u0027\ndrivers/android/binder.c:639: warning: Function parameter or member \u0027_proc\u0027 not described in \u0027binder_proc_unlock\u0027\ndrivers/android/binder.c:639: warning: Excess function parameter \u0027proc\u0027 description in \u0027binder_proc_unlock\u0027\ndrivers/android/binder.c:2190: warning: Function parameter or member \u0027file\u0027 not described in \u0027binder_task_work_cb\u0027\ndrivers/android/binder.c:2797: warning: Function parameter or member \u0027procp\u0027 not described in \u0027binder_get_node_refs_for_txn\u0027\ndrivers/android/binder.c:2797: warning: Excess function parameter \u0027proc\u0027 description in \u0027binder_get_node_refs_for_txn\u0027\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "ac3aa3db4f87ece02ab2bfb1e275e3210d09f72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
