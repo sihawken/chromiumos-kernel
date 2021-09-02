@@ -1,0 +1,270 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "79cf651f_f53b7f20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro\n#28: FILE: drivers/soc/mediatek/mt8195-mmsys.h:63:\n+#define MT8195_VPP_MERGE0_P0_SEL_IN_FROM_MDP_RDMA0\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#31: FILE: drivers/soc/mediatek/mt8195-mmsys.h:66:\n+#define MT8195_VPP_MERGE0_P1_SEL_IN_FROM_MDP_RDMA1\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#44: FILE: drivers/soc/mediatek/mt8195-mmsys.h:79:\n+#define MT8195_MIXER_IN1_SEL_IN_FROM_MERGE0_ASYNC_SOUT\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#47: FILE: drivers/soc/mediatek/mt8195-mmsys.h:82:\n+#define MT8195_MIXER_IN2_SEL_IN_FROM_MERGE1_ASYNC_SOUT\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#50: FILE: drivers/soc/mediatek/mt8195-mmsys.h:85:\n+#define MT8195_MIXER_IN3_SEL_IN_FROM_MERGE2_ASYNC_SOUT\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#53: FILE: drivers/soc/mediatek/mt8195-mmsys.h:88:\n+#define MT8195_MIXER_IN4_SEL_IN_FROM_MERGE3_ASYNC_SOUT\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#56: FILE: drivers/soc/mediatek/mt8195-mmsys.h:91:\n+#define MT8195_MIXER_SOUT_TO_MERGE4_ASYNC_SEL\t\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#59: FILE: drivers/soc/mediatek/mt8195-mmsys.h:94:\n+#define MT8195_VPP_MERGE1_P0_SEL_IN_FROM_MDP_RDMA2\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#62: FILE: drivers/soc/mediatek/mt8195-mmsys.h:97:\n+#define MT8195_SOUT_TO_MIXER_IN1_SEL\t\t\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#65: FILE: drivers/soc/mediatek/mt8195-mmsys.h:100:\n+#define MT8195_SOUT_TO_MIXER_IN2_SEL\t\t\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#68: FILE: drivers/soc/mediatek/mt8195-mmsys.h:103:\n+#define MT8195_SOUT_TO_MIXER_IN3_SEL\t\t\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#71: FILE: drivers/soc/mediatek/mt8195-mmsys.h:106:\n+#define MT8195_SOUT_TO_MIXER_IN4_SEL\t\t\t\t(1 \u003c\u003c 0)\n\nCHECK:BIT_MACRO: Prefer using the BIT macro\n#74: FILE: drivers/soc/mediatek/mt8195-mmsys.h:109:\n+#define MT8195_MERGE4_ASYNC_SEL_IN_FROM_MIXER_OUT_SOUT\t\t(1 \u003c\u003c 0)\n\ntotal: 0 errors, 0 warnings, 13 checks, 184 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b791cea0_0343f741",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c48f61d1_8334abb8",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3573e032_459ae828",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f78ff6fe_c7191d1c",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "46d33241_ba7baa7f",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f1565956_bdbd9da6",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3cdeacf2_d80233d7",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0d48e517_abd37953",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0bd03ee3_f394012d",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6cc82ae_c81c8fc1",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "54e62443_dbc13c79",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dacbcaed_e6a8adda",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3fd5fb94_d3acadbd",
+        "filename": "drivers/soc/mediatek/mt8195-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:11:11Z",
+      "side": 1,
+      "message": "CHECK:BIT_MACRO: Prefer using the BIT macro",
+      "revId": "c6cd27a05dc34a922bc9210bfa9d409720c6f3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
