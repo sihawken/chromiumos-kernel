@@ -1,0 +1,80 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "79b153be_2e4f85b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:10:38Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cMIXER_INx_MODE_BYPASS\u003e\n#91: FILE: drivers/gpu/drm/mediatek/mtk_ethdr.c:51:\n+#define MIXER_INx_MODE_BYPASS 0\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cMIXER_INx_MODE_EVEN_EXTEND\u003e\n#92: FILE: drivers/gpu/drm/mediatek/mtk_ethdr.c:52:\n+#define MIXER_INx_MODE_EVEN_EXTEND 1\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cMIXER_INx_MODE_ODD_EXTEND\u003e\n#93: FILE: drivers/gpu/drm/mediatek/mtk_ethdr.c:53:\n+#define MIXER_INx_MODE_ODD_EXTEND 2\n\ntotal: 0 errors, 0 warnings, 3 checks, 456 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "9133e11a73296007176acf48ecbd91c08a2dc2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c9893582_2f1c0fd9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ethdr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:10:38Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cMIXER_INx_MODE_BYPASS\u003e",
+      "revId": "9133e11a73296007176acf48ecbd91c08a2dc2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2a060bb5_6c728a4d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ethdr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:10:38Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cMIXER_INx_MODE_EVEN_EXTEND\u003e",
+      "revId": "9133e11a73296007176acf48ecbd91c08a2dc2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9ff57ca0_9dde166b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ethdr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T10:10:38Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cMIXER_INx_MODE_ODD_EXTEND\u003e",
+      "revId": "9133e11a73296007176acf48ecbd91c08a2dc2a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
