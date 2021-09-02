@@ -39,6 +39,44 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8683f84a_b9ec4228",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:25Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/platform/chrome/cros_ec.o\n  CC      drivers/staging/media/rkvdec/rkvdec.o\n  AR      drivers/staging/iio/accel/built-in.a\n  CC      drivers/platform/chrome/cros_ec_spi.o\n  AR      drivers/staging/iio/adc/built-in.a\n  AR      drivers/staging/iio/addac/built-in.a\n  AR      drivers/staging/iio/cdc/built-in.a\n  AR      drivers/staging/android/ion/built-in.a\n  AR      drivers/staging/iio/frequency/built-in.a\n  CC      drivers/staging/android/ashmem.o\n  AR      drivers/staging/iio/impedance-analyzer/built-in.a\n  AR      drivers/staging/iio/meter/built-in.a\n  AR      drivers/staging/iio/resolver/built-in.a\n  AR      drivers/staging/iio/built-in.a\n  AR      drivers/staging/hikey9xx/built-in.a\n  CC      drivers/staging/media/hantro/hantro_drv.o\n  CC      drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o\n  CC      drivers/staging/media/hantro/hantro_v4l2.o\n  CC      drivers/staging/media/hantro/hantro_postproc.o\n  CC      drivers/platform/chrome/cros_ec_pd_update.o\n  CC      drivers/platform/chrome/cros_ec_pd_sysfs.o\n  AR      drivers/gpu/drm/xlnx/built-in.a\n  AR      drivers/gpu/drm/gud/built-in.a\n  CC      drivers/staging/media/hantro/hantro_h1_jpeg_enc.o\n  CHECK   drivers/platform/chrome/cros_ec.c\n  CHECK   drivers/platform/chrome/cros_ec_spi.c\n  CC      drivers/mailbox/mailbox.o\n  CC      drivers/mailbox/qcom-apcs-ipc-mailbox.o\n  CHECK   drivers/platform/chrome/cros_ec_pd_sysfs.c\n  CC      drivers/mailbox/mtk-cmdq-mailbox.o\n  CC      drivers/platform/chrome/cros_ec_proto.o\n  CHECK   drivers/staging/android/ashmem.c\n  CC      drivers/platform/chrome/cros_ec_trace.o\n  CHECK   drivers/staging/media/rkvdec/rkvdec.c\n  CHECK   drivers/staging/media/hantro/hantro_postproc.c\n  CHECK   drivers/platform/chrome/cros_ec_pd_update.c\n  CHECK   drivers/staging/media/hantro/hantro_drv.c\n  CC      drivers/platform/chrome/cros_ec_chardev.o\n  AR      drivers/staging/android/built-in.a\n  CC      drivers/platform/chrome/cros_ec_debugfs.o\n  CHECK   drivers/mailbox/qcom-apcs-ipc-mailbox.c\n  CHECK   drivers/staging/media/hantro/hantro_v4l2.c\n  CC      drivers/staging/media/rkvdec/rkvdec-h264.o\n  CC      drivers/mailbox/qcom-ipcc.o\n  CHECK   drivers/mailbox/mailbox.c\n  CHECK   drivers/staging/media/hantro/hantro_h1_jpeg_enc.c\n  CC      drivers/platform/chrome/cros_ec_sysfs.o\n  CC      drivers/staging/media/hantro/hantro_g1_h264_dec.o\n  CHECK   drivers/platform/chrome/cros_ec_proto.c\n  CC      drivers/staging/media/hantro/hantro_g1_mpeg2_dec.o\n  CC      drivers/staging/media/hantro/hantro_g1_vp8_dec.o\n  CHECK   drivers/mailbox/mtk-cmdq-mailbox.c\n  CHECK   drivers/platform/chrome/cros_ec_trace.c\n  CC      drivers/platform/chrome/cros_usbpd_logger.o\n  CC      drivers/platform/chrome/cros_usbpd_notify.o\n  CC [M]  drivers/platform/chrome/cros_ec_rpmsg.o\n  CHECK   drivers/mailbox/qcom-ipcc.c\n  CHECK   drivers/platform/chrome/cros_ec_chardev.c\n  CHECK   drivers/platform/chrome/cros_ec_debugfs.c\n  CC      drivers/staging/media/hantro/rk3399_vpu_hw_jpeg_enc.o\n  CC      drivers/staging/media/hantro/rk3399_vpu_hw_mpeg2_dec.o\n  CC [M]  drivers/platform/chrome/cros_ec_typec.o\n  CHECK   drivers/platform/chrome/cros_ec_sysfs.c\n  AR      drivers/mailbox/built-in.a\n  CC [M]  drivers/platform/chrome/cros_ec_sensorhub.o\n  CC [M]  drivers/platform/chrome/cros_ec_sensorhub_ring.o\n  CC      drivers/staging/media/hantro/rk3399_vpu_hw_vp8_dec.o\n  CC      drivers/staging/media/hantro/hantro_jpeg.o\n  CC      drivers/staging/media/hantro/hantro_h264.o\n  CHECK   drivers/platform/chrome/cros_usbpd_logger.c\n  CHECK   drivers/platform/chrome/cros_ec_rpmsg.c\n  CHECK   drivers/platform/chrome/cros_usbpd_notify.c\n  CHECK   drivers/staging/media/hantro/hantro_g1_h264_dec.c\n  CC      drivers/staging/media/hantro/hantro_mpeg2.o\n  CHECK   drivers/staging/media/hantro/hantro_g1_mpeg2_dec.c\n  CC      drivers/staging/media/hantro/hantro_vp8.o\n  CC      drivers/staging/media/hantro/rk3288_vpu_hw.o\n  CHECK   drivers/staging/media/hantro/hantro_g1_vp8_dec.c\n  CHECK   drivers/staging/media/rkvdec/rkvdec-h264.c\n  CHECK   drivers/platform/chrome/cros_ec_sensorhub.c\n  CC      drivers/staging/media/hantro/rk3399_vpu_hw.o\n  CHECK   drivers/staging/media/hantro/rk3399_vpu_hw_mpeg2_dec.c\n  CHECK   drivers/staging/media/hantro/rk3399_vpu_hw_jpeg_enc.c\n  AR      drivers/platform/chrome/built-in.a\n  CHECK   drivers/platform/chrome/cros_ec_typec.c\n  CHECK   drivers/platform/chrome/cros_ec_sensorhub_ring.c\n  AR      drivers/staging/media/rkvdec/built-in.a\n  LD [M]  drivers/platform/chrome/cros-ec-sensorhub.o\n  AR      drivers/platform/built-in.a\n  CHECK   drivers/staging/media/hantro/rk3399_vpu_hw_vp8_dec.c\n  CHECK   drivers/staging/media/hantro/hantro_jpeg.c\n  CHECK   drivers/staging/media/hantro/hantro_h264.c\n  CHECK   drivers/staging/media/hantro/hantro_mpeg2.c\n  CHECK   drivers/staging/media/hantro/hantro_vp8.c\n  CHECK   drivers/staging/media/hantro/rk3288_vpu_hw.c\n  CHECK   drivers/staging/media/hantro/rk3399_vpu_hw.c\n  AR      drivers/staging/media/hantro/built-in.a\n  AR      drivers/staging/media/built-in.a\n  AR      drivers/staging/built-in.a\n",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36f77c59_b576e0e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:25Z",
+      "side": 1,
+      "message": "drivers/staging/android/ashmem.c: In function ‘ashmem_mmap’:\ndrivers/staging/android/ashmem.c:408:17: warning: variable ‘inode’ set but not used [-Wunused-but-set-variable]\n  408 |   struct inode *inode;\n      |                 ^~~~~\ndrivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.c:26:10: fatal error: mtk_drm_crtc.h: No such file or directory\n   26 | #include \"mtk_drm_crtc.h\"\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\nmake[4]: *** [scripts/Makefile.build:280: drivers/gpu/drm/mediatek/./mediatek_v2/mtk_hdmi.o] Error 1\nmake[3]: *** [scripts/Makefile.build:497: drivers/gpu/drm/mediatek] Error 2\nmake[2]: *** [scripts/Makefile.build:497: drivers/gpu/drm] Error 2\nmake[1]: *** [scripts/Makefile.build:497: drivers/gpu] Error 2\nmake[1]: *** Waiting for unfinished jobs....\ndrivers/platform/chrome/cros_ec_pd_update.c:361: warning: Function parameter or member \u0027drv_data\u0027 not described in \u0027cros_ec_pd_fw_update\u0027\ndrivers/platform/chrome/cros_ec_pd_update.c:361: warning: Excess function parameter \u0027dev\u0027 description in \u0027cros_ec_pd_fw_update\u0027\ndrivers/platform/chrome/cros_ec_pd_update.c:710: warning: Function parameter or member \u0027dev\u0027 not described in \u0027cros_ec_pd_notify\u0027\ndrivers/platform/chrome/cros_ec_pd_update.c:710: warning: Function parameter or member \u0027event\u0027 not described in \u0027cros_ec_pd_notify\u0027\ndrivers/staging/android/ashmem.c:189: warning: Function parameter or member \u0027new_range\u0027 not described in \u0027range_alloc\u0027\ndrivers/platform/chrome/cros_ec_typec.c:932:33: warning: cast to restricted __le16\ndrivers/platform/chrome/cros_ec_typec.c:953:39: warning: cast to restricted __le16\nmake: *** [Makefile:1826: drivers] Error 2\n",
+      "revId": "db63ba1229472a5de8e1641217efa45ba76a2c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
