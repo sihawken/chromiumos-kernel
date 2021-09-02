@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "328f2bf1_1ee48dee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:50:23Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#777: FILE: drivers/thermal/mediatek/soc_temp.c:673:\n+\t\t\ttemp \u003d raw_to_mcelsius_v1(\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#780: FILE: drivers/thermal/mediatek/soc_temp.c:676:\n+\t\t\ttemp \u003d raw_to_mcelsius_v2(\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#950: FILE: drivers/thermal/mediatek/soc_temp.c:846:\n+\twritel(TEMP_ADCWRITECTRL_ADC_MUX_WRITE,\n+\t\tcontroller_base + TEMP_ADCWRITECTRL);\n\nCHECK:USLEEP_RANGE: usleep_range is preferred over udelay; see Documentation/timers/timers-howto.rst\n#1160: FILE: drivers/thermal/mediatek/soc_temp.c:1056:\n+\tudelay(200);\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#1279: FILE: drivers/thermal/mediatek/soc_temp.c:1175:\n+\t\ttzdev \u003d devm_thermal_zone_of_sensor_register(\u0026pdev-\u003edev, i,\n+\t\t\t\ttz, (i \u003d\u003d 0) ?\n\ntotal: 0 errors, 0 warnings, 5 checks, 1348 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "3bfffb2e9a8d891768621bb83c041cd7ca878485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df373fb3_500c709d",
+        "filename": "drivers/thermal/mediatek/soc_temp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:50:23Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "3bfffb2e9a8d891768621bb83c041cd7ca878485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bd77abe5_67dea498",
+        "filename": "drivers/thermal/mediatek/soc_temp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:50:23Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "3bfffb2e9a8d891768621bb83c041cd7ca878485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "feb56c19_e327e5a7",
+        "filename": "drivers/thermal/mediatek/soc_temp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:50:23Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "3bfffb2e9a8d891768621bb83c041cd7ca878485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "743986d4_6eea1016",
+        "filename": "drivers/thermal/mediatek/soc_temp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:50:23Z",
+      "side": 1,
+      "message": "CHECK:USLEEP_RANGE: usleep_range is preferred over udelay; see Documentation/timers/timers-howto.rst",
+      "revId": "3bfffb2e9a8d891768621bb83c041cd7ca878485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11f88f53_21676788",
+        "filename": "drivers/thermal/mediatek/soc_temp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:50:23Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "3bfffb2e9a8d891768621bb83c041cd7ca878485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
