@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98b62aa9_c302a109",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-02T10:45:40Z",
+      "side": 1,
+      "message": "Codec layer had finished the w and w/o jack case.",
+      "parentUuid": "2aca7784_6b9179c8",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1fada92_59a03185",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
