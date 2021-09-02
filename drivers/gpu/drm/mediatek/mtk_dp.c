@@ -2108,6 +2108,13 @@ void mtk_dp_poweron(struct mtk_dp *mtk_dp)
 	mutex_unlock(&mtk_dp->dp_lock);
 }
 
+static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
+{
+	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
+
+	mtk_dp->bridge_attached = 0;
+}
+
 static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 			enum drm_bridge_attach_flags flags)
 {
@@ -2251,6 +2258,7 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 }
 
 static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
+	.detach = mtk_dp_bridge_detach,
 	.attach = mtk_dp_bridge_attach,
 	.mode_fixup = mtk_dp_bridge_mode_fixup,
 	.disable = mtk_dp_bridge_disable,
