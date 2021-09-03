@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436a88dd_eb6a2d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-03T19:46:47Z",
+      "side": 1,
+      "message": "cq-depend from the bottom of the reverts to the top of the relands",
+      "revId": "e99c10118ab53ee5661d01963efbb9bc3c9795d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
