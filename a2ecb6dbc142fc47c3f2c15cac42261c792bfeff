@@ -16,6 +16,23 @@
       "message": "these are still chromium?",
       "revId": "a2ecb6dbc142fc47c3f2c15cac42261c792bfeff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779b0487_cc3315e6",
+        "filename": "sound/soc/sof/intel/hda-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-03T19:59:10Z",
+      "side": 1,
+      "message": "shouldnt this check be above as well",
+      "revId": "a2ecb6dbc142fc47c3f2c15cac42261c792bfeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
