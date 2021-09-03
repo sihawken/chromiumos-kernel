@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3afc825_53b8cc11",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-03T02:48:48Z",
+      "side": 1,
+      "message": "As the result of #216 description, I\u0027ll refine it.",
+      "parentUuid": "b65d385c_8bc90277",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0b1363a_1ef2fd43",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 4
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9f6fbad_9db626d4",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-03T02:48:48Z",
+      "side": 1,
+      "message": "This follow alignment style although it is not mandatory.",
+      "parentUuid": "c0b1363a_1ef2fd43",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b9037c7_07a63ef1",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-03T00:20:34Z",
       "side": 1,
       "message": "How about Chromebox case?",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cd074b_de98ff38",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-03T02:48:48Z",
+      "side": 1,
+      "message": "the sof_nau8825_quirk is assigned SOF_NAU8825_SSP_CODEC(0) as default value. The detail can see #52.",
+      "parentUuid": "9b9037c7_07a63ef1",
       "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

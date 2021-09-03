@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c725e8de_11fe120f",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-03T02:48:48Z",
+      "side": 1,
+      "message": "OK~I\u0027ll use positive logic to refine it.",
+      "parentUuid": "3f71576a_9f616940",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5de97e7d_8e147ec4",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
