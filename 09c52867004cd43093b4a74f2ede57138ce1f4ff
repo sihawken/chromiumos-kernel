@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f71576a_9f616940",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1239490
+      },
+      "writtenOn": "2021-09-03T00:20:34Z",
+      "side": 1,
+      "message": "Just use SND_SOC_DAPM_EVENT_OFF. Double negative expression is not good logic to understand, and it wastes the instruction sets.",
+      "parentUuid": "277d1eca_73253159",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5de97e7d_8e147ec4",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
