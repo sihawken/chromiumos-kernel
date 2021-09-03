@@ -33,6 +33,24 @@
       "message": "Hi @Daniel, Regarding \"Verified +1\" is it needed in every single commit or just the top one?\nValidation team sanity tested V3.5.",
       "revId": "5a082500f1a42002ffbd257cda17dcc276b9bafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d48c58_f300f2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-09-03T20:18:00Z",
+      "side": 1,
+      "message": "It will be required on all commits... I know it\u0027s annoying. Please wait until we\u0027ve iterated through any issues before doing all the tagging though...\n\nFor instance, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3140580 was uploaded to resolve a couple build warnings caught by our kernel group. Please be sure to test the drops with W\u003d1 build variable to catch these issues.",
+      "parentUuid": "33b1e85c_21219a62",
+      "revId": "5a082500f1a42002ffbd257cda17dcc276b9bafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
