@@ -2613,22 +2613,32 @@ static int do_setlink(const struct sk_buff *skb,
 		return err;
 
 	if (tb[IFLA_NET_NS_PID] || tb[IFLA_NET_NS_FD] || tb[IFLA_TARGET_NETNSID]) {
+<<<<<<< HEAD   (bb3d37 CHROMIUM: arm64: dts: mt8183: kenzo: Enable G2 touchscreen s)
 		struct net *net;
 		int new_ifindex;
 
 		net = rtnl_link_get_net_capable(skb, dev_net(dev),
 						tb, CAP_NET_ADMIN);
+=======
+		const char *pat = ifname && ifname[0] ? ifname : NULL;
+		struct net *net = rtnl_link_get_net_capable(skb, dev_net(dev),
+							    tb, CAP_NET_ADMIN);
+>>>>>>> BRANCH (f6dd00 Linux 5.10.62)
 		if (IS_ERR(net)) {
 			err = PTR_ERR(net);
 			goto errout;
 		}
 
+<<<<<<< HEAD   (bb3d37 CHROMIUM: arm64: dts: mt8183: kenzo: Enable G2 touchscreen s)
 		if (tb[IFLA_NEW_IFINDEX])
 			new_ifindex = nla_get_s32(tb[IFLA_NEW_IFINDEX]);
 		else
 			new_ifindex = 0;
 
 		err = dev_change_net_namespace(dev, net, ifname, new_ifindex);
+=======
+		err = dev_change_net_namespace(dev, net, pat);
+>>>>>>> BRANCH (f6dd00 Linux 5.10.62)
 		put_net(net);
 		if (err)
 			goto errout;
