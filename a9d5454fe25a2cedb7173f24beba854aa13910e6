@@ -22,6 +22,52 @@
       },
       "revId": "a9d5454fe25a2cedb7173f24beba854aa13910e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e18113_ae113f09",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-03T00:25:07Z",
+      "side": 1,
+      "message": "As far as I can tell, the \"fast\" CPU is supposed to be 1024 and the slower CPUs are supposed to be scaled down. Any reason why you\u0027re doing it backwards again?",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "a9d5454fe25a2cedb7173f24beba854aa13910e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41aa9e26_f3536f62",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-03T00:25:07Z",
+      "side": 1,
+      "message": "According to \u003chttps://lore.kernel.org/all/1618020280-5470-2-git-send-email-tdas@codeaurora.org/\u003e this is Gold+, right? It has the same dmips-mhz and the same dynamic-power-coefficient? I guess maybe the Gold+ can just go to a higher frequency but is otherwise the same as the other Gold CPUs?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 37
+      },
+      "revId": "a9d5454fe25a2cedb7173f24beba854aa13910e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
