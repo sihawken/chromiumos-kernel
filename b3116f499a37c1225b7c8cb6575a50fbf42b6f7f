@@ -33,6 +33,23 @@
       "message": "Shall I try to commit queue this change?",
       "revId": "b3116f499a37c1225b7c8cb6575a50fbf42b6f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9baf24_c303cb8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2021-09-03T20:55:33Z",
+      "side": 1,
+      "message": "Yeah, I believe checkpatch will never be happy with img-rogue not being upstream. I assume it\u0027s safe to ignore those warnings if they don\u0027t break any build.",
+      "revId": "b3116f499a37c1225b7c8cb6575a50fbf42b6f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
