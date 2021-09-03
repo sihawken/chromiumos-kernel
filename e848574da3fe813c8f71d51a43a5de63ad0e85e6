@@ -16,6 +16,23 @@
       "message": "Adding Evan to help review the chain. thanks!",
       "revId": "e848574da3fe813c8f71d51a43a5de63ad0e85e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beed6c63_073f4210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-03T15:53:40Z",
+      "side": 1,
+      "message": "How urgent is this? It would be better to get this reviewed and landed upstream, and then pick it as FROMGIT or UPSTREAM once it\u0027s landed somewhere.\n\nIf it\u0027s urgent to land this in our tree now, I\u0027d like to see an additional bug assigned to someone to track finishing the upstream process and reconciling any differences between what landed in our tree and upstream.",
+      "revId": "e848574da3fe813c8f71d51a43a5de63ad0e85e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
