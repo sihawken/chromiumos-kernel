@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d7c003_ef36e95a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405311
+      },
+      "writtenOn": "2021-09-03T21:04:27Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\u003e #89: FILE: sound/soc/intel/skylake/skl-messages.c:879:\n\u003e +\t\tparam_size \u003d sizeof(struct skl_base_cfg) + sizeof(struct skl_base_cfg_ext);\n\u003e \n\u003e total: 0 errors, 1 warnings, 0 checks, 91 lines checked\n\u003e \n\u003e NOTE: For some of the reported defects, checkpatch may be able to\n\u003e       mechanically convert to the typical style using --fix or --fix-inplace.\n\u003e \n\u003e change.patch has style problems, please review.\n\u003e \n\u003e NOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\u003e \n\u003e NOTE: If any of the errors are false positives, please report\n\u003e       them to the maintainer, see CHECKPATCH in MAINTAINERS.\n\u003e \n\nPlease fix.",
+      "parentUuid": "9a8a7d00_f765b987",
+      "revId": "5928e3110441bddcb809e55f890bcd8306652036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
