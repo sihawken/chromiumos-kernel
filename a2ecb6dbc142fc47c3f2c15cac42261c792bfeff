@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10399ffa_724f147f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-04T00:17:26Z",
+      "side": 1,
+      "message": "yes. they are still in sof github.",
+      "parentUuid": "55eda8b2_09af6dea",
+      "revId": "a2ecb6dbc142fc47c3f2c15cac42261c792bfeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779b0487_cc3315e6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-03T19:59:10Z",
       "side": 1,
       "message": "shouldnt this check be above as well",
+      "revId": "a2ecb6dbc142fc47c3f2c15cac42261c792bfeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5257d8a_9d3249ec",
+        "filename": "sound/soc/sof/intel/hda-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-04T00:17:26Z",
+      "side": 1,
+      "message": "are you saying removing those two version check? indeed they are redundant since the TGL FW version is now 3.18.1",
+      "parentUuid": "779b0487_cc3315e6",
       "revId": "a2ecb6dbc142fc47c3f2c15cac42261c792bfeff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
