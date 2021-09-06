@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148a639b_e571af65",
+        "filename": "fs/fuse/file.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-09-06T01:59:16Z",
+      "side": 1,
+      "message": "a nit: can those size-s be sanity checked somehow?",
+      "range": {
+        "startLine": 2811,
+        "startChar": 0,
+        "endLine": 2820,
+        "endChar": 34
+      },
+      "revId": "722046a3df7002b3638f86defc53335247f1e395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
