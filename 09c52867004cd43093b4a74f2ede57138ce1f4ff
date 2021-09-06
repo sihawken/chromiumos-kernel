@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8cfd2d_b5df5629",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b62aa9_c302a109",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1fada92_59a03185",
@@ -215,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7dd3f8b_f7aaf4ac",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c725e8de_11fe120f",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5de97e7d_8e147ec4",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
@@ -226,6 +262,24 @@
       "writtenOn": "2021-08-31T14:05:47Z",
       "side": 1,
       "message": "The if statement need to revise to !SND_SOC_DAPM_EVENT_ON(event) for SND_SOC_DAPM_POST_PMD event.",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdf81c7_329f3e2a",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de97e7d_8e147ec4",
       "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -261,6 +315,24 @@
       "side": 1,
       "message": "Yes, if we just filter the power down case, SND_SOC_DAPM_PRE_PMU can be removed.",
       "parentUuid": "cf12fff7_311a065a",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c8514b_0acef1df",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a079b707_c2cb3e78",
       "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "452a0742_78323a76",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c725e8de_11fe120f",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b65d385c_8bc90277",
@@ -32,6 +50,24 @@
       "side": 1,
       "message": "As the result of #216 description, I\u0027ll refine it.",
       "parentUuid": "b65d385c_8bc90277",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19057662_95c144df",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3afc825_53b8cc11",
       "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "the sof_nau8825_quirk is assigned SOF_NAU8825_SSP_CODEC(0) as default value. The detail can see #52.",
       "parentUuid": "9b9037c7_07a63ef1",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc66a2ae_f1c821a0",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97cd074b_de98ff38",
       "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
