@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "642e0453_da6e5f53",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-06T12:20:33Z",
+      "side": 1,
+      "message": "yes, the code are mandatory when 98373 amp boot up. Add them back.",
+      "parentUuid": "ae642f94_c832005b",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "452a0742_78323a76",
