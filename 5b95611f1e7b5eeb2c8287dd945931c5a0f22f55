@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae642f94_c832005b",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-06T02:34:22Z",
+      "side": 1,
+      "message": "@Mac, would it need to add the below code same with rt5682+max98373 case?\n\tif (sof_nau8825_quirk \u0026 SOF_MAX98373_SPEAKER_AMP_PRESENT) {\n\t\t/* Disable Left and Right Spk pin after boot */\n\t\tsnd_soc_dapm_disable_pin(dapm, \"Left Spk\");\n\t\tsnd_soc_dapm_disable_pin(dapm, \"Right Spk\");\n\t\terr \u003d snd_soc_dapm_sync(dapm);\n\t\tif (err \u003c 0)\n\t\t\treturn err;\n\t}",
+      "revId": "5b95611f1e7b5eeb2c8287dd945931c5a0f22f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "452a0742_78323a76",
