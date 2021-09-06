@@ -55,6 +55,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26e9b8c1_701e5c9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-06T09:47:20Z",
+      "side": 1,
+      "message": "\u003e Hi,\n\u003e \n\u003e This patch is just about the comment of the driver, so it doesn\u0027t interfere with the other patches. I am not familiar with the review system of Google, so I start from this patch to confirm what I do is correct. I will submit the other patches after I make sure it.\n\nok perfect. SGTM.\n\n\u003e My major question is about BUG and TEST tags. Are they mandatory?\n\nYes.  But in this particular case \"TEST\u003d\u003chow to compile\" and \"BUG\u003dnone\" would be acceptable.\n\n\u003e It would be helpful if I know how to deal with them.\n\n*sigh* \n\nBUG\u003d is briefly discussed here:\n  https://chromium.googlesource.com/chromiumos/docs/+/HEAD/development_basics.md#Issue-trackers\n  \nI expect both to be discussed here and they are not explained really:\n   https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md\n   \nTEST\u003d allows someone later to reproduce the test result and confirm no regressions have taken place since your change was submitted. Or even repeat the test on new HW or different configuration.\n\nBUG\u003d serves two purposes:\n1) reference to more details about the issue this change solves.\n2) issue tracker gets updated (and notifies interested parties) to document when/where the change was committed.\n\n\n\u003e I find AlvinSA Chen has submitted patches for chromeos-5.4, so I may start from chromeos-5.10. Or, do you have any suggestion?\n\nchromeos-5.10 is an excellent starting point. I can do the grunt work of backporting to other kernels once I\u0027m back on Oct 4th.\n\nFor v5.4, easiest would be if AlvinSA could cherry-pick your two CLs to the beginning of his branch based on chromeos-5.4.  but I can sort this out later if he doesn\u0027t.",
+      "parentUuid": "84552c90_57f2caed",
+      "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca238a0_659d89fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-09-06T09:47:20Z",
+      "side": 1,
+      "message": "TEST\u003d would be more useful with a command line. But lets worry about that on the next CL Hayes submits. 😊",
+      "revId": "6b3b399feeccb5d0dfbd0d9441034bb1c7aad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2a863547_031dcf4d",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 1
