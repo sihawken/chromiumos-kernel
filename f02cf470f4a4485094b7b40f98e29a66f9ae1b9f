@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c32053_1cd2873d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-pico.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-09-06T10:48:27Z",
+      "side": 1,
+      "message": "this is deprecated, please use i2c-scl-internal-delay-ns",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "f02cf470f4a4485094b7b40f98e29a66f9ae1b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
