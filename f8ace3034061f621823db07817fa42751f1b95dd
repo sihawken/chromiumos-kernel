@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67b4c84_b9e23226",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-09-06T06:55:33Z",
+      "side": 1,
+      "message": "please follow the naming convention on 5.10. The jacuzzi followers (using non mipi camera) are kukui-jacuzzi-....",
+      "revId": "f8ace3034061f621823db07817fa42751f1b95dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ee390c_71030e1e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-icarus.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-09-06T06:55:33Z",
+      "side": 1,
+      "message": "Since this file only changes i2c_tunnel and not many boards are using it, only pico and cozmo. Please reference to cozmo that we added this change directly into cozmo.dts.",
+      "revId": "f8ace3034061f621823db07817fa42751f1b95dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
