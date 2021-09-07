@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "573fbdc3_4816becd",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-07T04:34:52Z",
+      "side": 1,
+      "message": "Hi David, John,\n  I have a solution to make the BCLK early. It requires new sof-adl.ri fw and topology support. I will share to you when it\u0027s ready to verify.",
+      "parentUuid": "1ed14511_54857179",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecd02b64_ec442d3a",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
@@ -245,6 +263,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "c725e8de_11fe120f",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc973b12_de8bd041",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-07T04:34:52Z",
+      "side": 1,
+      "message": "Hi David, John,\n  Seems a power saving mode for headset button/detection. Can this code move to nau8825.c? Perhaps in nau8825_adc_event or other controls?",
+      "parentUuid": "b7dd3f8b_f7aaf4ac",
       "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

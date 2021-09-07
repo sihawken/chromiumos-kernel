@@ -34,6 +34,24 @@
       "message": "Regarding to current else statement without any default use case, when there is no amp defined, stop the flow and just go to label devm_err.",
       "revId": "afd47c05dae6aaa866f01a15ebebf19d1f522645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56d7c03_f0a5d3df",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-07T04:34:52Z",
+      "side": 1,
+      "message": "remove devm_err.\nLet\u0027s by default adding max_98360a_dai_lin/k(\u0026links[id]);\nOtherwise topology will be mismatched.",
+      "parentUuid": "e6490467_109cffee",
+      "revId": "afd47c05dae6aaa866f01a15ebebf19d1f522645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
