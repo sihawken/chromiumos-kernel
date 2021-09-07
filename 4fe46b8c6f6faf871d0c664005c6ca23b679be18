@@ -22,6 +22,30 @@
       },
       "revId": "4fe46b8c6f6faf871d0c664005c6ca23b679be18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d43e69_a5538605",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-09-07T17:37:05Z",
+      "side": 0,
+      "message": "Added back. And BTUSB_VALID_LE_STATES and BTUSB_WIDEBAND_SPEECH all in the later change.",
+      "parentUuid": "3c5fc390_0a7c8959",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 35
+      },
+      "revId": "4fe46b8c6f6faf871d0c664005c6ca23b679be18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
