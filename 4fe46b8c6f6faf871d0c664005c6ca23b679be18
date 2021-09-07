@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5fc390_0a7c8959",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-09-07T12:23:57Z",
+      "side": 0,
+      "message": "Is this right?   Wouldn\u0027t we be missing the BTUSB_VALID_LE_STATES?",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 35
+      },
+      "revId": "4fe46b8c6f6faf871d0c664005c6ca23b679be18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
