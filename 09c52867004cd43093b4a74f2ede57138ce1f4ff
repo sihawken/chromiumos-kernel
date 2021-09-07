@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89768817_cd4fc723",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-07T06:05:42Z",
+      "side": 1,
+      "message": "Hi Mac,\nThat\u0027s great!! However, I have not ADL board in hand, I didn\u0027t quick reaction in time for this tplg verification due to it still need to adjust code. Would this solution inherit to TGL for test first?",
+      "parentUuid": "573fbdc3_4816becd",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecd02b64_ec442d3a",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 2
@@ -281,6 +299,24 @@
       "side": 1,
       "message": "Hi David, John,\n  Seems a power saving mode for headset button/detection. Can this code move to nau8825.c? Perhaps in nau8825_adc_event or other controls?",
       "parentUuid": "b7dd3f8b_f7aaf4ac",
+      "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b0df2e_e043df34",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-07T06:05:42Z",
+      "side": 1,
+      "message": "Hi Mac,\nYes, this saving mode can implement on codec driver. That means we can add extra DAPM EVENT for clock source switch. I can implement it first and check the behavior.",
+      "parentUuid": "cc973b12_de8bd041",
       "revId": "09c52867004cd43093b4a74f2ede57138ce1f4ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

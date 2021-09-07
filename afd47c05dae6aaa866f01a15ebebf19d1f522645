@@ -52,6 +52,24 @@
       "parentUuid": "e6490467_109cffee",
       "revId": "afd47c05dae6aaa866f01a15ebebf19d1f522645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7cf625_53113bb0",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-07T06:05:42Z",
+      "side": 1,
+      "message": "OK, I will remove devm_err and add max98360\u0027s dai as default.",
+      "parentUuid": "a56d7c03_f0a5d3df",
+      "revId": "afd47c05dae6aaa866f01a15ebebf19d1f522645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

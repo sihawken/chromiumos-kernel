@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42454a40_7b63e7e4",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-07T06:05:42Z",
+      "side": 1,
+      "message": "OK, I will remove it.",
+      "parentUuid": "ad0a678e_2bbdbff2",
+      "revId": "7dda175c9b51f4f6e2b4c839dd9e7db77e5839df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2772b2b1_9286b77c",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 5
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f534edaf_e0611c94",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-07T06:05:42Z",
+      "side": 1,
+      "message": "OK, I will remove it.",
+      "parentUuid": "2772b2b1_9286b77c",
+      "revId": "7dda175c9b51f4f6e2b4c839dd9e7db77e5839df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcdab31c_ae013061",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-07T04:34:52Z",
       "side": 1,
       "message": "Hi David,\n  The 98360 relevant dai settings is moving to sof_maxim_common.c. To be removed links[id].codecs, .num_codecs, .init.\n  By adding max_98360a_dai_link(\u0026links[id]); alone",
+      "revId": "7dda175c9b51f4f6e2b4c839dd9e7db77e5839df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450925b2_79873c0b",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-07T06:05:42Z",
+      "side": 1,
+      "message": "OK, I will remove it.",
+      "parentUuid": "bcdab31c_ae013061",
       "revId": "7dda175c9b51f4f6e2b4c839dd9e7db77e5839df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
