@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4d5822_0d8686d3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-09-07T05:51:52Z",
+      "side": 1,
+      "message": "This is almost the same as mtk_get_edid(), can we merge them into one to have single behavior on getting EDID?",
+      "revId": "09a5085d681631a2cdf587c3330e6c017a76e23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
