@@ -69,6 +69,24 @@
       "parentUuid": "779b0487_cc3315e6",
       "revId": "a2ecb6dbc142fc47c3f2c15cac42261c792bfeff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614112eb_f06c5563",
+        "filename": "sound/soc/sof/intel/hda-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-07T20:31:16Z",
+      "side": 1,
+      "message": "No i mean does this check need to be done in the hw_params callback? but i realize now it was already there",
+      "parentUuid": "b5257d8a_9d3249ec",
+      "revId": "a2ecb6dbc142fc47c3f2c15cac42261c792bfeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
