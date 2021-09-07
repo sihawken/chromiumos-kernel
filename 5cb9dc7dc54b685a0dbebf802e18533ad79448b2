@@ -16,6 +16,24 @@
       "message": "This is the fault of this series. Please identify errors and post fixes upstream.",
       "revId": "5cb9dc7dc54b685a0dbebf802e18533ad79448b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34de48c0_f5934b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2021-09-07T16:59:49Z",
+      "side": 1,
+      "message": "Sorry I just realized I had not submit the reply. Thanks for double checking, I\u0027ve sent the fix upstream and it is now accepted (https://lore.kernel.org/lkml/20210906150625.GA1228692@p14s/).",
+      "parentUuid": "996f7076_672d880a",
+      "revId": "5cb9dc7dc54b685a0dbebf802e18533ad79448b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
