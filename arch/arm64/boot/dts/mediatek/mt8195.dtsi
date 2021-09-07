@@ -768,6 +768,14 @@
 			assigned-clock-parents = <&topckgen CLK_TOP_ULPOSC_D10>;
 		};
 
+		bus_dbg@10208000 {
+			compatible = "mediatek,bus_dbg-v2";
+			reg = <0 0x10208000 0 0x1000>,
+				  <0 0x10001000 0 0x1000>;
+			mediatek,bus_dbg_con_offset = <0x2fc>;
+			interrupts = <GIC_SPI 224 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
 		nnasys: syscon@10211000 {
 			compatible = "mediatek,mt8195-nnasys", "syscon";
 			reg = <0 0x10211000 0 0x1000>;
