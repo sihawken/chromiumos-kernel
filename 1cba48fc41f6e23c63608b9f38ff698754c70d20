@@ -190,6 +190,30 @@
       },
       "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18e7a97_5b14d5a0",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2021-09-08T09:34:01Z",
+      "side": 0,
+      "message": "Hi Taoyu,\n\nI tried to build the chromeos-kernelupstream-5.14 branch in the following ways and I\u0027m not seeing any issue:\n1) USE\u003d\"pcserial tty_console_ttyS0 debug\" emerge-volteer-kernelnext chromeos-kernel-upstream\n2) USE\u003d\"pcserial tty_console_ttyS0\" emerge-volteer-kernelnext chromeos-kernel-upstream\n3) emerge-volteer-kernelnext chromeos-kernel-upstream\n\nAlso the branch passed the CQs and there were no complaints.\n\nWould you please share the command you use to build the chromeos-kernelupstream-5.14 branch and the unused variable error ?\n\nThanks,\nLukasz",
+      "parentUuid": "65664ddc_83b92d3e",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
