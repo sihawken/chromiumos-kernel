@@ -776,6 +776,7 @@ ap_tp_i2c: &i2c1 {
 };
 
 ap_sar_sensor_i2c: &i2c2 {
+	status = "okay";
 	clock-frequency = <400000>;
 
 	ap_sar_sensor: proximity@28 {
