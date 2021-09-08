@@ -69,6 +69,24 @@
       "parentUuid": "74ee390c_71030e1e",
       "revId": "f8ace3034061f621823db07817fa42751f1b95dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05426aa_d99f7f4a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-icarus.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2021-09-08T10:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7fddbc_c10d6b4d",
+      "revId": "f8ace3034061f621823db07817fa42751f1b95dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
