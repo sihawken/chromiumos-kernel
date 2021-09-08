@@ -629,6 +629,15 @@ config TOUCHSCREEN_MK712
 	  To compile this driver as a module, choose M here: the
 	  module will be called mk712.
 
+config TOUCHSCREEN_NVT_TS_I2C
+	bool "Novatek Touchscreen I2C"
+	default y
+	help
+	  Say Y here if you have a Novatek touchscreen i2c connected
+	  to your system.
+
+	  If unsure, say N.
+
 config TOUCHSCREEN_HP600
 	tristate "HP Jornada 6xx touchscreen"
 	depends on SH_HP6XX && SH_ADC
