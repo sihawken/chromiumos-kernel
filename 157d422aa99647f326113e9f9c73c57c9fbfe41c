@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec51adb_18ede810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-09-08T05:47:43Z",
+      "side": 1,
+      "message": "Refer to the previous submission on V3.18, we added on V4.19\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2586408",
+      "revId": "157d422aa99647f326113e9f9c73c57c9fbfe41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
