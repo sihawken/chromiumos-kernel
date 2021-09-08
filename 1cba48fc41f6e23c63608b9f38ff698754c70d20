@@ -142,6 +142,30 @@
       },
       "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533f1ec1_c5acc43e",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2021-09-08T07:38:39Z",
+      "side": 0,
+      "message": "crrev/c/3146668",
+      "parentUuid": "07556ffc_4d79dd3a",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
