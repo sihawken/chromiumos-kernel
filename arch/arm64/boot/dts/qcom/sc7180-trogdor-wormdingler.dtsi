@@ -42,6 +42,7 @@ ap_h1_spi: &spi0 {};
 		vin-supply = <&pp5000_a>;
 	};
 
+	pp1800_ts:
 	v1p8_mipi: v1p8-mipi {
 		compatible = "regulator-fixed";
 		regulator-name = "v1p8_mipi";
@@ -105,6 +106,19 @@ ap_h1_spi: &spi0 {};
 
 &edp_brij_i2c {
 	status = "disabled";
+};
+
+&i2c4 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	touchscreen@62 {
+		status = "ok";
+		compatible = "novatek,nvt-ts";
+		reg = <0x62>;
+		novatek,irq-gpio = <&tlmm 9 0x2001>;
+		vdd-supply = <&pp1800_ts>;
+	};
 };
 
 /*
