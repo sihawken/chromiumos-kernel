@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba2338c_29868c30",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-08T04:36:04Z",
+      "side": 1,
+      "message": "Hi Mac,\nSo far, rt1019p still use this speaker_codec_init, so it didn\u0027t be moved. The reason is sof_realtek_common.c didn\u0027t migrate/add related code for RTL1019.",
+      "parentUuid": "42454a40_7b63e7e4",
+      "revId": "7dda175c9b51f4f6e2b4c839dd9e7db77e5839df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2772b2b1_9286b77c",
         "filename": "sound/soc/intel/boards/sof_nau8825.c",
         "patchSetId": 5
