@@ -9,6 +9,7 @@
 #include <linux/clk-provider.h>
 #include <linux/regulator/consumer.h>
 #include <linux/pm_opp.h>
+#include <linux/pinctrl/consumer.h>
 #include "dp_power.h"
 #include "msm_drv.h"
 
@@ -293,6 +294,43 @@ int dp_power_clk_enable(struct dp_power *dp_power,
 	return 0;
 }
 
+static void dp_power_gpio_set(struct dp_power_private *power, bool active)
+{
+	struct dp_parser *parser;
+
+	parser = power->parser;
+
+	gpiod_set_value(parser->panel_pwm_gpio, active);
+	gpiod_set_value(parser->panel_bklt_gpio, active);
+}
+
+static int dp_power_pinctrl_set(struct dp_power_private *power, bool active)
+{
+	int rc = 0;
+	struct pinctrl_state *pin_state;
+	struct dp_parser *parser;
+
+	parser = power->parser;
+
+	if (IS_ERR_OR_NULL(parser->pinctrl.pin))
+		return 0;
+
+	pin_state = active ? parser->pinctrl.state_active
+		: parser->pinctrl.state_suspend;
+
+	if (!IS_ERR_OR_NULL(pin_state)) {
+		rc = pinctrl_select_state(parser->pinctrl.pin, pin_state);
+		if (rc)
+			DRM_ERROR("cannot set %s pins\n", active ? "active"
+				: "suspend");
+	} else {
+		DRM_ERROR("invalid '%s' pinstate\n", active ? "active"
+			: "suspend");
+	}
+
+	return rc;
+}
+
 int dp_power_client_init(struct dp_power *dp_power)
 {
 	int rc = 0;
@@ -366,6 +404,9 @@ int dp_power_init(struct dp_power *dp_power, bool flip)
 		goto err_clk;
 	}
 
+	dp_power_pinctrl_set(power, true);
+	dp_power_gpio_set(power, true);
+
 	return 0;
 
 err_clk:
@@ -381,6 +422,8 @@ int dp_power_deinit(struct dp_power *dp_power)
 
 	power = container_of(dp_power, struct dp_power_private, dp_power);
 
+	dp_power_gpio_set(power, false);
+	dp_power_pinctrl_set(power, false);
 	dp_power_clk_enable(dp_power, DP_CORE_PM, false);
 	dp_power_regulator_disable(power);
 	pm_runtime_put_sync(&power->pdev->dev);

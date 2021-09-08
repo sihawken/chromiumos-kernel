@@ -3231,8 +3231,10 @@
 				operating-points-v2 = <&edp_opp_table>;
 				power-domains = <&rpmhpd SC7280_CX>;
 
-				pinctrl-names = "default";
-				pinctrl-0 = <&edp_hot_plug_det>, <&edp_panel_power_on>;
+				pinctrl-names = "default", "state_active", "state_suspend";
+				pinctrl-0 = <&edp_hot_plug_det>, <&edp_panel_power_off>;
+				pinctrl-1 = <&edp_panel_power_on>;
+				pinctrl-2 = <&edp_panel_power_off>;
 
 				panel-bklt-gpio = <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
 				panel-pwm-gpio = <&pm8350c_gpios 8 GPIO_ACTIVE_HIGH>;
@@ -4072,6 +4074,18 @@
                                         output-high;
                                 };
                         };
+
+			edp_panel_power_off: edp-panel-power-off {
+				pinmux {
+					pins = "gpio80";
+					function = "gpio";
+				};
+				pinconf {
+					pins = "gpio80";
+					bias-disable;
+					output-low;
+				};
+			};
 
 			sdc1_on: sdc1-on {
 				clk {

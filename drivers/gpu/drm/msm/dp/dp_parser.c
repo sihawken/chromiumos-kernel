@@ -266,13 +266,46 @@ static int dp_parser_clock(struct dp_parser *parser)
 	return 0;
 }
 
+static int dp_parser_pinctrl(struct dp_parser *parser)
+{
+	int rc;
+	struct dp_pinctrl *pinctrl = &parser->pinctrl;
+
+	pinctrl->pin = devm_pinctrl_get(&parser->pdev->dev);
+
+	if (IS_ERR_OR_NULL(pinctrl->pin)) {
+		rc = PTR_ERR(pinctrl->pin);
+		DRM_INFO("failed to get pinctrl, rc=%d\n", rc);
+		goto fail;
+	}
+
+	pinctrl->state_active =  pinctrl_lookup_state(pinctrl->pin,
+			"state_active");
+	if (IS_ERR_OR_NULL(pinctrl->state_active)) {
+		rc = PTR_ERR(pinctrl->state_active);
+		DRM_ERROR("failed to get pinctrl active state, rc=%d\n", rc);
+		goto fail;
+	}
+
+	pinctrl->state_suspend = pinctrl_lookup_state(pinctrl->pin,
+			"state_suspend");
+	if (IS_ERR_OR_NULL(pinctrl->state_suspend)) {
+		rc = PTR_ERR(pinctrl->state_suspend);
+		DRM_ERROR("failed to get pinctrl suspend state, rc=%d\n", rc);
+		goto fail;
+	}
+
+fail:
+	return 0;
+}
+
 static int dp_parser_gpio(struct dp_parser *parser)
 {
 	struct device *dev = &parser->pdev->dev;
 	int ret;
 
 	parser->panel_bklt_gpio = devm_gpiod_get(dev, "panel-bklt",
-			GPIOD_OUT_HIGH);
+			GPIOD_OUT_LOW);
 	if (IS_ERR(parser->panel_bklt_gpio)) {
 		ret = PTR_ERR(parser->panel_bklt_gpio);
 		parser->panel_bklt_gpio = NULL;
@@ -280,7 +313,7 @@ static int dp_parser_gpio(struct dp_parser *parser)
 		goto fail;
 	}
 
-	parser->panel_pwm_gpio = devm_gpiod_get(dev, "panel-pwm", GPIOD_OUT_HIGH);
+	parser->panel_pwm_gpio = devm_gpiod_get(dev, "panel-pwm", GPIOD_OUT_LOW);
 	if (IS_ERR(parser->panel_pwm_gpio)) {
 		ret = PTR_ERR(parser->panel_pwm_gpio);
 		parser->panel_pwm_gpio = NULL;
@@ -311,6 +344,10 @@ static int dp_parser_parse(struct dp_parser *parser)
 		return rc;
 
 	rc = dp_parser_clock(parser);
+	if (rc)
+		return rc;
+
+	rc = dp_parser_pinctrl(parser);
 	if (rc)
 		return rc;
 
