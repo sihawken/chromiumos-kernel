@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3b19a2_74354e68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-09-08T05:02:26Z",
+      "side": 1,
+      "message": "Thanks for the review!\n\nBtw your CR+2 got erased after uploading the new CL, could you put it back?",
+      "revId": "f0cf38098f14074a26b539b8b51106554ea5d724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53887eb_500960a4",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-09-08T05:02:26Z",
+      "side": 1,
+      "message": "I remember Marcel asking for fallthrough on switch cases, so here it is ~",
+      "parentUuid": "8e128c57_21e31be5",
+      "revId": "5cef67b30a5e57a6c7adfe6f6cec47bc7e97eddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfca6c3a_b6b23819",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-07T17:13:37Z",
       "side": 1,
       "message": "nit: Maybe also add a CHROMIUM-only tag to indicate that this isn\u0027t expected to be upstreamed and how to resolve during merges.",
+      "revId": "5cef67b30a5e57a6c7adfe6f6cec47bc7e97eddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f9552a_80b0eac1",
+        "filename": "include/net/bluetooth/hci.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-09-08T05:02:26Z",
+      "side": 1,
+      "message": "Done, but without the note on how to resolve during merges, which I think shouldn\u0027t be too difficult.",
+      "parentUuid": "dfca6c3a_b6b23819",
       "revId": "5cef67b30a5e57a6c7adfe6f6cec47bc7e97eddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
