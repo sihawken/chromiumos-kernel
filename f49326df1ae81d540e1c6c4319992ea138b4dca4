@@ -46,6 +46,23 @@
       },
       "revId": "f49326df1ae81d540e1c6c4319992ea138b4dca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb24cd44_9d3465ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-09-09T06:03:23Z",
+      "side": 1,
+      "message": "The patch has applied in Linux upstream: 7d066dc73929 drm/bridge: anx7625: Tune K value for IVO panel.  Can refresh to \"UPSTREAM:\".",
+      "revId": "f49326df1ae81d540e1c6c4319992ea138b4dca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
