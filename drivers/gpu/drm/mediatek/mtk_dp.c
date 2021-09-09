@@ -1259,6 +1259,7 @@ int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp)
 static int mdrv_DPTx_Training_Handler(struct mtk_dp *mtk_dp)
 {
 	int ret = DPTX_NOERR;
+	struct edid *edid;
 
 	ret = mdrv_DPTx_HPD_HandleInThread(mtk_dp);
 
@@ -1301,11 +1302,11 @@ static int mdrv_DPTx_Training_Handler(struct mtk_dp *mtk_dp)
 		break;
 
 	case DPTX_NTSTATE_CHECKEDID:
-		mtk_dp->edid = mtk_dp_handle_edid(mtk_dp);
-		if (mtk_dp->edid) {
+		edid = mtk_dp_handle_edid(mtk_dp);
+		if (edid) {
 			dev_info(mtk_dp->dev, "READ EDID done!\n");
 			if (0){//mtk_dp_debug_get()) {
-				u8 *raw_edid = (u8 *)mtk_dp->edid;
+				u8 *raw_edid = (u8 *)edid;
 
 				dev_info(mtk_dp->dev, "Raw EDID:\n");
 				print_hex_dump(KERN_NOTICE,
@@ -1321,6 +1322,7 @@ static int mdrv_DPTx_Training_Handler(struct mtk_dp *mtk_dp)
 
 			mtk_dp->info.audio_caps
 				= mdrv_DPTx_getAudioCaps(mtk_dp);
+			kfree(edid);
 		} else
 			dev_info(mtk_dp->dev, "Read EDID Fail!\n");
 
@@ -1982,11 +1984,12 @@ static struct edid *mtk_get_edid(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
 	bool poweroff = !mtk_dp->powered;
-	struct edid *edid;
 
 	drm_bridge_chain_pre_enable(bridge);
 
-	edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
+	kfree(mtk_dp->edid);
+
+	mtk_dp->edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
 
 	/*
 	 * If we call the get_edid() function without having enabled the chip
@@ -1995,9 +1998,10 @@ static struct edid *mtk_get_edid(struct drm_bridge *bridge,
 	if (poweroff)
 		drm_bridge_chain_post_disable(bridge);
 
-	mtk_dp->edid = edid;
+	if (mtk_dp->edid == NULL)
+		return NULL;
 
-	return edid;
+	return drm_edid_duplicate(mtk_dp->edid);
 }
 
 
@@ -2223,7 +2227,6 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	mdrv_DPTx_CheckSinkCap(mtk_dp);
-	mtk_dp->edid = mtk_dp_handle_edid(mtk_dp);
 	//training
 	for (i = 0; i < 50; i++) {
 		ret = mdrv_DPTx_Training_Handler(mtk_dp);
