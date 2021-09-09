@@ -2511,17 +2511,9 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 static int mtk_drm_dp_remove(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp = platform_get_drvdata(pdev);
-	int ret;
 
 	mdrv_DPTx_VideoMute(mtk_dp, true);
 	mdrv_DPTx_AudioMute(mtk_dp, true);
-
-	drm_connector_cleanup(&mtk_dp->conn);
-
-	if (!IS_ERR(mtk_dp->task)) {
-		ret = kthread_stop(mtk_dp->task);
-		dev_info(mtk_dp->dev,  "=====thread function has stop %ds======\n", ret);
-	}
 
 	pm_runtime_disable(&pdev->dev);
 
