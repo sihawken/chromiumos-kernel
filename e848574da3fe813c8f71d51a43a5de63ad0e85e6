@@ -501,6 +501,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c21aaa1_d036b252",
+        "filename": "sound/soc/codecs/rt5682s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1449802
+      },
+      "writtenOn": "2021-09-09T08:52:19Z",
+      "side": 1,
+      "message": "Based on my observation, the HW vol would not change even after adjust the sound setting vol. It should just change the SW vol.",
+      "parentUuid": "a9b5c8b1_85c1f251",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1011,
+        "endChar": 46
+      },
+      "revId": "e848574da3fe813c8f71d51a43a5de63ad0e85e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6061525_0e04a026",
         "filename": "sound/soc/codecs/rt5682s.h",
         "patchSetId": 1
