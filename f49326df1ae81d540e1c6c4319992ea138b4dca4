@@ -105,6 +105,24 @@
       "parentUuid": "eb24cd44_9d3465ad",
       "revId": "f49326df1ae81d540e1c6c4319992ea138b4dca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7509b7fe_eeeed417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-09-09T08:44:42Z",
+      "side": 1,
+      "message": "Please use fromupstream.py to prepare the CL (refer to https://chromium.googlesource.com/chromiumos/docs/+/main/kernel_development.md#upstream-development).\n\nCommands like:\n```\n# cd src/third_party/kernel/v5.4\n# git remote add linus git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git\n# git fetch linus\n# ../../../platform/dev/contrib/fromupstream.py --bug \"b:194659777, b:195722355\" --test \"Tested on Asurada\" --changeid Iac703466ab5b1ddaa921a522e47db3589246d7b9 --debug linux://7d066dc73929d5b14501a47ae9cad4f49fe22abc\n```",
+      "parentUuid": "0f5538c8_bc01d45c",
+      "revId": "f49326df1ae81d540e1c6c4319992ea138b4dca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
