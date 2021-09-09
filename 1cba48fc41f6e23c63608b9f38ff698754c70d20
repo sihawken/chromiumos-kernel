@@ -214,6 +214,30 @@
       },
       "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8004dead_2f688fb0",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2021-09-09T00:27:51Z",
+      "side": 0,
+      "message": "I\u0027m using `/build_packages --job\u003d32 --board\u003dvolteer-kernelnext --nowithdebug chromeos-kernel-upstream`, and the error I\u0027m getting is\n\nchromeos-kernel-upstream-9999: /mnt/host/source/src/third_party/kernel/upstream/mm/vmscan.c:3306:22: error: unused variable \u0027pgdat\u0027 [-Werror,-Wunused-variable]                                                    \nchromeos-kernel-upstream-9999:         struct pglist_data *pgdat \u003d lruvec_pgdat(lruvec);                                                                                                                           \nchromeos-kernel-upstream-9999:                             ^                                                                                                                                                       \nchromeos-kernel-upstream-9999: /mnt/host/source/src/third_party/kernel/upstream/mm/vmscan.c:3974:22: error: unused variable \u0027pgdat\u0027 [-Werror,-Wunused-variable]                                                    \nchromeos-kernel-upstream-9999:         struct pglist_data *pgdat \u003d lruvec_pgdat(lruvec);\n\nI tried `emerge-volteer-kernelnext chromeos-kernel-upstream` as suggested in your comment but got the same error.",
+      "parentUuid": "c18e7a97_5b14d5a0",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
