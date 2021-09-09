@@ -238,6 +238,30 @@
       },
       "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a53767_1c24fab1",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-09T05:44:12Z",
+      "side": 0,
+      "message": "Yes, commit 10290aabcc57 (\"FIXUP: BACKPORT: FROMLIST: mm: multigenerational lru: aging\") is incomplete, which causes the problem. No idea how that compiles anywhere with CONFIG_ERROR_ON_WARNING\u003dy.",
+      "parentUuid": "8004dead_2f688fb0",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "1cba48fc41f6e23c63608b9f38ff698754c70d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
