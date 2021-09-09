@@ -387,28 +387,6 @@
 			interrupt-controller;
 			interrupts = <GIC_SPI 235 IRQ_TYPE_LEVEL_HIGH 0>;
 			#interrupt-cells = <2>;
-
-			hdmi_pin: hdmipinctrl {
-				hdmi_hotplug {
-					pinmux = <PINMUX_GPIO32__FUNC_HDMITX20_HTPLG>;
-					bias-pull-down;
-				};
-				hdmi_ddc {
-					pinmux = <PINMUX_GPIO34__FUNC_HDMITX20_SCL>,
-						<PINMUX_GPIO35__FUNC_HDMITX20_SDA>;
-					mediatek,drive-strength-adv = <0>;
-					drive-strength = <MTK_DRIVE_10mA>;
-				};
-				hdmi_cec {
-					pinmux = <PINMUX_GPIO33__FUNC_HDMITX20_CEC>;
-					bias-disable;
-				};
-				hdmi_5vctrl {
-					pinmux = <PINMUX_GPIO31__FUNC_GPIO31>;
-					slew-rate = <1>;
-					output-high;
-				};
-			};
 		};
 
 		scpsys: syscon@10006000 {
@@ -3619,8 +3597,6 @@
 				      "hdcp24_sel",
 				      "split_hdmi";
 			interrupts = <GIC_SPI 677 IRQ_TYPE_LEVEL_HIGH 0>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&hdmi_pin>;
 			phys = <&hdmi_phy>;
 			phy-names = "hdmi";
 			cec = <&cec>;
