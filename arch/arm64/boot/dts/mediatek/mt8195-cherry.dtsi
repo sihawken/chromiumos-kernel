@@ -136,7 +136,13 @@
 
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x50000000 0 0x2900000>;
+			reg = <0 0x50000000 0 0xA00000>;
+			no-map;
+		};
+
+		scp_dual_mem_reserved: scp-dual-mem-region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x50A00000 0 0xA00000>;
 			no-map;
 		};
 
@@ -1290,6 +1296,19 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&scp_pins>;
+	mediatek,scp-core = <&scp_dual 0>;
+
+	cros_ec {
+		compatible = "google,cros-ec-rpmsg";
+		mediatek,rpmsg-name = "cros-ec-rpmsg";
+	};
+};
+
+&scp_dual {
+	status = "okay";
+	memory-region = <&scp_dual_mem_reserved>;
+	mediatek,scp-core = <&scp 1>;
+	firmware-name = "scp-dual.img";
 
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";

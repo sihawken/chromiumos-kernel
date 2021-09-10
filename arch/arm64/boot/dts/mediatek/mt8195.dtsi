@@ -798,6 +798,15 @@
 			status = "okay";
 		};
 
+		scp_dual: scp-dual@105af000 {
+			compatible = "mediatek,mt8195-scp-dual";
+			reg = <0 0x105af000 0 0x10000>,
+			      <0 0x10720000 0 0xe0000>;
+			reg-names = "sram", "cfg";
+			interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
+			status = "disabled";
+		};
+
 		scp_adsp: clock-controller@10720000 {
 			compatible = "mediatek,mt8195-scp_adsp";
 			reg = <0 0x10720000 0 0x1000>;
