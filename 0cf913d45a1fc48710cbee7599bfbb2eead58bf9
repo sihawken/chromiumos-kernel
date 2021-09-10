@@ -52,6 +52,24 @@
       "parentUuid": "b84c3c0f_8dde59c7",
       "revId": "0cf913d45a1fc48710cbee7599bfbb2eead58bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c831b66_92692c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-10T17:00:44Z",
+      "side": 1,
+      "message": "I would prefer for you to own the change and submit your CL, if you don\u0027t mind. I\u0027ll be more than happy to abandon this CL if there is a better solution.",
+      "parentUuid": "87706090_ebcf7da7",
+      "revId": "0cf913d45a1fc48710cbee7599bfbb2eead58bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
