@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e9f898_496c5f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-09-10T13:20:06Z",
+      "side": 1,
+      "message": "PTAL at this reland, the diff of the fix is between patchset 1 and 2:\nhttps://crrev.com/c/3153705/1..2",
+      "revId": "45ea717cdb3e06cd20c1bb41db50b4cdc06b71b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
