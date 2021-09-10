@@ -16,6 +16,29 @@
       "message": "PTAL at this reland, the diff of the fix is between patchset 1 and 2:\nhttps://crrev.com/c/3153705/1..2",
       "revId": "45ea717cdb3e06cd20c1bb41db50b4cdc06b71b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f82865b_db299530",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-09-10T14:17:48Z",
+      "side": 1,
+      "message": "It\u0027s still unclear to me why 0x0aa7 was used in the previous patch and how we managed to validate the fix.  Do we have Stp2 devices reporting 0x0aa7 in its product id?  Would it be safer to keep both instead of replacing the pids?",
+      "range": {
+        "startLine": 3337,
+        "startChar": 2,
+        "endLine": 3337,
+        "endChar": 13
+      },
+      "revId": "45ea717cdb3e06cd20c1bb41db50b4cdc06b71b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
