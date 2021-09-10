@@ -15,6 +15,7 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
+#include <linux/qcom_scm.h>
 
 #define TIMEOUT_US		10000
 
@@ -124,6 +125,7 @@ struct dcc_config_entry {
 
 struct dcc_drvdata {
 	void __iomem		*base;
+	phys_addr_t		phys_base;
 	u32			reg_size;
 	struct device		*dev;
 	struct mutex		mutex;
@@ -189,6 +191,17 @@ static int dcc_sram_writel(struct dcc_drvdata *drvdata,
 	return 0;
 }
 
+static void dcc_secure_writel(struct dcc_drvdata *drvdata, u32 val, u32 offset)
+{
+	int ret;
+
+	ret = qcom_scm_io_writel(drvdata->phys_base + (dcc_offset_conv(drvdata,offset)), val);
+	if (ret) {
+	        dev_err(drvdata->dev, "SCM write failed, trying normal write\n");
+		dcc_writel(drvdata, val, offset);
+	}
+}
+
 static bool dcc_ready(struct dcc_drvdata *drvdata)
 {
 	u32 val;
@@ -247,7 +260,7 @@ static int dcc_sw_trigger(struct dcc_drvdata *drvdata)
 		ll_cfg = dcc_readl(drvdata, DCC_LL_CFG(curr_list));
 		tmp_ll_cfg = ll_cfg & ~BIT(9);
 		dcc_writel(drvdata, tmp_ll_cfg, DCC_LL_CFG(curr_list));
-		dcc_writel(drvdata, 1, DCC_LL_SW_TRIGGER(curr_list));
+		dcc_secure_writel(drvdata, 1, DCC_LL_SW_TRIGGER(curr_list));
 		dcc_writel(drvdata, ll_cfg, DCC_LL_CFG(curr_list));
 	}
 
@@ -651,6 +664,8 @@ static bool is_dcc_enabled(struct dcc_drvdata *drvdata)
 	return dcc_enable;
 }
 
+
+
 static int dcc_enable(struct dcc_drvdata *drvdata)
 {
 	int ret = 0;
@@ -670,7 +685,7 @@ static int dcc_enable(struct dcc_drvdata *drvdata)
 			continue;
 
 		/* 1. Take ownership of the list */
-		dcc_writel(drvdata, BIT(0), DCC_LL_LOCK(list));
+		dcc_secure_writel(drvdata, BIT(0) | BIT(3), DCC_LL_LOCK(list));
 
 		/* 2. Program linked-list in the SRAM */
 		ram_cfg_base = drvdata->ram_cfg;
@@ -682,9 +697,9 @@ static int dcc_enable(struct dcc_drvdata *drvdata)
 		}
 
 		/* 3. program DCC_RAM_CFG reg */
-		dcc_writel(drvdata, ram_cfg_base +
+		dcc_secure_writel(drvdata, ram_cfg_base +
 			drvdata->ram_offset/4, DCC_LL_BASE(list));
-		dcc_writel(drvdata, drvdata->ram_start +
+		dcc_secure_writel(drvdata, drvdata->ram_start +
 			drvdata->ram_offset/4, DCC_FD_BASE(list));
 		dcc_writel(drvdata, 0xFFF, DCC_LL_TIMEOUT(list));
 
@@ -1471,6 +1486,7 @@ static int dcc_probe(struct platform_device *pdev)
 		return -EINVAL;
 
 	drvdata->reg_size = resource_size(res);
+	drvdata->phys_base = res->start;
 	drvdata->base = devm_ioremap(dev, res->start, resource_size(res));
 	if (!drvdata->base)
 		return -ENOMEM;
