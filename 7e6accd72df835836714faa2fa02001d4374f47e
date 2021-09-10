@@ -16,6 +16,24 @@
       "message": "HI Xin,\ndid you verify this CL?\nIf yes, please help to Verified +1.",
       "revId": "7e6accd72df835836714faa2fa02001d4374f47e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012798da_8951dd33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-09-10T01:51:43Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "c5069d88_95f29402",
+      "revId": "7e6accd72df835836714faa2fa02001d4374f47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
