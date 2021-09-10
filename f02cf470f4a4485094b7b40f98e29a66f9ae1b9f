@@ -164,6 +164,30 @@
       },
       "revId": "f02cf470f4a4485094b7b40f98e29a66f9ae1b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08727071_92597806",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-pico.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2021-09-10T02:26:04Z",
+      "side": 1,
+      "message": "test ok.",
+      "parentUuid": "35094acf_9afaf325",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "f02cf470f4a4485094b7b40f98e29a66f9ae1b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
