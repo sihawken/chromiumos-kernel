@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d6bb1c_ea8f4349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449802
+      },
+      "writtenOn": "2021-09-10T10:12:26Z",
+      "side": 1,
+      "message": "Yes. Will align these changes to the upstream version.",
+      "parentUuid": "4b7b3d51_403bd0c2",
+      "revId": "e848574da3fe813c8f71d51a43a5de63ad0e85e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98c1e10b_d868a42d",
@@ -788,6 +806,30 @@
       "side": 1,
       "message": "I don\u0027t think it\u0027s shown in the logs. Just tested on Sasukette and I can see the the DAC1 mixer control changes. Please make sure the headphone is plugged in and playback is active after changing the volume. CRAS delays setting the mixer control until playback starts",
       "parentUuid": "04c507d3_f3ae2443",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1011,
+        "endChar": 46
+      },
+      "revId": "e848574da3fe813c8f71d51a43a5de63ad0e85e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e326814_7487a39a",
+        "filename": "sound/soc/codecs/rt5682s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1449802
+      },
+      "writtenOn": "2021-09-10T10:12:26Z",
+      "side": 1,
+      "message": "I re-checked the volume behavior. Yes, it adjusts via HW playback volume control.\nWe will change to 0.75db per step as like ALC5682I-VD driver instead of 1.5dB.\n\nBy the way, which kind of method that CRAS adjusts the Headset Mic volume right now?",
+      "parentUuid": "17f6d944_d098b095",
       "range": {
         "startLine": 1011,
         "startChar": 2,
