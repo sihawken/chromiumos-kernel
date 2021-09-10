@@ -610,7 +610,6 @@ int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp)
 			if (mtk_dp->has_fec)
 				mhal_DPTx_EnableFEC(mtk_dp, false);
 			mdrv_DPTx_StopSentSDP(mtk_dp);
-			mhal_DPTx_AnalogPowerOnOff(mtk_dp, false);
 
 			dev_info(mtk_dp->dev, "Power OFF %d", mtk_dp->bPowerOn);
 			if (mtk_dp->dp_tx_clk)
@@ -2106,6 +2105,7 @@ void mtk_dp_poweron(struct mtk_dp *mtk_dp)
 	mutex_lock(&mtk_dp->dp_lock);
 
 	mtk_dp_HPDInterruptSet(mtk_dp, HPD_CONNECT);
+	msWrite2Byte(mtk_dp, TOP_OFFSET, 0x2); /* config only aux */
 	mutex_unlock(&mtk_dp->dp_lock);
 }
 
@@ -2187,6 +2187,8 @@ static void mtk_dp_bridge_disable(struct drm_bridge *bridge)
 		mdelay(2);
 	}
 
+	msWrite2Byte(mtk_dp, TOP_OFFSET, 0x2); /* config only aux */
+
 	dev_info(mtk_dp->dev, "%s-\n", __func__);
 
 	mtk_dp->enabled = false;
@@ -2231,6 +2233,8 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 	int i;
 
 	dev_info(mtk_dp->dev, "%s\n", __func__);
+
+	msWrite2Byte(mtk_dp, TOP_OFFSET, 0x3); /* config mainlink and aux */
 
 	mdrv_DPTx_CheckSinkCap(mtk_dp);
 	//training
