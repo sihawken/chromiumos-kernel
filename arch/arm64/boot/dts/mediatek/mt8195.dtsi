@@ -3810,6 +3810,7 @@
 
 	bring-up {
 		compatible = "mediatek,clk-bring-up";
-		clocks = <&infracfg_ao CLK_INFRA_AO_UART0>;
+		clocks = <&infracfg_ao CLK_INFRA_AO_UART0>,
+			 <&infracfg_ao CLK_INFRA_AO_DEBUGSYS>;
 	};
 };
