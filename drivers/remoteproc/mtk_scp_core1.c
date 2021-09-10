@@ -26,6 +26,41 @@
 #define MAX_CODE_SIZE 0x500000
 #define SECTION_NAME_IPI_BUFFER ".ipi_buffer"
 
+
+#ifdef CONFIG_DEBUG_FS
+static struct dentry *d;
+static struct dentry *f;
+
+void scp_core1_rproc_add(void);
+static int debugfs_set(void *data, u64 val)
+{
+	printk("%s val:%llu\n", __func__, val);
+
+	if (val == 0) {
+	} else if (val == 1) {
+		scp_core1_rproc_add();
+	} else if (val == 2) {
+
+	}
+
+	return 0;
+}
+
+static int debugfs_get(void *data, u64 *val)
+{
+	static u64 cnt = 0;
+
+	printk("%s\n", __func__);
+
+	*val = cnt++;
+
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(fops, debugfs_get, debugfs_set, "%llu\n");
+
+#endif
+
 static struct platform_device* _pdev;
 static struct mtk_scp *_scp;
 
@@ -347,6 +382,19 @@ static int scp_core1_probe(struct platform_device *pdev)
 	if (ret)
 		goto release_dev_mem;
 
+#ifdef CONFIG_DEBUG_FS
+	d = debugfs_create_dir("demo", NULL);
+	if (!d) {
+		printk("create debugfs dir failed\n");
+		return -ENOMEM;
+	}
+
+	f = debugfs_create_file("op", 0644, d, NULL, &fops);
+	if (!f) {
+		printk("create debugfs file failed\n");
+		return -ENOMEM;
+	}
+#endif
 	return 0;
 
 release_dev_mem:
@@ -368,6 +416,9 @@ static int scp_core1_remove(struct platform_device *pdev)
 	if (!scp->rproc)
 		rproc_free(scp->rproc);
 
+#ifdef CONFIG_DEBUG_FS
+	debugfs_remove(d);
+#endif
 	return 0;
 }
 
