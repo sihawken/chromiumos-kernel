@@ -36,6 +36,7 @@
 #define IMX208_EXPOSURE_STEP		1
 #define IMX208_EXPOSURE_DEFAULT		0x190
 #define IMX208_EXPOSURE_MAX		65535
+#define IMX208_EXPOSURE_MAX_MARGIN	8
 
 /* Analog gain control */
 #define IMX208_REG_ANALOG_GAIN		0x0204
@@ -277,6 +278,7 @@ struct imx208 {
 	struct v4l2_ctrl *pixel_rate;
 	struct v4l2_ctrl *vblank;
 	struct v4l2_ctrl *hblank;
+	struct v4l2_ctrl *exposure;
 	struct v4l2_ctrl *vflip;
 	struct v4l2_ctrl *hflip;
 
@@ -432,7 +434,19 @@ static int imx208_set_ctrl(struct v4l2_ctrl *ctrl)
 	struct imx208 *imx208 =
 		container_of(ctrl->handler, struct imx208, ctrl_handler);
 	struct i2c_client *client = v4l2_get_subdevdata(&imx208->sd);
+	s64 exposure_max;
 	int ret;
+
+	/* Propagate change of current control to all related controls */
+	if (ctrl->id == V4L2_CID_VBLANK) {
+		/* Update max exposure while meeting expected vblanking */
+		exposure_max = imx208->cur_mode->height + ctrl->val -
+			       IMX208_EXPOSURE_MAX_MARGIN;
+		__v4l2_ctrl_modify_range(imx208->exposure,
+					 imx208->exposure->minimum,
+					 exposure_max, imx208->exposure->step,
+					 exposure_max);
+	}
 
 	/*
 	 * Applying V4L2 control value only happens
@@ -912,10 +926,12 @@ static int imx208_init_controls(struct imx208 *imx208)
 	if (imx208->hblank)
 		imx208->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	exposure_max = imx208->cur_mode->vts_def - 8;
-	v4l2_ctrl_new_std(ctrl_hdlr, &imx208_ctrl_ops, V4L2_CID_EXPOSURE,
-			  IMX208_EXPOSURE_MIN, exposure_max,
-			  IMX208_EXPOSURE_STEP, IMX208_EXPOSURE_DEFAULT);
+	exposure_max = imx208->cur_mode->vts_def - IMX208_EXPOSURE_MAX_MARGIN;
+	imx208->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &imx208_ctrl_ops,
+					     V4L2_CID_EXPOSURE,
+					     IMX208_EXPOSURE_MIN, exposure_max,
+					     IMX208_EXPOSURE_STEP,
+					     IMX208_EXPOSURE_DEFAULT);
 
 	imx208->hflip = v4l2_ctrl_new_std(ctrl_hdlr, &imx208_ctrl_ops,
 					  V4L2_CID_HFLIP, 0, 1, 1, 0);
