@@ -16,6 +16,24 @@
       "message": "Hi Guenter, it seems that my patch broke something here. I am sorry for that!\n\nCould you tell me how I can get the same error? I used \"emerge-trogdor sys-kernel/chromeos-kernel-5_4\" but did not get the error.\n\nIt seems to me that it needs to depend on the \"btandroid\" module instead of btusb. But I need to know how I can repro the same error so that I can fix it. Thank you very mcuh!",
       "revId": "0cf913d45a1fc48710cbee7599bfbb2eead58bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84c3c0f_8dde59c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-10T01:57:51Z",
+      "side": 1,
+      "message": "The Makefile says:\n\ndrivers/bluetooth/Makefile:obj-$(CONFIG_BT_HCIBTUSB)    +\u003d btandroid.o\n\nThis means the dependency is on BT_HCIBTUSB. There does not appear to be a \u0027btandroid\u0027 module.\n\nThis is from a 0-day build report. Several, actually, as reported at https://groups.google.com/g/cros-kernel-buildreports. It can be reproduced easily by taking the configuration (or, rather, one of the configurations) tested by 0-day and build it.",
+      "parentUuid": "84e3b01d_17de6475",
+      "revId": "0cf913d45a1fc48710cbee7599bfbb2eead58bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
