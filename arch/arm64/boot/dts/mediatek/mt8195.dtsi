@@ -3834,4 +3834,9 @@
 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>;
 		clock-frequency = <13000000>;
 	};
+
+	bring-up {
+		compatible = "mediatek,clk-bring-up";
+		clocks = <&infracfg_ao CLK_INFRA_AO_DEBUGSYS>;
+	};
 };
