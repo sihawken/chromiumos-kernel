@@ -70,6 +70,42 @@
       "parentUuid": "87706090_ebcf7da7",
       "revId": "0cf913d45a1fc48710cbee7599bfbb2eead58bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab47b93_6bbc4cac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-09-11T05:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c831b66_92692c7b",
+      "revId": "0cf913d45a1fc48710cbee7599bfbb2eead58bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2a88f2_8ec3a216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-09-11T05:38:49Z",
+      "side": 1,
+      "message": "Done. Thanks, Guenter! I have verified again and re-submitted the FIXUP patch (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3153501). Could you please help review it? Thank you!",
+      "parentUuid": "7c831b66_92692c7b",
+      "revId": "0cf913d45a1fc48710cbee7599bfbb2eead58bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
