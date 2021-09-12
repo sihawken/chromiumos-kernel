@@ -165,6 +165,7 @@ struct mtk_dp {
 	struct drm_bridge bridge;
 	struct drm_bridge *next_bridge;
 	struct drm_connector conn;
+	struct drm_connector *curr_conn;
 	struct drm_encoder enc;
 	struct work_struct work;
 	struct workqueue_struct *workqueue;

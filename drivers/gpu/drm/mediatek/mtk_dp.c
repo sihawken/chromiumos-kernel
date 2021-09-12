@@ -1847,7 +1847,7 @@ static enum drm_connector_status mtk_dp_conn_detect(struct drm_connector *conn,
 		connector_status_disconnected);
 }
 
-static void mtk_hdmi_update_plugged_status(struct mtk_dp *mtk_dp)
+static void mtk_dp_update_plugged_status(struct mtk_dp *mtk_dp)
 {
 	bool connected;
 
@@ -1868,12 +1868,10 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 
 	dev_info(mtk_dp->dev, "%s \n", __func__, (ret == 1) ? "connected" : "disconnected");
 
-	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp) {
+	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp)
 		return connector_status_connected;
-	} else {
-		mtk_hdmi_update_plugged_status(mtk_dp);
+	else
 		return ret;
-	}
 }
 
 static void mtk_dp_conn_destroy(struct drm_connector *conn)
@@ -1986,6 +1984,8 @@ static struct edid *mtk_get_edid(struct drm_bridge *bridge,
 	drm_bridge_chain_pre_enable(bridge);
 
 	edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
+
+	mtk_dp->curr_conn = connector;
 
 	/*
 	 * If we call the get_edid() function without having enabled the chip
@@ -2232,6 +2232,9 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 
 	dev_info(mtk_dp->dev, "%s\n", __func__);
 
+	mtk_dp->enabled = true;
+	mtk_dp_update_plugged_status(mtk_dp);
+
 	mdrv_DPTx_CheckSinkCap(mtk_dp);
 	//training
 	for (i = 0; i < 50; i++) {
@@ -2255,8 +2258,6 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 		mdrv_DPTx_I2S_Audio_Config(mtk_dp);
 		mdrv_DPTx_I2S_Audio_Enable(mtk_dp, true);
 	}
-
-	mtk_dp->enabled = true;
 }
 
 static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
@@ -2369,9 +2370,10 @@ static int mtk_dp_audio_get_eld(struct device *dev, void *data, uint8_t *buf, si
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
 	if (mtk_dp->enabled)
-		memcpy(buf, mtk_dp->conn.eld, min(sizeof(mtk_dp->conn.eld), len));
+		memcpy(buf, mtk_dp->curr_conn->eld, min(sizeof(mtk_dp->curr_conn->eld), len));
 	else
 		memset(buf, 0, len);
+
 	return 0;
 }
 
@@ -2386,7 +2388,7 @@ static int mtk_dp_audio_hook_plugged_cb(struct device *dev, void *data,
 	mtk_dp->codec_dev = codec_dev;
 	mutex_unlock(&mtk_dp->update_plugged_status_lock);
 
-	mtk_hdmi_update_plugged_status(mtk_dp);
+	mtk_dp_update_plugged_status(mtk_dp);
 
 	return 0;
 }
