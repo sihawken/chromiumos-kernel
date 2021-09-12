@@ -140,6 +140,8 @@ do {									\
 #define ATBCNTRL_VAL_32		0xC00F1409
 #define ATBCNTRL_VAL_64		0xC01F1409
 
+#define IPC_TRACE_ENABLE	0x4fd000
+void __iomem *tpdm_ipcc_enable;
 
 enum tpdm_dataset {
 	TPDM_DS_IMPLDEF,
@@ -4217,6 +4219,15 @@ static int tpdm_probe(struct amba_device *adev, const struct amba_id *id)
 	drvdata->tc_counters_avail = BMVAL(devid, 4, 5) + 1;
 
 	drvdata->traceid = traceid++;
+
+	/* Enable IPCC TPDM which is usually done in secure world */
+	if (of_property_read_bool(adev->dev.of_node, "qcom,trace-enable")) {
+		tpdm_ipcc_enable = ioremap(IPC_TRACE_ENABLE, 0x1000);
+		if (!tpdm_ipcc_enable)
+			return -ENXIO;
+
+		writel(0x1, tpdm_ipcc_enable);
+	}
 
 	dev_dbg(drvdata->dev, "TPDM initialized\n");
 

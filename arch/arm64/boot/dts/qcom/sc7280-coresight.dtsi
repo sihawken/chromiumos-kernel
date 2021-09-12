@@ -1223,6 +1223,7 @@
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
+		qcom,trace-enable;
 
 		out-ports {
 			port {
