@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f35ee1c_abebe7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-13T19:25:20Z",
+      "side": 1,
+      "message": "See upstream comments. Should squash into patch #3, then in the Chrome OS tree do a \"revert\" and then a re-pick.",
+      "revId": "34c9e950aea98954ef252126b423b63b695b52d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
