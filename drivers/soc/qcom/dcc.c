@@ -1547,8 +1547,6 @@ static int dcc_probe(struct platform_device *pdev)
 		drvdata->nr_config[i] = 0;
 	}
 
-	memset_io(drvdata->ram_base, 0, drvdata->ram_size);
-
 	drvdata->curr_list = DCC_INVALID_LINK_LIST;
 
 	ret = dcc_sram_dev_init(drvdata);
