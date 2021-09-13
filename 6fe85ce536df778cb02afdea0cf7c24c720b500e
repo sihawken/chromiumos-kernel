@@ -16,6 +16,23 @@
       "message": "not sure if you intended on reusing the CONFIG_WERROR bugid in this one?  ",
       "revId": "6fe85ce536df778cb02afdea0cf7c24c720b500e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f0ec08_2d6cc41b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1503032
+      },
+      "writtenOn": "2021-09-13T23:53:58Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6fe85ce536df778cb02afdea0cf7c24c720b500e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
