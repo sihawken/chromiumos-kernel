@@ -3151,11 +3151,11 @@
                                                 };
                                         };
 
-                                        port@1 {
-                                                reg = <1>;
-                                                dsi0_out: endpoint {
-                                                };
-                                        };
+					port@1 {
+						reg = <1>;
+						dsi0_out: endpoint {
+						};
+					};
                                 };
 
                                 dsi_opp_table: dsi-opp-table {
@@ -3372,7 +3372,7 @@
 			reg = <0 0xaf00000 0 0x20000>;
 			clocks = <&rpmhcc RPMH_CXO_CLK>,
 				 <&gcc GCC_DISP_GPLL0_CLK_SRC>,
-				 <0>, <0>,
+				 <&dsi_phy 0>, <&dsi_phy 1>,
 				 <&dp_phy 0>, <&dp_phy 1>,
 				 <&edp_phy 0>, <&edp_phy 1>;
 			clock-names = "bi_tcxo", "gcc_disp_gpll0_clk",
