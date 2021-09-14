@@ -18,6 +18,10 @@ int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
 int apumem_init(struct apusys_core_info *info);
 void apumem_exit(void);
+#if IS_ENABLED(CONFIG_MTK_APU_VPU)
+int vpu_init(struct apusys_core_info *info);
+void vpu_exit(void);
+#endif
 int apu_rproc_init(struct apusys_core_info *info);
 void apu_rproc_exit(void);
 
@@ -30,6 +34,9 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
 	power_remote_init,
 	apumem_init,
 	mdw_init,
+#if IS_ENABLED(CONFIG_MTK_APU_VPU)
+	vpu_init,
+#endif
 	apu_rproc_init,
 };
 
@@ -40,6 +47,9 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
 static void (*apusys_exit_func[])(void) = {
 	apu_rproc_exit,
 	mdw_exit,
+#if IS_ENABLED(CONFIG_MTK_APU_VPU)
+	vpu_exit,
+#endif
 	apumem_exit,
 	power_remote_exit,
 	sw_logger_exit,
