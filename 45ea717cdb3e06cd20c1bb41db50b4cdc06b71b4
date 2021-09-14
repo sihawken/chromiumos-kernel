@@ -63,6 +63,30 @@
       },
       "revId": "45ea717cdb3e06cd20c1bb41db50b4cdc06b71b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6805dd_c84b8fc0",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2021-09-14T05:39:04Z",
+      "side": 1,
+      "message": "We have verified the changes locally on Eve, Nami and Pixel slate designs on V4.4 Chrome kernel without adding \"QUIRK\"\u0027s and suggested these changes. \n\nAlso had an internal review and concluded that both StP and SdP having the same ROM code base. Having said that its recommended to keep both the PID\u0027s (SdP idProduct \u003d 0x0aa7  and StP idProduct \u003d 0x0a2a).",
+      "parentUuid": "ce6b3b96_9746def0",
+      "range": {
+        "startLine": 3337,
+        "startChar": 2,
+        "endLine": 3337,
+        "endChar": 13
+      },
+      "revId": "45ea717cdb3e06cd20c1bb41db50b4cdc06b71b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
