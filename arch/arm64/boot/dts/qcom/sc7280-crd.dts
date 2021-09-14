@@ -56,6 +56,13 @@ ap_h1_spi: &spi14 {};
 		drive-strength = <2>;
         };
 
+        tp_int_odl: tp-int-odl {
+                pins = "gpio7";
+                function = "gpio";
+                input-enable;
+	        bias-disable;
+        };
+
         qup_spi10_cs_gpio_init_high: qup-spi10-cs-gpio-init-high {
                 pins = "gpio43";
                 output-high;
@@ -67,6 +74,19 @@ ap_h1_spi: &spi14 {};
                 output-high;
 		drive-strength = <2>;
         };
+
+	ts_int_l: ts-int-l {
+		pins = "gpio55";
+		function = "gpio";
+		bias-pull-up;
+	};
+
+        ts_reset_l: ts-reset-l {
+		pins = "gpio54";
+		function = "gpio";
+		bias-disable;
+		drive-strength = <2>;
+	};
 };
 
 &dsi0 {
@@ -172,3 +192,46 @@ ap_h1_spi: &spi14 {};
 	cs-gpios = <&tlmm 59 GPIO_ACTIVE_LOW>;
 };
 
+ap_tp_i2c: &i2c0 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	trackpad: trackpad@15 {
+		compatible = "hid-over-i2c";
+        reg = <0x15>;
+        pinctrl-names = "default";
+        pinctrl-0 = <&tp_int_odl>;
+
+        interrupt-parent = <&tlmm>;
+        interrupts = <7 IRQ_TYPE_EDGE_FALLING>;
+
+		post-power-on-delay-ms = <20>;
+		hid-descr-addr = <0x0001>;
+		vdd-supply = <&vreg_l18b_1p8>;
+
+        wakeup-source;
+    };
+};
+
+ap_ts_pen_1v8: &i2c13 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	ap_ts: touchscreen@5c {
+		compatible = "hid-over-i2c";
+		reg = <0x5C>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ts_int_l>, <&ts_reset_l>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <55 IRQ_TYPE_LEVEL_LOW>;
+
+		post-power-on-delay-ms = <20>;
+		hid-descr-addr = <0x0000>;
+
+		vdd-supply = <&vreg_l19b_1p8>;
+	};
+};
+
+#include <arm/cros-ec-keyboard.dtsi>
+#include <arm/cros-ec-sbs.dtsi>
