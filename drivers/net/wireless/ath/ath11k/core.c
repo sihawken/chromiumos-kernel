@@ -1236,14 +1236,11 @@ EXPORT_SYMBOL(ath11k_core_alloc);
 
 void ath11k_core_halt_device(struct ath11k_base *ab)
 {
-	mutex_lock(&ab->core_lock);
+	ath11k_hif_irq_disable(ab);
 	ath11k_core_stop(ab);
 	ath11k_spectral_deinit(ab);
 	ath11k_thermal_unregister(ab);
-	ath11k_hif_irq_disable(ab);
 	ath11k_dp_pdev_free(ab);
-	mutex_unlock(&ab->core_lock);
-
 	ath11k_dp_free(ab);
 	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
 }
