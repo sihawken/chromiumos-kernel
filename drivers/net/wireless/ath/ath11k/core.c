@@ -1271,16 +1271,13 @@ void ath11k_core_halt_device(struct ath11k_base *ab)
 	if (ab->hw_params.is_qdss_support && ath11k_enable_qdss)
 		return;
 
-	mutex_lock(&ab->core_lock);
+	ath11k_hif_irq_disable(ab);
 	ath11k_core_stop(ab);
 	ath11k_spectral_deinit(ab);
 	ath11k_thermal_unregister(ab);
-	ath11k_hif_irq_disable(ab);
 	ath11k_dbg(ab, ATH11K_DBG_CRASH,
 				"Before pdev free ab:%p ar:%p",ab->pdevs[0].ar);
 	ath11k_dp_pdev_free(ab);
-	mutex_unlock(&ab->core_lock);
-
 	ath11k_dp_free(ab);
 	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
 }
