@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa86010a_b688caea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-09-14T22:45:40Z",
+      "side": 1,
+      "message": "Hi Archie, Miao,\n\nThis patch fixes the adv monitor suspend/resume path. It removes all monitors on suspend to avoid waking up during suspend and re-monitors on resume. This has been implemented on top of the other MSFT extension lifestyle patch which finally got upstream approved (next patch in this series). With this patch, we don\u0027t need earlier CHROMIUM patches (last two reverts in this series).\n\nCan you please help me review this patch before I send it for upstream review. 😊\n\nThanks,\nManish.",
+      "revId": "a5d87a248f5e9589c00738330e536203ed4cd4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
