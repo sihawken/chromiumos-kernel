@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "160832e4_e1f55f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366225
+      },
+      "writtenOn": "2021-09-14T00:30:39Z",
+      "side": 1,
+      "message": "Is this the formatted config? If not, could you please do this?\n\n$ make chromiumos-container-vm-${ARCH}_defconfig\n$ make savedefconfig\n$ mv defconfig \\\n  arch/${ARCH}/configs/chromiumos-container-vm-${ARCH}_defconfig",
+      "revId": "4a6459492ef94b46109a7104a92b9812bb251684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
