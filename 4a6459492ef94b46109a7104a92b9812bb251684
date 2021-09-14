@@ -16,6 +16,24 @@
       "message": "Is this the formatted config? If not, could you please do this?\n\n$ make chromiumos-container-vm-${ARCH}_defconfig\n$ make savedefconfig\n$ mv defconfig \\\n  arch/${ARCH}/configs/chromiumos-container-vm-${ARCH}_defconfig",
       "revId": "4a6459492ef94b46109a7104a92b9812bb251684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca2d2d6_50f4bea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-14T02:01:57Z",
+      "side": 1,
+      "message": "Yes, that is exactly what I did with both files, and it is the reason why the configuration moved.",
+      "parentUuid": "160832e4_e1f55f9c",
+      "revId": "4a6459492ef94b46109a7104a92b9812bb251684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
