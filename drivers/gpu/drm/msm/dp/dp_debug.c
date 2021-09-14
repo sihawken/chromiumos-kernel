@@ -217,7 +217,9 @@ static int dp_test_data_show(struct seq_file *m, void *data)
 	drm_for_each_connector_iter(connector, &conn_iter) {
 
 		if (connector->connector_type !=
-			DRM_MODE_CONNECTOR_DisplayPort)
+			DRM_MODE_CONNECTOR_DisplayPort ||
+		    connector->connector_type !=
+		    	DRM_MODE_CONNECTOR_eDP)
 			continue;
 
 		if (connector->status == connector_status_connected) {
@@ -249,7 +251,9 @@ static int dp_test_type_show(struct seq_file *m, void *data)
 	drm_for_each_connector_iter(connector, &conn_iter) {
 
 		if (connector->connector_type !=
-			DRM_MODE_CONNECTOR_DisplayPort)
+			DRM_MODE_CONNECTOR_DisplayPort ||
+		    connector->connector_type !=
+		    	DRM_MODE_CONNECTOR_eDP)
 			continue;
 
 		if (connector->status == connector_status_connected)
@@ -290,7 +294,9 @@ static ssize_t dp_test_active_write(struct file *file,
 	drm_connector_list_iter_begin(dev, &conn_iter);
 	drm_for_each_connector_iter(connector, &conn_iter) {
 		if (connector->connector_type !=
-			DRM_MODE_CONNECTOR_DisplayPort)
+			DRM_MODE_CONNECTOR_DisplayPort ||
+		    connector->connector_type !=
+		    	DRM_MODE_CONNECTOR_eDP)
 			continue;
 
 		if (connector->status == connector_status_connected) {
@@ -326,7 +332,9 @@ static int dp_test_active_show(struct seq_file *m, void *data)
 	drm_connector_list_iter_begin(dev, &conn_iter);
 	drm_for_each_connector_iter(connector, &conn_iter) {
 		if (connector->connector_type !=
-			DRM_MODE_CONNECTOR_DisplayPort)
+			DRM_MODE_CONNECTOR_DisplayPort ||
+		    connector->connector_type !=
+		    	DRM_MODE_CONNECTOR_eDP)
 			continue;
 
 		if (connector->status == connector_status_connected) {
