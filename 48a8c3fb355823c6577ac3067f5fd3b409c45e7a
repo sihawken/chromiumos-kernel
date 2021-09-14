@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ecf2dd0_733afda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325210
+      },
+      "writtenOn": "2021-09-14T07:39:46Z",
+      "side": 1,
+      "message": "+2 % comment",
+      "revId": "48a8c3fb355823c6577ac3067f5fd3b409c45e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a323d36d_890c1152",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1325210
+      },
+      "writtenOn": "2021-09-14T07:39:46Z",
+      "side": 1,
+      "message": "Only need one?",
+      "range": {
+        "startLine": 885,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 29
+      },
+      "revId": "48a8c3fb355823c6577ac3067f5fd3b409c45e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
