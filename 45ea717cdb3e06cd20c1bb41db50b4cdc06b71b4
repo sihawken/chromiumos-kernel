@@ -87,6 +87,30 @@
       },
       "revId": "45ea717cdb3e06cd20c1bb41db50b4cdc06b71b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5169a6_ec106c2d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-09-14T07:08:54Z",
+      "side": 1,
+      "message": "Thanks for confirming, Chethan. I have added both SdP and StP to have conn params restricted. PTAL at the re-land diff: https://crrev.com/c/3153705/1..5",
+      "parentUuid": "eb6805dd_c84b8fc0",
+      "range": {
+        "startLine": 3337,
+        "startChar": 2,
+        "endLine": 3337,
+        "endChar": 13
+      },
+      "revId": "45ea717cdb3e06cd20c1bb41db50b4cdc06b71b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
