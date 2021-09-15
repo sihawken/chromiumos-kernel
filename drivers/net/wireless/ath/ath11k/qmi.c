@@ -24,7 +24,7 @@ module_param_named(cold_boot_cal, ath11k_cold_boot_cal, bool, 0644);
 MODULE_PARM_DESC(cold_boot_cal,
 		 "Decrease the channel switch time but increase the driver load time (Default: true)");
 
-bool ath11k_enable_qdss = 0;
+bool ath11k_enable_qdss = 1;
 EXPORT_SYMBOL(ath11k_enable_qdss);
 module_param_named(enable_qdss, ath11k_enable_qdss, bool, 0644);
 MODULE_PARM_DESC(enable_qdss, "Enables QDSS HW traces support");
