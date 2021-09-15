@@ -74,6 +74,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aed43353_b6cce716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507242
+      },
+      "writtenOn": "2021-09-15T17:19:29Z",
+      "side": 1,
+      "message": "Hi Shou-Chieh, Curtis,\nCould you help to review these CLs, please?\n\nThanks",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b13dd69_be8fac4e",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 3
