@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7058ea_cf7c84e2",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-09-15T23:08:44Z",
+      "side": 1,
+      "message": "fyi merge conflict left here",
+      "revId": "a7fb1b0c640a5264c2ddf36eb789089d3e303562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
