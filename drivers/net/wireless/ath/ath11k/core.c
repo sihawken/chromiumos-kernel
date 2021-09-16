@@ -1279,6 +1279,7 @@ void ath11k_core_halt_device(struct ath11k_base *ab)
 				"Before pdev free ab:%p ar:%p",ab->pdevs[0].ar);
 	ath11k_dp_pdev_free(ab);
 	ath11k_dp_free(ab);
+	ath11k_hal_srng_deinit(ab);
 	set_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags);
 }
 
@@ -1306,6 +1307,12 @@ int ath11k_core_start_device(struct ath11k_base *ab)
 	if (i == ab->num_radios) {
 		if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
 			return -EAGAIN;
+
+		ret = ath11k_hal_srng_init(ab);
+		if (ret) {
+			ath11k_err(ab, "failed to allocate ce pipes: %d\n", ret);
+			return ret;
+		}
 
 		ret = ath11k_core_qmi_firmware_ready(ab);
 		if (ret) {
