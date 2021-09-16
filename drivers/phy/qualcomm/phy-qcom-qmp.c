@@ -4130,6 +4130,9 @@ static int qcom_qmp_phy_com_exit(struct qmp_phy *qphy)
 
 	clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
 
+	if(cfg->type == PHY_TYPE_PCIE)
+		clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
+
 	regulator_bulk_disable(cfg->num_vregs, qmp->vregs);
 
 	mutex_unlock(&qmp->phy_mutex);
