@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59456be2_d68e469a",
+        "filename": "drivers/media/v4l2-core/v4l2-compat-ioctl32.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-09-16T11:40:20Z",
+      "side": 1,
+      "message": "Are you sure that you should not add a bounce memory?\n\nor use copy_in_user?",
+      "revId": "6d9b261d208460e53d5dc9310c14d560e8401390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
