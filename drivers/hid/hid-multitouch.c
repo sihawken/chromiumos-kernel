@@ -561,6 +561,7 @@ static void mt_feature_mapping(struct hid_device *hdev,
 		struct hid_field *field, struct hid_usage *usage)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_report *report;
 
 	switch (usage->hid) {
 	case HID_DG_INPUTMODE:
@@ -621,7 +622,20 @@ static void mt_feature_mapping(struct hid_device *hdev,
 			dev_info(&hdev->dev,
 				"Retrieving current input report id\n");
 			mt_get_feature(hdev, field->report);
-			td->mt_report_id = field->value[0];
+			list_for_each_entry(report,
+			       &hdev->report_enum[HID_INPUT_REPORT].report_list,
+			       list) {
+				if (report->id == field->value[0]) {
+					td->mt_report_id = field->value[0];
+					dev_info(&hdev->dev,
+						 "Current report id: %u.\n",
+						 td->mt_report_id);
+				}
+			}
+			if (td->mt_report_id == -1) {
+				dev_info(&hdev->dev, "Retrieved id %u not present in the report descriptor.\n",
+					 field->value[0]);
+			}
 		}
 	}
 }
