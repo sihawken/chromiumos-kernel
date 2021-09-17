@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfca14ad_40ac8f91",
+        "filename": "include/drm/panel_boe_tv101wum_nl6.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-09-17T04:25:07Z",
+      "side": 1,
+      "message": "This config is not used anywhere.\n\nIs this power sequence required for all panels in the driver, ie. boe,tv101wum-nl6, auo,kd101n80-45na, boe,tv101wum-n53, auo,b101uan08.3, boe,tv105wum-nw0. Or just \"auo,kd101n80-45na\"?\n\nIf it\u0027s just \"auo,kd101n80-45na\", we shouldn\u0027t change others\u0027 power sequence.",
+      "range": {
+        "startLine": 13,
+        "startChar": 47,
+        "endLine": 13,
+        "endChar": 80
+      },
+      "revId": "b9b732896d9b6783981b5a886c94a8aad964d983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
