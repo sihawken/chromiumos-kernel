@@ -34,6 +34,23 @@
       "parentUuid": "f0846532_74bb60b5",
       "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce30d40_411623fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-17T17:56:50Z",
+      "side": 1,
+      "message": "I don\u0027t really know this code. But is there a bug tracking removing this limitation? We typically expect CHROMIUM work to have \"Kernel needs-upstreaming\" bugs open, and kernel-uprev is a perfect time to pass over this stuff.",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
