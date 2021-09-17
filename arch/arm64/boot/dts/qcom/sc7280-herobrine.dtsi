@@ -865,14 +865,14 @@ ap_h1_i2c: &i2c12 {
 // 		reg = <LPASS_DP_RX>;
 // 	};
 // };
-//
-// &mdp {
-// 	status = "okay";
-// };
-//
-// &mdss {
-//	status = "okay";
-// };
+
+&mdp {
+	status = "okay";
+};
+
+&mdss {
+	status = "okay";
+};
 
 &msm_dp {
 	status = "okay";
