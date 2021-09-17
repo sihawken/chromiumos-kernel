@@ -108,6 +108,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "216f0c12_a8749dd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-17T15:59:43Z",
+      "side": 1,
+      "message": "What about other patches in this series, do we need those?\n\n156c3207611262 r8152: replace netif_err with dev_err\nc79515e47935c7 r8152: check if the pointer of the function exists\n7a0ae61acde2ce r8152: enable U1/U2 for USB_SPEED_SUPER\n\nI see the \"enable U1/U2\" patch higher up in the stack, how come its out of order? And do we need the other two as well?\n",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b13dd69_be8fac4e",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 3
