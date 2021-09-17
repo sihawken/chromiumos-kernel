@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c5857f7b_fee2ac34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-17T01:18:43Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CC      drivers/net/ipa/ipa_table.o\n  CHECK   drivers/net/ipa/ipa_table.c\n  AR      drivers/net/ipa/built-in.a\n  AR      drivers/net/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CC      init/version.o\n  CHECK   init/version.c\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 263 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "5b69ddca63d54e52445a6a91753a8269cdc93d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f73cfca_b953cc67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-17T01:18:43Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/net/ipa/ipa_table.c: In function ‘ipa_route_id_modem’:\ndrivers/net/ipa/ipa_table.c:525:18: warning: comparison of unsigned expression in ‘\u003e\u003d 0’ is always true [-Wtype-limits]\n  525 |  return route_id \u003e\u003d IPA_ROUTE_MODEM_MIN \u0026\u0026\n      |                  ^~\n",
+      "revId": "5b69ddca63d54e52445a6a91753a8269cdc93d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8073d3ff_a82d020f",
+        "filename": "drivers/net/ipa/ipa_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-17T01:18:43Z",
+      "side": 1,
+      "message": "drivers/net/ipa/ipa_table.c:525:18: warning: comparison of unsigned expression in ‘\u003e\u003d 0’ is always true [-Wtype-limits]\n  525 |  return route_id \u003e\u003d IPA_ROUTE_MODEM_MIN \u0026\u0026\n      |                  ^~\n",
+      "revId": "5b69ddca63d54e52445a6a91753a8269cdc93d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
