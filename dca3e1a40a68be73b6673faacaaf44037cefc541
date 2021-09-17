@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0846532_74bb60b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-09-17T09:23:47Z",
+      "side": 1,
+      "message": "Pre-upload hook complains:\n\n```\n[FAILED] chromiumos/third_party/kernel: _check_change_has_proper_changeid \n    Only \"Signed-off-by:\", \"Cq-Cl-Tag:\", \"Cq-Include-Trybots:\" tag(s) may follow the Change-Id.\n```\n\nNot sure what the proper format for cherry-picks from other branches are?\n",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
