@@ -40,6 +40,11 @@ struct dp_aux_private {
 	struct drm_dp_aux dp_aux;
 };
 
+static struct dp_aux_private *dp_aux_to_private(struct drm_dp_aux *dp_aux)
+{
+	return container_of(dp_aux, struct dp_aux_private, dp_aux);
+}
+
 #define MAX_AUX_RETRIES			5
 
 static ssize_t dp_aux_write(struct dp_aux_private *aux,
@@ -389,9 +394,7 @@ static ssize_t dp_aux_transfer(struct drm_dp_aux *dp_aux,
 void dp_aux_isr(struct drm_dp_aux *dp_aux)
 {
 	u32 isr;
-	struct dp_aux_private *aux;
-
-	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
+	struct dp_aux_private *aux = dp_aux_to_private(dp_aux);
 
 	isr = dp_catalog_aux_get_irq(aux->catalog);
 
@@ -408,9 +411,7 @@ void dp_aux_isr(struct drm_dp_aux *dp_aux)
 
 void dp_aux_reconfig(struct drm_dp_aux *dp_aux)
 {
-	struct dp_aux_private *aux;
-
-	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
+	struct dp_aux_private *aux = dp_aux_to_private(dp_aux);
 
 	dp_catalog_aux_update_cfg(aux->catalog);
 	dp_catalog_aux_reset(aux->catalog);
@@ -418,18 +419,15 @@ void dp_aux_reconfig(struct drm_dp_aux *dp_aux)
 
 void dp_aux_bind(struct drm_dp_aux *dp_aux, struct drm_device *drm_dev)
 {
-	struct dp_aux_private *aux;
+	struct dp_aux_private *aux = dp_aux_to_private(dp_aux);
 
-	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 	aux->drm_dev = drm_dev;
 }
 
 void dp_aux_init(struct drm_dp_aux *dp_aux)
 {
-	struct dp_aux_private *aux;
+	struct dp_aux_private *aux = dp_aux_to_private(dp_aux);
 	int ret;
-
-	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
 	dp_catalog_aux_enable(aux->catalog, true);
 	aux->retry_cnt = 0;
@@ -444,9 +442,7 @@ void dp_aux_init(struct drm_dp_aux *dp_aux)
 
 void dp_aux_deinit(struct drm_dp_aux *dp_aux)
 {
-	struct dp_aux_private *aux;
-
-	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
+	struct dp_aux_private *aux = dp_aux_to_private(dp_aux);
 
 	drm_dp_aux_unregister(dp_aux);
 	dp_catalog_aux_enable(aux->catalog, false);
@@ -478,9 +474,7 @@ struct drm_dp_aux *dp_aux_get(struct device *dev, struct dp_catalog *catalog)
 
 void dp_aux_put(struct drm_dp_aux *dp_aux)
 {
-	struct dp_aux_private *aux;
-
-	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
+	struct dp_aux_private *aux = dp_aux_to_private(dp_aux);
 
 	mutex_destroy(&aux->mutex);
 
