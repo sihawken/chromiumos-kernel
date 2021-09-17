@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af01440_50e1898d",
+        "filename": "sound/soc/sof/sof-of-dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-09-17T07:29:40Z",
+      "side": 1,
+      "message": "TODO : rename as mt8195-dsp, need to sync with dts.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 75
+      },
+      "revId": "b736598fc34d6ec00a8d7f92563bc8317e4a4f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
