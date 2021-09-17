@@ -956,7 +956,7 @@ ap_h1_i2c: &i2c12 {
 };
 
 &remoteproc_mpss {
-	status = "okay"; // TODO: LTE only?
+	status = "disabled"; // TODO: LTE only?
 	compatible = "qcom,sc7280-mss-pil";
 	iommus = <&apps_smmu 0x488 0x7>, <&apps_smmu 0x124 0x0>;
 	memory-region = <&mba_mem &mpss_mem>;
