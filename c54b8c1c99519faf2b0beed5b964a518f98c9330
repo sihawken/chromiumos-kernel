@@ -16,6 +16,23 @@
       "message": "Hi Derek, since this has landed in broonie/sound.git for-next. Could you update the patch to FROMGIT?",
       "revId": "c54b8c1c99519faf2b0beed5b964a518f98c9330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70dfab18_8839647f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185534
+      },
+      "writtenOn": "2021-09-17T06:08:10Z",
+      "side": 1,
+      "message": "From Realtek Derek\u0027s update-\n\nRe-upload FROMGIT CL of chromeos-5.10:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3167435\n ",
+      "revId": "c54b8c1c99519faf2b0beed5b964a518f98c9330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
