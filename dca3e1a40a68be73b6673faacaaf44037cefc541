@@ -16,6 +16,24 @@
       "message": "Pre-upload hook complains:\n\n```\n[FAILED] chromiumos/third_party/kernel: _check_change_has_proper_changeid \n    Only \"Signed-off-by:\", \"Cq-Cl-Tag:\", \"Cq-Include-Trybots:\" tag(s) may follow the Change-Id.\n```\n\nNot sure what the proper format for cherry-picks from other branches are?\n",
       "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609c8af7_81c3e64e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-09-17T16:43:19Z",
+      "side": 1,
+      "message": "*shrug* me neither. We have enough bots with conflicting or incomplete views of the world that I kinda stop caring sometimes, unfortunately.\n\nI guess you could just move the Change-Id down, if you\u0027re manually massaging the commit that much. But I wouldn\u0027t worry about it.\n\nFor a similar case: https://github.com/atseanpaul/review-o-matic/issues/24",
+      "parentUuid": "f0846532_74bb60b5",
+      "revId": "dca3e1a40a68be73b6673faacaaf44037cefc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
