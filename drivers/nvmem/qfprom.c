@@ -144,9 +144,12 @@ static void qfprom_disable_fuse_blowing(const struct qfprom_priv *priv,
 	writel(old->timer_val, priv->qfpconf + QFPROM_BLOW_TIMER_OFFSET);
 	writel(old->accel_val, priv->qfpconf + QFPROM_ACCEL_OFFSET);
 
+<<<<<<< HEAD
 	dev_pm_genpd_set_performance_state(priv->dev, 0);
 	pm_runtime_put(priv->dev);
 
+=======
+>>>>>>> cros/stable-merge/linux/v5.10.67
 	/*
 	 * This may be a shared rail and may be able to run at a lower rate
 	 * when we're not blowing fuses.  At the moment, the regulator framework

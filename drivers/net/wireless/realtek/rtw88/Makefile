@@ -15,7 +15,10 @@ rtw88_core-y += main.o \
 	   ps.o \
 	   sec.o \
 	   bf.o \
+<<<<<<< HEAD
 	   vndcmd.o \
+=======
+>>>>>>> cros/stable-merge/linux/v5.10.67
 	   regd.o
 
 rtw88_core-$(CONFIG_PM) += wow.o
