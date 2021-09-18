@@ -16,6 +16,24 @@
       "message": "fyi merge conflict left here",
       "revId": "a7fb1b0c640a5264c2ddf36eb789089d3e303562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd1ddca_745ab100",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1424371
+      },
+      "writtenOn": "2021-09-18T06:36:21Z",
+      "side": 1,
+      "message": "Hi Curtis,\nI remove the message of conflict on next patch.",
+      "parentUuid": "4b7058ea_cf7c84e2",
+      "revId": "a7fb1b0c640a5264c2ddf36eb789089d3e303562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
