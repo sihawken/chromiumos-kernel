@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8cd1cb_db427099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1385882
+      },
+      "writtenOn": "2021-09-20T17:23:38Z",
+      "side": 1,
+      "message": "@Sean Paul, I do not see any differences between upstream patch and the one I have uploaded. Can you please review. \n",
+      "revId": "727ac89ec82ef753d0fe846a85e90f26f48c7758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
