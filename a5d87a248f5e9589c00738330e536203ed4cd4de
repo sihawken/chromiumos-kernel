@@ -51,6 +51,52 @@
       "parentUuid": "c2e37225_27fbf2b0",
       "revId": "a5d87a248f5e9589c00738330e536203ed4cd4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5fa2c4_ae98ade7",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-09-20T21:57:30Z",
+      "side": 1,
+      "message": "nit: msft_remove_all_monitors_on_suspend",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "a5d87a248f5e9589c00738330e536203ed4cd4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db0967e_9067ee30",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-09-20T21:57:30Z",
+      "side": 1,
+      "message": "nit: msft_reregister_monitors_on_resume",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "a5d87a248f5e9589c00738330e536203ed4cd4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
