@@ -728,6 +728,8 @@ err_qmi_deinit:
 static void ath11k_core_soc_destroy(struct ath11k_base *ab)
 {
 	ath11k_debugfs_soc_destroy(ab);
+	if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
+		ath11k_dp_free(ab);
 	ath11k_reg_free(ab);
 	ath11k_qmi_deinit_service(ab);
 }
@@ -783,7 +785,17 @@ err_pdev_debug:
 
 static void ath11k_core_pdev_destroy(struct ath11k_base *ab)
 {
+	if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags)) {
+		ath11k_spectral_deinit(ab);
+		ath11k_thermal_unregister(ab);
+	}
+
 	ath11k_mac_unregister(ab);
+
+	if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags)) {
+		ath11k_hif_irq_disable(ab);
+		ath11k_dp_pdev_free(ab);
+	}
 	ath11k_debugfs_pdev_destroy(ab);
 }
 
@@ -1179,6 +1191,8 @@ void ath11k_core_deinit(struct ath11k_base *ab)
 	mutex_lock(&ab->core_lock);
 
 	ath11k_core_pdev_destroy(ab);
+	if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
+		ath11k_core_stop(ab);
 
 	mutex_unlock(&ab->core_lock);
 

@@ -1172,7 +1172,8 @@ static int ath11k_ahb_remove(struct platform_device *pdev)
 qmi_fail:
 	ath11k_ahb_free_irq(ab);
 	ath11k_ahb_fw_resource_deinit(ab);
-	ath11k_hal_srng_deinit(ab);
+	if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
+		ath11k_hal_srng_deinit(ab);
 	ath11k_ce_free_pipes(ab);
 	ath11k_core_free(ab);
 	platform_set_drvdata(pdev, NULL);
@@ -1193,7 +1194,8 @@ static void ath11k_ahb_shutdown(struct platform_device *pdev)
 
 	ath11k_ahb_free_irq(ab);
 	ath11k_ahb_fw_resource_deinit(ab);
-	ath11k_hal_srng_deinit(ab);
+	if (!test_bit(ATH11K_FLAG_SHUTDOWN, &ab->dev_flags))
+		ath11k_hal_srng_deinit(ab);
 	ath11k_ce_free_pipes(ab);
 	ath11k_core_free(ab);
 	platform_set_drvdata(pdev, NULL);
