@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf67684_aa8b7d17",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-09-20T22:47:23Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll update it in the next revision. Thanks!",
+      "parentUuid": "3c5fa2c4_ae98ade7",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "a5d87a248f5e9589c00738330e536203ed4cd4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8db0967e_9067ee30",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-09-20T21:57:30Z",
       "side": 1,
       "message": "nit: msft_reregister_monitors_on_resume",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "a5d87a248f5e9589c00738330e536203ed4cd4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2e2e7a_b369b9ee",
+        "filename": "net/bluetooth/msft.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-09-20T22:47:23Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "8db0967e_9067ee30",
       "range": {
         "startLine": 28,
         "startChar": 5,
