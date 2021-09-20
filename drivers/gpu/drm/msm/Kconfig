@@ -13,6 +13,12 @@ config DRM_MSM
 	select REGULATOR
 	select DRM_KMS_HELPER
 	select DRM_PANEL
+<<<<<<< HEAD   (a5f8c4 CHROMIUM: arm64: dts: qcom: Add sku_id for Mrbland rev2)
+=======
+	select DRM_BRIDGE
+	select DRM_PANEL_BRIDGE
+	select DRM_SCHED
+>>>>>>> CHANGE (72c074 FROMGIT: drm/msm/dsi: Support NO_CONNECTOR bridges)
 	select SHMEM
 	select TMPFS
 	select QCOM_SCM if ARCH_QCOM
