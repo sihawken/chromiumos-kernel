@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c63f7c34_f4a3b036",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1257222
+      },
+      "writtenOn": "2021-09-21T13:08:36Z",
+      "side": 1,
+      "message": "No particular reason, I just picked these from the Android trees as-is where for whatever reason they follow the slower ones to have 1024. I am fine reposting these with the fast ones as 1024.\nSorry for the delay in responding to this query, looks like I missed the gerrit notification.",
+      "parentUuid": "d9e18113_ae113f09",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "a9d5454fe25a2cedb7173f24beba854aa13910e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41aa9e26_f3536f62",
         "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2021-09-03T00:25:07Z",
       "side": 1,
       "message": "According to \u003chttps://lore.kernel.org/all/1618020280-5470-2-git-send-email-tdas@codeaurora.org/\u003e this is Gold+, right? It has the same dmips-mhz and the same dynamic-power-coefficient? I guess maybe the Gold+ can just go to a higher frequency but is otherwise the same as the other Gold CPUs?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 37
+      },
+      "revId": "a9d5454fe25a2cedb7173f24beba854aa13910e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d14bff_275a40a7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1257222
+      },
+      "writtenOn": "2021-09-21T13:08:36Z",
+      "side": 1,
+      "message": "Yes, thats right, the gold+ has same characteristics but higher frequencies.\nInfact I think the 7280 will perhaps also have same frequencies, its just the PRO version which will have higher frequencies. So for all technical reasons, 7280 would be a 4 silver + 4 gold topology.",
+      "parentUuid": "41aa9e26_f3536f62",
       "range": {
         "startLine": 227,
         "startChar": 0,
