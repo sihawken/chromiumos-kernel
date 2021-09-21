@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e2b5d1_90a87272",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:30:32Z",
+      "side": 1,
+      "message": "What about -rev4, -rev5? Did we somehow skip them?",
+      "revId": "7c83ec87161e80b5e52942ecefabf7b7fad649e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
