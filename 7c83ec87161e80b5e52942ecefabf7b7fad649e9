@@ -34,6 +34,24 @@
       "parentUuid": "a4e2b5d1_90a87272",
       "revId": "7c83ec87161e80b5e52942ecefabf7b7fad649e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c7b144_f18e1a1e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-21T22:36:04Z",
+      "side": 1,
+      "message": "Ah, OK. Those _also_ have a different SKU, right? So if we included 4, 5, 7, 8 here then it wouldn\u0027t hurt?",
+      "parentUuid": "4c0c589a_e10ded58",
+      "revId": "7c83ec87161e80b5e52942ecefabf7b7fad649e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
