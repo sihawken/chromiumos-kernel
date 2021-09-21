@@ -52,6 +52,24 @@
       "parentUuid": "4c0c589a_e10ded58",
       "revId": "7c83ec87161e80b5e52942ecefabf7b7fad649e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2c33ed_d17e1c4e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-21T22:38:18Z",
+      "side": 1,
+      "message": "Sure, if that helps make this less confusing.",
+      "parentUuid": "87c7b144_f18e1a1e",
+      "revId": "7c83ec87161e80b5e52942ecefabf7b7fad649e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
