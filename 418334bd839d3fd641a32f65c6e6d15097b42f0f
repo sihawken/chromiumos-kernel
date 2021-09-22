@@ -22,6 +22,30 @@
       },
       "revId": "418334bd839d3fd641a32f65c6e6d15097b42f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2e096e_6ce6ae9c",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-22T17:18:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure. Will need to confirm with ODM about the build plan.",
+      "parentUuid": "064701e2_bd5fdd2d",
+      "range": {
+        "startLine": 34,
+        "startChar": 48,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "418334bd839d3fd641a32f65c6e6d15097b42f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
