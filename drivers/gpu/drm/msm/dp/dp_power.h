@@ -104,4 +104,6 @@ void dp_power_client_deinit(struct dp_power *power);
  */
 struct dp_power *dp_power_get(struct device *dev, struct dp_parser *parser);
 
+void dp_power_panel_on(struct dp_power *dp_power, bool enable);
+
 #endif /* _DP_POWER_H_ */
