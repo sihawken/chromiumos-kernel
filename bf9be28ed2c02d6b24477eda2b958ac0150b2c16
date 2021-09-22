@@ -143,6 +143,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "67534fd8_5b8944cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-22T15:01:04Z",
+      "side": 1,
+      "message": "Ack, makes sense. Though if this is a driver we\u0027re going to be regularly taking updates for, there\u0027s something to be said for the strategy of just keeping it fully up to date with upstream.",
+      "parentUuid": "40ffdeee_2e35b24f",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b13dd69_be8fac4e",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 3
