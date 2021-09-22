@@ -1518,6 +1518,8 @@ static int avs_link_load(struct snd_soc_component *comp, int index, struct snd_s
 		link->nonatomic = true;
 	}
 
+	link->extended_suspend_resume = 1;
+
 	return 0;
 }
 
