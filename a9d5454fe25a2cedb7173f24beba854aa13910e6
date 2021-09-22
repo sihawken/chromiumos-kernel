@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91fdf7b_c8511d47",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1257332
+      },
+      "writtenOn": "2021-09-22T06:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b4f542a_7601f280",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "a9d5454fe25a2cedb7173f24beba854aa13910e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41aa9e26_f3536f62",
