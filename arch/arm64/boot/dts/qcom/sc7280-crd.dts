@@ -39,6 +39,10 @@ ap_h1_spi: &spi14 {};
 	};
 };
 
+&nvme_ldo_enable_pin {
+	pins = "gpio51";
+};
+
 &tlmm {
         ap_ec_int_l: ap-ec-int-l {
                 pins = "gpio18";
