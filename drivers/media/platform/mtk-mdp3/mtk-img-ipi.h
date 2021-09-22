@@ -107,6 +107,7 @@ struct img_ipi_frameparam {
 	struct img_addr subfrm_data;
 	struct img_sw_addr config_data;
 	struct img_sw_addr self_data;
+	u32 frame_change;
 } __attribute__ ((__packed__));
 
 struct img_sw_buffer {
@@ -161,7 +162,7 @@ struct img_comp_subfrm {
 	s16 out_horizontal; /* Output horizontal index */
 } __attribute__ ((__packed__));
 
-#define IMG_MAX_SUBFRAMES	14
+#define IMG_MAX_SUBFRAMES	18
 
 struct mdp_rdma_subfrm {
 	u32 offset[IMG_MAX_PLANES];

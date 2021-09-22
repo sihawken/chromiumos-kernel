@@ -17,6 +17,9 @@
 
 #define DISP_MUTEX_MDP_FIRST	(5)
 #define DISP_MUTEX_MDP_COUNT	(5)
+#define MDP_DUAL_PIPE			(2)
+#define PATH_0					(0)
+#define PATH_1					(1)
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 
@@ -34,6 +37,9 @@ struct mdp_path {
 	(ctx->comp->ops && ctx->comp->ops->op)
 #define call_op(ctx, op, ...) \
 	(has_op(ctx, op) ? ctx->comp->ops->op(ctx, ##__VA_ARGS__) : 0)
+
+#define is_dual_pipe(scenario) \
+	(scenario == MDP_STREAM_TYPE_DUAL_BITBLT)
 
 struct mdp_path_subfrm {
 	s32	mutex_id;
@@ -311,7 +317,7 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 {
 	const struct img_config *config = path->config;
 	int index, ret;
-
+printk("moudy debug kernel num %d\n", config->num_components);
 	if (config->num_components < 1)
 	    return -EINVAL;
 
@@ -451,7 +457,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 
 	atomic_inc(&mdp->job_count);
 
-	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
+	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_32K);
 	if (IS_ERR(cmd.pkt)) {
 		atomic_dec(&mdp->job_count);
 		wake_up(&mdp->callback_wq);
