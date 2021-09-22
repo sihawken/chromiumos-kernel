@@ -379,6 +379,23 @@ void dp_power_client_deinit(struct dp_power *dp_power)
 
 }
 
+void dp_power_panel_on(struct dp_power *dp_power, bool enable)
+{
+	struct dp_power_private *power = NULL;
+
+	if (!dp_power) {
+		DRM_ERROR("invalid power data\n");
+		return;
+	}
+
+	power = container_of(dp_power, struct dp_power_private, dp_power);
+
+	pr_err("sbillaka %s %d\n", __func__, __LINE__);dump_stack();
+
+	dp_power_pinctrl_set(power, enable);
+	dp_power_gpio_set(power, enable);
+}
+
 int dp_power_init(struct dp_power *dp_power, bool flip)
 {
 	int rc = 0;
@@ -405,7 +422,6 @@ int dp_power_init(struct dp_power *dp_power, bool flip)
 	}
 
 	dp_power_pinctrl_set(power, true);
-	dp_power_gpio_set(power, true);
 
 	return 0;
 

@@ -860,9 +860,12 @@ static int dp_display_enable(struct dp_display_private *dp, u32 data)
 		return 0;
 	}
 
+	dp_power_panel_on(dp->power, true);
 	rc = dp_ctrl_on_stream(dp->ctrl);
 	if (!rc)
 		dp_display->power_on = true;
+	else
+		dp_power_panel_on(dp->power, false);
 
 	return rc;
 }
@@ -912,6 +915,7 @@ static int dp_display_disable(struct dp_display_private *dp, u32 data)
 		dp->core_initialized = false;
 	}
 
+	dp_power_panel_on(dp->power, false);
 	dp_display->power_on = false;
 
 	DRM_DEBUG_DP("sink count: %d\n", dp->link->sink_count);
