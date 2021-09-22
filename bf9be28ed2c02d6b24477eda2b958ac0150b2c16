@@ -125,6 +125,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40ffdeee_2e35b24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2021-09-22T01:48:35Z",
+      "side": 1,
+      "message": "We don\u0027t need the other two, if the purpose of the series patch is to support the device of RTL8153D.\n\nThe reason why adding \"enable U1/U2\" patch is to avoid \"BACKPORT\" prefix for the other patches.",
+      "parentUuid": "216f0c12_a8749dd0",
+      "revId": "bf9be28ed2c02d6b24477eda2b958ac0150b2c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b13dd69_be8fac4e",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 3
