@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4796fec_15a70870",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-23T18:17:17Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   drivers/base/power/wakeirq.c\n  CC      drivers/base/power/wakeirq.o\n  LD      drivers/base/power/built-in.o\n  LD      drivers/base/built-in.o\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  LD      drivers/built-in.o\n  LINK    vmlinux\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  LD      init/built-in.o\n  KSYM    .tmp_kallsyms1.o\n  KSYM    .tmp_kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  OBJCOPY arch/arm64/boot/Image\n  Building modules, stage 2.\n  GZIP    arch/arm64/boot/Image.gz\n  MODPOST 210 modules\n",
+      "revId": "d20a3f10bc6689a6ccfb82a4159314876bf37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8fe94fd4_144f7360",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-23T18:17:17Z",
+      "side": 1,
+      "message": "stderr:\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from include/linux/mutex.h:19,\n                 from include/linux/kernfs.h:13,\n                 from include/linux/sysfs.h:15,\n                 from include/linux/kobject.h:21,\n                 from include/linux/device.h:17,\n                 from drivers/base/power/wakeirq.c:14:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from ./arch/arm64/include/asm/hw_breakpoint.h:20,\n                 from ./arch/arm64/include/asm/processor.h:41,\n                 from ./arch/arm64/include/asm/spinlock.h:21,\n                 from include/linux/spinlock.h:87,\n                 from include/linux/seqlock.h:35,\n                 from include/linux/time.h:5,\n                 from include/uapi/linux/timex.h:56,\n                 from include/linux/timex.h:56,\n                 from include/linux/sched.h:19,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from include/linux/stat.h:5,\n                 from include/linux/module.h:10,\n                 from init/version.c:10:\n./arch/arm64/include/asm/cpufeature.h: In function ‘cpuid_feature_extract_field’:\n./arch/arm64/include/asm/cpufeature.h:167:3: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]\n  167 |   cpuid_feature_extract_signed_field(features, field) :\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "revId": "d20a3f10bc6689a6ccfb82a4159314876bf37f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
