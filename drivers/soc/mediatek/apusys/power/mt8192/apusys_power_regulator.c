@@ -294,6 +294,7 @@ int unprepare_regulator(enum DVFS_BUCK buck, struct device *dev)
  * REGULATOR_MODE_IDLE                     0x4
  * REGULATOR_MODE_STANDBY                  0x8
  */
+#if 0
 int config_regulator_mode(struct apusys_power_device *apusys_power,
 		enum DVFS_BUCK buck, int is_normal)
 {
@@ -325,7 +326,7 @@ int config_regulator_mode(struct apusys_power_device *apusys_power,
 
 	return ret;
 }
-
+#endif
 /*
  * adjust voltage for vcore
  */

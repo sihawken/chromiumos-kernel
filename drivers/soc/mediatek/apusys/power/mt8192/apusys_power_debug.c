@@ -21,6 +21,7 @@
 #include "apusys_power_user.h"
 #include "apusys_power_driver.h"
 #include "apusys_platform_driver.h"
+#include "apu-pwr-remote.h"
 
 static int g_debug_option;
 struct dentry *apusys_power_debugfs;
@@ -287,7 +288,7 @@ int apusys_power_fail_show(struct seq_file *s, void *unused)
 int apu_power_power_stress(struct apusys_power_device *apusys_power,
 		int type, int device, int opp)
 {
-	int id = 0;
+	//int id = 0;
 
 	LOG_WRN("%s begin with type %d +++\n", __func__, type);
 
@@ -308,6 +309,7 @@ int apu_power_power_stress(struct apusys_power_device *apusys_power,
 
 	switch (type) {
 	case 0: // config opp
+	#if 0
 		if (device == 9) { // all devices
 			for (id = 0 ; id < APUSYS_DVFS_USER_NUM ; id++)
 				apu_device_set_opp(apusys_power, id, opp);
@@ -315,10 +317,11 @@ int apu_power_power_stress(struct apusys_power_device *apusys_power,
 		} else {
 			apu_device_set_opp(apusys_power, device, opp);
 		}
-
+	#endif
 		break;
 
 	case 1: // config power on
+	#if 0
 		if (device == 9) { // all devices
 			for (id = 0 ; id < APUSYS_POWER_USER_NUM ; id++)
 				apu_device_power_on(apusys_power, id);
@@ -326,9 +329,11 @@ int apu_power_power_stress(struct apusys_power_device *apusys_power,
 		} else {
 			apu_device_power_on(apusys_power, device);
 		}
+	#endif
 		break;
 
 	case 2: // config power off
+	#if 0
 		if (device == 9) { // all devices
 			for (id = 0 ; id < APUSYS_POWER_USER_NUM ; id++)
 				apu_device_power_off(apusys_power, id);
@@ -336,12 +341,15 @@ int apu_power_power_stress(struct apusys_power_device *apusys_power,
 		} else {
 			apu_device_power_off(apusys_power, device);
 		}
+	#endif
 		break;
 	case 3: // debug apu top driver
+	#if 0
 		if (opp == 1)
 			aputop_power_on(apusys_power);
 		else
 			aputop_power_off(apusys_power);
+	#endif
 		break;
 
 	case 5: // debug power wrapper
@@ -365,10 +373,12 @@ static void change_log_level(int new_level)
 	LOG_INF("%s, new log level = %d\n", __func__, g_pwr_log_level);
 }
 
-static void change_ulog_level(int new_level)
+static void change_ulog_level(
+				struct apusys_power_device *apusys_power,
+				int new_level)
 {
 	g_pwr_ulog_level = new_level;
-	//change_log_level_remote(new_level);
+	change_log_level_remote(apusys_power, new_level);
 	LOG_INF("%s, new ulog level = %d\n", __func__, g_pwr_ulog_level);
 }
 
@@ -410,13 +420,13 @@ static int apusys_set_power_parameter(
 	case POWER_PARAM_FIX_OPP:
 		if (args[0] == 0) {
 			update_fixed_opp_by_reg(apusys_power, 0xffffffff);
-			//power_notify_uP_opp_limit(OPP_LIMIT_FIX_OPP);
+			power_notify_uP_opp_limit(apusys_power ,OPP_LIMIT_FIX_OPP);
 		}
 		break;
 	case POWER_PARAM_DVFS_DEBUG:
 		if (args[0] >= 0 && args[0] <= 0xffffffff) {
 			update_fixed_opp_by_reg(apusys_power, args[0]);
-			//power_notify_uP_opp_limit(OPP_LIMIT_DVFS_DEBUG);
+			power_notify_uP_opp_limit(apusys_power, OPP_LIMIT_DVFS_DEBUG);
 		}
 		break;
 	case POWER_PARAM_GET_POWER_REG:
@@ -480,7 +490,8 @@ static int apusys_set_power_parameter(
 		if (args[0] == 9)
 			g_debug_option = POWER_PARAM_ULOG_LEVEL;
 		else
-			change_ulog_level(args[0]);
+			change_ulog_level(apusys_power,
+						args[0]);
 		break;
 
 	default:

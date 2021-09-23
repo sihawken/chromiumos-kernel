@@ -13,6 +13,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/of.h>
 
+#include "apu-core.h"
 #include "apusys_log.h"
 #include "apusys_power.h"
 #include "apusys_power_user.h"
@@ -34,22 +35,35 @@ int g_pwr_log_level = APUSYS_PWR_LOG_ERR;
 int g_pwr_ulog_level = APUSYS_PWR_LOG_ERR;
 #endif
 
+static struct apupwr_plat_reg mt8192_pwr_reg = {
+	.opp_user = 0x40,
+	.opp_thermal = 0x44,
+	.opp_curr = 0x48,
+	.opp_mask = 0xF,
+};
+
+static const struct apupwr_plat_data mt8192_apu_power_data = {
+	.plat_regs = &mt8192_pwr_reg,
+};
+
 struct apusys_dvfs_opps apusys_opps;
 struct workqueue_struct *apusys_power_wq; /* MT8192 TODO, not global? */
 struct apusys_power_device *g_apu_pwr_dev; /* MT8192 TODO, not global? */
 static int apusys_power_init_done;
 static DEFINE_MUTEX(power_ctl_mtx);
 
+#if 0
 /* MT8192 TODO: expect top power is ready*/
 static int check_aputop_init_done(void)
 {
 	return true;
 }
+#endif
 
 int32_t apusys_thermal_en_throttle_cb(enum DVFS_USER user,
 		enum APU_OPP_INDEX opp)
 {
-	if (!check_aputop_init_done() || !apusys_power_init_done) {
+	if (!apusys_power_init_done) {
 		LOG_ERR("%s power is not ready to work!\n", __func__);
 		return -ENODEV;
 	}
@@ -60,7 +74,7 @@ EXPORT_SYMBOL(apusys_thermal_en_throttle_cb);
 
 int32_t apusys_thermal_dis_throttle_cb(enum DVFS_USER user)
 {
-	if (!check_aputop_init_done() || !apusys_power_init_done) {
+	if (!apusys_power_init_done) {
 		LOG_ERR("%s power is not ready to work!\n", __func__);
 		return -ENODEV;
 	}
@@ -71,7 +85,7 @@ EXPORT_SYMBOL(apusys_thermal_dis_throttle_cb);
 
 bool apu_get_power_on_status(enum DVFS_USER user)
 {
-	if (!check_aputop_init_done() || !apusys_power_init_done) {
+	if (!apusys_power_init_done) {
 		LOG_ERR("%s power is not ready to work!\n", __func__);
 		return false;
 	}
@@ -85,7 +99,7 @@ uint8_t apusys_freq_to_opp(enum DVFS_VOLTAGE_DOMAIN buck_domain, uint32_t freq)
 	uint8_t opp = 0;
 	uint32_t next_freq = 0;
 
-	if (!check_aputop_init_done() || !apusys_power_init_done) {
+	if (!apusys_power_init_done) {
 		LOG_ERR("%s power is not ready to work!\n", __func__);
 		return 0;
 	}
@@ -144,6 +158,7 @@ void apu_power_callback_device_unregister(enum POWER_CALLBACK_USER user)
 	LOG_DBG("%s callback user:%d ok\n", __func__, user);
 }
 
+#if 0
 int aputop_power_on(struct apusys_power_device *apusys_power)
 {
 	struct task_struct *power_task_handle = apusys_power->power_task_handle;
@@ -178,12 +193,14 @@ int aputop_power_off(struct apusys_power_device *apusys_power)
 
 	return 0;
 }
-
+#endif
+#if 0
 void apu_device_set_opp(struct apusys_power_device *apusys_power,
 		enum DVFS_USER user, uint8_t opp)
 {
 	_apu_device_set_opp(apusys_power, user, opp);
 }
+
 
 int apu_device_power_off(struct apusys_power_device *apusys_power,
 		enum DVFS_USER user)
@@ -196,6 +213,7 @@ int apu_device_power_on(struct apusys_power_device *apusys_power,
 {
 	return _apu_device_power_on(apusys_power, user);
 }
+#endif
 
 static int apu_power_probe(struct platform_device *pdev)
 {
@@ -229,6 +247,14 @@ static int apu_power_probe(struct platform_device *pdev)
 
 	apusys_power_init_done = 1;
 	pr_info("%s success\n", __func__);
+
+	/* init remote rpmsg channel */
+	ret = power_remote_init(apusys_power);
+	if (ret) {
+		dev_err(apusys_power->dev, "%s failed to rpmsg channel\n");
+		goto err_exit;
+	}
+
 	return 0;
 
 err_exit:
@@ -262,12 +288,17 @@ static int apu_power_remove(struct platform_device *pdev)
 	pm_runtime_disable(apusys_power->dev);
 	_uninit_platform_resource(pdev);
 
+	power_remote_exit(apusys_power);
 	return 0;
 }
 
 static const struct of_device_id apu_power_of_match[] = {
-	{ .compatible = "mediatek,apusys_power" },
-	{ /* end of list */},
+	{
+		.compatible = "mediatek,mt8192-apu-power",
+		.data = &mt8192_apu_power_data
+	}, {
+		/* Terminator */
+	},
 };
 MODULE_DEVICE_TABLE(of, apu_power_of_match);
 
@@ -280,17 +311,21 @@ static struct platform_driver apu_power_driver = {
 	},
 };
 
-static int __init apu_power_drv_init(void)
+//static int __init apu_power_drv_init(void)
+int apu_power_drv_init(struct apusys_core_info *info)
 {
-	return platform_driver_register(&apu_power_driver);
+	platform_driver_register(&apu_power_driver);
+	//power_remote_init(info);
+	return 0;
 }
-module_init(apu_power_drv_init)
+//module_init(apu_power_drv_init)
 
-static void __exit apu_power_drv_exit(void)
+//static void __exit apu_power_drv_exit(void)
+void apu_power_drv_exit(void)
 {
-	platform_driver_unregister(&apu_power_driver);
+	platform_driver_unregister(&apu_power_driver);	
 }
-module_exit(apu_power_drv_exit)
+//module_exit(apu_power_drv_exit)
 
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("apu power driver");

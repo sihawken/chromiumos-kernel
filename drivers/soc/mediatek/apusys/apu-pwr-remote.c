@@ -38,11 +38,17 @@ struct apu_power_rpmsg {
 	struct power_ipi_cmd_reply ipi_rply;
 };
 
-static struct apu_power_rpmsg *apu_power_tx_dev = NULL;
-static struct apu_power_rpmsg *apu_power_rx_dev = NULL;
+//static struct apu_power_rpmsg *apu_power_tx_dev = NULL;
+//static struct apu_power_rpmsg *apu_power_rx_dev = NULL;
 
-static int apu_power_rpmsg_send(struct power_cmd_AP *pcmd,
-				uint32_t *data0, uint32_t *data1);
+static int apu_power_rpmsg_send(
+			struct apusys_power_device *apusys_power,
+			struct power_cmd_AP *pcmd,
+			uint32_t *data0, uint32_t *data1);
+
+#define to_rpmsg_driver(__drv) container_of(__drv, struct rpmsg_driver, drv)
+#define tx_to_apusys_power(__d) container_of(__d, struct apusys_power_device, tx_rpmsg_driver)
+#define rx_to_apusys_power(__d) container_of(__d, struct apusys_power_device, rx_rpmsg_driver)
 
 #if LOCAL_DEBUG
 static void dump_apusys_dvfs_opps_st_size(void)
@@ -148,19 +154,25 @@ static void update_opp_table(struct apusys_dvfs_opps *opp_tbl_ptr)
 }
 #endif
 
-int power_wrapper_send(struct power_cmd_AP *pcmd,
+int power_wrapper_send(
+				struct apusys_power_device *apusys_power,
+				struct power_cmd_AP *pcmd,
 				uint32_t *data0, uint32_t *data1)
 {
 	int ret;
 
-	ret = apu_power_rpmsg_send(pcmd, data0, data1);
+	ret = apu_power_rpmsg_send(apusys_power, pcmd, data0, data1);
 
 	return ret;
 }
 
-static int apu_power_rpmsg_send(struct power_cmd_AP *pcmd,
+static int apu_power_rpmsg_send(
+				struct apusys_power_device *apusys_power,
+				struct power_cmd_AP *pcmd,
 				uint32_t *data0, uint32_t *data1)
 {
+	struct rpmsg_device *rpdev = apusys_power->tx_rpmsg_device;
+	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
 	struct power_ipi_cmd_AP ipi_cmd_send;
 	struct timespec64 ts64;
 	int ret = 0;
@@ -168,7 +180,7 @@ static int apu_power_rpmsg_send(struct power_cmd_AP *pcmd,
 	unsigned long timeout;
 	u64 timestamp;
 
-	if (!apu_power_tx_dev || (!apu_power_tx_dev->initialized)) {
+	if (!power_rpmsg || (!power_rpmsg->initialized)) {
 		pr_info("%s: failed 1 \n", __func__);
 		ret = -EINVAL;
 		return ret;
@@ -189,32 +201,32 @@ static int apu_power_rpmsg_send(struct power_cmd_AP *pcmd,
 	pr_info("%s waiting mtx lock for cmd %d, size=%d...\n",
 					__func__, pcmd->req_id, sizeof(ipi_cmd_send));
 
-	mutex_lock(&apu_power_tx_dev->lock);
+	mutex_lock(&power_rpmsg->lock);
 	do {
 		/* block waiting */
 		timeout = msecs_to_jiffies(APU_TX_MSG_TIMEOUT);
-		reinit_completion(&apu_power_tx_dev->comp);
-		ret = rpmsg_send(apu_power_tx_dev->ept, (void *)&ipi_cmd_send, sizeof(ipi_cmd_send));
+		reinit_completion(&power_rpmsg->comp);
+		ret = rpmsg_send(power_rpmsg->ept, (void *)&ipi_cmd_send, sizeof(ipi_cmd_send));
 		if (ret) {
 			pr_err("%s: failed to send msg to remote side, ret=%d\n",
 				__func__, ret);
 
 		} else {
-			ret = wait_for_completion_timeout(&apu_power_tx_dev->comp, timeout);
+			ret = wait_for_completion_timeout(&power_rpmsg->comp, timeout);
 			if (!ret)
 				ret = -ETIMEDOUT;
 			else
 				ret = 0;
 		}
 
-		pr_debug("%s acksn:0x%08x, ackd0:0x%08x, ackd1:0x%08x, retry:%d\n",
+		pr_info("%s acksn:0x%08x, ackd0:0x%08x, ackd1:0x%08x, retry:%d\n",
 				__func__,
-				apu_power_tx_dev->ipi_rply.cmd_sn,
-				apu_power_tx_dev->ipi_rply.data0,
-				apu_power_tx_dev->ipi_rply.data1,
+				power_rpmsg->ipi_rply.cmd_sn,
+				power_rpmsg->ipi_rply.data0,
+				power_rpmsg->ipi_rply.data1,
 				retry);
 
-		if (!ret && (ipi_cmd_send.cmd_sn == apu_power_tx_dev->ipi_rply.cmd_sn))
+		if (!ret && (ipi_cmd_send.cmd_sn == power_rpmsg->ipi_rply.cmd_sn))
 			break;
 
 		if (++retry >= RETRY_TIMES)
@@ -227,7 +239,7 @@ static int apu_power_rpmsg_send(struct power_cmd_AP *pcmd,
 	if (pcmd->req_id == DVFS_STAT_UPDATE && !ret)
 		update_opp_table(&apu_power_tx_dev->ipi_rply.opp_tbl);
 #endif
-	mutex_unlock(&apu_power_tx_dev->lock);
+	mutex_unlock(&power_rpmsg->lock);
 
 	return ret;
 }
@@ -235,6 +247,9 @@ static int apu_power_rpmsg_send(struct power_cmd_AP *pcmd,
 static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 				 int len, void *priv, u32 src)
 {
+	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
+	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
+	struct apusys_power_device *apusys_power = tx_to_apusys_power(rpdrv);
 	int ret = 0;
 	struct device *dev = &rpdev->dev;
 	struct power_ipi_cmd_uP *received_data = NULL;
@@ -257,7 +272,7 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 	data0 = received_data->data0;
 	data1 = received_data->data1;
 	
-	dev_dbg(dev, "%s cmd_id=%d, sn:(0x%08x,0x%08x), d1/d2(0x%08x,0x%08x)\n",
+	dev_info(dev, "%s cmd_id=%d, sn:(0x%08x,0x%08x), d1/d2(0x%08x,0x%08x)\n",
 			__func__, pwr_cmd.req_id, cmd_sn, prev_cmd_sn, data0, data1);
 	
 	if (cmd_sn != prev_cmd_sn)
@@ -289,7 +304,7 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 		 * received_data.data0 : user
 		 * received_data.data1 : vcore_opp
 		 */
-		//ret = config_buck_volt(g_apu_pwr_dev, VCORE_BUCK, data1);
+		ret = config_buck_volt(apusys_power, VCORE_BUCK, data1);
 		break;
 	case SYNC_STAT_UP_POWER:
 		pr_warn("%s do not use this deprecated cmd anymore !\n", __func__);
@@ -318,12 +333,12 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 	reply_data.data0 = 0xaabb;
 	reply_data.data1 = 0xccdd;
 
-	dev_dbg(dev, "%s end sn:0x%08x d0:0x%08x d1:0x%08x, size:%d\n", __func__,
+	dev_info(dev, "%s end sn:0x%08x d0:0x%08x d1:0x%08x, size:%d\n", __func__,
 			reply_data.cmd_sn, reply_data.data0, reply_data.data1,
 			sizeof(reply_data));
 
 	/* send reply data to remote (no blocking) */
-	ret = rpmsg_send(apu_power_rx_dev->ept, (void *)&reply_data, sizeof(reply_data));
+	ret = rpmsg_send(power_rpmsg->ept, (void *)&reply_data, sizeof(reply_data));
 	if (ret)
 		dev_err(dev, "%s: failed to send msg to remote side, ret=%d\n", __func__, ret);
 
@@ -336,6 +351,8 @@ static int apu_power_rx_probe(struct rpmsg_device *rpdev)
 	struct rpmsg_channel_info chinfo = {};
 	struct rpmsg_endpoint *ept;
 	struct apu_power_rpmsg *power_rpmsg;
+	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
+	struct apusys_power_device *apusys_power = rx_to_apusys_power(rpdrv);	
 
 	power_rpmsg = devm_kzalloc(dev, sizeof(struct apu_power_rpmsg), GFP_KERNEL);
 	if (!power_rpmsg)
@@ -357,7 +374,9 @@ static int apu_power_rx_probe(struct rpmsg_device *rpdev)
 	power_rpmsg->initialized = 1;
 	memset(&power_rpmsg->ipi_rply, 0x0, sizeof(struct power_ipi_cmd_reply));
 	dev_set_drvdata(dev, power_rpmsg);
-	apu_power_rx_dev = power_rpmsg;
+
+	apusys_power->rx_rpmsg_device = rpdev;
+	//apu_power_rx_dev = power_rpmsg;
 
 	return 0;
 }
@@ -365,22 +384,27 @@ static int apu_power_rx_probe(struct rpmsg_device *rpdev)
 static void apu_power_rx_remove(struct rpmsg_device *rpdev)
 {
 	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
+	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
+	struct apusys_power_device *apusys_power = rx_to_apusys_power(rpdrv);
+
 	rpmsg_destroy_ept(power_rpmsg->ept);
+	apusys_power->rx_rpmsg_device = NULL;
 }
 
 static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 				 int len, void *priv, u32 src)
 {
 	struct device *dev = &rpdev->dev;
+	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
 
 	if (!len) {
 		dev_err(dev, "apu power rpmsg received empty rply");
-		complete(&apu_power_tx_dev->comp);
+		complete(&power_rpmsg->comp);
 		return -EINVAL;
 	}
 
-	memcpy(&apu_power_tx_dev->ipi_rply, data, sizeof(struct power_ipi_cmd_reply));
-	complete(&apu_power_tx_dev->comp);
+	memcpy(&power_rpmsg->ipi_rply, data, sizeof(struct power_ipi_cmd_reply));
+	complete(&power_rpmsg->comp);
 
 	return 0;
 }
@@ -391,6 +415,9 @@ static int apu_power_tx_probe(struct rpmsg_device *rpdev)
 	struct rpmsg_channel_info chinfo = {};
 	struct rpmsg_endpoint *ept;
 	struct apu_power_rpmsg *power_rpmsg;
+
+	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
+	struct apusys_power_device *apusys_power = tx_to_apusys_power(rpdrv);
 
 	power_rpmsg = devm_kzalloc(dev, sizeof(struct apu_power_rpmsg), GFP_KERNEL);
 	if (!power_rpmsg)
@@ -413,7 +440,8 @@ static int apu_power_tx_probe(struct rpmsg_device *rpdev)
 	memset(&power_rpmsg->ipi_rply, 0x0, sizeof(struct power_ipi_cmd_reply));
 	dev_set_drvdata(dev, power_rpmsg);
 
-	apu_power_tx_dev = power_rpmsg;
+	apusys_power->tx_rpmsg_device = rpdev;
+	//apu_power_tx_dev = power_rpmsg;
 
 	return 0;
 }
@@ -421,7 +449,11 @@ static int apu_power_tx_probe(struct rpmsg_device *rpdev)
 static void apu_power_tx_remove(struct rpmsg_device *rpdev)
 {
 	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
-	rpmsg_destroy_ept(power_rpmsg->ept);
+	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
+	struct apusys_power_device *apusys_power = tx_to_apusys_power(rpdrv);
+
+	rpmsg_destroy_ept(power_rpmsg->ept);	
+	apusys_power->tx_rpmsg_device = NULL;
 }
 
 static const struct of_device_id apupwr_tx_rpmsg_of_match[] = {
@@ -444,7 +476,7 @@ static struct rpmsg_driver pwr_tx_rpmsg_drv = {
 	.remove = apu_power_tx_remove,
 };
 
-static struct rpmsg_driver pwr_rx_rpmsgdrv = {
+static struct rpmsg_driver pwr_rx_rpmsg_drv = {
 	.drv = {
 		.name = "apupwr-rx-rpmsg",
 		.owner = THIS_MODULE,
@@ -454,7 +486,9 @@ static struct rpmsg_driver pwr_rx_rpmsgdrv = {
 	.remove = apu_power_rx_remove,
 };
 
-void change_log_level_remote(int level)
+void change_log_level_remote(
+		struct apusys_power_device *apusys_power,
+		int level)
 {
 	struct power_cmd_AP pwr_cmd;
 	uint32_t data0;
@@ -466,10 +500,13 @@ void change_log_level_remote(int level)
 
 	pwr_cmd.req_id = CHANGE_LOG_LEVEL;
 	data0 = level;
-	power_wrapper_send(&pwr_cmd, &data0, &data1);
+	power_wrapper_send(apusys_power, &pwr_cmd, &data0, &data1);
 }
 
-void power_notify_uP_opp_limit(enum request_id_AP req)
+#if 1
+void power_notify_uP_opp_limit(
+		struct apusys_power_device *apusys_power,
+		enum request_id_AP req)
 {
 	struct power_cmd_AP pwr_cmd;
 	uint32_t data0;
@@ -491,9 +528,11 @@ void power_notify_uP_opp_limit(enum request_id_AP req)
 		return;
 	}
 
-	power_wrapper_send(&pwr_cmd, &data0, &data1);
+	power_wrapper_send(apusys_power, &pwr_cmd, &data0, &data1);
 }
+#endif
 
+#if 0
 void sync_stat_from_uP(void)
 {
 	struct power_cmd_AP pwr_cmd;
@@ -521,7 +560,9 @@ void sync_stat_from_uP(void)
 	dump_apusys_dvfs_opps_st();
 #endif
 }
+#endif
 
+#if 0
 void debug_power_wrapper(uint8_t start)
 {
 	struct power_cmd_AP pwr_cmd;
@@ -542,7 +583,9 @@ void debug_power_wrapper(uint8_t start)
 	power_wrapper_send(&pwr_cmd, &data0, &data1);
 }
 EXPORT_SYMBOL(debug_power_wrapper);
+#endif
 
+#if 0
 static struct kobject *root_dir;
 static ssize_t ulog_show(struct kobject *kobj, struct kobj_attribute *attr,
 			 char *buf)
@@ -605,16 +648,21 @@ static void apupwr_remote_sysfs_exit(void)
 {
 	kobject_put(root_dir);
 }
+#endif
 
-int power_remote_init(struct apusys_core_info *apu_core_info)
+//int power_remote_init(struct apusys_core_info *apu_core_info)
+int power_remote_init(struct apusys_power_device *apusys_power)
 {
 	int ret;
 
-	ret = register_rpmsg_driver(&pwr_tx_rpmsg_drv);
+	apusys_power->tx_rpmsg_driver = pwr_tx_rpmsg_drv;
+	ret = register_rpmsg_driver(&apusys_power->tx_rpmsg_driver);
 	if (ret)
 		pr_info("failed to register pwr_tx_rpmsg_drv \n");
 
-	ret = register_rpmsg_driver(&pwr_rx_rpmsgdrv);
+
+	apusys_power->rx_rpmsg_driver = pwr_rx_rpmsg_drv;
+	ret = register_rpmsg_driver(&apusys_power->rx_rpmsg_driver);
 	if (ret)
 		pr_info("failed to register mdla_rpmsg_rx_drv \n");
 	
@@ -623,17 +671,17 @@ int power_remote_init(struct apusys_core_info *apu_core_info)
 	dump_apusys_dvfs_opps_st_size();
 #endif
 
-	apupwr_remote_sysfs_init();
+	//apupwr_remote_sysfs_init();
 
 	return 0;
 }
 EXPORT_SYMBOL(power_remote_init);
 
-void power_remote_exit(void)
+void power_remote_exit(struct apusys_power_device *apusys_power)
 {
-	unregister_rpmsg_driver(&pwr_tx_rpmsg_drv);
-	unregister_rpmsg_driver(&pwr_rx_rpmsgdrv);
-	apupwr_remote_sysfs_exit();
+	unregister_rpmsg_driver(&apusys_power->tx_rpmsg_driver);
+	unregister_rpmsg_driver(&apusys_power->rx_rpmsg_driver);
+	//apupwr_remote_sysfs_exit();
 }
 EXPORT_SYMBOL(power_remote_exit);
 

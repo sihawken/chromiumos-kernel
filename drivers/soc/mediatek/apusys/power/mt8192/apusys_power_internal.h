@@ -10,7 +10,7 @@
 #include "apusys_power_user.h"
 
 // for next-generation
-#define APUSYS_PLL_INSIDE		(0)
+//#define APUSYS_PLL_INSIDE		(0)
 
 #define APUSYS_ENABLE_POWER_LOG		(1)
 

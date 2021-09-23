@@ -2144,7 +2144,7 @@
 		};
 
 		apusys_power: apusys_power@190f1000 {
-			compatible = "mediatek,apusys_power";
+			compatible = "mediatek,apusys_power", "mediatek,mt8192-apu-power";
 			reg = <0 0x19000600 0 0x100>,
 			      <0 0x190f0000 0 0x1000>,
 			      <0 0x190f1000 0 0x1000>;

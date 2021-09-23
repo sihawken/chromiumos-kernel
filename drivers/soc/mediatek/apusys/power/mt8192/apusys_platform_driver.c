@@ -463,12 +463,15 @@ int32_t _apusys_thermal_dis_throttle(enum DVFS_USER user)
 	return 0;
 }
 
+#if 0
 void _apu_device_set_opp(struct apusys_power_device *apusys_power,
 		enum DVFS_USER user, uint8_t opp)
 {
 	/* ?? */
 }
+#endif
 
+#if 0
 int _apu_device_power_off(struct apusys_power_device *apusys_power,
 		enum DVFS_USER user)
 {
@@ -492,4 +495,4 @@ int _apu_device_power_on(struct apusys_power_device *apusys_power,
 	aputop_power_on(apusys_power);
 	return 0;
 }
-
+#endif

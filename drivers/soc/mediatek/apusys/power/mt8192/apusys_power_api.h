@@ -62,8 +62,8 @@ int config_buck_volt(struct apusys_power_device *apusys_power,
 		enum DVFS_BUCK buck, enum DVFS_VOLTAGE voltage_mV);
 
 // switch pmic buck mode (force PWM, auto)
-int config_regulator_mode(struct apusys_power_device *apusys_power,
-		enum DVFS_BUCK buck, int is_normal);
+//int config_regulator_mode(struct apusys_power_device *apusys_power,
+		//enum DVFS_BUCK buck, int is_normal);
 
 // debug usage
 void dump_voltage(struct apusys_power_device *apusys_power,

@@ -44,7 +44,8 @@
 	clk_disable_unprepare(clk); \
 }
 
-#if APUSYS_PLL_INSIDE
+//#if APUSYS_PLL_INSIDE
+#if 0
 
 // TODO: instance of APUPLL3 (apu_top) need to be initialized in kernel side
 
@@ -84,7 +85,8 @@ static struct clk *clk_apmixed_npupll_rate;	// apmixed npupll for set rate
 #define KHZ	1000
 #define MHZ	(KHZ * KHZ)
 
-#if APUSYS_PLL_INSIDE
+//#if APUSYS_PLL_INSIDE
+#if 0
 int prepare_apu_clock(struct device *dev)
 {
 	int ret = 0;
@@ -415,6 +417,7 @@ EXPORT_SYMBOL(dump_frequency);
 
 #endif // APUSYS_PLL_INSIDE
 
+#if 0
 int enable_apu_vcore_clksrc(void)
 {
 	int ret = 0;
@@ -451,4 +454,5 @@ void disable_apu_conn_clksrc(void)
 	DISABLE_CLK(clk_top_dsp_sel);
 	LOG_DBG("%s\n", __func__);
 }
+#endif
 

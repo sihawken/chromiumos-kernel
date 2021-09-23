@@ -7,6 +7,7 @@
 #define _APUSYS_POWER_H_
 
 #include <linux/platform_device.h>
+#include <linux/rpmsg.h>
 
 /******************************************************
  * for apusys power platform device API
@@ -70,6 +71,10 @@ struct apusys_power_device {
 	struct device *dev;
 	struct workqueue_struct *apusys_power_wq;
 	struct task_struct *power_task_handle;
+
+
+
+
 	struct power_base_data power_base;
 	spinlock_t pwr_info_lock;
 	struct regulator *vvpu_reg_id;
@@ -78,6 +83,23 @@ struct apusys_power_device {
 	struct regulator *vsram_reg_id;
 	bool autobuck_ctl;
 	u32 efuse[APUSYS_EFUSE_NUM];
+	struct rpmsg_driver tx_rpmsg_driver;
+	struct rpmsg_device *tx_rpmsg_device;
+	struct rpmsg_driver rx_rpmsg_driver;
+	struct rpmsg_device *rx_rpmsg_device;	
+};
+
+struct apupwr_plat_reg {
+	u32 opp_user;
+	u32 opp_thermal;
+	u32 opp_curr;
+	u32 opp_mask;
+};
+
+struct apupwr_plat_data {
+	u32 flags;
+	struct device *dev;
+	struct apupwr_plat_reg *plat_regs;
 };
 
 /* APUSYS Common Usage */
@@ -90,11 +112,13 @@ extern int apu_power_callback_device_register(enum POWER_CALLBACK_USER user,
 extern void apu_power_callback_device_unregister(enum POWER_CALLBACK_USER user);
 extern bool apu_get_power_on_status(enum DVFS_USER user);
 
-extern int aputop_power_on(struct apusys_power_device *apusys_power);
-extern int aputop_power_off(struct apusys_power_device *apusys_power);
-extern int apu_device_power_on(struct apusys_power_device *apusys_power, enum DVFS_USER);
-extern int apu_device_power_off(struct apusys_power_device *apusys_power, enum DVFS_USER);
-extern void apu_device_set_opp(struct apusys_power_device *apusys_power,
-		enum DVFS_USER user, uint8_t opp);
+//extern int aputop_power_on(struct apusys_power_device *apusys_power);
+//extern int aputop_power_off(struct apusys_power_device *apusys_power);
+//extern int apu_device_power_on(struct apusys_power_device *apusys_power, enum DVFS_USER);
+//extern int apu_device_power_off(struct apusys_power_device *apusys_power, enum DVFS_USER);
+//extern void apu_device_set_opp(struct apusys_power_device *apusys_power,
+		//enum DVFS_USER user, uint8_t opp);
 
+extern int power_remote_init(struct apusys_power_device *apusys_power);
+extern void power_remote_exit(struct apusys_power_device *apusys_power);
 #endif

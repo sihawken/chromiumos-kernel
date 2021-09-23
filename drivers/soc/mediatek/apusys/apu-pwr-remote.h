@@ -93,10 +93,15 @@ struct power_ipi_cmd_reply {
 	struct apusys_dvfs_opps opp_tbl;
 };
 
-int power_wrapper_send(struct power_cmd_AP *pcmd,
+int power_wrapper_send(
+			struct apusys_power_device *apusys_power,
+			struct power_cmd_AP *pcmd,
 			uint32_t *data0, uint32_t *data1);
-void debug_power_wrapper(uint8_t start);
-void sync_stat_from_uP(void);
-void change_log_level_remote(int level);
-void power_notify_uP_opp_limit(enum request_id_AP req);
+//void debug_power_wrapper(uint8_t start);
+//void sync_stat_from_uP(void);
+void change_log_level_remote(
+		struct apusys_power_device *apusys_power, int level);
+void power_notify_uP_opp_limit(
+		struct apusys_power_device *apusys_power,
+		enum request_id_AP req);
 #endif

@@ -1,12 +1,25 @@
 # SPDX-License-Identifier: GPL-2.0
 
 obj-$(CONFIG_MTK_APU_PM) += mtk-apu-pm.o
-obj-$(CONFIG_MTK_APU_PM) += power/
+#obj-$(CONFIG_MTK_APU_PM) += power/
 
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/apusys_rv/
 
 obj-$(CONFIG_MTK_APU) += apu.o
 apu-objs += apu-core.o
+
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/power/
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/power/mt8192/
+
+apu-objs += power/apusys_power_driver.o
+apu-objs += power/apusys_power_table.o
+apu-objs += power/mt8192/apusys_platform_driver.o
+apu-objs += power/mt8192/apusys_dvfs_table.o
+apu-objs += power/mt8192/apu_power_table.o
+apu-objs += power/mt8192/apusys_power_clock.o
+apu-objs += power/mt8192/apusys_power_regulator.o
+apu-objs += power/mt8192/apusys_power_debug.o
+
 apu-objs += sw-logger.o
 
 apu-objs += apusys_rv/apu_rproc.o
