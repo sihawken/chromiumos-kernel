@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0514f7fc_732c8804",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T16:00:39Z",
+      "side": 1,
+      "message": "You need to handle the -kb SKU too.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "38341576426b1191c7e437c7e2943ad50179a3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2dba872_a7c03331",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-r9-lte.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-23T16:00:39Z",
+      "side": 1,
+      "message": "#include \"sc7180-trogdor-parade-ps8640.dtsi\"",
+      "revId": "38341576426b1191c7e437c7e2943ad50179a3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
