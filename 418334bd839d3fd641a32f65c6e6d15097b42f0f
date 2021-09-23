@@ -46,6 +46,30 @@
       },
       "revId": "418334bd839d3fd641a32f65c6e6d15097b42f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df666e9_b08bb068",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-09-23T01:51:40Z",
+      "side": 1,
+      "message": "We should add support for lte SKU.\nEven if rev9 doesn\u0027t have lte SKU, rev10+ will.",
+      "parentUuid": "3f2e096e_6ce6ae9c",
+      "range": {
+        "startLine": 34,
+        "startChar": 48,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "418334bd839d3fd641a32f65c6e6d15097b42f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
