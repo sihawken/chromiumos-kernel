@@ -16,6 +16,24 @@
       "message": "I was able to cherry-pick this stack with a couple extra patches to remove the BACKPORT for \"add help function to change mtu\". One patch required a BACKPORT because we are missing a treewide \"fallthrough\" find/replace.\n\nf49c35b89b784c r8152: replace return with break for ram code speedup mode timeout\nc2198943e33b10 r8152: search the configuration of vendor mode\n4a51b0e8a0143b r8152: support PHY firmware for RTL8156 series\n195aae321c829d r8152: support new chips\n67ce1a806f164e r8152: add help function to change mtu\na8a7be178e81a3 r8152: adjust rtl8152_check_firmware function\n5133bcc7481528 r8152: set inter fram gap time depending on speed\n80fd850b31f092 BACKPORT r8152: adjust the flow of power cut for RTL8153B \u003c\u003c conflicts with \"df561f6688fef7 treewide: Use fallthrough pseudo-keyword\", just take the incoming change\na08c0d309d8c07 r8152: replace several functions about phy patch request\n58080ed6529f70 r8152: spilt rtl_set_eee_plus and r8153b_green_en\n60637b9afcca24 r8152: replace netif_err with dev_err\nc79515e47935c7 r8152: check if the pointer of the function exists\n7a0ae61acde2ce r8152: enable U1/U2 for USB_SPEED_SUPER\nc1aedf015ebdd0 net/usb/r8153_ecm: support ECM mode for RTL8153\nb4b771fd51fda7 r8152: Add MAC passthrough support to new device\na0246dafe684a6 r8152: don\u0027t enable U1U2 with USB_SPEED_HIGH for RTL8153B\nf99cd20eda12b1 r8152: reset flow control patch when linking on for RTL8153B\na39142728d0e60 r8152: fix runtime resume for linking change\n9647722befbedc r8152: Add macpassthru support for ThinkPad Thunderbolt 3 Dock Gen 2\n\nCan you rework your stack to use this sequence? On the one backport patch, please note in the commit mesasge the patch that it conflicts with, and that you resolved it by just taking the incoming hunk whole (since the patch removes the switch statement containing the conflicting fallthrough).",
       "revId": "6610d4e4bf2e3892fc2a0ec655b14f5c7f7eb35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c177d1_22cc6c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318427
+      },
+      "writtenOn": "2021-09-23T09:38:11Z",
+      "side": 1,
+      "message": "Hi Evan,\n\nI reworked my stack to use your sequence, could you help to take a look? Thanks.",
+      "parentUuid": "6c6f556e_ddffdba9",
+      "revId": "6610d4e4bf2e3892fc2a0ec655b14f5c7f7eb35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
