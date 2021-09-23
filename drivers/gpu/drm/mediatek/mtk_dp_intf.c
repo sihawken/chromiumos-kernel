@@ -553,10 +553,6 @@ static int mtk_dpintf_power_on(struct mtk_dpintf *dpintf)
 	if (ret < 0)
 		dev_err(dpintf->dev, "%s Failed to enable hf_fdp_ck clock: %d\n", __func__, ret);
 
-	dev_info(dpintf->dev, "%s :dpintf->pclk_src[TVDPLL_PLL] =  %ld\n", __func__, clk_get_rate(dpintf->pclk_src[TVDPLL_PLL]));
-	dev_info(dpintf->dev, "%s :dpintf->pclk =  %ld\n", __func__, clk_get_rate(dpintf->pclk));
-	dev_info(dpintf->dev, "%s :dpintf->hf_fmm_ck =  %ld\n", __func__, clk_get_rate(dpintf->hf_fmm_ck));
-	dev_info(dpintf->dev, "%s :dpintf->hf_fdp_ck =  %ld\n", __func__, clk_get_rate(dpintf->hf_fdp_ck));
 
 	pr_info("%s -", __func__);
 	return 0;
@@ -830,8 +826,6 @@ static int mtk_dpintf_probe(struct platform_device *pdev)
 					  NULL, &dpintf->next_bridge);
 	if (ret)
 		return ret;
-
-	dev_info(dev, "Found bridge node: %pOF\n", dpintf->next_bridge->of_node);
 
 	platform_set_drvdata(pdev, dpintf);
 

@@ -260,9 +260,6 @@ static void mdrv_DPTx_SetSDP_DownCntinit(struct mtk_dp *mtk_dp,
 		break;
 	}
 
-	dev_info(mtk_dp->dev, "PixRateKhz = %ld SDP_DC_Init = %x\n",
-		mtk_dp->info.DPTX_OUTBL.PixRateKhz, SDP_Down_Cnt_Init);
-
 	mhal_DPTx_SetSDP_DownCntinit(mtk_dp, SDP_Down_Cnt_Init);
 }
 
@@ -286,13 +283,11 @@ static void mdrv_DPTx_SetSDP_DownCntinitInHblanking(struct mtk_dp *mtk_dp)
 		break;
 	case DP_LANECOUNT_4:
 		ucDCOffset = (mtk_dp->info.DPTX_OUTBL.Vtt <= 525) ? 0x08 : 0x00;
-		if (PixClkMhz > (mtk_dp->training_info.ubLinkRate * 27)) {
+		if (PixClkMhz > (mtk_dp->training_info.ubLinkRate * 27))
 			mhal_DPTx_SetSDP_DownCntinitInHblanking(mtk_dp, 0x0008);
-			dev_info(mtk_dp->dev, "Pixclk > LinkRateChange\n");
-		} else {
+		else
 			mhal_DPTx_SetSDP_DownCntinitInHblanking(mtk_dp,
 				0x0010 + ucDCOffset);
-		}
 		break;
 	}
 
@@ -316,7 +311,6 @@ static void mdrv_DPTx_SetTU(struct mtk_dp *mtk_dp)
 	NValue = TU_size / 10;
 	FValue = TU_size-NValue * 10;
 
-	dev_info(mtk_dp->dev, "TU_size %d, FValue %d\n", TU_size, FValue);
 	if (mtk_dp->training_info.ubLinkLaneCount > 0) {
 		Sram_Read_Start = mtk_dp->info.DPTX_OUTBL.Hde /
 			(mtk_dp->training_info.ubLinkLaneCount*4*2*2);
@@ -413,12 +407,10 @@ void mdrv_DPTx_SetDPTXOut(struct mtk_dp *mtk_dp)
 	case DPTX_SRC_PG:
 		mhal_DPTx_PGEnable(mtk_dp, true);
 		mhal_DPTx_Set_MVIDx2(mtk_dp, false);
-		dev_info(mtk_dp->dev, "Set Pattern Gen output\n");
 		break;
 
 	case DPTX_SRC_DPINTF:
 		mhal_DPTx_PGEnable(mtk_dp, false);
-		dev_info(mtk_dp->dev, "Set dpintf output\n");
 		break;
 
 	default:
@@ -436,57 +428,40 @@ static bool mdrv_DPTx_CheckSinkLock(struct mtk_dp *mtk_dp, u8 *pDPCD20x, u8 *pDP
 	if (mtk_dp->training_info.bSinkEXTCAP_En) {
 		switch (mtk_dp->training_info.ubLinkLaneCount) {
 		case DP_LANECOUNT_1:
-			if ((pDPCD200C[0] & 0x07) != 0x07) {
+			if ((pDPCD200C[0] & 0x07) != 0x07)
 				bLocked = false;
-				dev_info(mtk_dp->dev, "2L Lose LCOK\n");
-			}
 			break;
 		case DP_LANECOUNT_2:
-			if ((pDPCD200C[0] & 0x77) != 0x77) {
+			if ((pDPCD200C[0] & 0x77) != 0x77)
 				bLocked = false;
-				dev_info(mtk_dp->dev, "2L Lose LCOK\n");
-			}
 			break;
 		case DP_LANECOUNT_4:
-			if ((pDPCD200C[0] != 0x77) || (pDPCD200C[1] != 0x77)) {
+			if ((pDPCD200C[0] != 0x77) || (pDPCD200C[1] != 0x77))
 				bLocked = false;
-				dev_info(mtk_dp->dev, "4L Lose LCOK\n");
-			}
 			break;
 		}
 
-		if ((pDPCD200C[2]&BIT0) == 0) {
+		if ((pDPCD200C[2]&BIT0) == 0)
 			bLocked = false;
-			dev_info(mtk_dp->dev, "Interskew Lose LCOK\n");
-		}
 	} else {
 		switch (mtk_dp->training_info.ubLinkLaneCount) {
 		case DP_LANECOUNT_1:
-			if ((pDPCD20x[2] & 0x07) != 0x07) {
+			if ((pDPCD20x[2] & 0x07) != 0x07)
 				bLocked = false;
-				dev_info(mtk_dp->dev, "1L Lose LCOK\n");
-			}
 			break;
 		case DP_LANECOUNT_2:
-			if ((pDPCD20x[2] & 0x77) != 0x77) {
+			if ((pDPCD20x[2] & 0x77) != 0x77)
 				bLocked = false;
-				dev_info(mtk_dp->dev, "2L Lose LCOK\n");
-			}
 			break;
 		case DP_LANECOUNT_4:
-			if (((pDPCD20x[2] != 0x77) || (pDPCD20x[3] != 0x77))) {
+			if (((pDPCD20x[2] != 0x77) || (pDPCD20x[3] != 0x77)))
 				bLocked = false;
-				dev_info(mtk_dp->dev, "4L Lose LCOK\n");
-			}
 			break;
 		}
 
-		if ((pDPCD20x[4]&BIT0) == 0) {
+		if ((pDPCD20x[4]&BIT0) == 0)
 			bLocked = false;
-			dev_info(mtk_dp->dev, "Interskew Lose LCOK\n");
-		}
 	}
-
 
 	if (!bLocked) {
 		if (mtk_dp->training_state > DPTX_NTSTATE_TRAINING_PRE)
@@ -508,29 +483,22 @@ static void mdrv_DPTx_CheckSinkHPDEvent(struct mtk_dp *mtk_dp)
 	memset(ubDPCD200C, 0x0, sizeof(ubDPCD200C));
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02002, ubDPCD2002, 0x2);
-	if (!ret) {
-		dev_info(mtk_dp->dev, "Read DPCD_02002 Fail\n");
+	if (!ret)
 		return;
-	}
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_0200C, ubDPCD200C, 0x4);
-	if (!ret) {
-		dev_info(mtk_dp->dev, "Read DPCD_0200C Fail\n");
+	if (!ret)
 		return;
-	}
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, ubDPCD20x, 0x6);
-	if (!ret) {
-		dev_info(mtk_dp->dev, "Read DPCD200 Fail\n");
+	if (!ret)
 		return;
-	}
 
 	mdrv_DPTx_CheckSinkLock(mtk_dp, ubDPCD20x, ubDPCD200C);
 	mdrv_DPTx_CheckSinkESI(mtk_dp, ubDPCD20x, ubDPCD2002);
 
 	if ((ubDPCD2002[0x0] & 0x1F || ubDPCD20x[0x0] & 0x1F) &&
 		(ubDPCD200C[0x2] & BIT6 || ubDPCD20x[0x4] & BIT6)) {
-		dev_info(mtk_dp->dev, "New Branch Device Detection!!\n");
 
 		mtk_dp->training_info.ucCheckCapTimes = 0;
 		if (mtk_dp->edid) {
@@ -595,15 +563,13 @@ int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp)
 		if (mtk_dp->training_info.bCablePlugIn && ubCurrentHPD) {
 			dev_info(mtk_dp->dev, "HPD_CON\n");
 		} else {
-			dev_info(mtk_dp->dev, "HPD_DISCON\n");
 			mdrv_DPTx_VideoMute(mtk_dp, true);
 			mdrv_DPTx_AudioMute(mtk_dp, true);
 
 			if (mtk_dp->bUeventToHwc) {
 				mtk_dp->bUeventToHwc = false;
 				mtk_dp->disp_status = DPTX_DISP_NONE;
-			} else
-				dev_info(mtk_dp->dev, "Skip Uevent(0)\n");
+			}
 
 			mdrv_DPTx_InitVariable(mtk_dp);
 			mhal_DPTx_PHY_SetIdlePattern(mtk_dp, true);
@@ -612,7 +578,6 @@ int mdrv_DPTx_HPD_HandleInThread(struct mtk_dp *mtk_dp)
 			mdrv_DPTx_StopSentSDP(mtk_dp);
 			mhal_DPTx_AnalogPowerOnOff(mtk_dp, false);
 
-			dev_info(mtk_dp->dev, "Power OFF %d", mtk_dp->bPowerOn);
 			if (mtk_dp->dp_tx_clk)
 				clk_disable_unprepare(mtk_dp->dp_tx_clk);
 			if (mtk_dp->edid) {
@@ -812,16 +777,13 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 		ubTrainRetryTimes++;
 		if (!mtk_dp->training_info.bCablePlugIn ||
 			((mtk_dp->training_info.usPHY_STS & HPD_DISCONNECT)
-				!= 0x0)) {
-			dev_info(mtk_dp->dev, "Training Abort! HPD is low\n");
+				!= 0x0))
 			return DPTX_PLUG_OUT;
-		}
 
 		if (mtk_dp->training_state < DPTX_NTSTATE_TRAINING)
 			return DPTX_TRANING_STATE_CHANGE;
 
 		if (!bPassTPS1)	{
-			dev_info(mtk_dp->dev, "CR Training START\n");
 			mhal_DPTx_SetScramble(mtk_dp, false);
 
 			if (ubStatusControl == 0x0)	{
@@ -856,7 +818,6 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 
 			if (drm_dp_clock_recovery_ok(ubTempValue,
 				ubTargetLaneCount)) {
-				dev_info(mtk_dp->dev, "CR Training Success\n");
 				mtk_dp->training_info.cr_done = true;
 				bPassTPS1 = true;
 				ubTrainRetryTimes = 0x0;
@@ -871,25 +832,18 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 				} else {
 					ubDPCD206 = ubTempValue[0x4];
 				}
-
-				dev_info(mtk_dp->dev, "CR Training Fail\n");
 			}
 		} else if (bPassTPS1 && !bPassTPS2_3) {
-			dev_info(mtk_dp->dev, "EQ Training START\n");
 			if (ubStatusControl == 0x1) {
-				if (mtk_dp->training_info.bTPS4) {
+				if (mtk_dp->training_info.bTPS4)
 					mhal_DPTx_SetTxTrainingPattern(mtk_dp,
 						BIT7);
-					dev_info(mtk_dp->dev, "LT TPS4\n");
-				} else if (mtk_dp->training_info.bTPS3) {
+				else if (mtk_dp->training_info.bTPS3)
 					mhal_DPTx_SetTxTrainingPattern(mtk_dp,
 						BIT6);
-					dev_info(mtk_dp->dev, "LT TP3\n");
-				} else {
+				else
 					mhal_DPTx_SetTxTrainingPattern(mtk_dp,
 						BIT5);
-					dev_info(mtk_dp->dev, "LT TPS2\n");
-				}
 
 				if (mtk_dp->training_info.bTPS4) {
 					ubTempValue[0] = 0x07;
@@ -941,10 +895,8 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 				ubTargetLaneCount)) {
 				mtk_dp->training_info.eq_done = true;
 				bPassTPS2_3 = true;
-				dev_info(mtk_dp->dev, "EQ Training Success\n");
 				break;
 			}
-			dev_info(mtk_dp->dev, "EQ Training Fail\n");
 
 			if (ubDPCD206 == ubTempValue[0x4])
 				ubIterationCount++;
@@ -954,9 +906,6 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 
 		mdrv_DPTx_TrainingCheckSwingPre(mtk_dp, ubTargetLaneCount,
 			ubTempValue, ubDPCP_Buffer1);
-		dev_info(mtk_dp->dev, "ubTrainRetryTimes = %d, ubIterationCount = %d\n",
-			ubTrainRetryTimes, ubIterationCount);
-
 	} while ((ubTrainRetryTimes < DPTX_TRAIN_RETRY_LIMIT) &&
 		(ubIterationCount < DPTX_TRAIN_MAX_ITERATION));
 
@@ -975,11 +924,9 @@ static int mdrv_DPTx_TrainingFlow(struct mtk_dp *mtk_dp, u8 ubLaneRate, u8 ubLan
 		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00101, ubTempValue, 0x1);
 		mhal_DPTx_SetEF_Mode(mtk_dp, ENABLE_DPTX_EF_MODE);
 
-		dev_info(mtk_dp->dev, "Link Training PASS\n");
 		return DPTX_NOERR;
 	}
 
-	dev_info(mtk_dp->dev, "Link Training Fail\n");
 	return DPTX_TRANING_FAIL;
 }
 
@@ -987,10 +934,9 @@ static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 {
 	u8 bTempBuffer[0x10];
 
-	if (!mhal_DPTx_GetHPDPinLevel(mtk_dp)) {
-		dev_info(mtk_dp->dev, "HPD is low\n");
+	if (!mhal_DPTx_GetHPDPinLevel(mtk_dp))
 		return false;
-	}
+		
 	memset(bTempBuffer, 0x0, sizeof(bTempBuffer));
 
 	bTempBuffer[0x0] = 0x1;
@@ -1008,7 +954,6 @@ static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02200, bTempBuffer, 0x10);
 
 	mtk_dp->training_info.ubDPCD_REV = bTempBuffer[0x0];
-	dev_info(mtk_dp->dev, "SINK DPCD version:0x%x\n", mtk_dp->training_info.ubDPCD_REV);
 
 	memcpy(mtk_dp->rx_cap, bTempBuffer, 0x10);
 	mtk_dp->rx_cap[0xe] &= 0x7F;
@@ -1036,17 +981,13 @@ static bool mdrv_DPTx_CheckSinkCap(struct mtk_dp *mtk_dp)
 			= (bTempBuffer[0x5] & BIT0);
 
 #if (ENABLE_DPTX_SSC_OUTPUT == 0x1)
-	if ((bTempBuffer[0x3] & BIT0) == 0x1) {
+	if ((bTempBuffer[0x3] & BIT0) == 0x1)
 		mtk_dp->training_info.bSinkSSC_En = true;
-		dev_info(mtk_dp->dev, "SINK SUPPORT SSC!\n");
-	} else {
+	else
 		mtk_dp->training_info.bSinkSSC_En = false;
-		dev_info(mtk_dp->dev, "SINK NOT SUPPORT SSC!\n");
-	}
 #endif
 
 #if ENABLE_DPTX_SSC_FORCEON
-	dev_info(mtk_dp->dev, "FORCE SSC ON !!!\n");
 	mtk_dp->training_info.bSinkSSC_En = true;
 #endif
 
@@ -1088,10 +1029,8 @@ static unsigned int mdrv_DPTx_getAudioCaps(struct mtk_dp *mtk_dp)
 	}
 
 	sad_count = drm_edid_to_sad(mtk_dp->edid, &sads);
-	if (sad_count <= 0) {
-		dev_info(mtk_dp->dev, "The SADs is NULL\n");
+	if (sad_count <= 0)
 		return 0;
-	}
 
 	for (i = 0; i < sad_count; i++) {
 		if (sads[i].format == 0x01)	{
@@ -1110,7 +1049,6 @@ static unsigned int mdrv_DPTx_getAudioCaps(struct mtk_dp *mtk_dp)
 		}
 	}
 
-	dev_info(mtk_dp->dev, "audio caps:0x%x", caps);
 	return caps;
 }
 
@@ -1136,8 +1074,6 @@ int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp)
 #endif
 
 	if (!mhal_DPTx_GetHPDPinLevel(mtk_dp)) {
-		dev_info(mtk_dp->dev, "Start Training Abort!=> HPD low !\n");
-
 		ubTrainTimeLimits = 6;
 		while (ubTrainTimeLimits > 6) {
 			if (mhal_DPTx_GetHPDPinLevel(mtk_dp))
@@ -1159,8 +1095,6 @@ int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp)
 
 		ubLinkRate = mtk_dp->rx_cap[1];
 		ubLaneCount = mtk_dp->rx_cap[2] & 0x1F;
-		dev_info(mtk_dp->dev, "RX support ubLinkRate = 0x%x,ubLaneCount = %x",
-			ubLinkRate, ubLaneCount);
 
 #if !ENABLE_DPTX_FIX_LRLC
 		mtk_dp->training_info.ubLinkRate =
@@ -1175,11 +1109,8 @@ int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp)
 		else
 			drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, ubTemp, 0x1);
 
-		if ((ubTemp[0x0] & 0xBF) != 0) {
+		if ((ubTemp[0x0] & 0xBF) != 0)
 			mtk_dp->training_info.ubSinkCountNum = ubTemp[0x0]&0xBF;
-			dev_info(mtk_dp->dev, "ExtSink Count = %d\n",
-				mtk_dp->training_info.ubSinkCountNum);
-		}
 	}
 
 	ubLinkRate = mtk_dp->training_info.ubLinkRate;
@@ -1202,8 +1133,6 @@ int mdrv_DPTx_SetTrainingStart(struct mtk_dp *mtk_dp)
 	ubTrainTimeLimits = 0x6;
 #endif
 	do {
-		dev_info(mtk_dp->dev, "LinkRate:0x%x, LaneCount:%x", ubLinkRate, ubLaneCount);
-
 		mtk_dp->training_info.cr_done = false;
 		mtk_dp->training_info.eq_done = false;
 
@@ -1291,21 +1220,16 @@ static int mdrv_DPTx_Training_Handler(struct mtk_dp *mtk_dp)
 
 			if (uaCheckTimes > DPTX_CheckSinkCap_TimeOutCnt) {
 				mtk_dp->training_info.ucCheckCapTimes = 0;
-				dev_info(mtk_dp->dev, "CheckCap Fail %d times",
-					DPTX_CheckSinkCap_TimeOutCnt);
 				mtk_dp->training_state = DPTX_NTSTATE_DPIDLE;
 				ret = DPTX_TIMEOUT;
-			} else
-				dev_info(mtk_dp->dev, "CheckCap Fail %d times", uaCheckTimes);
+			}
 		}
 		break;
 
 	case DPTX_NTSTATE_CHECKEDID:
-		if (mtk_dp->edid) {
+		if (mtk_dp->edid)
 			mtk_dp->info.audio_caps
 				= mdrv_DPTx_getAudioCaps(mtk_dp);
-		} else
-			dev_info(mtk_dp->dev, "Read EDID Fail!\n");
 
 		mtk_dp->training_state = DPTX_NTSTATE_TRAINING_PRE;
 		break;
@@ -1351,11 +1275,8 @@ static int mdrv_DPTx_Handle(struct mtk_dp *mtk_dp)
 	if (!mtk_dp->training_info.bCablePlugIn)
 		return DPTX_PLUG_OUT;
 
-	if (mtk_dp->state != mtk_dp->state_pre) {
-		dev_info(mtk_dp->dev, "m_DPTXState %d, m_DPTXStateTemp %d\n",
-			mtk_dp->state, mtk_dp->state_pre);
+	if (mtk_dp->state != mtk_dp->state_pre)
 		mtk_dp->state_pre = mtk_dp->state;
-	}
 
 	switch (mtk_dp->state) {
 	case DPTXSTATE_INITIAL:
@@ -1370,10 +1291,8 @@ static int mdrv_DPTx_Handle(struct mtk_dp *mtk_dp)
 		break;
 
 	case DPTXSTATE_PREPARE:
-		if (mtk_dp->bUeventToHwc) {
+		if (mtk_dp->bUeventToHwc)
 			mtk_dp->bUeventToHwc = false;
-		} else
-			dev_info(mtk_dp->dev, "Skip Uevent(1)\n");
 
 		if (mtk_dp->info.bPatternGen) {
 			mtk_dp->video_enable = true;
@@ -1399,7 +1318,6 @@ static int mdrv_DPTx_Handle(struct mtk_dp *mtk_dp)
 			mdrv_DPTx_AudioMute(mtk_dp, true);
 			mdrv_DPTx_StopSentSDP(mtk_dp);
 			mtk_dp->state = DPTXSTATE_IDLE;
-			dev_info(mtk_dp->dev, "DPTX Link Status Change!\n");
 		}
 		break;
 
@@ -1413,8 +1331,6 @@ static int mdrv_DPTx_Handle(struct mtk_dp *mtk_dp)
 static void mdrv_DPTx_HPD_HandleInISR(struct mtk_dp *mtk_dp)
 {
 	bool ubCurrentHPD = mhal_DPTx_GetHPDPinLevel(mtk_dp);
-
-	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	if (mtk_dp->training_info.usPHY_STS == HPD_INITIAL_STATE)
 		return;
@@ -1443,7 +1359,6 @@ static void mdrv_DPTx_HPD_HandleInISR(struct mtk_dp *mtk_dp)
 		mtk_dp->training_info.bCablePlugIn = true;
 		mtk_dp->training_info.bCableStateChange = true;
 		mtk_dp->bUeventToHwc = true;
-		dev_info(mtk_dp->dev, " HPD_CON_ISR\n");
 		queue_work(mtk_dp->workqueue, &mtk_dp->work);
 	}
 
@@ -1454,7 +1369,6 @@ static void mdrv_DPTx_HPD_HandleInISR(struct mtk_dp *mtk_dp)
 		mtk_dp->training_state = DPTX_NTSTATE_STARTUP;
 		mtk_dp->training_state_pre = DPTX_NTSTATE_STARTUP;
 		mtk_dp->bUeventToHwc = true;
-		dev_info(mtk_dp->dev, "HPD_DISCON_ISR\n");
 		queue_work(mtk_dp->workqueue, &mtk_dp->work);
 	}
 
@@ -1473,13 +1387,8 @@ void mdrv_DPTx_HPD_ISREvent(struct mtk_dp *mtk_dp)
 
 	DPTx_Int_Count++;
 
-	dev_info(mtk_dp->dev, "%s\n", __func__);
 	mtk_dp->irq_status = (ubHWStatus | ubSWStatus);
 	mtk_dp->training_info.usPHY_STS |= (ubHWStatus | ubSWStatus);
-	dev_info(mtk_dp->dev, "HW/SW status = 0x%x\n", (ubHWStatus | ubSWStatus));
-	dev_info(mtk_dp->dev, "HW status = 0x%x\n", (ubHWStatus));
-	dev_info(mtk_dp->dev, "SW status = 0x%x\n", (ubSWStatus));
-	dev_info(mtk_dp->dev, "ISR: Int Count = %d \r\n", DPTx_Int_Count);
 
 	mdrv_DPTx_HPD_HandleInISR(mtk_dp);
 
@@ -1512,8 +1421,6 @@ static void mdrv_DPTx_InitPort(struct mtk_dp *mtk_dp)
 
 void mdrv_DPTx_Video_Enable(struct mtk_dp *mtk_dp, bool bEnable)
 {
-	dev_info(mtk_dp->dev, "Output Video %s!\n", bEnable ? "enable" : "disable");
-
 	if (bEnable) {
 		mdrv_DPTx_SetDPTXOut(mtk_dp);
 		mdrv_DPTx_VideoMute(mtk_dp, false);
@@ -1524,29 +1431,22 @@ void mdrv_DPTx_Video_Enable(struct mtk_dp *mtk_dp, bool bEnable)
 
 static void mdrv_DPTx_Set_Color_Format(struct mtk_dp *mtk_dp, u8 ucColorFormat)
 {
-	dev_info(mtk_dp->dev, "Set Color Format = 0x%x\n", ucColorFormat);
-
 	mtk_dp->info.format = ucColorFormat;
 	mhal_DPTx_SetColorFormat(mtk_dp, ucColorFormat);
 }
 
 static void mdrv_DPTx_Set_Color_Depth(struct mtk_dp *mtk_dp, u8 ucColorDepth)
 {
-	dev_info(mtk_dp->dev, "Set Color Depth = %d (1~4=6/8/10/12bpp)\n", ucColorDepth + 1);
-
 	mtk_dp->info.depth = ucColorDepth;
 	mhal_DPTx_SetColorDepth(mtk_dp, ucColorDepth);
 }
 
 void mdrv_DPTx_I2S_Audio_Enable(struct mtk_dp *mtk_dp, bool bEnable)
 {
-	if (bEnable) {
+	if (bEnable)
 		mdrv_DPTx_AudioMute(mtk_dp, false);
-		dev_info(mtk_dp->dev, "I2S Audio Enable!\n");
-	} else {
+	else
 		mdrv_DPTx_AudioMute(mtk_dp, true);
-		dev_info(mtk_dp->dev, "I2S Audio Disable!\n");
-	}
 }
 
 static void mdrv_DPTx_I2S_Audio_Set_MDiv(struct mtk_dp *mtk_dp, u8 ucDiv)
@@ -1651,7 +1551,6 @@ void mdrv_DPTx_I2S_Audio_SDP_Channel_Setting(struct mtk_dp *mtk_dp,
 		SDP_DB[0x3] = 0x00;
 
 	mhal_DPTx_Audio_SDP_Setting(mtk_dp, ucChannel);
-	dev_info(mtk_dp->dev, "I2S Set Audio Channel = %d\n", ucChannel);
 	mdrv_DPTx_SPKG_SDP(mtk_dp, true, DPTx_SDPTYP_AUI, SDP_HB, SDP_DB);
 }
 
@@ -1666,7 +1565,6 @@ void mdrv_DPTx_FEC_Ready(struct mtk_dp *mtk_dp, u8 err_cnt_sel)
 	u8 i, Data[3];
 
 	drm_dp_dpcd_read(&mtk_dp->aux, 0x90, Data, 0x1);
-	dev_info(mtk_dp->dev, "FEC Capable[0], [0:3] should be 1: 0x%x\n", Data[0]);
 
 	/* FEC error count select 120[3:1]:         *
 	 * 000b: FEC_ERROR_COUNT_DIS                *
@@ -1749,11 +1647,9 @@ struct edid *mtk_dp_handle_edid(struct mtk_dp *mtk_dp)
 		if (IS_ERR(mtk_dp->edid))
 			return NULL;
 
-		dev_info(mtk_dp->dev, "duplicate edid from mtk_dp->edid!\n");
 		return drm_edid_duplicate(mtk_dp->edid);
 	}
 
-	dev_info(mtk_dp->dev, "Get edid from RX!\n");
 	return drm_get_edid(connector, &mtk_dp->aux.ddc);
 }
 
@@ -1762,21 +1658,16 @@ static void mtk_dp_work_func(struct work_struct *work)
 	int event;
 	struct mtk_dp *mtk_dp = container_of(work, struct mtk_dp, work);
 
-	dev_info(mtk_dp->dev, "%s\n", __func__);
-
 	event = mhal_DPTx_GetHPDPinLevel(mtk_dp) ? connector_status_connected :
 		connector_status_disconnected;
 
 	if (event < 0)
 		return;
 
-	if (mtk_dp->bridge_attached) {
-		dev_info(mtk_dp->dev, "%s event = %d \n", __func__, event);
+	if (mtk_dp->bridge_attached)
 		drm_helper_hpd_irq_event(mtk_dp->bridge.dev);
-	}
 
 	if (mtk_dp->training_info.usPHY_STS & HPD_INT_EVNET) {
-		dev_info(mtk_dp->dev, "HPD_INT_EVNET\n");
 		mtk_dp->training_info.usPHY_STS &= ~HPD_INT_EVNET;
 		mdrv_DPTx_CheckSinkHPDEvent(mtk_dp);
 	}
@@ -1785,8 +1676,6 @@ static void mtk_dp_work_func(struct work_struct *work)
 static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
-
-	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	mdrv_DPTx_ISR(mtk_dp);
 
@@ -1811,8 +1700,6 @@ static int mtk_dp_dt_parse_pdata(struct mtk_dp *mtk_dp,
 		dev_err(dev, "Failed to get dptx clock: %d\n", ret);
 		mtk_dp->dp_tx_clk = NULL;
 	}
-
-	dev_info(mtk_dp->dev, "reg and clock get success!\n");
 
 	return 0;
 }
@@ -1849,8 +1736,6 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 
 	ret = mhal_DPTx_GetHPDPinLevel(mtk_dp) ? connector_status_connected :
 			connector_status_disconnected;
-
-	dev_info(mtk_dp->dev, "%s \n", __func__, (ret == 1) ? "connected" : "disconnected");
 
 	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp) {
 		return connector_status_connected;
@@ -1897,7 +1782,6 @@ static int mtk_dp_conn_get_modes(struct drm_connector *conn)
 		drm_connector_update_edid_property(&mtk_dp->conn,
 			mtk_dp->edid);
 		num_modes = drm_add_edid_modes(&mtk_dp->conn, mtk_dp->edid);
-		dev_info(mtk_dp->dev, "%s modes = %d\n", __func__, num_modes);
 		return num_modes;
 	} else {
 		mtk_dp->edid = drm_get_edid(conn, &mtk_dp->aux.ddc);
@@ -1930,7 +1814,6 @@ static int mtk_dp_bdg_get_modes(struct drm_bridge *bridge, struct drm_connector 
 		drm_connector_update_edid_property(&mtk_dp->conn,
 			mtk_dp->edid);
 		num_modes = drm_add_edid_modes(&mtk_dp->conn, mtk_dp->edid);
-		dev_info(mtk_dp->dev, "%s modes = %d\n", __func__, num_modes);
 		return num_modes;
 	} else {
 		mtk_dp->edid = drm_get_edid(conn, &mtk_dp->aux.ddc);
@@ -2040,7 +1923,6 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 static void mtk_dp_aux_init(struct mtk_dp *mtk_dp)
 {
 	drm_dp_aux_init(&mtk_dp->aux);
-	dev_info(mtk_dp->dev, "aux hw_mutex = 0x%p\n", &mtk_dp->aux.hw_mutex);
 
 	mtk_dp->aux.name = kasprintf(GFP_KERNEL, "DPDDC-MTK");
 	mtk_dp->aux.transfer = mtk_dp_aux_transfer;
@@ -2048,9 +1930,6 @@ static void mtk_dp_aux_init(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_HPDInterruptSet(struct mtk_dp *mtk_dp, int bstatus)
 {
-	dev_info(mtk_dp->dev, "status:%d[2:DISCONNECT, 4:CONNECT, 8:IRQ] Power:%d\n",
-		bstatus, mtk_dp->bPowerOn);
-
 	if ((bstatus == HPD_CONNECT && !mtk_dp->bPowerOn)
 		|| (bstatus == HPD_DISCONNECT && mtk_dp->bPowerOn)
 		|| (bstatus == HPD_INT_EVNET && mtk_dp->bPowerOn)) {
@@ -2075,8 +1954,6 @@ static void mtk_dp_HPDInterruptSet(struct mtk_dp *mtk_dp, int bstatus)
 
 void mtk_dp_poweroff(struct mtk_dp *mtk_dp)
 {
-	dev_info(mtk_dp->dev, "%s\n", __func__);
-
 	mutex_lock(&mtk_dp->dp_lock);
 
 	mtk_dp_HPDInterruptSet(mtk_dp, HPD_DISCONNECT);
@@ -2085,8 +1962,6 @@ void mtk_dp_poweroff(struct mtk_dp *mtk_dp)
 
 void mtk_dp_poweron(struct mtk_dp *mtk_dp)
 {
-	dev_info(mtk_dp->dev, "%s\n", __func__);
-
 	mutex_lock(&mtk_dp->dp_lock);
 
 	mtk_dp_HPDInterruptSet(mtk_dp, HPD_CONNECT);
@@ -2128,10 +2003,8 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 
 	ret = drm_connector_init(bridge->dev, &mtk_dp->conn, &mtk_dp_connector_funcs,
 				 DRM_MODE_CONNECTOR_DisplayPort);
-	if (ret) {
-		dev_info(mtk_dp->dev, "Failed to initialize connector: %d\n", ret);
+	if (ret)
 		return ret;
-	}
 	drm_connector_helper_add(&mtk_dp->conn, &mtk_dp_connector_helper_funcs);
 
 	mtk_dp->conn.polled = DRM_CONNECTOR_POLL_HPD;
@@ -2140,10 +2013,8 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 
 	ret = drm_connector_attach_encoder(&mtk_dp->conn,
 						bridge->encoder);
-	if (ret) {
-		dev_info(mtk_dp->dev, "Failed to attach connector to encoder: %d\n", ret);
+	if (ret)
 		return ret;
-	}
 
 	return 0;
 }
@@ -2160,8 +2031,6 @@ static void mtk_dp_bridge_disable(struct drm_bridge *bridge)
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
 	u8 bTempBuffer;
 
-	dev_info(mtk_dp->dev, "%s+\n", __func__);
-
 	if (!mtk_dp->enabled)
 		return;
 
@@ -2170,8 +2039,6 @@ static void mtk_dp_bridge_disable(struct drm_bridge *bridge)
 		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, &bTempBuffer, 0x1);
 		mdelay(2);
 	}
-
-	dev_info(mtk_dp->dev, "%s-\n", __func__);
 
 	mtk_dp->enabled = false;
 }
@@ -2199,8 +2066,6 @@ static void mtk_dp_bridge_pre_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
 
-	dev_info(mtk_dp->dev, "%s\n", __func__);
-
 	msWrite4ByteMask(mtk_dp, 0x0008, 0xf << 8, BITMASK(11 : 8));
 
 	mdrv_DPTx_CheckSinkCap(mtk_dp);
@@ -2214,8 +2079,6 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 	int ret = DPTX_NOERR;
 	int i;
 
-	dev_info(mtk_dp->dev, "%s\n", __func__);
-
 	mdrv_DPTx_CheckSinkCap(mtk_dp);
 	//training
 	for (i = 0; i < 50; i++) {
@@ -2227,10 +2090,6 @@ static void mtk_dp_bridge_enable(struct drm_bridge *bridge)
 		if (ret != DPTX_NOERR)
 			break;
 	}
-
-	if (ret != DPTX_NOERR)
-		dev_info(mtk_dp->dev, "dptx handle fail!!!");
-
 
 	mtk_dp_video_config(mtk_dp);
 	mdrv_DPTx_Video_Enable(mtk_dp, true);
@@ -2524,8 +2383,6 @@ static int mtk_drm_dp_remove(struct platform_device *pdev)
 static int mtk_dp_suspend(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
-
-	dev_info(mtk_dp->dev, "%s\n", __func__);
 
 	mhal_DPTx_AnalogPowerOnOff(mtk_dp, false);
 	mhal_DPTx_HPDInterruptEnable(mtk_dp, false);
