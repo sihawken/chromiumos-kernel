@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9f1674_2d1b91fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-09-23T16:24:53Z",
+      "side": 1,
+      "message": "From a pick perspective the stack looks good to me. Thanks for picking these! Please make sure things are still working when you mark the stack Verified+1, especially servo v4. ",
+      "revId": "157620fa2959582b6647cd91137a96a575666fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
