@@ -34,6 +34,23 @@
       "parentUuid": "16d2dac6_96d20476",
       "revId": "ee7345c081a86889f8e4a347aee34765f6305165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8b63b2_ba8e3dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-24T22:23:41Z",
+      "side": 1,
+      "message": "Seems right to me as well. I have enough faith in it that I\u0027m not going to go try to setup a veyron device to confirm it on.",
+      "revId": "ee7345c081a86889f8e4a347aee34765f6305165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
