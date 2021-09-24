@@ -39,6 +39,30 @@
       },
       "revId": "067743d1dab1d64f13e75ae7e2ea59037433301c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682efa7d_a319deee",
+        "filename": "drivers/net/wireless/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2911,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-09-24T19:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc749b3d_54aeb1e4",
+      "range": {
+        "startLine": 2911,
+        "startChar": 6,
+        "endLine": 2911,
+        "endChar": 7
+      },
+      "revId": "067743d1dab1d64f13e75ae7e2ea59037433301c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
